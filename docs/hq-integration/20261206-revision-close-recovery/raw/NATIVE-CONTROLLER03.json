@@ -1,0 +1,14 @@
+{
+  "source": "97289b88aeb476a6a8fc810323357550728d8087",
+  "returncode": 1,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/3451a1a10debb6d3c4b3c85e.json",
+  "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "owner_pid": 41891,
+  "result_path": "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/RESULT.json",
+  "finished": "2026-12-06T18:42:12.294000+00:00",
+  "status": "FAIL",
+  "error": "RuntimeError('directory-guards-compile failed exit 1')",
+  "summary": null,
+  "source_unchanged": true,
+  "result_sha256": "a91a3a76bbf38e7436e445d3ae3a9dccbc6fb57099bb49eba43c64bd23d66e9c"
+}

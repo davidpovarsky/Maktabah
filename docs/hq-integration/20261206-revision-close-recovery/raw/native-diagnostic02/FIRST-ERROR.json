@@ -1,0 +1,15 @@
+{
+  "linked_completion_calls" : 0,
+  "original_history_result" : {
+    "code" : 516,
+    "description" : "Error Domain=NSCocoaErrorDomain Code=516 \"The file “owned.sqlite.native-revision-history” couldn’t be saved in the folder “original-directory” because a file with the same name already exists.\" UserInfo={NSFilePath=\/Users\/m1\/builds\/otz-g5-revision-close-recovery-native-e4c21e0a\/evidence\/native-diagnostic02\/owned\/original-directory\/owned.sqlite.native-revision-history, NSURL=file:\/\/\/Users\/m1\/builds\/otz-g5-revision-close-recovery-native-e4c21e0a\/evidence\/native-diagnostic02\/owned\/original-directory\/owned.sqlite.native-revision-history, NSUnderlyingError=0x7b3ac683f0 {Error Domain=NSPOSIXErrorDomain Code=17 \"File exists\"}}",
+    "domain" : "NSCocoaErrorDomain"
+  },
+  "result_exists" : false,
+  "same_directory_result" : {
+    "code" : 516,
+    "description" : "Error Domain=NSCocoaErrorDomain Code=516 \"The file “EB1D0B8F-3BB8-4B57-99D4-E8AC71BB1595” couldn’t be saved in the folder “50AFAB3A-69A5-49F1-B4C8-256258FD16CF” because a file with the same name already exists.\" UserInfo={NSFilePath=\/Users\/m1\/builds\/otz-g5-revision-close-recovery-native-e4c21e0a\/evidence\/native-diagnostic02\/owned\/original-directory\/owned.sqlite.native-revision-history\/50AFAB3A-69A5-49F1-B4C8-256258FD16CF\/EB1D0B8F-3BB8-4B57-99D4-E8AC71BB1595, NSURL=file:\/\/\/Users\/m1\/builds\/otz-g5-revision-close-recovery-native-e4c21e0a\/evidence\/native-diagnostic02\/owned\/original-directory\/owned.sqlite.native-revision-history\/50AFAB3A-69A5-49F1-B4C8-256258FD16CF\/EB1D0B8F-3BB8-4B57-99D4-E8AC71BB1595, NSUnderlyingError=0x1029a8ae0 {Error Domain=NSPOSIXErrorDomain Code=17 \"File exists\"}}",
+    "domain" : "NSCocoaErrorDomain"
+  },
+  "witness_exists" : true
+}

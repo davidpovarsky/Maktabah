@@ -1,0 +1,20 @@
+{
+  "source": "96b886b07bf6ae6176c0037c7538b116f5f6f98b",
+  "returncode": 0,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/02bbd8a126b36c1714d17beb.json",
+  "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "owner_pid": 44317,
+  "result_path": "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt04/RESULT.json",
+  "finished": "2026-12-06T18:46:07.047636+00:00",
+  "status": "PASS",
+  "error": null,
+  "summary": {
+    "candidate_assertions_reused": 119,
+    "candidate_cases_reused": 14,
+    "candidate_product_changed_since_pair": false,
+    "new_directory_guards_passed": 4,
+    "new_guard_assertions": 16
+  },
+  "source_unchanged": true,
+  "result_sha256": "d0b6f7b1c5983f9f26ac8402ba2b528e14fb7344e2562cb4dfd13d7ed063dd4d"
+}

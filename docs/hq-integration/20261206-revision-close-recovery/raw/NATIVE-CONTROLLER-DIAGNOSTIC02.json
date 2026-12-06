@@ -1,0 +1,14 @@
+{
+  "source": "f6b71e8a2768562161f7ca42febf7407f1d47a8f",
+  "returncode": 0,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/5d542479587fd5713f9b6336.json",
+  "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "owner_pid": 36113,
+  "result_path": "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-diagnostic02/RESULT.json",
+  "finished": "2026-12-06T18:35:05.553170+00:00",
+  "status": "DIAGNOSTIC_CAPTURED_NOT_ACCEPTANCE",
+  "error": null,
+  "summary": null,
+  "source_unchanged": true,
+  "result_sha256": "077760e39af7e7140d5fd5ac64c017c5c5cd17bc828135d6c0e1d00edb58c08a"
+}

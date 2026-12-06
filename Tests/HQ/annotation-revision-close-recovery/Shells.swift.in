@@ -1,0 +1,46 @@
+@MainActor
+final class RevisionAttemptBoundary {
+    let history: AnnotationOriginalEditorRevisionHistory
+    var nativeInvocationStarted = false
+    var invocations = 0
+    var cancellations = 0
+    var retirements = 0
+    init(_ history: AnnotationOriginalEditorRevisionHistory) { self.history = history }
+    func invokeBoundary() {
+        precondition(invocations == 0)
+        invocations += 1
+        nativeInvocationStarted = true
+    }
+    func requestCancellation() { cancellations += 1 }
+    func retire() { retirements += 1 }
+__DRAIN__
+}
+@MainActor
+final class ReceiveModelBoundary {
+__STAGE__
+    var stage = Stage.reviewing
+    var startupTask: Task<Void, Never>?
+    var operation: Task<Void, Never>?
+    var closeRequested = false
+    var closeError: (any Error)?
+    var closeTask: Task<Void, Never>?
+    let lifetime = LifetimeBoundary()
+    let observation: LifetimeBoundary? = LifetimeBoundary()
+    let local: LifetimeBoundary? = LifetimeBoundary()
+    let nativeSource: LifetimeBoundary? = LifetimeBoundary()
+    let revisionAttempt: RevisionAttemptBoundary?
+    var revisionOutcome: AnnotationOriginalEditorRevisionOutcome?
+    var presentation: PresentationBoundary?
+    var account: Int? = 1
+    init(_ attempt: RevisionAttemptBoundary, presentation: PresentationBoundary) {
+        revisionAttempt = attempt; self.presentation = presentation
+    }
+__CAN_CLOSE__
+__CLOSE__
+    func finishClose() async { if let closeTask { await closeTask.value } }
+}
+@MainActor
+func explicitHistoryRetry(_ history: AnnotationOriginalEditorRevisionHistory) async throws
+    -> AnnotationOriginalEditorRevisionOutcome? {
+__DIRECT_RETRY__
+}

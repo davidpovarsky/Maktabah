@@ -1,0 +1,79 @@
+{
+  "assertions" : 32,
+  "case_count" : 14,
+  "cases" : [
+    {
+      "error" : "explicit close retry did not release after exact durable result",
+      "name" : "filesystem_failure_explicit_close_retry_recovers_same_result",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "Error Domain=NSCocoaErrorDomain Code=260 \"The file “result.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=\/Users\/m1\/builds\/otz-g5-revision-close-recovery-native-e4c21e0a\/evidence\/native-attempt01\/baseline-owned-fixtures\/linked\/owned.sqlite.native-revision-history\/AA3A2133-712A-4014-911B-761F341D72F7\/88150A0E-5B35-41FA-8692-984206ADA1D7\/result.json, NSURL=file:\/\/\/Users\/m1\/builds\/otz-g5-revision-close-recovery-native-e4c21e0a\/evidence\/native-attempt01\/baseline-owned-fixtures\/linked\/owned.sqlite.native-revision-history\/AA3A2133-712A-4014-911B-761F341D72F7\/88150A0E-5B35-41FA-8692-984206ADA1D7\/result.json, NSUnderlyingError=0x76b706c060 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+      "name" : "linked_completion_failure_reuses_immutable_result",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "declared uncertainty boundary was not reached",
+      "name" : "uncertain_linked_completion_joins_same_identity",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "ordinary await automatically retried",
+      "name" : "ordinary_close_never_retries_failed_history",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "original successful close failed",
+      "name" : "successful_result_retry_never_rewrites",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "explicit close retry did not release after exact durable result",
+      "name" : "late_native_callback_failure_remains_joined_until_retry",
+      "status" : "FAIL"
+    },
+    {
+      "name" : "uninvoked_revision_sdk_close_retry_never_waits_for_callback",
+      "status" : "PASS"
+    },
+    {
+      "error" : "Error Domain=NSCocoaErrorDomain Code=260 \"The file “result.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=\/Users\/m1\/builds\/otz-g5-revision-close-recovery-native-e4c21e0a\/evidence\/native-attempt01\/baseline-owned-fixtures\/duplicate\/owned.sqlite.native-revision-history\/E2C4FA4A-BD10-4FD9-B606-9E8C64FCBBE9\/E1FB063E-6B2A-4AC0-8733-F1D6FE426CC9\/result.json, NSURL=file:\/\/\/Users\/m1\/builds\/otz-g5-revision-close-recovery-native-e4c21e0a\/evidence\/native-attempt01\/baseline-owned-fixtures\/duplicate\/owned.sqlite.native-revision-history\/E2C4FA4A-BD10-4FD9-B606-9E8C64FCBBE9\/E1FB063E-6B2A-4AC0-8733-F1D6FE426CC9\/result.json, NSUnderlyingError=0x76b706c450 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+      "name" : "duplicate_callback_cannot_replace_retained_history",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "explicit close retry did not release after exact durable result",
+      "name" : "unverified_native_result_retry_remains_unverified",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "explicit close retry did not release after exact durable result",
+      "name" : "native_conflict_retry_retains_original_conflict",
+      "status" : "FAIL"
+    },
+    {
+      "name" : "conflicting_history_is_preserved_and_never_closed",
+      "status" : "PASS"
+    },
+    {
+      "error" : "Error Domain=NSCocoaErrorDomain Code=260 \"The file “result.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=\/Users\/m1\/builds\/otz-g5-revision-close-recovery-native-e4c21e0a\/evidence\/native-attempt01\/baseline-owned-fixtures\/retired\/owned.sqlite.native-revision-history\/44F62522-04F3-4E00-99DC-699A7EAB296C\/2308F29C-5086-44D9-B370-ED807816D944\/result.json, NSURL=file:\/\/\/Users\/m1\/builds\/otz-g5-revision-close-recovery-native-e4c21e0a\/evidence\/native-attempt01\/baseline-owned-fixtures\/retired\/owned.sqlite.native-revision-history\/44F62522-04F3-4E00-99DC-699A7EAB296C\/2308F29C-5086-44D9-B370-ED807816D944\/result.json, NSUnderlyingError=0x76b706c060 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+      "name" : "captured_completion_lifetime_rejection_is_preserved",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "Error Domain=NSCocoaErrorDomain Code=260 \"The file “result.json” couldn’t be opened because there is no such file.\" UserInfo={NSFilePath=\/Users\/m1\/builds\/otz-g5-revision-close-recovery-native-e4c21e0a\/evidence\/native-attempt01\/baseline-owned-fixtures\/parallel\/owned.sqlite.native-revision-history\/EA28187A-B66E-40E5-838A-546C4133834B\/698D1BAA-F5DC-4AB6-AC15-8B976079C0FA\/result.json, NSURL=file:\/\/\/Users\/m1\/builds\/otz-g5-revision-close-recovery-native-e4c21e0a\/evidence\/native-attempt01\/baseline-owned-fixtures\/parallel\/owned.sqlite.native-revision-history\/EA28187A-B66E-40E5-838A-546C4133834B\/698D1BAA-F5DC-4AB6-AC15-8B976079C0FA\/result.json, NSUnderlyingError=0x76b706c3f0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+      "name" : "concurrent_explicit_retries_share_one_successor",
+      "status" : "FAIL"
+    },
+    {
+      "name" : "missing_witness_cannot_invent_result_on_retry",
+      "status" : "PASS"
+    }
+  ],
+  "failed" : 11,
+  "native_sdk_invoked" : false,
+  "passed" : 3,
+  "scope" : "EXACT_HOST_HISTORY_FILE_CLOSE_COMPONENT_WITH_DECLARED_SDK_COMPLETION_BOUNDARIES",
+  "sqlite_executed" : false,
+  "swiftui_executed" : false
+}

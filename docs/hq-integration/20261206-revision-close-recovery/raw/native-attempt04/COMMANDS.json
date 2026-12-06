@@ -1,0 +1,98 @@
+[
+  {
+    "command": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "elapsed_seconds": 0.017540834145620465,
+    "exit_code": 0,
+    "label": "source"
+  },
+  {
+    "command": [
+      "git",
+      "status",
+      "--porcelain",
+      "--untracked-files=all"
+    ],
+    "elapsed_seconds": 0.02567470818758011,
+    "exit_code": 0,
+    "label": "git-before"
+  },
+  {
+    "command": [
+      "/opt/homebrew/opt/python@3.12/bin/python3.12",
+      "-B",
+      "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/source/Tests/HQ/annotation-revision-close-recovery/generate.py",
+      "--output",
+      "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt04/generated"
+    ],
+    "elapsed_seconds": 0.21100812498480082,
+    "exit_code": 0,
+    "label": "generate"
+  },
+  {
+    "command": [
+      "/usr/bin/xcrun",
+      "swiftc",
+      "--version"
+    ],
+    "elapsed_seconds": 0.6504232499282807,
+    "exit_code": 0,
+    "label": "swift-version"
+  },
+  {
+    "command": [
+      "/usr/bin/xcrun",
+      "--sdk",
+      "macosx",
+      "--show-sdk-path"
+    ],
+    "elapsed_seconds": 0.010684791952371597,
+    "exit_code": 0,
+    "label": "sdk-path"
+  },
+  {
+    "command": [
+      "/usr/bin/xcrun",
+      "--sdk",
+      "macosx",
+      "--show-sdk-version"
+    ],
+    "elapsed_seconds": 0.00805233302526176,
+    "exit_code": 0,
+    "label": "sdk-version"
+  },
+  {
+    "command": [
+      "/usr/bin/xcrun",
+      "swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt04/module-cache",
+      "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt04/generated/directory-guards.swift",
+      "-o",
+      "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt04/directory-guards"
+    ],
+    "elapsed_seconds": 3.3864894998259842,
+    "exit_code": 0,
+    "label": "compile"
+  },
+  {
+    "command": [
+      "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt04/directory-guards",
+      "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt04/owned-fixtures",
+      "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt04/GUARD-RESULT.json"
+    ],
+    "elapsed_seconds": 0.2457783748395741,
+    "exit_code": 0,
+    "label": "runtime"
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "source": "f6b71e8a2768562161f7ca42febf7407f1d47a8f",
+  "returncode": 1,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/b15d7d050bd1bf3efa46d619.json",
+  "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "owner_pid": 33687,
+  "result_path": "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/RESULT.json",
+  "finished": "2026-12-06T18:31:52.970429+00:00",
+  "status": "FAIL",
+  "error": "AssertionError(('Baseline did not reproduce exact missing retries', {'successful_result_retry_never_rewrites', 'uncertain_linked_completion_joins_same_identity', 'late_native_callback_failure_remains_joined_until_retry', 'unverified_native_result_retry_remains_unverified', 'duplicate_callback_cannot_replace_retained_history', 'native_conflict_retry_retains_original_conflict', 'captured_completion_lifetime_rejection_is_preserved', 'ordinary_close_never_retries_failed_history', 'filesystem_failure_explicit_close_retry_recovers_same_result', 'linked_completion_failure_reuses_immutable_result', 'concurrent_explicit_retries_share_one_successor'}))",
+  "summary": null,
+  "source_unchanged": true,
+  "result_sha256": "26e9116d35216a1f20938a5a7ec69e4238ceaea639132807fe0cf0082e555a9d"
+}

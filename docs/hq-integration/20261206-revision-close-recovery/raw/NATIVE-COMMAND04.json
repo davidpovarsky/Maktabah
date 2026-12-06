@@ -1,0 +1,11 @@
+[
+  "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+  "-B",
+  "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/source/Tests/HQ/annotation-revision-close-recovery/run_directory_guards.py",
+  "--output",
+  "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt04",
+  "--reuse-pair-result",
+  "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/RESULT.json",
+  "--reuse-pair-result-sha256",
+  "a91a3a76bbf38e7436e445d3ae3a9dccbc6fb57099bb49eba43c64bd23d66e9c"
+]

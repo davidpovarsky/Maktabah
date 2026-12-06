@@ -1,0 +1,356 @@
+{
+  "candidate_binary_sha256": "592105f176cb49c792dffc4a1957a6f80b77d5f83ca6f9838054797d76ab77fe",
+  "candidate_result": {
+    "assertions": 119,
+    "case_count": 14,
+    "cases": [
+      {
+        "name": "filesystem_failure_explicit_close_retry_recovers_same_result",
+        "status": "PASS"
+      },
+      {
+        "name": "linked_completion_failure_reuses_immutable_result",
+        "status": "PASS"
+      },
+      {
+        "name": "uncertain_linked_completion_joins_same_identity",
+        "status": "PASS"
+      },
+      {
+        "name": "ordinary_close_never_retries_failed_history",
+        "status": "PASS"
+      },
+      {
+        "name": "successful_result_retry_never_rewrites",
+        "status": "PASS"
+      },
+      {
+        "name": "late_native_callback_failure_remains_joined_until_retry",
+        "status": "PASS"
+      },
+      {
+        "name": "uninvoked_revision_sdk_close_retry_never_waits_for_callback",
+        "status": "PASS"
+      },
+      {
+        "name": "duplicate_callback_cannot_replace_retained_history",
+        "status": "PASS"
+      },
+      {
+        "name": "unverified_native_result_retry_remains_unverified",
+        "status": "PASS"
+      },
+      {
+        "name": "native_conflict_retry_retains_original_conflict",
+        "status": "PASS"
+      },
+      {
+        "name": "conflicting_history_is_preserved_and_never_closed",
+        "status": "PASS"
+      },
+      {
+        "name": "captured_completion_lifetime_rejection_is_preserved",
+        "status": "PASS"
+      },
+      {
+        "name": "concurrent_explicit_retries_share_one_successor",
+        "status": "PASS"
+      },
+      {
+        "name": "missing_witness_cannot_invent_result_on_retry",
+        "status": "PASS"
+      }
+    ],
+    "failed": 0,
+    "native_sdk_invoked": false,
+    "passed": 14,
+    "scope": "EXACT_HOST_HISTORY_FILE_CLOSE_COMPONENT_WITH_DECLARED_SDK_COMPLETION_BOUNDARIES",
+    "sqlite_executed": false,
+    "swiftui_executed": false
+  },
+  "commands": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "elapsed_seconds": 0.013197958003729582,
+      "exit_code": 0,
+      "label": "source",
+      "started": "2026-12-06T18:42:06.070899+00:00"
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "elapsed_seconds": 0.019554833881556988,
+      "exit_code": 0,
+      "label": "git-before",
+      "started": "2026-12-06T18:42:06.084248+00:00"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "--version"
+      ],
+      "elapsed_seconds": 0.5219294158741832,
+      "exit_code": 0,
+      "label": "swift-version",
+      "started": "2026-12-06T18:42:06.105968+00:00"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "elapsed_seconds": 0.006817999994382262,
+      "exit_code": 0,
+      "label": "sdk-path",
+      "started": "2026-12-06T18:42:06.628127+00:00"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "elapsed_seconds": 0.005855291849002242,
+      "exit_code": 0,
+      "label": "sdk-version",
+      "started": "2026-12-06T18:42:06.635366+00:00"
+    },
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "-B",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/source/Tests/HQ/annotation-revision-close-recovery/generate.py",
+        "--output",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/generated"
+      ],
+      "elapsed_seconds": 0.5473644169978797,
+      "exit_code": 0,
+      "label": "generate",
+      "started": "2026-12-06T18:42:06.641422+00:00"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-parse-as-library",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/module-cache",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/generated/directory_only.swift",
+        "-o",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/bin/directory_only"
+      ],
+      "elapsed_seconds": 3.254981624893844,
+      "exit_code": 0,
+      "label": "directory_only-compile",
+      "started": "2026-12-06T18:42:07.189197+00:00"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-parse-as-library",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/module-cache",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/generated/candidate.swift",
+        "-o",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/bin/candidate"
+      ],
+      "elapsed_seconds": 0.9363454580307007,
+      "exit_code": 0,
+      "label": "candidate-compile",
+      "started": "2026-12-06T18:42:10.444895+00:00"
+    },
+    {
+      "command": [
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/bin/directory_only",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/directory_only-owned-fixtures",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/directory_only-result.json"
+      ],
+      "elapsed_seconds": 0.2880465411581099,
+      "exit_code": 1,
+      "label": "directory_only-runtime",
+      "started": "2026-12-06T18:42:11.382002+00:00"
+    },
+    {
+      "command": [
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/bin/candidate",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/candidate-owned-fixtures",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/candidate-result.json"
+      ],
+      "elapsed_seconds": 0.23946204199455678,
+      "exit_code": 0,
+      "label": "candidate-runtime",
+      "started": "2026-12-06T18:42:11.670438+00:00"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-parse-as-library",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/module-cache",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/generated/directory-guards.swift",
+        "-o",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/bin/directory-guards"
+      ],
+      "elapsed_seconds": 0.32328995782881975,
+      "exit_code": 1,
+      "label": "directory-guards-compile",
+      "started": "2026-12-06T18:42:11.910266+00:00"
+    }
+  ],
+  "directory_only_binary_sha256": "f7b08db1335d9e6ef3999d0fae6e0b83a54ccc3537b8d631b71fe1de37296724",
+  "directory_only_result": {
+    "assertions": 45,
+    "case_count": 14,
+    "cases": [
+      {
+        "error": "explicit close retry did not release after exact durable result",
+        "name": "filesystem_failure_explicit_close_retry_recovers_same_result",
+        "status": "FAIL"
+      },
+      {
+        "error": "explicit close retry did not release after exact durable result",
+        "name": "linked_completion_failure_reuses_immutable_result",
+        "status": "FAIL"
+      },
+      {
+        "error": "explicit close retry did not release after exact durable result",
+        "name": "uncertain_linked_completion_joins_same_identity",
+        "status": "FAIL"
+      },
+      {
+        "name": "ordinary_close_never_retries_failed_history",
+        "status": "PASS"
+      },
+      {
+        "name": "successful_result_retry_never_rewrites",
+        "status": "PASS"
+      },
+      {
+        "error": "explicit close retry did not release after exact durable result",
+        "name": "late_native_callback_failure_remains_joined_until_retry",
+        "status": "FAIL"
+      },
+      {
+        "name": "uninvoked_revision_sdk_close_retry_never_waits_for_callback",
+        "status": "PASS"
+      },
+      {
+        "error": "explicit close retry did not release after exact durable result",
+        "name": "duplicate_callback_cannot_replace_retained_history",
+        "status": "FAIL"
+      },
+      {
+        "error": "explicit close retry did not release after exact durable result",
+        "name": "unverified_native_result_retry_remains_unverified",
+        "status": "FAIL"
+      },
+      {
+        "error": "explicit close retry did not release after exact durable result",
+        "name": "native_conflict_retry_retains_original_conflict",
+        "status": "FAIL"
+      },
+      {
+        "name": "conflicting_history_is_preserved_and_never_closed",
+        "status": "PASS"
+      },
+      {
+        "name": "captured_completion_lifetime_rejection_is_preserved",
+        "status": "PASS"
+      },
+      {
+        "error": "explicit retry did not dispatch one successor writer",
+        "name": "concurrent_explicit_retries_share_one_successor",
+        "status": "FAIL"
+      },
+      {
+        "name": "missing_witness_cannot_invent_result_on_retry",
+        "status": "PASS"
+      }
+    ],
+    "failed": 8,
+    "native_sdk_invoked": false,
+    "passed": 6,
+    "scope": "EXACT_HOST_HISTORY_FILE_CLOSE_COMPONENT_WITH_DECLARED_SDK_COMPLETION_BOUNDARIES",
+    "sqlite_executed": false,
+    "swiftui_executed": false
+  },
+  "error": "RuntimeError('directory-guards-compile failed exit 1')",
+  "finished": "2026-12-06T18:42:12.234194+00:00",
+  "generated_bindings_sha256": "556b8791767b835a25cb0489e66a24e30fb5cc0ba197977b9506ef79bed24146",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "mac_toolchain_is_full_app_gate": false,
+  "native_sdk_invoked": false,
+  "original_accepted_suites_replayed": 0,
+  "original_baseline_reused": {
+    "failed": 11,
+    "freshPass": false,
+    "original_status": "FAIL",
+    "passed": 3,
+    "qualification": "Original file-directory EEXIST refusal separately diagnosed; no original suite rerun",
+    "receipt_sha256": "26e9116d35216a1f20938a5a7ec69e4238ceaea639132807fe0cf0082e555a9d",
+    "result_path": "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/RESULT.json",
+    "source": "7972b2499ced3dc80b8339a8dba8ab280a6776a2"
+  },
+  "pid": 41940,
+  "scope": "G5_EXACT_HISTORY_FILE_CLOSE_WITH_DECLARED_SDK_COMPLETION_BOUNDARIES",
+  "sdk_version": "27.0",
+  "source_after": {
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift": "b26448a6bfc1689a48bd488312a01b2a676bbaff8b090b180d529b44f686f939",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift": "9edcd10731432ab1121debe4192f9897479d4a71c85f31ad25def0a4d0df8d82",
+    "Tests/HQ/annotation-revision-close-recovery/Boundary.swift": "5f6093ca8ba6e9a07107ff5d82134f89b9a86a71f116b89da3366ece09d60d96",
+    "Tests/HQ/annotation-revision-close-recovery/DirectoryGuardControls.swift": "fa49b51426b583ecf94372fc123fa70bbed9609b31a5565bd8537794e5ced4db",
+    "Tests/HQ/annotation-revision-close-recovery/RevisionCloseControls.swift": "4eff327b1d598ae9035fb1bffde8180cabb2963ed6ca3b2a667f098a982e8e57",
+    "Tests/HQ/annotation-revision-close-recovery/Shells.swift.in": "6b1cc41f8d75fa5e18fa069ec27504116b1d3805ea814c0c09a74077c0bcfdc1",
+    "Tests/HQ/annotation-revision-close-recovery/generate.py": "46c8698ed57ef3d89966fe688f0e09d57576f2a8fd9adbbad21ec1098e2740eb",
+    "Tests/HQ/annotation-revision-close-recovery/run_native.py": "62b1b96267e02b937a4ce73d57e5a1e053ade7c2e07e0ac30b24a2c7fa817b60"
+  },
+  "source_before": {
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift": "b26448a6bfc1689a48bd488312a01b2a676bbaff8b090b180d529b44f686f939",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift": "9edcd10731432ab1121debe4192f9897479d4a71c85f31ad25def0a4d0df8d82",
+    "Tests/HQ/annotation-revision-close-recovery/Boundary.swift": "5f6093ca8ba6e9a07107ff5d82134f89b9a86a71f116b89da3366ece09d60d96",
+    "Tests/HQ/annotation-revision-close-recovery/DirectoryGuardControls.swift": "fa49b51426b583ecf94372fc123fa70bbed9609b31a5565bd8537794e5ced4db",
+    "Tests/HQ/annotation-revision-close-recovery/RevisionCloseControls.swift": "4eff327b1d598ae9035fb1bffde8180cabb2963ed6ca3b2a667f098a982e8e57",
+    "Tests/HQ/annotation-revision-close-recovery/Shells.swift.in": "6b1cc41f8d75fa5e18fa069ec27504116b1d3805ea814c0c09a74077c0bcfdc1",
+    "Tests/HQ/annotation-revision-close-recovery/generate.py": "46c8698ed57ef3d89966fe688f0e09d57576f2a8fd9adbbad21ec1098e2740eb",
+    "Tests/HQ/annotation-revision-close-recovery/run_native.py": "62b1b96267e02b937a4ce73d57e5a1e053ade7c2e07e0ac30b24a2c7fa817b60"
+  },
+  "source_commit": "97289b88aeb476a6a8fc810323357550728d8087",
+  "source_unchanged": true,
+  "sqlite_executed": false,
+  "started": "2026-12-06T18:42:06.070673+00:00",
+  "status": "FAIL",
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "swiftui_executed": false
+}

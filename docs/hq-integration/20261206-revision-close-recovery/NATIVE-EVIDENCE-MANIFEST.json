@@ -1,0 +1,3120 @@
+{
+  "schema": 1,
+  "source": "96b886b07bf6ae6176c0037c7538b116f5f6f98b",
+  "created": "2026-12-06T18:48:58.841786+00:00",
+  "members": [
+    {
+      "path": "ADMISSION-DIAGNOSTIC02.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582098845123761,
+      "type": "file",
+      "bytes": 2239,
+      "sha256": "7b8134269b571ee32888ace7ec31f94170a1eb9771f6b840dca7fd2a430fdfd1"
+    },
+    {
+      "path": "ADMISSION01.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581908017308594,
+      "type": "file",
+      "bytes": 3471,
+      "sha256": "4091d61f0f0b0ee140494fea86851b428c3cc8d1f378ac20e792ac4ff506377c"
+    },
+    {
+      "path": "ADMISSION03.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582525984262269,
+      "type": "file",
+      "bytes": 2116,
+      "sha256": "e2d0240f8d898416d8d3d4c1c40ca95d1ec3a498470e1bca15f2e79714623f1d"
+    },
+    {
+      "path": "ADMISSION04.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582762342961410,
+      "type": "file",
+      "bytes": 2114,
+      "sha256": "b25919747d9f7d6c33cd6655daf6aa98064b5a69a4a391982a84c14749070186"
+    },
+    {
+      "path": "NATIVE-COMMAND-DIAGNOSTIC02.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582098925468054,
+      "type": "file",
+      "bytes": 272,
+      "sha256": "0f96868b8bf890de47382e191cdc8e5b13258a0e35c5200ca5b5881d00268965"
+    },
+    {
+      "path": "NATIVE-COMMAND01.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581908093719840,
+      "type": "file",
+      "bytes": 309,
+      "sha256": "89fc4e3a04ab0e113eb5e088498fa2928d08444027e1f784d6c4f2455f45cacd"
+    },
+    {
+      "path": "NATIVE-COMMAND03.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582526029915568,
+      "type": "file",
+      "bytes": 551,
+      "sha256": "6f80f3a89034cf7b0476bfb8e33a20bf43576147edb0e998d2dba1463f811dc8"
+    },
+    {
+      "path": "NATIVE-COMMAND04.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582762407304285,
+      "type": "file",
+      "bytes": 553,
+      "sha256": "7d9cc9f3151393d00b0682f6128d8186df12eff70998c9b1dc2736b24692d929"
+    },
+    {
+      "path": "NATIVE-CONTROLLER-DIAGNOSTIC02.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582105553882713,
+      "type": "file",
+      "bytes": 619,
+      "sha256": "6a3cf82282353448725f7d6d79fd22e68b305ed0ea0c81bcfbe7a8f9e2da6c52"
+    },
+    {
+      "path": "NATIVE-CONTROLLER01.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912970704688,
+      "type": "file",
+      "bytes": 1234,
+      "sha256": "004efda863d5674d0ac4bf4266dccbeb5c8e622a043848e6f9da7d828bdaca13"
+    },
+    {
+      "path": "NATIVE-CONTROLLER03.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582532294445290,
+      "type": "file",
+      "bytes": 638,
+      "sha256": "940ea3f635ecbe7a1ab0c10a001ecb5e38dcfdd7f2ab170f3dc16a7ecbee72de"
+    },
+    {
+      "path": "NATIVE-CONTROLLER04.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767047924861,
+      "type": "file",
+      "bytes": 781,
+      "sha256": "ee85cfa841c8233cbb113f8f3bf67895cbd4d60dca8cca94eac8eb13b5efcd72"
+    },
+    {
+      "path": "NATIVE-SUPERVISOR03.py",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582525548616393,
+      "type": "file",
+      "bytes": 5750,
+      "sha256": "687e7ce1a6980205cf9245a8db6538da9b85a781011d484e74b73f2c77ae23c6"
+    },
+    {
+      "path": "NATIVE-SUPERVISOR04.py",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582761339275873,
+      "type": "file",
+      "bytes": 5752,
+      "sha256": "ed4818e7509581ed888dafb3678aa07bc9a5b388ae55f972715781be09518a12"
+    },
+    {
+      "path": "PRODUCT-SOURCE-BINDINGS.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582938713942726,
+      "type": "file",
+      "bytes": 3158,
+      "sha256": "6b5aeac83354597c1f203670fcee2048305a026d23be47286795887287335925"
+    },
+    {
+      "path": "SOURCE-FETCH03.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582525044817775,
+      "type": "file",
+      "bytes": 199,
+      "sha256": "5bab6eccad0c8cb513aa17f4116974967107f5a2019e8d450eef8df0a2523f53"
+    },
+    {
+      "path": "SOURCE-FETCH03.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582525044371526,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SOURCE-FETCH04.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582760739028087,
+      "type": "file",
+      "bytes": 123,
+      "sha256": "744281d47c0d55b48708ac03e77261faeae768c80ded2545cc6f068e16a88677"
+    },
+    {
+      "path": "SOURCE-FETCH04.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582760738091298,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "SOURCE-STAGING-FAILURE01.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581794800064512,
+      "type": "file",
+      "bytes": 1533,
+      "sha256": "2648857447ad18f65502b6bd5f6a5c649f4928d722297fbacb8de0cf9bbad1c2"
+    },
+    {
+      "path": "SOURCE-STAGING.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581796615980956,
+      "type": "file",
+      "bytes": 1132,
+      "sha256": "cf4c7a2a6fe715da24beb30745a759b58e9abad1223d4553040c7278f0533c5a"
+    },
+    {
+      "path": "SOURCE-STAGING03.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582525548497268,
+      "type": "file",
+      "bytes": 185,
+      "sha256": "9cde8a4ebc892cee7ce212ff67e9da3b3f5d19a350e07373371de0582c679826"
+    },
+    {
+      "path": "SOURCE-STAGING04.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582761338578041,
+      "type": "file",
+      "bytes": 193,
+      "sha256": "ed2155b5788644c0376b937afb6928eaaafdf33af697452c5b0a6b1d23ac4c2f"
+    },
+    {
+      "path": "controllers/NATIVE-JOBS.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582936829816834,
+      "type": "file",
+      "bytes": 5842,
+      "sha256": "1c09eb9ca356d6fd91ece6825d4c54ad93e5821aae6e8bb2e6b54560d5142619"
+    },
+    {
+      "path": "controllers/native-diagnostic02.py",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582936828530171,
+      "type": "file",
+      "bytes": 9486,
+      "sha256": "cd6560d152f23a4cf9a9038d93417b311d3a073fbd283bc9e93b1be3b50045e5"
+    },
+    {
+      "path": "controllers/native-supervisor01.py",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582936828393671,
+      "type": "file",
+      "bytes": 5581,
+      "sha256": "a62bfcb43204a6f7ad706534144734551b7a37ac3df86213312bd9b7710f4af3"
+    },
+    {
+      "path": "controllers/native-supervisor03.py",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582936828631587,
+      "type": "file",
+      "bytes": 5750,
+      "sha256": "687e7ce1a6980205cf9245a8db6538da9b85a781011d484e74b73f2c77ae23c6"
+    },
+    {
+      "path": "controllers/native-supervisor04.py",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582936828733170,
+      "type": "file",
+      "bytes": 5752,
+      "sha256": "ed4818e7509581ed888dafb3678aa07bc9a5b388ae55f972715781be09518a12"
+    },
+    {
+      "path": "controllers/source-staging-retry02.py",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582936828269130,
+      "type": "file",
+      "bytes": 3606,
+      "sha256": "5d8a72839cd6e1adb0ec22e2d33dd58b1a86b8c0ebefbb94a88b534e38ec386c"
+    },
+    {
+      "path": "controllers/source-staging01.py",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582936828151547,
+      "type": "file",
+      "bytes": 1745,
+      "sha256": "40f45f68d24313ae60317e89f8aa913ecdfe53343f43471115914970027395e3"
+    },
+    {
+      "path": "controllers/source-staging03.py",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582936828946586,
+      "type": "file",
+      "bytes": 1462,
+      "sha256": "dd0cdcea4e668573d77f47b536ac3d09f157f0ce6271f4568a604a6d6b93a6b1"
+    },
+    {
+      "path": "controllers/source-staging04.py",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582936829328794,
+      "type": "file",
+      "bytes": 1427,
+      "sha256": "20ebde7ba6074b6520962f23d51e3c89f08c0c4050449f62fa29d0a9f4accaa4"
+    },
+    {
+      "path": "diagnostic02.py",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582098424192263,
+      "type": "file",
+      "bytes": 3745,
+      "sha256": "dc1de5129962ca4797434414ebc3f7ade8e91bd37538d4b039349e5d9e96eaac"
+    },
+    {
+      "path": "native-attempt01/COMMANDS.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912957355682,
+      "type": "file",
+      "bytes": 3968,
+      "sha256": "88e5ded3b47750e3a5ee7da4894eb70d4ef0fae604f752ff9b11351f1862529c"
+    },
+    {
+      "path": "native-attempt01/RESULT.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912958585721,
+      "type": "file",
+      "bytes": 13433,
+      "sha256": "26e9116d35216a1f20938a5a7ec69e4238ceaea639132807fe0cf0082e555a9d"
+    },
+    {
+      "path": "native-attempt01/baseline-compile.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581911730052114,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt01/baseline-compile.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581911729935114,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/conflict/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912945401048,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/conflict/owned.sqlite.native-receive-history/70FFC425-BA2E-4EF6-8C1E-ECF1EFBDE886/0B5EE540-81CA-4304-9CA3-8445DDB3241C.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912945607214,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/conflict/owned.sqlite.native-revision-history/70FFC425-BA2E-4EF6-8C1E-ECF1EFBDE886/321E69D4-2DC8-4636-BA9E-4CB94831FC76/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912946281462,
+      "type": "file",
+      "bytes": 1544,
+      "sha256": "bb8b89a83cb40da33e9376a641f74040fa375194f17ebf981266ec7837cd61aa"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/conflicting/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912947400668,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/conflicting/owned.sqlite.native-receive-history/4731F713-854C-4364-AF56-09216CAAF995/2574E457-913B-4073-9031-FE5BF8871905.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912947682792,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/conflicting/owned.sqlite.native-revision-history/4731F713-854C-4364-AF56-09216CAAF995/E64CD580-40ED-4CB0-B326-1FD7DEE81B96/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912948450332,
+      "type": "file",
+      "bytes": 1547,
+      "sha256": "d9c1a9f2db0355c7e901c4ee7e22f93bdfac18fd2a1f27c325c9956c6c8aa602"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/conflicting/owned.sqlite.native-revision-history/4731F713-854C-4364-AF56-09216CAAF995/E64CD580-40ED-4CB0-B326-1FD7DEE81B96/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912949163038,
+      "type": "file",
+      "bytes": 43,
+      "sha256": "d41faf2c4f765b80c0ede18fa9c950b4ad042a3ff1fde74099ccff605997407b"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/duplicate/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912941569142,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/duplicate/owned.sqlite.native-receive-history/E2C4FA4A-BD10-4FD9-B606-9E8C64FCBBE9/608D0A7C-40C9-498D-BBDF-292FE86A4CF7.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912941812141,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/duplicate/owned.sqlite.native-revision-history/E2C4FA4A-BD10-4FD9-B606-9E8C64FCBBE9/E1FB063E-6B2A-4AC0-8733-F1D6FE426CC9/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912942547264,
+      "type": "file",
+      "bytes": 1545,
+      "sha256": "c1c1a699b8e8c925c8f8c2c8e906202a9a12089f0baeff97810bd80d028b4b5c"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/filesystem/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912919731160,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/filesystem/owned.sqlite.native-receive-history/541F0434-717C-4DD8-8383-D6E1798D8DA4/DF7BDC02-B7C3-4C5E-8781-F7E2AB7775B0.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912920016742,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/filesystem/owned.sqlite.native-revision-history/541F0434-717C-4DD8-8383-D6E1798D8DA4/69CF1FAA-2973-4AE3-A3D9-D2B33FFEF50D/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912923161400,
+      "type": "file",
+      "bytes": 1546,
+      "sha256": "21306a652733b77b22b1b6f91501d8a1a1a0297b5ff0bb50501e038e5f177939"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/late/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912936708905,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/late/owned.sqlite.native-receive-history/1311F5D0-0F64-4AE0-B6EA-E06D34A3721E/03CED220-04A8-4234-92AB-9FBB194D5686.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912936936863,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/late/owned.sqlite.native-revision-history/1311F5D0-0F64-4AE0-B6EA-E06D34A3721E/9999C0E3-D5A9-4D06-B0BA-0FD6926B7BC5/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912938622692,
+      "type": "file",
+      "bytes": 1540,
+      "sha256": "6e86cd801a2fd5c1f602394c89e9d2551dee5950ced1034aa898ac46ccecc75e"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/linked/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912924323272,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/linked/owned.sqlite.native-receive-history/AA3A2133-712A-4014-911B-761F341D72F7/D04C8882-555A-4534-96E3-84335C5F287A.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912924520313,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/linked/owned.sqlite.native-revision-history/AA3A2133-712A-4014-911B-761F341D72F7/88150A0E-5B35-41FA-8692-984206ADA1D7/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912925205353,
+      "type": "file",
+      "bytes": 1542,
+      "sha256": "a587116d23ce841eb8df683f0f3d8c6e17c8876940c5e8eec8cb89bc17df0411"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/no-witness/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912953831942,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/no-witness/owned.sqlite.native-receive-history/A61857AA-6B11-476F-B056-297BD54A3443/4D4FAAAD-EC8E-4E5A-952D-29124F140E4C.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912954057733,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/no-witness/owned.sqlite.native-revision-history/A61857AA-6B11-476F-B056-297BD54A3443/73E5CCA4-D1CD-40E7-A3B5-D81FA3C12312/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912954842898,
+      "type": "file",
+      "bytes": 1546,
+      "sha256": "81c46cb1c0b2e97e29e21c9262b05ff9b3362b74c40927a5fbb24c6c770bdb09"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/ordinary/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912932503792,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/ordinary/owned.sqlite.native-receive-history/2B074EA1-1105-4C75-B92E-6AD76202326D/1AA11193-2D7B-41BB-8860-63DABC9D53AB.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912932731666,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/ordinary/owned.sqlite.native-revision-history/2B074EA1-1105-4C75-B92E-6AD76202326D/4DBFC4AA-D46B-4894-B49C-FF85AB84B6FF/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912933446497,
+      "type": "file",
+      "bytes": 1544,
+      "sha256": "20c74970c6c951103048d815b54b6c28eaa23d238fe8ce702a90b2149e329954"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/parallel/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912951876197,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/parallel/owned.sqlite.native-receive-history/EA28187A-B66E-40E5-838A-546C4133834B/194D5AB4-D899-4464-81E0-840E406CE4FA.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912952129947,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/parallel/owned.sqlite.native-revision-history/EA28187A-B66E-40E5-838A-546C4133834B/698D1BAA-F5DC-4AB6-AC15-8B976079C0FA/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912952790195,
+      "type": "file",
+      "bytes": 1544,
+      "sha256": "4fc5d1b17ba8c5520d84ee6aa496a31e907a3efe5f17354669880afcd376f45a"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/retired/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912949619745,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/retired/owned.sqlite.native-receive-history/44F62522-04F3-4E00-99DC-699A7EAB296C/6D5ED8F4-CFAD-4707-834B-06E6554E4791.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912949871578,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/retired/owned.sqlite.native-revision-history/44F62522-04F3-4E00-99DC-699A7EAB296C/2308F29C-5086-44D9-B370-ED807816D944/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912950661284,
+      "type": "file",
+      "bytes": 1543,
+      "sha256": "93d52e1c31784329c623297a788dfb65fc40942a12f17581af162967e639ad0e"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/successful/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912934610328,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/successful/owned.sqlite.native-receive-history/BFFFF823-B2F8-49F5-85B3-37F031E124DF/D00A8EAC-E0A8-4C44-8918-5D074B432DFD.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912934871244,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/successful/owned.sqlite.native-revision-history/BFFFF823-B2F8-49F5-85B3-37F031E124DF/BFB8C840-6181-4013-9143-CD339BF6DA80/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912935633450,
+      "type": "file",
+      "bytes": 1546,
+      "sha256": "1f97c8c0ff33ca60f27dd8ca03c8997046a53599b4018f83c8de3308ba2e7bc7"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/uncertain/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912930325089,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/uncertain/owned.sqlite.native-receive-history/30499642-7DC3-4365-B4CC-AFA87FC4413F/EB6118C9-3F77-4291-BA41-A107E493087C.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912930559130,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/uncertain/owned.sqlite.native-revision-history/30499642-7DC3-4365-B4CC-AFA87FC4413F/58E9F856-A706-497E-845F-22D7138B13A2/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912931367628,
+      "type": "file",
+      "bytes": 1545,
+      "sha256": "87a9dd5653d4ea04a4af28edccc95ab0bb5b013ecbafb13281d69967754fb118"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/uninvoked/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912939871896,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/uninvoked/owned.sqlite.native-receive-history/25EFAC9F-2AAB-4B0B-AA3F-C1414BF0A411/E2BE9726-66E2-478F-A9CA-EDC400A07FF6.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912940081229,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/uninvoked/owned.sqlite.native-revision-history/25EFAC9F-2AAB-4B0B-AA3F-C1414BF0A411/24FE34CB-7367-434B-9E2C-CF4D70E63C2D/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912940776186,
+      "type": "file",
+      "bytes": 1545,
+      "sha256": "192bfeac15eec78c856daca7b1c81811dfe7d1b7c6f1553eca9e076cf614879c"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/unverified/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912943629220,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/unverified/owned.sqlite.native-receive-history/9EFCFEBD-6C17-49B6-8840-0440F06446CC/2058028E-03D9-42C9-8C15-F61EA8658B98.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912943869136,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt01/baseline-owned-fixtures/unverified/owned.sqlite.native-revision-history/9EFCFEBD-6C17-49B6-8840-0440F06446CC/2577CECC-EEDC-48C3-91A1-9DC008C228FC/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912944569967,
+      "type": "file",
+      "bytes": 1546,
+      "sha256": "1696674759166687e6e98c2491df59c5a7baf4b7fa86b6c396468be4042c12a6"
+    },
+    {
+      "path": "native-attempt01/baseline-result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912955952645,
+      "type": "file",
+      "bytes": 5455,
+      "sha256": "53de8de073f0256c2cc0b9d1b799083f924029bb92f0a190967699c5eff040fa"
+    },
+    {
+      "path": "native-attempt01/baseline-runtime.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912957115475,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt01/baseline-runtime.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912957062600,
+      "type": "file",
+      "bytes": 5456,
+      "sha256": "fddc865693044b4c18cc4c42d18896c05acd97a1d89557bae1d50976102c888e"
+    },
+    {
+      "path": "native-attempt01/bin/baseline",
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581911723617757,
+      "type": "file",
+      "bytes": 727384,
+      "sha256": "badf1a817feb9b482391ce4eae4f905ac0ba1be961df16ad6b8cb1663e345a7d"
+    },
+    {
+      "path": "native-attempt01/bin/candidate",
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912769368402,
+      "type": "file",
+      "bytes": 733464,
+      "sha256": "f2edda7835c37d06fe02bfac689c776cd81f1303ac30b4ab13dbde364419f546"
+    },
+    {
+      "path": "native-attempt01/candidate-compile.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912776217050,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt01/candidate-compile.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912776074509,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt01/generate.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581909243547322,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt01/generate.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581909243495364,
+      "type": "file",
+      "bytes": 292,
+      "sha256": "3121ea4c518c9ac90a272ee3c1926989dc085a90c62a8d4bf237259e70dab239"
+    },
+    {
+      "path": "native-attempt01/generated/SOURCE-BINDINGS.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581909238669628,
+      "type": "file",
+      "bytes": 4745,
+      "sha256": "45cb3f94e977841698e5aa106a59215f0f30bbe76eea67b26062118af0214a16"
+    },
+    {
+      "path": "native-attempt01/generated/baseline.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581909237000591,
+      "type": "file",
+      "bytes": 52246,
+      "sha256": "b7fba1c8e5a9a0529cbbac44a0374fc747a2dac9002af9f8bcf4fd126ed985b7"
+    },
+    {
+      "path": "native-attempt01/generated/candidate.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581909238374878,
+      "type": "file",
+      "bytes": 53519,
+      "sha256": "21cca9b9341ce2d060fd95fa0f1156da4f3349d7baf53d9a70ccc514f337495f"
+    },
+    {
+      "path": "native-attempt01/git-before.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581908161913484,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt01/git-before.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581908161789276,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt01/sdk-path.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581908301804429,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt01/sdk-path.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581908301711512,
+      "type": "file",
+      "bytes": 99,
+      "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+    },
+    {
+      "path": "native-attempt01/sdk-version.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581908310481238,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt01/sdk-version.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581908310420988,
+      "type": "file",
+      "bytes": 5,
+      "sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a"
+    },
+    {
+      "path": "native-attempt01/source.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581908143721201,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt01/source.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581908143641410,
+      "type": "file",
+      "bytes": 41,
+      "sha256": "7f2824f58600ba717a2dedf930aa866d135663b861eb1fb44e1081f4f2db7141"
+    },
+    {
+      "path": "native-attempt01/swift-version.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581908292897162,
+      "type": "file",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "native-attempt01/swift-version.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581908292740537,
+      "type": "file",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "path": "native-attempt03/COMMANDS.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582532233761114,
+      "type": "file",
+      "bytes": 5428,
+      "sha256": "805c2cdc08943c285766aa79d209f07b125a35e797d30821d355b951fa3dd9f9"
+    },
+    {
+      "path": "native-attempt03/RESULT.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582532234493695,
+      "type": "file",
+      "bytes": 14070,
+      "sha256": "a91a3a76bbf38e7436e445d3ae3a9dccbc6fb57099bb49eba43c64bd23d66e9c"
+    },
+    {
+      "path": "native-attempt03/bin/candidate",
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531375520660,
+      "type": "file",
+      "bytes": 734760,
+      "sha256": "592105f176cb49c792dffc4a1957a6f80b77d5f83ca6f9838054797d76ab77fe"
+    },
+    {
+      "path": "native-attempt03/bin/directory_only",
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582530424757278,
+      "type": "file",
+      "bytes": 742128,
+      "sha256": "f7b08db1335d9e6ef3999d0fae6e0b83a54ccc3537b8d631b71fe1de37296724"
+    },
+    {
+      "path": "native-attempt03/candidate-compile.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531381211729,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt03/candidate-compile.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531381092229,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/conflict/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531892666493,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/conflict/owned.sqlite.native-receive-history/26442693-CC38-4BD6-A3D3-500FFE7EA639/5C032E28-BB9C-4B37-8FB7-6766C58EC9B0.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531892967909,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/conflict/owned.sqlite.native-revision-history/26442693-CC38-4BD6-A3D3-500FFE7EA639/7B0657F4-0359-431D-8495-CAFDCCD95878/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531894058990,
+      "type": "file",
+      "bytes": 1545,
+      "sha256": "5c33a58328bdaecac647275aa67bbdcd335d1a69aaa174076d7bbf396e7ba082"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/conflict/owned.sqlite.native-revision-history/26442693-CC38-4BD6-A3D3-500FFE7EA639/7B0657F4-0359-431D-8495-CAFDCCD95878/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531895770194,
+      "type": "file",
+      "bytes": 1309,
+      "sha256": "00444b4429d67be4a4a079ffb931902f18956148bf1c4752fd2b33a446807648"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/conflicting/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531896268859,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/conflicting/owned.sqlite.native-receive-history/25DA618B-D3F7-42FE-88F2-A94C2D42DC2F/F70DDFAF-8AF3-4E2E-B640-E6B5E2B66D1B.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531896500358,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/conflicting/owned.sqlite.native-revision-history/25DA618B-D3F7-42FE-88F2-A94C2D42DC2F/6AFEC6A2-3684-4254-9F2B-ECA7CA3DBC0B/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531897272273,
+      "type": "file",
+      "bytes": 1548,
+      "sha256": "9f4b45061f910dbfb93579c74d66030cf008fd2f2e1946f48b322ef0ad25e9d6"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/conflicting/owned.sqlite.native-revision-history/25DA618B-D3F7-42FE-88F2-A94C2D42DC2F/6AFEC6A2-3684-4254-9F2B-ECA7CA3DBC0B/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531897919313,
+      "type": "file",
+      "bytes": 43,
+      "sha256": "d41faf2c4f765b80c0ede18fa9c950b4ad042a3ff1fde74099ccff605997407b"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/duplicate/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531884309306,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/duplicate/owned.sqlite.native-receive-history/224CEC34-8D14-4E84-A918-451A75B55FDC/AD5B1895-3BC7-45D8-8CCC-C9C5B38DAF90.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531884590264,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/duplicate/owned.sqlite.native-revision-history/224CEC34-8D14-4E84-A918-451A75B55FDC/15350D82-B7BE-4F82-A8D7-E001363C4DCD/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531885595261,
+      "type": "file",
+      "bytes": 1546,
+      "sha256": "5182f255fb43783ebeb2582b70095fff17d947ebda2dc5e6897c1ba1cd4b1f3c"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/duplicate/owned.sqlite.native-revision-history/224CEC34-8D14-4E84-A918-451A75B55FDC/15350D82-B7BE-4F82-A8D7-E001363C4DCD/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531886920716,
+      "type": "file",
+      "bytes": 1651,
+      "sha256": "3d4685ed1f853bb87a1c7b97765a3d98194cd70d11b686e12b84a7724762b6d9"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/filesystem/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531836270139,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/filesystem/owned.sqlite.native-receive-history/F409EF83-A105-47B2-90AC-F6EF63FAC4DE/FF9B4753-C58E-4D76-930D-887D79689A6F.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531837405177,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/filesystem/owned.sqlite.native-revision-history/F409EF83-A105-47B2-90AC-F6EF63FAC4DE/B98E58A3-5A53-4FE2-BBB2-F512D1C930BB/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531843812952,
+      "type": "file",
+      "bytes": 1547,
+      "sha256": "a96701932a38336686d158ea2d614dc47d73c5c31979f9b81839dd0ba3f602c8"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/filesystem/owned.sqlite.native-revision-history/F409EF83-A105-47B2-90AC-F6EF63FAC4DE/B98E58A3-5A53-4FE2-BBB2-F512D1C930BB/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531849244105,
+      "type": "file",
+      "bytes": 1651,
+      "sha256": "a3016c87920734ce366d4f826f0f4fa39ab4d9afef007f49e49ccb0d8cb79630"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/late/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531875932495,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/late/owned.sqlite.native-receive-history/DE145D74-B662-44BB-AC95-A1E41EA64702/04E3986F-48BA-45D2-80D3-6935A5819D05.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531876514993,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/late/owned.sqlite.native-revision-history/DE145D74-B662-44BB-AC95-A1E41EA64702/CA54D42C-2E0C-4B13-A864-FD0EE32A9D1B/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531878105906,
+      "type": "file",
+      "bytes": 1541,
+      "sha256": "f8bc9624396c4533aef011673b843d987dac436ef771e83f904a9078b516e863"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/late/owned.sqlite.native-revision-history/DE145D74-B662-44BB-AC95-A1E41EA64702/CA54D42C-2E0C-4B13-A864-FD0EE32A9D1B/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531880272692,
+      "type": "file",
+      "bytes": 1651,
+      "sha256": "5d71428fbc3244fe76932061b50c00454af0dbf9abb2ed93004294c5ace7d43d"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/linked/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531850774018,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/linked/owned.sqlite.native-receive-history/63AA4F52-E93A-44E5-AFA0-3E4133A2E3B4/337F28BB-917E-465F-8C27-1FDB2BAC7895.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531851506016,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/linked/owned.sqlite.native-revision-history/63AA4F52-E93A-44E5-AFA0-3E4133A2E3B4/F308E51D-6F65-4D22-AD8A-9D321332B8F1/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531853401928,
+      "type": "file",
+      "bytes": 1543,
+      "sha256": "d556524ac2a69fd1e4cbf850050414c27fbfeb0d7b44688cbc53cf9f2880e660"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/linked/owned.sqlite.native-revision-history/63AA4F52-E93A-44E5-AFA0-3E4133A2E3B4/F308E51D-6F65-4D22-AD8A-9D321332B8F1/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531856170171,
+      "type": "file",
+      "bytes": 1651,
+      "sha256": "e0d78b436d5a2da21f0f74175ef9299d50b5fefbe5eddb4c0dc7275c0b134995"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/no-witness/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531905268086,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/no-witness/owned.sqlite.native-receive-history/D9F93906-7E17-4281-88A4-3200C645F50B/4ADD7EE9-25E7-46B7-99AB-E12B4612B2D5.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531905478627,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/no-witness/owned.sqlite.native-revision-history/D9F93906-7E17-4281-88A4-3200C645F50B/FF679342-9869-4F8A-BC90-E5CB9FC2EE34/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531906313041,
+      "type": "file",
+      "bytes": 1547,
+      "sha256": "8aee0a8706059d612ac4d5e38aed2c84d83c192d2a2421986f7656be18b007dc"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/ordinary/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531867001851,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/ordinary/owned.sqlite.native-receive-history/C51FFCC2-F01B-4643-9114-02E1F3CB1E57/A0B1F422-86A0-4D3C-BA01-99A3168AE849.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531867420433,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/ordinary/owned.sqlite.native-revision-history/C51FFCC2-F01B-4643-9114-02E1F3CB1E57/01113DC5-4AD1-48AC-A2BF-BC7BD25D8268/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531868846471,
+      "type": "file",
+      "bytes": 1545,
+      "sha256": "2e70e3ec26c269180b1f9bfdccce2f49f68f6d0de408606adf3853bd35b21c27"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/ordinary/owned.sqlite.native-revision-history/C51FFCC2-F01B-4643-9114-02E1F3CB1E57/01113DC5-4AD1-48AC-A2BF-BC7BD25D8268/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531870623592,
+      "type": "file",
+      "bytes": 1651,
+      "sha256": "bac6d023c1c4ce5927b4287b359d0f0d92148cfb672325608edb1401d0f5cd7f"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/parallel/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531901657887,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/parallel/owned.sqlite.native-receive-history/7F0996E4-DB67-403C-9B51-2CACD3C192DD/A3E7F2ED-40B7-4273-AF43-3C499DBC4597.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531901953553,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/parallel/owned.sqlite.native-revision-history/7F0996E4-DB67-403C-9B51-2CACD3C192DD/673FDA0D-E7E1-43F8-9E37-1E35519C317D/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531902901217,
+      "type": "file",
+      "bytes": 1545,
+      "sha256": "c4fb720a4bf1de1ac2142ba31bc2e915b36c71a1b3a9ac04986d2de295f84a64"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/parallel/owned.sqlite.native-revision-history/7F0996E4-DB67-403C-9B51-2CACD3C192DD/673FDA0D-E7E1-43F8-9E37-1E35519C317D/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531904158255,
+      "type": "file",
+      "bytes": 1651,
+      "sha256": "23cc31abb85b08073cd75d0c81afb57922760a1dcc1bb580f846f89aa535a638"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/retired/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531898789852,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/retired/owned.sqlite.native-receive-history/B05E1BC7-045E-4DDE-AAD3-1892324A2A8D/0D03537F-E31E-4DE9-A323-5290C39C2AA5.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531899022935,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/retired/owned.sqlite.native-revision-history/B05E1BC7-045E-4DDE-AAD3-1892324A2A8D/EFD09553-46CE-452D-94CA-2F90FEE50A42/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531899751142,
+      "type": "file",
+      "bytes": 1544,
+      "sha256": "d10adbc1dfa669060f6419881dcca9f5496eb397f0ada648762ce77cb2d87c09"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/retired/owned.sqlite.native-revision-history/B05E1BC7-045E-4DDE-AAD3-1892324A2A8D/EFD09553-46CE-452D-94CA-2F90FEE50A42/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531900662931,
+      "type": "file",
+      "bytes": 1651,
+      "sha256": "bf3a670e1efa33e5bd16b12a4a894983c1c00e0de7e83dc31ae30a37e8f355e5"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/successful/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531871280965,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/successful/owned.sqlite.native-receive-history/BA2D35F7-BE11-40D9-9990-388D10448F04/9468F2A1-89B5-49A2-8CD6-E24D11F46A09.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531871662381,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/successful/owned.sqlite.native-revision-history/BA2D35F7-BE11-40D9-9990-388D10448F04/CCA3AB80-86CC-4BFC-BF98-3CA35AAB8042/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531872720711,
+      "type": "file",
+      "bytes": 1547,
+      "sha256": "40d2f28c718ad0177b33b981a4b060d80db4c90075f91d5c32a87d5330ee3ba4"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/successful/owned.sqlite.native-revision-history/BA2D35F7-BE11-40D9-9990-388D10448F04/CCA3AB80-86CC-4BFC-BF98-3CA35AAB8042/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531874767873,
+      "type": "file",
+      "bytes": 1651,
+      "sha256": "45d5a414f887b95d5b38cdd532c875d3a4823c0210925728baa242cf842b893a"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/uncertain/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531860492826,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/uncertain/owned.sqlite.native-receive-history/6A751F0D-A743-4409-841B-BD417A28B95C/17FFF1E9-45AC-41B6-9593-88FAB01CD1AB.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531861170574,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/uncertain/owned.sqlite.native-revision-history/6A751F0D-A743-4409-841B-BD417A28B95C/3DD7F245-F8A7-410A-8166-A559FAEBC3AB/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531862885695,
+      "type": "file",
+      "bytes": 1546,
+      "sha256": "5ea8ccbef2f82ecabe5dfc3ee82905457a3fce6342ce9b4f185d5a0b7910d684"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/uncertain/owned.sqlite.native-revision-history/6A751F0D-A743-4409-841B-BD417A28B95C/3DD7F245-F8A7-410A-8166-A559FAEBC3AB/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531865074314,
+      "type": "file",
+      "bytes": 1651,
+      "sha256": "ec4b06e4d412ab2bcf035266a7ae4caeb0d1f533f324065b653cb2a4e9f364ea"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/uninvoked/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531881640980,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/uninvoked/owned.sqlite.native-receive-history/9514F892-58FE-477E-BE70-84C0C2B3AB0D/E7B3131E-22F4-4694-AD80-780D68DE137E.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531881961312,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/uninvoked/owned.sqlite.native-revision-history/9514F892-58FE-477E-BE70-84C0C2B3AB0D/2B94633B-F8B4-48E6-88D0-65A551139DA2/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531883224142,
+      "type": "file",
+      "bytes": 1546,
+      "sha256": "5067e31e7ed5c532c09a452d111d010e94301c8c865e28ebc8d9c2f9af04e045"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/unverified/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531888259838,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/unverified/owned.sqlite.native-receive-history/B2638656-8AE1-421B-93E4-9EE7D776A24D/C2EBA179-FB96-4D12-992E-2CBE24D216CE.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531888719212,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/unverified/owned.sqlite.native-revision-history/B2638656-8AE1-421B-93E4-9EE7D776A24D/E594956F-3EF8-4E66-A2F6-E2167264D7EC/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531889979917,
+      "type": "file",
+      "bytes": 1547,
+      "sha256": "6aaa6bc1b2bdedc9ca6927bf2a39f4ef6cddb31546302a71638c26d6e65071ad"
+    },
+    {
+      "path": "native-attempt03/candidate-owned-fixtures/unverified/owned.sqlite.native-revision-history/B2638656-8AE1-421B-93E4-9EE7D776A24D/E594956F-3EF8-4E66-A2F6-E2167264D7EC/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531891989286,
+      "type": "file",
+      "bytes": 1338,
+      "sha256": "020151994458d6b27f2ce06cce87247bc645ebc934fced5c998e3e05911fd478"
+    },
+    {
+      "path": "native-attempt03/candidate-result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531908704244,
+      "type": "file",
+      "bytes": 1755,
+      "sha256": "18af77e86b84b4d02e94939ef88eb5145809c60b25df17aa9f8e26050835976b"
+    },
+    {
+      "path": "native-attempt03/candidate-runtime.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531909871449,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt03/candidate-runtime.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531909812532,
+      "type": "file",
+      "bytes": 1756,
+      "sha256": "f052f9b1582ca585b94adc5d68a0594476471002fe0400fe9e56f4b69a6b3709"
+    },
+    {
+      "path": "native-attempt03/directory-guards-compile.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582532233532406,
+      "type": "file",
+      "bytes": 1598,
+      "sha256": "3c6f90dd0384f87185d2bcf571cbb7a8729720c0f5ed6043068d44d93bfdbebd"
+    },
+    {
+      "path": "native-attempt03/directory-guards-compile.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582532233361198,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt03/directory_only-compile.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582530444150353,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt03/directory_only-compile.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582530444032603,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/conflict/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531651917364,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/conflict/owned.sqlite.native-receive-history/430D42EC-422D-4B20-9354-D93274DEDC0A/60812AF8-94B4-4244-8C9A-26C49E26A035.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531652090780,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/conflict/owned.sqlite.native-revision-history/430D42EC-422D-4B20-9354-D93274DEDC0A/8C6801B8-F989-4B49-8BED-E7967D45221B/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531652664487,
+      "type": "file",
+      "bytes": 1550,
+      "sha256": "7c5b8004fbbdc3d324fd0732a5e7e21f62320d429f61cfd0441c51a3f4c4cdb4"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/conflicting/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531653885526,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/conflicting/owned.sqlite.native-receive-history/F0A4F5F4-EC41-450E-9DB0-CD59F5F86CA8/6E25CE9A-E0AD-4321-8B2C-73B514311B68.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531654347566,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/conflicting/owned.sqlite.native-revision-history/F0A4F5F4-EC41-450E-9DB0-CD59F5F86CA8/64C3F92B-F639-4DC4-8F2D-1826C84C19F7/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531655484438,
+      "type": "file",
+      "bytes": 1553,
+      "sha256": "2cd4ff48e9e836a46e9164e9a56acbca6fb0c6efa9a43667df78c57bedd2956b"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/conflicting/owned.sqlite.native-revision-history/F0A4F5F4-EC41-450E-9DB0-CD59F5F86CA8/64C3F92B-F639-4DC4-8F2D-1826C84C19F7/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531656493852,
+      "type": "file",
+      "bytes": 43,
+      "sha256": "d41faf2c4f765b80c0ede18fa9c950b4ad042a3ff1fde74099ccff605997407b"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/duplicate/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531648476248,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/duplicate/owned.sqlite.native-receive-history/6093F879-6FDF-4BCA-97A1-C3DFED2AD2D9/B378429C-BDFC-493E-9D1D-18EE3AECF4F6.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531648649164,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/duplicate/owned.sqlite.native-revision-history/6093F879-6FDF-4BCA-97A1-C3DFED2AD2D9/C540C8B3-058D-4BF8-806F-3C0D09A75379/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531649217037,
+      "type": "file",
+      "bytes": 1551,
+      "sha256": "4725c921e3dd20cbea60923d186dca8793022fcb9357a633c1176d04bb71636c"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/duplicate/owned.sqlite.native-revision-history/6093F879-6FDF-4BCA-97A1-C3DFED2AD2D9/C540C8B3-058D-4BF8-806F-3C0D09A75379/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531649959619,
+      "type": "file",
+      "bytes": 1651,
+      "sha256": "6f5869c3e599911bccfe2259fcfe2d39782025c51a17b3bf52019e3bb085c6bc"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/filesystem/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531606433189,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/filesystem/owned.sqlite.native-receive-history/B308D594-D46D-4A61-9892-EC88B7E16E97/D081AB1F-1519-4F08-9E09-669B791A3D7F.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531607479020,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/filesystem/owned.sqlite.native-revision-history/B308D594-D46D-4A61-9892-EC88B7E16E97/8430C8F9-F522-4F19-9992-148BDD1380EA/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531615597666,
+      "type": "file",
+      "bytes": 1552,
+      "sha256": "2a1e628fb61a449d4c2f46f6bcab4f8b31b90b264572d6c3edde8f6e18010354"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/late/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531643668802,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/late/owned.sqlite.native-receive-history/FD75F3AC-863A-40BC-8F78-1009C49FB552/1F93FB68-DBFB-4179-BBC5-EF20924B9A29.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531644079384,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/late/owned.sqlite.native-revision-history/FD75F3AC-863A-40BC-8F78-1009C49FB552/F1C075F7-ACC4-47F8-8EDC-9791D5159266/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531645491797,
+      "type": "file",
+      "bytes": 1546,
+      "sha256": "b0878b5a1de05f10d744914de5d83ca6be17552f64b9b3ebc97068209a92dbf6"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/late/owned.sqlite.native-revision-history/FD75F3AC-863A-40BC-8F78-1009C49FB552/F1C075F7-ACC4-47F8-8EDC-9791D5159266/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531646671378,
+      "type": "file",
+      "bytes": 1651,
+      "sha256": "3699d0bf8dd84ee482b8be3c2db51e0121fedae584a776072cd93fa425703183"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/linked/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531618826949,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/linked/owned.sqlite.native-receive-history/26623B94-6DE5-4216-B572-965869298E3A/900E7929-FDF1-4D3D-8F3B-9692ECCDAE4D.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531619513406,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/linked/owned.sqlite.native-revision-history/26623B94-6DE5-4216-B572-965869298E3A/4FCD2C24-8C6B-4F26-95F4-53B03244568D/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531621476234,
+      "type": "file",
+      "bytes": 1548,
+      "sha256": "9d505f2734907726c218dc2a2dbd3641343d054426adc637c0f18d8efe0c28a7"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/linked/owned.sqlite.native-revision-history/26623B94-6DE5-4216-B572-965869298E3A/4FCD2C24-8C6B-4F26-95F4-53B03244568D/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531623819686,
+      "type": "file",
+      "bytes": 1651,
+      "sha256": "25b8e10982b63f451b86ac108a3f0d5e3ca6b82418dbc1ebd5b66dc4d6727b02"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/no-witness/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531663608709,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/no-witness/owned.sqlite.native-receive-history/EB4BEDDB-528B-4DC2-BE6F-75D00E31AC94/AE48BF1B-66E7-4CB4-B06F-DD90352BEA47.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531663970583,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/no-witness/owned.sqlite.native-revision-history/EB4BEDDB-528B-4DC2-BE6F-75D00E31AC94/270DBD0F-F9C5-4AC4-BFED-A3BE407489D0/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531664927080,
+      "type": "file",
+      "bytes": 1552,
+      "sha256": "168c93882419e17d8dce454a24c4928212e73bd6a206b2a78beb14d059d17cbc"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/ordinary/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531633169454,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/ordinary/owned.sqlite.native-receive-history/287BA861-8FFD-4C48-960C-5F545B57B309/D32955DD-8399-487E-8B6A-93D62917DAB3.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531633632911,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/ordinary/owned.sqlite.native-revision-history/287BA861-8FFD-4C48-960C-5F545B57B309/7DBE2F9F-2CA0-4558-8767-0174E1C8E926/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531635235949,
+      "type": "file",
+      "bytes": 1550,
+      "sha256": "3116c10e71ab972aa6c78f588a9dbe47bea38eecd5765401469a22633b4f66c1"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/ordinary/owned.sqlite.native-revision-history/287BA861-8FFD-4C48-960C-5F545B57B309/7DBE2F9F-2CA0-4558-8767-0174E1C8E926/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531637588609,
+      "type": "file",
+      "bytes": 1651,
+      "sha256": "b14530a0381c088d3147478e4c9cab919b1e065b494fb5a3cfca197bd3758a18"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/parallel/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531660378592,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/parallel/owned.sqlite.native-receive-history/7E9F2E20-373F-4BA1-98E8-E49F84FC1B2F/FF477B3D-AABB-4311-8AFF-68A119A907A1.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531660653258,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/parallel/owned.sqlite.native-revision-history/7E9F2E20-373F-4BA1-98E8-E49F84FC1B2F/1DAB8B36-076B-422D-8F41-9E997D71C892/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531661608256,
+      "type": "file",
+      "bytes": 1550,
+      "sha256": "e8ae329679f63a9c8c2d2fade522c123809e47d4d4bf6793a6d38b1ccddbe9ce"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/parallel/owned.sqlite.native-revision-history/7E9F2E20-373F-4BA1-98E8-E49F84FC1B2F/1DAB8B36-076B-422D-8F41-9E997D71C892/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531662993044,
+      "type": "file",
+      "bytes": 1651,
+      "sha256": "3c9b0999ba4ebf8997475e1f636a39860dba48bca10ac9be3c87449fab8194be"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/retired/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531657310058,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/retired/owned.sqlite.native-receive-history/68D88A86-B14F-4D49-ACE8-CA2A581DDCAD/D837ED57-E71B-4E12-B247-684E4899465B.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531657610308,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/retired/owned.sqlite.native-revision-history/68D88A86-B14F-4D49-ACE8-CA2A581DDCAD/F39C63CD-9E49-460A-80E5-09E18F123BA2/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531658619847,
+      "type": "file",
+      "bytes": 1549,
+      "sha256": "79ae8169fb722e15d176814e0641279303da718f933384fc2d00c825530a7e04"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/retired/owned.sqlite.native-revision-history/68D88A86-B14F-4D49-ACE8-CA2A581DDCAD/F39C63CD-9E49-460A-80E5-09E18F123BA2/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531659859260,
+      "type": "file",
+      "bytes": 1651,
+      "sha256": "33802188f91c6d4cbb1fd3f07d1f4dc2e08735b31d72df822eb8b53c7c7b95ce"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/successful/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531638565523,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/successful/owned.sqlite.native-receive-history/DD116034-75ED-4CF4-997F-1148A1859022/3E35E1B5-3FC4-410B-9852-858E37A26B0E.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531639039230,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/successful/owned.sqlite.native-revision-history/DD116034-75ED-4CF4-997F-1148A1859022/AAE463ED-11F6-4EE8-9B3F-1D1EBF0DC73C/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531640807101,
+      "type": "file",
+      "bytes": 1552,
+      "sha256": "b575a0d28f1848706dcc1c907cd8b985af04f27c7e28767b94f74d8b7613755f"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/successful/owned.sqlite.native-revision-history/DD116034-75ED-4CF4-997F-1148A1859022/AAE463ED-11F6-4EE8-9B3F-1D1EBF0DC73C/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531642738096,
+      "type": "file",
+      "bytes": 1651,
+      "sha256": "40d9b0a36cb45bd71cc0411bcaeacf200f83dff90a8a3c72e6546856f2c03268"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/uncertain/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531626666721,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/uncertain/owned.sqlite.native-receive-history/999D776E-69B7-4DAB-8548-86CFB8A0629A/1BA87AA7-4AD1-4715-96FA-30AF9C992AC1.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531627894426,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/uncertain/owned.sqlite.native-revision-history/999D776E-69B7-4DAB-8548-86CFB8A0629A/8571DDD3-E368-4A38-8617-8BBD0BBBCEEE/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531630067504,
+      "type": "file",
+      "bytes": 1551,
+      "sha256": "5f0beb0ba9675ecf2d096185057e1cfa79179d7d4c5ed3a6fabed8156190e2ca"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/uncertain/owned.sqlite.native-revision-history/999D776E-69B7-4DAB-8548-86CFB8A0629A/8571DDD3-E368-4A38-8617-8BBD0BBBCEEE/result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531632358414,
+      "type": "file",
+      "bytes": 1651,
+      "sha256": "368fa868cfc743f2a6afb80f023b8c853697741754b127109b7aca2f217316ee"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/uninvoked/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531646963210,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/uninvoked/owned.sqlite.native-receive-history/DDD36334-3A24-4B0E-8325-70742EC214EA/EAACBA96-BD2A-4C9A-9E42-6885F6F4365C.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531647148501,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/uninvoked/owned.sqlite.native-revision-history/DDD36334-3A24-4B0E-8325-70742EC214EA/E2A25560-BBC2-4EF9-8022-13F3813053D7/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531647725583,
+      "type": "file",
+      "bytes": 1551,
+      "sha256": "fef400f395a7fa88c4c9bfdd2087d7d8c5996c8458dd14a36b472cfcd468ef23"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/unverified/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531650277701,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/unverified/owned.sqlite.native-receive-history/A1EE5326-EF07-4A67-8C8A-310CB6681F91/7216CD82-BF52-4BF6-955E-023CCEF21A29.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531650448576,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt03/directory_only-owned-fixtures/unverified/owned.sqlite.native-revision-history/A1EE5326-EF07-4A67-8C8A-310CB6681F91/DC2F15D9-27C1-4515-9A5B-0BE977487A75/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531651005491,
+      "type": "file",
+      "bytes": 1552,
+      "sha256": "084747621dc380ed66b3f68d16201bc506c2ea9582b509236bec584b15635378"
+    },
+    {
+      "path": "native-attempt03/directory_only-result.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531668419696,
+      "type": "file",
+      "bytes": 2406,
+      "sha256": "2e4b17a7f0952299a6203a931ca78d118c8e443c7fa212b61595bb975f9c1cc9"
+    },
+    {
+      "path": "native-attempt03/directory_only-runtime.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531670016859,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt03/directory_only-runtime.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582531669954109,
+      "type": "file",
+      "bytes": 2407,
+      "sha256": "a8099fda83f703ca1a579ae730136b736eec256df500ca750dc8d6d5ebc4536a"
+    },
+    {
+      "path": "native-attempt03/generate.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582527188754080,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt03/generate.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582527188690414,
+      "type": "file",
+      "bytes": 298,
+      "sha256": "24f7fb1eca73d79e0a90450a2b34d29e7c2994bd4e1625195ebe1b3e2d6dc7b1"
+    },
+    {
+      "path": "native-attempt03/generated/SOURCE-BINDINGS.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582527184322258,
+      "type": "file",
+      "bytes": 5519,
+      "sha256": "556b8791767b835a25cb0489e66a24e30fb5cc0ba197977b9506ef79bed24146"
+    },
+    {
+      "path": "native-attempt03/generated/candidate.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582527136246466,
+      "type": "file",
+      "bytes": 53872,
+      "sha256": "721047ab4f1e7f5595670a78d8c7599c063c78c465fd5bc9f0e0c1850daaa39c"
+    },
+    {
+      "path": "native-attempt03/generated/directory-guards.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582527161159443,
+      "type": "file",
+      "bytes": 47432,
+      "sha256": "ce2e6d3fd441bfda9b44febe91204587678c0127d5779bac9732c3a45f2aa5f2"
+    },
+    {
+      "path": "native-attempt03/generated/directory_only.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582527134489304,
+      "type": "file",
+      "bytes": 52599,
+      "sha256": "e1662d89cee2133acdf24fea44ffaf04fdfaa30ba794d69f93021459fe054179"
+    },
+    {
+      "path": "native-attempt03/git-before.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582526103784920,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt03/git-before.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582526103687253,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt03/sdk-path.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582526634929967,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt03/sdk-path.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582526634872134,
+      "type": "file",
+      "bytes": 99,
+      "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+    },
+    {
+      "path": "native-attempt03/sdk-version.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582526641195700,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt03/sdk-version.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582526641125784,
+      "type": "file",
+      "bytes": 5,
+      "sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a"
+    },
+    {
+      "path": "native-attempt03/source.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582526084063595,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt03/source.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582526083989346,
+      "type": "file",
+      "bytes": 41,
+      "sha256": "3387f2311c6662b9215398b72bf169c97ca7861a92211a724b3a11436a812a8f"
+    },
+    {
+      "path": "native-attempt03/swift-version.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582526627896568,
+      "type": "file",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "native-attempt03/swift-version.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582526627798902,
+      "type": "file",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "path": "native-attempt04/COMMANDS.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767028058246,
+      "type": "file",
+      "bytes": 2684,
+      "sha256": "daf37c343381477769dacc843f194108f84b130055240131c618a3b5a308e227"
+    },
+    {
+      "path": "native-attempt04/GUARD-RESULT.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767026651416,
+      "type": "file",
+      "bytes": 656,
+      "sha256": "bc4fbdccac6734150cb7fb9d4d73050af1f42e5b31df8e1bff2620612f58bfc1"
+    },
+    {
+      "path": "native-attempt04/RESULT.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767029167660,
+      "type": "file",
+      "bytes": 8038,
+      "sha256": "d0b6f7b1c5983f9f26ac8402ba2b528e14fb7344e2562cb4dfd13d7ed063dd4d"
+    },
+    {
+      "path": "native-attempt04/compile.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582766781544840,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt04/compile.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582766781432674,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt04/directory-guards",
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582766762228015,
+      "type": "file",
+      "bytes": 675520,
+      "sha256": "ea1c555c1019d26579258dba3d2e3f953586be2752ec48690e7ba1d4c7fe8ae0"
+    },
+    {
+      "path": "native-attempt04/generate.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582762723183513,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt04/generate.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582762723006930,
+      "type": "file",
+      "bytes": 298,
+      "sha256": "3c7d019dc8ae32c7ff172a19bc2db552ab5ff98f30aacedc963558d60d6c8a2f"
+    },
+    {
+      "path": "native-attempt04/generated/SOURCE-BINDINGS.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582762715786198,
+      "type": "file",
+      "bytes": 5519,
+      "sha256": "319aab4f97bf7620c679e485f0f12b3acd122ae288eeb9f3c486357e5843ece8"
+    },
+    {
+      "path": "native-attempt04/generated/candidate.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582762629098380,
+      "type": "file",
+      "bytes": 53872,
+      "sha256": "721047ab4f1e7f5595670a78d8c7599c063c78c465fd5bc9f0e0c1850daaa39c"
+    },
+    {
+      "path": "native-attempt04/generated/directory-guards.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582762675994093,
+      "type": "file",
+      "bytes": 47413,
+      "sha256": "f0cce9245c5145956be46fefbf03dcbb3b7a70b0aed1eb63ed7201a7f200577a"
+    },
+    {
+      "path": "native-attempt04/generated/directory_only.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582762626496262,
+      "type": "file",
+      "bytes": 52599,
+      "sha256": "e1662d89cee2133acdf24fea44ffaf04fdfaa30ba794d69f93021459fe054179"
+    },
+    {
+      "path": "native-attempt04/git-before.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582762507556360,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt04/git-before.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582762507449902,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt04/owned-fixtures/concurrent/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767018235604,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt04/owned-fixtures/concurrent/owned.sqlite.native-receive-history/CBFD7FE7-0642-45B7-B805-F80490F61E38/06850FB8-8C9C-46DC-9EB6-89D2F301619B.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767018499354,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt04/owned-fixtures/concurrent/owned.sqlite.native-revision-history/CBFD7FE7-0642-45B7-B805-F80490F61E38/12E33D62-3FCB-4E90-BEBE-10CA88629552/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767024891504,
+      "type": "file",
+      "bytes": 1537,
+      "sha256": "032ecb1fe40aeb4620dd23b5d1b2fbe5975607fae8b192854d1bd80df8b0ea0b"
+    },
+    {
+      "path": "native-attempt04/owned-fixtures/concurrent/owned.sqlite.native-revision-history/CBFD7FE7-0642-45B7-B805-F80490F61E38/C08A60FC-AC2B-46E3-893F-AA8DD5188F63/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767024933879,
+      "type": "file",
+      "bytes": 1537,
+      "sha256": "153b4cfe633ba951ac38aac002871a28a41dd7ab294003a8874b7690365c0331"
+    },
+    {
+      "path": "native-attempt04/owned-fixtures/concurrent/retained-original-history/CBFD7FE7-0642-45B7-B805-F80490F61E38/12E33D62-3FCB-4E90-BEBE-10CA88629552/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767019253352,
+      "type": "file",
+      "bytes": 1537,
+      "sha256": "032ecb1fe40aeb4620dd23b5d1b2fbe5975607fae8b192854d1bd80df8b0ea0b"
+    },
+    {
+      "path": "native-attempt04/owned-fixtures/file/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582766999437653,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt04/owned-fixtures/file/owned.sqlite.native-receive-history/373CD2C6-7D02-4E18-A511-5751C2F216B5/E51E7366-F817-4AE5-BF18-1AF8DAB4EA8C.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767000080651,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt04/owned-fixtures/file/owned.sqlite.native-revision-history",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767007683382,
+      "type": "file",
+      "bytes": 37,
+      "sha256": "54af560423eead0c4393360b3687d84e2eaa7daa7f2bed7c64c5bc0a85df7dea"
+    },
+    {
+      "path": "native-attempt04/owned-fixtures/file/retained-original-history/373CD2C6-7D02-4E18-A511-5751C2F216B5/F564E05A-F2F8-46C5-ADA1-36B9E04932F5/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767005406096,
+      "type": "file",
+      "bytes": 1531,
+      "sha256": "f733fe6f45e3e0ff97e4b8f72ead74957cf9c8126d61bf86fc57b0a201aef14d"
+    },
+    {
+      "path": "native-attempt04/owned-fixtures/permission/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767014503364,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt04/owned-fixtures/permission/owned.sqlite.native-receive-history/11B3D5F2-85CE-4E8D-A0AA-AEC99D7EB9EC/1FD8B9AB-AFE3-44C4-BA15-437D6ABEDABA.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767015086154,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt04/owned-fixtures/permission/retained-original-history/11B3D5F2-85CE-4E8D-A0AA-AEC99D7EB9EC/89BE8D71-C192-41C4-A97F-26B71DB4F2DA/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767016795192,
+      "type": "file",
+      "bytes": 1537,
+      "sha256": "c0412088a8f6080f820138b985248f082be61712ad4b9da8b970758df1eb5741"
+    },
+    {
+      "path": "native-attempt04/owned-fixtures/symlink/owned-symlink-target/sentinel",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767012552869,
+      "type": "file",
+      "bytes": 28,
+      "sha256": "d73d85e2a5e9b5006a57a52bdf51c5556b88415bcc1867f8604113e850337372"
+    },
+    {
+      "path": "native-attempt04/owned-fixtures/symlink/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767008617046,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-attempt04/owned-fixtures/symlink/owned.sqlite.native-receive-history/CD92914D-2EC0-4793-911A-0DAAE4665037/98D5676B-06F8-4C5B-BE6F-87137BBF4282.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767009096086,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-attempt04/owned-fixtures/symlink/owned.sqlite.native-revision-history",
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767012695952,
+      "type": "symlink",
+      "target": "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt04/owned-fixtures/symlink/owned-symlink-target"
+    },
+    {
+      "path": "native-attempt04/owned-fixtures/symlink/retained-original-history/CD92914D-2EC0-4793-911A-0DAAE4665037/E5EF3736-5853-469D-BFD7-A524EC3693EB/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767010883498,
+      "type": "file",
+      "bytes": 1534,
+      "sha256": "baf4191d175dc04066fc7cfc4208a2895c7a6665458a293835cbbb0e84849ad0"
+    },
+    {
+      "path": "native-attempt04/runtime.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767027790913,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt04/runtime.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767027747413,
+      "type": "file",
+      "bytes": 657,
+      "sha256": "2989522b37a80892e2c95e6dae8422eea0614fcb18ed77f0996d7936067fdc13"
+    },
+    {
+      "path": "native-attempt04/sdk-path.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582763386073428,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt04/sdk-path.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582763386006095,
+      "type": "file",
+      "bytes": 99,
+      "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+    },
+    {
+      "path": "native-attempt04/sdk-version.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582763394608615,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt04/sdk-version.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582763394555490,
+      "type": "file",
+      "bytes": 5,
+      "sha256": "7b01c549928398a045692f24bcac7803b348524cdd76f21265b02984b2ba556a"
+    },
+    {
+      "path": "native-attempt04/source.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582762481468344,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-attempt04/source.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582762481342094,
+      "type": "file",
+      "bytes": 41,
+      "sha256": "74dba69f85a1478386942e6c239175265c974e67c2587e3fe988bbaedef13889"
+    },
+    {
+      "path": "native-attempt04/swift-version.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582763374900290,
+      "type": "file",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "native-attempt04/swift-version.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582763374792207,
+      "type": "file",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "path": "native-controller-diagnostic02.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582098925563720,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-controller-diagnostic02.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582105532528351,
+      "type": "file",
+      "bytes": 2087,
+      "sha256": "3302a0cd625e14ca2f9928754a7b446661ef53e3317aa83712421fff13ba6606"
+    },
+    {
+      "path": "native-controller01.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581908093818840,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-controller01.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796581912958727220,
+      "type": "file",
+      "bytes": 773,
+      "sha256": "ac251124f4fa167d8d614f29cb6b35d306d3ef7e85f1c143a660a5beb7fd8a99"
+    },
+    {
+      "path": "native-controller03.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582526030001318,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-controller03.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582532234651445,
+      "type": "file",
+      "bytes": 177,
+      "sha256": "9d7c63401952156d185563151042b74da4c4f10fc4b00676dceaf876ba55e096"
+    },
+    {
+      "path": "native-controller04.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582762407528743,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-controller04.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582767029308368,
+      "type": "file",
+      "bytes": 296,
+      "sha256": "a78f0228af67713167fdc8e8811c9fd583307a0c56f5e1504f2edff125f9c9f8"
+    },
+    {
+      "path": "native-diagnostic02/COMMANDS.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582105531817936,
+      "type": "file",
+      "bytes": 1263,
+      "sha256": "fba6bd9547d182bd47539bc3cc3d1e1779a12056324d890e6e9ccb9e8ee67f01"
+    },
+    {
+      "path": "native-diagnostic02/FIRST-ERROR.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582105529413901,
+      "type": "file",
+      "bytes": 1808,
+      "sha256": "b3058096e5e91c0944a96b9a11dfd1819c2391930b7218117f3be829b737c7d0"
+    },
+    {
+      "path": "native-diagnostic02/RESULT.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582105532404643,
+      "type": "file",
+      "bytes": 2175,
+      "sha256": "077760e39af7e7140d5fd5ac64c017c5c5cd17bc828135d6c0e1d00edb58c08a"
+    },
+    {
+      "path": "native-diagnostic02/compile.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582105230252297,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-diagnostic02/compile.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582105229507924,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-diagnostic02/diagnostic",
+      "mode": "0o755",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582105196821550,
+      "type": "file",
+      "bytes": 618216,
+      "sha256": "b359ac79fe9223b44402a8f5fe4a1239fe79663f8ac3a670d1bc069a09725775"
+    },
+    {
+      "path": "native-diagnostic02/diagnostic.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582098985560274,
+      "type": "file",
+      "bytes": 38243,
+      "sha256": "c574928c5606910d0f6d0f63981f343f903de6ed040b3399601499c716a047c9"
+    },
+    {
+      "path": "native-diagnostic02/owned/original-directory/owned.sqlite",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582105491419457,
+      "type": "file",
+      "bytes": 40,
+      "sha256": "dbcf3ebdc5836a7d6cf562151084928485cd525a0b297c6c5640f1c613bfb57c"
+    },
+    {
+      "path": "native-diagnostic02/owned/original-directory/owned.sqlite.native-receive-history/50AFAB3A-69A5-49F1-B4C8-256258FD16CF/348B041F-F7B1-40CE-97ED-BCF693CCEABE.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582105491931164,
+      "type": "file",
+      "bytes": 35,
+      "sha256": "0011268c2bcf0681f1add7623e7ae09df0ed0dd48028708994b5fa5a26d80149"
+    },
+    {
+      "path": "native-diagnostic02/owned/original-directory/owned.sqlite.native-revision-history/50AFAB3A-69A5-49F1-B4C8-256258FD16CF/EB1D0B8F-3BB8-4B57-99D4-E8AC71BB1595/request.json",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582105501181224,
+      "type": "file",
+      "bytes": 1539,
+      "sha256": "96620b1c114cf44acc43063f33c12c9d2b3891469d7289a69a23863398adb378"
+    },
+    {
+      "path": "native-diagnostic02/runtime.stderr",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582105531501062,
+      "type": "file",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-diagnostic02/runtime.stdout",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582105531317312,
+      "type": "file",
+      "bytes": 1809,
+      "sha256": "b8cbabad15e171346f5365daba9d114709a6f053080fff3ff67c4a303c8f64d5"
+    },
+    {
+      "path": "source-snapshots/7972b2499ced3dc80b8339a8dba8ab280a6776a2/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582936889691180,
+      "type": "file",
+      "bytes": 45438,
+      "sha256": "2124b7be36712da10a6b680e5013cc3ee2d9e96e7fed76a9721064d32746512e"
+    },
+    {
+      "path": "source-snapshots/7972b2499ced3dc80b8339a8dba8ab280a6776a2/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582936856157600,
+      "type": "file",
+      "bytes": 31156,
+      "sha256": "a52c25f882af4151e4e7021101ddd2c6a7fff50a068303847ce479d1380f7a82"
+    },
+    {
+      "path": "source-snapshots/96b886b07bf6ae6176c0037c7538b116f5f6f98b/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582937145688228,
+      "type": "file",
+      "bytes": 45456,
+      "sha256": "b26448a6bfc1689a48bd488312a01b2a676bbaff8b090b180d529b44f686f939"
+    },
+    {
+      "path": "source-snapshots/96b886b07bf6ae6176c0037c7538b116f5f6f98b/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582937112914854,
+      "type": "file",
+      "bytes": 32750,
+      "sha256": "9edcd10731432ab1121debe4192f9897479d4a71c85f31ad25def0a4d0df8d82"
+    },
+    {
+      "path": "source-snapshots/eacd5ad3d10c21c8b8ad6d53dd322f19c2a073cd/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582937081608435,
+      "type": "file",
+      "bytes": 45438,
+      "sha256": "2124b7be36712da10a6b680e5013cc3ee2d9e96e7fed76a9721064d32746512e"
+    },
+    {
+      "path": "source-snapshots/eacd5ad3d10c21c8b8ad6d53dd322f19c2a073cd/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582937046397901,
+      "type": "file",
+      "bytes": 31509,
+      "sha256": "6f7c3d493fb23569a0b05e08ae7a7da7819fa71b9e7b21a38469813938ceb7d2"
+    },
+    {
+      "path": "source-snapshots/f6b71e8a2768562161f7ca42febf7407f1d47a8f/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582936998983606,
+      "type": "file",
+      "bytes": 45456,
+      "sha256": "b26448a6bfc1689a48bd488312a01b2a676bbaff8b090b180d529b44f686f939"
+    },
+    {
+      "path": "source-snapshots/f6b71e8a2768562161f7ca42febf7407f1d47a8f/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582936937284016,
+      "type": "file",
+      "bytes": 32397,
+      "sha256": "b74e857bc77703c7016dc80611d6fc1985996fe6376fe808c2e7cf32abc2e8ab"
+    },
+    {
+      "path": "unchanged-original-completion/Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582938713288770,
+      "type": "file",
+      "bytes": 110019,
+      "sha256": "1398b11b5d5f3793f07aa04592698e38624d1b6674473b67305ff64cfda54621"
+    },
+    {
+      "path": "unchanged-original-completion/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582938215484136,
+      "type": "file",
+      "bytes": 94272,
+      "sha256": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96"
+    },
+    {
+      "path": "unchanged-original-completion/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorSession.swift",
+      "mode": "0o644",
+      "uid": 501,
+      "gid": 20,
+      "mtime_ns": 1796582937733310380,
+      "type": "file",
+      "bytes": 25291,
+      "sha256": "fc234e59a2bb560170a2daabc663f0e88a1141519c34cad2f2c2dc52ea7f959b"
+    }
+  ],
+  "excluded": [
+    "module-cache directories only"
+  ],
+  "scope": "Exact component input/log/binary/fixture custody; not a filesystem metadata restore or cleanup authorization"
+}

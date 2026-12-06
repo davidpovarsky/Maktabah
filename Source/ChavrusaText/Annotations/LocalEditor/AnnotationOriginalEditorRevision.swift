@@ -34,6 +34,8 @@ final class AnnotationOriginalEditorRevisionHistory {
     private let databaseURL: URL
     private let linkedCompletion: @Sendable (AnytypeOriginalAnnotationRevisionHistory) throws -> Void
     private var durableWrite: Task<AnnotationOriginalEditorRevisionOutcome, Error>?
+    private var durableHistoryWriter: (@Sendable () throws -> AnnotationOriginalEditorRevisionOutcome)?
+    private var durableWriteGeneration: UInt64 = 0
     private var waiters: [CheckedContinuation<Void, Never>] = []
 
     fileprivate init(_ prepared: AnnotationLocalEditorNativeRevisionPreparation,
@@ -58,29 +60,47 @@ final class AnnotationOriginalEditorRevisionHistory {
             let possible = dispatch?.state == .dispatchMayHaveOccurred
             let databaseURL = self.databaseURL
             let complete = linkedCompletion
-            durableWrite = Task.detached {
+            let write: @Sendable () throws -> AnnotationOriginalEditorRevisionOutcome = {
                 let outcome = try AnnotationOriginalEditorRevisionFile.persistHistory(actual,
                     witness: witness, witnessURL: witnessURL,
                     capturedDatabaseURL: databaseURL, dispatched: possible)
                 if possible { try complete(actual) }
                 return outcome
             }
+            durableHistoryWriter = write
+            durableWrite = Task.detached { try write() }
         }
         let pending = waiters; waiters.removeAll()
         for waiter in pending { waiter.resume() }
     }
 
-    func durableOutcome() async throws -> AnnotationOriginalEditorRevisionOutcome {
+    func durableOutcome(retrying: Bool = false) async throws -> AnnotationOriginalEditorRevisionOutcome {
         if native == nil { await withCheckedContinuation { waiters.append($0) } }
-        guard let durableWrite else { throw AnnotationOriginalEditorRevisionError.unobservedDrain }
-        return try await durableWrite.value
+        guard let outcome = try await recordedOutcomeIfDrained(retrying: retrying) else {
+            throw AnnotationOriginalEditorRevisionError.unobservedDrain
+        }
+        return outcome
     }
 
     /// A thrown await can be unknown. Do not wait on a callback that has not
     /// occurred, infer rollback, or turn an error into a native retry.
-    func recordedOutcomeIfDrained() async throws -> AnnotationOriginalEditorRevisionOutcome? {
-        guard native != nil, let durableWrite else { return nil }
-        return try await durableWrite.value
+    func recordedOutcomeIfDrained(retrying: Bool = false) async throws -> AnnotationOriginalEditorRevisionOutcome? {
+        guard native != nil, let pending = durableWrite else { return nil }
+        let generation = durableWriteGeneration
+        do { return try await pending.value }
+        catch {
+            guard retrying, let write = durableHistoryWriter else { throw error }
+            // Only an explicit close retry may repeat this exact local history
+            // write and its original linked completion. Their existing byte,
+            // attempt and DB-lifetime guards still decide whether it can finish.
+            // No native invocation, current owner or new receipt is acquired.
+            if generation == durableWriteGeneration {
+                durableWriteGeneration &+= 1
+                durableWrite = Task.detached { try write() }
+            }
+            guard let actual = durableWrite else { throw error }
+            return try await actual.value
+        }
     }
 }
 
@@ -246,9 +266,11 @@ final class AnnotationOriginalEditorRevisionAttempt {
     /// Join only a genuinely invoked native attempt. Prepared/rejected work
     /// has no future native callback to await. Durable failures remain errors;
     /// neither this barrier nor close dispatches or retries a native mutation.
-    func drainAdmittedOutcome() async throws -> AnnotationOriginalEditorRevisionOutcome? {
-        guard nativeInvocationStarted else { return try await history.recordedOutcomeIfDrained() }
-        return try await history.durableOutcome()
+    func drainAdmittedOutcome(retrying: Bool = false) async throws -> AnnotationOriginalEditorRevisionOutcome? {
+        guard nativeInvocationStarted else {
+            return try await history.recordedOutcomeIfDrained(retrying: retrying)
+        }
+        return try await history.durableOutcome(retrying: retrying)
     }
 
     @discardableResult
@@ -507,8 +529,15 @@ enum AnnotationOriginalEditorRevisionFile {
         let note = root.appendingPathComponent(annotation.uuidString, isDirectory: true)
         let attempt = note.appendingPathComponent(attempt.uuidString, isDirectory: true)
         for url in [root, note, attempt] {
-            try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false,
-                attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
+            do {
+                try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false,
+                    attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
+            } catch {
+                // The witness and the drained result share these directories.
+                // A concurrent original writer may also create one first.
+                guard let failure = error as? CocoaError,
+                      failure.code == .fileWriteFileExists else { throw error }
+            }
             try requireDirectory(url)
         }
         return attempt

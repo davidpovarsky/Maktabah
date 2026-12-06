@@ -1,0 +1,246 @@
+{
+  "baseline_binary_sha256": "badf1a817feb9b482391ce4eae4f905ac0ba1be961df16ad6b8cb1663e345a7d",
+  "baseline_result": {
+    "assertions": 32,
+    "case_count": 14,
+    "cases": [
+      {
+        "error": "explicit close retry did not release after exact durable result",
+        "name": "filesystem_failure_explicit_close_retry_recovers_same_result",
+        "status": "FAIL"
+      },
+      {
+        "error": "Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cresult.json\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/baseline-owned-fixtures/linked/owned.sqlite.native-revision-history/AA3A2133-712A-4014-911B-761F341D72F7/88150A0E-5B35-41FA-8692-984206ADA1D7/result.json, NSURL=file:///Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/baseline-owned-fixtures/linked/owned.sqlite.native-revision-history/AA3A2133-712A-4014-911B-761F341D72F7/88150A0E-5B35-41FA-8692-984206ADA1D7/result.json, NSUnderlyingError=0x76b706c060 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+        "name": "linked_completion_failure_reuses_immutable_result",
+        "status": "FAIL"
+      },
+      {
+        "error": "declared uncertainty boundary was not reached",
+        "name": "uncertain_linked_completion_joins_same_identity",
+        "status": "FAIL"
+      },
+      {
+        "error": "ordinary await automatically retried",
+        "name": "ordinary_close_never_retries_failed_history",
+        "status": "FAIL"
+      },
+      {
+        "error": "original successful close failed",
+        "name": "successful_result_retry_never_rewrites",
+        "status": "FAIL"
+      },
+      {
+        "error": "explicit close retry did not release after exact durable result",
+        "name": "late_native_callback_failure_remains_joined_until_retry",
+        "status": "FAIL"
+      },
+      {
+        "name": "uninvoked_revision_sdk_close_retry_never_waits_for_callback",
+        "status": "PASS"
+      },
+      {
+        "error": "Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cresult.json\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/baseline-owned-fixtures/duplicate/owned.sqlite.native-revision-history/E2C4FA4A-BD10-4FD9-B606-9E8C64FCBBE9/E1FB063E-6B2A-4AC0-8733-F1D6FE426CC9/result.json, NSURL=file:///Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/baseline-owned-fixtures/duplicate/owned.sqlite.native-revision-history/E2C4FA4A-BD10-4FD9-B606-9E8C64FCBBE9/E1FB063E-6B2A-4AC0-8733-F1D6FE426CC9/result.json, NSUnderlyingError=0x76b706c450 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+        "name": "duplicate_callback_cannot_replace_retained_history",
+        "status": "FAIL"
+      },
+      {
+        "error": "explicit close retry did not release after exact durable result",
+        "name": "unverified_native_result_retry_remains_unverified",
+        "status": "FAIL"
+      },
+      {
+        "error": "explicit close retry did not release after exact durable result",
+        "name": "native_conflict_retry_retains_original_conflict",
+        "status": "FAIL"
+      },
+      {
+        "name": "conflicting_history_is_preserved_and_never_closed",
+        "status": "PASS"
+      },
+      {
+        "error": "Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cresult.json\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/baseline-owned-fixtures/retired/owned.sqlite.native-revision-history/44F62522-04F3-4E00-99DC-699A7EAB296C/2308F29C-5086-44D9-B370-ED807816D944/result.json, NSURL=file:///Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/baseline-owned-fixtures/retired/owned.sqlite.native-revision-history/44F62522-04F3-4E00-99DC-699A7EAB296C/2308F29C-5086-44D9-B370-ED807816D944/result.json, NSUnderlyingError=0x76b706c060 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+        "name": "captured_completion_lifetime_rejection_is_preserved",
+        "status": "FAIL"
+      },
+      {
+        "error": "Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201cresult.json\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/baseline-owned-fixtures/parallel/owned.sqlite.native-revision-history/EA28187A-B66E-40E5-838A-546C4133834B/698D1BAA-F5DC-4AB6-AC15-8B976079C0FA/result.json, NSURL=file:///Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/baseline-owned-fixtures/parallel/owned.sqlite.native-revision-history/EA28187A-B66E-40E5-838A-546C4133834B/698D1BAA-F5DC-4AB6-AC15-8B976079C0FA/result.json, NSUnderlyingError=0x76b706c3f0 {Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}}",
+        "name": "concurrent_explicit_retries_share_one_successor",
+        "status": "FAIL"
+      },
+      {
+        "name": "missing_witness_cannot_invent_result_on_retry",
+        "status": "PASS"
+      }
+    ],
+    "failed": 11,
+    "native_sdk_invoked": false,
+    "passed": 3,
+    "scope": "EXACT_HOST_HISTORY_FILE_CLOSE_COMPONENT_WITH_DECLARED_SDK_COMPLETION_BOUNDARIES",
+    "sqlite_executed": false,
+    "swiftui_executed": false
+  },
+  "candidate_binary_sha256": "f2edda7835c37d06fe02bfac689c776cd81f1303ac30b4ab13dbde364419f546",
+  "commands": [
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "elapsed_seconds": 0.012262791860848665,
+      "exit_code": 0,
+      "label": "source",
+      "started": "2026-12-06T18:31:48.131487+00:00"
+    },
+    {
+      "command": [
+        "git",
+        "status",
+        "--porcelain",
+        "--untracked-files=all"
+      ],
+      "elapsed_seconds": 0.018030459061264992,
+      "exit_code": 0,
+      "label": "git-before",
+      "started": "2026-12-06T18:31:48.143901+00:00"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "--version"
+      ],
+      "elapsed_seconds": 0.13016370800323784,
+      "exit_code": 0,
+      "label": "swift-version",
+      "started": "2026-12-06T18:31:48.162744+00:00"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "elapsed_seconds": 0.008719458943232894,
+      "exit_code": 0,
+      "label": "sdk-path",
+      "started": "2026-12-06T18:31:48.293113+00:00"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-version"
+      ],
+      "elapsed_seconds": 0.008467958075925708,
+      "exit_code": 0,
+      "label": "sdk-version",
+      "started": "2026-12-06T18:31:48.302035+00:00"
+    },
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "-B",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/source/Tests/HQ/annotation-revision-close-recovery/generate.py",
+        "--output",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/generated"
+      ],
+      "elapsed_seconds": 0.9328614580444992,
+      "exit_code": 0,
+      "label": "generate",
+      "started": "2026-12-06T18:31:48.310713+00:00"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-parse-as-library",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/module-cache",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/generated/baseline.swift",
+        "-o",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/bin/baseline"
+      ],
+      "elapsed_seconds": 2.4860577911604196,
+      "exit_code": 0,
+      "label": "baseline-compile",
+      "started": "2026-12-06T18:31:49.244022+00:00"
+    },
+    {
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-parse-as-library",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/module-cache",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/generated/candidate.swift",
+        "-o",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/bin/candidate"
+      ],
+      "elapsed_seconds": 1.0454677499365062,
+      "exit_code": 0,
+      "label": "candidate-compile",
+      "started": "2026-12-06T18:31:51.730784+00:00"
+    },
+    {
+      "command": [
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/bin/baseline",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/baseline-owned-fixtures",
+        "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/baseline-result.json"
+      ],
+      "elapsed_seconds": 0.1800384579692036,
+      "exit_code": 1,
+      "label": "baseline-runtime",
+      "started": "2026-12-06T18:31:52.777092+00:00"
+    }
+  ],
+  "error": "AssertionError(('Baseline did not reproduce exact missing retries', {'successful_result_retry_never_rewrites', 'uncertain_linked_completion_joins_same_identity', 'late_native_callback_failure_remains_joined_until_retry', 'unverified_native_result_retry_remains_unverified', 'duplicate_callback_cannot_replace_retained_history', 'native_conflict_retry_retains_original_conflict', 'captured_completion_lifetime_rejection_is_preserved', 'ordinary_close_never_retries_failed_history', 'filesystem_failure_explicit_close_retry_recovers_same_result', 'linked_completion_failure_reuses_immutable_result', 'concurrent_explicit_retries_share_one_successor'}))",
+  "finished": "2026-12-06T18:31:52.958176+00:00",
+  "generated_bindings_sha256": "45cb3f94e977841698e5aa106a59215f0f30bbe76eea67b26062118af0214a16",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "mac_toolchain_is_full_app_gate": false,
+  "native_sdk_invoked": false,
+  "original_accepted_suites_replayed": 0,
+  "pid": 33716,
+  "scope": "G5_EXACT_HISTORY_FILE_CLOSE_WITH_DECLARED_SDK_COMPLETION_BOUNDARIES",
+  "sdk_version": "27.0",
+  "source_after": {
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift": "b26448a6bfc1689a48bd488312a01b2a676bbaff8b090b180d529b44f686f939",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift": "b74e857bc77703c7016dc80611d6fc1985996fe6376fe808c2e7cf32abc2e8ab",
+    "Tests/HQ/annotation-revision-close-recovery/Boundary.swift": "5f6093ca8ba6e9a07107ff5d82134f89b9a86a71f116b89da3366ece09d60d96",
+    "Tests/HQ/annotation-revision-close-recovery/RevisionCloseControls.swift": "4eff327b1d598ae9035fb1bffde8180cabb2963ed6ca3b2a667f098a982e8e57",
+    "Tests/HQ/annotation-revision-close-recovery/Shells.swift.in": "6b1cc41f8d75fa5e18fa069ec27504116b1d3805ea814c0c09a74077c0bcfdc1",
+    "Tests/HQ/annotation-revision-close-recovery/generate.py": "8f1fed57482324ee4dc271c3c8d7ab84ade16567958ea6aa5b4682ec50513d5f",
+    "Tests/HQ/annotation-revision-close-recovery/run_native.py": "44e6d0814f8544f462a968dfbeb1a54eca527deccfa6149748d6b75377e8e220"
+  },
+  "source_before": {
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift": "b26448a6bfc1689a48bd488312a01b2a676bbaff8b090b180d529b44f686f939",
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift": "b74e857bc77703c7016dc80611d6fc1985996fe6376fe808c2e7cf32abc2e8ab",
+    "Tests/HQ/annotation-revision-close-recovery/Boundary.swift": "5f6093ca8ba6e9a07107ff5d82134f89b9a86a71f116b89da3366ece09d60d96",
+    "Tests/HQ/annotation-revision-close-recovery/RevisionCloseControls.swift": "4eff327b1d598ae9035fb1bffde8180cabb2963ed6ca3b2a667f098a982e8e57",
+    "Tests/HQ/annotation-revision-close-recovery/Shells.swift.in": "6b1cc41f8d75fa5e18fa069ec27504116b1d3805ea814c0c09a74077c0bcfdc1",
+    "Tests/HQ/annotation-revision-close-recovery/generate.py": "8f1fed57482324ee4dc271c3c8d7ab84ade16567958ea6aa5b4682ec50513d5f",
+    "Tests/HQ/annotation-revision-close-recovery/run_native.py": "44e6d0814f8544f462a968dfbeb1a54eca527deccfa6149748d6b75377e8e220"
+  },
+  "source_commit": "f6b71e8a2768562161f7ca42febf7407f1d47a8f",
+  "source_unchanged": true,
+  "sqlite_executed": false,
+  "started": "2026-12-06T18:31:48.131302+00:00",
+  "status": "FAIL",
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "swiftui_executed": false
+}

@@ -1,0 +1,120 @@
+{
+  "base": "7972b2499ced3dc80b8339a8dba8ab280a6776a2",
+  "boundary_sha256": "5f6093ca8ba6e9a07107ff5d82134f89b9a86a71f116b89da3366ece09d60d96",
+  "controls_sha256": "4eff327b1d598ae9035fb1bffde8180cabb2963ed6ca3b2a667f098a982e8e57",
+  "inputs": {
+    "baseline": {
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift": {
+        "bytes": 45438,
+        "sha256": "2124b7be36712da10a6b680e5013cc3ee2d9e96e7fed76a9721064d32746512e"
+      },
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift": {
+        "bytes": 31156,
+        "sha256": "a52c25f882af4151e4e7021101ddd2c6a7fff50a068303847ce479d1380f7a82"
+      }
+    },
+    "candidate": {
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift": {
+        "bytes": 45456,
+        "sha256": "b26448a6bfc1689a48bd488312a01b2a676bbaff8b090b180d529b44f686f939"
+      },
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift": {
+        "bytes": 32397,
+        "sha256": "b74e857bc77703c7016dc80611d6fc1985996fe6376fe808c2e7cf32abc2e8ab"
+      }
+    }
+  },
+  "original_revision_file_byte_identical": true,
+  "scope": {
+    "linked_completion": "explicit retained-closure failure/identity boundary; original SQLite body unchanged",
+    "native_sdk_invoked": false,
+    "production_history_file_and_close_methods_byte_exact": true,
+    "real_owned_filesystem": true,
+    "sqlite_executed": false,
+    "swiftui_executed": false
+  },
+  "shells_sha256": "6b1cc41f8d75fa5e18fa069ec27504116b1d3805ea814c0c09a74077c0bcfdc1",
+  "source_commit": "f6b71e8a2768562161f7ca42febf7407f1d47a8f",
+  "variants": {
+    "baseline": {
+      "bytes": 52246,
+      "declarations": {
+        "can_close": {
+          "bytes": 125,
+          "sha256": "fab59c66aa7c6dff87ac35ccdb4597cf75a6fb85bf1af2af7b267b094b263f41"
+        },
+        "close": {
+          "bytes": 1654,
+          "sha256": "18ecb9b7b6ba3e95581b02dcec691d3d61e3d6fce88509c08e5b5b82a6e6101f"
+        },
+        "drain": {
+          "bytes": 246,
+          "sha256": "043dabe924e6708763ee4f6d720e2d210ba562853e8240ec2415c185d9e10ac4"
+        },
+        "error": {
+          "bytes": 128,
+          "sha256": "bb0fc9bff1b521b08a0c625b66808eb45fa63e746200a89544e40098f98ddb2a"
+        },
+        "file": {
+          "bytes": 17510,
+          "sha256": "16ebd8f5d5f2cb080f0bb8608949c28b18e08d41f53796cbccc5754accfbd3c8"
+        },
+        "history": {
+          "bytes": 2850,
+          "sha256": "82780915dfa47f62fd1717db6961b08bcfa36033bc1b579c453b85d96e608d8a"
+        },
+        "outcome": {
+          "bytes": 318,
+          "sha256": "c3f0b8447bf94d8db24b69662612fb3b6b3bda8287f60dd4765a1122d2c19f45"
+        },
+        "stage": {
+          "bytes": 227,
+          "sha256": "2259eb0dc2c40697f40c1d26870872383d93ef53df90c03f08b91ba76359421f"
+        }
+      },
+      "direct_retry_boundary": "return try await history.recordedOutcomeIfDrained()",
+      "path": "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/generated/baseline.swift",
+      "sha256": "b7fba1c8e5a9a0529cbbac44a0374fc747a2dac9002af9f8bcf4fd126ed985b7"
+    },
+    "candidate": {
+      "bytes": 53519,
+      "declarations": {
+        "can_close": {
+          "bytes": 125,
+          "sha256": "fab59c66aa7c6dff87ac35ccdb4597cf75a6fb85bf1af2af7b267b094b263f41"
+        },
+        "close": {
+          "bytes": 1672,
+          "sha256": "a9d29fabda41cba4f09c9d4b45128591f4f246a971f07324960b8894fbb2b821"
+        },
+        "drain": {
+          "bytes": 324,
+          "sha256": "8592d008bca5ea6108aaaaf8afacd2f34b152a796df1d8301fc1819bc0effa6e"
+        },
+        "error": {
+          "bytes": 128,
+          "sha256": "bb0fc9bff1b521b08a0c625b66808eb45fa63e746200a89544e40098f98ddb2a"
+        },
+        "file": {
+          "bytes": 17510,
+          "sha256": "16ebd8f5d5f2cb080f0bb8608949c28b18e08d41f53796cbccc5754accfbd3c8"
+        },
+        "history": {
+          "bytes": 4013,
+          "sha256": "05095d67590d6883984a4763dadf3d4f7e99f982aeceaa33881fe12a6cf2f475"
+        },
+        "outcome": {
+          "bytes": 318,
+          "sha256": "c3f0b8447bf94d8db24b69662612fb3b6b3bda8287f60dd4765a1122d2c19f45"
+        },
+        "stage": {
+          "bytes": 227,
+          "sha256": "2259eb0dc2c40697f40c1d26870872383d93ef53df90c03f08b91ba76359421f"
+        }
+      },
+      "direct_retry_boundary": "return try await history.recordedOutcomeIfDrained(retrying: true)",
+      "path": "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/generated/candidate.swift",
+      "sha256": "21cca9b9341ce2d060fd95fa0f1156da4f3349d7baf53d9a70ccc514f337495f"
+    }
+  }
+}

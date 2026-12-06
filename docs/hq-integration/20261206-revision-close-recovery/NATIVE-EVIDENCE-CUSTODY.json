@@ -1,0 +1,13 @@
+{
+  "source": "96b886b07bf6ae6176c0037c7538b116f5f6f98b",
+  "archive": "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/NATIVE-EVIDENCE.tar.gz",
+  "bytes": 1413951,
+  "sha256": "4600532a4b10512ada3412b104ea78b18d3aebee4f61f48f3470a2d5f4822819",
+  "payload_members": 311,
+  "file_payload_bytes": 5507564,
+  "symlinks": 1,
+  "manifest_sha256": "5319c07ec134603704b2ce39710de5cee180d380213411ccf07808bbb38e4520",
+  "readback": "all payload bytes and symlink targets/modes verified",
+  "originals_retained": true,
+  "second_mac_readback": "all311 payload bytes/symlink targets/modes verified; symlink not materialized"
+}
