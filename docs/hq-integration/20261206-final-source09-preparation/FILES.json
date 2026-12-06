@@ -423,6 +423,33 @@
       "original_source_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/warm-source-preparation09.py",
       "path": "raw/source09/warm-source-preparation09.py",
       "sha256": "8bd8fe3985364eca117c2acce43fcd9a8328412cd7e9aeca52cb67086b19b1b4"
+    },
+    {
+      "bytes": 4129,
+      "lossless_gzip": false,
+      "original_bytes": 4129,
+      "original_sha256": "3c2f67be6d49e1941de5401c98bef96da35b74fe1ff159bf4f46b6c74d3ca589",
+      "original_source_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source09-managed-sdk-state01.json",
+      "path": "raw/managed-sdk/STATE01.json",
+      "sha256": "3c2f67be6d49e1941de5401c98bef96da35b74fe1ff159bf4f46b6c74d3ca589"
+    },
+    {
+      "bytes": 2616,
+      "lossless_gzip": false,
+      "original_bytes": 2616,
+      "original_sha256": "eadb9198be1312e38269587cf408ece57aaed5f6eccbc55ccb9fe7eb5463dd00",
+      "original_source_path": "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/docs/hq-integration/20261206-final-source09-preparation/raw/managed-sdk/ORIGINAL-MATERIALIZATION-BINDING.json",
+      "path": "raw/managed-sdk/ORIGINAL-MATERIALIZATION-BINDING.json",
+      "sha256": "eadb9198be1312e38269587cf408ece57aaed5f6eccbc55ccb9fe7eb5463dd00"
+    },
+    {
+      "bytes": 1290,
+      "lossless_gzip": false,
+      "original_bytes": 1290,
+      "original_sha256": "6eeaccfd0c0acf139cd26b228450d5c2b8d8507c0023fca116bb079b1251233b",
+      "original_source_path": "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/docs/hq-integration/20261206-final-source09-preparation/MANAGED-SDK-STATE.md",
+      "path": "MANAGED-SDK-STATE.md",
+      "sha256": "6eeaccfd0c0acf139cd26b228450d5c2b8d8507c0023fca116bb079b1251233b"
     }
   ],
   "native_acceptance": false,

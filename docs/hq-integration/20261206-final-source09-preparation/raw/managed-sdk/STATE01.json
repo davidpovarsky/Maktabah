@@ -1,0 +1,97 @@
+{
+  "app_status": " M Vendor/HanlinSDK\n",
+  "application_head": "2bf288ebceb5a6e4e8c2e6818de964462d2ea18e",
+  "at": "2026-12-06T23:17:07.742517+00:00",
+  "compiled_producer_admission": "PENDING_CURRENT_SOURCE_MATCHING_NATIVE_ACCEPTANCE",
+  "hanlin_application_contract": "package-graph-sdk15-v1",
+  "hanlin_source_mode": "application-v1",
+  "host_status": " M Vendor/HanlinSDK\u0000",
+  "manifest": "Scripts/CI/reviewed-selected15-vendor.inputs.json",
+  "manifest_sha256": "6a723e2b8a57935b9311268c67b666f8a728ab820c80b0fe614ea73706a37bf0",
+  "materialized_sdk_head": "50b69740252c519d46a46ec0e766b17cf25c8064",
+  "materialized_sdk_status": " M Package.swift\n M Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json\n M docs/agent-sdk/unified-package-manifest.json\n",
+  "modified_files": {
+    "Package.swift": {
+      "materialized_bytes": 77597,
+      "materialized_sha256": "edd64f685959e30f862a200011814cf45858c196c0e8c9ac2fe7f0146f6cb939",
+      "tracked_bytes": 93732,
+      "tracked_sha256": "28d3e57a4f938c2bdbff0a5a1fdf2958fef044a29740e4651e0be4759f66183d"
+    },
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": {
+      "materialized_bytes": 6085,
+      "materialized_sha256": "7d5519c036d4bf4e354cb7419f7f15fcece3610bd10acd1fa414201aa99c8b60",
+      "tracked_bytes": 6085,
+      "tracked_sha256": "930fa2685c39e238da2ff557a6653bc7530a5a64edc9166b63dd720b410c01d0"
+    },
+    "docs/agent-sdk/unified-package-manifest.json": {
+      "materialized_bytes": 5871,
+      "materialized_sha256": "92c16f5da155183a5cae9ab2ab6ec88528763fa708d5669092427b7dbc12e0ff",
+      "tracked_bytes": 6645,
+      "tracked_sha256": "641144caa91842ad799c797709fa52eb536dbd0e6abe3de81e37eba4ea6155fa"
+    }
+  },
+  "native_qualified": false,
+  "new_app_build_required": true,
+  "original_complete_verifier_result_sha256": "5fa7927fb004292705d9fcac198e692fc093cc3c4202daaa13679bebb24132f4",
+  "original_hanlin_application": {
+    "keys": [
+      "acceptance",
+      "contractSHA256",
+      "excludedInstallationMetadata",
+      "inventory",
+      "mode",
+      "nativeAcceptance",
+      "nativeManagedSourceSHA256",
+      "originalAppAdmission",
+      "originalInstallationSHA256",
+      "originalNativeInstallationSHA256",
+      "packageName",
+      "products",
+      "profileQualification",
+      "repository",
+      "revision",
+      "schema",
+      "tree"
+    ],
+    "list_counts": {
+      "excludedInstallationMetadata": 3,
+      "products": 15
+    },
+    "scalars": {
+      "acceptance": "ORIGINAL_INSTALLATION_AND_PHYSICAL_SOURCE_INVENTORY_ONLY",
+      "contractSHA256": "982407501c642641a5cba81903634694d1f31854dd586821ff944af3d39d0e01",
+      "mode": "application-v1",
+      "nativeAcceptance": false,
+      "originalAppAdmission": false,
+      "originalInstallationSHA256": "2cb9689a13fb44d4ae45d7f52f613f2fa45b6fcaaff1f74665476b82c82a6863",
+      "originalNativeInstallationSHA256": "8f0a9b2e8ccc67420ce08d2d55b421e02e2312b0dc514a7d376c9107bcab1ee6",
+      "packageName": "HanlinSDK",
+      "repository": "https://github.com/davidpovarsky/hanlin-ai.git",
+      "revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+      "schema": "maktabah-hanlin-original-application-package-graph-v1",
+      "tree": "7d0e745996965a4adb1e2a0cab49ab79d3b7f820"
+    }
+  },
+  "original_hanlin_marker_sha256": "a189e3cd9ce64f865b8fdee2fdd425cbecf2e95caa2d6e0acdb8bcedeacdb239",
+  "original_notebook_sdk": {
+    "keys": [
+      "native_qualified",
+      "package_trees",
+      "physical_source_sha256",
+      "repository",
+      "resource_script",
+      "revision",
+      "tree",
+      "verified_tracked_files"
+    ],
+    "list_counts": {},
+    "scalars": {
+      "native_qualified": false,
+      "repository": "https://github.com/davidpovarsky/notebook-hebrew.git",
+      "revision": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+      "tree": "5431998c1ad020232accb2876abb85f509e99679",
+      "verified_tracked_files": 1004
+    }
+  },
+  "tracked_gitlink": "160000 commit 50b69740252c519d46a46ec0e766b17cf25c8064\tVendor/HanlinSDK"
+}

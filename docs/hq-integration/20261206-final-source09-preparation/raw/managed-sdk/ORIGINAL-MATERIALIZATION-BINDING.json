@@ -1,0 +1,44 @@
+{
+  "all_three_materialized_bytes_match_existing_verifier_receipt": true,
+  "application_head": "2bf288ebceb5a6e4e8c2e6818de964462d2ea18e",
+  "application_status": " M Vendor/HanlinSDK\n",
+  "at": "2026-12-06T23:18:43.084359+00:00",
+  "consumer_claimed_clean": false,
+  "new_application_admission": false,
+  "new_native_acceptance": false,
+  "original_complete_verifier_result_sha256": "5fa7927fb004292705d9fcac198e692fc093cc3c4202daaa13679bebb24132f4",
+  "original_generator_expected_sha256": {
+    "Package.swift": "edd64f685959e30f862a200011814cf45858c196c0e8c9ac2fe7f0146f6cb939",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": "7d5519c036d4bf4e354cb7419f7f15fcece3610bd10acd1fa414201aa99c8b60",
+    "docs/agent-sdk/unified-package-manifest.json": "92c16f5da155183a5cae9ab2ab6ec88528763fa708d5669092427b7dbc12e0ff"
+  },
+  "original_generator_profile_status": "QUALIFIED_ORIGINAL_GENERATOR",
+  "original_generator_receipt_sha256": "e0c1c2ab25d4714918c8428eaa58742fbb4c58e0ff696d9dac3b84bfb1f63dcc",
+  "original_installation_sha256": "2cb9689a13fb44d4ae45d7f52f613f2fa45b6fcaaff1f74665476b82c82a6863",
+  "original_native_installation_sha256": "8f0a9b2e8ccc67420ce08d2d55b421e02e2312b0dc514a7d376c9107bcab1ee6",
+  "original_source_verifier_scope": "ORIGINAL_INSTALLATION_AND_PHYSICAL_SOURCE_INVENTORY_ONLY",
+  "sdk_revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+  "source_state_sha256": "3c2f67be6d49e1941de5401c98bef96da35b74fe1ff159bf4f46b6c74d3ca589",
+  "tracked_gitlink_equals_materialized_sdk_head": true,
+  "tracked_modified_files": {
+    "Package.swift": {
+      "materialized_bytes": 77597,
+      "materialized_sha256": "edd64f685959e30f862a200011814cf45858c196c0e8c9ac2fe7f0146f6cb939",
+      "tracked_bytes": 93732,
+      "tracked_sha256": "28d3e57a4f938c2bdbff0a5a1fdf2958fef044a29740e4651e0be4759f66183d"
+    },
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": {
+      "materialized_bytes": 6085,
+      "materialized_sha256": "7d5519c036d4bf4e354cb7419f7f15fcece3610bd10acd1fa414201aa99c8b60",
+      "tracked_bytes": 6085,
+      "tracked_sha256": "930fa2685c39e238da2ff557a6653bc7530a5a64edc9166b63dd720b410c01d0"
+    },
+    "docs/agent-sdk/unified-package-manifest.json": {
+      "materialized_bytes": 5871,
+      "materialized_sha256": "92c16f5da155183a5cae9ab2ab6ec88528763fa708d5669092427b7dbc12e0ff",
+      "tracked_bytes": 6645,
+      "tracked_sha256": "641144caa91842ad799c797709fa52eb536dbd0e6abe3de81e37eba4ea6155fa"
+    }
+  },
+  "untracked_entries": []
+}

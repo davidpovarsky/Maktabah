@@ -5,7 +5,8 @@
     "installed_exclusively": true,
     "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3"
   },
-  "files_sha256": "9b468be13e116263083f993d2120932a791b1e23b43e54a51c728aa13836d07e",
+  "consumer_claimed_clean": false,
+  "files_sha256": "6048b3ec325794b6f303630e830423ac896bd8e5ad242319927dc35bd03f3958",
   "hq10_controllers": {
     "at": "2026-12-06T23:12:44.605954+00:00",
     "controller_sha256": {
@@ -20,6 +21,7 @@
     "source": "2bf288ebceb5a6e4e8c2e6818de964462d2ea18e",
     "watcher_pid": 27773
   },
+  "managed_sdk_state": "EXACT_ORIGINAL_MATERIALIZATION_WITH_THREE_TRACKED_DIFFERENCES",
   "native_or_UI_or_release_or_TestFlight_accepted": false,
   "new_accepted_product_rows_from_7fb": 17,
   "new_runtime_consumed_derivation_closure": 27,
