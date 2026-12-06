@@ -1,0 +1,37 @@
+{
+  "accepted_product_rows": 32,
+  "compressed_original_input": {
+    "bytes": 7774478,
+    "installed_exclusively": true,
+    "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3"
+  },
+  "files_sha256": "9b468be13e116263083f993d2120932a791b1e23b43e54a51c728aa13836d07e",
+  "hq10_controllers": {
+    "at": "2026-12-06T23:12:44.605954+00:00",
+    "controller_sha256": {
+      "coordinator-template.py": "e44447c6d602eae5074511abf64431ce1a75257a0a991655efa086123f1eff47",
+      "supervise-original-hq-debug-app.py": "567260ef820b89aff28f226bdb3f352bd9b7f5cfde5526c250b5f3f7f1333fc3",
+      "wait-for-original-preparation-capacity.py": "1e627fce9df6731e852340e1929cbca9c81746e8080bca987e1a018c5e5ff998"
+    },
+    "initial_preparation_admitted_by_original_supervisor_pending": true,
+    "metadata_lease_closed": "2245d902d87256e69de86b5e",
+    "out": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-10",
+    "product_source": "7e9909992589ce51a06dc3937a110fb9235f3a84",
+    "source": "2bf288ebceb5a6e4e8c2e6818de964462d2ea18e",
+    "watcher_pid": 27773
+  },
+  "native_or_UI_or_release_or_TestFlight_accepted": false,
+  "new_accepted_product_rows_from_7fb": 17,
+  "new_runtime_consumed_derivation_closure": 27,
+  "ordered_original_profile_input_count": 115,
+  "original_full_source_result_sha256": "5fa7927fb004292705d9fcac198e692fc093cc3c4202daaa13679bebb24132f4",
+  "prepared_branch": "otz/resume-native-7e990999-e4c21e0a",
+  "prepared_checkout_sha": "2bf288ebceb5a6e4e8c2e6818de964462d2ea18e",
+  "prepared_manifest_sha256": "a484bb20c4ab5b797b5c99660bd2a43edeef67b814da499a7cf57216964f36f6",
+  "published_product_source": "7e9909992589ce51a06dc3937a110fb9235f3a84",
+  "retained_dd_inode": 29752340,
+  "source_phase_finished": "2026-12-06T23:08:52.128807+00:00",
+  "source_phase_lease": "c79e0c8958e122b21cd7c8b1",
+  "source_phase_started": "2026-12-06T22:56:35.922051+00:00",
+  "source_review_sha256": "d828e02a526ba24a4d65647190da0da9d0d25f62a5ca769ee4e08cc8807bbaea"
+}

@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-06T23:08:49.205690+00:00",
+  "free_bytes": 5046788096,
+  "own_child_pid": 27125,
+  "own_phase": "original-full-source-verifier",
+  "own_pid": 1032,
+  "peer_estimates": [
+    {
+      "child_pid": 27125,
+      "estimate_incremental_bytes": 268435456,
+      "job_key": "c79e0c8958e122b21cd7c8b1",
+      "pid": 1032,
+      "workspace": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer"
+    }
+  ],
+  "required_original_floor_bytes": 4563402752,
+  "status": "ORIGINAL_FLOOR_AVAILABLE"
+}

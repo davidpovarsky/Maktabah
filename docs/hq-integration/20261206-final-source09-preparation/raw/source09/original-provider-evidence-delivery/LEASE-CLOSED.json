@@ -1,0 +1,21 @@
+{
+  "workspace": "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/compressed-input-delivery01",
+  "workspace_lock_key": "2aa0fc2c793236b5483857a8.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "original-study-compressed-input-delivery-e4c21e0a-01",
+  "job_key": "827e1fb973c15829270b9bb6",
+  "package_key": "0819c1597bf8e9e9ade876bb",
+  "derived": "/Users/m1/caches/managed/derived/827e1fb973c15829270b9bb6",
+  "sources": "/Users/m1/caches/managed/sources/827e1fb973c15829270b9bb6",
+  "packages": "/Users/m1/caches/managed/packages/0819c1597bf8e9e9ade876bb",
+  "state": "finished",
+  "pid": 94540,
+  "child_pid": null,
+  "started": "2026-12-06T22:44:09.258679+00:00",
+  "estimate_incremental_bytes": 0,
+  "before_bytes": 7495999488,
+  "command_kind": "original-evidence-file-delivery",
+  "finished": "2026-12-06T22:44:09.417398+00:00",
+  "exit_code": 0,
+  "after_bytes": 7488110592
+}

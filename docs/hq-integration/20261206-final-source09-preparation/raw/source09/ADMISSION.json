@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-06T22:56:36.031404+00:00",
+  "current_source_only_bytes": 268435456,
+  "free_bytes": 8200843264,
+  "future_compiler_admitted": false,
+  "future_compiler_forecast_bytes": 10737418240,
+  "original_contract": "Source-only custody/fetch/metadata uses measured256MiB +4GiB OS +actual peers. Original resolver5GiB and warm compiler10GiB are separate future phases and are not admitted here.",
+  "os_margin_bytes": 4294967296,
+  "peers": [
+    {
+      "child_pid": null,
+      "derived": "/Users/m1/caches/managed/derived/09766e848937b7dc1953ba8a",
+      "estimate_incremental_bytes": 67108864,
+      "job_key": "09766e848937b7dc1953ba8a",
+      "owner": "/root/build_release",
+      "package_key": "9949ce04b0374512b5b88fc5",
+      "packages": "/Users/m1/caches/managed/packages/9949ce04b0374512b5b88fc5",
+      "pid": 1017,
+      "profile": "otz-source09-launch01-e4c21e0a",
+      "project": "Maktabah / Otzaria",
+      "scope": "Launch exclusive actual256Mi source09 supervisor; original5Gi/10Gi native phases remain separate",
+      "source": "7e9909992589ce51a06dc3937a110fb9235f3a84",
+      "sources": "/Users/m1/caches/managed/sources/09766e848937b7dc1953ba8a",
+      "started": "2026-12-06T22:56:34.885946+00:00",
+      "state": "running",
+      "workspace": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/warm-source-preparation09-launch01",
+      "workspace_lock_key": "3e361013521f44aead8021de.workspace.lock"
+    },
+    {
+      "before_bytes": 8318271488,
+      "child_pid": 98055,
+      "derived": "/Users/m1/caches/managed/derived/e3550f5715301b02eaed04de",
+      "ephemeral": false,
+      "estimate_incremental_bytes": 3221225472,
+      "job_key": "e3550f5715301b02eaed04de",
+      "package_key": "d01f5ec1f95b0485c973c839",
+      "packages": "/Users/m1/caches/managed/packages/d01f5ec1f95b0485c973c839",
+      "pid": 98053,
+      "profile": "hanlin-integrated-ios27",
+      "project": "HanlinAI",
+      "sources": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de",
+      "started": "2026-12-06T22:53:12.219172+00:00",
+      "state": "running",
+      "workspace": "/Users/m1/builds/hanlin-integration-release-7d404929/source",
+      "workspace_lock_key": "288acbbea94b2ee2a3e6bd71.workspace.lock"
+    }
+  ],
+  "process_references": [],
+  "required_bytes": 7851737088
+}

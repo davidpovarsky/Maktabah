@@ -1,0 +1,51 @@
+{
+  "status": "EXACT_ORIGINAL_COMPRESSED_EVIDENCE_DELIVERED_NOT_RUNTIME_ACCEPTANCE",
+  "at": "2026-12-06T22:44:09.416829+00:00",
+  "sourceWitness": "03d6e4fb1b8026d0495069958972b5e28944222a",
+  "actualDerivationSource": "8e7f12845a3880c773a8245988d43c6ad681f9c8",
+  "actualDerivationResultSHA256": "5dfe6ac9ceebefe3d5972c1eae4f514600c4446380572ff87a69b1cb5bd513bb",
+  "originalEncryptedArchive": {
+    "bytes": 4433119550,
+    "sha256": "0f32327615302fa46d357205a4df246a2c2fdd344851ac9035dcf06c48ced156",
+    "recoveryReceiptSHA256": "5f6a760f73d0dc78b5267313c09a4af7c0248f71d5a4a839bb5faf6b5a1217c1"
+  },
+  "retainedFreshArchive": {
+    "path": "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/source/docs/hq-integration/20261206-original-provider-derivation/DERIVATION-RAW.tgz",
+    "bytes": 9253220,
+    "sha256": "9a635280e539af0cb60d3466432782338acbde0280a28a1dc467696fa5a5a50e",
+    "manifestSHA256": "12ed5d23bbac2631e8ad66f0014bee1e8c75e6caa0fc575f61abbfd4f1b49fdb",
+    "member": {
+      "bytes": 7774478,
+      "path": "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/otzaria-official-miniTest10.db.zst",
+      "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3"
+    }
+  },
+  "originalPartial": {
+    "path": "Tests/HQ/study-layout/original-provider-pack-46ff/source-inputs/partial-original-provider-cases-extended-native.json",
+    "bytes": 73525,
+    "sha256": "16dd91e196e44a39420978b580c0e375ec14a51acc6966c1ced385aad4f0824d",
+    "evidence": [
+      {
+        "bytes": 7774478,
+        "relativePath": "otzaria-official-miniTest10.db.zst",
+        "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3"
+      }
+    ]
+  },
+  "delivered": {
+    "path": "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/compressed-input-delivery01/otzaria-official-miniTest10.db.zst",
+    "bytes": 7774478,
+    "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3",
+    "stat": {
+      "dev": 16777231,
+      "inode": 32715538,
+      "mtime_ns": 1796597049380041789,
+      "mode": 33188
+    }
+  },
+  "intendedConsumerRelativePath": "Tests/HQ/study-layout/original-provider-pack-46ff/source-inputs/otzaria-official-miniTest10.db.zst",
+  "consumerMutated": false,
+  "recipeOrProviderReplayed": false,
+  "nativeUIAcceptance": false,
+  "lease": "827e1fb973c15829270b9bb6"
+}

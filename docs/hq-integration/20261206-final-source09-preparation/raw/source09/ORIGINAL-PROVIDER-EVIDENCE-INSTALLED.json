@@ -1,0 +1,18 @@
+{
+  "attributes": "Tests/HQ/study-layout/original-provider-pack-46ff/source-inputs/otzaria-official-miniTest10.db.zst: text: unset\n",
+  "bytes": 7774478,
+  "created_exclusively": true,
+  "ignore_observation": ".gitignore:48:*.db.zst\tTests/HQ/study-layout/original-provider-pack-46ff/source-inputs/otzaria-official-miniTest10.db.zst\n",
+  "native_or_UI_acceptance": false,
+  "no_case_manifest_or_producer_edit": true,
+  "original_partial_sha256": "16dd91e196e44a39420978b580c0e375ec14a51acc6966c1ced385aad4f0824d",
+  "path": "Tests/HQ/study-layout/original-provider-pack-46ff/source-inputs/otzaria-official-miniTest10.db.zst",
+  "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3",
+  "source": "7e9909992589ce51a06dc3937a110fb9235f3a84",
+  "source_receipts": {
+    "ADMISSION.json": "f71b86f2c3f6df54a66067b8a3f9644927043370144d013dde409aa6350be986",
+    "CUSTODY.json": "dd54018aa3f7028d02ff8c81c591f93388c72a590d9853f97983cc0ce21f27ea",
+    "LEASE-CLOSED.json": "4adf578e557f8b44481b1487cc56f1d37ef465e42bae7f14016c3e2838850ec5"
+  },
+  "source_status_unchanged": true
+}

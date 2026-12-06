@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-06T23:12:44.604021+00:00",
+  "controller_changes": "Only attempt/profile names and exact source/result/review bindings. Metadata staging permits the unchanged watcher to observe original5GiB preparation capacity; no native phase is admitted by staging.",
+  "controller_sha256": {
+    "coordinator-template.py": "e44447c6d602eae5074511abf64431ce1a75257a0a991655efa086123f1eff47",
+    "supervise-original-hq-debug-app.py": "567260ef820b89aff28f226bdb3f352bd9b7f5cfde5526c250b5f3f7f1333fc3",
+    "wait-for-original-preparation-capacity.py": "1e627fce9df6731e852340e1929cbca9c81746e8080bca987e1a018c5e5ff998"
+  },
+  "free_bytes": 5803425792,
+  "native_preparation_admitted": false,
+  "original_compiler_bytes": 10737418240,
+  "original_controller_sha256": {
+    "coordinator-template.py": "04cb1cbee85a2360a7a8a7394b0b251c4222062ce02897778a8a9d714b813326",
+    "supervise-original-hq-debug-app.py": "908f3c37cbc4a6b15cd6365fbca71ed8d79421d04737053d62783f51a5d205df",
+    "wait-for-original-preparation-capacity.py": "7bb14a8c05f8f4f994beadd3434f2fdf5f76f4fdbe3e4066c3d260daaba2b41e"
+  },
+  "original_preparation_bytes": 5368709120,
+  "os_margin_bytes": 4294967296,
+  "peer_leases": [],
+  "prepared_source": "2bf288ebceb5a6e4e8c2e6818de964462d2ea18e",
+  "prior_hq09_closed_result_sha256": "0523e355d6abefc2a53b885a57dde918bf28799058dc547785607185beecf463",
+  "required_metadata_bytes": 4362076160,
+  "retained_dd_inode": 29752340,
+  "source09_result_sha256": "66527f9e64e216a170536c35075a2ee30b39b1366f010c38114f368f201b7411",
+  "source09_verifier_sha256": "5fa7927fb004292705d9fcac198e692fc093cc3c4202daaa13679bebb24132f4",
+  "source_product": "7e9909992589ce51a06dc3937a110fb9235f3a84",
+  "source_review_sha256": "d828e02a526ba24a4d65647190da0da9d0d25f62a5ca769ee4e08cc8807bbaea",
+  "spec_sha256": "cd9bd2ec65a99f204d02ffa6ad76aaeb57989d62ed32f370e0868923d3e43d52"
+}

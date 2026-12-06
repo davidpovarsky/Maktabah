@@ -1,0 +1,23 @@
+{
+  "child_pid": null,
+  "derived": "/Users/m1/caches/managed/derived/2245d902d87256e69de86b5e",
+  "estimate_incremental_bytes": 0,
+  "exit_code": 0,
+  "finished": "2026-12-06T23:12:44.604314+00:00",
+  "free_bytes": 5803425792,
+  "job_key": "2245d902d87256e69de86b5e",
+  "owner": "/root/build_release",
+  "package_key": "969daf47d2fb9ff1516ddc94",
+  "packages": "/Users/m1/caches/managed/packages/969daf47d2fb9ff1516ddc94",
+  "pid": 27766,
+  "profile": "otz-hq10-controller-materialization-e4c21e0a",
+  "project": "Maktabah / Otzaria",
+  "required_bytes": 4362076160,
+  "scope": "Metadata-only HQ10 controller materialization and watcher handoff; no original native preparation admission",
+  "source": "2bf288ebceb5a6e4e8c2e6818de964462d2ea18e",
+  "sources": "/Users/m1/caches/managed/sources/2245d902d87256e69de86b5e",
+  "started": "2026-12-06T23:12:44.602886+00:00",
+  "state": "finished",
+  "workspace": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-10",
+  "workspace_lock_key": "c2da6a85f23a3476b3d4ed2e.workspace.lock"
+}

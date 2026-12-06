@@ -1,0 +1,188 @@
+{
+  "RESOURCE-GUARD-OBSERVATION.json": {
+    "at": "2026-12-06T23:07:37.621121+00:00",
+    "free_bytes": 5067743232,
+    "own_child_pid": 17340,
+    "own_phase": "original-full-source-verifier",
+    "own_pid": 1032,
+    "peer_estimates": [
+      {
+        "child_pid": 17340,
+        "estimate_incremental_bytes": 268435456,
+        "job_key": "c79e0c8958e122b21cd7c8b1",
+        "pid": 1032,
+        "workspace": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer"
+      }
+    ],
+    "required_original_floor_bytes": 4563402752,
+    "status": "ORIGINAL_FLOOR_AVAILABLE"
+  },
+  "at": "2026-12-06T23:07:42.124796+00:00",
+  "free_bytes": 5067112448,
+  "git_common": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/.git",
+  "new_or_modified_pack_files": [
+    {
+      "allocated_bytes": 24576,
+      "birthtime": 1796597809.7720969,
+      "bytes": 24088,
+      "created_since_phase": true,
+      "modified_since_phase": true,
+      "mtime": 1796597809.7722766,
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/.git/objects/pack/pack-6b866d0aeb2c76d09cb1d71860e5dec3138422cb.idx"
+    },
+    {
+      "allocated_bytes": 32837632,
+      "birthtime": 1796597808.5405529,
+      "bytes": 32836500,
+      "created_since_phase": true,
+      "modified_since_phase": true,
+      "mtime": 1796597809.7720084,
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/.git/objects/pack/pack-6b866d0aeb2c76d09cb1d71860e5dec3138422cb.pack"
+    },
+    {
+      "allocated_bytes": 4096,
+      "birthtime": 1796597807.619781,
+      "bytes": 2172,
+      "created_since_phase": true,
+      "modified_since_phase": true,
+      "mtime": 1796597807.6198478,
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/.git/objects/pack/pack-82b13c5889f980b8b6843782d6f37316b2f39faa.rev"
+    },
+    {
+      "allocated_bytes": 4096,
+      "birthtime": 1796597809.7725346,
+      "bytes": 3340,
+      "created_since_phase": true,
+      "modified_since_phase": true,
+      "mtime": 1796597809.7726233,
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/.git/objects/pack/pack-6b866d0aeb2c76d09cb1d71860e5dec3138422cb.rev"
+    },
+    {
+      "allocated_bytes": 192512,
+      "birthtime": 1796597807.5124993,
+      "bytes": 190015,
+      "created_since_phase": true,
+      "modified_since_phase": true,
+      "mtime": 1796597807.619043,
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/.git/objects/pack/pack-82b13c5889f980b8b6843782d6f37316b2f39faa.pack"
+    },
+    {
+      "allocated_bytes": 4096,
+      "birthtime": 1796597807.620009,
+      "bytes": 82,
+      "created_since_phase": true,
+      "modified_since_phase": true,
+      "mtime": 1796597807.6366577,
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/.git/objects/pack/pack-82b13c5889f980b8b6843782d6f37316b2f39faa.promisor"
+    },
+    {
+      "allocated_bytes": 16384,
+      "birthtime": 1796597807.6192827,
+      "bytes": 15912,
+      "created_since_phase": true,
+      "modified_since_phase": true,
+      "mtime": 1796597807.6195707,
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/.git/objects/pack/pack-82b13c5889f980b8b6843782d6f37316b2f39faa.idx"
+    },
+    {
+      "allocated_bytes": 69632,
+      "birthtime": 1796597809.7753131,
+      "bytes": 67404,
+      "created_since_phase": true,
+      "modified_since_phase": true,
+      "mtime": 1796597809.7793431,
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/.git/objects/pack/pack-6b866d0aeb2c76d09cb1d71860e5dec3138422cb.promisor"
+    }
+  ],
+  "nonvendor_tracked_files": {
+    "created_since_start_allocated_bytes": 52412416,
+    "created_since_start_count": 1318,
+    "created_since_start_logical_bytes": 49656891,
+    "existing_allocated_bytes": 1009377280,
+    "existing_count": 26908,
+    "existing_logical_bytes": 948149126,
+    "new_large_files": [
+      {
+        "allocated_bytes": 1060864,
+        "bytes": 1057857,
+        "path": "Maktabah.xcodeproj/project.pbxproj"
+      },
+      {
+        "allocated_bytes": 8605696,
+        "bytes": 8603225,
+        "path": "docs/hq-integration/20261206-glog-original-namespace-repair/raw/hq09/result.json.gz"
+      },
+      {
+        "allocated_bytes": 1073152,
+        "bytes": 1071849,
+        "path": "docs/hq-integration/20261206-glog-original-namespace-repair/raw/hq09/simulator-build-for-testing.log.gz"
+      },
+      {
+        "allocated_bytes": 9256960,
+        "bytes": 9253220,
+        "path": "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-RAW.tgz"
+      },
+      {
+        "allocated_bytes": 7364608,
+        "bytes": 7361210,
+        "path": "docs/hq-integration/20261206-reader-toc-restoration/RAW-EVIDENCE.tgz"
+      },
+      {
+        "allocated_bytes": 2777088,
+        "bytes": 2775328,
+        "path": "docs/hq-integration/20261206-reader-toc-restore-refusal/RAW-REFUSAL-EVIDENCE.tgz"
+      },
+      {
+        "allocated_bytes": 6803456,
+        "bytes": 6800827,
+        "path": "docs/hq-integration/20261206-root-operations-custody/mac-records/scaleway-mac/otz-study-original-provider-recovery-e4c21e0a-01/archive-discovery01/otzaria-unified-study-release-20261129.tar.zst.manifest.txt"
+      }
+    ]
+  },
+  "pack_summary": {
+    "allocated_bytes": 91435008,
+    "file_count": 84,
+    "modified_since_phase_allocated_bytes": 33153024,
+    "new_since_phase_allocated_bytes": 33153024
+  },
+  "scope": "Metadata-only attribution; birthtime identifies files created during this phase, not exclusive ownership if shared",
+  "source_logs": {
+    "commit-prepared-source-metadata.log": {
+      "allocated_bytes": 4096,
+      "bytes": 189
+    },
+    "fetch-final-frozen-source.log": {
+      "allocated_bytes": 4096,
+      "bytes": 127
+    },
+    "original-full-source-verifier.log": {
+      "allocated_bytes": 0,
+      "bytes": 0
+    },
+    "original-provider-input-readiness.log": {
+      "allocated_bytes": 4096,
+      "bytes": 751
+    },
+    "original-source-preparer.log": {
+      "allocated_bytes": 4096,
+      "bytes": 224
+    },
+    "resource-guard.stdout.log": {
+      "allocated_bytes": 0,
+      "bytes": 0
+    },
+    "restore-original-canonical-inputs.log": {
+      "allocated_bytes": 0,
+      "bytes": 0
+    },
+    "stage-prepared-source-metadata.log": {
+      "allocated_bytes": 0,
+      "bytes": 0
+    },
+    "switch-final-frozen-source.log": {
+      "allocated_bytes": 4096,
+      "bytes": 82
+    }
+  },
+  "source_phase_start": "2026-12-06T22:56:35.922051+00:00"
+}

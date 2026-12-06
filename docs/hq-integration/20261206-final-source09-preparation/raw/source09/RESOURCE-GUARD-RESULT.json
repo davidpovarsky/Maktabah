@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-06T23:06:56.838029+00:00",
+  "finished": "2026-12-06T23:08:54.286230+00:00",
+  "guard_pid": 22607,
+  "maximum_observation_seconds": 1800,
+  "original_os_floor_bytes": 4294967296,
+  "scope": "Read-only live original floor observation; pause only the verified owned process group if breached, preserving lease, source, partial logs and custody",
+  "source_phase_estimate_bytes": 268435456,
+  "source_supervisor_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/warm-source-preparation09.py",
+  "source_supervisor_pid": 1032,
+  "source_supervisor_sha256": "8bd8fe3985364eca117c2acce43fcd9a8328412cd7e9aeca52cb67086b19b1b4",
+  "status": "ORIGINAL_SOURCE_PHASE_CLOSED_NO_PAUSE"
+}

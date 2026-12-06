@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-06T23:12:44.605954+00:00",
+  "controller_sha256": {
+    "coordinator-template.py": "e44447c6d602eae5074511abf64431ce1a75257a0a991655efa086123f1eff47",
+    "supervise-original-hq-debug-app.py": "567260ef820b89aff28f226bdb3f352bd9b7f5cfde5526c250b5f3f7f1333fc3",
+    "wait-for-original-preparation-capacity.py": "1e627fce9df6731e852340e1929cbca9c81746e8080bca987e1a018c5e5ff998"
+  },
+  "initial_preparation_admitted_by_original_supervisor_pending": true,
+  "metadata_lease_closed": "2245d902d87256e69de86b5e",
+  "out": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-10",
+  "product_source": "7e9909992589ce51a06dc3937a110fb9235f3a84",
+  "source": "2bf288ebceb5a6e4e8c2e6818de964462d2ea18e",
+  "watcher_pid": 27773
+}

@@ -1,0 +1,31 @@
+{
+  "files": {
+    "Scripts/CI/final-integration-source.inputs.json": {
+      "bytes": 665928,
+      "sha256": "a484bb20c4ab5b797b5c99660bd2a43edeef67b814da499a7cf57216964f36f6"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": {
+      "bytes": 5359,
+      "sha256": "b166e1aff7978d2dc30cc4320b466ab9fe92d61a0b7c9315cce7bc845e8e2f1d"
+    },
+    "Scripts/CI/hq-stage2-otzaria-test-additions.json": {
+      "bytes": 47620,
+      "sha256": "2639e70336b2652e8108c51014f47df8b936f625eaa1b6476b20c014fa7abeab"
+    },
+    "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+      "bytes": 41594,
+      "sha256": "532b8005b37585139ed18eff4b91f98aad19c41974cd8fc7db8c2ea539261d40"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "bytes": 46040,
+      "sha256": "74b85cc32597975476ee9a11f87ec8f7466a90ba3d2d7120de74d837cd16068a"
+    },
+    "Tests/HQ/system-integration/release/phase-source/r5-prepared.json": {
+      "bytes": 51655,
+      "sha256": "a3d2fc748ae01fb0def1705d191f30972604f7481a2fb09a980b5e9e5aacc987"
+    }
+  },
+  "native_build_accepted": false,
+  "review_sha256": "d828e02a526ba24a4d65647190da0da9d0d25f62a5ca769ee4e08cc8807bbaea",
+  "source": "7e9909992589ce51a06dc3937a110fb9235f3a84"
+}
