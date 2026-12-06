@@ -1,0 +1,813 @@
+{
+  "schema": "otzaria-editor-unavailable-close-final/v1",
+  "source": "88631018bd874af49ff352686c076c945d3a2c6a",
+  "observationSource": "e3376a4ebd1b7bcf5136145ff2307e6727d5a40b",
+  "productSHA256": {
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift": "a41be47476a1be76097a16c96a04fbdec84825ef4209c7b5e5640714bc464a80",
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift": "d785f2389474bd84a096a5c06e9d5644e8ee0a04c47ce22c0743e0c7968bf527",
+    "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift": "fd96fb1608f8d52683727388bbc5f50cf692c66e08b8eaff6774230803b71396"
+  },
+  "nativeReplayed": false,
+  "files": [
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/HANDOFF.md",
+      "bytes": 10397,
+      "sha256": "75deb0bed8c7facd8538ca9f1aec3341bf2ebb656207d322fde1ad1ebafc159f"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/LOCALIZATION-REVIEW.json",
+      "bytes": 3896,
+      "sha256": "7d323aaf9aed7eb0edfaaa138b6a839fbdbd4906779acd2de544e019ffeef5bd"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/NATIVE-LOCAL-READBACK.json",
+      "bytes": 2224,
+      "sha256": "fc891e3461551ef9b50572b1d340cb2894f7594aaa2f11e3c4cdad38bbfe63ac"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/NATIVE-RAW-EVIDENCE.tar.gz",
+      "bytes": 290464,
+      "sha256": "7a59e2e59dff409edf675e3eb32cd3b6abc609d5902e2e8fe4529e2f27f5ce76"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/NATIVE-RAW-MANIFEST.json",
+      "bytes": 29857,
+      "sha256": "b51894f9ea80e49c03a45514ac43aa907f5e69caa9944235cf27f3d15486c2a1"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/NATIVE-TRANSPORT-READBACK.json",
+      "bytes": 444,
+      "sha256": "ab4dbfb1c470b4476740f3197d2b41492b8e2c7095f71e7c67876809255a8d29"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/OBSERVATION-LOCAL-READBACK.json",
+      "bytes": 1925,
+      "sha256": "c909d6528627a6682702f0ef4249e98c559487eeb959d4bc71592115fa45e033"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/OBSERVATION-RAW-EVIDENCE.tar.gz",
+      "bytes": 291803,
+      "sha256": "16c52224a98775cba37179c478f67b6fa574ce60b0a29dbca838825aa2cbd7e2"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/OBSERVATION-RAW-MANIFEST.json",
+      "bytes": 16144,
+      "sha256": "3afe23b5d1bb24058ca7a823ffb4f43e1ba6485719e453d8b5821183b10d7166"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/OBSERVATION-SOURCE-BINDING.json",
+      "bytes": 2403,
+      "sha256": "ff382befc365296193187d22e58f7e6530c24113e695f054de03a3a71f538a11"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/OBSERVATION-TRANSPORT-READBACK.json",
+      "bytes": 403,
+      "sha256": "04fcc9a56d8bd7b3c7bfd78bf3abee9fbb8a1b0f93e13b9d316f01eea98fd792"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/OWNERSHIP-INTAKE.json",
+      "bytes": 94433,
+      "sha256": "2bf76cbdab711bf847d237a8bed2ab608d3713ead3a43e31315d0d72ef97a6ef"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/PREPARATION-FAILURES.json",
+      "bytes": 10579,
+      "sha256": "c705cc2bc666ed0cf77d0ea944cd1fdd51bc887f812547d8b5cceee1672a6660"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/PRODUCT.diff",
+      "bytes": 13597,
+      "sha256": "12c43500cadaf7964c782190e80c5d9723c722b858ddfb98ce5fec33fd2378a9"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/README.md",
+      "bytes": 3774,
+      "sha256": "8b5cb7374f55f225eb6f9b5e774be804070e880f850f3b6eceaebff941096eab"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/SOURCE-PREPARATION.json",
+      "bytes": 1423,
+      "sha256": "4875dc37331902ce87ff85d83d5747ca1dbb0eb8c54e5e74001bd913a8f44bb4"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/UPSTREAM-PROVENANCE.json",
+      "bytes": 481,
+      "sha256": "ab2f65ab2e023ba3d94d5a0eed27a056e41703eab7982bcaf1633956f28444b4"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/ADMISSION01.json",
+      "bytes": 2502,
+      "sha256": "624e17a29dad8088ea54a18d06b954199d00858cd2f6661f0a21c7602a9602b1"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/ADMITTED01.json",
+      "bytes": 344,
+      "sha256": "6659d58913195801ce887c8e20554eab0a43b773d8504f5336fc6ee659456f8e"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/NATIVE-COMMAND01.json",
+      "bytes": 468,
+      "sha256": "97d9c57ae81130b50899c79c39ee525516767041a7cfdd755778f5d859459430"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/NATIVE-CONTROLLER01.json",
+      "bytes": 687,
+      "sha256": "acafe5f71a56af68aaddddb27f4b0c0adbd0255288bdc067ce417889aa954212"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/NATIVE-SUPERVISOR01.py",
+      "bytes": 7325,
+      "sha256": "085ec10ad99de8235f71eaf8ef1bf7950fc9538c922735079f5791f522f6e70d"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/PREPARATION01.json",
+      "bytes": 478,
+      "sha256": "5c788b772198485ddac65ae02bca5f65faecfc92d7761ada85b5e5de183e0ef9"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/01.stdout",
+      "bytes": 82,
+      "sha256": "fb0a8d631b67099ad560a4049393c71f84a0fce8ee0745cbb5744d24f51197bc"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/02.stdout",
+      "bytes": 87,
+      "sha256": "95ff81f2a746f323f6969b2d21660b49412351b4acce8d2f1c1218c94f2d4e77"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/03.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/03.stdout",
+      "bytes": 96,
+      "sha256": "9a6ed82269e14132ad433bb167730dcea53577c9a6f8eced5c032ec3a740ad46"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/04.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/04.stdout",
+      "bytes": 81,
+      "sha256": "c46f25780e2d0b896615ff7ed2eb0c1a02ac76c85215a7dd8afaa72c09278440"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/05.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/05.stdout",
+      "bytes": 86,
+      "sha256": "52ec006d19ee79a32b037b71917b6f8f765b201d826c05cc77e8740640cb8074"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/06.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/06.stdout",
+      "bytes": 95,
+      "sha256": "470f8a131fc90a0febed17014873caf49ede07b12485c03cfd017736719004e1"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/07.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/07.stdout",
+      "bytes": 76,
+      "sha256": "3796058712b3c8ac7b7c56e619b3e4f3c32250029df9fa2d19ef7ce6fe166b67"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/08.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/08.stdout",
+      "bytes": 68,
+      "sha256": "1492f5fea6665a6d12ff61de6aaafc640bdad03763aae432722eac2978d6bcc5"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/09.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/09.stdout",
+      "bytes": 70,
+      "sha256": "e9a7ad8aa383028c0c6890213cc920608ba6f039546155a3e9e817aa80c92feb"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/10.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/10.stdout",
+      "bytes": 71,
+      "sha256": "84d7228b3b0198e6f858da8d338203c00b0c20bf9ee4ee20565ea16c575bb094"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/11.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/11.stdout",
+      "bytes": 76,
+      "sha256": "e370f7bce593f0d51c0bcce2c7c654f3af54df99f4fb156b5f1583d3cd1a85fa"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/12.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/12.stdout",
+      "bytes": 82,
+      "sha256": "628fb2abd6b80e6ef9e19d298a043d2220101a4c0f4e5c8b97b2cecf011353b5"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/13.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/13.stdout",
+      "bytes": 90,
+      "sha256": "7f89a8b6ef2b8f1a2c3ba8b6736c0b60910a53d9fd5d53ca5b55a1f54eeb6d87"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/14.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/14.stdout",
+      "bytes": 95,
+      "sha256": "cf7b4600ba11875b3d0a54ee77a38a8ccaad04b7e0f1df444d4a4c0d11112268"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/15.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/15.stdout",
+      "bytes": 104,
+      "sha256": "edeae4ebac072b26c47a2608fc0f417fd4e1a2afb3cb98912ac39da76cabfbfa"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/16.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/16.stdout",
+      "bytes": 89,
+      "sha256": "648ebed6ab07f1d846292fd9b1032a4bbebfa7025300cb066bfccdb77869cadd"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/17.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/17.stdout",
+      "bytes": 94,
+      "sha256": "61804d707e573cb85a34bebfc8247dd0c56c324dcd2a34835d02a74e81d62d7d"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/18.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/18.stdout",
+      "bytes": 103,
+      "sha256": "3db8052ef6e20ccc1f00aece8b32c708e6eab4ebba2e90e6f54b5e0a8348af46"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/19.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/19.stdout",
+      "bytes": 84,
+      "sha256": "8e3c523f285c4804a7586ae398bb4bdc021a23cc505622c5bc5a6369d2a32e9a"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/20.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/20.stdout",
+      "bytes": 76,
+      "sha256": "ffbb204ba2f3a47627ed1d133cfa182691e4dff8fc890113dd179b0f0b189e28"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/21.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/21.stdout",
+      "bytes": 78,
+      "sha256": "4662c0fa2dd5dc0be2c59e66e36edd60aebc6f7891af2360abaf3609180cb1c2"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/22.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/22.stdout",
+      "bytes": 79,
+      "sha256": "bdc12a61211e439771f8311b639ea5010881f6b6d164136b19e570b14fce7d96"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/23.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/23.stdout",
+      "bytes": 92,
+      "sha256": "dd0b6d5dda834cc1d10dc9bd0dec457dea9c70668c72ce693d7079c1cb180962"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/24.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/24.stdout",
+      "bytes": 96,
+      "sha256": "f30ba54f89f63dee479ec0de1e007c35c20c17de1db3a886867df92b5540b78e"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/25.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/25.stdout",
+      "bytes": 92,
+      "sha256": "eda9744451a5f8a510cdea88cf4a5b861e6db05b9727271d2d84d443b42af6ec"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/26.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/26.stdout",
+      "bytes": 77,
+      "sha256": "7650c791ec7b261f0f0e63e10cfa8785d77788ced1166535338c3cbbf841fa0d"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/27.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/27.stdout",
+      "bytes": 84,
+      "sha256": "ec5b0dbf9042558a6042cbf210247d8c7b85c2f9b030c3cfe9af3d94f06fc09e"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/28.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/28.stdout",
+      "bytes": 87,
+      "sha256": "ad2b77faae6cdb4cbc2128d8bdfc0f9441c5fc2f89aeb349b214552189191eaa"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/29.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/29.stdout",
+      "bytes": 94,
+      "sha256": "548d7a46d3ba1b6fabbc2821e538eb2fad17c752d10cdef83ef86f90ccc057d7"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/30.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/30.stdout",
+      "bytes": 90,
+      "sha256": "91517ef63d153e16f5db352f6dae23d3d68e152a2379525fac7ed0877aca46c9"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/31.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/31.stdout",
+      "bytes": 95,
+      "sha256": "e1d6002432589826802a4429db7c4f7ac44d225b1fc407ab31cccd1226d04666"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/32.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/32.stdout",
+      "bytes": 104,
+      "sha256": "a877c921164ad3f1a05c68c16ba90ec8fc5f7525c87379217e405b6f84d77a07"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/33.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/33.stdout",
+      "bytes": 89,
+      "sha256": "a9b4539532250a90ba379805553444e64d4fbaa5c6a7265ae412a8f9da741504"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/34.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/34.stdout",
+      "bytes": 94,
+      "sha256": "48b11b2f5125d6b6077b65fd742ecbb6b1dd30843d024b9e9d92cdb4591cfcfd"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/35.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/35.stdout",
+      "bytes": 103,
+      "sha256": "4c022e9295f4249a0b981c99b98cfd106de6aac80d52902b998bdfd881fb0973"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/36.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/36.stdout",
+      "bytes": 84,
+      "sha256": "5997a9dd0b49e223ecd017b7e6f6d5dce98d1c7984bca0d63fc19ee0744a9c6d"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/37.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/37.stdout",
+      "bytes": 76,
+      "sha256": "5c371f2e157463a9652aa1902925e0b6643aa8d0374339a4fa05f04b805afb5d"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/38.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/38.stdout",
+      "bytes": 78,
+      "sha256": "2148073c36a76631a9c6b986719215096c9247c80e5229f469ebb527948a8d7c"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/39.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/39.stdout",
+      "bytes": 79,
+      "sha256": "b29ed46e983a7a517eb92424459b2bc1f2d783564e08085f7a1dfd7239f6eefd"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/40.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/40.stdout",
+      "bytes": 92,
+      "sha256": "6b679bf60e8619adfbfaeb87a40d7b6da3a665d80dd288259d00190effa0d25e"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/41.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/41.stdout",
+      "bytes": 96,
+      "sha256": "a3d28b0218d73577c1463469e517afea5c2171b59e7c668785d01b5f45de7bb0"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/42.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/42.stdout",
+      "bytes": 92,
+      "sha256": "accc15b0f1003a1325f66a059b48419e39443feb871b931003a0327a45c8d44a"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/43.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/43.stdout",
+      "bytes": 77,
+      "sha256": "01a5dc933fa5abde075bc0c0fef7bb449c56f18ce8d7e7ca0654392d1247fa6a"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/44.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/44.stdout",
+      "bytes": 84,
+      "sha256": "7c7b83d3ed717b901ac1908ee42494a5f857a736affc5ddf3a580a950e1042b7"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/45.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/45.stdout",
+      "bytes": 87,
+      "sha256": "02be35effd2982b53963b53a9284902c57a8337610f573ab0b34dba6b9821991"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/46.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/46.stdout",
+      "bytes": 94,
+      "sha256": "6b5c23c47279a2d566e27bf8e3a97e65af75eb6f5d321ca741e3ca29b01892dc"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/RESULT.json",
+      "bytes": 44445,
+      "sha256": "d344ebfbde55228f3bd590d8aa0468c1a5f0ae4ea36bb5ae2bcc0882b48c6f79"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/TOOLCHAIN.json",
+      "bytes": 621,
+      "sha256": "381927ec62ad5d38662e84f3f3b24ee8381d60c44cf64029e452cbdfa1ad43cb"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/ios-host-typecheck.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/ios-host-typecheck.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/macos-runtime-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-attempt01/macos-runtime-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-controller01.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/native01/native-controller01.stdout",
+      "bytes": 1426,
+      "sha256": "f82f986ccf992bb4bc0129dd54df00aad561089d00b7895b29c49f27de0ddf30"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/ADMISSION01.json",
+      "bytes": 2241,
+      "sha256": "d2e881801794b5698c0c8b98860669d21e80c5dec6622091255e6c83a687943f"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/ADMITTED01.json",
+      "bytes": 343,
+      "sha256": "ef65d47e459e805eeea3eff5d58e8c1461f74f654196a0d3b4557af2c6bd2a63"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/LEASE-FINAL.json",
+      "bytes": 1099,
+      "sha256": "fe00c654b9cd9d487ea40f95044211fff1b71fb3f80571d33df70362f060210b"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/NATIVE-COMMAND01.json",
+      "bytes": 475,
+      "sha256": "b9fc7b708e5a1918519f7258eafa1f501f6dcad9f6f6a64d235bf2e85e3e3a8b"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/NATIVE-CONTROLLER01.json",
+      "bytes": 684,
+      "sha256": "a70026391c4ba76dfe1a4c31279ce643e24de570c79baf372b14479081ed413f"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/NATIVE-SUPERVISOR01.py",
+      "bytes": 7334,
+      "sha256": "4fb802f631ad9c7f1f1b3e4b195447845bfc7f586ec339a731041a7af3419c78"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/PREPARATION01.json",
+      "bytes": 477,
+      "sha256": "7264252c6c074563f682217c3baf44e01ffe4b3d2463e9322d211160fd630776"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/PRIOR46-LEASE-FINAL.json",
+      "bytes": 1096,
+      "sha256": "bc1a611660ce089e1b9654e51669494b4103ce08c8d695d690119855258de9bb"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/01.stdout",
+      "bytes": 72,
+      "sha256": "2c3e22a5cca1612511dbe1dc11ddb691bf5ed2571707846ac719600c329d4344"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/02.stdout",
+      "bytes": 72,
+      "sha256": "e4254b08109f2b3bb52e50065be1cbe890755f2e65f452f7c06929a93ada13d0"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/03.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/03.stdout",
+      "bytes": 78,
+      "sha256": "2ae7c09a386d1b9f3ab976d6cab517cc93e18560dd41559ce4e7fe3a05d24adb"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/04.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/04.stdout",
+      "bytes": 78,
+      "sha256": "33e5b1c90dac28d1fecb389978d6e1eec868e4c387d4015b3a704808c264eb00"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/05.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/05.stdout",
+      "bytes": 75,
+      "sha256": "003b1c1d84477d3670bdaf4507c5f31eae6f3345b780cca2f6635b131d9fac81"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/06.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/06.stdout",
+      "bytes": 79,
+      "sha256": "a1135406cdc2c148b319d731553bb05de19d14742884e6dbdb0161f070e77bf9"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/RESULT.json",
+      "bytes": 8765,
+      "sha256": "76e50f7816eeb4d4dd1fe6c72c0399bd495fd548a865d07537f41a729862a707"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/TOOLCHAIN.json",
+      "bytes": 621,
+      "sha256": "381927ec62ad5d38662e84f3f3b24ee8381d60c44cf64029e452cbdfa1ad43cb"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/macos-observation-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-attempt01/macos-observation-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-controller01.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/observation01/native-controller01.stdout",
+      "bytes": 1283,
+      "sha256": "3a49e38db9d04f6ce6d7e7f0458eef71391b48ba6ab030334b8bcaa5bcd2feae"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/procedures/mac1_prepare_01.py",
+      "bytes": 2837,
+      "sha256": "2d6ba23a0d363be7e0ff5c18399123aeefbe19eb7fba00137a720a03b625765a"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/procedures/native_supervisor_01.py",
+      "bytes": 7325,
+      "sha256": "085ec10ad99de8235f71eaf8ef1bf7950fc9538c922735079f5791f522f6e70d"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/procedures/observation_mac1_prepare.py",
+      "bytes": 2845,
+      "sha256": "b3ce22e9e30a5ee95fd3dfab4491db59f962700200ac65248b673003c4dbf212"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/procedures/observation_pack.py",
+      "bytes": 3039,
+      "sha256": "8204930d88f790854cfe6502135e9509ee3fb6c2a86b8cf79cbe0426c21cad9a"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/procedures/observation_packet_preparation.py",
+      "bytes": 24617,
+      "sha256": "89dda7037b281fa4eb4a32694dafc35fc76ebd0860f5586e0172db73d8c622a0"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/procedures/observation_supervisor.py",
+      "bytes": 7334,
+      "sha256": "4fb802f631ad9c7f1f1b3e4b195447845bfc7f586ec339a731041a7af3419c78"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/procedures/observation_transport.py",
+      "bytes": 2916,
+      "sha256": "69c6504061720e7d7a2aa45afa6b4b3551f49e52a504d2e311942a493d415c70"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/procedures/packet_preparation_01.py",
+      "bytes": 39887,
+      "sha256": "2a1c90fdef99b20fc72cdf44c35a8332f7a971d65d9273ee26e3898528bdf07d"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/procedures/product_preparation_02.py",
+      "bytes": 84762,
+      "sha256": "9ff4dd34099ddf6b7fe9bc3cf1f4b84b78a2a53d83e293c7f966047c3b64a125"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/procedures/raw_pack_01.py",
+      "bytes": 2736,
+      "sha256": "855339e46ee7a2ed8bee68dad8ca4a769ee419fc437cea28fa07f9d7c2e88067"
+    },
+    {
+      "path": "docs/hq-integration/20261206-editor-unavailable-close/procedures/raw_transport_01.py",
+      "bytes": 2984,
+      "sha256": "c93e7c2a8526e675567cc0f4c847d4c185f2058b0671e9995cb87f2d247da83a"
+    }
+  ]
+}

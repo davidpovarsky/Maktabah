@@ -1,0 +1,58 @@
+{
+  "status": "LOCAL_RAW_ARCHIVE_VERIFIED",
+  "archive": "/Users/m1/builds/otz-editor-unavailable-observation01-e4c21e0a/evidence/receipt-export-01/editor-unavailable-observation01-e4c21e0a.tar.gz",
+  "bytes": 291803,
+  "sha256": "16c52224a98775cba37179c478f67b6fa574ce60b0a29dbca838825aa2cbd7e2",
+  "manifest": "/Users/m1/builds/otz-editor-unavailable-observation01-e4c21e0a/evidence/receipt-export-01/NATIVE-RAW-MANIFEST.json",
+  "manifestSHA256": "3afe23b5d1bb24058ca7a823ffb4f43e1ba6485719e453d8b5821183b10d7166",
+  "fileCount": 64,
+  "logicalBytes": 1213217,
+  "result": {
+    "status": "PASS",
+    "PASS": 6,
+    "FAIL": 0,
+    "assertions": 73,
+    "startedAt": "2026-12-06T22:12:54.053245+00:00",
+    "endedAt": "2026-12-06T22:13:01.184710+00:00",
+    "elapsedSeconds": 7.131238000001758,
+    "inputFilesUnchanged": true,
+    "NOT_RUN": 0,
+    "SKIP": 0
+  },
+  "commands": [
+    {
+      "phase": "macos-observation-compile",
+      "exit": 0,
+      "elapsedSeconds": 6.823305750032887
+    },
+    {
+      "phase": "new-component-case",
+      "exit": 0,
+      "elapsedSeconds": null
+    }
+  ],
+  "admitted": {
+    "source": "e3376a4ebd1b7bcf5136145ff2307e6727d5a40b",
+    "ownerPID": 55025,
+    "childPID": 55038,
+    "lease": "/Users/m1/.local/state/mac-storage/leases/0b7b9dda9c7b6a7df4028e44.json",
+    "started": "2026-12-06T22:12:53.277889+00:00",
+    "admission": "/Users/m1/builds/otz-editor-unavailable-observation01-e4c21e0a/evidence/ADMISSION01.json"
+  },
+  "leaseTerminal": {
+    "state": "finished",
+    "exit_code": 0,
+    "finished": "2026-12-06T22:13:01.209136+00:00",
+    "estimate_incremental_bytes": 0,
+    "child_pid": null
+  },
+  "admission": {
+    "before_bytes": 10928492544,
+    "required_with_live_peers": 4831838208,
+    "peers": [],
+    "observed_free_inactive_speculative_bytes": 4899028992,
+    "actual_native_processes": [],
+    "active_compilers": [],
+    "process_inventory_exit": 0
+  }
+}
