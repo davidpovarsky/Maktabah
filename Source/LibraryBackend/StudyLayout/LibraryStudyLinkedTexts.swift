@@ -102,7 +102,7 @@ struct LibraryStudyLinkedTexts: View {
         await withTaskGroup(of: Hydration.self) { group in
             var iterator = links.makeIterator()
             func submit(_ link: LibraryStudyLink) {
-                group.addTask { @MainActor in
+                group.addTask { @Sendable @MainActor in
                     do { return .loaded(link.id, try await repository.text(for: link)) }
                     catch is CancellationError { return .cancelled }
                     catch { return .failed(link.id, error.localizedDescription) }
