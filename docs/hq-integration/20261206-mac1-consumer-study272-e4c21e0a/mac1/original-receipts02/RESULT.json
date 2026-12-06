@@ -1,0 +1,119 @@
+{
+  "child_pid": null,
+  "derived": "/Users/m1/caches/managed/derived/ee9b93a527e00f84e1bdde62",
+  "estimate_incremental_bytes": 0,
+  "exit_code": 0,
+  "files": [
+    {
+      "bytes": 8294,
+      "destination": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/abi_archived_component.json",
+      "mode": 420,
+      "sha256": "61bbbba15e2645a261066a21633e9ecd2bd6539d9eae4559798ee87734d3d8f3",
+      "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-packet-host/build/original-editor-application50b-debug03/abi_archived_component.json",
+      "source_identity": [
+        16777231,
+        20835246,
+        8294,
+        1796521338776209923
+      ]
+    },
+    {
+      "bytes": 12309,
+      "destination": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/abi_archived_verification.json",
+      "mode": 420,
+      "sha256": "196ffc4f635e9b2d750f85833916ce2834bb441408c288ef830b534b41f05356",
+      "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-packet-host/build/original-editor-application50b-debug03/abi_archived_verification.json",
+      "source_identity": [
+        16777231,
+        20835247,
+        12309,
+        1796521338776860380
+      ]
+    },
+    {
+      "bytes": 1072,
+      "destination": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/local-execution.json",
+      "mode": 420,
+      "sha256": "a3c6c4a744b680a2705b59bc0157632ac3ad01e0b1e5ce360ac01f6983bce4c2",
+      "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-packet-host/build/original-editor-application50b-debug03/local-execution.json",
+      "source_identity": [
+        16777231,
+        20835240,
+        1072,
+        1796521338771191936
+      ]
+    },
+    {
+      "bytes": 4622788,
+      "destination": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/original-hanlin-snapshot.json",
+      "mode": 420,
+      "sha256": "0e037e1ef5fabae00760da201d36ae4060f3fd42ddae4679e8f6d86bc46a05e4",
+      "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-packet-host/build/original-editor-application50b-debug03/original-hanlin-snapshot.json",
+      "source_identity": [
+        16777231,
+        20835249,
+        4622788,
+        1796521338789239391
+      ]
+    },
+    {
+      "bytes": 9118,
+      "destination": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/qualified-import-abi.json",
+      "mode": 420,
+      "sha256": "8cbdf461729df36bfb63b3d39dbfdec9155d966499d5380dbe61d12f065168b1",
+      "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-packet-host/build/original-editor-application50b-debug03/qualified-import-abi.json",
+      "source_identity": [
+        16777231,
+        20835245,
+        9118,
+        1796521338775782800
+      ]
+    },
+    {
+      "bytes": 492672,
+      "destination": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/source-after.json",
+      "mode": 420,
+      "sha256": "cf0e241d0721cf5c8ff1820729277834411dbb841f22c6a48302c802e5b94863",
+      "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-packet-host/build/original-editor-application50b-debug03/source-after.json",
+      "source_identity": [
+        16777231,
+        24825477,
+        492672,
+        1796521338772460308
+      ]
+    },
+    {
+      "bytes": 492672,
+      "destination": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/original-editor-application50b-debug03/source-before.json",
+      "mode": 420,
+      "sha256": "cf0e241d0721cf5c8ff1820729277834411dbb841f22c6a48302c802e5b94863",
+      "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-packet-host/build/original-editor-application50b-debug03/source-before.json",
+      "source_identity": [
+        16777231,
+        20835241,
+        492672,
+        1796521338772460308
+      ]
+    }
+  ],
+  "finished": "2026-12-06T18:01:04.149232+00:00",
+  "free_after": 34528780288,
+  "free_before": 34534461440,
+  "future_compiler_reserve_bytes": 10737418240,
+  "job_key": "ee9b93a527e00f84e1bdde62",
+  "margin_bytes": 4294967296,
+  "native_build_or_test": false,
+  "owner": "/root/build_release",
+  "package_key": "e43a0d4f428d00ddedfbe1fa",
+  "packages": "/Users/m1/caches/managed/packages/e43a0d4f428d00ddedfbe1fa",
+  "pid": 15385,
+  "profile": "otz-mac1-original-receipts-e4c21e0a-02",
+  "project": "Maktabah / Otzaria",
+  "required_bytes": 15099494400,
+  "scope": "EXACT_ORIGINAL_PUBLIC_RECEIPTS_TRANSPORT_ONLY",
+  "sources": "/Users/m1/caches/managed/sources/ee9b93a527e00f84e1bdde62",
+  "started": "2026-12-06T18:01:04.124414+00:00",
+  "state": "finished",
+  "workspace": "/Users/m1/builds/otz-mac1-consumer-e4c21e0a",
+  "workspace_lock_key": "380b298199ba749420951f06.workspace.lock"
+}
