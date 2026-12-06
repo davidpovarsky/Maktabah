@@ -1,24 +1,52 @@
 {
-  "schema": "otzaria.shared-editor-hanlin-application-source/1",
-  "bindingStatus": "UNBOUND_ORIGINAL_PRODUCER_HANDOFF_REQUIRED",
-  "scope": "EXACT_COMPLETE_APPLICATION_PROOF_AND_ORIGINAL_SHARED_COMPILED_SOURCE",
-  "mode": "application-v1",
+  "application": {
+    "contract": {
+      "path": "Scripts/CI/hanlin-application-sdk15.inputs.json",
+      "sha256": "982407501c642641a5cba81903634694d1f31854dd586821ff944af3d39d0e01"
+    },
+    "profileQualificationSHA256": "7cd71a3c2beaac9f2840e0fe583c05cc75368cbdc5cc9acc2c32bb6c30575fc5",
+    "revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+    "schema": "maktabah-hanlin-original-application-package-graph-v1",
+    "selector": "package-graph-sdk15-v1",
+    "tree": "7d0e745996965a4adb1e2a0cab49ab79d3b7f820",
+    "vendorReview": {
+      "manifest": "Scripts/CI/reviewed-selected15-vendor.inputs.json",
+      "sha256": "6a723e2b8a57935b9311268c67b666f8a728ab820c80b0fe614ea73706a37bf0"
+    }
+  },
+  "applicationProofSHA256": "52db7335fd11ca88fc4d41a55a9d066c2c99a94bf0ae2dbfe388992c7226b34b",
+  "bindingStatus": "BOUND_ORIGINAL_SHARED_APPLICATION_SOURCE",
+  "compiledSourceInventory": {
+    "canonical_sha256": "f1b3d196aecc2c9e18a424c0bb6bbac0634177fb7a4d70019f203c3042dcba6b",
+    "files": 24437
+  },
   "consumerAPI": {
     "path": "Scripts/CI/runtime27_hanlin_source.py",
-    "sha256": "5902235cdd0ec04e3df8afd27057878b29ffdc05b2717ed1e4956c5d36212829"
+    "sha256": "b22cda992ade6530853397efff097d3de2360c04e04d49ef951c70b26c11068e"
   },
-  "application": null,
-  "applicationProofSHA256": null,
-  "producer": null,
-  "compiledSourceInventory": null,
-  "producerOwnershipSHA256": null,
-  "originalPackageLockSHA256": null,
+  "mode": "application-v1",
   "nativeAcceptance": false,
-  "remainingBindings": [
-    "Actual authenticated original managed installation and complete proof for the selected source-v1 or package-graph-v1 contract.",
-    "PRO-02 matching original editor producer source/tree/run/attempt and immutable archive, export, qualification, original source and Hanlin snapshot hashes.",
-    "Complete original compiled-source map membership/digest and entire original shared-runtime ownership receipt, including original module, binary, dependency and Clang checks.",
-    "Actual same-source, same-profile source/layout and operative lock equality. No historical 38d/9bc or 9565 receipt is promoted.",
-    "Root review and explicit committed consumer admission selector. UD PRO-03 retains shared merging/publication and original owners retain all producer work."
-  ]
+  "originalPackageLockSHA256": "d3010d548a4bbffc77331a50bf33ce48bfa20f05b04c9caef1b75fea94e04d97",
+  "producer": {
+    "archive_sha256": "2aa4fc08a95fe10522dd743b285566f6f647fb06884728d486d9175106069be0",
+    "clang_manifest_sha256": "e50a8f0f168891ef58e7811a1e8d2728da4ca02bd6556f99b0adcc96b46d0c72",
+    "configuration": "Debug",
+    "distribution_manifest_sha256": "be437bef540a960f2a9e0081808126627fc557acf7b178afb89b9fa55de31667",
+    "hanlin_revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+    "hanlin_source_sha256": "0e037e1ef5fabae00760da201d36ae4060f3fd42ddae4679e8f6d86bc46a05e4",
+    "original_source_sha256": "f8e17fc155184c89f5558291f57afd5a4e5f4dc2b101e2e88f6d09ae76b2c2c4",
+    "platform": "iphonesimulator",
+    "producer_kind": "local-mac",
+    "qualification_sha256": "dd0a210540d3056170c30f07aa524012e5e906cad64ed98f1bc580ef9fd4198c",
+    "repository": "davidpovarsky/anytype-swift",
+    "run_attempt": "1",
+    "run_id": "local-b8279783-2661-4e9a-a366-035cfaf4ca9f",
+    "source_sha": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+    "source_tree": "86c43fdb81a52a80eaaaf8ab2a089be20943cdb2",
+    "swift_ai_revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+  },
+  "producerOwnershipSHA256": "69db4f73776ee7a14dbb2e648427f01a34eb527d89627e51a6527c397fae1b17",
+  "remainingBindings": [],
+  "schema": "otzaria.shared-editor-hanlin-application-source/1",
+  "scope": "EXACT_COMPLETE_APPLICATION_PROOF_AND_ORIGINAL_SHARED_COMPILED_SOURCE"
 }
