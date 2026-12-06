@@ -1,0 +1,14 @@
+[
+  "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+  "-swift-version",
+  "6",
+  "-strict-concurrency=complete",
+  "-warnings-as-errors",
+  "-parse-as-library",
+  "-module-cache-path",
+  "/Users/m1/builds/otz-integration-otzaria-install-owner-82e3b3e5/module-cache",
+  "/Users/m1/builds/otz-integration-otzaria-install-owner-82e3b3e5/candidate01/sources/OriginalManagedInstallWithDeclaredBoundaries.swift",
+  "/Users/m1/builds/otz-integration-otzaria-install-owner-82e3b3e5/candidate01/sources/OtzariaManagedInstallOwnerControls.swift",
+  "-o",
+  "/Users/m1/builds/otz-integration-otzaria-install-owner-82e3b3e5/candidate01/controls"
+]

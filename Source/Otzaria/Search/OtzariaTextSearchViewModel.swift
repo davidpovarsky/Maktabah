@@ -395,18 +395,39 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
 
     @discardableResult
     func installManagedArtifactAndWait() async -> Bool {
+        guard !isInstallingArtifact, !isIndexing else { return false }
         statusGeneration += 1
         guard !isReady else { return true }
-        guard let path = OtzariaMaktabahBridge.shared.databasePath else {
+        let generation = statusGeneration
+        let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
+        let profile = OtzariaDataProfileRegistry.activeProfileID
+        guard let path = OtzariaMaktabahBridge.shared.databasePath,
+              path == selection.url?.path else {
             status = .unavailable
             return false
+        }
+        let matchesSource: @Sendable () -> Bool = {
+            selection == OtzariaDatabaseAccessController.shared.selectionObservation()
+                && profile == OtzariaDataProfileRegistry.activeProfileID
+                && path == OtzariaMaktabahBridge.shared.databasePath
         }
         isInstallingArtifact = true
         isIndexing = true
         errorMessage = nil
+        defer {
+            isInstallingArtifact = false
+            isIndexing = false
+            if statusGeneration == generation && !matchesSource() {
+                invalidateSourceReadiness()
+                errorMessage = nil
+            }
+        }
         do {
             let count = try await artifactService.install(databasePath: path) { progress in
                 Task { @MainActor in
+                    guard self.isInstallingArtifact,
+                          self.statusGeneration == generation,
+                          matchesSource() else { return }
                     switch progress.stage {
                     case .downloading, .verifying:
                         self.status = .downloadingPackage(
@@ -423,16 +444,14 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
                 }
             }
             repository.invalidate(databasePath: path)
+            guard statusGeneration == generation, matchesSource() else { return false }
             status = .ready(documentCount: count)
             indexStatusDetail = buildInfoDetail()
-            isInstallingArtifact = false
-            isIndexing = false
             return true
         } catch {
+            guard statusGeneration == generation, matchesSource() else { return false }
             errorMessage = error.localizedDescription
             status = .failed(error.localizedDescription)
-            isInstallingArtifact = false
-            isIndexing = false
             return false
         }
     }

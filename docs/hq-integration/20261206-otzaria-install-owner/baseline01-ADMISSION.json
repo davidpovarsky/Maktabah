@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-06T03:23:08.158509+00:00",
+  "freeBytes": 8010530816,
+  "peers": [],
+  "ownBytes": 536870912,
+  "marginBytes": 4294967296,
+  "requiredBytes": 4831838208,
+  "originalPlan": {
+    "workspace": "/Users/m1/builds/otz-integration-otzaria-install-owner-82e3b3e5",
+    "workspace_lock_key": "a0c47a267ee0e538a4c53330.workspace.lock",
+    "project": "Maktabah / Otzaria",
+    "profile": "otzaria-install-owner-baseline01-82e3b3e5",
+    "job_key": "bdef05f6f22f692515513b2b",
+    "package_key": "87cd9b18f774bd748979974e",
+    "derived": "/Users/m1/caches/managed/derived/bdef05f6f22f692515513b2b",
+    "sources": "/Users/m1/caches/managed/sources/bdef05f6f22f692515513b2b",
+    "packages": "/Users/m1/caches/managed/packages/87cd9b18f774bd748979974e"
+  },
+  "pinned": true
+}
