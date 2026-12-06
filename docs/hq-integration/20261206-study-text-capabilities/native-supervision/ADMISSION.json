@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-06T17:00:06.133664+00:00",
+  "free_bytes": 7520899072,
+  "required_bytes": 4831838208,
+  "own_incremental_disk_bytes": 536870912,
+  "peer_incremental_bytes": 0,
+  "peers": [],
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5976.\nPages active:                                 281075.\nPages inactive:                               268016.\nPages speculative:                              1108.\nPages throttled:                                   0.\nPages wired down:                             331698.\nPages purgeable:                                8205.\n\"Translation faults\":                    19856853390.\nPages copy-on-write:                       380320405.\nPages zero filled:                       12960096977.\nPages reactivated:                         731542666.\nPages purged:                               42730191.\nFile-backed pages:                            209532.\nAnonymous pages:                              340667.\nPages stored in compressor:                   410498.\nPages occupied by compressor:                 127175.\nDecompressions:                            782447209.\nCompressions:                             1076790722.\nPageins:                                   480121464.\nPageouts:                                    2048822.\nSwapins:                                    17023279.\nSwapouts:                                   20654641.\n",
+  "reclaimable_ram_bytes": 4507238400,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "swap": "vm.swapusage: total = 8192.00M  used = 6783.44M  free = 1408.56M  (encrypted)",
+  "actual_app_builds": [],
+  "native_compilers_before": [],
+  "owner_window": "build_release confirmed actual HQ phase CLOSED16:54:39UTC; root confirms no Mac2 native/metadata lease; future app restart requires owner coordination and fresh original10Gi+4Gi admission"
+}
