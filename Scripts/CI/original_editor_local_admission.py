@@ -4,6 +4,7 @@ This is the local producer variant of the complete shared-runtime contract.
 The original binary, API, English/Hebrew, resource and ownership gates remain in
 hq-original-editor-distribution.py. No GitHub run/artifact ID is manufactured.
 """
+from datetime import datetime
 import hashlib
 import json
 from pathlib import Path
@@ -368,11 +369,146 @@ def validate_external_debug_control(observation, control_sha, before):
             'native_stageb_qualified': False}
 
 
+# Explicit provenance for the published post-build continuation. The framework
+# compiler owner and its original closed failure remain separate and immutable.
+POSTBUILD_SCHEMA = 'otzaria.original-editor.application-postbuild-execution/1'
+POSTBUILD_COMPILED_EXECUTION = 'local-b8279783-2661-4e9a-a366-035cfaf4ca9f'
+POSTBUILD_LOCAL_EXECUTION_SHA256 = 'a3c6c4a744b680a2705b59bc0157632ac3ad01e0b1e5ce360ac01f6983bce4c2'
+POSTBUILD_COMPILED_OBSERVATION_SHA256 = 'eb219c6f8c2e4c23ab099f8174d8bac1e8fca5f80d0750d55313a76cdc589fa0'
+POSTBUILD_CONTROL = {
+    'sha': '45c2f50e10775ba89a76c0c04a4e9505f78509ce',
+    'tree': 'd1f8246f019be9641eaee0f1bcf1e99306d48fc4',
+    'files_sha256': '0c7fc9eef76a85dd3a1b1471347d8ab00a66dc6a84e6ed539676067fa6435ac3',
+    'anchor_sha256': 'f8652e90b6102cf44c3c47c68121075b9c9c9dc587cc24be6b9d660ff3a43999',
+    'anchor_body_sha256': 'ac571803dc226843ceb6a17954d99f71650b6dc86fcad43be2cb64caf3885075',
+}
+POSTBUILD_RUNNER = 'Tools/OriginalEditor/ApplicationRelease/run_application_debug_postbuild.py'
+POSTBUILD_REEXPORT = {
+    'status': 'EXACT_ORIGINAL_NATIVE02_EXPORT_BYTES',
+    'original_manifest_sha256': '5ab1c74c68f91762f9c2f18daaf74c2d7871936e20e9c2d017d5574861e04f32',
+    'files': 7949, 'bytes': 2117597575, 'new_framework_builds': 0,
+}
+
+
+def postbuild_json_digest(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+
+
+def postbuild_path(value, label):
+    require(isinstance(value, str) and Path(value).is_absolute()
+            and '..' not in Path(value).parts and str(Path(value)) == value,
+            'Noncanonical post-build path: ' + label)
+    return Path(value)
+
+
+def postbuild_time(value):
+    try:
+        result = datetime.fromisoformat(value)
+    except (ValueError, TypeError):
+        raise RuntimeError('Malformed post-build time')
+    require(result.tzinfo is not None, 'Post-build time lacks an explicit timezone')
+    return result
+
+
+def validate_postbuild_execution(value, before, compiled):
+    keys = {'schema', 'execution_id', 'source_sha', 'source_tree', 'compiled_owner',
+            'compiled_control', 'controller', 'anchor_sha256', 'original_inputs',
+            'root', 'evidence_root', 'work_root', 'host', 'argv', 'started_at',
+            'acceptance', 'new_framework_builds', 'original_failed_execution_preserved'}
+    require(type(value) is dict and set(value) == keys and value['schema'] == POSTBUILD_SCHEMA
+            and value['source_sha'] == before.get('head_sha') == ARCHIVED_APPLICATION_SOURCE
+            and value['acceptance'] == 'PROVENANCE_ONLY_NOT_ACCEPTANCE'
+            and type(value['new_framework_builds']) is int and value['new_framework_builds'] == 0
+            and value['original_failed_execution_preserved'] is True,
+            'Post-build provenance is incomplete or claims a new framework build')
+    identity = before.get('execution_identity', {})
+    descriptor = identity.get('local_execution', {})
+    require(value['compiled_owner'] == identity
+            and identity.get('producer_kind') == 'local-mac'
+            and identity.get('source_sha') == ARCHIVED_APPLICATION_SOURCE
+            and identity.get('run_id') == POSTBUILD_COMPILED_EXECUTION
+            and identity.get('run_attempt') == '1'
+            and identity.get('local_execution_sha256') == POSTBUILD_LOCAL_EXECUTION_SHA256
+            and hashlib.sha256((json.dumps(descriptor, indent=2, sort_keys=True) + '\n').encode()).hexdigest()
+                == POSTBUILD_LOCAL_EXECUTION_SHA256
+            and value['source_tree'] == descriptor.get('source_tree')
+            and value['compiled_control'] == compiled
+            and postbuild_json_digest(compiled) == POSTBUILD_COMPILED_OBSERVATION_SHA256,
+            'Post-build execution cannot replace the original compiler source, owner or controller')
+    execution = value['execution_id']
+    require(isinstance(execution, str)
+            and re.fullmatch(r'local-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}', execution)
+            and str(uuid.UUID(execution[6:])) == execution[6:]
+            and execution != identity['run_id'],
+            'Post-build continuation must have its own canonical execution UUID')
+    controller = value['controller']
+    require(type(controller) is dict and set(controller) == {'sha', 'tree', 'root', 'files'}
+            and controller['sha'] == POSTBUILD_CONTROL['sha']
+            and controller['tree'] == POSTBUILD_CONTROL['tree'],
+            'Unreviewed post-build controller Git identity')
+    control_root = postbuild_path(controller['root'], 'controller')
+    files = controller['files']
+    require(type(files) is dict and len(files) == 56, 'Incomplete post-build controller file map')
+    for name, row in files.items():
+        require(isinstance(name, str) and name.startswith('Tools/OriginalEditor/ApplicationRelease/')
+                and str(Path(name)) == name and '..' not in Path(name).parts
+                and type(row) is dict and set(row) == {'bytes', 'sha256'}
+                and type(row['bytes']) is int and row['bytes'] > 0
+                and isinstance(row['sha256'], str) and re.fullmatch(r'[a-f0-9]{64}', row['sha256']),
+                'Malformed post-build controller source member')
+    require(postbuild_json_digest(files) == POSTBUILD_CONTROL['files_sha256']
+            and POSTBUILD_RUNNER in files, 'Post-build controller source closure changed')
+    anchor = value['original_inputs']
+    require(type(anchor) is dict and value['anchor_sha256'] == POSTBUILD_CONTROL['anchor_sha256']
+            and postbuild_json_digest(anchor) == POSTBUILD_CONTROL['anchor_body_sha256'],
+            'Post-build original compiler evidence anchor changed')
+    root = postbuild_path(value['root'], 'source')
+    evidence = postbuild_path(value['evidence_root'], 'evidence')
+    work = postbuild_path(value['work_root'], 'work')
+    origin = postbuild_path(anchor['original_evidence'], 'original evidence')
+    require(str(root) == descriptor.get('root')
+            and str(work) == descriptor.get('work_root') == anchor['original_work']
+            and str(origin) == descriptor.get('evidence_root')
+            and evidence.parent == root / 'build'
+            and evidence not in (origin, work)
+            and control_root not in (root, Path(compiled['controller']['root']))
+            and value['host'] == descriptor.get('host')
+            and value['host'].get('system') == 'Darwin'
+            and value['host'].get('architecture') == 'arm64',
+            'Post-build provenance borrowed another source, host or evidence directory')
+    require(postbuild_time(value['started_at']) >= postbuild_time(anchor['observedUTC']),
+            'Post-build execution predates its original compiler input anchor')
+    argv = value['argv']
+    require(type(argv) is list and len(argv) == 19 and all(isinstance(x, str) for x in argv)
+            and Path(argv[0]).is_absolute() and Path(argv[0]).name in {'Python', 'python3', 'python3.12'}
+            and argv[1:3] == ['-B', str(control_root / POSTBUILD_RUNNER)],
+            'Post-build actual interpreter or runner invocation changed')
+    names = argv[3::2]
+    require(len(names) == len(set(names)), 'Duplicate post-build argument')
+    expected = {'--root': str(root), '--evidence': str(evidence), '--work': str(work),
+                '--build-evidence': str(origin), '--control-root': str(control_root),
+                '--compiled-control-root': compiled['controller']['root'],
+                '--import-abi-receipt': str(origin / 'original-native-adoption.json'),
+                '--import-abi-sha256': anchor['original_files'][str(origin / 'original-native-adoption.json')]['sha256']}
+    require(dict(zip(names, argv[4::2])) == expected,
+            'Post-build invocation changed its original source, ABI or execution inputs')
+    return {'controller_sha': controller['sha'], 'controller_tree': controller['tree'],
+            'file_map_sha256': POSTBUILD_CONTROL['files_sha256'], 'files': len(files),
+            'execution_id': execution, 'compiled_execution_id': identity['run_id'],
+            'compiled_control_sha': EXTERNAL_DEBUG_CONTROL['sha'],
+            'anchor_sha256': value['anchor_sha256'], 'original_failure_preserved': True,
+            'new_framework_builds': 0, 'native_stageb_qualified': False,
+            'scope': 'EXACT_POSTBUILD_EXECUTION_PROVENANCE_ONLY'}
+
+
 def validate_debug_control_binding(config, qualification, before):
     require('debug_execution_control' not in config and 'debug_execution_control' not in qualification,
             'Release Debug-owner transport cannot replace the direct Debug controller binding')
     fields = {'control_sha', 'execution_control'}
-    if not (fields & set(config) or fields & set(qualification)) and config.get('abi_provenance') != ARCHIVED_APPLICATION_SCHEMA:
+    post = 'postbuild_execution'
+    has_post = post in config or post in qualification
+    needs_post = before.get('execution_identity', {}).get('run_id') == POSTBUILD_COMPILED_EXECUTION
+    if not (fields & set(config) or fields & set(qualification) or has_post or needs_post) and config.get('abi_provenance') != ARCHIVED_APPLICATION_SCHEMA:
         return None
     require(fields <= set(config) and fields <= set(qualification)
             and config.get('abi_provenance') == ARCHIVED_APPLICATION_SCHEMA
@@ -381,14 +517,33 @@ def validate_debug_control_binding(config, qualification, before):
             and config['control_sha'] == qualification['control_sha']
             and config['execution_control'] == qualification['execution_control'],
             'Debug qualification and explicit external controller binding differ')
-    return validate_external_debug_control(config['execution_control'], config['control_sha'], before)
+    proof = validate_external_debug_control(config['execution_control'], config['control_sha'], before)
+    if has_post or needs_post:
+        require(post in config and post in qualification and config[post] == qualification[post],
+                'Original failed compiler owner requires its exact post-build continuation')
+        continuation = validate_postbuild_execution(config[post], before, config['execution_control'])
+        require(type(qualification.get('current_framework_builds')) is int
+                and qualification['current_framework_builds'] == 0
+                and qualification.get('original_framework_build_origin')
+                    == config[post]['original_inputs']['original_evidence']
+                and qualification.get('original_framework_build_control') == config['execution_control']
+                and qualification.get('original_framework_reexport') == POSTBUILD_REEXPORT
+                and all(type(qualification['original_framework_reexport'][key]) is int
+                        for key in ('files', 'bytes', 'new_framework_builds'))
+                and postbuild_time(qualification.get('finished_at')) >= postbuild_time(config[post]['started_at']),
+                'Post-build qualification relabelled its compiler, re-export or execution interval')
+        proof = {**proof, 'postbuild_provenance': continuation}
+    return proof
 
 
 def validate_release_debug_control_binding(config, qualification, before):
-    require('execution_control' not in config,
-            'Direct Debug control cannot be used as the Release controller')
+    require('execution_control' not in config
+            and 'postbuild_execution' not in config and 'postbuild_execution' not in qualification,
+            'Direct Debug/post-build control cannot be used as the Release controller')
     name = 'debug_execution_control'
-    if name not in config and name not in qualification and config.get('abi_provenance') != ARCHIVED_APPLICATION_SCHEMA:
+    if (name not in config and name not in qualification
+            and before.get('execution_identity', {}).get('run_id') != POSTBUILD_COMPILED_EXECUTION
+            and config.get('abi_provenance') != ARCHIVED_APPLICATION_SCHEMA):
         return None
     require(name in config and name in qualification
             and config.get('abi_provenance') == ARCHIVED_APPLICATION_SCHEMA
@@ -397,8 +552,12 @@ def validate_release_debug_control_binding(config, qualification, before):
             and config.get('control_sha') == qualification.get('control_sha'),
             'Release lost the original Debug controller observation')
     value, identity = config[name], before.get('execution_identity', {})
-    require(type(value) is dict and set(value) == {
-                'source_sha', 'run_id', 'run_attempt', 'local_execution_sha256', 'observation'}
+    post = 'postbuild_execution'
+    needs_post = identity.get('run_id') == POSTBUILD_COMPILED_EXECUTION
+    expected = {'source_sha', 'run_id', 'run_attempt', 'local_execution_sha256', 'observation'}
+    if type(value) is dict and (post in value or needs_post):
+        expected.add(post)
+    require(type(value) is dict and set(value) == expected
             and value['source_sha'] == ARCHIVED_APPLICATION_SOURCE == before.get('head_sha')
             and value['run_id'] == identity.get('run_id')
             and value['run_attempt'] == identity.get('run_attempt') == '1'
@@ -408,6 +567,11 @@ def validate_release_debug_control_binding(config, qualification, before):
             'Release cannot replace the actual Debug source or execution owner')
     observation = value['observation']
     proof = validate_external_debug_control(observation, EXTERNAL_DEBUG_CONTROL['sha'], before)
+    if post in value:
+        continuation = validate_postbuild_execution(value[post], before, observation)
+        require(config['run_id'] != value[post]['execution_id'],
+                'Release compiler cannot borrow the post-build continuation UUID')
+        proof = {**proof, 'postbuild_provenance': continuation}
     return {**proof, 'debug_execution_id': value['run_id'],
             'debug_local_execution_sha256': value['local_execution_sha256']}
 
@@ -454,7 +618,7 @@ def validate_configuration(config):
     require(rows['execution']['sha256'] == config['local_execution_sha256'],
             'Local execution descriptor aliases disagree')
     fields = {'control_sha', 'execution_control'}
-    if fields & set(config):
+    if fields & set(config) or 'postbuild_execution' in config:
         require(fields <= set(config)
                 and config.get('abi_provenance') == ARCHIVED_APPLICATION_SCHEMA
                 and config.get('source_sha') == ARCHIVED_APPLICATION_SOURCE

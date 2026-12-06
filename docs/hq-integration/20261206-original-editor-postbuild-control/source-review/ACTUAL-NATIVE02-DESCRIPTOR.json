@@ -1,0 +1,20 @@
+{
+  "acceptance": "PROVENANCE_ONLY_NOT_ACCEPTANCE",
+  "evidence_root": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence",
+  "execution_id": "local-b8279783-2661-4e9a-a366-035cfaf4ca9f",
+  "head_branch": "otz/original-editor-application50b-82e3b3e5",
+  "host": {
+    "architecture": "arm64",
+    "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "system": "Darwin"
+  },
+  "owner": "ChatGPT/OTZ-INTEGRATION-RELEASE-PRO/sdk_documents",
+  "repository": "davidpovarsky/anytype-swift",
+  "root": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer",
+  "runner_sha256": "20c0d3cce6045ec45d665b07e5bff670d151fccaf4b3f59233c0b6d6c3dd2342",
+  "schema": "otzaria.original-editor.local-execution/1",
+  "source_sha": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+  "source_tree": "86c43fdb81a52a80eaaaf8ab2a089be20943cdb2",
+  "started_at": "2026-12-05T23:10:48.171168+00:00",
+  "work_root": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work"
+}

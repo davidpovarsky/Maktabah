@@ -1,0 +1,12 @@
+{
+  "original_editor_local_admission.py:validate_archived_application_abi": true,
+  "original_editor_local_admission.py:validate_fresh_abi": true,
+  "original_editor_local_admission.py:validate_donor_abi": true,
+  "original_editor_local_admission.py:validate_provenance": true,
+  "original_editor_local_admission.py:validate_external_debug_control": true,
+  "original_editor_production_admission.py:validate_provenance": true,
+  "prepare-local-original-editor-input.py:prepare": true,
+  "prepare-local-original-editor-input.py:collect_archived_application_receipts": true,
+  "prepare-local-original-editor-input.py:collect_donor_receipts": true,
+  "prepare-local-original-editor-input.py:collect_fresh_receipts": true
+}

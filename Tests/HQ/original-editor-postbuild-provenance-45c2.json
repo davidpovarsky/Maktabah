@@ -1,0 +1,764 @@
+{
+  "actual_execution_status": {
+    "control_sha": "9e26543d5fc567e84508e2897d367bffc1e4ff05",
+    "current_framework_builds": 0,
+    "error": "Aliased native source input",
+    "external_consumer_build": "NOT_RUN",
+    "finished_at": "2026-12-06T00:39:12.555844+00:00",
+    "original_framework_build": "PASS",
+    "original_framework_build_origin": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence",
+    "original_framework_reexport": {
+      "bytes": 2117597575,
+      "files": 7949,
+      "new_framework_builds": 0,
+      "original_manifest_sha256": "5ab1c74c68f91762f9c2f18daaf74c2d7871936e20e9c2d017d5574861e04f32",
+      "status": "EXACT_ORIGINAL_NATIVE02_EXPORT_BYTES"
+    },
+    "phase": "CONTINUATION_ORIGINAL_COMPILED_OUTPUTS",
+    "status": "FAIL",
+    "verified_runtime_observations": []
+  },
+  "fixture_scope": "ACTUAL_FAILED_POSTBUILD_PROVENANCE_ONLY_NO_RUNTIME_ACCEPTANCE",
+  "postbuild": {
+    "acceptance": "PROVENANCE_ONLY_NOT_ACCEPTANCE",
+    "anchor_sha256": "f8652e90b6102cf44c3c47c68121075b9c9c9dc587cc24be6b9d660ff3a43999",
+    "argv": [
+      "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python",
+      "-B",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-postbuild-control/Tools/OriginalEditor/ApplicationRelease/run_application_debug_postbuild.py",
+      "--root",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer",
+      "--evidence",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-postbuild01-evidence",
+      "--work",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work",
+      "--build-evidence",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence",
+      "--control-root",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-postbuild-control",
+      "--compiled-control-root",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-release-control",
+      "--import-abi-receipt",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/original-native-adoption.json",
+      "--import-abi-sha256",
+      "8cbdf461729df36bfb63b3d39dbfdec9155d966499d5380dbe61d12f065168b1"
+    ],
+    "compiled_control": {
+      "actual_runner": {
+        "path": "Tools/OriginalEditor/ApplicationRelease/run_application_debug_requalification.py",
+        "sha256": "d3f4e07e8dcbc3a85b3808046d17744d16b6c3918873364a7cf926f0d66417c1"
+      },
+      "actual_runtime_assertions_removed": false,
+      "controller": {
+        "files": {
+          "Tools/OriginalEditor/ApplicationRelease/CONTROL-TESTS-01.log": {
+            "bytes": 3502,
+            "sha256": "1cbf282ddc4d41beeb11c23c9efc8081aea62a7b27485d38e40fce64d5553b94"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/CONTROL-TESTS-02.log": {
+            "bytes": 3983,
+            "sha256": "3eb523f6cae44c65be7aa4c580c56350f4eb2b4ab49c9d9209092e376329eb33"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/CONTROL-TESTS-03.log": {
+            "bytes": 7368,
+            "sha256": "43a6241355ad9fe0c7a94ed0aed302815c2b361ce5b2f7723f8430c648e3c9b2"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/CONTROL-TESTS-04.log": {
+            "bytes": 960,
+            "sha256": "4e835909b0710883aba26682cbd8a15344cc787bb3040c5727d7012fed333388"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/CONTROL_ADAPTATION.json": {
+            "bytes": 33234,
+            "sha256": "67da3278c4e7279c900a1e35066f2e6dc15a87e835cdb0aab186aa078dd5c863"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/DEBUG-FRESH-CONTROL-HANDOFF.json": {
+            "bytes": 2160,
+            "sha256": "3ab832b10f5915d4604637f086f3a347bc28f2c23ad6e1e2a19d7c2cfc5030e1"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/DEBUG-FRESH-CONTROL-HANDOFF.md": {
+            "bytes": 2689,
+            "sha256": "5ec53f8b15d440ad03c1639aaae4151ea189e392dae2795472106fecf118fe14"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/DEBUG-NODE-PAIR-OBSERVATION.json": {
+            "bytes": 8390,
+            "sha256": "c164331096eb0e45933d17f97d1799af83a3a9ecd729848a9dde234b6a7be69c"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/README.md": {
+            "bytes": 2453,
+            "sha256": "56f70b280cdc303448278b4bc761bb2658afceb218621a3d2c3c8856258bb99f"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/REUSED_ORIGINAL_CONTROLS.json": {
+            "bytes": 5599,
+            "sha256": "4a13d227badc306755ff8c0357a93676db4cafb6cfdf9d1941e6d36272349c82"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/adaptation_control.py": {
+            "bytes": 2075,
+            "sha256": "875d94d9918bf2e26588854e23b93d4583122e2ad47ac6b44e18ad2b77a93676"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/application_debug_cache.py": {
+            "bytes": 8653,
+            "sha256": "369208ae223f3c37d1a64192d6f9c97c4c5dc33a93e57356b692ba0b2d4427b0"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/application_framework_products.py": {
+            "bytes": 32739,
+            "sha256": "6228f21496166c9d9a30fbb9c11e01af94b7e5335aa6832088fb28164d97f71d"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/application_logging_ownership.py": {
+            "bytes": 7924,
+            "sha256": "9efb6e1554d586c575ee4fe80954b59bcac11298f01a0f14d5e599162d15623d"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/application_source_owner.py": {
+            "bytes": 1761,
+            "sha256": "82d1c3ea5916df04327c111158de00aa3b6d016400f0da0534c85a3f63e88a3a"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/archived_packet_inputs.py": {
+            "bytes": 4865,
+            "sha256": "0c5ff80243b407e392c24c964c59c5771a9edba2094b6f20e42cecb365ce602c"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/collect_release_graphs.py": {
+            "bytes": 12623,
+            "sha256": "b923760ac50d21beb9a4545963e48837afa1a395ea75929e441c3d615c6280f5"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/release_clang.py": {
+            "bytes": 11834,
+            "sha256": "9d0eaa2a37385dff6bd25fa0a59c899633982d4c90b44693f14da6e14c6d97ef"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/release_consumer_failure_capture.py": {
+            "bytes": 17147,
+            "sha256": "6f23b1f0771e5486289b8455a9783d522f7d428ea906277f4693a6d2405a7d01"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/release_consumer_project.py": {
+            "bytes": 9552,
+            "sha256": "5ba557c2c8f95500f3fab133668cc533308d80c47c6f43dd1b6bbd3b31618ec8"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/release_contract.py": {
+            "bytes": 10141,
+            "sha256": "7deff31fd0fdfb34f57df314be46da341da977c5fca6caf189d933f6d2b7dd51"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/release_install_names.py": {
+            "bytes": 9330,
+            "sha256": "4da4f90d452e924bdc9acf847dc3fed97c777d21242383ae8bd3de1755d0a6a9"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/release_launch_services.py": {
+            "bytes": 5643,
+            "sha256": "2f17b4d61996a195e706f5f3f85381fef40ddcd7052c56e0decb22ea4fc4ce8a"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/release_ownership.py": {
+            "bytes": 7163,
+            "sha256": "3837ec150b3a622a3d7d0c625e8a2368ed3a95ac03fe77e2a5dadf5bf6f4b121"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/release_process.py": {
+            "bytes": 2957,
+            "sha256": "26cd7d8d713d5c84c21a5b35afca3d5c7bd00dab796cc13a5a9510457162d503"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/release_signing.py": {
+            "bytes": 12710,
+            "sha256": "da2933575783c6e5c620b24aaf0629be5e03e96a9235d77fdc69f559109f55ec"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/release_surface.py": {
+            "bytes": 7673,
+            "sha256": "e2f9afa1b415c35dc91e35365485c348b86d4f3c42ac218d8a2f694389e921bb"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/release_symbols.py": {
+            "bytes": 2715,
+            "sha256": "980a969633a98d93d51c572dc55b99d5dd2155fd144b9b1c4a8ada2ff049d4b2"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/run_application_debug_requalification.py": {
+            "bytes": 51949,
+            "sha256": "d3f4e07e8dcbc3a85b3808046d17744d16b6c3918873364a7cf926f0d66417c1"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/run_release.py": {
+            "bytes": 37668,
+            "sha256": "d18b9b1688db1ae8a0a28f0ff2bbe0f6c97f340a2822f453881d9c9eba7d9998"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/test_application_debug_cache.py": {
+            "bytes": 5048,
+            "sha256": "a3fa7fea0e4c982ede1019d165eadcfc50b9ffe998d3b93fb5e9f156140b178f"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/test_application_lib_duplicates.py": {
+            "bytes": 14135,
+            "sha256": "57cb444bdc375d010ec994288b814e590c812cc05f1c8eb158562c00709e47ec"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/test_application_node_duplicates.py": {
+            "bytes": 14471,
+            "sha256": "f97eee7e571ea3b75e9ab878096d6947d40d4448e5cc2a40042afa88fa5e7c18"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/test_application_release_controls.py": {
+            "bytes": 2477,
+            "sha256": "a7f4b34a344ad4582dfd7400e1362e389345281603d1bde9131106ae01fba203"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/test_archived_packet_inputs.py": {
+            "bytes": 4034,
+            "sha256": "dc3576876a06dafb56c59fb88f86d01af5c776db9197d6920b83a1c2a514034a"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/test_debug_control_transport.py": {
+            "bytes": 2720,
+            "sha256": "6f2a1212792becd236f782a22fbafa7486449d38d57f9ca44b390b67cd178679"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/test_release_install_names.py": {
+            "bytes": 6019,
+            "sha256": "6b904aca6be3c7da3967a4458521424986351c2b8c39009974ef2dd5e67b6de7"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/test_release_signing.py": {
+            "bytes": 4323,
+            "sha256": "d625d12f31aa72f023c5a18a9eebe8b85c7053ad71062c19aaa001ce4df77c86"
+          },
+          "Tools/OriginalEditor/ApplicationRelease/verify_application_framework_ownership.py": {
+            "bytes": 18982,
+            "sha256": "2112be57ee1a863c2d9b6ff61a844fcff1b957c331abb56783e2cb48c49be8d0"
+          }
+        },
+        "repository": "davidpovarsky/anytype-swift",
+        "root": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-release-control",
+        "sha": "9e26543d5fc567e84508e2897d367bffc1e4ff05",
+        "tree": "4249b50f5e20761b5e9066cbb3ce9b84589618f6"
+      },
+      "native_abi_verifiers_changed": false,
+      "original_local_descriptor_runner_is_source_guard": true,
+      "original_source_runner": {
+        "path": "Tools/OriginalEditor/run_application_framework_acceptance.py",
+        "sha256": "20c0d3cce6045ec45d665b07e5bff670d151fccaf4b3f59233c0b6d6c3dd2342"
+      },
+      "retained_cache_grants_acceptance": false,
+      "schema": "otzaria.original-editor.application-debug-control/1",
+      "source_sha": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+    },
+    "compiled_owner": {
+      "local_execution": {
+        "acceptance": "PROVENANCE_ONLY_NOT_ACCEPTANCE",
+        "evidence_root": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence",
+        "execution_id": "local-b8279783-2661-4e9a-a366-035cfaf4ca9f",
+        "head_branch": "otz/original-editor-application50b-82e3b3e5",
+        "host": {
+          "architecture": "arm64",
+          "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+          "system": "Darwin"
+        },
+        "owner": "ChatGPT/OTZ-INTEGRATION-RELEASE-PRO/sdk_documents",
+        "repository": "davidpovarsky/anytype-swift",
+        "root": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer",
+        "runner_sha256": "20c0d3cce6045ec45d665b07e5bff670d151fccaf4b3f59233c0b6d6c3dd2342",
+        "schema": "otzaria.original-editor.local-execution/1",
+        "source_sha": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+        "source_tree": "86c43fdb81a52a80eaaaf8ab2a089be20943cdb2",
+        "started_at": "2026-12-05T23:10:48.171168+00:00",
+        "work_root": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work"
+      },
+      "local_execution_sha256": "a3c6c4a744b680a2705b59bc0157632ac3ad01e0b1e5ce360ac01f6983bce4c2",
+      "producer_kind": "local-mac",
+      "run_attempt": "1",
+      "run_id": "local-b8279783-2661-4e9a-a366-035cfaf4ca9f",
+      "source_sha": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+    },
+    "controller": {
+      "files": {
+        "Tools/OriginalEditor/ApplicationRelease/CONTROL-TESTS-01.log": {
+          "bytes": 3502,
+          "sha256": "1cbf282ddc4d41beeb11c23c9efc8081aea62a7b27485d38e40fce64d5553b94"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/CONTROL-TESTS-02.log": {
+          "bytes": 3983,
+          "sha256": "3eb523f6cae44c65be7aa4c580c56350f4eb2b4ab49c9d9209092e376329eb33"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/CONTROL-TESTS-03.log": {
+          "bytes": 7368,
+          "sha256": "43a6241355ad9fe0c7a94ed0aed302815c2b361ce5b2f7723f8430c648e3c9b2"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/CONTROL-TESTS-04.log": {
+          "bytes": 960,
+          "sha256": "4e835909b0710883aba26682cbd8a15344cc787bb3040c5727d7012fed333388"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/CONTROL_ADAPTATION.json": {
+          "bytes": 62824,
+          "sha256": "00a22347010ff3dd6dce3ddf2aecaa5a9c395f2d326e0d9645b3121c5556b858"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/DEBUG-FRESH-CONTROL-HANDOFF.json": {
+          "bytes": 2160,
+          "sha256": "3ab832b10f5915d4604637f086f3a347bc28f2c23ad6e1e2a19d7c2cfc5030e1"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/DEBUG-FRESH-CONTROL-HANDOFF.md": {
+          "bytes": 2689,
+          "sha256": "5ec53f8b15d440ad03c1639aaae4151ea189e392dae2795472106fecf118fe14"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/DEBUG-NODE-PAIR-OBSERVATION.json": {
+          "bytes": 8390,
+          "sha256": "c164331096eb0e45933d17f97d1799af83a3a9ecd729848a9dde234b6a7be69c"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/POSTBUILD_SOURCE_REVIEW/CONTROLS.json": {
+          "bytes": 753,
+          "sha256": "c61a8739b30ce7af0c4fe8059e3eb26571f61e18b922fc0e337cf52eb83db28f"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/POSTBUILD_SOURCE_REVIEW/HANDOFF.md": {
+          "bytes": 1704,
+          "sha256": "b5850e5c6c3c75fb4bc5ece948f6e3372fef1079c743dffe2dde61b706431faa"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/POSTBUILD_SOURCE_REVIEW/REVIEW.json": {
+          "bytes": 1583,
+          "sha256": "1bb8ce78bb58af5c44a0edd83074a7f25ec7cf9a4b685f792c628f46164f0560"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/POSTBUILD_SOURCE_REVIEW/actual-original-clang.json": {
+          "bytes": 20414,
+          "sha256": "e5074caabf35047f98f32b2d09e33fd1c14c917448943a24dd5446f0564d2454"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/POSTBUILD_SOURCE_REVIEW/final-original-inverses.json": {
+          "bytes": 8763,
+          "sha256": "475e6b87c7739e459756fd0ca2d4ccd45eb7d9b1c6c5a1092636d32f2234f2bb"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/POSTBUILD_SOURCE_REVIEW/focused-36.log": {
+          "bytes": 4437,
+          "sha256": "ed06f946cc262043e10c2851af29ceac6af930c8f9961bd9fc4c329f0a27ffaa"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/POSTBUILD_SOURCE_REVIEW/metadata-preservation-2.log": {
+          "bytes": 414,
+          "sha256": "469d1ce169f7ef36c1bad4f3e94fca0cf67db4a68d07c6642bf70f49a93f2347"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/README.md": {
+          "bytes": 2453,
+          "sha256": "56f70b280cdc303448278b4bc761bb2658afceb218621a3d2c3c8856258bb99f"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/REUSED_ORIGINAL_CONTROLS.json": {
+          "bytes": 5599,
+          "sha256": "4a13d227badc306755ff8c0357a93676db4cafb6cfdf9d1941e6d36272349c82"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/adaptation_control.py": {
+          "bytes": 2075,
+          "sha256": "875d94d9918bf2e26588854e23b93d4583122e2ad47ac6b44e18ad2b77a93676"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/application-hanlin-clang-source.json": {
+          "bytes": 14793,
+          "sha256": "ea9e555141845c87a1dad611794504fc94af0786f6becc902525c15d4f2c2844"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/application_clang_product_closure.py": {
+          "bytes": 26743,
+          "sha256": "875f92f96290d78d3b1709e92a651aaf503a69b4e332ff8a5b74a535ac434f91"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/application_consumer_failure_capture.py": {
+          "bytes": 17148,
+          "sha256": "8f4c5d0c4c8c51c79c5bb97a10657d5d6efcd31520110c81b538c1857934538c"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/application_debug_cache.py": {
+          "bytes": 8653,
+          "sha256": "369208ae223f3c37d1a64192d6f9c97c4c5dc33a93e57356b692ba0b2d4427b0"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/application_framework_consumer_retention.py": {
+          "bytes": 4885,
+          "sha256": "f3cec74c2aaae8ab66403638dc9aa6ff8bcef0b4881660c9beec8694404735eb"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/application_framework_products.py": {
+          "bytes": 32739,
+          "sha256": "6228f21496166c9d9a30fbb9c11e01af94b7e5335aa6832088fb28164d97f71d"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/application_hanlin_clang.py": {
+          "bytes": 16802,
+          "sha256": "5d870aa135827c869c5a3f1ce402ed75e037e8dea1cbe3ba757c7b4ed9f268ff"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/application_logging_ownership.py": {
+          "bytes": 7924,
+          "sha256": "9efb6e1554d586c575ee4fe80954b59bcac11298f01a0f14d5e599162d15623d"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/application_postbuild_input.py": {
+          "bytes": 14399,
+          "sha256": "a859a1297023d9e7d7dead3fd3a21f51f020644616c9410356a0777dcc02d3f7"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/application_source_owner.py": {
+          "bytes": 1761,
+          "sha256": "82d1c3ea5916df04327c111158de00aa3b6d016400f0da0534c85a3f63e88a3a"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/archived_packet_inputs.py": {
+          "bytes": 5080,
+          "sha256": "e94586c70182fcedc4ed799e878ba0b8eaecc06078ba69c474eb53a696f78df4"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/collect_application_compiler_symbolgraphs.py": {
+          "bytes": 13150,
+          "sha256": "ab57b45655d9afb0ef2f3dff8ba541f86e0006f392187f367c23c2f46acf0efe"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/collect_release_graphs.py": {
+          "bytes": 12628,
+          "sha256": "1fbffa8521e1e3e74a97e6004c08bab48c88ac91b5383fbdb2a9b679686ffb34"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/native02-postbuild-inputs.json": {
+          "bytes": 19047,
+          "sha256": "f8652e90b6102cf44c3c47c68121075b9c9c9dc587cc24be6b9d660ff3a43999"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/release_clang.py": {
+          "bytes": 11839,
+          "sha256": "47f9464d8403f68534a1365f752a392c25270879357d702be1f1d49d7b16d602"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/release_consumer_failure_capture.py": {
+          "bytes": 17147,
+          "sha256": "6f23b1f0771e5486289b8455a9783d522f7d428ea906277f4693a6d2405a7d01"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/release_consumer_project.py": {
+          "bytes": 9552,
+          "sha256": "5ba557c2c8f95500f3fab133668cc533308d80c47c6f43dd1b6bbd3b31618ec8"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/release_contract.py": {
+          "bytes": 10141,
+          "sha256": "7deff31fd0fdfb34f57df314be46da341da977c5fca6caf189d933f6d2b7dd51"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/release_install_names.py": {
+          "bytes": 9330,
+          "sha256": "4da4f90d452e924bdc9acf847dc3fed97c777d21242383ae8bd3de1755d0a6a9"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/release_launch_services.py": {
+          "bytes": 5643,
+          "sha256": "2f17b4d61996a195e706f5f3f85381fef40ddcd7052c56e0decb22ea4fc4ce8a"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/release_ownership.py": {
+          "bytes": 7163,
+          "sha256": "3837ec150b3a622a3d7d0c625e8a2368ed3a95ac03fe77e2a5dadf5bf6f4b121"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/release_process.py": {
+          "bytes": 2957,
+          "sha256": "26cd7d8d713d5c84c21a5b35afca3d5c7bd00dab796cc13a5a9510457162d503"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/release_signing.py": {
+          "bytes": 12710,
+          "sha256": "da2933575783c6e5c620b24aaf0629be5e03e96a9235d77fdc69f559109f55ec"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/release_surface.py": {
+          "bytes": 7673,
+          "sha256": "e2f9afa1b415c35dc91e35365485c348b86d4f3c42ac218d8a2f694389e921bb"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/release_symbols.py": {
+          "bytes": 2715,
+          "sha256": "980a969633a98d93d51c572dc55b99d5dd2155fd144b9b1c4a8ada2ff049d4b2"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/run_application_debug_postbuild.py": {
+          "bytes": 45170,
+          "sha256": "e3b2675260cf7dccea6db603aac25f3e1753c8e04801f6c41017a1cc98f45a91"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/run_application_debug_requalification.py": {
+          "bytes": 51949,
+          "sha256": "d3f4e07e8dcbc3a85b3808046d17744d16b6c3918873364a7cf926f0d66417c1"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/run_release.py": {
+          "bytes": 37673,
+          "sha256": "a1afbe4a7d0b2475c0676e2bf0c0d867dd5cfecd37f4816d2bd251b86ea5d569"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/test_application_debug_cache.py": {
+          "bytes": 5048,
+          "sha256": "a3fa7fea0e4c982ede1019d165eadcfc50b9ffe998d3b93fb5e9f156140b178f"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/test_application_lib_duplicates.py": {
+          "bytes": 14135,
+          "sha256": "57cb444bdc375d010ec994288b814e590c812cc05f1c8eb158562c00709e47ec"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/test_application_node_duplicates.py": {
+          "bytes": 14471,
+          "sha256": "f97eee7e571ea3b75e9ab878096d6947d40d4448e5cc2a40042afa88fa5e7c18"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/test_application_postbuild_input.py": {
+          "bytes": 9029,
+          "sha256": "e4a0f7cf5bdc4e247027df0807fa8e9007efe689613666e6fc8c82e25b5e551d"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/test_application_release_controls.py": {
+          "bytes": 2477,
+          "sha256": "a7f4b34a344ad4582dfd7400e1362e389345281603d1bde9131106ae01fba203"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/test_archived_packet_inputs.py": {
+          "bytes": 4034,
+          "sha256": "dc3576876a06dafb56c59fb88f86d01af5c776db9197d6920b83a1c2a514034a"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/test_debug_control_transport.py": {
+          "bytes": 2720,
+          "sha256": "6f2a1212792becd236f782a22fbafa7486449d38d57f9ca44b390b67cd178679"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/test_release_install_names.py": {
+          "bytes": 6019,
+          "sha256": "6b904aca6be3c7da3967a4458521424986351c2b8c39009974ef2dd5e67b6de7"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/test_release_signing.py": {
+          "bytes": 4323,
+          "sha256": "d625d12f31aa72f023c5a18a9eebe8b85c7053ad71062c19aaa001ce4df77c86"
+        },
+        "Tools/OriginalEditor/ApplicationRelease/verify_application_framework_ownership.py": {
+          "bytes": 18982,
+          "sha256": "2112be57ee1a863c2d9b6ff61a844fcff1b957c331abb56783e2cb48c49be8d0"
+        }
+      },
+      "root": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-postbuild-control",
+      "sha": "45c2f50e10775ba89a76c0c04a4e9505f78509ce",
+      "tree": "d1f8246f019be9641eaee0f1bcf1e99306d48fc4"
+    },
+    "evidence_root": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-postbuild01-evidence",
+    "execution_id": "local-412f612d-feca-49f3-9c06-018317a6efb9",
+    "host": {
+      "architecture": "arm64",
+      "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "system": "Darwin"
+    },
+    "new_framework_builds": 0,
+    "original_failed_execution_preserved": true,
+    "original_inputs": {
+      "compiled_control_sha": "9e26543d5fc567e84508e2897d367bffc1e4ff05",
+      "compiler_graph_inputs": {
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor.symbols.json": {
+          "bytes": 102472119,
+          "mtime_ns": 1796514580904519621,
+          "sha256": "1cd225b464d5331df0dd5a5d777b6dd78370510b70704b2c6207030b1d8a8f30"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@Cache.symbols.json": {
+          "bytes": 1453,
+          "mtime_ns": 1796514580931466844,
+          "sha256": "6e28da0f81e33e5f1b68587a308876bc5f501c0b2ee9e58eb0a6937e8be39a57"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@Combine.symbols.json": {
+          "bytes": 3894,
+          "mtime_ns": 1796514580906597407,
+          "sha256": "6720281a8b583889d40ee84ecf0fa916f3e0b40e658ea79791c0213ff94a6495"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@CoreFoundation.symbols.json": {
+          "bytes": 34317,
+          "mtime_ns": 1796514580932811007,
+          "sha256": "5c6be30229d643638c2dd6cb022fc8d8bdd6379751f2477fc79c02e76d16812a"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@Foundation.symbols.json": {
+          "bytes": 7968,
+          "mtime_ns": 1796514580934220420,
+          "sha256": "32140e32c828b4f63244d7de9f5e6623179c6e9d182f52ded0095a982a55db08"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@ProtobufMessages.symbols.json": {
+          "bytes": 37518,
+          "mtime_ns": 1796514580917048089,
+          "sha256": "b431b7833ffbef8be7a30729aff9a5543f8dba689cfb5970d07e653b85718857"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@SecureService.symbols.json": {
+          "bytes": 9235,
+          "mtime_ns": 1796514580930587221,
+          "sha256": "26a1c944d742bceada596dcac3d62ec4bd75cc93f6a8af559650120c81324937"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@Services.symbols.json": {
+          "bytes": 85941,
+          "mtime_ns": 1796514580908867943,
+          "sha256": "aa0da1265ae42e171f05d056aaa35ef16b88e50433259b4217ff8943ee8dc00e"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@SwiftUI.symbols.json": {
+          "bytes": 2865,
+          "mtime_ns": 1796514580931218678,
+          "sha256": "78f5f4c5ca9caf55061c47eec9b593540121fd08bc199cef9bf42dd8232952bc"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@SwiftUICore.symbols.json": {
+          "bytes": 352664,
+          "mtime_ns": 1796514580915721259,
+          "sha256": "a5a1d331d197757d5914dbc0d25b3baa744eb5c3d2c12107e198dc156ec9adfb"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@UIKit.symbols.json": {
+          "bytes": 361733,
+          "mtime_ns": 1796514580929987514,
+          "sha256": "3007ab9d4ce1d9027d4d083fec271fdc7196a0fc52e7899e1182a42a280e0dcf"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/Objects-normal/arm64/AnytypeOriginalEditor.swiftmodule": {
+          "bytes": 19220284,
+          "mtime_ns": 1796514577701793237,
+          "sha256": "542104afa15a87fce72c5ef7632a31b4f4648d1097db46f889cfdc03ef778612"
+        }
+      },
+      "framework_build_returncode": 0,
+      "observedUTC": "2026-12-06T00:13:43.631160+00:00",
+      "original_evidence": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence",
+      "original_files": {
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-cohort-review/native-debug02/RESULT.json": {
+          "bytes": 2203,
+          "sha256": "82470b2340c36acd477f2b697ffa1bdc9160b8233cd63dabe6a63910ed7289aa"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-cohort-review/published-debug-control-final/execution-control.json": {
+          "bytes": 8622,
+          "sha256": "8fb3b41b207cdb5dcfa3469b78f73d7c2d75c34b56849906c212a905ce1d3b80"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/actual-framework-source-inputs.json": {
+          "bytes": 2173,
+          "sha256": "c693655efa1f9049401b72bcd5eb511559d7c621f9d938d836b0e5f4a892bcf2"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/actual-simulator-sdk-path.command.json": {
+          "bytes": 522,
+          "sha256": "604b10c8e9a5f11272bd0e00c9da6eb269c0f22178dbd4615f0ee4d0bc4c2916"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/actual-simulator-sdk-path.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/actual-simulator-sdk-path.stdout.log": {
+          "bytes": 122,
+          "sha256": "92c82fa07d52363870501f4948ecb272f58936234d562ae09569cce2c660f9fa"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/actual-simulator-sdk.command.json": {
+          "bytes": 525,
+          "sha256": "dc428f0afe4d6e68a70e17becb8c05a9b9068515f69b86f7ba699ff0458a4887"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/actual-simulator-sdk.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/actual-simulator-sdk.stdout.log": {
+          "bytes": 5,
+          "sha256": "53e1ae253beb3b8a3b99dd2d4ec1eb641d392378329fcdccb560779fdf46de0b"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/actual-swift.command.json": {
+          "bytes": 494,
+          "sha256": "d888c8ff1cd66fbaba3687291f6e291bb3f543c6526ad602065d39c9435f5b04"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/actual-swift.stderr.log": {
+          "bytes": 30,
+          "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/actual-swift.stdout.log": {
+          "bytes": 98,
+          "sha256": "4b59da256292ae42e3f04ef6d06ea3e139678613a3cd3d0dc37a6757c0bd290a"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/actual-target-public-symbol-graph.command.json": {
+          "bytes": 1320,
+          "sha256": "47c19fa5ff588f3e32a963599ec9cad4c810d173d5ed51f1045b9698399caf58"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/actual-target-public-symbol-graph.stderr.log": {
+          "bytes": 1966,
+          "sha256": "2142f73c9dd731d5ab038f261339da2ec90f58e49e0c087a654156b056d8abb6"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/actual-target-public-symbol-graph.stdout.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/dependency-checkouts.json": {
+          "bytes": 5284,
+          "sha256": "1870bd8f200ff7fbeb341dc84c6b8eb4a345fad30021094f7097bb0abd44fe36"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/exact-package-resolution.command.json": {
+          "bytes": 993,
+          "sha256": "2f774b9c4357dfc108ee2c51d96aa0b7f32a4714c8607fb1de0854510f3fdca6"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/exact-package-resolution.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/exact-package-resolution.stdout.log": {
+          "bytes": 24663,
+          "sha256": "3fef28fc47f09b9454312a7239b4da9642937acd3ef5068e3eb6b8eced11a5ef"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/execution.json": {
+          "bytes": 74324,
+          "sha256": "a9b6613cedfa2a3ccf30608310d9d7864586a7a84f593674906e577c35919315"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/framework-build.command.json": {
+          "bytes": 1457,
+          "sha256": "2eb2e6f2eb05a1e876e3d6d8b3f01b2fe955630d3a2551330e0b4959f73e0dfe"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/framework-build.stderr.log": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/framework-build.stdout.log": {
+          "bytes": 27450321,
+          "sha256": "cacfeb48223ca186e451ce7185153c2843b9c72b7a55b2379e813c9ccdf47259"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/framework-build.xcresult/Data/data.0~YkiDt8UsLv1arOczkY-XWnkCXEfJRaa_NTApezKy0S42P7JdxQ1vC2iMqAMsbTkAYsGdNkkUPApEnyAIcNqkVQ==": {
+          "bytes": 2183856,
+          "sha256": "61a346098f6182260ab5a6c6fb1c50de1248020f9c0ec7995ea22abb29205524"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/framework-build.xcresult/Data/data.0~fnTdHuJGJ9EhAsWx7QCuViwueK_6WDIRAIiY6lems6PGc-XZezX0Lf-rOVRHRl-tTRlho3Y-7tnlc5e6GJOkDg==": {
+          "bytes": 30145,
+          "sha256": "f6ea79f7378817c4d70c6af7fda0d105f586b63e9fbc1d3381c75debc1fdbb25"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/framework-build.xcresult/Data/data.0~o9XGH3v23oUX9vkm5JGrFsvSVXfo3gzLN1hwx3Q2yeClEgsMAGTumOOLLQTQPlz1Qdp6g6q3Ksc2XMSsgkK6EQ==": {
+          "bytes": 320,
+          "sha256": "e9df2365d7246c3851c03a25655ed2d3e43e9b1caef3ef422b5a46c413562a0e"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/framework-build.xcresult/Data/refs.0~YkiDt8UsLv1arOczkY-XWnkCXEfJRaa_NTApezKy0S42P7JdxQ1vC2iMqAMsbTkAYsGdNkkUPApEnyAIcNqkVQ==": {
+          "bytes": 1,
+          "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/framework-build.xcresult/Data/refs.0~fnTdHuJGJ9EhAsWx7QCuViwueK_6WDIRAIiY6lems6PGc-XZezX0Lf-rOVRHRl-tTRlho3Y-7tnlc5e6GJOkDg==": {
+          "bytes": 133,
+          "sha256": "39786d4e40f4a7321155d975d0e129dc03fb559ec0bff2dbeac8599d63ee7300"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/framework-build.xcresult/Data/refs.0~o9XGH3v23oUX9vkm5JGrFsvSVXfo3gzLN1hwx3Q2yeClEgsMAGTumOOLLQTQPlz1Qdp6g6q3Ksc2XMSsgkK6EQ==": {
+          "bytes": 1,
+          "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/framework-build.xcresult/Info.plist": {
+          "bytes": 776,
+          "sha256": "df8b1ad0ea149baabf650e5b9dceeb6fe4e3f93c10ea310977b9aa7915ec9da9"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/framework-distribution.json": {
+          "bytes": 1571602,
+          "sha256": "5ab1c74c68f91762f9c2f18daaf74c2d7871936e20e9c2d017d5574861e04f32"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/framework-inputs-0.SwiftFileList.txt": {
+          "bytes": 373435,
+          "sha256": "219e0bc066a23f708d791f7f69acae340601cfa5c41b65e6e755c5c1d01922fd"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/import-abi-before.json": {
+          "bytes": 8585,
+          "sha256": "2237b4a617f8a47574038759b48919293f5c5ae8faeabab65398c500a6b35116"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/local-execution.env": {
+          "bytes": 264,
+          "sha256": "bcdd12b2c0a811bc64f09bb78d41b12e928041e8c8dc5924afa9fa113a0d279a"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/local-execution.json": {
+          "bytes": 1072,
+          "sha256": "a3c6c4a744b680a2705b59bc0157632ac3ad01e0b1e5ce360ac01f6983bce4c2"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/original-generated-Assets-resource-accessor.swift.txt": {
+          "bytes": 1702,
+          "sha256": "24dadc9f4ddc1c6ed3b598a67dd71dca08645dd4121e5f26c66cbb2a14410614"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/original-generated-DesignKit-resource-accessor.swift.txt": {
+          "bytes": 1714,
+          "sha256": "3aa8f31845e8adf40ad2bd7a40e8cde97526d2199a94663c45e3984951382cb8"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/original-generated-Loc-resource-accessor.swift.txt": {
+          "bytes": 1690,
+          "sha256": "7853e94e1b09d2a2eca9f3df3b4dcbd9e7f558962b96e479fc9e80bd353e4e86"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/original-hanlin-snapshot.json": {
+          "bytes": 4622788,
+          "sha256": "0e037e1ef5fabae00760da201d36ae4060f3fd42ddae4679e8f6d86bc46a05e4"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/original-native-adoption.json": {
+          "bytes": 9118,
+          "sha256": "8cbdf461729df36bfb63b3d39dbfdec9155d966499d5380dbe61d12f065168b1"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/owned-simulator-cleanup.json": {
+          "bytes": 899,
+          "sha256": "5476e7180eb64d1971caf75f6c9b0366ce73084c39ce7749b5d30334698cfb3d"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/preflight/preflight.json": {
+          "bytes": 43854,
+          "sha256": "31674615673bc40cc076080c1271f73af75a1a7af4eb000d2709e47bc6d475f6"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/preflight/simulator-inventory.json": {
+          "bytes": 131291,
+          "sha256": "f50c41e8cee948854d4c113d1496c5cbb69b8033adfd6440c131b59c79277b91"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/retained-compiler-cache.json": {
+          "bytes": 559,
+          "sha256": "9469f783402f7ab009d7b4e839fb49e864f92bc384346cb0759c15b64bd0063e"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/source-admission.json": {
+          "bytes": 1979,
+          "sha256": "65246a6992c47022420f26668bf9be762a03c39051d0801a8a865cd8d7531ab2"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/source-after.json": {
+          "bytes": 492672,
+          "sha256": "cf0e241d0721cf5c8ff1820729277834411dbb841f22c6a48302c802e5b94863"
+        },
+        "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-evidence/source-before.json": {
+          "bytes": 492672,
+          "sha256": "cf0e241d0721cf5c8ff1820729277834411dbb841f22c6a48302c802e5b94863"
+        }
+      },
+      "original_status": "FAIL",
+      "original_work": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work",
+      "qualification_transferred": false,
+      "schema": "otzaria.original-editor.native02-postbuild-inputs/1",
+      "source_sha": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+    },
+    "root": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer",
+    "schema": "otzaria.original-editor.application-postbuild-execution/1",
+    "source_sha": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+    "source_tree": "86c43fdb81a52a80eaaaf8ab2a089be20943cdb2",
+    "started_at": "2026-12-06T00:36:52.349389+00:00",
+    "work_root": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work"
+  },
+  "schema": "otzaria.test-original-postbuild-provenance/1"
+}

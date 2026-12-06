@@ -231,8 +231,54 @@ def local_execution_receipt(producer_root, evidence, identity, *, donor=False):
 
 
 
+def collect_postbuild_execution(producer_root, source_before, qualification, execution):
+    value = qualification['postbuild_execution']
+    LOCAL['validate_postbuild_execution'](value, source_before, qualification['execution_control'])
+    require(execution.get('postbuild_execution') == value
+            and execution.get('status') == qualification.get('status') == API['QUALIFIED']
+            and execution.get('phase') == qualification.get('phase') == 'COMPLETE',
+            'Actual post-build execution differs or is unfinished')
+    root = Path(value['controller']['root'])
+    require(root.resolve() == root and root != producer_root,
+            'Post-build controller must be its separate physical checkout')
+    evidence = Path(value['evidence_root'])
+    require(evidence.is_relative_to(producer_root / 'build') and evidence.resolve() == evidence,
+            'Post-build evidence escaped the original producer')
+    receipt = exact_producer_path(producer_root, (evidence / 'postbuild-execution.json').relative_to(producer_root).as_posix())
+    require(read_json(receipt) == value, 'Actual retained post-build observation differs')
+
+    def verify_files():
+        for name, row in value['controller']['files'].items():
+            path = exact_producer_path(root, name)
+            require(path.stat().st_size == row['bytes'] and digest(path) == row['sha256'],
+                    'Published post-build controller source changed: ' + name)
+
+    verify_files()
+    script = """import json,sys
+from pathlib import Path
+from types import SimpleNamespace
+control,producer,receipt=map(Path,sys.argv[1:])
+sys.path[:0]=[str(control/'Tools/OriginalEditor/ApplicationRelease'),
+             str(producer/'Tools/OriginalEditor'),str(producer/'Tools/OriginalEditor/SharedRuntime'),
+             str(producer/'Tools/Hanlin'),str(producer/'Tools/OriginalEditor/DeviceRelease')]
+from release_contract import controller_observation
+from application_postbuild_input import verify_end
+proof=json.loads(receipt.read_bytes())
+verify_end(SimpleNamespace(control_root=control,
+    compiled_control_root=Path(proof['compiled_control']['controller']['root'])),proof)
+print(json.dumps(controller_observation(control),sort_keys=True))
+"""
+    result = subprocess.run([sys.executable, '-B', '-c', script, str(root), str(producer_root), str(receipt)],
+                            capture_output=True, text=True, timeout=60)
+    require(result.returncode == 0 and json.loads(result.stdout) == value['controller'],
+            'Original live post-build provenance or preserved compiler inputs changed')
+    verify_files()
+    require(read_json(receipt) == value, 'Post-build observation changed during packaging')
+    return value
+
+
 def collect_external_debug_control(producer_root, source_before, qualification, execution):
-    fields = {'control_sha', 'execution_control'}
+    fields = {'control_sha', 'execution_control', 'postbuild_execution'}
     config = {name: qualification[name] for name in fields if name in qualification}
     config.update(source_sha=source_before['head_sha'], configuration='Debug',
                   platform='iphonesimulator', abi_provenance=qualification.get('heart', {}).get('schema'))
@@ -269,7 +315,11 @@ print(json.dumps(observe_control(control),sort_keys=True))
     require(result.returncode == 0 and json.loads(result.stdout) == observation,
             'Original live Debug controller observation differs from the qualified execution')
     verify_files()
-    return {'control_sha': config['control_sha'], 'execution_control': observation}
+    result = {'control_sha': config['control_sha'], 'execution_control': observation}
+    if 'postbuild_execution' in config:
+        result['postbuild_execution'] = collect_postbuild_execution(
+            producer_root, source_before, qualification, execution)
+    return result
 
 
 def prepare(producer_root, evidence, abi_path, destination):
