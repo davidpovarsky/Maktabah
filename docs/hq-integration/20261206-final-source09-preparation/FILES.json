@@ -450,6 +450,159 @@
       "original_source_path": "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/docs/hq-integration/20261206-final-source09-preparation/MANAGED-SDK-STATE.md",
       "path": "MANAGED-SDK-STATE.md",
       "sha256": "6eeaccfd0c0acf139cd26b228450d5c2b8d8507c0023fca116bb079b1251233b"
+    },
+    {
+      "bytes": 2932,
+      "lossless_gzip": false,
+      "original_bytes": 2932,
+      "original_sha256": "4c59ce2e4a62c34ea73be08a354cc899b319ec07426e08100d237ae30a259d58",
+      "original_source_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/asc-baseline-e4c21e0a-05/run-original-asc-baseline.py",
+      "path": "raw/asc-baseline05/run-original-asc-baseline.py",
+      "sha256": "4c59ce2e4a62c34ea73be08a354cc899b319ec07426e08100d237ae30a259d58"
+    },
+    {
+      "bytes": 1254,
+      "lossless_gzip": false,
+      "original_bytes": 1254,
+      "original_sha256": "1f5a6119bc9720fbcafe875e6ad3f31d85b2a74ceebfbf3fbeb1560c00fcabe0",
+      "original_source_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/asc-baseline-e4c21e0a-05/GET-03.json",
+      "path": "raw/asc-baseline05/GET-03.json",
+      "sha256": "1f5a6119bc9720fbcafe875e6ad3f31d85b2a74ceebfbf3fbeb1560c00fcabe0"
+    },
+    {
+      "bytes": 893,
+      "lossless_gzip": false,
+      "original_bytes": 893,
+      "original_sha256": "36148ddde729462b98d3b37fd7c6de7b7f31c811d2656452a4e03c6d758b1710",
+      "original_source_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/asc-baseline-e4c21e0a-05/RESULT.json",
+      "path": "raw/asc-baseline05/RESULT.json",
+      "sha256": "36148ddde729462b98d3b37fd7c6de7b7f31c811d2656452a4e03c6d758b1710"
+    },
+    {
+      "bytes": 3191,
+      "lossless_gzip": false,
+      "original_bytes": 3191,
+      "original_sha256": "3c30125d9f9371bc23b33ce3dda70445e66e29968cc60a57c05ef3f39e15c7a0",
+      "original_source_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/asc-baseline-e4c21e0a-05/GET-02.json",
+      "path": "raw/asc-baseline05/GET-02.json",
+      "sha256": "3c30125d9f9371bc23b33ce3dda70445e66e29968cc60a57c05ef3f39e15c7a0"
+    },
+    {
+      "bytes": 642,
+      "lossless_gzip": false,
+      "original_bytes": 642,
+      "original_sha256": "7eba45b71be30f5df894ad2bb8abcce8b73fc5c85d4ad3b31ea7100494ea0c8e",
+      "original_source_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/asc-baseline-e4c21e0a-05/SOURCE.json",
+      "path": "raw/asc-baseline05/SOURCE.json",
+      "sha256": "7eba45b71be30f5df894ad2bb8abcce8b73fc5c85d4ad3b31ea7100494ea0c8e"
+    },
+    {
+      "bytes": 4938,
+      "lossless_gzip": false,
+      "original_bytes": 4938,
+      "original_sha256": "6f6fe0c87d0ec368fe0c9e199e04b6eb8d3b1afb02bfb3555da4b1aabde92b6d",
+      "original_source_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/asc-baseline-e4c21e0a-05/GET-05.json",
+      "path": "raw/asc-baseline05/GET-05.json",
+      "sha256": "6f6fe0c87d0ec368fe0c9e199e04b6eb8d3b1afb02bfb3555da4b1aabde92b6d"
+    },
+    {
+      "bytes": 921,
+      "lossless_gzip": false,
+      "original_bytes": 921,
+      "original_sha256": "4b3ebe256822227cedfe02e7dcb39f972a379b763877d7e945334d651751143a",
+      "original_source_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/asc-baseline-e4c21e0a-05/GET-04.json",
+      "path": "raw/asc-baseline05/GET-04.json",
+      "sha256": "4b3ebe256822227cedfe02e7dcb39f972a379b763877d7e945334d651751143a"
+    },
+    {
+      "bytes": 2596,
+      "lossless_gzip": false,
+      "original_bytes": 2596,
+      "original_sha256": "622895648fcdf54425d39f50e1ee95fedd2a5a0a7f2e8f9aaf5d1a754b6cf1c1",
+      "original_source_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/asc-baseline-e4c21e0a-05/GET-INDEX.json",
+      "path": "raw/asc-baseline05/GET-INDEX.json",
+      "sha256": "622895648fcdf54425d39f50e1ee95fedd2a5a0a7f2e8f9aaf5d1a754b6cf1c1"
+    },
+    {
+      "bytes": 967,
+      "lossless_gzip": false,
+      "original_bytes": 967,
+      "original_sha256": "9520db5312836c2d8d05c4c968a6814c76491a96df448faefa19b68a133f2b1c",
+      "original_source_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/asc-baseline-e4c21e0a-05/stdout.log",
+      "path": "raw/asc-baseline05/stdout.log",
+      "sha256": "9520db5312836c2d8d05c4c968a6814c76491a96df448faefa19b68a133f2b1c"
+    },
+    {
+      "bytes": 1426,
+      "lossless_gzip": false,
+      "original_bytes": 1426,
+      "original_sha256": "2b86a54c67d399a98298a9f498da5c7e2a9b45cd1188601d3746d71ee1992ce6",
+      "original_source_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/asc-baseline-e4c21e0a-05/SUPERVISOR-RESULT.json",
+      "path": "raw/asc-baseline05/SUPERVISOR-RESULT.json",
+      "sha256": "2b86a54c67d399a98298a9f498da5c7e2a9b45cd1188601d3746d71ee1992ce6"
+    },
+    {
+      "bytes": 906,
+      "lossless_gzip": false,
+      "original_bytes": 906,
+      "original_sha256": "50fd8683654b6cbb46e4613b92593894017b5bb564e2b26bd2312f5afdcc85c8",
+      "original_source_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/asc-baseline-e4c21e0a-05/ORIGINAL-VERIFIER-RESULT.json",
+      "path": "raw/asc-baseline05/ORIGINAL-VERIFIER-RESULT.json",
+      "sha256": "50fd8683654b6cbb46e4613b92593894017b5bb564e2b26bd2312f5afdcc85c8"
+    },
+    {
+      "bytes": 545,
+      "lossless_gzip": false,
+      "original_bytes": 545,
+      "original_sha256": "0b1836cb1c3e24fc7caab495930ac7b6910e221b3e04be7abac600da53b61fae",
+      "original_source_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/asc-baseline-e4c21e0a-05/GET-01.json",
+      "path": "raw/asc-baseline05/GET-01.json",
+      "sha256": "0b1836cb1c3e24fc7caab495930ac7b6910e221b3e04be7abac600da53b61fae"
+    },
+    {
+      "bytes": 1169,
+      "lossless_gzip": false,
+      "original_bytes": 1169,
+      "original_sha256": "ee81015ab7922050096bf5f0f440d4d86f832c143c0e04f0e797fac6a13bd58b",
+      "original_source_path": "/Users/m1/builds/otz-integration-release-82e3b3e5/asc-baseline-e4c21e0a-05/ADMISSION.json",
+      "path": "raw/asc-baseline05/ADMISSION.json",
+      "sha256": "ee81015ab7922050096bf5f0f440d4d86f832c143c0e04f0e797fac6a13bd58b"
+    },
+    {
+      "bytes": 14532,
+      "lossless_gzip": false,
+      "original_bytes": 14532,
+      "original_sha256": "60fccde0af3a31354dff700489d16a9d8e7ae4ff5fe5363ae339392575d0e4dd",
+      "original_source_path": "Exact executed operation source retained from orchestration",
+      "path": "raw/operational-procedures/HQ10-controller-materialization02.py",
+      "sha256": "60fccde0af3a31354dff700489d16a9d8e7ae4ff5fe5363ae339392575d0e4dd"
+    },
+    {
+      "bytes": 10943,
+      "lossless_gzip": false,
+      "original_bytes": 10943,
+      "original_sha256": "1d78b663c869d04dc802b8242c4196bc9c8625b6c8fae72338ef6baf63ed63f1",
+      "original_source_path": "Exact executed operation source retained from orchestration",
+      "path": "raw/operational-procedures/source09-evidence-publication01.py",
+      "sha256": "1d78b663c869d04dc802b8242c4196bc9c8625b6c8fae72338ef6baf63ed63f1"
+    },
+    {
+      "bytes": 7579,
+      "lossless_gzip": false,
+      "original_bytes": 7579,
+      "original_sha256": "cc5b6cbd4a0faae4ca1953548aa0be449f16de302e03eee822b8b0a81f99b789",
+      "original_source_path": "Exact executed operation source retained from orchestration",
+      "path": "raw/operational-procedures/source09-managed-sdk-publication02.py",
+      "sha256": "cc5b6cbd4a0faae4ca1953548aa0be449f16de302e03eee822b8b0a81f99b789"
+    },
+    {
+      "bytes": 4545,
+      "lossless_gzip": false,
+      "original_bytes": 4545,
+      "original_sha256": "d884ad61d006a2e4b06bfc14be07c7c11ca1ef7771eee667a8cd9a767a4dac7c",
+      "original_source_path": "Exact executed operation source retained from orchestration",
+      "path": "raw/operational-procedures/ASC11301-readonly-supervisor05.py",
+      "sha256": "d884ad61d006a2e4b06bfc14be07c7c11ca1ef7771eee667a8cd9a767a4dac7c"
     }
   ],
   "native_acceptance": false,

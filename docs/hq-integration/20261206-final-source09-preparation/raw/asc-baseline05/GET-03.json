@@ -1,0 +1,41 @@
+{
+  "data": {
+    "attributes": {
+      "hasAccessToAllBuilds": true,
+      "isInternalGroup": true,
+      "name": "חברותא"
+    },
+    "id": "04958ecd-edac-4820-b277-8cc626e1ff64",
+    "links": {
+      "self": "https://api.appstoreconnect.apple.com/v1/betaGroups/04958ecd-edac-4820-b277-8cc626e1ff64"
+    },
+    "relationships": {
+      "app": {
+        "data": {
+          "id": "6809559414",
+          "type": "apps"
+        },
+        "links": {
+          "related": "https://api.appstoreconnect.apple.com/v1/betaGroups/04958ecd-edac-4820-b277-8cc626e1ff64/app",
+          "self": "https://api.appstoreconnect.apple.com/v1/betaGroups/04958ecd-edac-4820-b277-8cc626e1ff64/relationships/app"
+        }
+      }
+    },
+    "type": "betaGroups"
+  },
+  "included": [
+    {
+      "attributes": {
+        "bundleId": "com.davidpovarsky.chavrusatext"
+      },
+      "id": "6809559414",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/apps/6809559414"
+      },
+      "type": "apps"
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/betaGroups/04958ecd-edac-4820-b277-8cc626e1ff64?fields%5BbetaGroups%5D=app%2ChasAccessToAllBuilds%2CisInternalGroup%2Cname&fields%5Bapps%5D=bundleId&include=app"
+  }
+}

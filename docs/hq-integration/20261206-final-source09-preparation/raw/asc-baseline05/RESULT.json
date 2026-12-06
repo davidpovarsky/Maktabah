@@ -1,0 +1,17 @@
+{
+  "exit_code": 0,
+  "finished": "2026-12-06T23:21:01.002507+00:00",
+  "group_relationship_required": true,
+  "new_build_number_allocated": false,
+  "new_build_uploaded": false,
+  "original_validation_logic_changed": false,
+  "original_verifier_sha256": "8f2e997aaa0246ef3ab379d422dc58c25a986c084914ba17e328772cd581c4b2",
+  "physical_device_acceptance": false,
+  "recording_scope": "Successful original Client.get JSON responses only; original same-origin/no-redirect/authentication retained. No request headers, private key, token or credential values captured.",
+  "request_count": 5,
+  "source": "2bf288ebceb5a6e4e8c2e6818de964462d2ea18e",
+  "started": "2026-12-06T23:20:57.669871+00:00",
+  "status": "ORIGINAL_GET_ONLY_VERIFIER_PASS",
+  "verifier_result": "/Users/m1/builds/otz-integration-release-82e3b3e5/asc-baseline-e4c21e0a-05/ORIGINAL-VERIFIER-RESULT.json",
+  "write_requests": 0
+}

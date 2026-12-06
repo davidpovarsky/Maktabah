@@ -1,0 +1,91 @@
+{
+  "data": [
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-12-03T12:42:19-08:00",
+        "version": "11301"
+      },
+      "id": "1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e/relationships/app"
+          }
+        },
+        "buildBetaDetail": {
+          "data": {
+            "id": "1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e",
+            "type": "buildBetaDetails"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e/buildBetaDetail",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e/relationships/buildBetaDetail"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    }
+  ],
+  "included": [
+    {
+      "attributes": {
+        "platform": "IOS",
+        "version": "1.0.0"
+      },
+      "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/66a45f87-e2f6-429a-aca5-7baf80ab9d1f"
+      },
+      "type": "preReleaseVersions"
+    },
+    {
+      "attributes": {
+        "bundleId": "com.davidpovarsky.chavrusatext"
+      },
+      "id": "6809559414",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/apps/6809559414"
+      },
+      "type": "apps"
+    },
+    {
+      "attributes": {
+        "internalBuildState": "IN_BETA_TESTING"
+      },
+      "id": "1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/buildBetaDetails/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e"
+      },
+      "type": "buildBetaDetails"
+    }
+  ],
+  "links": {
+    "self": "https://api.appstoreconnect.apple.com/v1/builds?fields%5BbuildBetaDetails%5D=internalBuildState&fields%5BpreReleaseVersions%5D=version%2Cplatform&fields%5Bbuilds%5D=app%2CprocessingState%2CpreReleaseVersion%2Cexpired%2CuploadedDate%2CbuildBetaDetail%2Cversion&fields%5Bapps%5D=bundleId&filter%5Bversion%5D=11301&filter%5Bapp%5D=6809559414&include=app%2CpreReleaseVersion%2CbuildBetaDetail&limit=200"
+  },
+  "meta": {
+    "paging": {
+      "limit": 200,
+      "total": 1
+    }
+  }
+}

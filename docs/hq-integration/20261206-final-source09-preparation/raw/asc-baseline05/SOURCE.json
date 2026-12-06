@@ -1,0 +1,9 @@
+{
+  "ASC_write_requests": 0,
+  "application_head": "2bf288ebceb5a6e4e8c2e6818de964462d2ea18e",
+  "observer_sha256": "4c59ce2e4a62c34ea73be08a354cc899b319ec07426e08100d237ae30a259d58",
+  "only_observer_change": "Expected application commit04ec to current2bf; original authentication, GET recording and strict11301/group validation unchanged",
+  "original_verifier_sha256": "8f2e997aaa0246ef3ab379d422dc58c25a986c084914ba17e328772cd581c4b2",
+  "prior_dependency_manifest_sha256": "4e092010700fc6961b29f70ceafa46af0d837c3a59d2849bd8da9385d8f3e02e",
+  "prior_observer_sha256": "7489cc3a8fccf8c816b7ab550a971767347258d9ae87bc6d3fbc61982c116419"
+}

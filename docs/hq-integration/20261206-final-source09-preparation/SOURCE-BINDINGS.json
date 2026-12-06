@@ -6,7 +6,13 @@
     "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3"
   },
   "consumer_claimed_clean": false,
-  "files_sha256": "6048b3ec325794b6f303630e830423ac896bd8e5ad242319927dc35bd03f3958",
+  "current_ASC11301_baseline": {
+    "new_build_uploaded": false,
+    "observed_at": "2026-12-06T23:21:00.993524+00:00",
+    "original_verifier_result_sha256": "50fd8683654b6cbb46e4613b92593894017b5bb564e2b26bd2312f5afdcc85c8",
+    "write_requests": 0
+  },
+  "files_sha256": "647d4e19897f9993e33a0aca6ce66bcfef949a61913618d7421bd0e5b40197a7",
   "hq10_controllers": {
     "at": "2026-12-06T23:12:44.605954+00:00",
     "controller_sha256": {
