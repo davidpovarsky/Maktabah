@@ -42,7 +42,7 @@ Complete archive: NATIVE-RAW-EVIDENCE.tar.gz,928,697 bytes, SHA256e3a8d385667540
 Manifest: NATIVE-RAW-MANIFEST.json, SHA2564fbfdf1ecb8684c4d0d53dbdf3fccaae5a3e52bfa0c0fcabfa8d5ba1e62cf5ca.
 It contains344 original files /3,537,981 logical bytes and was freshly read back on Mac1, then streamed through the pinned SSH relay and byte/mode-verified on Mac2. Regenerable Swift module caches alone are excluded. No original source, evidence, database or cache was deleted. Full metadata-restoration/deletion eligibility is not claimed.
 
-An original encrypted Development Archive upload/readback is separately in progress at evidence/Otzaria/2026-12-06/e4c21e0a/library-cancellation-native/library-cancellation-native-e4c21e0a.tar.gz. Its terminal result will be published separately; Git already retains the complete exact archive.
+The optional original encrypted Development Archive upload/readback reached Sentinel's30-second tool timeout. A fresh pinned-SSH process inventory confirmed no owned archive helper remains; the wrapper produced no terminal readback receipt. Remote custody is UNVERIFIED, no upload was repeated and no source/evidence was removed. ENCRYPTED-ARCHIVE-STATUS.json preserves the actual tool failure and process observation. Git retains the complete exact archive, so the native proof is durable and unaffected.
 
 ## Scope and remaining gates
 

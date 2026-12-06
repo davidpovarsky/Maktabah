@@ -1,0 +1,37 @@
+{
+  "status": "ENCRYPTED_REMOTE_READBACK_UNVERIFIED",
+  "recordedAt": "2026-12-06T21:42:50.875562+00:00",
+  "toolJob": {
+    "id": "job_a6f51fbd5d0e",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "timeout",
+    "exit_code": -1,
+    "created_at": 1796592734.6611352,
+    "started_at": "2026-12-06T21:32:14.745057+00:00",
+    "finished_at": "2026-12-06T21:32:45.096018+00:00",
+    "duration_s": 30.35,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 30,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "\u23f1\ufe0f Timeout"
+  },
+  "freshOwnedProcessObservation": {
+    "processInventoryExit": 0,
+    "archiveProcesses": []
+  },
+  "remote": "dev_archive_crypt:evidence/Otzaria/2026-12-06/e4c21e0a/library-cancellation-native/library-cancellation-native-e4c21e0a.tar.gz",
+  "nativeProofUnaffected": true,
+  "completeRawArchiveTrackedInGit": true,
+  "sourceOrEvidenceDeleted": false,
+  "uploadRepeated": false
+}

@@ -1,5 +1,6 @@
 {
   "nativeSource": "64daba70ea9b14379c894b020c792c9e81d6be2e",
+  "archiveStatusCorrection": "c414a3ddb28ef924180db0ec02b7142a4d9613bf",
   "files": [
     {
       "path": "docs/hq-integration/20261206-library-cancellation-owner/CAPTURE-BASELINE.json",
@@ -12,9 +13,14 @@
       "sha256": "18eced6128a78a51b3a694b9074d4396030c47eab2f32f2763850dc83f70edc9"
     },
     {
+      "path": "docs/hq-integration/20261206-library-cancellation-owner/ENCRYPTED-ARCHIVE-STATUS.json",
+      "bytes": 1140,
+      "sha256": "ebbb76952273ed285403991f9252a1681c780913ded079daec179b9728472b70"
+    },
+    {
       "path": "docs/hq-integration/20261206-library-cancellation-owner/HANDOFF.md",
-      "bytes": 6319,
-      "sha256": "6bfeccf19783f7dbee10b263dc0f48fda186a48dbc61fe4f52f74a42b54b5871"
+      "bytes": 6530,
+      "sha256": "359d82f49c7aa9bc69a471ddb07df90ae90af61bd87c234efcae9528024e70c3"
     },
     {
       "path": "docs/hq-integration/20261206-library-cancellation-owner/NATIVE-RAW-EVIDENCE.tar.gz",
