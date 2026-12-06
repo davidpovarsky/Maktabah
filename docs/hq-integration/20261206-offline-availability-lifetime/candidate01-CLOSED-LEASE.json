@@ -1,0 +1,21 @@
+{
+  "workspace": "/Users/m1/builds/otz-integration-offline-availability-lifetime-82e3b3e5",
+  "workspace_lock_key": "a9131a6dfe02100594881c4e.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "offline-availability-lifetime-candidate01-82e3b3e5",
+  "job_key": "5f14e98f3b4ff7e21a2387ba",
+  "package_key": "99a82cb07cc35e5f6b08e04d",
+  "derived": "/Users/m1/caches/managed/derived/5f14e98f3b4ff7e21a2387ba",
+  "sources": "/Users/m1/caches/managed/sources/5f14e98f3b4ff7e21a2387ba",
+  "packages": "/Users/m1/caches/managed/packages/99a82cb07cc35e5f6b08e04d",
+  "state": "finished",
+  "pid": 39092,
+  "started": "2026-12-06T02:52:19.084788+00:00",
+  "estimate_incremental_bytes": 0,
+  "command_kind": "swift-original-offline-availability-lifetime-candidate",
+  "before_bytes": 14220009472,
+  "child_pid": 39118,
+  "ended": "2026-12-06T02:52:22.930163+00:00",
+  "exit_code": 0,
+  "after_bytes": 14322462720
+}
