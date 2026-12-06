@@ -61,7 +61,8 @@ LOCAL_RELEASE_INPUTS = [
     "Scripts/CI/test-runtime27-local-release.py",
     "Scripts/CI/prepare-local-original-editor-input.py",
     "Scripts/CI/original_editor_local_admission.py",
-    "Scripts/CI/original_editor_production_admission.py"
+    "Scripts/CI/original_editor_production_admission.py",
+    "Scripts/CI/original-editor-application50b-debug03.inputs.json"
 ]
 
 
