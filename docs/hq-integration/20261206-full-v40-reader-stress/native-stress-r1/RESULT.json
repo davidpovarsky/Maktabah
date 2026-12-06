@@ -1,0 +1,3144 @@
+{
+  "observed_at": "2026-12-06T15:28:29.692399+00:00",
+  "source_sha": "bc106ebfed763bcb28a5b2c57456c116d7929754",
+  "source_authority": "git-checkout",
+  "source_files": {
+    "Source/Core/Database/SQLiteDatabase.swift": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171",
+    "Source/Core/Database/ZstdShim.swift": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+    "Source/Otzaria/Core/String+OtzariaText.swift": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d",
+    "Source/Otzaria/Data/OtzariaSchema.swift": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d",
+    "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3",
+    "Source/Otzaria/Reading/OtzariaReadingUnit.swift": "f551d74b50c1b8f2949ce3eadf0133df865c5bf9f5c1a382a75fec37c3b3d372",
+    "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+    "Source/Otzaria/Reading/OtzariaLineAnchor.swift": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+    "Source/Otzaria/Reading/OtzariaReadingUnitService.swift": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe",
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+    "Tests/HQ/reader/FullSourceReaderStress.swift": "755ed37be255ee9dc844b945c8dd07cc12defe9ba0d74c9ecf495b3e75de766a"
+  },
+  "host": "macOS-27.0-arm64-arm-64bit",
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "profile": "full-v40",
+  "source_pin": {
+    "assetBytes": 2129902636,
+    "assetID": 782942035,
+    "assetName": "seforim-schema7.db.zst.manifest.json",
+    "assetSHA256": "39a2b52129323ea53ac3629835c4721e25acff010a8fc971bf076a666a3b9587",
+    "counts": {
+      "book": 8259,
+      "line": 7925185,
+      "link": 7001824
+    },
+    "databaseBytes": 4355063808,
+    "databaseSHA256": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01",
+    "manifestAssetBytes": 589,
+    "manifestSHA256": "ab51577bad2f457e24ab5f28082ba830597951ab5738a39652dec821e1dff2e3",
+    "releaseID": 455390662,
+    "releaseTag": "v40-20261123094345",
+    "repository": "Otzaria/SeforimLibrary"
+  },
+  "source_pin_file_sha256": "d84774cf41f7f0edf43f82a89fac620a8f2b948ad2e20658e6e4bf612af170e4",
+  "database_sha256_before": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01",
+  "books": [
+    {
+      "id": 103,
+      "title": "ברכות",
+      "lineCount": 2875,
+      "first": 0,
+      "middle": 1437,
+      "last": 2874,
+      "navigation": [
+        {
+          "index": 0,
+          "previous": null,
+          "next": 1
+        },
+        {
+          "index": 1437,
+          "previous": 1436,
+          "next": 1438
+        },
+        {
+          "index": 2874,
+          "previous": 2873,
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "title": "תהילים",
+      "lineCount": 2678,
+      "first": 0,
+      "middle": 1339,
+      "last": 2677,
+      "navigation": [
+        {
+          "index": 0,
+          "previous": null,
+          "next": 1
+        },
+        {
+          "index": 1339,
+          "previous": 1338,
+          "next": 1340
+        },
+        {
+          "index": 2677,
+          "previous": 2676,
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": 3152,
+      "title": "דרשות הר\"ן",
+      "lineCount": 528,
+      "first": 0,
+      "middle": 264,
+      "last": 527,
+      "navigation": [
+        {
+          "index": 0,
+          "previous": null,
+          "next": 1
+        },
+        {
+          "index": 264,
+          "previous": 263,
+          "next": 265
+        },
+        {
+          "index": 527,
+          "previous": 526,
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": 5869,
+      "title": "דור המלקטים על אורח חיים",
+      "lineCount": 190453,
+      "first": 0,
+      "middle": 95226,
+      "last": 190452,
+      "navigation": [
+        {
+          "index": 0,
+          "previous": null,
+          "next": 1
+        },
+        {
+          "index": 95226,
+          "previous": 95225,
+          "next": 95227
+        },
+        {
+          "index": 190452,
+          "previous": 190451,
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": 6049,
+      "title": "אספקלריה אותיות א - מ",
+      "lineCount": 135957,
+      "first": 0,
+      "middle": 67978,
+      "last": 135956,
+      "navigation": [
+        {
+          "index": 0,
+          "previous": null,
+          "next": 1
+        },
+        {
+          "index": 67978,
+          "previous": 67977,
+          "next": 67979
+        },
+        {
+          "index": 135956,
+          "previous": 135955,
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": 8042,
+      "title": "דור המלקטים על יורה דעה",
+      "lineCount": 118905,
+      "first": 0,
+      "middle": 59452,
+      "last": 118904,
+      "navigation": [
+        {
+          "index": 0,
+          "previous": null,
+          "next": 1
+        },
+        {
+          "index": 59452,
+          "previous": 59451,
+          "next": 59453
+        },
+        {
+          "index": 118904,
+          "previous": 118903,
+          "next": null
+        }
+      ]
+    }
+  ],
+  "zstd": {
+    "path": "/opt/homebrew/Cellar/zstd/1.6.0/lib/libzstd.1.6.0.dylib",
+    "sha256": "91b46027de259efcb7c77c3fd1c482304912d501edf360d1364c9f346bc80ad7",
+    "version": "1.6.0"
+  },
+  "owned_fixture": "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/build/full-v40-c3a3c0be5b81",
+  "boundaries": [
+    "original Reader log strings printed; signpost boundary is a no-op",
+    "unused legacy SQLite compressed-column API fails if called; original dictionary decoder is executed"
+  ],
+  "native_ui_executed": 0,
+  "physical_device_executed": 0,
+  "command": [
+    "/usr/bin/swiftc",
+    "-parse-as-library",
+    "-swift-version",
+    "6",
+    "-Xfrontend",
+    "-strict-concurrency=complete",
+    "-O",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/Source/Core/Database/SQLiteDatabase.swift",
+    "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/Source/Core/Database/ZstdShim.swift",
+    "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/Source/Otzaria/Core/OtzariaSQLiteError.swift",
+    "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+    "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/Source/Otzaria/Core/String+OtzariaText.swift",
+    "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/Source/Otzaria/Data/OtzariaSchema.swift",
+    "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift",
+    "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/Source/Otzaria/Reading/OtzariaReadingUnit.swift",
+    "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift",
+    "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/Source/Otzaria/Reading/OtzariaLineAnchor.swift",
+    "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/Source/Otzaria/Reading/OtzariaReadingUnitService.swift",
+    "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/Tests/HQ/sqlite/UnusedZstdBoundary.swift",
+    "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/Tests/HQ/reader/FullSourceReaderStress.swift",
+    "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/build/full-v40-c3a3c0be5b81/OriginalReadingUnitSideCache.swift",
+    "-Xlinker",
+    "/opt/homebrew/Cellar/zstd/1.6.0/lib/libzstd.1.6.0.dylib",
+    "-o",
+    "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/build/full-v40-c3a3c0be5b81/full-reader"
+  ],
+  "driver_sha256": "bf94aa967570466b098978bb6247d2b03154d01b7ba14de1c4d9cc3a75604b6e",
+  "optimization": "speed",
+  "original_stage_logging": true,
+  "timing_boundary": "Original source stress on Darwin; service/SQL cancellation only; Windows working set when available; no MainActor/UIKit/p95/device acceptance",
+  "scenario": "stress-only",
+  "cache_class_extraction": {
+    "source": "Source/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift",
+    "source_sha256": "97e6f7609fa766aae2654150b721c5e85e40b718d7b5ca68c279c28c52225710",
+    "extracted_sha256": "ba5f2e5607476d73f54c0c1cbb05f4462d1736659106eeb4b4d84302ca146537",
+    "boundary": "Complete unchanged class before original app bridge extension; no bridge/UI compiled"
+  },
+  "cache_books": [
+    {
+      "id": 16,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 18,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 19,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 20,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 21,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 22,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 23,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 24,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 26,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 27,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 31,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 40,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 41,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 42,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 43,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 44,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 45,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 46,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 47,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 48,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 49,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 50,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 52,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 53,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 54,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 55,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 56,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 57,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 58,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 59,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 60,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 61,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 62,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 64,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 65,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 66,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 67,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 68,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 69,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 70,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 71,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 72,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 73,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 74,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 75,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 76,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 77,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 78,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 79,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 80,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 81,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 82,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 83,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 84,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 85,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 86,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 87,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 88,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 89,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 90,
+      "first": 0,
+      "middle": 0
+    }
+  ],
+  "heavy_target": {
+    "bookID": 8042,
+    "focusLineIndex": 26166,
+    "sourceUTF16Length": 8307947,
+    "unitEndLineIndex": 52331,
+    "unitID": "toc:1948815",
+    "unitRowCount": 52332,
+    "unitStartLineIndex": 0
+  },
+  "compile_timeout_seconds": 600,
+  "compile_timed_out": false,
+  "compile_exit": 0,
+  "execute_exit": 0,
+  "swift_reader": {
+    "activeCancellationMilliseconds": 0.16883332864381373,
+    "activeCancellationOutcome": "CancellationError; no partial content returned",
+    "activeCancellationRowsBeforeBarrier": 354,
+    "cacheSnapshots": [
+      {
+        "decoderPresent": false,
+        "generation": 24,
+        "indexCost": 0,
+        "indexEntries": 0,
+        "summariesCost": 0,
+        "summariesEntries": 0
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 278,
+        "indexEntries": 1,
+        "summariesCost": 102,
+        "summariesEntries": 1
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 278,
+        "indexEntries": 1,
+        "summariesCost": 204,
+        "summariesEntries": 2
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 366,
+        "indexEntries": 2,
+        "summariesCost": 233,
+        "summariesEntries": 3
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 366,
+        "indexEntries": 2,
+        "summariesCost": 262,
+        "summariesEntries": 4
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 569,
+        "indexEntries": 3,
+        "summariesCost": 339,
+        "summariesEntries": 5
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 569,
+        "indexEntries": 3,
+        "summariesCost": 416,
+        "summariesEntries": 6
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 979,
+        "indexEntries": 4,
+        "summariesCost": 571,
+        "summariesEntries": 7
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 979,
+        "indexEntries": 4,
+        "summariesCost": 726,
+        "summariesEntries": 8
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1167,
+        "indexEntries": 5,
+        "summariesCost": 795,
+        "summariesEntries": 9
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1167,
+        "indexEntries": 5,
+        "summariesCost": 864,
+        "summariesEntries": 10
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1383,
+        "indexEntries": 6,
+        "summariesCost": 942,
+        "summariesEntries": 11
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1383,
+        "indexEntries": 6,
+        "summariesCost": 1020,
+        "summariesEntries": 12
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1590,
+        "indexEntries": 7,
+        "summariesCost": 1095,
+        "summariesEntries": 13
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1590,
+        "indexEntries": 7,
+        "summariesCost": 1170,
+        "summariesEntries": 14
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1738,
+        "indexEntries": 8,
+        "summariesCost": 1223,
+        "summariesEntries": 15
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1738,
+        "indexEntries": 8,
+        "summariesCost": 1276,
+        "summariesEntries": 16
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1951,
+        "indexEntries": 9,
+        "summariesCost": 1353,
+        "summariesEntries": 17
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1951,
+        "indexEntries": 9,
+        "summariesCost": 1430,
+        "summariesEntries": 18
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2264,
+        "indexEntries": 10,
+        "summariesCost": 1544,
+        "summariesEntries": 19
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2264,
+        "indexEntries": 10,
+        "summariesCost": 1658,
+        "summariesEntries": 20
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2728,
+        "indexEntries": 11,
+        "summariesCost": 1832,
+        "summariesEntries": 21
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2728,
+        "indexEntries": 11,
+        "summariesCost": 2006,
+        "summariesEntries": 22
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 3024,
+        "indexEntries": 12,
+        "summariesCost": 2127,
+        "summariesEntries": 23
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 3024,
+        "indexEntries": 12,
+        "summariesCost": 2248,
+        "summariesEntries": 24
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 3342,
+        "indexEntries": 13,
+        "summariesCost": 2374,
+        "summariesEntries": 25
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 3342,
+        "indexEntries": 13,
+        "summariesCost": 2500,
+        "summariesEntries": 26
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 3601,
+        "indexEntries": 14,
+        "summariesCost": 2603,
+        "summariesEntries": 27
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 3601,
+        "indexEntries": 14,
+        "summariesCost": 2706,
+        "summariesEntries": 28
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 3957,
+        "indexEntries": 15,
+        "summariesCost": 2847,
+        "summariesEntries": 29
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 3957,
+        "indexEntries": 15,
+        "summariesCost": 2988,
+        "summariesEntries": 30
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4362,
+        "indexEntries": 16,
+        "summariesCost": 3148,
+        "summariesEntries": 31
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4362,
+        "indexEntries": 16,
+        "summariesCost": 3308,
+        "summariesEntries": 32
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4816,
+        "indexEntries": 17,
+        "summariesCost": 3488,
+        "summariesEntries": 33
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4816,
+        "indexEntries": 17,
+        "summariesCost": 3668,
+        "summariesEntries": 34
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5014,
+        "indexEntries": 18,
+        "summariesCost": 3744,
+        "summariesEntries": 35
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5014,
+        "indexEntries": 18,
+        "summariesCost": 3820,
+        "summariesEntries": 36
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5265,
+        "indexEntries": 19,
+        "summariesCost": 3913,
+        "summariesEntries": 37
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5265,
+        "indexEntries": 19,
+        "summariesCost": 4006,
+        "summariesEntries": 38
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5442,
+        "indexEntries": 20,
+        "summariesCost": 4073,
+        "summariesEntries": 39
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5442,
+        "indexEntries": 20,
+        "summariesCost": 4140,
+        "summariesEntries": 40
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 157,
+        "indexEntries": 1,
+        "summariesCost": 4197,
+        "summariesEntries": 41
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 157,
+        "indexEntries": 1,
+        "summariesCost": 4254,
+        "summariesEntries": 42
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 341,
+        "indexEntries": 2,
+        "summariesCost": 4322,
+        "summariesEntries": 43
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 341,
+        "indexEntries": 2,
+        "summariesCost": 4390,
+        "summariesEntries": 44
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 768,
+        "indexEntries": 3,
+        "summariesCost": 4557,
+        "summariesEntries": 45
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 768,
+        "indexEntries": 3,
+        "summariesCost": 4724,
+        "summariesEntries": 46
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1172,
+        "indexEntries": 4,
+        "summariesCost": 4884,
+        "summariesEntries": 47
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1172,
+        "indexEntries": 4,
+        "summariesCost": 5044,
+        "summariesEntries": 48
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1441,
+        "indexEntries": 5,
+        "summariesCost": 5153,
+        "summariesEntries": 49
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1441,
+        "indexEntries": 5,
+        "summariesCost": 5262,
+        "summariesEntries": 50
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1736,
+        "indexEntries": 6,
+        "summariesCost": 118,
+        "summariesEntries": 1
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1736,
+        "indexEntries": 6,
+        "summariesCost": 236,
+        "summariesEntries": 2
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1971,
+        "indexEntries": 7,
+        "summariesCost": 325,
+        "summariesEntries": 3
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1971,
+        "indexEntries": 7,
+        "summariesCost": 414,
+        "summariesEntries": 4
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2173,
+        "indexEntries": 8,
+        "summariesCost": 492,
+        "summariesEntries": 5
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2173,
+        "indexEntries": 8,
+        "summariesCost": 570,
+        "summariesEntries": 6
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2346,
+        "indexEntries": 9,
+        "summariesCost": 634,
+        "summariesEntries": 7
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2346,
+        "indexEntries": 9,
+        "summariesCost": 698,
+        "summariesEntries": 8
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2513,
+        "indexEntries": 10,
+        "summariesCost": 761,
+        "summariesEntries": 9
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2513,
+        "indexEntries": 10,
+        "summariesCost": 824,
+        "summariesEntries": 10
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2677,
+        "indexEntries": 11,
+        "summariesCost": 886,
+        "summariesEntries": 11
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2677,
+        "indexEntries": 11,
+        "summariesCost": 948,
+        "summariesEntries": 12
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2805,
+        "indexEntries": 12,
+        "summariesCost": 994,
+        "summariesEntries": 13
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2805,
+        "indexEntries": 12,
+        "summariesCost": 1040,
+        "summariesEntries": 14
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2927,
+        "indexEntries": 13,
+        "summariesCost": 1085,
+        "summariesEntries": 15
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2927,
+        "indexEntries": 13,
+        "summariesCost": 1130,
+        "summariesEntries": 16
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 3437,
+        "indexEntries": 14,
+        "summariesCost": 1336,
+        "summariesEntries": 17
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 3437,
+        "indexEntries": 14,
+        "summariesCost": 1542,
+        "summariesEntries": 18
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 3857,
+        "indexEntries": 15,
+        "summariesCost": 1711,
+        "summariesEntries": 19
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 3857,
+        "indexEntries": 15,
+        "summariesCost": 1880,
+        "summariesEntries": 20
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4161,
+        "indexEntries": 16,
+        "summariesCost": 2004,
+        "summariesEntries": 21
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4161,
+        "indexEntries": 16,
+        "summariesCost": 2128,
+        "summariesEntries": 22
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4486,
+        "indexEntries": 17,
+        "summariesCost": 2259,
+        "summariesEntries": 23
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4486,
+        "indexEntries": 17,
+        "summariesCost": 2390,
+        "summariesEntries": 24
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4836,
+        "indexEntries": 18,
+        "summariesCost": 2529,
+        "summariesEntries": 25
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4836,
+        "indexEntries": 18,
+        "summariesCost": 2668,
+        "summariesEntries": 26
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5044,
+        "indexEntries": 19,
+        "summariesCost": 2744,
+        "summariesEntries": 27
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5044,
+        "indexEntries": 19,
+        "summariesCost": 2820,
+        "summariesEntries": 28
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5420,
+        "indexEntries": 20,
+        "summariesCost": 2970,
+        "summariesEntries": 29
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5420,
+        "indexEntries": 20,
+        "summariesCost": 3120,
+        "summariesEntries": 30
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 444,
+        "indexEntries": 1,
+        "summariesCost": 3292,
+        "summariesEntries": 31
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 444,
+        "indexEntries": 1,
+        "summariesCost": 3464,
+        "summariesEntries": 32
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 842,
+        "indexEntries": 2,
+        "summariesCost": 3621,
+        "summariesEntries": 33
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 842,
+        "indexEntries": 2,
+        "summariesCost": 3778,
+        "summariesEntries": 34
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1207,
+        "indexEntries": 3,
+        "summariesCost": 3928,
+        "summariesEntries": 35
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1207,
+        "indexEntries": 3,
+        "summariesCost": 4078,
+        "summariesEntries": 36
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1361,
+        "indexEntries": 4,
+        "summariesCost": 4134,
+        "summariesEntries": 37
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1361,
+        "indexEntries": 4,
+        "summariesCost": 4190,
+        "summariesEntries": 38
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1661,
+        "indexEntries": 5,
+        "summariesCost": 4309,
+        "summariesEntries": 39
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1661,
+        "indexEntries": 5,
+        "summariesCost": 4428,
+        "summariesEntries": 40
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1996,
+        "indexEntries": 6,
+        "summariesCost": 4559,
+        "summariesEntries": 41
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 1996,
+        "indexEntries": 6,
+        "summariesCost": 4690,
+        "summariesEntries": 42
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2227,
+        "indexEntries": 7,
+        "summariesCost": 4776,
+        "summariesEntries": 43
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2227,
+        "indexEntries": 7,
+        "summariesCost": 4862,
+        "summariesEntries": 44
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2639,
+        "indexEntries": 8,
+        "summariesCost": 5013,
+        "summariesEntries": 45
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2639,
+        "indexEntries": 8,
+        "summariesCost": 5164,
+        "summariesEntries": 46
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2753,
+        "indexEntries": 9,
+        "summariesCost": 5206,
+        "summariesEntries": 47
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 2753,
+        "indexEntries": 9,
+        "summariesCost": 5248,
+        "summariesEntries": 48
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 3245,
+        "indexEntries": 10,
+        "summariesCost": 5452,
+        "summariesEntries": 49
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 3245,
+        "indexEntries": 10,
+        "summariesCost": 5656,
+        "summariesEntries": 50
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 3700,
+        "indexEntries": 11,
+        "summariesCost": 188,
+        "summariesEntries": 1
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 3700,
+        "indexEntries": 11,
+        "summariesCost": 376,
+        "summariesEntries": 2
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4085,
+        "indexEntries": 12,
+        "summariesCost": 537,
+        "summariesEntries": 3
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4085,
+        "indexEntries": 12,
+        "summariesCost": 698,
+        "summariesEntries": 4
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4430,
+        "indexEntries": 13,
+        "summariesCost": 835,
+        "summariesEntries": 5
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4430,
+        "indexEntries": 13,
+        "summariesCost": 972,
+        "summariesEntries": 6
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4705,
+        "indexEntries": 14,
+        "summariesCost": 1086,
+        "summariesEntries": 7
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4705,
+        "indexEntries": 14,
+        "summariesCost": 1200,
+        "summariesEntries": 8
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4911,
+        "indexEntries": 15,
+        "summariesCost": 1285,
+        "summariesEntries": 9
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 4911,
+        "indexEntries": 15,
+        "summariesCost": 1370,
+        "summariesEntries": 10
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5130,
+        "indexEntries": 16,
+        "summariesCost": 1456,
+        "summariesEntries": 11
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5130,
+        "indexEntries": 16,
+        "summariesCost": 1542,
+        "summariesEntries": 12
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5333,
+        "indexEntries": 17,
+        "summariesCost": 1623,
+        "summariesEntries": 13
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5333,
+        "indexEntries": 17,
+        "summariesCost": 1704,
+        "summariesEntries": 14
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5535,
+        "indexEntries": 18,
+        "summariesCost": 1788,
+        "summariesEntries": 15
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5535,
+        "indexEntries": 18,
+        "summariesCost": 1872,
+        "summariesEntries": 16
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5713,
+        "indexEntries": 19,
+        "summariesCost": 1942,
+        "summariesEntries": 17
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5713,
+        "indexEntries": 19,
+        "summariesCost": 2012,
+        "summariesEntries": 18
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5811,
+        "indexEntries": 20,
+        "summariesCost": 2049,
+        "summariesEntries": 19
+      },
+      {
+        "decoderPresent": false,
+        "generation": 25,
+        "indexCost": 5811,
+        "indexEntries": 20,
+        "summariesCost": 2086,
+        "summariesEntries": 20
+      },
+      {
+        "decoderPresent": false,
+        "generation": 26,
+        "indexCost": 0,
+        "indexEntries": 0,
+        "summariesCost": 0,
+        "summariesEntries": 0
+      }
+    ],
+    "clearDuringActiveQueryGeneration": [
+      0,
+      1
+    ],
+    "independentMaximumOverlap": 4,
+    "nativeUIExecuted": 0,
+    "oversizedUnitEstimatedBytes": 54989190,
+    "oversizedUnitRetained": false,
+    "physicalDeviceExecuted": 0,
+    "preCancelledOutcome": "CancellationError; no content returned",
+    "queuedCancellationArtificialDelay": false,
+    "queuedCancellationMilliseconds": 12.221083336044103,
+    "queuedCancellationOutcome": "CancellationError; no content returned",
+    "samples": [
+      {
+        "bookID": 103,
+        "milliseconds": 12.435166659997776,
+        "mode": "line",
+        "name": "shared-3-0",
+        "rows": 1
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 18.19795832852833,
+        "mode": "paragraph",
+        "name": "shared-3-1",
+        "rows": 73
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 11.644583340967074,
+        "mode": "chapter",
+        "name": "shared-3-2",
+        "rows": 57
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 5.83320835721679,
+        "mode": "line",
+        "name": "shared-3-3",
+        "rows": 1
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 1.852458342909813,
+        "mode": "paragraph",
+        "name": "shared-3-4",
+        "rows": 8
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 2.102625003317371,
+        "mode": "chapter",
+        "name": "shared-3-5",
+        "rows": 31
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 1.9174999906681478,
+        "mode": "line",
+        "name": "shared-3-6",
+        "rows": 1
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 1.5479166759178042,
+        "mode": "paragraph",
+        "name": "shared-3-7",
+        "rows": 73
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 1.655958330957219,
+        "mode": "chapter",
+        "name": "shared-3-8",
+        "rows": 57
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 0.955208350205794,
+        "mode": "line",
+        "name": "shared-3-9",
+        "rows": 1
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 3.0012083589099348,
+        "mode": "paragraph",
+        "name": "shared-3-10",
+        "rows": 8
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 1.3918750046286732,
+        "mode": "chapter",
+        "name": "shared-3-11",
+        "rows": 31
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 12.335083330981433,
+        "mode": "line",
+        "name": "shared-7-0",
+        "rows": 1
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 12.275541666895151,
+        "mode": "paragraph",
+        "name": "shared-7-1",
+        "rows": 31
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 9.715083346236497,
+        "mode": "chapter",
+        "name": "shared-7-2",
+        "rows": 16
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 0.070583337219432,
+        "mode": "line",
+        "name": "shared-7-3",
+        "rows": 1
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 2.8607083368115127,
+        "mode": "paragraph",
+        "name": "shared-7-4",
+        "rows": 57
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 1.128208328736946,
+        "mode": "chapter",
+        "name": "shared-7-5",
+        "rows": 29
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 5.996250023599714,
+        "mode": "line",
+        "name": "shared-7-6",
+        "rows": 1
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 3.3859999966807663,
+        "mode": "paragraph",
+        "name": "shared-7-7",
+        "rows": 31
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 3.2371666748076677,
+        "mode": "chapter",
+        "name": "shared-7-8",
+        "rows": 16
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 2.675499999895692,
+        "mode": "line",
+        "name": "shared-7-9",
+        "rows": 1
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 4.320541658671573,
+        "mode": "paragraph",
+        "name": "shared-7-10",
+        "rows": 57
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 4.76758333388716,
+        "mode": "chapter",
+        "name": "shared-7-11",
+        "rows": 29
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 12.530958338174969,
+        "mode": "line",
+        "name": "shared-2-0",
+        "rows": 1
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 16.457666672067717,
+        "mode": "paragraph",
+        "name": "shared-2-1",
+        "rows": 29
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 8.190874999854714,
+        "mode": "chapter",
+        "name": "shared-2-2",
+        "rows": 8
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 5.067708349088207,
+        "mode": "line",
+        "name": "shared-2-3",
+        "rows": 1
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 2.2690416662953794,
+        "mode": "paragraph",
+        "name": "shared-2-4",
+        "rows": 16
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 9.044250007718801,
+        "mode": "chapter",
+        "name": "shared-2-5",
+        "rows": 73
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 0.8120000129565597,
+        "mode": "line",
+        "name": "shared-2-6",
+        "rows": 1
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 4.650249989936128,
+        "mode": "paragraph",
+        "name": "shared-2-7",
+        "rows": 29
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 0.8407916757278144,
+        "mode": "chapter",
+        "name": "shared-2-8",
+        "rows": 8
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 3.57241666642949,
+        "mode": "line",
+        "name": "shared-2-9",
+        "rows": 1
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 6.444333324907348,
+        "mode": "paragraph",
+        "name": "shared-2-10",
+        "rows": 16
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 2.90325001697056,
+        "mode": "chapter",
+        "name": "shared-2-11",
+        "rows": 73
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 12.572083331178874,
+        "mode": "line",
+        "name": "shared-5-0",
+        "rows": 1
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 17.663249978795648,
+        "mode": "paragraph",
+        "name": "shared-5-1",
+        "rows": 29
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 7.433458347804844,
+        "mode": "chapter",
+        "name": "shared-5-2",
+        "rows": 8
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 1.6250833286903799,
+        "mode": "line",
+        "name": "shared-5-3",
+        "rows": 1
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 11.726416676538065,
+        "mode": "paragraph",
+        "name": "shared-5-4",
+        "rows": 16
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 3.6262083158362657,
+        "mode": "chapter",
+        "name": "shared-5-5",
+        "rows": 73
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 0.05862500984221697,
+        "mode": "line",
+        "name": "shared-5-6",
+        "rows": 1
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 6.172208348289132,
+        "mode": "paragraph",
+        "name": "shared-5-7",
+        "rows": 29
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 5.92104165116325,
+        "mode": "chapter",
+        "name": "shared-5-8",
+        "rows": 8
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 3.7524999934248626,
+        "mode": "line",
+        "name": "shared-5-9",
+        "rows": 1
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 0.2941249986179173,
+        "mode": "paragraph",
+        "name": "shared-5-10",
+        "rows": 16
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 1.1967083264607936,
+        "mode": "chapter",
+        "name": "shared-5-11",
+        "rows": 73
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 12.692874995991588,
+        "mode": "line",
+        "name": "shared-0-0",
+        "rows": 1
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 18.225541687570512,
+        "mode": "paragraph",
+        "name": "shared-0-1",
+        "rows": 73
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 13.858749996870756,
+        "mode": "chapter",
+        "name": "shared-0-2",
+        "rows": 57
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 3.984041657531634,
+        "mode": "line",
+        "name": "shared-0-3",
+        "rows": 1
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 3.9926666649989784,
+        "mode": "paragraph",
+        "name": "shared-0-4",
+        "rows": 8
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 1.3528749987017363,
+        "mode": "chapter",
+        "name": "shared-0-5",
+        "rows": 31
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 3.2458750065416098,
+        "mode": "line",
+        "name": "shared-0-6",
+        "rows": 1
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 7.36799999140203,
+        "mode": "paragraph",
+        "name": "shared-0-7",
+        "rows": 73
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 1.0912083380389959,
+        "mode": "chapter",
+        "name": "shared-0-8",
+        "rows": 57
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 0.23541669361293316,
+        "mode": "line",
+        "name": "shared-0-9",
+        "rows": 1
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 0.7127083372324705,
+        "mode": "paragraph",
+        "name": "shared-0-10",
+        "rows": 8
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 1.02283334126696,
+        "mode": "chapter",
+        "name": "shared-0-11",
+        "rows": 31
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 12.38341664429754,
+        "mode": "line",
+        "name": "shared-6-0",
+        "rows": 1
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 18.81725000566803,
+        "mode": "paragraph",
+        "name": "shared-6-1",
+        "rows": 73
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 8.077625010628253,
+        "mode": "chapter",
+        "name": "shared-6-2",
+        "rows": 57
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 1.305291661992669,
+        "mode": "line",
+        "name": "shared-6-3",
+        "rows": 1
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 7.607000006828457,
+        "mode": "paragraph",
+        "name": "shared-6-4",
+        "rows": 8
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 4.902791668428108,
+        "mode": "chapter",
+        "name": "shared-6-5",
+        "rows": 31
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 1.804416679078713,
+        "mode": "line",
+        "name": "shared-6-6",
+        "rows": 1
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 2.1120000164955854,
+        "mode": "paragraph",
+        "name": "shared-6-7",
+        "rows": 73
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 5.756791651947424,
+        "mode": "chapter",
+        "name": "shared-6-8",
+        "rows": 57
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 2.6549583417363465,
+        "mode": "line",
+        "name": "shared-6-9",
+        "rows": 1
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 1.2073749967385083,
+        "mode": "paragraph",
+        "name": "shared-6-10",
+        "rows": 8
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 0.9191666613332927,
+        "mode": "chapter",
+        "name": "shared-6-11",
+        "rows": 31
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 12.519249983597547,
+        "mode": "line",
+        "name": "shared-1-0",
+        "rows": 1
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 27.518499991856515,
+        "mode": "paragraph",
+        "name": "shared-1-1",
+        "rows": 31
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 5.49487498938106,
+        "mode": "chapter",
+        "name": "shared-1-2",
+        "rows": 16
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 6.673166644759476,
+        "mode": "line",
+        "name": "shared-1-3",
+        "rows": 1
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 2.2374166583176702,
+        "mode": "paragraph",
+        "name": "shared-1-4",
+        "rows": 57
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 2.287458337377757,
+        "mode": "chapter",
+        "name": "shared-1-5",
+        "rows": 29
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 5.055583344073966,
+        "mode": "line",
+        "name": "shared-1-6",
+        "rows": 1
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 1.964416675036773,
+        "mode": "paragraph",
+        "name": "shared-1-7",
+        "rows": 31
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 4.537916654953733,
+        "mode": "chapter",
+        "name": "shared-1-8",
+        "rows": 16
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 0.023125001462176442,
+        "mode": "line",
+        "name": "shared-1-9",
+        "rows": 1
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 1.006624981528148,
+        "mode": "paragraph",
+        "name": "shared-1-10",
+        "rows": 57
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 2.9835833120159805,
+        "mode": "chapter",
+        "name": "shared-1-11",
+        "rows": 29
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 12.480916659114882,
+        "mode": "line",
+        "name": "shared-4-0",
+        "rows": 1
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 17.663999984506518,
+        "mode": "paragraph",
+        "name": "shared-4-1",
+        "rows": 31
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 13.15787501516752,
+        "mode": "chapter",
+        "name": "shared-4-2",
+        "rows": 16
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 6.308000010903925,
+        "mode": "line",
+        "name": "shared-4-3",
+        "rows": 1
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 2.5476250157225877,
+        "mode": "paragraph",
+        "name": "shared-4-4",
+        "rows": 57
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 13.89395832666196,
+        "mode": "chapter",
+        "name": "shared-4-5",
+        "rows": 29
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 0.027875008527189493,
+        "mode": "line",
+        "name": "shared-4-6",
+        "rows": 1
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 3.518916666507721,
+        "mode": "paragraph",
+        "name": "shared-4-7",
+        "rows": 31
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 0.26433332823216915,
+        "mode": "chapter",
+        "name": "shared-4-8",
+        "rows": 16
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 0.1307500060647726,
+        "mode": "line",
+        "name": "shared-4-9",
+        "rows": 1
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 0.8757083560340106,
+        "mode": "paragraph",
+        "name": "shared-4-10",
+        "rows": 57
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 2.83483334351331,
+        "mode": "chapter",
+        "name": "shared-4-11",
+        "rows": 29
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 10.438208322739229,
+        "mode": "paragraph",
+        "name": "independent-2-0",
+        "rows": 31
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 2.9823333316016942,
+        "mode": "paragraph",
+        "name": "independent-2-1",
+        "rows": 29
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 2.9598749824799597,
+        "mode": "paragraph",
+        "name": "independent-2-2",
+        "rows": 73
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 0.9483750036451966,
+        "mode": "paragraph",
+        "name": "independent-2-3",
+        "rows": 31
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 0.3341666888445616,
+        "mode": "paragraph",
+        "name": "independent-2-4",
+        "rows": 29
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 0.8002083341125399,
+        "mode": "paragraph",
+        "name": "independent-2-5",
+        "rows": 73
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 12.516083312220871,
+        "mode": "paragraph",
+        "name": "independent-3-0",
+        "rows": 29
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 4.400583333335817,
+        "mode": "paragraph",
+        "name": "independent-3-1",
+        "rows": 73
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 1.6842500190250576,
+        "mode": "paragraph",
+        "name": "independent-3-2",
+        "rows": 31
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 0.2868750016205013,
+        "mode": "paragraph",
+        "name": "independent-3-3",
+        "rows": 29
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 0.7798333244863898,
+        "mode": "paragraph",
+        "name": "independent-3-4",
+        "rows": 73
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 0.7840833277441561,
+        "mode": "paragraph",
+        "name": "independent-3-5",
+        "rows": 31
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 13.792499987175688,
+        "mode": "paragraph",
+        "name": "independent-0-0",
+        "rows": 29
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 3.6928750050719827,
+        "mode": "paragraph",
+        "name": "independent-0-1",
+        "rows": 73
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 1.7717083392199129,
+        "mode": "paragraph",
+        "name": "independent-0-2",
+        "rows": 31
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 0.25262500275857747,
+        "mode": "paragraph",
+        "name": "independent-0-3",
+        "rows": 29
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 0.8762500074226409,
+        "mode": "paragraph",
+        "name": "independent-0-4",
+        "rows": 73
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 0.8769583364482969,
+        "mode": "paragraph",
+        "name": "independent-0-5",
+        "rows": 31
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 14.163166662910953,
+        "mode": "paragraph",
+        "name": "independent-1-0",
+        "rows": 73
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 1.8307083228137344,
+        "mode": "paragraph",
+        "name": "independent-1-1",
+        "rows": 31
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 3.6592500109691173,
+        "mode": "paragraph",
+        "name": "independent-1-2",
+        "rows": 29
+      },
+      {
+        "bookID": 28,
+        "milliseconds": 1.1102083371952176,
+        "mode": "paragraph",
+        "name": "independent-1-3",
+        "rows": 73
+      },
+      {
+        "bookID": 3152,
+        "milliseconds": 0.8544999873265624,
+        "mode": "paragraph",
+        "name": "independent-1-4",
+        "rows": 31
+      },
+      {
+        "bookID": 103,
+        "milliseconds": 0.25437501608394086,
+        "mode": "paragraph",
+        "name": "independent-1-5",
+        "rows": 29
+      },
+      {
+        "bookID": 8042,
+        "milliseconds": 692.015333333984,
+        "mode": "chapter",
+        "name": "oversized-cache-source",
+        "rows": 52332
+      }
+    ],
+    "sharedMaximumOverlap": 8,
+    "sideCacheEntries": 50,
+    "sideCacheEstimatedBytes": 16638,
+    "sourceReadonly": true,
+    "sqliteVersion": "3.54.0",
+    "statementCacheEntries": 100,
+    "status": "ACTUAL_FULL_V32_STRESS_PASS_NOT_UI"
+  },
+  "database_sha256_after": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01",
+  "independent_python_sqlite_zstd_oracles": [
+    {
+      "case": "independent-0-0",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "independent-0-1",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "independent-0-2",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "independent-0-3",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "independent-0-4",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "independent-0-5",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "independent-1-0",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "independent-1-1",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "independent-1-2",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "independent-1-3",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "independent-1-4",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "independent-1-5",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "independent-2-0",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "independent-2-1",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "independent-2-2",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "independent-2-3",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "independent-2-4",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "independent-2-5",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "independent-3-0",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "independent-3-1",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "independent-3-2",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "independent-3-3",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "independent-3-4",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "independent-3-5",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "oversized-cache-source",
+      "verified_rows": 52332,
+      "decoded_source_bytes": 13723851,
+      "sha256": "37ba5537b4e20bdedf5e983f8b77bb00757d1b2d74182865dbbb09e34a65af05"
+    },
+    {
+      "case": "shared-0-0",
+      "verified_rows": 1,
+      "decoded_source_bytes": 19,
+      "sha256": "6ee0e80d53f0b90cdac8a9b263a9dd23001c5d5ab363e7f06aea9c96533718e6"
+    },
+    {
+      "case": "shared-0-1",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "shared-0-10",
+      "verified_rows": 8,
+      "decoded_source_bytes": 1434,
+      "sha256": "6339f46f8d2bdd59c1acf485ab9cd02e70dc0870d12125ecb5b6c457265bb9f7"
+    },
+    {
+      "case": "shared-0-11",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "shared-0-2",
+      "verified_rows": 57,
+      "decoded_source_bytes": 62417,
+      "sha256": "b941b514c47f0e5244e08a1d94d5c75212706ee109ccd78f0f065245316e3017"
+    },
+    {
+      "case": "shared-0-3",
+      "verified_rows": 1,
+      "decoded_source_bytes": 168,
+      "sha256": "79d0f74ca657de8ca9304723a3e7cb19456971a0d1255ad64727353e1e5930c4"
+    },
+    {
+      "case": "shared-0-4",
+      "verified_rows": 8,
+      "decoded_source_bytes": 1434,
+      "sha256": "6339f46f8d2bdd59c1acf485ab9cd02e70dc0870d12125ecb5b6c457265bb9f7"
+    },
+    {
+      "case": "shared-0-5",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "shared-0-6",
+      "verified_rows": 1,
+      "decoded_source_bytes": 19,
+      "sha256": "6ee0e80d53f0b90cdac8a9b263a9dd23001c5d5ab363e7f06aea9c96533718e6"
+    },
+    {
+      "case": "shared-0-7",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "shared-0-8",
+      "verified_rows": 57,
+      "decoded_source_bytes": 62417,
+      "sha256": "b941b514c47f0e5244e08a1d94d5c75212706ee109ccd78f0f065245316e3017"
+    },
+    {
+      "case": "shared-0-9",
+      "verified_rows": 1,
+      "decoded_source_bytes": 168,
+      "sha256": "79d0f74ca657de8ca9304723a3e7cb19456971a0d1255ad64727353e1e5930c4"
+    },
+    {
+      "case": "shared-1-0",
+      "verified_rows": 1,
+      "decoded_source_bytes": 21,
+      "sha256": "e885332e883585b9ce161734d44a96a307362455fc6a4a2a75473f02a4f49cf6"
+    },
+    {
+      "case": "shared-1-1",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "shared-1-10",
+      "verified_rows": 57,
+      "decoded_source_bytes": 62417,
+      "sha256": "b941b514c47f0e5244e08a1d94d5c75212706ee109ccd78f0f065245316e3017"
+    },
+    {
+      "case": "shared-1-11",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "shared-1-2",
+      "verified_rows": 16,
+      "decoded_source_bytes": 4117,
+      "sha256": "4526bef515a281cc748d8979f9238c7a5cfb11d7233d8e1b60129381b48bc34f"
+    },
+    {
+      "case": "shared-1-3",
+      "verified_rows": 1,
+      "decoded_source_bytes": 114,
+      "sha256": "2b1fa60e1dce956fd693ae2888aa332b9d50b73954a9d0a1f09a23ac4086c5f2"
+    },
+    {
+      "case": "shared-1-4",
+      "verified_rows": 57,
+      "decoded_source_bytes": 62417,
+      "sha256": "b941b514c47f0e5244e08a1d94d5c75212706ee109ccd78f0f065245316e3017"
+    },
+    {
+      "case": "shared-1-5",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "shared-1-6",
+      "verified_rows": 1,
+      "decoded_source_bytes": 21,
+      "sha256": "e885332e883585b9ce161734d44a96a307362455fc6a4a2a75473f02a4f49cf6"
+    },
+    {
+      "case": "shared-1-7",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "shared-1-8",
+      "verified_rows": 16,
+      "decoded_source_bytes": 4117,
+      "sha256": "4526bef515a281cc748d8979f9238c7a5cfb11d7233d8e1b60129381b48bc34f"
+    },
+    {
+      "case": "shared-1-9",
+      "verified_rows": 1,
+      "decoded_source_bytes": 114,
+      "sha256": "2b1fa60e1dce956fd693ae2888aa332b9d50b73954a9d0a1f09a23ac4086c5f2"
+    },
+    {
+      "case": "shared-2-0",
+      "verified_rows": 1,
+      "decoded_source_bytes": 27,
+      "sha256": "e661b45a46d70c2dea7fff88d15614b3db9508d8255e8cc39e073c22acd90a00"
+    },
+    {
+      "case": "shared-2-1",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "shared-2-10",
+      "verified_rows": 16,
+      "decoded_source_bytes": 4117,
+      "sha256": "4526bef515a281cc748d8979f9238c7a5cfb11d7233d8e1b60129381b48bc34f"
+    },
+    {
+      "case": "shared-2-11",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "shared-2-2",
+      "verified_rows": 8,
+      "decoded_source_bytes": 1434,
+      "sha256": "6339f46f8d2bdd59c1acf485ab9cd02e70dc0870d12125ecb5b6c457265bb9f7"
+    },
+    {
+      "case": "shared-2-3",
+      "verified_rows": 1,
+      "decoded_source_bytes": 1133,
+      "sha256": "24abc18238f23061eaeffd512925e5ae0773aa2ef9836618db1b2544ca53bf6f"
+    },
+    {
+      "case": "shared-2-4",
+      "verified_rows": 16,
+      "decoded_source_bytes": 4117,
+      "sha256": "4526bef515a281cc748d8979f9238c7a5cfb11d7233d8e1b60129381b48bc34f"
+    },
+    {
+      "case": "shared-2-5",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "shared-2-6",
+      "verified_rows": 1,
+      "decoded_source_bytes": 27,
+      "sha256": "e661b45a46d70c2dea7fff88d15614b3db9508d8255e8cc39e073c22acd90a00"
+    },
+    {
+      "case": "shared-2-7",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "shared-2-8",
+      "verified_rows": 8,
+      "decoded_source_bytes": 1434,
+      "sha256": "6339f46f8d2bdd59c1acf485ab9cd02e70dc0870d12125ecb5b6c457265bb9f7"
+    },
+    {
+      "case": "shared-2-9",
+      "verified_rows": 1,
+      "decoded_source_bytes": 1133,
+      "sha256": "24abc18238f23061eaeffd512925e5ae0773aa2ef9836618db1b2544ca53bf6f"
+    },
+    {
+      "case": "shared-3-0",
+      "verified_rows": 1,
+      "decoded_source_bytes": 19,
+      "sha256": "6ee0e80d53f0b90cdac8a9b263a9dd23001c5d5ab363e7f06aea9c96533718e6"
+    },
+    {
+      "case": "shared-3-1",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "shared-3-10",
+      "verified_rows": 8,
+      "decoded_source_bytes": 1434,
+      "sha256": "6339f46f8d2bdd59c1acf485ab9cd02e70dc0870d12125ecb5b6c457265bb9f7"
+    },
+    {
+      "case": "shared-3-11",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "shared-3-2",
+      "verified_rows": 57,
+      "decoded_source_bytes": 62417,
+      "sha256": "b941b514c47f0e5244e08a1d94d5c75212706ee109ccd78f0f065245316e3017"
+    },
+    {
+      "case": "shared-3-3",
+      "verified_rows": 1,
+      "decoded_source_bytes": 168,
+      "sha256": "79d0f74ca657de8ca9304723a3e7cb19456971a0d1255ad64727353e1e5930c4"
+    },
+    {
+      "case": "shared-3-4",
+      "verified_rows": 8,
+      "decoded_source_bytes": 1434,
+      "sha256": "6339f46f8d2bdd59c1acf485ab9cd02e70dc0870d12125ecb5b6c457265bb9f7"
+    },
+    {
+      "case": "shared-3-5",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "shared-3-6",
+      "verified_rows": 1,
+      "decoded_source_bytes": 19,
+      "sha256": "6ee0e80d53f0b90cdac8a9b263a9dd23001c5d5ab363e7f06aea9c96533718e6"
+    },
+    {
+      "case": "shared-3-7",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "shared-3-8",
+      "verified_rows": 57,
+      "decoded_source_bytes": 62417,
+      "sha256": "b941b514c47f0e5244e08a1d94d5c75212706ee109ccd78f0f065245316e3017"
+    },
+    {
+      "case": "shared-3-9",
+      "verified_rows": 1,
+      "decoded_source_bytes": 168,
+      "sha256": "79d0f74ca657de8ca9304723a3e7cb19456971a0d1255ad64727353e1e5930c4"
+    },
+    {
+      "case": "shared-4-0",
+      "verified_rows": 1,
+      "decoded_source_bytes": 21,
+      "sha256": "e885332e883585b9ce161734d44a96a307362455fc6a4a2a75473f02a4f49cf6"
+    },
+    {
+      "case": "shared-4-1",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "shared-4-10",
+      "verified_rows": 57,
+      "decoded_source_bytes": 62417,
+      "sha256": "b941b514c47f0e5244e08a1d94d5c75212706ee109ccd78f0f065245316e3017"
+    },
+    {
+      "case": "shared-4-11",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "shared-4-2",
+      "verified_rows": 16,
+      "decoded_source_bytes": 4117,
+      "sha256": "4526bef515a281cc748d8979f9238c7a5cfb11d7233d8e1b60129381b48bc34f"
+    },
+    {
+      "case": "shared-4-3",
+      "verified_rows": 1,
+      "decoded_source_bytes": 114,
+      "sha256": "2b1fa60e1dce956fd693ae2888aa332b9d50b73954a9d0a1f09a23ac4086c5f2"
+    },
+    {
+      "case": "shared-4-4",
+      "verified_rows": 57,
+      "decoded_source_bytes": 62417,
+      "sha256": "b941b514c47f0e5244e08a1d94d5c75212706ee109ccd78f0f065245316e3017"
+    },
+    {
+      "case": "shared-4-5",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "shared-4-6",
+      "verified_rows": 1,
+      "decoded_source_bytes": 21,
+      "sha256": "e885332e883585b9ce161734d44a96a307362455fc6a4a2a75473f02a4f49cf6"
+    },
+    {
+      "case": "shared-4-7",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "shared-4-8",
+      "verified_rows": 16,
+      "decoded_source_bytes": 4117,
+      "sha256": "4526bef515a281cc748d8979f9238c7a5cfb11d7233d8e1b60129381b48bc34f"
+    },
+    {
+      "case": "shared-4-9",
+      "verified_rows": 1,
+      "decoded_source_bytes": 114,
+      "sha256": "2b1fa60e1dce956fd693ae2888aa332b9d50b73954a9d0a1f09a23ac4086c5f2"
+    },
+    {
+      "case": "shared-5-0",
+      "verified_rows": 1,
+      "decoded_source_bytes": 27,
+      "sha256": "e661b45a46d70c2dea7fff88d15614b3db9508d8255e8cc39e073c22acd90a00"
+    },
+    {
+      "case": "shared-5-1",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "shared-5-10",
+      "verified_rows": 16,
+      "decoded_source_bytes": 4117,
+      "sha256": "4526bef515a281cc748d8979f9238c7a5cfb11d7233d8e1b60129381b48bc34f"
+    },
+    {
+      "case": "shared-5-11",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "shared-5-2",
+      "verified_rows": 8,
+      "decoded_source_bytes": 1434,
+      "sha256": "6339f46f8d2bdd59c1acf485ab9cd02e70dc0870d12125ecb5b6c457265bb9f7"
+    },
+    {
+      "case": "shared-5-3",
+      "verified_rows": 1,
+      "decoded_source_bytes": 1133,
+      "sha256": "24abc18238f23061eaeffd512925e5ae0773aa2ef9836618db1b2544ca53bf6f"
+    },
+    {
+      "case": "shared-5-4",
+      "verified_rows": 16,
+      "decoded_source_bytes": 4117,
+      "sha256": "4526bef515a281cc748d8979f9238c7a5cfb11d7233d8e1b60129381b48bc34f"
+    },
+    {
+      "case": "shared-5-5",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "shared-5-6",
+      "verified_rows": 1,
+      "decoded_source_bytes": 27,
+      "sha256": "e661b45a46d70c2dea7fff88d15614b3db9508d8255e8cc39e073c22acd90a00"
+    },
+    {
+      "case": "shared-5-7",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "shared-5-8",
+      "verified_rows": 8,
+      "decoded_source_bytes": 1434,
+      "sha256": "6339f46f8d2bdd59c1acf485ab9cd02e70dc0870d12125ecb5b6c457265bb9f7"
+    },
+    {
+      "case": "shared-5-9",
+      "verified_rows": 1,
+      "decoded_source_bytes": 1133,
+      "sha256": "24abc18238f23061eaeffd512925e5ae0773aa2ef9836618db1b2544ca53bf6f"
+    },
+    {
+      "case": "shared-6-0",
+      "verified_rows": 1,
+      "decoded_source_bytes": 19,
+      "sha256": "6ee0e80d53f0b90cdac8a9b263a9dd23001c5d5ab363e7f06aea9c96533718e6"
+    },
+    {
+      "case": "shared-6-1",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "shared-6-10",
+      "verified_rows": 8,
+      "decoded_source_bytes": 1434,
+      "sha256": "6339f46f8d2bdd59c1acf485ab9cd02e70dc0870d12125ecb5b6c457265bb9f7"
+    },
+    {
+      "case": "shared-6-11",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "shared-6-2",
+      "verified_rows": 57,
+      "decoded_source_bytes": 62417,
+      "sha256": "b941b514c47f0e5244e08a1d94d5c75212706ee109ccd78f0f065245316e3017"
+    },
+    {
+      "case": "shared-6-3",
+      "verified_rows": 1,
+      "decoded_source_bytes": 168,
+      "sha256": "79d0f74ca657de8ca9304723a3e7cb19456971a0d1255ad64727353e1e5930c4"
+    },
+    {
+      "case": "shared-6-4",
+      "verified_rows": 8,
+      "decoded_source_bytes": 1434,
+      "sha256": "6339f46f8d2bdd59c1acf485ab9cd02e70dc0870d12125ecb5b6c457265bb9f7"
+    },
+    {
+      "case": "shared-6-5",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "shared-6-6",
+      "verified_rows": 1,
+      "decoded_source_bytes": 19,
+      "sha256": "6ee0e80d53f0b90cdac8a9b263a9dd23001c5d5ab363e7f06aea9c96533718e6"
+    },
+    {
+      "case": "shared-6-7",
+      "verified_rows": 73,
+      "decoded_source_bytes": 10853,
+      "sha256": "29827fb98a46f37f35e5994b2c3b21c03dc3ac00ee8489da5128dcaceedf3a1a"
+    },
+    {
+      "case": "shared-6-8",
+      "verified_rows": 57,
+      "decoded_source_bytes": 62417,
+      "sha256": "b941b514c47f0e5244e08a1d94d5c75212706ee109ccd78f0f065245316e3017"
+    },
+    {
+      "case": "shared-6-9",
+      "verified_rows": 1,
+      "decoded_source_bytes": 168,
+      "sha256": "79d0f74ca657de8ca9304723a3e7cb19456971a0d1255ad64727353e1e5930c4"
+    },
+    {
+      "case": "shared-7-0",
+      "verified_rows": 1,
+      "decoded_source_bytes": 21,
+      "sha256": "e885332e883585b9ce161734d44a96a307362455fc6a4a2a75473f02a4f49cf6"
+    },
+    {
+      "case": "shared-7-1",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "shared-7-10",
+      "verified_rows": 57,
+      "decoded_source_bytes": 62417,
+      "sha256": "b941b514c47f0e5244e08a1d94d5c75212706ee109ccd78f0f065245316e3017"
+    },
+    {
+      "case": "shared-7-11",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "shared-7-2",
+      "verified_rows": 16,
+      "decoded_source_bytes": 4117,
+      "sha256": "4526bef515a281cc748d8979f9238c7a5cfb11d7233d8e1b60129381b48bc34f"
+    },
+    {
+      "case": "shared-7-3",
+      "verified_rows": 1,
+      "decoded_source_bytes": 114,
+      "sha256": "2b1fa60e1dce956fd693ae2888aa332b9d50b73954a9d0a1f09a23ac4086c5f2"
+    },
+    {
+      "case": "shared-7-4",
+      "verified_rows": 57,
+      "decoded_source_bytes": 62417,
+      "sha256": "b941b514c47f0e5244e08a1d94d5c75212706ee109ccd78f0f065245316e3017"
+    },
+    {
+      "case": "shared-7-5",
+      "verified_rows": 29,
+      "decoded_source_bytes": 10264,
+      "sha256": "639cac180398b6b604cbc341103ca4848eae3eeb8f931bafd4312b49d253e906"
+    },
+    {
+      "case": "shared-7-6",
+      "verified_rows": 1,
+      "decoded_source_bytes": 21,
+      "sha256": "e885332e883585b9ce161734d44a96a307362455fc6a4a2a75473f02a4f49cf6"
+    },
+    {
+      "case": "shared-7-7",
+      "verified_rows": 31,
+      "decoded_source_bytes": 47213,
+      "sha256": "611496745443c79d3671011d186622f04fab3fbba562b449705ed63306c4b76e"
+    },
+    {
+      "case": "shared-7-8",
+      "verified_rows": 16,
+      "decoded_source_bytes": 4117,
+      "sha256": "4526bef515a281cc748d8979f9238c7a5cfb11d7233d8e1b60129381b48bc34f"
+    },
+    {
+      "case": "shared-7-9",
+      "verified_rows": 1,
+      "decoded_source_bytes": 114,
+      "sha256": "2b1fa60e1dce956fd693ae2888aa332b9d50b73954a9d0a1f09a23ac4086c5f2"
+    }
+  ],
+  "status": "ACTUAL_FULL_V40_STRESS_PASS_NOT_UI"
+}

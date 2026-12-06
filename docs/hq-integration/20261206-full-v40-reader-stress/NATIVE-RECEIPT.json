@@ -1,0 +1,114 @@
+{
+  "schema": "otzaria-native-full-v40-reader-stress/1",
+  "status": "ACTUAL_FULL_V40_STRESS_PASS_NOT_UI",
+  "source_sha": "bc106ebfed763bcb28a5b2c57456c116d7929754",
+  "base_product_sha": "08452d5555c32108d2fe3a38910d0d52f61931d7",
+  "sentinel_job": "job_bcd88541dba6",
+  "mac_host": "host_a7a5c99a2800101b",
+  "freshPass": true,
+  "native_source_runtime_invocations": 1,
+  "ordinary_reader_cases_rerun": 0,
+  "compile_exit": 0,
+  "execute_exit": 0,
+  "driver_seconds": 24.566538625,
+  "source_bindings": {
+    "Source/Core/Database/SQLiteDatabase.swift": {
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171",
+      "commit_byte_identical": true
+    },
+    "Source/Core/Database/ZstdShim.swift": {
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+      "commit_byte_identical": true
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": {
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+      "commit_byte_identical": true
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": {
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+      "commit_byte_identical": true
+    },
+    "Source/Otzaria/Core/String+OtzariaText.swift": {
+      "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d",
+      "commit_byte_identical": true
+    },
+    "Source/Otzaria/Data/OtzariaSchema.swift": {
+      "sha256": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d",
+      "commit_byte_identical": true
+    },
+    "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": {
+      "sha256": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3",
+      "commit_byte_identical": true
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnit.swift": {
+      "sha256": "f551d74b50c1b8f2949ce3eadf0133df865c5bf9f5c1a382a75fec37c3b3d372",
+      "commit_byte_identical": true
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": {
+      "sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+      "commit_byte_identical": true
+    },
+    "Source/Otzaria/Reading/OtzariaLineAnchor.swift": {
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+      "commit_byte_identical": true
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnitService.swift": {
+      "sha256": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe",
+      "commit_byte_identical": true
+    },
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": {
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+      "commit_byte_identical": true
+    },
+    "Tests/HQ/reader/FullSourceReaderStress.swift": {
+      "sha256": "755ed37be255ee9dc844b945c8dd07cc12defe9ba0d74c9ecf495b3e75de766a",
+      "commit_byte_identical": true
+    }
+  },
+  "driver_sha256": "bf94aa967570466b098978bb6247d2b03154d01b7ba14de1c4d9cc3a75604b6e",
+  "profile_input_sha256": "d84774cf41f7f0edf43f82a89fac620a8f2b948ad2e20658e6e4bf612af170e4",
+  "database_sha256_before": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01",
+  "database_sha256_after": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01",
+  "independent_oracle_outputs": 121,
+  "independently_decoded_row_appearances": 55744,
+  "swift_metrics": {
+    "activeCancellationMilliseconds": 0.16883332864381373,
+    "activeCancellationOutcome": "CancellationError; no partial content returned",
+    "activeCancellationRowsBeforeBarrier": 354,
+    "clearDuringActiveQueryGeneration": [
+      0,
+      1
+    ],
+    "independentMaximumOverlap": 4,
+    "nativeUIExecuted": 0,
+    "oversizedUnitEstimatedBytes": 54989190,
+    "oversizedUnitRetained": false,
+    "physicalDeviceExecuted": 0,
+    "preCancelledOutcome": "CancellationError; no content returned",
+    "queuedCancellationArtificialDelay": false,
+    "queuedCancellationMilliseconds": 12.221083336044103,
+    "queuedCancellationOutcome": "CancellationError; no content returned",
+    "sharedMaximumOverlap": 8,
+    "sideCacheEntries": 50,
+    "sideCacheEstimatedBytes": 16638,
+    "sourceReadonly": true,
+    "sqliteVersion": "3.54.0",
+    "statementCacheEntries": 100,
+    "status": "ACTUAL_FULL_V32_STRESS_PASS_NOT_UI"
+  },
+  "retained_outputs": {
+    "files": 246,
+    "uncompressed_bytes": 21682791,
+    "archive_bytes": 4804477,
+    "archive_sha256": "816e3a6c43a116f4a4a8b565597e83eff2f51bb38a1410aa5278a3ca3c242c84",
+    "archive_each_member_hash_verified": true,
+    "binary_sha256": "152c223762fb2411f58f48c0298c60353971144731d706aa52b8df94e0c184d4"
+  },
+  "limits": [
+    "Native Darwin source-component proof;0 UIKit/App UI and0 physical-device cases.",
+    "Observed cancellation latencies are single instrumented observations, not p95 or app responsiveness claims.",
+    "The common Swift fixture retains its legacy V32 status string; the unchanged original profile-aware driver and exact input/corpus hashes establish FULL_V40.",
+    "Resource samples are sampled descendant RSS, not a measured application-memory peak.",
+    "Original03Dec compile failure retained byte-exact; no historical pass relabeled."
+  ]
+}

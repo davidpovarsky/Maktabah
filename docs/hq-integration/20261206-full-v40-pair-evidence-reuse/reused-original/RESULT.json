@@ -1,0 +1,842 @@
+{
+  "source": {
+    "base_sha": "5a207a7daabf9fe69b1fa9fc657f30819540d450",
+    "source_files": [
+      "Source/Core/Database/SQLiteDatabase.swift",
+      "Source/Core/Database/ZstdShim.swift",
+      "Source/Core/Database/ZstdDecompressor.swift",
+      "Source/Core/Database/ZSTDContextWrapper.swift",
+      "Source/Core/Configuration/AppLogger.swift",
+      "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
+      "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+      "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift",
+      "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift",
+      "Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift",
+      "Source/Otzaria/Bootstrap/OtzariaZstdStreamExtractor.swift",
+      "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift",
+      "Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift",
+      "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+      "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift",
+      "Source/Otzaria/Core/OtzariaSecurityScopedAccess.swift",
+      "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift",
+      "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift",
+      "Source/Otzaria/Search/OtzariaSearchModels.swift",
+      "Source/Otzaria/Domain/OtzariaModels.swift",
+      "Source/ZayitSearch/ZayitSearchDistribution.swift",
+      "Source/ZayitSearch/ZayitSearchExistingDatabaseProvider.swift",
+      "Source/ZayitSearch/ZayitInstallCapacityPolicy.swift",
+      "Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+      "Source/Otzaria/Search/OtzariaSearchMode.swift",
+      "Source/Otzaria/Core/String+OtzariaText.swift"
+    ],
+    "background_source": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift",
+    "inputs": {
+      "FullV40PublicationAcceptance.swift": {
+        "bytes": 21120,
+        "sha256": "9fb92b6a9f77ee4a9a96e896fb8a32958b1212d5b8c52eb1dc594e4f75a373c7"
+      },
+      "FullV40ComponentBoundary.swift": {
+        "bytes": 1328,
+        "sha256": "0802ed3b8bd887149c4abfcfe59e755c2403b55127b8f5a3529c20d45f59d1b3"
+      },
+      "Source/Core/Database/SQLiteDatabase.swift": {
+        "bytes": 29975,
+        "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+      },
+      "Source/Core/Database/ZstdDecompressor.swift": {
+        "bytes": 4845,
+        "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+      },
+      "Source/Core/Database/ZSTDContextWrapper.swift": {
+        "bytes": 335,
+        "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+      },
+      "Source/Core/Database/ZstdShim.swift": {
+        "bytes": 3213,
+        "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+      },
+      "Source/Core/Configuration/AppLogger.swift": {
+        "bytes": 1513,
+        "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+      },
+      "Source/Otzaria/Core/OtzariaSecurityScopedAccess.swift": {
+        "bytes": 967,
+        "sha256": "f350434f0a1bb357c3b3b5c87afc4bd87b381d59d782f370bd9ef7319a5b452b"
+      },
+      "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift": {
+        "bytes": 17462,
+        "sha256": "22e1d816a0fbbf8b54742ab699b6c13df3f5582e009f22427dcd3ed07d5a16ea"
+      },
+      "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift": {
+        "bytes": 5653,
+        "sha256": "904f5e4c3b970e50ed6d41c5ac6bba032547ac0796571193a40f6297550c9ec6"
+      },
+      "Source/Otzaria/Core/String+OtzariaText.swift": {
+        "bytes": 5538,
+        "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d"
+      },
+      "Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift": {
+        "bytes": 2423,
+        "sha256": "d51c4bfbd4e5ba85c0bb645cafe4eeb17cf3147cdc2dee35e39da776751e3b72"
+      },
+      "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift": {
+        "bytes": 17491,
+        "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+      },
+      "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift": {
+        "bytes": 31738,
+        "sha256": "33411f699c3131be5a027a81d4c3a2ec7c6b83d36bcd78dd3389014d5cc2aeda"
+      },
+      "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift": {
+        "bytes": 6348,
+        "sha256": "b0ce6520b11dbf6efe7fcec0451001adafb17e52f310ca2d8544c90164ce541f"
+      },
+      "Source/Otzaria/Bootstrap/OtzariaZstdStreamExtractor.swift": {
+        "bytes": 8365,
+        "sha256": "e8b560ca268a943dbbfb095130773cc53a47ef7443bbc195f01c840fb7203fa9"
+      },
+      "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift": {
+        "bytes": 17256,
+        "sha256": "646a8a2b4927eb79b194a96c17b1dc73b9540bbe8b6491aa945b573711a5b520"
+      },
+      "Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift": {
+        "bytes": 12883,
+        "sha256": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71"
+      },
+      "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift": {
+        "bytes": 1897,
+        "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+      },
+      "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": {
+        "bytes": 2720,
+        "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+      },
+      "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift": {
+        "bytes": 3950,
+        "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+      },
+      "Source/Otzaria/Storage/ITorahSharedContainer.swift": {
+        "bytes": 114324,
+        "sha256": "d337c4da68078dacf0ca155fd0ab89925694d9e43fdb363ff1e5e31e44be3aa7"
+      },
+      "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift": {
+        "bytes": 422,
+        "sha256": "22bbf13b90e8caa66ab628c3cb0ffa36697b27719bd1b1d916a372eca3063130"
+      },
+      "Source/Otzaria/Search/OtzariaSearchMode.swift": {
+        "bytes": 738,
+        "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876"
+      },
+      "Source/Otzaria/Search/OtzariaSearchModels.swift": {
+        "bytes": 18733,
+        "sha256": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9"
+      },
+      "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift": {
+        "bytes": 17085,
+        "sha256": "f2f8a4b752c79a08a178ca1783247537f4561fe7e2615a9b1873fe192f252c9d"
+      },
+      "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift": {
+        "bytes": 8049,
+        "sha256": "bd0615f1375b4d5be8b25ce35259a3d35b454638737f91c870c24e0134a48062"
+      },
+      "Source/Otzaria/Domain/OtzariaModels.swift": {
+        "bytes": 5255,
+        "sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb"
+      },
+      "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift": {
+        "bytes": 6849,
+        "sha256": "27ea768b4434851f49318fc7f08dd541c73341156d7453f957131199c82637b3"
+      },
+      "Source/ZayitSearch/ZayitInstallCapacityPolicy.swift": {
+        "bytes": 868,
+        "sha256": "535fb599fe27b2b39520b27f26f277be42b17ccba3bc7a7ade41f5cdb321f469"
+      },
+      "Source/ZayitSearch/ZayitSearchDistribution.swift": {
+        "bytes": 48214,
+        "sha256": "37c74b909d72a3f1f152535fbddfa48f8bcb3859e233b197aa8777f596f1f777"
+      },
+      "Source/ZayitSearch/ZayitSearchExistingDatabaseProvider.swift": {
+        "bytes": 153,
+        "sha256": "4ddba4b745b4d6d28ec015b9806c81b64dd0052d9142eb937e3452c91f1479e0"
+      },
+      "Vendor/OtzariaDataProfileTests/AppConfigShim.swift": {
+        "bytes": 265,
+        "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+      }
+    },
+    "boundary": "Unchanged original service files; original app/UI/native engine entry points outside this component scope",
+    "owner": "OTZ-INTEGRATION-RELEASE-PRO-library-qa"
+  },
+  "host": "macOS-27.0-arm64-arm-64bit",
+  "started_at": "2026-12-05T18:04:46.907484+00:00",
+  "scope": "full-v40-original-service-boundary",
+  "signed_app": false,
+  "commands": [
+    {
+      "command": [
+        "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/FullV40PublicationAcceptance",
+        "publish",
+        "/Users/m1/validation/otz-final01-corpus-v40-20261203",
+        "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus",
+        "/Users/m1/validation/otz-final01-library-integration-82e3b3e5"
+      ],
+      "exit": 0,
+      "seconds": 44.543367416,
+      "log": "full-publication.log"
+    },
+    {
+      "command": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*)",
+        "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/FullV40PublicationAcceptance",
+        "verify",
+        "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus",
+        "/Users/m1/validation/otz-final01-library-integration-82e3b3e5"
+      ],
+      "exit": 0,
+      "seconds": 3.376061374999999,
+      "log": "offline-fresh-process.log"
+    }
+  ],
+  "runner": {
+    "bytes": 6924,
+    "sha256": "1ceac6a80794d52f538cd6b38dd1cb3cfa1421232143bde130c645a3b2e7aff5"
+  },
+  "mode": {
+    "compile_only": false,
+    "run_only": true
+  },
+  "compiled_on_other_host": {
+    "source": {
+      "base_sha": "5a207a7daabf9fe69b1fa9fc657f30819540d450",
+      "source_files": [
+        "Source/Core/Database/SQLiteDatabase.swift",
+        "Source/Core/Database/ZstdShim.swift",
+        "Source/Core/Database/ZstdDecompressor.swift",
+        "Source/Core/Database/ZSTDContextWrapper.swift",
+        "Source/Core/Configuration/AppLogger.swift",
+        "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
+        "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+        "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+        "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+        "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+        "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+        "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift",
+        "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift",
+        "Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift",
+        "Source/Otzaria/Bootstrap/OtzariaZstdStreamExtractor.swift",
+        "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift",
+        "Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift",
+        "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+        "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift",
+        "Source/Otzaria/Core/OtzariaSecurityScopedAccess.swift",
+        "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift",
+        "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift",
+        "Source/Otzaria/Search/OtzariaSearchModels.swift",
+        "Source/Otzaria/Domain/OtzariaModels.swift",
+        "Source/ZayitSearch/ZayitSearchDistribution.swift",
+        "Source/ZayitSearch/ZayitSearchExistingDatabaseProvider.swift",
+        "Source/ZayitSearch/ZayitInstallCapacityPolicy.swift",
+        "Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+        "Source/Otzaria/Search/OtzariaSearchMode.swift",
+        "Source/Otzaria/Core/String+OtzariaText.swift"
+      ],
+      "background_source": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift",
+      "inputs": {
+        "FullV40PublicationAcceptance.swift": {
+          "bytes": 21120,
+          "sha256": "9fb92b6a9f77ee4a9a96e896fb8a32958b1212d5b8c52eb1dc594e4f75a373c7"
+        },
+        "FullV40ComponentBoundary.swift": {
+          "bytes": 1328,
+          "sha256": "0802ed3b8bd887149c4abfcfe59e755c2403b55127b8f5a3529c20d45f59d1b3"
+        },
+        "Source/Core/Database/SQLiteDatabase.swift": {
+          "bytes": 29975,
+          "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+        },
+        "Source/Core/Database/ZstdDecompressor.swift": {
+          "bytes": 4845,
+          "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+        },
+        "Source/Core/Database/ZSTDContextWrapper.swift": {
+          "bytes": 335,
+          "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+        },
+        "Source/Core/Database/ZstdShim.swift": {
+          "bytes": 3213,
+          "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+        },
+        "Source/Core/Configuration/AppLogger.swift": {
+          "bytes": 1513,
+          "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+        },
+        "Source/Otzaria/Core/OtzariaSecurityScopedAccess.swift": {
+          "bytes": 967,
+          "sha256": "f350434f0a1bb357c3b3b5c87afc4bd87b381d59d782f370bd9ef7319a5b452b"
+        },
+        "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift": {
+          "bytes": 17462,
+          "sha256": "22e1d816a0fbbf8b54742ab699b6c13df3f5582e009f22427dcd3ed07d5a16ea"
+        },
+        "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift": {
+          "bytes": 5653,
+          "sha256": "904f5e4c3b970e50ed6d41c5ac6bba032547ac0796571193a40f6297550c9ec6"
+        },
+        "Source/Otzaria/Core/String+OtzariaText.swift": {
+          "bytes": 5538,
+          "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d"
+        },
+        "Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift": {
+          "bytes": 2423,
+          "sha256": "d51c4bfbd4e5ba85c0bb645cafe4eeb17cf3147cdc2dee35e39da776751e3b72"
+        },
+        "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift": {
+          "bytes": 17491,
+          "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+        },
+        "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift": {
+          "bytes": 31738,
+          "sha256": "33411f699c3131be5a027a81d4c3a2ec7c6b83d36bcd78dd3389014d5cc2aeda"
+        },
+        "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift": {
+          "bytes": 6348,
+          "sha256": "b0ce6520b11dbf6efe7fcec0451001adafb17e52f310ca2d8544c90164ce541f"
+        },
+        "Source/Otzaria/Bootstrap/OtzariaZstdStreamExtractor.swift": {
+          "bytes": 8365,
+          "sha256": "e8b560ca268a943dbbfb095130773cc53a47ef7443bbc195f01c840fb7203fa9"
+        },
+        "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift": {
+          "bytes": 17256,
+          "sha256": "646a8a2b4927eb79b194a96c17b1dc73b9540bbe8b6491aa945b573711a5b520"
+        },
+        "Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift": {
+          "bytes": 12883,
+          "sha256": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71"
+        },
+        "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift": {
+          "bytes": 1897,
+          "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+        },
+        "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": {
+          "bytes": 2720,
+          "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+        },
+        "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift": {
+          "bytes": 3950,
+          "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+        },
+        "Source/Otzaria/Storage/ITorahSharedContainer.swift": {
+          "bytes": 114324,
+          "sha256": "d337c4da68078dacf0ca155fd0ab89925694d9e43fdb363ff1e5e31e44be3aa7"
+        },
+        "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift": {
+          "bytes": 422,
+          "sha256": "22bbf13b90e8caa66ab628c3cb0ffa36697b27719bd1b1d916a372eca3063130"
+        },
+        "Source/Otzaria/Search/OtzariaSearchMode.swift": {
+          "bytes": 738,
+          "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876"
+        },
+        "Source/Otzaria/Search/OtzariaSearchModels.swift": {
+          "bytes": 18733,
+          "sha256": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9"
+        },
+        "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift": {
+          "bytes": 17085,
+          "sha256": "f2f8a4b752c79a08a178ca1783247537f4561fe7e2615a9b1873fe192f252c9d"
+        },
+        "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift": {
+          "bytes": 8049,
+          "sha256": "bd0615f1375b4d5be8b25ce35259a3d35b454638737f91c870c24e0134a48062"
+        },
+        "Source/Otzaria/Domain/OtzariaModels.swift": {
+          "bytes": 5255,
+          "sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb"
+        },
+        "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift": {
+          "bytes": 6849,
+          "sha256": "27ea768b4434851f49318fc7f08dd541c73341156d7453f957131199c82637b3"
+        },
+        "Source/ZayitSearch/ZayitInstallCapacityPolicy.swift": {
+          "bytes": 868,
+          "sha256": "535fb599fe27b2b39520b27f26f277be42b17ccba3bc7a7ade41f5cdb321f469"
+        },
+        "Source/ZayitSearch/ZayitSearchDistribution.swift": {
+          "bytes": 48214,
+          "sha256": "37c74b909d72a3f1f152535fbddfa48f8bcb3859e233b197aa8777f596f1f777"
+        },
+        "Source/ZayitSearch/ZayitSearchExistingDatabaseProvider.swift": {
+          "bytes": 153,
+          "sha256": "4ddba4b745b4d6d28ec015b9806c81b64dd0052d9142eb937e3452c91f1479e0"
+        },
+        "Vendor/OtzariaDataProfileTests/AppConfigShim.swift": {
+          "bytes": 265,
+          "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+        }
+      },
+      "boundary": "Unchanged original service files; original app/UI/native engine entry points outside this component scope",
+      "owner": "OTZ-INTEGRATION-RELEASE-PRO-library-qa"
+    },
+    "host": "macOS-27.0-arm64-arm-64bit",
+    "started_at": "2026-12-05T17:50:00.957505+00:00",
+    "scope": "full-v40-original-service-boundary",
+    "signed_app": false,
+    "commands": [
+      {
+        "command": [
+          "xcrun",
+          "swiftc",
+          "--version"
+        ],
+        "exit": 0,
+        "seconds": 0.39496366699999996,
+        "log": "toolchain.log"
+      },
+      {
+        "command": [
+          "xcrun",
+          "swiftc",
+          "-swift-version",
+          "5",
+          "-module-cache-path",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/modules",
+          "-parse-as-library",
+          "-I",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/original-background",
+          "-L",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/original-background",
+          "-lMaktabahBackgroundCore",
+          "-L",
+          "/opt/homebrew/lib",
+          "-lzstd",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Core/Database/SQLiteDatabase.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Core/Database/ZstdShim.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Core/Database/ZstdDecompressor.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Core/Database/ZSTDContextWrapper.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Core/Configuration/AppLogger.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Bootstrap/OtzariaZstdStreamExtractor.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Core/OtzariaSecurityScopedAccess.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Search/OtzariaSearchModels.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Domain/OtzariaModels.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/ZayitSearch/ZayitSearchDistribution.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/ZayitSearch/ZayitSearchExistingDatabaseProvider.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/ZayitSearch/ZayitInstallCapacityPolicy.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Search/OtzariaSearchMode.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/Source/Otzaria/Core/String+OtzariaText.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/FullV40ComponentBoundary.swift",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/source/FullV40PublicationAcceptance.swift",
+          "-o",
+          "/Users/m1/builds/otz-integration-library-82e3b3e5/build/original-full-v40/FullV40PublicationAcceptance"
+        ],
+        "exit": 0,
+        "seconds": 12.098148792,
+        "log": "compile-services.log"
+      }
+    ],
+    "runner": {
+      "bytes": 6924,
+      "sha256": "1ceac6a80794d52f538cd6b38dd1cb3cfa1421232143bde130c645a3b2e7aff5"
+    },
+    "mode": {
+      "compile_only": true,
+      "run_only": false
+    },
+    "reused_background": {
+      "scope": "Reuse successful exact original background module; service compile was terminated before reroute",
+      "compiler_result": {
+        "source": {
+          "base_sha": "1642d47a25b9ea34d6743b71fad3f046654dcbc4",
+          "source_files": [
+            "Source/Core/Database/SQLiteDatabase.swift",
+            "Source/Core/Database/ZstdShim.swift",
+            "Source/Core/Database/ZstdDecompressor.swift",
+            "Source/Core/Database/ZSTDContextWrapper.swift",
+            "Source/Core/Configuration/AppLogger.swift",
+            "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+            "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+            "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+            "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+            "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+            "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift",
+            "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift",
+            "Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift",
+            "Source/Otzaria/Bootstrap/OtzariaZstdStreamExtractor.swift",
+            "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift",
+            "Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift",
+            "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+            "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift",
+            "Source/Otzaria/Core/OtzariaSecurityScopedAccess.swift",
+            "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift",
+            "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift",
+            "Source/Otzaria/Search/OtzariaSearchModels.swift",
+            "Source/Otzaria/Domain/OtzariaModels.swift",
+            "Source/ZayitSearch/ZayitSearchDistribution.swift",
+            "Source/ZayitSearch/ZayitSearchExistingDatabaseProvider.swift",
+            "Source/ZayitSearch/ZayitInstallCapacityPolicy.swift",
+            "Vendor/OtzariaDataProfileTests/AppConfigShim.swift"
+          ],
+          "background_source": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift",
+          "inputs": {
+            "FullV40PublicationAcceptance.swift": {
+              "bytes": 21120,
+              "sha256": "9fb92b6a9f77ee4a9a96e896fb8a32958b1212d5b8c52eb1dc594e4f75a373c7"
+            },
+            "FullV40ComponentBoundary.swift": {
+              "bytes": 1328,
+              "sha256": "0802ed3b8bd887149c4abfcfe59e755c2403b55127b8f5a3529c20d45f59d1b3"
+            },
+            "Source/ZayitSearch/ZayitSearchExistingDatabaseProvider.swift": {
+              "bytes": 153,
+              "sha256": "4ddba4b745b4d6d28ec015b9806c81b64dd0052d9142eb937e3452c91f1479e0"
+            },
+            "Source/ZayitSearch/ZayitSearchDistribution.swift": {
+              "bytes": 48214,
+              "sha256": "37c74b909d72a3f1f152535fbddfa48f8bcb3859e233b197aa8777f596f1f777"
+            },
+            "Source/ZayitSearch/ZayitInstallCapacityPolicy.swift": {
+              "bytes": 633,
+              "sha256": "05c0aceaf896097a057bcecd9f80e8fefd516b1b3ad0dc6c7de3e482bf725668"
+            },
+            "Source/Core/Configuration/AppLogger.swift": {
+              "bytes": 1513,
+              "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+            },
+            "Source/Core/Database/ZstdDecompressor.swift": {
+              "bytes": 4845,
+              "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+            },
+            "Source/Core/Database/SQLiteDatabase.swift": {
+              "bytes": 29903,
+              "sha256": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c"
+            },
+            "Source/Core/Database/ZSTDContextWrapper.swift": {
+              "bytes": 335,
+              "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+            },
+            "Source/Core/Database/ZstdShim.swift": {
+              "bytes": 3213,
+              "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+            },
+            "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift": {
+              "bytes": 6849,
+              "sha256": "27ea768b4434851f49318fc7f08dd541c73341156d7453f957131199c82637b3"
+            },
+            "Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift": {
+              "bytes": 2423,
+              "sha256": "d51c4bfbd4e5ba85c0bb645cafe4eeb17cf3147cdc2dee35e39da776751e3b72"
+            },
+            "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift": {
+              "bytes": 6348,
+              "sha256": "b0ce6520b11dbf6efe7fcec0451001adafb17e52f310ca2d8544c90164ce541f"
+            },
+            "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift": {
+              "bytes": 17491,
+              "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+            },
+            "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift": {
+              "bytes": 17256,
+              "sha256": "646a8a2b4927eb79b194a96c17b1dc73b9540bbe8b6491aa945b573711a5b520"
+            },
+            "Source/Otzaria/Bootstrap/OtzariaZstdStreamExtractor.swift": {
+              "bytes": 8365,
+              "sha256": "e8b560ca268a943dbbfb095130773cc53a47ef7443bbc195f01c840fb7203fa9"
+            },
+            "Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift": {
+              "bytes": 12883,
+              "sha256": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71"
+            },
+            "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift": {
+              "bytes": 31738,
+              "sha256": "33411f699c3131be5a027a81d4c3a2ec7c6b83d36bcd78dd3389014d5cc2aeda"
+            },
+            "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift": {
+              "bytes": 1897,
+              "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+            },
+            "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": {
+              "bytes": 2720,
+              "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+            },
+            "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift": {
+              "bytes": 3950,
+              "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+            },
+            "Source/Otzaria/Domain/OtzariaModels.swift": {
+              "bytes": 5255,
+              "sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb"
+            },
+            "Source/Otzaria/Core/OtzariaSecurityScopedAccess.swift": {
+              "bytes": 967,
+              "sha256": "f350434f0a1bb357c3b3b5c87afc4bd87b381d59d782f370bd9ef7319a5b452b"
+            },
+            "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift": {
+              "bytes": 5653,
+              "sha256": "904f5e4c3b970e50ed6d41c5ac6bba032547ac0796571193a40f6297550c9ec6"
+            },
+            "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift": {
+              "bytes": 17462,
+              "sha256": "22e1d816a0fbbf8b54742ab699b6c13df3f5582e009f22427dcd3ed07d5a16ea"
+            },
+            "Source/Otzaria/Search/OtzariaSearchModels.swift": {
+              "bytes": 18733,
+              "sha256": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9"
+            },
+            "Source/Otzaria/Storage/ITorahSharedContainer.swift": {
+              "bytes": 114294,
+              "sha256": "93f5f24a7e3da04ed20cd01476f281dc5cab451e67774b28ed92e2339a009efd"
+            },
+            "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift": {
+              "bytes": 16767,
+              "sha256": "4aa3f23b6d620005e35168e6f6e8914012246fed455d80eeb265346b695d22f9"
+            },
+            "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift": {
+              "bytes": 8049,
+              "sha256": "bd0615f1375b4d5be8b25ce35259a3d35b454638737f91c870c24e0134a48062"
+            },
+            "Vendor/OtzariaDataProfileTests/AppConfigShim.swift": {
+              "bytes": 265,
+              "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+            }
+          },
+          "boundary": "Unchanged original service files; original app/UI/native engine entry points outside this component scope",
+          "owner": "OTZ-FINAL-01-library"
+        },
+        "host": "macOS-27.0-arm64-arm-64bit",
+        "started_at": "2026-12-03T20:55:02.759502+00:00",
+        "scope": "full-v40-original-service-boundary",
+        "signed_app": false,
+        "commands": [
+          {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "--version"
+            ],
+            "exit": 0,
+            "seconds": 6.317937834,
+            "log": "toolchain.log"
+          },
+          {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "-swift-version",
+              "5",
+              "-module-cache-path",
+              "/Users/m1/validation/otz-final01-library-20261203/modules",
+              "-parse-as-library",
+              "-emit-library",
+              "-static",
+              "-emit-module",
+              "-module-name",
+              "MaktabahBackgroundCore",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift",
+              "-emit-module-path",
+              "/Users/m1/validation/otz-final01-library-20261203/original-background/MaktabahBackgroundCore.swiftmodule",
+              "-o",
+              "/Users/m1/validation/otz-final01-library-20261203/original-background/libMaktabahBackgroundCore.a"
+            ],
+            "exit": 0,
+            "seconds": 171.616659083,
+            "log": "compile-background.log"
+          },
+          {
+            "command": [
+              "xcrun",
+              "swiftc",
+              "-swift-version",
+              "5",
+              "-module-cache-path",
+              "/Users/m1/validation/otz-final01-library-20261203/modules",
+              "-parse-as-library",
+              "-I",
+              "/Users/m1/validation/otz-final01-library-20261203/original-background",
+              "-L",
+              "/Users/m1/validation/otz-final01-library-20261203/original-background",
+              "-lMaktabahBackgroundCore",
+              "-L",
+              "/opt/homebrew/lib",
+              "-lzstd",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Core/Database/SQLiteDatabase.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Core/Database/ZstdShim.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Core/Database/ZstdDecompressor.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Core/Database/ZSTDContextWrapper.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Core/Configuration/AppLogger.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/Storage/ITorahSharedContainer.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/Bootstrap/OtzariaZstdStreamExtractor.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/Core/OtzariaSecurityScopedAccess.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/Search/OtzariaSearchModels.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/Otzaria/Domain/OtzariaModels.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/ZayitSearch/ZayitSearchDistribution.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/ZayitSearch/ZayitSearchExistingDatabaseProvider.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Source/ZayitSearch/ZayitInstallCapacityPolicy.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/FullV40ComponentBoundary.swift",
+              "/Users/m1/validation/otz-final01-library-20261203/source/FullV40PublicationAcceptance.swift",
+              "-o",
+              "/Users/m1/validation/otz-final01-library-20261203/FullV40PublicationAcceptance"
+            ],
+            "exit": -15,
+            "seconds": 134.299377833,
+            "log": "compile-services.log"
+          }
+        ],
+        "status": "FAILED",
+        "error": "compile-services failed with exit -15",
+        "finished_at": "2026-12-03T21:00:15.361576+00:00"
+      },
+      "files": {
+        "MaktabahBackgroundCore.swiftsourceinfo": {
+          "bytes": 4272,
+          "sha256": "0304a110924ba617c218f7e2be37208f79c5e084c3d333726caec978a6be90b3"
+        },
+        "MaktabahBackgroundCore.swiftdoc": {
+          "bytes": 1204,
+          "sha256": "3f57410ae19cb197ec639887e262d73fb8107c361c4d63b9e3349b50fbcbaa14"
+        },
+        "libMaktabahBackgroundCore.a": {
+          "bytes": 148960,
+          "sha256": "b5fb9c3a217be54e0cafea49967cae48e97d72f18ff51ca0a08ae61c6b01e42f"
+        },
+        "MaktabahBackgroundCore.swiftmodule": {
+          "bytes": 42148,
+          "sha256": "d799006758326073d75dcdf6bb7e0ea2f6f9806b8e7cf47e16756f184072ec87"
+        },
+        "MaktabahBackgroundCore.abi.json": {
+          "bytes": 149,
+          "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+        }
+      },
+      "transfer_sha256": "1c391f397da5b3f3be4aa70166c890428cbf299616f9c10eeeca0cd9edced5fd"
+    },
+    "binary": {
+      "bytes": 4084704,
+      "sha256": "5f276733556fe20700041d3d08ddd02c9c7269237fa8c5e38185be580225f632"
+    },
+    "status": "COMPILE_ONLY_PASS",
+    "finished_at": "2026-12-05T17:50:13.456901+00:00"
+  },
+  "binary": {
+    "bytes": 4084704,
+    "sha256": "5f276733556fe20700041d3d08ddd02c9c7269237fa8c5e38185be580225f632"
+  },
+  "existing_corpus_integrity": {
+    "startedUTC": "2026-12-03T20:38:57Z",
+    "scope": "restore original released corpus; product install remains separate",
+    "parts": [
+      {
+        "name": "seforim-schema7.db.zst.part-000",
+        "bytes": 1992294400,
+        "sha256": "91a9985084e5217b661664c3b53c357aaf354498752bf9f7c55d93581dcc9c33"
+      },
+      {
+        "name": "seforim-schema7.db.zst.part-001",
+        "bytes": 137608236,
+        "sha256": "a5469c776bae891d49dfcf33986474416b56ee739c4b0fba37ef7eb9ec53af1a"
+      }
+    ],
+    "status": "PASS",
+    "database": "/Users/m1/validation/otz-final01-corpus-v40-20261203/seforim.db",
+    "databaseBytes": 4355063808,
+    "databaseSHA256": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01",
+    "quick_check": "ok",
+    "counts": {
+      "book": 8259,
+      "line": 7925185,
+      "link": 7001824
+    },
+    "endedUTC": "2026-12-03T20:50:06Z"
+  },
+  "existing_corpus_integrity_receipt": {
+    "bytes": 842,
+    "sha256": "5d5327162b0fc773a270d5f2f1f0f5d3cb36f9ff3524225dfb31a0def99580cf"
+  },
+  "existing_index_parts_receipt": {
+    "bytes": 12079,
+    "sha256": "d5e41047a7d79a8ac6173aa836bc765ab7972f181050d22f73be9650373885f0"
+  },
+  "network_denied_during_fresh_process": true,
+  "publication": {
+    "application_ui": false,
+    "archive_sha256": "39a2b52129323ea53ac3629835c4721e25acff010a8fc971bf076a666a3b9587",
+    "boundary": "Unchanged original service files; unused application/UI entry points fail if called",
+    "database_bytes": 4355063808,
+    "database_preparation": "Reuse verified original canonical payload; no redundant decompression",
+    "database_sha256": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01",
+    "expired_admission_rejected": true,
+    "extraction_seconds": 40.72622895240784,
+    "full_pair_activation_failure_rollback": true,
+    "index_artifact_identity": "17cabb80e86ac8c2d1a3ce16a4e1457d4351709798f2b91a84120d4dd0c6c480",
+    "index_extracted_bytes": 4108856448,
+    "index_manifest_sha256": "577176375f735af240d8a1e84f0a1ad23bf18018ae4c0f716e8acb142d8d8691",
+    "index_parts": 74,
+    "native_engine_open": false,
+    "original_grouped_publication": true,
+    "paths": {
+      "database_manifest": "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus/Otzaria/seforim-installation.json",
+      "index_dir": "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus/Otzaria/Zayit/zayit-search-index",
+      "index_manifest": "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus/Otzaria/Zayit/zayit-installation.json",
+      "lexical_db": "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus/Otzaria/SearchResources/lexical.db",
+      "seforim_db": "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus/Otzaria/seforim.db",
+      "shared_root": "/Users/m1/validation/otz-final01-library-integration-82e3b3e5/managed-corpus",
+      "source_root": "/Users/m1/validation/otz-final01-corpus-v40-20261203"
+    },
+    "previous_inodes_and_sidecars_restored": true,
+    "quick_check": "Reuse root restoration receipt; no duplicate full integrity scan",
+    "scope": "full-v40 original storage/extractor/publication service",
+    "separate_process_pending_read_rejected": true,
+    "signed_app_group": false,
+    "source_manifest_sha256": "ab51577bad2f457e24ab5f28082ba830597951ab5738a39652dec821e1dff2e3",
+    "status": "ORIGINAL_SERVICE_PUBLICATION_PASS"
+  },
+  "fresh_process": {
+    "managed_restore": true,
+    "original_offline_zayit_status_ready": true,
+    "pid": 66851,
+    "scope": "original service cold-open; no signed app or native engine claim",
+    "sqlite": {
+      "books": 8259,
+      "first_line_id": 1,
+      "sqlite_readonly": true
+    },
+    "status": "ORIGINAL_SERVICE_FRESH_PROCESS_PASS"
+  },
+  "status": "FULL_V40_ORIGINAL_SERVICE_PASS",
+  "finished_at": "2026-12-05T18:05:34.948723+00:00"
+}

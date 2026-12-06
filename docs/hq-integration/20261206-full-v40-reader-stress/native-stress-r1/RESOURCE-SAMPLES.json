@@ -1,0 +1,62 @@
+[
+  {
+    "elapsed_seconds": 0.15,
+    "free_bytes": 14925295616,
+    "processes": [
+      {
+        "pid": 45671,
+        "ppid": 45656,
+        "rss_kib": 5152,
+        "cpu": 0.0,
+        "command": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+      }
+    ]
+  },
+  {
+    "elapsed_seconds": 10.28,
+    "free_bytes": 14921531392,
+    "processes": [
+      {
+        "pid": 45671,
+        "ppid": 45656,
+        "rss_kib": 49696,
+        "cpu": 0.0,
+        "command": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 45711,
+        "ppid": 45671,
+        "rss_kib": 28976,
+        "cpu": 0.1,
+        "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver"
+      },
+      {
+        "pid": 45744,
+        "ppid": 45711,
+        "rss_kib": 93760,
+        "cpu": 32.2,
+        "command": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+      }
+    ]
+  },
+  {
+    "elapsed_seconds": 20.5,
+    "free_bytes": 14893740032,
+    "processes": [
+      {
+        "pid": 45671,
+        "ppid": 45656,
+        "rss_kib": 50656,
+        "cpu": 0.0,
+        "command": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+      },
+      {
+        "pid": 45798,
+        "ppid": 45671,
+        "rss_kib": 102768,
+        "cpu": 67.1,
+        "command": "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/build/full-v40-c3a3c0be5b81/full-reader"
+      }
+    ]
+  }
+]

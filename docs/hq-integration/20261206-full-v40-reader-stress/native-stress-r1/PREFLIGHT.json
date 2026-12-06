@@ -1,0 +1,22 @@
+{
+  "disk": {
+    "exit": 0,
+    "output": "Filesystem   1024-blocks      Used Available Capacity iused     ifree %iused  Mounted on\n/dev/disk2s5   482797652 416998080  14574936    97% 7726117 145749360    5%   /System/Volumes/Data\n"
+  },
+  "memory": {
+    "exit": 0,
+    "output": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 39%\n"
+  },
+  "swap": {
+    "exit": 0,
+    "output": "vm.swapusage: total = 8192.00M  used = 6733.06M  free = 1458.94M  (encrypted)\n"
+  },
+  "swift": {
+    "exit": 0,
+    "output": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\nswift-driver version: 1.168.6 "
+  },
+  "xcode": {
+    "exit": 0,
+    "output": "Xcode 27.0\nBuild version 27A266a\n"
+  }
+}

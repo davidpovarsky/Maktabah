@@ -1,0 +1,8 @@
+swift-driver version: 1.168.6 PASS shared connection: 96 real Reader outputs with overlapping cache clears
+PASS four independent read-only connections and decoders: 24 real Reader outputs
+PASS source cache capacities, budgets, clear and in-flight generation publication fence
+PASS active cancellation and same-connection recovery after 354 actual rows
+PASS actual side-cache LRU/20MiB rejection and 100-entry prepared-statement eviction
+
+
+{"status": "ACTUAL_FULL_V40_STRESS_PASS_NOT_UI", "reader_cases": 121, "verified_source_rows": 55744, "owned_fixture": "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/build/full-v40-c3a3c0be5b81"}
