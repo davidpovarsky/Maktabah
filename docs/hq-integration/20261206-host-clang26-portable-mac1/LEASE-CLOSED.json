@@ -1,0 +1,21 @@
+{
+  "workspace": "/Users/m1/builds/otz-study-clang-delta-e4c21e0a",
+  "workspace_lock_key": "64759c1862fef99133f86303.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "host-clang26-portable-e4c21e0a",
+  "job_key": "70cbfed9610932c5e9fd1066",
+  "package_key": "e50e75966ae42bb11e98cfee",
+  "derived": "/Users/m1/caches/managed/derived/70cbfed9610932c5e9fd1066",
+  "sources": "/Users/m1/caches/managed/sources/70cbfed9610932c5e9fd1066",
+  "packages": "/Users/m1/caches/managed/packages/e50e75966ae42bb11e98cfee",
+  "state": "finished",
+  "pid": 97751,
+  "child_pid": null,
+  "started": "2026-12-06T17:31:33.660735+00:00",
+  "estimate_incremental_bytes": 0,
+  "before_bytes": 54872416256,
+  "command_kind": "portable-host-clang26-regression",
+  "finished": "2026-12-06T17:31:35.483747+00:00",
+  "exit_code": 0,
+  "after_bytes": 54866538496
+}
