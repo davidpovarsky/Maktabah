@@ -325,6 +325,24 @@ def command(argv, folder, stem, timeout):
             "seconds": (datetime.datetime.now(datetime.timezone.utc) - started).total_seconds(),
             "stdout": witness(process.stdout), "stderr": witness(process.stderr)}
 
+def execute_original_selection(inputs, menu, prep, result):
+    selection_source = inputs / "original-menu/selection.swift"
+    require(witness(selection_source.read_bytes()) == prep["originalMenuControls"]["selection"]["generated"],
+            "Original selection assertions or source exports changed")
+    package = menu / "selection-package"; package.mkdir()
+    write(package / "Package.swift", '// swift-tools-version: 6.0\nimport PackageDescription\nlet package = Package(name: "OriginalStudySelection", platforms: [.macOS(.v15)], targets: [.testTarget(name: "OriginalStudySelectionTests", path: "Tests")])\n')
+    write(package / "Tests/OriginalStudySelectionTests.swift", selection_source.read_bytes())
+    ran = command(["/usr/bin/xcrun", "swift", "test", "--package-path", str(package),
+                   "--scratch-path", str(menu / "selection-build"),
+                   "-Xswiftc", "-strict-concurrency=complete", "-Xswiftc", "-warnings-as-errors",
+                   "--filter", "StudyHostSelectionBindingTests"], menu, "selection-tests", 120)
+    result["originalMenuControls"]["selection"] = {"run": ran}
+    require(ran["exitCode"] == 0, "Original selection controls failed")
+    stdout = (menu / "selection-tests.stdout").read_text()
+    stderr = (menu / "selection-tests.stderr").read_text()
+    require("Executed 12 tests, with 0 failures" in stdout + stderr,
+            "Original twelve selection controls did not execute")
+
 def execute(args):
     packet, output = args.packet.resolve(strict=True), args.output.resolve()
     require(not output.exists(), "Use a new native attempt directory")
@@ -409,24 +427,11 @@ def execute(args):
         ran = command([str(actions_binary), str(action_result)], menu, "actions-run", 30)
         result["originalMenuControls"]["actions"]["run"] = ran
         require(ran["exitCode"] == 0, "Original action controls failed")
-        action_report = json.loads(action_result.read_text())
+        action_report = json.loads((menu / "actions-run.stdout").read_text())
+        require(action_report["passed"] == 12 and action_report["failed"] == 0 and action_report["assertions"] == 48,
+                "Original twelve action controls did not execute")
         result["originalMenuControls"]["actions"]["report"] = action_report
-        selection_source = inputs / "original-menu/selection.swift"
-        require(witness(selection_source.read_bytes()) == prep["originalMenuControls"]["selection"]["generated"],
-                "Original selection assertions or source exports changed")
-        package = menu / "selection-package"; package.mkdir()
-        write(package / "Package.swift", '// swift-tools-version: 6.0\nimport PackageDescription\nlet package = Package(name: "OriginalStudySelection", platforms: [.macOS(.v15)], targets: [.testTarget(name: "OriginalStudySelectionTests", path: "Tests")])\n')
-        write(package / "Tests/OriginalStudySelectionTests.swift", selection_source.read_bytes())
-        ran = command(["/usr/bin/xcrun", "swift", "test", "--package-path", str(package),
-                       "--scratch-path", str(menu / "selection-build"),
-                       "-Xswiftc", "-strict-concurrency=complete", "-Xswiftc", "-warnings-as-errors",
-                       "--filter", "StudyHostSelectionBindingTests"], menu, "selection-tests", 120)
-        result["originalMenuControls"]["selection"] = {"run": ran}
-        require(ran["exitCode"] == 0, "Original selection controls failed")
-        stdout = (menu / "selection-tests.stdout").read_text()
-        stderr = (menu / "selection-tests.stderr").read_text()
-        require("Executed 12 tests, with 0 failures" in stdout + stderr,
-                "Original twelve selection controls did not execute")
+        execute_original_selection(inputs, menu, prep, result)
         after = {str(p.relative_to(inputs)): witness(p.read_bytes()) for p in inputs.rglob("*") if p.is_file()}
         require(after == before, "Immutable source inputs changed during native pair")
         result["productionInputsUnchangedAfter"] = True
