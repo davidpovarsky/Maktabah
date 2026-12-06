@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "scope": "Lossless transport encoding of original literal unified-diff evidence only; no new native or product acceptance.",
+  "original_commit": "e24d00f298d2f0e9968ee868307a6e5d0b3fc3ad",
+  "original_path": "docs/hq-integration/20261205-zayit-refresh/PRODUCT.patch",
+  "original_git_blob": "1c889de2b1490dea1f283add445e3d970c036e45",
+  "raw_bytes": 2733,
+  "raw_sha256": "97b5d108119c08a05be86667566aa0d6a426bb60a8b5e97f5fc074b52c90603b",
+  "encoded_path": "docs/hq-integration/20261205-zayit-refresh/PRODUCT.patch.gz",
+  "gzip_bytes": 903,
+  "gzip_sha256": "7ad420933245c05d0d88ef61333bb4f675b9a7925ed7d765876b8054d357e817",
+  "decompression_byte_identity": true,
+  "reason": "The original blank context line is one significant space; compressing preserves it while keeping source diff whitespace validation meaningful. Original bytes remain in the worker commit, its raw archive and the pinned root receipt."
+}
