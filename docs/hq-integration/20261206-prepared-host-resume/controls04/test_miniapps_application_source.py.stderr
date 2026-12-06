@@ -1,0 +1,93 @@
+FFFFFFFF
+======================================================================
+FAIL: test_application_profile_reaches_original_unbound_reader (__main__.MiniAppsApplicationSourceControls.test_application_profile_reaches_original_unbound_reader)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_miniapps_application_source.py", line 56, in setUp
+    self.assertEqual(hashlib.sha256(graph).hexdigest(), GRAPH_SHA256)
+AssertionError: 'cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a' != 'd40a65a9b848525843b4636e844e802b8f775990df33ae2ce1ea074f7862b4d9'
+- cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a
++ d40a65a9b848525843b4636e844e802b8f775990df33ae2ce1ea074f7862b4d9
+
+
+======================================================================
+FAIL: test_explicit_mode_profile_and_producer_boundaries_refuse_before_inspection (__main__.MiniAppsApplicationSourceControls.test_explicit_mode_profile_and_producer_boundaries_refuse_before_inspection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_miniapps_application_source.py", line 56, in setUp
+    self.assertEqual(hashlib.sha256(graph).hexdigest(), GRAPH_SHA256)
+AssertionError: 'cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a' != 'd40a65a9b848525843b4636e844e802b8f775990df33ae2ce1ea074f7862b4d9'
+- cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a
++ d40a65a9b848525843b4636e844e802b8f775990df33ae2ce1ea074f7862b4d9
+
+
+======================================================================
+FAIL: test_legacy_default_and_explicit_packages_keep_original_delegation (__main__.MiniAppsApplicationSourceControls.test_legacy_default_and_explicit_packages_keep_original_delegation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_miniapps_application_source.py", line 56, in setUp
+    self.assertEqual(hashlib.sha256(graph).hexdigest(), GRAPH_SHA256)
+AssertionError: 'cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a' != 'd40a65a9b848525843b4636e844e802b8f775990df33ae2ce1ea074f7862b4d9'
+- cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a
++ d40a65a9b848525843b4636e844e802b8f775990df33ae2ce1ea074f7862b4d9
+
+
+======================================================================
+FAIL: test_original_committed_reader_refuses_profile_drift (__main__.MiniAppsApplicationSourceControls.test_original_committed_reader_refuses_profile_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_miniapps_application_source.py", line 56, in setUp
+    self.assertEqual(hashlib.sha256(graph).hexdigest(), GRAPH_SHA256)
+AssertionError: 'cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a' != 'd40a65a9b848525843b4636e844e802b8f775990df33ae2ce1ea074f7862b4d9'
+- cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a
++ d40a65a9b848525843b4636e844e802b8f775990df33ae2ce1ea074f7862b4d9
+
+
+======================================================================
+FAIL: test_post_ui_application_recheck_preserves_exclusive_original_hq_output (__main__.MiniAppsApplicationSourceControls.test_post_ui_application_recheck_preserves_exclusive_original_hq_output)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_miniapps_application_source.py", line 56, in setUp
+    self.assertEqual(hashlib.sha256(graph).hexdigest(), GRAPH_SHA256)
+AssertionError: 'cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a' != 'd40a65a9b848525843b4636e844e802b8f775990df33ae2ce1ea074f7862b4d9'
+- cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a
++ d40a65a9b848525843b4636e844e802b8f775990df33ae2ce1ea074f7862b4d9
+
+
+======================================================================
+FAIL: test_pre_export_build_inventory_mismatch_stops_before_product_work (__main__.MiniAppsApplicationSourceControls.test_pre_export_build_inventory_mismatch_stops_before_product_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_miniapps_application_source.py", line 56, in setUp
+    self.assertEqual(hashlib.sha256(graph).hexdigest(), GRAPH_SHA256)
+AssertionError: 'cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a' != 'd40a65a9b848525843b4636e844e802b8f775990df33ae2ce1ea074f7862b4d9'
+- cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a
++ d40a65a9b848525843b4636e844e802b8f775990df33ae2ce1ea074f7862b4d9
+
+
+======================================================================
+FAIL: test_pre_export_selector_drift_refuses_before_product_work (__main__.MiniAppsApplicationSourceControls.test_pre_export_selector_drift_refuses_before_product_work)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_miniapps_application_source.py", line 56, in setUp
+    self.assertEqual(hashlib.sha256(graph).hexdigest(), GRAPH_SHA256)
+AssertionError: 'cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a' != 'd40a65a9b848525843b4636e844e802b8f775990df33ae2ce1ea074f7862b4d9'
+- cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a
++ d40a65a9b848525843b4636e844e802b8f775990df33ae2ce1ea074f7862b4d9
+
+
+======================================================================
+FAIL: test_whole_application_proof_context_ownership_and_build_comparison (__main__.MiniAppsApplicationSourceControls.test_whole_application_proof_context_ownership_and_build_comparison)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_miniapps_application_source.py", line 56, in setUp
+    self.assertEqual(hashlib.sha256(graph).hexdigest(), GRAPH_SHA256)
+AssertionError: 'cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a' != 'd40a65a9b848525843b4636e844e802b8f775990df33ae2ce1ea074f7862b4d9'
+- cc0156ad7b8f4f92b7b6b0d3e0b59abc23b9b7e7263d3dc97ea91c605bc8745a
++ d40a65a9b848525843b4636e844e802b8f775990df33ae2ce1ea074f7862b4d9
+
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.196s
+
+FAILED (failures=8)

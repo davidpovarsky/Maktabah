@@ -1,0 +1,43 @@
+{
+  "api_sha256": "a5b145e733d0e0574b9b630e43637413e5cd4e17acc48285d216c7b67b0a2331",
+  "changed_references": [
+    {
+      "path": "original-editor-application50b-debug03.inputs.json",
+      "field": [
+        "shared_runtime",
+        "host_application_source_contract",
+        "sha256"
+      ],
+      "before": "fe37968dd0620e240b4e730db67002a77f7d75daf41254c17597d125495e037e",
+      "after": "0f49a6ca35353f4cbcafb2a301aa5266e917c0ae93b4dd2efbadf65c7f544389"
+    },
+    {
+      "path": "local-application-sdk-ownership-review-f34d0ffe.json",
+      "field": [
+        "source_contract",
+        "sha256"
+      ],
+      "before": "fe37968dd0620e240b4e730db67002a77f7d75daf41254c17597d125495e037e",
+      "after": "0f49a6ca35353f4cbcafb2a301aa5266e917c0ae93b4dd2efbadf65c7f544389"
+    },
+    {
+      "path": "reader-full-v32-ui-observation.inputs.json",
+      "field": [
+        "input_sha256",
+        "Scripts/CI/original-editor-hanlin-application-source.inputs.json"
+      ],
+      "before": "fe37968dd0620e240b4e730db67002a77f7d75daf41254c17597d125495e037e",
+      "after": "0f49a6ca35353f4cbcafb2a301aa5266e917c0ae93b4dd2efbadf65c7f544389"
+    },
+    {
+      "path": "reader-full-v40-ui-observation.inputs.json",
+      "field": [
+        "input_sha256",
+        "Scripts/CI/original-editor-hanlin-application-source.inputs.json"
+      ],
+      "before": "fe37968dd0620e240b4e730db67002a77f7d75daf41254c17597d125495e037e",
+      "after": "0f49a6ca35353f4cbcafb2a301aa5266e917c0ae93b4dd2efbadf65c7f544389"
+    }
+  ],
+  "producer_receipts_unchanged": true
+}

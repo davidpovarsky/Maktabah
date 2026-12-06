@@ -1,0 +1,52 @@
+{
+  "conversation_id": "conv-e4c21e0a8b8f441a9f5fa58bd29d4ce3",
+  "owner": "build_release",
+  "head": "68023ff89f642094c0a8f0391b28a67bb99564f8",
+  "files": {
+    "Scripts/CI/final_integration_source.py": {
+      "bytes": 73341,
+      "sha256": "81bc516186ff0fbbec6baf29b05d3ad30319b2cd419fda9ab6d3ba853cab5083"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.py": {
+      "bytes": 88380,
+      "sha256": "73a4bc57d8779e3217608150056d6b10cbee4026684102ddf99b99fc1b063e4a"
+    },
+    "Scripts/CI/original_editor_hanlin_application_source.py": {
+      "bytes": 20303,
+      "sha256": "53fee0356c53db9798abec4a641e5dca56b00f41f3a90337618f6e39137d014f"
+    },
+    "Scripts/CI/otzaria-miniapps-native.py": {
+      "bytes": 96677,
+      "sha256": "dcbddab12bb6744e5bd866c5e2774fb66473756a124b5141ca3f2b7a01978901"
+    },
+    "Scripts/CI/reviewed_composed_notebook_vendor.py": {
+      "bytes": 38042,
+      "sha256": "067609bb010d9ec668faab121465cc54f7c1e503494dd442d92b4d0b21e4c2fd"
+    },
+    "Scripts/CI/reviewed_selected15_vendor.py": {
+      "bytes": 21798,
+      "sha256": "7a46bcf38a22db2c364913a0c71c2ab4bedf29816c1e525a109483ff839541d3"
+    },
+    "Scripts/CI/runtime27-debug-consumer.py": {
+      "bytes": 116131,
+      "sha256": "cc64827932ab26fe3d8a0035d4656c1af1ba9a8e857cf7e49b9d343428a73be6"
+    },
+    "Scripts/CI/runtime27_hanlin_source.py": {
+      "bytes": 6925,
+      "sha256": "a5b145e733d0e0574b9b630e43637413e5cd4e17acc48285d216c7b67b0a2331"
+    },
+    "Scripts/CI/verify-runtime27-release-gate.py": {
+      "bytes": 47587,
+      "sha256": "68d4a9304c35288f561290bd660114ab08dc8679f04385d0fd3358ca104db883"
+    },
+    "Scripts/CI/prepared_native_host_source.py": {
+      "bytes": 21205,
+      "sha256": "95e3c9e6854d87492cbaba468c1e93ab1d57b90c0d248848c75cfbf5535e2bd6"
+    },
+    "Scripts/CI/test-prepared-native-host-source.py": {
+      "bytes": 22532,
+      "sha256": "d15fc675134e8637cc63f3dae929de4c8eaaf1c074e07fa550682599ff4576b8"
+    }
+  },
+  "no_otz_running_observed": true
+}

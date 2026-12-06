@@ -1,0 +1,17 @@
+[
+  {
+    "test": "test_shared_editor_hanlin_application_source.py",
+    "returncode": 1,
+    "seconds": 0.7424119579955004
+  },
+  {
+    "test": "test_miniapps_application_source.py",
+    "returncode": 1,
+    "seconds": 0.27395599998999387
+  },
+  {
+    "test": "test_original_editor_application_ownership.py",
+    "returncode": 1,
+    "seconds": 0.07771404198138043
+  }
+]
