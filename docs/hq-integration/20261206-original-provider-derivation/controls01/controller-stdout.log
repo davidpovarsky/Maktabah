@@ -1,0 +1,1 @@
+{"status": "FAILED_INTAKE_CONTROLS_PRESERVED", "source": "1f9b492cf70a56359a24c1e8e47fd230662fb125", "cases": 3, "error": {"type": "AssertionError", "message": "Owned Git fixture command failed: ('commit', '-m', 'Private invalid intake fixture: unbound_contract_refused')"}, "seconds": 1.9940566250006668, "nativeUIAcceptance": false}

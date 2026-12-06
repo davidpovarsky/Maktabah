@@ -1,0 +1,59 @@
+{
+  "executedSource": "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+  "covered": 31,
+  "fresh": 28,
+  "exactReused": 3,
+  "files": [
+    {
+      "path": "GIT-COMMANDS.json",
+      "bytes": 43967,
+      "sha256": "28fdb1d64bd6f8c9245ebb0196e7c0055fd5d138fc20598f5772e9e4abaffb20"
+    },
+    {
+      "path": "INPUTS.json",
+      "bytes": 5786,
+      "sha256": "38925e7a9549df25270cb162b71372063710b88a99fcaf6e2230fc72db2f3358"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 8496,
+      "sha256": "c84258f033981f843dfb12292b6a3af6a81cba61dfde4212f98dc50cb33cd5c0"
+    },
+    {
+      "path": "REUSED-INITIAL-CONTROLS.json",
+      "bytes": 553,
+      "sha256": "cb76e95374b6ff3f6adcda26429d6469af9293fa3a2f61eb3cb0553a975d706b"
+    },
+    {
+      "path": "controller-ADMISSION.json",
+      "bytes": 1820,
+      "sha256": "9755207283ad30003fd7232ca5d0d7da058d68bba1db2f5bcdfdcfe557ffce38"
+    },
+    {
+      "path": "controller-COMMAND.json",
+      "bytes": 705,
+      "sha256": "97ce2ef2227647ec9cf572a45bf7c9bc7ea9c1e9c983a40ee9a5523dc8b3fe2b"
+    },
+    {
+      "path": "controller-LEASE-CLOSED.json",
+      "bytes": 913,
+      "sha256": "3dc680f667810fe066c1745ea8b876c868d4057452e44643cc737c3372a7683e"
+    },
+    {
+      "path": "controller-RESULT.json",
+      "bytes": 513,
+      "sha256": "31a1a7e0edb54d89bd85553b3ebe9ce89a92f595ee0e2b8a37d488c7d1c222cc"
+    },
+    {
+      "path": "controller-stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "controller-stdout.log",
+      "bytes": 247,
+      "sha256": "9ddb62dc68cfd155f260ab2566cf75252c36c27f4d371cc9109c5fc0ef9992bd"
+    }
+  ],
+  "noRecipeOrNativeReplay": true
+}

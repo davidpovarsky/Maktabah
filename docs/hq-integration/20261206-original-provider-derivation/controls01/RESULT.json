@@ -1,0 +1,32 @@
+{
+  "actualOriginalRecipeReplayed": false,
+  "boundary": "Actual frozen Git objects, original baseline and real derivation receipt/pack. Invalid metadata is intentionally committed only in the private fixture; no such proof is a production contract.",
+  "cases": [
+    {
+      "id": "historical_exact_source_reuse",
+      "seconds": 0.14144266699440777,
+      "status": "PASS"
+    },
+    {
+      "error": "Original provider or Study acceptance source changed; rederive its source observations",
+      "errorType": "ValueError",
+      "id": "unchanged_baseline_rejects_current_provider_source",
+      "seconds": 0.15775895799743012,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "id": "fresh_real_original_receipt_admits_exact_current_source",
+      "seconds": 0.8645479159895331,
+      "status": "PASS"
+    }
+  ],
+  "error": {
+    "message": "Owned Git fixture command failed: ('commit', '-m', 'Private invalid intake fixture: unbound_contract_refused')",
+    "type": "AssertionError"
+  },
+  "nativeUIAcceptance": false,
+  "passed": 3,
+  "seconds": 1.9940566250006668,
+  "source": "1f9b492cf70a56359a24c1e8e47fd230662fb125",
+  "status": "FAILED_INTAKE_CONTROLS_PRESERVED"
+}

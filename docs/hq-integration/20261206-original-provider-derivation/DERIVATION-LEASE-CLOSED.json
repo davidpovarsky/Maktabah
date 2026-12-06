@@ -1,0 +1,22 @@
+{
+  "workspace": "/Users/m1/builds/otz-study-original-provider-derivation-controller01-e4c21e0a",
+  "workspace_lock_key": "4356474b525c969319a27388.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "original-two-provider-derivation-e4c21e0a-01",
+  "job_key": "f17033f0c2910831ae383e90",
+  "package_key": "9d31fe1b0d4b44d032e2bb89",
+  "derived": "/Users/m1/caches/managed/derived/f17033f0c2910831ae383e90",
+  "sources": "/Users/m1/caches/managed/sources/f17033f0c2910831ae383e90",
+  "packages": "/Users/m1/caches/managed/packages/9d31fe1b0d4b44d032e2bb89",
+  "state": "finished",
+  "pid": 54032,
+  "child_pid": null,
+  "started": "2026-12-06T22:10:36.675053+00:00",
+  "estimate_incremental_bytes": 0,
+  "before_bytes": 10023567360,
+  "command_kind": "original-independent-provider-derivation",
+  "actualOutputWorkspace": "/Users/m1/builds/otz-study-original-provider-derivation-native01-e4c21e0a",
+  "finished": "2026-12-06T22:10:38.432469+00:00",
+  "exit_code": 0,
+  "after_bytes": 9976610816
+}

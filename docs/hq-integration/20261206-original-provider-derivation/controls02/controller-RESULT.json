@@ -1,0 +1,8 @@
+{
+  "exitCode": 0,
+  "seconds": 24.667713667,
+  "finishedAt": "2026-12-06T22:32:27.298952+00:00",
+  "stdout": "{\"status\": \"PASS_ORIGINAL_INTAKE_AND_REAL_RECEIPT_REFUSAL_CONTROLS\", \"source\": \"7b8e62030e3504bf0a1ba431310f99b8400e20a5\", \"cases\": 31, \"freshCases\": 28, \"reusedCases\": 3, \"error\": null, \"seconds\": 24.075385792006273, \"nativeUIAcceptance\": false}\n",
+  "stderr": "",
+  "resultPath": "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/intake-controls02/RESULT.json"
+}

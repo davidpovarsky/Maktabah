@@ -1,0 +1,1955 @@
+{
+  "SQLExecuted": false,
+  "applicationProviderExecuted": false,
+  "changedRows": [],
+  "createdAt": "2026-12-06T22:07:19.706252+00:00",
+  "currentRegex": "<br[\\t\\n\\f\\r ]*/?>|</(?:p|h[1-4])[\\t\\n\\f\\r ]*>",
+  "inputs": {
+    "source-inputs/extended-original/otzaria-extended-selected-source-proof.json": {
+      "bytes": 229923,
+      "sha256": "2180474935606bbb68f27c8d445c0db136ca5682eb48593a39427aad2812c824"
+    },
+    "source-inputs/otzaria-28-2143-raw.txt": {
+      "bytes": 123,
+      "sha256": "9184bb13df72f2844c0e7317fdac944347b2b5ec8729e0924f5afdd533a81394"
+    },
+    "source-inputs/otzaria-28-2183-raw.txt": {
+      "bytes": 129,
+      "sha256": "50d6a4362105f044c407848f9e7b9eebccf7eb2a289203fcf5827255762fa45b"
+    },
+    "source-inputs/otzaria-3276-756-raw.txt": {
+      "bytes": 962,
+      "sha256": "a7c8eb4ad4e50bb4a8aa8e7fd19604c3862f08a83132fc9f3d087babed81e126"
+    },
+    "source-inputs/otzaria-3276-774-raw.txt": {
+      "bytes": 278,
+      "sha256": "52a8dd4719413e69761359fe871476aa6b06133887cdbe5f5487f8766fe884d5"
+    }
+  },
+  "kind": "RETAINED_ORIGINAL_RAW_INPUT_PATTERN_APPLICABILITY",
+  "nativeUIAcceptance": false,
+  "normalizerPath": "Source/Otzaria/Core/String+OtzariaText.swift",
+  "normalizerSHA256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d",
+  "observedRawRows": 187,
+  "originalRegex": "<br(?: ?/)?>|</(?:p|h[1-4])>",
+  "producerExecuted": false,
+  "rows": [
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          11,
+          16
+        ]
+      ],
+      "lineIndex": 2142,
+      "originalMatchSpans": [
+        [
+          11,
+          16
+        ]
+      ],
+      "rawTextSHA256": "27afe9cf0a3335c361db4e963fd44e979750992fbaf00a93f4c072a90f0867b7",
+      "rawUTF8Bytes": 22,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2143,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "9184bb13df72f2844c0e7317fdac944347b2b5ec8729e0924f5afdd533a81394",
+      "rawUTF8Bytes": 123,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2144,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "e2fc1fe7673bd09e70c8d9b3a6ffbdacf7bff49950f1cd1f9135abf651ce3538",
+      "rawUTF8Bytes": 113,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2145,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "5ced21990c9713e247c3f7dce6c69eaa9d5be81467cfc50d028d76e1e793b700",
+      "rawUTF8Bytes": 99,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2146,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "af449ccbae6660b0a0a98f6d512b38424e48bb0ad4f615be2581c07ef2c1b7d4",
+      "rawUTF8Bytes": 97,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2147,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "98b4edd93b62afd6e53f01b13bc719d9389f142b35f1dd3a4d1475fe19764575",
+      "rawUTF8Bytes": 97,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2148,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "42bc3acfa04549b1b82757dde773d4e850bae9477dfcec4b9992d706aea6a628",
+      "rawUTF8Bytes": 112,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2149,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "d656bd181c03c42df668f9e26b16d0c64b65b3c9369001289bb04d610f2c41a9",
+      "rawUTF8Bytes": 126,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          99,
+          103
+        ]
+      ],
+      "lineIndex": 2150,
+      "originalMatchSpans": [
+        [
+          99,
+          103
+        ]
+      ],
+      "rawTextSHA256": "3e7d3c0a78913020b4b1d332f29f1bfb38094e4c097cb8ff65897363ec0c2435",
+      "rawUTF8Bytes": 156,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2151,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "6f63a0ea6fbff317110ee5201434bbc6702957b495a0a429e99039ca8d1be825",
+      "rawUTF8Bytes": 127,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2152,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "907d1ce0c0838e910dcb05a273fccac7594c4a46320d46c0bcfba0b1015d8ca0",
+      "rawUTF8Bytes": 132,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2153,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "f474c6c5026b2c5a2bd5950cb4c79c94f7c2c43fb93229cfe943d0626e37f6d7",
+      "rawUTF8Bytes": 130,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2154,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "bf58c6c0984f2ea630a828c1ea7ff1b02dc5fb4603e27be1f13bc338b1eae7e7",
+      "rawUTF8Bytes": 101,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2155,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "0c494c696d5b915a9553f36e9cbbf64a13ef967a49ed6f18cb3ac53a3d11e748",
+      "rawUTF8Bytes": 108,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2156,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "ee60145797d2031e229c484067cd4bf39a48f579d1d1980d765396d5a421151d",
+      "rawUTF8Bytes": 115,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2157,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "0246ba849b126e5145c37c90e59e79234f1f495bd30426014eccb9f0d65e7556",
+      "rawUTF8Bytes": 114,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          105,
+          109
+        ]
+      ],
+      "lineIndex": 2158,
+      "originalMatchSpans": [
+        [
+          105,
+          109
+        ]
+      ],
+      "rawTextSHA256": "04db84eb359189b13807abb12ee20084a90332fad1db5719e9c89e8182f98ea8",
+      "rawUTF8Bytes": 167,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2159,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "e12176a7c8c80dbbb3bc1c8ddc8b98f5a4aa33fbfe17ce1a7cf71cb550283f34",
+      "rawUTF8Bytes": 115,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2160,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "4b7504a46b20e207e83390316ef74925601dad8f0cd29324783fad377ab057db",
+      "rawUTF8Bytes": 110,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2161,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "0634f04b5bb2c23cdd3f419a28f5739176be560a9deca8eee2217c54bdca907a",
+      "rawUTF8Bytes": 130,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2162,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "5b9ef76c69d5c533994982fac1857771d588814da6f89c68dcce9e26d48cda69",
+      "rawUTF8Bytes": 125,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2163,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "676ea1cdd83933e4077d471cb8b37296a647e6521d748814e17fed650b5bb3e9",
+      "rawUTF8Bytes": 123,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2164,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "b8f6105dc48b214456bf6213e2e23fe0fd144a56c7c0f9fd672a83b13be2876e",
+      "rawUTF8Bytes": 125,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2165,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "424335341bdc2fe0e8c1d306387834a3bff19d0960d0e2ba90c5c2a46852f148",
+      "rawUTF8Bytes": 156,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          95,
+          99
+        ]
+      ],
+      "lineIndex": 2166,
+      "originalMatchSpans": [
+        [
+          95,
+          99
+        ]
+      ],
+      "rawTextSHA256": "6f7c928c109fac152142a8a6db0263552d28b6b5afa55b6d9422e83176cef2eb",
+      "rawUTF8Bytes": 148,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2167,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "3fea3001a66edbf0f9459748bcfbc2816dc4a7b85a36aa1790a0ce32a09b44c4",
+      "rawUTF8Bytes": 109,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2168,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "5bab4776038000dee5b67b0e3d30f184c42ce20d0bd48c570a201313df760b4d",
+      "rawUTF8Bytes": 123,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2169,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "59254bb46b77fa8568bb7c4b515480b083b4e730eea86884007aa89889ff91e6",
+      "rawUTF8Bytes": 138,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2170,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "072fcbdc8e4a3ea21bd54b6fad421139a9f4615677408dcbf913dae4ff8c731b",
+      "rawUTF8Bytes": 117,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2171,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "7f51c6232545a2292df38626b8d96ba6434aa2a9b1d7c7b6108d14787a0d66ac",
+      "rawUTF8Bytes": 121,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2172,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "4449b5fd20ce5bcb74aab23637e919d970879ff8f86e9766d519a0d42ccce19b",
+      "rawUTF8Bytes": 118,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2173,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "d4753f571a0f706f5967b5b793dd60d4feab4d94584715c6a11519b9def7cc8d",
+      "rawUTF8Bytes": 116,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          100,
+          104
+        ]
+      ],
+      "lineIndex": 2174,
+      "originalMatchSpans": [
+        [
+          100,
+          104
+        ]
+      ],
+      "rawTextSHA256": "e2cffde5d928a22d17fcebab7e0c2649e1da3438a799f5d955c210b1a6bb8020",
+      "rawUTF8Bytes": 157,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2175,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "a182c72cef49824c6d34c786a23b0c275cac8a03fc0d519b0cb6bbfb4f0466fc",
+      "rawUTF8Bytes": 122,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2176,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "f2666c5c395aaf45ea18f6a3e94b7829e1ac9e227bc72a7769aa753ff15a3988",
+      "rawUTF8Bytes": 129,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2177,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "ee3ac23a0b560df677e8440e155b1f93ff5bc761359383b1307b8c016a622f36",
+      "rawUTF8Bytes": 123,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2178,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "0b75dcdbff8f3592e66653a65f5e1cf373ace4c16738b4ac958a842a807c11ed",
+      "rawUTF8Bytes": 100,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2179,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "f89141f346f9dfe3e1568de9c732cf665c0e75dc79cbefabb0e41d6aefc66177",
+      "rawUTF8Bytes": 118,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2180,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "b8b8ded80b40042fbf78c554c94805f989531c2aba22b5414dd7ff351b396a2e",
+      "rawUTF8Bytes": 113,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2181,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "db3608751155880dbde926566e235ed60435ef4a55f5058f4e25820f733e54fd",
+      "rawUTF8Bytes": 143,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          105,
+          109
+        ]
+      ],
+      "lineIndex": 2182,
+      "originalMatchSpans": [
+        [
+          105,
+          109
+        ]
+      ],
+      "rawTextSHA256": "fa18c1a182e0bf4aef0116611e90e450dee1b848512133fe1260fa9654b44ff5",
+      "rawUTF8Bytes": 167,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2183,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "50d6a4362105f044c407848f9e7b9eebccf7eb2a289203fcf5827255762fa45b",
+      "rawUTF8Bytes": 129,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2184,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "bf38d197bfab4d94566b4f5e66413ff39d572ccdcdc4e3d8b5895f974eb55537",
+      "rawUTF8Bytes": 121,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2185,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "a297e3e2056fd283446b1ad6874957b9a793fda498f0ee123749d1c3945f1c0d",
+      "rawUTF8Bytes": 165,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2186,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "f71d13b536ad078e4ba66b274afd2d10698a31a97cb0287810f51a4395cb738a",
+      "rawUTF8Bytes": 103,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2187,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "034c3f8cd2ffe6f5a13271564551967e5c2da3b71057509c31c9ab5d1cb7c4c7",
+      "rawUTF8Bytes": 119,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2188,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "e00344a3f58aa6e80197102142f15820db93131ff13045d4611f3b59ff6ae22a",
+      "rawUTF8Bytes": 122,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2189,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "a1ed71d12cdc692074bdbab9d5226c377b27e7b88c603fdb2537498bf23c8279",
+      "rawUTF8Bytes": 112,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          128,
+          132
+        ]
+      ],
+      "lineIndex": 2190,
+      "originalMatchSpans": [
+        [
+          128,
+          132
+        ]
+      ],
+      "rawTextSHA256": "5692b02b7a744c635ce35400565dbdc9168303d12c3cf1de04785dd72358a918",
+      "rawUTF8Bytes": 212,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2191,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "8729007f3ee3787cef478033e1623d69dddbe59487df7aa7c19163822d002e01",
+      "rawUTF8Bytes": 113,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2192,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "67a8f6e2fc7184fd0c0801f7097ff36278714039e8f089874c0e748b81a8b2bf",
+      "rawUTF8Bytes": 116,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2193,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "4852989dfdcf21e51504ffe22c3da3e68a3b5f3061b52dd8949501f684e5e669",
+      "rawUTF8Bytes": 126,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2194,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "909bcd3c25fb2385af88f61d05f0ff90027a1b76fb91446b5fa287c0a788e118",
+      "rawUTF8Bytes": 155,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2195,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "8827e9db840b114730e054b850c3e563937d0df8ee4624990a090c085cbb3f80",
+      "rawUTF8Bytes": 121,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2196,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "57f8cd565e1061e8f7c544ead5233311bffcb364c49062dee0079d8f24260fd2",
+      "rawUTF8Bytes": 103,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2197,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "11275010e42dfe57a606dba4670f8660d9affc5c300498694535dcbb037d5d31",
+      "rawUTF8Bytes": 142,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          96,
+          100
+        ]
+      ],
+      "lineIndex": 2198,
+      "originalMatchSpans": [
+        [
+          96,
+          100
+        ]
+      ],
+      "rawTextSHA256": "a69b0fdb5b8d1fc436699580474a2df9123d70a965290f61c6fbf1239afe7614",
+      "rawUTF8Bytes": 149,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2199,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "d04dd96310505290e79cb09cbe99dba5ae4c0d59d5b1f4781ee99d34442e626a",
+      "rawUTF8Bytes": 107,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2200,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "e0f6b577bb692b52bf076fdd03fca7455d970352f9b6275f7cace2cdfac78647",
+      "rawUTF8Bytes": 117,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2201,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "f526bc017be1d4e35e7f77d6da2b88dcf5b7a79b771101a4581e4698b79a069a",
+      "rawUTF8Bytes": 125,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2202,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "f6af25eb38adb97ca41a7a384ded6a035edaea7602b8c12838a93d626863b1e5",
+      "rawUTF8Bytes": 121,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2203,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "e9bf203afb6bca60a47276bd5a0c4ca5965ef9634b06050007fd43ce713ea3a3",
+      "rawUTF8Bytes": 130,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2204,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "970b7e5e6d1eb63916d4455b870c2c47ca3b6987221b5c44c73831ee66cd6cf7",
+      "rawUTF8Bytes": 143,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2205,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "2442f364a1a7456f0aab8d06a386ad8771a43a74cc25659ec7002a31bafbfd48",
+      "rawUTF8Bytes": 138,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          106,
+          110
+        ]
+      ],
+      "lineIndex": 2206,
+      "originalMatchSpans": [
+        [
+          106,
+          110
+        ]
+      ],
+      "rawTextSHA256": "ec7bcfd4a0cdacde7dd80002219a8162deb12b197897f9023ad59762cb76a2fe",
+      "rawUTF8Bytes": 168,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2207,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "7f9acfeb20ae82445c9535f3cc4d6db85be093e8ef54f98f628ea01c77236b7d",
+      "rawUTF8Bytes": 113,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2208,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "115688e18f5f65b59a067a6b6cc50bdcc1a80dffb1486c235c18ab4ec2f0119d",
+      "rawUTF8Bytes": 139,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2209,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "8b8b81cf2d4c147b9ea9ca02feaa94b137802f1e267fd6d27e16ab55d821d0e0",
+      "rawUTF8Bytes": 135,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2210,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "f5fa1779186e08dc954b381848303a8df89aab1c13d2a871dc5e25df948da259",
+      "rawUTF8Bytes": 94,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2211,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "56cbc0fb3293e40c2a0251d3ccedc0e9bb22a5b23c0c8cc09951691b2fe5280f",
+      "rawUTF8Bytes": 165,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2212,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "82fe2abc136e49b4f043699d8dac51308dd95979c0f655d20f0dbff5e4951092",
+      "rawUTF8Bytes": 124,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2213,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "956449626aa876f2ddadbc8eca39adfa220942b97915190953e4f554aa4f1a87",
+      "rawUTF8Bytes": 113,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          100,
+          104
+        ]
+      ],
+      "lineIndex": 2214,
+      "originalMatchSpans": [
+        [
+          100,
+          104
+        ]
+      ],
+      "rawTextSHA256": "5de1bee536b0c841889840b4bcc771fb2ca5c292ce97f274ce5eb73245009021",
+      "rawUTF8Bytes": 157,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2215,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "c399b49c9302673afab6568b81401a43147b2b1565f30aeaf353783f411b0cfa",
+      "rawUTF8Bytes": 156,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2216,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "d0de192b1a257ef24608776339aae20bbe8f4774fae8c16bfdce0916985c6b43",
+      "rawUTF8Bytes": 136,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2217,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "b91e587b60bca1c61675c429854b58c187e75ad846ebdab0ecc2d97632a93d95",
+      "rawUTF8Bytes": 150,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2218,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "6349e778c6f2a7ffbb365f28a02f106a06f27fd8cbc1ae2202fc49ebde39c025",
+      "rawUTF8Bytes": 129,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2219,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "5c6b12987b20c47f1443c992e76abf3167218212609c655d11571511ddef7cc7",
+      "rawUTF8Bytes": 133,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2220,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "1097f0b81da91c405fc5f1db5cc95a4f110d39dc9573c2d7bd65c0906c32b381",
+      "rawUTF8Bytes": 157,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2221,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "cff3462dc31e218f403dfaecdedd2b998e9c97c699385189b61b82e4161c70eb",
+      "rawUTF8Bytes": 206,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          104,
+          108
+        ]
+      ],
+      "lineIndex": 2222,
+      "originalMatchSpans": [
+        [
+          104,
+          108
+        ]
+      ],
+      "rawTextSHA256": "85745ee7cdb8f4d59b613b1c1b648ba055f009691cca99268dc19837f76e5acf",
+      "rawUTF8Bytes": 164,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2223,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "16d8d8f917777b66c56314d00222217f05d785244f1a85c75d153740bd006438",
+      "rawUTF8Bytes": 123,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2224,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "388ced7c24cf5bb7a97506ae8b12ddddc8954a5fab446c71c9c661be6ea29f79",
+      "rawUTF8Bytes": 124,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2225,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "83c5781bff7cdd2ad6ca31c0f32a1a39925b82f61832104e749ac40f809ca390",
+      "rawUTF8Bytes": 134,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2226,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "fafcdd085709381977b8d8179c756a035502b51784cc2938944465adb35840d5",
+      "rawUTF8Bytes": 136,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2227,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "4087b195dbf7b4eb97d8e6416565861aba849ca3876304ce06739c0037c86eed",
+      "rawUTF8Bytes": 116,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2228,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "4a16e64fb5fd502ba0f2155716973d16f2a5a5ce60d32c6a7fa81ccb4f6a9c59",
+      "rawUTF8Bytes": 121,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2229,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "4a59c4d182293f61b2ef37db577e91bddc216a31662ab9393504999178f560da",
+      "rawUTF8Bytes": 140,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          101,
+          105
+        ]
+      ],
+      "lineIndex": 2230,
+      "originalMatchSpans": [
+        [
+          101,
+          105
+        ]
+      ],
+      "rawTextSHA256": "e799ecc7b38cc788c668096ca3b22b10f4a7b1f901ab2aaca98511cfe77ed412",
+      "rawUTF8Bytes": 159,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2231,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "272cbd032eeb52527f9af1bc739349775259b1da66c999992e4cd34d9117637e",
+      "rawUTF8Bytes": 109,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2232,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "680eab1cb30dc91c7cfb724a7a11472a252787c619dbaf56492c7274ae40d4a3",
+      "rawUTF8Bytes": 124,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2233,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "cfc90fdf594a3232d8116e2940ff058fee959026f2ee41a90dcb13d2b0af64b7",
+      "rawUTF8Bytes": 124,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2234,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "383d741459296b7a08b621ade95ef9cd071db256db47bc15f8aca074e5f3f1d7",
+      "rawUTF8Bytes": 124,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2235,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "cd65d2cd29c6b738c1f4e1886930f773438f3ff4105ce1e8165f9f82037306b6",
+      "rawUTF8Bytes": 130,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2236,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "16c4a89a1770eafa4bb300566847f8ed41a71b34955a8e8f1fddef6b125b2aae",
+      "rawUTF8Bytes": 121,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2237,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "0a5fadf22fdfacef3e5065bcb05590407a4a2919bdbc03886fbd24f9896e8d42",
+      "rawUTF8Bytes": 128,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          106,
+          110
+        ]
+      ],
+      "lineIndex": 2238,
+      "originalMatchSpans": [
+        [
+          106,
+          110
+        ]
+      ],
+      "rawTextSHA256": "01ac9d2e5cf7cc8cb0ad44dc2614c743cd5af4bcb2066bc3affb4dcf2ce5f3dd",
+      "rawUTF8Bytes": 168,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2239,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "e6c01a4b94d462e233ba8794d0c279ea591488ec7797529f8d7df7e1ae7aed8b",
+      "rawUTF8Bytes": 121,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2240,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "f697794acec2cdb67f0a57bdbe00bd54fc64b395ab3dcb148663295edfe25fd7",
+      "rawUTF8Bytes": 132,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2241,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "6f2c55a518c440f1a48d5009f84c7cffec606a6d793228b193e706221980a745",
+      "rawUTF8Bytes": 140,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2242,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "7267d136fee77a271a4109ead16d44777b8babc433e6fa40d2dff4bca632484f",
+      "rawUTF8Bytes": 115,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2243,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "19ea83be4aebc9004f06e39b8420ac67ffcf3655515ecdd484e222a56b77e7b4",
+      "rawUTF8Bytes": 141,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2244,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "1b6170b971f2c9c799f284cbf9e6bd069c66165c975d5f0b3f52b25db39bae1b",
+      "rawUTF8Bytes": 120,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2245,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "de460b5e90c51ab6cbab2eaa68acda39ee31f691f8dde66f6036bc58c784139a",
+      "rawUTF8Bytes": 115,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          133,
+          137
+        ]
+      ],
+      "lineIndex": 2246,
+      "originalMatchSpans": [
+        [
+          133,
+          137
+        ]
+      ],
+      "rawTextSHA256": "caf858232c179cce5327a9acfb1c773eccb38a0cb91e957360675336e7171e19",
+      "rawUTF8Bytes": 207,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2247,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "197e72fc963b4e79ae0616c26bc1c1d8ffdef387ee074958c365b5a2c0158d74",
+      "rawUTF8Bytes": 100,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2248,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "e4bd0739101ff71f5aef93c7c6701a4d4cba916caade3f5ed48c17bd28a9f1e4",
+      "rawUTF8Bytes": 131,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2249,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "75b0dc6eafb80fdf3b5c42e270abead9d2606c3cd31d7b132f99e48738a9ae8c",
+      "rawUTF8Bytes": 113,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2250,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "ad29a27bed79244284b520ef4fdffd797c7987c3188eeedbbe43420aaaa324e1",
+      "rawUTF8Bytes": 134,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2251,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "25eb8fcfb4d81de79a33fba118130a77b667fb7a8205ed409f8bedec35a2c0b8",
+      "rawUTF8Bytes": 124,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2252,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "5b1e492c574406d0cf8a38bf006a67e225cfc89714194d87a7b052f99b276cf5",
+      "rawUTF8Bytes": 131,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2253,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "46421480238dcc5aee127d175b1a0f337a1b32ce342b932e90b0c95473b2d1c4",
+      "rawUTF8Bytes": 138,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          103,
+          107
+        ]
+      ],
+      "lineIndex": 2254,
+      "originalMatchSpans": [
+        [
+          103,
+          107
+        ]
+      ],
+      "rawTextSHA256": "af22bf71f985e60b1fd2fe52601847e6e68c5efc49111f6b1e2b14ddcd26cbd5",
+      "rawUTF8Bytes": 162,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2255,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "42511550f6256f648fb9b72841b8c7b6e49785f4d4847fae200a74a2fe07a3ab",
+      "rawUTF8Bytes": 100,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2256,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "076b1561a4604dd7c5c71a3c50ca1e50efe7e591b2f986db3d4adcfbaafcb699",
+      "rawUTF8Bytes": 111,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2257,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "9408c9ed9b9000f4aa0a5535b772472a1ad9a47831b669cf395ea2e0628b87f0",
+      "rawUTF8Bytes": 123,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2258,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "683478c1d6dbbf153d898371aa93381db71a19a91e387622c777fdb1515998e6",
+      "rawUTF8Bytes": 145,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2259,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "6c421392fb88dcf29400c07abe4f62c4e412d67c3fafe3ba7e27b0a6d6865c38",
+      "rawUTF8Bytes": 121,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2260,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "a880e7772a45e77ba941c7d63b0cc41f3e9cea0d06a3328650fd308ce864c5f1",
+      "rawUTF8Bytes": 131,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2261,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "5e49b4b1b3f0f3508743d9bae0cdb2184c2198a16ae848731f5e8adcf53426f2",
+      "rawUTF8Bytes": 148,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          108,
+          112
+        ]
+      ],
+      "lineIndex": 2262,
+      "originalMatchSpans": [
+        [
+          108,
+          112
+        ]
+      ],
+      "rawTextSHA256": "c1a5fd138e6bb89122032ed82af3a121a0f2deecdc22a3b441e2914adc2988f8",
+      "rawUTF8Bytes": 173,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2263,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "94931672e6eaa0c6d0834a5558918f14aa447ef87aba906fd2a37a7cf0b811c2",
+      "rawUTF8Bytes": 131,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2264,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "f209b044ecba26445550553307485530db126d5b1a43efd79d412f0dbdb651fd",
+      "rawUTF8Bytes": 111,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2265,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "ff21087a73e684794d3de9739fd747658646d369eaa5a928d9ff011fbde48764",
+      "rawUTF8Bytes": 113,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2266,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "cb18ca9bf3ea971ec4ff47e8123f6491655373dbd40f5f3b9566dbe8082c842d",
+      "rawUTF8Bytes": 125,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2267,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "bfbd2f262842af96a6c9a4ad35387c76fd0bbed21dcb154ccb82e7c0113070a4",
+      "rawUTF8Bytes": 110,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2268,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "69e28cea353b0a02d07fa3892c3cbbf7779589acbeeb4418a303c8050974cbbe",
+      "rawUTF8Bytes": 101,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2269,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "1db06fc98e5b7dd3206a1c0d11608065fe1e66ca2803a2637022aaecbade026d",
+      "rawUTF8Bytes": 115,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          140,
+          144
+        ]
+      ],
+      "lineIndex": 2270,
+      "originalMatchSpans": [
+        [
+          140,
+          144
+        ]
+      ],
+      "rawTextSHA256": "ebb6775b1cdea0d8ba6c84e2706175150335da6a6cf3ce154e91bc2c673687da",
+      "rawUTF8Bytes": 220,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2271,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "c76b17094b7b9d0457645052e8ef7ab79d1a8690ac9164c375bce376c266c3d5",
+      "rawUTF8Bytes": 117,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2272,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "1f3a968dc971183c50ada456d2d11d3fcb47fc5f2c94b65f771c9420d612e87f",
+      "rawUTF8Bytes": 97,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2273,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "d02272f5831dd940296a7aa75f42220eb70748682d5b3b8f751478bcc5407f6c",
+      "rawUTF8Bytes": 135,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2274,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "6aac2b23584afb8c7b13ca1c48c2591143563d1fc1f5a28d0601f6593b1cca0a",
+      "rawUTF8Bytes": 127,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2275,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "531d4d7e06d9b9af3e157c6d5c751d57d5abc81c83a1bc414216c1dee358349f",
+      "rawUTF8Bytes": 137,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2276,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "5ffea7c8cccc5a58954b56288c87cbe5df154d0c04995d72494588916f82ed5f",
+      "rawUTF8Bytes": 117,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2277,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "042c9dd598b8cc409e17966b5fdc0cee1c85889adef6368ea106a1d51ed616f8",
+      "rawUTF8Bytes": 125,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          111,
+          115
+        ]
+      ],
+      "lineIndex": 2278,
+      "originalMatchSpans": [
+        [
+          111,
+          115
+        ]
+      ],
+      "rawTextSHA256": "0cc3538d05150843b004fe189cda3b87059f97ad718fcd61f2973dfefefe9d6a",
+      "rawUTF8Bytes": 178,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2279,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "726756464a527fa332475048d95a49c5c6f9f4346152d9e920a272720fba2c9e",
+      "rawUTF8Bytes": 109,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2280,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "abbbc27e304c75c39d53eed271f783e2b2c8de2e9e89156e7ff719a9c15f4808",
+      "rawUTF8Bytes": 99,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2281,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "f823f6b5a8415482e9c139d0aad5f57559a28428f5846f58cb9a89cea6db9491",
+      "rawUTF8Bytes": 123,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2282,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "e86af80782362eb5d7f26906a4fe3bfb2ba9528bb9772cefc6af0239662621a5",
+      "rawUTF8Bytes": 109,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2283,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "3523ac86a0de897105d46fcd59a67c2a00d1eb0fec833ac14d7e1ac617b95da2",
+      "rawUTF8Bytes": 124,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2284,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "52dc055f8dba855c065ff9bedaab42aa9c92488d8a85a90c5af1fdc93dcacd1d",
+      "rawUTF8Bytes": 105,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2285,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "c56965741c5066658a3795d455257022827de26d8496a15317938a41cc9559ad",
+      "rawUTF8Bytes": 112,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          100,
+          104
+        ]
+      ],
+      "lineIndex": 2286,
+      "originalMatchSpans": [
+        [
+          100,
+          104
+        ]
+      ],
+      "rawTextSHA256": "cd632fcf80abea93d28fb420fb6454d56fda6b19a9914b4f346a477c3e0c4a0c",
+      "rawUTF8Bytes": 157,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2287,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "0a9ca038e556f0a630926296a073afcde5ccd180d1e6c522d79411836707775f",
+      "rawUTF8Bytes": 122,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2288,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "5fb59b0194d439ebd07bf290291decdf1b8c07bea490a3b81c12a1ec6600f2d8",
+      "rawUTF8Bytes": 110,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2289,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "47df77cf48f6aae68645fc512f7b07d1d28cf58d81f4dad328461e1880ff0f97",
+      "rawUTF8Bytes": 236,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2290,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "37bfa965faa547f44a9a184b647611f3311c1ccbddb26f8452b789c2a3845d06",
+      "rawUTF8Bytes": 119,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2291,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "998bef39ad30066ce417e2f2710305729f6d2b6fff6d00c1f3d65ca4539b669e",
+      "rawUTF8Bytes": 142,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2292,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "8b2ced990e53f6f7f1bb6737f358c41c017b4163f65895472ac305052ea7f21c",
+      "rawUTF8Bytes": 101,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2293,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "c6efafbd364312caf15488821875f94d1093eef0cfaba0ae9a7dfceedb7f7e8a",
+      "rawUTF8Bytes": 109,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          107,
+          111
+        ]
+      ],
+      "lineIndex": 2294,
+      "originalMatchSpans": [
+        [
+          107,
+          111
+        ]
+      ],
+      "rawTextSHA256": "64a8805e98432b8882baa10b1e8830b94425deb17c608fc79fb805b2005ebe03",
+      "rawUTF8Bytes": 170,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2295,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "680f5f542fdc9120d314990fc606d72721fedd607faadc15b362d522bfcf96fe",
+      "rawUTF8Bytes": 135,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2296,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "66e009edaefae55da570f05b3a308888dcf7661bd63dba84405473701fffbff6",
+      "rawUTF8Bytes": 111,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2297,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "9fd8dd403e1fdca8620568808a400468aba2d66ccf9d352278c0e46f9a184889",
+      "rawUTF8Bytes": 130,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2298,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "f7fd8c5f52e8d8ed9324861594e19045202cf33458246b1569f201c1880b554c",
+      "rawUTF8Bytes": 153,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2299,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "08dde1a58bc90336c3d1709b7faec8cd5027ecb3043681c1b97944301d67bd31",
+      "rawUTF8Bytes": 120,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2300,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "ec6d8e7ebf9722f47d4ecd290bfd996378d3090ec6a0795a48a3219aee5bd1df",
+      "rawUTF8Bytes": 147,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2301,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "4eb0ea68fae627dc3ec7557048e2dd05c94c8d6df049db48181870cd934f68ee",
+      "rawUTF8Bytes": 148,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          109,
+          113
+        ]
+      ],
+      "lineIndex": 2302,
+      "originalMatchSpans": [
+        [
+          109,
+          113
+        ]
+      ],
+      "rawTextSHA256": "82db9bb0d1df525ad56efe3e5c02d91447da8d877995da77438b1e05b825d0ba",
+      "rawUTF8Bytes": 175,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2303,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "2ce0be5e9c17ee44ce233fe82534c3958f8430dfdd5606477d103553a8406936",
+      "rawUTF8Bytes": 233,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2304,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "6268716f6d15a79dbf3d8655b7d4857075cb5572ae328dff51695e8bcbc4c708",
+      "rawUTF8Bytes": 118,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2305,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "bb580a19a0ad5a3acc8fd0d82f2f38fe2db7c9a3184406171f6975a06eaf1a3d",
+      "rawUTF8Bytes": 117,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2306,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "8b40df1cb9815ee811911b8b29fef6de517afd98d041241c7dc1a8426a87325d",
+      "rawUTF8Bytes": 128,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2307,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "95be976980f468a21301248a8448cc5bc94acf3e22f7490a3c5c6b6891959b80",
+      "rawUTF8Bytes": 128,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2308,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "ae75fc63b45f0bbdb4889c33cbe6f5b9df451f337df745501d031f22ee22fad8",
+      "rawUTF8Bytes": 135,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2309,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "7d5425db60a6ae80fab427351a82e88dc4d9748f4766c51ea98a94fd8fdc8ea7",
+      "rawUTF8Bytes": 105,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          117,
+          121
+        ]
+      ],
+      "lineIndex": 2310,
+      "originalMatchSpans": [
+        [
+          117,
+          121
+        ]
+      ],
+      "rawTextSHA256": "bb57feae30c501dab11362e910bf948cfc2061a03f3a04eebc0479b8c4846cec",
+      "rawUTF8Bytes": 190,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2311,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "0a32af16b6f8185f5881ad86f71e104c4d1cc27492e7ba56a5240ccdbd5f0cab",
+      "rawUTF8Bytes": 134,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2312,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "65fdb0874f69f80e4948a020116a225df9f17a766917068bf58bf5dbb2182f1a",
+      "rawUTF8Bytes": 125,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2313,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "3c256090480bc44f0958314e9b042c2abe0b957707f451332f4646b85922860a",
+      "rawUTF8Bytes": 132,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2314,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "49ebb8448d4d131fb13951cf7fcf6db589f9ccbacb37bdc9de9a78658ebe13a2",
+      "rawUTF8Bytes": 128,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2315,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "13b99d3f74875dcb7aca4476b2490c8223276eb75f48c2e5e473e87e3d248b7b",
+      "rawUTF8Bytes": 123,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2316,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "dd115c3b416f44cacdbabc77aac81112dbdc33007e2c6f7adbaf9871370a8266",
+      "rawUTF8Bytes": 135,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [],
+      "lineIndex": 2317,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "ec74b61ff8116c8e65bf782ae20d2f9a5f2f38b6a6dfc61df0f8fb1072141a78",
+      "rawUTF8Bytes": 134,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 28,
+      "currentMatchSpans": [
+        [
+          133,
+          137
+        ]
+      ],
+      "lineIndex": 2318,
+      "originalMatchSpans": [
+        [
+          133,
+          137
+        ]
+      ],
+      "rawTextSHA256": "afe6fb51fd47d76a18e184a639d6c3c111fffdc8da2787e10e0d3d909be5ace4",
+      "rawUTF8Bytes": 219,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 103,
+      "currentMatchSpans": [],
+      "lineIndex": 95,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "4afd9c1f4f67ed081fbe7cce3eaf32faa6dd2b7ad3f87666afd14eff80db8945",
+      "rawUTF8Bytes": 219,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 3276,
+      "currentMatchSpans": [],
+      "lineIndex": 756,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "a7c8eb4ad4e50bb4a8aa8e7fd19604c3862f08a83132fc9f3d087babed81e126",
+      "rawUTF8Bytes": 962,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 3276,
+      "currentMatchSpans": [],
+      "lineIndex": 764,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "6bddb22ea1e59e815f0b07ead580cc59b345a8a92689bd65afdbc4860c4ee722",
+      "rawUTF8Bytes": 2898,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 3276,
+      "currentMatchSpans": [],
+      "lineIndex": 774,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "52a8dd4719413e69761359fe871476aa6b06133887cdbe5f5487f8766fe884d5",
+      "rawUTF8Bytes": 278,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 3764,
+      "currentMatchSpans": [],
+      "lineIndex": 220,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "0e9c61bf7ad9aea3cc2c0c2317cf005634a546fd57cedf7e704bf2b521f25bbd",
+      "rawUTF8Bytes": 397,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 3764,
+      "currentMatchSpans": [],
+      "lineIndex": 230,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "cf7d66b81bc424b9bc59d2383a7c18df67147fbc958ef69e633af8dad4ee48ab",
+      "rawUTF8Bytes": 773,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 3764,
+      "currentMatchSpans": [],
+      "lineIndex": 235,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "c0ac42892113cc21ae824e32b256add82fb98e78c99adfc815c77c044587e0f6",
+      "rawUTF8Bytes": 462,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 3764,
+      "currentMatchSpans": [],
+      "lineIndex": 781,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "4ca130500a9551ff805a73b94a0ea3984c8c6019858d84fa2e22c4fde02ad65f",
+      "rawUTF8Bytes": 495,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 3764,
+      "currentMatchSpans": [],
+      "lineIndex": 797,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "e2d82cd53b729d4b38d14f5ee54425c14ac7c85c62a64e06d7ea6557cba34bbc",
+      "rawUTF8Bytes": 391,
+      "sameMatchSpans": true
+    },
+    {
+      "bookId": 3764,
+      "currentMatchSpans": [],
+      "lineIndex": 799,
+      "originalMatchSpans": [],
+      "rawTextSHA256": "2f9c2c81c419d40e8ecc006644eda2e70962ad08300aa5f8823c8f6b91fd7539",
+      "rawUTF8Bytes": 574,
+      "sameMatchSpans": true
+    }
+  ],
+  "schema": 1,
+  "scope": "Read-only applicability inspection of exact archived raw HTML for every selected extended Otzaria row and four first/later controls. Equal match positions plus the source-audited identical remaining transformation imply no normalization delta for these inputs; this is not native provider behavior acceptance. The fresh producer must later emit the exact pinned proof and input digests before reuse.",
+  "source": "8e7f12845a3880c773a8245988d43c6ad681f9c8",
+  "status": "ALL_RETAINED_ORACLE_RAW_TEXT_MATCHES_IDENTICAL"
+}

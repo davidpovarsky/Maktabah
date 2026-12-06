@@ -1,0 +1,13 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/source/Tests/HQ/study-layout/original-provider-derivation/test_original_provider_intake.py",
+    "--repo",
+    "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/source",
+    "--output",
+    "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/intake-controls01"
+  ],
+  "cwd": "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/source",
+  "source": "1f9b492cf70a56359a24c1e8e47fd230662fb125"
+}

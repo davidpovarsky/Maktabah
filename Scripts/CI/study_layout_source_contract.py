@@ -101,8 +101,11 @@ def original_pack(path, root=ROOT):
     current = provider_objects(root)
     reused_paths = PROVIDER_PATHS[:4] + ("Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",)
     original = provider_objects(root, ORIGINAL_SOURCE, reused_paths)
-    require({key: current[key] for key in reused_paths} == original,
-            "Original provider or Study acceptance source changed; rederive its source observations")
+    if {key: current[key] for key in reused_paths} != original:
+        # Fresh input compatibility needs the committed reviewed execution proof;
+        # a caller-supplied sidecar or a new source constant grants no admission.
+        from study_layout_original_derivation import verify_rederived_original
+        verify_rederived_original(path, root, current)
     paths = {path.name: path}
     for case in cases:
         validate_case(case)

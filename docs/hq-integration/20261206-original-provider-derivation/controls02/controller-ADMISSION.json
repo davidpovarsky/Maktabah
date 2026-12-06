@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-06T22:32:02.629416+00:00",
+  "free_bytes": 7573291008,
+  "required_bytes": 4362076160,
+  "own_incremental_bytes": 67108864,
+  "reclaimable_ram_bytes": 5397495808,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    25404.\nPages active:                                 311472.\nPages inactive:                               287264.\nPages speculative:                             16769.\nPages throttled:                                   0.\nPages wired down:                             211002.\nPages purgeable:                                5446.\n\"Translation faults\":                    20840240250.\nPages copy-on-write:                       412047912.\nPages zero filled:                       13514458758.\nPages reactivated:                         764826702.\nPages purged:                               45065338.\nFile-backed pages:                            254386.\nAnonymous pages:                              361119.\nPages stored in compressor:                   481066.\nPages occupied by compressor:                 163137.\nDecompressions:                            814532564.\nCompressions:                             1124760110.\nPageins:                                   528194913.\nPageouts:                                    2238012.\nSwapins:                                    17396332.\nSwapouts:                                   20914515.\n",
+  "peers": [],
+  "nativeObserved": [],
+  "actualSource": "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+  "scope": "Python original intake with actual source-bound receipts and isolated sparse Git mutations; no recipe/SQL/provider/app/native test replay, no compiler launch, no foreign process action"
+}

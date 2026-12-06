@@ -1,0 +1,117 @@
+[
+  {
+    "argv": [
+      "git",
+      "clone",
+      "--shared",
+      "--no-checkout",
+      "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/source",
+      "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/intake-controls01/fixture"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "Cloning into '/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/intake-controls01/fixture'...\ndone.\n"
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "set",
+      "--no-cone",
+      "/Scripts/CI/study_layout_source_contract.py",
+      "/Scripts/CI/study_layout_original_derivation.py",
+      "/Scripts/CI/study-original-provider-derivation.inputs.json",
+      "/Tests/HQ/study-layout/original-provider-derivation/",
+      "/docs/hq-integration/20261206-original-provider-derivation/"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "checkout",
+      "--detach",
+      "1f9b492cf70a56359a24c1e8e47fd230662fb125"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "error: invalid object 100644 81f212ef989647ac89a2a9b2326d0cff686a1058 for 'Scripts/CI/fixtures/miniapps-original-unbound-graph.inputs.json'\nerror: invalid object 100644 81f212ef989647ac89a2a9b2326d0cff686a1058 for 'Scripts/CI/fixtures/miniapps-original-unbound-graph.inputs.json'\nHEAD is now at 1f9b492cf Exercise original provider intake against real receipts and isolated Git refusals\n"
+  },
+  {
+    "argv": [
+      "git",
+      "checkout",
+      "--detach",
+      "46ff01884809489a7f046f8c2c6ee712da23431b"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "error: invalid object 100644 9ebde54a6319f150d022cfd69b092e6579168aa1 for '.github/workflows/ios-testflight.yml'\nerror: invalid object 100644 9ebde54a6319f150d022cfd69b092e6579168aa1 for '.github/workflows/ios-testflight.yml'\nPrevious HEAD position was 1f9b492cf Exercise original provider intake against real receipts and isolated Git refusals\nHEAD is now at 46ff01884 Fix study UI test actor isolation and native element queries\n"
+  },
+  {
+    "argv": [
+      "git",
+      "checkout",
+      "--detach",
+      "1f9b492cf70a56359a24c1e8e47fd230662fb125"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "error: invalid object 100644 81f212ef989647ac89a2a9b2326d0cff686a1058 for 'Scripts/CI/fixtures/miniapps-original-unbound-graph.inputs.json'\nerror: invalid object 100644 81f212ef989647ac89a2a9b2326d0cff686a1058 for 'Scripts/CI/fixtures/miniapps-original-unbound-graph.inputs.json'\nPrevious HEAD position was 46ff01884 Fix study UI test actor isolation and native element queries\nHEAD is now at 1f9b492cf Exercise original provider intake against real receipts and isolated Git refusals\n"
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "1f9b492cf70a56359a24c1e8e47fd230662fb125"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 1f9b492cf Exercise original provider intake against real receipts and isolated Git refusals\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "commit",
+      "-m",
+      "Private invalid intake fixture: unbound_contract_refused"
+    ],
+    "exit": 1,
+    "stdout": "",
+    "stderr": "error: invalid object 100644 0a8665a5c88ea6103615d28be1551dfc066b7eb9 for 'Scripts/CI/final_integration_source.py'\nerror: invalid object 100644 0a8665a5c88ea6103615d28be1551dfc066b7eb9 for 'Scripts/CI/final_integration_source.py'\nerror: Error building trees\n"
+  }
+]
