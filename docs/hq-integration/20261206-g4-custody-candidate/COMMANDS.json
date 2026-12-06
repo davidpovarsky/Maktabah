@@ -1,0 +1,180 @@
+[
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "branch",
+      "--show-current"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "fetch",
+      "--no-tags",
+      "origin",
+      "102a619aa4a9ff3e86c4b1f53850ab9af4e55e1e",
+      "6704c18e3abbef1ddb476db7890c39050ca3e63b"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "b474116f4cb515190f7323c480e15d1b0ceb12cb",
+      "102a619aa4a9ff3e86c4b1f53850ab9af4e55e1e"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "102a619aa4a9ff3e86c4b1f53850ab9af4e55e1e:Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "495226c18c5756d9b6a27ded3e09482b3f3ad940:Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "102a619aa4a9ff3e86c4b1f53850ab9af4e55e1e:Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "495226c18c5756d9b6a27ded3e09482b3f3ad940:Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "102a619aa4a9ff3e86c4b1f53850ab9af4e55e1e:Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "495226c18c5756d9b6a27ded3e09482b3f3ad940:Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "85cc79d272f24dd4484a2b767f8748e5c3e84776",
+      "6704c18e3abbef1ddb476db7890c39050ca3e63b"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge",
+      "--no-ff",
+      "--no-edit",
+      "102a619aa4a9ff3e86c4b1f53850ab9af4e55e1e",
+      "-m",
+      "Integrate original editor retry save recovery with exact native evidence"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge",
+      "--no-ff",
+      "--no-edit",
+      "6704c18e3abbef1ddb476db7890c39050ca3e63b",
+      "-m",
+      "Preserve genuine Mac1 consumer staging and Xcode27.2 diagnostic evidence"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "7972b2499ced3dc80b8339a8dba8ab280a6776a2",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD:Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "102a619aa4a9ff3e86c4b1f53850ab9af4e55e1e:Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD:Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "102a619aa4a9ff3e86c4b1f53850ab9af4e55e1e:Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD:Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "102a619aa4a9ff3e86c4b1f53850ab9af4e55e1e:Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  }
+]

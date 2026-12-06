@@ -1,0 +1,74 @@
+Merge made by the 'ort' strategy.
+ .../ARTIFACTS.json                                 | 142 ++++++++
+ .../HOST-PREPARATION-FORECAST.json                 |  33 ++
+ .../README.md                                      |  28 ++
+ .../mac1/immutable-stage01-supervisor.log          |   1 +
+ .../mac1/immutable-stage01.py                      |  78 ++++
+ .../mac1/immutable-stage01/ADMISSION.json          |  37 ++
+ .../mac1/immutable-stage01/RESULT.json             |  27 ++
+ .../mac1/immutable-stage01/STAGED.json             |  32 ++
+ .../mac1/immutable-stage01/checkout.log            |   1 +
+ .../mac1/immutable-stage01/clone.log               |   2 +
+ .../mac1/immutable-stage01/origin.log              |   0
+ .../mac1/immutable-stage01/partial-filter.log      |   0
+ .../mac1/immutable-stage01/promisor.log            |   0
+ .../mac1/immutable-stage01/sparse.log              |   0
+ .../mac1/original-receipts02/ADMISSION.json        |  23 ++
+ .../mac1/original-receipts02/RESULT.json           | 119 +++++++
+ .../study272/SOURCE-PACKET.tgz                     | Bin 0 -> 43741 bytes
+ .../study272/original-repaired01.py                | 104 ++++++
+ .../study272/original-repaired01/ADMISSION.json    |  18 +
+ .../study272/original-repaired01/LEASE-CLOSED.json |  28 ++
+ .../study272/original-repaired01/PROVIDER.json     |  25 ++
+ .../study272/original-repaired01/RESULT.json       |  86 +++++
+ .../original-repaired01/UICompileBoundary.swift    |  64 ++++
+ .../explicit_inout_trial/COMMAND.json              |  29 ++
+ .../explicit_inout_trial/compile.stderr            |  15 +
+ .../explicit_inout_trial/compile.stdout            |   0
+ .../original-repaired01/original/COMMAND.json      |  29 ++
+ .../original-repaired01/original/compile.stderr    |  15 +
+ .../original-repaired01/original/compile.stdout    |   0
+ .../original-repaired01/packet/PREPARATION.json    | 394 +++++++++++++++++++++
+ .../original-repaired01/packet/SOURCE-COMMIT.json  |   6 +
+ .../study272/sendable-candidate02.py               |  68 ++++
+ .../study272/sendable-candidate02/ADMISSION.json   |  13 +
+ .../sendable-candidate02/LEASE-CLOSED.json         |  26 ++
+ .../study272/supervisor01.log                      |   5 +
+ .../study272/supervisor02.log                      |   6 +
+ 36 files changed, 1454 insertions(+)
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/ARTIFACTS.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/HOST-PREPARATION-FORECAST.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/README.md
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/mac1/immutable-stage01-supervisor.log
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/mac1/immutable-stage01.py
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/mac1/immutable-stage01/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/mac1/immutable-stage01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/mac1/immutable-stage01/STAGED.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/mac1/immutable-stage01/checkout.log
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/mac1/immutable-stage01/clone.log
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/mac1/immutable-stage01/origin.log
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/mac1/immutable-stage01/partial-filter.log
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/mac1/immutable-stage01/promisor.log
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/mac1/immutable-stage01/sparse.log
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/mac1/original-receipts02/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/mac1/original-receipts02/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/SOURCE-PACKET.tgz
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/original-repaired01.py
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/original-repaired01/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/original-repaired01/LEASE-CLOSED.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/original-repaired01/PROVIDER.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/original-repaired01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/original-repaired01/UICompileBoundary.swift
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/original-repaired01/explicit_inout_trial/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/original-repaired01/explicit_inout_trial/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/original-repaired01/explicit_inout_trial/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/original-repaired01/original/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/original-repaired01/original/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/original-repaired01/original/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/original-repaired01/packet/PREPARATION.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/original-repaired01/packet/SOURCE-COMMIT.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sendable-candidate02.py
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sendable-candidate02/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sendable-candidate02/LEASE-CLOSED.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/supervisor01.log
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/supervisor02.log

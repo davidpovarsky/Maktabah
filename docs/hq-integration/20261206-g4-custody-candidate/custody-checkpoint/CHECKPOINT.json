@@ -1,0 +1,62 @@
+{
+  "active_jobs": {
+    "xcode_audit": "job_fb284b7db20e"
+  },
+  "candidate": "7972b2499ced3dc80b8339a8dba8ab280a6776a2",
+  "g4": {
+    "actual_fixture_source": "c245893e091dd6bc8432008ee1ff988195a61248",
+    "app_acceptance": false,
+    "assertions": 163,
+    "close_controls_reused": 8,
+    "recovery_cases": 14,
+    "reported_pass_utc": "2026-12-06T17:52:38Z",
+    "result_sha256": "bb4fe9faf84833a46af00632ea8b7e6e6965a8cce278bcdaaba50360cb991d3a",
+    "source": "495226c18c5756d9b6a27ded3e09482b3f3ad940"
+  },
+  "last_email": {
+    "id": "1a24c7941a73ba17",
+    "next_due_utc": "2026-12-06T18:18:00Z",
+    "sent_utc": "2026-12-06T17:49:00Z"
+  },
+  "original_failures_preserved": true,
+  "retirement": {
+    "all_directories_retained": true,
+    "archive_recovery_workspace": "/Users/m1/builds/otz-sdk-debug-custody-e4c21e0a",
+    "encrypted_archive_remote": "dev_archive_crypt:archives/otzaria/e4c21e0a/original-application50b-debug03-custody/Original-Application50b-Debug-SDK-custody-20261206.tar.gz",
+    "encrypted_archive_sha256": "21a5642e069d0ed4f06bdafdd62ebf51340b3c7e4528b57d20a311648310b542",
+    "finished": "2026-12-06T17:34:55.919987+00:00",
+    "free_after": 1420689408,
+    "free_after_unlink": 1420693504,
+    "free_before": 1427210240,
+    "free_before_unlink": 1419636736,
+    "full_restore_source_host": "scaleway-mac",
+    "growth_budget_bytes": 33554432,
+    "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "lease": "/Users/m1/.local/state/mac-storage/leases/84226e788bfc00b77e4086ad.json",
+    "mode": "TARGET_SPECIFIC_ARCHIVED_DUPLICATE_RETIREMENT",
+    "native_admission_margin_changed": false,
+    "native_build_or_test": false,
+    "native_host_credit_transferred": false,
+    "observed_action_free_delta_bytes": 1056768,
+    "original_qualification_host_preserved": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "original_qualification_sha256": "dd0a210540d3056170c30f07aa524012e5e906cad64ed98f1bc580ef9fd4198c",
+    "phase": "COMPLETE",
+    "qualification_retained": true,
+    "retired_files": 9480,
+    "retired_logical_bytes": 2126028970,
+    "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/distribution",
+    "source_checkout_mutated": false,
+    "source_metadata_sha256": "e9694a82af35d3ebbd7106add4f0d365398675ebcb060b5ea3865519950eee47",
+    "started": "2026-12-06T17:34:50.506561+00:00",
+    "status": "EXACT_ARCHIVED_DUPLICATE_PAYLOAD_RETIRED",
+    "unlink_started": "2026-12-06T17:34:55.290944+00:00"
+  },
+  "sdk_archive": {
+    "bytes": 633565791,
+    "dirs": 2003,
+    "files": 9481,
+    "metadata_sha256": "e9694a82af35d3ebbd7106add4f0d365398675ebcb060b5ea3865519950eee47",
+    "remote": "dev_archive_crypt:archives/otzaria/e4c21e0a/original-application50b-debug03-custody/Original-Application50b-Debug-SDK-custody-20261206.tar.gz",
+    "sha256": "21a5642e069d0ed4f06bdafdd62ebf51340b3c7e4528b57d20a311648310b542"
+  }
+}

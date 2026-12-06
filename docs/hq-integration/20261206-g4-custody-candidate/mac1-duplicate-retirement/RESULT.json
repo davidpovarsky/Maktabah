@@ -1,0 +1,23 @@
+{
+  "all_directories_retained": true,
+  "archive_remote": "dev_archive_crypt:archives/otzaria/e4c21e0a/original-application50b-debug03-custody/Original-Application50b-Debug-SDK-custody-20261206.tar.gz",
+  "archive_sha256": "21a5642e069d0ed4f06bdafdd62ebf51340b3c7e4528b57d20a311648310b542",
+  "finished": "2026-12-06T18:06:37.728470+00:00",
+  "free_after": 34241933312,
+  "free_after_unlink": 34241937408,
+  "free_before": 32419368960,
+  "free_before_unlink": 31623622656,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/b70536eacd7d13d69d811021.json",
+  "native_execution": false,
+  "observed_action_free_delta_bytes": 2618314752,
+  "original_local_encrypted_archive_retained": true,
+  "original_local_framework_zip_retained": true,
+  "original_qualification_retained": true,
+  "retired_payload_files": 9480,
+  "retired_payload_logical_bytes": 2126028970,
+  "retired_readback_bytes": 633565791,
+  "scope": "ROOT_OWN_CLOSED_METADATA_RESTORE_AND_READBACK_DUPLICATES",
+  "source_host_qualification_changed": false,
+  "started": "2026-12-06T18:06:26.003935+00:00",
+  "status": "OWN_ARCHIVED_DUPLICATES_RETIRED"
+}

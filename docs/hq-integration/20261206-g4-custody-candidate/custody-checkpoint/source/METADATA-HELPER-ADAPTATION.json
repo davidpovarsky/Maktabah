@@ -1,0 +1,8 @@
+{
+  "all_original_metadata_function_and_class_asts_unchanged": true,
+  "changes": "Remove fixed SDK import path only; include exact original framework_extended_attributes and require functions; no original SDK helper or gate modified.",
+  "original_extended_attributes_function_sha256": "c07947f9e785a4ac8db1c438a0fe527f97a29eca08663d46683e6fec31223d3d",
+  "original_metadata_helper_sha256": "f6ce8d684f0e073509868714565910353e1c972e388509cd7cd8a899c3c2b729",
+  "original_products_helper_sha256": "8dc9ffa797323ae69ee00bc22953442df582641e7fd2237712e944962264b1de",
+  "portable_helper_sha256": "5a877c6d1eb0b0ba31887ef2e609746cb8924042db5584c7e961bd7aee37e23c"
+}

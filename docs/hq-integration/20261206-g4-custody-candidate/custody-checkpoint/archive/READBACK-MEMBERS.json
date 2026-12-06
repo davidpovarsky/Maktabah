@@ -1,0 +1,42 @@
+{
+  "MEMBER-MANIFEST.json": {
+    "bytes": 2896,
+    "sha256": "ed4c6b788968042c55346b166854d3874387687fbce2e5605abde18a1f7e8313"
+  },
+  "restore/RESTORED-METADATA.json": {
+    "bytes": 6011457,
+    "sha256": "682bc2dc28e6ce0f6d0129bc87f23ba6252687986e7d65b946719ac223256a4d"
+  },
+  "restore/RESULT.json": {
+    "bytes": 1077,
+    "sha256": "4476ee5bd717be6f09f0aac18f5891c752d007d2e743e447f980aceb688e7ef2"
+  },
+  "sdk/framework.zip": {
+    "bytes": 641559125,
+    "sha256": "2aa4fc08a95fe10522dd743b285566f6f647fb06884728d486d9175106069be0"
+  },
+  "source/FRAMEWORK-PAYLOAD.json": {
+    "bytes": 2988210,
+    "sha256": "be437bef540a960f2a9e0081808126627fc557acf7b178afb89b9fa55de31667"
+  },
+  "source/METADATA-HELPER-ADAPTATION.json": {
+    "bytes": 662,
+    "sha256": "443b1eb918e362dd425178dea5491f6dd05636626223e43e883c8c84139ae6cc"
+  },
+  "source/RESULT.json": {
+    "bytes": 858,
+    "sha256": "2742e0b2666b83e147b05f1cd6377c18667caf487062287bc6185f7218732072"
+  },
+  "source/SOURCE-METADATA.json": {
+    "bytes": 6000089,
+    "sha256": "e9694a82af35d3ebbd7106add4f0d365398675ebcb060b5ea3865519950eee47"
+  },
+  "source/metadata_observer_portable.py": {
+    "bytes": 5476,
+    "sha256": "5a877c6d1eb0b0ba31887ef2e609746cb8924042db5584c7e961bd7aee37e23c"
+  },
+  "source/metadata_observer_v2.original.py": {
+    "bytes": 3239,
+    "sha256": "f6ce8d684f0e073509868714565910353e1c972e388509cd7cd8a899c3c2b729"
+  }
+}
