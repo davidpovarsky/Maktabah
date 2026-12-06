@@ -1,0 +1,29 @@
+{
+  "baseline": "b6d7e15e6e594a9502c04f3cb76c198fc0949249",
+  "wholeFileInversePASS": true,
+  "files": [
+    {
+      "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+      "beforeSHA256": "b7ffeb85ebcb013c4e2a1bfebdc953a9de23cfd8092095ce330cf3dae43e2781",
+      "afterSHA256": "c6a946a1315ce5d6b52dc3079a95d15a5b32689b9fac067cd1d9cc97f1475f69",
+      "beforeBytes": 34297,
+      "afterBytes": 35291
+    },
+    {
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactService.swift",
+      "beforeSHA256": "8870b5a1b5dd756e94bb43b6fe649409829804127eb02bc93af1f112da621d14",
+      "afterSHA256": "ffdecc32e3fefae4e9bee5bd8d078160b0e7475851d8171f7dc815cfaa8fd0e8",
+      "beforeBytes": 9476,
+      "afterBytes": 10238
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchWorkspaceView.swift",
+      "beforeSHA256": "0f2542b10c1f4226f7d9b6a523650c7b6bd1294c39d73e56a1ed241606857e4f",
+      "afterSHA256": "0f57050727a6edf73d93505e72e5a1c515e32d908d0675afa4bc8dd22e8a2cbc",
+      "beforeBytes": 39256,
+      "afterBytes": 39271
+    }
+  ],
+  "originalClearIndexAndStorageLocksUnchanged": true,
+  "physicalInstallerUnchanged": true
+}

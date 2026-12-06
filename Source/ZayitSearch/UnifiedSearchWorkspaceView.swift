@@ -644,7 +644,10 @@ struct SearchDataView: View {
                 Button("הסר את זית", role: .destructive) { zayit.remove() }
                 Button("תקן אינדקס אוצריא") { Task { _ = await otzaria.installManagedArtifactAndWait() } }
                     .accessibilityIdentifier("search-data-repair-otzaria")
-                Button("הסר אינדקס אוצריא", role: .destructive) { otzaria.removeManagedIndex() }
+                Button("הסר אינדקס אוצריא", role: .destructive) {
+                    let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
+                    Task { await otzaria.removeManagedIndex(selection: selection) }
+                }
                     .accessibilityIdentifier("search-data-remove-otzaria")
             }
         }

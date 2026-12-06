@@ -1,0 +1,13 @@
+/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/candidate01/sources/OtzariaRemoveOwnerControls.swift:324:33: error: instance method 'wait' is unavailable from asynchronous contexts; Await a Task handle instead
+322 |         let contender = Task.detached {
+323 |             var observations: [String: String] = [:]
+324 |             guard probe.entered.wait(timeout: .now() + 10) == .success else {
+    |                                 `- error: instance method 'wait' is unavailable from asynchronous contexts; Await a Task handle instead
+325 |                 probe.release.signal()
+326 |                 return ["fixture": "Original MainActor validation was not entered"]
+
+Dispatch.DispatchSemaphore.wait:2:13: note: 'wait(timeout:)' declared here
+1 | class DispatchSemaphore {
+2 | public func wait(timeout: DispatchTime) -> DispatchTimeoutResult}
+  |             `- note: 'wait(timeout:)' declared here
+3 | 

@@ -456,14 +456,30 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         }
     }
 
-    func removeManagedIndex() {
+    func removeManagedIndex(selection: OtzariaDatabaseAccessController.SelectionObservation) async {
+        guard !isInstallingArtifact, !isIndexing, !Task.isCancelled,
+              selection == OtzariaDatabaseAccessController.shared.selectionObservation() else { return }
         statusGeneration += 1
-        guard let path = OtzariaMaktabahBridge.shared.databasePath else { return }
+        let generation = statusGeneration
+        let profile = OtzariaDataProfileRegistry.activeProfileID
+        guard let path = OtzariaMaktabahBridge.shared.databasePath,
+              path == selection.url?.path else { return }
+        let matchesSource: @Sendable () -> Bool = {
+            selection == OtzariaDatabaseAccessController.shared.selectionObservation()
+                && profile == OtzariaDataProfileRegistry.activeProfileID
+                && path == OtzariaMaktabahBridge.shared.databasePath
+        }
         do {
-            try OtzariaSearchIndexManager.shared.clearIndex(databasePath: path)
+            try await artifactService.removeManagedIndex(databasePath: path) {
+                guard self.statusGeneration == generation,
+                      !self.isInstallingArtifact, !self.isIndexing,
+                      matchesSource() else { throw CancellationError() }
+            }
             repository.invalidate(databasePath: path)
+            guard statusGeneration == generation, matchesSource() else { return }
             status = .notBuilt
         } catch {
+            guard statusGeneration == generation, matchesSource() else { return }
             status = .failed(error.localizedDescription)
         }
     }

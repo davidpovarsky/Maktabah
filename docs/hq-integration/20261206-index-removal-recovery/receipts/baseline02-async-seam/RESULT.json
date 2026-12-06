@@ -1,0 +1,1048 @@
+{
+  "scope": "Original removal and managed-install owner, real NSLock/flock/FileManager on private files; install/engine/bookmark boundaries explicit.",
+  "sourceHEAD": "b6d7e15e6e594a9502c04f3cb76c198fc0949249",
+  "baseline": "b6d7e15e6e594a9502c04f3cb76c198fc0949249",
+  "compileExit": 0,
+  "productSHA256": "b7ffeb85ebcb013c4e2a1bfebdc953a9de23cfd8092095ce330cf3dae43e2781",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "PASS": 3,
+  "FAIL": 6,
+  "SKIP": 0,
+  "NOT_RUN": 0,
+  "binarySHA256": "c545c14d5420c2ea190ce3a0a5b1d9b347f1f465b18d35e6b77dc60ff0b62103",
+  "runExit": 0,
+  "runtime": {
+    "additional": {
+      "cases": [],
+      "FAIL": 0,
+      "PASS": 0
+    },
+    "assertions": 132,
+    "cases": [
+      {
+        "assertions": 10,
+        "case": "idle_original_remove_all_index_paths",
+        "failures": [],
+        "installerEngineDatabaseUIOrAppAcceptance": false,
+        "observation": {
+          "afterRemove": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": false,
+            "isInstalling": false,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "filesAfterRemove": [
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0w",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/idle_original_remove_all_index_paths/Otzaria/TantivySearchIndex/managed-library/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0x",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/idle_original_remove_all_index_paths/Otzaria/TantivySearchIndex/managed-library.building/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0y",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/idle_original_remove_all_index_paths/Otzaria/TantivySearchIndex/managed-library.previous/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1CVUlMRC1TRU5USU5FTA==",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/idle_original_remove_all_index_paths/Otzaria/TantivySearchIndex/.otzaria_index_building.59ffaa964cf95d2c",
+              "unchanged": false
+            }
+          ],
+          "invalidationsAfterRemove": [
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/idle_original_remove_all_index_paths/source-A.fingerprint",
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/idle_original_remove_all_index_paths/source-A.fingerprint",
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/idle_original_remove_all_index_paths/source-A.fingerprint"
+          ],
+          "serviceAfterRemove": {
+            "calls": 0,
+            "cancellationObserved": false,
+            "held": false,
+            "ownerActive": false,
+            "paths": []
+          }
+        },
+        "realPrivateFileManagerAndOriginalNSLockFlock": true,
+        "status": "PASS"
+      },
+      {
+        "assertions": 9,
+        "case": "missing_source_does_not_remove",
+        "failures": [],
+        "installerEngineDatabaseUIOrAppAcceptance": false,
+        "observation": {
+          "afterRemove": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": false,
+            "isInstalling": false,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "filesAfterRemove": [
+            {
+              "actualBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0w",
+              "exists": true,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0w",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/missing_source_does_not_remove/Otzaria/TantivySearchIndex/managed-library/owned-marker.bin",
+              "unchanged": true
+            },
+            {
+              "actualBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0x",
+              "exists": true,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0x",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/missing_source_does_not_remove/Otzaria/TantivySearchIndex/managed-library.building/owned-marker.bin",
+              "unchanged": true
+            },
+            {
+              "actualBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0y",
+              "exists": true,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0y",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/missing_source_does_not_remove/Otzaria/TantivySearchIndex/managed-library.previous/owned-marker.bin",
+              "unchanged": true
+            },
+            {
+              "actualBase64": "UFJJVkFURS1CVUlMRC1TRU5USU5FTA==",
+              "exists": true,
+              "expectedBase64": "UFJJVkFURS1CVUlMRC1TRU5USU5FTA==",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/missing_source_does_not_remove/Otzaria/TantivySearchIndex/.otzaria_index_building.489238b9ff374f52",
+              "unchanged": true
+            }
+          ],
+          "invalidationsAfterRemove": [],
+          "serviceAfterRemove": {
+            "calls": 0,
+            "cancellationObserved": false,
+            "held": false,
+            "ownerActive": false,
+            "paths": []
+          }
+        },
+        "realPrivateFileManagerAndOriginalNSLockFlock": true,
+        "status": "PASS"
+      },
+      {
+        "assertions": 9,
+        "case": "original_lock_acquisition_error_retains_index_files",
+        "failures": [],
+        "installerEngineDatabaseUIOrAppAcceptance": false,
+        "observation": {
+          "afterRemove": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": false,
+            "isInstalling": false,
+            "status": "controls.OtzariaSearchIndexStatus.failed(\"Unable to acquire storage lock \\'otzaria-search-mutation-production\\' during create-directory: The file \u201c.locks\u201d couldn\u2019t be saved in the folder \u201cOtzaria\u201d because a file with the same name already exists.\")"
+          },
+          "filesAfterRemove": [
+            {
+              "actualBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0w",
+              "exists": true,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0w",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/original_lock_acquisition_error_retains_index_files/Otzaria/TantivySearchIndex/managed-library/owned-marker.bin",
+              "unchanged": true
+            },
+            {
+              "actualBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0x",
+              "exists": true,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0x",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/original_lock_acquisition_error_retains_index_files/Otzaria/TantivySearchIndex/managed-library.building/owned-marker.bin",
+              "unchanged": true
+            },
+            {
+              "actualBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0y",
+              "exists": true,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0y",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/original_lock_acquisition_error_retains_index_files/Otzaria/TantivySearchIndex/managed-library.previous/owned-marker.bin",
+              "unchanged": true
+            },
+            {
+              "actualBase64": "UFJJVkFURS1CVUlMRC1TRU5USU5FTA==",
+              "exists": true,
+              "expectedBase64": "UFJJVkFURS1CVUlMRC1TRU5USU5FTA==",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/original_lock_acquisition_error_retains_index_files/Otzaria/TantivySearchIndex/.otzaria_index_building.51eb88b19a435ce9",
+              "unchanged": true
+            }
+          ],
+          "invalidationsAfterRemove": [
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/original_lock_acquisition_error_retains_index_files/source-A.fingerprint",
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/original_lock_acquisition_error_retains_index_files/source-A.fingerprint"
+          ],
+          "serviceAfterRemove": {
+            "calls": 0,
+            "cancellationObserved": false,
+            "held": false,
+            "ownerActive": false,
+            "paths": []
+          }
+        },
+        "realPrivateFileManagerAndOriginalNSLockFlock": true,
+        "status": "PASS"
+      },
+      {
+        "assertions": 17,
+        "case": "same_view_remove_during_pending_success",
+        "failures": [
+          "Removal deleted a live installation owner's final/building/previous/sentinel files",
+          "Removal invalidated the shared repository while the original installation owner was live",
+          "Removal retired or replaced the still-live owning model's status/generation",
+          "Busy removal disturbed the original owner result",
+          "Busy removal suppressed the original owner completion"
+        ],
+        "installerEngineDatabaseUIOrAppAcceptance": false,
+        "observation": {
+          "differentViewModels": false,
+          "filesAfterRemove": [
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0w",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_success/Otzaria/TantivySearchIndex/managed-library/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0x",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_success/Otzaria/TantivySearchIndex/managed-library.building/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0y",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_success/Otzaria/TantivySearchIndex/managed-library.previous/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1CVUlMRC1TRU5USU5FTA==",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_success/Otzaria/TantivySearchIndex/.otzaria_index_building.a54cc9893b286e02",
+              "unchanged": false
+            }
+          ],
+          "filesAfterTerminalRemoval": [
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0w",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_success/Otzaria/TantivySearchIndex/managed-library/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0x",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_success/Otzaria/TantivySearchIndex/managed-library.building/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0y",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_success/Otzaria/TantivySearchIndex/managed-library.previous/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1CVUlMRC1TRU5USU5FTA==",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_success/Otzaria/TantivySearchIndex/.otzaria_index_building.a54cc9893b286e02",
+              "unchanged": false
+            }
+          ],
+          "invalidationsAfterRemove": [
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_success/source-A.fingerprint",
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_success/source-A.fingerprint",
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_success/source-A.fingerprint"
+          ],
+          "ownerAfterRemove": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 2,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "ownerBeforeRemove": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "ownerResult": false,
+          "ownerTerminal": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 2,
+            "isIndexing": false,
+            "isInstalling": false,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "removerAfter": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 2,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "removerBefore": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "serviceAfterRemove": {
+            "calls": 1,
+            "cancellationObserved": false,
+            "held": true,
+            "ownerActive": true,
+            "paths": [
+              "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_success/source-A.fingerprint"
+            ]
+          },
+          "serviceTerminal": {
+            "calls": 1,
+            "cancellationObserved": false,
+            "held": false,
+            "ownerActive": false,
+            "paths": [
+              "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_success/source-A.fingerprint"
+            ]
+          }
+        },
+        "realPrivateFileManagerAndOriginalNSLockFlock": true,
+        "status": "FAIL"
+      },
+      {
+        "assertions": 17,
+        "case": "same_view_remove_during_pending_failure",
+        "failures": [
+          "Removal deleted a live installation owner's final/building/previous/sentinel files",
+          "Removal invalidated the shared repository while the original installation owner was live",
+          "Removal retired or replaced the still-live owning model's status/generation",
+          "Busy removal suppressed the original owner's terminal error"
+        ],
+        "installerEngineDatabaseUIOrAppAcceptance": false,
+        "observation": {
+          "differentViewModels": false,
+          "filesAfterRemove": [
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0w",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_failure/Otzaria/TantivySearchIndex/managed-library/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0x",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_failure/Otzaria/TantivySearchIndex/managed-library.building/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0y",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_failure/Otzaria/TantivySearchIndex/managed-library.previous/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1CVUlMRC1TRU5USU5FTA==",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_failure/Otzaria/TantivySearchIndex/.otzaria_index_building.a47901c27ebcd7f5",
+              "unchanged": false
+            }
+          ],
+          "filesAfterTerminalRemoval": [
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0w",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_failure/Otzaria/TantivySearchIndex/managed-library/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0x",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_failure/Otzaria/TantivySearchIndex/managed-library.building/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0y",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_failure/Otzaria/TantivySearchIndex/managed-library.previous/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1CVUlMRC1TRU5USU5FTA==",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_failure/Otzaria/TantivySearchIndex/.otzaria_index_building.a47901c27ebcd7f5",
+              "unchanged": false
+            }
+          ],
+          "invalidationsAfterRemove": [
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_failure/source-A.fingerprint",
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_failure/source-A.fingerprint",
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_failure/source-A.fingerprint"
+          ],
+          "ownerAfterRemove": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 2,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "ownerBeforeRemove": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "ownerResult": false,
+          "ownerTerminal": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 2,
+            "isIndexing": false,
+            "isInstalling": false,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "removerAfter": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 2,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "removerBefore": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "serviceAfterRemove": {
+            "calls": 1,
+            "cancellationObserved": false,
+            "held": true,
+            "ownerActive": true,
+            "paths": [
+              "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_failure/source-A.fingerprint"
+            ]
+          },
+          "serviceTerminal": {
+            "calls": 1,
+            "cancellationObserved": false,
+            "held": false,
+            "ownerActive": false,
+            "paths": [
+              "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_failure/source-A.fingerprint"
+            ]
+          }
+        },
+        "realPrivateFileManagerAndOriginalNSLockFlock": true,
+        "status": "FAIL"
+      },
+      {
+        "assertions": 18,
+        "case": "same_view_remove_during_pending_cancellation",
+        "failures": [
+          "Removal deleted a live installation owner's final/building/previous/sentinel files",
+          "Removal invalidated the shared repository while the original installation owner was live",
+          "Removal retired or replaced the still-live owning model's status/generation",
+          "Busy removal suppressed the original owner's terminal error"
+        ],
+        "installerEngineDatabaseUIOrAppAcceptance": false,
+        "observation": {
+          "differentViewModels": false,
+          "filesAfterRemove": [
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0w",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_cancellation/Otzaria/TantivySearchIndex/managed-library/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0x",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_cancellation/Otzaria/TantivySearchIndex/managed-library.building/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0y",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_cancellation/Otzaria/TantivySearchIndex/managed-library.previous/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1CVUlMRC1TRU5USU5FTA==",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_cancellation/Otzaria/TantivySearchIndex/.otzaria_index_building.de5d911acbe00830",
+              "unchanged": false
+            }
+          ],
+          "filesAfterTerminalRemoval": [
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0w",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_cancellation/Otzaria/TantivySearchIndex/managed-library/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0x",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_cancellation/Otzaria/TantivySearchIndex/managed-library.building/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0y",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_cancellation/Otzaria/TantivySearchIndex/managed-library.previous/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1CVUlMRC1TRU5USU5FTA==",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_cancellation/Otzaria/TantivySearchIndex/.otzaria_index_building.de5d911acbe00830",
+              "unchanged": false
+            }
+          ],
+          "invalidationsAfterRemove": [
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_cancellation/source-A.fingerprint",
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_cancellation/source-A.fingerprint",
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_cancellation/source-A.fingerprint"
+          ],
+          "ownerAfterRemove": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 2,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "ownerBeforeRemove": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "ownerResult": false,
+          "ownerTerminal": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 2,
+            "isIndexing": false,
+            "isInstalling": false,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "removerAfter": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 2,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "removerBefore": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "serviceAfterRemove": {
+            "calls": 1,
+            "cancellationObserved": false,
+            "held": true,
+            "ownerActive": true,
+            "paths": [
+              "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_cancellation/source-A.fingerprint"
+            ]
+          },
+          "serviceTerminal": {
+            "calls": 1,
+            "cancellationObserved": true,
+            "held": false,
+            "ownerActive": false,
+            "paths": [
+              "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/same_view_remove_during_pending_cancellation/source-A.fingerprint"
+            ]
+          }
+        },
+        "realPrivateFileManagerAndOriginalNSLockFlock": true,
+        "status": "FAIL"
+      },
+      {
+        "assertions": 17,
+        "case": "different_view_remove_during_pending_success",
+        "failures": [
+          "Removal deleted a live installation owner's final/building/previous/sentinel files",
+          "Removal invalidated the shared repository while the original installation owner was live"
+        ],
+        "installerEngineDatabaseUIOrAppAcceptance": false,
+        "observation": {
+          "differentViewModels": true,
+          "filesAfterRemove": [
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0w",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_success/Otzaria/TantivySearchIndex/managed-library/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0x",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_success/Otzaria/TantivySearchIndex/managed-library.building/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0y",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_success/Otzaria/TantivySearchIndex/managed-library.previous/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1CVUlMRC1TRU5USU5FTA==",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_success/Otzaria/TantivySearchIndex/.otzaria_index_building.162c4d7e006ed1c3",
+              "unchanged": false
+            }
+          ],
+          "filesAfterTerminalRemoval": [
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0w",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_success/Otzaria/TantivySearchIndex/managed-library/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0x",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_success/Otzaria/TantivySearchIndex/managed-library.building/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0y",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_success/Otzaria/TantivySearchIndex/managed-library.previous/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1CVUlMRC1TRU5USU5FTA==",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_success/Otzaria/TantivySearchIndex/.otzaria_index_building.162c4d7e006ed1c3",
+              "unchanged": false
+            }
+          ],
+          "invalidationsAfterRemove": [
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_success/source-A.fingerprint",
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_success/source-A.fingerprint",
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_success/source-A.fingerprint"
+          ],
+          "ownerAfterRemove": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "ownerBeforeRemove": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "ownerResult": true,
+          "ownerTerminal": {
+            "detail": "owned-build-info-boundary",
+            "error": null,
+            "generation": 1,
+            "isIndexing": false,
+            "isInstalling": false,
+            "status": "controls.OtzariaSearchIndexStatus.ready(documentCount: 42)"
+          },
+          "removerAfter": {
+            "detail": "separate-view-prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": false,
+            "isInstalling": false,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "removerBefore": {
+            "detail": "separate-view-prior-detail",
+            "error": null,
+            "generation": 0,
+            "isIndexing": false,
+            "isInstalling": false,
+            "status": "controls.OtzariaSearchIndexStatus.ready(documentCount: 7)"
+          },
+          "serviceAfterRemove": {
+            "calls": 1,
+            "cancellationObserved": false,
+            "held": true,
+            "ownerActive": true,
+            "paths": [
+              "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_success/source-A.fingerprint"
+            ]
+          },
+          "serviceTerminal": {
+            "calls": 1,
+            "cancellationObserved": false,
+            "held": false,
+            "ownerActive": false,
+            "paths": [
+              "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_success/source-A.fingerprint"
+            ]
+          }
+        },
+        "realPrivateFileManagerAndOriginalNSLockFlock": true,
+        "status": "FAIL"
+      },
+      {
+        "assertions": 17,
+        "case": "different_view_remove_during_pending_failure",
+        "failures": [
+          "Removal deleted a live installation owner's final/building/previous/sentinel files",
+          "Removal invalidated the shared repository while the original installation owner was live"
+        ],
+        "installerEngineDatabaseUIOrAppAcceptance": false,
+        "observation": {
+          "differentViewModels": true,
+          "filesAfterRemove": [
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0w",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_failure/Otzaria/TantivySearchIndex/managed-library/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0x",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_failure/Otzaria/TantivySearchIndex/managed-library.building/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0y",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_failure/Otzaria/TantivySearchIndex/managed-library.previous/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1CVUlMRC1TRU5USU5FTA==",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_failure/Otzaria/TantivySearchIndex/.otzaria_index_building.b977407a21728810",
+              "unchanged": false
+            }
+          ],
+          "filesAfterTerminalRemoval": [
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0w",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_failure/Otzaria/TantivySearchIndex/managed-library/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0x",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_failure/Otzaria/TantivySearchIndex/managed-library.building/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0y",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_failure/Otzaria/TantivySearchIndex/managed-library.previous/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1CVUlMRC1TRU5USU5FTA==",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_failure/Otzaria/TantivySearchIndex/.otzaria_index_building.b977407a21728810",
+              "unchanged": false
+            }
+          ],
+          "invalidationsAfterRemove": [
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_failure/source-A.fingerprint",
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_failure/source-A.fingerprint",
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_failure/source-A.fingerprint"
+          ],
+          "ownerAfterRemove": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "ownerBeforeRemove": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "ownerResult": false,
+          "ownerTerminal": {
+            "detail": "prior-detail",
+            "error": "\u05d4\u05d5\u05e8\u05d3\u05ea \u05d7\u05d1\u05d9\u05dc\u05ea \u05d4\u05d7\u05d9\u05e4\u05d5\u05e9 \u05e0\u05db\u05e9\u05dc\u05d4: owned-install-boundary-error.",
+            "generation": 1,
+            "isIndexing": false,
+            "isInstalling": false,
+            "status": "controls.OtzariaSearchIndexStatus.failed(\"\u05d4\u05d5\u05e8\u05d3\u05ea \u05d7\u05d1\u05d9\u05dc\u05ea \u05d4\u05d7\u05d9\u05e4\u05d5\u05e9 \u05e0\u05db\u05e9\u05dc\u05d4: owned-install-boundary-error.\")"
+          },
+          "removerAfter": {
+            "detail": "separate-view-prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": false,
+            "isInstalling": false,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "removerBefore": {
+            "detail": "separate-view-prior-detail",
+            "error": null,
+            "generation": 0,
+            "isIndexing": false,
+            "isInstalling": false,
+            "status": "controls.OtzariaSearchIndexStatus.ready(documentCount: 7)"
+          },
+          "serviceAfterRemove": {
+            "calls": 1,
+            "cancellationObserved": false,
+            "held": true,
+            "ownerActive": true,
+            "paths": [
+              "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_failure/source-A.fingerprint"
+            ]
+          },
+          "serviceTerminal": {
+            "calls": 1,
+            "cancellationObserved": false,
+            "held": false,
+            "ownerActive": false,
+            "paths": [
+              "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_failure/source-A.fingerprint"
+            ]
+          }
+        },
+        "realPrivateFileManagerAndOriginalNSLockFlock": true,
+        "status": "FAIL"
+      },
+      {
+        "assertions": 18,
+        "case": "different_view_remove_during_pending_cancellation",
+        "failures": [
+          "Removal deleted a live installation owner's final/building/previous/sentinel files",
+          "Removal invalidated the shared repository while the original installation owner was live"
+        ],
+        "installerEngineDatabaseUIOrAppAcceptance": false,
+        "observation": {
+          "differentViewModels": true,
+          "filesAfterRemove": [
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0w",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_cancellation/Otzaria/TantivySearchIndex/managed-library/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0x",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_cancellation/Otzaria/TantivySearchIndex/managed-library.building/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0y",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_cancellation/Otzaria/TantivySearchIndex/managed-library.previous/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1CVUlMRC1TRU5USU5FTA==",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_cancellation/Otzaria/TantivySearchIndex/.otzaria_index_building.533f0a72a8e01047",
+              "unchanged": false
+            }
+          ],
+          "filesAfterTerminalRemoval": [
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0w",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_cancellation/Otzaria/TantivySearchIndex/managed-library/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0x",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_cancellation/Otzaria/TantivySearchIndex/managed-library.building/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1OT04tRU5HSU5FLUlOREVYLU1BUktFUi0y",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_cancellation/Otzaria/TantivySearchIndex/managed-library.previous/owned-marker.bin",
+              "unchanged": false
+            },
+            {
+              "actualBase64": null,
+              "exists": false,
+              "expectedBase64": "UFJJVkFURS1CVUlMRC1TRU5USU5FTA==",
+              "path": "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_cancellation/Otzaria/TantivySearchIndex/.otzaria_index_building.533f0a72a8e01047",
+              "unchanged": false
+            }
+          ],
+          "invalidationsAfterRemove": [
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_cancellation/source-A.fingerprint",
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_cancellation/source-A.fingerprint",
+            "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_cancellation/source-A.fingerprint"
+          ],
+          "ownerAfterRemove": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "ownerBeforeRemove": {
+            "detail": "prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": true,
+            "isInstalling": true,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "ownerResult": false,
+          "ownerTerminal": {
+            "detail": "prior-detail",
+            "error": "The operation couldn\u2019t be completed. (Swift.CancellationError error 1.)",
+            "generation": 1,
+            "isIndexing": false,
+            "isInstalling": false,
+            "status": "controls.OtzariaSearchIndexStatus.failed(\"The operation couldn\u2019t be completed. (Swift.CancellationError error 1.)\")"
+          },
+          "removerAfter": {
+            "detail": "separate-view-prior-detail",
+            "error": null,
+            "generation": 1,
+            "isIndexing": false,
+            "isInstalling": false,
+            "status": "controls.OtzariaSearchIndexStatus.notBuilt"
+          },
+          "removerBefore": {
+            "detail": "separate-view-prior-detail",
+            "error": null,
+            "generation": 0,
+            "isIndexing": false,
+            "isInstalling": false,
+            "status": "controls.OtzariaSearchIndexStatus.ready(documentCount: 7)"
+          },
+          "serviceAfterRemove": {
+            "calls": 1,
+            "cancellationObserved": false,
+            "held": true,
+            "ownerActive": true,
+            "paths": [
+              "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_cancellation/source-A.fingerprint"
+            ]
+          },
+          "serviceTerminal": {
+            "calls": 1,
+            "cancellationObserved": true,
+            "held": false,
+            "ownerActive": false,
+            "paths": [
+              "/Users/m1/builds/otz-integration-otzaria-remove-owner-82e3b3e5/baseline02-async-seam/owned-storage-inputs/different_view_remove_during_pending_cancellation/source-A.fingerprint"
+            ]
+          }
+        },
+        "realPrivateFileManagerAndOriginalNSLockFlock": true,
+        "status": "FAIL"
+      }
+    ],
+    "FAIL": 6,
+    "installerEngineDatabaseUIOrAppAcceptance": false,
+    "NOT_RUN": 0,
+    "PASS": 3,
+    "realPrivateFileManagerAndOriginalNSLockFlock": true,
+    "scope": "Original VM removal, clearIndex, original service owner and actual private FileManager/NSLock/flock; physical install/provider/engine/bookmark admission are declared boundaries",
+    "SKIP": 0
+  },
+  "additional": {
+    "cases": [],
+    "FAIL": 0,
+    "PASS": 0
+  },
+  "elapsedSeconds": 3.11868787498679,
+  "exitCode": 1
+}

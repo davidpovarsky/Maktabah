@@ -10,6 +10,7 @@ actor OtzariaSearchArtifactService {
     private let installer = OtzariaSearchArtifactInstaller()
     private var activeArtifact: OtzariaResolvedSearchArtifact?
     private var installTask: Task<UInt64, Error>?
+    private var isRemovingIndex = false
 
     func checkAvailability(databasePath: String) async throws -> OtzariaSearchArtifactAvailability {
         let context = try context(databasePath: databasePath)
@@ -44,7 +45,7 @@ actor OtzariaSearchArtifactService {
         databasePath: String,
         progress: @escaping ProgressHandler
     ) async throws -> UInt64 {
-        guard installTask == nil else { throw OtzariaSearchArtifactError.operationInProgress }
+        guard installTask == nil, !isRemovingIndex else { throw OtzariaSearchArtifactError.operationInProgress }
         try Task.checkCancellation()
         let profile = OtzariaDataProfileRegistry.activeProfileID
         let fingerprint = try OtzariaSearchIndexManager.shared.currentFingerprint(databasePath: databasePath)
@@ -65,6 +66,23 @@ actor OtzariaSearchArtifactService {
             operation: { try await task.value },
             onCancel: { task.cancel() }
         )
+    }
+
+    func removeManagedIndex(
+        databasePath: String,
+        validateContext: @escaping @MainActor @Sendable () throws -> Void
+    ) async throws {
+        guard installTask == nil, !isRemovingIndex else {
+            throw OtzariaSearchArtifactError.operationInProgress
+        }
+        try Task.checkCancellation()
+        isRemovingIndex = true
+        defer { isRemovingIndex = false }
+        try await MainActor.run {
+            try Task.checkCancellation()
+            try validateContext()
+            try OtzariaSearchIndexManager.shared.clearIndex(databasePath: databasePath)
+        }
     }
 
     private func performInstall(
@@ -136,6 +154,7 @@ actor OtzariaSearchArtifactService {
     /// A status refresh must never remove another window's admitted staging.
     /// Await its completion; the active installer owns its rollback/cleanup.
     func recoverInterruptedInstallation(databasePath: String, profileID: String) async throws {
+        guard !isRemovingIndex else { throw OtzariaSearchArtifactError.operationInProgress }
         func validateContext() throws {
             try Task.checkCancellation()
             guard profileID == OtzariaDataProfileRegistry.activeProfileID else {
