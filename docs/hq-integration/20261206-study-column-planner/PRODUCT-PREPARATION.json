@@ -1,0 +1,29 @@
+{
+  "status": "PRODUCT_PREPARED_CANDIDATE_NATIVE_NOT_RUN",
+  "time": "2026-12-06T23:56:12.270137+00:00",
+  "base": "373704c31a72cca6a255e8ad8aafa43c17115093",
+  "product": {
+    "bytes": 6621,
+    "sha256": "a37d9ec06b7e0b2464960ac35ff7817fe119e343e11ff3f474f27f7c8346bc19"
+  },
+  "preimage": {
+    "bytes": 3795,
+    "sha256": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8"
+  },
+  "unchangedNonPartitionSuffixSHA256": "80830150d2ab21e5ea89c49d608a49d2a83b9ff2a9dada067317f50a4dd04436",
+  "onlyProductPath": "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift",
+  "baselineResultSHA256": "e02bae4474a293b27d17bdca0f2eb2541f97a08d0eef4541cd4cffb1fc5af828",
+  "baselineSource": "373704c31a72cca6a255e8ad8aafa43c17115093",
+  "baselineObservation": {
+    "benchmarkCount": 36,
+    "failures": [],
+    "newAssertions": 201622,
+    "originalPartitionAssertions": 1040,
+    "status": "PASS_EXACT_ORIGINAL_PARTITION_CONTROLS",
+    "vectorCount": 51676
+  },
+  "baselineRanges": {
+    "bytes": 5340590,
+    "sha256": "13511e55569c5b2f0550e73de89e1ff40ef09a96101a1f7dfe9a76d86fe1f335"
+  }
+}

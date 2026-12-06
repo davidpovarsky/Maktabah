@@ -1,0 +1,175 @@
+{
+  "status": "PRODUCT_PREPARED_CANDIDATE_NATIVE_NOT_RUN",
+  "time": "2026-12-06T23:56:12.270137+00:00",
+  "base": "373704c31a72cca6a255e8ad8aafa43c17115093",
+  "product": {
+    "bytes": 6621,
+    "sha256": "a37d9ec06b7e0b2464960ac35ff7817fe119e343e11ff3f474f27f7c8346bc19"
+  },
+  "preimage": {
+    "bytes": 3795,
+    "sha256": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8"
+  },
+  "unchangedNonPartitionSuffixSHA256": "80830150d2ab21e5ea89c49d608a49d2a83b9ff2a9dada067317f50a4dd04436",
+  "onlyProductPath": "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift",
+  "baselineResultSHA256": "e02bae4474a293b27d17bdca0f2eb2541f97a08d0eef4541cd4cffb1fc5af828",
+  "baselineSource": "373704c31a72cca6a255e8ad8aafa43c17115093",
+  "baselineObservation": {
+    "benchmarkCount": 36,
+    "failures": [],
+    "newAssertions": 201622,
+    "originalPartitionAssertions": 1040,
+    "status": "PASS_EXACT_ORIGINAL_PARTITION_CONTROLS",
+    "vectorCount": 51676
+  },
+  "baselineRanges": {
+    "bytes": 5340590,
+    "sha256": "13511e55569c5b2f0550e73de89e1ff40ef09a96101a1f7dfe9a76d86fe1f335"
+  },
+  "baselineMeasurements": [
+    {
+      "id": "benchmark/original-long-pattern/100/1",
+      "medianNanoseconds": 8583
+    },
+    {
+      "id": "benchmark/original-long-pattern/100/2",
+      "medianNanoseconds": 21709
+    },
+    {
+      "id": "benchmark/original-long-pattern/100/3",
+      "medianNanoseconds": 33334
+    },
+    {
+      "id": "benchmark/fractional-pattern/100/1",
+      "medianNanoseconds": 7959
+    },
+    {
+      "id": "benchmark/fractional-pattern/100/2",
+      "medianNanoseconds": 20083
+    },
+    {
+      "id": "benchmark/fractional-pattern/100/3",
+      "medianNanoseconds": 33417
+    },
+    {
+      "id": "benchmark/equal-44/100/1",
+      "medianNanoseconds": 7916
+    },
+    {
+      "id": "benchmark/equal-44/100/2",
+      "medianNanoseconds": 20042
+    },
+    {
+      "id": "benchmark/equal-44/100/3",
+      "medianNanoseconds": 33125
+    },
+    {
+      "id": "benchmark/original-long-pattern/500/1",
+      "medianNanoseconds": 169375
+    },
+    {
+      "id": "benchmark/original-long-pattern/500/2",
+      "medianNanoseconds": 439959
+    },
+    {
+      "id": "benchmark/original-long-pattern/500/3",
+      "medianNanoseconds": 753625
+    },
+    {
+      "id": "benchmark/fractional-pattern/500/1",
+      "medianNanoseconds": 174083
+    },
+    {
+      "id": "benchmark/fractional-pattern/500/2",
+      "medianNanoseconds": 450125
+    },
+    {
+      "id": "benchmark/fractional-pattern/500/3",
+      "medianNanoseconds": 743250
+    },
+    {
+      "id": "benchmark/equal-44/500/1",
+      "medianNanoseconds": 169125
+    },
+    {
+      "id": "benchmark/equal-44/500/2",
+      "medianNanoseconds": 437625
+    },
+    {
+      "id": "benchmark/equal-44/500/3",
+      "medianNanoseconds": 743209
+    },
+    {
+      "id": "benchmark/original-long-pattern/2006/1",
+      "medianNanoseconds": 2635500
+    },
+    {
+      "id": "benchmark/original-long-pattern/2006/2",
+      "medianNanoseconds": 7043041
+    },
+    {
+      "id": "benchmark/original-long-pattern/2006/3",
+      "medianNanoseconds": 11953875
+    },
+    {
+      "id": "benchmark/fractional-pattern/2006/1",
+      "medianNanoseconds": 2679166
+    },
+    {
+      "id": "benchmark/fractional-pattern/2006/2",
+      "medianNanoseconds": 7050000
+    },
+    {
+      "id": "benchmark/fractional-pattern/2006/3",
+      "medianNanoseconds": 11985500
+    },
+    {
+      "id": "benchmark/equal-44/2006/1",
+      "medianNanoseconds": 2687625
+    },
+    {
+      "id": "benchmark/equal-44/2006/2",
+      "medianNanoseconds": 7040167
+    },
+    {
+      "id": "benchmark/equal-44/2006/3",
+      "medianNanoseconds": 11937792
+    },
+    {
+      "id": "benchmark/original-long-pattern/4096/1",
+      "medianNanoseconds": 11073041
+    },
+    {
+      "id": "benchmark/original-long-pattern/4096/2",
+      "medianNanoseconds": 29199292
+    },
+    {
+      "id": "benchmark/original-long-pattern/4096/3",
+      "medianNanoseconds": 49633459
+    },
+    {
+      "id": "benchmark/fractional-pattern/4096/1",
+      "medianNanoseconds": 11071167
+    },
+    {
+      "id": "benchmark/fractional-pattern/4096/2",
+      "medianNanoseconds": 29274916
+    },
+    {
+      "id": "benchmark/fractional-pattern/4096/3",
+      "medianNanoseconds": 49701500
+    },
+    {
+      "id": "benchmark/equal-44/4096/1",
+      "medianNanoseconds": 11078166
+    },
+    {
+      "id": "benchmark/equal-44/4096/2",
+      "medianNanoseconds": 29321917
+    },
+    {
+      "id": "benchmark/equal-44/4096/3",
+      "medianNanoseconds": 49963291
+    }
+  ]
+}
