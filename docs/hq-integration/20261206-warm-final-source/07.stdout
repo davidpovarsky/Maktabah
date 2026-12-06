@@ -1,0 +1,288 @@
+Merge made by the 'ort' strategy.
+ .../AnnotationOriginalEditorReceive.swift          |    2 +-
+ .../AnnotationOriginalEditorRevision.swift         |   53 +-
+ .../Boundary.swift                                 |  166 ++
+ .../DirectoryGuardControls.swift                   |  143 +
+ .../annotation-revision-close-recovery/README.md   |   99 +
+ .../RevisionCloseControls.swift                    |  341 +++
+ .../Shells.swift.in                                |   46 +
+ .../annotation-revision-close-recovery/generate.py |   80 +
+ .../run_directory_guards.py                        |   87 +
+ .../run_native.py                                  |  127 +
+ .../DIRECTORY-ISOLATION-SOURCES.json               |   12 +
+ .../DIRECTORY-ORIGINAL-ERROR.json                  |   23 +
+ .../GUARD-FIXTURE-CORRECTION04.md                  |    7 +
+ .../NATIVE-EVIDENCE-CUSTODY.json                   |   13 +
+ .../NATIVE-EVIDENCE-MANIFEST.json                  | 3120 ++++++++++++++++++++
+ .../NATIVE-EVIDENCE-TRANSFER.json                  |    8 +
+ .../NATIVE-EVIDENCE.tar.gz                         |  Bin 0 -> 1413951 bytes
+ .../ORIGINAL-SDK-CLOSE-CONTRACT.json               |    6 +
+ .../20261206-revision-close-recovery/OWNERSHIP.md  |    9 +
+ .../20261206-revision-close-recovery/PRE-EDIT.json |   16 +
+ .../PREPARATION-FAILURE01.json                     |    8 +
+ .../PRODUCT-DIFF.patch                             |  114 +
+ .../PRODUCT-SOURCE-BINDINGS.json                   |   69 +
+ .../20261206-revision-close-recovery/README.md     |   99 +
+ .../20261206-revision-close-recovery/RESULT.json   |   61 +
+ .../raw/ADMISSION-DIAGNOSTIC02.json                |   21 +
+ .../raw/ADMISSION01.json                           |   21 +
+ .../raw/ADMISSION03.json                           |   21 +
+ .../raw/ADMISSION04.json                           |   21 +
+ .../raw/NATIVE-COMMAND-DIAGNOSTIC02.json           |    7 +
+ .../raw/NATIVE-COMMAND01.json                      |    7 +
+ .../raw/NATIVE-COMMAND03.json                      |   11 +
+ .../raw/NATIVE-COMMAND04.json                      |   11 +
+ .../raw/NATIVE-CONTROLLER-DIAGNOSTIC02.json        |   14 +
+ .../raw/NATIVE-CONTROLLER01.json                   |   14 +
+ .../raw/NATIVE-CONTROLLER03.json                   |   14 +
+ .../raw/NATIVE-CONTROLLER04.json                   |   20 +
+ .../raw/NATIVE-SUPERVISOR03.py                     |   85 +
+ .../raw/NATIVE-SUPERVISOR04.py                     |   85 +
+ .../raw/PRODUCT-SOURCE-BINDINGS.json               |   69 +
+ .../raw/SOURCE-FETCH03.stderr                      |    3 +
+ .../raw/SOURCE-FETCH03.stdout                      |    0
+ .../raw/SOURCE-FETCH04.stderr                      |    2 +
+ .../raw/SOURCE-FETCH04.stdout                      |    0
+ .../raw/SOURCE-STAGING-FAILURE01.json              |   24 +
+ .../raw/SOURCE-STAGING.json                        |   15 +
+ .../raw/SOURCE-STAGING03.json                      |    6 +
+ .../raw/SOURCE-STAGING04.json                      |    6 +
+ .../raw/controllers/NATIVE-JOBS.json               |   98 +
+ .../raw/controllers/native-diagnostic02.py         |   84 +
+ .../raw/controllers/native-supervisor01.py         |   83 +
+ .../raw/controllers/native-supervisor03.py         |   85 +
+ .../raw/controllers/native-supervisor04.py         |   85 +
+ .../raw/controllers/source-staging-retry02.py      |   26 +
+ .../raw/controllers/source-staging01.py            |   22 +
+ .../raw/controllers/source-staging03.py            |   13 +
+ .../raw/controllers/source-staging04.py            |   13 +
+ .../raw/diagnostic02.py                            |   62 +
+ .../raw/native-attempt01/COMMANDS.json             |  128 +
+ .../raw/native-attempt01/RESULT.json               |  246 ++
+ .../raw/native-attempt01/baseline-compile.stderr   |    0
+ .../raw/native-attempt01/baseline-compile.stdout   |    0
+ .../raw/native-attempt01/baseline-result.json      |   79 +
+ .../raw/native-attempt01/baseline-runtime.stderr   |    0
+ .../raw/native-attempt01/baseline-runtime.stdout   |   79 +
+ .../raw/native-attempt01/candidate-compile.stderr  |    0
+ .../raw/native-attempt01/candidate-compile.stdout  |    0
+ .../raw/native-attempt01/generate.stderr           |    0
+ .../raw/native-attempt01/generate.stdout           |    1 +
+ .../generated/SOURCE-BINDINGS.json                 |  120 +
+ .../raw/native-attempt01/git-before.stderr         |    0
+ .../raw/native-attempt01/git-before.stdout         |    0
+ .../raw/native-attempt01/sdk-path.stderr           |    0
+ .../raw/native-attempt01/sdk-path.stdout           |    1 +
+ .../raw/native-attempt01/sdk-version.stderr        |    0
+ .../raw/native-attempt01/sdk-version.stdout        |    1 +
+ .../raw/native-attempt01/source.stderr             |    0
+ .../raw/native-attempt01/source.stdout             |    1 +
+ .../raw/native-attempt01/swift-version.stderr      |    1 +
+ .../raw/native-attempt01/swift-version.stdout      |    2 +
+ .../raw/native-attempt03/COMMANDS.json             |  161 +
+ .../raw/native-attempt03/RESULT.json               |  356 +++
+ .../raw/native-attempt03/candidate-compile.stderr  |    0
+ .../raw/native-attempt03/candidate-compile.stdout  |    0
+ .../raw/native-attempt03/candidate-result.json     |   68 +
+ .../raw/native-attempt03/candidate-runtime.stderr  |    0
+ .../raw/native-attempt03/candidate-runtime.stdout  |   68 +
+ .../directory-guards-compile.stderr                |   27 +
+ .../directory-guards-compile.stdout                |    0
+ .../native-attempt03/directory_only-compile.stderr |    0
+ .../native-attempt03/directory_only-compile.stdout |    0
+ .../native-attempt03/directory_only-result.json    |   76 +
+ .../native-attempt03/directory_only-runtime.stderr |    0
+ .../native-attempt03/directory_only-runtime.stdout |   76 +
+ .../raw/native-attempt03/generate.stderr           |    0
+ .../raw/native-attempt03/generate.stdout           |    1 +
+ .../generated/SOURCE-BINDINGS.json                 |  132 +
+ .../raw/native-attempt03/git-before.stderr         |    0
+ .../raw/native-attempt03/git-before.stdout         |    0
+ .../raw/native-attempt03/sdk-path.stderr           |    0
+ .../raw/native-attempt03/sdk-path.stdout           |    1 +
+ .../raw/native-attempt03/sdk-version.stderr        |    0
+ .../raw/native-attempt03/sdk-version.stdout        |    1 +
+ .../raw/native-attempt03/source.stderr             |    0
+ .../raw/native-attempt03/source.stdout             |    1 +
+ .../raw/native-attempt03/swift-version.stderr      |    1 +
+ .../raw/native-attempt03/swift-version.stdout      |    2 +
+ .../raw/native-attempt04/COMMANDS.json             |   98 +
+ .../raw/native-attempt04/GUARD-RESULT.json         |   27 +
+ .../raw/native-attempt04/RESULT.json               |  186 ++
+ .../raw/native-attempt04/compile.stderr            |    0
+ .../raw/native-attempt04/compile.stdout            |    0
+ .../raw/native-attempt04/generate.stderr           |    0
+ .../raw/native-attempt04/generate.stdout           |    1 +
+ .../generated/SOURCE-BINDINGS.json                 |  132 +
+ .../raw/native-attempt04/git-before.stderr         |    0
+ .../raw/native-attempt04/git-before.stdout         |    0
+ .../raw/native-attempt04/runtime.stderr            |    0
+ .../raw/native-attempt04/runtime.stdout            |   27 +
+ .../raw/native-attempt04/sdk-path.stderr           |    0
+ .../raw/native-attempt04/sdk-path.stdout           |    1 +
+ .../raw/native-attempt04/sdk-version.stderr        |    0
+ .../raw/native-attempt04/sdk-version.stdout        |    1 +
+ .../raw/native-attempt04/source.stderr             |    0
+ .../raw/native-attempt04/source.stdout             |    1 +
+ .../raw/native-attempt04/swift-version.stderr      |    1 +
+ .../raw/native-attempt04/swift-version.stdout      |    2 +
+ .../raw/native-controller-diagnostic02.stderr      |    0
+ .../raw/native-controller-diagnostic02.stdout      |    1 +
+ .../raw/native-controller01.stderr                 |    0
+ .../raw/native-controller01.stdout                 |    1 +
+ .../raw/native-controller03.stderr                 |    0
+ .../raw/native-controller03.stdout                 |    1 +
+ .../raw/native-controller04.stderr                 |    0
+ .../raw/native-controller04.stdout                 |    1 +
+ .../raw/native-diagnostic02/COMMANDS.json          |   33 +
+ .../raw/native-diagnostic02/FIRST-ERROR.json       |   15 +
+ .../raw/native-diagnostic02/RESULT.json            |   23 +
+ .../raw/native-diagnostic02/compile.stderr         |    0
+ .../raw/native-diagnostic02/compile.stdout         |    0
+ .../348B041F-F7B1-40CE-97ED-BCF693CCEABE.json      |    1 +
+ .../request.json                                   |    1 +
+ .../raw/native-diagnostic02/runtime.stderr         |    0
+ .../raw/native-diagnostic02/runtime.stdout         |   15 +
+ 144 files changed, 7943 insertions(+), 13 deletions(-)
+ create mode 100644 Tests/HQ/annotation-revision-close-recovery/Boundary.swift
+ create mode 100644 Tests/HQ/annotation-revision-close-recovery/DirectoryGuardControls.swift
+ create mode 100644 Tests/HQ/annotation-revision-close-recovery/README.md
+ create mode 100644 Tests/HQ/annotation-revision-close-recovery/RevisionCloseControls.swift
+ create mode 100644 Tests/HQ/annotation-revision-close-recovery/Shells.swift.in
+ create mode 100755 Tests/HQ/annotation-revision-close-recovery/generate.py
+ create mode 100755 Tests/HQ/annotation-revision-close-recovery/run_directory_guards.py
+ create mode 100755 Tests/HQ/annotation-revision-close-recovery/run_native.py
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/DIRECTORY-ISOLATION-SOURCES.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/DIRECTORY-ORIGINAL-ERROR.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/GUARD-FIXTURE-CORRECTION04.md
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/NATIVE-EVIDENCE-CUSTODY.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/NATIVE-EVIDENCE-MANIFEST.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/NATIVE-EVIDENCE-TRANSFER.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/NATIVE-EVIDENCE.tar.gz
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/ORIGINAL-SDK-CLOSE-CONTRACT.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/OWNERSHIP.md
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/PRE-EDIT.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/PREPARATION-FAILURE01.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/PRODUCT-DIFF.patch
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/PRODUCT-SOURCE-BINDINGS.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/README.md
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/ADMISSION-DIAGNOSTIC02.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/ADMISSION01.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/ADMISSION03.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/ADMISSION04.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/NATIVE-COMMAND-DIAGNOSTIC02.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/NATIVE-COMMAND01.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/NATIVE-COMMAND03.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/NATIVE-COMMAND04.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/NATIVE-CONTROLLER-DIAGNOSTIC02.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/NATIVE-CONTROLLER01.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/NATIVE-CONTROLLER03.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/NATIVE-CONTROLLER04.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/NATIVE-SUPERVISOR03.py
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/NATIVE-SUPERVISOR04.py
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/PRODUCT-SOURCE-BINDINGS.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/SOURCE-FETCH03.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/SOURCE-FETCH03.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/SOURCE-FETCH04.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/SOURCE-FETCH04.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/SOURCE-STAGING-FAILURE01.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/SOURCE-STAGING.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/SOURCE-STAGING03.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/SOURCE-STAGING04.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/controllers/NATIVE-JOBS.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/controllers/native-diagnostic02.py
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/controllers/native-supervisor01.py
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/controllers/native-supervisor03.py
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/controllers/native-supervisor04.py
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/controllers/source-staging-retry02.py
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/controllers/source-staging01.py
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/controllers/source-staging03.py
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/controllers/source-staging04.py
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/diagnostic02.py
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/COMMANDS.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/baseline-compile.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/baseline-compile.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/baseline-result.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/baseline-runtime.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/baseline-runtime.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/candidate-compile.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/candidate-compile.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/generate.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/generate.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/generated/SOURCE-BINDINGS.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/git-before.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/git-before.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/sdk-path.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/sdk-path.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/sdk-version.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/sdk-version.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/source.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/source.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/swift-version.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt01/swift-version.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/COMMANDS.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/candidate-compile.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/candidate-compile.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/candidate-result.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/candidate-runtime.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/candidate-runtime.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/directory-guards-compile.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/directory-guards-compile.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/directory_only-compile.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/directory_only-compile.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/directory_only-result.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/directory_only-runtime.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/directory_only-runtime.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/generate.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/generate.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/generated/SOURCE-BINDINGS.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/git-before.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/git-before.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/sdk-path.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/sdk-path.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/sdk-version.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/sdk-version.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/source.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/source.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/swift-version.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt03/swift-version.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/COMMANDS.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/GUARD-RESULT.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/generate.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/generate.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/generated/SOURCE-BINDINGS.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/git-before.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/git-before.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/runtime.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/runtime.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/sdk-path.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/sdk-path.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/sdk-version.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/sdk-version.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/source.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/source.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/swift-version.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-attempt04/swift-version.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-controller-diagnostic02.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-controller-diagnostic02.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-controller01.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-controller01.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-controller03.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-controller03.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-controller04.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-controller04.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-diagnostic02/COMMANDS.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-diagnostic02/FIRST-ERROR.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-diagnostic02/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-diagnostic02/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-diagnostic02/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-diagnostic02/owned/original-directory/owned.sqlite.native-receive-history/50AFAB3A-69A5-49F1-B4C8-256258FD16CF/348B041F-F7B1-40CE-97ED-BCF693CCEABE.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-diagnostic02/owned/original-directory/owned.sqlite.native-revision-history/50AFAB3A-69A5-49F1-B4C8-256258FD16CF/EB1D0B8F-3BB8-4B57-99D4-E8AC71BB1595/request.json
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-diagnostic02/runtime.stderr
+ create mode 100644 docs/hq-integration/20261206-revision-close-recovery/raw/native-diagnostic02/runtime.stdout

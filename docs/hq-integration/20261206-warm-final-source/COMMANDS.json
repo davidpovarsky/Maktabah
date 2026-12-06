@@ -1,0 +1,96 @@
+[
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "branch",
+      "--show-current"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "fetch",
+      "--no-tags",
+      "origin",
+      "c40a081ccfcf0790d0adf3fa6d65a7189495447e",
+      "20ad470a24e50d522dc579a2a0a6f518915cefe3"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "7972b2499ced3dc80b8339a8dba8ab280a6776a2",
+      "c40a081ccfcf0790d0adf3fa6d65a7189495447e"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "5526b2aa08a31c628f108bec62f61b40f0ada3ed",
+      "20ad470a24e50d522dc579a2a0a6f518915cefe3"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge",
+      "--no-ff",
+      "--no-edit",
+      "c40a081ccfcf0790d0adf3fa6d65a7189495447e",
+      "-m",
+      "Integrate original revision-directory and exact close-retry recovery"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge",
+      "--no-ff",
+      "--no-edit",
+      "20ad470a24e50d522dc579a2a0a6f518915cefe3",
+      "-m",
+      "Integrate original Study host source-publication and retained-action fences"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "efe73c96baf08ac80fde47a83bdc80fcdb8bd6ea",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  }
+]

@@ -1,0 +1,103 @@
+Merge made by the 'ort' strategy.
+ .../StudyLayout/LibraryStudyReaderHost.swift       |   65 +-
+ .../study-layout/StudyHostPublicationChecks.swift  |  417 +++
+ .../study-layout/export_study_host_action_tests.py |   28 +-
+ .../export_study_host_selection_tests.py           |   29 +-
+ .../study-layout/study_host_publication_checks.py  |  463 +++
+ .../study_host_publication_continue.py             |  113 +
+ .../EVIDENCE-MANIFEST.json                         |  216 ++
+ .../20261206-study-host-publication/HANDOFF.md     |  157 +
+ .../ORIGINAL-ASSERTION-BINDINGS.json               |   16 +
+ .../SUPERVISOR01.py                                |   49 +
+ .../SUPERVISOR02.py                                |   43 +
+ .../SUPPLEMENTAL-RESERVE-WITNESS.json              |   26 +
+ .../attempt01/PREPARATION.json                     |  528 ++++
+ .../attempt01/SOURCE-COMMIT.json                   |    4 +
+ .../attempt01/SOURCE-PACKET.tgz                    |  Bin 0 -> 75002 bytes
+ .../attempt01/native01/ENVIRONMENT.json            |   24 +
+ .../attempt01/native01/PREPARATION.json            |  528 ++++
+ .../attempt01/native01/RESULT.json                 |  561 ++++
+ .../attempt01/native01/baseline/OBSERVATION.json   | 3181 ++++++++++++++++++++
+ .../attempt01/native01/baseline/compile.stderr     |    0
+ .../attempt01/native01/baseline/compile.stdout     |    0
+ .../attempt01/native01/baseline/run.stderr         |    0
+ .../attempt01/native01/baseline/run.stdout         |  633 ++++
+ .../attempt01/native01/candidate/OBSERVATION.json  | 3181 ++++++++++++++++++++
+ .../attempt01/native01/candidate/compile.stderr    |    0
+ .../attempt01/native01/candidate/compile.stdout    |    0
+ .../attempt01/native01/candidate/run.stderr        |    0
+ .../attempt01/native01/candidate/run.stdout        |  633 ++++
+ .../native01/original-menu/actions-compile.stderr  |    0
+ .../native01/original-menu/actions-compile.stdout  |    0
+ .../native01/original-menu/actions-run.stderr      |    0
+ .../native01/original-menu/actions-run.stdout      |    1 +
+ .../attempt01/supervisor01/ADMISSION.json          |   18 +
+ .../attempt01/supervisor01/COMMAND.json            |   21 +
+ .../attempt01/supervisor01/LEASE-CLOSED.json       |   21 +
+ .../attempt01/supervisor01/RESULT.json             |    8 +
+ .../attempt01/supervisor01/stderr.log              |    1 +
+ .../attempt01/supervisor01/stdout.log              |    1 +
+ .../attempt02/SOURCE-COMMIT.json                   |   13 +
+ .../attempt02/native02/RESULT.json                 |  412 +++
+ .../native02/selection-package/Package.swift       |    3 +
+ .../Tests/OriginalStudySelectionTests.swift        |  213 ++
+ .../attempt02/native02/selection-tests.stderr      |   29 +
+ .../attempt02/native02/selection-tests.stdout      |   33 +
+ .../study-layout/study_host_publication_checks.py  |  463 +++
+ .../study_host_publication_continue.py             |  113 +
+ .../attempt02/supervisor02/ADMISSION.json          |   20 +
+ .../attempt02/supervisor02/COMMAND.json            |   22 +
+ .../attempt02/supervisor02/LEASE-CLOSED.json       |   21 +
+ .../attempt02/supervisor02/RESULT.json             |    8 +
+ .../attempt02/supervisor02/stderr.log              |    0
+ .../attempt02/supervisor02/stdout.log              |    1 +
+ 52 files changed, 12296 insertions(+), 21 deletions(-)
+ create mode 100644 Tests/HQ/study-layout/StudyHostPublicationChecks.swift
+ create mode 100644 Tests/HQ/study-layout/study_host_publication_checks.py
+ create mode 100644 Tests/HQ/study-layout/study_host_publication_continue.py
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/EVIDENCE-MANIFEST.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/HANDOFF.md
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/ORIGINAL-ASSERTION-BINDINGS.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/SUPERVISOR01.py
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/SUPERVISOR02.py
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/SUPPLEMENTAL-RESERVE-WITNESS.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/PREPARATION.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/SOURCE-COMMIT.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/SOURCE-PACKET.tgz
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/native01/ENVIRONMENT.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/native01/PREPARATION.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/native01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/native01/baseline/OBSERVATION.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/native01/baseline/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/native01/baseline/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/native01/baseline/run.stderr
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/native01/baseline/run.stdout
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/native01/candidate/OBSERVATION.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/native01/candidate/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/native01/candidate/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/native01/candidate/run.stderr
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/native01/candidate/run.stdout
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/native01/original-menu/actions-compile.stderr
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/native01/original-menu/actions-compile.stdout
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/native01/original-menu/actions-run.stderr
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/native01/original-menu/actions-run.stdout
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/supervisor01/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/supervisor01/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/supervisor01/LEASE-CLOSED.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/supervisor01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/supervisor01/stderr.log
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt01/supervisor01/stdout.log
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt02/SOURCE-COMMIT.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt02/native02/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt02/native02/selection-package/Package.swift
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt02/native02/selection-package/Tests/OriginalStudySelectionTests.swift
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt02/native02/selection-tests.stderr
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt02/native02/selection-tests.stdout
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt02/source/Tests/HQ/study-layout/study_host_publication_checks.py
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt02/source/Tests/HQ/study-layout/study_host_publication_continue.py
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt02/supervisor02/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt02/supervisor02/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt02/supervisor02/LEASE-CLOSED.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt02/supervisor02/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt02/supervisor02/stderr.log
+ create mode 100644 docs/hq-integration/20261206-study-host-publication/attempt02/supervisor02/stdout.log
