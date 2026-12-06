@@ -1,0 +1,33 @@
+{
+  "mac1": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d06ed35f3ead483d8af8395aa41172e7/script.py"
+    ],
+    "output": "{\"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"roots\": [{\"path\": \"/Users/m1/builds/otz-study-visible-hydration-e4c21e0a/source\", \"exists\": true, \"head\": {\"rc\": 0, \"out\": \"62e2652b4fe8849ad5639a77375eb57f0791ba12\\n\", \"err\": \"\"}, \"branch\": {\"rc\": 0, \"out\": \"otz/study-visible-hydration-e4c21e0a\\n\", \"err\": \"\"}, \"pathStatus\": {\"rc\": 0, \"out\": \"\", \"err\": \"\"}, \"worktrees\": {\"rc\": 0, \"out\": \"worktree /Users/m1/builds/otz-study-visible-hydration-e4c21e0a/source\\nHEAD 62e2652b4fe8849ad5639a77375eb57f0791ba12\\nbranch refs/heads/otz/study-visible-hydration-e4c21e0a\\n\\n\", \"err\": \"\"}, \"pathHistory\": {\"rc\": 0, \"out\": \"d476c7d6f71a7131aabbfd6f9f3948f4d4d3e688 Add unified native study layouts and original reader actions\\n\", \"err\": \"\"}, \"file\": {\"bytes\": 3795, \"sha256\": \"dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8\"}}, {\"path\": \"/Users/m1/builds/otz-resume-integration-e4c21e0a\", \"exists\": true, \"head\": {\"rc\": 0, \"out\": \"7e9909992589ce51a06dc3937a110fb9235f3a84\\n\", \"err\": \"\"}, \"branch\": {\"rc\": 0, \"out\": \"otz/continuation-product-next-e4c21e0a\\n\", \"err\": \"\"}, \"pathStatus\": {\"rc\": 0, \"out\": \"\", \"err\": \"\"}, \"worktrees\": {\"rc\": 0, \"out\": \"worktree /Users/m1/builds/otz-integration-release-git-82e3b3e5/source\\nHEAD bb51c3fd9f1afa92c26be5067c98c33aab1163e7\\nbranch refs/heads/otz/integration-release-20261205-82e3b3e5\\n\\nworktree /Users/m1/builds/otz-resume-integration-e4c21e0a\\nHEAD 7e9909992589ce51a06dc3937a110fb9235f3a84\\nbranch refs/heads/otz/continuation-product-next-e4c21e0a\\n\\n\", \"err\": \"\"}, \"pathHistory\": {\"rc\": 0, \"out\": \"d476c7d6f71a7131aabbfd6f9f3948f4d4d3e688 Add unified native study layouts and original reader actions\\n\", \"err\": \"\"}, \"file\": {\"bytes\": 3795, \"sha256\": \"dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8\"}}], \"nativeProcesses\": [], \"plannedPathExists\": false}\n\n{\"relay_rc\": 0, \"stderr\": \"\"}",
+    "duration": 1.9,
+    "returncode": 0
+  },
+  "mac2": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_fcb2f766b7e34aefa8c77f66fe312555/script.py"
+    ],
+    "output": "{\"host\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"roots\": [{\"path\": \"/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source\", \"exists\": true, \"head\": {\"rc\": 0, \"out\": \"28dbb0a05836bfa0b5c3732d3274852f5d4734a7\\n\", \"err\": \"\"}, \"branch\": {\"rc\": 0, \"out\": \"otz/final-source09-proof-e4c21e0a\\n\", \"err\": \"\"}, \"pathStatus\": {\"rc\": 0, \"out\": \"\", \"err\": \"\"}, \"worktrees\": {\"rc\": 0, \"out\": \"worktree /Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source\\nHEAD 28dbb0a05836bfa0b5c3732d3274852f5d4734a7\\nbranch refs/heads/otz/final-source09-proof-e4c21e0a\\n\\nworktree /Users/m1/builds/otz-hanlin-structured-e4c21e0a/source\\nHEAD 7e9909992589ce51a06dc3937a110fb9235f3a84\\nbranch refs/heads/otz/hanlin-structured-answers-e4c21e0a\\n\\n\", \"err\": \"\"}, \"pathHistory\": {\"rc\": 0, \"out\": \"d476c7d6f71a7131aabbfd6f9f3948f4d4d3e688 Add unified native study layouts and original reader actions\\n\", \"err\": \"\"}}, {\"path\": \"/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/source\", \"exists\": true, \"head\": {\"rc\": 0, \"out\": \"03d6e4fb1b8026d0495069958972b5e28944222a\\n\", \"err\": \"\"}, \"branch\": {\"rc\": 0, \"out\": \"otz/study-original-provider-derivation-e4c21e0a\\n\", \"err\": \"\"}, \"pathStatus\": {\"rc\": 0, \"out\": \"\", \"err\": \"\"}, \"worktrees\": {\"rc\": 0, \"out\": \"worktree /Users/m1/builds/otz-reader-study-v40-e4c21e0a/source\\nHEAD 3580b6842a4a3caa6fa7e6e6e2b7b208507246ee\\nbranch refs/heads/otz/reader-study-display-state-e4c21e0a\\n\\nworktree /Users/m1/builds/otz-reader-study-host-e4c21e0a/source\\nHEAD 20ad470a24e50d522dc579a2a0a6f518915cefe3\\nbranch refs/heads/otz/reader-study-host-publication-e4c21e0a\\n\\nworktree /Users/m1/builds/otz-reader-study-pane-authority-e4c21e0a/source\\nHEAD 52bc1cb3217b0bf8bc231be38c4237257cc6980f\\nbranch refs/heads/otz/reader-study-pane-authority-e4c21e0a\\n\\nworktree /Users/m1/builds/otz-reader-study-publication-e4c21e0a/source\\nHEAD 5526b2aa08a31c628f108bec62f61b40f0ada3ed\\nbranch refs/heads/otz/reader-study-display-publication-e4c21e0a\\n\\nworktree /Users/m1/builds/otz-reader-study-sendable-e4c21e0a/source\\nHEAD 8e4b660cdf7af4ed3b4b0bcd03e83244f974f2d6\\nbranch refs/heads/otz/reader-study-sendable-compiler-e4c21e0a\\n\\nworktree /Users/m1/builds/otz-reader-study-taskgroup-e4c21e0a/source\\nHEAD 2c73521f671035294549f47f63d43639b6bd304a\\nbranch refs/heads/otz/reader-study-taskgroup-compiler-e4c21e0a\\n\\nworktree /Users/m1/builds/otz-reader-toc-navigation-e4c21e0a/source\\nHEAD 6a36ed34fe665b0f36287e3d60982cd9142c8fd1\\nbranch refs/heads/otz/reader-toc-navigation-continuity-e4c21e0a\\n\\nworktree /Users/m1/builds/otz-reader-toc-restoration-e4c21e0a/source\\nHEAD 2a4cd730955f33c6e2ab73434ecda07152a4d404\\nbranch refs/heads/otz/reader-toc-restoration-e4c21e0a\\n\\nworktree /Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/source\\nHEAD 03d6e4fb1b8026d0495069958972b5e28944222a\\nbranch refs/heads/otz/study-original-provider-derivation-e4c21e0a\\n\\n\", \"err\": \"\"}, \"pathHistory\": {\"rc\": 0, \"out\": \"d476c7d6f71a7131aabbfd6f9f3948f4d4d3e688 Add unified native study layouts and original reader actions\\n\", \"err\": \"\"}}], \"nativeProcesses\": [], \"plannedPathExists\": false}\n\n{\"relay_rc\": 0, \"stderr\": \"\"}",
+    "duration": 2.13,
+    "returncode": 0,
+    "_notice": "You have 17 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them."
+  }
+}
