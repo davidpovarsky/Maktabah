@@ -125,6 +125,9 @@ struct LibraryStudyLayoutOptions: View {
             Menu(text("Save Defaults", "שמירת ברירות מחדל")) {
                 if let work = viewModel.studyLayoutWorkIdentity {
                     Button(text("For This Book", "לספר הזה")) {
+                        guard let current = viewModel.studyLayoutWorkIdentity,
+                              current.backend == work.backend,
+                              current.workKey == work.workKey else { return }
                         let saved = LibraryStudyLayoutDefaults.shared.saveWork(viewModel.studyLayoutPreferences, work: work)
                         savedMessage = saved ? text("Defaults saved for this book.", "ברירות המחדל נשמרו לספר הזה.")
                             : text("Layout defaults could not be saved. Existing preferences were preserved.",
@@ -132,6 +135,10 @@ struct LibraryStudyLayoutOptions: View {
                     }
                     if let category = viewModel.currentBook?.catId {
                         Button(text("Layout and Size for This Category", "פריסה וגודל לקטגוריה הזאת")) {
+                            guard let current = viewModel.studyLayoutWorkIdentity,
+                                  current.backend == work.backend,
+                                  current.workKey == work.workKey,
+                                  viewModel.currentBook?.catId == category else { return }
                             let saved = LibraryStudyLayoutDefaults.shared.saveCategory(viewModel.studyLayoutPreferences,
                                 backend: work.backend, categoryID: category)
                             savedMessage = saved ? text("Layout defaults saved for this category.", "ברירות המחדל של הפריסה נשמרו לקטגוריה הזאת.")
