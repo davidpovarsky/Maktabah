@@ -998,16 +998,29 @@ final class ZayitSearchDataController: ObservableObject {
             state = .incompatible("Seforim DB or shared lexical.db is unavailable")
             return
         }
+        // The service owns the mutation; UI publication belongs to its current source.
+        let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
+        let profile = OtzariaDataProfileRegistry.activeIdentity
+        let isCurrentSource: @MainActor @Sendable () -> Bool = {
+            OtzariaDatabaseAccessController.shared.selectionObservation() == selection
+                && OtzariaDataProfileRegistry.activeIdentity == profile
+                && ZayitSearchExistingDatabaseProvider.currentURL == database
+        }
+        guard isCurrentSource() else { return }
         do {
             try await ZayitSearchArtifactService.shared.install(
                 databaseURL: database,
                 lexicalDatabaseURL: lexical
             ) { [weak self] update in
-                Task { @MainActor in self?.state = update }
+                Task { @MainActor in
+                    guard isCurrentSource() else { return }
+                    self?.state = update
+                }
             }
             revision &+= 1
             await refresh()
         } catch let error as ZayitSearchDistributionError {
+            guard isCurrentSource() else { return }
             switch error {
             case .unavailable:
                 state = .incompatible("אין עדיין חבילה תואמת לגרסת מסד זו")
@@ -1015,6 +1028,7 @@ final class ZayitSearchDataController: ObservableObject {
                 state = .failed(error.localizedDescription)
             }
         } catch {
+            guard isCurrentSource() else { return }
             state = .failed(error.localizedDescription)
         }
     }

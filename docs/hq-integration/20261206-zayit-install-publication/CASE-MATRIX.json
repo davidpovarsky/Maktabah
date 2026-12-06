@@ -1,0 +1,154 @@
+[
+  {
+    "case": "current_downloading",
+    "baseline": "PASS",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 1
+  },
+  {
+    "case": "current_installing",
+    "baseline": "PASS",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 1
+  },
+  {
+    "case": "current_unavailable_error",
+    "baseline": "PASS",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 0
+  },
+  {
+    "case": "current_response_error",
+    "baseline": "PASS",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 0
+  },
+  {
+    "case": "current_generic_error",
+    "baseline": "PASS",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 0
+  },
+  {
+    "case": "current_cancelled_error",
+    "baseline": "PASS",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 0
+  },
+  {
+    "case": "current_operation_in_progress_error",
+    "baseline": "PASS",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 0
+  },
+  {
+    "case": "missing_database_preflight",
+    "baseline": "PASS",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 0
+  },
+  {
+    "case": "missing_lexical_preflight",
+    "baseline": "PASS",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 0
+  },
+  {
+    "case": "selected_database_progress",
+    "baseline": "FAIL",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 1
+  },
+  {
+    "case": "same_url_selection_progress",
+    "baseline": "FAIL",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 1
+  },
+  {
+    "case": "selection_round_trip_progress",
+    "baseline": "FAIL",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 1
+  },
+  {
+    "case": "shared_selection_revision_progress",
+    "baseline": "FAIL",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 1
+  },
+  {
+    "case": "profile_id_progress",
+    "baseline": "FAIL",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 1
+  },
+  {
+    "case": "profile_version_progress",
+    "baseline": "FAIL",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 1
+  },
+  {
+    "case": "selected_database_typed_error",
+    "baseline": "FAIL",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 0
+  },
+  {
+    "case": "profile_generic_error",
+    "baseline": "FAIL",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 0
+  },
+  {
+    "case": "missing_database_error",
+    "baseline": "FAIL",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 0
+  },
+  {
+    "case": "successful_old_source_revalidates_current",
+    "baseline": "PASS",
+    "candidate": "PASS",
+    "pendingBaseline": 0,
+    "pendingCandidate": 0,
+    "nativeProgressTasksDrained": 0
+  }
+]

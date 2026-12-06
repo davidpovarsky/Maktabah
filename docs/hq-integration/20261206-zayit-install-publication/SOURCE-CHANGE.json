@@ -1,0 +1,22 @@
+{
+  "status": "MINIMAL_PRODUCT_DELTA_WRITTEN",
+  "beforeSHA256": "4048c159d11c89ea987ba1ac1c55dba1754b029987e65758fba16250a0ac0447",
+  "afterSHA256": "0cc66c318da715ee78ce06ee1659d9c446e697ce61a76e99b77cc4e58c826367",
+  "beforeBytes": 49755,
+  "afterBytes": 50553,
+  "wholeFileInverseMatches": true,
+  "changedScope": "install source snapshot and UI progress/error publication only",
+  "unchangedScopes": [
+    "complete pre-controller product",
+    "refresh",
+    "cancel",
+    "remove",
+    "original service.install invocation inputs",
+    "successful revision increment and original refresh"
+  ],
+  "baseline": {
+    "PASS": 10,
+    "FAIL": 9,
+    "pendingContinuations": 0
+  }
+}

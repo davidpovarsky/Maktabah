@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-06T00:54:53.761372+00:00",
+  "parent": "f8e4b95d5ddf70392795aed9952f45bbbe94808d",
+  "baseProductSHA256": "4048c159d11c89ea987ba1ac1c55dba1754b029987e65758fba16250a0ac0447",
+  "productPath": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+  "classification": "DOWNSTREAM_OWNED",
+  "reviewedMaintainedUpstream": {
+    "at": "2026-12-06T00:02:15.621998+00:00",
+    "maintainedUpstream": "bismillah-100/Maktabah",
+    "upstreamMain": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "upstreamTreeSHA": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "treeTruncated": false,
+    "upstreamZayitPaths": [],
+    "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+    "classification": "DOWNSTREAM_OWNED",
+    "forkRecentHistory": [
+      {
+        "sha": "42981a0163463219d630065231cf9cb073a897ee",
+        "message": "Enforce physical-device shared App Group requirement, cross-process mutation locks, strict migration validation, and comprehensive test suite (Cases A-I)"
+      },
+      {
+        "sha": "286afca5ae479e400995ab79167c56babb10bb29",
+        "message": "Add iTorah shared App Group, ITorahSharedContainer storage routing, and dual App Group validation"
+      },
+      {
+        "sha": "4b5133df487aa8f3a8c83f1c71a646ac3f78c046",
+        "message": "Add isolated miniTest10 Otzaria data profile"
+      },
+      {
+        "sha": "f239428739996d71a9e9696cb931f8ce35a83161",
+        "message": "Complete managed search repair policies [zayit-production]"
+      }
+    ],
+    "plannedDelta": "Fence only original data-controller refresh publications; preserve original validator, storage and installer. No alternate engine or installer.",
+    "task": "1220539465608963 / 1220539630830553",
+    "tests": "Exact controller with deterministic native Combine/Task boundaries, followed by app qualification separately.",
+    "mergeBase": "Not calculated by this shallow focused checkout; no upstream sync or merge is being performed."
+  },
+  "retainedUpstreamReceiptSHA256": "d0143d6ad43129803adc54714132689d750859ab4049f7d804d4b85d25b4d87b",
+  "scope": "Only install UI publication in original downstream controller. Original artifact service, validation, downloader, installer, engine, refresh/remove/cancel, revision success contract unchanged. No current upstream sync claimed."
+}
