@@ -182,7 +182,15 @@ final class iOSBootstrapManager {
 
         managedDownloadTask = Task { [weak self] in
             guard let self else { return }
+            defer {
+                if managedDownloadGeneration == generation {
+                    // Retire queued progress without clearing a newer attempt.
+                    managedDownloadGeneration = UUID()
+                    managedDownloadTask = nil
+                }
+            }
             do {
+                try Task.checkCancellation()
                 try await OtzariaBootstrapAdapter.downloadAndInstallManagedDatabase { [weak self] update in
                     Task { @MainActor in
                         guard let self, self.managedDownloadGeneration == generation else { return }
@@ -225,17 +233,13 @@ final class iOSBootstrapManager {
                 guard managedDownloadGeneration == generation else { return }
                 presentInstallError(error)
             }
-            managedDownloadTask = nil
         }
     }
 
     func cancelManagedDownload() {
         managedDownloadGeneration = UUID()
-        OtzariaBootstrapAdapter.cancelManagedDatabaseDownload()
-        Task {
-            await OtzariaSearchArtifactService.shared.cancel()
-            await ZayitSearchArtifactService.shared.cancel()
-        }
+        // The adapter propagates this task's cancellation to its own preparation.
+        // A different scene or optional search download has a separate owner.
         managedDownloadTask?.cancel()
         managedDownloadTask = nil
         coreDownloadState.phase = .confirmation

@@ -1,0 +1,55 @@
+{
+  "schema": "otzaria-cancellation-owner-result/v1",
+  "status": "COMPILE_FAILED",
+  "startedAt": "2026-12-06T21:23:30.943987+00:00",
+  "inputManifestSHA256": "be258fb089f8feacf3d1f43b631964ffda1e21d924c3672089b926ecabd5b2e6",
+  "toolchain": {
+    "compiler": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "version": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "xcode": "Xcode 27.2\nBuild version 27B52\n",
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer"
+  },
+  "variants": {
+    "baseline": {
+      "compileExit": 1,
+      "cases": [],
+      "binarySHA256": null
+    }
+  },
+  "commands": [
+    {
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/evidence/native-attempt01/module-cache",
+        "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/baseline/BootstrapManager.swift",
+        "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/baseline/OtzariaLibraryUpdateView.swift",
+        "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/common/CancellationOwnerControls.swift",
+        "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/common/CancellationOwnerFixtures.swift",
+        "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/common/OriginalStateModels.swift",
+        "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/common/OtzariaBootstrapAdapter.swift",
+        "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/common/OtzariaDatabaseDownloadModels.swift",
+        "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/source/Tests/HQ/updates/cancellation-owner/source-inputs/common/OtzariaLibraryUpdatePolicy.swift",
+        "-o",
+        "/Users/m1/builds/otz-library-cancellation-native-e4c21e0a/evidence/native-attempt01/baseline/CancellationOwnerControls"
+      ],
+      "exit": 1,
+      "elapsedSeconds": 4.780649250140414
+    }
+  ],
+  "scope": "Whole Bootstrap and Settings files, unchanged original adapter/models/policy; exact original Core progress/BackendID/exclusive-resource/Preparation declarations. Explicit network/storage/engine and remaining app-host ports. macOS SwiftUI/Observation compilation; no iOS navigation/UI, database, installer, native engine or full-app acceptance.",
+  "endedAt": "2026-12-06T21:23:35.726414+00:00",
+  "elapsedSeconds": 4.782164332922548,
+  "inputFilesUnchanged": true,
+  "NOT_RUN": 50,
+  "SKIP": 0
+}

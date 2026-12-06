@@ -1,0 +1,298 @@
+{
+  "admitted": {
+    "source": "64daba70ea9b14379c894b020c792c9e81d6be2e",
+    "ownerPID": 37246,
+    "childPID": 37267,
+    "lease": "/Users/m1/.local/state/mac-storage/leases/ee9deaa0595cae99bdfa6178.json",
+    "started": "2026-12-06T21:27:19.337231+00:00",
+    "admission": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/ADMISSION02.json"
+  },
+  "admission": {
+    "before_bytes": 25977266176,
+    "required": 4966055936,
+    "ram": 5616222208,
+    "peers": [
+      {
+        "workspace": "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+        "project": "Maktabah / Otzaria",
+        "pid": 37172,
+        "child_pid": 37253,
+        "profile": "custody-provider-docs01",
+        "estimate_incremental_bytes": 134217728
+      }
+    ],
+    "native": [
+      {
+        "pid": 34713,
+        "ppid": 34711,
+        "pcpu": "0.0",
+        "rssKiB": 54736,
+        "comm": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+      }
+    ],
+    "active_compilers": [],
+    "psExit": 0
+  },
+  "lease": {
+    "workspace": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/source",
+    "workspace_lock_key": "18ee215ee5869ae7cefef0da.workspace.lock",
+    "project": "Maktabah / Otzaria",
+    "profile": "original-library-cancellation-owner-e4c21e0a-02",
+    "job_key": "ee9deaa0595cae99bdfa6178",
+    "package_key": "beb485efc208338dc401ce74",
+    "derived": "/Users/m1/caches/managed/derived/ee9deaa0595cae99bdfa6178",
+    "sources": "/Users/m1/caches/managed/sources/ee9deaa0595cae99bdfa6178",
+    "packages": "/Users/m1/caches/managed/packages/beb485efc208338dc401ce74",
+    "state": "finished",
+    "pid": 37246,
+    "started": "2026-12-06T21:27:19.337231+00:00",
+    "estimate_incremental_bytes": 0,
+    "before_bytes": 25977266176,
+    "ephemeral": false,
+    "owner": "/root/core_search",
+    "source": "64daba70ea9b14379c894b020c792c9e81d6be2e",
+    "kind": "original-swiftui-task-cancellation-component",
+    "component_scratch": "/Users/m1/builds/otz-library-cancellation-native02-e4c21e0a/evidence/native-attempt02/module-cache",
+    "child_pid": null,
+    "finished": "2026-12-06T21:27:35.548571+00:00",
+    "exit_code": 0,
+    "after_bytes": 25708744704
+  },
+  "summary": {
+    "status": "PASS",
+    "startedAt": "2026-12-06T21:27:20.126711+00:00",
+    "endedAt": "2026-12-06T21:27:35.482747+00:00",
+    "elapsedSeconds": 15.355849750107154,
+    "inputFilesUnchanged": true,
+    "NOT_RUN": 0,
+    "SKIP": 0
+  },
+  "baseline": [
+    {
+      "case": "bootstrap_idle_cancel_preserves_foreign_database",
+      "status": "FAIL",
+      "assertions": 8,
+      "failures": [
+        "foreign database child was not cancelled",
+        "unowned Otzaria search cancellation was not called",
+        "unowned Zayit cancellation was not called",
+        "foreign original adapter completes normally",
+        "foreign database is finalized once"
+      ],
+      "drained": true
+    },
+    {
+      "case": "bootstrap_pre_admission_cancel_preserves_foreign_database",
+      "status": "FAIL",
+      "assertions": 8,
+      "failures": [
+        "foreign database child was not cancelled",
+        "unowned Otzaria search cancellation was not called",
+        "unowned Zayit cancellation was not called",
+        "foreign original adapter completes normally",
+        "foreign database is finalized once"
+      ],
+      "drained": true
+    },
+    {
+      "case": "bootstrap_pre_admission_cancel_does_not_enter_adapter",
+      "status": "FAIL",
+      "assertions": 7,
+      "failures": [
+        "cancelled-before-start task never enters original adapter recovery"
+      ],
+      "drained": true
+    },
+    {
+      "case": "bootstrap_owned_database_cancel_preserves_optional_search_owners",
+      "status": "FAIL",
+      "assertions": 7,
+      "failures": [
+        "independent Otzaria artifact owner is untouched",
+        "independent Zayit artifact owner is untouched"
+      ],
+      "drained": true
+    },
+    {
+      "case": "bootstrap_idle_cancel_preserves_foreign_corpus",
+      "status": "FAIL",
+      "assertions": 6,
+      "failures": [
+        "foreign captured corpus child was not cancelled",
+        "foreign original paired adapter completes normally",
+        "foreign paired publication completes once",
+        "foreign prepared DB is not discarded"
+      ],
+      "drained": true
+    },
+    {
+      "case": "bootstrap_terminal_failure_retires_progress",
+      "status": "FAIL",
+      "assertions": 5,
+      "failures": [
+        "terminal owner's queued progress cannot rewrite UI state"
+      ],
+      "drained": true
+    },
+    {
+      "case": "bootstrap_terminal_success_retires_progress",
+      "status": "FAIL",
+      "assertions": 6,
+      "failures": [
+        "terminal owner's queued progress cannot rewrite UI state"
+      ],
+      "drained": true
+    },
+    {
+      "case": "bootstrap_cancel_retires_progress",
+      "status": "PASS",
+      "assertions": 4,
+      "failures": [],
+      "drained": true
+    },
+    {
+      "case": "bootstrap_retry_accepts_only_current_progress",
+      "status": "PASS",
+      "assertions": 5,
+      "failures": [],
+      "drained": true
+    },
+    {
+      "case": "bootstrap_promotion_finishes_after_cancel",
+      "status": "PASS",
+      "assertions": 9,
+      "failures": [],
+      "drained": true
+    },
+    {
+      "case": "settings_idle_cancel_preserves_foreign_database",
+      "status": "PASS",
+      "assertions": 7,
+      "failures": [],
+      "drained": true
+    },
+    {
+      "case": "settings_pre_admission_cancel_preserves_foreign_database",
+      "status": "FAIL",
+      "assertions": 7,
+      "failures": [
+        "foreign original preparation is not cancelled by Settings",
+        "foreign database owner finishes normally",
+        "unadmitted or idle Settings does not take resource ownership"
+      ],
+      "drained": true
+    },
+    {
+      "case": "settings_pre_admission_cancel_does_not_acquire_resources",
+      "status": "FAIL",
+      "assertions": 9,
+      "failures": [
+        "pre-admission cancellation does not invalidate readers",
+        "pre-admission cancellation does not enter adapter recovery",
+        "unacquired resource owner does not notify/reset readers"
+      ],
+      "drained": true
+    },
+    {
+      "case": "settings_pre_admission_cancel_preserves_foreign_corpus",
+      "status": "FAIL",
+      "assertions": 8,
+      "failures": [
+        "foreign captured corpus child was not cancelled",
+        "foreign original paired adapter completes normally",
+        "foreign paired publication completes once",
+        "foreign prepared DB is not discarded"
+      ],
+      "drained": true
+    },
+    {
+      "case": "settings_owned_database_cancel_drains_original_child",
+      "status": "PASS",
+      "assertions": 10,
+      "failures": [],
+      "drained": true
+    },
+    {
+      "case": "settings_cancel_retires_progress_before_drain",
+      "status": "FAIL",
+      "assertions": 12,
+      "failures": [
+        "cancelled progress cannot rewrite draining owner UI"
+      ],
+      "drained": true
+    },
+    {
+      "case": "settings_retry_after_failure_rejects_old_progress",
+      "status": "FAIL",
+      "assertions": 8,
+      "failures": [
+        "retired callback cannot target a new install using isInstalling alone"
+      ],
+      "drained": true
+    },
+    {
+      "case": "settings_retry_after_cancel_rejects_old_progress",
+      "status": "FAIL",
+      "assertions": 8,
+      "failures": [
+        "retired callback cannot target a new install using isInstalling alone"
+      ],
+      "drained": true
+    },
+    {
+      "case": "settings_live_progress_is_published",
+      "status": "PASS",
+      "assertions": 6,
+      "failures": [],
+      "drained": true
+    },
+    {
+      "case": "settings_changed_selection_rejects_before_admission",
+      "status": "PASS",
+      "assertions": 9,
+      "failures": [],
+      "drained": true
+    },
+    {
+      "case": "settings_changed_selection_before_promotion_preserves_previous_snapshot",
+      "status": "PASS",
+      "assertions": 10,
+      "failures": [],
+      "drained": true
+    },
+    {
+      "case": "settings_database_promotion_ignores_late_cancel",
+      "status": "PASS",
+      "assertions": 13,
+      "failures": [],
+      "drained": true
+    },
+    {
+      "case": "settings_corpus_cancel_drains_original_child",
+      "status": "PASS",
+      "assertions": 11,
+      "failures": [],
+      "drained": true
+    },
+    {
+      "case": "settings_corpus_promotion_ignores_late_cancel",
+      "status": "PASS",
+      "assertions": 13,
+      "failures": [],
+      "drained": true
+    },
+    {
+      "case": "settings_terminal_completion_retires_progress",
+      "status": "PASS",
+      "assertions": 7,
+      "failures": [],
+      "drained": true
+    }
+  ],
+  "candidateFailureMessages": [],
+  "compileStderrBytes": {
+    "baseline": 0,
+    "candidate": 0
+  },
+  "noInfrastructureFailureAndAllScopedCallsDrained": true
+}
