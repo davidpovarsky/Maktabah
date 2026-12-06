@@ -23,8 +23,8 @@ PRODUCT = "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift"
 CONTROLLER = "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift"
 FIXTURE = "Tests/HQ/study-layout/StudyLinkedTextSnapshotChecks.swift"
 DRIVER = "Tests/HQ/study-layout/study_linked_text_snapshot_checks.py"
-BASELINE_SHA = "4a7332a5c5a1a2c465667fd4d8a3abb0a6fa9705811885666cc53f1f0c7118f5"
-BASELINE_COMMIT = "1e9a950f83a04713496b15ff50b7a1798975c17c"
+BASELINE_SHA = "e4a3cef59973aef2962b5521d06de4204f3b941540534b317d06d5356da78834"
+BASELINE_COMMIT = "1a6cbe79664c785b3000d321af12a35fdc98d8e3"
 PRODUCTION = [
     "Source/LibraryBackend/LibraryBackendModels.swift",
     "Source/LibraryBackend/LibraryBackendProtocols.swift",
