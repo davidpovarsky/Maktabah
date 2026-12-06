@@ -1,0 +1,6 @@
+Collecting zstandard==0.25.0 (from -r /Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/source/docs/hq-integration/20261206-full-v40-reader-stress/oracle-requirements.txt (line 1))
+  Downloading zstandard-0.25.0-cp312-cp312-macosx_11_0_arm64.whl.metadata (3.3 kB)
+Downloading zstandard-0.25.0-cp312-cp312-macosx_11_0_arm64.whl (640 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 640.4/640.4 kB 50.4 MB/s  0:00:00
+Installing collected packages: zstandard
+Successfully installed zstandard-0.25.0

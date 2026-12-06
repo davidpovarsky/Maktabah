@@ -1,0 +1,97 @@
+{
+  "schema": "otzaria-reader-source-export/1",
+  "source_sha": "fa1d8c5157d8b279e46e148a3481ef3d6638e55c",
+  "source_tree": "e413430e5e8dbc410894a3acbc7322a4a4b017c5",
+  "files": {
+    "Source/Core/Database/SQLiteDatabase.swift": {
+      "bytes": 29903,
+      "sha256": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c",
+      "git_blob": "9b34db6fce7e047d06b3e6ecff7d5eb580594fee"
+    },
+    "Source/Core/Database/ZstdShim.swift": {
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+      "git_blob": "7020b603661ce81cb7c91616741b395d2aec60da"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": {
+      "bytes": 1363,
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+      "git_blob": "d7c8fd55da61a251eb175434778a6d4ff6e403ff"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": {
+      "bytes": 2487,
+      "sha256": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+      "git_blob": "fdf96bf2363cd3f5c3bdf2dbb8ec773f8ad52641"
+    },
+    "Source/Otzaria/Core/String+OtzariaText.swift": {
+      "bytes": 5243,
+      "sha256": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1",
+      "git_blob": "2306860208660129d6e03337d03e60910a5110ee"
+    },
+    "Source/Otzaria/Data/OtzariaSchema.swift": {
+      "bytes": 8815,
+      "sha256": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d",
+      "git_blob": "f092c9342341971304449a5391719671394bb0e8"
+    },
+    "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": {
+      "bytes": 10452,
+      "sha256": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3",
+      "git_blob": "90cbb82bed4167de5d43973611a09adbc76dd7ab"
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnit.swift": {
+      "bytes": 3559,
+      "sha256": "f551d74b50c1b8f2949ce3eadf0133df865c5bf9f5c1a382a75fec37c3b3d372",
+      "git_blob": "7750ffc55e1b9f6c67ef9d876d2f1b96e1a53da5"
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": {
+      "bytes": 2146,
+      "sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+      "git_blob": "97d71f716ae34bf15e224651f9f16aca009bdda1"
+    },
+    "Source/Otzaria/Reading/OtzariaLineAnchor.swift": {
+      "bytes": 199,
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+      "git_blob": "2c6c645e783c3a0c762967fa039f98c9fb020558"
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnitService.swift": {
+      "bytes": 32023,
+      "sha256": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe",
+      "git_blob": "ae4053bdb18a42d53fa7f9d42d4f6ce1f33a9adb"
+    },
+    "Source/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift": {
+      "bytes": 7155,
+      "sha256": "97e6f7609fa766aae2654150b721c5e85e40b718d7b5ca68c279c28c52225710",
+      "git_blob": "e60563ae7540468a061f931a4cf207093e6680a5"
+    },
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": {
+      "bytes": 443,
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+      "git_blob": "af39c8673dcda19785f6f1259474c39941f5a5a0"
+    },
+    "Tests/HQ/reader/FullSourceReaderAcceptance.swift": {
+      "bytes": 6646,
+      "sha256": "143950278e6917cc87081235fa3e4104076a76514d78e049c6bc6399fdd2a690",
+      "git_blob": "26f73cec75b8bf6c8ace71f834bacacc95f5a31a"
+    },
+    "Tests/HQ/reader/FullSourceReaderStress.swift": {
+      "bytes": 23324,
+      "sha256": "bbe28c2d88dd9bc3e7ee920ca334d376b7bfe61f4fd1fe97f71ebb60b0b13c41",
+      "git_blob": "710ffb91ac35da4f351b08ea2bddabeb69fbf728"
+    },
+    "tools/hq-full-source-reader.py": {
+      "bytes": 18894,
+      "sha256": "bf94aa967570466b098978bb6247d2b03154d01b7ba14de1c4d9cc3a75604b6e",
+      "git_blob": "208b8e90647704567b7047fbd44c0db99fdf7c2c"
+    },
+    "Scripts/DataProfiles/miniTest10.seed.json": {
+      "bytes": 713,
+      "sha256": "1a2ec23062eeaa877af9a43af8ffcdd7a6260232e09757abfecb54b2bdac7f17",
+      "git_blob": "f24ac133ffe2bed5fa89c9cf8a5622a267eaaa05"
+    },
+    "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+      "bytes": 20564,
+      "sha256": "78c87e7207717134ff2721b6fe980f6676060f74f3250cb2bfd269986b131d1b",
+      "git_blob": "2cdd276360c833ca0e23c1653112015e4ed32099"
+    }
+  }
+}

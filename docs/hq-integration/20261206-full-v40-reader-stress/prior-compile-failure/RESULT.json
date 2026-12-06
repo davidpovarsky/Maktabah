@@ -1,0 +1,564 @@
+{
+  "observed_at": "2026-12-03T21:06:30.864411+00:00",
+  "source_sha": "fa1d8c5157d8b279e46e148a3481ef3d6638e55c",
+  "source_tree": "e413430e5e8dbc410894a3acbc7322a4a4b017c5",
+  "source_authority": "verified-export-receipt",
+  "source_receipt_sha256": "40983b9871bc01092194821e27b6b67cbd2108faffeab2a03fc25f4c4d2eb309",
+  "source_files": {
+    "Source/Core/Database/SQLiteDatabase.swift": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c",
+    "Source/Core/Database/ZstdShim.swift": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+    "Source/Otzaria/Core/String+OtzariaText.swift": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1",
+    "Source/Otzaria/Data/OtzariaSchema.swift": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d",
+    "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3",
+    "Source/Otzaria/Reading/OtzariaReadingUnit.swift": "f551d74b50c1b8f2949ce3eadf0133df865c5bf9f5c1a382a75fec37c3b3d372",
+    "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+    "Source/Otzaria/Reading/OtzariaLineAnchor.swift": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+    "Source/Otzaria/Reading/OtzariaReadingUnitService.swift": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe",
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+    "Tests/HQ/reader/FullSourceReaderStress.swift": "bbe28c2d88dd9bc3e7ee920ca334d376b7bfe61f4fd1fe97f71ebb60b0b13c41"
+  },
+  "host": "macOS-27.0-arm64-arm-64bit",
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "profile": "full-v40",
+  "source_pin": {
+    "assetBytes": 2129902636,
+    "assetID": 782942035,
+    "assetName": "seforim-schema7.db.zst.manifest.json",
+    "assetSHA256": "39a2b52129323ea53ac3629835c4721e25acff010a8fc971bf076a666a3b9587",
+    "counts": {
+      "book": 8259,
+      "line": 7925185,
+      "link": 7001824
+    },
+    "databaseBytes": 4355063808,
+    "databaseSHA256": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01",
+    "manifestAssetBytes": 589,
+    "manifestSHA256": "ab51577bad2f457e24ab5f28082ba830597951ab5738a39652dec821e1dff2e3",
+    "releaseID": 455390662,
+    "releaseTag": "v40-20261123094345",
+    "repository": "Otzaria/SeforimLibrary"
+  },
+  "source_pin_file_sha256": "78c87e7207717134ff2721b6fe980f6676060f74f3250cb2bfd269986b131d1b",
+  "database_sha256_before": "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01",
+  "books": [
+    {
+      "id": 103,
+      "title": "ברכות",
+      "lineCount": 2875,
+      "first": 0,
+      "middle": 1437,
+      "last": 2874,
+      "navigation": [
+        {
+          "index": 0,
+          "previous": null,
+          "next": 1
+        },
+        {
+          "index": 1437,
+          "previous": 1436,
+          "next": 1438
+        },
+        {
+          "index": 2874,
+          "previous": 2873,
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "title": "תהילים",
+      "lineCount": 2678,
+      "first": 0,
+      "middle": 1339,
+      "last": 2677,
+      "navigation": [
+        {
+          "index": 0,
+          "previous": null,
+          "next": 1
+        },
+        {
+          "index": 1339,
+          "previous": 1338,
+          "next": 1340
+        },
+        {
+          "index": 2677,
+          "previous": 2676,
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": 3152,
+      "title": "דרשות הר\"ן",
+      "lineCount": 528,
+      "first": 0,
+      "middle": 264,
+      "last": 527,
+      "navigation": [
+        {
+          "index": 0,
+          "previous": null,
+          "next": 1
+        },
+        {
+          "index": 264,
+          "previous": 263,
+          "next": 265
+        },
+        {
+          "index": 527,
+          "previous": 526,
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": 5869,
+      "title": "דור המלקטים על אורח חיים",
+      "lineCount": 190453,
+      "first": 0,
+      "middle": 95226,
+      "last": 190452,
+      "navigation": [
+        {
+          "index": 0,
+          "previous": null,
+          "next": 1
+        },
+        {
+          "index": 95226,
+          "previous": 95225,
+          "next": 95227
+        },
+        {
+          "index": 190452,
+          "previous": 190451,
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": 6049,
+      "title": "אספקלריה אותיות א - מ",
+      "lineCount": 135957,
+      "first": 0,
+      "middle": 67978,
+      "last": 135956,
+      "navigation": [
+        {
+          "index": 0,
+          "previous": null,
+          "next": 1
+        },
+        {
+          "index": 67978,
+          "previous": 67977,
+          "next": 67979
+        },
+        {
+          "index": 135956,
+          "previous": 135955,
+          "next": null
+        }
+      ]
+    },
+    {
+      "id": 8042,
+      "title": "דור המלקטים על יורה דעה",
+      "lineCount": 118905,
+      "first": 0,
+      "middle": 59452,
+      "last": 118904,
+      "navigation": [
+        {
+          "index": 0,
+          "previous": null,
+          "next": 1
+        },
+        {
+          "index": 59452,
+          "previous": 59451,
+          "next": 59453
+        },
+        {
+          "index": 118904,
+          "previous": 118903,
+          "next": null
+        }
+      ]
+    }
+  ],
+  "zstd": {
+    "path": "/opt/homebrew/Cellar/zstd/1.6.0/lib/libzstd.1.6.0.dylib",
+    "sha256": "91b46027de259efcb7c77c3fd1c482304912d501edf360d1364c9f346bc80ad7",
+    "version": "1.6.0"
+  },
+  "owned_fixture": "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/build/full-v40-cd34c928686c",
+  "boundaries": [
+    "original Reader log strings printed; signpost boundary is a no-op",
+    "unused legacy SQLite compressed-column API fails if called; original dictionary decoder is executed"
+  ],
+  "native_ui_executed": 0,
+  "physical_device_executed": 0,
+  "command": [
+    "/usr/bin/swiftc",
+    "-parse-as-library",
+    "-swift-version",
+    "6",
+    "-Xfrontend",
+    "-strict-concurrency=complete",
+    "-O",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/Source/Core/Database/SQLiteDatabase.swift",
+    "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/Source/Core/Database/ZstdShim.swift",
+    "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/Source/Otzaria/Core/OtzariaSQLiteError.swift",
+    "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+    "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/Source/Otzaria/Core/String+OtzariaText.swift",
+    "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/Source/Otzaria/Data/OtzariaSchema.swift",
+    "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift",
+    "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/Source/Otzaria/Reading/OtzariaReadingUnit.swift",
+    "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift",
+    "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/Source/Otzaria/Reading/OtzariaLineAnchor.swift",
+    "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/Source/Otzaria/Reading/OtzariaReadingUnitService.swift",
+    "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/Tests/HQ/sqlite/UnusedZstdBoundary.swift",
+    "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/Tests/HQ/reader/FullSourceReaderStress.swift",
+    "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/build/full-v40-cd34c928686c/OriginalReadingUnitSideCache.swift",
+    "-Xlinker",
+    "/opt/homebrew/Cellar/zstd/1.6.0/lib/libzstd.1.6.0.dylib",
+    "-o",
+    "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/build/full-v40-cd34c928686c/full-reader"
+  ],
+  "driver_sha256": "bf94aa967570466b098978bb6247d2b03154d01b7ba14de1c4d9cc3a75604b6e",
+  "optimization": "speed",
+  "original_stage_logging": true,
+  "timing_boundary": "Original source stress on Darwin; service/SQL cancellation only; Windows working set when available; no MainActor/UIKit/p95/device acceptance",
+  "scenario": "stress-only",
+  "cache_class_extraction": {
+    "source": "Source/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift",
+    "source_sha256": "97e6f7609fa766aae2654150b721c5e85e40b718d7b5ca68c279c28c52225710",
+    "extracted_sha256": "ba5f2e5607476d73f54c0c1cbb05f4462d1736659106eeb4b4d84302ca146537",
+    "boundary": "Complete unchanged class before original app bridge extension; no bridge/UI compiled"
+  },
+  "cache_books": [
+    {
+      "id": 16,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 18,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 19,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 20,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 21,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 22,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 23,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 24,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 26,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 27,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 31,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 40,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 41,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 42,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 43,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 44,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 45,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 46,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 47,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 48,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 49,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 50,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 52,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 53,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 54,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 55,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 56,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 57,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 58,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 59,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 60,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 61,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 62,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 64,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 65,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 66,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 67,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 68,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 69,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 70,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 71,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 72,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 73,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 74,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 75,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 76,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 77,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 78,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 79,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 80,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 81,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 82,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 83,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 84,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 85,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 86,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 87,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 88,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 89,
+      "first": 0,
+      "middle": 0
+    },
+    {
+      "id": 90,
+      "first": 0,
+      "middle": 0
+    }
+  ],
+  "heavy_target": {
+    "bookID": 8042,
+    "focusLineIndex": 26166,
+    "sourceUTF16Length": 8307947,
+    "unitEndLineIndex": 52331,
+    "unitID": "toc:1948815",
+    "unitRowCount": 52332,
+    "unitStartLineIndex": 0
+  },
+  "compile_timeout_seconds": 600,
+  "compile_timed_out": false,
+  "compile_exit": 1,
+  "status": "COMPILE_FAILED"
+}

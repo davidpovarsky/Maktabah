@@ -1,0 +1,20 @@
+{
+  "observed_utc": "2026-12-06T15:26:29.325025+00:00",
+  "owner": "/root/core_search",
+  "base_sha": "08452d5555c32108d2fe3a38910d0d52f61931d7",
+  "native_driver_recovered_byte_exact": {
+    "original": "/Users/m1/builds/Maktabah-fa1d8c51-final01-reader/tools/hq-full-source-reader.py",
+    "restored": "tools/hq-full-source-reader-native.py",
+    "sha256": "bf94aa967570466b098978bb6247d2b03154d01b7ba14de1c4d9cc3a75604b6e"
+  },
+  "fixture_recovery": {
+    "previous_export_sha256": "bbe28c2d88dd9bc3e7ee920ca334d376b7bfe61f4fd1fe97f71ebb60b0b13c41",
+    "compiler_repair": "Move deliberately blocking start barrier into explicitly synchronous Sendable operation, then pass same operation to Task.detached. No timeout, assertion, SQL, or workload changed."
+  },
+  "scope": "Original Swift Reader/SQLite/ZSTD source stress on retained immutable full-v40 corpus; no UI or physical-device acceptance",
+  "preparation": "Native03Dec venv is no longer present; independent Python zstandard oracle recreated in owned venv at recorded pinned version. Original driver code retained byte-exact.",
+  "profile": "Current084 source_database and catalog_targets.retainedChapter equal original03Dec profile data. Current profile input retained unchanged.",
+  "prior_runtime_count": 0,
+  "status": "PREPARED_NO_NEW_RUNTIME_YET",
+  "sources_unchanged": true
+}

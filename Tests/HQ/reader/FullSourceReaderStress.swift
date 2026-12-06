@@ -131,10 +131,17 @@ private struct CacheSnapshot: Codable, Sendable {
         let first: Int
         let middle: Int
     }
+    struct HeavyTarget: Decodable, Sendable {
+        let bookID: Int
+        let focusLineIndex: Int
+        let unitID: String?
+        let unitRowCount: Int?
+    }
     struct Input: Decodable, Sendable {
         let uri: String
         let books: [Book]
         let cacheBooks: [Book]
+        let heavyTarget: HeavyTarget?
     }
     struct Sample: Codable, Sendable {
         let name: String
@@ -308,20 +315,33 @@ private struct CacheSnapshot: Codable, Sendable {
             try save()
 
             let preStart = DispatchSemaphore(value: 0)
-            let preCancelled = Task.detached { () throws -> Bool in
+            // The deliberate blocking start barrier belongs to this synchronous
+            // test operation; the Task supplies cancellation to the original reader.
+            let preCancelledRead: @Sendable () throws -> Bool = {
                 _ = preStart.wait(timeout: .now() + 10)
                 return try shared.reader.readingUnit(bookId: 28, containingLineIndex: 0, mode: .line) != nil
             }
+            let preCancelled = Task.detached(operation: preCancelledRead)
             preCancelled.cancel(); preStart.signal()
             do { _ = try await preCancelled.value; throw StressFailure(description: "pre-cancelled task returned content") }
             catch is CancellationError { report.preCancelledOutcome = "CancellationError; no content returned" }
 
             let heavyOwner = try Owner(uri: input.uri)
-            guard let heavy = try heavyOwner.reader.descriptor(bookId: 5869,
-                containingLineIndex: 95_380, mode: .chapter) else {
+            // Retain the original v32 target for legacy callers; the driver
+            // supplies the exact catalog-pinned chapter for newer corpora.
+            let target = input.heavyTarget ?? HeavyTarget(bookID: 5869,
+                focusLineIndex: 95_380, unitID: nil, unitRowCount: nil)
+            guard let heavy = try heavyOwner.reader.descriptor(bookId: target.bookID,
+                containingLineIndex: target.focusLineIndex, mode: .chapter) else {
                 throw StressFailure(description: "pinned large source chapter missing")
             }
             try require(heavy.sourceLineIndices.count >= 50_000, "large workload unexpectedly changed")
+            if let unitID = target.unitID {
+                try require(heavy.id == unitID, "pinned large source chapter identity changed")
+            }
+            if let rows = target.unitRowCount {
+                try require(heavy.sourceLineIndices.count == rows, "pinned large source row count changed")
+            }
             // Warm schema/dictionary setup, then cancel after real rows and VM
             // instructions in the large source fetch, without sqlite3_interrupt.
             _ = try heavyOwner.reader.readingUnit(bookId: 28, containingLineIndex: 0, mode: .line)
