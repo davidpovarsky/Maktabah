@@ -1,0 +1,23 @@
+{
+  "before_bytes": 9844260864,
+  "child_pid": null,
+  "derived": "/Users/m1/caches/managed/derived/c9ddd52597021abd30875114",
+  "elapsed_seconds": 2.2896,
+  "estimate_incremental_bytes": 0,
+  "exit_code": 1,
+  "finished": "2026-12-06T21:47:10.109549+00:00",
+  "free_bytes_after": 9841922048,
+  "job_key": "c9ddd52597021abd30875114",
+  "owner": "/root/build_release",
+  "package_key": "bcdb0ba865c817de762d7c88",
+  "packages": "/Users/m1/caches/managed/packages/bcdb0ba865c817de762d7c88",
+  "pid": 78651,
+  "profile": "glog-original-generator-native02-e4c21e0a",
+  "project": "Maktabah / Otzaria",
+  "scope": "Exact original CocoaPods glog producer plus actual27.2 failed-command delta only; no full app/UI/link ownership credit",
+  "sources": "/Users/m1/caches/managed/sources/c9ddd52597021abd30875114",
+  "started": "2026-12-06T21:47:07.819837+00:00",
+  "state": "finished",
+  "workspace": "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source",
+  "workspace_lock_key": "86333baadc4c746fc058d3a7.workspace.lock"
+}

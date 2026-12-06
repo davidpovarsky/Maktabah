@@ -1,0 +1,270 @@
+diff --git a/Podfile b/Podfile
+index 710efa235..314212a9c 100644
+--- a/Podfile
++++ b/Podfile
+@@ -1,4 +1,5 @@
+ require_relative 'Scripts/CI/system-extension-pods'
++require_relative 'Scripts/CI/glog-textual-headers'
+ 
+ ENV['RCT_NEW_ARCH_ENABLED'] = '1'
+ 
+diff --git a/Scripts/CI/glog-textual-headers.rb b/Scripts/CI/glog-textual-headers.rb
+new file mode 100644
+index 000000000..c8677c5ec
+--- /dev/null
++++ b/Scripts/CI/glog-textual-headers.rb
+@@ -0,0 +1,70 @@
++# Preserve glog 0.3.5's namespace-scoped textual includes in the original
++# CocoaPods module-map generator. No dependency header or generated map is edited.
++require 'cocoapods'
++require 'digest'
++
++module MaktabahGlogTextualHeaders
++  HEADERS = {
++    'log_severity.h' => '4d208e76bfd345e6b198ccb24a864bc11bb3a151d13964caeb4fb9fcd81feeb6',
++    'logging.h' => '1944e35b4e6cbfcff30a6bb529eac8afd0fc6fafff669d1ea6b7acf58715b5f8',
++    'raw_logging.h' => '6b3983c4060871e11b8d07d6be67dc98e1a531f7140dbdb827a1e4064cc9397e',
++    'stl_logging.h' => '89e50e53b13c55ac22b80aa042e1a165667173fa9c3cc76f247f727f0199bdda',
++    'vlog_is_on.h' => '92a505b7cb93e0b0eccaf766564123eafccea5c122f7ca2f5f50bbfb95e01c7a'
++  }.freeze
++  PRODUCERS = {
++    'third-party-podspecs/glog.podspec' => 'e3cc7c91f410be121dd1cdb9609ac3af2cd7aaaea084ab9606de3f686eda2533',
++    'scripts/ios-configure-glog.sh' => '710ca5c73b626067b69a2e24a75681cb830d32fb5e2bf7938b55009da13c97b4'
++  }.freeze
++  TEXTUAL = %w[log_severity.h vlog_is_on.h].freeze
++  SOURCE = { 'git' => 'https://github.com/google/glog.git', 'tag' => 'v0.3.5' }.freeze
++  SOURCE_FILES = %w[src/glog/*.h src/demangle.cc src/logging.cc src/raw_logging.cc
++                    src/signalhandler.cc src/symbolize.cc src/utilities.cc src/vlog_is_on.cc].freeze
++
++  def self.require!(condition, message)
++    raise "Original glog module-map input changed: #{message}" unless condition
++  end
++
++  def self.regular_bytes!(path, expected)
++    require!(path.file? && !path.symlink? && path.realpath == path.expand_path, path.to_s)
++    raw = path.binread
++    require!(Digest::SHA256.hexdigest(raw) == expected, path.to_s)
++    raw
++  end
++
++  def self.headers(target)
++    spec = target.root_spec
++    attributes = spec.to_hash
++    require!(Pod::VERSION == '1.17.0', 'CocoaPods version')
++    require!(spec.name == 'glog' && spec.version.to_s == '0.3.5' &&
++             attributes.fetch('source').transform_keys(&:to_s) == SOURCE, 'source Git/tag')
++    require!(target.product_module_name == 'glog' && !target.build_as_framework? &&
++             attributes.fetch('module_name') == 'glog' &&
++             attributes.fetch('header_dir') == 'glog' &&
++             attributes.fetch('source_files') == SOURCE_FILES, 'original static module/header declaration')
++    pod_root = target.sandbox.pod_dir('glog').expand_path
++    require!(pod_root.directory? && !pod_root.symlink? && pod_root.realpath == pod_root, 'pod root')
++    declaration_root = pod_root.join('src/glog')
++    require!(declaration_root.directory? && declaration_root.realpath == declaration_root, 'declaration root')
++    require!(declaration_root.children.select { |p| p.extname == '.h' }.map { |p| p.basename.to_s }.sort ==
++             HEADERS.keys.sort, 'complete exported header inventory')
++    HEADERS.each { |name, sha| regular_bytes!(declaration_root.join(name), sha) }
++    rn = target.sandbox.root.parent.join('Vendor/SefariaMobile/Upstream/node_modules/react-native')
++    PRODUCERS.each { |name, sha| regular_bytes!(rn.join(name), sha) }
++    # Both fragments deliberately acquire google's namespace and integer typedefs
++    # from logging.h. A separate inferred module import is invalid at that point.
++    TEXTUAL.map { |name| Pod::Generator::ModuleMap::Header.new("glog/#{name}", nil, nil, true) }
++  end
++
++  module Generator
++    def initialize(target)
++      super
++      if target.respond_to?(:root_spec) && target.root_spec.name == 'glog'
++        headers.concat(MaktabahGlogTextualHeaders.headers(target))
++      end
++    end
++  end
++end
++
++unless Pod::Generator::ModuleMap.ancestors.include?(MaktabahGlogTextualHeaders::Generator)
++  Pod::Generator::ModuleMap.prepend(MaktabahGlogTextualHeaders::Generator)
++end
+diff --git a/Scripts/CI/prepared_native_host_source.py b/Scripts/CI/prepared_native_host_source.py
+index e381b50b3..a47cfa383 100644
+--- a/Scripts/CI/prepared_native_host_source.py
++++ b/Scripts/CI/prepared_native_host_source.py
+@@ -34,6 +34,7 @@ REACT_GENERATORS = {
+     "node_modules/react-native/scripts/cocoapods/utils.rb": "fbfc6134fcd70219565865d3bd3f3d16cd523e39fb34cc4da3fe2a9d83880f5f",
+ }
+ PRODUCERS = (HQ, "Scripts/CI/original_expo_provider_generation.py",
++             "Scripts/CI/glog-textual-headers.rb",
+              "Scripts/CI/hq-original-editor-distribution.py",
+              "Scripts/CI/hq-original-editor-ruby-context.rb", "Scripts/CI/hq-original-editor-app-target.rb",
+              "Podfile", LOCK, INPUTS)
+diff --git a/Scripts/CI/reviewed_selected15_vendor.py b/Scripts/CI/reviewed_selected15_vendor.py
+index d0586792d..3a0f629e5 100644
+--- a/Scripts/CI/reviewed_selected15_vendor.py
++++ b/Scripts/CI/reviewed_selected15_vendor.py
+@@ -66,7 +66,8 @@ LOCAL_RELEASE_INPUTS = [
+     "Scripts/CI/original_editor_application_ownership.py",
+     "Scripts/CI/local-application-sdk-ownership-review-f34d0ffe.json",
+     "Scripts/CI/prepared_native_host_source.py",
+-    "Scripts/CI/original_expo_provider_generation.py"
++    "Scripts/CI/original_expo_provider_generation.py",
++    "Scripts/CI/glog-textual-headers.rb"
+ ]
+ 
+ 
+diff --git a/Scripts/CI/test-glog-textual-headers.rb b/Scripts/CI/test-glog-textual-headers.rb
+new file mode 100644
+index 000000000..d8fecc020
+--- /dev/null
++++ b/Scripts/CI/test-glog-textual-headers.rb
+@@ -0,0 +1,119 @@
++#!/usr/bin/env ruby
++# Focused original-CocoaPods generator controls; no app/runtime acceptance.
++require 'cocoapods'
++require 'json'
++require 'pathname'
++require 'fileutils'
++require 'tmpdir'
++require 'digest'
++
++input = Pathname.new(ARGV.fetch(0)).realpath
++output = Pathname.new(ARGV.fetch(1)).realpath
++helper = Pathname.new(ARGV.fetch(2)).realpath
++Sandbox = Struct.new(:root) do
++  def pod_dir(name); root.join(name); end
++end
++Target = Struct.new(:root_spec, :sandbox, :product_module_name, :framework, :umbrella_header_path) do
++  def build_as_framework?; framework; end
++end
++def target(root)
++  spec = Pod::Specification.from_file(root.join('Pods/Local Podspecs/glog.podspec.json'))
++  Target.new(spec, Sandbox.new(root.join('Pods')), 'glog', false,
++             root.join('Pods/Target Support Files/glog/glog-umbrella.h'))
++end
++original_initializer = Pod::Generator::ModuleMap.instance_method(:initialize)
++original_target = target(input)
++original = Pod::Generator::ModuleMap.new(original_target).generate
++raise 'Original CocoaPods map differs from captured HQ09 map' unless
++  original == input.join('Pods/Target Support Files/glog/glog.modulemap').binread
++require helper.to_s
++
++results = []
++check = lambda do |name, &body|
++  begin
++    body.call
++    results << { name: name, status: 'PASS' }
++  rescue Exception => e
++    results << { name: name, status: 'FAIL', error: "#{e.class}: #{e.message}" }
++  end
++end
++raise_unless = lambda { |value, reason| raise reason unless value }
++candidate = Pod::Generator::ModuleMap.new(original_target).generate
++expected = original.sub('  umbrella header "glog-umbrella.h"',
++  "  umbrella header \"glog-umbrella.h\"\n  textual header \"glog/log_severity.h\"\n  textual header \"glog/vlog_is_on.h\"")
++check.call('exact_original_generator_two_textual_headers_only') {
++  raise_unless.call(candidate == expected, 'Non-textual map byte changed')
++}
++check.call('all_original_umbrella_exports_and_inference_preserved') {
++  raise_unless.call(candidate.lines.reject { |l| l.include?('  textual header ') }.join == original,
++                    'Original map was weakened')
++}
++check.call('original_dependency_headers_unchanged') {
++  MaktabahGlogTextualHeaders::HEADERS.each { |name, sha|
++    raise_unless.call(Digest::SHA256.file(input.join('Pods/glog/src/glog', name)).hexdigest == sha, name)
++  }
++}
++check.call('other_pod_generation_unchanged') {
++  t = target(input)
++  t.root_spec.name = 'OtherPod'
++  t.product_module_name = 'OtherPod'
++  plain = Pod::Generator::ModuleMap.allocate
++  original_initializer.bind(plain).call(t)
++  raise_unless.call(Pod::Generator::ModuleMap.new(t).generate == plain.generate, 'Other Pod changed')
++}
++check.call('repeat_generation_has_no_duplicate_entries') {
++  3.times { raise_unless.call(Pod::Generator::ModuleMap.new(original_target).generate == candidate, 'Duplicate') }
++}
++negative = lambda do |name, mutation|
++  check.call(name) {
++    Dir.mktmpdir('glog-control-', output.to_s) do |temporary|
++      root = Pathname.new(temporary).realpath
++      FileUtils.cp_r(input.children.map(&:to_s), root)
++      t = target(root)
++      mutation.call(root, t)
++      failed = false
++      begin
++        Pod::Generator::ModuleMap.new(t).generate
++      rescue RuntimeError => e
++        failed = e.message.start_with?('Original glog module-map input changed:')
++      end
++      raise 'Changed input was admitted' unless failed
++    end
++  }
++end
++negative.call('wrong_glog_version_rejected', ->(_r,t) { t.root_spec.version = '0.3.6' })
++negative.call('wrong_git_pin_rejected', ->(_r,t) { t.root_spec.source = {git: 'https://github.com/google/glog.git', tag: 'v0.4.0'} })
++negative.call('wrong_remote_rejected', ->(_r,t) { t.root_spec.source = {git: 'https://example.invalid/glog.git', tag: 'v0.3.5'} })
++negative.call('framework_context_rejected', ->(_r,t) { t.framework = true })
++negative.call('wrong_module_name_rejected', ->(_r,t) { t.product_module_name = 'glogOther' })
++negative.call('changed_header_declaration_rejected', ->(_r,t) { t.root_spec.header_dir = 'other' })
++negative.call('changed_source_glob_rejected', ->(_r,t) { t.root_spec.source_files = ['src/**/*.h'] })
++MaktabahGlogTextualHeaders::HEADERS.each_key do |name|
++  negative.call("changed_#{name}_rejected", ->(r,_t) { r.join('Pods/glog/src/glog',name).open('ab') { |f| f.write("\n") } })
++end
++negative.call('missing_textual_header_rejected', ->(r,_t) { r.join('Pods/glog/src/glog/log_severity.h').unlink })
++negative.call('extra_public_header_rejected', ->(r,_t) { r.join('Pods/glog/src/glog/new.h').write("// drift\n") })
++negative.call('aliased_header_rejected', ->(r,_t) {
++  p=r.join('Pods/glog/src/glog/log_severity.h'); q=p.sub_ext('.retained');p.rename(q);p.make_symlink(q.basename)
++})
++negative.call('aliased_pod_root_rejected', ->(r,_t) {
++  p=r.join('Pods/glog');q=r.join('Pods/glog-retained');p.rename(q);p.make_symlink(q.basename)
++})
++MaktabahGlogTextualHeaders::PRODUCERS.each_key do |name|
++  negative.call("changed_#{File.basename(name)}_producer_rejected", ->(r,_t) {
++    r.join('Vendor/SefariaMobile/Upstream/node_modules/react-native',name).open('ab') { |f| f.write("\n") }
++  })
++end
++output.join('original.modulemap').binwrite(original)
++output.join('candidate.modulemap').binwrite(candidate)
++result = {
++  scope: 'FOCUSED_ORIGINAL_COCOAPODS_GENERATOR_ONLY', original_cocoapods: Pod::VERSION,
++  helper_sha256: Digest::SHA256.file(helper).hexdigest,
++  original_map_sha256: Digest::SHA256.hexdigest(original),
++  candidate_map_sha256: Digest::SHA256.hexdigest(candidate),
++  controls: results, passed: results.count { |x| x[:status] == 'PASS' },
++  failed: results.count { |x| x[:status] != 'PASS' }, app_acceptance: false, binary_ownership_acceptance: false
++}
++output.join('GENERATOR-RESULT.json').write(JSON.pretty_generate(result)+"\n")
++puts JSON.generate(result)
++exit(result[:failed] == 0 ? 0 : 1)
+diff --git a/Scripts/CI/test-prepared-native-host-source.py b/Scripts/CI/test-prepared-native-host-source.py
+index 4f5e8506f..56eb43fd9 100644
+--- a/Scripts/CI/test-prepared-native-host-source.py
++++ b/Scripts/CI/test-prepared-native-host-source.py
+@@ -245,6 +245,28 @@ class PreparedControls(unittest.TestCase):
+     def verify(self):
+         return H.verify(self.f.root, self.f.config, self.f.report)
+ 
++    def test_glog_modulemap_producer_identity_is_required(self):
++        import ast
++        name = "Scripts/CI/glog-textual-headers.rb"
++        self.assertIn(name, H.PRODUCERS)
++        module = ast.parse((CI / "reviewed_selected15_vendor.py").read_text())
++        local_inputs = next(ast.literal_eval(node.value) for node in module.body
++            if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name)
++                and target.id == "LOCAL_RELEASE_INPUTS" for target in node.targets))
++        self.assertIn(name, local_inputs)
++        self.capture()
++        self.verify()
++        path = self.f.root / name
++        raw = path.read_bytes()
++        path.write_bytes(raw + b"\n# changed producer\n")
++        with self.assertRaisesRegex(RuntimeError, "Prepared producer source changed"):
++            self.verify()
++        path.write_bytes(raw)
++        path.unlink()
++        with self.assertRaisesRegex(RuntimeError, "Missing or aliased original prepared input"):
++            self.verify()
++        path.write_bytes(raw)
++
+     def test_exact_original_outputs_and_failed_parent_stay_source_only(self):
+         self.capture()
+         self.assertEqual(self.verify(), {(" M " if p in H.TRACKED else "?? ") + p for p in H.OUTPUTS})

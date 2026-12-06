@@ -1,0 +1,105 @@
+{
+  "scope": "FOCUSED_ORIGINAL_COCOAPODS_GENERATOR_ONLY",
+  "original_cocoapods": "1.17.0",
+  "helper_sha256": "ed41e4f5d1c25e822e5e2cc892d28e0ea3a9fe5b9493a2e4c4036167259ccdc0",
+  "original_map_sha256": "9e2d2fbdb79709f7701779584d989129b0137fdd60a6bbef9ec6754d43361743",
+  "candidate_map_sha256": "76cfa2c989e9cf17c3d3a140c6d00f00f883c6fb76cc59433cc2cec8ac4f85aa",
+  "controls": [
+    {
+      "name": "exact_original_generator_two_textual_headers_only",
+      "status": "PASS"
+    },
+    {
+      "name": "all_original_umbrella_exports_and_inference_preserved",
+      "status": "PASS"
+    },
+    {
+      "name": "original_dependency_headers_unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "other_pod_generation_unchanged",
+      "status": "PASS"
+    },
+    {
+      "name": "repeat_generation_has_no_duplicate_entries",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_glog_version_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_git_pin_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_remote_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "framework_context_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "wrong_module_name_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "changed_header_declaration_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "changed_source_glob_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "changed_log_severity.h_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "changed_logging.h_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "changed_raw_logging.h_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "changed_stl_logging.h_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "changed_vlog_is_on.h_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "missing_textual_header_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "extra_public_header_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "aliased_header_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "aliased_pod_root_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "changed_glog.podspec_producer_rejected",
+      "status": "PASS"
+    },
+    {
+      "name": "changed_ios-configure-glog.sh_producer_rejected",
+      "status": "PASS"
+    }
+  ],
+  "passed": 23,
+  "failed": 0,
+  "app_acceptance": false,
+  "binary_ownership_acceptance": false
+}

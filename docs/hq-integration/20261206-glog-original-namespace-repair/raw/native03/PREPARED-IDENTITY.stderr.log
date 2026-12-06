@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test-prepared-native-host-source.py", line 27, in <module>
+    EXPO_PACKET = json.loads((CI / "fixtures/original-expo-provider-generation.json").read_bytes())
+                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/fixtures/original-expo-provider-generation.json'

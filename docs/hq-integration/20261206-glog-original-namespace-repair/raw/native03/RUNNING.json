@@ -1,0 +1,18 @@
+{
+  "child_pid": null,
+  "derived": "/Users/m1/caches/managed/derived/f180b3b17531cefa4ac3996b",
+  "estimate_incremental_bytes": 536870912,
+  "job_key": "f180b3b17531cefa4ac3996b",
+  "owner": "/root/build_release",
+  "package_key": "bcdb0ba865c817de762d7c88",
+  "packages": "/Users/m1/caches/managed/packages/bcdb0ba865c817de762d7c88",
+  "pid": 79225,
+  "profile": "glog-original-probe-native03-e4c21e0a",
+  "project": "Maktabah / Otzaria",
+  "scope": "Namespace/API import proof using the unchanged Swift PCM driver; reuse prior23 generator controls and successful glog PCM",
+  "sources": "/Users/m1/caches/managed/sources/f180b3b17531cefa4ac3996b",
+  "started": "2026-12-06T21:50:11.877761+00:00",
+  "state": "running",
+  "workspace": "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source",
+  "workspace_lock_key": "86333baadc4c746fc058d3a7.workspace.lock"
+}

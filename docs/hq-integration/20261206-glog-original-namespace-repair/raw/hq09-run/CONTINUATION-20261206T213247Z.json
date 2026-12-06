@@ -1,0 +1,86 @@
+{
+  "acceptance": {
+    "full_app_build_pass": false,
+    "full_product_ui_pass": false,
+    "new_archive_or_upload": false,
+    "sdk_release_configs_pass": false,
+    "study22_pass": false
+  },
+  "active_runtime_directory": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-09",
+  "actual_process_snapshot": "  PID  PPID ELAPSED STAT COMMAND\n",
+  "at": "2026-12-06T21:32:47.835846+00:00",
+  "custody": {
+    "all_source_pins_and_copies_preserved": true,
+    "corrected_result_sha256": "c8d75d3f499fd79346fe97cbbab9f7ef8b40e9a581cbc302774b7cb4fb4a4b0f",
+    "git_commit": "32218fca0edc3e8ff7a2ae550aba4cedc330df41",
+    "initial_JS_precision_failure_preserved": true,
+    "mac1_root": "/Users/m1/builds/otz-pinned-sourcepackages-custody-e4c21e0a-01",
+    "packet": "docs/hq-integration/20261206-pinned-sourcepackages-custody",
+    "preserve_raw_integer_bytes": true,
+    "raw_source_sha256": "66d2fe915bb180d4c620990fe7792bb7f74532e0fc6ca71c1b856cef0679278f",
+    "retirement_authorized": false
+  },
+  "derived_data": {
+    "inode": 29752340,
+    "never_remove_or_rebind_while_live": true,
+    "normal_xcode_output_writes_active": true,
+    "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData"
+  },
+  "latest_compiler_observation": {
+    "at": "2026-12-06T21:26:32.497646+00:00",
+    "log_bytes": 13661066,
+    "observed_error_lines": 0,
+    "phase": "Real AI_Hanlin Swift compilation; no final pass"
+  },
+  "observed_free_bytes": 12752539648,
+  "owner": "/root/build_release",
+  "ownership": {
+    "build_release": "HQ/app/native/signing/TestFlight only",
+    "core_search": "Independent product cancellation source lane",
+    "reader_study": "Original two-provider derivation source review and refused-backend restoration repair outside consumer",
+    "root": "Integration, SDK ReleaseSimulator/ReleaseDevice, capacity, Asana/email, original archive selective recovery"
+  },
+  "prepared_branch": "otz/resume-native-7fb6edf9-e4c21e0a",
+  "prepared_source": "cfd745723ca6ed532b6c7b39e01c34c922bb42e1",
+  "product_source": "7fb6edf920506a163f27e6a94e6b95f9ef9f3c1f",
+  "release_plan": "Finish current HQ09 unchanged and preserve raw evidence/warm cache. Root will freeze all accepted latest source fixes. Reuse Xcode caches with fresh original source/preparation/native/UI gates; do not relabel cfd acceptance or start hosted/observer capture on superseded cfd.",
+  "remaining_native_inputs": {
+    "full_v40": "Original app-native production installer; no substitution from host managed DB; original fresh-install free-space requirement18112962912B preserved",
+    "provider_pack": "Authentic original sealer recovered by root; reader reviewing. No new package or observer credit yet. Bind actual future observations only to final reviewed source.",
+    "sdk_release": "Root owns original host-bound Mac2 Release configs;24Gi+4Gi cold capacity unchanged",
+    "study22": "Original19 actual13-inch iPad +3 separate iPhone +genuine embedded observer; bounded3-case11-inch selection is not acceptance"
+  },
+  "schema": "otzaria-build-lane-continuation/1",
+  "source08_evidence_commit": "38f90968eb4962ae39b1a01b672c8ad9f87e65cc",
+  "spec": {
+    "compilerRemainingBytes": 10737418240,
+    "environment": {
+      "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+      "GIT_ATTR_NOSYSTEM": "1",
+      "GIT_TERMINAL_PROMPT": "0",
+      "OTZARIA_STAGED_INPUTS": "/Users/m1/builds/otz-integration-release-82e3b3e5/original-hq-staged-inputs",
+      "PATH": "/opt/homebrew/opt/ruby@3.3/bin:/opt/homebrew/opt/node@22/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "PYTHONDONTWRITEBYTECODE": "1"
+    },
+    "expectedSHA": "cfd745723ca6ed532b6c7b39e01c34c922bb42e1",
+    "fullSourceResultPath": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/warm-source-preparation08/original-full-source-result.json",
+    "fullSourceResultSHA256": "d2f09c0a679af0bb2a8e42cf5a890851b909c826107121aa7d59772620eacfe6",
+    "initialPreparationGrowthBytes": 5368709120,
+    "localEngineArtifacts": "/Users/m1/builds/otz-integration-release-82e3b3e5/local-engine-artifacts",
+    "marginBytes": 4294967296,
+    "maximumElapsedSeconds": 9000,
+    "sourceReview": "64a775f59b9e38f1e1e35182d17fe1cb3d9279373e8a193bc45ad031598e0cc8",
+    "sourceReviewPath": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-review-plan05-7fb6edf9/REVIEW.json",
+    "workspace": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer"
+  },
+  "spec_sha256": "946780631e0ce5cf5300d001de411974f93cd3b70c83118b7a3b47348e6c8d1d",
+  "testflight": {
+    "group": "חברותא",
+    "group_id": "04958ecd-edac-4820-b277-8cc626e1ff64",
+    "last_independently_observed_build": "11301",
+    "new_build_number_allocated": false,
+    "observed_at": "2026-12-06T17:09:05Z",
+    "observed_status": "VALID,IN_BETA_TESTING,group relationship present"
+  },
+  "workspace": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer"
+}

@@ -1,0 +1,428 @@
+swift-driver version: 1.168.6 command_exit=0 log=build/hq-stage2/hanlin-sdk.log
+{"schema": "maktabah-hanlin-original-application-package-graph-v1", "mode": "application-v1", "repository": "https://github.com/davidpovarsky/hanlin-ai.git", "revision": "50b69740252c519d46a46ec0e766b17cf25c8064", "tree": "7d0e745996965a4adb1e2a0cab49ab79d3b7f820", "packageName": "HanlinSDK", "products": ["HanlinAgentCore", "HanlinApplication", "HanlinChatCore", "HanlinChatUI", "HanlinExternalBridge", "HanlinExternalBridgeUI", "HanlinHostContracts", "HanlinMiniAppsBridge", "HanlinMiniAppsPicker", "HanlinPlatformContracts", "HanlinPresentationKit", "HanlinRichUI", "HanlinScriptExtensions", "HanlinScriptUI", "HanlinTorahTools"], "contractSHA256": "982407501c642641a5cba81903634694d1f31854dd586821ff944af3d39d0e01", "originalInstallationSHA256": "2cb9689a13fb44d4ae45d7f52f613f2fa45b6fcaaff1f74665476b82c82a6863", "originalNativeInstallationSHA256": "8f0a9b2e8ccc67420ce08d2d55b421e02e2312b0dc514a7d376c9107bcab1ee6", "nativeManagedSourceSHA256": {"Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle": "6ec4f91b442f8c387f2ea339f503b5a39082878811806cb58179236d06323aed", "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json": "71c9d33ca106b100af05bbb627934736fc082bfcf2bb33c412ead9eb0c5840b5", "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist": "06a9c2c6630712a6761042823033448a59a6242cf6e93ddd57edabad88ff724b", "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt": "ecab392c89bea2ecf2153f046c9107dec788736ed800907c2c51ab353a5d4a06", "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": "7d5519c036d4bf4e354cb7419f7f15fcece3610bd10acd1fa414201aa99c8b60"}, "excludedInstallationMetadata": [".git", ".hanlin-sdk", "untracked SwiftPM cache members"], "acceptance": "ORIGINAL_INSTALLATION_AND_PHYSICAL_SOURCE_INVENTORY_ONLY", "nativeAcceptance": false, "originalAppAdmission": false}
+command_exit=0 log=build/hq-stage2/react-source-checkout.log
+
+command_exit=0 log=build/hq-stage2/pinned-sharp-inputs.log
+{
+  "sharpVersion": "0.32.6",
+  "archive": "libvips-8.14.5-darwin-arm64v8.tar.br",
+  "sourceRepository": "lovell/sharp-libvips",
+  "releaseTag": "v8.14.5",
+  "transport": "original GitHub release API",
+  "originalSHA512Matched": true,
+  "sha512": "sha512-1QZzICfCJd4wAO0P6qmYI5e5VFMt9iCE4QgefI8VMMbdSzjIXA9L/ARN6pkMQPZ3h20Y9RtJ2W1skgCsvCIccw==",
+  "reusedVerifiedCache": true,
+  "normalNpmInstallAndIntegrityCheckUnchanged": true
+}
+{
+  "sharpVersion": "0.32.6",
+  "prebuildInstallVersion": "7.1.3",
+  "archive": "sharp-v0.32.6-napi-v7-darwin-arm64.tar.gz",
+  "sourceRepository": "lovell/sharp",
+  "releaseTag": "v0.32.6",
+  "provenanceAssetID": 126626443,
+  "transport": "original GitHub release API",
+  "pinnedArchiveSHA256Matched": true,
+  "sha256": "8004e60c1161f65977dd45455a8fa22687c0c387e1b57ef64b44bce2baf0085a",
+  "digestProvenance": "observed from the original API asset; not a publisher-provided digest",
+  "reusedVerifiedCache": true,
+  "normalPrebuildInstallUnchanged": true
+}
+command_exit=0 log=build/hq-stage2/npm-ci.log
+npm warn EBADENGINE Unsupported engine {
+npm warn EBADENGINE   package: 'link@0.1.5',
+npm warn EBADENGINE   required: { node: '> 0.4.x < 0.9.0' },
+npm warn EBADENGINE   current: { node: 'v22.23.5', npm: '10.9.9' }
+npm warn EBADENGINE }
+npm warn deprecated inflight@1.0.6: This module is not supported, and leaks memory. Do not use it. Check out lru-cache if you want a good and tested way to coalesce async requests by a key value, which is much more comprehensive and powerful.
+npm warn deprecated source-map-url@0.4.1: See https://github.com/lydell/source-map-url#deprecated
+npm warn deprecated @babel/plugin-proposal-nullish-coalescing-operator@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-nullish-coalescing-operator instead.
+npm warn deprecated @babel/plugin-proposal-class-properties@7.18.6: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-class-properties instead.
+npm warn deprecated rimraf@2.6.3: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated rimraf@2.7.1: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated urix@0.1.0: Please see https://github.com/lydell/urix#deprecated
+npm warn deprecated @humanwhocodes/config-array@0.13.0: Use @eslint/config-array instead
+npm warn deprecated rimraf@3.0.2: Rimraf versions prior to v4 are no longer supported
+npm warn deprecated resolve-url@0.2.1: https://github.com/lydell/resolve-url#deprecated
+npm warn deprecated @babel/plugin-proposal-optional-chaining@7.21.0: This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-optional-chaining instead.
+npm warn deprecated glob@7.2.3: Glob versions prior to v9 are no longer supported
+npm warn deprecated xmldom@0.1.31: Deprecated due to CVE-2021-21366 resolved in 0.5.0
+npm warn deprecated source-map-resolve@0.5.3: See https://github.com/lydell/source-map-resolve#deprecated
+npm warn deprecated @humanwhocodes/object-schema@2.0.3: Use @eslint/object-schema instead
+npm warn deprecated text-encoding@0.7.0: no longer maintained
+npm warn deprecated eslint@8.57.1: This version is no longer supported. Please see https://eslint.org/version-support for other options.
+npm warn deprecated core-js@2.6.12: core-js@<3.23.3 is no longer maintained and not recommended for usage due to the number of issues. Because of the V8 engine whims, feature detection in old core-js versions could cause a slowdown up to 100x even if nothing is polyfilled. Some versions have web compatibility issues. Please, upgrade your dependencies to the actual version of core-js.
+
+> ReaderApp@0.0.1 postinstall
+> patch-package
+
+patch-package 6.5.1
+Applying patches...
+react-native@0.81.6 ✔
+
+added 1782 packages, and audited 1783 packages in 15s
+
+245 packages are looking for funding
+  run `npm fund` for details
+
+114 vulnerabilities (4 low, 49 moderate, 35 high, 26 critical)
+
+To address issues that do not require attention, run:
+  npm audit fix
+
+To address all issues possible (including breaking changes), run:
+  npm audit fix --force
+
+Some issues need review, and may require choosing
+a different dependency.
+
+Run `npm audit` for details.
+command_exit=0 log=build/hq-stage2/native-script-permissions.log
+
+command_exit=0 log=build/hq-stage2/matching-embedded-bundle.log
+=================================================================================================
+From React Native 0.73, your project's Metro config should extend '@react-native/metro-config'
+or it will fail to build. Please copy the template at:
+https://github.com/react-native-community/template/blob/main/template/metro.config.js
+This warning will be removed in future (https://github.com/facebook/metro/issues/1018).
+=================================================================================================
+● Validation Warning:
+
+  Unknown option "watcher.unstable_workerThreads" with value false was found.
+  This is probably a typing mistake. Fixing it will remove this message.
+
+Copying 257 asset files
+Done copying assets
+command_exit=0 log=build/hq-stage2/pod-install.log
+Installing react-native-config (1.5.5)
+Installing react-native-netinfo (12.0.1)
+Installing react-native-render-html (6.3.4)
+Installing react-native-safe-area-context (5.7.0)
+Installing react-native-shake (6.8.5)
+Installing react-native-version-number (0.3.6)
+Installing react-native-webview (13.16.1)
+Generating Pods project
+Setting USE_HERMES build settings
+Setting REACT_NATIVE_PATH build settings
+Setting SWIFT_ACTIVE_COMPILATION_CONDITIONS build settings
+[Ccache]: Removing Ccache from CC, LD, CXX & LDPLUSPLUS build settings
+[SPM] Cleaning old SPM dependencies from Pods project
+[SPM] Adding SPM dependencies to Pods project
+[Privacy Manifest Aggregation] Appending aggregated reasons to existing PrivacyInfo.xcprivacy file.
+[Privacy Manifest Aggregation] Reading .xcprivacy files to aggregate all used Required Reason APIs.
+Setting CLANG_CXX_LANGUAGE_STANDARD to c++20 on /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Maktabah.xcodeproj
+
+==================== DEPRECATION NOTICE =====================
+Calling `pod install` directly is deprecated in React Native
+because we are moving away from Cocoapods toward alternative
+solutions to build the project.
+* If you are using Expo, please run:
+`npx expo run:ios`
+* If you are using the Community CLI, please run:
+`yarn ios`
+=============================================================
+
+Pod install took 116 [s] to run
+Integrating client project
+[Expo] Installing the build script for target Maktabah-iOS
+[Expo] Installing the build script for target MaktabahAction
+[Expo] Installing the build script for target MaktabahShare
+[Expo] Installing the build script for target MaktabahSpotlightPreview
+[Expo] Installing the build script for target MaktabahSystemIntents
+[Expo] Installing the build script for target Maktabah-iOSNativeTests
+Pod installation complete! There are 121 dependencies from the Podfile and 131 total pods installed.
+[Expo] Adding '[Expo Autolinking] Run Codegen with autolinking' build phase to ReactCodegen
+
+[!] [!] Xcodeproj doesn't know about the following attributes {"dstSubfolder"=>"PlugIns"} for the 'PBXCopyFilesBuildPhase' isa.
+If this attribute was generated by Xcode please file an issue: https://github.com/CocoaPods/Xcodeproj/issues/new
+
+[!] [!] Xcodeproj doesn't know about the following attributes {"dstSubfolder"=>"PlugIns"} for the 'PBXCopyFilesBuildPhase' isa.
+If this attribute was generated by Xcode please file an issue: https://github.com/CocoaPods/Xcodeproj/issues/new
+
+[!] The `Maktabah-iOS [Debug]` target overrides the `OTHER_CFLAGS` build setting defined in `Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS.debug.xcconfig'. This can lead to problems with the CocoaPods installation
+
+[!] The `Maktabah-iOS [Debug]` target overrides the `CLANG_CXX_LANGUAGE_STANDARD` build setting defined in `Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS.debug.xcconfig'. This can lead to problems with the CocoaPods installation
+
+[!] The `Maktabah-iOS [Release]` target overrides the `OTHER_CFLAGS` build setting defined in `Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS.release.xcconfig'. This can lead to problems with the CocoaPods installation
+
+[!] The `Maktabah-iOS [Release]` target overrides the `CLANG_CXX_LANGUAGE_STANDARD` build setting defined in `Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS.release.xcconfig'. This can lead to problems with the CocoaPods installation
+
+[!] The `MaktabahSystemIntents [Debug]` target overrides the `CLANG_CXX_LANGUAGE_STANDARD` build setting defined in `Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSystemIntents/Pods-Maktabah-iOS-MaktabahSystemIntents.debug.xcconfig'. This can lead to problems with the CocoaPods installation
+
+[!] The `MaktabahSystemIntents [Release]` target overrides the `CLANG_CXX_LANGUAGE_STANDARD` build setting defined in `Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSystemIntents/Pods-Maktabah-iOS-MaktabahSystemIntents.release.xcconfig'. This can lead to problems with the CocoaPods installation
+
+[!] The `MaktabahAction [Debug]` target overrides the `CLANG_CXX_LANGUAGE_STANDARD` build setting defined in `Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahAction/Pods-Maktabah-iOS-MaktabahAction.debug.xcconfig'. This can lead to problems with the CocoaPods installation
+
+[!] The `MaktabahAction [Release]` target overrides the `CLANG_CXX_LANGUAGE_STANDARD` build setting defined in `Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahAction/Pods-Maktabah-iOS-MaktabahAction.release.xcconfig'. This can lead to problems with the CocoaPods installation
+
+[!] The `MaktabahSpotlightPreview [Debug]` target overrides the `CLANG_CXX_LANGUAGE_STANDARD` build setting defined in `Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSpotlightPreview/Pods-Maktabah-iOS-MaktabahSpotlightPreview.debug.xcconfig'. This can lead to problems with the CocoaPods installation
+
+[!] The `MaktabahSpotlightPreview [Release]` target overrides the `CLANG_CXX_LANGUAGE_STANDARD` build setting defined in `Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSpotlightPreview/Pods-Maktabah-iOS-MaktabahSpotlightPreview.release.xcconfig'. This can lead to problems with the CocoaPods installation
+
+[!] The `MaktabahShare [Debug]` target overrides the `CLANG_CXX_LANGUAGE_STANDARD` build setting defined in `Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahShare/Pods-Maktabah-iOS-MaktabahShare.debug.xcconfig'. This can lead to problems with the CocoaPods installation
+
+[!] The `MaktabahShare [Release]` target overrides the `CLANG_CXX_LANGUAGE_STANDARD` build setting defined in `Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahShare/Pods-Maktabah-iOS-MaktabahShare.release.xcconfig'. This can lead to problems with the CocoaPods installation
+
+[!] AppAuth has been deprecated
+
+[!] GTMAppAuth has been deprecated
+
+[!] GoogleSignIn has been deprecated
+
+[!] hermes-engine has added 1 script phase. Please inspect before executing a build. See `https://guides.cocoapods.org/syntax/podspec.html#script_phases` for more information.
+    - Use the `$(inherited)` flag, or
+    - Remove the build settings from the target.
+    - Use the `$(inherited)` flag, or
+    - Remove the build settings from the target.
+    - Use the `$(inherited)` flag, or
+    - Remove the build settings from the target.
+    - Use the `$(inherited)` flag, or
+    - Remove the build settings from the target.
+    - Use the `$(inherited)` flag, or
+    - Remove the build settings from the target.
+    - Use the `$(inherited)` flag, or
+    - Remove the build settings from the target.
+    - Use the `$(inherited)` flag, or
+    - Remove the build settings from the target.
+    - Use the `$(inherited)` flag, or
+    - Remove the build settings from the target.
+    - Use the `$(inherited)` flag, or
+    - Remove the build settings from the target.
+    - Use the `$(inherited)` flag, or
+    - Remove the build settings from the target.
+    - Use the `$(inherited)` flag, or
+    - Remove the build settings from the target.
+    - Use the `$(inherited)` flag, or
+    - Remove the build settings from the target.
+command_exit=0 log=build/hq-stage2/expo-provider-Maktabah-iOS.log
+Node found at: /opt/homebrew/Cellar/node@22/22.23.5_2/bin/node
+command_exit=0 log=build/hq-stage2/expo-provider-Maktabah-iOSNativeTests.log
+Node found at: /opt/homebrew/Cellar/node@22/22.23.5_2/bin/node
+command_exit=0 log=build/hq-stage2/expo-provider-MaktabahAction.log
+Node found at: /opt/homebrew/Cellar/node@22/22.23.5_2/bin/node
+command_exit=0 log=build/hq-stage2/expo-provider-MaktabahShare.log
+Node found at: /opt/homebrew/Cellar/node@22/22.23.5_2/bin/node
+command_exit=0 log=build/hq-stage2/expo-provider-MaktabahSpotlightPreview.log
+Node found at: /opt/homebrew/Cellar/node@22/22.23.5_2/bin/node
+command_exit=0 log=build/hq-stage2/expo-provider-MaktabahSystemIntents.log
+Node found at: /opt/homebrew/Cellar/node@22/22.23.5_2/bin/node
+command_exit=0 log=build/hq-stage2/otzaria_search_engine.h.log
+Non-fat file: Vendor/OtzariaSearchEngine/OtzariaSearchEngine.xcframework/ios-arm64/libotzaria_search_engine_ios.a is architecture: arm64
+Architectures in the fat file: Vendor/OtzariaSearchEngine/OtzariaSearchEngine.xcframework/ios-arm64_x86_64-simulator/libotzaria_search_engine_ios.a are: x86_64 arm64 
+command_exit=0 log=build/hq-stage2/maktabah_zayit_search.h.log
+Non-fat file: Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework/ios-arm64/libmaktabah_zayit_search.a is architecture: arm64
+Architectures in the fat file: Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework/ios-arm64_x86_64-simulator/libmaktabah_zayit_search.a are: x86_64 arm64 
+command_exit=0 log=build/hq-stage2/target-membership.log
+Verified Maktabah-iOS app/package source ownership for 196 Otzaria Swift files, Notebook first Save, both search frameworks, and required dictionaries
+command_exit=0 log=build/hq-stage2/resolve-packages.log
+Creating working copy of package ‘Yams’
+
+Checking out 1.3.0 of package ‘swift-collections’
+
+Creating working copy of package ‘swift-atomics’
+
+Checking out 6.2.2 of package ‘Yams’
+
+Checking out 1.3.1 of package ‘swift-atomics’
+
+Creating working copy of package ‘TorahInspectorKit’
+
+Checking out fc4b0aca347e6ad9f9172231b3f06d0fba184fea of package ‘TorahInspectorKit’
+
+Creating working copy of package ‘SwiftDraw’
+
+Checking out 0.31.0 of package ‘SwiftDraw’
+
+Creating working copy of package ‘swift-nio’
+
+Creating working copy of package ‘swift-json-schema’
+
+Checking out 2.94.0 of package ‘swift-nio’
+
+Checking out 0.13.2 of package ‘swift-json-schema’
+
+Creating working copy of package ‘swift-ai-sdk’
+
+Checking out abf0921c6e89e6521cc2b510ff11016b45a0ef08 of package ‘swift-ai-sdk’
+
+Creating working copy of package ‘a2ui’
+
+Checking out 3ed9601862ecc78027e20ac80ad8b1b98a5d9079 of package ‘a2ui’
+
+failed to retrieve search paths with pkg-config; maybe pkg-config is not installedcouldn't find pc file for sqlite3
+Resolved source packages:
+  HanlinNodeMobileBinary: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/HanlinSDK/Vendor/NodeMobile @ local
+  SwiftyJSON: https://github.com/SwiftyJSON/SwiftyJSON.git @ 5.0.1
+  BitByteData: https://github.com/tsolomko/BitByteData @ 2.1.0
+  mcp-swift-sdk: https://github.com/modelcontextprotocol/swift-sdk.git @ a0ae212
+  CommandPalette: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/ChavrusaText/Dependencies/CommandPalette @ local
+  LLM: https://github.com/eastriverlee/LLM.swift/ @ 4b25178
+  NotesSyncKit: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/NotebookEditorSDK/Packages/NotesSyncKit @ local
+  Sparkle: https://github.com/sparkle-project/Sparkle @ 2.9.1
+  LaTeXSwiftUI: https://github.com/colinc86/LaTeXSwiftUI @ c45e0fd
+  MaktabahBackgroundCore: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/ChavrusaText/SystemIntegration/Background @ local
+  HTMLEntities: https://github.com/Kitura/swift-html-entities @ 4.0.1
+  ChavrusaUIRoutingHost: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/ChavrusaText/UIRoutingHost @ local
+  HighlightSwift: https://github.com/appstefan/highlightswift @ 99c431b
+  SwiftStreamingMarkdown: https://github.com/davidpovarsky/hanlin-streaming-markdown @ 3ab0999
+  AnchoredPopup: https://github.com/exyte/AnchoredPopup.git @ 1.3.1
+  SwiftTreeSitter: https://github.com/tree-sitter/swift-tree-sitter @ 08ef81e
+  NetworkImage: https://github.com/gonzalezreal/NetworkImage @ 6.0.1
+  swift-system: https://github.com/apple/swift-system.git @ 1.4.0
+  SwiftMath: https://github.com/mgriebling/SwiftMath @ 1.7.3
+  opentelemetry-swift-core: https://github.com/open-telemetry/opentelemetry-swift-core.git @ 2.6.0
+  NotebookKit: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/NotebookEditorSDK/Packages/NotebookKit @ local
+  swift-argument-parser: https://github.com/apple/swift-argument-parser @ 1.8.2
+  SwiftDraw: https://github.com/swhitty/SwiftDraw @ 0.31.0
+  ZIPFoundation: https://github.com/weichsel/ZIPFoundation.git @ 0.9.20
+  TorahInspectorKit: https://github.com/davidpovarsky/TorahInspectorKit.git @ fc4b0ac
+  swift-nio: https://github.com/apple/swift-nio.git @ 2.94.0
+  TreeSitter: https://github.com/tree-sitter/tree-sitter @ da6fe9b
+  HanlinNodeBridge: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/HanlinSDK/AI_HLY/Downstream/RuntimeCore/Node @ local
+  iosMath: https://github.com/junyan72/iosMath @ ba9ab77
+  A2UISwiftCore: https://github.com/a2ui-project/a2ui @ 3ed9601
+  swift-json-schema: https://github.com/ajevans99/swift-json-schema @ 0.13.2
+  swift-atomics: https://github.com/apple/swift-atomics.git @ 1.3.1
+  RichTextKit: https://github.com/danielsaidi/RichTextKit.git @ 8aa44cf
+  OtzariaActionCore: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Actions @ local
+  ElkSwift: https://github.com/lukilabs/elk-swift @ 1.0.2
+  swift-syntax: https://github.com/swiftlang/swift-syntax.git @ 603.0.2
+  ITorahSettings: https://github.com/davidpovarsky/Settings-iOS.git @ 43824c3
+  NativeScriptSDK: https://github.com/NativeScript/ios-spm.git @ 9.1.1
+  FloatingPanel: https://github.com/scenee/FloatingPanel.git @ 3.2.4
+  zstd: https://github.com/facebook/zstd.git @ 1.5.7
+  swift-collections: https://github.com/apple/swift-collections.git @ 1.3.0
+  TreeSitterBash: https://github.com/tree-sitter/tree-sitter-bash @ a06c2e4
+  HanlinExpoLibffi: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/HanlinSDK/Packages/HanlinExpoNativeAPI/Artifacts @ local
+  SWCompression: https://github.com/tsolomko/SWCompression.git @ c729f0b
+  swift-log: https://github.com/apple/swift-log.git @ 96a2f8a
+  HanlinExpoNativeCore: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/HanlinSDK/Packages/HanlinExpoNativeAPI/Sources @ local
+  SwiftUI-Shimmer: https://github.com/markiv/SwiftUI-Shimmer @ 1.5.1
+  BeautifulMermaidSwift: https://github.com/lukilabs/beautiful-mermaid-swift @ 1.0.4
+  MathJaxSwift: https://github.com/colinc86/MathJaxSwift @ 3.5.0
+  LRUCache: https://github.com/nicklockwood/LRUCache.git @ 1.3.0
+  cmark-gfm: https://github.com/swiftlang/swift-cmark @ 0.9.0
+  Equatable: https://github.com/ordo-one/equatable @ 1.4.1
+  swift-markdown: https://github.com/swiftlang/swift-markdown.git @ 0.7.3
+  OtzariaUIRouting: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/UIRouting @ local
+  SwiftAISDK: https://github.com/davidpovarsky/swift-ai-sdk.git @ abf0921
+  swift-markdown-ui: https://github.com/gonzalezreal/MarkdownUI.git @ 5f61335
+  CoreXLSX: https://github.com/CoreOffice/CoreXLSX @ 1391f38
+  EventSource: https://github.com/mattt/eventsource.git @ 1.1.0
+  Yams: https://github.com/jpsim/Yams.git @ 6.2.2
+  SwiftSoup: https://github.com/scinfu/SwiftSoup @ bba848d
+  XMLCoder: https://github.com/maxdesiatov/XMLCoder.git @ 0.14.0
+  HanlinSDK: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/HanlinSDK @ local
+
+resolved source packages: HanlinNodeMobileBinary, SwiftyJSON, BitByteData, mcp-swift-sdk, CommandPalette, LLM, NotesSyncKit, Sparkle, LaTeXSwiftUI, MaktabahBackgroundCore, HTMLEntities, ChavrusaUIRoutingHost, HighlightSwift, SwiftStreamingMarkdown, AnchoredPopup, SwiftTreeSitter, NetworkImage, swift-system, SwiftMath, opentelemetry-swift-core, NotebookKit, swift-argument-parser, SwiftDraw, ZIPFoundation, TorahInspectorKit, swift-nio, TreeSitter, HanlinNodeBridge, iosMath, A2UISwiftCore, swift-json-schema, swift-atomics, RichTextKit, OtzariaActionCore, ElkSwift, swift-syntax, ITorahSettings, NativeScriptSDK, FloatingPanel, zstd, swift-collections, TreeSitterBash, HanlinExpoLibffi, SWCompression, swift-log, HanlinExpoNativeCore, SwiftUI-Shimmer, BeautifulMermaidSwift, MathJaxSwift, LRUCache, cmark-gfm, Equatable, swift-markdown, OtzariaUIRouting, SwiftAISDK, swift-markdown-ui, CoreXLSX, EventSource, Yams, SwiftSoup, XMLCoder, HanlinSDK
+command_exit=0 log=build/hq-stage2/original-editor-app-target.log
+
+command_exit=65 log=build/hq-stage2/simulator-build-for-testing.log
+warning: Run script build phase '[CP-User] [Hermes] Replace Hermes for the right configuration, if needed' will be run during every build because it does not specify any outputs. To address this issue, either add output dependencies to the script phase, or configure it to run in every build by unchecking "Based on dependency analysis" in the script phase. (in target 'hermes-engine' from project 'Pods')
+/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Pods.xcodeproj: warning: tasks in 'Copy Headers' are delayed by unsandboxed script phases; set ENABLE_USER_SCRIPT_SANDBOXING=YES to enable sandboxing (in target 'React-Core' from project 'Pods')
+note: Run script build phase '[Maktabah] Verify Original Native Sources' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'React-Core' from project 'Pods')
+warning: Run script build phase 'Copy Original Sefaria Resources' will be run during every build because it does not specify any outputs. To address this issue, either add output dependencies to the script phase, or configure it to run in every build by unchecking "Based on dependency analysis" in the script phase. (in target 'MaktabahSystemIntents' from project 'Maktabah')
+note: Run script build phase '[Expo] Configure project' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'MaktabahSystemIntents' from project 'Maktabah')
+note: Run script build phase '[Expo] Configure project' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'MaktabahSpotlightPreview' from project 'Maktabah')
+warning: Run script build phase 'Copy Original Sefaria Resources' will be run during every build because it does not specify any outputs. To address this issue, either add output dependencies to the script phase, or configure it to run in every build by unchecking "Based on dependency analysis" in the script phase. (in target 'MaktabahSpotlightPreview' from project 'Maktabah')
+note: Run script build phase '[Expo] Configure project' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'MaktabahShare' from project 'Maktabah')
+warning: Run script build phase 'Copy Original Sefaria Resources' will be run during every build because it does not specify any outputs. To address this issue, either add output dependencies to the script phase, or configure it to run in every build by unchecking "Based on dependency analysis" in the script phase. (in target 'MaktabahShare' from project 'Maktabah')
+note: Run script build phase '[Expo] Configure project' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'MaktabahAction' from project 'Maktabah')
+warning: Run script build phase 'Copy Original Sefaria Resources' will be run during every build because it does not specify any outputs. To address this issue, either add output dependencies to the script phase, or configure it to run in every build by unchecking "Based on dependency analysis" in the script phase. (in target 'MaktabahAction' from project 'Maktabah')
+warning: Run script build phase '[ChavrusaText] Copy Sefaria Bundle Resources' will be run during every build because it does not specify any outputs. To address this issue, either add output dependencies to the script phase, or configure it to run in every build by unchecking "Based on dependency analysis" in the script phase. (in target 'Maktabah-iOS' from project 'Maktabah')
+note: Run script build phase '[Expo] Configure project' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Run script build phase '[CP-User] [RNFB] Core Configuration' will be run during every build because it does not specify any outputs. To address this issue, either add output dependencies to the script phase, or configure it to run in every build by unchecking "Based on dependency analysis" in the script phase. (in target 'Maktabah-iOS' from project 'Maktabah')
+note: Run script build phase '[Otzaria] Embed admitted original editor' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Run script build phase '[CP-User] [RNFB] Crashlytics Configuration' will be run during every build because it does not specify any outputs. To address this issue, either add output dependencies to the script phase, or configure it to run in every build by unchecking "Based on dependency analysis" in the script phase. (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/App/OtzariaAppContainer.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/App/OtzariaIntegratedLibraryView.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/App/OtzariaIntegratedNavigationState.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/App/OtzariaIntegratedReaderDetailView.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/App/OtzariaRootSplitView.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Compatibility/OtzariaBookConnectionAdapter.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Compatibility/OtzariaDatabaseManagerAdapter.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Compatibility/OtzariaLibraryDataAdapter.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Compatibility/OtzariaLibraryImportActions.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Compatibility/OtzariaLibraryPolicy.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Compatibility/OtzariaSearchResultResolver.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Core/OtzariaSQLiteConnection.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Core/OtzariaSQLiteError.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Core/OtzariaSQLiteStatement.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Core/OtzariaSecurityScopedAccess.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Core/String+OtzariaText.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Data/OtzariaSQLiteBookTextRepository.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Data/OtzariaSQLiteLibraryRepository.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Data/OtzariaSQLiteSourceRepository.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Data/OtzariaSchema.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Debug/OtzariaFileLogger.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Domain/OtzariaModels.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Domain/OtzariaRepositories.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Features/Authors/OtzariaAuthorsModeView.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Features/Authors/OtzariaAuthorsViewModel.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Features/Library/OtzariaLibraryView.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Features/Library/OtzariaLibraryViewModel.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Features/Reader/OtzariaReaderView.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Features/Reader/OtzariaReaderViewModel.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Features/Settings/OtzariaReaderSettingsView.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Features/Sources/OtzariaSourcesView.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Features/Sources/OtzariaSourcesViewModel.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Navigation/OtzariaNavigationAdapter.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Reading/OtzariaLineAnchor.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Reading/OtzariaLineSourcesInspectorView.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Reading/OtzariaLineSourcesService.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Reading/OtzariaLinkedSourceGrouping.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Reading/OtzariaLinkedSourcePreview.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Reading/OtzariaMaktabahBridge+ReadingUnits.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Reading/OtzariaReadingUnit.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Reading/OtzariaReadingUnitService.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Reading/OtzariaTextViewLineSelectionAdapter.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Reading/ReaderViewModel+OtzariaLineSources.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/Reading/iOSNavigationManager+OtzariaLinkedSource.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+warning: Skipping duplicate build file in Compile Sources build phase: /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Source/Otzaria/SharedUI/OtzariaStateViews.swift (in target 'Maktabah-iOS' from project 'Maktabah')
+note: Run script build phase '[CP-User] Config codegen' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'react-native-config' from project 'Pods')
+note: Run script build phase '[CP-User] [RN]Check FBReactNativeSpec' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'React-RCTFBReactNativeSpec' from project 'Pods')
+/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Pods.xcodeproj: warning: tasks in 'Copy Headers' are delayed by unsandboxed script phases; set ENABLE_USER_SCRIPT_SANDBOXING=YES to enable sandboxing (in target 'RNInAppBrowser' from project 'Pods')
+note: Run script build phase '[Maktabah] Verify Original Native Sources' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'RNInAppBrowser' from project 'Pods')
+/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Pods.xcodeproj: warning: tasks in 'Copy Headers' are delayed by unsandboxed script phases; set ENABLE_USER_SCRIPT_SANDBOXING=YES to enable sandboxing (in target 'RNAppleAuthentication' from project 'Pods')
+note: Run script build phase '[Maktabah] Verify Original Native Sources' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'RNAppleAuthentication' from project 'Pods')
+/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Pods.xcodeproj: warning: tasks in 'Copy Headers' are delayed by unsandboxed script phases; set ENABLE_USER_SCRIPT_SANDBOXING=YES to enable sandboxing (in target 'AppAuth' from project 'Pods')
+note: Run script build phase '[Maktabah] Verify Original Native Sources' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'AppAuth' from project 'Pods')
+/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Pods.xcodeproj: warning: tasks in 'Copy Headers' are delayed by unsandboxed script phases; set ENABLE_USER_SCRIPT_SANDBOXING=YES to enable sandboxing (in target 'React-RCTFabric' from project 'Pods')
+note: Run script build phase '[Maktabah] Verify Original Native Sources' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'React-RCTFabric' from project 'Pods')
+warning: 'AI_Hanlin' is missing a dependency on 'ExpoAsset' because dependency scan of Swift module 'AI_Hanlin' discovered a dependency on 'ExpoAsset'
+warning: 'AI_Hanlin' is missing a dependency on 'ExpoAsset' because dependency scan of Swift module 'AI_Hanlin' discovered a dependency on 'ExpoAsset'
+warning: 'AI_Hanlin' is missing a dependency on 'ExpoModulesCore' because dependency scan of Swift module 'AI_Hanlin' discovered a dependency on 'ExpoModulesCore'
+warning: 'AI_Hanlin' is missing a dependency on 'ExpoModulesCore' because dependency scan of Swift module 'AI_Hanlin' discovered a dependency on 'ExpoModulesCore'
+/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Pods.xcodeproj: warning: tasks in 'Copy Headers' are delayed by unsandboxed script phases; set ENABLE_USER_SCRIPT_SANDBOXING=YES to enable sandboxing (in target 'GoogleSignIn' from project 'Pods')
+note: Run script build phase '[Maktabah] Verify Original Native Sources' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'GoogleSignIn' from project 'Pods')
+/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Pods.xcodeproj: warning: tasks in 'Copy Headers' are delayed by unsandboxed script phases; set ENABLE_USER_SCRIPT_SANDBOXING=YES to enable sandboxing (in target 'RNGoogleSignin-Application-SystemExtension' from project 'Pods')
+note: Run script build phase '[Maktabah] Verify Original Auth Ownership' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'RNGoogleSignin-Application-SystemExtension' from project 'Pods')
+/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Pods.xcodeproj: warning: tasks in 'Copy Headers' are delayed by unsandboxed script phases; set ENABLE_USER_SCRIPT_SANDBOXING=YES to enable sandboxing (in target 'RNGoogleSignin-Application' from project 'Pods')
+note: Run script build phase '[Maktabah] Verify Original Auth Ownership' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'RNGoogleSignin-Application' from project 'Pods')
+/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Pods.xcodeproj: warning: tasks in 'Copy Headers' are delayed by unsandboxed script phases; set ENABLE_USER_SCRIPT_SANDBOXING=YES to enable sandboxing (in target 'ExpoModulesCore' from project 'Pods')
+note: Run script build phase '[Maktabah] Verify Original Native Sources' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ExpoModulesCore' from project 'Pods')
+note: Run script build phase '[Maktabah] Verify Original Native Sources' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'ExpoKeepAwake' from project 'Pods')
+/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Pods.xcodeproj: warning: tasks in 'Copy Headers' are delayed by unsandboxed script phases; set ENABLE_USER_SCRIPT_SANDBOXING=YES to enable sandboxing (in target 'ExpoKeepAwake' from project 'Pods')
+/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Pods.xcodeproj: warning: tasks in 'Copy Headers' are delayed by unsandboxed script phases; set ENABLE_USER_SCRIPT_SANDBOXING=YES to enable sandboxing (in target 'EXConstants' from project 'Pods')
+note: Run script build phase '[Maktabah] Verify Original Native Sources' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'EXConstants' from project 'Pods')
+note: Run script build phase '[CP-User] Generate app.config for prebuilt Constants.manifest' will be run during every build because the option to run the script phase "Based on dependency analysis" is unchecked. (in target 'EXConstants' from project 'Pods')
+** TEST BUILD FAILED **
+
+
+The following build commands failed:
+	SwiftExplicitDependencyGeneratePcm arm64 /Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/DerivedData/Build/Intermediates.noindex/SwiftExplicitPrecompiledModules/glog-QO841JNPQ24WGY0MUZ8I14XY.pcm
+	Building workspace Maktabah for testing with scheme Maktabah-iOS
+(2 failures)
+Focused command failed; inspect build/hq-stage2/simulator-build-for-testing.log
+{
+  "status": "FAILED",
+  "checkout_sha": "cfd745723ca6ed532b6c7b39e01c34c922bb42e1",
+  "sdk_version": "27.2",
+  "xcode": "Xcode 27.2\nBuild version 27B52",
+  "error": "Focused command failed; inspect build/hq-stage2/simulator-build-for-testing.log"
+}
