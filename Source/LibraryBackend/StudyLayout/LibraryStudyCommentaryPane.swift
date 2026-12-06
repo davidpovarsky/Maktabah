@@ -7,6 +7,7 @@ struct LibraryStudyCommentaryPane: View {
     let reader: ReaderViewModel
     let side: Side
     let selectedGroups: [String]
+    let sourceIsCurrent: () -> Bool
     let onOpen: (TextLocator) -> Void
     @Environment(\.locale) private var locale
     @State private var visibleSourceID: String?
@@ -41,7 +42,7 @@ struct LibraryStudyCommentaryPane: View {
             }
         }, set: { value in
             // A menu callback belongs to the source and choices that presented it.
-            guard model.requestKey == sourceKey,
+            guard sourceIsCurrent(), model.requestKey == sourceKey,
                   model.isCurrent(reader),
                   model.selectedGroupIDs(preferences) == selectedGroups,
                   value.isEmpty || selectedGroups.contains(value) else { return }
@@ -73,6 +74,7 @@ struct LibraryStudyCommentaryPane: View {
                 Spacer(minLength: 0)
                 if !followsSource, preferences.syncEnabled {
                     Button {
+                        guard sourceIsCurrent() else { return }
                         followsSource = true
                         follow()
                     } label: { Image(systemName: "link") }
@@ -107,7 +109,7 @@ struct LibraryStudyCommentaryPane: View {
                 }
                 .scrollPosition(id: $visibleSourceID, anchor: .top)
                 .onScrollPhaseChange { _, phase in
-                    if phase == .interacting { followsSource = false }
+                    if phase == .interacting, sourceIsCurrent() { followsSource = false }
                 }
                 .accessibilityIdentifier("study-commentary-scroll-\(String(describing: side))")
             }
@@ -117,12 +119,12 @@ struct LibraryStudyCommentaryPane: View {
         .onChange(of: groupIDs) { _, _ in follow() }
         .onChange(of: model.graph) { _, _ in follow() }
         .onChange(of: preferences.syncEnabled) { _, enabled in
-            if enabled { followsSource = true; follow() }
+            if enabled, sourceIsCurrent() { followsSource = true; follow() }
         }
     }
 
     private func follow() {
-        guard followsSource, preferences.syncEnabled else { return }
+        guard sourceIsCurrent(), followsSource, preferences.syncEnabled else { return }
         let target = model.paneTarget(for: preferences.activeSourceLocator, groups: groupIDs)
         if target != visibleSourceID { visibleSourceID = target }
     }

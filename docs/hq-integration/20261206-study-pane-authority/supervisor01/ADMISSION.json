@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-06T19:18:41.346430+00:00",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "free_bytes": 17880195072,
+  "required_bytes": 14270197760,
+  "own_incremental_bytes": 536870912,
+  "reclaimable_ram_bytes": 4493656064,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4086.\nPages active:                                 270329.\nPages inactive:                               269719.\nPages speculative:                               466.\nPages throttled:                                   0.\nPages wired down:                             282567.\nPages purgeable:                                2032.\n\"Translation faults\":                    50350477872.\nPages copy-on-write:                      1402712823.\nPages zero filled:                       21450701912.\nPages reactivated:                        3091446859.\nPages purged:                              172910966.\nFile-backed pages:                            281124.\nAnonymous pages:                              259390.\nPages stored in compressor:                   661522.\nPages occupied by compressor:                 187881.\nDecompressions:                           2826536842.\nCompressions:                             4112732612.\nPageins:                                  2415574625.\nPageouts:                                   10543728.\nSwapins:                                    42147118.\nSwapouts:                                   50829547.\n",
+  "peers": [
+    {
+      "workspace": "/Users/m1/builds/otz-xcode272-install-e4c21e0a-02",
+      "workspace_lock_key": "fd06d0d0dd84a00644624014.workspace.lock",
+      "project": "Otzaria",
+      "profile": "original-xcode272-serial-install-resume02",
+      "job_key": "11a428c7cf181a43ffff2426",
+      "package_key": "2f68fdc050f06efa94ef5b9c",
+      "derived": "/Users/m1/caches/managed/derived/11a428c7cf181a43ffff2426",
+      "sources": "/Users/m1/caches/managed/sources/11a428c7cf181a43ffff2426",
+      "packages": "/Users/m1/caches/managed/packages/2f68fdc050f06efa94ef5b9c",
+      "state": "running",
+      "pid": 60975,
+      "started": "2026-12-06T19:18:18.968560+00:00",
+      "estimate_incremental_bytes": 9438359552,
+      "ephemeral": false,
+      "child_pid": 61013
+    }
+  ],
+  "native_before": [
+    "59158 58454 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ],
+  "compiler_before": [],
+  "authorization": "Root bounded Mac1 pane authority component; core confirms no compiler; obsolete future Mac1 copy/app reservations explicitly released; actual future copy lease must be counted among peers; no foreign process or simulator changes; full app stays on Mac2 with build_release",
+  "sourceCommit": "160d253290184e7d6d2f8ba970aff84f959160ae"
+}

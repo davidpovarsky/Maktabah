@@ -1,0 +1,177 @@
+{
+  "archiveBytes": 20770,
+  "archiveSHA256": "0d61688bb08b87b0b8960b3ef79cf089d0d99677f86feb0d2fe0f45abe833808",
+  "manifest": {
+    "supervisor01/ADMISSION.json": {
+      "bytes": 2851,
+      "sha256": "996ebea79e61afb043bba34e3cc0245fddb07566327df168a414398fc7be60cc"
+    },
+    "supervisor01/COMMAND.json": {
+      "bytes": 908,
+      "sha256": "2dbb6fab1757e05dbee1f810d4b994ab720614b42a71029872f6c3f6f2fda4a3"
+    },
+    "supervisor01/LEASE-CLOSED.json": {
+      "bytes": 858,
+      "sha256": "bfc5b4465cccc7955cc2aee7288c93c6c4d7f37ad502b6f4f58449f3cb10d0d0"
+    },
+    "supervisor01/RESULT.json": {
+      "bytes": 618,
+      "sha256": "891c6f2e251e3173145a7e7aefff6814a80048d4b8ad255bca2a5c28a436418d"
+    },
+    "supervisor01/stderr.log": {
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    "supervisor01/stdout.log": {
+      "bytes": 379,
+      "sha256": "a88d5afca045b10a1046f0857499803e7dbefc951fde2d0060934945d5807cc5"
+    },
+    "native01/PREPARATION.json": {
+      "bytes": 25150,
+      "sha256": "60f4c8090f96eda40fdb1d7f8124d2946bca07e1bbcd4fb8c1519870ec6e43ff"
+    },
+    "native01/RESULT.json": {
+      "bytes": 23463,
+      "sha256": "6e5692a8ac53a865838f9f9da597ae16ab11f4058295a97cd3edcb08679c3bee"
+    },
+    "native01/baseline/OBSERVATION.json": {
+      "bytes": 74870,
+      "sha256": "0affb3b45cfa6dd87c6687b2d37404200992900d73ee91bb9fc73ae4f52d90bf"
+    },
+    "native01/baseline/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native01/baseline/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native01/baseline/run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native01/baseline/run.stdout": {
+      "bytes": 33490,
+      "sha256": "d65de62606dfa70d6448d426bc2891054384e09a6c38d5d7a96d66668449ed25"
+    },
+    "native01/candidate/OBSERVATION.json": {
+      "bytes": 74688,
+      "sha256": "3b90bcc1fad6dd57d0cc53896f36f05bbe7c1079a6658d09c5486f6ee66a1d23"
+    },
+    "native01/candidate/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native01/candidate/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native01/candidate/run.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native01/candidate/run.stdout": {
+      "bytes": 33490,
+      "sha256": "b3bfa27615ec991d9f3c42c48329039f94d8f0747ac892b6f3f92bf5d5256d8a"
+    },
+    "PREPARATION.json": {
+      "bytes": 25150,
+      "sha256": "60f4c8090f96eda40fdb1d7f8124d2946bca07e1bbcd4fb8c1519870ec6e43ff"
+    },
+    "SOURCE-COMMIT.json": {
+      "bytes": 75,
+      "sha256": "d78af116009a443a3b2a5b3a9647dd80dbf1b0fbc22bab7936326e33814ca447"
+    }
+  },
+  "resultSHA256": "6e5692a8ac53a865838f9f9da597ae16ab11f4058295a97cd3edcb08679c3bee",
+  "admission": {
+    "at": "2026-12-06T19:18:41.346430+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "free_bytes": 17880195072,
+    "required_bytes": 14270197760,
+    "own_incremental_bytes": 536870912,
+    "reclaimable_ram_bytes": 4493656064,
+    "required_reclaimable_ram_bytes": 1073741824,
+    "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4086.\nPages active:                                 270329.\nPages inactive:                               269719.\nPages speculative:                               466.\nPages throttled:                                   0.\nPages wired down:                             282567.\nPages purgeable:                                2032.\n\"Translation faults\":                    50350477872.\nPages copy-on-write:                      1402712823.\nPages zero filled:                       21450701912.\nPages reactivated:                        3091446859.\nPages purged:                              172910966.\nFile-backed pages:                            281124.\nAnonymous pages:                              259390.\nPages stored in compressor:                   661522.\nPages occupied by compressor:                 187881.\nDecompressions:                           2826536842.\nCompressions:                             4112732612.\nPageins:                                  2415574625.\nPageouts:                                   10543728.\nSwapins:                                    42147118.\nSwapouts:                                   50829547.\n",
+    "peers": [
+      {
+        "workspace": "/Users/m1/builds/otz-xcode272-install-e4c21e0a-02",
+        "workspace_lock_key": "fd06d0d0dd84a00644624014.workspace.lock",
+        "project": "Otzaria",
+        "profile": "original-xcode272-serial-install-resume02",
+        "job_key": "11a428c7cf181a43ffff2426",
+        "package_key": "2f68fdc050f06efa94ef5b9c",
+        "derived": "/Users/m1/caches/managed/derived/11a428c7cf181a43ffff2426",
+        "sources": "/Users/m1/caches/managed/sources/11a428c7cf181a43ffff2426",
+        "packages": "/Users/m1/caches/managed/packages/2f68fdc050f06efa94ef5b9c",
+        "state": "running",
+        "pid": 60975,
+        "started": "2026-12-06T19:18:18.968560+00:00",
+        "estimate_incremental_bytes": 9438359552,
+        "ephemeral": false,
+        "child_pid": 61013
+      }
+    ],
+    "native_before": [
+      "59158 58454 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+    ],
+    "compiler_before": [],
+    "authorization": "Root bounded Mac1 pane authority component; core confirms no compiler; obsolete future Mac1 copy/app reservations explicitly released; actual future copy lease must be counted among peers; no foreign process or simulator changes; full app stays on Mac2 with build_release",
+    "sourceCommit": "160d253290184e7d6d2f8ba970aff84f959160ae"
+  },
+  "lease": {
+    "workspace": "/Users/m1/builds/otz-study-pane-authority-native01-e4c21e0a",
+    "workspace_lock_key": "923e11fb78573b968d49d3f2.workspace.lock",
+    "project": "Maktabah / Otzaria",
+    "profile": "study-pane-authority-native01",
+    "job_key": "a5a23d2949aa81e157bdbb65",
+    "package_key": "1120f9e4cfabd6cda6aec912",
+    "derived": "/Users/m1/caches/managed/derived/a5a23d2949aa81e157bdbb65",
+    "sources": "/Users/m1/caches/managed/sources/a5a23d2949aa81e157bdbb65",
+    "packages": "/Users/m1/caches/managed/packages/1120f9e4cfabd6cda6aec912",
+    "state": "finished",
+    "pid": 61058,
+    "child_pid": null,
+    "started": "2026-12-06T19:18:41.350358+00:00",
+    "estimate_incremental_bytes": 0,
+    "before_bytes": 17880195072,
+    "command_kind": "focused-swift-regression",
+    "finished": "2026-12-06T19:18:56.449112+00:00",
+    "exit_code": 0,
+    "after_bytes": 17856663552
+  },
+  "ownersAbsent": [
+    61058,
+    61072
+  ],
+  "variants": {
+    "baseline": {
+      "compileSeconds": 7.508007,
+      "runSeconds": 0.271322,
+      "checks": {
+        "failed": 180,
+        "passed": 267,
+        "pendingProviderCallbacks": 0,
+        "total": 447
+      },
+      "observation": {
+        "bytes": 74870,
+        "sha256": "0affb3b45cfa6dd87c6687b2d37404200992900d73ee91bb9fc73ae4f52d90bf"
+      }
+    },
+    "candidate": {
+      "compileSeconds": 6.442045,
+      "runSeconds": 0.222226,
+      "checks": {
+        "failed": 0,
+        "passed": 447,
+        "pendingProviderCallbacks": 0,
+        "total": 447
+      },
+      "observation": {
+        "bytes": 74688,
+        "sha256": "3b90bcc1fad6dd57d0cc53896f36f05bbe7c1079a6658d09c5486f6ee66a1d23"
+      }
+    }
+  }
+}

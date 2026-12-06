@@ -64,6 +64,9 @@ private struct PaneBoundaryPreferences: Equatable {
         nonmutating set { state.visibleSourceID = newValue }
     }
     private var preferences: PaneBoundaryPreferences { reader.studyLayoutPreferences }
+    // The original selector cases hold the host-authority boundary current.
+    // Separate exact-host controls cover its stale/publication transitions.
+    private var sourceIsCurrent: () -> Bool { { true } }
 
     init(_ side: Side, groups: [String], left: String? = nil, right: String? = nil) {
         self.side = side

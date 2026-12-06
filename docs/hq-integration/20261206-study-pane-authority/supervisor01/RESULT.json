@@ -1,0 +1,8 @@
+{
+  "exitCode": 0,
+  "seconds": 15.089925375,
+  "finishedAt": "2026-12-06T19:18:56.448755+00:00",
+  "leaseJobKey": "a5a23d2949aa81e157bdbb65",
+  "stdout": "{\"status\": \"PASS_EXACT_ORIGINAL_PANE_ACTIONS_AND_GESTURE_OWNERSHIP_COMPONENT\", \"error\": null, \"variants\": {\"baseline\": {\"total\": 447, \"passed\": 267, \"failed\": 180, \"pendingProviderCallbacks\": 0}, \"candidate\": {\"total\": 447, \"passed\": 447, \"failed\": 0, \"pendingProviderCallbacks\": 0}}, \"result\": \"/Users/m1/builds/otz-study-pane-authority-native01-e4c21e0a/native01/RESULT.json\"}\n",
+  "stderr": "swift-driver version: 1.168.6 "
+}

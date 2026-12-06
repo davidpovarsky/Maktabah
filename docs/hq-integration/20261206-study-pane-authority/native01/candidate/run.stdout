@@ -1,0 +1,447 @@
+PASS otzaria/current/sourceCollapse preserves original action
+PASS otzaria/before-task/sourceCollapse/original host identity is retired
+PASS otzaria/before-task/sourceCollapse/retained child has no effect
+PASS otzaria/after-publication/sourceCollapse/original host identity is retired
+PASS otzaria/after-publication/sourceCollapse/retained child has no effect
+PASS otzaria/same-source-retry/sourceCollapse/original host identity is retired
+PASS otzaria/same-source-retry/sourceCollapse/retained child has no effect
+PASS otzaria/book/sourceCollapse/original host identity is retired
+PASS otzaria/book/sourceCollapse/retained child has no effect
+PASS otzaria/current/sourceTap preserves original action
+PASS otzaria/before-task/sourceTap/original host identity is retired
+PASS otzaria/before-task/sourceTap/retained child has no effect
+PASS otzaria/after-publication/sourceTap/original host identity is retired
+PASS otzaria/after-publication/sourceTap/retained child has no effect
+PASS otzaria/same-source-retry/sourceTap/original host identity is retired
+PASS otzaria/same-source-retry/sourceTap/retained child has no effect
+PASS otzaria/book/sourceTap/original host identity is retired
+PASS otzaria/book/sourceTap/retained child has no effect
+PASS otzaria/current/sourceManual preserves original action
+PASS otzaria/before-task/sourceManual/original host identity is retired
+PASS otzaria/before-task/sourceManual/retained child has no effect
+PASS otzaria/after-publication/sourceManual/original host identity is retired
+PASS otzaria/after-publication/sourceManual/retained child has no effect
+PASS otzaria/same-source-retry/sourceManual/original host identity is retired
+PASS otzaria/same-source-retry/sourceManual/retained child has no effect
+PASS otzaria/book/sourceManual/original host identity is retired
+PASS otzaria/book/sourceManual/retained child has no effect
+PASS otzaria/current/sourceVisible preserves original action
+PASS otzaria/before-task/sourceVisible/original host identity is retired
+PASS otzaria/before-task/sourceVisible/retained child has no effect
+PASS otzaria/after-publication/sourceVisible/original host identity is retired
+PASS otzaria/after-publication/sourceVisible/retained child has no effect
+PASS otzaria/same-source-retry/sourceVisible/original host identity is retired
+PASS otzaria/same-source-retry/sourceVisible/retained child has no effect
+PASS otzaria/book/sourceVisible/original host identity is retired
+PASS otzaria/book/sourceVisible/retained child has no effect
+PASS otzaria/current/sourceFocus preserves original action
+PASS otzaria/before-task/sourceFocus/original host identity is retired
+PASS otzaria/before-task/sourceFocus/retained child has no effect
+PASS otzaria/after-publication/sourceFocus/original host identity is retired
+PASS otzaria/after-publication/sourceFocus/retained child has no effect
+PASS otzaria/same-source-retry/sourceFocus/original host identity is retired
+PASS otzaria/same-source-retry/sourceFocus/retained child has no effect
+PASS otzaria/book/sourceFocus/original host identity is retired
+PASS otzaria/book/sourceFocus/retained child has no effect
+PASS otzaria/current/sourceActive preserves original action
+PASS otzaria/before-task/sourceActive/original host identity is retired
+PASS otzaria/before-task/sourceActive/retained child has no effect
+PASS otzaria/after-publication/sourceActive/original host identity is retired
+PASS otzaria/after-publication/sourceActive/retained child has no effect
+PASS otzaria/same-source-retry/sourceActive/original host identity is retired
+PASS otzaria/same-source-retry/sourceActive/retained child has no effect
+PASS otzaria/book/sourceActive/original host identity is retired
+PASS otzaria/book/sourceActive/retained child has no effect
+PASS otzaria/current/sourceAnnotation preserves original action
+PASS otzaria/before-task/sourceAnnotation/original host identity is retired
+PASS otzaria/before-task/sourceAnnotation/retained child has no effect
+PASS otzaria/after-publication/sourceAnnotation/original host identity is retired
+PASS otzaria/after-publication/sourceAnnotation/retained child has no effect
+PASS otzaria/same-source-retry/sourceAnnotation/original host identity is retired
+PASS otzaria/same-source-retry/sourceAnnotation/retained child has no effect
+PASS otzaria/book/sourceAnnotation/original host identity is retired
+PASS otzaria/book/sourceAnnotation/retained child has no effect
+PASS otzaria/current/sourceAppear preserves original action
+PASS otzaria/before-task/sourceAppear/original host identity is retired
+PASS otzaria/before-task/sourceAppear/retained child has no effect
+PASS otzaria/after-publication/sourceAppear/original host identity is retired
+PASS otzaria/after-publication/sourceAppear/retained child has no effect
+PASS otzaria/same-source-retry/sourceAppear/original host identity is retired
+PASS otzaria/same-source-retry/sourceAppear/retained child has no effect
+PASS otzaria/book/sourceAppear/original host identity is retired
+PASS otzaria/book/sourceAppear/retained child has no effect
+PASS otzaria/current/sourceRequest preserves original action
+PASS otzaria/before-task/sourceRequest/original host identity is retired
+PASS otzaria/before-task/sourceRequest/retained child has no effect
+PASS otzaria/after-publication/sourceRequest/original host identity is retired
+PASS otzaria/after-publication/sourceRequest/retained child has no effect
+PASS otzaria/same-source-retry/sourceRequest/original host identity is retired
+PASS otzaria/same-source-retry/sourceRequest/retained child has no effect
+PASS otzaria/book/sourceRequest/original host identity is retired
+PASS otzaria/book/sourceRequest/retained child has no effect
+PASS otzaria/current/commentaryPick preserves original action
+PASS otzaria/before-task/commentaryPick/original host identity is retired
+PASS otzaria/before-task/commentaryPick/retained child has no effect
+PASS otzaria/after-publication/commentaryPick/original host identity is retired
+PASS otzaria/after-publication/commentaryPick/retained child has no effect
+PASS otzaria/same-source-retry/commentaryPick/original host identity is retired
+PASS otzaria/same-source-retry/commentaryPick/retained child has no effect
+PASS otzaria/book/commentaryPick/original host identity is retired
+PASS otzaria/book/commentaryPick/retained child has no effect
+PASS otzaria/current/commentaryResume preserves original action
+PASS otzaria/before-task/commentaryResume/original host identity is retired
+PASS otzaria/before-task/commentaryResume/retained child has no effect
+PASS otzaria/after-publication/commentaryResume/original host identity is retired
+PASS otzaria/after-publication/commentaryResume/retained child has no effect
+PASS otzaria/same-source-retry/commentaryResume/original host identity is retired
+PASS otzaria/same-source-retry/commentaryResume/retained child has no effect
+PASS otzaria/book/commentaryResume/original host identity is retired
+PASS otzaria/book/commentaryResume/retained child has no effect
+PASS otzaria/current/commentaryManual preserves original action
+PASS otzaria/before-task/commentaryManual/original host identity is retired
+PASS otzaria/before-task/commentaryManual/retained child has no effect
+PASS otzaria/after-publication/commentaryManual/original host identity is retired
+PASS otzaria/after-publication/commentaryManual/retained child has no effect
+PASS otzaria/same-source-retry/commentaryManual/original host identity is retired
+PASS otzaria/same-source-retry/commentaryManual/retained child has no effect
+PASS otzaria/book/commentaryManual/original host identity is retired
+PASS otzaria/book/commentaryManual/retained child has no effect
+PASS otzaria/current/commentaryFollow preserves original action
+PASS otzaria/before-task/commentaryFollow/original host identity is retired
+PASS otzaria/before-task/commentaryFollow/retained child has no effect
+PASS otzaria/after-publication/commentaryFollow/original host identity is retired
+PASS otzaria/after-publication/commentaryFollow/retained child has no effect
+PASS otzaria/same-source-retry/commentaryFollow/original host identity is retired
+PASS otzaria/same-source-retry/commentaryFollow/retained child has no effect
+PASS otzaria/book/commentaryFollow/original host identity is retired
+PASS otzaria/book/commentaryFollow/retained child has no effect
+PASS otzaria/current/commentarySync preserves original action
+PASS otzaria/before-task/commentarySync/original host identity is retired
+PASS otzaria/before-task/commentarySync/retained child has no effect
+PASS otzaria/after-publication/commentarySync/original host identity is retired
+PASS otzaria/after-publication/commentarySync/retained child has no effect
+PASS otzaria/same-source-retry/commentarySync/original host identity is retired
+PASS otzaria/same-source-retry/commentarySync/retained child has no effect
+PASS otzaria/book/commentarySync/original host identity is retired
+PASS otzaria/book/commentarySync/retained child has no effect
+PASS otzaria/pull/current/-140.0/exact original threshold and single release
+PASS otzaria/pull/current/-110.0/exact original threshold and single release
+PASS otzaria/pull/current/-109.0/exact original threshold and single release
+PASS otzaria/pull/current/0.0/exact original threshold and single release
+PASS otzaria/pull/current/109.0/exact original threshold and single release
+PASS otzaria/pull/current/110.0/exact original threshold and single release
+PASS otzaria/pull/current/140.0/exact original threshold and single release
+PASS otzaria/pull/current/cancelled pull returned within edge
+PASS otzaria/pull/current/noninteracting geometry cannot navigate
+PASS otzaria/pull/current/new closure for same publication retains gesture
+PASS otzaria/pull/before-task/old-callback/old gesture cannot navigate current source
+PASS otzaria/pull/after-publication/old-callback/old gesture cannot navigate current source
+PASS otzaria/pull/after-publication/new-release/old gesture cannot navigate current source
+PASS otzaria/pull/after-publication/new-release/fresh gesture remains usable
+PASS otzaria/pull/after-publication/new-geometry/old gesture cannot navigate current source
+PASS otzaria/pull/after-publication/new-geometry/fresh gesture remains usable
+PASS otzaria/pull/same-source-retry/old-callback/old gesture cannot navigate current source
+PASS otzaria/pull/same-source-retry/new-release/old gesture cannot navigate current source
+PASS otzaria/pull/same-source-retry/new-release/fresh gesture remains usable
+PASS otzaria/pull/same-source-retry/new-geometry/old gesture cannot navigate current source
+PASS otzaria/pull/same-source-retry/new-geometry/fresh gesture remains usable
+PASS otzaria/pull/book/old-callback/old gesture cannot navigate current source
+PASS otzaria/pull/disappear retires only local gesture state
+PASS sefaria/current/sourceCollapse preserves original action
+PASS sefaria/before-task/sourceCollapse/original host identity is retired
+PASS sefaria/before-task/sourceCollapse/retained child has no effect
+PASS sefaria/after-publication/sourceCollapse/original host identity is retired
+PASS sefaria/after-publication/sourceCollapse/retained child has no effect
+PASS sefaria/same-source-retry/sourceCollapse/original host identity is retired
+PASS sefaria/same-source-retry/sourceCollapse/retained child has no effect
+PASS sefaria/book/sourceCollapse/original host identity is retired
+PASS sefaria/book/sourceCollapse/retained child has no effect
+PASS sefaria/current/sourceTap preserves original action
+PASS sefaria/before-task/sourceTap/original host identity is retired
+PASS sefaria/before-task/sourceTap/retained child has no effect
+PASS sefaria/after-publication/sourceTap/original host identity is retired
+PASS sefaria/after-publication/sourceTap/retained child has no effect
+PASS sefaria/same-source-retry/sourceTap/original host identity is retired
+PASS sefaria/same-source-retry/sourceTap/retained child has no effect
+PASS sefaria/book/sourceTap/original host identity is retired
+PASS sefaria/book/sourceTap/retained child has no effect
+PASS sefaria/current/sourceManual preserves original action
+PASS sefaria/before-task/sourceManual/original host identity is retired
+PASS sefaria/before-task/sourceManual/retained child has no effect
+PASS sefaria/after-publication/sourceManual/original host identity is retired
+PASS sefaria/after-publication/sourceManual/retained child has no effect
+PASS sefaria/same-source-retry/sourceManual/original host identity is retired
+PASS sefaria/same-source-retry/sourceManual/retained child has no effect
+PASS sefaria/book/sourceManual/original host identity is retired
+PASS sefaria/book/sourceManual/retained child has no effect
+PASS sefaria/current/sourceVisible preserves original action
+PASS sefaria/before-task/sourceVisible/original host identity is retired
+PASS sefaria/before-task/sourceVisible/retained child has no effect
+PASS sefaria/after-publication/sourceVisible/original host identity is retired
+PASS sefaria/after-publication/sourceVisible/retained child has no effect
+PASS sefaria/same-source-retry/sourceVisible/original host identity is retired
+PASS sefaria/same-source-retry/sourceVisible/retained child has no effect
+PASS sefaria/book/sourceVisible/original host identity is retired
+PASS sefaria/book/sourceVisible/retained child has no effect
+PASS sefaria/current/sourceFocus preserves original action
+PASS sefaria/before-task/sourceFocus/original host identity is retired
+PASS sefaria/before-task/sourceFocus/retained child has no effect
+PASS sefaria/after-publication/sourceFocus/original host identity is retired
+PASS sefaria/after-publication/sourceFocus/retained child has no effect
+PASS sefaria/same-source-retry/sourceFocus/original host identity is retired
+PASS sefaria/same-source-retry/sourceFocus/retained child has no effect
+PASS sefaria/book/sourceFocus/original host identity is retired
+PASS sefaria/book/sourceFocus/retained child has no effect
+PASS sefaria/current/sourceActive preserves original action
+PASS sefaria/before-task/sourceActive/original host identity is retired
+PASS sefaria/before-task/sourceActive/retained child has no effect
+PASS sefaria/after-publication/sourceActive/original host identity is retired
+PASS sefaria/after-publication/sourceActive/retained child has no effect
+PASS sefaria/same-source-retry/sourceActive/original host identity is retired
+PASS sefaria/same-source-retry/sourceActive/retained child has no effect
+PASS sefaria/book/sourceActive/original host identity is retired
+PASS sefaria/book/sourceActive/retained child has no effect
+PASS sefaria/current/sourceAnnotation preserves original action
+PASS sefaria/before-task/sourceAnnotation/original host identity is retired
+PASS sefaria/before-task/sourceAnnotation/retained child has no effect
+PASS sefaria/after-publication/sourceAnnotation/original host identity is retired
+PASS sefaria/after-publication/sourceAnnotation/retained child has no effect
+PASS sefaria/same-source-retry/sourceAnnotation/original host identity is retired
+PASS sefaria/same-source-retry/sourceAnnotation/retained child has no effect
+PASS sefaria/book/sourceAnnotation/original host identity is retired
+PASS sefaria/book/sourceAnnotation/retained child has no effect
+PASS sefaria/current/sourceAppear preserves original action
+PASS sefaria/before-task/sourceAppear/original host identity is retired
+PASS sefaria/before-task/sourceAppear/retained child has no effect
+PASS sefaria/after-publication/sourceAppear/original host identity is retired
+PASS sefaria/after-publication/sourceAppear/retained child has no effect
+PASS sefaria/same-source-retry/sourceAppear/original host identity is retired
+PASS sefaria/same-source-retry/sourceAppear/retained child has no effect
+PASS sefaria/book/sourceAppear/original host identity is retired
+PASS sefaria/book/sourceAppear/retained child has no effect
+PASS sefaria/current/sourceRequest preserves original action
+PASS sefaria/before-task/sourceRequest/original host identity is retired
+PASS sefaria/before-task/sourceRequest/retained child has no effect
+PASS sefaria/after-publication/sourceRequest/original host identity is retired
+PASS sefaria/after-publication/sourceRequest/retained child has no effect
+PASS sefaria/same-source-retry/sourceRequest/original host identity is retired
+PASS sefaria/same-source-retry/sourceRequest/retained child has no effect
+PASS sefaria/book/sourceRequest/original host identity is retired
+PASS sefaria/book/sourceRequest/retained child has no effect
+PASS sefaria/current/commentaryPick preserves original action
+PASS sefaria/before-task/commentaryPick/original host identity is retired
+PASS sefaria/before-task/commentaryPick/retained child has no effect
+PASS sefaria/after-publication/commentaryPick/original host identity is retired
+PASS sefaria/after-publication/commentaryPick/retained child has no effect
+PASS sefaria/same-source-retry/commentaryPick/original host identity is retired
+PASS sefaria/same-source-retry/commentaryPick/retained child has no effect
+PASS sefaria/book/commentaryPick/original host identity is retired
+PASS sefaria/book/commentaryPick/retained child has no effect
+PASS sefaria/current/commentaryResume preserves original action
+PASS sefaria/before-task/commentaryResume/original host identity is retired
+PASS sefaria/before-task/commentaryResume/retained child has no effect
+PASS sefaria/after-publication/commentaryResume/original host identity is retired
+PASS sefaria/after-publication/commentaryResume/retained child has no effect
+PASS sefaria/same-source-retry/commentaryResume/original host identity is retired
+PASS sefaria/same-source-retry/commentaryResume/retained child has no effect
+PASS sefaria/book/commentaryResume/original host identity is retired
+PASS sefaria/book/commentaryResume/retained child has no effect
+PASS sefaria/current/commentaryManual preserves original action
+PASS sefaria/before-task/commentaryManual/original host identity is retired
+PASS sefaria/before-task/commentaryManual/retained child has no effect
+PASS sefaria/after-publication/commentaryManual/original host identity is retired
+PASS sefaria/after-publication/commentaryManual/retained child has no effect
+PASS sefaria/same-source-retry/commentaryManual/original host identity is retired
+PASS sefaria/same-source-retry/commentaryManual/retained child has no effect
+PASS sefaria/book/commentaryManual/original host identity is retired
+PASS sefaria/book/commentaryManual/retained child has no effect
+PASS sefaria/current/commentaryFollow preserves original action
+PASS sefaria/before-task/commentaryFollow/original host identity is retired
+PASS sefaria/before-task/commentaryFollow/retained child has no effect
+PASS sefaria/after-publication/commentaryFollow/original host identity is retired
+PASS sefaria/after-publication/commentaryFollow/retained child has no effect
+PASS sefaria/same-source-retry/commentaryFollow/original host identity is retired
+PASS sefaria/same-source-retry/commentaryFollow/retained child has no effect
+PASS sefaria/book/commentaryFollow/original host identity is retired
+PASS sefaria/book/commentaryFollow/retained child has no effect
+PASS sefaria/current/commentarySync preserves original action
+PASS sefaria/before-task/commentarySync/original host identity is retired
+PASS sefaria/before-task/commentarySync/retained child has no effect
+PASS sefaria/after-publication/commentarySync/original host identity is retired
+PASS sefaria/after-publication/commentarySync/retained child has no effect
+PASS sefaria/same-source-retry/commentarySync/original host identity is retired
+PASS sefaria/same-source-retry/commentarySync/retained child has no effect
+PASS sefaria/book/commentarySync/original host identity is retired
+PASS sefaria/book/commentarySync/retained child has no effect
+PASS sefaria/pull/current/-140.0/exact original threshold and single release
+PASS sefaria/pull/current/-110.0/exact original threshold and single release
+PASS sefaria/pull/current/-109.0/exact original threshold and single release
+PASS sefaria/pull/current/0.0/exact original threshold and single release
+PASS sefaria/pull/current/109.0/exact original threshold and single release
+PASS sefaria/pull/current/110.0/exact original threshold and single release
+PASS sefaria/pull/current/140.0/exact original threshold and single release
+PASS sefaria/pull/current/cancelled pull returned within edge
+PASS sefaria/pull/current/noninteracting geometry cannot navigate
+PASS sefaria/pull/current/new closure for same publication retains gesture
+PASS sefaria/pull/before-task/old-callback/old gesture cannot navigate current source
+PASS sefaria/pull/after-publication/old-callback/old gesture cannot navigate current source
+PASS sefaria/pull/after-publication/new-release/old gesture cannot navigate current source
+PASS sefaria/pull/after-publication/new-release/fresh gesture remains usable
+PASS sefaria/pull/after-publication/new-geometry/old gesture cannot navigate current source
+PASS sefaria/pull/after-publication/new-geometry/fresh gesture remains usable
+PASS sefaria/pull/same-source-retry/old-callback/old gesture cannot navigate current source
+PASS sefaria/pull/same-source-retry/new-release/old gesture cannot navigate current source
+PASS sefaria/pull/same-source-retry/new-release/fresh gesture remains usable
+PASS sefaria/pull/same-source-retry/new-geometry/old gesture cannot navigate current source
+PASS sefaria/pull/same-source-retry/new-geometry/fresh gesture remains usable
+PASS sefaria/pull/book/old-callback/old gesture cannot navigate current source
+PASS sefaria/pull/disappear retires only local gesture state
+PASS sefariaEmbedded/current/sourceCollapse preserves original action
+PASS sefariaEmbedded/before-task/sourceCollapse/original host identity is retired
+PASS sefariaEmbedded/before-task/sourceCollapse/retained child has no effect
+PASS sefariaEmbedded/after-publication/sourceCollapse/original host identity is retired
+PASS sefariaEmbedded/after-publication/sourceCollapse/retained child has no effect
+PASS sefariaEmbedded/same-source-retry/sourceCollapse/original host identity is retired
+PASS sefariaEmbedded/same-source-retry/sourceCollapse/retained child has no effect
+PASS sefariaEmbedded/book/sourceCollapse/original host identity is retired
+PASS sefariaEmbedded/book/sourceCollapse/retained child has no effect
+PASS sefariaEmbedded/current/sourceTap preserves original action
+PASS sefariaEmbedded/before-task/sourceTap/original host identity is retired
+PASS sefariaEmbedded/before-task/sourceTap/retained child has no effect
+PASS sefariaEmbedded/after-publication/sourceTap/original host identity is retired
+PASS sefariaEmbedded/after-publication/sourceTap/retained child has no effect
+PASS sefariaEmbedded/same-source-retry/sourceTap/original host identity is retired
+PASS sefariaEmbedded/same-source-retry/sourceTap/retained child has no effect
+PASS sefariaEmbedded/book/sourceTap/original host identity is retired
+PASS sefariaEmbedded/book/sourceTap/retained child has no effect
+PASS sefariaEmbedded/current/sourceManual preserves original action
+PASS sefariaEmbedded/before-task/sourceManual/original host identity is retired
+PASS sefariaEmbedded/before-task/sourceManual/retained child has no effect
+PASS sefariaEmbedded/after-publication/sourceManual/original host identity is retired
+PASS sefariaEmbedded/after-publication/sourceManual/retained child has no effect
+PASS sefariaEmbedded/same-source-retry/sourceManual/original host identity is retired
+PASS sefariaEmbedded/same-source-retry/sourceManual/retained child has no effect
+PASS sefariaEmbedded/book/sourceManual/original host identity is retired
+PASS sefariaEmbedded/book/sourceManual/retained child has no effect
+PASS sefariaEmbedded/current/sourceVisible preserves original action
+PASS sefariaEmbedded/before-task/sourceVisible/original host identity is retired
+PASS sefariaEmbedded/before-task/sourceVisible/retained child has no effect
+PASS sefariaEmbedded/after-publication/sourceVisible/original host identity is retired
+PASS sefariaEmbedded/after-publication/sourceVisible/retained child has no effect
+PASS sefariaEmbedded/same-source-retry/sourceVisible/original host identity is retired
+PASS sefariaEmbedded/same-source-retry/sourceVisible/retained child has no effect
+PASS sefariaEmbedded/book/sourceVisible/original host identity is retired
+PASS sefariaEmbedded/book/sourceVisible/retained child has no effect
+PASS sefariaEmbedded/current/sourceFocus preserves original action
+PASS sefariaEmbedded/before-task/sourceFocus/original host identity is retired
+PASS sefariaEmbedded/before-task/sourceFocus/retained child has no effect
+PASS sefariaEmbedded/after-publication/sourceFocus/original host identity is retired
+PASS sefariaEmbedded/after-publication/sourceFocus/retained child has no effect
+PASS sefariaEmbedded/same-source-retry/sourceFocus/original host identity is retired
+PASS sefariaEmbedded/same-source-retry/sourceFocus/retained child has no effect
+PASS sefariaEmbedded/book/sourceFocus/original host identity is retired
+PASS sefariaEmbedded/book/sourceFocus/retained child has no effect
+PASS sefariaEmbedded/current/sourceActive preserves original action
+PASS sefariaEmbedded/before-task/sourceActive/original host identity is retired
+PASS sefariaEmbedded/before-task/sourceActive/retained child has no effect
+PASS sefariaEmbedded/after-publication/sourceActive/original host identity is retired
+PASS sefariaEmbedded/after-publication/sourceActive/retained child has no effect
+PASS sefariaEmbedded/same-source-retry/sourceActive/original host identity is retired
+PASS sefariaEmbedded/same-source-retry/sourceActive/retained child has no effect
+PASS sefariaEmbedded/book/sourceActive/original host identity is retired
+PASS sefariaEmbedded/book/sourceActive/retained child has no effect
+PASS sefariaEmbedded/current/sourceAnnotation preserves original action
+PASS sefariaEmbedded/before-task/sourceAnnotation/original host identity is retired
+PASS sefariaEmbedded/before-task/sourceAnnotation/retained child has no effect
+PASS sefariaEmbedded/after-publication/sourceAnnotation/original host identity is retired
+PASS sefariaEmbedded/after-publication/sourceAnnotation/retained child has no effect
+PASS sefariaEmbedded/same-source-retry/sourceAnnotation/original host identity is retired
+PASS sefariaEmbedded/same-source-retry/sourceAnnotation/retained child has no effect
+PASS sefariaEmbedded/book/sourceAnnotation/original host identity is retired
+PASS sefariaEmbedded/book/sourceAnnotation/retained child has no effect
+PASS sefariaEmbedded/current/sourceAppear preserves original action
+PASS sefariaEmbedded/before-task/sourceAppear/original host identity is retired
+PASS sefariaEmbedded/before-task/sourceAppear/retained child has no effect
+PASS sefariaEmbedded/after-publication/sourceAppear/original host identity is retired
+PASS sefariaEmbedded/after-publication/sourceAppear/retained child has no effect
+PASS sefariaEmbedded/same-source-retry/sourceAppear/original host identity is retired
+PASS sefariaEmbedded/same-source-retry/sourceAppear/retained child has no effect
+PASS sefariaEmbedded/book/sourceAppear/original host identity is retired
+PASS sefariaEmbedded/book/sourceAppear/retained child has no effect
+PASS sefariaEmbedded/current/sourceRequest preserves original action
+PASS sefariaEmbedded/before-task/sourceRequest/original host identity is retired
+PASS sefariaEmbedded/before-task/sourceRequest/retained child has no effect
+PASS sefariaEmbedded/after-publication/sourceRequest/original host identity is retired
+PASS sefariaEmbedded/after-publication/sourceRequest/retained child has no effect
+PASS sefariaEmbedded/same-source-retry/sourceRequest/original host identity is retired
+PASS sefariaEmbedded/same-source-retry/sourceRequest/retained child has no effect
+PASS sefariaEmbedded/book/sourceRequest/original host identity is retired
+PASS sefariaEmbedded/book/sourceRequest/retained child has no effect
+PASS sefariaEmbedded/current/commentaryPick preserves original action
+PASS sefariaEmbedded/before-task/commentaryPick/original host identity is retired
+PASS sefariaEmbedded/before-task/commentaryPick/retained child has no effect
+PASS sefariaEmbedded/after-publication/commentaryPick/original host identity is retired
+PASS sefariaEmbedded/after-publication/commentaryPick/retained child has no effect
+PASS sefariaEmbedded/same-source-retry/commentaryPick/original host identity is retired
+PASS sefariaEmbedded/same-source-retry/commentaryPick/retained child has no effect
+PASS sefariaEmbedded/book/commentaryPick/original host identity is retired
+PASS sefariaEmbedded/book/commentaryPick/retained child has no effect
+PASS sefariaEmbedded/current/commentaryResume preserves original action
+PASS sefariaEmbedded/before-task/commentaryResume/original host identity is retired
+PASS sefariaEmbedded/before-task/commentaryResume/retained child has no effect
+PASS sefariaEmbedded/after-publication/commentaryResume/original host identity is retired
+PASS sefariaEmbedded/after-publication/commentaryResume/retained child has no effect
+PASS sefariaEmbedded/same-source-retry/commentaryResume/original host identity is retired
+PASS sefariaEmbedded/same-source-retry/commentaryResume/retained child has no effect
+PASS sefariaEmbedded/book/commentaryResume/original host identity is retired
+PASS sefariaEmbedded/book/commentaryResume/retained child has no effect
+PASS sefariaEmbedded/current/commentaryManual preserves original action
+PASS sefariaEmbedded/before-task/commentaryManual/original host identity is retired
+PASS sefariaEmbedded/before-task/commentaryManual/retained child has no effect
+PASS sefariaEmbedded/after-publication/commentaryManual/original host identity is retired
+PASS sefariaEmbedded/after-publication/commentaryManual/retained child has no effect
+PASS sefariaEmbedded/same-source-retry/commentaryManual/original host identity is retired
+PASS sefariaEmbedded/same-source-retry/commentaryManual/retained child has no effect
+PASS sefariaEmbedded/book/commentaryManual/original host identity is retired
+PASS sefariaEmbedded/book/commentaryManual/retained child has no effect
+PASS sefariaEmbedded/current/commentaryFollow preserves original action
+PASS sefariaEmbedded/before-task/commentaryFollow/original host identity is retired
+PASS sefariaEmbedded/before-task/commentaryFollow/retained child has no effect
+PASS sefariaEmbedded/after-publication/commentaryFollow/original host identity is retired
+PASS sefariaEmbedded/after-publication/commentaryFollow/retained child has no effect
+PASS sefariaEmbedded/same-source-retry/commentaryFollow/original host identity is retired
+PASS sefariaEmbedded/same-source-retry/commentaryFollow/retained child has no effect
+PASS sefariaEmbedded/book/commentaryFollow/original host identity is retired
+PASS sefariaEmbedded/book/commentaryFollow/retained child has no effect
+PASS sefariaEmbedded/current/commentarySync preserves original action
+PASS sefariaEmbedded/before-task/commentarySync/original host identity is retired
+PASS sefariaEmbedded/before-task/commentarySync/retained child has no effect
+PASS sefariaEmbedded/after-publication/commentarySync/original host identity is retired
+PASS sefariaEmbedded/after-publication/commentarySync/retained child has no effect
+PASS sefariaEmbedded/same-source-retry/commentarySync/original host identity is retired
+PASS sefariaEmbedded/same-source-retry/commentarySync/retained child has no effect
+PASS sefariaEmbedded/book/commentarySync/original host identity is retired
+PASS sefariaEmbedded/book/commentarySync/retained child has no effect
+PASS sefariaEmbedded/pull/current/-140.0/exact original threshold and single release
+PASS sefariaEmbedded/pull/current/-110.0/exact original threshold and single release
+PASS sefariaEmbedded/pull/current/-109.0/exact original threshold and single release
+PASS sefariaEmbedded/pull/current/0.0/exact original threshold and single release
+PASS sefariaEmbedded/pull/current/109.0/exact original threshold and single release
+PASS sefariaEmbedded/pull/current/110.0/exact original threshold and single release
+PASS sefariaEmbedded/pull/current/140.0/exact original threshold and single release
+PASS sefariaEmbedded/pull/current/cancelled pull returned within edge
+PASS sefariaEmbedded/pull/current/noninteracting geometry cannot navigate
+PASS sefariaEmbedded/pull/current/new closure for same publication retains gesture
+PASS sefariaEmbedded/pull/before-task/old-callback/old gesture cannot navigate current source
+PASS sefariaEmbedded/pull/after-publication/old-callback/old gesture cannot navigate current source
+PASS sefariaEmbedded/pull/after-publication/new-release/old gesture cannot navigate current source
+PASS sefariaEmbedded/pull/after-publication/new-release/fresh gesture remains usable
+PASS sefariaEmbedded/pull/after-publication/new-geometry/old gesture cannot navigate current source
+PASS sefariaEmbedded/pull/after-publication/new-geometry/fresh gesture remains usable
+PASS sefariaEmbedded/pull/same-source-retry/old-callback/old gesture cannot navigate current source
+PASS sefariaEmbedded/pull/same-source-retry/new-release/old gesture cannot navigate current source
+PASS sefariaEmbedded/pull/same-source-retry/new-release/fresh gesture remains usable
+PASS sefariaEmbedded/pull/same-source-retry/new-geometry/old gesture cannot navigate current source
+PASS sefariaEmbedded/pull/same-source-retry/new-geometry/fresh gesture remains usable
+PASS sefariaEmbedded/pull/book/old-callback/old gesture cannot navigate current source
+PASS sefariaEmbedded/pull/disappear retires only local gesture state
