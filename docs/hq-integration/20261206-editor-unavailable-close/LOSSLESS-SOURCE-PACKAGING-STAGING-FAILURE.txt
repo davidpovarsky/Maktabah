@@ -1,0 +1,31 @@
+The following paths and/or pathspecs matched paths that exist
+outside of your sparse-checkout definition, so will not be
+updated in the index:
+Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/HostModels.swift
+Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/MappingOwnership.swift
+Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/HostModels.swift
+Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/MappingOwnership.swift
+hint: If you intend to update such entries, try one of the following:
+hint: * Use the --sparse option.
+hint: * Disable or modify the sparsity rules.
+hint: Disable this message with "git config set advice.updateSparsePath false"
+The following paths and/or pathspecs matched paths that exist
+outside of your sparse-checkout definition, so will not be
+updated in the index:
+Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/HostModels.swift.gz
+Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/MappingOwnership.swift.gz
+Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/HostModels.swift.gz
+Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/MappingOwnership.swift.gz
+Tests/HQ/unified-editors/unavailable-close/unpack-inputs.py
+docs/hq-integration/20261206-editor-unavailable-close/LOSSLESS-SOURCE-PACKAGING.json
+docs/hq-integration/20261206-editor-unavailable-close/LOSSLESS-SOURCE-PACKAGING.md
+hint: If you intend to update such entries, try one of the following:
+hint: * Use the --sparse option.
+hint: * Disable or modify the sparsity rules.
+hint: Disable this message with "git config set advice.updateSparsePath false"
+Traceback (most recent call last):
+  File "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_6728e42c259e4f21a8b599d29f19b054/script.py", line 37, in <module>
+    subprocess.run(['git','-C',str(repo),'add','--']+paths,check=True)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py", line 528, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['git', '-C', '/Users/m1/builds/otz-editor-unavailable-close-e4c21e0a/source', 'add', '--', 'Tests/HQ/unified-editors/unavailable-close/unpack-inputs.py', 'docs/hq-integration/20261206-editor-unavailable-close/LOSSLESS-SOURCE-PACKAGING.json', 'docs/hq-integration/20261206-editor-unavailable-close/LOSSLESS-SOURCE-PACKAGING.md', 'Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/HostModels.swift', 'Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/MappingOwnership.swift', 'Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/HostModels.swift', 'Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/MappingOwnership.swift', 'Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/HostModels.swift.gz', 'Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/MappingOwnership.swift.gz', 'Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/HostModels.swift.gz', 'Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/MappingOwnership.swift.gz']' returned non-zero exit status 1.
