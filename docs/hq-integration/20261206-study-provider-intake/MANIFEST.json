@@ -1,0 +1,25 @@
+{
+  "auditedSource": "7fb6edf920506a163f27e6a94e6b95f9ef9f3c1f",
+  "createdAt": "2026-12-06T20:57:39.608011+00:00",
+  "files": [
+    {
+      "bytes": 9845,
+      "path": "docs/hq-integration/20261206-study-provider-intake/HANDOFF.md",
+      "sha256": "c60c3dad2e50ceee97b65fe0f3fbffdbdf8def92764842b0f38bb634713df8b0"
+    },
+    {
+      "bytes": 61151,
+      "path": "docs/hq-integration/20261206-study-provider-intake/INTAKE.json",
+      "sha256": "78c82fefebde4c6514abc6cdb99bd345c0eebc89333b70e05cea5522b0c81bc1"
+    },
+    {
+      "bytes": 789,
+      "path": "docs/hq-integration/20261206-study-provider-intake/PUBLICATION-RECOVERY.json",
+      "sha256": "0ec0f0356c64dc42af9c8ad72aa33938675e8ad17834511949c1de1ba82822f0"
+    }
+  ],
+  "nativeExecuted": false,
+  "productDelta": [],
+  "schema": 1,
+  "sourceOnly": true
+}
