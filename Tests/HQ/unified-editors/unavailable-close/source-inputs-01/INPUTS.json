@@ -1,0 +1,299 @@
+{
+  "schema": "otzaria-retained-editor-unavailable-inputs/v1",
+  "base": "32218fca0edc3e8ff7a2ae550aba4cedc330df41",
+  "sourceBindings": [
+    {
+      "variant": "baseline",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
+      "originalSHA256": "3ff81da5cc00e8700bbc11b7ead28e5a5a8b2be372b02384cf60e6110d06b750",
+      "bytes": 15782
+    },
+    {
+      "variant": "candidate",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
+      "originalSHA256": "a41be47476a1be76097a16c96a04fbdec84825ef4209c7b5e5640714bc464a80",
+      "bytes": 20298
+    },
+    {
+      "variant": "baseline",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "originalSHA256": "f9290216942fc13af788294174d48fb9b68ebe5f2d6e484df5353a1fa3ef5270",
+      "bytes": 20418
+    },
+    {
+      "variant": "candidate",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "originalSHA256": "d785f2389474bd84a096a5c06e9d5644e8ee0a04c47ce22c0743e0c7968bf527",
+      "bytes": 20696
+    },
+    {
+      "variant": "baseline",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "originalSHA256": "ecb76cf2e851fcbb82d774fbed9b8ae2e6258c08168e64416d3ffcabd158bf44",
+      "bytes": 14999
+    },
+    {
+      "variant": "candidate",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "originalSHA256": "fd96fb1608f8d52683727388bbc5f50cf692c66e08b8eaff6774230803b71396",
+      "bytes": 15769
+    },
+    {
+      "variant": "baseline",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "originalSHA256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb",
+      "bytes": 63461
+    },
+    {
+      "variant": "candidate",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "originalSHA256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb",
+      "bytes": 63461
+    },
+    {
+      "variant": "baseline",
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift",
+      "originalSHA256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25",
+      "bytes": 16626
+    },
+    {
+      "variant": "candidate",
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift",
+      "originalSHA256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25",
+      "bytes": 16626
+    },
+    {
+      "variant": "baseline",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+      "originalSHA256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062",
+      "bytes": 5424
+    },
+    {
+      "variant": "candidate",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+      "originalSHA256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062",
+      "bytes": 5424
+    },
+    {
+      "variant": "baseline",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+      "originalSHA256": "5f616953f5fe68b8269c574648e2d3e6e0864174b45f95b1449c0dd3fd120916",
+      "bytes": 2116
+    },
+    {
+      "variant": "candidate",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+      "originalSHA256": "5f616953f5fe68b8269c574648e2d3e6e0864174b45f95b1449c0dd3fd120916",
+      "bytes": 2116
+    },
+    {
+      "variant": "baseline",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift",
+      "originalSHA256": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b",
+      "bytes": 6307
+    },
+    {
+      "variant": "candidate",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift",
+      "originalSHA256": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b",
+      "bytes": 6307
+    },
+    {
+      "variant": "baseline",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "originalSHA256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419
+    },
+    {
+      "variant": "candidate",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "originalSHA256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419
+    }
+  ],
+  "files": [
+    {
+      "path": "CASES.json",
+      "bytes": 1618,
+      "sha256": "ceca94b1c8272187041dcbf43b5d81f7c2e3eba904cc5d947688c96679b71d5a"
+    },
+    {
+      "path": "Controls.swift",
+      "bytes": 12146,
+      "sha256": "72fa05a7df3ca2c8e47e1571586c404e0fd14fd37ff334c54b29151f8f4d0d05"
+    },
+    {
+      "path": "EXTRACTIONS.json",
+      "bytes": 8271,
+      "sha256": "fdc2f3d047077e0f8d384283e0d9c416e95877f96d950d7a3a0a582fbbc9de9c"
+    },
+    {
+      "path": "FixturePorts.swift",
+      "bytes": 6273,
+      "sha256": "7f0e0bae720e786c345b32a4b9c66fb5e0cd99f825ef83a926114aab89ace29d"
+    },
+    {
+      "path": "SOURCE-QUALIFICATION.json",
+      "bytes": 839,
+      "sha256": "8b3429d359a4f49b24f1c747572ce5384e6180a013cefa8645759d8c571d9b30"
+    },
+    {
+      "path": "generated/HostModels.swift",
+      "bytes": 9549,
+      "sha256": "97ad0aae806e2a9962fc73614de42c9e8be557ad73f2cf6dcf044a42ea6a6b11"
+    },
+    {
+      "path": "generated/MappingOwnership.swift",
+      "bytes": 5865,
+      "sha256": "3ddcd7aed3d3122426e73d9f9615fc46bf6c44688e1d3f390e6abfa62c5ae57e"
+    },
+    {
+      "path": "generated/OriginalFactoryBindings.swift",
+      "bytes": 2836,
+      "sha256": "1f8fcd1aeceffff4aaa3748ea19128d9dd9cc82bb2788bdf414fe3f13b63c3ee"
+    },
+    {
+      "path": "generated/OriginalKinds.swift",
+      "bytes": 1048,
+      "sha256": "a908b8128292d0d27912613c7f6ab69101bc34cf89fcdd6d95ae6d01a30c1c6d"
+    },
+    {
+      "path": "generated/OriginalNotebookModel.swift",
+      "bytes": 4285,
+      "sha256": "e1f4d293ffc6aea59d49d8de8f416f6bfdf8a7f8e2f3dec2a10ffceeefa1d769"
+    },
+    {
+      "path": "generated/OriginalPinkhaClose.swift",
+      "bytes": 1598,
+      "sha256": "963a9b549fb1d4944ca6c09164a51288a87013c8181c4d1ffd1e35e51f9732c3"
+    },
+    {
+      "path": "generated/OriginalViewRequest.swift",
+      "bytes": 1203,
+      "sha256": "5507fd148f2b4c995ac265d2eeb764bb5c6c4faf11d092d1a1cdff88356a6dad"
+    },
+    {
+      "path": "generated/WholeOriginalHost.swift",
+      "bytes": 20298,
+      "sha256": "a41be47476a1be76097a16c96a04fbdec84825ef4209c7b5e5640714bc464a80"
+    },
+    {
+      "path": "original-source/baseline/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "bytes": 63461,
+      "sha256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb"
+    },
+    {
+      "path": "original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+      "bytes": 2116,
+      "sha256": "5f616953f5fe68b8269c574648e2d3e6e0864174b45f95b1449c0dd3fd120916"
+    },
+    {
+      "path": "original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "bytes": 20418,
+      "sha256": "f9290216942fc13af788294174d48fb9b68ebe5f2d6e484df5353a1fa3ef5270"
+    },
+    {
+      "path": "original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift",
+      "bytes": 6307,
+      "sha256": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b"
+    },
+    {
+      "path": "original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+      "bytes": 5424,
+      "sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062"
+    },
+    {
+      "path": "original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
+      "bytes": 15782,
+      "sha256": "3ff81da5cc00e8700bbc11b7ead28e5a5a8b2be372b02384cf60e6110d06b750"
+    },
+    {
+      "path": "original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "bytes": 14999,
+      "sha256": "ecb76cf2e851fcbb82d774fbed9b8ae2e6258c08168e64416d3ffcabd158bf44"
+    },
+    {
+      "path": "original-source/baseline/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift",
+      "bytes": 16626,
+      "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25"
+    },
+    {
+      "path": "original-source/baseline/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "original-source/candidate/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "bytes": 63461,
+      "sha256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb"
+    },
+    {
+      "path": "original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+      "bytes": 2116,
+      "sha256": "5f616953f5fe68b8269c574648e2d3e6e0864174b45f95b1449c0dd3fd120916"
+    },
+    {
+      "path": "original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "bytes": 20696,
+      "sha256": "d785f2389474bd84a096a5c06e9d5644e8ee0a04c47ce22c0743e0c7968bf527"
+    },
+    {
+      "path": "original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift",
+      "bytes": 6307,
+      "sha256": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b"
+    },
+    {
+      "path": "original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+      "bytes": 5424,
+      "sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062"
+    },
+    {
+      "path": "original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
+      "bytes": 20298,
+      "sha256": "a41be47476a1be76097a16c96a04fbdec84825ef4209c7b5e5640714bc464a80"
+    },
+    {
+      "path": "original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "bytes": 15769,
+      "sha256": "fd96fb1608f8d52683727388bbc5f50cf692c66e08b8eaff6774230803b71396"
+    },
+    {
+      "path": "original-source/candidate/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift",
+      "bytes": 16626,
+      "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25"
+    },
+    {
+      "path": "original-source/candidate/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "run.py",
+      "bytes": 5181,
+      "sha256": "9c96307ace5b235d3c3df01124a160ee73fb36b25225efab7ef086c90247d5d6"
+    }
+  ],
+  "cases": 46,
+  "runtimeSources": [
+    "generated/OriginalKinds.swift",
+    "generated/MappingOwnership.swift",
+    "generated/OriginalViewRequest.swift",
+    "generated/OriginalNotebookModel.swift",
+    "generated/OriginalPinkhaClose.swift",
+    "generated/OriginalFactoryBindings.swift",
+    "FixturePorts.swift",
+    "generated/HostModels.swift",
+    "Controls.swift"
+  ],
+  "iosSources": [
+    "generated/OriginalKinds.swift",
+    "generated/MappingOwnership.swift",
+    "generated/OriginalViewRequest.swift",
+    "generated/OriginalNotebookModel.swift",
+    "generated/OriginalPinkhaClose.swift",
+    "generated/OriginalFactoryBindings.swift",
+    "FixturePorts.swift",
+    "generated/WholeOriginalHost.swift"
+  ],
+  "scope": "New captured-model unavailable-close host controls; actual mapping source/registry/presenter, exact3factory returns, whole original Notebook host model and verbatim Pinkha close policy. Original SDK/store/window ports explicit; iOS whole host typecheck only, no original app/UI/signed/SDK/TestFlight acceptance."
+}

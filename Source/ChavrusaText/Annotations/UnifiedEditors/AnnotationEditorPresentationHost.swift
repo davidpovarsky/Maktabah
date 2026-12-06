@@ -34,6 +34,9 @@ final class AnnotationEditorHostedPresentation: Identifiable {
     @ObservationIgnored private weak var workspace: StudyWorkspaceNavigationAdapter?
     @ObservationIgnored private let retireUnopened: @MainActor () -> Void
     @ObservationIgnored private let beginRetainedOpening: @MainActor () -> Void
+    @ObservationIgnored private let canCloseOriginal: @MainActor () -> Bool
+    @ObservationIgnored private let hasUnconfirmedOriginalSave: @MainActor () -> Bool
+    @ObservationIgnored private let discardOriginalDraft: @MainActor () throws -> Void
     @ObservationIgnored private var subscription: StudyWorkspaceMappingSubscription?
     @ObservationIgnored private var admitted = false
     @ObservationIgnored var onOriginalClose: (@MainActor () -> Void)?
@@ -41,6 +44,9 @@ final class AnnotationEditorHostedPresentation: Identifiable {
     init<Content: View>(editor: AnnotationEditorKind, request: AnnotationEditorViewRequest,
                        retireUnopened: @escaping @MainActor () -> Void,
                        beginRetainedOpening: @escaping @MainActor () -> Void,
+                       canCloseOriginal: @escaping @MainActor () -> Bool,
+                       hasUnconfirmedOriginalSave: @escaping @MainActor () -> Bool,
+                       discardOriginalDraft: @escaping @MainActor () throws -> Void,
                        @ViewBuilder content: () -> Content) throws {
         try request.requireCurrentOwner()
         guard let owner = request.owner else { throw AnnotationEditorSwitchError.wrongIdentity }
@@ -51,6 +57,9 @@ final class AnnotationEditorHostedPresentation: Identifiable {
         workspace = request.workspace
         self.retireUnopened = retireUnopened
         self.beginRetainedOpening = beginRetainedOpening
+        self.canCloseOriginal = canCloseOriginal
+        self.hasUnconfirmedOriginalSave = hasUnconfirmedOriginalSave
+        self.discardOriginalDraft = discardOriginalDraft
         self.content = AnyView(content())
     }
 
@@ -100,6 +109,26 @@ final class AnnotationEditorHostedPresentation: Identifiable {
         isVisible = false
         // A compact inspector adaptation, background transition or OS window
         // close must not retire an editor or cancel an admitted canonical save.
+    }
+
+    var mayDiscardUnavailableDraft: Bool {
+        admitted && !isClosed && !mayRenderOriginalContent && canCloseOriginal()
+    }
+
+    var hasUnconfirmedSave: Bool { hasUnconfirmedOriginalSave() }
+
+    /// An unavailable owner's hidden content cannot expose its original Close
+    /// button. Explicit discard still belongs to that exact retained model,
+    /// including its active-write and unresolved-receipt refusal rules.
+    func discardUnavailableDraft() throws {
+        guard admitted, !isClosed, !mayRenderOriginalContent else {
+            throw AnnotationEditorSwitchError.unavailable
+        }
+        guard canCloseOriginal() else { throw AnnotationEditorSwitchError.busy }
+        try discardOriginalDraft()
+        // A throw/refusal must keep the registry and private draft in custody.
+        // No current owner, saved note or replacement editor is looked up.
+        originalEditorDidClose()
     }
 
     /// Called only AFTER the original editor's Close/Discard operation succeeds.
@@ -213,6 +242,46 @@ extension EnvironmentValues {
     }
 }
 
+/// The same explicit close route remains reachable from an unavailable window
+/// and from its original reader after that window or inspector has been hidden.
+@MainActor
+private struct AnnotationUnavailableEditorCloseAction: View {
+    let presentation: AnnotationEditorHostedPresentation
+    let closeContainer: @MainActor () -> Void
+    @State private var confirmingDiscard = false
+    @State private var closeFailed = false
+
+    var body: some View {
+        Button(role: .destructive) { confirmingDiscard = true } label: {
+            Text("Discard draft", tableName: "OriginalAnnotationEditor")
+        }
+        .disabled(!presentation.mayDiscardUnavailableDraft)
+        .accessibilityIdentifier("annotation-editor-unavailable-discard")
+        .confirmationDialog(Text("Discard this draft?", tableName: "OriginalAnnotationEditor"),
+                            isPresented: $confirmingDiscard, titleVisibility: .visible) {
+            Button(role: .destructive) {
+                do {
+                    try presentation.discardUnavailableDraft()
+                    closeContainer()
+                } catch { closeFailed = true }
+            } label: { Text("Discard draft", tableName: "OriginalAnnotationEditor") }
+            .disabled(!presentation.mayDiscardUnavailableDraft)
+            Button(role: .cancel) {} label: { Text("Keep draft open", tableName: "OriginalAnnotationEditor") }
+        } message: {
+            if presentation.hasUnconfirmedSave {
+                Text("Saving has not been confirmed. Closing discards this draft; an earlier save may already have updated the saved note.",
+                     tableName: "OriginalAnnotationEditor")
+            } else {
+                Text("The saved note will stay unchanged.", tableName: "OriginalAnnotationEditor")
+            }
+        }
+        .alert(Text("The note could not be closed safely.", tableName: "UnifiedAnnotationEditors"),
+               isPresented: $closeFailed) {
+            Button("OK", role: .cancel) {}
+        }
+    }
+}
+
 @MainActor
 private struct AnnotationRetainedEditorContent: View {
     let presentation: AnnotationEditorHostedPresentation
@@ -235,6 +304,9 @@ private struct AnnotationRetainedEditorContent: View {
                 } description: {
                     Text("This editor cannot continue in the current account or scene. Its draft has not been discarded.",
                          tableName: "UnifiedAnnotationEditors")
+                } actions: {
+                    AnnotationUnavailableEditorCloseAction(presentation: presentation,
+                                                           closeContainer: closeContainer)
                 }
                 .accessibilityIdentifier("annotation-editor-owner-unavailable")
             }
@@ -279,24 +351,35 @@ private struct AnnotationEditorPresentationHost: ViewModifier {
             }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if let presentation = presenter.presentation, !presentation.isClosed,
-                   presentation.isOwnerCurrent,
                    (presentation.mode == .window || !presenter.isSidebarPresented) {
-                    Button {
-                        do {
-                            try presentation.requireCurrentOwner()
-                            if presentation.mode == .window {
-                                openWindow(id: AnnotationEditorDetachedWindow.sceneID, value: presentation.id)
-                            } else { try presenter.resumeSidebar() }
-                        } catch { resumeFailed = true }
-                    } label: {
-                        Label {
-                            Text("Return to the open note", tableName: "UnifiedAnnotationEditors")
-                        } icon: { Image(systemName: "pencil.and.outline") }
+                    if presentation.mayRenderOriginalContent {
+                        Button {
+                            do {
+                                try presentation.requireCurrentOwner()
+                                if presentation.mode == .window {
+                                    openWindow(id: AnnotationEditorDetachedWindow.sceneID, value: presentation.id)
+                                } else { try presenter.resumeSidebar() }
+                            } catch { resumeFailed = true }
+                        } label: {
+                            Label {
+                                Text("Return to the open note", tableName: "UnifiedAnnotationEditors")
+                            } icon: { Image(systemName: "pencil.and.outline") }
+                            .frame(maxWidth: .infinity)
+                            .padding(.vertical, 8)
+                        }
+                        .background(.bar)
+                        .accessibilityIdentifier("annotation-editor-resume")
+                    } else {
+                        VStack(spacing: 8) {
+                            Text("The note owner is unavailable.", tableName: "UnifiedAnnotationEditors")
+                                .font(.footnote)
+                            AnnotationUnavailableEditorCloseAction(presentation: presentation, closeContainer: {})
+                        }
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 8)
+                        .background(.bar)
+                        .accessibilityIdentifier("annotation-editor-unavailable-hidden")
                     }
-                    .background(.bar)
-                    .accessibilityIdentifier("annotation-editor-resume")
                 }
             }
             .alert(Text("The note owner is unavailable.", tableName: "UnifiedAnnotationEditors"),

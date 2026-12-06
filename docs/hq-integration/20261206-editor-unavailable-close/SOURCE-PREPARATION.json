@@ -1,0 +1,25 @@
+{
+  "utc": "2026-12-06T21:55:05.499527+00:00",
+  "base": "32218fca0edc3e8ff7a2ae550aba4cedc330df41",
+  "branch": "otz/editor-unavailable-close-e4c21e0a",
+  "paths": {
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift": {
+      "before": "3ff81da5cc00e8700bbc11b7ead28e5a5a8b2be372b02384cf60e6110d06b750",
+      "after": "a41be47476a1be76097a16c96a04fbdec84825ef4209c7b5e5640714bc464a80",
+      "bytes": 20298
+    },
+    "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift": {
+      "before": "f9290216942fc13af788294174d48fb9b68ebe5f2d6e484df5353a1fa3ef5270",
+      "after": "d785f2389474bd84a096a5c06e9d5644e8ee0a04c47ce22c0743e0c7968bf527",
+      "bytes": 20696
+    },
+    "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift": {
+      "before": "ecb76cf2e851fcbb82d774fbed9b8ae2e6258c08168e64416d3ffcabd158bf44",
+      "after": "fd96fb1608f8d52683727388bbc5f50cf692c66e08b8eaff6774230803b71396",
+      "bytes": 15769
+    }
+  },
+  "gitDiffCheck": "",
+  "freeBytes": 8859230208,
+  "status": "M Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift\n M Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift\n M Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift\n?? docs/hq-integration/20261206-editor-unavailable-close/"
+}

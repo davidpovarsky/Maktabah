@@ -1,0 +1,17 @@
+{
+  "baselineSource": "32218fca0edc3e8ff7a2ae550aba4cedc330df41",
+  "baselineHasNoUnavailableDiscardMethod": true,
+  "baselineHasOnlyOriginalVisibleCloseCall": true,
+  "baselineHiddenAffordanceRequiresCurrentOwner": true,
+  "candidateHasTwoUnavailableActionPlacements": true,
+  "candidateHasSingleExplicitDestructiveCall": true,
+  "candidateConfirmationAndWarningPresent": true,
+  "candidateBothButtonsUseOriginalAvailability": true,
+  "originalNotebookModelUnchanged": true,
+  "originalPinkhaWholeSourceUnchanged": true,
+  "originalNormalCloseMethodUnchanged": true,
+  "originalRequestSourceGuardUnchanged": true,
+  "factoryBindings": 3,
+  "priorNativeSuitesReplayed": false,
+  "newFeatureBaselineRuntime": "Not fabricated: old source has no unavailable-close API. New route is candidate-only; source reachability comparison retained."
+}
