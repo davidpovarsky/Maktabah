@@ -933,21 +933,52 @@ final class ZayitSearchDataController: ObservableObject {
     /// Changes only after an actual package mutation, independently of discovery UI state.
     @Published private(set) var revision: UInt64 = 0
 
+    /// Retires late readiness publications from earlier refresh or source observations.
+    private var refreshGeneration: UInt64 = 0
+
     func refresh(discover: Bool = false) async {
+        guard !Task.isCancelled else { return }
+        refreshGeneration &+= 1
+        let generation = refreshGeneration
+        let packageRevision = revision
+        let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
+        let profile = OtzariaDataProfileRegistry.activeIdentity
         guard let database = ZayitSearchExistingDatabaseProvider.currentURL else {
             state = .incompatible("Seforim DB is not installed")
             return
         }
+        func ownsCurrentRefresh() -> Bool {
+            refreshGeneration == generation && revision == packageRevision
+                && OtzariaDatabaseAccessController.shared.selectionObservation() == selection
+                && OtzariaDataProfileRegistry.activeIdentity == profile
+                && ZayitSearchExistingDatabaseProvider.currentURL == database
+        }
+        func isCurrentRefresh() -> Bool {
+            !Task.isCancelled && ownsCurrentRefresh()
+        }
+        guard isCurrentRefresh() else { return }
         let installed = await ZayitSearchArtifactService.shared.status(databaseURL: database)
-        state = discover && !installed.isReady ? .discovering : installed
+        guard isCurrentRefresh() else { return }
+        let presentsDiscovery = discover && !installed.isReady
+        state = presentsDiscovery ? .discovering : installed
+        defer {
+            // Only retire this request's own transient; newer work stays authoritative.
+            if presentsDiscovery && Task.isCancelled && ownsCurrentRefresh() && state == .discovering {
+                state = installed
+            }
+        }
         guard discover else { return }
         do {
-            state = try await ZayitSearchArtifactService.shared.discover(databaseURL: database)
+            let discovered = try await ZayitSearchArtifactService.shared.discover(databaseURL: database)
+            guard isCurrentRefresh() else { return }
+            state = discovered
         } catch {
+            guard isCurrentRefresh() else { return }
             // GitHub availability does not determine whether an installed
             // original index is usable offline. Revalidate after the await so
             // a concurrent removal or damaged package cannot retain readiness.
             let current = await ZayitSearchArtifactService.shared.status(databaseURL: database)
+            guard isCurrentRefresh() else { return }
             if current.isReady {
                 state = current
                 return

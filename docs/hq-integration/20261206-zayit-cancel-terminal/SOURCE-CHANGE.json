@@ -1,0 +1,17 @@
+{
+  "parent": "e24d00f298d2f0e9968ee868307a6e5d0b3fc3ad",
+  "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+  "beforeSHA256": "7031aa7e756a28e545b98237447ab5d8fa9308e7574a5e2ab5ea5ba2f4a86a3b",
+  "afterSHA256": "4048c159d11c89ea987ba1ac1c55dba1754b029987e65758fba16250a0ac0447",
+  "beforeBytes": 49351,
+  "afterBytes": 49755,
+  "wholeFileInverse": true,
+  "baseline": {
+    "compileExit": 0,
+    "PASS": 23,
+    "FAIL": 4,
+    "NOT_RUN": 0
+  },
+  "scope": "Only a cancelled request which still owns the exact source/profile/package-revision/generation and its own transient discovery state restores the previously accepted non-ready installed status. Other progress, later results and retired identities remain untouched.",
+  "candidateTests": "NOT_RUN"
+}

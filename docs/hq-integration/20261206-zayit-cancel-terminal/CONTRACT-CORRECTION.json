@@ -1,0 +1,64 @@
+{
+  "parent": "e24d00f298d2f0e9968ee868307a6e5d0b3fc3ad",
+  "productUnchangedSHA256": "7031aa7e756a28e545b98237447ab5d8fa9308e7574a5e2ab5ea5ba2f4a86a3b",
+  "contractCorrection": {
+    "case": "cancelled_discovery_error",
+    "oldExpected": ".discovering",
+    "newExpected": ".notInstalled",
+    "reason": "Root review and actual shared SearchDataView prove no automatic successor; latest cancelled owner must not leave its own transient state. Old18/18 remain fencing-only evidence, not liveness acceptance."
+  },
+  "preservedPriorCases": 18,
+  "addedCases": [
+    "terminal_cancel_result_returns_missing",
+    "terminal_cancel_returns_repair",
+    "terminal_cancel_keeps_ready",
+    "terminal_cancel_superseded_keeps_discovery",
+    "terminal_cancel_keeps_install_progress",
+    "terminal_cancel_retires_old_source",
+    "terminal_cancel_retires_old_profile",
+    "terminal_cancel_after_removal",
+    "terminal_cancel_during_revalidation"
+  ],
+  "totalCases": 27,
+  "newBoundary": "Held fixture installation only to exercise original controller progress and mutation revision; no actual service/network/filesystem installation acceptance.",
+  "inputs": [
+    {
+      "path": "Tests/HQ/search/ZayitRefreshFixtures.swift",
+      "beforeSHA256": "68f46f45c977f49a4ef9e74c088a9e4ebe6e18cb89cc8aadb12a37b92bee3980",
+      "afterSHA256": "d331d4b624d5421e213360710543f2054ad6674132eefb3bbed52d619be718f3",
+      "bytes": 8593
+    },
+    {
+      "path": "Tests/HQ/search/ZayitRefreshControls.swift",
+      "beforeSHA256": "c57c081830359763b128429111fa41943c91b7c59c125fcda40c2487da2c36fa",
+      "afterSHA256": "04ac4126a4d3fe42b3a2307f305d30564db10a141d3e5ea13927452feb5588f3",
+      "bytes": 19103
+    },
+    {
+      "path": "Tests/HQ/search/run_zayit_refresh_controls.py",
+      "beforeSHA256": "f7cca09b601f766d83df177fa97c09c30e9c0a948ab634fc5b18332375a58539",
+      "afterSHA256": "013c338238bd48857c1f920447d348b1857dc19dab4a99d3838646065c51b39a",
+      "bytes": 6859
+    }
+  ],
+  "actualOriginalProgressCallSites": [
+    "436:     func install(databaseURL: URL, lexicalDatabaseURL: URL, progress: @escaping Progress) async throws {",
+    "444:                 databaseURL: databaseURL, lexicalDatabaseURL: lexicalDatabaseURL, progress: progress",
+    "464:         databaseURL: URL, lexicalDatabaseURL: URL, progress: @escaping Progress",
+    "475:         try await stage(artifact, storage: storage, stagingURL: storage.installingIndex, progress: progress)",
+    "479:             progress(.ready(artifact.manifest))",
+    "492:         progress: @escaping Progress",
+    "523:                 try await stage(artifact, storage: storage, stagingURL: staging, progress: progress)",
+    "545:         stagingURL: URL, progress: @escaping Progress",
+    "570:                 progress(.downloading(completed: downloaded, total: artifact.manifest.packagedBytes))",
+    "573:                     progress(.downloading(completed: baseDownloaded + received, total: artifact.manifest.packagedBytes))",
+    "580:                     progress(.installing(completed: baseExtracted + consumed, total: artifact.manifest.extractedBytes))",
+    "804:         progress: @escaping @Sendable (Int64) -> Void",
+    "817:                 return try await download(part, from: remote, to: local, progress: progress)",
+    "834:                 progress(existing)",
+    "837:         progress(fileSize(local))",
+    "854:         progress: @escaping @Sendable (Int64) -> Void",
+    "876:                 progress(Int64(Double(part.uncompressedBytes) * fraction))"
+  ],
+  "baseline": "NOT_RUN"
+}
