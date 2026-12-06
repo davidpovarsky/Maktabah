@@ -1,0 +1,8 @@
+{
+  "path": "/Users/m1/builds/otz-g5-revision-close-recovery-e4c21e0a/evidence/NATIVE-EVIDENCE.tar.gz",
+  "bytes": 1413951,
+  "sha256": "4600532a4b10512ada3412b104ea78b18d3aebee4f61f48f3470a2d5f4822819",
+  "source": "Mac1 exact closed G5 evidence",
+  "route": "pinned Mac1->GCP pipe->Mac2 SSH",
+  "local_source_retained": true
+}

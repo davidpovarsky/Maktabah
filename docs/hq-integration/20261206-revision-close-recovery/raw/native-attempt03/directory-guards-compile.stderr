@@ -1,0 +1,27 @@
+/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/generated/directory-guards.swift:873:23: error: instance method 'wait' is unavailable from asynchronous contexts; Await a Task handle instead
+871 |             let start = DispatchSemaphore(value: 0)
+872 |             let a = Task.detached {
+873 |                 start.wait()
+    |                       `- error: instance method 'wait' is unavailable from asynchronous contexts; Await a Task handle instead
+874 |                 return try AnnotationOriginalEditorRevisionFile.persistWitness(first, capturedDatabaseURL: database)
+875 |             }
+
+Dispatch.DispatchSemaphore.wait:2:13: note: 'wait()' declared here
+1 | class DispatchSemaphore {
+2 | public func wait()}
+  |             `- note: 'wait()' declared here
+3 | 
+
+/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/generated/directory-guards.swift:877:23: error: instance method 'wait' is unavailable from asynchronous contexts; Await a Task handle instead
+875 |             }
+876 |             let b = Task.detached {
+877 |                 start.wait()
+    |                       `- error: instance method 'wait' is unavailable from asynchronous contexts; Await a Task handle instead
+878 |                 return try AnnotationOriginalEditorRevisionFile.persistWitness(second, capturedDatabaseURL: database)
+879 |             }
+
+Dispatch.DispatchSemaphore.wait:2:13: note: 'wait()' declared here
+1 | class DispatchSemaphore {
+2 | public func wait()}
+  |             `- note: 'wait()' declared here
+3 | 

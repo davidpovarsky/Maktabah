@@ -1,0 +1,69 @@
+{
+  "snapshots": {
+    "7972b2499ced3dc80b8339a8dba8ab280a6776a2": {
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift": {
+        "sha256": "a52c25f882af4151e4e7021101ddd2c6a7fff50a068303847ce479d1380f7a82",
+        "bytes": 31156,
+        "blob": "d7d903bda0c4447276f132b769c02df2b1b85d43"
+      },
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift": {
+        "sha256": "2124b7be36712da10a6b680e5013cc3ee2d9e96e7fed76a9721064d32746512e",
+        "bytes": 45438,
+        "blob": "51e4e337c1b4ac9c9d5d423f8dadc0b65929e85d"
+      }
+    },
+    "f6b71e8a2768562161f7ca42febf7407f1d47a8f": {
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift": {
+        "sha256": "b74e857bc77703c7016dc80611d6fc1985996fe6376fe808c2e7cf32abc2e8ab",
+        "bytes": 32397,
+        "blob": "8b5bdcb0ad5d7587dd9a388cb82841cd17a7a968"
+      },
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift": {
+        "sha256": "b26448a6bfc1689a48bd488312a01b2a676bbaff8b090b180d529b44f686f939",
+        "bytes": 45456,
+        "blob": "21beca09a47c181539175204e4981fcbb6363889"
+      }
+    },
+    "eacd5ad3d10c21c8b8ad6d53dd322f19c2a073cd": {
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift": {
+        "sha256": "6f7c3d493fb23569a0b05e08ae7a7da7819fa71b9e7b21a38469813938ceb7d2",
+        "bytes": 31509,
+        "blob": "1f735718149088e2ecd64691895e24e2ca9684aa"
+      },
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift": {
+        "sha256": "2124b7be36712da10a6b680e5013cc3ee2d9e96e7fed76a9721064d32746512e",
+        "bytes": 45438,
+        "blob": "51e4e337c1b4ac9c9d5d423f8dadc0b65929e85d"
+      }
+    },
+    "96b886b07bf6ae6176c0037c7538b116f5f6f98b": {
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift": {
+        "sha256": "9edcd10731432ab1121debe4192f9897479d4a71c85f31ad25def0a4d0df8d82",
+        "bytes": 32750,
+        "blob": "6e2125016677f9ab6fe6e066f2a21160f6e7cd47"
+      },
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift": {
+        "sha256": "b26448a6bfc1689a48bd488312a01b2a676bbaff8b090b180d529b44f686f939",
+        "bytes": 45456,
+        "blob": "21beca09a47c181539175204e4981fcbb6363889"
+      }
+    }
+  },
+  "unchanged_completion": {
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorSession.swift": {
+      "sha256": "fc234e59a2bb560170a2daabc663f0e88a1141519c34cad2f2c2dc52ea7f959b",
+      "bytes": 25291,
+      "whole_file_unchanged": true
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift": {
+      "sha256": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96",
+      "bytes": 94272,
+      "whole_file_unchanged": true
+    },
+    "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift": {
+      "sha256": "1398b11b5d5f3793f07aa04592698e38624d1b6674473b67305ff64cfda54621",
+      "bytes": 110019,
+      "whole_file_unchanged": true
+    }
+  }
+}

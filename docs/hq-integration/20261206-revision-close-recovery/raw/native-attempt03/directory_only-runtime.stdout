@@ -1,0 +1,76 @@
+{
+  "assertions" : 45,
+  "case_count" : 14,
+  "cases" : [
+    {
+      "error" : "explicit close retry did not release after exact durable result",
+      "name" : "filesystem_failure_explicit_close_retry_recovers_same_result",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "explicit close retry did not release after exact durable result",
+      "name" : "linked_completion_failure_reuses_immutable_result",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "explicit close retry did not release after exact durable result",
+      "name" : "uncertain_linked_completion_joins_same_identity",
+      "status" : "FAIL"
+    },
+    {
+      "name" : "ordinary_close_never_retries_failed_history",
+      "status" : "PASS"
+    },
+    {
+      "name" : "successful_result_retry_never_rewrites",
+      "status" : "PASS"
+    },
+    {
+      "error" : "explicit close retry did not release after exact durable result",
+      "name" : "late_native_callback_failure_remains_joined_until_retry",
+      "status" : "FAIL"
+    },
+    {
+      "name" : "uninvoked_revision_sdk_close_retry_never_waits_for_callback",
+      "status" : "PASS"
+    },
+    {
+      "error" : "explicit close retry did not release after exact durable result",
+      "name" : "duplicate_callback_cannot_replace_retained_history",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "explicit close retry did not release after exact durable result",
+      "name" : "unverified_native_result_retry_remains_unverified",
+      "status" : "FAIL"
+    },
+    {
+      "error" : "explicit close retry did not release after exact durable result",
+      "name" : "native_conflict_retry_retains_original_conflict",
+      "status" : "FAIL"
+    },
+    {
+      "name" : "conflicting_history_is_preserved_and_never_closed",
+      "status" : "PASS"
+    },
+    {
+      "name" : "captured_completion_lifetime_rejection_is_preserved",
+      "status" : "PASS"
+    },
+    {
+      "error" : "explicit retry did not dispatch one successor writer",
+      "name" : "concurrent_explicit_retries_share_one_successor",
+      "status" : "FAIL"
+    },
+    {
+      "name" : "missing_witness_cannot_invent_result_on_retry",
+      "status" : "PASS"
+    }
+  ],
+  "failed" : 8,
+  "native_sdk_invoked" : false,
+  "passed" : 6,
+  "scope" : "EXACT_HOST_HISTORY_FILE_CLOSE_COMPONENT_WITH_DECLARED_SDK_COMPLETION_BOUNDARIES",
+  "sqlite_executed" : false,
+  "swiftui_executed" : false
+}

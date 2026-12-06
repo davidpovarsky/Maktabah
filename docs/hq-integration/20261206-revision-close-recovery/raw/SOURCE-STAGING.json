@@ -1,0 +1,15 @@
+{
+  "source": "f6b71e8a2768562161f7ca42febf7407f1d47a8f",
+  "root": "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/source",
+  "utc": "2026-12-06T18:29:56.615110+00:00",
+  "clean": true,
+  "route": "isolated exact-tip+parent shallow filtered fetch after retained promisor clone refusal",
+  "files": {
+    "Tests/HQ/annotation-revision-close-recovery/generate.py": "8f1fed57482324ee4dc271c3c8d7ab84ade16567958ea6aa5b4682ec50513d5f",
+    "Tests/HQ/annotation-revision-close-recovery/README.md": "e0fd2bb037d764f9d60b58a39c40bfdf4388e5271c5d6ed6b040bf637112bdce",
+    "Tests/HQ/annotation-revision-close-recovery/RevisionCloseControls.swift": "4eff327b1d598ae9035fb1bffde8180cabb2963ed6ca3b2a667f098a982e8e57",
+    "Tests/HQ/annotation-revision-close-recovery/run_native.py": "44e6d0814f8544f462a968dfbeb1a54eca527deccfa6149748d6b75377e8e220",
+    "Tests/HQ/annotation-revision-close-recovery/Shells.swift.in": "6b1cc41f8d75fa5e18fa069ec27504116b1d3805ea814c0c09a74077c0bcfdc1",
+    "Tests/HQ/annotation-revision-close-recovery/Boundary.swift": "5f6093ca8ba6e9a07107ff5d82134f89b9a86a71f116b89da3366ece09d60d96"
+  }
+}

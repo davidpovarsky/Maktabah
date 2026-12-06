@@ -1,0 +1,61 @@
+{
+  "status": "PASS_WITH_EXPLICIT_COMPONENT_SCOPE",
+  "product_source": "96b886b07bf6ae6176c0037c7538b116f5f6f98b",
+  "base": "7972b2499ced3dc80b8339a8dba8ab280a6776a2",
+  "original_baseline": {
+    "passed": 3,
+    "failed": 11,
+    "reused": true,
+    "freshPass": false,
+    "receipt_sha256": "26e9116d35216a1f20938a5a7ec69e4238ceaea639132807fe0cf0082e555a9d"
+  },
+  "directory_only": {
+    "source": "eacd5ad3d10c21c8b8ad6d53dd322f19c2a073cd",
+    "passed": 6,
+    "expected_failed": 8
+  },
+  "combined_pair": {
+    "source": "97289b88aeb476a6a8fc810323357550728d8087",
+    "passed": 14,
+    "failed": 0,
+    "assertions": 119,
+    "receipt_sha256": "a91a3a76bbf38e7436e445d3ae3a9dccbc6fb57099bb49eba43c64bd23d66e9c",
+    "original_overall_status_retained": "FAIL"
+  },
+  "guards": {
+    "source": "96b886b07bf6ae6176c0037c7538b116f5f6f98b",
+    "passed": 4,
+    "failed": 0,
+    "assertions": 16,
+    "receipt_sha256": "d0b6f7b1c5983f9f26ac8402ba2b528e14fb7344e2562cb4dfd13d7ed063dd4d",
+    "pair_reuse": {
+      "candidate_assertions": 119,
+      "candidate_failed": 0,
+      "candidate_passed": 14,
+      "directory_only_expected_failed": 8,
+      "directory_only_passed": 6,
+      "freshPass": false,
+      "original_overall_status": "FAIL",
+      "original_result": "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/RESULT.json",
+      "receipt_sha256": "a91a3a76bbf38e7436e445d3ae3a9dccbc6fb57099bb49eba43c64bd23d66e9c",
+      "source_commit": "97289b88aeb476a6a8fc810323357550728d8087"
+    }
+  },
+  "archive": {
+    "source": "96b886b07bf6ae6176c0037c7538b116f5f6f98b",
+    "archive": "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/NATIVE-EVIDENCE.tar.gz",
+    "bytes": 1413951,
+    "sha256": "4600532a4b10512ada3412b104ea78b18d3aebee4f61f48f3470a2d5f4822819",
+    "payload_members": 311,
+    "file_payload_bytes": 5507564,
+    "symlinks": 1,
+    "manifest_sha256": "5319c07ec134603704b2ce39710de5cee180d380213411ccf07808bbb38e4520",
+    "readback": "all payload bytes and symlink targets/modes verified",
+    "originals_retained": true,
+    "second_mac_readback": "all311 payload bytes/symlink targets/modes verified; symlink not materialized"
+  },
+  "product_diff_sha256": "4a38366159061ddb870a1c3a854419b338d8f5e2171d5dc4ca8bb2eb2dcdbc56",
+  "no_sdk_sqlite_ui_or_full_app_acceptance_claimed": true,
+  "macos_sdk": "27.0",
+  "task_remains_open": "1221057322526987"
+}

@@ -12,7 +12,7 @@ index 51e4e337c..21beca09a 100644
                  }
                  if let presentation {
 diff --git a/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift b/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift
-index d7d903bda..8b5bdcb0a 100644
+index d7d903bda..6e2125016 100644
 --- a/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift
 +++ b/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift
 @@ -34,6 +34,8 @@ final class AnnotationOriginalEditorRevisionHistory {
@@ -94,3 +94,21 @@ index d7d903bda..8b5bdcb0a 100644
      }
  
      @discardableResult
+@@ -507,8 +529,15 @@ enum AnnotationOriginalEditorRevisionFile {
+         let note = root.appendingPathComponent(annotation.uuidString, isDirectory: true)
+         let attempt = note.appendingPathComponent(attempt.uuidString, isDirectory: true)
+         for url in [root, note, attempt] {
+-            try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false,
+-                attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
++            do {
++                try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false,
++                    attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])
++            } catch {
++                // The witness and the drained result share these directories.
++                // A concurrent original writer may also create one first.
++                guard let failure = error as? CocoaError,
++                      failure.code == .fileWriteFileExists else { throw error }
++            }
+             try requireDirectory(url)
+         }
+         return attempt

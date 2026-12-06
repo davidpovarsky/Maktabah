@@ -1,0 +1,27 @@
+{
+  "assertions" : 16,
+  "case_count" : 4,
+  "cases" : [
+    {
+      "name" : "existing_regular_file_is_rejected_without_replacement",
+      "status" : "PASS"
+    },
+    {
+      "name" : "existing_symlink_is_rejected_before_target_mutation",
+      "status" : "PASS"
+    },
+    {
+      "name" : "original_mkdir_permission_error_is_not_swallowed",
+      "status" : "PASS"
+    },
+    {
+      "name" : "concurrent_original_witness_creators_preserve_both_attempts",
+      "status" : "PASS"
+    }
+  ],
+  "failed" : 0,
+  "native_sdk_invoked" : false,
+  "passed" : 4,
+  "scope" : "ORIGINAL_FILESYSTEM_DIRECTORY_REUSE_AND_TYPE_GUARDS",
+  "sqlite_executed" : false
+}

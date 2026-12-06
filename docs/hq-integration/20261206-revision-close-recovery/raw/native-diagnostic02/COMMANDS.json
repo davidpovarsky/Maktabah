@@ -1,0 +1,33 @@
+[
+  {
+    "label": "compile",
+    "command": [
+      "/usr/bin/xcrun",
+      "swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-sdk",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-diagnostic02/module-cache",
+      "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-diagnostic02/diagnostic.swift",
+      "-o",
+      "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-diagnostic02/diagnostic"
+    ],
+    "started": "2026-12-06T18:34:58.996221+00:00",
+    "exit": 0
+  },
+  {
+    "label": "runtime",
+    "command": [
+      "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-diagnostic02/diagnostic",
+      "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-diagnostic02/owned",
+      "/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-diagnostic02/FIRST-ERROR.json"
+    ],
+    "started": "2026-12-06T18:35:05.230513+00:00",
+    "exit": 0
+  }
+]

@@ -1,0 +1,98 @@
+{
+  "native01": {
+    "id": "job_64d1c42c9bfc",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796581905.930767,
+    "started_at": "2026-12-06T18:31:45.959294+00:00",
+    "finished_at": "2026-12-06T18:31:53.051214+00:00",
+    "duration_s": 7.09,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 580,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"source\": \"f6b71e8a2768562161f7ca42febf7407f1d47a8f\", \"returncode\": 1, \"lease\": \"/Users/m1/.local/state/mac-storage/leases/b15d7d050bd1bf3efa46d619.json\", \"actual_host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"owner_pid\": 33687, \"result_path\": \"/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt01/RESULT.json\", \"finished\": \"2026-12-06T18:31:52.970429+00:00\", \"status\": \"FAIL\", \"error\": \"AssertionError(('Baseline did not reproduce exact missing retries', {'successful_result_retry_never_rewrites', 'uncertain_linked_completion_joins_same_identity', 'late_native_callback_failure_remains_joined_until_retry', 'unverified_native_result_retry_remains_unverified', 'duplicate_callback_cannot_replace_retained_history', 'native_conflict_retry_retains_original_conflict', 'captured_completion_lifetime_rejection_is_preserved', 'ordinary_close_never_retries_failed_history', 'filesystem_failure_explicit_close_retry_recovers_same_result', 'linked_completion_failure_reuses_immutable_result', 'concurrent_explicit_retries_share_one_successor'}))\", \"summary\": null, \"source_unchanged\": true, \"result_sha256\": \"26e9116d35216a1f20938a5a7ec69e4238ceaea639132807fe0cf0082e555a9d\"}"
+  },
+  "diagnostic02": {
+    "id": "job_e29165a83e33",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796582096.8786316,
+    "started_at": "2026-12-06T18:34:56.909770+00:00",
+    "finished_at": "2026-12-06T18:35:05.634620+00:00",
+    "duration_s": 8.72,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 200,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"source\": \"f6b71e8a2768562161f7ca42febf7407f1d47a8f\", \"returncode\": 0, \"lease\": \"/Users/m1/.local/state/mac-storage/leases/5d542479587fd5713f9b6336.json\", \"actual_host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"owner_pid\": 36113, \"result_path\": \"/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-diagnostic02/RESULT.json\", \"finished\": \"2026-12-06T18:35:05.553170+00:00\", \"status\": \"DIAGNOSTIC_CAPTURED_NOT_ACCEPTANCE\", \"error\": null, \"summary\": null, \"source_unchanged\": true, \"result_sha256\": \"077760e39af7e7140d5fd5ac64c017c5c5cd17bc828135d6c0e1d00edb58c08a\"}"
+  },
+  "native03": {
+    "id": "job_a655c433c6fb",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796582522.2960482,
+    "started_at": "2026-12-06T18:42:02.330329+00:00",
+    "finished_at": "2026-12-06T18:42:12.380715+00:00",
+    "duration_s": 10.05,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 680,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"source\": \"97289b88aeb476a6a8fc810323357550728d8087\", \"returncode\": 1, \"lease\": \"/Users/m1/.local/state/mac-storage/leases/3451a1a10debb6d3c4b3c85e.json\", \"actual_host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"owner_pid\": 41891, \"result_path\": \"/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt03/RESULT.json\", \"finished\": \"2026-12-06T18:42:12.294000+00:00\", \"status\": \"FAIL\", \"error\": \"RuntimeError('directory-guards-compile failed exit 1')\", \"summary\": null, \"source_unchanged\": true, \"result_sha256\": \"a91a3a76bbf38e7436e445d3ae3a9dccbc6fb57099bb49eba43c64bd23d66e9c\"}"
+  },
+  "native04": {
+    "id": "job_93167891d4ed",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796582758.0970974,
+    "started_at": "2026-12-06T18:45:58.127938+00:00",
+    "finished_at": "2026-12-06T18:46:07.129330+00:00",
+    "duration_s": 9,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 680,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"source\": \"96b886b07bf6ae6176c0037c7538b116f5f6f98b\", \"returncode\": 0, \"lease\": \"/Users/m1/.local/state/mac-storage/leases/02bbd8a126b36c1714d17beb.json\", \"actual_host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"owner_pid\": 44317, \"result_path\": \"/Users/m1/builds/otz-g5-revision-close-recovery-native-e4c21e0a/evidence/native-attempt04/RESULT.json\", \"finished\": \"2026-12-06T18:46:07.047636+00:00\", \"status\": \"PASS\", \"error\": null, \"summary\": {\"candidate_assertions_reused\": 119, \"candidate_cases_reused\": 14, \"candidate_product_changed_since_pair\": false, \"new_directory_guards_passed\": 4, \"new_guard_assertions\": 16}, \"source_unchanged\": true, \"result_sha256\": \"d0b6f7b1c5983f9f26ac8402ba2b528e14fb7344e2562cb4dfd13d7ed063dd4d\"}"
+  }
+}
