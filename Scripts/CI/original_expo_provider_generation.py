@@ -127,6 +127,7 @@ def inputs(root, graph, member, source):
     return {"target": member["target"], "target_id": member["target_id"], "provider_path": member["path"],
             "configuration_list": target["buildConfigurationList"], "configurations": configurations,
             "phase_id": selected[0], "phase_sha256": digest(json.dumps(phase, sort_keys=True).encode()),
+            "phase_invocation": [phase["shellPath"], "-c", phase["shellScript"]],
             "script_path": script_relative, "script_sha256": digest(raw), "prelude_sha256": digest(prelude),
             "argv": argv, "packages": packages,
             "generator": {"path": GENERATOR, "sha256": GENERATOR_SHA256},
@@ -157,7 +158,7 @@ def prepare(root, graph, members, source, invoke):
     environment = {"PODS_ROOT": str(root / "Pods"), "SRCROOT": str(root)}
     for member, contract in zip(members, contracts):
         current = {m["path"]: digest(owned(root, m["path"]).read_bytes()) for m in members}
-        command = ["/bin/bash", str(root / contract["script_path"])]
+        command = contract["phase_invocation"]
         label = "expo-provider-" + member["target"] + ".log"
         require(invoke(command, label, {**os.environ, **environment}) == 0,
                 "Original Expo target producer failed")
@@ -173,7 +174,8 @@ def prepare(root, graph, members, source, invoke):
                      "before_base64": base64.b64encode(before[member["path"]]).decode(),
                      "after_sha256": digest(raw), "after_base64": base64.b64encode(raw).decode(),
                      "registry_sha256": registry,
-                     "invocation": command, "environment": environment, "log": label, "exit_code": 0})
+                     "invocation": command, "working_directory": str(root),
+                     "environment": environment, "log": label, "exit_code": 0})
     result = {"schema": SCHEMA, "application_source_sha": source, "registry_sha256": registry, "targets": rows}
     verify(root, graph, members, source, result)
     return result
@@ -193,7 +195,8 @@ def verify(root, graph, members, source, witness):
         actual = inputs(root, graph, member, source)
         require(all(row.get(k) == v for k, v in actual.items()), "Original Expo captured producer/input changed")
         require(row.get("exit_code") == 0
-                and row.get("invocation") == ["/bin/bash", str(root / actual["script_path"])]
+                and row.get("invocation") == actual["phase_invocation"]
+                and row.get("working_directory") == str(root)
                 and row.get("environment") == {"PODS_ROOT": str(root / "Pods"), "SRCROOT": str(root)}
                 and row.get("log") == "expo-provider-" + member["target"] + ".log",
                 "Original Expo producer execution witness differs")

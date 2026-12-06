@@ -1,0 +1,10 @@
+test_exact_pbx_login_wrapper_and_working_directory_bound (__main__.OriginalTargetProviderTests.test_exact_pbx_login_wrapper_and_working_directory_bound) ... ok
+test_captured_login_wrapper_change_rejected (__main__.OriginalTargetProviderTests.test_captured_login_wrapper_change_rejected) ... ok
+test_captured_working_directory_change_rejected (__main__.OriginalTargetProviderTests.test_captured_working_directory_change_rejected) ... ok
+test_captured_pods_environment_change_rejected (__main__.OriginalTargetProviderTests.test_captured_pods_environment_change_rejected) ... ok
+test_original_login_wrapper_input_change_rejected (__main__.OriginalTargetProviderTests.test_original_login_wrapper_input_change_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.142s
+
+OK

@@ -1,0 +1,127 @@
+diff --git a/Scripts/CI/original_expo_provider_generation.py b/Scripts/CI/original_expo_provider_generation.py
+index 68fcfc468..16d0b20f3 100644
+--- a/Scripts/CI/original_expo_provider_generation.py
++++ b/Scripts/CI/original_expo_provider_generation.py
+@@ -127,6 +127,7 @@ def inputs(root, graph, member, source):
+     return {"target": member["target"], "target_id": member["target_id"], "provider_path": member["path"],
+             "configuration_list": target["buildConfigurationList"], "configurations": configurations,
+             "phase_id": selected[0], "phase_sha256": digest(json.dumps(phase, sort_keys=True).encode()),
++            "phase_invocation": [phase["shellPath"], "-c", phase["shellScript"]],
+             "script_path": script_relative, "script_sha256": digest(raw), "prelude_sha256": digest(prelude),
+             "argv": argv, "packages": packages,
+             "generator": {"path": GENERATOR, "sha256": GENERATOR_SHA256},
+@@ -157,7 +158,7 @@ def prepare(root, graph, members, source, invoke):
+     environment = {"PODS_ROOT": str(root / "Pods"), "SRCROOT": str(root)}
+     for member, contract in zip(members, contracts):
+         current = {m["path"]: digest(owned(root, m["path"]).read_bytes()) for m in members}
+-        command = ["/bin/bash", str(root / contract["script_path"])]
++        command = contract["phase_invocation"]
+         label = "expo-provider-" + member["target"] + ".log"
+         require(invoke(command, label, {**os.environ, **environment}) == 0,
+                 "Original Expo target producer failed")
+@@ -173,7 +174,8 @@ def prepare(root, graph, members, source, invoke):
+                      "before_base64": base64.b64encode(before[member["path"]]).decode(),
+                      "after_sha256": digest(raw), "after_base64": base64.b64encode(raw).decode(),
+                      "registry_sha256": registry,
+-                     "invocation": command, "environment": environment, "log": label, "exit_code": 0})
++                     "invocation": command, "working_directory": str(root),
++                     "environment": environment, "log": label, "exit_code": 0})
+     result = {"schema": SCHEMA, "application_source_sha": source, "registry_sha256": registry, "targets": rows}
+     verify(root, graph, members, source, result)
+     return result
+@@ -193,7 +195,8 @@ def verify(root, graph, members, source, witness):
+         actual = inputs(root, graph, member, source)
+         require(all(row.get(k) == v for k, v in actual.items()), "Original Expo captured producer/input changed")
+         require(row.get("exit_code") == 0
+-                and row.get("invocation") == ["/bin/bash", str(root / actual["script_path"])]
++                and row.get("invocation") == actual["phase_invocation"]
++                and row.get("working_directory") == str(root)
+                 and row.get("environment") == {"PODS_ROOT": str(root / "Pods"), "SRCROOT": str(root)}
+                 and row.get("log") == "expo-provider-" + member["target"] + ".log",
+                 "Original Expo producer execution witness differs")
+diff --git a/Scripts/CI/test-prepared-native-host-source.py b/Scripts/CI/test-prepared-native-host-source.py
+index b0a1474a4..4f5e8506f 100644
+--- a/Scripts/CI/test-prepared-native-host-source.py
++++ b/Scripts/CI/test-prepared-native-host-source.py
+@@ -118,7 +118,11 @@ class Fixture:
+         project_sha = self.rec(H.PROJECT)["sha256"]
+         def original_expo_fixture(command, label, environment):
+             member = next(m for m in self.expo_members
+-                          if command[1] == str((self.root / m["path"]).parent / "expo-configure-project.sh"))
++                          if label == "expo-provider-" + m["target"] + ".log")
++            target = self.expo_graph["objects"][member["target_id"]]
++            phase = next(self.expo_graph["objects"][key] for key in target["buildPhases"]
++                         if self.expo_graph["objects"][key].get("name") == "[Expo] Configure project")
++            assert command == [phase["shellPath"], "-c", phase["shellScript"]]
+             self.put(member["path"], base64.b64decode(EXPO_PACKET["post_xcode_providers_base64"][member["target"]]))
+             return 0
+         expo_generation = EXPO["prepare"](self.root, self.expo_graph, self.expo_members, source, original_expo_fixture)
+diff --git a/Scripts/CI/test_original_expo_provider_generation.py b/Scripts/CI/test_original_expo_provider_generation.py
+index 12937d195..a923e0d84 100644
+--- a/Scripts/CI/test_original_expo_provider_generation.py
++++ b/Scripts/CI/test_original_expo_provider_generation.py
+@@ -46,9 +46,13 @@ class OriginalTargetProviderTests(unittest.TestCase):
+     def invoke(self, command, label, environment):
+         self.calls.append((command, label))
+         names = [m["target"] for m in self.members
+-                 if command[1] == str((self.root / m["path"]).parent / "expo-configure-project.sh")]
++                 if label == "expo-provider-" + m["target"] + ".log"]
+         self.assertEqual(len(names), 1)
+         name = names[0]
++        target = self.graph["objects"][self.by_name[name]["target_id"]]
++        phase = next(self.graph["objects"][key] for key in target["buildPhases"]
++                     if self.graph["objects"][key].get("name") == "[Expo] Configure project")
++        self.assertEqual(command, [phase["shellPath"], "-c", phase["shellScript"]])
+         (self.root / self.by_name[name]["path"]).write_bytes(self.outputs[name])
+         return 0
+ 
+@@ -190,7 +194,8 @@ class OriginalTargetProviderTests(unittest.TestCase):
+     def test_script_mutation_during_execution_rejected(self):
+         def bad(command, label, env):
+             rc = self.invoke(command, label, env)
+-            path = Path(command[1])
++            name = next(m["target"] for m in self.members if label == "expo-provider-" + m["target"] + ".log")
++            path = (self.root / self.by_name[name]["path"]).parent / "expo-configure-project.sh"
+             path.write_bytes(path.read_bytes() + b"\n")
+             return rc
+         self.reject(lambda: self.prepare(bad))
+@@ -246,5 +251,39 @@ class OriginalTargetProviderTests(unittest.TestCase):
+         witness["targets"][0]["after_base64"] = base64.b64encode(b"changed").decode()
+         self.reject(lambda: self.verify(witness))
+ 
++
++    def test_exact_pbx_login_wrapper_and_working_directory_bound(self):
++        witness = self.prepare()
++        self.assertEqual(len(self.verify(witness)), 6)
++        for row in witness["targets"]:
++            phase = self.graph["objects"][row["phase_id"]]
++            self.assertEqual(row["invocation"], ["/bin/sh", "-c", phase["shellScript"]])
++            self.assertIn('bash -l -c "./Pods/Target\\ Support\\ Files/', phase["shellScript"])
++            self.assertEqual(row["working_directory"], str(self.root))
++
++    def test_captured_login_wrapper_change_rejected(self):
++        witness = self.prepare()
++        witness["targets"][0]["invocation"][0] = "/bin/bash"
++        self.reject(lambda: self.verify(witness))
++
++    def test_captured_working_directory_change_rejected(self):
++        witness = self.prepare()
++        witness["targets"][0]["working_directory"] = str(self.root / "foreign")
++        self.reject(lambda: self.verify(witness))
++
++    def test_captured_pods_environment_change_rejected(self):
++        witness = self.prepare()
++        witness["targets"][0]["environment"]["PODS_ROOT"] = str(self.root / "foreign")
++        self.reject(lambda: self.verify(witness))
++
++    def test_original_login_wrapper_input_change_rejected(self):
++        member = self.by_name["Maktabah-iOS"]
++        target = self.graph["objects"][member["target_id"]]
++        phase = next(self.graph["objects"][key] for key in target["buildPhases"]
++                     if self.graph["objects"][key].get("name") == "[Expo] Configure project")
++        phase["shellScript"] = phase["shellScript"].replace("bash -l -c", "bash -c")
++        self.reject(self.prepare)
++        self.assertEqual(self.calls, [])
++
+ if __name__ == "__main__":
+     unittest.main(verbosity=2)

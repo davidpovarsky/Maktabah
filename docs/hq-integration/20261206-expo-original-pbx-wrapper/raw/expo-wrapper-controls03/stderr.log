@@ -1,0 +1,18 @@
+test_exact_pbx_login_wrapper_and_working_directory_bound (__main__.OriginalTargetProviderTests.test_exact_pbx_login_wrapper_and_working_directory_bound) ... FAIL
+test_captured_login_wrapper_change_rejected (__main__.OriginalTargetProviderTests.test_captured_login_wrapper_change_rejected) ... ok
+test_captured_working_directory_change_rejected (__main__.OriginalTargetProviderTests.test_captured_working_directory_change_rejected) ... ok
+test_captured_pods_environment_change_rejected (__main__.OriginalTargetProviderTests.test_captured_pods_environment_change_rejected) ... ok
+test_original_login_wrapper_input_change_rejected (__main__.OriginalTargetProviderTests.test_original_login_wrapper_input_change_rejected) ... ok
+
+======================================================================
+FAIL: test_exact_pbx_login_wrapper_and_working_directory_bound (__main__.OriginalTargetProviderTests.test_exact_pbx_login_wrapper_and_working_directory_bound)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source/Scripts/CI/test_original_expo_provider_generation.py", line 261, in test_exact_pbx_login_wrapper_and_working_directory_bound
+    self.assertIn('bash -l -c "./Pods/Target\\\\ Support\\\\ Files/', phase["shellScript"])
+AssertionError: 'bash -l -c "./Pods/Target\\\\ Support\\\\ Files/' not found in '# This script configures Expo modules and generates the modules provider file.\nbash -l -c "./Pods/Target\\ Support\\ Files/Pods-Maktabah-iOS/expo-configure-project.sh"\n'
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.286s
+
+FAILED (failures=1)

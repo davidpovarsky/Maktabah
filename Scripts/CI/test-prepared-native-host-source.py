@@ -118,7 +118,11 @@ class Fixture:
         project_sha = self.rec(H.PROJECT)["sha256"]
         def original_expo_fixture(command, label, environment):
             member = next(m for m in self.expo_members
-                          if command[1] == str((self.root / m["path"]).parent / "expo-configure-project.sh"))
+                          if label == "expo-provider-" + m["target"] + ".log")
+            target = self.expo_graph["objects"][member["target_id"]]
+            phase = next(self.expo_graph["objects"][key] for key in target["buildPhases"]
+                         if self.expo_graph["objects"][key].get("name") == "[Expo] Configure project")
+            assert command == [phase["shellPath"], "-c", phase["shellScript"]]
             self.put(member["path"], base64.b64decode(EXPO_PACKET["post_xcode_providers_base64"][member["target"]]))
             return 0
         expo_generation = EXPO["prepare"](self.root, self.expo_graph, self.expo_members, source, original_expo_fixture)

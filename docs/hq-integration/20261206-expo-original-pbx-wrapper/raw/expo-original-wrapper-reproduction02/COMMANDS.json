@@ -1,0 +1,92 @@
+[
+  {
+    "argv": [
+      "/bin/sh",
+      "-c",
+      "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Maktabah-iOS/expo-configure-project.sh\"\n"
+    ],
+    "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "environment": {
+      "PODS_ROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods",
+      "SRCROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer"
+    },
+    "exit_code": 0,
+    "finished": "2026-12-06T19:44:41.065284+00:00",
+    "target": "Maktabah-iOS"
+  },
+  {
+    "argv": [
+      "/bin/sh",
+      "-c",
+      "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Maktabah-iOSNativeTests/expo-configure-project.sh\"\n"
+    ],
+    "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "environment": {
+      "PODS_ROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods",
+      "SRCROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer"
+    },
+    "exit_code": 0,
+    "finished": "2026-12-06T19:44:41.490150+00:00",
+    "target": "Maktabah-iOSNativeTests"
+  },
+  {
+    "argv": [
+      "/bin/sh",
+      "-c",
+      "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Maktabah-iOS-MaktabahAction/expo-configure-project.sh\"\n"
+    ],
+    "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "environment": {
+      "PODS_ROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods",
+      "SRCROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer"
+    },
+    "exit_code": 0,
+    "finished": "2026-12-06T19:44:41.732436+00:00",
+    "target": "MaktabahAction"
+  },
+  {
+    "argv": [
+      "/bin/sh",
+      "-c",
+      "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Maktabah-iOS-MaktabahShare/expo-configure-project.sh\"\n"
+    ],
+    "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "environment": {
+      "PODS_ROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods",
+      "SRCROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer"
+    },
+    "exit_code": 0,
+    "finished": "2026-12-06T19:44:42.055350+00:00",
+    "target": "MaktabahShare"
+  },
+  {
+    "argv": [
+      "/bin/sh",
+      "-c",
+      "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Maktabah-iOS-MaktabahSpotlightPreview/expo-configure-project.sh\"\n"
+    ],
+    "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "environment": {
+      "PODS_ROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods",
+      "SRCROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer"
+    },
+    "exit_code": 0,
+    "finished": "2026-12-06T19:44:42.327652+00:00",
+    "target": "MaktabahSpotlightPreview"
+  },
+  {
+    "argv": [
+      "/bin/sh",
+      "-c",
+      "# This script configures Expo modules and generates the modules provider file.\nbash -l -c \"./Pods/Target\\ Support\\ Files/Pods-Maktabah-iOS-MaktabahSystemIntents/expo-configure-project.sh\"\n"
+    ],
+    "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "environment": {
+      "PODS_ROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods",
+      "SRCROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer"
+    },
+    "exit_code": 0,
+    "finished": "2026-12-06T19:44:42.648855+00:00",
+    "target": "MaktabahSystemIntents"
+  }
+]

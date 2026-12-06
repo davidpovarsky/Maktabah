@@ -46,9 +46,13 @@ class OriginalTargetProviderTests(unittest.TestCase):
     def invoke(self, command, label, environment):
         self.calls.append((command, label))
         names = [m["target"] for m in self.members
-                 if command[1] == str((self.root / m["path"]).parent / "expo-configure-project.sh")]
+                 if label == "expo-provider-" + m["target"] + ".log"]
         self.assertEqual(len(names), 1)
         name = names[0]
+        target = self.graph["objects"][self.by_name[name]["target_id"]]
+        phase = next(self.graph["objects"][key] for key in target["buildPhases"]
+                     if self.graph["objects"][key].get("name") == "[Expo] Configure project")
+        self.assertEqual(command, [phase["shellPath"], "-c", phase["shellScript"]])
         (self.root / self.by_name[name]["path"]).write_bytes(self.outputs[name])
         return 0
 
@@ -190,7 +194,8 @@ class OriginalTargetProviderTests(unittest.TestCase):
     def test_script_mutation_during_execution_rejected(self):
         def bad(command, label, env):
             rc = self.invoke(command, label, env)
-            path = Path(command[1])
+            name = next(m["target"] for m in self.members if label == "expo-provider-" + m["target"] + ".log")
+            path = (self.root / self.by_name[name]["path"]).parent / "expo-configure-project.sh"
             path.write_bytes(path.read_bytes() + b"\n")
             return rc
         self.reject(lambda: self.prepare(bad))
@@ -245,6 +250,40 @@ class OriginalTargetProviderTests(unittest.TestCase):
         witness = self.prepare()
         witness["targets"][0]["after_base64"] = base64.b64encode(b"changed").decode()
         self.reject(lambda: self.verify(witness))
+
+
+    def test_exact_pbx_login_wrapper_and_working_directory_bound(self):
+        witness = self.prepare()
+        self.assertEqual(len(self.verify(witness)), 6)
+        for row in witness["targets"]:
+            phase = self.graph["objects"][row["phase_id"]]
+            self.assertEqual(row["invocation"], ["/bin/sh", "-c", phase["shellScript"]])
+            self.assertIn('bash -l -c "./Pods/Target\\ Support\\ Files/', phase["shellScript"])
+            self.assertEqual(row["working_directory"], str(self.root))
+
+    def test_captured_login_wrapper_change_rejected(self):
+        witness = self.prepare()
+        witness["targets"][0]["invocation"][0] = "/bin/bash"
+        self.reject(lambda: self.verify(witness))
+
+    def test_captured_working_directory_change_rejected(self):
+        witness = self.prepare()
+        witness["targets"][0]["working_directory"] = str(self.root / "foreign")
+        self.reject(lambda: self.verify(witness))
+
+    def test_captured_pods_environment_change_rejected(self):
+        witness = self.prepare()
+        witness["targets"][0]["environment"]["PODS_ROOT"] = str(self.root / "foreign")
+        self.reject(lambda: self.verify(witness))
+
+    def test_original_login_wrapper_input_change_rejected(self):
+        member = self.by_name["Maktabah-iOS"]
+        target = self.graph["objects"][member["target_id"]]
+        phase = next(self.graph["objects"][key] for key in target["buildPhases"]
+                     if self.graph["objects"][key].get("name") == "[Expo] Configure project")
+        phase["shellScript"] = phase["shellScript"].replace("bash -l -c", "bash -c")
+        self.reject(self.prepare)
+        self.assertEqual(self.calls, [])
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
