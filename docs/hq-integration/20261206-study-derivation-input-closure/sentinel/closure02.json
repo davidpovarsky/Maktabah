@@ -1,0 +1,24 @@
+{
+  "created_at": 1796595987.213537,
+  "duration_s": 1.94,
+  "error": null,
+  "exit_code": 1,
+  "finished_at": "2026-12-06T22:26:29.219529+00:00",
+  "host": "host_a7a5c99a2800101b",
+  "id": "job_c4de99375db0",
+  "notified": {
+    "resend": null,
+    "telegram": null
+  },
+  "notify_spec": {},
+  "output": "{\"workspace\": \"/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source\", \"workspace_lock_key\": \"86333baadc4c746fc058d3a7.workspace.lock\", \"project\": \"Maktabah / Otzaria\", \"profile\": \"otz-study-input-closure02-e4c21e0a\", \"job_key\": \"b567f634fc20ce507ca4e7a6\", \"package_key\": \"bcdb0ba865c817de762d7c88\", \"derived\": \"/Users/m1/caches/managed/derived/b567f634fc20ce507ca4e7a6\", \"sources\": \"/Users/m1/caches/managed/sources/b567f634fc20ce507ca4e7a6\", \"packages\": \"/Users/m1/caches/managed/packages/bcdb0ba865c817de762d7c88\", \"owner\": \"/root/build_release\", \"pid\": 89427, \"child_pid\": null, \"state\": \"finished\", \"started\": \"2026-12-06T22:26:27.766222+00:00\", \"estimate_incremental_bytes\": 0, \"declaration_source\": \"15e21f9990656108f754bbf381ab201b1d9ae6ae\", \"reader_source\": \"129ac4bcac7c3e79f44c0271186faedd109b71a0\", \"scope\": \"Read-only actual committed-input closure audit; no original derivation replay, source preparation, compiler or native/runtime acceptance\", \"status\": \"FAILED\", \"error\": \"AssertionError: Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift\", \"finished\": \"2026-12-06T22:26:29.178960+00:00\", \"exit_code\": 1, \"free_after\": 5205819392}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_b56854a79da843d1ad94a02a75111a7a/script.py\", line 78, in <module>\n    assert name.startswith('Source/'), name\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift",
+  "output_truncated": false,
+  "read": false,
+  "severity": "warning",
+  "source": "script_run@host_a7a5c99a2800101b",
+  "started_at": "2026-12-06T22:26:27.283852+00:00",
+  "status": "failed",
+  "timeout_s": 60,
+  "tool": "script_run",
+  "type": "job_result"
+}
