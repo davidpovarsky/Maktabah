@@ -137,14 +137,13 @@ actor TOCLoaderRefCount {
         try await section(at: locator)
     }
 }
-struct LibraryReaderRenderModel: Sendable { let body: String }
 @MainActor enum MaktabahBackendAdapter {
     static func preparedRenderModel(from section: LibraryTextSection) async throws -> LibraryReaderRenderModel {
-        .init(body: section.segments.map(\.primaryText).joined(separator: "\n"))
+        try await LibraryReaderRenderModel.prepare(section: section, preferredMode: .source)
     }
     static func content(from section: LibraryTextSection, renderModel: LibraryReaderRenderModel) throws -> BookContent {
         .init(id: try LegacyIdentityRegistry.shared.id(for: section.locator),
-              nash: renderModel.body, heRef: section.heRef, backendLocator: section.locator)
+              nash: renderModel.text, heRef: section.heRef, backendLocator: section.locator)
     }
 }
 struct ContentRenderPayload {
