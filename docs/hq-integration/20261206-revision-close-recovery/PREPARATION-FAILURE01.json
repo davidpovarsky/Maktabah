@@ -1,0 +1,8 @@
+{
+  "phase": "functions orchestration preparation",
+  "error": "SyntaxError: Invalid or unexpected token",
+  "cause": "unescaped Markdown backtick in JavaScript template literal",
+  "mac_source_writes": 0,
+  "native_runs": 0,
+  "correction": "plain Markdown path text in payload; fixture/product unchanged"
+}

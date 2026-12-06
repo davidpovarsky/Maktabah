@@ -484,7 +484,7 @@ final class AnnotationOriginalEditorReceivePresentation: Identifiable {
                 // Its actual durable write, including linked reconciliation,
                 // must finish before SDK close releases the account owner.
                 if let attempt = revisionAttempt,
-                   let outcome = try await attempt.drainAdmittedOutcome() {
+                   let outcome = try await attempt.drainAdmittedOutcome(retrying: retrying) {
                     revisionOutcome = outcome
                 }
                 if let presentation {
