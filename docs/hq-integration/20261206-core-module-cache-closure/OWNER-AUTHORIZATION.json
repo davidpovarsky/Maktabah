@@ -1,0 +1,12 @@
+{
+  "conversation": "conv-82e3b3e5c46a40c0b1fb8f431a3bba27",
+  "coordinator": "OTZ-INTEGRATION-RELEASE-PRO / root",
+  "worker": "Core/Search",
+  "mode": "EXPLICIT_OWNER_MANUAL_PHASE_CLOSE",
+  "scope": "Exactly the 21 enumerated generated swift module-cache directories from completed published phases; no other deletion",
+  "automaticCleanerUsed": false,
+  "automaticCleanerStillIneligible": true,
+  "rootMarkersMustRemainByteIdentical": true,
+  "policyOrPinMutation": false,
+  "authorityText": "Root explicitly authorized manual phase-close of the 21 mapped real compiler caches while retaining every root .storage-pin/.fleet-preserve, source, raw, logs, binaries, commands and receipts at the same identity. Fresh handles, exact ownership, workspace locks, restore argv and before/after identity are required."
+}

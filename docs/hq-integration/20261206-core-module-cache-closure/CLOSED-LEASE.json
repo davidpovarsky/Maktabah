@@ -1,0 +1,20 @@
+{
+  "after_bytes": 9166053376,
+  "before_bytes": 8521166848,
+  "command_kind": "manual-closed-swift-module-cache-retirement",
+  "derived": "/Users/m1/caches/managed/derived/e0d56942c635da2cd116f738",
+  "ended": "2026-12-06T03:34:33.409258+00:00",
+  "estimate_incremental_bytes": 0,
+  "exit_code": 0,
+  "job_key": "e0d56942c635da2cd116f738",
+  "package_key": "0ae6ee5dd9e3b44b1b58c183",
+  "packages": "/Users/m1/caches/managed/packages/0ae6ee5dd9e3b44b1b58c183",
+  "pid": 80696,
+  "profile": "core-completed-module-cache-closure01-82e3b3e5",
+  "project": "Maktabah / Otzaria",
+  "sources": "/Users/m1/caches/managed/sources/e0d56942c635da2cd116f738",
+  "started": "2026-12-06T03:34:29.302981+00:00",
+  "state": "finished",
+  "workspace": "/Users/m1/builds/otz-integration-core-cache-closure-82e3b3e5",
+  "workspace_lock_key": "27b7bdd9c741eab10647dfd3.workspace.lock"
+}
