@@ -1,0 +1,16 @@
+{
+  "base": "72a11731c222f971bcaab29d75892924459401a9",
+  "files": [
+    {
+      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "bytes": 74054,
+      "sha256": "a7c5969a9e601861f4e1cf2696eb74d553031fc9b617c307ca4c03683bf5695e"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+      "bytes": 11640,
+      "sha256": "d77f0dbfde095de2379fddeb12fa6ab201bc750c8c390809446b5d8a8d6b80ab"
+    }
+  ],
+  "native_tests_run": 0
+}

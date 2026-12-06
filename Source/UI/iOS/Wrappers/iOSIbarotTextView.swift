@@ -7,6 +7,12 @@ class iOSCustomIbarotTextView: UITextView {
     var onUnderline: ((NSRange, String) -> Void)?
 
     var currentRenderResult: ArabicRenderResult?
+    var invalidateAnnotationMenu: (() -> Void)?
+
+    override func didMoveToWindow() {
+        super.didMoveToWindow()
+        invalidateAnnotationMenu?()
+    }
 
     private struct ViewportAnchor {
         let sourceCharacterIndex: Int
@@ -693,6 +699,9 @@ struct iOSIbarotTextView: UIViewRepresentable {
         textView.accessibilityIdentifier = "reader-text"
         textView.translatesAutoresizingMaskIntoConstraints = false
         textView.delegate = context.coordinator
+        textView.invalidateAnnotationMenu = { [weak coordinator = context.coordinator] in
+            coordinator?.retireAnnotationMenu()
+        }
         textView.alwaysBounceVertical = true
         let tapRecognizer = UITapGestureRecognizer(target: context.coordinator, action: #selector(Coordinator.handleTextTap(_:)))
         tapRecognizer.cancelsTouchesInView = false
@@ -741,6 +750,11 @@ struct iOSIbarotTextView: UIViewRepresentable {
         context.coordinator.bottomIndicator = bottomIndicator
 
         return container
+    }
+
+    static func dismantleUIView(_ uiView: UIView, coordinator: Coordinator) {
+        coordinator.retireAnnotationMenu()
+        (uiView.subviews.first as? iOSCustomIbarotTextView)?.invalidateAnnotationMenu = nil
     }
 
     func updateUIView(_ uiView: UIView, context: Context) {
@@ -1182,7 +1196,11 @@ struct iOSIbarotTextView: UIViewRepresentable {
     }
 
     class Coordinator: NSObject, UITextViewDelegate, UIGestureRecognizerDelegate {
-        var parent: iOSIbarotTextView
+        var parent: iOSIbarotTextView {
+            willSet {
+                if newValue.viewModel !== parent.viewModel { retireAnnotationMenu() }
+            }
+        }
         var currentRenderResult: ArabicRenderResult?
         var restoredBookId: Int?
         var restoredContentId: Int?
@@ -1195,7 +1213,11 @@ struct iOSIbarotTextView: UIViewRepresentable {
         var lastRenderedContent: RenderedAttributedContent?
         var lastBackgroundColorIndex: Int?
         var animationTask: Task<Void, Never>?
-        var renderGeneration: Int = 0
+        var renderGeneration: Int = 0 {
+            willSet { if newValue != renderGeneration { retireAnnotationMenu() } }
+        }
+        private var annotationMenuSource: ReaderAnnotationMenuSource?
+        private var annotationMenuSelection: NSRange?
         private var lastSelectionChangeDate: Date?
         private var manualDragStartOffset: CGFloat?
         private var didClearSearchForCurrentDrag = false
@@ -1264,6 +1286,9 @@ struct iOSIbarotTextView: UIViewRepresentable {
         }
 
         func textViewDidChangeSelection(_ textView: UITextView) {
+            if let selection = annotationMenuSelection, selection != textView.selectedRange {
+                retireAnnotationMenu()
+            }
             if textView.selectedRange.length > 0 {
                 lastSelectionChangeDate = Date()
             }
@@ -1401,6 +1426,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
             primaryActionFor textItem: UITextItem,
             defaultAction: UIAction
         ) -> UIAction? {
+            let originalParent = parent
             // 1. Check if the item is a link
             if case let .link(url) = textItem.content {
                 // 2. Extract your custom logic
@@ -1408,9 +1434,14 @@ struct iOSIbarotTextView: UIViewRepresentable {
                    let idString = url.host,
                    let annId = Int64(idString)
                 {
-                    // 3. Return an action that performs your logic
-                    return UIAction { [weak self] _ in
-                        self?.parent.onTapAnnotation?(annId)
+                    let matches = originalParent.viewModel.currentAnnotations.filter { $0.id == annId }
+                    guard matches.count == 1, let existing = matches.first,
+                          let originalTap = originalParent.onTapAnnotation,
+                          let text = currentRenderResult?.sourceText,
+                          let source = try? captureAnnotationMenu(textView: textView, sourceText: text,
+                            existing: existing, reader: originalParent.viewModel) else { return nil }
+                    return UIAction { _ in
+                        Coordinator.performAnnotationMenuAction(source) { originalTap(annId) }
                     }
                 }
             }
@@ -1425,6 +1456,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
             suggestedActions: [UIMenuElement]
         ) -> UIMenu? {
             guard range.length > 0 else { return nil }
+            let originalParent = parent
 
             let mapper = ReaderSelectionRangeMapper()
             let rawSourceText = currentRenderResult?.sourceText ?? textView.text ?? ""
@@ -1449,10 +1481,18 @@ struct iOSIbarotTextView: UIViewRepresentable {
                 return nil
             }
 
-            let menuChildren: [UIMenuElement] = if let existing = parent.viewModel.findBestAnnotation(for: sourceRange) {
-                buildExistingAnnotationMenuChildren(for: existing)
+            let existing = originalParent.viewModel.findBestAnnotation(for: sourceRange)
+            let source = try? captureAnnotationMenu(textView: textView, sourceText: sourceText,
+                existing: existing, reader: originalParent.viewModel)
+            let menuChildren: [UIMenuElement]
+            if let source, let existing {
+                menuChildren = buildExistingAnnotationMenuChildren(for: existing, source: source,
+                    originalTap: originalParent.onTapAnnotation, reader: originalParent.viewModel)
+            } else if let source {
+                menuChildren = buildNewAnnotationMenuChildren(sourceRange: sourceRange, sourceText: sourceText,
+                    source: source, originalAdd: originalParent.onAddAnnotation)
             } else {
-                buildNewAnnotationMenuChildren(sourceRange: sourceRange, sourceText: sourceText)
+                menuChildren = []
             }
 
             var actions = suggestedActions
@@ -1482,17 +1522,72 @@ struct iOSIbarotTextView: UIViewRepresentable {
                 image: UIImage(systemName: "highlighter"),
                 children: menuChildren
             )
-            actions.insert(customMenu, at: 1)
+            if !menuChildren.isEmpty { actions.insert(customMenu, at: 1) }
             return UIMenu(children: actions)
         }
 
-        private func buildExistingAnnotationMenuChildren(for existing: Annotation) -> [UIMenuElement] {
+
+        fileprivate func retireAnnotationMenu() {
+            annotationMenuSource?.retire()
+            annotationMenuSource = nil
+            annotationMenuSelection = nil
+        }
+
+        private func captureAnnotationMenu(
+            textView: UITextView, sourceText: String, existing: Annotation?, reader: ReaderViewModel
+        ) throws -> ReaderAnnotationMenuSource {
+            retireAnnotationMenu()
+            guard let window = textView.window, let scene = window.windowScene else {
+                throw ReaderAnnotationMenuSource.stale()
+            }
+            let generation = renderGeneration
+            let requestID = reader.contentLoadCoordinator.currentRequestToken()?.id
+            let selection = textView.selectedRange
+            let source = try ReaderAnnotationMenuSource(reader: reader, sourceText: sourceText,
+                existing: existing, validatePresentation: { [weak self, weak reader, weak textView, weak window] in
+                    guard let self, let reader, let textView, let window,
+                          self.parent.viewModel === reader, self.renderGeneration == generation,
+                          reader.contentLoadCoordinator.currentRequestToken()?.id == requestID,
+                          textView.window === window, textView.selectedRange == selection,
+                          let rendered = self.currentRenderResult,
+                          let displayed = (textView as? iOSCustomIbarotTextView)?.currentRenderResult,
+                          SourceTextIdentity.sameBytes(rendered.sourceText, sourceText),
+                          SourceTextIdentity.sameBytes(displayed.sourceText, sourceText),
+                          !textView.isDragging, !textView.isTracking, !textView.isDecelerating else {
+                        throw ReaderAnnotationMenuSource.stale()
+                    }
+                    let geometry = MaktabahNativeSavedResultsGeometry.evidence(textView)
+                    guard geometry.foreground, !geometry.hidden, !geometry.transitioning,
+                          geometry.alpha >= 0.95, geometry.visible.width > 1, geometry.visible.height > 1 else {
+                        throw ReaderAnnotationMenuSource.stale()
+                    }
+                })
+            source.retire(on: UIScene.willDeactivateNotification, object: scene)
+            source.retire(on: UIScene.didDisconnectNotification, object: scene)
+            source.retire(on: UIWindow.didResignKeyNotification, object: window)
+            source.retire(on: UIWindow.didBecomeHiddenNotification, object: window)
+            annotationMenuSource = source
+            annotationMenuSelection = selection
+            return source
+        }
+
+        private static func performAnnotationMenuAction(
+            _ source: ReaderAnnotationMenuSource, _ action: () throws -> Void
+        ) {
+            do { try source.perform(action) }
+            catch { ReaderAnnotationRefreshCoordinator.shared.recordError(error) }
+        }
+
+        private func buildExistingAnnotationMenuChildren(
+            for existing: Annotation, source: ReaderAnnotationMenuSource,
+            originalTap: ((Int64) -> Void)?, reader: ReaderViewModel
+        ) -> [UIMenuElement] {
             let editAction = UIAction(
                 title: String(localized: .Annotation.editNote),
                 image: UIImage(systemName: "square.and.pencil")
-            ) { [weak self] _ in
+            ) { _ in
                 if let id = existing.id {
-                    self?.parent.onTapAnnotation?(id)
+                    Coordinator.performAnnotationMenuAction(source) { originalTap?(id) }
                 }
             }
 
@@ -1501,23 +1596,28 @@ struct iOSIbarotTextView: UIViewRepresentable {
                 title: deleteTitle,
                 image: UIImage(systemName: "trash"),
                 attributes: .destructive
-            ) { [weak self] _ in
+            ) { _ in
                 if let id = existing.id {
-                    try? self?.parent.viewModel.deleteAnnotation(id: id)
+                    Coordinator.performAnnotationMenuAction(source) { try reader.deleteAnnotation(id: id) }
                 }
             }
 
             return [editAction, deleteAction]
         }
 
-        private func buildNewAnnotationMenuChildren(sourceRange: NSRange, sourceText: String) -> [UIMenuElement] {
+        private func buildNewAnnotationMenuChildren(
+            sourceRange: NSRange, sourceText: String, source: ReaderAnnotationMenuSource,
+            originalAdd: ((NSRange, AnnotationMode, String, UIColor) -> Void)?
+        ) -> [UIMenuElement] {
             let colors = Array(UserDefaults.standard.recentHighlightColors.prefix(UserDefaults.maxRecentColors))
             let highlightActions = colors.map { color in
                 UIAction(
                     title: color.accessibilityName.capitalized,
                     image: UIImage(systemName: "circle.fill")?.withTintColor(color, renderingMode: .alwaysOriginal)
-                ) { [weak self] _ in
-                    self?.parent.onAddAnnotation?(sourceRange, .highlight, sourceText, color)
+                ) { _ in
+                    Coordinator.performAnnotationMenuAction(source) {
+                        originalAdd?(sourceRange, .highlight, sourceText, color)
+                    }
                 }
             }
 
@@ -1533,8 +1633,10 @@ struct iOSIbarotTextView: UIViewRepresentable {
             let underlineAction = UIAction(
                 title: String(localized: "Underline"),
                 image: underlineImage
-            ) { [weak self] _ in
-                self?.parent.onAddAnnotation?(sourceRange, .underline, sourceText, underlineColor)
+            ) { _ in
+                Coordinator.performAnnotationMenuAction(source) {
+                    originalAdd?(sourceRange, .underline, sourceText, underlineColor)
+                }
             }
 
             return [highlightMenu, underlineAction]

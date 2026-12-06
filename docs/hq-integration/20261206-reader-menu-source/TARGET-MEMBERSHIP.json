@@ -1,0 +1,80 @@
+{
+  "project_sha256": "7ab0767a5a351e6bcbfa3e03afd0d40ca5f0e49d11e291597b0b08675159694b",
+  "targets": [
+    {
+      "target": "Maktabah-iOSUITests",
+      "relevant_sources": [
+        "Source/Core/TextProcessing/SourceTextIdentity.swift"
+      ]
+    },
+    {
+      "target": "MaktabahTests",
+      "relevant_sources": []
+    },
+    {
+      "target": "Maktabah-iOSNativeTests",
+      "relevant_sources": []
+    },
+    {
+      "target": "MaktabahAction",
+      "relevant_sources": [
+        "Source/Core/TextProcessing/SourceTextIdentity.swift",
+        "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift"
+      ]
+    },
+    {
+      "target": "Maktabah",
+      "relevant_sources": [
+        "Reader+Annotation.swift",
+        "AnnotationCoordinator.swift",
+        "Source/Core/TextProcessing/SourceTextIdentity.swift"
+      ]
+    },
+    {
+      "target": "MaktabahShare",
+      "relevant_sources": [
+        "Source/Core/TextProcessing/SourceTextIdentity.swift",
+        "Source/Features/Annotations/Coordinator/AnnotationCoordinator.swift",
+        "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift"
+      ]
+    },
+    {
+      "target": "MaktabahSpotlightPreview",
+      "relevant_sources": [
+        "Source/Core/TextProcessing/SourceTextIdentity.swift",
+        "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift"
+      ]
+    },
+    {
+      "target": "MaktabahSystemIntents",
+      "relevant_sources": [
+        "Source/Core/TextProcessing/SourceTextIdentity.swift",
+        "Source/Features/Annotations/Coordinator/AnnotationCoordinator.swift"
+      ]
+    },
+    {
+      "target": "MaktabahWidgetExtension",
+      "relevant_sources": []
+    },
+    {
+      "target": "Maktabah-iOS",
+      "relevant_sources": [
+        "UIRoutingHost/Integration/MaktabahNativeSavedResultsBinding.swift",
+        "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeComponentBinding.swift",
+        "Reader+Annotation.swift",
+        "iOSIbarotTextView.swift",
+        "AnnotationCoordinator.swift",
+        "Source/Core/TextProcessing/SourceTextIdentity.swift"
+      ]
+    },
+    {
+      "target": "Maktabah-Direct",
+      "relevant_sources": [
+        "AnnotationCoordinator.swift",
+        "Reader+Annotation.swift",
+        "Source/Core/TextProcessing/SourceTextIdentity.swift"
+      ]
+    }
+  ],
+  "guard": "ReaderAnnotationMenuSource is inside #if os(iOS)"
+}
