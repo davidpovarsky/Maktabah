@@ -9,6 +9,7 @@ struct LibraryStudyLinkedTexts: View {
     let onOpen: (TextLocator) -> Void
     @State private var snapshot: Snapshot?
     @State private var retry = 0
+    @State private var visiblePublications: [String: UUID] = [:]
 
     private struct Request: Hashable {
         let source: String
@@ -25,11 +26,11 @@ struct LibraryStudyLinkedTexts: View {
         var failures: [String: String] = [:]
     }
 
-    private enum Hydration: Sendable {
-        case loaded(String, [LibraryTextSegment])
-        case failed(String, String)
-        case cancelled
+    private struct PlaceholderIdentity: Hashable {
+        let publication: UUID
+        let link: String
     }
+
     private struct Fragment: Identifiable {
         let link: LibraryStudyLink
         let context: LibraryStudyTextContext
@@ -64,6 +65,7 @@ struct LibraryStudyLinkedTexts: View {
 
     var body: some View {
         // Validate once per body, before creating any text/annotation context.
+        let expected = request
         let accepted = currentSnapshot
         LibraryStudyColumns(count: columns) {
             ForEach(links) { link in
@@ -75,10 +77,7 @@ struct LibraryStudyLinkedTexts: View {
                     }
                     .accessibilityIdentifier("study-commentary-error")
                 } else if accepted?.loaded[link.id] == nil {
-                    VStack(alignment: .leading, spacing: 8) {
-                        referenceButton(link)
-                        ProgressView().controlSize(.small)
-                    }
+                    loadingPlaceholder(link, publication: accepted)
                 } else {
                     ForEach(fragments(link, segments: accepted?.loaded[link.id] ?? [])) { fragment in
                         VStack(alignment: .leading, spacing: 6) {
@@ -98,7 +97,61 @@ struct LibraryStudyLinkedTexts: View {
                 }
             }
         }
-        .task(id: request) { await hydrate() }
+        .task(id: expected) { beginPublication(expected) }
+        .onDisappear { if let accepted { retire(accepted) } }
+    }
+
+    @ViewBuilder
+    private func loadingPlaceholder(_ link: LibraryStudyLink, publication: Snapshot?) -> some View {
+        if let publication {
+            placeholderContent(link)
+                .onScrollVisibilityChange(threshold: 0.01) { visible in
+                    setVisibility(visible, for: link, publication: publication)
+                }
+                .task(id: isVisible(link, publication: publication)) {
+                    await hydrate(link, publication: publication)
+                }
+                .onDisappear {
+                    setVisibility(false, for: link, publication: publication)
+                }
+                // A new publication gets a fresh native visibility observation,
+                // including when its placeholder is already inside the viewport.
+                .id(PlaceholderIdentity(publication: publication.id, link: link.id))
+        } else {
+            placeholderContent(link)
+        }
+    }
+
+    private func placeholderContent(_ link: LibraryStudyLink) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            referenceButton(link)
+            ProgressView().controlSize(.small)
+        }
+    }
+
+    private func isVisible(_ link: LibraryStudyLink, publication: Snapshot) -> Bool {
+        visiblePublications[link.id] == publication.id
+    }
+
+    @MainActor
+    private func setVisibility(_ visible: Bool, for link: LibraryStudyLink, publication: Snapshot) {
+        guard isCurrent(publication), publication.request.links.contains(link.id) else { return }
+        if visible { visiblePublications[link.id] = publication.id }
+        else { visiblePublications.removeValue(forKey: link.id) }
+    }
+
+    @MainActor
+    private func beginPublication(_ expected: Request) {
+        guard !Task.isCancelled, request == expected, model.isCurrent(reader) else { return }
+        snapshot = Snapshot(request: expected)
+        visiblePublications.removeAll()
+    }
+
+    @MainActor
+    private func retire(_ publication: Snapshot) {
+        guard snapshot?.id == publication.id else { return }
+        snapshot = nil
+        visiblePublications.removeAll()
     }
 
     private func referenceButton(_ link: LibraryStudyLink) -> some View {
@@ -113,34 +166,23 @@ struct LibraryStudyLinkedTexts: View {
     }
 
     @MainActor
-    private func hydrate() async {
-        guard !Task.isCancelled, model.isCurrent(reader) else { return }
-        let expected = request
-        let publication = Snapshot(request: expected)
-        snapshot = publication
+    private func hydrate(_ link: LibraryStudyLink, publication: Snapshot) async {
+        guard !Task.isCancelled, isCurrent(publication),
+              isVisible(link, publication: publication),
+              publication.request.links.contains(link.id),
+              snapshot?.loaded[link.id] == nil, snapshot?.failures[link.id] == nil else { return }
         let repository = model.repository
-        await withTaskGroup(of: Hydration.self) { group in
-            var iterator = links.makeIterator()
-            func submit(_ link: LibraryStudyLink) {
-                group.addTask { @Sendable @MainActor in
-                    do { return .loaded(link.id, try await repository.text(for: link)) }
-                    catch is CancellationError { return .cancelled }
-                    catch { return .failed(link.id, error.localizedDescription) }
-                }
-            }
-            for _ in 0..<min(3, links.count) { if let link = iterator.next() { submit(link) } }
-            while let result = await group.next() {
-                guard !Task.isCancelled, request == expected, model.isCurrent(reader),
-                      snapshot?.id == publication.id else {
-                    group.cancelAll(); return
-                }
-                switch result {
-                case .loaded(let id, let text): snapshot?.loaded[id] = text
-                case .failed(let id, let error): snapshot?.failures[id] = error
-                case .cancelled: break
-                }
-                if let next = iterator.next() { submit(next) }
-            }
+        do {
+            let segments = try await repository.text(for: link)
+            guard !Task.isCancelled, isCurrent(publication),
+                  isVisible(link, publication: publication) else { return }
+            snapshot?.loaded[link.id] = segments
+        } catch is CancellationError {
+            return
+        } catch {
+            guard !Task.isCancelled, isCurrent(publication),
+                  isVisible(link, publication: publication) else { return }
+            snapshot?.failures[link.id] = error.localizedDescription
         }
     }
 }
