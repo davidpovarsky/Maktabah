@@ -167,7 +167,10 @@ let package = Package(name: "ReaderAnnotationMenu", platforms: [.macOS(.v15)],
             if not swift: raise RuntimeError("Existing Swift required")
             report["swift"] = subprocess.check_output([swift, "--version"], text=True).strip()
             report["sdk"] = subprocess.check_output(["xcrun", "--sdk", "macosx", "--show-sdk-path"], text=True).strip()
-            cmd = [swift, "build", "--package-path", str(package), "--scratch-path", str(out / "swift-build"), "-j", "1"]
+            report["component_target"] = "arm64-apple-macos15.0"
+            report["deployment_context"] = "Explicit existing host floor for every Swift module; original iOS package manifests unchanged"
+            cmd = [swift, "build", "--package-path", str(package), "--scratch-path", str(out / "swift-build"), "-j", "1",
+                   "--triple", report["component_target"], "-Xswiftc", "-target", "-Xswiftc", report["component_target"]]
             command(cmd, ROOT, out, "compile", report, timeout=600)
             binary_dir = command(cmd + ["--show-bin-path"], ROOT, out, "binary-path", report, timeout=30).strip()
             binary = Path(binary_dir) / "ReaderAnnotationMenu"

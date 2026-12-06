@@ -1,0 +1,5 @@
+# First native context failure — preserved
+
+Source 232297d1878eeb756578d36fdf94c9ddca84eece, Mac1 lease 0d396e3eb1bfea4e9baf6fc2, owner PID72078, finished 2026-12-06T19:44:54 UTC. Original UIRouting.swift package is iOS-only. The default SwiftBuild dependency context selected arm64-apple-macos12.0 despite the enclosing component's macOS15 floor; its unchanged Observation APIs require macOS14+. Compilation exited1 after20.56s; zero runtime cases executed. The full original log and result remain at /Users/m1/builds/otz-reader-menu-source-native-e4c21e0a/evidence/native-attempt01. RESULT SHA256 91d822543635f31858e5e522cb73d7eefb255b0a54239145d9b3e6b9e12f99c9. Lease is terminal, estimate0, childnull.
+
+The fixture command now explicitly requests its original arm64 macOS15 host context for every Swift module with documented --triple and -Xswiftc target flags. Original dependency/package manifests, product declarations, forty-case oracle and assertion bodies are unchanged. No original iOS, UIKit, native SDK or full-app acceptance is inferred from this host context. All native cases remain unexecuted until a separately admitted retry.
