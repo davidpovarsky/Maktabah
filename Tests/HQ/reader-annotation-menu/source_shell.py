@@ -1,0 +1,155 @@
+#!/usr/bin/env python3
+"""Exact original menu declarations in explicit headless UI ports."""
+from pathlib import Path
+import hashlib, json
+
+def digest(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+def declaration(text, marker):
+    if text.count(marker) != 1:
+        raise RuntimeError("Unambiguous source declaration required: " + marker)
+    start = text.index(marker)
+    opening = text.index("{", start)
+    depth = 0
+    for index in range(opening, len(text)):
+        if text[index] == "{": depth += 1
+        elif text[index] == "}":
+            depth -= 1
+            if not depth: return text[start:index + 1]
+    raise RuntimeError("Incomplete original declaration: " + marker)
+
+def make_shell(wrapper, annotation, binding_source, output, manifest, phase):
+    text = wrapper.decode()
+    start = text.index("    class Coordinator:")
+    coordinator = text[start:]
+    bindings = []
+    def take(subject, marker, origin):
+        value = declaration(subject, marker)
+        bindings.append({"origin": origin, "marker": marker, "sha256": digest(value.encode()),
+                         "bytes": len(value.encode()), "exact_bytes": True})
+        return value
+    candidate = "private var annotationMenuSource:" in coordinator
+    if candidate != (phase == "candidate"):
+        raise RuntimeError("Phase/source mismatch")
+    parent = take(coordinator, "        var parent: iOSIbarotTextView {", "wrapper") if candidate else "        var parent: iOSIbarotTextView"
+    if not candidate and parent + "\n" not in coordinator:
+        raise RuntimeError("Original baseline parent declaration changed")
+    generation = take(coordinator, "        var renderGeneration: Int = 0 {", "wrapper") if candidate else "        var renderGeneration: Int = 0"
+    if not candidate and generation + "\n" not in coordinator:
+        raise RuntimeError("Original baseline render generation changed")
+    pieces = [parent, "        var currentRenderResult: ArabicRenderResult?", generation,
+              "        private var lastSelectionChangeDate: Date?",
+              take(coordinator, "        init(_ parent: iOSIbarotTextView)", "wrapper"),
+              take(coordinator, "        func textViewDidChangeSelection(", "wrapper"),
+              take(coordinator, "        func textView(\n            _ textView: UITextView,\n            primaryActionFor", "wrapper"),
+              take(coordinator, "        func textView(\n            _ textView: UITextView,\n            editMenuForTextIn", "wrapper")]
+    if candidate:
+        pieces += ["        private var annotationMenuSource: ReaderAnnotationMenuSource?",
+                   "        private var annotationMenuSelection: NSRange?"]
+        for marker in ["        fileprivate func retireAnnotationMenu(",
+                       "        private func captureAnnotationMenu(",
+                       "        private static func performAnnotationMenuAction("]:
+            pieces.append(take(coordinator, marker, "wrapper"))
+    for marker in ["        private func buildExistingAnnotationMenuChildren(",
+                   "        private func buildNewAnnotationMenuChildren("]:
+        pieces.append(take(coordinator, marker, "wrapper"))
+    custom = "        var currentRenderResult: ArabicRenderResult?\n"
+    wire = ""
+    if candidate:
+        custom += "        var invalidateAnnotationMenu: (() -> Void)?\n"
+        custom += take(text[:start], "    override func didMoveToWindow()", "wrapper") + "\n"
+        hook_marker = "        textView.invalidateAnnotationMenu = {"
+        hook = take(text[:start], hook_marker, "wrapper")
+        wire = "        let context = MenuContext(coordinator: coordinator)\n" + hook + "\n"
+    name = "CandidateMenu" if candidate else "BaselineMenu"
+    source = """import Foundation
+// All lifecycle/UI/model calls are headless ports, never Apple UI acceptance.
+@MainActor enum NAMESPACE {
+    final class iOSCustomIbarotTextView: UITextView {
+CUSTOM
+    }
+    struct iOSIbarotTextView {
+        var viewModel: ReaderViewModel
+        var onAddAnnotation: ((NSRange, AnnotationMode, String, UIColor) -> Void)?
+        var onTapAnnotation: ((Int64) -> Void)?
+        @MainActor final class Coordinator {
+DECLARATIONS
+            private func shareContent(sourceText: String, sourceRange: NSRange) -> String? { nil }
+            private func presentShareSheet(content: String, from: UITextView, selectedRange: NSRange) {
+                preconditionFailure("Unrelated share boundary must never execute")
+            }
+        }
+    }
+    struct MenuContext { let coordinator: iOSIbarotTextView.Coordinator }
+    final class Harness: MenuHarness {
+        let view: iOSCustomIbarotTextView
+        let coordinator: iOSIbarotTextView.Coordinator
+        var reader: ReaderViewModel { coordinator.parent.viewModel }
+        var textView: UITextView { view }
+        init(reader: ReaderViewModel, window: UIWindow, text: String, range: NSRange,
+             mapping: @escaping (NSRange) -> NSRange?,
+             add: ((NSRange, AnnotationMode, String, UIColor) -> Void)?, tap: ((Int64) -> Void)?) {
+            view = iOSCustomIbarotTextView()
+            view.window = window; view.text = text; view.selectedRange = range
+            let rendered = ArabicRenderResult(sourceText: reader.contentText, map: mapping)
+            view.currentRenderResult = rendered
+            coordinator = .init(.init(viewModel: reader, onAddAnnotation: add, onTapAnnotation: tap))
+            coordinator.currentRenderResult = rendered
+            let textView = view
+WIRE
+        }
+        func menu() -> UIMenu? {
+            coordinator.textView(view, editMenuForTextIn: view.selectedRange, suggestedActions: [UIAction(title: "System") { _ in }])
+        }
+        func link(id: Int64) -> UIAction? {
+            coordinator.textView(view, primaryActionFor: .init(content: .link(URL(string: "annotation://\\(id)")!)),
+                                 defaultAction: UIAction(title: "Default") { _ in })
+        }
+        func normalLink() -> Bool {
+            let original = UIAction(title: "Default") { _ in }
+            return coordinator.textView(view, primaryActionFor: .init(content: .link(URL(string: "https://example.invalid/")!)),
+                                        defaultAction: original) === original
+        }
+        func replace(reader: ReaderViewModel, add: ((NSRange, AnnotationMode, String, UIColor) -> Void)?,
+                     tap: ((Int64) -> Void)?) {
+            coordinator.parent = .init(viewModel: reader, onAddAnnotation: add, onTapAnnotation: tap)
+        }
+        func selectionChanged(_ range: NSRange) {
+            view.selectedRange = range; coordinator.textViewDidChangeSelection(view)
+        }
+        func changeRenderGeneration() { coordinator.renderGeneration += 1 }
+        func detachAndReattach() {
+            let original = view.window; view.window = nil; view.didMoveToWindow()
+            view.window = original; view.didMoveToWindow()
+        }
+    }
+}
+""".replace("NAMESPACE", name).replace("CUSTOM", custom).replace("DECLARATIONS", "\n\n".join(pieces)).replace("WIRE", wire)
+    Path(output).write_text(source)
+    result = {"phase": phase, "wrapper_sha256": digest(wrapper), "annotation_sha256": digest(annotation),
+              "shell_sha256": digest(source.encode()), "declarations": bindings,
+              "whole_original_ui_compiled": False, "headless_ui_ports": True}
+    Path(manifest).write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    return result
+
+def make_owners(annotation, binding_source, coordinator_source, output, manifest):
+    a = annotation.decode(); b = binding_source.decode(); c = coordinator_source.decode()
+    declarations = [
+        ("Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift", declaration(a, "@MainActor\nfinal class ReaderAnnotationMenuSource")),
+        ("Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeComponentBinding.swift",
+         declaration(b, "@MainActor final class MaktabahNativeComponentSourceObservation")),
+        ("Source/Features/Annotations/Coordinator/AnnotationCoordinator.swift",
+         declaration(c, "enum AnnotationCreationError:")),
+    ]
+    delete = declaration(a, "    func deleteAnnotation(id: Int64)")
+    source = "import Foundation\nimport Combine\nimport OtzariaUIRouting\n\n"
+    source += "\n\n".join(value for _, value in declarations)
+    source += "\n\nextension ReaderViewModel {\n" + delete + "\n}\n"
+    Path(output).write_text(source)
+    result = {"source_sha256": digest(source.encode()), "exact_declarations": [
+        {"origin": path, "bytes": len(value.encode()), "sha256": digest(value.encode())}
+        for path, value in declarations] + [{"origin": "Reader+Annotation.deleteAnnotation",
+                                            "bytes": len(delete.encode()), "sha256": digest(delete.encode())}]}
+    Path(manifest).write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    return result

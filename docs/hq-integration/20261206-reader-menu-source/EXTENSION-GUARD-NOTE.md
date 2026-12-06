@@ -1,0 +1,5 @@
+# Original target guard qualification
+
+The original project SHA is 7ab0767a5a351e6bcbfa3e03afd0d40ca5f0e49d11e291597b0b08675159694b. Action, Share and SpotlightPreview targets include the base iOSIbarotTextView.swift source. The original #if !MAKTABAH_EXTENSION at the boundary before the iOSIbarotTextView representable excludes its whole Coordinator and every new menu owner reference from those extension compilations. All original extension configurations set MAKTABAH_EXTENSION. The new base UITextView invalidation closure and didMoveToWindow hook reference only UIKit and a closure, so they do not require ReaderViewModel or ReaderAnnotationMenuSource in an extension.
+
+Reader+Annotation.swift is included in the three application targets; its new helper stays inside #if os(iOS). The iOS app target already includes MaktabahNativeComponentBinding.swift, MaktabahNativeSavedResultsBinding.swift, SourceTextIdentity.swift and the original annotation/connection closure. No PBX membership change is introduced. This is mechanical source/target evidence, not a new application compilation result.

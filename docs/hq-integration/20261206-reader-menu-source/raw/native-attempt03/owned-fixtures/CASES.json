@@ -1,0 +1,514 @@
+[
+  {
+    "assertions" : 10,
+    "name" : "valid_hebrew_add_original_store",
+    "phase" : "baseline",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 10,
+    "name" : "valid_pointed_hebrew_highlight_exact_utf16",
+    "phase" : "baseline",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 10,
+    "name" : "valid_mapped_harakat_selection_original_mapper",
+    "phase" : "baseline",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 4,
+    "name" : "valid_original_edit",
+    "phase" : "baseline",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 4,
+    "name" : "valid_original_link",
+    "phase" : "baseline",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "valid_original_delete_commit_publication",
+    "phase" : "baseline",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 3,
+    "name" : "valid_coordinate_only_projection",
+    "phase" : "baseline",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 2,
+    "name" : "normal_link_keeps_original_default",
+    "phase" : "baseline",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_add_after_book",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_add_after_page",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_add_after_profile",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_add_after_parent",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_edit_after_book",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_edit_after_page",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_edit_after_profile",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_edit_after_parent",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 2,
+    "failure" : "stale original menu changed actual SQLite bytes",
+    "name" : "stale_delete_after_book",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 2,
+    "failure" : "stale original menu changed actual SQLite bytes",
+    "name" : "stale_delete_after_page",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 2,
+    "failure" : "stale original menu changed actual SQLite bytes",
+    "name" : "stale_delete_after_profile",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 2,
+    "failure" : "stale original menu changed actual SQLite bytes",
+    "name" : "stale_delete_after_parent",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_add_after_book_aba",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_add_after_page_aba",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_add_after_selection_aba",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_add_after_render",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_add_after_request",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_add_after_window_aba",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_add_after_scene_aba",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_add_after_appearance_aba",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_add_after_backend_aba",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_primary_annotation_link_after_book",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 2,
+    "failure" : "add used replacement owner",
+    "name" : "same_reader_preserves_original_add_callback",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "late current-parent callback replaced original",
+    "name" : "same_reader_preserves_original_edit_callback",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 2,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "canonical_equal_text_bytes_are_not_same_source",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_existing_edit_after_row_store",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "stale_existing_edit_after_row_raw",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "duplicate dispatched another callback",
+    "name" : "retained_add_action_is_single_use",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "duplicate dispatched another callback",
+    "name" : "retained_edit_action_is_single_use",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 3,
+    "failure" : "duplicate published another mutation",
+    "name" : "retained_delete_action_is_single_use",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 1,
+    "failure" : "stale original menu dispatched a callback",
+    "name" : "reentrant_geometry_cannot_dispatch_same_action",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 2,
+    "failure" : "original validation never reached captured SQLite lock",
+    "name" : "profile_retirement_inside_original_sqlite_lock",
+    "phase" : "baseline",
+    "status" : "FAIL"
+  },
+  {
+    "assertions" : 10,
+    "name" : "valid_hebrew_add_original_store",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 10,
+    "name" : "valid_pointed_hebrew_highlight_exact_utf16",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 10,
+    "name" : "valid_mapped_harakat_selection_original_mapper",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 4,
+    "name" : "valid_original_edit",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 4,
+    "name" : "valid_original_link",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "valid_original_delete_commit_publication",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 3,
+    "name" : "valid_coordinate_only_projection",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 2,
+    "name" : "normal_link_keeps_original_default",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_add_after_book",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_add_after_page",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_add_after_profile",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_add_after_parent",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_edit_after_book",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_edit_after_page",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_edit_after_profile",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_edit_after_parent",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_delete_after_book",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_delete_after_page",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_delete_after_profile",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_delete_after_parent",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_add_after_book_aba",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_add_after_page_aba",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_add_after_selection_aba",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_add_after_render",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_add_after_request",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_add_after_window_aba",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_add_after_scene_aba",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_add_after_appearance_aba",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_add_after_backend_aba",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_primary_annotation_link_after_book",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 10,
+    "name" : "same_reader_preserves_original_add_callback",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 2,
+    "name" : "same_reader_preserves_original_edit_callback",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 6,
+    "name" : "canonical_equal_text_bytes_are_not_same_source",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_existing_edit_after_row_store",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "stale_existing_edit_after_row_raw",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "retained_add_action_is_single_use",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "retained_edit_action_is_single_use",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "retained_delete_action_is_single_use",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "reentrant_geometry_cannot_dispatch_same_action",
+    "phase" : "candidate",
+    "status" : "PASS"
+  },
+  {
+    "assertions" : 5,
+    "name" : "profile_retirement_inside_original_sqlite_lock",
+    "phase" : "candidate",
+    "status" : "PASS"
+  }
+]

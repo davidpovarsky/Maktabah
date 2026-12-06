@@ -1,0 +1,26 @@
+{
+  "upstream": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "base": "72a11731c222f971bcaab29d75892924459401a9",
+  "files": [
+    {
+      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "class": "UPSTREAM_OWNED",
+      "upstream_sha256": "08d08948fafddf92fc3bc3db9f3b66bf50d15e041ef7565e008e5d035d337ab9",
+      "upstream_bytes": 40497,
+      "snapshot": "upstream-iOSIbarotTextView.swift"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+      "class": "UPSTREAM_OWNED",
+      "upstream_sha256": "56279737025d8874d187ae713bbf170f8623a112a54a03cd433c2c97e5141423",
+      "upstream_bytes": 1735,
+      "snapshot": "upstream-Reader+Annotation.swift"
+    }
+  ],
+  "local_merge_base": {
+    "exit": 1,
+    "value": "",
+    "error": "",
+    "shallow": "true"
+  }
+}

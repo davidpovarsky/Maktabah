@@ -1,0 +1,57 @@
+[
+  {
+    "command": [
+      "/usr/bin/swift",
+      "build",
+      "--package-path",
+      "/Users/m1/builds/otz-reader-menu-source-native-e4c21e0a/evidence/native-attempt03/owned-package",
+      "--scratch-path",
+      "/Users/m1/builds/otz-reader-menu-source-native-e4c21e0a/evidence/native-attempt03/swift-build",
+      "-j",
+      "1",
+      "--triple",
+      "arm64-apple-macos15.0",
+      "-Xswiftc",
+      "-target",
+      "-Xswiftc",
+      "arm64-apple-macos15.0"
+    ],
+    "elapsed_seconds": 39.27782320906408,
+    "label": "compile",
+    "returncode": 0,
+    "started_at": "2026-12-06T19:51:06.821603+00:00"
+  },
+  {
+    "command": [
+      "/usr/bin/swift",
+      "build",
+      "--package-path",
+      "/Users/m1/builds/otz-reader-menu-source-native-e4c21e0a/evidence/native-attempt03/owned-package",
+      "--scratch-path",
+      "/Users/m1/builds/otz-reader-menu-source-native-e4c21e0a/evidence/native-attempt03/swift-build",
+      "-j",
+      "1",
+      "--triple",
+      "arm64-apple-macos15.0",
+      "-Xswiftc",
+      "-target",
+      "-Xswiftc",
+      "arm64-apple-macos15.0",
+      "--show-bin-path"
+    ],
+    "elapsed_seconds": 0.621783958049491,
+    "label": "binary-path",
+    "returncode": 0,
+    "started_at": "2026-12-06T19:51:46.099501+00:00"
+  },
+  {
+    "command": [
+      "/Users/m1/builds/otz-reader-menu-source-native-e4c21e0a/evidence/native-attempt03/swift-build/out/Products/Debug/ReaderAnnotationMenu",
+      "/Users/m1/builds/otz-reader-menu-source-native-e4c21e0a/evidence/native-attempt03/owned-fixtures"
+    ],
+    "elapsed_seconds": 0.9339887090027332,
+    "label": "menu-cases",
+    "returncode": 0,
+    "started_at": "2026-12-06T19:51:46.726363+00:00"
+  }
+]

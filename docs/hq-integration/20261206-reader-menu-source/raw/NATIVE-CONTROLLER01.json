@@ -1,0 +1,14 @@
+{
+  "source": "232297d1878eeb756578d36fdf94c9ddca84eece",
+  "returncode": 1,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/0d396e3eb1bfea4e9baf6fc2.json",
+  "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "owner_pid": 72078,
+  "result_path": "/Users/m1/builds/otz-reader-menu-source-native-e4c21e0a/evidence/native-attempt01/RESULT.json",
+  "finished": "2026-12-06T19:44:54.309731+00:00",
+  "status": "FAILED",
+  "error": "RuntimeError('compile exit 1')",
+  "summary": null,
+  "source_unchanged": true,
+  "result_sha256": "91d822543635f31858e5e522cb73d7eefb255b0a54239145d9b3e6b9e12f99c9"
+}

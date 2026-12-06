@@ -1,0 +1,27 @@
+{
+  "source": "d5d2a213e3f03e40309e27e6227468452c439bea",
+  "returncode": 0,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/98af6f6d27fcd47d699f1578.json",
+  "actual_host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "owner_pid": 75104,
+  "result_path": "/Users/m1/builds/otz-reader-menu-source-native-e4c21e0a/evidence/native-attempt03/RESULT.json",
+  "finished": "2026-12-06T19:51:47.722332+00:00",
+  "status": "PASS_ORIGINAL_MENU_SOURCE_OWNERSHIP_COMPONENT",
+  "error": null,
+  "summary": [
+    {
+      "assertions": "89",
+      "failed": "32",
+      "passed": "8",
+      "phase": "baseline"
+    },
+    {
+      "assertions": "211",
+      "failed": "0",
+      "passed": "40",
+      "phase": "candidate"
+    }
+  ],
+  "source_unchanged": true,
+  "result_sha256": "f8c907c10d4262e952ff6b65ef23bb64f969b0914fcce9d731f0ec123fb72f40"
+}

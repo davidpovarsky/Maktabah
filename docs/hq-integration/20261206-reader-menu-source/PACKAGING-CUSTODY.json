@@ -1,0 +1,56 @@
+{
+  "reason": "Required unified diff context and raw compiler whitespace are preserved byte-for-byte; no whitespace policy or product gate changed",
+  "files": [
+    {
+      "original_path": "PRODUCT.diff",
+      "archive_member": "publication01/PRODUCT.diff",
+      "retained_raw_path": "/Users/m1/builds/otz-reader-menu-source-e4c21e0a/evidence/publication-raw01/PRODUCT.diff",
+      "bytes": 19831,
+      "sha256": "2eb0ddf314cbb0042c6413e8de5e16d401376c883a2a4b28079d638b8e618d71"
+    },
+    {
+      "original_path": "raw/native-attempt01/compile.log",
+      "archive_member": "native-attempt01/compile.log",
+      "retained_raw_path": "/Users/m1/builds/otz-reader-menu-source-e4c21e0a/evidence/publication-raw01/raw/native-attempt01/compile.log",
+      "bytes": 41702,
+      "sha256": "f4d211a927aa64e1b1f7ad80afa9caa36fda4b07bd6a3a24a4b9610f777b8c05"
+    },
+    {
+      "original_path": "raw/native-attempt02/compile.log",
+      "archive_member": "native-attempt02/compile.log",
+      "retained_raw_path": "/Users/m1/builds/otz-reader-menu-source-e4c21e0a/evidence/publication-raw01/raw/native-attempt02/compile.log",
+      "bytes": 14928,
+      "sha256": "c82892c7f12ab98b41996ebec4b2df0fefbbcbc38339791cd4afcd9dcce5b83e"
+    },
+    {
+      "original_path": "raw/native-attempt03/compile.log",
+      "archive_member": "native-attempt03/compile.log",
+      "retained_raw_path": "/Users/m1/builds/otz-reader-menu-source-e4c21e0a/evidence/publication-raw01/raw/native-attempt03/compile.log",
+      "bytes": 2618,
+      "sha256": "91ae5c8851638b3769521dfd87500c5ba9430ae152c8b7647304bb1aab7b04f8"
+    },
+    {
+      "original_path": "raw/native-controller01.stderr",
+      "archive_member": "native-controller01.stderr",
+      "retained_raw_path": "/Users/m1/builds/otz-reader-menu-source-e4c21e0a/evidence/publication-raw01/raw/native-controller01.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "original_path": "raw/native-controller02.stderr",
+      "archive_member": "native-controller02.stderr",
+      "retained_raw_path": "/Users/m1/builds/otz-reader-menu-source-e4c21e0a/evidence/publication-raw01/raw/native-controller02.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "original_path": "raw/native-controller03.stderr",
+      "archive_member": "native-controller03.stderr",
+      "retained_raw_path": "/Users/m1/builds/otz-reader-menu-source-e4c21e0a/evidence/publication-raw01/raw/native-controller03.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    }
+  ],
+  "original_diff_check_output": "docs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:6: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:8: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:141: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:148: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:156: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:172: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:180: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:183: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:209: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:248: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:254: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:271: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:281: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:349: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:361: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:364: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:383: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/PRODUCT.diff:395: trailing whitespace.\n+ \ndocs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/compile.log:34: trailing whitespace.\n+    \ndocs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/compile.log:55: trailing whitespace.\n+ \u001b[0;36m65 |\u001b[0;0m \ndocs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/compile.log:75: trailing whitespace.\n+ \u001b[0;36m65 |\u001b[0;0m \ndocs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/compile.log:94: trailing whitespace.\n+ \u001b[0;36m71 |\u001b[0;0m \ndocs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/compile.log:108: trailing whitespace.\n+ \u001b[0;36m71 |\u001b[0;0m \ndocs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/compile.log:308: trailing whitespace.\n+ \u001b[0;36m90 |\u001b[0;0m \ndocs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/compile.log:322: trailing whitespace.\n+ \u001b[0;36m90 |\u001b[0;0m \ndocs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/compile.log:342: trailing whitespace.\n+\u001b[0;36m    |\u001b[0;0m \u001b[0;36m2 |\u001b[0;0m \ndocs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/compile.log:345: trailing whitespace.\n+\u001b[0;36m292 |\u001b[0;0m \ndocs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/compile.log:357: trailing whitespace.\n+ \u001b[0;36m65 |\u001b[0;0m \ndocs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/compile.log:376: trailing whitespace.\n+ \u001b[0;36m65 |\u001b[0;0m \ndocs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/compile.log:404: trailing whitespace.\n+\u001b[0;36m    |\u001b[0;0m \u001b[0;36m2 |\u001b[0;0m \ndocs/hq-integration/20261206-reader-menu-source/raw/native-attempt01/compile.log:407: trailing whitespace.\n+\u001b[0;36m292 |\u001b[0;0m \ndocs/hq-integration/20261206-reader-menu-source/raw/native-attempt02/compile.log:49: trailing whitespace.\n+    \ndocs/hq-integration/20261206-reader-menu-source/raw/native-attempt03/compile.log:62: trailing whitespace.\n+\u001b[0;36m196 |\u001b[0;0m \ndocs/hq-integration/20261206-reader-menu-source/raw/native-controller01.stderr:1: trailing whitespace.\n+swift-driver version: 1.168.6 \ndocs/hq-integration/20261206-reader-menu-source/raw/native-controller02.stderr:1: trailing whitespace.\n+swift-driver version: 1.168.6 \ndocs/hq-integration/20261206-reader-menu-source/raw/native-controller03.stderr:1: trailing whitespace.\n+swift-driver version: 1.168.6 \n",
+  "native_replays": 0
+}
