@@ -1,0 +1,11 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "-B",
+    "/Users/m1/builds/otz-reader-study-graph-e4c21e0a/source/Tests/HQ/study-layout/study_graph_anchor_checks.py",
+    "--output",
+    "/Users/m1/builds/otz-reader-study-graph-e4c21e0a/baseline01"
+  ],
+  "cwd": "/Users/m1/builds/otz-reader-study-graph-e4c21e0a/source",
+  "developer_dir": "/Applications/Xcode.app/Contents/Developer"
+}

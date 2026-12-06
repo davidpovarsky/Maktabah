@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_e4476f0d6252",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796573516.1645594,
+    "started_at": "2026-12-06T16:11:56.222341+00:00",
+    "finished_at": "2026-12-06T16:11:56.587914+00:00",
+    "duration_s": 0.37,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 800,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_c8d5f8c7eadb46fd9b52f2798f2fff47/script.py\", line 22, in <module>\n    if compiler_processes:raise RuntimeError(\"Actual native compiler is now present; preserve admission\")\nRuntimeError: Actual native compiler is now present; preserve admission"
+  }
+}

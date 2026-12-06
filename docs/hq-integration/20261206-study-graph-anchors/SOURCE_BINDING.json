@@ -1,0 +1,83 @@
+{
+  "base": "ca9d177751bc1f40b4b3cdd1c83a7cce92939df0",
+  "branch": "otz/reader-study-graph-e4c21e0a",
+  "agent": "agent-69e8654096394960a9f1833212c332a2",
+  "run": "chat-f4046fd35a024306a732c0e3d5c12272",
+  "native_jobs": {
+    "baseline": "job_d2381cbfa9d9",
+    "candidate": "job_94f9c20523f4"
+  },
+  "source_inputs_before": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "bytes": 9146
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "bytes": 15510
+    },
+    "Source/Sefaria/Network/SefariaDTOs.swift": {
+      "sha256": "56681f88a450d000adc56ed08db4a791e7d6efd898f277cd50c247e6885aa7f0",
+      "bytes": 28563
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "sha256": "235520d7d9d2e9926055f1bb550e87f21a68237c2fdaf28c19cd5cc2f9487d1a",
+      "bytes": 11729
+    }
+  },
+  "source_inputs_after": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "bytes": 9146
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "bytes": 15510
+    },
+    "Source/Sefaria/Network/SefariaDTOs.swift": {
+      "sha256": "56681f88a450d000adc56ed08db4a791e7d6efd898f277cd50c247e6885aa7f0",
+      "bytes": 28563
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0",
+      "bytes": 12633
+    }
+  },
+  "comparison": {
+    "baseline": "/Users/m1/builds/otz-reader-study-graph-e4c21e0a/baseline01",
+    "complete_graph_bytes_equal": true,
+    "same_fixture": true,
+    "same_corpus": true,
+    "same_toolchain": true,
+    "baseline_median_seconds": 2.527104333,
+    "candidate_median_seconds": 0.322053917,
+    "speedup": 7.846836196064648
+  },
+  "fixture_sha256": "99d252bb83b5e5007300be6b566f72b5ff01c2ac7638acc75a6576365fcd6ad9",
+  "driver_sha256": "8f7c12dfe81d9c86b26848658546578eb1fa74a766981a3f44f4b3c94edc5566",
+  "corpus_inputs": {
+    "Tests/HQ/study-layout/original-provider-pack-46ff/source-inputs/sefaria-Genesis-1-related.json.gz": {
+      "sha256": "f6b6ee19f4383ebc8cf63fd1634437fe468875e29177be6cb93a8ce8dcef4acd",
+      "bytes": 1285865
+    },
+    "Tests/HQ/study-layout/original-provider-pack-46ff/source-inputs/sefaria-Genesis-1-v3.json": {
+      "sha256": "fd7024d35add6989c1527b567ab47f469efedbdd15887a4a2de4dfd73d34a492",
+      "bytes": 62815
+    }
+  },
+  "complete_graph_sha256": "f84a685f736d8248332476c4195bfe9db55188efcbdf06ed85ed191295761669",
+  "complete_graph_bytes": 9451639,
+  "baseline_native_maximum_rss_bytes": 663846912,
+  "candidate_native_maximum_rss_bytes": 219529216,
+  "incremental_disk_lease_bytes": 268435456,
+  "observed_workspace_bytes_before_packet": 118873602,
+  "all_leases_finished": true
+}

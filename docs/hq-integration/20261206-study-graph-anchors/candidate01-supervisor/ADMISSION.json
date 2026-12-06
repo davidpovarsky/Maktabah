@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-06T15:40:38.578242+00:00",
+  "free_bytes": 20233388032,
+  "required_bytes": 4630511616,
+  "own_bytes": 268435456,
+  "peers": [
+    {
+      "workspace": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+      "job_key": "baa9ba77b2472105dba9ceac",
+      "estimate_incremental_bytes": 67108864
+    }
+  ]
+}

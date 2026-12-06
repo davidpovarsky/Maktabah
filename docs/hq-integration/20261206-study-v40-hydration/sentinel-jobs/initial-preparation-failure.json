@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_6786855e3c74",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796573115.2854424,
+    "started_at": "2026-12-06T16:05:15.346003+00:00",
+    "finished_at": "2026-12-06T16:05:15.484838+00:00",
+    "duration_s": 0.14,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 120,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_dfa39aba5b594d12baedeee540a0dbaf/script.py\", line 11, in <module>\n    plan=m.plan(types.SimpleNamespace(workspace=str(base),project=\"Maktabah / Otzaria\",profile=\"study-v40-source-preparation\",dependency_file=[]))\n  File \"/Users/m1/.local/share/mac-storage/mac_storage.py\", line 490, in plan\n    if not w.is_dir() or not within(w,ROOT) or w==ROOT:raise ValueError('workspace must be an existing isolated path under ~/builds')\nValueError: workspace must be an existing isolated path under ~/builds"
+  }
+}

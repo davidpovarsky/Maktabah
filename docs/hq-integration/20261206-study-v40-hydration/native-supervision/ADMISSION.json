@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-06T16:14:16.184639+00:00",
+  "free_bytes": 19650969600,
+  "required_bytes": 4898947072,
+  "own_incremental_disk_bytes": 536870912,
+  "peers": [
+    {
+      "workspace": "/Users/m1/builds/otz-full-v40-reader-recovery-e4c21e0a/evidence/e4-immutable-archive-retry02",
+      "job_key": "dfe197f0adaa72293e944633",
+      "estimate_incremental_bytes": 67108864
+    },
+    {
+      "workspace": "/Users/m1/builds/pinkha-next-upload-255b921a",
+      "job_key": null,
+      "estimate_incremental_bytes": 0
+    }
+  ],
+  "ram_bytes": 17179869184,
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5080.\nPages active:                                 239248.\nPages inactive:                               250323.\nPages speculative:                              1388.\nPages throttled:                                   0.\nPages wired down:                             322200.\nPages purgeable:                                4020.\n\"Translation faults\":                    19564736222.\nPages copy-on-write:                       373141056.\nPages zero filled:                       12791886273.\nPages reactivated:                         721100486.\nPages purged:                               42148095.\nFile-backed pages:                            228788.\nAnonymous pages:                              262171.\nPages stored in compressor:                   586699.\nPages occupied by compressor:                 196809.\nDecompressions:                            771360185.\nCompressions:                             1059906814.\nPageins:                                   467973404.\nPageouts:                                    2031618.\nSwapins:                                    16911505.\nSwapouts:                                   20439013.\n",
+  "native_compiler_processes_before": [],
+  "actual_app_builds_before": [],
+  "estimated_reclaimable_ram_bytes": 4207263744,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "foreign_xcodebuild_hosts": [],
+  "owner_window": "build_release reconfirmed no app compiler; foreign Notebook UI test and original peer lease retained"
+}
