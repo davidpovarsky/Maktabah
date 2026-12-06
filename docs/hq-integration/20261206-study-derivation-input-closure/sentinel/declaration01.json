@@ -1,0 +1,24 @@
+{
+  "created_at": 1796595597.0053244,
+  "duration_s": 3.82,
+  "error": null,
+  "exit_code": 0,
+  "finished_at": "2026-12-06T22:20:00.885497+00:00",
+  "host": "host_a7a5c99a2800101b",
+  "id": "job_69a24023abc9",
+  "notified": {
+    "resend": null,
+    "telegram": null
+  },
+  "notify_spec": {},
+  "output": "{\"workspace\": \"/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source\", \"workspace_lock_key\": \"86333baadc4c746fc058d3a7.workspace.lock\", \"project\": \"Maktabah / Otzaria\", \"profile\": \"otz-study-derivation-input-declaration01-e4c21e0a\", \"job_key\": \"3de79bff7d8048c5cdc9e1a1\", \"package_key\": \"bcdb0ba865c817de762d7c88\", \"derived\": \"/Users/m1/caches/managed/derived/3de79bff7d8048c5cdc9e1a1\", \"sources\": \"/Users/m1/caches/managed/sources/3de79bff7d8048c5cdc9e1a1\", \"packages\": \"/Users/m1/caches/managed/packages/bcdb0ba865c817de762d7c88\", \"owner\": \"/root/build_release\", \"pid\": 87970, \"child_pid\": null, \"state\": \"finished\", \"started\": \"2026-12-06T22:19:57.738341+00:00\", \"estimate_incremental_bytes\": 0, \"scope\": \"Additive source-input declaration only; no source preparation/resolver/compiler/native/runtime acceptance\", \"status\": \"EXACT_ADDITIVE_INPUT_DECLARATION_PUBLISHED\", \"source\": \"15e21f9990656108f754bbf381ab201b1d9ae6ae\", \"remote_verified\": \"15e21f9990656108f754bbf381ab201b1d9ae6ae\", \"branch\": \"otz/study-derivation-inputs-e4c21e0a\", \"changed_files\": [\"Scripts/CI/reviewed_selected15_vendor.py\"], \"source_sha256\": \"0ebc8d4b4169ecdfca6b6f397262fc1e330e299e936bc7ff81133980600201c8\", \"added_inputs\": 27, \"local_inputs\": 46, \"original_preparer_unchanged\": true, \"actual_binding_verification\": \"PENDING_READER_IMMUTABLE_SOURCE\", \"native_acceptance\": false, \"finished\": \"2026-12-06T22:20:00.876318+00:00\", \"exit_code\": 0, \"free_after\": 6245666816}\nSwitched to a new branch 'otz/study-derivation-inputs-e4c21e0a'\nremote: \nremote: Create a pull request for 'otz/study-derivation-inputs-e4c21e0a' on GitHub by visiting:        \nremote:      https://github.com/davidpovarsky/Maktabah/pull/new/otz/study-derivation-inputs-e4c21e0a        \nremote: \nTo https://github.com/davidpovarsky/Maktabah.git\n * [new branch]          HEAD -> otz/study-derivation-inputs-e4c21e0a",
+  "output_truncated": false,
+  "read": false,
+  "severity": "info",
+  "source": "script_run@host_a7a5c99a2800101b",
+  "started_at": "2026-12-06T22:19:57.063050+00:00",
+  "status": "succeeded",
+  "timeout_s": 60,
+  "tool": "script_run",
+  "type": "job_result"
+}

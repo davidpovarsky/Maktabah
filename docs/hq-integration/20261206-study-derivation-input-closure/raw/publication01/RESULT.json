@@ -1,0 +1,23 @@
+{
+  "child_pid": null,
+  "derived": "/Users/m1/caches/managed/derived/4ed2498a81d82687ee532611",
+  "error": "CalledProcessError: Command '['git', '-c', 'gc.auto=0', 'diff', '--cached', '--check']' returned non-zero exit status 2.",
+  "estimate_incremental_bytes": 0,
+  "exit_code": 1,
+  "finished": "2026-12-06T22:28:52.301836+00:00",
+  "free_after": 7338467328,
+  "job_key": "4ed2498a81d82687ee532611",
+  "owner": "/root/build_release",
+  "package_key": "bcdb0ba865c817de762d7c88",
+  "packages": "/Users/m1/caches/managed/packages/bcdb0ba865c817de762d7c88",
+  "pid": 90030,
+  "profile": "otz-study-input-closure-publication01-e4c21e0a",
+  "project": "Maktabah / Otzaria",
+  "scope": "Publish exact already-completed source closure evidence only",
+  "sources": "/Users/m1/caches/managed/sources/4ed2498a81d82687ee532611",
+  "started": "2026-12-06T22:28:51.740971+00:00",
+  "state": "finished",
+  "status": "FAILED",
+  "workspace": "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source",
+  "workspace_lock_key": "86333baadc4c746fc058d3a7.workspace.lock"
+}

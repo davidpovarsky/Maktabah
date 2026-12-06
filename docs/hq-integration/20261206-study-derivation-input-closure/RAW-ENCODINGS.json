@@ -1,0 +1,20 @@
+[
+  {
+    "bytes": 3107,
+    "encoded_path": "raw/declaration01/IMPLEMENTATION.patch.gz",
+    "encoded_sha256": "00fb70628ffbfe4436a5907310b31443f1757f36d7aa030dbb9e23426c515ad0",
+    "encoding": "gzip",
+    "exact_roundtrip_verified": true,
+    "original_path": "raw/declaration01/IMPLEMENTATION.patch",
+    "sha256": "14acc38e772de3ac8cf3c7c847a662615ceb13ebaa1c11ac41029519057c8249"
+  },
+  {
+    "bytes": 1873,
+    "encoded_path": "sentinel/declaration01.stdout-stderr.log.gz",
+    "encoded_sha256": "cd918f5d7372255ab6d3ec89e3e78e4ff9b04832845e9dafb978fac733a28600",
+    "encoding": "gzip",
+    "exact_roundtrip_verified": true,
+    "original_path": "sentinel/declaration01.stdout-stderr.log",
+    "sha256": "7975c4b5a27b2c324695dc28d6e39100c0cf731239e233ef42c9d55b517d6870"
+  }
+]

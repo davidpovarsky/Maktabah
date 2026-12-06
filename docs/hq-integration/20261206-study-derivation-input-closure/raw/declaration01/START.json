@@ -1,0 +1,18 @@
+{
+  "child_pid": null,
+  "derived": "/Users/m1/caches/managed/derived/3de79bff7d8048c5cdc9e1a1",
+  "estimate_incremental_bytes": 67108864,
+  "job_key": "3de79bff7d8048c5cdc9e1a1",
+  "owner": "/root/build_release",
+  "package_key": "bcdb0ba865c817de762d7c88",
+  "packages": "/Users/m1/caches/managed/packages/bcdb0ba865c817de762d7c88",
+  "pid": 87970,
+  "profile": "otz-study-derivation-input-declaration01-e4c21e0a",
+  "project": "Maktabah / Otzaria",
+  "scope": "Additive source-input declaration only; no source preparation/resolver/compiler/native/runtime acceptance",
+  "sources": "/Users/m1/caches/managed/sources/3de79bff7d8048c5cdc9e1a1",
+  "started": "2026-12-06T22:19:57.738341+00:00",
+  "state": "running",
+  "workspace": "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source",
+  "workspace_lock_key": "86333baadc4c746fc058d3a7.workspace.lock"
+}

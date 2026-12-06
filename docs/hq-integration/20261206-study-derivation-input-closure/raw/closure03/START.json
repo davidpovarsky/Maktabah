@@ -1,0 +1,20 @@
+{
+  "child_pid": null,
+  "declaration_source": "15e21f9990656108f754bbf381ab201b1d9ae6ae",
+  "derived": "/Users/m1/caches/managed/derived/c65f67342d48d3f226ccaf39",
+  "estimate_incremental_bytes": 67108864,
+  "job_key": "c65f67342d48d3f226ccaf39",
+  "owner": "/root/build_release",
+  "package_key": "bcdb0ba865c817de762d7c88",
+  "packages": "/Users/m1/caches/managed/packages/bcdb0ba865c817de762d7c88",
+  "pid": 89685,
+  "profile": "otz-study-input-closure03-e4c21e0a",
+  "project": "Maktabah / Otzaria",
+  "reader_source": "129ac4bcac7c3e79f44c0271186faedd109b71a0",
+  "scope": "Read-only actual committed-input closure audit; no original derivation replay, source preparation, compiler or native/runtime acceptance",
+  "sources": "/Users/m1/caches/managed/sources/c65f67342d48d3f226ccaf39",
+  "started": "2026-12-06T22:27:14.646304+00:00",
+  "state": "running",
+  "workspace": "/Users/m1/builds/otz-integration-prepared-source-82e3b3e5/source",
+  "workspace_lock_key": "86333baadc4c746fc058d3a7.workspace.lock"
+}
