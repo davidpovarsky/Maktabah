@@ -591,24 +591,23 @@ final class UnifiedSearchSessionController {
     // MARK: - Actions
 
     func searchInBook(_ item: SearchResultItem) {
-        let resolvedBookId: Int?
-        if let book = resolveBook(from: item) {
-            resolvedBookId = book.id
-        } else if item.bookId > 0 {
-            resolvedBookId = item.bookId
+        guard !resultsAreDirty, !wasCancelled else { return }
+        let backend = BackendCoordinator.shared.activeBackendID
+        if let locator = item.backendLocator, locator.backend != backend { return }
+        guard let book = resolveBook(from: item) else { return }
+
+        if isSefaria {
+            // The original generic request maps scope through the loaded catalog.
+            // A synthetic cold-catalog book must not become an unfiltered search.
+            guard let locator = item.backendLocator,
+                  let scopedLocator = LibraryDataManager.shared.booksById[book.id]?.backendLocator,
+                  scopedLocator.backend == backend,
+                  scopedLocator.workKey == locator.workKey else { return }
         } else {
-            let table: String
-            if item.tableName.hasPrefix("otzaria:") {
-                table = String(item.tableName.dropFirst("otzaria:".count))
-            } else if item.tableName.hasPrefix("b") {
-                table = String(item.tableName.dropFirst())
-            } else {
-                table = item.tableName
-            }
-            resolvedBookId = Int(table)
+            guard book.id > 0 else { return }
         }
 
-        guard let bookId = resolvedBookId, bookId > 0 else { return }
+        let bookId = book.id
         selectedBookIds = [bookId]
         resultKitabFilter = ""
         searchViewModel?.setSelectedBooks([bookId])
