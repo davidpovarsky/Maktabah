@@ -61,9 +61,16 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
     private var executedDatabasePath: String?
     private var executedBackendGeneration: UInt64?
     private var executedProfileID: String?
+    // Every continuation belongs to the first page actually accepted by this
+    // store. A fresh per-page witness would permit mixed index generations.
+    private var executedSource: (revision: UInt64, fingerprint: Data)?
 
-    private func store(page: OtzariaSearchPage, items: [SearchResultItem], replacing: Bool) throws {
+    private func store(
+        page: OtzariaSearchPage, items: [SearchResultItem], replacing: Bool,
+        source: (revision: UInt64, fingerprint: Data)
+    ) throws {
         try resultStore.apply(page: page, items: items, replacing: replacing)
+        if replacing { executedSource = source }
         searchRecords = resultStore.records
         results = searchRecords.map(\.item)
         enginePage = page
@@ -521,6 +528,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         let generation = searchGeneration
         currentTask?.cancel()
         paginationTask?.cancel()
+        executedSource = nil
         resultStore.clear()
         searchRecords = []
         results = []
@@ -576,14 +584,17 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
                     guard path == OtzariaMaktabahBridge.shared.databasePath,
                           profile == OtzariaDataProfileRegistry.activeProfileID,
                           backendGeneration == BackendCoordinator.shared.generation,
-                          source.fingerprint != nil,
+                          let fingerprint = source.fingerprint,
                           source.revision == currentSource.revision,
                           source.fingerprint == currentSource.fingerprint else {
                         self.clear()
                         self.invalidateSourceReadiness()
                         return
                     }
-                    try self.store(page: page, items: items, replacing: true)
+                    try self.store(
+                        page: page, items: items, replacing: true,
+                        source: (revision: source.revision, fingerprint: fingerprint)
+                    )
                     self.originalPageLedger.accept(
                         attempt, rawCount: page.results.count, mappedCount: items.count,
                         consumedAfter: self.resultStore.consumedCount,
@@ -620,6 +631,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
     func loadNextPage() {
         guard hasMore, !isLoadingMore else { return }
         guard var request = executedRequest, let path = executedDatabasePath,
+              let source = executedSource,
               path == OtzariaMaktabahBridge.shared.databasePath,
               executedProfileID == OtzariaDataProfileRegistry.activeProfileID,
               executedBackendGeneration == BackendCoordinator.shared.generation else { return }
@@ -641,7 +653,16 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
 
         paginationTask = Task.detached(priority: .userInitiated) { [repository] in
             do {
-                let source = repository.resourceObservation(databasePath: path)
+                let currentSource = repository.resourceObservation(databasePath: path)
+                guard source.revision == currentSource.revision,
+                      source.fingerprint == currentSource.fingerprint else {
+                    await MainActor.run {
+                        guard self.searchGeneration == generation else { return }
+                        self.clear()
+                        self.invalidateSourceReadiness()
+                    }
+                    return
+                }
                 let page = try repository.search(databasePath: path, request: nextRequest)
                 let items = repository.navigationItems(from: page)
                 try await MainActor.run {
@@ -650,14 +671,13 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
                     guard path == OtzariaMaktabahBridge.shared.databasePath,
                           profile == OtzariaDataProfileRegistry.activeProfileID,
                           backendGeneration == BackendCoordinator.shared.generation,
-                          source.fingerprint != nil,
                           source.revision == currentSource.revision,
                           source.fingerprint == currentSource.fingerprint else {
                         self.clear()
                         self.invalidateSourceReadiness()
                         return
                     }
-                    try self.store(page: page, items: items, replacing: false)
+                    try self.store(page: page, items: items, replacing: false, source: source)
                     self.originalPageLedger.accept(
                         attempt, rawCount: page.results.count, mappedCount: items.count,
                         consumedAfter: self.resultStore.consumedCount,
@@ -692,6 +712,7 @@ final class OtzariaTextSearchViewModel: ObservableObject, @unchecked Sendable {
         originalPageLedger.invalidate(generation: UInt64(searchGeneration))
         currentTask?.cancel()
         paginationTask?.cancel()
+        executedSource = nil
         query = ""
         results = []
         searchRecords = []
