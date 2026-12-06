@@ -1,0 +1,1012 @@
+{
+  "scope": "Original LibraryDataManager generic return-hop regression with public Swift TaskExecutor scheduling; no SQL/provider/app acceptance.",
+  "sourceHEAD": "daa5d4cba5ef993d005b572252cb6f053c22c259",
+  "baseline": "daa5d4cba5ef993d005b572252cb6f053c22c259",
+  "compileExit": 0,
+  "productSHA256": "9881fd3c009e728259f88fa0f841ac24748f9592a197daafaa809fe61d9975b4",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "PASS": 15,
+  "FAIL": 0,
+  "SKIP": 0,
+  "NOT_RUN": 0,
+  "runExit": 0,
+  "binarySHA256": "92aba8fb27310062040e07e5a87ff2c6a63c05e05400ccdcc021e96290c43743",
+  "runtime": {
+    "assertions": 110,
+    "cases": [
+      {
+        "adapterCalls": 1,
+        "assertions": 7,
+        "case": "current_legacy_catalog",
+        "coordinatorBackend": "sefaria",
+        "coordinatorGeneration": 101,
+        "executor": {
+          "enqueued": 6,
+          "executed": 6,
+          "queued": 0
+        },
+        "failures": [],
+        "final": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 101,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "adapterCalls": 1,
+        "assertions": 7,
+        "case": "current_embedded_catalog",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 102,
+        "executor": {
+          "enqueued": 6,
+          "executed": 6,
+          "queued": 0
+        },
+        "failures": [],
+        "final": {
+          "archivesBuilt": true,
+          "backend": "sefariaEmbedded",
+          "backendGeneration": 102,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "adapterCalls": 1,
+        "assertions": 8,
+        "case": "current_generic_cache_reused",
+        "coordinatorBackend": "sefaria",
+        "coordinatorGeneration": 103,
+        "executor": {
+          "enqueued": 6,
+          "executed": 6,
+          "queued": 0
+        },
+        "failures": [],
+        "final": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 103,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "status": "PASS"
+      },
+      {
+        "adapterCalls": 1,
+        "afterRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 104,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "assertions": 9,
+        "beforeRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 104,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "case": "cancelled_waiter_preserves_shared_generic_owner",
+        "coordinatorBackend": "sefaria",
+        "coordinatorGeneration": 104,
+        "executor": {
+          "enqueued": 6,
+          "executed": 6,
+          "queued": 0
+        },
+        "failures": [],
+        "final": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 104,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "heldReturnExecutor": {
+          "enqueued": 5,
+          "executed": 4,
+          "queued": 1
+        },
+        "status": "PASS"
+      },
+      {
+        "adapterCalls": 1,
+        "afterRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 105,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "assertions": 7,
+        "beforeRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 105,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "case": "legacy_to_embedded_after_context_check",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 106,
+        "executor": {
+          "enqueued": 6,
+          "executed": 6,
+          "queued": 0
+        },
+        "failures": [],
+        "final": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 105,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "heldReturnExecutor": {
+          "enqueued": 5,
+          "executed": 4,
+          "queued": 1
+        },
+        "status": "PASS"
+      },
+      {
+        "adapterCalls": 1,
+        "afterRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefariaEmbedded",
+          "backendGeneration": 107,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "assertions": 7,
+        "beforeRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefariaEmbedded",
+          "backendGeneration": 107,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "case": "embedded_to_legacy_after_context_check",
+        "coordinatorBackend": "sefaria",
+        "coordinatorGeneration": 108,
+        "executor": {
+          "enqueued": 6,
+          "executed": 6,
+          "queued": 0
+        },
+        "failures": [],
+        "final": {
+          "archivesBuilt": true,
+          "backend": "sefariaEmbedded",
+          "backendGeneration": 107,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "heldReturnExecutor": {
+          "enqueued": 5,
+          "executed": 4,
+          "queued": 1
+        },
+        "status": "PASS"
+      },
+      {
+        "adapterCalls": 1,
+        "afterRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 109,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "assertions": 7,
+        "beforeRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 109,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "case": "legacy_to_native_after_context_check",
+        "coordinatorBackend": "otzaria",
+        "coordinatorGeneration": 110,
+        "executor": {
+          "enqueued": 6,
+          "executed": 6,
+          "queued": 0
+        },
+        "failures": [],
+        "final": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 109,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "heldReturnExecutor": {
+          "enqueued": 5,
+          "executed": 4,
+          "queued": 1
+        },
+        "status": "PASS"
+      },
+      {
+        "adapterCalls": 1,
+        "afterRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 111,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "assertions": 7,
+        "beforeRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 111,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "case": "legacy_resource_generation_after_context_check",
+        "coordinatorBackend": "sefaria",
+        "coordinatorGeneration": 112,
+        "executor": {
+          "enqueued": 6,
+          "executed": 6,
+          "queued": 0
+        },
+        "failures": [],
+        "final": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 111,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "heldReturnExecutor": {
+          "enqueued": 5,
+          "executed": 4,
+          "queued": 1
+        },
+        "status": "PASS"
+      },
+      {
+        "adapterCalls": 1,
+        "afterRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefariaEmbedded",
+          "backendGeneration": 113,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "assertions": 7,
+        "beforeRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefariaEmbedded",
+          "backendGeneration": 113,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "case": "embedded_resource_generation_after_context_check",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 114,
+        "executor": {
+          "enqueued": 6,
+          "executed": 6,
+          "queued": 0
+        },
+        "failures": [],
+        "final": {
+          "archivesBuilt": true,
+          "backend": "sefariaEmbedded",
+          "backendGeneration": 113,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "heldReturnExecutor": {
+          "enqueued": 5,
+          "executed": 4,
+          "queued": 1
+        },
+        "status": "PASS"
+      },
+      {
+        "adapterCalls": 1,
+        "afterRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 116,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "assertions": 7,
+        "beforeRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 116,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "case": "legacy_aba_after_context_check",
+        "coordinatorBackend": "sefaria",
+        "coordinatorGeneration": 118,
+        "executor": {
+          "enqueued": 6,
+          "executed": 6,
+          "queued": 0
+        },
+        "failures": [],
+        "final": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 116,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "heldReturnExecutor": {
+          "enqueued": 5,
+          "executed": 4,
+          "queued": 1
+        },
+        "status": "PASS"
+      },
+      {
+        "adapterCalls": 1,
+        "afterRetirement": {
+          "archivesBuilt": false,
+          "books": {},
+          "categoryIDs": [],
+          "filenames": {},
+          "loaded": false,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": []
+        },
+        "assertions": 7,
+        "beforeRetirement": {
+          "archivesBuilt": false,
+          "books": {},
+          "categoryIDs": [],
+          "filenames": {},
+          "loaded": false,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": []
+        },
+        "case": "backend_switch_before_context_check_is_refused",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 120,
+        "executor": {
+          "enqueued": 6,
+          "executed": 6,
+          "queued": 0
+        },
+        "failures": [],
+        "final": {
+          "archivesBuilt": false,
+          "books": {},
+          "categoryIDs": [],
+          "filenames": {},
+          "loaded": false,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": []
+        },
+        "heldReturnExecutor": {
+          "enqueued": 4,
+          "executed": 3,
+          "queued": 1
+        },
+        "status": "PASS"
+      },
+      {
+        "adapterCalls": 1,
+        "afterRetirement": {
+          "archivesBuilt": false,
+          "books": {},
+          "categoryIDs": [],
+          "filenames": {},
+          "loaded": false,
+          "loadGeneration": 2,
+          "loading": false,
+          "rootIDs": []
+        },
+        "assertions": 7,
+        "beforeRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 121,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "case": "reset_after_context_check_does_not_repopulate",
+        "coordinatorBackend": "sefaria",
+        "coordinatorGeneration": 121,
+        "executor": {
+          "enqueued": 6,
+          "executed": 6,
+          "queued": 0
+        },
+        "failures": [],
+        "final": {
+          "archivesBuilt": false,
+          "books": {},
+          "categoryIDs": [],
+          "filenames": {},
+          "loaded": false,
+          "loadGeneration": 2,
+          "loading": false,
+          "rootIDs": []
+        },
+        "heldReturnExecutor": {
+          "enqueued": 5,
+          "executed": 4,
+          "queued": 1
+        },
+        "status": "PASS"
+      },
+      {
+        "acceptedSuccessor": {
+          "archivesBuilt": true,
+          "backend": "sefariaEmbedded",
+          "backendGeneration": 123,
+          "books": {
+            "101": "generic-B"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 4,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "adapterCalls": 2,
+        "afterRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefariaEmbedded",
+          "backendGeneration": 123,
+          "books": {
+            "101": "generic-B"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 4,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "assertions": 9,
+        "beforeRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 122,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "case": "new_backend_catalog_survives_old_completion",
+        "coordinatorBackend": "sefariaEmbedded",
+        "coordinatorGeneration": 123,
+        "executor": {
+          "enqueued": 6,
+          "executed": 6,
+          "queued": 0
+        },
+        "failures": [],
+        "final": {
+          "archivesBuilt": true,
+          "backend": "sefariaEmbedded",
+          "backendGeneration": 123,
+          "books": {
+            "101": "generic-B"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 4,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "heldReturnExecutor": {
+          "enqueued": 5,
+          "executed": 4,
+          "queued": 1
+        },
+        "status": "PASS"
+      },
+      {
+        "acceptedSuccessor": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 124,
+          "books": {
+            "101": "generic-B"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 3,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "adapterCalls": 2,
+        "afterRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 124,
+          "books": {
+            "101": "generic-B"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 3,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "assertions": 9,
+        "beforeRetirement": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 124,
+          "books": {
+            "101": "generic-A"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 1,
+          "loading": true,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "case": "same_source_reload_survives_old_completion",
+        "coordinatorBackend": "sefaria",
+        "coordinatorGeneration": 124,
+        "executor": {
+          "enqueued": 6,
+          "executed": 6,
+          "queued": 0
+        },
+        "failures": [],
+        "final": {
+          "archivesBuilt": true,
+          "backend": "sefaria",
+          "backendGeneration": 124,
+          "books": {
+            "101": "generic-B"
+          },
+          "categoryIDs": [
+            1101
+          ],
+          "filenames": {
+            "101": ""
+          },
+          "loaded": true,
+          "loadGeneration": 3,
+          "loading": false,
+          "rootIDs": [
+            1101
+          ]
+        },
+        "heldReturnExecutor": {
+          "enqueued": 5,
+          "executed": 4,
+          "queued": 1
+        },
+        "status": "PASS"
+      },
+      {
+        "adapterCalls": 1,
+        "assertions": 5,
+        "case": "generic_provider_error_releases_loading_owner",
+        "coordinatorBackend": "sefaria",
+        "coordinatorGeneration": 125,
+        "executor": {
+          "enqueued": 5,
+          "executed": 5,
+          "queued": 0
+        },
+        "failures": [],
+        "final": {
+          "archivesBuilt": false,
+          "books": {},
+          "categoryIDs": [],
+          "filenames": {},
+          "loaded": false,
+          "loadGeneration": 1,
+          "loading": false,
+          "rootIDs": []
+        },
+        "status": "PASS"
+      }
+    ],
+    "FAIL": 0,
+    "NOT_RUN": 0,
+    "PASS": 15,
+    "scope": "Original LibraryDataManager generic publication with real Swift executor scheduling and explicit catalog acquisition doubles",
+    "SKIP": 0,
+    "SQLProviderOrAppAcceptance": false
+  },
+  "elapsedSeconds": 10.728268333972665,
+  "exitCode": 0
+}
