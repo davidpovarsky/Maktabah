@@ -1,0 +1,400 @@
+Merge made by the 'ort' strategy.
+ .../Settings/OtzariaLibraryUpdateView.swift        |   13 +-
+ Source/UI/iOS/Managers/BootstrapManager.swift      |   16 +-
+ Tests/HQ/updates/cancellation-owner/CASES.json     |  102 +
+ .../CancellationOwnerControls.swift                |  454 +++
+ .../CancellationOwnerFixtures.swift.in             |  397 +++
+ .../prepare_cancellation_inputs.py                 |   88 +
+ .../cancellation-owner/run_cancellation_owner.py   |   89 +
+ .../source-inputs-capture02/CASES.json             |  102 +
+ .../source-inputs-capture02/INPUTS.json            |  245 ++
+ .../baseline/BootstrapManager.swift                |  572 ++++
+ .../baseline/OtzariaLibraryUpdateView.swift        |  306 ++
+ .../candidate/BootstrapManager.swift               |  576 ++++
+ .../candidate/OtzariaLibraryUpdateView.swift       |  313 ++
+ .../common/CancellationOwnerControls.swift         |  454 +++
+ .../common/CancellationOwnerFixtures.swift         |  425 +++
+ .../common/OriginalStateModels.swift               |   47 +
+ .../common/OtzariaBootstrapAdapter.swift           |  268 ++
+ .../common/OtzariaDatabaseDownloadModels.swift     |  424 +++
+ .../common/OtzariaLibraryUpdatePolicy.swift        |   92 +
+ .../Core/Database/CoreDatabaseDownloader.swift     |  549 ++++
+ .../Source/LibraryBackend/BackendCoordinator.swift |  920 ++++++
+ .../LibraryBackend/LibraryBackendModels.swift      |  913 ++++++
+ .../Bootstrap/OtzariaBootstrapAdapter.swift        |  268 ++
+ .../OtzariaDatabaseBootstrapService.swift          |  275 ++
+ .../Bootstrap/OtzariaDatabaseDownloadModels.swift  |  424 +++
+ .../Bootstrap/OtzariaLibraryUpdatePolicy.swift     |   92 +
+ .../Settings/OtzariaLibraryUpdateView.swift        |  301 ++
+ .../Source/UI/iOS/Managers/BootstrapManager.swift  |  567 ++++
+ .../run_cancellation_owner.py                      |   89 +
+ .../cancellation-owner/source-inputs/CASES.json    |  102 +
+ .../cancellation-owner/source-inputs/INPUTS.json   |  245 ++
+ .../source-inputs/baseline/BootstrapManager.swift  |  572 ++++
+ .../baseline/OtzariaLibraryUpdateView.swift        |  306 ++
+ .../source-inputs/candidate/BootstrapManager.swift |  576 ++++
+ .../candidate/OtzariaLibraryUpdateView.swift       |  313 ++
+ .../common/CancellationOwnerControls.swift         |  454 +++
+ .../common/CancellationOwnerFixtures.swift         |  425 +++
+ .../source-inputs/common/OriginalStateModels.swift |   47 +
+ .../common/OtzariaBootstrapAdapter.swift           |  268 ++
+ .../common/OtzariaDatabaseDownloadModels.swift     |  424 +++
+ .../common/OtzariaLibraryUpdatePolicy.swift        |   92 +
+ .../Core/Database/CoreDatabaseDownloader.swift     |  549 ++++
+ .../Source/LibraryBackend/BackendCoordinator.swift |  920 ++++++
+ .../LibraryBackend/LibraryBackendModels.swift      |  913 ++++++
+ .../Bootstrap/OtzariaBootstrapAdapter.swift        |  268 ++
+ .../OtzariaDatabaseBootstrapService.swift          |  275 ++
+ .../Bootstrap/OtzariaDatabaseDownloadModels.swift  |  424 +++
+ .../Bootstrap/OtzariaLibraryUpdatePolicy.swift     |   92 +
+ .../Settings/OtzariaLibraryUpdateView.swift        |  301 ++
+ .../Source/UI/iOS/Managers/BootstrapManager.swift  |  567 ++++
+ .../source-inputs/run_cancellation_owner.py        |   89 +
+ .../CAPTURE-BASELINE.json                          |   12 +
+ .../COMPILER-BASELINE.md                           |   69 +
+ .../FINAL-PROOF-MANIFEST.json                      |  745 +++++
+ .../20261206-library-cancellation-owner/HANDOFF.md |   53 +
+ .../NATIVE-RAW-EVIDENCE.tar.gz                     |  Bin 0 -> 928697 bytes
+ .../NATIVE-RAW-MANIFEST.json                       | 3450 ++++++++++++++++++++
+ .../OWNERSHIP.json                                 | 1945 +++++++++++
+ .../PREPARATION-01-FAILED.json                     |   16 +
+ .../PREPARATION.md                                 |   39 +
+ .../PRODUCT-SOURCE-BINDINGS.json                   |   45 +
+ .../PRODUCT.diff                                   |   95 +
+ .../SOURCE-BASE.json                               |    7 +
+ .../TRANSPORT-RESTORE.json                         |   10 +
+ .../UPSTREAM-PROVENANCE.json                       |   32 +
+ .../native01-raw7fb/ADMISSION01.json               |   33 +
+ .../native01-raw7fb/ADMITTED01.json                |    8 +
+ .../native01-raw7fb/RESULT.json                    |   55 +
+ .../native01-raw7fb/compile.stderr                 |   18 +
+ .../native01/ADMISSION01.json                      |   33 +
+ .../native01/ADMITTED01.json                       |    8 +
+ .../native01/CLOSED-LEASE01.json                   |    1 +
+ .../native01/NATIVE-COMMAND01.json                 |    9 +
+ .../native01/NATIVE-CONTROLLER01.json              |   20 +
+ .../native01/PREPARATION01.json                    |   11 +
+ .../native01/TERMINAL-PROCESSES01.json             |    9 +
+ .../native01/native-attempt01/RESULT.json          |   55 +
+ .../native01/native-attempt01/TOOLCHAIN.json       |    7 +
+ .../native-attempt01/baseline/compile.stderr       |   18 +
+ .../native-attempt01/baseline/compile.stdout       |    0
+ .../native01/native-controller01.stderr            |    1 +
+ .../native01/native-controller01.stdout            |    1 +
+ .../native01/supervisor01.py                       |  106 +
+ .../native02/ADMISSION02.json                      |   42 +
+ .../native02/ADMITTED02.json                       |    8 +
+ .../native02/CLOSED-LEASE02.json                   |    1 +
+ .../native02/NATIVE-COMMAND02.json                 |    9 +
+ .../native02/NATIVE-CONTROLLER02.json              |   32 +
+ .../native02/PREPARATION01.json                    |   11 +
+ .../native02/RESULT-CLASSIFICATION02.json          |  298 ++
+ .../native02/TERMINAL-PROCESSES02.json             |    9 +
+ .../native02/native-attempt02/RESULT.json          | 1739 ++++++++++
+ .../native02/native-attempt02/TOOLCHAIN.json       |    7 +
+ .../bootstrap_cancel_retires_progress.stderr       |    0
+ .../bootstrap_cancel_retires_progress.stdout       |    1 +
+ ...rap_idle_cancel_preserves_foreign_corpus.stderr |    0
+ ...rap_idle_cancel_preserves_foreign_corpus.stdout |    1 +
+ ...p_idle_cancel_preserves_foreign_database.stderr |    0
+ ...p_idle_cancel_preserves_foreign_database.stdout |    1 +
+ ..._cancel_preserves_optional_search_owners.stderr |    0
+ ..._cancel_preserves_optional_search_owners.stdout |    1 +
+ ..._admission_cancel_does_not_enter_adapter.stderr |    0
+ ..._admission_cancel_does_not_enter_adapter.stdout |    1 +
+ ...ission_cancel_preserves_foreign_database.stderr |    0
+ ...ission_cancel_preserves_foreign_database.stdout |    1 +
+ ...ootstrap_promotion_finishes_after_cancel.stderr |    0
+ ...ootstrap_promotion_finishes_after_cancel.stdout |    1 +
+ ...trap_retry_accepts_only_current_progress.stderr |    0
+ ...trap_retry_accepts_only_current_progress.stdout |    1 +
+ ...tstrap_terminal_failure_retires_progress.stderr |    0
+ ...tstrap_terminal_failure_retires_progress.stdout |    1 +
+ ...tstrap_terminal_success_retires_progress.stderr |    0
+ ...tstrap_terminal_success_retires_progress.stdout |    1 +
+ .../native-attempt02/baseline/compile.stderr       |    0
+ .../native-attempt02/baseline/compile.stdout       |    0
+ ...ngs_cancel_retires_progress_before_drain.stderr |    0
+ ...ngs_cancel_retires_progress_before_drain.stdout |    1 +
+ ...re_promotion_preserves_previous_snapshot.stderr |    0
+ ...re_promotion_preserves_previous_snapshot.stdout |    1 +
+ ...anged_selection_rejects_before_admission.stderr |    0
+ ...anged_selection_rejects_before_admission.stdout |    1 +
+ ...ings_corpus_cancel_drains_original_child.stderr |    0
+ ...ings_corpus_cancel_drains_original_child.stdout |    1 +
+ ...ngs_corpus_promotion_ignores_late_cancel.stderr |    0
+ ...ngs_corpus_promotion_ignores_late_cancel.stdout |    1 +
+ ...s_database_promotion_ignores_late_cancel.stderr |    0
+ ...s_database_promotion_ignores_late_cancel.stdout |    1 +
+ ...s_idle_cancel_preserves_foreign_database.stderr |    0
+ ...s_idle_cancel_preserves_foreign_database.stdout |    1 +
+ .../settings_live_progress_is_published.stderr     |    0
+ .../settings_live_progress_is_published.stdout     |    1 +
+ ...ed_database_cancel_drains_original_child.stderr |    0
+ ...ed_database_cancel_drains_original_child.stdout |    1 +
+ ...ission_cancel_does_not_acquire_resources.stderr |    0
+ ...ission_cancel_does_not_acquire_resources.stdout |    1 +
+ ...dmission_cancel_preserves_foreign_corpus.stderr |    0
+ ...dmission_cancel_preserves_foreign_corpus.stdout |    1 +
+ ...ission_cancel_preserves_foreign_database.stderr |    0
+ ...ission_cancel_preserves_foreign_database.stdout |    1 +
+ ..._retry_after_cancel_rejects_old_progress.stderr |    0
+ ..._retry_after_cancel_rejects_old_progress.stdout |    1 +
+ ...retry_after_failure_rejects_old_progress.stderr |    0
+ ...retry_after_failure_rejects_old_progress.stdout |    1 +
+ ...ngs_terminal_completion_retires_progress.stderr |    0
+ ...ngs_terminal_completion_retires_progress.stdout |    1 +
+ .../bootstrap_cancel_retires_progress.stderr       |    0
+ .../bootstrap_cancel_retires_progress.stdout       |    1 +
+ ...rap_idle_cancel_preserves_foreign_corpus.stderr |    0
+ ...rap_idle_cancel_preserves_foreign_corpus.stdout |    1 +
+ ...p_idle_cancel_preserves_foreign_database.stderr |    0
+ ...p_idle_cancel_preserves_foreign_database.stdout |    1 +
+ ..._cancel_preserves_optional_search_owners.stderr |    0
+ ..._cancel_preserves_optional_search_owners.stdout |    1 +
+ ..._admission_cancel_does_not_enter_adapter.stderr |    0
+ ..._admission_cancel_does_not_enter_adapter.stdout |    1 +
+ ...ission_cancel_preserves_foreign_database.stderr |    0
+ ...ission_cancel_preserves_foreign_database.stdout |    1 +
+ ...ootstrap_promotion_finishes_after_cancel.stderr |    0
+ ...ootstrap_promotion_finishes_after_cancel.stdout |    1 +
+ ...trap_retry_accepts_only_current_progress.stderr |    0
+ ...trap_retry_accepts_only_current_progress.stdout |    1 +
+ ...tstrap_terminal_failure_retires_progress.stderr |    0
+ ...tstrap_terminal_failure_retires_progress.stdout |    1 +
+ ...tstrap_terminal_success_retires_progress.stderr |    0
+ ...tstrap_terminal_success_retires_progress.stdout |    1 +
+ .../native-attempt02/candidate/compile.stderr      |    0
+ .../native-attempt02/candidate/compile.stdout      |    0
+ ...ngs_cancel_retires_progress_before_drain.stderr |    0
+ ...ngs_cancel_retires_progress_before_drain.stdout |    1 +
+ ...re_promotion_preserves_previous_snapshot.stderr |    0
+ ...re_promotion_preserves_previous_snapshot.stdout |    1 +
+ ...anged_selection_rejects_before_admission.stderr |    0
+ ...anged_selection_rejects_before_admission.stdout |    1 +
+ ...ings_corpus_cancel_drains_original_child.stderr |    0
+ ...ings_corpus_cancel_drains_original_child.stdout |    1 +
+ ...ngs_corpus_promotion_ignores_late_cancel.stderr |    0
+ ...ngs_corpus_promotion_ignores_late_cancel.stdout |    1 +
+ ...s_database_promotion_ignores_late_cancel.stderr |    0
+ ...s_database_promotion_ignores_late_cancel.stdout |    1 +
+ ...s_idle_cancel_preserves_foreign_database.stderr |    0
+ ...s_idle_cancel_preserves_foreign_database.stdout |    1 +
+ .../settings_live_progress_is_published.stderr     |    0
+ .../settings_live_progress_is_published.stdout     |    1 +
+ ...ed_database_cancel_drains_original_child.stderr |    0
+ ...ed_database_cancel_drains_original_child.stdout |    1 +
+ ...ission_cancel_does_not_acquire_resources.stderr |    0
+ ...ission_cancel_does_not_acquire_resources.stdout |    1 +
+ ...dmission_cancel_preserves_foreign_corpus.stderr |    0
+ ...dmission_cancel_preserves_foreign_corpus.stdout |    1 +
+ ...ission_cancel_preserves_foreign_database.stderr |    0
+ ...ission_cancel_preserves_foreign_database.stdout |    1 +
+ ..._retry_after_cancel_rejects_old_progress.stderr |    0
+ ..._retry_after_cancel_rejects_old_progress.stdout |    1 +
+ ...retry_after_failure_rejects_old_progress.stderr |    0
+ ...retry_after_failure_rejects_old_progress.stdout |    1 +
+ ...ngs_terminal_completion_retires_progress.stderr |    0
+ ...ngs_terminal_completion_retires_progress.stdout |    1 +
+ .../native02/native-controller02.stderr            |    1 +
+ .../native02/native-controller02.stdout            |    1 +
+ .../native02/supervisor02.py                       |  106 +
+ 200 files changed, 26819 insertions(+), 9 deletions(-)
+ create mode 100644 Tests/HQ/updates/cancellation-owner/CASES.json
+ create mode 100644 Tests/HQ/updates/cancellation-owner/CancellationOwnerControls.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/CancellationOwnerFixtures.swift.in
+ create mode 100644 Tests/HQ/updates/cancellation-owner/prepare_cancellation_inputs.py
+ create mode 100644 Tests/HQ/updates/cancellation-owner/run_cancellation_owner.py
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/CASES.json
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/INPUTS.json
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/baseline/BootstrapManager.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/baseline/OtzariaLibraryUpdateView.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/candidate/BootstrapManager.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/candidate/OtzariaLibraryUpdateView.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/CancellationOwnerControls.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/CancellationOwnerFixtures.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/OriginalStateModels.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/OtzariaBootstrapAdapter.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/OtzariaDatabaseDownloadModels.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/common/OtzariaLibraryUpdatePolicy.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/Core/Database/CoreDatabaseDownloader.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/LibraryBackend/BackendCoordinator.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/LibraryBackend/LibraryBackendModels.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/Otzaria/Bootstrap/OtzariaDatabaseBootstrapService.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/Otzaria/Bootstrap/OtzariaLibraryUpdatePolicy.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/original-source/Source/UI/iOS/Managers/BootstrapManager.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs-capture02/run_cancellation_owner.py
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/CASES.json
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/INPUTS.json
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/baseline/BootstrapManager.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/baseline/OtzariaLibraryUpdateView.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/candidate/BootstrapManager.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/candidate/OtzariaLibraryUpdateView.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/common/CancellationOwnerControls.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/common/CancellationOwnerFixtures.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/common/OriginalStateModels.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/common/OtzariaBootstrapAdapter.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/common/OtzariaDatabaseDownloadModels.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/common/OtzariaLibraryUpdatePolicy.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/Core/Database/CoreDatabaseDownloader.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/LibraryBackend/BackendCoordinator.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/LibraryBackend/LibraryBackendModels.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/Otzaria/Bootstrap/OtzariaDatabaseBootstrapService.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/Otzaria/Bootstrap/OtzariaLibraryUpdatePolicy.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/original-source/Source/UI/iOS/Managers/BootstrapManager.swift
+ create mode 100644 Tests/HQ/updates/cancellation-owner/source-inputs/run_cancellation_owner.py
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/CAPTURE-BASELINE.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/COMPILER-BASELINE.md
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/FINAL-PROOF-MANIFEST.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/HANDOFF.md
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/NATIVE-RAW-EVIDENCE.tar.gz
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/NATIVE-RAW-MANIFEST.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/OWNERSHIP.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/PREPARATION-01-FAILED.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/PREPARATION.md
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/PRODUCT-SOURCE-BINDINGS.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/PRODUCT.diff
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/SOURCE-BASE.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/TRANSPORT-RESTORE.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/UPSTREAM-PROVENANCE.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01-raw7fb/ADMISSION01.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01-raw7fb/ADMITTED01.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01-raw7fb/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01-raw7fb/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01/ADMISSION01.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01/ADMITTED01.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01/CLOSED-LEASE01.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01/NATIVE-COMMAND01.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01/NATIVE-CONTROLLER01.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01/PREPARATION01.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01/TERMINAL-PROCESSES01.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01/native-attempt01/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01/native-attempt01/TOOLCHAIN.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01/native-attempt01/baseline/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01/native-attempt01/baseline/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01/native-controller01.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01/native-controller01.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native01/supervisor01.py
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/ADMISSION02.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/ADMITTED02.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/CLOSED-LEASE02.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/NATIVE-COMMAND02.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/NATIVE-CONTROLLER02.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/PREPARATION01.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/RESULT-CLASSIFICATION02.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/TERMINAL-PROCESSES02.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/TOOLCHAIN.json
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_cancel_retires_progress.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_cancel_retires_progress.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_idle_cancel_preserves_foreign_corpus.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_idle_cancel_preserves_foreign_corpus.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_idle_cancel_preserves_foreign_database.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_idle_cancel_preserves_foreign_database.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_owned_database_cancel_preserves_optional_search_owners.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_owned_database_cancel_preserves_optional_search_owners.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_pre_admission_cancel_does_not_enter_adapter.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_pre_admission_cancel_does_not_enter_adapter.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_pre_admission_cancel_preserves_foreign_database.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_pre_admission_cancel_preserves_foreign_database.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_promotion_finishes_after_cancel.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_promotion_finishes_after_cancel.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_retry_accepts_only_current_progress.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_retry_accepts_only_current_progress.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_terminal_failure_retires_progress.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_terminal_failure_retires_progress.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_terminal_success_retires_progress.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/bootstrap_terminal_success_retires_progress.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_cancel_retires_progress_before_drain.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_cancel_retires_progress_before_drain.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_changed_selection_before_promotion_preserves_previous_snapshot.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_changed_selection_before_promotion_preserves_previous_snapshot.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_changed_selection_rejects_before_admission.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_changed_selection_rejects_before_admission.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_corpus_cancel_drains_original_child.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_corpus_cancel_drains_original_child.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_corpus_promotion_ignores_late_cancel.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_corpus_promotion_ignores_late_cancel.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_database_promotion_ignores_late_cancel.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_database_promotion_ignores_late_cancel.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_idle_cancel_preserves_foreign_database.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_idle_cancel_preserves_foreign_database.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_live_progress_is_published.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_live_progress_is_published.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_owned_database_cancel_drains_original_child.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_owned_database_cancel_drains_original_child.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_pre_admission_cancel_does_not_acquire_resources.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_pre_admission_cancel_does_not_acquire_resources.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_pre_admission_cancel_preserves_foreign_corpus.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_pre_admission_cancel_preserves_foreign_corpus.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_pre_admission_cancel_preserves_foreign_database.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_pre_admission_cancel_preserves_foreign_database.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_retry_after_cancel_rejects_old_progress.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_retry_after_cancel_rejects_old_progress.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_retry_after_failure_rejects_old_progress.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_retry_after_failure_rejects_old_progress.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_terminal_completion_retires_progress.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/baseline/settings_terminal_completion_retires_progress.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_cancel_retires_progress.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_cancel_retires_progress.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_idle_cancel_preserves_foreign_corpus.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_idle_cancel_preserves_foreign_corpus.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_idle_cancel_preserves_foreign_database.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_idle_cancel_preserves_foreign_database.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_owned_database_cancel_preserves_optional_search_owners.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_owned_database_cancel_preserves_optional_search_owners.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_pre_admission_cancel_does_not_enter_adapter.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_pre_admission_cancel_does_not_enter_adapter.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_pre_admission_cancel_preserves_foreign_database.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_pre_admission_cancel_preserves_foreign_database.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_promotion_finishes_after_cancel.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_promotion_finishes_after_cancel.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_retry_accepts_only_current_progress.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_retry_accepts_only_current_progress.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_terminal_failure_retires_progress.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_terminal_failure_retires_progress.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_terminal_success_retires_progress.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/bootstrap_terminal_success_retires_progress.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_cancel_retires_progress_before_drain.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_cancel_retires_progress_before_drain.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_changed_selection_before_promotion_preserves_previous_snapshot.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_changed_selection_before_promotion_preserves_previous_snapshot.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_changed_selection_rejects_before_admission.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_changed_selection_rejects_before_admission.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_corpus_cancel_drains_original_child.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_corpus_cancel_drains_original_child.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_corpus_promotion_ignores_late_cancel.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_corpus_promotion_ignores_late_cancel.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_database_promotion_ignores_late_cancel.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_database_promotion_ignores_late_cancel.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_idle_cancel_preserves_foreign_database.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_idle_cancel_preserves_foreign_database.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_live_progress_is_published.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_live_progress_is_published.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_owned_database_cancel_drains_original_child.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_owned_database_cancel_drains_original_child.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_pre_admission_cancel_does_not_acquire_resources.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_pre_admission_cancel_does_not_acquire_resources.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_pre_admission_cancel_preserves_foreign_corpus.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_pre_admission_cancel_preserves_foreign_corpus.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_pre_admission_cancel_preserves_foreign_database.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_pre_admission_cancel_preserves_foreign_database.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_retry_after_cancel_rejects_old_progress.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_retry_after_cancel_rejects_old_progress.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_retry_after_failure_rejects_old_progress.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_retry_after_failure_rejects_old_progress.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_terminal_completion_retires_progress.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-attempt02/candidate/settings_terminal_completion_retires_progress.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-controller02.stderr
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/native-controller02.stdout
+ create mode 100644 docs/hq-integration/20261206-library-cancellation-owner/native02/supervisor02.py
