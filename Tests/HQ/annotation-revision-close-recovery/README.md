@@ -1,29 +1,48 @@
-# G5 — retry the retained native revision's local history close
+# G5 — original revision history directory and explicit close retry
 
-Status: source and focused controls prepared; no new native execution yet.
+## Current source / execution state
 
-The source on baseline 7972b2499ced3dc80b8339a8dba8ab280a6776a2 retained a failed
-RevisionHistory Task forever. Receive's explicit retry-close did not forward retry
-intent. A real native drain followed by a failed result-file/linked-completion write
-could therefore retain the account owner indefinitely after storage recovered.
+Original application source: 7972b2499ced3dc80b8339a8dba8ab280a6776a2.
+Retry-only source: f6b71e8a2768562161f7ca42febf7407f1d47a8f.
+Independent directory-only source: eacd5ad3d10c21c8b8ad6d53dd322f19c2a073cd.
+Combined product source: 3219890a4f15e647d094b0c2ac263c62f02d7942.
+New isolated runtime qualification is pending; no candidate runtime acceptance is claimed here.
 
-The two downstream product files retain exactly the original post-drain writer and
-pass explicit retry through Receive, Attempt and History. One observed failed
-generation admits at most one successor, shared by concurrent callers. No normal
-await retries automatically, and no native invocation, new attempt, new owner,
-current source or replacement receipt is acquired. Original immutable file/path
-guards and captured SQLite completion/lifetime guards are unchanged.
+## Two original source defects, independently isolated
 
-The new 14-case baseline/candidate gate executes the exact full History and
-RevisionFile declarations and exact Attempt drain / Receive close methods with real
-owned filesystem permission failures and immutable readback. SDK DTOs, original
-invocation/account-close handles, UI container and linked-completion are explicitly
-declared boundaries. Their counters are not an SQLite transaction/ACK or a sealed
-native receipt. No old G4, ImportHistory or native-revision acceptance suite is run.
+Original RevisionAttempt.prepare persists a witness, retains its URL in History,
+and only then returns the prepared native owner. Its genuine onDrained callback
+later persists result.json in that same captured database/annotation/attempt
+directory. The exact Foundation component failed with Cocoa516/POSIX EEXIST:
+directory() attempted single-component mkdir again, without admitting the already
+created real directory. The actual native01 baseline retained3PASS/11FAIL, not
+the predicted6/8; candidate runtime was correctly held. Diagnostic02 captured
+the exact original error and witness-present/result-absent state.
 
-The baseline must fail exactly the eight recovery scenarios and pass six controls.
-The candidate must pass all fourteen. Controls include ordinary no-retry,
-immutable collision, missing witness, retained unverified/conflict results,
-uncertainty at the completion boundary, late callbacks and concurrent close retry.
-The original linked completion and transactional idempotency source are reviewed
-separately without claiming a new SQLite/SDK/device/AppGroup/UI/App acceptance.
+The separate narrow repair admits only CocoaError.fileWriteFileExists from the
+same original mkdir, then always calls the unchanged exact requireDirectory.
+It retains withIntermediateDirectories:false and rejects regular files, symlinks,
+other write/permission failures and removed paths. This also handles another
+legitimate writer creating the directory between observations.
+
+The original History additionally retained its failed durable Task forever, and
+Receive did not forward explicit retry intent. The second repair retains the exact
+original writer closure and shares one successor per observed failed generation.
+No normal await automatically retries; no native invocation, new attempt,
+current owner or replacement receipt is acquired. Original byte/path and
+captured SQLite completion/lifetime checks remain authoritative.
+
+## Focused verification without accepted-suite replay
+
+All14 original case predicates/boundaries from native01 remain byte-identical.
+Its original failed receipt is reused as observed source-diagnosed evidence with
+freshPass:false. The new pair runs the actual directory-only commit (expected
+6PASS/8missing-retryFAIL), then the final two-fix candidate (required14/14).
+Four separate candidate-only directory guards cover regular file/symlink refusal,
+unchanged permission error and two real concurrent witness creators.
+
+The gate executes exact complete History and RevisionFile declarations plus exact
+Attempt drain and Receive close methods. Filesystem failures/readback are real;
+SDK DTOs, prepared session, UI/account handles and linked-completion are declared
+boundaries. These are not SQLite/native SDK/remote ACK/UI/AppGroup/device/App
+acceptance. Original G4, ImportHistory and native-revision suites are not rerun.

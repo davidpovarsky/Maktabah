@@ -1,0 +1,6 @@
+{
+  "file": "OriginalEditorFramework/AnytypeOriginalEditorAccountSession.swift",
+  "source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+  "sha256": "76ae8932646c13b5d04b8f66b4ac85e3051b8894613fdf941163af2051657ba1",
+  "body": "func close(retrying: Bool) async throws {\n        retireFacade()\n        if isClosed { return }\n        let task: Task<Void, Error>\n        if let closeTask, isClosing || !retrying {\n            task = closeTask\n        } else if closeFailed && !retrying {\n            throw AnytypeOriginalEditorAccountSession.SessionError.closeRequiresExplicitRetry\n        } else {\n            task = beginClose(retrying: retrying && closeFailed)\n        }\n        // This task is never cancelled merely because an awaiting UI task is.\n        try await task.value\n    }"
+}

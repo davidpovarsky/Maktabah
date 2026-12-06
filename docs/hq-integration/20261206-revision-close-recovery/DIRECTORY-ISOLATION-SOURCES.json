@@ -1,0 +1,12 @@
+{
+  "directory_only_source": "eacd5ad3d10c21c8b8ad6d53dd322f19c2a073cd",
+  "directory_only_branch": "otz/g5-revision-directory-e4c21e0a",
+  "combined_source": "3219890a4f15e647d094b0c2ac263c62f02d7942",
+  "combined_branch": "otz/g5-revision-close-recovery-e4c21e0a",
+  "base": "7972b2499ced3dc80b8339a8dba8ab280a6776a2",
+  "retry_only_source": "f6b71e8a2768562161f7ca42febf7407f1d47a8f",
+  "directory_only_file_sha256": "6f7c3d493fb23569a0b05e08ae7a7da7819fa71b9e7b21a38469813938ceb7d2",
+  "combined_file_sha256": "9edcd10731432ab1121debe4192f9897479d4a71c85f31ad25def0a4d0df8d82",
+  "diff": "diff --git a/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift b/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift\nindex d7d903bda..1f7357181 100644\n--- a/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift\n+++ b/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift\n@@ -507,8 +507,15 @@ enum AnnotationOriginalEditorRevisionFile {\n         let note = root.appendingPathComponent(annotation.uuidString, isDirectory: true)\n         let attempt = note.appendingPathComponent(attempt.uuidString, isDirectory: true)\n         for url in [root, note, attempt] {\n-            try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false,\n-                attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])\n+            do {\n+                try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false,\n+                    attributes: [.protectionKey: FileProtectionType.completeUntilFirstUserAuthentication])\n+            } catch {\n+                // The witness and the drained result share these directories.\n+                // A concurrent original writer may also create one first.\n+                guard let failure = error as? CocoaError,\n+                      failure.code == .fileWriteFileExists else { throw error }\n+            }\n             try requireDirectory(url)\n         }\n         return attempt\n",
+  "native_run": false
+}
