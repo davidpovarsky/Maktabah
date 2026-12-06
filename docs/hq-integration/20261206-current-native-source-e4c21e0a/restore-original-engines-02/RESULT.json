@@ -1,0 +1,65 @@
+{
+  "after_bytes": 19436421120,
+  "before_bytes": 19761573888,
+  "derived": "/Users/m1/caches/managed/derived/89b0bab096018d706db43346",
+  "estimate_incremental_bytes": 402653184,
+  "exit_code": 0,
+  "finished": "2026-12-06T15:48:06.555771+00:00",
+  "job_key": "89b0bab096018d706db43346",
+  "native_build": false,
+  "owner": "/root/build_release",
+  "package_key": "cd3773b316dc517b73c3c098",
+  "packages": "/Users/m1/caches/managed/packages/cd3773b316dc517b73c3c098",
+  "pid": 84368,
+  "profile": "otz-original-engine-restore-e4c21e0a-02",
+  "project": "Maktabah / Otzaria",
+  "required_bytes": 4697620480,
+  "restored": [
+    {
+      "archive": "/Users/m1/builds/otz-integration-release-82e3b3e5/local-engine-artifacts/OtzariaSearchEngine.xcframework.tar",
+      "archive_sha256": "70f6c6d17018d70549d3bcb0b2024f14a0651de273129eafa6c0245cd2739ab5",
+      "bytes": 67836776,
+      "engine": "ios-build-otzaria-xcframework",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/OtzariaSearchEngine/OtzariaSearchEngine.xcframework/ios-arm64/libotzaria_search_engine_ios.a",
+      "relative": "ios-arm64/libotzaria_search_engine_ios.a",
+      "sha256": "eb0e0b0d526a3f6c1e75162ba559feb942b9f70ac3624500890b9546370c5eff"
+    },
+    {
+      "archive": "/Users/m1/builds/otz-integration-release-82e3b3e5/local-engine-artifacts/OtzariaSearchEngine.xcframework.tar",
+      "archive_sha256": "70f6c6d17018d70549d3bcb0b2024f14a0651de273129eafa6c0245cd2739ab5",
+      "bytes": 134043992,
+      "engine": "ios-build-otzaria-xcframework",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/OtzariaSearchEngine/OtzariaSearchEngine.xcframework/ios-arm64_x86_64-simulator/libotzaria_search_engine_ios.a",
+      "relative": "ios-arm64_x86_64-simulator/libotzaria_search_engine_ios.a",
+      "sha256": "91d73acd91a7241b68ced797e90c08a12db6a0f4d8b3de17f48f7ab1f5a80542"
+    },
+    {
+      "archive": "/Users/m1/builds/otz-integration-release-82e3b3e5/local-engine-artifacts/MaktabahZayitSearch.xcframework.tar",
+      "archive_sha256": "5eaba3c468e7b14a779bc1501119da858312ca4e82264436861bec5bcc9a23b8",
+      "bytes": 41494136,
+      "engine": "ios-build-zayit-xcframework",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework/ios-arm64/libmaktabah_zayit_search.a",
+      "relative": "ios-arm64/libmaktabah_zayit_search.a",
+      "sha256": "369c58fc6fc49b484884e6fee6ae475201b5159ccd8f9605de10c87022bb64af"
+    },
+    {
+      "archive": "/Users/m1/builds/otz-integration-release-82e3b3e5/local-engine-artifacts/MaktabahZayitSearch.xcframework.tar",
+      "archive_sha256": "5eaba3c468e7b14a779bc1501119da858312ca4e82264436861bec5bcc9a23b8",
+      "bytes": 82292400,
+      "engine": "ios-build-zayit-xcframework",
+      "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework/ios-arm64_x86_64-simulator/libmaktabah_zayit_search.a",
+      "relative": "ios-arm64_x86_64-simulator/libmaktabah_zayit_search.a",
+      "sha256": "1bdee206184c7eb31fb0c6cf59901b22cafee0664d73717972307854943018ee"
+    }
+  ],
+  "runtime": false,
+  "scope": "Restore only four missing exact archive members; original complete archive and installed framework guards remain required.",
+  "source_changed": false,
+  "sources": "/Users/m1/caches/managed/sources/89b0bab096018d706db43346",
+  "started": "2026-12-06T15:48:04.949902+00:00",
+  "state": "finished",
+  "status": "EXACT_ORIGINAL_ENGINE_ARCHIVES_RESTORED_AND_VERIFIED",
+  "upload": false,
+  "workspace": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+  "workspace_lock_key": "eda1ccc650b6b0d341cafcaf.workspace.lock"
+}

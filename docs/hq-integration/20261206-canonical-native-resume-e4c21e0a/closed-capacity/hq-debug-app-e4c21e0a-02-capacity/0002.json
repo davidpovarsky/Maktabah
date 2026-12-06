@@ -1,0 +1,16 @@
+{
+  "checkout_sha": "04ec272b5d80e7edd294b232560a0532311feaaf",
+  "compiler_remaining_bytes": 10737418240,
+  "margin_bytes": 4294967296,
+  "other_phases": [
+    {
+      "evidence": "Actual live original mac-storage lease e3550f5715301b02eaed04de",
+      "phase": "hanlin-integrated-ios27 e3550f5715301b02eaed04de",
+      "remaining_bytes": 3221225472
+    }
+  ],
+  "phase_authorized": true,
+  "reason": "Original HQ completed pinned Pods/SPM, authenticated all seven generated host outputs, and original SDK/app-target admission; observed its compiler phase wait. Fresh actual volume and original live leases fit unchanged10GiB compiler forecast plus4GiB OS margin. No build or native acceptance is inferred.",
+  "revision": 2,
+  "schema": "otzaria.compiler-capacity-plan/1"
+}

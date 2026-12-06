@@ -1,0 +1,9 @@
+{
+  "acceptance_gates_changed": false,
+  "change": "Bind missing optional foreign job_key/profile labels to exactly matching real lease filename; preserve actual budget and live record in admission evidence.",
+  "compiler_remaining_bytes": 10737418240,
+  "margin_bytes": 4294967296,
+  "previous_supervisor": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-03/supervise-original-hq-debug-app.py",
+  "source_changed": false,
+  "supervisor_sha256": "19489ffcd6d66d5047733299b0b377fc48427f8e19f51d2ab6db21cc10e77c5c"
+}

@@ -1,0 +1,14 @@
+{
+  "checkout_sha": "04ec272b5d80e7edd294b232560a0532311feaaf",
+  "interrupted_attempt_custody": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/canonical-native-route-01",
+  "no_acceptance_or_source_gate_changes": true,
+  "only_changes": [
+    "original Debug --derived-data build/DerivedData",
+    "original Debug --simulator-data-profile miniTest10",
+    "unique profile and compiler plan directory"
+  ],
+  "original_source_unchanged": true,
+  "previous_supervisor": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-02/supervise-original-hq-debug-app.py",
+  "producer_reference": "Scripts/CI/runtime27-debug-consumer.py original build operation",
+  "supervisor_sha256": "5cafb9297b3e1d10908a58a1493b78879a47c233ea98fb2ef3d143c7971220fb"
+}

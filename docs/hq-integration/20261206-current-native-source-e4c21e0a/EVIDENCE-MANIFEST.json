@@ -1,0 +1,363 @@
+{
+  "application_source": "2c6baa7f7fb20444ff4ebc9b6383f6f30e6b6445",
+  "build_checkout": "04ec272b5d80e7edd294b232560a0532311feaaf",
+  "files": [
+    {
+      "bytes": 41020,
+      "path": "CUSTODY-PLAN.json",
+      "sha256": "c43fb8989262a1b38da284156fc6526fecdb5d5eddfa6eb029f8e1588b73900c",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/CUSTODY-PLAN.json"
+    },
+    {
+      "bytes": 1784,
+      "path": "CUSTODY-VERIFIED.json",
+      "sha256": "b8139b60e50ec7bbeb6c42ae3636a3ef69bdb2ca06fcafb5cf47f57dbf797227",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/CUSTODY-VERIFIED.json"
+    },
+    {
+      "bytes": 1883,
+      "path": "RESULT.json",
+      "sha256": "075305a89ef848f8c6bb25e9296a7be2a36bca39388e87ddc1649daccd13cb92",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/RESULT.json"
+    },
+    {
+      "bytes": 435,
+      "path": "LATEST-SOURCE-FREEZE.json",
+      "sha256": "94e15a6dc3b91f64fc097a1dd8cf26725b91e3ac6889626d8a235bbbf6add52b",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/LATEST-SOURCE-FREEZE.json"
+    },
+    {
+      "bytes": 655,
+      "path": "FAILED-HQ-E4-01-CUSTODY.json",
+      "sha256": "5a3c8a8010b1ae90e365ad96434e66a269c83f2642b968b4eb379bd559730db6",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/FAILED-HQ-E4-01-CUSTODY.json"
+    },
+    {
+      "bytes": 4036,
+      "path": "restore-original-engines-02.py",
+      "sha256": "028315c0f83df0d5d6f32b0f0e93b0e6621003c98c925c412e7b611bba093a27",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/restore-original-engines-02.py"
+    },
+    {
+      "bytes": 1927,
+      "path": "source-preparation-01/RESULT.json",
+      "sha256": "4664ced8f65eff205d27999c45d34e5936978331fe3037d84eb6e675dcea3dfe",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-01/RESULT.json"
+    },
+    {
+      "bytes": 12816,
+      "path": "source-preparation-01/REVIEW.json",
+      "sha256": "333f089c3aa491b148ee0812f3ffd6f9e229ceeea32e14ad9eaaf883f068e4cb",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-01/REVIEW.json"
+    },
+    {
+      "bytes": 65,
+      "path": "source-preparation-01/REVIEW.sha256",
+      "sha256": "bf4351b1760370c58fa5ae4baf433dc75d97f9f03b389191d093910248627497",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-01/REVIEW.sha256"
+    },
+    {
+      "bytes": 1080,
+      "path": "source-preparation-01/START.json",
+      "sha256": "89533d4be67507166609a3b369edab92b0985723881e29f9595e90d3c42c946d",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-01/START.json"
+    },
+    {
+      "bytes": 574,
+      "path": "source-preparation-01/error.log",
+      "sha256": "bcdaacff10a1bc2fdf4b969b15b246b87f7e169b1c6c472f01285779e0e5f0ec",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-01/error.log"
+    },
+    {
+      "bytes": 1196,
+      "path": "source-preparation-01/original-preparer.log",
+      "sha256": "05386ea92fe375c1d2d0e2e8b6f3d08bf7f1b9d7070d9acb280a71c0799c5a74",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-01/original-preparer.log"
+    },
+    {
+      "bytes": 10706,
+      "path": "source-preparation-01/prepare-current-source.py",
+      "sha256": "c57a39ba040c3e4f6f581f5f563b4c252ad4aa5b4372fa12ed52bb107336caee",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-01/prepare-current-source.py"
+    },
+    {
+      "bytes": 1815,
+      "path": "source-preparation-01/supervisor.log",
+      "sha256": "d4836f4e8b2b3e8374c4407aeccb92d7f10a469954aad00eacb30b94a7407b8f",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-01/supervisor.log"
+    },
+    {
+      "bytes": 1739,
+      "path": "source-preparation-02/PREPARER-OUTPUTS.json",
+      "sha256": "11ecb5dd9ac6cc4cf6ebe9d53037f63b75de92831fcd60210ea23389a209bf2a",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-02/PREPARER-OUTPUTS.json"
+    },
+    {
+      "bytes": 2381,
+      "path": "source-preparation-02/RESULT.json",
+      "sha256": "8c9532a3fadfc3a1ab57dff01cadd1941cfa81131016aa6a8121bcdfad013f6d",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-02/RESULT.json"
+    },
+    {
+      "bytes": 16740,
+      "path": "source-preparation-02/REVIEW.json",
+      "sha256": "8a4cc88b75fc39c8fe313248df37d683188a2c12bb22ab1ebea2f73047b2035c",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-02/REVIEW.json"
+    },
+    {
+      "bytes": 65,
+      "path": "source-preparation-02/REVIEW.sha256",
+      "sha256": "54e9197c8352e0a6097fbd1aa0277af917db0e9d1c1f727c5cb5c6acc3ed6138",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-02/REVIEW.sha256"
+    },
+    {
+      "bytes": 1855,
+      "path": "source-preparation-02/SOURCE-VERIFY-START.json",
+      "sha256": "6e7d73064f355f9eabe28092f1996fb53d5b310cb997b3bfec3d6b6653cb2e55",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-02/SOURCE-VERIFY-START.json"
+    },
+    {
+      "bytes": 1080,
+      "path": "source-preparation-02/START.json",
+      "sha256": "cdd34f802c23edbfe11eb37d07cc2a0c1d32fb8aab50cbcb4381e4fccf13dca1",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-02/START.json"
+    },
+    {
+      "bytes": 224,
+      "path": "source-preparation-02/original-preparer.log",
+      "sha256": "bcd88350674c44cfa60233a749826f40fba02aa81895cdbfe21c01ef32f4fc06",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-02/original-preparer.log"
+    },
+    {
+      "bytes": 10864,
+      "path": "source-preparation-02/prepare-current-source.py",
+      "sha256": "eab8f93c3cd7acf8a46c54d25c3b2ee0e3cc08fd8affbd320dd890ef682ba231",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-02/prepare-current-source.py"
+    },
+    {
+      "bytes": 2409,
+      "path": "source-preparation-02/supervisor.log",
+      "sha256": "de119cc1790be752dae958a4e6ed006f8dfc1eb741171375cdae803135a12789",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-02/supervisor.log"
+    },
+    {
+      "bytes": 226,
+      "path": "restore-original-engines-01/ERROR.txt",
+      "sha256": "58934d76d660525f7f26864adeada97d9f302afb4b1999ab62630404428dfadc",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/restore-original-engines-01/ERROR.txt"
+    },
+    {
+      "bytes": 1050,
+      "path": "restore-original-engines-01/RESULT.json",
+      "sha256": "49777d2a52bd2b633141863e37766c6b645141e9f22307049ed01a258ab61b13",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/restore-original-engines-01/RESULT.json"
+    },
+    {
+      "bytes": 951,
+      "path": "restore-original-engines-01/START.json",
+      "sha256": "7b29661bb56990dfa576e6691decaf12c279c138cc41920f0e61250c2b052f4e",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/restore-original-engines-01/START.json"
+    },
+    {
+      "bytes": 2712,
+      "path": "restore-original-engines-02/RESTORED.json",
+      "sha256": "b41adbd63e06e19fef7bac05f794fcfce8d555585bea2d7311f77793a0aa7edc",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/restore-original-engines-02/RESTORED.json"
+    },
+    {
+      "bytes": 3819,
+      "path": "restore-original-engines-02/RESULT.json",
+      "sha256": "290c0c3ff0637a0f3fe1b7cefb9b89e56a8b090a2269c0e71136a5fb61cf7035",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/restore-original-engines-02/RESULT.json"
+    },
+    {
+      "bytes": 951,
+      "path": "restore-original-engines-02/START.json",
+      "sha256": "565bddcdb1d4556199638ac7cafdeee3d164e5ba1a4e76e9e8d819de8cb7d025",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/restore-original-engines-02/START.json"
+    },
+    {
+      "bytes": 1223,
+      "path": "restore-original-engines-02/ios-build-otzaria-xcframework.json",
+      "sha256": "ef38a31a573c3567e9e9f2a89847acedf1e179a6012093370a3735f80d089571",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/restore-original-engines-02/ios-build-otzaria-xcframework.json"
+    },
+    {
+      "bytes": 1551,
+      "path": "restore-original-engines-02/ios-build-zayit-xcframework.json",
+      "sha256": "bd3829f229967993168662418d78624e70020095057c349ce2d17b6389c7b982",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/restore-original-engines-02/ios-build-zayit-xcframework.json"
+    },
+    {
+      "bytes": 512,
+      "path": "archive-hq02-01/PACK-COMMAND.json",
+      "sha256": "c1fc947906c865e88e4ec99558c05c4bd958c396227501490fc9c5b03bc0e679",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/PACK-COMMAND.json"
+    },
+    {
+      "bytes": 390,
+      "path": "archive-hq02-01/PUT-COMMAND.json",
+      "sha256": "0bfe8a050f705806b1c05fcd8eca20df9472da3beb7e89a9818da4bc914b21ad",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/PUT-COMMAND.json"
+    },
+    {
+      "bytes": 1349,
+      "path": "archive-hq02-01/RESULT.json",
+      "sha256": "89cb3c51925d415319fa2f5fa5bfe68c4be507572bd716677a177d796ec21c5c",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/RESULT.json"
+    },
+    {
+      "bytes": 901,
+      "path": "archive-hq02-01/START.json",
+      "sha256": "d19634965519b8e859bca82fdff68ae87a317aa63f901b3bb964f17aea17f587",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/START.json"
+    },
+    {
+      "bytes": 2855,
+      "path": "archive-hq02-01/archive-closed-hq02.py",
+      "sha256": "8400179047d962b811857183429cf0423323d9b3a3596fac65a9a16c4205574a",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/archive-closed-hq02.py"
+    },
+    {
+      "bytes": 2178,
+      "path": "archive-hq02-01/archive-put.stderr",
+      "sha256": "b802587b65af278bfbfb02c170f67a0ec76358d079e2f483d3a7235e74ed90cf",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/archive-put.stderr"
+    },
+    {
+      "bytes": 0,
+      "path": "archive-hq02-01/archive-put.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/archive-put.stdout"
+    },
+    {
+      "bytes": 0,
+      "path": "archive-hq02-01/pack.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/pack.log"
+    },
+    {
+      "bytes": 1293,
+      "path": "archive-hq02-01/supervisor.log",
+      "sha256": "b6f5223897327adceab2296e37ec73a2286badae4f1dd4d02c4b1337e09997e8",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/supervisor.log"
+    },
+    {
+      "bytes": 2790,
+      "path": "hq-engine-preflight-failure/INITIAL-CAPACITY.json",
+      "sha256": "581f9ab83130f850f24723c081838368be9dda8d56dc9cbabfaca832cc43b6f0",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-01/INITIAL-CAPACITY.json"
+    },
+    {
+      "bytes": 388,
+      "path": "hq-engine-preflight-failure/LAUNCH.json",
+      "sha256": "1da3894f76c7df132e16e22977ad320468d1c4d473cf4aa85a9e7c0d412ac293",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-01/LAUNCH.json"
+    },
+    {
+      "bytes": 2004,
+      "path": "hq-engine-preflight-failure/RUNNING.json",
+      "sha256": "e56a72bd7b681df35c3e49cfe9bd80d91eb39a032f70292f46c819b91baa538f",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-01/RUNNING.json"
+    },
+    {
+      "bytes": 1336,
+      "path": "hq-engine-preflight-failure/SPEC.json",
+      "sha256": "61f013dfae4002c3679bb33c8ef256d612d4dc444293e900139f899f6264ef65",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-01/SPEC.json"
+    },
+    {
+      "bytes": 2663,
+      "path": "hq-engine-preflight-failure/SUPERVISOR-RESULT.json",
+      "sha256": "480ef6ba567428960476bedf018ec3def8831b7152805ce2a7508820fb81093c",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-01/SUPERVISOR-RESULT.json"
+    },
+    {
+      "bytes": 505,
+      "path": "hq-engine-preflight-failure/SUPERVISOR-SOURCE-REVIEW.json",
+      "sha256": "537456989adefee3a1b8f667aa0de6b52d4062e1089ec1531d462d3654e994d3",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-01/SUPERVISOR-SOURCE-REVIEW.json"
+    },
+    {
+      "bytes": 203,
+      "path": "hq-engine-preflight-failure/hq.stdout.log",
+      "sha256": "65adfb339f64782f941358c5601251bbe3f6dd92e3d9b81645aa0e576e1e8503",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-01/hq.stdout.log"
+    },
+    {
+      "bytes": 7628,
+      "path": "hq-engine-preflight-failure/supervise-original-hq-debug-app.py",
+      "sha256": "9d8b386a67fddbc8698efb9bf3eebc4c414994e4c16557a79a2eca208e3a18a8",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-01/supervise-original-hq-debug-app.py"
+    },
+    {
+      "bytes": 0,
+      "path": "hq-engine-preflight-failure/supervisor.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-01/supervisor.stdout.log"
+    },
+    {
+      "bytes": 302,
+      "path": "hq-engine-preflight-failure/original-result.json",
+      "sha256": "5ffb59ad82f5b7a0b02705b5f39444c54227f5eb8e2c733fb332b2e83621da61",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/failed-hq-e4-01-engine-preflight/result.json"
+    },
+    {
+      "bytes": 137,
+      "path": "archive-hq02-01/retry02/RESULT.json",
+      "sha256": "8b925e03dd2f41b97c5b5ce3a45602e333daca59eb5e6cdd988e911097775225",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/retry02/RESULT.json"
+    },
+    {
+      "bytes": 384,
+      "path": "archive-hq02-01/retry02/RUNNING.json",
+      "sha256": "ac457742d023129d5848ebd2ce2b11e4df4e69a54b2b1ea731d3ea623e42d16c",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/retry02/RUNNING.json"
+    },
+    {
+      "bytes": 992,
+      "path": "archive-hq02-01/retry02/retry-original-archive.py",
+      "sha256": "2e3683a642f119bca598095a1fe8884f247d5d62a82aee5cbbd5981eb58bbbbf",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/retry02/retry-original-archive.py"
+    },
+    {
+      "bytes": 526,
+      "path": "archive-hq02-01/retry02/stderr.log",
+      "sha256": "32d04eb6d0717153461ca19bb45b11fe0309cd46c370bc14778cf8e8e108029c",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/retry02/stderr.log"
+    },
+    {
+      "bytes": 513,
+      "path": "archive-hq02-01/retry02/stdout.log",
+      "sha256": "a2e1b00f593ce0c82b0c0d57da4f53b793e18582c7bcb6707bf31b63ad239937",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/retry02/stdout.log"
+    },
+    {
+      "bytes": 0,
+      "path": "archive-hq02-01/retry02/supervisor.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/retry02/supervisor.log"
+    },
+    {
+      "bytes": 1484952,
+      "path": "source-preparation-02/original-full-source-result.json.gz",
+      "sha256": "87a1b15dfc604bae028cc56c3934ce4f910c4e6f633f8ddd2fd2399d8e4da589",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/source-preparation-02/original-full-source-result.json",
+      "uncompressed_bytes": 8881133,
+      "uncompressed_sha256": "531d5893c254eb86e54009697104e73c44fd9677a64763c801708a3c6b82c4fc"
+    },
+    {
+      "bytes": 2896699,
+      "path": "original-hq02-failure-result.json.gz",
+      "sha256": "2a5289971cfe99bcbe707cffa53b3d74c51c1b82c2ceb26b31d9dc22242d1f50",
+      "source": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/failed-original-hq02/result.json",
+      "uncompressed_bytes": 17216548,
+      "uncompressed_sha256": "ed91d35b929c54a40a261eba2d00d248efc3c3aef5be8bb41b0dd848cd19ff9c"
+    }
+  ],
+  "native_build_acceptance": false,
+  "runtime_acceptance": false,
+  "schema": "otzaria.current-source-resume-custody/1",
+  "source_verification": "ORIGINAL_FULL_SOURCE_VERIFIER_PASS",
+  "testflight_uploaded": false
+}

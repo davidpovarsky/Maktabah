@@ -1,0 +1,9 @@
+{
+  "acceptance_gates_changed": false,
+  "change": "Unique attempt profile only; original resolved TorahInspector checkout preserved before unchanged original extractor/resolver.",
+  "compiler_remaining_bytes": 10737418240,
+  "margin_bytes": 4294967296,
+  "previous_supervisor": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-04/supervise-original-hq-debug-app.py",
+  "source_changed": false,
+  "supervisor_sha256": "31499223904ed562628a9e3f0719ca54ee3d94387dae89919aadd8330dfdc42a"
+}

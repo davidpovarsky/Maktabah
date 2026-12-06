@@ -1,0 +1,1 @@
+Remote relay default Python3.9 lacks hashlib.file_digest; original engine module requires Python3.11+. Failed before any archive extraction. Retry uses existing /opt/homebrew/bin/python3.12. No source or engine files changed.

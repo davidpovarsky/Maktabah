@@ -1,0 +1,14 @@
+{
+  "argv": [
+    "/usr/bin/tar",
+    "-czf",
+    "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/archive-hq02-01/hq02-original-68023.tar.gz",
+    "failed-original-hq02",
+    "generated-inputs",
+    "CUSTODY-PLAN.json",
+    "CUSTODY-VERIFIED.json",
+    "RESULT.json"
+  ],
+  "cwd": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01",
+  "scope": "Only closed HQ02 files and exact13 generated outputs; active new-source preparation excluded."
+}

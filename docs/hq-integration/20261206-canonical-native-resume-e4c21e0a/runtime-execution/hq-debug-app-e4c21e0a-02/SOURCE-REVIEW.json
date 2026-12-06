@@ -1,0 +1,10 @@
+{
+  "only_changes": [
+    "unique profile",
+    "unique compiler plan directory"
+  ],
+  "original_failed_result_preserved": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/failed-hq-e4-01-engine-preflight/result.json",
+  "original_source_unchanged": true,
+  "previous_supervisor": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-e4c21e0a-01/supervise-original-hq-debug-app.py",
+  "supervisor_sha256": "7f4bcb440bce03ac14448ab4920dfcec7993a89833734070728111a2e65a5b54"
+}
