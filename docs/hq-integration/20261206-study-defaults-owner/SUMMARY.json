@@ -1,0 +1,33 @@
+{
+  "after_sha256": "31e5179bc45ddfd4fd329885485b89629f16c92a52366a2fea617dc51eb5e354",
+  "base": "6e57f099156152d4387a77b18dc11e83387b4a53",
+  "baseline": {
+    "assertions": 89,
+    "failed": 8,
+    "passed": 7,
+    "receipt_sha256": "0ef3dc98408d2652fa7602585b5773639c545c838fd56f9f75c9d6fe0bd69ca6",
+    "total": 15
+  },
+  "before_sha256": "19f5f1d641b265d81e314515295726f466590a7725849676e18e1e4e8074ef1e",
+  "branch": "otz/integration-study-defaults-owner-82e3b3e5",
+  "candidate": {
+    "assertions": 89,
+    "failed": 0,
+    "passed": 15,
+    "receipt_sha256": "2220ba7c4556aed8454dda5de98db09c8eaa3333043b84d079cf7556a4190c97",
+    "total": 15
+  },
+  "cold_restart": "NOT_RUN",
+  "full_inverse_exact": true,
+  "native_app": "NOT_RUN",
+  "original_store_methods_changed": 0,
+  "same_fixture_and_dependencies": true,
+  "schema": "otzaria.study-defaults-owner-review/1",
+  "scope": "Original callbacks plus original Foundation store, with explicit reader/presentation and isolated shared-store initializer boundaries",
+  "source_delta_lines": 7,
+  "source_path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift",
+  "source_peer": "PEER-REVIEW.json",
+  "swiftui_rendering": "NOT_RUN",
+  "task": "1220992695308913",
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\nswift-driver version: 1.168.6"
+}
