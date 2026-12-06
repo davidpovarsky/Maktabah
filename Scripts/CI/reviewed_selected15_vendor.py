@@ -58,7 +58,10 @@ LOCAL_RELEASE_INPUTS = [
     "Scripts/CI/run-faithful-ipad-matrix.py",
     "Scripts/CI/run-faithful-production-release.py",
     "Scripts/CI/verify-hosted-native-xctest.py",
-    "Scripts/CI/test-runtime27-local-release.py"
+    "Scripts/CI/test-runtime27-local-release.py",
+    "Scripts/CI/prepare-local-original-editor-input.py",
+    "Scripts/CI/original_editor_local_admission.py",
+    "Scripts/CI/original_editor_production_admission.py"
 ]
 
 
