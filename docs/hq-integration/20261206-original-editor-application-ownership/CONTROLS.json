@@ -1,0 +1,9 @@
+{
+  "at": "2026-12-06T02:45:04.895148+00:00",
+  "exit_code": 0,
+  "first_failure": "New reader bounded actual 7159364-byte admission at 1MiB; actual body/SHA unchanged; bound now exact observed size; same 46 controls",
+  "helper_sha256": "1d13bb169b600b8cbfc96b6f649c252efc8624ef3fdbe738e5f19bb2d1ecfac8",
+  "policy_sha256": "7edf829b41c7de98abca9a87bc951927efb121a8dfe41f08f431a8ca542b8266",
+  "stderr_sha256": "59edbbd49b93450717dc0e48191281a59bd38ed9d950d5e76f79eff44b107f27",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

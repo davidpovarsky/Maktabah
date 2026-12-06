@@ -16,6 +16,7 @@ from original_editor_host_clang_context import bounded_file, digest, host_module
 from original_editor_clang_imports import read_clang_imports
 from original_editor_hanlin_source_composition import read_source_review, verify_source_composition, original
 import original_editor_current_hosted_ownership as current_ownership
+import original_editor_application_ownership as application_ownership
 
 RUNTIME = 'OriginalEditorSharedFirebase'
 EDITOR = 'AnytypeOriginalEditor'
@@ -80,10 +81,19 @@ def hanlin_source_enrichment(root, source, report, admitted):
 def validate_provider(root, config, qualification, admitted):
     shared = config['shared_runtime']
     owner = qualification.get('shared_runtime_ownership', {})
-    current = current_ownership.selected(config, owner)
-    implementations = current_ownership.IMPLEMENTATION_MODULES if current else PRODUCTS
+    source_mode = shared.get('hanlin_source_mode', 'packages-v1')
+    require(source_mode in ('packages-v1', 'application-v1'), 'Unknown shared Hanlin source mode')
+    application = None
+    if source_mode == 'application-v1':
+        application_ownership.selected(config)
+        application = application_reader(root)['validate_provider'](root, config, qualification, admitted)
+        current = False
+        implementations = application_ownership.IMPLEMENTATION_MODULES
+    else:
+        current = current_ownership.selected(config, owner)
+        implementations = current_ownership.IMPLEMENTATION_MODULES if current else PRODUCTS
     require(shared.get('kind') == 'original-shared-implementations/1'
-            and shared.get('host_products') == implementations
+            and shared.get('host_products') == (PRODUCTS if application is not None else implementations)
             and shared.get('host_pod_versions') == {k: v[1] for k, v in PODS.items()},
             'Unreviewed exact shared implementation contract')
     identity = {'source_sha': config['source_sha'], 'run_id': str(config['run_id']),
@@ -107,7 +117,7 @@ def validate_provider(root, config, qualification, admitted):
         require(name + '.framework' in admitted['dynamic_frameworks']
                 and digest(distribution / 'Frameworks' / (name + '.framework') / name)
                 == owner['binary_identity'][name]['sha256'], 'Actual shared implementation binary differs')
-    for module in [*implementations, *(['Logging'] if current else [])]:
+    for module in [*implementations, *(['Logging'] if current or application is not None else [])]:
         directory = distribution / 'Modules' / (module + '.swiftmodule')
         actual = {p.relative_to(directory).as_posix(): digest(p) for p in sorted(directory.rglob('*')) if p.is_file()}
         require(actual and actual == owner['shared_module_declarations'][module]
@@ -120,16 +130,16 @@ def validate_provider(root, config, qualification, admitted):
     equivalence = shared.get('host_source_equivalence')
     equivalence = read_source_review(root, equivalence, shared['hanlin_revision']) if equivalence is not None else None
     current_proof = current_ownership.distribution_proof(config, owner, admitted, distribution) if current else None
-    source_mode = shared.get('hanlin_source_mode', 'packages-v1')
-    require(source_mode in ('packages-v1', 'application-v1'), 'Unknown shared Hanlin source mode')
-    application = (application_reader(root)['validate_provider'](root, config, qualification, admitted)
-                   if source_mode == 'application-v1' else None)
+    application_proof = (application_ownership.distribution_proof(
+        config, qualification, admitted, distribution, application) if application is not None else None)
     require(source_mode != 'packages-v1' or 'host_application_source_contract' not in shared,
             'Application contract cannot use legacy shared source admission')
     return {'schema': 1, 'producer_identity': identity, 'ownership': owner,
             **({'hanlin_source_mode': 'application-v1', 'host_application_source_contract': application}
                if application is not None else {}),
             **({'host_source_equivalence': equivalence} if equivalence is not None else {}),
+            **({'implementation_modules': list(implementations), application_ownership.FIELD: application_proof}
+               if application is not None else {}),
             'host_products': PRODUCTS, 'host_pod_versions': shared['host_pod_versions'],
             **({'implementation_modules': list(implementations), current_ownership.FIELD: current_proof}
                if current else {}),
@@ -391,7 +401,12 @@ def protobuf_exported_symbols(binary, output):
 
 def verify_app_ownership(root, admitted, app, evidence, command, *, after_ui=False, host_library_files=None):
     owner = admitted['shared_runtime']['ownership']
-    current_contract = current_ownership.app_contract(admitted)
+    local_application = admitted['shared_runtime'].get('hanlin_source_mode') == 'application-v1'
+    require(local_application or application_ownership.FIELD not in admitted['shared_runtime'],
+            'Local Application ownership cannot fall back to a historical app route')
+    ownership_api = application_ownership if local_application else current_ownership
+    current_contract = (application_ownership.app_contract(root, admitted) if local_application
+                        else current_ownership.app_contract(admitted))
     images = {app.name: app / plistlib.loads((app / 'Info.plist').read_bytes())['CFBundleExecutable']}
     for path in sorted(app.rglob('*.framework')):
         info = plistlib.loads((path / 'Info.plist').read_bytes())
@@ -402,7 +417,7 @@ def verify_app_ownership(root, admitted, app, evidence, command, *, after_ui=Fal
     for path in sorted(app.glob('*.dylib')):
         images[path.name] = path
     if current_contract is not None:
-        current_ownership.validate_app_paths(app, images)
+        ownership_api.validate_app_paths(app, images)
     if after_ui:
         previous = json.loads((evidence / 'shared-app-ownership.json').read_text())
         current = {name: digest(path) for name, path in images.items()}
@@ -411,7 +426,7 @@ def verify_app_ownership(root, admitted, app, evidence, command, *, after_ui=Fal
                 and previous['image_sha256'] == current,
                 'Previously verified app/provider image closure changed during UI execution')
         if current_contract is not None:
-            current_ownership.validate_reuse(current_contract, previous, app)
+            ownership_api.validate_reuse(current_contract, previous, app)
         reused = {**previous, 'source_receipt_sha256': digest(evidence / 'shared-app-ownership.json'),
                   'verification': 'EXACT_BINARY_CLOSURE_REUSES_PRE_UI_NATIVE_SYMBOL_PROOF',
                   'native_symbol_commands_replayed': False}
@@ -437,13 +452,13 @@ def verify_app_ownership(root, admitted, app, evidence, command, *, after_ui=Fal
             symbols[name].update(protobuf_exported_symbols(binary, exports))
     runtime, editor = RUNTIME + '.framework', EDITOR + '.framework'
     require(runtime in symbols and editor in symbols, 'Built app lacks shared implementation images')
-    implementations = current_ownership.IMPLEMENTATION_MODULES if current_contract is not None else PRODUCTS
+    implementations = ownership_api.IMPLEMENTATION_MODULES if current_contract is not None else PRODUCTS
     namespaces = ['_$s' + str(len(m)) + m for m in implementations]
     required_editor = {s for s in symbols[editor] if s.startswith(tuple(namespaces))
                        or s.startswith('_cmark_') or s.startswith(('_OBJC_CLASS_$_MT', '_OBJC_METACLASS_$_MT'))}
     require(required_editor and all(any(s.startswith(p) for s in required_editor) for p in namespaces),
             'Built app lost a required shared Host module implementation')
-    current_proof = (current_ownership.verify_app_modules(admitted, app, symbols, current_contract)
+    current_proof = (ownership_api.verify_app_modules(admitted, app, symbols, current_contract)
                      if current_contract is not None else None)
     # A private extern from an object archive usually becomes a local
     # definition when linked into the shared framework. Keep the external
@@ -483,7 +498,7 @@ def verify_app_ownership(root, admitted, app, evidence, command, *, after_ui=Fal
             require(actual == [target], 'Built app has a duplicate or wrong shared provider: ' + symbol)
     result = {'status': 'PASS_SINGLE_SHARED_APP_IMPLEMENTATIONS',
               'producer': owner['producer'], 'host_library_proofs': library_proofs,
-              **({current_ownership.FIELD: current_proof} if current_contract is not None else {}),
+              **({ownership_api.FIELD: current_proof} if current_contract is not None else {}),
               'runtime_required_symbols': sorted(required_runtime),
               'editor_shared_symbol_count': len(required_editor),
               'image_sha256': {name: digest(path) for name, path in images.items()},
