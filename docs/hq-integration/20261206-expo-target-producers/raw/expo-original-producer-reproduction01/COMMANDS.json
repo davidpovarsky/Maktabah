@@ -1,0 +1,86 @@
+[
+  {
+    "argv": [
+      "/bin/bash",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Target Support Files/Pods-Maktabah-iOS/expo-configure-project.sh"
+    ],
+    "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "environment": {
+      "PODS_ROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods",
+      "SRCROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer"
+    },
+    "exit_code": 0,
+    "finished": "2026-12-06T19:33:43.728217+00:00",
+    "target": "Maktabah-iOS"
+  },
+  {
+    "argv": [
+      "/bin/bash",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Target Support Files/Pods-Maktabah-iOSNativeTests/expo-configure-project.sh"
+    ],
+    "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "environment": {
+      "PODS_ROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods",
+      "SRCROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer"
+    },
+    "exit_code": 0,
+    "finished": "2026-12-06T19:33:47.177320+00:00",
+    "target": "Maktabah-iOSNativeTests"
+  },
+  {
+    "argv": [
+      "/bin/bash",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahAction/expo-configure-project.sh"
+    ],
+    "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "environment": {
+      "PODS_ROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods",
+      "SRCROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer"
+    },
+    "exit_code": 0,
+    "finished": "2026-12-06T19:33:49.494426+00:00",
+    "target": "MaktabahAction"
+  },
+  {
+    "argv": [
+      "/bin/bash",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahShare/expo-configure-project.sh"
+    ],
+    "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "environment": {
+      "PODS_ROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods",
+      "SRCROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer"
+    },
+    "exit_code": 0,
+    "finished": "2026-12-06T19:33:50.119438+00:00",
+    "target": "MaktabahShare"
+  },
+  {
+    "argv": [
+      "/bin/bash",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSpotlightPreview/expo-configure-project.sh"
+    ],
+    "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "environment": {
+      "PODS_ROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods",
+      "SRCROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer"
+    },
+    "exit_code": 0,
+    "finished": "2026-12-06T19:33:50.675120+00:00",
+    "target": "MaktabahSpotlightPreview"
+  },
+  {
+    "argv": [
+      "/bin/bash",
+      "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSystemIntents/expo-configure-project.sh"
+    ],
+    "cwd": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "environment": {
+      "PODS_ROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Pods",
+      "SRCROOT": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer"
+    },
+    "exit_code": 0,
+    "finished": "2026-12-06T19:33:51.101034+00:00",
+    "target": "MaktabahSystemIntents"
+  }
+]

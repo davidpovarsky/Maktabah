@@ -1,0 +1,16 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/warm-original-resume06.py", line 36, in <module>
+    status=runpy.run_path(str(ROOT/"Scripts/CI/reviewed_composed_notebook_vendor.py"))["application_host_status"](ROOT,gate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/reviewed_composed_notebook_vendor.py", line 481, in application_host_status
+    generated.update(row.encode() for row in module["verify"](root, prepared[0], prepared[1]))
+                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/prepared_native_host_source.py", line 358, in verify
+    observed = observe(root, config, report, proof.get("output"))
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/prepared_native_host_source.py", line 330, in observe
+    require(record(root, row["path"])["sha256"] == row["sha256"], "Original generated Expo source changed")
+  File "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/prepared_native_host_source.py", line 43, in require
+    raise RuntimeError(reason)
+RuntimeError: Original generated Expo source changed
+{"workspace": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer", "workspace_lock_key": "eda1ccc650b6b0d341cafcaf.workspace.lock", "project": "Maktabah / Otzaria", "profile": "otz-warm-original-app-resume-e4c21e0a-06", "job_key": "3db1210cbcab066458b84bf6", "package_key": "4949600f83d827e40a6617a5", "derived": "/Users/m1/caches/managed/derived/3db1210cbcab066458b84bf6", "sources": "/Users/m1/caches/managed/sources/3db1210cbcab066458b84bf6", "packages": "/Users/m1/caches/managed/packages/4949600f83d827e40a6617a5", "owner": "/root/build_release", "pid": 32358, "child_pid": null, "state": "finished", "started": "2026-12-06T19:09:37.336982+00:00", "estimate_incremental_bytes": 0, "warm_compiler_forecast_bytes": 10737418240, "source_preparation_forecast_bytes": 268435456, "phase": "authenticated-custody-and-frozen-source-preparation", "native_build_accepted": false, "error": "RuntimeError: Original generated Expo source changed", "finished": "2026-12-06T19:09:41.733201+00:00", "exit_code": 1, "free_after": 22425165824}

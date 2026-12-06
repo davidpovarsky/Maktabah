@@ -1,0 +1,22 @@
+test_current_application_source_tamper_rejected (__main__.PreparedControls.test_current_application_source_tamper_rejected) ... ok
+test_every_generated_output_payload_is_bound (__main__.PreparedControls.test_every_generated_output_payload_is_bound) ... ok
+test_exact_original_outputs_and_failed_parent_stay_source_only (__main__.PreparedControls.test_exact_original_outputs_and_failed_parent_stay_source_only) ... ok
+test_exact_source_config_and_producer_mismatch (__main__.PreparedControls.test_exact_source_config_and_producer_mismatch) ... ok
+test_failed_pod_process_cannot_be_relabelled_by_outer_exit (__main__.PreparedControls.test_failed_pod_process_cannot_be_relabelled_by_outer_exit) ... ok
+test_failed_preparation_is_not_successful_build_reuse (__main__.PreparedControls.test_failed_preparation_is_not_successful_build_reuse) ... ok
+test_initial_source_gate_stays_strict_and_unknown_file_stays_rejected (__main__.PreparedControls.test_initial_source_gate_stays_strict_and_unknown_file_stays_rejected) ... ok
+test_missing_expo_generation_proof_rejected (__main__.PreparedControls.test_missing_expo_generation_proof_rejected) ... ok
+test_missing_failed_changed_and_foreign_pod_receipt (__main__.PreparedControls.test_missing_failed_changed_and_foreign_pod_receipt) ... ok
+test_missing_unknown_or_acceptance_payload_rejected (__main__.PreparedControls.test_missing_unknown_or_acceptance_payload_rejected) ... ok
+test_original_editor_project_transition_is_exact (__main__.PreparedControls.test_original_editor_project_transition_is_exact) ... ok
+test_output_alias_and_parent_alias_rejected (__main__.PreparedControls.test_output_alias_and_parent_alias_rejected) ... ok
+test_package_pin_or_dirty_checkout_rejected (__main__.PreparedControls.test_package_pin_or_dirty_checkout_rejected) ... ok
+test_repeated_capture_does_not_overwrite_original_proof (__main__.PreparedControls.test_repeated_capture_does_not_overwrite_original_proof) ... ok
+test_target_provider_bytes_remain_strict_after_capture (__main__.PreparedControls.test_target_provider_bytes_remain_strict_after_capture) ... ok
+test_unexplained_privacy_reason_rejected (__main__.PreparedControls.test_unexplained_privacy_reason_rejected) ... ok
+test_workspace_foreign_project_rejected (__main__.PreparedControls.test_workspace_foreign_project_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 29.207s
+
+OK

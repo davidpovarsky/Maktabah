@@ -1,0 +1,26 @@
+{
+  "Scripts/CI/fixtures/original-expo-provider-generation.json": {
+    "bytes": 216521,
+    "sha256": "fc5f3a36ce99a4b0894162794cdc4c65da51e283824acd3c6749f8a14b0a0c11"
+  },
+  "Scripts/CI/hq-stage2-focused-apple.py": {
+    "bytes": 90055,
+    "sha256": "629ed4a269460357a008834d976281df11eb52a73b7b638b602427f6da569202"
+  },
+  "Scripts/CI/original_expo_provider_generation.py": {
+    "bytes": 13154,
+    "sha256": "f712eff71b26b21941266e84d7790432effd0e83d96aea5a24f2dc5cf0195d23"
+  },
+  "Scripts/CI/prepared_native_host_source.py": {
+    "bytes": 21767,
+    "sha256": "bb66ae9948b418977efe3a82184382892014a2d21919ad93e4da076d06c3178a"
+  },
+  "Scripts/CI/test-prepared-native-host-source.py": {
+    "bytes": 25005,
+    "sha256": "018ee7ef4682cc600b3ae502fd1df24130e395f07d3515a12ea425718ff2ea17"
+  },
+  "Scripts/CI/test_original_expo_provider_generation.py": {
+    "bytes": 11445,
+    "sha256": "587bdbe45ed51dd01bba015416438ca64f8040fdfb660ec3f7a41c93abe15fb4"
+  }
+}

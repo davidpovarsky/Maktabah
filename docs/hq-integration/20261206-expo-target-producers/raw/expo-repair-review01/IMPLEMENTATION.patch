@@ -1,0 +1,700 @@
+diff --git a/Scripts/CI/hq-stage2-focused-apple.py b/Scripts/CI/hq-stage2-focused-apple.py
+index 6b8fed6b4..15e0df3f9 100644
+--- a/Scripts/CI/hq-stage2-focused-apple.py
++++ b/Scripts/CI/hq-stage2-focused-apple.py
+@@ -650,7 +650,7 @@ def prepare_react_sources(config, report):
+ 
+ 
+ 
+-def observe_generated_expo_providers(report):
++def observe_generated_expo_providers(report, *, generate=False):
+     """Bind each original Expo provider to exactly one actual native target."""
+     project = ROOT / "Maktabah.xcodeproj/project.pbxproj"
+     graph = json.loads(capture("plutil", "-convert", "json", "-o", "-", str(project)))
+@@ -789,9 +789,19 @@ def observe_generated_expo_providers(report):
+             and len(members) == len(permitted)
+             and {ROOT / member["path"] for member in members} == actual_paths,
+             "Every original app, NativeTests and declared system host must retain its exact Expo provider")
+-    require(len({member["sha256"] for member in members
+-                 if member["target"] in original_hosts}) == 1,
+-            "The hosted native test provider differs from the app provider")
++    generation = runpy.run_path(str(ROOT / "Scripts/CI/original_expo_provider_generation.py"))
++    if generate:
++        witness = generation["prepare"](
++            ROOT, graph, members, source,
++            lambda command, label, environment: logged(command, label, report, env=environment))
++        witness_path = OUT / "generated-expo-provider-generation.json"
++        require(not witness_path.exists(), "Retain the previous original Expo generation witness")
++        witness_path.write_text(json.dumps(witness, indent=2, sort_keys=True) + "\n")
++        report["native_context"]["expo_provider_generation"] = {
++            "path": str(witness_path), "sha256": digest(witness_path)}
++        for member in members:
++            member["sha256"] = digest(ROOT / member["path"])
++    verify_generated_expo_provider_witness(report, {"targets": members})
+     policy["validate_plan"](system_plan)
+     require(frozen_source(policy_relative) == policy_raw
+             and frozen_source(manifest_relative) == manifest_raw,
+@@ -819,6 +829,21 @@ def observe_generated_expo_providers(report):
+         "path": str(write_path), "sha256": digest(write_path)}
+ 
+ 
++def verify_generated_expo_provider_witness(report, membership):
++    native = report["native_context"]
++    reference = native.get("expo_provider_generation")
++    require(isinstance(reference, dict), "Missing original target-bound Expo generation witness")
++    path = Path(reference["path"])
++    require(path.is_file() and not path.is_symlink() and path.resolve() == path
++            and path.is_relative_to(ROOT / "build")
++            and digest(path) == reference["sha256"], "Original Expo generation witness changed")
++    graph = json.loads(capture("plutil", "-convert", "json", "-o", "-",
++                               str(ROOT / "Maktabah.xcodeproj/project.pbxproj")))
++    generation = runpy.run_path(str(ROOT / "Scripts/CI/original_expo_provider_generation.py"))
++    return generation["verify"](ROOT, graph, membership["targets"],
++                                report["application_source_sha"], json.loads(path.read_bytes()))
++
++
+ def install_real_pods(report, original_editor=False):
+     ruby_module = ruby_context = None
+     if original_editor:
+@@ -829,10 +854,10 @@ def install_real_pods(report, original_editor=False):
+     if ruby_context:
+         report["native_context"]["original_editor_pod_ruby_context"] = ruby_module["admit_pod_ruby_context"](
+             ROOT, ruby_context, pod_exit)
+-    observe_installed_pods(report)
++    observe_installed_pods(report, generate_expo=True)
+ 
+ 
+-def observe_installed_pods(report):
++def observe_installed_pods(report, *, generate_expo=False):
+     require((ROOT / "Maktabah.xcworkspace/contents.xcworkspacedata").is_file(), "Real Pods workspace missing")
+     require((ROOT / "Pods/Headers/Public/React-Core/React/RCTBridgeModule.h").is_file()
+             or any(p.is_file() for p in (ROOT / "Pods").rglob("RCTBridgeModule.h")), "Real React header was not restored")
+@@ -840,7 +865,7 @@ def observe_installed_pods(report):
+     report["native_context"]["generated_project_sha256"] = digest(ROOT / "Maktabah.xcodeproj/project.pbxproj")
+     shutil.copyfile(ROOT / "Maktabah.xcodeproj/project.pbxproj", OUT / "generated-Maktabah-project.pbxproj")
+     report["native_context"]["workspace_sha256"] = digest(ROOT / "Maktabah.xcworkspace/contents.xcworkspacedata")
+-    observe_generated_expo_providers(report)
++    observe_generated_expo_providers(report, generate=generate_expo)
+     (OUT / "generated-pods-project.diff").write_text(capture("git", "diff", "--", "Maktabah.xcodeproj/project.pbxproj") + "\n")
+     shutil.copyfile(ROOT / "Podfile.lock", OUT / "resolved-Podfile.lock")
+     # The generated workspace has its own SwiftPM lock location. Restore the
+diff --git a/Scripts/CI/prepared_native_host_source.py b/Scripts/CI/prepared_native_host_source.py
+index c378d83fd..e381b50b3 100644
+--- a/Scripts/CI/prepared_native_host_source.py
++++ b/Scripts/CI/prepared_native_host_source.py
+@@ -33,7 +33,8 @@ REACT_GENERATORS = {
+     "node_modules/react-native/scripts/react_native_pods.rb": "bd090959a5ff31edcd1c391a44a4e5f342969a33e11f9d4ecd457bda2a2eef73",
+     "node_modules/react-native/scripts/cocoapods/utils.rb": "fbfc6134fcd70219565865d3bd3f3d16cd523e39fb34cc4da3fe2a9d83880f5f",
+ }
+-PRODUCERS = (HQ, "Scripts/CI/hq-original-editor-distribution.py",
++PRODUCERS = (HQ, "Scripts/CI/original_expo_provider_generation.py",
++             "Scripts/CI/hq-original-editor-distribution.py",
+              "Scripts/CI/hq-original-editor-ruby-context.rb", "Scripts/CI/hq-original-editor-app-target.rb",
+              "Podfile", LOCK, INPUTS)
+ 
+@@ -326,8 +327,15 @@ def observe(root, config, report, output):
+     require(membership.get("status") == "EXACT_ORIGINAL_EXPO_PROVIDER_TARGET_MEMBERSHIP"
+             and membership.get("project_sha256") == pod_project["sha256"],
+             "Original Expo membership belongs to another generated project")
++    generation = native.get("expo_provider_generation")
++    require(isinstance(generation, dict), "Missing original Expo target generation evidence")
++    generation_path = relative_evidence(root, evidence, generation["path"])
++    require(record(root, generation_path)["sha256"] == generation["sha256"],
++            "Original Expo target generation evidence changed")
++    hq["verify_generated_expo_provider_witness"](report, membership)
+     for row in native["generated_expo_providers"]:
+         require(record(root, row["path"])["sha256"] == row["sha256"], "Original generated Expo source changed")
++    retained[generation_path] = record(root, generation_path)
+     retained[name] = record(root, name)
+     outputs = {name: record(root, name) for name in OUTPUTS}
+     outputs[PROJECT] = pod_project
+diff --git a/Scripts/CI/test-prepared-native-host-source.py b/Scripts/CI/test-prepared-native-host-source.py
+index 77bd7dafa..b0a1474a4 100644
+--- a/Scripts/CI/test-prepared-native-host-source.py
++++ b/Scripts/CI/test-prepared-native-host-source.py
+@@ -1,5 +1,6 @@
+ #!/usr/bin/env python3
+ """Real-Git prepared-source controls; tiny producer/package fixtures, no app claim."""
++import base64
+ import copy
+ import hashlib
+ import importlib.util
+@@ -23,6 +24,8 @@ HQ = runpy.run_path(str(CI / "hq-stage2-focused-apple.py"))
+ SDK = runpy.run_path(str(CI / "hq-original-editor-distribution.py"))
+ COMPOSED = runpy.run_path(str(CI / "reviewed_composed_notebook_vendor.py"))
+ REAL_RUN = runpy.run_path
++EXPO_PACKET = json.loads((CI / "fixtures/original-expo-provider-generation.json").read_bytes())
++EXPO = runpy.run_path(str(CI / "original_expo_provider_generation.py"))
+ 
+ 
+ def sha(raw):
+@@ -45,6 +48,13 @@ class Fixture:
+             "NSPrivacyAccessedAPITypes": [{"NSPrivacyAccessedAPIType": "NSPrivacyAccessedAPICategoryUserDefaults",
+                                           "NSPrivacyAccessedAPITypeReasons": ["CA92.1"]}]}
+         self.put(H.PRIVACY, plistlib.dumps(self.original_privacy))
++        self.expo_graph = copy.deepcopy(EXPO_PACKET["graph"])
++        self.expo_members = copy.deepcopy(EXPO_PACKET["members"])
++        for name, encoded in EXPO_PACKET["files_base64"].items():
++            raw = base64.b64decode(encoded).replace(EXPO_PACKET["original_root"].encode(), str(self.root).encode())
++            self.put(name, raw)
++        for member in self.expo_members:
++            self.put(member["path"], base64.b64decode(EXPO_PACKET["pod_provider_base64"]))
+         self.init(self.root / H.REACT_ROOT)
+         self.put(H.REACT_ROOT + "/.gitignore", "node_modules/\n")
+         self.put(H.REACT_ROOT + "/package-lock.json", '{"lockfileVersion":3}\n')
+@@ -74,7 +84,7 @@ class Fixture:
+                                   for name in ("Source", "Vendor", "Maktabah.xcodeproj")}}
+         self.put(H.INPUTS, json.dumps(self.config) + "\n")
+         self.head = self.commit(self.root)
+-        self.put(H.PROJECT, "// original CocoaPods generated project fixture\n")
++        self.put(H.PROJECT, plistlib.dumps(self.expo_graph))
+         current_privacy = copy.deepcopy(self.original_privacy)
+         current_privacy["NSPrivacyAccessedAPITypes"][0]["NSPrivacyAccessedAPITypeReasons"].append("1C8F.1")
+         self.put(H.PRIVACY, plistlib.dumps(current_privacy))
+@@ -106,15 +116,24 @@ class Fixture:
+             self.generators[name] = sha(raw)
+         ruby = self.ruby()
+         project_sha = self.rec(H.PROJECT)["sha256"]
+-        expo_path = "Pods/Target Support Files/Fixture/ExpoModulesProvider.swift"
+-        self.put(expo_path, "// original generated provider fixture\n")
+-        expo = {"status": "EXACT_ORIGINAL_EXPO_PROVIDER_TARGET_MEMBERSHIP", "project_sha256": project_sha}
++        def original_expo_fixture(command, label, environment):
++            member = next(m for m in self.expo_members
++                          if command[1] == str((self.root / m["path"]).parent / "expo-configure-project.sh"))
++            self.put(member["path"], base64.b64decode(EXPO_PACKET["post_xcode_providers_base64"][member["target"]]))
++            return 0
++        expo_generation = EXPO["prepare"](self.root, self.expo_graph, self.expo_members, source, original_expo_fixture)
++        expo = {"status": "EXACT_ORIGINAL_EXPO_PROVIDER_TARGET_MEMBERSHIP",
++                "project_sha256": project_sha, "targets": self.expo_members}
+         self.put("build/hq-stage2/generated-expo-provider-membership.json", json.dumps(expo) + "\n")
++        self.put("build/hq-stage2/generated-expo-provider-generation.json", json.dumps(expo_generation) + "\n")
+         native = {"gitlink": self.react, "npm_lock_sha256": self.rec(H.REACT_ROOT + "/package-lock.json")["sha256"],
+             "podfile_sha256": self.rec("Podfile")["sha256"], "node": "v-fixture", "cocoapods": "1.17.0", "ruby": "fixture",
+             "original_editor_pod_ruby_context": ruby, "pod_lock_sha256": self.rec("Podfile.lock")["sha256"],
+             "generated_project_sha256": project_sha, "workspace_sha256": self.rec(H.WORKSPACE)["sha256"],
+-            "generated_expo_providers": [{"path": expo_path, "sha256": self.rec(expo_path)["sha256"]}],
++            "generated_expo_providers": [{"path": m["path"], "sha256": self.rec(m["path"])["sha256"]}
++                                         for m in self.expo_members],
++            "expo_provider_generation": {"path": str(self.evidence / "generated-expo-provider-generation.json"),
++                "sha256": self.rec("build/hq-stage2/generated-expo-provider-generation.json")["sha256"]},
+             "expo_provider_membership": {"path": str(self.evidence / "generated-expo-provider-membership.json"),
+                 "sha256": self.rec("build/hq-stage2/generated-expo-provider-membership.json")["sha256"]},
+             "staged_workspace_package_lock_sha256": sha(lock_raw)}
+@@ -207,7 +226,7 @@ class PreparedControls(unittest.TestCase):
+         self.generators.start()
+         def original_modules(root, name):
+             H.committed(root, name)
+-            return HQ if name == H.HQ else SDK
++            return REAL_RUN(str(root / name)) if name == H.HQ else SDK
+         self.modules = patch.object(H, "module", side_effect=original_modules)
+         self.modules.start()
+ 
+@@ -332,7 +351,12 @@ class PreparedControls(unittest.TestCase):
+     def test_original_editor_project_transition_is_exact(self):
+         self.capture()
+         before = self.f.rec(H.PROJECT)["sha256"]
+-        after_raw = b"// original editor fixture configured only app target\n"
++        after_graph = copy.deepcopy(self.f.expo_graph)
++        member = next(m for m in self.f.expo_members if m["target"] == "Maktabah-iOS")
++        target = after_graph["objects"][member["target_id"]]
++        configuration = after_graph["objects"][target["buildConfigurationList"]]["buildConfigurations"][0]
++        after_graph["objects"][configuration]["buildSettings"]["FRAMEWORK_SEARCH_PATHS"] = "$(inherited) fixture"
++        after_raw = plistlib.dumps(after_graph)
+         after = sha(after_raw); self.f.put(H.PROJECT, after_raw)
+         admission = {"source_sha": "f" * 40, "admission_path": "Scripts/CI/fixture.json"}
+         prefix = "build/hq-stage2/original-editor/"
+@@ -372,5 +396,19 @@ class PreparedControls(unittest.TestCase):
+         self.assertEqual(self.f.report, before)
+ 
+ 
++
++    def test_missing_expo_generation_proof_rejected(self):
++        self.f.report["native_context"].pop("expo_provider_generation")
++        with self.assertRaisesRegex(RuntimeError, "Expo target generation"):
++            H.capture(self.f.root, self.f.config, self.f.report, "build/hq-stage2")
++
++    def test_target_provider_bytes_remain_strict_after_capture(self):
++        self.capture()
++        member = self.f.expo_members[0]
++        path = self.f.root / member["path"]
++        path.write_bytes(path.read_bytes() + b"//changed")
++        with self.assertRaisesRegex(RuntimeError, "provider changed after capture"):
++            self.verify()
++
+ if __name__ == "__main__":
+     unittest.main(verbosity=2)
+diff --git a/Scripts/CI/original_expo_provider_generation.py b/Scripts/CI/original_expo_provider_generation.py
+new file mode 100644
+index 000000000..68fcfc468
+--- /dev/null
++++ b/Scripts/CI/original_expo_provider_generation.py
+@@ -0,0 +1,213 @@
++"""Exact original Expo target producers and their target-bound entitlement literals.
++
++The provider registry is compared byte for byte. Only the one original
++AppCodeSignEntitlements JSON literal is projected, after verifying it against
++that target's tracked entitlement source. Captured complete bytes remain strict.
++"""
++import base64
++import hashlib
++import json
++import os
++from pathlib import Path, PurePosixPath
++import plistlib
++import shlex
++import subprocess
++
++SCHEMA = "otzaria.original-expo-target-provider-generation/1"
++# Exact observed original resolver output, not a set of optional modules.
++ORIGINAL_PACKAGES = ["@react-native-google-signin/google-signin", "expo", "expo-asset",
++                     "expo-constants", "expo-file-system", "expo-font", "expo-keep-awake"]
++ORIGINAL_PRELUDE = "2d20a0a8a2f91e3d1cd9df15130c7bbd94397632eb3d1a53d5b1f64d1348721a"
++GENERATOR = "Vendor/SefariaMobile/Upstream/node_modules/expo-modules-autolinking/build/platforms/apple/apple.js"
++GENERATOR_SHA256 = "ad8961ad119d21b7d45a8a7ff54fc262e9cc8947c64fe7d1673750d22b95192e"
++PREFIX = b'  public override func getAppCodeSignEntitlements() -> AppCodeSignEntitlements {\n    return AppCodeSignEntitlements.from(json: #"'
++SUFFIX = b'"#)\n  }\n'
++TARGETS = {"Maktabah-iOS", "Maktabah-iOSNativeTests", "MaktabahAction", "MaktabahShare",
++           "MaktabahSpotlightPreview", "MaktabahSystemIntents"}
++
++def require(value, reason):
++    if not value:
++        raise RuntimeError(reason)
++
++def digest(raw):
++    return hashlib.sha256(raw).hexdigest()
++
++def owned(root, relative):
++    name = PurePosixPath(relative)
++    require(name.as_posix() == relative and not name.is_absolute() and name.parts\
++            and "\\" not in relative and all(x not in ("", ".", "..") for x in name.parts),
++            "Invalid original Expo input path")
++    path = Path(root) / relative
++    require(path.is_file() and not path.is_symlink() and path.resolve(strict=True) == path,
++            "Original Expo input is missing or aliased: " + relative)
++    return path
++
++def registry_bytes(raw, prescribed):
++    require(type(prescribed) is dict and set(prescribed).issubset({"appGroups"}),
++            "Unsupported prescribed Expo entitlement")
++    require(raw.count(PREFIX) == 1, "Missing or duplicated original Expo entitlement method")
++    start = raw.index(PREFIX) + len(PREFIX)
++    end = raw.find(SUFFIX, start)
++    require(end >= start, "Malformed original Expo entitlement method")
++    literal = raw[start:end]
++    require(literal == json.dumps(prescribed, ensure_ascii=False, separators=(",", ":")).encode(),
++            "Expo entitlement literal differs from its actual target source")
++    # Every other byte, including imports, module list, handlers and method
++    # boundaries, is retained in the equality check.
++    return raw[:start] + b"{}" + raw[end:]
++
++def inputs(root, graph, member, source):
++    root = Path(root).resolve(strict=True)
++    objects = graph["objects"]
++    target = objects[member["target_id"]]
++    require(target.get("isa") == "PBXNativeTarget" and target.get("name") == member["target"]
++            and member["target"] in TARGETS, "Original Expo target identity changed")
++    configurations = []
++    for key in objects[target["buildConfigurationList"]]["buildConfigurations"]:
++        item = objects[key]
++        configurations.append({"id": key, "name": item["name"],
++                               "entitlements": item["buildSettings"].get("CODE_SIGN_ENTITLEMENTS")})
++    configurations.sort(key=lambda row: row["name"])
++    require(len(configurations) == 2 and [row["name"] for row in configurations] == ["Debug", "Release"]
++            and configurations[0]["entitlements"] == configurations[1]["entitlements"],
++            "Original Expo target configuration inputs differ")
++    entitlement = configurations[0]["entitlements"]
++    require(entitlement is None if member["target"] == "Maktabah-iOSNativeTests" else isinstance(entitlement, str),
++            "Original Expo target entitlement assignment changed")
++    expected_path = ("Source/ChavrusaText-iOS.entitlements" if member["target"] == "Maktabah-iOS"
++                     else "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements")
++    prescribed, source_input = {}, None
++    if entitlement is not None:
++        require(entitlement == expected_path, "Expo entitlement belongs to another native target")
++        path = owned(root, entitlement)
++        frozen = subprocess.check_output(["git", "show", source + ":" + entitlement], cwd=root)
++        require(path.read_bytes() == frozen, "Tracked original Expo entitlement source changed")
++        value = plistlib.loads(frozen)
++        groups = value.get("com.apple.security.application-groups")
++        require(isinstance(groups, list) and groups and all(isinstance(x, str) and x for x in groups)
++                and len(set(groups)) == len(groups), "Original Expo App Groups source is invalid")
++        prescribed = {"appGroups": groups}
++        source_input = {"path": entitlement, "sha256": digest(frozen)}
++    provider = owned(root, member["path"])
++    script_relative = str(PurePosixPath(member["path"]).parent / "expo-configure-project.sh")
++    script = owned(root, script_relative)
++    raw = script.read_bytes()
++    marker = b"\nwith_node \\\n"
++    require(raw.count(marker) == 1, "Original Expo producer invocation is missing or ambiguous")
++    prelude, body = raw.split(marker, 1)
++    require(digest(prelude) == ORIGINAL_PRELUDE, "Original Expo shell producer prelude changed")
++    generator = owned(root, GENERATOR)
++    require(digest(generator.read_bytes()) == GENERATOR_SHA256,
++            "Original Expo entitlement generator implementation changed")
++    argv = shlex.split(("with_node " + body.decode()).replace("\\\n", ""))
++    react = str(root / "Vendor/SefariaMobile/Upstream")
++    command = ["with_node", "--no-warnings", "--eval", "require('expo/bin/autolinking')",
++               "expo-modules-autolinking", "generate-modules-provider", react,
++               "--target", str(provider)]
++    if entitlement is not None:
++        command += ["--entitlement", str(root / entitlement)]
++    command += ["--app-root", react, "--platform", "apple", "--packages"]
++    require(argv[:len(command)] == command, "Original Expo command or target input changed")
++    packages = argv[len(command):]
++    require(packages == ORIGINAL_PACKAGES, "Original Expo package invocation changed")
++    phases = target["buildPhases"]
++    selected = [key for key in phases if objects[key].get("isa") == "PBXShellScriptBuildPhase"
++                and objects[key].get("name") == "[Expo] Configure project"]
++    require(len(selected) == 1 and member["phase_id"] in phases
++            and phases.index(selected[0]) < phases.index(member["phase_id"]),
++            "Original Expo producer must precede its exact target source")
++    phase = objects[selected[0]]
++    shell = '# This script configures Expo modules and generates the modules provider file.\n' + \
++            'bash -l -c "./' + script_relative.replace(" ", "\\ ") + '"\n'
++    require(phase.get("shellPath") == "/bin/sh" and phase.get("shellScript") == shell
++            and phase.get("outputPaths") == ["$(SRCROOT)/" + member["path"]]
++            and "$(SRCROOT)/" + script_relative in phase.get("inputPaths", [])
++            and (entitlement is None or "$(SRCROOT)/" + entitlement in phase.get("inputPaths", [])),
++            "Original Expo PBX producer command or inputs changed")
++    return {"target": member["target"], "target_id": member["target_id"], "provider_path": member["path"],
++            "configuration_list": target["buildConfigurationList"], "configurations": configurations,
++            "phase_id": selected[0], "phase_sha256": digest(json.dumps(phase, sort_keys=True).encode()),
++            "script_path": script_relative, "script_sha256": digest(raw), "prelude_sha256": digest(prelude),
++            "argv": argv, "packages": packages,
++            "generator": {"path": GENERATOR, "sha256": GENERATOR_SHA256},
++            "entitlement_source": source_input,
++            "prescribed_entitlements": prescribed}
++
++def validate_members(members):
++    require(len(members) == len(TARGETS) and {m["target"] for m in members} == TARGETS
++            and len({m["target_id"] for m in members}) == len(members)
++            and len({m["path"] for m in members}) == len(members),
++            "Every original Expo target needs one distinct provider")
++
++def prepare(root, graph, members, source, invoke):
++    root = Path(root).resolve(strict=True)
++    validate_members(members)
++    members = sorted(members, key=lambda row: row["target"])
++    contracts = [inputs(root, graph, m, source) for m in members]
++    require(len({json.dumps(row["packages"]) for row in contracts}) == 1
++            and len({row["prelude_sha256"] for row in contracts}) == 1,
++            "Original Expo targets use different producer packages or script prelude")
++    before = {m["path"]: owned(root, m["path"]).read_bytes() for m in members}
++    # The authenticated original pod installation emits the bootstrap providers
++    # without target entitlements. Their complete registry bytes must agree.
++    registries = {digest(registry_bytes(raw, {})) for raw in before.values()}
++    require(len(registries) == 1, "Original Pod-generated Expo registries differ")
++    registry = next(iter(registries))
++    rows = []
++    environment = {"PODS_ROOT": str(root / "Pods"), "SRCROOT": str(root)}
++    for member, contract in zip(members, contracts):
++        current = {m["path"]: digest(owned(root, m["path"]).read_bytes()) for m in members}
++        command = ["/bin/bash", str(root / contract["script_path"])]
++        label = "expo-provider-" + member["target"] + ".log"
++        require(invoke(command, label, {**os.environ, **environment}) == 0,
++                "Original Expo target producer failed")
++        require(inputs(root, graph, member, source) == contract, "Original Expo inputs changed during generation")
++        for other in members:
++            if other["path"] != member["path"]:
++                require(digest(owned(root, other["path"]).read_bytes()) == current[other["path"]],
++                        "Original Expo producer changed another target")
++        raw = owned(root, member["path"]).read_bytes()
++        require(digest(registry_bytes(raw, contract["prescribed_entitlements"])) == registry,
++                "Original Expo producer changed non-entitlement source bytes")
++        rows.append({**contract, "before_sha256": digest(before[member["path"]]),
++                     "before_base64": base64.b64encode(before[member["path"]]).decode(),
++                     "after_sha256": digest(raw), "after_base64": base64.b64encode(raw).decode(),
++                     "registry_sha256": registry,
++                     "invocation": command, "environment": environment, "log": label, "exit_code": 0})
++    result = {"schema": SCHEMA, "application_source_sha": source, "registry_sha256": registry, "targets": rows}
++    verify(root, graph, members, source, result)
++    return result
++
++def verify(root, graph, members, source, witness):
++    root = Path(root).resolve(strict=True)
++    validate_members(members)
++    require(witness.get("schema") == SCHEMA and witness.get("application_source_sha") == source,
++            "Original Expo witness belongs to another source")
++    rows = witness.get("targets", [])
++    require(len(rows) == len(members) and {r.get("target") for r in rows} == TARGETS,
++            "Original Expo witness lost a target")
++    by_name = {r["target"]: r for r in rows}
++    full = {}
++    for member in members:
++        row = by_name[member["target"]]
++        actual = inputs(root, graph, member, source)
++        require(all(row.get(k) == v for k, v in actual.items()), "Original Expo captured producer/input changed")
++        require(row.get("exit_code") == 0
++                and row.get("invocation") == ["/bin/bash", str(root / actual["script_path"])]
++                and row.get("environment") == {"PODS_ROOT": str(root / "Pods"), "SRCROOT": str(root)}
++                and row.get("log") == "expo-provider-" + member["target"] + ".log",
++                "Original Expo producer execution witness differs")
++        raw = owned(root, member["path"]).read_bytes()
++        require(digest(raw) == row.get("after_sha256"), "Original Expo complete provider changed after capture")
++        projected = registry_bytes(raw, actual["prescribed_entitlements"])
++        require(base64.b64decode(row.get("before_base64", ""), validate=True) == projected
++                and base64.b64decode(row.get("after_base64", ""), validate=True) == raw,
++                "Original Expo complete captured output bytes differ")
++        require(digest(projected) == row.get("registry_sha256") == witness.get("registry_sha256")
++                and row.get("before_sha256") == digest(projected),
++                "Original Expo complete non-entitlement registry changed")
++        full[member["path"]] = digest(raw)
++    require(len({r["prelude_sha256"] for r in rows}) == 1
++            and len({json.dumps(r["packages"]) for r in rows}) == 1,
++            "Original Expo cross-target producer identity changed")
++    return full
+diff --git a/Scripts/CI/test_original_expo_provider_generation.py b/Scripts/CI/test_original_expo_provider_generation.py
+new file mode 100644
+index 000000000..12937d195
+--- /dev/null
++++ b/Scripts/CI/test_original_expo_provider_generation.py
+@@ -0,0 +1,250 @@
++"""Focused producer/source-guard controls; this fixture is not native acceptance."""
++import base64
++import copy
++import importlib.util
++import json
++from pathlib import Path
++import subprocess
++import tempfile
++import unittest
++
++HERE = Path(__file__).resolve().parent
++spec = importlib.util.spec_from_file_location("expo_generation", HERE / "original_expo_provider_generation.py")
++gate = importlib.util.module_from_spec(spec)
++spec.loader.exec_module(gate)
++PACKET = json.loads((HERE / "fixtures/original-expo-provider-generation.json").read_bytes())
++
++class OriginalTargetProviderTests(unittest.TestCase):
++    def setUp(self):
++        self.temp = tempfile.TemporaryDirectory()
++        self.addCleanup(self.temp.cleanup)
++        self.root = Path(self.temp.name).resolve()
++        self.graph = copy.deepcopy(PACKET["graph"])
++        self.members = copy.deepcopy(PACKET["members"])
++        self.by_name = {m["target"]: m for m in self.members}
++        for relative, encoded in PACKET["files_base64"].items():
++            raw = base64.b64decode(encoded).replace(PACKET["original_root"].encode(), str(self.root).encode())
++            path = self.root / relative
++            path.parent.mkdir(parents=True, exist_ok=True)
++            path.write_bytes(raw)
++        self.bootstrap = base64.b64decode(PACKET["pod_provider_base64"])
++        for member in self.members:
++            path = self.root / member["path"]
++            path.parent.mkdir(parents=True, exist_ok=True)
++            path.write_bytes(self.bootstrap)
++        self.outputs = {name: base64.b64decode(raw) for name, raw in PACKET["post_xcode_providers_base64"].items()}
++        self.command("init", "-q")
++        self.command("add", "Source")
++        self.command("-c", "user.name=Fixture", "-c", "user.email=fixture@example.invalid",
++                     "commit", "-q", "-m", "Exact original entitlement input fixture")
++        self.source = self.command("rev-parse", "HEAD").strip().decode()
++        self.calls = []
++
++    def command(self, *args):
++        return subprocess.check_output(["git", *args], cwd=self.root, stderr=subprocess.DEVNULL)
++
++    def invoke(self, command, label, environment):
++        self.calls.append((command, label))
++        names = [m["target"] for m in self.members
++                 if command[1] == str((self.root / m["path"]).parent / "expo-configure-project.sh")]
++        self.assertEqual(len(names), 1)
++        name = names[0]
++        (self.root / self.by_name[name]["path"]).write_bytes(self.outputs[name])
++        return 0
++
++    def prepare(self, invoke=None):
++        return gate.prepare(self.root, self.graph, self.members, self.source, invoke or self.invoke)
++
++    def verify(self, witness):
++        return gate.verify(self.root, self.graph, self.members, self.source, witness)
++
++    def reject(self, call):
++        with self.assertRaises((RuntimeError, KeyError, ValueError)):
++            call()
++
++    def test_actual_six_target_input_and_five_plus_one_output_distinction(self):
++        witness = self.prepare()
++        self.assertEqual(len(self.calls), 6)
++        self.assertEqual(len(self.verify(witness)), 6)
++        rows = {x["target"]: x for x in witness["targets"]}
++        self.assertEqual(rows["Maktabah-iOSNativeTests"]["prescribed_entitlements"], {})
++        self.assertEqual(len({x["after_sha256"] for x in rows.values()}), 2)
++        self.assertEqual(len({x["registry_sha256"] for x in rows.values()}), 1)
++        self.assertEqual({x["before_sha256"] for x in rows.values()}, {gate.digest(self.bootstrap)})
++
++    def test_identical_original_regeneration_bytes_remain_admitted(self):
++        witness = self.prepare()
++        for member in self.members:
++            (self.root / member["path"]).write_bytes(self.outputs[member["target"]])
++        self.assertEqual(len(self.verify(witness)), 6)
++
++    def test_changed_registry_after_capture_rejected(self):
++        witness = self.prepare()
++        path = self.root / self.by_name["Maktabah-iOS"]["path"]
++        path.write_bytes(path.read_bytes().replace(b"AssetModule.self", b"ForeignModule.self"))
++        self.reject(lambda: self.verify(witness))
++
++    def test_changed_registry_from_original_producer_rejected(self):
++        self.outputs["Maktabah-iOS"] = self.outputs["Maktabah-iOS"].replace(b"AssetModule.self", b"ForeignModule.self")
++        self.reject(self.prepare)
++
++    def test_all_bootstrap_registries_changed_rejected(self):
++        for member in self.members:
++            (self.root / member["path"]).write_bytes(self.bootstrap.replace(b"AssetModule.self", b"ForeignModule.self"))
++        self.reject(self.prepare)
++
++    def test_missing_target_rejected_before_execution(self):
++        self.members.pop()
++        self.reject(self.prepare)
++        self.assertEqual(self.calls, [])
++
++    def test_duplicate_target_rejected(self):
++        self.members[-1] = copy.deepcopy(self.members[0])
++        self.reject(self.prepare)
++
++    def test_missing_provider_rejected(self):
++        (self.root / self.members[0]["path"]).unlink()
++        self.reject(self.prepare)
++
++    def test_aliased_provider_rejected(self):
++        path = self.root / self.members[0]["path"]
++        other = self.root / "foreign-provider.swift"
++        other.write_bytes(path.read_bytes())
++        path.unlink()
++        path.symlink_to(other)
++        self.reject(self.prepare)
++
++    def test_cross_assigned_main_entitlement_source_rejected(self):
++        target = self.graph["objects"][self.by_name["Maktabah-iOS"]["target_id"]]
++        keys = self.graph["objects"][target["buildConfigurationList"]]["buildConfigurations"]
++        for key in keys:
++            self.graph["objects"][key]["buildSettings"]["CODE_SIGN_ENTITLEMENTS"] = "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements"
++        self.reject(self.prepare)
++
++    def test_native_test_receives_no_invented_entitlement(self):
++        target = self.graph["objects"][self.by_name["Maktabah-iOSNativeTests"]["target_id"]]
++        keys = self.graph["objects"][target["buildConfigurationList"]]["buildConfigurations"]
++        for key in keys:
++            self.graph["objects"][key]["buildSettings"]["CODE_SIGN_ENTITLEMENTS"] = "Source/ChavrusaText-iOS.entitlements"
++        self.reject(self.prepare)
++
++    def test_changed_tracked_entitlement_rejected(self):
++        path = self.root / "Source/ChavrusaText-iOS.entitlements"
++        path.write_bytes(path.read_bytes().replace(b"group.com.itorah.shared", b"group.foreign.shared"))
++        self.reject(self.prepare)
++
++    def test_wrong_provider_entitlement_literal_rejected(self):
++        self.outputs["Maktabah-iOS"] = self.bootstrap
++        self.reject(self.prepare)
++
++    def test_native_test_nonempty_entitlement_rejected(self):
++        self.outputs["Maktabah-iOSNativeTests"] = self.outputs["Maktabah-iOS"]
++        self.reject(self.prepare)
++
++    def test_entitlement_group_order_drift_rejected(self):
++        raw = self.outputs["Maktabah-iOS"]
++        a = b'"group.com.davidpovarsky.chavrusatext","group.com.davidpovarsky.itorah"'
++        b = b'"group.com.davidpovarsky.itorah","group.com.davidpovarsky.chavrusatext"'
++        self.assertIn(a, raw)
++        self.outputs["Maktabah-iOS"] = raw.replace(a, b)
++        self.reject(self.prepare)
++
++    def test_wrong_original_command_target_rejected(self):
++        member = self.by_name["Maktabah-iOS"]
++        path = (self.root / member["path"]).parent / "expo-configure-project.sh"
++        path.write_text(path.read_text().replace(str(self.root / member["path"]), str(self.root / "other.swift")))
++        self.reject(self.prepare)
++
++    def test_changed_script_after_capture_rejected(self):
++        witness = self.prepare()
++        path = self.root / witness["targets"][0]["script_path"]
++        path.write_bytes(path.read_bytes() + b"\n")
++        self.reject(lambda: self.verify(witness))
++
++    def test_changed_pbx_input_after_capture_rejected(self):
++        witness = self.prepare()
++        row = witness["targets"][0]
++        self.graph["objects"][row["phase_id"]]["inputPaths"].append("$(SRCROOT)/foreign")
++        self.reject(lambda: self.verify(witness))
++
++    def test_generation_after_sources_rejected(self):
++        member = self.by_name["Maktabah-iOS"]
++        target = self.graph["objects"][member["target_id"]]
++        phases = target["buildPhases"]
++        script = [key for key in phases if self.graph["objects"][key].get("name") == "[Expo] Configure project"][0]
++        phases.remove(script)
++        phases.append(script)
++        self.reject(self.prepare)
++
++    def test_cross_target_writer_rejected(self):
++        def bad(command, label, env):
++            rc = self.invoke(command, label, env)
++            other = self.root / self.by_name["MaktabahSystemIntents"]["path"]
++            other.write_bytes(b"foreign output")
++            return rc
++        self.reject(lambda: self.prepare(bad))
++
++    def test_failed_original_script_rejected(self):
++        self.reject(lambda: self.prepare(lambda *_: 1))
++
++    def test_script_mutation_during_execution_rejected(self):
++        def bad(command, label, env):
++            rc = self.invoke(command, label, env)
++            path = Path(command[1])
++            path.write_bytes(path.read_bytes() + b"\n")
++            return rc
++        self.reject(lambda: self.prepare(bad))
++
++    def test_missing_generation_target_witness_rejected(self):
++        witness = self.prepare()
++        witness["targets"].pop()
++        self.reject(lambda: self.verify(witness))
++
++    def test_foreign_source_witness_rejected(self):
++        witness = self.prepare()
++        witness["application_source_sha"] = "f" * 40
++        self.reject(lambda: self.verify(witness))
++
++    def test_changed_before_registry_witness_rejected(self):
++        witness = self.prepare()
++        witness["targets"][0]["before_sha256"] = "f" * 64
++        self.reject(lambda: self.verify(witness))
++
++    def test_added_entitlement_method_rejected(self):
++        self.outputs["Maktabah-iOS"] += gate.PREFIX + b'{}' + gate.SUFFIX
++        self.reject(self.prepare)
++
++
++    def test_changed_package_command_on_all_targets_rejected(self):
++        for member in self.members:
++            path = (self.root / member["path"]).parent / "expo-configure-project.sh"
++            path.write_bytes(path.read_bytes().replace(b'"expo-keep-awake"', b'"foreign-package"'))
++        self.reject(self.prepare)
++        self.assertEqual(self.calls, [])
++
++    def test_changed_original_shell_prelude_rejected(self):
++        for member in self.members:
++            path = (self.root / member["path"]).parent / "expo-configure-project.sh"
++            path.write_bytes(path.read_bytes().replace(b"set -eo pipefail", b"set -e"))
++        self.reject(self.prepare)
++        self.assertEqual(self.calls, [])
++
++    def test_changed_original_generator_before_execution_rejected(self):
++        path = self.root / gate.GENERATOR
++        path.write_bytes(path.read_bytes() + b"//changed")
++        self.reject(self.prepare)
++        self.assertEqual(self.calls, [])
++
++    def test_changed_original_generator_after_capture_rejected(self):
++        witness = self.prepare()
++        path = self.root / gate.GENERATOR
++        path.write_bytes(path.read_bytes() + b"//changed")
++        self.reject(lambda: self.verify(witness))
++
++    def test_changed_complete_capture_bytes_rejected(self):
++        witness = self.prepare()
++        witness["targets"][0]["after_base64"] = base64.b64encode(b"changed").decode()
++        self.reject(lambda: self.verify(witness))
++
++if __name__ == "__main__":
++    unittest.main(verbosity=2)

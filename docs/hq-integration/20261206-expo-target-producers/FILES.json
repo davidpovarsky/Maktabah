@@ -1,0 +1,206 @@
+{
+  "HANDOFF.md": {
+    "bytes": 5331,
+    "sha256": "fe0ea3081a47de91012cda403c968eda26bd30d7687f992f4c0a1758a4c2e847"
+  },
+  "raw/controls01-inputs/Scripts/CI/fixtures/original-expo-provider-generation.json": {
+    "bytes": 203237,
+    "sha256": "579d76c2ad1035560a40f325d34046d910a724fccacb697d0af0887701f7279c"
+  },
+  "raw/controls01-inputs/Scripts/CI/hq-stage2-focused-apple.py": {
+    "bytes": 90055,
+    "sha256": "629ed4a269460357a008834d976281df11eb52a73b7b638b602427f6da569202"
+  },
+  "raw/controls01-inputs/Scripts/CI/original_expo_provider_generation.py": {
+    "bytes": 11901,
+    "sha256": "4ae85f2df2ec3e4fcb49101f7d0b125e5ddd50cce86c26258ad144e1182fe5ca"
+  },
+  "raw/controls01-inputs/Scripts/CI/prepared_native_host_source.py": {
+    "bytes": 21767,
+    "sha256": "bb66ae9948b418977efe3a82184382892014a2d21919ad93e4da076d06c3178a"
+  },
+  "raw/controls01-inputs/Scripts/CI/test_original_expo_provider_generation.py": {
+    "bytes": 9999,
+    "sha256": "455d0a8df551242d3cd0d3dfb0c0d1845c47d8cfaddad025247e6e9609040e4b"
+  },
+  "raw/expo-original-producer-reproduction01-supervisor.log": {
+    "bytes": 1295,
+    "sha256": "66bc698657e160582f2383157929ed3f2db229539f70061332ca0ad0aef1542f"
+  },
+  "raw/expo-original-producer-reproduction01.py": {
+    "bytes": 5694,
+    "sha256": "7bfd2114f8ce54fa2054d1a887dbad14e7933199fa9768fc87630d618b2fd216"
+  },
+  "raw/expo-original-producer-reproduction01/ADMISSION.json": {
+    "bytes": 1168,
+    "sha256": "bf51518076356ecc42841a7da71e87f4661003f9dfc030187a775600da832ddb"
+  },
+  "raw/expo-original-producer-reproduction01/AFTER.json": {
+    "bytes": 29878,
+    "sha256": "4b874e61e205fee24e80949c5a2d88d62233e4ba8aeddd3bc2140ac62a195d2e"
+  },
+  "raw/expo-original-producer-reproduction01/BEFORE.json": {
+    "bytes": 41100,
+    "sha256": "f2e2f34a5af40d2244af1548bc81bc5f2cf94e3824657917fed268ae589fcef5"
+  },
+  "raw/expo-original-producer-reproduction01/COMMANDS.json": {
+    "bytes": 3725,
+    "sha256": "c23d7992b1718cb3d491fd96105564915760a23a34a4a7befae01d6c5db4f960"
+  },
+  "raw/expo-original-producer-reproduction01/Maktabah-iOS-stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "raw/expo-original-producer-reproduction01/Maktabah-iOS-stdout.log": {
+    "bytes": 63,
+    "sha256": "1b66672f792b413d91900c5e88acf50bd325f2a92a37d6627a78ddf35ea6a264"
+  },
+  "raw/expo-original-producer-reproduction01/Maktabah-iOSNativeTests-stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "raw/expo-original-producer-reproduction01/Maktabah-iOSNativeTests-stdout.log": {
+    "bytes": 63,
+    "sha256": "1b66672f792b413d91900c5e88acf50bd325f2a92a37d6627a78ddf35ea6a264"
+  },
+  "raw/expo-original-producer-reproduction01/MaktabahAction-stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "raw/expo-original-producer-reproduction01/MaktabahAction-stdout.log": {
+    "bytes": 63,
+    "sha256": "1b66672f792b413d91900c5e88acf50bd325f2a92a37d6627a78ddf35ea6a264"
+  },
+  "raw/expo-original-producer-reproduction01/MaktabahShare-stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "raw/expo-original-producer-reproduction01/MaktabahShare-stdout.log": {
+    "bytes": 63,
+    "sha256": "1b66672f792b413d91900c5e88acf50bd325f2a92a37d6627a78ddf35ea6a264"
+  },
+  "raw/expo-original-producer-reproduction01/MaktabahSpotlightPreview-stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "raw/expo-original-producer-reproduction01/MaktabahSpotlightPreview-stdout.log": {
+    "bytes": 63,
+    "sha256": "1b66672f792b413d91900c5e88acf50bd325f2a92a37d6627a78ddf35ea6a264"
+  },
+  "raw/expo-original-producer-reproduction01/MaktabahSystemIntents-stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "raw/expo-original-producer-reproduction01/MaktabahSystemIntents-stdout.log": {
+    "bytes": 63,
+    "sha256": "1b66672f792b413d91900c5e88acf50bd325f2a92a37d6627a78ddf35ea6a264"
+  },
+  "raw/expo-original-producer-reproduction01/RESULT.json": {
+    "bytes": 918,
+    "sha256": "016869c710632106c37ad27233f422ad51680618fde533adbc86598921a32692"
+  },
+  "raw/expo-repair-review01/CONTRACT.md": {
+    "bytes": 1732,
+    "sha256": "5db64d0c87d8d3b4917ddfe7d2d9e051478d82d7cd28fbd6781f29cda88b77b3"
+  },
+  "raw/expo-repair-review01/IMPLEMENTATION.patch": {
+    "bytes": 39716,
+    "sha256": "f03e85a7788b1ba339444ac27a2c892aa8b143899a760c492284450f528c4b8a"
+  },
+  "raw/expo-target-controls01/ADMISSION.json": {
+    "bytes": 167,
+    "sha256": "c0dfa9e4ff054ad10c50594a12ba1cd08d00e60ab2851e51f252099e0d2f94e5"
+  },
+  "raw/expo-target-controls01/COMMAND.json": {
+    "bytes": 251,
+    "sha256": "7c206e1c85c9d647dae97fb2ab7c39f22fb1d6c1364c669b27808ca5eaa0cffe"
+  },
+  "raw/expo-target-controls01/INPUTS.json": {
+    "bytes": 608,
+    "sha256": "057b6a28c9cfe0866a67caeef822dd28e31ddbe493a03b929683ef538f2af0e1"
+  },
+  "raw/expo-target-controls01/RESULT.json": {
+    "bytes": 855,
+    "sha256": "ff4fc13cba852c85f0941efccdc253c7cc7a625d3bfe3d6c45c11ded3d5cd805"
+  },
+  "raw/expo-target-controls01/stderr.log": {
+    "bytes": 3605,
+    "sha256": "2c76b6b7135980e27ce9cacd139c0438d8bbea6ebfd173fbfacc8483f03d78d5"
+  },
+  "raw/expo-target-controls01/stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "raw/expo-target-controls02-supervisor.log": {
+    "bytes": 206,
+    "sha256": "ced7b81f584bd921c1edd2da34ef5745b8069cfbddd0c7d43e275e4bfc6a3075"
+  },
+  "raw/expo-target-controls02.py": {
+    "bytes": 3088,
+    "sha256": "9c5fb4d0f00080400ff7a67d513ae39f3ae3ae95b4bf8176284280c261e92030"
+  },
+  "raw/expo-target-controls02/ADMISSION.json": {
+    "bytes": 167,
+    "sha256": "567ac9e18a4bba4ec4e58563b9cfb739b8ea4285210d91422f3884bdf815f0a9"
+  },
+  "raw/expo-target-controls02/INPUTS.json": {
+    "bytes": 728,
+    "sha256": "cab4af02d8d9a43df414ae96b725a81f471718d6949fa968491ff03316e517ff"
+  },
+  "raw/expo-target-controls02/RESULT.json": {
+    "bytes": 855,
+    "sha256": "e77fabc3e2bdaa5d5c47da6a8959d6b634205002543f7f829779189607e706c1"
+  },
+  "raw/expo-target-controls02/TEST-RESULTS.json": {
+    "bytes": 189,
+    "sha256": "7887efbaa0adc972e2b36d312b0411a165fcf3ae03bc9f204b3915b5bfec26a4"
+  },
+  "raw/expo-target-controls02/prepared-integration-COMMAND.json": {
+    "bytes": 245,
+    "sha256": "f51612b75d8ac1ff2d7af35ba2cfff103a66c10ba51b99763b933132adddbc73"
+  },
+  "raw/expo-target-controls02/prepared-integration-stderr.log": {
+    "bytes": 2421,
+    "sha256": "dd06b1281d58c1e072eac9b4c8c5926c5f70c4c8c6fcb306ec941dbb4f13b1d8"
+  },
+  "raw/expo-target-controls02/prepared-integration-stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "raw/expo-target-controls02/target-controls-COMMAND.json": {
+    "bytes": 251,
+    "sha256": "7c206e1c85c9d647dae97fb2ab7c39f22fb1d6c1364c669b27808ca5eaa0cffe"
+  },
+  "raw/expo-target-controls02/target-controls-stderr.log": {
+    "bytes": 4347,
+    "sha256": "2563aa71762b67e82bc7d11064dc460c2e1320c4d695504b75ae8c01c1252f8e"
+  },
+  "raw/expo-target-controls02/target-controls-stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "raw/warm-original-resume06.log": {
+    "bytes": 2586,
+    "sha256": "ead16e3e6f84f7f75099fdc4ae7883f3e8adf7f6356b492e96afc86d1b4cbba3"
+  },
+  "raw/warm-resume06/ADMISSION.json": {
+    "bytes": 277,
+    "sha256": "f43498b923108fac5f0e552cae07990646b0153877ed7895d8bacca22bb17dd4"
+  },
+  "raw/warm-resume06/ERROR.json": {
+    "bytes": 143,
+    "sha256": "121e11ae8f3e70a76ef809ae78bea086594d5ddcee188b8950bd17df9ce629f6"
+  },
+  "raw/warm-resume06/OLD-HQ-HANDLES.json": {
+    "bytes": 53,
+    "sha256": "326bec69d8b926f3b2e010ec9f74e91e66e1c191b2f4692427216d11a19f639f"
+  },
+  "raw/warm-resume06/START.json": {
+    "bytes": 945,
+    "sha256": "92e4da6bcf98992d24138368eb4657da1b673eb764940dc76f2343734b771881"
+  },
+  "raw/warm-resume06/SUPERVISOR-RESULT.json": {
+    "bytes": 1100,
+    "sha256": "71db523e06abaa1b1bd1b5c8d366ff94cd46fbe5777bc0cd2483c3c10a2365db"
+  }
+}
