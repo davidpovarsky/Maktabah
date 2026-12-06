@@ -1,0 +1,138 @@
+{
+  "startedAt": "2026-12-06T17:33:55.492672+00:00",
+  "status": "FAIL",
+  "preparationSHA256": "2494ea0bb400ffab4183e936bcc50ab2d566f8cbc2b38a4e060f6ad115461d21",
+  "environment": {
+    "at": "2026-12-06T17:33:53.767562+00:00",
+    "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "developerDir": "/Applications/Xcode.app/Contents/Developer",
+    "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "uname": "Darwin 109bcd84-6a7a-475f-9c53-0cf427912d04 27.0.0 Darwin Kernel Version 27.0.0: Tue Aug 11 21:20:40 PDT 2026; root:xnu-13432.1.9~1/RELEASE_ARM64_T6020 arm64",
+    "scope": {
+      "scope": "portable native exact-source Study LinkedTexts display-state/context regression",
+      "verbatim": [
+        "whole production Foundation files listed in productionInputs",
+        "LinkedTexts Request, Hydration, Fragment, request, fragments and hydrate",
+        "candidate Snapshot, currentSnapshot and isCurrent",
+        "original body failure/loading/fragment expressions and sourceIsCurrent closure",
+        "controller key, exact-byte sourceFingerprint, isCurrent and retry"
+      ],
+      "explicitBoundaries": [
+        "SwiftUI View value copied as a MainActor struct; State wrappers represented by one shared reference storage per view identity",
+        "SwiftUI layout and AnnotatedText rendering omitted; original body state predicates and annotation authorization closure are executed",
+        "reader properties and controller publication scheduling are boundary objects; original controller identity predicates execute unchanged",
+        "provider completions are controlled callbacks injected through the original LibraryStudyRepository; no real-provider acceptance"
+      ],
+      "notAccepted": [
+        "SwiftUI/UIKit rendering",
+        "native iOS application",
+        "SDK route",
+        "Study22",
+        "device",
+        "TestFlight"
+      ]
+    }
+  },
+  "productionInputs": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "gitBlob": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "gitBlob": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503"
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "gitBlob": "db3ec99fc81e6f6f1a7be24819d1d32ee06f045c"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "bytes": 12633,
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0",
+      "gitBlob": "f5fdfa518dccf0edaa0ef0903067cf28076354c7"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift": {
+      "bytes": 12693,
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848",
+      "gitBlob": "b8a36919908d6b6ae636b17d44001f6aa81bfd3a"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift": {
+      "bytes": 3795,
+      "sha256": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8",
+      "gitBlob": "b7723d4c81e0f699dc5bb0c2b2dc4b69ee25d59b"
+    },
+    "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift": {
+      "bytes": 5935,
+      "sha256": "735480077488a64d89e6bec8559e8dfc550a31a1769dccd0bb7a088418e27811",
+      "gitBlob": "e243bf5955b3c3e0a520085100ab4429195d7917"
+    },
+    "Source/Core/TextProcessing/SourceTextIdentity.swift": {
+      "bytes": 1110,
+      "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb",
+      "gitBlob": "1fdac52a6cf28878c6491591d63ea4a5268c0e7d"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift": {
+      "bytes": 13244,
+      "sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108",
+      "gitBlob": "0fb94bff8cf5075aaf7aa2638b486e78135cc0e1"
+    }
+  },
+  "baseline": {
+    "bytes": 5573,
+    "sha256": "4a7332a5c5a1a2c465667fd4d8a3abb0a6fa9705811885666cc53f1f0c7118f5"
+  },
+  "candidate": {
+    "bytes": 6550,
+    "sha256": "aa9e4ee13d41356633b052d41dcc7a9412fe29bf262654a5d1e0cb4856e625af"
+  },
+  "fixture": {
+    "bytes": 23535,
+    "sha256": "22aeba996c26ea6e7ae0be59ab9efd57142ec465e5b30cc2c70a335f64372adf"
+  },
+  "nativeUIExecuted": false,
+  "originalProviderExecuted": false,
+  "variants": {
+    "baseline": {
+      "compile": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-swift-version",
+          "6",
+          "-parse-as-library",
+          "-Xfrontend",
+          "-strict-concurrency=complete",
+          "/Users/m1/builds/otz-study-display-state-e4c21e0a/packet/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+          "/Users/m1/builds/otz-study-display-state-e4c21e0a/packet/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift",
+          "/Users/m1/builds/otz-study-display-state-e4c21e0a/packet/inputs/Source/Sefaria/Domain/SefariaModels.swift",
+          "/Users/m1/builds/otz-study-display-state-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+          "/Users/m1/builds/otz-study-display-state-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
+          "/Users/m1/builds/otz-study-display-state-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift",
+          "/Users/m1/builds/otz-study-display-state-e4c21e0a/packet/inputs/Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
+          "/Users/m1/builds/otz-study-display-state-e4c21e0a/packet/inputs/Source/Core/TextProcessing/SourceTextIdentity.swift",
+          "/Users/m1/builds/otz-study-display-state-e4c21e0a/packet/inputs/baseline/OriginalControllerIdentity.swift",
+          "/Users/m1/builds/otz-study-display-state-e4c21e0a/packet/inputs/baseline/OriginalLinkedTextsBoundary.swift",
+          "/Users/m1/builds/otz-study-display-state-e4c21e0a/packet/inputs/Tests/HQ/study-layout/StudyLinkedTextSnapshotChecks.swift",
+          "-o",
+          "/Users/m1/builds/otz-study-display-state-e4c21e0a/native01/baseline/study-linked-text-snapshot"
+        ],
+        "cwd": "/Users/m1/builds/otz-study-display-state-e4c21e0a/native01/baseline",
+        "exitCode": 1,
+        "seconds": 18.098683667136356,
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stderr": {
+          "bytes": 1387,
+          "sha256": "0b70fd54590eb3ef6c5c2f1a54a3bf706a68b5f3ba7546e7066bb74ba20b61a7"
+        }
+      }
+    }
+  },
+  "error": "RuntimeError('baseline actual Swift compilation failed')",
+  "finishedAt": "2026-12-06T17:34:13.595499+00:00"
+}

@@ -1,0 +1,50 @@
+{
+  "SOURCE-PACKET.tgz": {
+    "bytes": 43607,
+    "sha256": "001c56d944f9881d7cbaac8a61c1c267ed50cbe925a61a506c6221bfbe6e4fab"
+  },
+  "native01/ENVIRONMENT.json": {
+    "bytes": 1727,
+    "sha256": "cc48d20432b95b9286ae36a244e4ac2cf7644f9ea58bf22c68c13c5c6d399c91"
+  },
+  "native01/PREPARATION.json": {
+    "bytes": 16230,
+    "sha256": "2494ea0bb400ffab4183e936bcc50ab2d566f8cbc2b38a4e060f6ad115461d21"
+  },
+  "native01/RESULT.json": {
+    "bytes": 6990,
+    "sha256": "6d48abed21ccd053690ffb1912b2f2b7d457823b6181454d738fd5b76ac5fa72"
+  },
+  "native01/baseline/compile.stderr": {
+    "bytes": 1387,
+    "sha256": "0b70fd54590eb3ef6c5c2f1a54a3bf706a68b5f3ba7546e7066bb74ba20b61a7"
+  },
+  "native01/baseline/compile.stdout": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "supervisor01/ADMISSION.json": {
+    "bytes": 1914,
+    "sha256": "fd8b21be09d7d2f33eace936d08c5cc873fe475a083f960b524e5c01945c6528"
+  },
+  "supervisor01/COMMAND.json": {
+    "bytes": 747,
+    "sha256": "cebba2ce09cecde59ae1a9ac1f57fe7411230cf4b7e6500459422a827688d24c"
+  },
+  "supervisor01/LEASE-CLOSED.json": {
+    "bytes": 850,
+    "sha256": "778b8e8d717cd78ebd8c0968961ac9044e2dbc5bcb9b343973997676a57e8cd8"
+  },
+  "supervisor01/RESULT.json": {
+    "bytes": 2384,
+    "sha256": "7b8f892def9f8cf6ff04e11a368b4f4a7ac805f53b2c669bea0af5347f77487b"
+  },
+  "supervisor01/stderr.log": {
+    "bytes": 30,
+    "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+  },
+  "supervisor01/stdout.log": {
+    "bytes": 2095,
+    "sha256": "6aba3e5e9e0c7f1d556c427b0b0bfaf0c86f3ce0f589184f1c9617b3c3d465c4"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "-B",
+    "/Users/m1/builds/otz-study-display-state-e4c21e0a/packet/inputs/Tests/HQ/study-layout/study_linked_text_snapshot_checks.py",
+    "run",
+    "--packet",
+    "/Users/m1/builds/otz-study-display-state-e4c21e0a/packet",
+    "--output",
+    "/Users/m1/builds/otz-study-display-state-e4c21e0a/native01",
+    "--preparation-sha256",
+    "2494ea0bb400ffab4183e936bcc50ab2d566f8cbc2b38a4e060f6ad115461d21"
+  ],
+  "cwd": "/Users/m1/builds/otz-study-display-state-e4c21e0a/packet",
+  "env": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "TMPDIR": "/Users/m1/builds/otz-study-display-state-e4c21e0a/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

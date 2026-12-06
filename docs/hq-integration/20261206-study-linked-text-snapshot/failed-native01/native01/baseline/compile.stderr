@@ -1,0 +1,15 @@
+/Users/m1/builds/otz-study-display-state-e4c21e0a/packet/inputs/baseline/OriginalLinkedTextsBoundary.swift:99:23: error: pattern that the region-based isolation checker does not understand how to check. Please file a bug
+ 97 |             var iterator = links.makeIterator()
+ 98 |             func submit(_ link: LibraryStudyLink) {
+ 99 |                 group.addTask { @MainActor in
+    |                       `- error: pattern that the region-based isolation checker does not understand how to check. Please file a bug
+100 |                     do { return .loaded(link.id, try await repository.text(for: link)) }
+101 |                     catch is CancellationError { return .cancelled }
+
+/Users/m1/builds/otz-study-display-state-e4c21e0a/packet/inputs/baseline/OriginalLinkedTextsBoundary.swift:99:23: error: pattern that the region-based isolation checker does not understand how to check. Please file a bug
+ 97 |             var iterator = links.makeIterator()
+ 98 |             func submit(_ link: LibraryStudyLink) {
+ 99 |                 group.addTask { @MainActor in
+    |                       `- error: pattern that the region-based isolation checker does not understand how to check. Please file a bug
+100 |                     do { return .loaded(link.id, try await repository.text(for: link)) }
+101 |                     catch is CancellationError { return .cancelled }

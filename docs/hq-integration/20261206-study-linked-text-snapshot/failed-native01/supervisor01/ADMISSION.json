@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-06T17:33:53.465471+00:00",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "free_bytes": 53675274240,
+  "required_bytes": 4831838208,
+  "own_incremental_bytes": 536870912,
+  "reclaimable_ram_bytes": 2344337408,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4267.\nPages active:                                 140087.\nPages inactive:                               131048.\nPages speculative:                              7772.\nPages throttled:                                   0.\nPages wired down:                             539954.\nPages purgeable:                                   2.\n\"Translation faults\":                    49965847575.\nPages copy-on-write:                      1393257939.\nPages zero filled:                       21324882861.\nPages reactivated:                        3055675184.\nPages purged:                              170326140.\nFile-backed pages:                            124290.\nAnonymous pages:                              154617.\nPages stored in compressor:                   585192.\nPages occupied by compressor:                 191916.\nDecompressions:                           2783515720.\nCompressions:                             4056691830.\nPageins:                                  2389452890.\nPageouts:                                   10355759.\nSwapins:                                    40574308.\nSwapouts:                                   49391627.\n",
+  "peers": [],
+  "native_before": [
+    "99663 86320 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ],
+  "authorization": "root Mac1 bounded Foundation pair approved; core closed G4 and holds next OTZ compiler until this phase exits; foreign workers preserved",
+  "sourceCommit": "b7cffbaf4f6ab8f1bfcc87bc8daf5b6e8b80e716"
+}
