@@ -1,0 +1,122 @@
+[
+  {
+    "id": "same_source_continuation",
+    "baselinePass": true,
+    "candidatePass": true
+  },
+  {
+    "id": "consumed_offset_survives_dedup",
+    "baselinePass": true,
+    "candidatePass": true
+  },
+  {
+    "id": "fingerprint_replaced_between_pages",
+    "baselinePass": false,
+    "candidatePass": true
+  },
+  {
+    "id": "revision_changed_same_bytes",
+    "baselinePass": false,
+    "candidatePass": true
+  },
+  {
+    "id": "a_b_a_original_revision",
+    "baselinePass": false,
+    "candidatePass": true
+  },
+  {
+    "id": "unavailable_witness_before_page",
+    "baselinePass": false,
+    "candidatePass": true
+  },
+  {
+    "id": "third_page_keeps_initial_source",
+    "baselinePass": false,
+    "candidatePass": true
+  },
+  {
+    "id": "same_source_failure_then_retry",
+    "baselinePass": true,
+    "candidatePass": true
+  },
+  {
+    "id": "failure_then_source_replaced",
+    "baselinePass": false,
+    "candidatePass": true
+  },
+  {
+    "id": "failure_then_aba",
+    "baselinePass": false,
+    "candidatePass": true
+  },
+  {
+    "id": "replacement_during_query",
+    "baselinePass": true,
+    "candidatePass": true
+  },
+  {
+    "id": "revision_during_query",
+    "baselinePass": true,
+    "candidatePass": true
+  },
+  {
+    "id": "replacement_during_mapping",
+    "baselinePass": true,
+    "candidatePass": true
+  },
+  {
+    "id": "source_changes_after_witness_read",
+    "baselinePass": true,
+    "candidatePass": true
+  },
+  {
+    "id": "old_page_cannot_clear_replacement_search",
+    "baselinePass": true,
+    "candidatePass": true
+  },
+  {
+    "id": "old_rejection_cannot_clear_new_search",
+    "baselinePass": true,
+    "candidatePass": true
+  },
+  {
+    "id": "new_search_rebinds_new_source",
+    "baselinePass": true,
+    "candidatePass": true
+  },
+  {
+    "id": "clear_removes_previous_source_pin",
+    "baselinePass": true,
+    "candidatePass": true
+  },
+  {
+    "id": "first_page_conversion_failure_never_binds",
+    "baselinePass": true,
+    "candidatePass": true
+  },
+  {
+    "id": "first_page_unavailable_source_never_binds",
+    "baselinePass": true,
+    "candidatePass": true
+  },
+  {
+    "id": "first_page_replaced_before_acceptance",
+    "baselinePass": true,
+    "candidatePass": true
+  },
+  {
+    "id": "selection_and_backend_revoke_pending_page",
+    "baselinePass": true,
+    "candidatePass": true
+  },
+  {
+    "id": "readiness_refresh_retires_continuation",
+    "baselinePass": false,
+    "candidatePass": true
+  },
+  {
+    "id": "original_query_configuration_is_retained",
+    "baselinePass": true,
+    "candidatePass": true
+  }
+]

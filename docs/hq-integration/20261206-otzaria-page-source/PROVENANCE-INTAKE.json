@@ -1,0 +1,56 @@
+{
+  "donor": {
+    "rev-parse --is-shallow-repository": {
+      "exit": 0,
+      "output": "true\n",
+      "error": ""
+    },
+    "rev-parse --git-dir": {
+      "exit": 0,
+      "output": "/Users/m1/builds/otz-g5-revision-close-recovery-e4c21e0a/source/.git/worktrees/source\n",
+      "error": ""
+    },
+    "config --get remote.origin.promisor": {
+      "exit": 0,
+      "output": "true\n",
+      "error": ""
+    },
+    "config --get remote.origin.partialclonefilter": {
+      "exit": 0,
+      "output": "blob:none\n",
+      "error": ""
+    },
+    "shallow": null
+  },
+  "new": {
+    "rev-parse --is-shallow-repository": {
+      "exit": 0,
+      "output": "false\n",
+      "error": ""
+    },
+    "rev-parse --git-dir": {
+      "exit": 0,
+      "output": ".git\n",
+      "error": ""
+    },
+    "config --get remote.origin.promisor": {
+      "exit": 1,
+      "output": "",
+      "error": ""
+    },
+    "config --get remote.origin.partialclonefilter": {
+      "exit": 1,
+      "output": "",
+      "error": ""
+    },
+    "shallow": null
+  },
+  "upstream_tree_exit": 0,
+  "upstream_tree": {
+    "sha": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "truncated": false,
+    "count": 711,
+    "target": [],
+    "otzaria_namespace": []
+  }
+}

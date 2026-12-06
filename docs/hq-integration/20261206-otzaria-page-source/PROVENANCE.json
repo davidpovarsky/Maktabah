@@ -1,0 +1,118 @@
+{
+  "source": "ef56aa2107fa8c240929a89f9aa036d3f4750b14",
+  "upstream": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "class": "DOWNSTREAM_OWNED",
+  "target": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
+  "utc": "2026-12-06T20:14:17.968261+00:00",
+  "path_history": [
+    {
+      "sha": "58ef0c935245e096c6476231b2ac18944f72eb0f",
+      "message": "fix(search): retain index removal ownership across async selection",
+      "date": "2026-12-06T15:13:22Z"
+    },
+    {
+      "sha": "b6d7e15e6e594a9502c04f3cb76c198fc0949249",
+      "message": "[skip ci] Preserve the owner of managed Otzaria search installation",
+      "date": "2026-12-06T03:28:26Z"
+    },
+    {
+      "sha": "e307ddec1dca0f4cceb0dc19c56895bd9b8f09ff",
+      "message": "Integrate original checked library and search publication",
+      "date": "2026-12-02T07:26:01Z"
+    },
+    {
+      "sha": "49a28bcc8d900169a81289f88a0491b02db597c9",
+      "message": "feat(search): record original page attempts and accepted effects [skip ci]",
+      "date": "2026-11-27T11:12:14Z"
+    },
+    {
+      "sha": "21c757eca78c6ea01d9dced23dec088bec1f016d",
+      "message": "fix(search): bind cached indexes to the installed library [skip ci]",
+      "date": "2026-11-27T03:30:59Z"
+    },
+    {
+      "sha": "a50b0b2bc420aba2dd9d2845edce0ef64b57ca30",
+      "message": "fix(search): preserve installer ownership and cancel active downloads [skip ci]",
+      "date": "2026-11-18T21:28:20Z"
+    },
+    {
+      "sha": "87b37a1309aee69350868cb37846037dd6b52479",
+      "message": "test(search): verify original page metadata and later-result native reading",
+      "date": "2026-11-18T14:24:51Z"
+    },
+    {
+      "sha": "490420903fd772266b26e51b5192fd926d45013e",
+      "message": "fix(search): clear Otzaria paging errors on retry and success [skip ci]",
+      "date": "2026-11-15T00:47:13Z"
+    },
+    {
+      "sha": "2c3fd9868ca54ff9cfbe8e923c9462575befac73",
+      "message": "fix(search): restore retry, stable hit navigation and paging [skip ci]",
+      "date": "2026-11-15T00:38:41Z"
+    },
+    {
+      "sha": "f982feda1821503701eaf5eda300fdf27338dd14",
+      "message": "Complete corrective pass for unified search architecture and components",
+      "date": "2026-09-17T13:29:01Z"
+    },
+    {
+      "sha": "2457f5735253f8f59d665037ae116d4528653b16",
+      "message": "Support native Otzaria and Zayit book filtering in search view models",
+      "date": "2026-09-17T09:52:18Z"
+    },
+    {
+      "sha": "f239428739996d71a9e9696cb931f8ce35a83161",
+      "message": "Complete managed search repair policies [zayit-production]",
+      "date": "2026-08-25T14:34:23Z"
+    },
+    {
+      "sha": "32f608a78916c6767848a75e76679564d8a54ab1",
+      "message": "Repair search state and launch production data [zayit-production]",
+      "date": "2026-08-25T14:27:23Z"
+    },
+    {
+      "sha": "e4d0e61d4a7afa8c8e9f1fa2002d0663a9edd9e6",
+      "message": "Add prebuilt Otzaria search distribution",
+      "date": "2026-08-24T00:09:32Z"
+    },
+    {
+      "sha": "79c53a526b62a68d5559dd767d061aab5facbb0e",
+      "message": "Upgrade Otzaria search integration",
+      "date": "2026-08-16T23:26:03Z"
+    },
+    {
+      "sha": "4fa56c20b50cf97b09fbafcaec08f261303da570",
+      "message": "Run Otzaria indexing in exclusive sessions",
+      "date": "2026-07-02T14:09:50Z"
+    },
+    {
+      "sha": "9a812aa1380b694557a7b4c7768f8799ed430f48",
+      "message": "Make Otzaria indexing resumable",
+      "date": "2026-07-02T13:23:29Z"
+    },
+    {
+      "sha": "004ab19c2e93dfeb529d0efd6c9cfa1d17e0a2e9",
+      "message": "Add Otzaria indexing diagnostic logs",
+      "date": "2026-07-02T12:02:51Z"
+    },
+    {
+      "sha": "0efe8b17e8da9186711cd8156c57fe2791e79003",
+      "message": "Stabilize Otzaria Tantivy indexing flow",
+      "date": "2026-07-02T10:47:09Z"
+    },
+    {
+      "sha": "a96cdf9839a07aae9b36eae272b53e3216940891",
+      "message": "Add Otzaria Tantivy iOS search integration",
+      "date": "2026-07-02T00:28:46Z"
+    }
+  ],
+  "comparison": {
+    "status": "diverged",
+    "ahead_by": 3495,
+    "behind_by": 33,
+    "total_commits": 3495,
+    "merge_base_sha": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4"
+  },
+  "status": "",
+  "sha256": "e7f64f2be16a152e909a855cd3e4afe1d6e60446b58bb1f9361822fa3a1e0332"
+}
