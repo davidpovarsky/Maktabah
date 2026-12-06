@@ -1,0 +1,276 @@
+{
+  "at": "2026-12-06T20:42:55.309107+00:00",
+  "checked": [
+    "SourcePackages/checkouts/TorahInspectorKit/PROJECT_BOARD.md",
+    "SourcePackages/checkouts/TorahInspectorKit/README.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.gitignore",
+    "SourcePackages/checkouts/TorahInspectorKit/Package.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/GEMINI.md",
+    "SourcePackages/checkouts/TorahInspectorKit/AGENTS.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/config",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/HEAD",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/description",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/packed-refs",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/refs/remotes/origin/HEAD",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/refs/heads/codex/shared-torah-inspector",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/hooks/commit-msg.sample",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/hooks/pre-rebase.sample",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/hooks/sendemail-validate.sample",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/hooks/pre-commit.sample",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/hooks/applypatch-msg.sample",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/hooks/fsmonitor-watchman.sample",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/hooks/pre-receive.sample",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/hooks/prepare-commit-msg.sample",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/hooks/post-update.sample",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/hooks/pre-merge-commit.sample",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/hooks/pre-applypatch.sample",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/hooks/pre-push.sample",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/hooks/update.sample",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/hooks/push-to-checkout.sample",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/logs/HEAD",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/logs/refs/remotes/origin/HEAD",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/logs/refs/heads/codex/shared-torah-inspector",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/info/exclude",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/objects/info/alternates",
+    "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahInspectorRepository.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahInspectorCoordinator.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/Models.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/ProviderProtocols.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahReaderScrollStateMachine.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahSourceTransfer.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahInspectorRoute.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahSegmentDetailView.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahPlatformSupport.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahInspectorPresentation.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahStrings.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahSourceReaderView.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahInspectorAppearance.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahInspectorView.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahInspectorHostActions.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/Resources/en.lproj/Localizable.strings",
+    "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/Resources/he.lproj/Localizable.strings",
+    "SourcePackages/checkouts/TorahInspectorKit/.github/workflows/ci.yml",
+    "SourcePackages/checkouts/TorahInspectorKit/scripts/validate-project-board.sh",
+    "SourcePackages/checkouts/TorahInspectorKit/.codex/agents/eitan.toml",
+    "SourcePackages/checkouts/TorahInspectorKit/.codex/agents/tomer.toml",
+    "SourcePackages/checkouts/TorahInspectorKit/.codex/agents/dana.toml",
+    "SourcePackages/checkouts/TorahInspectorKit/.codex/agents/noam.toml",
+    "SourcePackages/checkouts/TorahInspectorKit/.codex/agents/roni.toml",
+    "SourcePackages/checkouts/TorahInspectorKit/.codex/agents/maya.toml",
+    "SourcePackages/checkouts/TorahInspectorKit/.codex/agents/yael.toml",
+    "SourcePackages/checkouts/TorahInspectorKit/docs/ai-team/TASK_HANDOFF_TEMPLATE.md",
+    "SourcePackages/checkouts/TorahInspectorKit/docs/ai-team/PROJECT_ASSIGNMENTS.md",
+    "SourcePackages/checkouts/TorahInspectorKit/docs/ai-team/ASANA_POLICY.md",
+    "SourcePackages/checkouts/TorahInspectorKit/docs/ai-team/VALIDATION.md",
+    "SourcePackages/checkouts/TorahInspectorKit/docs/ai-team/PLATFORMS.md",
+    "SourcePackages/checkouts/TorahInspectorKit/docs/ai-team/TEAM.md",
+    "SourcePackages/checkouts/TorahInspectorKit/docs/ai-team/BRANCH_INTEGRATION.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.agents/skills/asana-team-coordination/SKILL.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.agents/rules/ai-team-router.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.agents/roles/eitan.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.agents/roles/maya.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.agents/roles/roni.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.agents/roles/dana.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.agents/roles/noam.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.agents/roles/tomer.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.agents/roles/yael.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.agents/agents/eitan.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.agents/agents/maya.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.agents/agents/roni.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.agents/agents/dana.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.agents/agents/noam.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.agents/agents/tomer.md",
+    "SourcePackages/checkouts/TorahInspectorKit/.agents/agents/yael.md",
+    "SourcePackages/checkouts/TorahInspectorKit/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/Tests/TorahInspectorCoreTests/TorahInspectorCoreTests.swift",
+    "SourcePackages/checkouts/TorahInspectorKit/tools/ai-team/ensure-team.ps1"
+  ],
+  "mismatches": [
+    {
+      "archive_bytes": 1330,
+      "archive_sha256": "f9033d925786c49f4e0170a28b41cdcedf205090ce257628822c66f0cad1f311",
+      "current_bytes": 4842,
+      "current_sha256": "f41074b7babe3839df635087e90ba39c0a4ce5012a1f096b0b3a9209d25969b6",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/PROJECT_BOARD.md"
+    },
+    {
+      "archive_bytes": 3799,
+      "archive_sha256": "1207279b1a2a31d9fa67f28d3d30860ed893faef10791eb9db73de9ffd1a3d20",
+      "current_bytes": 5032,
+      "current_sha256": "597448f0b85b0469a9dbb366924e58df9a41aab18d31baafc9f8cb88b2b65168",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/AGENTS.md"
+    },
+    {
+      "archive_bytes": 465,
+      "archive_sha256": "c7a6673be8075366258f07217e4753f67237b2b61dbff4f7dd0bc425b94bdb19",
+      "current_bytes": 499,
+      "current_sha256": "6876a103ae385006a605aff6bde494e131b8069a8dc07265bda0a98cb39c417b",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/.git/config"
+    },
+    {
+      "archive_bytes": 41,
+      "archive_sha256": "76b0ed73b56efce2a97f2f43391e4de19dfde213e6d99923886a55756244017e",
+      "current_bytes": 41,
+      "current_sha256": "ac5c104cbae41720622937628fa53239343aa3de874243d58d7ff59c2abbadad",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/.git/HEAD"
+    },
+    {
+      "archive_bytes": 569,
+      "archive_sha256": "f3f49bcc4b2c5291ef6340372b9915be5509b616b72bc0ab8673bdb386b66235",
+      "current_bytes": 519,
+      "current_sha256": "0a995673ae6da22000aabd6036cadbf796ff110d1887c9da0928a3b45e5ee4d6",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/.git/logs/HEAD"
+    },
+    {
+      "archive_bytes": 292,
+      "archive_sha256": "753eeb3dfe617ef05d97eb0017555d30091eef8e0d77a3c11aed0a2c3d3f9629",
+      "current_bytes": 284,
+      "current_sha256": "d0fb79345120426e4e2a04ecbae07bc1a6f43228710813b072030247ae07e222",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/.git/logs/refs/remotes/origin/HEAD"
+    },
+    {
+      "archive_bytes": 292,
+      "archive_sha256": "753eeb3dfe617ef05d97eb0017555d30091eef8e0d77a3c11aed0a2c3d3f9629",
+      "current_bytes": 284,
+      "current_sha256": "d0fb79345120426e4e2a04ecbae07bc1a6f43228710813b072030247ae07e222",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/.git/logs/refs/heads/codex/shared-torah-inspector"
+    },
+    {
+      "archive_bytes": 106,
+      "archive_sha256": "8beb576b06c3868dec771be65e1dde89422ff1aa40991ed0f80968e5cd75cd53",
+      "current_bytes": 140,
+      "current_sha256": "f94b2730a9ff0a9ae8e770461fbb1b01b7b00481fa27dddbe64e624a54b05d37",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/.git/objects/info/alternates"
+    },
+    {
+      "archive_bytes": 12249,
+      "archive_sha256": "65460b27bc6208d9fb609e7ce1d9decfb0b44dab75ad4a2caa9caee106cd605e",
+      "current_bytes": 21488,
+      "current_sha256": "7d04e086565377e9adec95ccbe1fd2bceb0f495a9bd1e128bb792a4e461746d6",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahInspectorRepository.swift"
+    },
+    {
+      "archive_bytes": 19884,
+      "archive_sha256": "fb11eb2f32c5a71334204abc05034b62b82409fcc32e543affb90e38d46a506e",
+      "current_bytes": 27450,
+      "current_sha256": "33270744a32c2de375c4a40cd9d446fd1ba99b06e598985ac77f01cdd6ee2bae",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/Models.swift"
+    },
+    {
+      "archive_bytes": 3339,
+      "archive_sha256": "438395825b3f3ee17215b6e22482dcbaf63fe4c054e6217b81e733295a464b04",
+      "current_bytes": 3444,
+      "current_sha256": "90173f3198133c6a746d00c9a6af9ad8cd854f5643f924d98e9095133da5bbdc",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahReaderScrollStateMachine.swift"
+    },
+    {
+      "archive_bytes": 3256,
+      "archive_sha256": "e17914734a7d144ae9aeba7f71da0fa2f5e0a1a5d384f9771d5390df792ba423",
+      "current_bytes": 4030,
+      "current_sha256": "1f05f048fcdb8d0e6d81d94f8ee1fd9ab7eb22dff6781d4eb82265fd06f0df64",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorCore/TorahSourceTransfer.swift"
+    },
+    {
+      "archive_bytes": 1454,
+      "archive_sha256": "0dd619aec2c99454c66549e9684eba84c242fe94e108885f89569070819fcd09",
+      "current_bytes": 3367,
+      "current_sha256": "b0af58e759b976c15959232ac30ebcc190dce3646dfb6c31912a3ba6dde16954",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahInspectorRoute.swift"
+    },
+    {
+      "archive_bytes": 34081,
+      "archive_sha256": "cd90dfc36cc04be0e6110245dda5e990ee973f2b9d0ccac9f533425ba0ce024c",
+      "current_bytes": 65606,
+      "current_sha256": "c7de24ebeaf42242e5103135d22c9c6f73916254786a24775e3bfbe54b0234d8",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahSegmentDetailView.swift"
+    },
+    {
+      "archive_bytes": 919,
+      "archive_sha256": "97b8fe9e4e5d3a7f7715bd8e2f7cbf977db05fcc8d6c5c037618f7f6f365e962",
+      "current_bytes": 1173,
+      "current_sha256": "d18af67058d664aea1bc80752fc92241017286bc408f7c044cb742add0443e12",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahPlatformSupport.swift"
+    },
+    {
+      "archive_bytes": 1972,
+      "archive_sha256": "0528cfe4a74d622ed3b2b6e2faeeb94d93ad236a632ac47dc49c31abe09fb09a",
+      "current_bytes": 3656,
+      "current_sha256": "3b82fb35602991e6291ca8b982ca7e213a1d517ab9c4114a3c35c408f724253e",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahInspectorPresentation.swift"
+    },
+    {
+      "archive_bytes": 2219,
+      "archive_sha256": "f441d8b23eabae3bebc08fd654480ba3316edd800106417d4bedf57857957e73",
+      "current_bytes": 4327,
+      "current_sha256": "87152cba2910b1af3307134cf7c186799a9fdacfdd46f00e64b6910c70733ea0",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahStrings.swift"
+    },
+    {
+      "archive_bytes": 11276,
+      "archive_sha256": "25ff008c3b63d9a6387aa471b79f0f3d4f74db8305e2d7f8c71299767b54c0f6",
+      "current_bytes": 24097,
+      "current_sha256": "a29ee2072317435feb3b09e1a1a94e6ffe5eeb584a7b2676951ea266304a0dd8",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahSourceReaderView.swift"
+    },
+    {
+      "archive_bytes": 116,
+      "archive_sha256": "983faeebe39c36050909dff37f3bd1a75f8b8fe885142b22905d9cb05db8b0fd",
+      "current_bytes": 1902,
+      "current_sha256": "b6721610c9d7cdc9d7dd8b2bd67b62250cefb8780eb04b602b9d6d58ee0a6391",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahInspectorAppearance.swift"
+    },
+    {
+      "archive_bytes": 12500,
+      "archive_sha256": "1fd711576d023cdc828294f3ee7ae7f49ea4500498c391a53ee39ad2e35fd57d",
+      "current_bytes": 34402,
+      "current_sha256": "bc91fefc3717476a007de9792e0a197d78fb70f4d3f6135df860f7945d01efe1",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahInspectorView.swift"
+    },
+    {
+      "archive_bytes": 1498,
+      "archive_sha256": "26bcd62526ae1cc2bca147168ef954d2d00b67841ff8ae0d53da483166d39468",
+      "current_bytes": 5012,
+      "current_sha256": "94db2f8719a7d763c46ace88fbfc8dedc715332ced61214f6c2980761cbb1164",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/TorahInspectorHostActions.swift"
+    },
+    {
+      "archive_bytes": 1303,
+      "archive_sha256": "75dbf6800fee66491fd9cbab3dcb0855f82dbd60436bf3f1f614f0b75ca254b1",
+      "current_bytes": 4437,
+      "current_sha256": "9cd1db4d0f727fd6738f4ae0e9c60a39b228a5347751a600191314a03af68cdf",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/Resources/en.lproj/Localizable.strings"
+    },
+    {
+      "archive_bytes": 1545,
+      "archive_sha256": "73046688f08c17a7629eaa63360d324164bbe79857742444912b9e87b6c427ba",
+      "current_bytes": 5514,
+      "current_sha256": "3d871f852e86f2d4aed13f0136d704125cf091367844540669cb28110693da45",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Sources/TorahInspectorUI/Resources/he.lproj/Localizable.strings"
+    },
+    {
+      "archive_bytes": 1793,
+      "archive_sha256": "7459c660c3e21d25515f4ca95db3022a7a6e9ef39b6594b30c011dce1fb67f5e",
+      "current_bytes": 1817,
+      "current_sha256": "2a5ef5dbe8dfc2b924e31c3a1535f96eb971c50ede4862863784452a3c0d4d2a",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/.github/workflows/ci.yml"
+    },
+    {
+      "archive_bytes": 6036,
+      "archive_sha256": "9768fd2ef39299a9e4cddd78fe0bf9b990e94abf67db91571f5613c26ef9e74e",
+      "current_bytes": 17508,
+      "current_sha256": "d57ec0049dacaedfb80119e8c91f0ed0874bfc2ab018fee83c4a36b5a6df2a98",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Tests/TorahInspectorUITests/TorahInspectorHostActionsTests.swift"
+    },
+    {
+      "archive_bytes": 20346,
+      "archive_sha256": "d4af535b99104285871bea8bbf957177e18a4021aa4409215500d64744cc8c33",
+      "current_bytes": 27217,
+      "current_sha256": "a2ac6d0d29857f7ff1694fa709883d6a0c115a36a0eccf7f37d46b7b306b0487",
+      "path": "SourcePackages/checkouts/TorahInspectorKit/Tests/TorahInspectorCoreTests/TorahInspectorCoreTests.swift"
+    }
+  ],
+  "previous_readonly_checked": 83,
+  "readonly_checked": 83,
+  "same_exact_mismatches": false,
+  "scope": "Read-only diagnosis after original recovery02 rejected old exact count; no source/cache mutation."
+}

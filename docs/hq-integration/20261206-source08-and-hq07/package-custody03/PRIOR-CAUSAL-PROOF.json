@@ -1,0 +1,17 @@
+{
+  "changed_git_metadata_rows": [
+    "SourcePackages/checkouts/TorahInspectorKit/.git/logs/HEAD",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/logs/refs/heads/codex/shared-torah-inspector",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/logs/refs/remotes/origin/HEAD",
+    "SourcePackages/checkouts/TorahInspectorKit/.git/packed-refs"
+  ],
+  "current_exact_diagnostic_sha256": "33c8f9dd15554c4eeeb017a9192279883710f3d30b254dcf9d1ba3901b1ad2cd",
+  "current_mismatch_count": 26,
+  "current_source_unchanged": true,
+  "path": "/Users/m1/builds/otz-integration-release-82e3b3e5/resume-e4c21e0a-native-source-01/original-package-recovery-01/CUSTODY-PLAN.json",
+  "previous_mismatch_count": 27,
+  "same_all_non_git_mismatches": true,
+  "same_archive": true,
+  "scope": "Current clean fc4b checkout has the same actual product delta; three new resolver reflogs and archive-equal packed refs are recorded exactly, not normalized or allowed in the original extractor.",
+  "sha256": "769d387707e927f63dacaefaeda29f17d7c9f08bba8e54753257c24a62d986f4"
+}

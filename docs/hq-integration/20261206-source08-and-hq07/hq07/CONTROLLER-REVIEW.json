@@ -1,0 +1,14 @@
+{
+  "at": "2026-12-06T20:30:26.720306+00:00",
+  "compiler_remaining_growth_bytes": 10737418240,
+  "current_script_sha256": "756638ef26f360be82b8eea468c74544cac9dd1add923cd4f7f1d1307b171e8f",
+  "delta_sha256": "fb75c34a87f1155bbe631f1b4e1b9eaf5f8a5e36d5bb9bf41a2c8431609ed1d0",
+  "foreign_process_readiness": "Fresh actual process/cwd and lease inspection required; no leases is not evidence of no active foreign build. GSD archive PID18062 observed at20:27:59UTC outside live lease inventory; preserve its process/files and include actual admitted growth before launch.",
+  "initial_preparation_growth_bytes": 5368709120,
+  "next_source_gate": "Source08 original full-source verifier must pass before SPEC and actual phase admission.",
+  "os_margin_bytes": 4294967296,
+  "previous_script_sha256": "31499223904ed562628a9e3f0719ca54ee3d94387dae89919aadd8330dfdc42a",
+  "scope": "Operational launcher only, native not started",
+  "spec_not_yet_written": true,
+  "unchanged_original_compiler_capacity_plan_protocol": true
+}

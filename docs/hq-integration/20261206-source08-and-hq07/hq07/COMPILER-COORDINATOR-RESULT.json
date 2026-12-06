@@ -1,0 +1,14 @@
+{
+  "acceptance_gates_changed": false,
+  "compiler_remaining_bytes": 10737418240,
+  "error": "AssertionError: Original HQ owner exited; no admission",
+  "finished": "2026-12-06T20:38:19.105233+00:00",
+  "hq_pid": 27592,
+  "margin_bytes": 4294967296,
+  "observer_pid": 30053,
+  "owner": "/root/build_release",
+  "source": "cfd745723ca6ed532b6c7b39e01c34c922bb42e1",
+  "started": "2026-12-06T20:34:47.369645+00:00",
+  "status": "NO_ADMISSION",
+  "supervisor_pid": 27589
+}
