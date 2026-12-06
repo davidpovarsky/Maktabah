@@ -33,7 +33,8 @@ REACT_GENERATORS = {
     "node_modules/react-native/scripts/react_native_pods.rb": "bd090959a5ff31edcd1c391a44a4e5f342969a33e11f9d4ecd457bda2a2eef73",
     "node_modules/react-native/scripts/cocoapods/utils.rb": "fbfc6134fcd70219565865d3bd3f3d16cd523e39fb34cc4da3fe2a9d83880f5f",
 }
-PRODUCERS = (HQ, "Scripts/CI/hq-original-editor-distribution.py",
+PRODUCERS = (HQ, "Scripts/CI/original_expo_provider_generation.py",
+             "Scripts/CI/hq-original-editor-distribution.py",
              "Scripts/CI/hq-original-editor-ruby-context.rb", "Scripts/CI/hq-original-editor-app-target.rb",
              "Podfile", LOCK, INPUTS)
 
@@ -326,8 +327,15 @@ def observe(root, config, report, output):
     require(membership.get("status") == "EXACT_ORIGINAL_EXPO_PROVIDER_TARGET_MEMBERSHIP"
             and membership.get("project_sha256") == pod_project["sha256"],
             "Original Expo membership belongs to another generated project")
+    generation = native.get("expo_provider_generation")
+    require(isinstance(generation, dict), "Missing original Expo target generation evidence")
+    generation_path = relative_evidence(root, evidence, generation["path"])
+    require(record(root, generation_path)["sha256"] == generation["sha256"],
+            "Original Expo target generation evidence changed")
+    hq["verify_generated_expo_provider_witness"](report, membership)
     for row in native["generated_expo_providers"]:
         require(record(root, row["path"])["sha256"] == row["sha256"], "Original generated Expo source changed")
+    retained[generation_path] = record(root, generation_path)
     retained[name] = record(root, name)
     outputs = {name: record(root, name) for name in OUTPUTS}
     outputs[PROJECT] = pod_project
