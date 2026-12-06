@@ -1,0 +1,24 @@
+{
+  "source": "/mnt/development/archives/mac-offload-20261201-relief/otzaria-unified-study-release-20261129.tar.zst",
+  "bytes": 4433119550,
+  "allocated_bytes": 4433125376,
+  "sha256": "0f32327615302fa46d357205a4df246a2c2fdd344851ac9035dcf06c48ced156",
+  "identity": [
+    2049,
+    12094041,
+    4433119550,
+    1796116273058763153,
+    1796116273186772430
+  ],
+  "uid": 1001,
+  "gid": 1003,
+  "mode": 436,
+  "remote": "dev_archive_crypt:archives/cleanup-20261201-x20/phase2/development-server/c4895877438253d72939aa1d.archive",
+  "restored_sha256_verified": true,
+  "restore_host": "development-server",
+  "restore_path": "/mnt/development/incoming/cleanup-20261201-x20/phase2-gcp-direct/c4895877438253d72939aa1d.restored",
+  "status": "RESTORED_AND_SOURCE_RETIRED",
+  "source_allocated_bytes": 4433125376,
+  "source_free_delta": 4433125376,
+  "counted_physical_bytes": 4433125376
+}

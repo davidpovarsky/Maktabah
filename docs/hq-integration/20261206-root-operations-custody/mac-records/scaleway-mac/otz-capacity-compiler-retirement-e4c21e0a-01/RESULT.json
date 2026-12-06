@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "started": "2026-12-06T20:56:58.488983+00:00",
+  "scope": "invoke unchanged installed pressure-first completed compiler-cache cleanup only; preserve all source, Products, evidence, archives, pins, package caches and active work",
+  "before": 7812161536,
+  "events": [
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Lorvex",
+      "job_key": "362bb8334e28ed127271da1f",
+      "path": "/Users/m1/caches/managed/derived/362bb8334e28ed127271da1f/Build/Intermediates.noindex",
+      "allocated_bytes": 1308131328,
+      "free_delta": 1240289280,
+      "files": 27554
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Lorvex",
+      "job_key": "cd2ff6992f50b4949a13155f",
+      "path": "/Users/m1/caches/managed/derived/cd2ff6992f50b4949a13155f/Build/Intermediates.noindex",
+      "allocated_bytes": 1307869184,
+      "free_delta": 1305362432,
+      "files": 27554
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Lorvex",
+      "job_key": "ad56e5d70704db0efd085b8e",
+      "path": "/Users/m1/caches/managed/derived/ad56e5d70704db0efd085b8e/Build/Intermediates.noindex",
+      "allocated_bytes": 1307463680,
+      "free_delta": 1306488832,
+      "files": 27554
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Lorvex",
+      "job_key": "d5343fdcbfd3f1a690cfffe2",
+      "path": "/Users/m1/caches/managed/derived/d5343fdcbfd3f1a690cfffe2/Build/Intermediates.noindex",
+      "allocated_bytes": 1307447296,
+      "free_delta": 1301377024,
+      "files": 27554
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "hanlin-original-ml231-uiqa",
+      "job_key": "6d410b097480c0720ac0e7de",
+      "path": "/Users/m1/caches/managed/derived/6d410b097480c0720ac0e7de/Build/Intermediates.noindex",
+      "allocated_bytes": 670416896,
+      "free_delta": 668184576,
+      "files": 7967
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Notebook",
+      "job_key": "331af44908577394c58386b0",
+      "path": "/Users/m1/caches/managed/derived/331af44908577394c58386b0/Build/Intermediates.noindex",
+      "allocated_bytes": 466554880,
+      "free_delta": 361881600,
+      "files": 2178
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Notebook",
+      "job_key": "c83b227388d2cadfca4b79e5",
+      "path": "/Users/m1/caches/managed/derived/c83b227388d2cadfca4b79e5/Build/Intermediates.noindex",
+      "allocated_bytes": 466231296,
+      "free_delta": 362786816,
+      "files": 2178
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Notebook",
+      "job_key": "878b78a9c71f55c9494d64d2",
+      "path": "/Users/m1/caches/managed/derived/878b78a9c71f55c9494d64d2/Build/Intermediates.noindex",
+      "allocated_bytes": 465686528,
+      "free_delta": 363167744,
+      "files": 2180
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Notebook",
+      "job_key": "bfc883d8dcc7b19d34c376b4",
+      "path": "/Users/m1/caches/managed/derived/bfc883d8dcc7b19d34c376b4/Build/Intermediates.noindex",
+      "allocated_bytes": 465096704,
+      "free_delta": 362217472,
+      "files": 2178
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "hanlin-original-ml231-uiqa",
+      "job_key": "6d410b097480c0720ac0e7de",
+      "path": "/Users/m1/caches/managed/derived/6d410b097480c0720ac0e7de/SDKExplicitPrecompiledModules",
+      "allocated_bytes": 443834368,
+      "free_delta": 443899904,
+      "files": 558
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Lorvex",
+      "job_key": "362bb8334e28ed127271da1f",
+      "path": "/Users/m1/caches/managed/derived/362bb8334e28ed127271da1f/SDKExplicitPrecompiledModules",
+      "allocated_bytes": 406560768,
+      "free_delta": 406966272,
+      "files": 552
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Lorvex",
+      "job_key": "ad56e5d70704db0efd085b8e",
+      "path": "/Users/m1/caches/managed/derived/ad56e5d70704db0efd085b8e/SDKExplicitPrecompiledModules",
+      "allocated_bytes": 406560768,
+      "free_delta": 406065152,
+      "files": 552
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Lorvex",
+      "job_key": "d5343fdcbfd3f1a690cfffe2",
+      "path": "/Users/m1/caches/managed/derived/d5343fdcbfd3f1a690cfffe2/SDKExplicitPrecompiledModules",
+      "allocated_bytes": 406560768,
+      "free_delta": 406286336,
+      "files": 552
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Lorvex",
+      "job_key": "a7352d7c9f8099c04482d6aa",
+      "path": "/Users/m1/caches/managed/derived/a7352d7c9f8099c04482d6aa/SDKExplicitPrecompiledModules",
+      "allocated_bytes": 406560768,
+      "free_delta": 406794240,
+      "files": 552
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Lorvex",
+      "job_key": "cd2ff6992f50b4949a13155f",
+      "path": "/Users/m1/caches/managed/derived/cd2ff6992f50b4949a13155f/SDKExplicitPrecompiledModules",
+      "allocated_bytes": 406560768,
+      "free_delta": 406847488,
+      "files": 552
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Lorvex",
+      "job_key": "362bb8334e28ed127271da1f",
+      "path": "/Users/m1/caches/managed/derived/362bb8334e28ed127271da1f/ModuleCache.noindex",
+      "allocated_bytes": 298315776,
+      "free_delta": 300380160,
+      "files": 3632
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Lorvex",
+      "job_key": "a7352d7c9f8099c04482d6aa",
+      "path": "/Users/m1/caches/managed/derived/a7352d7c9f8099c04482d6aa/ModuleCache.noindex",
+      "allocated_bytes": 298315776,
+      "free_delta": 299892736,
+      "files": 3632
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Lorvex",
+      "job_key": "cd2ff6992f50b4949a13155f",
+      "path": "/Users/m1/caches/managed/derived/cd2ff6992f50b4949a13155f/ModuleCache.noindex",
+      "allocated_bytes": 298315776,
+      "free_delta": 300081152,
+      "files": 3632
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Lorvex",
+      "job_key": "d5343fdcbfd3f1a690cfffe2",
+      "path": "/Users/m1/caches/managed/derived/d5343fdcbfd3f1a690cfffe2/ModuleCache.noindex",
+      "allocated_bytes": 298311680,
+      "free_delta": 300670976,
+      "files": 3632
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Lorvex",
+      "job_key": "ad56e5d70704db0efd085b8e",
+      "path": "/Users/m1/caches/managed/derived/ad56e5d70704db0efd085b8e/ModuleCache.noindex",
+      "allocated_bytes": 298295296,
+      "free_delta": 300212224,
+      "files": 3632
+    },
+    {
+      "action": "pressure-remove-compiler-cache",
+      "project": "Notebook",
+      "job_key": "331af44908577394c58386b0",
+      "path": "/Users/m1/caches/managed/derived/331af44908577394c58386b0/SDKExplicitPrecompiledModules",
+      "allocated_bytes": 287866880,
+      "free_delta": 287973376,
+      "files": 349
+    }
+  ],
+  "installedPolicy": [
+    {
+      "name": "mac_storage.py",
+      "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+      "bytes": 33379
+    },
+    {
+      "name": "storage_pressure_v4.py",
+      "sha256": "565313b2f060b9babb3b12528442630b5a887da15b1304d6a50d13617fb1ca1c",
+      "bytes": 12061
+    },
+    {
+      "name": "RETIREMENT-V4.1.md",
+      "sha256": "4c2a56a2a5ce501daf364488a25439e511399c6fa59aee8ebd4b5dadd071cfcd",
+      "bytes": 2374
+    }
+  ],
+  "result": {
+    "candidates": 92,
+    "skips": {
+      "pinned or protected": 3,
+      "invalid lease": 18,
+      "recent lease": 6,
+      "active or protected": 6
+    }
+  },
+  "status": "COMPLETED",
+  "after": 18966953984,
+  "actualFreeDelta": 11154792448,
+  "ended": "2026-12-06T20:57:53.321378+00:00"
+}

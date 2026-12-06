@@ -1,0 +1,1647 @@
+{
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "started": "2026-12-06T21:06:50.462755+00:00",
+  "mode": "original_sim_dedup_apply",
+  "scope": "unchanged original controller; byte-identical COW only; six-hour stable files; shutdown device state rechecked; source+destination full hashes, ACL/xattrs/mode/owner/flags/birthtime preserved; no database, device or data-container deletion",
+  "before": 26646855680,
+  "events": [
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/8EFDEFC0-C570-4EBD-AD8A-B1919EAE1F2A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "sha256": "0dc10536adfdc2471d94c6afee74ca1ca988b7c148077a572d623b13de9ece40",
+      "bytes": 64546916,
+      "free_delta": 64483328
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/9A0974F2-BEBC-4EBF-8192-B5E29A4EFEF3/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "sha256": "0dc10536adfdc2471d94c6afee74ca1ca988b7c148077a572d623b13de9ece40",
+      "bytes": 64546916,
+      "free_delta": 64532480
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/E39BAEE1-2997-42ED-9E05-63164CE90C98/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "sha256": "0dc10536adfdc2471d94c6afee74ca1ca988b7c148077a572d623b13de9ece40",
+      "bytes": 64546916,
+      "free_delta": 64528384
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/93B4E41C-F02C-45B9-B9A8-34A4F7704BBC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "sha256": "0dc10536adfdc2471d94c6afee74ca1ca988b7c148077a572d623b13de9ece40",
+      "bytes": 64546916,
+      "free_delta": 64528384
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6C81520C-D91F-47A0-AE08-C0CB6B161469/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "sha256": "0dc10536adfdc2471d94c6afee74ca1ca988b7c148077a572d623b13de9ece40",
+      "bytes": 64546916,
+      "free_delta": 64536576
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/21E57664-15E6-4514-B421-3AFCB4A3E676/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "sha256": "0dc10536adfdc2471d94c6afee74ca1ca988b7c148077a572d623b13de9ece40",
+      "bytes": 64546916,
+      "free_delta": 64540672
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6FD7B1B5-B935-4004-945E-92F55F282EB4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "sha256": "0dc10536adfdc2471d94c6afee74ca1ca988b7c148077a572d623b13de9ece40",
+      "bytes": 64546916,
+      "free_delta": 64536576
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/14E31A4A-BC88-441C-989A-3BA1166C825D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "sha256": "0dc10536adfdc2471d94c6afee74ca1ca988b7c148077a572d623b13de9ece40",
+      "bytes": 64546916,
+      "free_delta": 64536576
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/F24B1E52-1023-4D31-9A49-1D35DEA9EE8F/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "sha256": "0dc10536adfdc2471d94c6afee74ca1ca988b7c148077a572d623b13de9ece40",
+      "bytes": 64546916,
+      "free_delta": 64851968
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/C511C68B-645E-4512-A3B8-58E9FFF89436/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "sha256": "0dc10536adfdc2471d94c6afee74ca1ca988b7c148077a572d623b13de9ece40",
+      "bytes": 64546916,
+      "free_delta": 64499712
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2E6C592E-AE29-404E-9FB7-88E07E36F5F8/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "sha256": "0dc10536adfdc2471d94c6afee74ca1ca988b7c148077a572d623b13de9ece40",
+      "bytes": 64546916,
+      "free_delta": 65290240
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/BDCD44B2-4164-46A9-8E2E-1543FE5CB26E/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/c594a1aadc654ba7b01b45b12bfa7088b7c4f4b9.asset/AssetData/geostringbase",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "sha256": "0dc10536adfdc2471d94c6afee74ca1ca988b7c148077a572d623b13de9ece40",
+      "bytes": 64546916,
+      "free_delta": 64409600
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/3F33FA58-F5A3-44E5-8844-20B9F08C9E1A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/c594a1aadc654ba7b01b45b12bfa7088b7c4f4b9.asset/AssetData/geostringbase",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "sha256": "0dc10536adfdc2471d94c6afee74ca1ca988b7c148077a572d623b13de9ece40",
+      "bytes": 64546916,
+      "free_delta": 64528384
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/03100A57-3D45-4E53-BE26-2C66BD48E694/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/c594a1aadc654ba7b01b45b12bfa7088b7c4f4b9.asset/AssetData/geostringbase",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "sha256": "0dc10536adfdc2471d94c6afee74ca1ca988b7c148077a572d623b13de9ece40",
+      "bytes": 64546916,
+      "free_delta": 64512000
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/EDBE5243-FC9A-4A4F-A745-12763458018D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/c594a1aadc654ba7b01b45b12bfa7088b7c4f4b9.asset/AssetData/geostringbase",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_SearchQueryUnderstanding/purpose_auto/7f543c11e789bdf502dfcde9a504dc053c00f260.asset/AssetData/geostringbase",
+      "sha256": "0dc10536adfdc2471d94c6afee74ca1ca988b7c148077a572d623b13de9ece40",
+      "bytes": 64546916,
+      "free_delta": 64557056
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/8EFDEFC0-C570-4EBD-AD8A-B1919EAE1F2A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "sha256": "b4efff785c8d7d583612785daaed1ec77e198412c95c23c2d0b4e797d7eaeabd",
+      "bytes": 63915202,
+      "free_delta": 63901696
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/9A0974F2-BEBC-4EBF-8192-B5E29A4EFEF3/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "sha256": "b4efff785c8d7d583612785daaed1ec77e198412c95c23c2d0b4e797d7eaeabd",
+      "bytes": 63915202,
+      "free_delta": 63750144
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/E39BAEE1-2997-42ED-9E05-63164CE90C98/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "sha256": "b4efff785c8d7d583612785daaed1ec77e198412c95c23c2d0b4e797d7eaeabd",
+      "bytes": 63915202,
+      "free_delta": 63733760
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/93B4E41C-F02C-45B9-B9A8-34A4F7704BBC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "sha256": "b4efff785c8d7d583612785daaed1ec77e198412c95c23c2d0b4e797d7eaeabd",
+      "bytes": 63915202,
+      "free_delta": 63758336
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/21E57664-15E6-4514-B421-3AFCB4A3E676/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "sha256": "b4efff785c8d7d583612785daaed1ec77e198412c95c23c2d0b4e797d7eaeabd",
+      "bytes": 63915202,
+      "free_delta": 63733760
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "sha256": "b4efff785c8d7d583612785daaed1ec77e198412c95c23c2d0b4e797d7eaeabd",
+      "bytes": 63915202,
+      "free_delta": 63967232
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6FD7B1B5-B935-4004-945E-92F55F282EB4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "sha256": "b4efff785c8d7d583612785daaed1ec77e198412c95c23c2d0b4e797d7eaeabd",
+      "bytes": 63915202,
+      "free_delta": 63737856
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/14E31A4A-BC88-441C-989A-3BA1166C825D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "sha256": "b4efff785c8d7d583612785daaed1ec77e198412c95c23c2d0b4e797d7eaeabd",
+      "bytes": 63915202,
+      "free_delta": 46960640
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/F24B1E52-1023-4D31-9A49-1D35DEA9EE8F/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "sha256": "b4efff785c8d7d583612785daaed1ec77e198412c95c23c2d0b4e797d7eaeabd",
+      "bytes": 63915202,
+      "free_delta": 63754240
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/C511C68B-645E-4512-A3B8-58E9FFF89436/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "sha256": "b4efff785c8d7d583612785daaed1ec77e198412c95c23c2d0b4e797d7eaeabd",
+      "bytes": 63915202,
+      "free_delta": 63762432
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2E6C592E-AE29-404E-9FB7-88E07E36F5F8/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "sha256": "b4efff785c8d7d583612785daaed1ec77e198412c95c23c2d0b4e797d7eaeabd",
+      "bytes": 63915202,
+      "free_delta": 63746048
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/BDCD44B2-4164-46A9-8E2E-1543FE5CB26E/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "sha256": "b4efff785c8d7d583612785daaed1ec77e198412c95c23c2d0b4e797d7eaeabd",
+      "bytes": 63915202,
+      "free_delta": 63758336
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/03100A57-3D45-4E53-BE26-2C66BD48E694/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "sha256": "b4efff785c8d7d583612785daaed1ec77e198412c95c23c2d0b4e797d7eaeabd",
+      "bytes": 63915202,
+      "free_delta": 63946752
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/EDBE5243-FC9A-4A4F-A745-12763458018D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_decoder.mlmodelc/weights/weight.bin",
+      "sha256": "b4efff785c8d7d583612785daaed1ec77e198412c95c23c2d0b4e797d7eaeabd",
+      "bytes": 63915202,
+      "free_delta": 63717376
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/8EFDEFC0-C570-4EBD-AD8A-B1919EAE1F2A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "sha256": "25961c36cb337c67f0b118bb257eb0b3fb79dafd53a03df8884940a52fa5604a",
+      "bytes": 55623040,
+      "free_delta": 55599104
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/9A0974F2-BEBC-4EBF-8192-B5E29A4EFEF3/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "sha256": "25961c36cb337c67f0b118bb257eb0b3fb79dafd53a03df8884940a52fa5604a",
+      "bytes": 55623040,
+      "free_delta": 55607296
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/E39BAEE1-2997-42ED-9E05-63164CE90C98/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "sha256": "25961c36cb337c67f0b118bb257eb0b3fb79dafd53a03df8884940a52fa5604a",
+      "bytes": 55623040,
+      "free_delta": 55595008
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/93B4E41C-F02C-45B9-B9A8-34A4F7704BBC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "sha256": "25961c36cb337c67f0b118bb257eb0b3fb79dafd53a03df8884940a52fa5604a",
+      "bytes": 55623040,
+      "free_delta": 55595008
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6C81520C-D91F-47A0-AE08-C0CB6B161469/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "sha256": "25961c36cb337c67f0b118bb257eb0b3fb79dafd53a03df8884940a52fa5604a",
+      "bytes": 55623040,
+      "free_delta": 55595008
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/21E57664-15E6-4514-B421-3AFCB4A3E676/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "sha256": "25961c36cb337c67f0b118bb257eb0b3fb79dafd53a03df8884940a52fa5604a",
+      "bytes": 55623040,
+      "free_delta": 55603200
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "sha256": "25961c36cb337c67f0b118bb257eb0b3fb79dafd53a03df8884940a52fa5604a",
+      "bytes": 55623040,
+      "free_delta": 55623680
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6FD7B1B5-B935-4004-945E-92F55F282EB4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "sha256": "25961c36cb337c67f0b118bb257eb0b3fb79dafd53a03df8884940a52fa5604a",
+      "bytes": 55623040,
+      "free_delta": 55906304
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/14E31A4A-BC88-441C-989A-3BA1166C825D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "sha256": "25961c36cb337c67f0b118bb257eb0b3fb79dafd53a03df8884940a52fa5604a",
+      "bytes": 55623040,
+      "free_delta": 55590912
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2E6C592E-AE29-404E-9FB7-88E07E36F5F8/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "sha256": "25961c36cb337c67f0b118bb257eb0b3fb79dafd53a03df8884940a52fa5604a",
+      "bytes": 55623040,
+      "free_delta": 55783424
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/BDCD44B2-4164-46A9-8E2E-1543FE5CB26E/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "sha256": "25961c36cb337c67f0b118bb257eb0b3fb79dafd53a03df8884940a52fa5604a",
+      "bytes": 55623040,
+      "free_delta": 55586816
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/7842436A-4E0E-4DD5-BEB3-715A187CA35B/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "sha256": "25961c36cb337c67f0b118bb257eb0b3fb79dafd53a03df8884940a52fa5604a",
+      "bytes": 55623040,
+      "free_delta": 55578624
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/F3D40B9B-F56F-41D5-B3CA-9431CC0D90B4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "sha256": "25961c36cb337c67f0b118bb257eb0b3fb79dafd53a03df8884940a52fa5604a",
+      "bytes": 55623040,
+      "free_delta": 55574528
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/3F33FA58-F5A3-44E5-8844-20B9F08C9E1A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "sha256": "25961c36cb337c67f0b118bb257eb0b3fb79dafd53a03df8884940a52fa5604a",
+      "bytes": 55623040,
+      "free_delta": 55611392
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/03100A57-3D45-4E53-BE26-2C66BD48E694/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/weights.bin",
+      "sha256": "25961c36cb337c67f0b118bb257eb0b3fb79dafd53a03df8884940a52fa5604a",
+      "bytes": 55623040,
+      "free_delta": 55640064
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/8EFDEFC0-C570-4EBD-AD8A-B1919EAE1F2A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "4ddf6727016e8de8d785d8332879c0f79fedab91691e9301709c48fa82a2446c",
+      "bytes": 54269888,
+      "free_delta": 54247424
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/9A0974F2-BEBC-4EBF-8192-B5E29A4EFEF3/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "4ddf6727016e8de8d785d8332879c0f79fedab91691e9301709c48fa82a2446c",
+      "bytes": 54269888,
+      "free_delta": 54255616
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/E39BAEE1-2997-42ED-9E05-63164CE90C98/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "4ddf6727016e8de8d785d8332879c0f79fedab91691e9301709c48fa82a2446c",
+      "bytes": 54269888,
+      "free_delta": 54525952
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/93B4E41C-F02C-45B9-B9A8-34A4F7704BBC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "4ddf6727016e8de8d785d8332879c0f79fedab91691e9301709c48fa82a2446c",
+      "bytes": 54269888,
+      "free_delta": 54218752
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6C81520C-D91F-47A0-AE08-C0CB6B161469/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "4ddf6727016e8de8d785d8332879c0f79fedab91691e9301709c48fa82a2446c",
+      "bytes": 54269888,
+      "free_delta": 54251520
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/21E57664-15E6-4514-B421-3AFCB4A3E676/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "4ddf6727016e8de8d785d8332879c0f79fedab91691e9301709c48fa82a2446c",
+      "bytes": 54269888,
+      "free_delta": 54255616
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "4ddf6727016e8de8d785d8332879c0f79fedab91691e9301709c48fa82a2446c",
+      "bytes": 54269888,
+      "free_delta": 54259712
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6FD7B1B5-B935-4004-945E-92F55F282EB4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "4ddf6727016e8de8d785d8332879c0f79fedab91691e9301709c48fa82a2446c",
+      "bytes": 54269888,
+      "free_delta": 54251520
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/14E31A4A-BC88-441C-989A-3BA1166C825D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "4ddf6727016e8de8d785d8332879c0f79fedab91691e9301709c48fa82a2446c",
+      "bytes": 54269888,
+      "free_delta": 54263808
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2E6C592E-AE29-404E-9FB7-88E07E36F5F8/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "4ddf6727016e8de8d785d8332879c0f79fedab91691e9301709c48fa82a2446c",
+      "bytes": 54269888,
+      "free_delta": 54661120
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/BDCD44B2-4164-46A9-8E2E-1543FE5CB26E/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "4ddf6727016e8de8d785d8332879c0f79fedab91691e9301709c48fa82a2446c",
+      "bytes": 54269888,
+      "free_delta": 54210560
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/7842436A-4E0E-4DD5-BEB3-715A187CA35B/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "4ddf6727016e8de8d785d8332879c0f79fedab91691e9301709c48fa82a2446c",
+      "bytes": 54269888,
+      "free_delta": 54251520
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/F3D40B9B-F56F-41D5-B3CA-9431CC0D90B4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "4ddf6727016e8de8d785d8332879c0f79fedab91691e9301709c48fa82a2446c",
+      "bytes": 54269888,
+      "free_delta": 54247424
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/3F33FA58-F5A3-44E5-8844-20B9F08C9E1A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "4ddf6727016e8de8d785d8332879c0f79fedab91691e9301709c48fa82a2446c",
+      "bytes": 54269888,
+      "free_delta": 54247424
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/03100A57-3D45-4E53-BE26-2C66BD48E694/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/ec9ba55e07bfa659a4f62188f053deb52ab2fcdc.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "4ddf6727016e8de8d785d8332879c0f79fedab91691e9301709c48fa82a2446c",
+      "bytes": 54269888,
+      "free_delta": 54456320
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/8EFDEFC0-C570-4EBD-AD8A-B1919EAE1F2A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "sha256": "fd8be9fe1034af9e145320f4c43a8b0e704c6f9fcc883b22eb349639c0a150c5",
+      "bytes": 59460160,
+      "free_delta": 59346944
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/9A0974F2-BEBC-4EBF-8192-B5E29A4EFEF3/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "sha256": "fd8be9fe1034af9e145320f4c43a8b0e704c6f9fcc883b22eb349639c0a150c5",
+      "bytes": 59460160,
+      "free_delta": 59342848
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/E39BAEE1-2997-42ED-9E05-63164CE90C98/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "sha256": "fd8be9fe1034af9e145320f4c43a8b0e704c6f9fcc883b22eb349639c0a150c5",
+      "bytes": 59460160,
+      "free_delta": 59359232
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/93B4E41C-F02C-45B9-B9A8-34A4F7704BBC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "sha256": "fd8be9fe1034af9e145320f4c43a8b0e704c6f9fcc883b22eb349639c0a150c5",
+      "bytes": 59460160,
+      "free_delta": 59346944
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/21E57664-15E6-4514-B421-3AFCB4A3E676/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "sha256": "fd8be9fe1034af9e145320f4c43a8b0e704c6f9fcc883b22eb349639c0a150c5",
+      "bytes": 59460160,
+      "free_delta": 59547648
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "sha256": "fd8be9fe1034af9e145320f4c43a8b0e704c6f9fcc883b22eb349639c0a150c5",
+      "bytes": 59460160,
+      "free_delta": 59346944
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6FD7B1B5-B935-4004-945E-92F55F282EB4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "sha256": "fd8be9fe1034af9e145320f4c43a8b0e704c6f9fcc883b22eb349639c0a150c5",
+      "bytes": 59460160,
+      "free_delta": 59363328
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/14E31A4A-BC88-441C-989A-3BA1166C825D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "sha256": "fd8be9fe1034af9e145320f4c43a8b0e704c6f9fcc883b22eb349639c0a150c5",
+      "bytes": 59460160,
+      "free_delta": 59482112
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/F24B1E52-1023-4D31-9A49-1D35DEA9EE8F/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "sha256": "fd8be9fe1034af9e145320f4c43a8b0e704c6f9fcc883b22eb349639c0a150c5",
+      "bytes": 59460160,
+      "free_delta": 59334656
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/C511C68B-645E-4512-A3B8-58E9FFF89436/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "sha256": "fd8be9fe1034af9e145320f4c43a8b0e704c6f9fcc883b22eb349639c0a150c5",
+      "bytes": 59460160,
+      "free_delta": 59351040
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2E6C592E-AE29-404E-9FB7-88E07E36F5F8/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "sha256": "fd8be9fe1034af9e145320f4c43a8b0e704c6f9fcc883b22eb349639c0a150c5",
+      "bytes": 59460160,
+      "free_delta": 59330560
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/BDCD44B2-4164-46A9-8E2E-1543FE5CB26E/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "sha256": "fd8be9fe1034af9e145320f4c43a8b0e704c6f9fcc883b22eb349639c0a150c5",
+      "bytes": 59460160,
+      "free_delta": 59367424
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/03100A57-3D45-4E53-BE26-2C66BD48E694/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "sha256": "fd8be9fe1034af9e145320f4c43a8b0e704c6f9fcc883b22eb349639c0a150c5",
+      "bytes": 59460160,
+      "free_delta": 59342848
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/EDBE5243-FC9A-4A4F-A745-12763458018D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/p2a/p2a_single_prompt_encoder.mlmodelc/fp16/weights/weight.bin",
+      "sha256": "fd8be9fe1034af9e145320f4c43a8b0e704c6f9fcc883b22eb349639c0a150c5",
+      "bytes": 59460160,
+      "free_delta": 59367424
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/8EFDEFC0-C570-4EBD-AD8A-B1919EAE1F2A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "e516059d5319d29573090b9f9271f9e1c0a2cd3975d3dbd4f678dda28c01fc71",
+      "bytes": 44187360,
+      "free_delta": 44404736
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/9A0974F2-BEBC-4EBF-8192-B5E29A4EFEF3/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "e516059d5319d29573090b9f9271f9e1c0a2cd3975d3dbd4f678dda28c01fc71",
+      "bytes": 44187360,
+      "free_delta": 44138496
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/E39BAEE1-2997-42ED-9E05-63164CE90C98/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "e516059d5319d29573090b9f9271f9e1c0a2cd3975d3dbd4f678dda28c01fc71",
+      "bytes": 44187360,
+      "free_delta": 44171264
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/93B4E41C-F02C-45B9-B9A8-34A4F7704BBC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "e516059d5319d29573090b9f9271f9e1c0a2cd3975d3dbd4f678dda28c01fc71",
+      "bytes": 44187360,
+      "free_delta": 44175360
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6C81520C-D91F-47A0-AE08-C0CB6B161469/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "e516059d5319d29573090b9f9271f9e1c0a2cd3975d3dbd4f678dda28c01fc71",
+      "bytes": 44187360,
+      "free_delta": 44171264
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/21E57664-15E6-4514-B421-3AFCB4A3E676/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "e516059d5319d29573090b9f9271f9e1c0a2cd3975d3dbd4f678dda28c01fc71",
+      "bytes": 44187360,
+      "free_delta": 44150784
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "e516059d5319d29573090b9f9271f9e1c0a2cd3975d3dbd4f678dda28c01fc71",
+      "bytes": 44187360,
+      "free_delta": 44183552
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6FD7B1B5-B935-4004-945E-92F55F282EB4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "e516059d5319d29573090b9f9271f9e1c0a2cd3975d3dbd4f678dda28c01fc71",
+      "bytes": 44187360,
+      "free_delta": 44175360
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/14E31A4A-BC88-441C-989A-3BA1166C825D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "e516059d5319d29573090b9f9271f9e1c0a2cd3975d3dbd4f678dda28c01fc71",
+      "bytes": 44187360,
+      "free_delta": 44212224
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2E6C592E-AE29-404E-9FB7-88E07E36F5F8/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "e516059d5319d29573090b9f9271f9e1c0a2cd3975d3dbd4f678dda28c01fc71",
+      "bytes": 44187360,
+      "free_delta": 44711936
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/BDCD44B2-4164-46A9-8E2E-1543FE5CB26E/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "e516059d5319d29573090b9f9271f9e1c0a2cd3975d3dbd4f678dda28c01fc71",
+      "bytes": 44187360,
+      "free_delta": 44138496
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/7842436A-4E0E-4DD5-BEB3-715A187CA35B/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "e516059d5319d29573090b9f9271f9e1c0a2cd3975d3dbd4f678dda28c01fc71",
+      "bytes": 44187360,
+      "free_delta": 44163072
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/F3D40B9B-F56F-41D5-B3CA-9431CC0D90B4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "e516059d5319d29573090b9f9271f9e1c0a2cd3975d3dbd4f678dda28c01fc71",
+      "bytes": 44187360,
+      "free_delta": 44171264
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/3F33FA58-F5A3-44E5-8844-20B9F08C9E1A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "e516059d5319d29573090b9f9271f9e1c0a2cd3975d3dbd4f678dda28c01fc71",
+      "bytes": 44187360,
+      "free_delta": 44158976
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/03100A57-3D45-4E53-BE26-2C66BD48E694/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/unilm_joint.espresso.weights",
+      "sha256": "e516059d5319d29573090b9f9271f9e1c0a2cd3975d3dbd4f678dda28c01fc71",
+      "bytes": 44187360,
+      "free_delta": 44285952
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/8EFDEFC0-C570-4EBD-AD8A-B1919EAE1F2A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "sha256": "e5f533f03589f5b7571593566ab042053d28e2113daa79fac933e887e0fa32d4",
+      "bytes": 43591616,
+      "free_delta": 43552768
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/9A0974F2-BEBC-4EBF-8192-B5E29A4EFEF3/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "sha256": "e5f533f03589f5b7571593566ab042053d28e2113daa79fac933e887e0fa32d4",
+      "bytes": 43591616,
+      "free_delta": 43577344
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/E39BAEE1-2997-42ED-9E05-63164CE90C98/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "sha256": "e5f533f03589f5b7571593566ab042053d28e2113daa79fac933e887e0fa32d4",
+      "bytes": 43591616,
+      "free_delta": 43573248
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/93B4E41C-F02C-45B9-B9A8-34A4F7704BBC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "sha256": "e5f533f03589f5b7571593566ab042053d28e2113daa79fac933e887e0fa32d4",
+      "bytes": 43591616,
+      "free_delta": 43544576
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6C81520C-D91F-47A0-AE08-C0CB6B161469/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "sha256": "e5f533f03589f5b7571593566ab042053d28e2113daa79fac933e887e0fa32d4",
+      "bytes": 43591616,
+      "free_delta": 43749376
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/21E57664-15E6-4514-B421-3AFCB4A3E676/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "sha256": "e5f533f03589f5b7571593566ab042053d28e2113daa79fac933e887e0fa32d4",
+      "bytes": 43591616,
+      "free_delta": 43560960
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "sha256": "e5f533f03589f5b7571593566ab042053d28e2113daa79fac933e887e0fa32d4",
+      "bytes": 43591616,
+      "free_delta": 43581440
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6FD7B1B5-B935-4004-945E-92F55F282EB4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "sha256": "e5f533f03589f5b7571593566ab042053d28e2113daa79fac933e887e0fa32d4",
+      "bytes": 43591616,
+      "free_delta": 43581440
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/14E31A4A-BC88-441C-989A-3BA1166C825D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "sha256": "e5f533f03589f5b7571593566ab042053d28e2113daa79fac933e887e0fa32d4",
+      "bytes": 43591616,
+      "free_delta": 43601920
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2E6C592E-AE29-404E-9FB7-88E07E36F5F8/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "sha256": "e5f533f03589f5b7571593566ab042053d28e2113daa79fac933e887e0fa32d4",
+      "bytes": 43591616,
+      "free_delta": 44101632
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/BDCD44B2-4164-46A9-8E2E-1543FE5CB26E/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "sha256": "e5f533f03589f5b7571593566ab042053d28e2113daa79fac933e887e0fa32d4",
+      "bytes": 43591616,
+      "free_delta": 42479616
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/7842436A-4E0E-4DD5-BEB3-715A187CA35B/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "sha256": "e5f533f03589f5b7571593566ab042053d28e2113daa79fac933e887e0fa32d4",
+      "bytes": 43591616,
+      "free_delta": 43569152
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/F3D40B9B-F56F-41D5-B3CA-9431CC0D90B4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "sha256": "e5f533f03589f5b7571593566ab042053d28e2113daa79fac933e887e0fa32d4",
+      "bytes": 43591616,
+      "free_delta": 43577344
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/3F33FA58-F5A3-44E5-8844-20B9F08C9E1A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "sha256": "e5f533f03589f5b7571593566ab042053d28e2113daa79fac933e887e0fa32d4",
+      "bytes": 43591616,
+      "free_delta": 43216896
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/03100A57-3D45-4E53-BE26-2C66BD48E694/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/b6b7480bba2b46f4059cbfa2415ddb28eee6c613.asset/AssetData/AssetData/mBERT.bundle/weights/weight.bin",
+      "sha256": "e5f533f03589f5b7571593566ab042053d28e2113daa79fac933e887e0fa32d4",
+      "bytes": 43591616,
+      "free_delta": 42147840
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/8EFDEFC0-C570-4EBD-AD8A-B1919EAE1F2A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "sha256": "88455de6e84ef6a61d9dd1e8ee9209983daf4e0b75bdca158d97840b8b3b80f8",
+      "bytes": 45586752,
+      "free_delta": 43155456
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/9A0974F2-BEBC-4EBF-8192-B5E29A4EFEF3/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "sha256": "88455de6e84ef6a61d9dd1e8ee9209983daf4e0b75bdca158d97840b8b3b80f8",
+      "bytes": 45586752,
+      "free_delta": 43261952
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/E39BAEE1-2997-42ED-9E05-63164CE90C98/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "sha256": "88455de6e84ef6a61d9dd1e8ee9209983daf4e0b75bdca158d97840b8b3b80f8",
+      "bytes": 45586752,
+      "free_delta": 43245568
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/93B4E41C-F02C-45B9-B9A8-34A4F7704BBC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "sha256": "88455de6e84ef6a61d9dd1e8ee9209983daf4e0b75bdca158d97840b8b3b80f8",
+      "bytes": 45586752,
+      "free_delta": 43257856
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/21E57664-15E6-4514-B421-3AFCB4A3E676/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "sha256": "88455de6e84ef6a61d9dd1e8ee9209983daf4e0b75bdca158d97840b8b3b80f8",
+      "bytes": 45586752,
+      "free_delta": 44302336
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "sha256": "88455de6e84ef6a61d9dd1e8ee9209983daf4e0b75bdca158d97840b8b3b80f8",
+      "bytes": 45586752,
+      "free_delta": 43462656
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6FD7B1B5-B935-4004-945E-92F55F282EB4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "sha256": "88455de6e84ef6a61d9dd1e8ee9209983daf4e0b75bdca158d97840b8b3b80f8",
+      "bytes": 45586752,
+      "free_delta": 45326336
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/14E31A4A-BC88-441C-989A-3BA1166C825D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "sha256": "88455de6e84ef6a61d9dd1e8ee9209983daf4e0b75bdca158d97840b8b3b80f8",
+      "bytes": 45586752,
+      "free_delta": 45342720
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/F24B1E52-1023-4D31-9A49-1D35DEA9EE8F/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "sha256": "88455de6e84ef6a61d9dd1e8ee9209983daf4e0b75bdca158d97840b8b3b80f8",
+      "bytes": 45586752,
+      "free_delta": 45346816
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/C511C68B-645E-4512-A3B8-58E9FFF89436/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "sha256": "88455de6e84ef6a61d9dd1e8ee9209983daf4e0b75bdca158d97840b8b3b80f8",
+      "bytes": 45586752,
+      "free_delta": 45334528
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2E6C592E-AE29-404E-9FB7-88E07E36F5F8/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "sha256": "88455de6e84ef6a61d9dd1e8ee9209983daf4e0b75bdca158d97840b8b3b80f8",
+      "bytes": 45586752,
+      "free_delta": 45346816
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/BDCD44B2-4164-46A9-8E2E-1543FE5CB26E/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "sha256": "88455de6e84ef6a61d9dd1e8ee9209983daf4e0b75bdca158d97840b8b3b80f8",
+      "bytes": 45586752,
+      "free_delta": 45355008
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/03100A57-3D45-4E53-BE26-2C66BD48E694/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "sha256": "88455de6e84ef6a61d9dd1e8ee9209983daf4e0b75bdca158d97840b8b3b80f8",
+      "bytes": 45586752,
+      "free_delta": 45355008
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/EDBE5243-FC9A-4A4F-A745-12763458018D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/anetec/anetec_decoder_streaming_inference.mlmodelc/weights/weight.bin",
+      "sha256": "88455de6e84ef6a61d9dd1e8ee9209983daf4e0b75bdca158d97840b8b3b80f8",
+      "bytes": 45586752,
+      "free_delta": 45670400
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/E39BAEE1-2997-42ED-9E05-63164CE90C98/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/a654cf944f0512b3c5a5af03bd3f9d2617e574b5.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H17G_Cryptex.dmg",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/a654cf944f0512b3c5a5af03bd3f9d2617e574b5.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H17G_Cryptex.dmg",
+      "sha256": "1e28ad4b4f73c2f34be240ecce413457893bcfaae0a2a701f61e2ec9d03fba3f",
+      "bytes": 52428800,
+      "free_delta": 52391936
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/93B4E41C-F02C-45B9-B9A8-34A4F7704BBC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/a654cf944f0512b3c5a5af03bd3f9d2617e574b5.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H17G_Cryptex.dmg",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/a654cf944f0512b3c5a5af03bd3f9d2617e574b5.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H17G_Cryptex.dmg",
+      "sha256": "1e28ad4b4f73c2f34be240ecce413457893bcfaae0a2a701f61e2ec9d03fba3f",
+      "bytes": 52428800,
+      "free_delta": 52408320
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6C81520C-D91F-47A0-AE08-C0CB6B161469/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/a654cf944f0512b3c5a5af03bd3f9d2617e574b5.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H17G_Cryptex.dmg",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/a654cf944f0512b3c5a5af03bd3f9d2617e574b5.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H17G_Cryptex.dmg",
+      "sha256": "1e28ad4b4f73c2f34be240ecce413457893bcfaae0a2a701f61e2ec9d03fba3f",
+      "bytes": 52428800,
+      "free_delta": 51339264
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/21E57664-15E6-4514-B421-3AFCB4A3E676/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/a654cf944f0512b3c5a5af03bd3f9d2617e574b5.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H17G_Cryptex.dmg",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/a654cf944f0512b3c5a5af03bd3f9d2617e574b5.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H17G_Cryptex.dmg",
+      "sha256": "1e28ad4b4f73c2f34be240ecce413457893bcfaae0a2a701f61e2ec9d03fba3f",
+      "bytes": 52428800,
+      "free_delta": 52404224
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6FD7B1B5-B935-4004-945E-92F55F282EB4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/a654cf944f0512b3c5a5af03bd3f9d2617e574b5.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H17G_Cryptex.dmg",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/a654cf944f0512b3c5a5af03bd3f9d2617e574b5.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H17G_Cryptex.dmg",
+      "sha256": "1e28ad4b4f73c2f34be240ecce413457893bcfaae0a2a701f61e2ec9d03fba3f",
+      "bytes": 52428800,
+      "free_delta": 52408320
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/3F33FA58-F5A3-44E5-8844-20B9F08C9E1A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/a654cf944f0512b3c5a5af03bd3f9d2617e574b5.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H17G_Cryptex.dmg",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/a654cf944f0512b3c5a5af03bd3f9d2617e574b5.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H17G_Cryptex.dmg",
+      "sha256": "1e28ad4b4f73c2f34be240ecce413457893bcfaae0a2a701f61e2ec9d03fba3f",
+      "bytes": 52428800,
+      "free_delta": 52412416
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/14E31A4A-BC88-441C-989A-3BA1166C825D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/7caa1276d2966ac9df9aa24bc389e4c3b9e0f1cb.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H15G_Cryptex.dmg",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/7caa1276d2966ac9df9aa24bc389e4c3b9e0f1cb.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H15G_Cryptex.dmg",
+      "sha256": "e82391ca673c7d5f375e604001ff99c6098a6675e7ab6b707fb6a0b562e79d3d",
+      "bytes": 52428800,
+      "free_delta": 52408320
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/F24B1E52-1023-4D31-9A49-1D35DEA9EE8F/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/7caa1276d2966ac9df9aa24bc389e4c3b9e0f1cb.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H15G_Cryptex.dmg",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/7caa1276d2966ac9df9aa24bc389e4c3b9e0f1cb.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H15G_Cryptex.dmg",
+      "sha256": "e82391ca673c7d5f375e604001ff99c6098a6675e7ab6b707fb6a0b562e79d3d",
+      "bytes": 52428800,
+      "free_delta": 52678656
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/C511C68B-645E-4512-A3B8-58E9FFF89436/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/7caa1276d2966ac9df9aa24bc389e4c3b9e0f1cb.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H15G_Cryptex.dmg",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/7caa1276d2966ac9df9aa24bc389e4c3b9e0f1cb.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H15G_Cryptex.dmg",
+      "sha256": "e82391ca673c7d5f375e604001ff99c6098a6675e7ab6b707fb6a0b562e79d3d",
+      "bytes": 52428800,
+      "free_delta": 52383744
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2E6C592E-AE29-404E-9FB7-88E07E36F5F8/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/7caa1276d2966ac9df9aa24bc389e4c3b9e0f1cb.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H15G_Cryptex.dmg",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/7caa1276d2966ac9df9aa24bc389e4c3b9e0f1cb.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H15G_Cryptex.dmg",
+      "sha256": "e82391ca673c7d5f375e604001ff99c6098a6675e7ab6b707fb6a0b562e79d3d",
+      "bytes": 52428800,
+      "free_delta": 52408320
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/EDBE5243-FC9A-4A4F-A745-12763458018D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/7caa1276d2966ac9df9aa24bc389e4c3b9e0f1cb.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H15G_Cryptex.dmg",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Handwriting_Synthesis/purpose_auto/7caa1276d2966ac9df9aa24bc389e4c3b9e0f1cb.asset/AssetData/Restore/UC_FM_HANDWRITING_SYNTHESIS_MULTILINGUAL_GENERIC_GENERIC_H15G_Cryptex.dmg",
+      "sha256": "e82391ca673c7d5f375e604001ff99c6098a6675e7ab6b707fb6a0b562e79d3d",
+      "bytes": 52428800,
+      "free_delta": 52424704
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/8EFDEFC0-C570-4EBD-AD8A-B1919EAE1F2A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "e1fed471abdd3b47d5fadb99353afed1df67fc6247721a009a9da2dc59832852",
+      "bytes": 36824912,
+      "free_delta": 36798464
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/E39BAEE1-2997-42ED-9E05-63164CE90C98/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "e1fed471abdd3b47d5fadb99353afed1df67fc6247721a009a9da2dc59832852",
+      "bytes": 36824912,
+      "free_delta": 36802560
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/93B4E41C-F02C-45B9-B9A8-34A4F7704BBC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "e1fed471abdd3b47d5fadb99353afed1df67fc6247721a009a9da2dc59832852",
+      "bytes": 36824912,
+      "free_delta": 36782080
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6C81520C-D91F-47A0-AE08-C0CB6B161469/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "e1fed471abdd3b47d5fadb99353afed1df67fc6247721a009a9da2dc59832852",
+      "bytes": 36824912,
+      "free_delta": 36810752
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/21E57664-15E6-4514-B421-3AFCB4A3E676/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "e1fed471abdd3b47d5fadb99353afed1df67fc6247721a009a9da2dc59832852",
+      "bytes": 36824912,
+      "free_delta": 36663296
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "e1fed471abdd3b47d5fadb99353afed1df67fc6247721a009a9da2dc59832852",
+      "bytes": 36824912,
+      "free_delta": 36810752
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6FD7B1B5-B935-4004-945E-92F55F282EB4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "e1fed471abdd3b47d5fadb99353afed1df67fc6247721a009a9da2dc59832852",
+      "bytes": 36824912,
+      "free_delta": 20336640
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/14E31A4A-BC88-441C-989A-3BA1166C825D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "e1fed471abdd3b47d5fadb99353afed1df67fc6247721a009a9da2dc59832852",
+      "bytes": 36824912,
+      "free_delta": 36777984
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/F24B1E52-1023-4D31-9A49-1D35DEA9EE8F/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "e1fed471abdd3b47d5fadb99353afed1df67fc6247721a009a9da2dc59832852",
+      "bytes": 36824912,
+      "free_delta": 36818944
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/C511C68B-645E-4512-A3B8-58E9FFF89436/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "e1fed471abdd3b47d5fadb99353afed1df67fc6247721a009a9da2dc59832852",
+      "bytes": 36824912,
+      "free_delta": 35721216
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2E6C592E-AE29-404E-9FB7-88E07E36F5F8/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "e1fed471abdd3b47d5fadb99353afed1df67fc6247721a009a9da2dc59832852",
+      "bytes": 36824912,
+      "free_delta": 36986880
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/7842436A-4E0E-4DD5-BEB3-715A187CA35B/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/2a2da19601a90e397248a23442e9db7b87dbfb6b.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "e1fed471abdd3b47d5fadb99353afed1df67fc6247721a009a9da2dc59832852",
+      "bytes": 36824912,
+      "free_delta": 36773888
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/F3D40B9B-F56F-41D5-B3CA-9431CC0D90B4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/2a2da19601a90e397248a23442e9db7b87dbfb6b.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "e1fed471abdd3b47d5fadb99353afed1df67fc6247721a009a9da2dc59832852",
+      "bytes": 36824912,
+      "free_delta": 36323328
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/03100A57-3D45-4E53-BE26-2C66BD48E694/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/2a2da19601a90e397248a23442e9db7b87dbfb6b.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/cc0e2839cd7fc0e2d252e7508e63d5a1c13ee355.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "e1fed471abdd3b47d5fadb99353afed1df67fc6247721a009a9da2dc59832852",
+      "bytes": 36824912,
+      "free_delta": 36823040
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/8EFDEFC0-C570-4EBD-AD8A-B1919EAE1F2A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "sha256": "43f4ff5ec1fe5f2174c57817f838021a03a787c04b9d8bae5dd5226d9834008a",
+      "bytes": 29853184,
+      "free_delta": 29814784
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/9A0974F2-BEBC-4EBF-8192-B5E29A4EFEF3/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "sha256": "43f4ff5ec1fe5f2174c57817f838021a03a787c04b9d8bae5dd5226d9834008a",
+      "bytes": 29853184,
+      "free_delta": 29827072
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/E39BAEE1-2997-42ED-9E05-63164CE90C98/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "sha256": "43f4ff5ec1fe5f2174c57817f838021a03a787c04b9d8bae5dd5226d9834008a",
+      "bytes": 29853184,
+      "free_delta": 29806592
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/93B4E41C-F02C-45B9-B9A8-34A4F7704BBC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "sha256": "43f4ff5ec1fe5f2174c57817f838021a03a787c04b9d8bae5dd5226d9834008a",
+      "bytes": 29853184,
+      "free_delta": 29839360
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6C81520C-D91F-47A0-AE08-C0CB6B161469/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "sha256": "43f4ff5ec1fe5f2174c57817f838021a03a787c04b9d8bae5dd5226d9834008a",
+      "bytes": 29853184,
+      "free_delta": 29814784
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/21E57664-15E6-4514-B421-3AFCB4A3E676/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "sha256": "43f4ff5ec1fe5f2174c57817f838021a03a787c04b9d8bae5dd5226d9834008a",
+      "bytes": 29853184,
+      "free_delta": 29827072
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "sha256": "43f4ff5ec1fe5f2174c57817f838021a03a787c04b9d8bae5dd5226d9834008a",
+      "bytes": 29853184,
+      "free_delta": 30121984
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6FD7B1B5-B935-4004-945E-92F55F282EB4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "sha256": "43f4ff5ec1fe5f2174c57817f838021a03a787c04b9d8bae5dd5226d9834008a",
+      "bytes": 29853184,
+      "free_delta": 29810688
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/14E31A4A-BC88-441C-989A-3BA1166C825D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "sha256": "43f4ff5ec1fe5f2174c57817f838021a03a787c04b9d8bae5dd5226d9834008a",
+      "bytes": 29853184,
+      "free_delta": 29859840
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2E6C592E-AE29-404E-9FB7-88E07E36F5F8/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "sha256": "43f4ff5ec1fe5f2174c57817f838021a03a787c04b9d8bae5dd5226d9834008a",
+      "bytes": 29853184,
+      "free_delta": 30138368
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/BDCD44B2-4164-46A9-8E2E-1543FE5CB26E/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "sha256": "43f4ff5ec1fe5f2174c57817f838021a03a787c04b9d8bae5dd5226d9834008a",
+      "bytes": 29853184,
+      "free_delta": 29876224
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/7842436A-4E0E-4DD5-BEB3-715A187CA35B/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "sha256": "43f4ff5ec1fe5f2174c57817f838021a03a787c04b9d8bae5dd5226d9834008a",
+      "bytes": 29853184,
+      "free_delta": 29810688
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/F3D40B9B-F56F-41D5-B3CA-9431CC0D90B4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "sha256": "43f4ff5ec1fe5f2174c57817f838021a03a787c04b9d8bae5dd5226d9834008a",
+      "bytes": 29853184,
+      "free_delta": 29839360
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/3F33FA58-F5A3-44E5-8844-20B9F08C9E1A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "sha256": "43f4ff5ec1fe5f2174c57817f838021a03a787c04b9d8bae5dd5226d9834008a",
+      "bytes": 29853184,
+      "free_delta": 29831168
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/03100A57-3D45-4E53-BE26-2C66BD48E694/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/2709CA8C-D112-46DD-8AE4-F5B58867EA8D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_LinguisticData/purpose_auto/57f796c848efd20c889f866a8bcfb611ba28cbdd.asset/AssetData/AssetData/Siri-en.lm/unilm.bundle/unilm_joint.espresso.weights",
+      "sha256": "43f4ff5ec1fe5f2174c57817f838021a03a787c04b9d8bae5dd5226d9834008a",
+      "bytes": 29853184,
+      "free_delta": 29839360
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/9A0974F2-BEBC-4EBF-8192-B5E29A4EFEF3/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/40bc23cab0746d18d9afa65721c825e45b5b1cfa.asset/AssetData/Restore/UC_SIRI_SP_INVOCATION_EN_GB_EN_GB_H18P_Cryptex.dmg",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/8EFDEFC0-C570-4EBD-AD8A-B1919EAE1F2A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/40bc23cab0746d18d9afa65721c825e45b5b1cfa.asset/AssetData/Restore/UC_SIRI_SP_INVOCATION_EN_GB_EN_GB_H18P_Cryptex.dmg",
+      "sha256": "ea6b2b797c4619710e2cbda8ecebb67b0f4e69cee8d248fccfd93686c0b14003",
+      "bytes": 39845888,
+      "free_delta": 39821312
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/E39BAEE1-2997-42ED-9E05-63164CE90C98/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/b5a9c268f7c9077336323456d665148fcc458f1f.asset/AssetData/Restore/UC_SIRI_SP_INVOCATION_EN_GB_EN_GB_IPAD_H17G_Cryptex.dmg",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/b5a9c268f7c9077336323456d665148fcc458f1f.asset/AssetData/Restore/UC_SIRI_SP_INVOCATION_EN_GB_EN_GB_IPAD_H17G_Cryptex.dmg",
+      "sha256": "187861b9cb2bdebfae19b5c4f9a87633745ef00b6aa81d878ac1dea248edba83",
+      "bytes": 39845888,
+      "free_delta": 39813120
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/93B4E41C-F02C-45B9-B9A8-34A4F7704BBC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/b5a9c268f7c9077336323456d665148fcc458f1f.asset/AssetData/Restore/UC_SIRI_SP_INVOCATION_EN_GB_EN_GB_IPAD_H17G_Cryptex.dmg",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/b5a9c268f7c9077336323456d665148fcc458f1f.asset/AssetData/Restore/UC_SIRI_SP_INVOCATION_EN_GB_EN_GB_IPAD_H17G_Cryptex.dmg",
+      "sha256": "187861b9cb2bdebfae19b5c4f9a87633745ef00b6aa81d878ac1dea248edba83",
+      "bytes": 39845888,
+      "free_delta": 39833600
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6C81520C-D91F-47A0-AE08-C0CB6B161469/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/b5a9c268f7c9077336323456d665148fcc458f1f.asset/AssetData/Restore/UC_SIRI_SP_INVOCATION_EN_GB_EN_GB_IPAD_H17G_Cryptex.dmg",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/b5a9c268f7c9077336323456d665148fcc458f1f.asset/AssetData/Restore/UC_SIRI_SP_INVOCATION_EN_GB_EN_GB_IPAD_H17G_Cryptex.dmg",
+      "sha256": "187861b9cb2bdebfae19b5c4f9a87633745ef00b6aa81d878ac1dea248edba83",
+      "bytes": 39845888,
+      "free_delta": 39825408
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/21E57664-15E6-4514-B421-3AFCB4A3E676/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/b5a9c268f7c9077336323456d665148fcc458f1f.asset/AssetData/Restore/UC_SIRI_SP_INVOCATION_EN_GB_EN_GB_IPAD_H17G_Cryptex.dmg",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/b5a9c268f7c9077336323456d665148fcc458f1f.asset/AssetData/Restore/UC_SIRI_SP_INVOCATION_EN_GB_EN_GB_IPAD_H17G_Cryptex.dmg",
+      "sha256": "187861b9cb2bdebfae19b5c4f9a87633745ef00b6aa81d878ac1dea248edba83",
+      "bytes": 39845888,
+      "free_delta": 39817216
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/6FD7B1B5-B935-4004-945E-92F55F282EB4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/b5a9c268f7c9077336323456d665148fcc458f1f.asset/AssetData/Restore/UC_SIRI_SP_INVOCATION_EN_GB_EN_GB_IPAD_H17G_Cryptex.dmg",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_Understanding/purpose_auto/b5a9c268f7c9077336323456d665148fcc458f1f.asset/AssetData/Restore/UC_SIRI_SP_INVOCATION_EN_GB_EN_GB_IPAD_H17G_Cryptex.dmg",
+      "sha256": "187861b9cb2bdebfae19b5c4f9a87633745ef00b6aa81d878ac1dea248edba83",
+      "bytes": 39845888,
+      "free_delta": 39837696
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/7842436A-4E0E-4DD5-BEB3-715A187CA35B/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/6ac70ef7b585771b7bc092795214afcd8d92ad57.asset/AssetData/g2p_seq2seq.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/6ac70ef7b585771b7bc092795214afcd8d92ad57.asset/AssetData/g2p_seq2seq.bin",
+      "sha256": "a61678b6edbfd7d21fa022970f23e109bb51f1605374b166d6528dbd5788667f",
+      "bytes": 33017770,
+      "free_delta": 32206848
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/F3D40B9B-F56F-41D5-B3CA-9431CC0D90B4/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/6ac70ef7b585771b7bc092795214afcd8d92ad57.asset/AssetData/g2p_seq2seq.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/6ac70ef7b585771b7bc092795214afcd8d92ad57.asset/AssetData/g2p_seq2seq.bin",
+      "sha256": "a61678b6edbfd7d21fa022970f23e109bb51f1605374b166d6528dbd5788667f",
+      "bytes": 33017770,
+      "free_delta": 31809536
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/3F33FA58-F5A3-44E5-8844-20B9F08C9E1A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/6ac70ef7b585771b7bc092795214afcd8d92ad57.asset/AssetData/g2p_seq2seq.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/6ac70ef7b585771b7bc092795214afcd8d92ad57.asset/AssetData/g2p_seq2seq.bin",
+      "sha256": "a61678b6edbfd7d21fa022970f23e109bb51f1605374b166d6528dbd5788667f",
+      "bytes": 33017770,
+      "free_delta": 31858688
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/03100A57-3D45-4E53-BE26-2C66BD48E694/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/g2p_seq2seq.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/6ac70ef7b585771b7bc092795214afcd8d92ad57.asset/AssetData/g2p_seq2seq.bin",
+      "sha256": "a61678b6edbfd7d21fa022970f23e109bb51f1605374b166d6528dbd5788667f",
+      "bytes": 33017770,
+      "free_delta": 31862784
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/03100A57-3D45-4E53-BE26-2C66BD48E694/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/6ac70ef7b585771b7bc092795214afcd8d92ad57.asset/AssetData/g2p_seq2seq.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/6ac70ef7b585771b7bc092795214afcd8d92ad57.asset/AssetData/g2p_seq2seq.bin",
+      "sha256": "a61678b6edbfd7d21fa022970f23e109bb51f1605374b166d6528dbd5788667f",
+      "bytes": 33017770,
+      "free_delta": 31866880
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/EDBE5243-FC9A-4A4F-A745-12763458018D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/f5d02414c35111f78a79c8e90d294420a3dc747c.asset/AssetData/g2p_seq2seq.bin",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/6ac70ef7b585771b7bc092795214afcd8d92ad57.asset/AssetData/g2p_seq2seq.bin",
+      "sha256": "a61678b6edbfd7d21fa022970f23e109bb51f1605374b166d6528dbd5788667f",
+      "bytes": 33017770,
+      "free_delta": 31973376
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/9A0974F2-BEBC-4EBF-8192-B5E29A4EFEF3/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/1be7966ba1e641afb4a8a41194fa8daee771bcb2.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/1be7966ba1e641afb4a8a41194fa8daee771bcb2.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "baf3e9325e5dabffa296f2c5bc9db86a261b77588cfb77d9ef91b42b8162366d",
+      "bytes": 30119808,
+      "free_delta": 30089216
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/14E31A4A-BC88-441C-989A-3BA1166C825D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/1be7966ba1e641afb4a8a41194fa8daee771bcb2.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/1be7966ba1e641afb4a8a41194fa8daee771bcb2.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "baf3e9325e5dabffa296f2c5bc9db86a261b77588cfb77d9ef91b42b8162366d",
+      "bytes": 30119808,
+      "free_delta": 30097408
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/F24B1E52-1023-4D31-9A49-1D35DEA9EE8F/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/1be7966ba1e641afb4a8a41194fa8daee771bcb2.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/1be7966ba1e641afb4a8a41194fa8daee771bcb2.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "baf3e9325e5dabffa296f2c5bc9db86a261b77588cfb77d9ef91b42b8162366d",
+      "bytes": 30119808,
+      "free_delta": 30105600
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/C511C68B-645E-4512-A3B8-58E9FFF89436/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/1be7966ba1e641afb4a8a41194fa8daee771bcb2.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/1be7966ba1e641afb4a8a41194fa8daee771bcb2.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "baf3e9325e5dabffa296f2c5bc9db86a261b77588cfb77d9ef91b42b8162366d",
+      "bytes": 30119808,
+      "free_delta": 30105600
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/2E6C592E-AE29-404E-9FB7-88E07E36F5F8/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/1be7966ba1e641afb4a8a41194fa8daee771bcb2.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/1be7966ba1e641afb4a8a41194fa8daee771bcb2.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "baf3e9325e5dabffa296f2c5bc9db86a261b77588cfb77d9ef91b42b8162366d",
+      "bytes": 30119808,
+      "free_delta": 30093312
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/BDCD44B2-4164-46A9-8E2E-1543FE5CB26E/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/1679b28cbaf5a460a7d34492b52161f7935759e3.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/1be7966ba1e641afb4a8a41194fa8daee771bcb2.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "baf3e9325e5dabffa296f2c5bc9db86a261b77588cfb77d9ef91b42b8162366d",
+      "bytes": 30119808,
+      "free_delta": 30101504
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/3F33FA58-F5A3-44E5-8844-20B9F08C9E1A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/1679b28cbaf5a460a7d34492b52161f7935759e3.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/1be7966ba1e641afb4a8a41194fa8daee771bcb2.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "baf3e9325e5dabffa296f2c5bc9db86a261b77588cfb77d9ef91b42b8162366d",
+      "bytes": 30119808,
+      "free_delta": 30113792
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/EDBE5243-FC9A-4A4F-A745-12763458018D/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/1679b28cbaf5a460a7d34492b52161f7935759e3.asset/AssetData/TP/daily_hammer00.fst",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_UnderstandingASRHammer/purpose_auto/1be7966ba1e641afb4a8a41194fa8daee771bcb2.asset/AssetData/TP/daily_hammer00.fst",
+      "sha256": "baf3e9325e5dabffa296f2c5bc9db86a261b77588cfb77d9ef91b42b8162366d",
+      "bytes": 30119808,
+      "free_delta": 30126080
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/8EFDEFC0-C570-4EBD-AD8A-B1919EAE1F2A/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/6ac70ef7b585771b7bc092795214afcd8d92ad57.asset/AssetData/fastspeech2/encoder/model.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/6ac70ef7b585771b7bc092795214afcd8d92ad57.asset/AssetData/fastspeech2/encoder/model.espresso.weights",
+      "sha256": "e5e1fc8010ca473c316922fa903af656ec341b9f6fcbef26745a6acd9033d18f",
+      "bytes": 15363788,
+      "free_delta": 15257600
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/E39BAEE1-2997-42ED-9E05-63164CE90C98/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/6ac70ef7b585771b7bc092795214afcd8d92ad57.asset/AssetData/fastspeech2/encoder/model.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/6ac70ef7b585771b7bc092795214afcd8d92ad57.asset/AssetData/fastspeech2/encoder/model.espresso.weights",
+      "sha256": "e5e1fc8010ca473c316922fa903af656ec341b9f6fcbef26745a6acd9033d18f",
+      "bytes": 15363788,
+      "free_delta": 15269888
+    },
+    {
+      "action": "clone-identical",
+      "category": "sim",
+      "path": "/Users/m1/Library/Developer/CoreSimulator/Devices/93B4E41C-F02C-45B9-B9A8-34A4F7704BBC/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/6ac70ef7b585771b7bc092795214afcd8d92ad57.asset/AssetData/fastspeech2/encoder/model.espresso.weights",
+      "canonical": "/Users/m1/Library/Developer/CoreSimulator/Devices/B5D0058F-9CD4-4C22-AFBD-4E8AA7807F42/data/private/var/MobileAsset/AssetsV2/com_apple_MobileAsset_UAF_Siri_TextToSpeech/purpose_auto/6ac70ef7b585771b7bc092795214afcd8d92ad57.asset/AssetData/fastspeech2/encoder/model.espresso.weights",
+      "sha256": "e5e1fc8010ca473c316922fa903af656ec341b9f6fcbef26745a6acd9033d18f",
+      "bytes": 15363788,
+      "free_delta": 15273984
+    }
+  ],
+  "policySHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "result": {
+    "category": "sim",
+    "files": 180,
+    "logical_bytes": 8563047000,
+    "skipped_errors": 0,
+    "inventory": {
+      "directories_scanned": 122740,
+      "directories_pending": 0,
+      "indexed_files": 758,
+      "generation": 67,
+      "complete": true
+    }
+  },
+  "status": "COMPLETED",
+  "after": 34782687232,
+  "actualFreeDelta": 8135831552,
+  "ended": "2026-12-06T21:08:47.234989+00:00"
+}

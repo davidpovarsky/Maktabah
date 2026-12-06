@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "status": "FAILED_PRESERVED",
+  "started": "2026-12-06T21:16:50.110663+00:00",
+  "freeBefore": 33326628864,
+  "growth": 6442450944,
+  "peerBytes": 0,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/c20c0d8241ff40fe833b9f05.json",
+  "archiveRemote": "archives/cleanup-20261201-x20/phase2/development-server/c4895877438253d72939aa1d.archive",
+  "archiveBytes": 4433119550,
+  "archiveSHA256": "0f32327615302fa46d357205a4df246a2c2fdd344851ac9035dcf06c48ced156",
+  "scope": "recover exact historical provider-oracle files only; no code execution, modified input pack or native acceptance",
+  "archiveVerified": true,
+  "error": "AssertionError(('UNMANIFESTED_MEMBER', 'otzaria-unified-study-release-20261129/provider-oracle/sefaria-legacy'))",
+  "traceback": "Traceback (most recent call last):\n  File \"<stdin>\", line 46, in <module>\nAssertionError: ('UNMANIFESTED_MEMBER', 'otzaria-unified-study-release-20261129/provider-oracle/sefaria-legacy')\n",
+  "ended": "2026-12-06T21:20:00.312827+00:00",
+  "freeAfter": 27776053248
+}

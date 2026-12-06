@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "status": "RUNNING",
+  "started": "2026-12-06T21:26:05.827307+00:00",
+  "freeBefore": 27026509824,
+  "growth": 268435456,
+  "peerBytes": 0,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/4874d4fb4bb3c68e7941a0b9.json",
+  "archiveRemote": "archives/cleanup-20261201-x20/phase2/development-server/c4895877438253d72939aa1d.archive",
+  "archiveBytes": 4433119550,
+  "archiveSHA256": "0f32327615302fa46d357205a4df246a2c2fdd344851ac9035dcf06c48ced156",
+  "scope": "recover exact historical provider-oracle files only; no code execution, modified input pack or native acceptance",
+  "originalReadbackReceiptSHA256": "e13cdd6964e3d0e25e25ce1a49d2fb919ef8b9b0c2dd094e471d4ae5d13539d4",
+  "archiveVerified": true,
+  "archiveDownloadReplayed": false,
+  "directoryMembershipCorrection": "TarInfo directory names omit the archive listing trailing slash; only directory names use that canonical spelling. File membership and all payload hashes remain exact."
+}

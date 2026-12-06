@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+  File "/Users/m1/.local/share/mac-storage/mac_storage.py", line 490, in plan
+    if not w.is_dir() or not within(w,ROOT) or w==ROOT:raise ValueError('workspace must be an existing isolated path under ~/builds')
+ValueError: workspace must be an existing isolated path under ~/builds

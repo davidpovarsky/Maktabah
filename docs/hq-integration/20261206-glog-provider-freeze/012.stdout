@@ -1,0 +1,5 @@
+[otz/continuation-product-next-e4c21e0a 5db750da3] Fix original glog namespace fragments in CocoaPods module generation
+ Date: Sun Dec 6 22:53:37 2026 +0100
+ 6 files changed, 215 insertions(+), 1 deletion(-)
+ create mode 100644 Scripts/CI/glog-textual-headers.rb
+ create mode 100644 Scripts/CI/test-glog-textual-headers.rb

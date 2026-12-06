@@ -1,0 +1,21 @@
+{
+  "release": {
+    "id": 410332048,
+    "tag_name": "otzaria-miniTest10-v6",
+    "created_at": "2026-10-12T07:30:09Z",
+    "published_at": "2026-10-12T07:46:59Z",
+    "draft": false,
+    "prerelease": false,
+    "target_commitish": "fc191523906b08fc57b0a19b29d1c8fef9f2a129"
+  },
+  "asset": {
+    "id": 633067694,
+    "name": "miniTest10-seforim.db.zst",
+    "size": 7774478,
+    "digest": "sha256:e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3",
+    "created_at": "2026-10-12T07:46:55Z",
+    "updated_at": "2026-10-12T07:46:56Z",
+    "content_type": "application/octet-stream",
+    "browser_download_url": "https://github.com/davidpovarsky/Maktabah/releases/download/otzaria-miniTest10-v6/miniTest10-seforim.db.zst"
+  }
+}
