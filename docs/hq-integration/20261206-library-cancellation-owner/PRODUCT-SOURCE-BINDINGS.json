@@ -13,12 +13,12 @@
     {
       "path": "Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
       "beforeSHA256": "70dd24e1ec7c97bc2a137321805ceb2fa06235355ff4962bde8804a796e3d95a",
-      "afterSHA256": "61674914e5dd686d924c5f42727c7e3a8da9a5e381057a1e77bcb22dfc92eb28",
+      "afterSHA256": "c74c2d2ab01321f0bbfcb2fefe61a07b370637ab50a7fa782c537e5648d61a41",
       "beforeBytes": 14139,
-      "afterBytes": 14494
+      "afterBytes": 14504
     }
   ],
-  "diffSHA256": "dd8a6c586bdf596fa2d95555119afd6ff2271b1f6ea9161943255597dbab32c1",
+  "diffSHA256": "ac445abc66d5b426b455c14f4c730670bc9f36d6147f38456804fa48fd18097c",
   "productFiles": 2,
   "adapterChanged": false,
   "nativeExecuted": false,
@@ -39,5 +39,7 @@
       "class": "DOWNSTREAM_OWNED",
       "scope": "Existing library update controller cancellation/progress owner"
     }
-  ]
+  ],
+  "compilerBaselineSource": "f181145e1076df676da8a9b03d7267f41a14fcf9",
+  "rawBaselineCompileStatus": "COMPILE_FAILED;50 NOT_RUN"
 }

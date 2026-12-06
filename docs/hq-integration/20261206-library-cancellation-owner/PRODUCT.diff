@@ -1,5 +1,5 @@
 diff --git a/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift b/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift
-index 5440ae1ad..93bd03180 100644
+index 5440ae1ad..658788257 100644
 --- a/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift
 +++ b/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift
 @@ -27,6 +27,7 @@ final class OtzariaLibraryUpdateController {
@@ -14,9 +14,10 @@ index 5440ae1ad..93bd03180 100644
          canCancel = true
          errorMessage = nil
          progress = nil
+-        installTask = Task {
 +        let generation = UUID()
 +        installProgressGeneration = generation
-         installTask = Task {
++        installTask = Task { [self] in
              var acquiredResourceOwner = false
              defer {
 +                installProgressGeneration = nil

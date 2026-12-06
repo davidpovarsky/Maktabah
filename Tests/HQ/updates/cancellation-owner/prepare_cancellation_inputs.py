@@ -3,7 +3,7 @@
 from pathlib import Path
 import argparse, hashlib, json, subprocess, sys
 
-BASE = "7fb6edf920506a163f27e6a94e6b95f9ef9f3c1f"
+BASE = "f181145e1076df676da8a9b03d7267f41a14fcf9"
 PRODUCT = [
  "Source/UI/iOS/Managers/BootstrapManager.swift",
  "Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",

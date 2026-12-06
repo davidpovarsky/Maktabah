@@ -73,7 +73,7 @@ final class OtzariaLibraryUpdateController {
         progress = nil
         let generation = UUID()
         installProgressGeneration = generation
-        installTask = Task {
+        installTask = Task { [self] in
             var acquiredResourceOwner = false
             defer {
                 installProgressGeneration = nil
