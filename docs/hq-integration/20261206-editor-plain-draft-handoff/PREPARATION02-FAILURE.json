@@ -1,0 +1,9 @@
+{
+  "status": "PREPARATION_FAILED",
+  "error": "{'argv': ['/opt/homebrew/opt/python@3.12/libexec/bin/python3', '-B', '/Users/m1/builds/otz-editor-plain-draft-handoff-e4c21e0a/source/Tests/HQ/unified-editors/plain-draft-handoff/prepare.py', '--root', '/Users/m1/builds/otz-editor-plain-draft-handoff-e4c21e0a/source', '--baseline', 'a1b9b5a8632704e0109f241360d74de777168c9b', '--sdk', '/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/NotebookEditorSDK', '--output', '/Users/m1/builds/otz-editor-plain-draft-handoff-e4c21e0a/source/Tests/HQ/unified-editors/plain-draft-handoff/source-inputs-02'], 'code': 1, 'stdout': '', 'stderr': 'Traceback (most recent call last):\\n  File \"/Users/m1/builds/otz-editor-plain-draft-handoff-e4c21e0a/source/Tests/HQ/unified-editors/plain-draft-handoff/prepare.py\", line 160, in <module>\\n    if __name__==\"__main__\":main()\\n                            ^^^^^^\\n  File \"/Users/m1/builds/otz-editor-plain-draft-handoff-e4c21e0a/source/Tests/HQ/unified-editors/plain-draft-handoff/prepare.py\", line 73, in main\\n    models+=\"\\\\n\\\\n\"+excerpt(\"candidate\",\"Source/LibraryBackend/LibraryBackendModels.swift\",\"enum LibraryBackendID:\")\\n                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\\n  File \"/Users/m1/builds/otz-editor-plain-draft-handoff-e4c21e0a/source/Tests/HQ/unified-editors/plain-draft-handoff/prepare.py\", line 40, in excerpt\\n    text=source(variant,path);start=text.index(marker);opening=text.index(\"{\",start)\\n                                    ^^^^^^^^^^^^^^^^^^\\nValueError: substring not found\\n'}",
+  "commandsPath": "/Users/m1/builds/otz-editor-plain-draft-handoff-e4c21e0a/evidence/source-preparation-02/COMMANDS.json",
+  "nativeRun": false,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/412dd6dab4603a50e6e206a2.json",
+  "ownerPID": 36138,
+  "finished": "2026-12-06T23:41:10.865204+00:00"
+}
