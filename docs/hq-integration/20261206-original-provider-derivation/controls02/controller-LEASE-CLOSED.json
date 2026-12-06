@@ -1,0 +1,21 @@
+{
+  "workspace": "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/intake-controls-controller02",
+  "workspace_lock_key": "a7ca20617d749b605162e857.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "original-provider-intake-controls-e4c21e0a-02",
+  "job_key": "691e47738b4183bc5e3125ab",
+  "package_key": "60a68fee1f3f28e063f71c24",
+  "derived": "/Users/m1/caches/managed/derived/691e47738b4183bc5e3125ab",
+  "sources": "/Users/m1/caches/managed/sources/691e47738b4183bc5e3125ab",
+  "packages": "/Users/m1/caches/managed/packages/60a68fee1f3f28e063f71c24",
+  "state": "finished",
+  "pid": 90503,
+  "child_pid": null,
+  "started": "2026-12-06T22:32:02.630047+00:00",
+  "estimate_incremental_bytes": 0,
+  "before_bytes": 7573291008,
+  "command_kind": "original-source-intake-controls",
+  "finished": "2026-12-06T22:32:27.299390+00:00",
+  "exit_code": 0,
+  "after_bytes": 7542726656
+}

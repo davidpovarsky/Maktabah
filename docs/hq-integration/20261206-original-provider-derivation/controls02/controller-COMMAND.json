@@ -1,0 +1,15 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/source/Tests/HQ/study-layout/original-provider-derivation/test_original_provider_intake.py",
+    "--repo",
+    "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/source",
+    "--output",
+    "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/intake-controls02",
+    "--reuse-initial",
+    "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/intake-controls01/REUSE-QUALIFICATION.json"
+  ],
+  "cwd": "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/source",
+  "source": "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+}

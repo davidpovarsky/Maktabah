@@ -1,0 +1,16 @@
+{
+  "source": "1f9b492cf70a56359a24c1e8e47fd230662fb125",
+  "resultSHA256": "96cac9492be23c99cfd9f6dc8c842b04f7d0d2348df58ffae551d6fc152447f3",
+  "qualifiedBy": {
+    "bytes": 2014,
+    "sha256": "d0347e8303dbbf4651d50bb090acd6cf3370a223f15fae2ededbd1fc03848ca6"
+  },
+  "completedIDs": [
+    "historical_exact_source_reuse",
+    "unchanged_baseline_rejects_current_provider_source",
+    "fresh_real_original_receipt_admits_exact_current_source"
+  ],
+  "originalPredicatesUnchanged": true,
+  "runtimeAndProofInputsUnchanged": true,
+  "replayed": false
+}

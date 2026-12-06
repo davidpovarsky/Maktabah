@@ -36,6 +36,24 @@ DERIVATION-RAW.tgz is9,253,220 bytes / 9a635280e539af0cb60d3466432782338acbde028
 
 The finite18 runtime proof files and six original producer/custody inputs are explicitly listed in the committed intake contract. The three STAGE stderr files are genuine zero-byte files and must remain empty. The tar, archive manifest and this handoff support durable review; they are not runtime admission inputs.
 
-## Remaining verification
+## Completed focused verification
 
-The new intake is a source candidate pending focused original-guard/real-receipt/refusal controls and root review. The production recipe execution above is complete and must not be repeated for those metadata controls. Root owns final integration/freeze; builder owns the original complete application and actual Study22/Embedded gates.
+The actual first controls attempt retained three completed results: historical exact-source compatibility passed, the unchanged old gate correctly refused the current provider source, and the new committed real receipt admitted the actual current source. The attempt then failed before any negative predicate when the isolated sparse Git fixture tried to materialize an unrelated missing promisor blob. That complete FAILED01 result remains under controls01; it is not relabelled as a passing phase.
+
+Only the private fixture commit operation changed to preserve the real borrowed tree identities without fetching unrelated application files. The original three predicate bodies, result policy, all runtime/contract/proof bytes and canonical pack were qualified exactly for reuse. None of those three controls ran again.
+
+At 2026-12-06T22:32:02–22:32:27Z, controls02 executed the 28 remaining refusal cases on exact source 7b8e62030e3504bf0a1ba431310f99b8400e20a5. All 28 passed. The final coverage is 28 fresh cases plus three source-bound reused cases, 31 covered; it is not 31 fresh executions. The positive cleanup check also verified that the private negative fixtures left the actual input checkout and final canonical provider cases unchanged.
+
+The new refusals cover unbound/missing/modified proof, a PASS string without execution, source/raw-input drift, historical output seeding or relabelling, disabled assertions, missing/reordered/failed producer stages, changed stage context/recipe, stale paired handoff, altered original output/audit, unclosed lease or insufficient original disk/RAM admission, failed source-contract/raw-input compatibility, duplicate raw witness omissions, provider/UI/observer object changes, modified actual raw documents/partial digest, and lost original archive custody.
+
+controls02/RESULT.json is 8,496 bytes / c84258f033981f843dfb12292b6a3af6a81cba61dfde4212f98dc50cb33cd5c0. The actual lease 691e47738b4183bc5e3125ab is finished, exit 0, incremental estimate 0 and child_pid null; owner 90503 and child 90510 are terminal. The receipt is 913 bytes / 3dc680f667810fe066c1745ea8b876c868d4057452e44643cc737c3372a7683e. Admission observed 7,573,291,008 bytes free against 4,362,076,160 required and 5,397,495,808 reclaimable RAM against 1 GiB, with no peer leases or observed native compiler.
+
+All three runtime files remain byte-identical to reviewed 129ac4. FINAL-SOURCE-BINDINGS.json records their exact SHA256 values, the complete 27-file runtime input closure, and all seven provider/test object identities equal to the actual 8e7 derivation. The supporting controls and evidence do not change those runtime inputs.
+
+## Final integration and remaining original gates
+
+Root reviewed the full runtime diff and historical/new-route boundaries before these focused controls. Root owns final integration and source freeze. Builder's finite 27-input declaration and immutable closure proof are published separately at 8c36c6c2595a1d5370d22431e21500b75435c5e2; the original LOCAL_RELEASE_INPUTS entries and ordering remain intact.
+
+The actual derivation remains attributed to 8e7f12845a3880c773a8245988d43c6ad681f9c8. The accepted three-file editor-close change 23e7ac72 is outside the seven provider/test objects and may join the final app only while those identities remain exact. No later app source is relabelled as the original derivation run.
+
+Fresh original full application/SDK preparation, hosted Embedded observation, all 19 iPad plus three iPhone Study UI cases, actual workflow/run/attempt/artifact identity, signing, TestFlight upload and actual Chavrusa group availability remain open. This packet grants no native provider, app, UI or distribution acceptance. The production recipes and all already completed component/control receipts must be reused with exact source binding instead of replayed.

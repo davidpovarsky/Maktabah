@@ -1,0 +1,117 @@
+{
+  "source": "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+  "files": {
+    "Scripts/CI/study-original-provider-derivation.inputs.json": {
+      "bytes": 4663,
+      "sha256": "5cf4bb1d351d73579bcd4170c290756d21dbd18a4a12d1811eae55cd78ada48c"
+    },
+    "Scripts/CI/study_layout_source_contract.py": {
+      "bytes": 9765,
+      "sha256": "3adb3849edabfe12b852979c427cac5dfbd992b1070981a76019aa528c7a9413"
+    },
+    "Scripts/CI/study_layout_original_derivation.py": {
+      "bytes": 16926,
+      "sha256": "e1ec45c1bda6778c160fabf3c8b77c077422930610079850499dcd0c19466262"
+    },
+    "Tests/HQ/study-layout/original-provider-derivation/test_original_provider_intake.py": {
+      "bytes": 22690,
+      "sha256": "7f123be98dc9be2b333c63b974ab6c58686018c974ee527b22704b3acb5d1139"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-ADMISSION.json": {
+      "bytes": 2115,
+      "sha256": "15bbc16f7402395dfe9cba0f9ac71ad20a9554bd5902b7700722098bfc0a6eed"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-COMMAND.json": {
+      "bytes": 1091,
+      "sha256": "6dae4e3d294437b2f4577ab447cba065ca5e76c544be2dc8c1bc4b0ac044dc2e"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-LEASE-CLOSED.json": {
+      "bytes": 1010,
+      "sha256": "8b40b763ea452b56c9a64a5a2ebb071022d395cd3601df08c097ab5fa669fca1"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-RESULT.json": {
+      "bytes": 35501,
+      "sha256": "5dfe6ac9ceebefe3d5972c1eae4f514600c4446380572ff87a69b1cb5bd513bb"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json": {
+      "bytes": 35516,
+      "sha256": "5f6a760f73d0dc78b5267313c09a4af7c0248f71d5a4a839bb5faf6b5a1217c1"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json": {
+      "bytes": 8780,
+      "sha256": "fb7b698e301568a623361e908214b0efae279f1997d31436da162c2fd1e3602b"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/RAW-INPUT-APPLICABILITY.json": {
+      "bytes": 54664,
+      "sha256": "2f4ca887a237e37e39447f8ed47833e9295385f8a6d5dc949eb1a1b927124913"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/RECIPE-REVIEW.json": {
+      "bytes": 11852,
+      "sha256": "6432631f552be33e288fa0c57fb7836e97defb42c96414be8a11a8789590dada"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-01-CONTEXT.json": {
+      "bytes": 1673,
+      "sha256": "7cc62f2ca5c585dfccf337c9042996cc8dedcca70c646a799a7d53bff2f8518a"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-01-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-01-STDOUT.json": {
+      "bytes": 472,
+      "sha256": "9a26713d5d36bcabc2ed5d8df35a99d6f0502eca7382390b283129e984736d48"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-02-CONTEXT.json": {
+      "bytes": 1686,
+      "sha256": "651348fac0f15c978996a8b5f0efb0cbb2f97078717eaf6d67664135b3ef14ca"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-02-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-02-STDOUT.json": {
+      "bytes": 706,
+      "sha256": "7ba5f74dea7670a31d3ce0eb9d27b4a02e05e54553ef00fdfe91b152d7e4a914"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-03-CONTEXT.json": {
+      "bytes": 1686,
+      "sha256": "b3934e7b8599fc37fca2870b759c9f5f2af993a609e7a7c3bdf974c1da9f9094"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-03-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-03-STDOUT.json": {
+      "bytes": 2707,
+      "sha256": "0103e284def785ab853eb257f4e4026ca9868a104ebaa6da81247f005fa06cdf"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json": {
+      "bytes": 17794,
+      "sha256": "7aaf5121a73b2b1cac7b2b896094ca98cf8ff304d7b676c7cc249cd0be567bc6"
+    },
+    "Tests/HQ/study-layout/original-provider-derivation/prepare_original_recipe_review.py": {
+      "bytes": 9407,
+      "sha256": "955bd2dfb58386edac41ce5afdc089c833959cf7b7b3018b4e5634b7a5e01029"
+    },
+    "Tests/HQ/study-layout/original-provider-derivation/recipes/source-inputs/extended-original/derive_original_extended_oracle.py": {
+      "bytes": 17226,
+      "sha256": "d0510c18818e6f2208937b00dac7c132f337979ce1f76851b31f69acb36396e7"
+    },
+    "Tests/HQ/study-layout/original-provider-derivation/recipes/source-inputs/extended-original/paired-mode/derive_original_paired_mode_oracle.py": {
+      "bytes": 6539,
+      "sha256": "a21d9366731c2c4dc216a405d476b93466648cd54fc88ddb1e5dee734dcdf873"
+    },
+    "Tests/HQ/study-layout/original-provider-derivation/recipes/source-inputs/extended-final-flat-46ff0188/seal_final_original_provider_pack.py": {
+      "bytes": 12485,
+      "sha256": "a080b0b244d3efb1ad40543a68245fbdfc6fd6bfd3553794805de1ee2d8f09eb"
+    },
+    "Tests/HQ/study-layout/original-provider-derivation/ORIGINAL-CUSTODY.json": {
+      "bytes": 1737,
+      "sha256": "f1c02ccea5b4a5fe7f37c82aff51d6f91a944d8a60508aaa3161f5498a1525f2"
+    },
+    "Tests/HQ/study-layout/original-provider-derivation/run_original_provider_derivation.py": {
+      "bytes": 14423,
+      "sha256": "dfb56d67588909fb75861142b3cd7f13752e1d4ad0c6c388cf979de8ce99df19"
+    }
+  }
+}

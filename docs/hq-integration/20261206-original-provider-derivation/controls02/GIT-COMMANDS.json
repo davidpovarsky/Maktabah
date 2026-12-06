@@ -1,0 +1,2385 @@
+[
+  {
+    "argv": [
+      "git",
+      "clone",
+      "--shared",
+      "--no-checkout",
+      "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/source",
+      "/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/intake-controls02/fixture"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "Cloning into '/Users/m1/builds/otz-study-original-provider-derivation-e4c21e0a/intake-controls02/fixture'...\ndone.\n"
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "set",
+      "--no-cone",
+      "/Scripts/CI/study_layout_source_contract.py",
+      "/Scripts/CI/study_layout_original_derivation.py",
+      "/Scripts/CI/study-original-provider-derivation.inputs.json",
+      "/Tests/HQ/study-layout/original-provider-derivation/",
+      "/docs/hq-integration/20261206-original-provider-derivation/"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "checkout",
+      "--detach",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": "error: invalid object 100644 81f212ef989647ac89a2a9b2326d0cff686a1058 for 'Scripts/CI/fixtures/miniapps-original-unbound-graph.inputs.json'\nerror: invalid object 100644 81f212ef989647ac89a2a9b2326d0cff686a1058 for 'Scripts/CI/fixtures/miniapps-original-unbound-graph.inputs.json'\nHEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n"
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "d292ef11133ed063b271d043862cbcaa0f4cb96f\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "d292ef11133ed063b271d043862cbcaa0f4cb96f",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: unbound_contract_refused"
+    ],
+    "exit": 0,
+    "stdout": "82422327463854f0d00f78651ba5a3f4cadfae25\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "82422327463854f0d00f78651ba5a3f4cadfae25",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "fcc007fad513f4c61a2bf5b19ec3dcb6bf299d99\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "fcc007fad513f4c61a2bf5b19ec3dcb6bf299d99",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: missing_proof_closure_refused"
+    ],
+    "exit": 0,
+    "stdout": "d4b343292f85186792060aa34889865176f7015b\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "d4b343292f85186792060aa34889865176f7015b",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "846ee0d5b8c8befdfdf43b514bff50902edb9260\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "846ee0d5b8c8befdfdf43b514bff50902edb9260",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: pass_string_is_not_execution"
+    ],
+    "exit": 0,
+    "stdout": "37d79c907a8414d32828e1dadd85aeeca04d936e\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "37d79c907a8414d32828e1dadd85aeeca04d936e",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "0c1108e05c72c40e72afcb96a83eac5faf07fd52\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "0c1108e05c72c40e72afcb96a83eac5faf07fd52",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: source_after_drift_refused"
+    ],
+    "exit": 0,
+    "stdout": "f93e6eb813280a0beabd48c76f67ad0c59dcb82f\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "f93e6eb813280a0beabd48c76f67ad0c59dcb82f",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "e2e35cb2c1a8fc2b73325b14a504e316d149202d\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "e2e35cb2c1a8fc2b73325b14a504e316d149202d",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: historical_derived_seed_refused"
+    ],
+    "exit": 0,
+    "stdout": "d150f272d78c5f45f9d0b454ca839281f717cfce\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "d150f272d78c5f45f9d0b454ca839281f717cfce",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "eda2d0a1e7bb450e806ef78724b58f0e013e8078\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "eda2d0a1e7bb450e806ef78724b58f0e013e8078",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: historical_relabel_refused"
+    ],
+    "exit": 0,
+    "stdout": "9d989f4f20d8037857570bee8e95c8b94bc51daa\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "9d989f4f20d8037857570bee8e95c8b94bc51daa",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "fd907e9e334727b9600e5a46430b9b72b7b38fab\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "fd907e9e334727b9600e5a46430b9b72b7b38fab",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: optimized_asserts_refused"
+    ],
+    "exit": 0,
+    "stdout": "4a6c680c82edf916093f8224157488313ac54ae5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "4a6c680c82edf916093f8224157488313ac54ae5",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "2f2d70979030cbe134b3515f09b1943bb704babc\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "2f2d70979030cbe134b3515f09b1943bb704babc",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: raw_input_after_drift_refused"
+    ],
+    "exit": 0,
+    "stdout": "186760820ccb6026083580dff15e1b67ea945ec3\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "186760820ccb6026083580dff15e1b67ea945ec3",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "36d015ad206963df12c81d2ab7286a183014ef66\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "36d015ad206963df12c81d2ab7286a183014ef66",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: missing_original_stage_refused"
+    ],
+    "exit": 0,
+    "stdout": "ac3e53e00ead4a3b22048d2f5cdaf037984dc288\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "ac3e53e00ead4a3b22048d2f5cdaf037984dc288",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "dbe7831d2b0818e1a4b80d21cf7eab82a2e345b3\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "dbe7831d2b0818e1a4b80d21cf7eab82a2e345b3",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: original_stage_order_refused"
+    ],
+    "exit": 0,
+    "stdout": "1499d1a0722931e4791d9f88d1c576fd1d7aad3c\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "1499d1a0722931e4791d9f88d1c576fd1d7aad3c",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "f175d9847c85cb59d8d78c60f5da32c44da0d0a7\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "f175d9847c85cb59d8d78c60f5da32c44da0d0a7",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: failed_stage_cannot_claim_pass"
+    ],
+    "exit": 0,
+    "stdout": "e70ac4088c660b8cdeb4d229f6521c27e9aac7de\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "e70ac4088c660b8cdeb4d229f6521c27e9aac7de",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "92502df93fa1fe031899c876f233e395f893c4ed\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "92502df93fa1fe031899c876f233e395f893c4ed",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: changed_child_context_refused"
+    ],
+    "exit": 0,
+    "stdout": "35835aab0f99b9a70c8d17a899855750ba3485d4\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "35835aab0f99b9a70c8d17a899855750ba3485d4",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "5c0576158c56726dad807dbeb9b1e492cd34c482\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "5c0576158c56726dad807dbeb9b1e492cd34c482",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: changed_original_recipe_refused"
+    ],
+    "exit": 0,
+    "stdout": "d603ad8ce1d059af346e0906370211c8efcf7509\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "d603ad8ce1d059af346e0906370211c8efcf7509",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "920d0c1b4c7ac7bcedea3bd5cce9d8392b02c48e\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "920d0c1b4c7ac7bcedea3bd5cce9d8392b02c48e",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: old_paired_handoff_refused"
+    ],
+    "exit": 0,
+    "stdout": "2cca444c6e933a78c444cd448ab7b56a5942265d\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "2cca444c6e933a78c444cd448ab7b56a5942265d",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "567a340f7d278d60cd0799f04d0de75a90ceec7e\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "567a340f7d278d60cd0799f04d0de75a90ceec7e",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: changed_original_sealer_output_refused"
+    ],
+    "exit": 0,
+    "stdout": "f03ecb5e87fb179c2e86c375f5867ecb9eb6340f\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "f03ecb5e87fb179c2e86c375f5867ecb9eb6340f",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "5331127de7896d02889d7bbbec5e6071363836ab\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "5331127de7896d02889d7bbbec5e6071363836ab",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: unclosed_actual_lease_refused"
+    ],
+    "exit": 0,
+    "stdout": "e775fb10835d5c3295a855adbea9eeb3825b4a41\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "e775fb10835d5c3295a855adbea9eeb3825b4a41",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "04099758c28050fefc979e3764aeac55cbdb69da\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "04099758c28050fefc979e3764aeac55cbdb69da",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: insufficient_original_disk_margin_refused"
+    ],
+    "exit": 0,
+    "stdout": "5d29d1ee5075b2df6ef71c6d576a28f0a29dceab\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "5d29d1ee5075b2df6ef71c6d576a28f0a29dceab",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "4e3c8622f066bef20f3073c363c6216e133a2c55\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "4e3c8622f066bef20f3073c363c6216e133a2c55",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: insufficient_original_ram_margin_refused"
+    ],
+    "exit": 0,
+    "stdout": "8a745a426f3368560a4176a81870deee6e6a00c2\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "8a745a426f3368560a4176a81870deee6e6a00c2",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "e42fa5f1d6aee0545772e7d70bed1cbf5f5c1e1a\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "e42fa5f1d6aee0545772e7d70bed1cbf5f5c1e1a",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: source_contract_failure_refused"
+    ],
+    "exit": 0,
+    "stdout": "b2e64931b4d22697a2ddeb08b6ba9d1a5d705581\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "b2e64931b4d22697a2ddeb08b6ba9d1a5d705581",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "b202ce3f47ee6178d83979d9d43c2adbb1524168\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "b202ce3f47ee6178d83979d9d43c2adbb1524168",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: actual_input_compatibility_delta_refused"
+    ],
+    "exit": 0,
+    "stdout": "bde5d43c4ca86baaa20802ce822ebc3cad1a548c\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "bde5d43c4ca86baaa20802ce822ebc3cad1a548c",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "4c988b239afbee68e5cbf96a145aa92e02901aa5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "4c988b239afbee68e5cbf96a145aa92e02901aa5",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: duplicate_input_witness_cannot_omit_row"
+    ],
+    "exit": 0,
+    "stdout": "3e74418b5e87d49f6b8708937df61e335ca94eab\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "3e74418b5e87d49f6b8708937df61e335ca94eab",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "096b6a4375132f467c7aa937784b3061a716521c\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "096b6a4375132f467c7aa937784b3061a716521c",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: changed_provider_object_refused"
+    ],
+    "exit": 0,
+    "stdout": "4490107eeccacca366533aaf4bf96e2208545b6a\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "4490107eeccacca366533aaf4bf96e2208545b6a",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "a493e7b7fccc0c34cea5c7ef56327135ed26ed90\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "a493e7b7fccc0c34cea5c7ef56327135ed26ed90",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: changed_ui_test_object_refused"
+    ],
+    "exit": 0,
+    "stdout": "2032dfe29bf45b2ebae61772715721c35cb27335\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "2032dfe29bf45b2ebae61772715721c35cb27335",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "afc1851840fdf6e22cceab143c5bce611e8e9081\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "afc1851840fdf6e22cceab143c5bce611e8e9081",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: changed_observer_object_refused"
+    ],
+    "exit": 0,
+    "stdout": "495acb5e0d4692b791e6adff262913c4e94618c0\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "495acb5e0d4692b791e6adff262913c4e94618c0",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "add",
+      "--sparse",
+      "--all"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "write-tree",
+      "--missing-ok"
+    ],
+    "exit": 0,
+    "stdout": "30d8bd80905da9f691239e7c7b0f7531ecad25ad\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "HEAD"
+    ],
+    "exit": 0,
+    "stdout": "7b8e62030e3504bf0a1ba431310f99b8400e20a5\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "-c",
+      "commit.gpgsign=false",
+      "commit-tree",
+      "30d8bd80905da9f691239e7c7b0f7531ecad25ad",
+      "-p",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5",
+      "-m",
+      "Private invalid intake fixture: archive_custody_drift_refused"
+    ],
+    "exit": 0,
+    "stdout": "4b64e931935014d9650243e14e9fa884c35edd98\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "update-ref",
+      "HEAD",
+      "4b64e931935014d9650243e14e9fa884c35edd98",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "reset",
+      "--hard",
+      "7b8e62030e3504bf0a1ba431310f99b8400e20a5"
+    ],
+    "exit": 0,
+    "stdout": "HEAD is now at 7b8e62030 Preserve initial intake results and continue sparse Git refusal fixtures\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "sparse-checkout",
+      "reapply"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "status",
+      "--porcelain"
+    ],
+    "exit": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+]
