@@ -15,6 +15,7 @@ import shutil
 import subprocess
 import sys
 import tarfile
+import textwrap
 import time
 
 def sha(raw):
@@ -28,6 +29,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", required=True, type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--reuse-initial", type=Path)
     args = parser.parse_args()
     repo = args.repo.resolve(strict=True)
     out = args.output.absolute()
@@ -147,21 +149,86 @@ def main():
         mutator()
         if commit:
             git("add", "--sparse", "--all")
-            git("commit", "-m", "Private invalid intake fixture: " + name)
+            # The real source repository is a partial clone. Preserve its
+            # existing borrowed tree/blob identities without hydrating unrelated
+            # application files merely to commit an isolated metadata fixture.
+            tree = git("write-tree", "--missing-ok")
+            previous = git("rev-parse", "HEAD")
+            commit = git("-c", "commit.gpgsign=false", "commit-tree", tree, "-p", previous,
+                         "-m", "Private invalid intake fixture: " + name)
+            git("update-ref", "HEAD", commit, previous)
         observe(name, lambda: candidate.original_pack(partial, fixture), message)
+    reused_count = 0
+    def reuse_initial():
+        nonlocal reused_count
+        qualification_path = args.reuse_initial.resolve(strict=True)
+        qualification = json.loads(qualification_path.read_text())
+        prior = qualification_path.parent
+        result_raw = (prior / "RESULT.json").read_bytes()
+        inputs_raw = (prior / "INPUTS.json").read_bytes()
+        require(qualification.get("kind") == "EXACT_COMPLETED_INTAKE_CONTROL_REUSE"
+                and qualification.get("originalFailedResultPreserved") is True
+                and qualification.get("allActualInputBytesStillEqual") is True
+                and {"bytes": len(result_raw), "sha256": sha(result_raw)} == qualification["result"]
+                and {"bytes": len(inputs_raw), "sha256": sha(inputs_raw)} == qualification["inputs"],
+                "Missing exact completed-control reuse qualification")
+        old_result, old_inputs = json.loads(result_raw), json.loads(inputs_raw)
+        ids = ["historical_exact_source_reuse", "unchanged_baseline_rejects_current_provider_source",
+               "fresh_real_original_receipt_admits_exact_current_source"]
+        require(old_result.get("status") == "FAILED_INTAKE_CONTROLS_PRESERVED"
+                and [x["id"] for x in old_result["cases"]] == ids
+                and [x["status"] for x in old_result["cases"]] == ["PASS", "PASS_EXPECTED_REFUSAL", "PASS"]
+                and qualification["completedIDs"] == ids
+                and old_result["source"] == old_inputs["source"] == qualification["source"],
+                "Only the three completed original controls may be reused")
+        test_path = str(Path(__file__).resolve().relative_to(repo))
+        require(set(old_inputs["files"]) == set(inputs), "Changed completed-control input closure")
+        for name, witness in old_inputs["files"].items():
+            if name != test_path:
+                require(inputs[name] == witness, "Changed completed-control runtime/proof input: " + name)
+        previous_source = subprocess.check_output(
+            ["git", "show", old_inputs["source"] + ":" + test_path], cwd=repo)
+        require(sha(previous_source) == old_inputs["files"][test_path]["sha256"],
+                "Original completed control source changed")
+        def initial_block(raw):
+            lines = raw.decode().splitlines()
+            starts = [i for i, line in enumerate(lines) if line.lstrip().startswith(
+                'git("checkout", "--detach", "46ff01884809489a7f046f8c2c6ee712da23431b")')]
+            ends = [i for i, line in enumerate(lines) if line.lstrip().startswith(
+                'require(admitted[2] == bound["providerObjects"], "Fresh intake did not retain all seven objects")')]
+            require(len(starts) == len(ends) == 1 and starts[0] < ends[0], "Original initial predicate boundary differs")
+            return textwrap.dedent("\n".join(lines[starts[0]:ends[0] + 1]))
+        current_source = Path(__file__).read_bytes()
+        require(initial_block(previous_source) == initial_block(current_source),
+                "A completed original predicate changed")
+        def observe_body(raw):
+            text = raw.decode()
+            return text[text.index("    def observe("):text.index("    def reset():")]
+        require(observe_body(previous_source) == observe_body(current_source),
+                "Completed original result/assertion policy changed")
+        results.extend({**entry, "reusedFromResultSHA256": sha(result_raw)} for entry in old_result["cases"])
+        reused_count = len(ids)
+        (out / "REUSED-INITIAL-CONTROLS.json").write_text(json.dumps({
+            "source": old_inputs["source"], "resultSHA256": sha(result_raw),
+            "qualifiedBy": {"bytes": qualification_path.stat().st_size, "sha256": sha(qualification_path.read_bytes())},
+            "completedIDs": ids, "originalPredicatesUnchanged": True,
+            "runtimeAndProofInputsUnchanged": True, "replayed": False}, indent=2) + "\n")
     started = time.monotonic()
     try:
-        git("checkout", "--detach", "46ff01884809489a7f046f8c2c6ee712da23431b")
-        historical = observe("historical_exact_source_reuse", lambda: candidate.original_pack(partial, fixture))
-        require(len(historical[0]["cases"]) == 2, "Historical provider count changed")
-        git("checkout", "--detach", expected)
-        observe("unchanged_baseline_rejects_current_provider_source",
-                lambda: baseline.original_pack(partial, fixture),
-                "Original provider or Study acceptance source changed; rederive")
-        admitted = observe("fresh_real_original_receipt_admits_exact_current_source",
-                           lambda: candidate.original_pack(partial, fixture))
-        require(admitted[0] == historical[0], "Fresh route changed canonical original cases")
-        require(admitted[2] == bound["providerObjects"], "Fresh intake did not retain all seven objects")
+        if args.reuse_initial:
+            reuse_initial()
+        else:
+            git("checkout", "--detach", "46ff01884809489a7f046f8c2c6ee712da23431b")
+            historical = observe("historical_exact_source_reuse", lambda: candidate.original_pack(partial, fixture))
+            require(len(historical[0]["cases"]) == 2, "Historical provider count changed")
+            git("checkout", "--detach", expected)
+            observe("unchanged_baseline_rejects_current_provider_source",
+                    lambda: baseline.original_pack(partial, fixture),
+                    "Original provider or Study acceptance source changed; rederive")
+            admitted = observe("fresh_real_original_receipt_admits_exact_current_source",
+                               lambda: candidate.original_pack(partial, fixture))
+            require(admitted[0] == historical[0], "Fresh route changed canonical original cases")
+            require(admitted[2] == bound["providerObjects"], "Fresh intake did not retain all seven objects")
         negative("unbound_contract_refused", lambda: change_contract(lambda c: c.__setitem__("status", "UNBOUND")),
                  "fresh contract is UNBOUND")
         negative("missing_proof_closure_refused",
@@ -262,7 +329,7 @@ def main():
                  lambda: change_proof("ORIGINAL-CUSTODY-RECOVERY.json", lambda p: p.__setitem__("archiveSHA256", "0" * 64)),
                  "authenticated original source custody")
         reset()
-        require(candidate.original_pack(partial, fixture)[0] == admitted[0],
+        require(candidate.original_pack(partial, fixture)[0] == json.loads(partial.read_bytes()),
                 "Private refusal controls altered the actual accepted input")
         require(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip() == expected
                 and not subprocess.check_output(["git", "status", "--porcelain"], cwd=repo, text=True).strip(),
@@ -276,12 +343,14 @@ def main():
         status = "FAILED_INTAKE_CONTROLS_PRESERVED"
         error = {"type": type(failure).__name__, "message": str(failure)}
     report = {"status": status, "source": expected, "seconds": time.monotonic() - started,
-              "cases": results, "passed": len(results), "error": error,
+              "cases": results, "passed": len(results), "freshCases": len(results) - reused_count,
+              "reusedCases": reused_count, "error": error,
               "actualOriginalRecipeReplayed": False, "nativeUIAcceptance": False,
               "boundary": "Actual frozen Git objects, original baseline and real derivation receipt/pack. Invalid metadata is intentionally committed only in the private fixture; no such proof is a production contract."}
     (out / "GIT-COMMANDS.json").write_text(json.dumps(git_log, indent=2) + "\n")
     (out / "RESULT.json").write_text(json.dumps(report, ensure_ascii=False, sort_keys=True, indent=2) + "\n")
-    print(json.dumps({"status": status, "source": expected, "cases": len(results), "error": error,
+    print(json.dumps({"status": status, "source": expected, "cases": len(results), "freshCases": len(results) - reused_count,
+                      "reusedCases": reused_count, "error": error,
                       "seconds": report["seconds"], "nativeUIAcceptance": False}))
     if error:
         raise SystemExit(1)

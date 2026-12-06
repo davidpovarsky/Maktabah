@@ -1,0 +1,48 @@
+{
+  "actualOriginalPackFilesStillEqual": [
+    "Ramban-on-Genesis-1-v3.json",
+    "Ramban-on-Genesis-1-v3.json.receipt.json",
+    "Sforno-on-Genesis-1-v3.json",
+    "Sforno-on-Genesis-1-v3.json.receipt.json",
+    "original-provider-pack-audit.json",
+    "otzaria-28-2143-raw.txt",
+    "otzaria-28-2183-raw.txt",
+    "otzaria-3276-756-raw.txt",
+    "otzaria-3276-774-raw.txt",
+    "otzaria-extended-selected-source-proof.json",
+    "otzaria-full-canonical-paragraph-scan.json",
+    "otzaria-official-archive-receipt.json",
+    "otzaria-official-miniTest10.db.zst",
+    "otzaria-psalms-119-original-relationship-counts.json",
+    "otzaria-selected-source-proof.json",
+    "partial-original-provider-cases-extended-native.json",
+    "seal_final_original_provider_pack.py",
+    "sefaria-Exodus-index.json",
+    "sefaria-Genesis-1-related-receipt.json",
+    "sefaria-Genesis-1-related.json.gz",
+    "sefaria-Genesis-1-v3.json",
+    "sefaria-Rashi-on-Genesis-1-v3.json",
+    "sefaria-extended-selected-source-proof.json",
+    "sefaria-ramban-both-original-witness.json",
+    "sefaria-selected-source-proof.json"
+  ],
+  "allActualInputBytesStillEqual": true,
+  "at": "2026-12-06T22:29:37.906377+00:00",
+  "completedIDs": [
+    "historical_exact_source_reuse",
+    "unchanged_baseline_rejects_current_provider_source",
+    "fresh_real_original_receipt_admits_exact_current_source"
+  ],
+  "inputs": {
+    "bytes": 5786,
+    "sha256": "1fe47c3d37f48f91d00500f1770700407e48295461f6e9111f9c56b3bacb020d"
+  },
+  "kind": "EXACT_COMPLETED_INTAKE_CONTROL_REUSE",
+  "originalFailedResultPreserved": true,
+  "reason": "Only private sparse borrowed-object fixture commit failed after these three completed controls; all runtime/contract/proof/input bytes and canonical pack remain exact. New fixture setup must preserve these original control predicates.",
+  "result": {
+    "bytes": 1187,
+    "sha256": "96cac9492be23c99cfd9f6dc8c842b04f7d0d2348df58ffae551d6fc152447f3"
+  },
+  "source": "1f9b492cf70a56359a24c1e8e47fd230662fb125"
+}
