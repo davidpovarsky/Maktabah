@@ -66,7 +66,8 @@ LOCAL_RELEASE_INPUTS = [
     "Scripts/CI/original_editor_application_ownership.py",
     "Scripts/CI/local-application-sdk-ownership-review-f34d0ffe.json",
     "Scripts/CI/prepared_native_host_source.py",
-    "Scripts/CI/original_expo_provider_generation.py"
+    "Scripts/CI/original_expo_provider_generation.py",
+    "Scripts/CI/glog-textual-headers.rb"
 ]
 
 
