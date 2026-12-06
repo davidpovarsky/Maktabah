@@ -1,4 +1,5 @@
 require_relative 'Scripts/CI/system-extension-pods'
+require_relative 'Scripts/CI/glog-textual-headers'
 
 ENV['RCT_NEW_ARCH_ENABLED'] = '1'
 

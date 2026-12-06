@@ -245,6 +245,28 @@ class PreparedControls(unittest.TestCase):
     def verify(self):
         return H.verify(self.f.root, self.f.config, self.f.report)
 
+    def test_glog_modulemap_producer_identity_is_required(self):
+        import ast
+        name = "Scripts/CI/glog-textual-headers.rb"
+        self.assertIn(name, H.PRODUCERS)
+        module = ast.parse((CI / "reviewed_selected15_vendor.py").read_text())
+        local_inputs = next(ast.literal_eval(node.value) for node in module.body
+            if isinstance(node, ast.Assign) and any(isinstance(target, ast.Name)
+                and target.id == "LOCAL_RELEASE_INPUTS" for target in node.targets))
+        self.assertIn(name, local_inputs)
+        self.capture()
+        self.verify()
+        path = self.f.root / name
+        raw = path.read_bytes()
+        path.write_bytes(raw + b"\n# changed producer\n")
+        with self.assertRaisesRegex(RuntimeError, "Prepared producer source changed"):
+            self.verify()
+        path.write_bytes(raw)
+        path.unlink()
+        with self.assertRaisesRegex(RuntimeError, "Missing or aliased original prepared input"):
+            self.verify()
+        path.write_bytes(raw)
+
     def test_exact_original_outputs_and_failed_parent_stay_source_only(self):
         self.capture()
         self.assertEqual(self.verify(), {(" M " if p in H.TRACKED else "?? ") + p for p in H.OUTPUTS})
