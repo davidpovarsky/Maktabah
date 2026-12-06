@@ -1,0 +1,14 @@
+{
+  "exit_code": 0,
+  "finished": "2026-12-06T15:23:35.864262+00:00",
+  "job_key": "fa19cdcfe31e73fa1ce040bf",
+  "stdout": "{\"status\": \"PASS\", \"passed\": 19, \"failed\": 0, \"errors\": 0, \"inputs_unchanged_after\": true}\n",
+  "stderr": "swift-driver version: 1.168.6 ",
+  "admission": {
+    "at": "2026-12-06T15:23:27.116668+00:00",
+    "free_bytes": 94367166464,
+    "required_bytes": 4831838208,
+    "own_bytes": 536870912,
+    "peers": []
+  }
+}

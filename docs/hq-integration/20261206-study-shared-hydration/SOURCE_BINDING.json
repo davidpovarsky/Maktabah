@@ -1,0 +1,45 @@
+{
+  "base": "08452d5555c32108d2fe3a38910d0d52f61931d7",
+  "branch": "otz/reader-study-hydration-e4c21e0a",
+  "agent": "agent-69e8654096394960a9f1833212c332a2",
+  "heartbeat_run": "chat-f4046fd35a024306a732c0e3d5c12272",
+  "production_inputs": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "bytes": 32419,
+      "compiled_copy": "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/LibraryBackendModels.swift"
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "bytes": 9146,
+      "compiled_copy": "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/LibraryBackendProtocols.swift"
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "bytes": 15510,
+      "compiled_copy": "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/SefariaModels.swift"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "sha256": "235520d7d9d2e9926055f1bb550e87f21a68237c2fdaf28c19cd5cc2f9487d1a",
+      "bytes": 11729,
+      "compiled_copy": "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/LibraryStudyModels.swift"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift": {
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848",
+      "bytes": 12693,
+      "compiled_copy": "/Users/m1/builds/otz-reader-study-e4c21e0a/candidate01/inputs/LibraryStudyRepository.swift"
+    }
+  },
+  "native_job_ids": {
+    "rejected_wrapper": "job_055488bc1213",
+    "red": "job_22be17b4bb80",
+    "green": "job_1fc471e7906c"
+  },
+  "total_green_assertions": 111,
+  "baseline_fixture_sha256": "69113da1b00b1a10c86ae7bce6a0f0d2881ec79c313edffd8af4ac23cd3bab47",
+  "candidate_fixture_sha256": "69113da1b00b1a10c86ae7bce6a0f0d2881ec79c313edffd8af4ac23cd3bab47",
+  "unchanged_existing_text_fixture_sha256": "f0ed6ec61efd2419d04ea1bba24fe2e1305d8882088a5eee7cd1ed8eeb87b75a",
+  "app_runtime_executed": false,
+  "provider_runtime_executed": false,
+  "physical_device_executed": false
+}

@@ -1,0 +1,22 @@
+[
+  "python3",
+  "/Users/m1/.local/share/mac-storage/mac_storage.py",
+  "build",
+  "--workspace",
+  "/Users/m1/builds/otz-reader-study-e4c21e0a/source",
+  "--project",
+  "Maktabah",
+  "--profile",
+  "study-hydration-e4c21e0a",
+  "--need-gib",
+  "0.5",
+  "--margin-gib",
+  "4",
+  "--",
+  "python3",
+  "Tests/HQ/study-layout/study_shared_hydration_checks.py",
+  "--source-ref",
+  "08452d5555c32108d2fe3a38910d0d52f61931d7",
+  "--output",
+  "/Users/m1/builds/otz-reader-study-e4c21e0a/baseline01"
+]

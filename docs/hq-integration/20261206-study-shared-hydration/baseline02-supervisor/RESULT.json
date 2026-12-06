@@ -1,0 +1,20 @@
+{
+  "exit_code": 1,
+  "finished": "2026-12-06T15:22:40.272674+00:00",
+  "job_key": "92f054b74102d0536df9b08a",
+  "stdout": "{\"status\": \"FAIL\", \"passed\": 4, \"failed\": 8, \"errors\": 0, \"inputs_unchanged_after\": true}\n",
+  "stderr": "swift-driver version: 1.168.6 ",
+  "admission": {
+    "at": "2026-12-06T15:22:34.134879+00:00",
+    "free_bytes": 94717517824,
+    "required_bytes": 10200547328,
+    "own_bytes": 536870912,
+    "peers": [
+      {
+        "workspace": "/Users/m1/builds/notebook-connection-icloud-20261206/source-native-receive-0605",
+        "job_key": "878b78a9c71f55c9494d64d2",
+        "estimate_incremental_bytes": 5368709120
+      }
+    ]
+  }
+}
