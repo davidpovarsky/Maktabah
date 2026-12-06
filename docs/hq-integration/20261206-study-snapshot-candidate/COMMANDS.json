@@ -1,0 +1,104 @@
+[
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "branch",
+      "--show-current"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "fetch",
+      "--no-tags",
+      "origin",
+      "5526b2aa08a31c628f108bec62f61b40f0ada3ed",
+      "95d74d21faa2c2bc7e570d64de8b0f2be7e80597"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "log",
+      "--format=%H",
+      "1e9a950f83a04713496b15ff50b7a1798975c17c..5526b2aa08a31c628f108bec62f61b40f0ada3ed"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "1e9a950f83a04713496b15ff50b7a1798975c17c",
+      "5526b2aa08a31c628f108bec62f61b40f0ada3ed"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "6704c18e3abbef1ddb476db7890c39050ca3e63b",
+      "95d74d21faa2c2bc7e570d64de8b0f2be7e80597"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge",
+      "--no-ff",
+      "--no-edit",
+      "5526b2aa08a31c628f108bec62f61b40f0ada3ed",
+      "-m",
+      "Integrate exact-source Study linked-text publication fencing"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "merge",
+      "--no-ff",
+      "--no-edit",
+      "95d74d21faa2c2bc7e570d64de8b0f2be7e80597",
+      "-m",
+      "Preserve genuine Xcode27.2 compile and simulator-platform qualification"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "diff",
+      "--name-only",
+      "d05f03e20fcc8cefe3bd550bb33a5ba1489f10d5",
+      "HEAD"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "status",
+      "--porcelain=v1"
+    ],
+    "returncode": 0
+  },
+  {
+    "args": [
+      "rev-parse",
+      "HEAD"
+    ],
+    "returncode": 0
+  }
+]

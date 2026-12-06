@@ -1,0 +1,76 @@
+Merge made by the 'ort' strategy.
+ .../ARTIFACTS.json                                 | 148 ++++++++++++++++++++-
+ .../README.md                                      |  14 +-
+ .../study272/BINARY-RETENTION.json                 |  38 ++++++
+ .../study272/sdkroot-candidates04.py               |  85 ++++++++++++
+ .../study272/sdkroot-candidates04/ADMISSION.json   |  11 ++
+ .../sdkroot-candidates04/LEASE-CLOSED.json         |  25 ++++
+ .../study272/sdkroot-candidates05.py               |  85 ++++++++++++
+ .../study272/sdkroot-candidates05/ADMISSION.json   |  11 ++
+ .../sdkroot-candidates05/LEASE-CLOSED.json         |  25 ++++
+ .../study272/sdkroot-candidates05/RESULT.json      |  54 ++++++++
+ .../sdkroot-candidates05/sendable/COMMAND.json     |  29 ++++
+ .../sdkroot-candidates05/sendable/SOURCE.json      |   7 +
+ .../StudyLayout/LibraryStudyLinkedTexts.swift      | 126 ++++++++++++++++++
+ .../sdkroot-candidates05/sendable/compile.stderr   |   0
+ .../sdkroot-candidates05/sendable/compile.stdout   |   0
+ .../sendable/libOriginalStudyView.dylib.gz         | Bin 0 -> 486428 bytes
+ .../sdkroot-candidates05/sendable/macho-build.txt  |  10 ++
+ .../sdkroot-candidates05/snapshot/COMMAND.json     |  29 ++++
+ .../sdkroot-candidates05/snapshot/SOURCE.json      |   7 +
+ .../StudyLayout/LibraryStudyLinkedTexts.swift      | 147 ++++++++++++++++++++
+ .../sdkroot-candidates05/snapshot/compile.stderr   |   0
+ .../sdkroot-candidates05/snapshot/compile.stdout   |   0
+ .../snapshot/libOriginalStudyView.dylib.gz         | Bin 0 -> 491369 bytes
+ .../sdkroot-candidates05/snapshot/macho-build.txt  |  10 ++
+ .../study272/sendable-candidate03.py               |  68 ++++++++++
+ .../study272/sendable-candidate03/ADMISSION.json   |  11 ++
+ .../study272/sendable-candidate03/COMMAND.json     |  29 ++++
+ .../sendable-candidate03/LEASE-CLOSED.json         |  25 ++++
+ .../LINKER-PLATFORM-OBSERVATION.json               |  53 ++++++++
+ .../study272/sendable-candidate03/RESULT.json      |  21 +++
+ .../study272/sendable-candidate03/SOURCE.json      |  11 ++
+ .../StudyLayout/LibraryStudyLinkedTexts.swift      | 126 ++++++++++++++++++
+ .../study272/sendable-candidate03/compile.stderr   |   1 +
+ .../study272/sendable-candidate03/compile.stdout   |   0
+ .../libOriginalStudyView.dylib.gz                  | Bin 0 -> 486434 bytes
+ .../study272/supervisor03.log                      |   2 +
+ .../study272/supervisor04.log                      |   6 +
+ .../study272/supervisor05.log                      |   6 +
+ 38 files changed, 1216 insertions(+), 4 deletions(-)
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/BINARY-RETENTION.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates04.py
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates04/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates04/LEASE-CLOSED.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05.py
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05/LEASE-CLOSED.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05/sendable/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05/sendable/SOURCE.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05/sendable/Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05/sendable/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05/sendable/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05/sendable/libOriginalStudyView.dylib.gz
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05/sendable/macho-build.txt
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05/snapshot/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05/snapshot/SOURCE.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05/snapshot/Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05/snapshot/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05/snapshot/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05/snapshot/libOriginalStudyView.dylib.gz
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sdkroot-candidates05/snapshot/macho-build.txt
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sendable-candidate03.py
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sendable-candidate03/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sendable-candidate03/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sendable-candidate03/LEASE-CLOSED.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sendable-candidate03/LINKER-PLATFORM-OBSERVATION.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sendable-candidate03/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sendable-candidate03/SOURCE.json
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sendable-candidate03/Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sendable-candidate03/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sendable-candidate03/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/sendable-candidate03/libOriginalStudyView.dylib.gz
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/supervisor03.log
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/supervisor04.log
+ create mode 100644 docs/hq-integration/20261206-mac1-consumer-study272-e4c21e0a/study272/supervisor05.log

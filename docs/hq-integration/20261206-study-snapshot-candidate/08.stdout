@@ -1,0 +1,57 @@
+Merge made by the 'ort' strategy.
+ .../StudyLayout/LibraryStudyLinkedTexts.swift      |   49 +-
+ .../StudyLinkedTextSnapshotChecks.swift            |  421 +++
+ .../study_linked_text_snapshot_checks.py           |  413 +++
+ .../20261206-study-linked-text-snapshot/FILES.json |   98 +
+ .../20261206-study-linked-text-snapshot/HANDOFF.md |   59 +
+ .../NATIVE-SUPERVISOR.py                           |   55 +
+ .../SENTINEL-JOB.json                              |   24 +
+ .../SOURCE-PACKET.tgz                              |  Bin 0 -> 43694 bytes
+ .../SOURCE-PREPARATION-05-REFUSAL.json             |   24 +
+ .../native05/ENVIRONMENT.json                      |   32 +
+ .../native05/PREPARATION.json                      |  394 +++
+ .../native05/RESULT.json                           |  419 +++
+ .../native05/baseline/OBSERVATION.json             | 3426 ++++++++++++++++++++
+ .../native05/baseline/compile.stderr               |    0
+ .../native05/baseline/compile.stdout               |    0
+ .../native05/baseline/run.stderr                   |    0
+ .../native05/baseline/run.stdout                   |  568 ++++
+ .../native05/candidate/OBSERVATION.json            | 3426 ++++++++++++++++++++
+ .../native05/candidate/compile.stderr              |    0
+ .../native05/candidate/compile.stdout              |    0
+ .../native05/candidate/run.stderr                  |    0
+ .../native05/candidate/run.stdout                  |  568 ++++
+ .../supervisor05/ADMISSION.json                    |   17 +
+ .../supervisor05/COMMAND.json                      |   20 +
+ .../supervisor05/LEASE-CLOSED.json                 |   21 +
+ .../supervisor05/RESULT.json                       |    8 +
+ .../supervisor05/stderr.log                        |    1 +
+ .../supervisor05/stdout.log                        |    1 +
+ 28 files changed, 10030 insertions(+), 14 deletions(-)
+ create mode 100644 Tests/HQ/study-layout/StudyLinkedTextSnapshotChecks.swift
+ create mode 100644 Tests/HQ/study-layout/study_linked_text_snapshot_checks.py
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/FILES.json
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/HANDOFF.md
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/NATIVE-SUPERVISOR.py
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/SENTINEL-JOB.json
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/SOURCE-PACKET.tgz
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/SOURCE-PREPARATION-05-REFUSAL.json
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/native05/ENVIRONMENT.json
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/native05/PREPARATION.json
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/native05/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/native05/baseline/OBSERVATION.json
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/native05/baseline/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/native05/baseline/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/native05/baseline/run.stderr
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/native05/baseline/run.stdout
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/native05/candidate/OBSERVATION.json
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/native05/candidate/compile.stderr
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/native05/candidate/compile.stdout
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/native05/candidate/run.stderr
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/native05/candidate/run.stdout
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/supervisor05/ADMISSION.json
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/supervisor05/COMMAND.json
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/supervisor05/LEASE-CLOSED.json
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/supervisor05/RESULT.json
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/supervisor05/stderr.log
+ create mode 100644 docs/hq-integration/20261206-study-linked-text-snapshot/supervisor05/stdout.log
