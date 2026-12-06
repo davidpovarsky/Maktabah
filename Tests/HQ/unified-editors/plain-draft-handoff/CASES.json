@@ -1,0 +1,298 @@
+{
+  "matched": [
+    {
+      "name": "matched_dirty_hebrew",
+      "baseline": "FAIL",
+      "expectedBaselineFailures": [
+        "supported dirty plain draft is offered"
+      ],
+      "candidate": "PASS"
+    },
+    {
+      "name": "matched_dirty_unicode",
+      "baseline": "FAIL",
+      "expectedBaselineFailures": [
+        "supported dirty plain draft is offered"
+      ],
+      "candidate": "PASS"
+    },
+    {
+      "name": "matched_dirty_empty",
+      "baseline": "FAIL",
+      "expectedBaselineFailures": [
+        "supported dirty plain draft is offered"
+      ],
+      "candidate": "PASS"
+    },
+    {
+      "name": "matched_dirty_whitespace",
+      "baseline": "FAIL",
+      "expectedBaselineFailures": [
+        "supported dirty plain draft is offered"
+      ],
+      "candidate": "PASS"
+    },
+    {
+      "name": "matched_dirty_large",
+      "baseline": "FAIL",
+      "expectedBaselineFailures": [
+        "supported dirty plain draft is offered"
+      ],
+      "candidate": "PASS"
+    },
+    {
+      "name": "matched_dirty_emoji",
+      "baseline": "FAIL",
+      "expectedBaselineFailures": [
+        "supported dirty plain draft is offered"
+      ],
+      "candidate": "PASS"
+    },
+    {
+      "name": "matched_dirty_selection",
+      "baseline": "FAIL",
+      "expectedBaselineFailures": [
+        "supported dirty plain draft is offered"
+      ],
+      "candidate": "PASS"
+    },
+    {
+      "name": "matched_dirty_multiline",
+      "baseline": "FAIL",
+      "expectedBaselineFailures": [
+        "supported dirty plain draft is offered"
+      ],
+      "candidate": "PASS"
+    },
+    {
+      "name": "matched_guard_style",
+      "baseline": "PASS",
+      "expectedBaselineFailures": [],
+      "candidate": "PASS"
+    },
+    {
+      "name": "matched_guard_tags",
+      "baseline": "PASS",
+      "expectedBaselineFailures": [],
+      "candidate": "PASS"
+    },
+    {
+      "name": "matched_guard_unmounted",
+      "baseline": "PASS",
+      "expectedBaselineFailures": [],
+      "candidate": "PASS"
+    },
+    {
+      "name": "matched_guard_native_mismatch",
+      "baseline": "PASS",
+      "expectedBaselineFailures": [],
+      "candidate": "PASS"
+    },
+    {
+      "name": "matched_guard_not_ready",
+      "baseline": "PASS",
+      "expectedBaselineFailures": [],
+      "candidate": "PASS"
+    },
+    {
+      "name": "matched_guard_opaque",
+      "baseline": "PASS",
+      "expectedBaselineFailures": [],
+      "candidate": "PASS"
+    },
+    {
+      "name": "matched_guard_rich",
+      "baseline": "PASS",
+      "expectedBaselineFailures": [],
+      "candidate": "PASS"
+    },
+    {
+      "name": "matched_guard_retired_owner",
+      "baseline": "PASS",
+      "expectedBaselineFailures": [],
+      "candidate": "PASS"
+    }
+  ],
+  "candidateOnly": [
+    {
+      "name": "full_handoff_hebrew",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "full_handoff_large",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "exact_unicode_bytes",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "empty_source",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "whitespace_source",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "full_selection",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "selection_and_baseline",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "invalid_selection",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "nul_source",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "body_budget",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "wrong_key",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "unsupported_checkpoint",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "target_load_failure",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "source_lock_restores_prior_state",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "baseline_revision",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "baseline_title",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "baseline_opaque",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "baseline_normalization",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "cancel_before_start",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "cancel_during_load",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "cancel_retry_late_completion",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "source_edit_aba",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "source_mount_aba",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "source_window_lifetime",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "source_db_lifetime_aba",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "source_profile_aba",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "source_scene_lifetime",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "source_row_aba",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "source_inspection_refresh",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "publication_refusal",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "registration_ack",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "registration_refusal",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "synchronous_cancel_after_admission",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "target_controller_aba",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "original_inspection_retention",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    },
+    {
+      "name": "failed_inspection_retirement",
+      "candidate": "PASS",
+      "baseline": "API_ABSENT_NOT_APPLICABLE"
+    }
+  ]
+}

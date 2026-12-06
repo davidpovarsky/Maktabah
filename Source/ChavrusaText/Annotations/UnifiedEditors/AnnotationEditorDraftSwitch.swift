@@ -10,9 +10,11 @@ struct AnnotationEditorDraft: Equatable, Sendable {
     let format: String
     let formatVersion: Int
     let bytes: Data
+    let selection: NSRange?
 
     init(key: AnnotationEditorSessionKey, sourceEditor: AnnotationEditorKind,
-         checkpointID: UUID, format: String, formatVersion: Int, bytes: Data) throws {
+         checkpointID: UUID, format: String, formatVersion: Int, bytes: Data,
+         selection: NSRange? = nil) throws {
         guard !format.isEmpty, format.utf8.count <= 256, formatVersion > 0 else {
             throw AnnotationEditorSwitchError.invalidCheckpoint
         }
@@ -22,6 +24,7 @@ struct AnnotationEditorDraft: Equatable, Sendable {
         self.format = format
         self.formatVersion = formatVersion
         self.bytes = bytes
+        self.selection = selection
     }
 }
 
@@ -66,12 +69,16 @@ final class AnnotationEditorDraftSwitch {
     private(set) var isSwitching = false
     @ObservationIgnored private var generation: UInt64 = 0
     @ObservationIgnored private var retainedDraftGeneration: UInt64 = 0
+    @ObservationIgnored private var isPublishing = false
 
     init(current: any AnnotationEditorDraftSession) {
         self.current = current
     }
 
-    func switchEditor(using factory: any AnnotationEditorDraftFactory) async throws {
+    /// Publication must be synchronous and may throw only before admitting the
+    /// prepared presentation. The outgoing draft remains owned until it succeeds.
+    func switchEditor(using factory: any AnnotationEditorDraftFactory,
+                      publish: @MainActor (any AnnotationEditorDraftSession) throws -> Void = { _ in }) async throws {
         guard !isSwitching else { throw AnnotationEditorSwitchError.busy }
         guard factory.editor != current.editor else { return }
         guard current.canTransferDraft else { throw AnnotationEditorSwitchError.unavailable }
@@ -119,10 +126,16 @@ final class AnnotationEditorDraftSwitch {
             }
             try requireCurrent(operation: operation, source: source)
             // No suspension between final ownership check and publication.
+            // Once native presentation admission starts, a synchronous reentrant
+            // cancellation cannot undo an already delivered original editor.
+            isPublishing = true
+            do { try publish(opened) }
+            catch { isPublishing = false; throw error }
             current = opened
             candidate = nil
             source.retire()
             opened.setEditingEnabled(true)
+            isPublishing = false
         } catch {
             if let candidate, candidate !== source { candidate.retire() }
             throw error
@@ -132,7 +145,7 @@ final class AnnotationEditorDraftSwitch {
     /// Invalidate an awaited factory result. The original mounted session stays
     /// visible; a late candidate is retired when its async open eventually ends.
     func cancelSwitch() {
-        guard isSwitching else { return }
+        guard isSwitching, !isPublishing else { return }
         generation &+= 1
         isSwitching = false
         current.setEditingEnabled(true)
@@ -143,5 +156,119 @@ final class AnnotationEditorDraftSwitch {
         guard generation == operation, isSwitching, current === source else {
             throw AnnotationEditorSwitchError.cancelled
         }
+    }
+}
+
+/// Full source from the captured ORIGINAL quick editor, including its native
+/// UTF-16 selection. This is process-local handoff data, not another document
+/// format, saved revision, or permission to create a note.
+struct AnnotationEditorPlainDraftSnapshot: Equatable, Sendable {
+    let bytes: Data
+    let selection: NSRange
+    let editGeneration: UInt64
+}
+
+/// These closures are supplied by the original mounted quick-editor control.
+/// They never look up another window or the currently focused global editor.
+@MainActor
+struct AnnotationEditorPlainDraftAccess {
+    let capture: @MainActor () throws -> AnnotationEditorPlainDraftSnapshot
+    let setEditingEnabled: @MainActor (Bool) -> Void
+    let ownsInputLock: @MainActor () -> Bool
+}
+
+/// One outgoing plain draft over an actual original local read owner. The
+/// source controller and canonical record are not closed by a rejected attempt.
+@MainActor
+final class AnnotationEditorPlainDraftSession: AnnotationEditorDraftSession {
+    let editor = AnnotationEditorKind.local
+    let key: AnnotationEditorSessionKey
+    private let access: AnnotationEditorPlainDraftAccess
+    private let maximumBodyBytes: Int
+    private let requireOriginalSource: @MainActor () throws -> Void
+    private let retireReadOwner: @MainActor () -> Void
+    private var retired = false
+    private var checkpoint: AnnotationEditorDraft?
+    private var originalCapture: AnnotationEditorPlainDraftSnapshot?
+
+    init(key: AnnotationEditorSessionKey, access: AnnotationEditorPlainDraftAccess,
+         maximumBodyBytes: Int,
+         requireOriginalSource: @escaping @MainActor () throws -> Void,
+         retireReadOwner: @escaping @MainActor () -> Void) throws {
+        guard case .local = key.origin, maximumBodyBytes > 0 else {
+            throw AnnotationEditorSwitchError.wrongIdentity
+        }
+        self.key = key
+        self.access = access
+        self.maximumBodyBytes = maximumBodyBytes
+        self.requireOriginalSource = requireOriginalSource
+        self.retireReadOwner = retireReadOwner
+        try requireOriginalSource()
+    }
+
+    var canTransferDraft: Bool {
+        !retired && (try? requireOriginalSource()) != nil
+            && (try? access.capture()) != nil
+    }
+
+    func setEditingEnabled(_ enabled: Bool) {
+        guard !retired else { return }
+        access.setEditingEnabled(enabled)
+    }
+
+    func checkpointDraft() async throws -> AnnotationEditorDraft {
+        try Task.checkCancellation()
+        try requireOriginalSource()
+        guard !retired, access.ownsInputLock() else {
+            throw AnnotationEditorSwitchError.unavailable
+        }
+        let captured = try access.capture()
+        guard captured.bytes.count <= maximumBodyBytes,
+              !captured.bytes.contains(0),
+              let text = String(data: captured.bytes, encoding: .utf8) else {
+            throw AnnotationEditorSwitchError.invalidCheckpoint
+        }
+        let length = (text as NSString).length
+        guard captured.selection.location != NSNotFound,
+              captured.selection.location >= 0, captured.selection.length >= 0,
+              captured.selection.location <= length,
+              captured.selection.length <= length - captured.selection.location else {
+            throw AnnotationEditorSwitchError.invalidCheckpoint
+        }
+        let draft = try AnnotationEditorDraft(key: key, sourceEditor: .local,
+            checkpointID: UUID(), format: "text/plain", formatVersion: 1,
+            bytes: captured.bytes, selection: captured.selection)
+        try requireOriginalSource()
+        guard !retired, access.ownsInputLock() else {
+            throw AnnotationEditorSwitchError.unavailable
+        }
+        originalCapture = captured
+        checkpoint = draft
+        return draft
+    }
+
+    func isCheckpointCurrent(_ draft: AnnotationEditorDraft) -> Bool {
+        guard !retired, access.ownsInputLock(), checkpoint == draft,
+              let originalCapture, (try? requireOriginalSource()) != nil,
+              let current = try? access.capture() else { return false }
+        return current == originalCapture
+    }
+
+    func validateRestoredDraft(_ draft: AnnotationEditorDraft) throws {
+        // This wrapper is only the outgoing ORIGINAL quick editor. It does not
+        // claim an incoming Notebook or Pinkha restoration implementation.
+        throw AnnotationEditorSwitchError.unavailable
+    }
+
+    func retire() {
+        guard !retired else { return }
+        retired = true
+        retireReadOwner()
+    }
+
+    isolated deinit {
+        // Rejected attempts release only their temporary original read owner.
+        // Coordinator cancellation/failure releases this exact UI input lock.
+        if !retired { retireReadOwner() }
     }
 }

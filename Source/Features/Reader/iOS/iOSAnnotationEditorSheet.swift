@@ -37,6 +37,7 @@ struct iOSAnnotationEditorSheet: View {
     #if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
     @State private var originalEditorAvailability: AnnotationOriginalEditorAvailability = .checking
     @State private var originalEditorModal: AnnotationOriginalEditorModal?
+    @State private var plainDraftControl = AnnotationOriginalEditorPlainDraftControl()
     #endif
 
     private var showsLegacyExpandedEditorButton: Bool {
@@ -94,10 +95,13 @@ struct iOSAnnotationEditorSheet: View {
                     iOSAutoDirectionTextView(text: nativeEditorBinding($noteText), onCreated: {
                         nativeEditorStateWillChange()
                         self.editorTextView = $0
+                        #if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
+                        plainDraftControl.attach($0, id: nativeEditorViewID)
+                        #endif
                         onNativeTextView?($0)
                     })
                         .frame(minHeight: 80)
-                        .disabled(!allowsPlainEditing || isSaving)
+                        .disabled(!allowsPlainEditing || isEditingOperationActive)
                         #if !MAKTABAH_EXTENSION
                         .modifier(MaktabahNativeAnnotationEditorControl(attachment: nativeControls,
                             viewID: nativeEditorViewID, anchor: .body, bodyTextView: { editorTextView }))
@@ -121,9 +125,23 @@ struct iOSAnnotationEditorSheet: View {
                     .init(text: noteText, nativeText: editorTextView?.text,
                           nativeEditorIsMounted: editorTextView?.window != nil,
                           selectedColorHex: selectedColorHex, isUnderline: isUnderline,
-                          tagsText: tagsText)
+                          tagsText: tagsText,
+                           allowsPlainDraftTransfer: allowsPlainEditing && !isSaving && editorIsVisible
+                             && originalEditorModal == nil && operationErrorMessage == nil)
                 }, availability: nativeEditorBinding($originalEditorAvailability), present: { nativeEditorStateWillChange(); originalEditorModal = $0 },
-                   showsOpenButton: showsLegacyExpandedEditorButton)
+                   showsOpenButton: showsLegacyExpandedEditorButton,
+                   plainDraftControl: plainDraftControl, admitPlainDraft: { modal in
+                       guard editorIsVisible, allowsPlainEditing, !isSaving,
+                             operationErrorMessage == nil, originalEditorModal == nil,
+                             editorTextView?.window != nil, plainDraftControl.isLocked else {
+                           throw AnnotationEditorSwitchError.unavailable
+                       }
+                       nativeEditorStateWillChange()
+                       originalEditorModal = modal
+                       guard originalEditorModal?.id == modal.id else {
+                           throw AnnotationEditorSwitchError.unavailable
+                       }
+                   })
                 #endif
 
                 ThemeSection {
@@ -138,7 +156,7 @@ struct iOSAnnotationEditorSheet: View {
                             Spacer()
                         }
                     }
-                    .disabled(!allowsPlainEditing || isSaving)
+                    .disabled(!allowsPlainEditing || isEditingOperationActive)
                     .accessibilityIdentifier("annotation-save")
                     .accessibilityLabel("Save")
 
@@ -152,7 +170,7 @@ struct iOSAnnotationEditorSheet: View {
                                 Spacer()
                             }
                         }
-                        .disabled(isSaving)
+                        .disabled(isEditingOperationActive)
                         .accessibilityIdentifier("annotation-delete")
                         .accessibilityLabel("Delete Annotation")
                     }
@@ -164,7 +182,7 @@ struct iOSAnnotationEditorSheet: View {
                             Spacer()
                         }
                     }
-                    .disabled(isSaving)
+                    .disabled(isEditingOperationActive)
                     .accessibilityIdentifier("annotation-cancel")
                     .accessibilityLabel("Cancel")
                 }
@@ -218,7 +236,7 @@ struct iOSAnnotationEditorSheet: View {
                     }
                 }
 
-                .disabled(!allowsPlainEditing || isSaving)
+                .disabled(!allowsPlainEditing || isEditingOperationActive)
 
                 ThemeSection("Tags (comma separated)") {
                     let isRTL = tagsText.isParagraphRTL
@@ -232,7 +250,7 @@ struct iOSAnnotationEditorSheet: View {
                         .multilineTextAlignment(isRTL ? .trailing : .leading)
                         .environment(\.layoutDirection, isRTL ? .rightToLeft : .leftToRight)
                 }
-                .disabled(!allowsPlainEditing || isSaving)
+                .disabled(!allowsPlainEditing || isEditingOperationActive)
                 #if !MAKTABAH_EXTENSION
                 ThemeSection {
                     Button(role: .destructive, action: {
@@ -248,7 +266,7 @@ struct iOSAnnotationEditorSheet: View {
                             Spacer()
                         }
                     }
-                    .disabled(isSaving)
+                    .disabled(isEditingOperationActive)
                 }
                 #endif
             }
@@ -262,7 +280,7 @@ struct iOSAnnotationEditorSheet: View {
                         blocked: nativeEditorIsBlocked)
                 }, bodyTextView: { editorTextView }, focusTags: { nativeTagsFocused = true }))
             #endif
-            .interactiveDismissDisabled(isSaving)
+            .interactiveDismissDisabled(isEditingOperationActive)
             .navigationTitle(.Annotation.editAnnotation)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -290,7 +308,7 @@ struct iOSAnnotationEditorSheet: View {
                     } label: {
                         Image(systemName: "square.grid.2x2")
                     }
-                    .disabled(!allowsPlainEditing || isSaving)
+                    .disabled(!allowsPlainEditing || isEditingOperationActive)
                     .accessibilityIdentifier("otzaria-note-miniapps")
                     .accessibilityLabel(String(localized: "Mini Apps"))
                 }
@@ -299,7 +317,7 @@ struct iOSAnnotationEditorSheet: View {
                     Button("Cancel") {
                         cancelEditing()
                     }
-                    .disabled(isSaving)
+                    .disabled(isEditingOperationActive)
                     .accessibilityIdentifier("annotation-cancel-toolbar")
                     .accessibilityLabel("Cancel")
                 }
@@ -310,7 +328,7 @@ struct iOSAnnotationEditorSheet: View {
                         } label: {
                             Image(systemName: "trash")
                         }
-                        .disabled(isSaving)
+                        .disabled(isEditingOperationActive)
                         .accessibilityIdentifier("annotation-delete-toolbar")
                         .accessibilityLabel("Delete Annotation")
                     }
@@ -319,7 +337,7 @@ struct iOSAnnotationEditorSheet: View {
                     Button("Save") {
                         saveAnnotation()
                     }
-                    .disabled(!allowsPlainEditing || isSaving)
+                    .disabled(!allowsPlainEditing || isEditingOperationActive)
                     .accessibilityIdentifier("annotation-save-toolbar")
                     .accessibilityLabel("Save")
                 }
@@ -375,6 +393,9 @@ struct iOSAnnotationEditorSheet: View {
             #endif
             .onDisappear {
                 editorIsVisible = false
+                #if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
+                plainDraftControl.sourceDidDisappear()
+                #endif
                 asyncSaveTask?.cancel()
                 nativeEditorStateWillChange()
                 #if !MAKTABAH_EXTENSION
@@ -399,14 +420,25 @@ struct iOSAnnotationEditorSheet: View {
         }
     }
 
+    private var isEditingOperationActive: Bool {
+        #if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
+        isSaving || plainDraftControl.isLocked
+        #else
+        isSaving
+        #endif
+    }
+
     private var nativeEditorIsBlocked: Bool {
         #if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
-        isSaving || operationErrorMessage != nil || originalEditorModal != nil
+        isEditingOperationActive || operationErrorMessage != nil || originalEditorModal != nil
         #else
-        isSaving || operationErrorMessage != nil
+        isEditingOperationActive || operationErrorMessage != nil
         #endif
     }
     private func nativeEditorStateWillChange() {
+        #if os(iOS) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION
+        plainDraftControl.sourceWillChange()
+        #endif
         #if !MAKTABAH_EXTENSION
         nativeControls?.controls.originalStateWillChange(viewID: nativeEditorViewID)
         #endif
@@ -415,7 +447,6 @@ struct iOSAnnotationEditorSheet: View {
         #if MAKTABAH_EXTENSION
         return original
         #else
-        guard nativeControls != nil else { return original }
         return Binding(get: { original.wrappedValue }, set: {
             nativeEditorStateWillChange()
             original.wrappedValue = $0
@@ -424,7 +455,7 @@ struct iOSAnnotationEditorSheet: View {
     }
 
     private func saveAnnotation() {
-        guard !isSaving else { return }
+        guard !isEditingOperationActive else { return }
         nativeEditorStateWillChange()
         guard allowsPlainEditing else {
             nativeEditorStateWillChange()
@@ -501,13 +532,14 @@ struct iOSAnnotationEditorSheet: View {
     }
 
     private func cancelEditing() {
-        guard !isSaving else { return }
+        guard !isEditingOperationActive else { return }
         nativeEditorStateWillChange()
         onCancel?()
         dismiss()
     }
 
     private func deleteAnnotation(_ id: Int64) {
+        guard !isEditingOperationActive else { return }
         nativeEditorStateWillChange()
         #if DEBUG
         Self.appendDebugLog("[deleteAnnotation] id=\(id)\n")

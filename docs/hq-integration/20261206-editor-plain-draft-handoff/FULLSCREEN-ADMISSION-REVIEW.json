@@ -1,0 +1,22 @@
+{
+  "at": "2026-12-06T23:27:52.402458+00:00",
+  "changes": [
+    {
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "beforeSHA256": "8e2693d432a5018c0a53143c5b01f60078e32106d4cc7258872ab9eec2916da8",
+      "afterSHA256": "bb979de93bc780531973902b9c01b05eedfd5f6d0a622e4d9d8ad36f696ab677"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "beforeSHA256": "aaad11314ded191627a153e9f1a76ab9a7d79229651eea1bbcd90c2437a0d1fb",
+      "afterSHA256": "e18390a7597def1243fdcca3340d9c3ed3119694f80615aa50cc1c7e77db97a3"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+      "beforeSHA256": "c9b64b8ec4ae79f628dbc4fae703480dea65cf3efc4d66f9ced0d0671a63d400",
+      "afterSHA256": "12a5a03b836cada0239e197b864165824824c3b81122d55c541616613494b50d"
+    }
+  ],
+  "meaning": "Synchronous exact original State modal registration acknowledgement, not native visible-UI acceptance. Previous clean/Pinkha routes unchanged. Successful source remains locked until original fullScreenCover.onDismiss dismisses its quick sheet.",
+  "nativeRun": false
+}

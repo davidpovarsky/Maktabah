@@ -6,7 +6,7 @@ import NotebookKit
 /// The factory mounts NotebookKit's original native editor, never a Markdown
 /// preview or substitute SwiftUI text editor. Source projection is fail-closed.
 @MainActor
-struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory {
+struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory, AnnotationEditorSavedPlainDraftViewFactory {
     let editor = AnnotationEditorKind.notebook
     let presentationModes = Set(AnnotationEditorPresentationMode.allCases)
 
@@ -26,7 +26,13 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory {
         }
         guard let inspected = request.inspected else { return .sourceUnavailable }
         do { try request.validateSavedDraft() }
-        catch { return .draftTransferUnavailable }
+        catch {
+            do {
+                guard let input = request.savedPlainDraft else { return .draftTransferUnavailable }
+                try input.validate()
+                _ = try Self.plainDraftBaseline(inspected)
+            } catch { return .draftTransferUnavailable }
+        }
         do { _ = try NotebookAnnotationProjection.source(in: inspected) }
         catch { return .unsupportedContent }
         return .available
@@ -96,7 +102,60 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory {
         }
     }
 
-    private static func savedStorage(annotation: Annotation, inspected: AnnotationLocalEditorSnapshot,
+
+    func prepareSavedPlainDraftHandoff(for request: AnnotationEditorViewRequest) throws
+        -> AnnotationEditorPreparedDraftSwitch {
+        try request.requireCurrentOwner()
+        guard request.isReady, presentationModes.contains(request.mode),
+              let workspace = request.workspace, let inspected = request.inspected,
+              let input = request.savedPlainDraft, input.localSessionID == inspected.sessionID else {
+            throw AnnotationEditorSwitchError.unavailable
+        }
+        try input.validate()
+        let baseline = try Self.plainDraftBaseline(inspected)
+        let lifetime = AnnotationLocalEditorLifetime()
+        let source = try AnnotationOriginalEditorSourceObservation(annotation: request.annotation,
+            store: AnnotationStore.shared, workspace: workspace, presentationLifetime: lifetime)
+        do {
+            guard source.annotationUUID == inspected.annotationUUID,
+                  source.profileID == request.owner?.projection.profileID else {
+                throw AnnotationEditorSwitchError.wrongIdentity
+            }
+            let key = try AnnotationEditorSessionKey(profileID: source.profileID,
+                documentID: inspected.annotationUUID.uuidString, localSessionID: input.localSessionID)
+            let access = try input.makeAccess()
+            let outgoing = try AnnotationEditorPlainDraftSession(key: key, access: access,
+                maximumBodyBytes: TorahAnnotationPayloadLimits.maximumBodyBytes,
+                requireOriginalSource: {
+                    try request.requireCurrentOwner()
+                    try input.validate()
+                    try source.requireCurrent()
+                }, retireReadOwner: {
+                    lifetime.retire()
+                    source.retire()
+                })
+            return .init(source: outgoing,
+                factory: NotebookAnnotationPlainDraftFactory(request: request, key: key, baseline: baseline))
+        } catch {
+            lifetime.retire()
+            source.retire()
+            throw error
+        }
+    }
+
+    /// Existing rich Notebook bodies and opaque Pinkha bodies cannot be
+    /// reconstructed from the quick editor's secondary plain-text preview.
+    fileprivate static func plainDraftBaseline(_ inspected: AnnotationLocalEditorSnapshot) throws
+        -> NotebookEditorDocument {
+        if let document = inspected.document {
+            guard case .supported(let envelope, _) = document, envelope.richBody == nil else {
+                throw NotebookEditorStorageError.unsupportedProjection
+            }
+        }
+        return try NotebookAnnotationProjection.document(from: inspected)
+    }
+
+    fileprivate static func savedStorage(annotation: Annotation, inspected: AnnotationLocalEditorSnapshot,
                                      workspace: StudyWorkspaceNavigationAdapter,
                                      lifetime: AnnotationLocalEditorLifetime) throws -> NotebookAnnotationStorage {
         let source = try AnnotationOriginalEditorSourceObservation(annotation: annotation,
@@ -114,6 +173,96 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory {
 
 }
 
+/// Restores into the original saved document, never beginDraft/create and never
+/// a terminal original-editor capture. The existing provider keeps the CAS and
+/// opaque payload; only a later explicit original Save may persist changes.
+@MainActor
+private struct NotebookAnnotationPlainDraftFactory: AnnotationEditorDraftFactory {
+    let editor = AnnotationEditorKind.notebook
+    let request: AnnotationEditorViewRequest
+    let key: AnnotationEditorSessionKey
+    let baseline: NotebookEditorDocument
+
+    func open(restoring draft: AnnotationEditorDraft) async throws -> any AnnotationEditorDraftSession {
+        try Task.checkCancellation()
+        try request.requireCurrentOwner()
+        guard draft.key == key, let input = request.savedPlainDraft,
+              let inspected = request.inspected, let workspace = request.workspace else {
+            throw AnnotationEditorSwitchError.wrongIdentity
+        }
+        try input.validate()
+        let lifetime = AnnotationLocalEditorLifetime()
+        var model: NotebookAnnotationEditorPresentation?
+        do {
+            let storage = try NotebookAnnotationViewFactory.savedStorage(annotation: request.annotation,
+                inspected: inspected, workspace: workspace, lifetime: lifetime)
+            let opened = NotebookAnnotationEditorPresentation(annotation: request.annotation,
+                storage: storage, lifetime: lifetime)
+            model = opened
+            try await opened.restorePlainDraft(draft, baseline: baseline)
+            try Task.checkCancellation()
+            try request.requireCurrentOwner()
+            try input.validate()
+            let presentation = try AnnotationEditorHostedPresentation(editor: editor, request: request,
+                retireUnopened: { opened.retire() }, beginRetainedOpening: { opened.beginRetainedOpening() },
+                canCloseOriginal: { opened.canClose },
+                hasUnconfirmedOriginalSave: {
+                    opened.session.hasUnacknowledgedSave || opened.session.hasUnacknowledgedCreation
+                        || opened.storage.committedWithoutDelivery != nil
+                }, discardOriginalDraft: { try opened.close(discardingDraft: true) }) {
+                    NotebookAnnotationEditorView(model: opened,
+                        retainsModelWhenHidden: request.mode != .fullScreen)
+                }
+            return NotebookAnnotationRestoredDraftSession(key: key, model: opened, presentation: presentation)
+        } catch {
+            model?.retire()
+            lifetime.retire()
+            throw error
+        }
+    }
+}
+
+@MainActor
+private final class NotebookAnnotationRestoredDraftSession: AnnotationEditorDraftPresentationSession {
+    let editor = AnnotationEditorKind.notebook
+    let key: AnnotationEditorSessionKey
+    let presentation: AnnotationEditorHostedPresentation
+    private let model: NotebookAnnotationEditorPresentation
+    private var retired = false
+
+    init(key: AnnotationEditorSessionKey, model: NotebookAnnotationEditorPresentation,
+         presentation: AnnotationEditorHostedPresentation) {
+        self.key = key
+        self.model = model
+        self.presentation = presentation
+    }
+
+    // This adapter proves local → Notebook only. It does not invent a
+    // nonterminal rich-export contract for switching back to Pinkha.
+    var canTransferDraft: Bool { false }
+    func checkpointDraft() async throws -> AnnotationEditorDraft {
+        throw AnnotationEditorSwitchError.unavailable
+    }
+    func isCheckpointCurrent(_ draft: AnnotationEditorDraft) -> Bool { false }
+
+    func validateRestoredDraft(_ draft: AnnotationEditorDraft) throws {
+        guard !retired, draft.key == key else { throw AnnotationEditorSwitchError.wrongIdentity }
+        try model.validateRestoredPlainDraft(draft)
+    }
+
+    func setEditingEnabled(_ enabled: Bool) {
+        guard !retired else { return }
+        model.setRestoredEditingEnabled(enabled)
+    }
+
+    func retire() {
+        guard !retired else { return }
+        retired = true
+        presentation.abandonBeforePresentation()
+        model.retire()
+    }
+}
+
 @MainActor @Observable
 final class NotebookAnnotationEditorPresentation {
     enum Stage { case opening, editing, failed }
@@ -127,6 +276,7 @@ final class NotebookAnnotationEditorPresentation {
     private var closed = false
     private var saveOperation: Task<Void, Never>?
     private var retainedOpening: Task<Void, Never>?
+    @ObservationIgnored private var restoredPlainDraft: RestoredPlainDraft?
 
     init(annotation: Annotation, storage: any NotebookAnnotationEditorStorage,
          lifetime: AnnotationLocalEditorLifetime) {
@@ -171,6 +321,75 @@ final class NotebookAnnotationEditorPresentation {
             stage = .failed
             message = String(localized: "Notebook could not open this note.", table: "UnifiedAnnotationEditors")
         }
+    }
+
+
+    /// The SDK's actual load/select/replace methods preserve the original
+    /// document snapshot and revision while editing only its in-memory source.
+    fileprivate func restorePlainDraft(_ draft: AnnotationEditorDraft,
+                                       baseline: NotebookEditorDocument) async throws {
+        guard !started, !closed, draft.sourceEditor == .local,
+              draft.format == "text/plain", draft.formatVersion == 1,
+              case .local = draft.key.origin,
+              baseline.documentID.utf8.elementsEqual(draft.key.documentID.utf8),
+              let source = String(data: draft.bytes, encoding: .utf8),
+              let selection = draft.selection else {
+            throw AnnotationEditorSwitchError.invalidCheckpoint
+        }
+        try NotebookAnnotationProjection.validate(source)
+        try storage.requireCurrent()
+        started = true
+        try await session.open(documentID: storage.editorDocumentID)
+        try Task.checkCancellation()
+        try storage.requireCurrent()
+        guard let document = session.document, Self.sameOriginalDocument(document, baseline) else {
+            throw AnnotationEditorSwitchError.staleCheckpoint
+        }
+        try session.select(NSRange(location: 0, length: (session.source as NSString).length))
+        try session.replaceSelection(with: source)
+        try session.select(selection)
+        session.configuration.isReadOnly = true
+        restoredPlainDraft = .init(draft: draft, baseline: baseline,
+            controllerGeneration: session.controller.inspectionGeneration)
+        try validateRestoredPlainDraft(draft)
+        stage = .editing
+    }
+
+    fileprivate func validateRestoredPlainDraft(_ draft: AnnotationEditorDraft) throws {
+        try storage.requireCurrent()
+        guard !closed, let restoredPlainDraft, restoredPlainDraft.draft == draft,
+              let document = session.document,
+              Self.sameOriginalDocument(document, restoredPlainDraft.baseline),
+              session.controller.inspectionGeneration == restoredPlainDraft.controllerGeneration,
+              Data(session.source.utf8) == draft.bytes,
+              session.controller.sourceSelection == draft.selection,
+              session.configuration.isReadOnly, session.controller.isReadOnly,
+              !session.isBusy, !session.hasUnacknowledgedSave, !session.hasUnacknowledgedCreation,
+              !session.hasPendingRecovery, !session.isClosedForRecovery, session.draft == nil,
+              session.pendingSaveOperationID == nil, session.pendingCreationOperationID == nil,
+              storage.committedWithoutDelivery == nil else {
+            throw AnnotationEditorSwitchError.staleCheckpoint
+        }
+    }
+
+    fileprivate func setRestoredEditingEnabled(_ enabled: Bool) {
+        guard !closed, storage.isCurrent else { return }
+        session.configuration.isReadOnly = !enabled
+    }
+
+    private struct RestoredPlainDraft {
+        let draft: AnnotationEditorDraft
+        let baseline: NotebookEditorDocument
+        let controllerGeneration: UInt64
+    }
+
+    private static func sameOriginalDocument(_ lhs: NotebookEditorDocument,
+                                             _ rhs: NotebookEditorDocument) -> Bool {
+        lhs == rhs && lhs.documentID.utf8.elementsEqual(rhs.documentID.utf8)
+            && lhs.projectionID.utf8.elementsEqual(rhs.projectionID.utf8)
+            && lhs.revision.utf8.elementsEqual(rhs.revision.utf8)
+            && lhs.title.utf8.elementsEqual(rhs.title.utf8)
+            && lhs.source.utf8.elementsEqual(rhs.source.utf8)
     }
 
     func save() {

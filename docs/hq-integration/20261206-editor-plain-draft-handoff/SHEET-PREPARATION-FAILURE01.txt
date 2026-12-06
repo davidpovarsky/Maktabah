@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_d41e702e10b3444686f3d3aa7ac2d33b/script.py", line 12, in <module>
+    replace('                           tagsText: tagsText)\n                }, availability:', '                           tagsText: tagsText,\n                           allowsPlainDraftTransfer: allowsPlainEditing && !isSaving && editorIsVisible\n                             && originalEditorModal == nil && operationErrorMessage == nil)\n                }, availability:')
+  File "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_d41e702e10b3444686f3d3aa7ac2d33b/script.py", line 9, in replace
+    assert s.count(a)==1,(a,s.count(a));s=s.replace(a,c)
+AssertionError: ('                           tagsText: tagsText)\n                }, availability:', 0)

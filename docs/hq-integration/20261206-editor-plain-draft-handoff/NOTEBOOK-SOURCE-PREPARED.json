@@ -1,0 +1,16 @@
+{
+  "at": "2026-12-06T23:15:10.723864+00:00",
+  "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+  "beforeSha256": "fd96fb1608f8d52683727388bbc5f50cf692c66e08b8eaff6774230803b71396",
+  "afterSha256": "1c79afc26f927b2d05256e6a860cbc5232cceecbe19bb099999892b6f494f1e4",
+  "bytes": 26524,
+  "originalSDK": "7162a75e0c8d5783959aac69b7e049fea2c61165 unchanged",
+  "restoreCalls": [
+    "session.open(original existing documentID)",
+    "session.select(full original range)",
+    "session.replaceSelection(full captured UTF8)",
+    "session.select(captured source range)"
+  ],
+  "canonicalSaveOrCreate": false,
+  "nativeRun": false
+}

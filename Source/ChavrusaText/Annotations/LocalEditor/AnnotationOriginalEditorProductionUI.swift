@@ -1,6 +1,7 @@
 #if os(iOS) && canImport(AnytypeOriginalEditor)
 import Foundation
 import SwiftUI
+import UIKit
 import Observation
 import AnytypeOriginalEditor
 import HanlinMiniAppsBridge
@@ -22,6 +23,7 @@ struct AnnotationOriginalEditorEntryDraft {
     let selectedColorHex: String
     let isUnderline: Bool
     let tagsText: String
+    var allowsPlainDraftTransfer = false
 
     func requireUnchanged(_ annotation: Annotation) throws {
         guard let id = annotation.id, id > 0,
@@ -40,6 +42,26 @@ struct AnnotationOriginalEditorEntryDraft {
               tagsText.utf8.elementsEqual(annotation.tags.joined(separator: ", ").utf8) else {
             throw AnnotationOriginalEditorUIError.saveChangesFirst
         }
+    }
+
+    /// Transfer only a saved plain note's full current source. Style and tags
+    /// remain owned by the quick editor and must still match the saved source.
+    func captureSavedPlainText(_ annotation: Annotation) throws -> String {
+        guard let id = annotation.id, id > 0,
+              let recordID = annotation.ckRecordId, !recordID.isEmpty else {
+            throw AnnotationOriginalEditorUIError.saveFirst
+        }
+        let originalColor = annotation.type == .underline
+            && (annotation.colorHex.isEmpty || annotation.colorHex == "#000000")
+            ? "#000000" : annotation.colorHex
+        guard allowsPlainDraftTransfer, nativeEditorIsMounted, let nativeText,
+              nativeText.utf8.elementsEqual(text.utf8),
+              isUnderline == (annotation.type == .underline),
+              selectedColorHex.utf8.elementsEqual(originalColor.utf8),
+              tagsText.utf8.elementsEqual(annotation.tags.joined(separator: ", ").utf8) else {
+            throw AnnotationOriginalEditorUIError.saveChangesFirst
+        }
+        return nativeText
     }
     /// Capture only this mounted quick editor. Reservation and persistence
     /// belong to the original first-Save owner, after the new editor is chosen.
@@ -64,6 +86,82 @@ struct AnnotationOriginalEditorEntryDraft {
     }
 
 }
+
+#if !MAKTABAH_EXTENSION
+/// Locks only the captured ORIGINAL UITextView while its full draft is handed
+/// to another original editor. No global active-view lookup grants authority.
+@MainActor @Observable
+final class AnnotationOriginalEditorPlainDraftControl {
+    private(set) var isLocked = false
+    @ObservationIgnored private weak var textView: UITextView?
+    @ObservationIgnored private var viewID: UUID?
+    @ObservationIgnored private var mountGeneration: UInt64 = 0
+    @ObservationIgnored private var editGeneration: UInt64 = 0
+    @ObservationIgnored private var lockID: UUID?
+
+    func attach(_ view: UITextView, id: UUID) {
+        guard textView !== view || viewID != id else { return }
+        mountGeneration &+= 1
+        textView = view
+        viewID = id
+    }
+
+    func sourceWillChange() { editGeneration &+= 1 }
+    func sourceDidDisappear() { mountGeneration &+= 1 }
+
+    func makeAccess(captureOriginalText: @escaping @MainActor () throws -> String) throws
+        -> AnnotationEditorPlainDraftAccess {
+        guard !isLocked, lockID == nil, let view = textView, let id = viewID,
+              let window = view.window else { throw AnnotationEditorSwitchError.unavailable }
+        _ = try captureOriginalText()
+        let mount = mountGeneration
+        let operation = UUID()
+        var priorEditable: Bool?
+        var priorInteraction: Bool?
+        return AnnotationEditorPlainDraftAccess(capture: { [weak self, weak view, weak window] in
+            guard let self, let view, let window, self.textView === view, self.viewID == id,
+                  self.mountGeneration == mount, view.window === window,
+                  self.lockID == nil || self.lockID == operation else {
+                throw AnnotationEditorSwitchError.staleCheckpoint
+            }
+            let source = try captureOriginalText()
+            guard Data((view.text ?? "").utf8) == Data(source.utf8) else {
+                throw AnnotationEditorSwitchError.staleCheckpoint
+            }
+            return .init(bytes: Data(source.utf8), selection: view.selectedRange,
+                         editGeneration: self.editGeneration)
+        }, setEditingEnabled: { [weak self, weak view, weak window] enabled in
+            guard let self else { return }
+            if enabled {
+                guard self.lockID == operation else { return }
+                self.lockID = nil
+                self.isLocked = false
+                if let view, self.textView === view, self.viewID == id {
+                    if let priorEditable { view.isEditable = priorEditable }
+                    if let priorInteraction { view.isUserInteractionEnabled = priorInteraction }
+                }
+            } else {
+                guard self.lockID == nil, !self.isLocked, let view, let window,
+                      self.textView === view, self.viewID == id,
+                      self.mountGeneration == mount, view.window === window,
+                      (try? captureOriginalText()) != nil else { return }
+                priorEditable = view.isEditable
+                priorInteraction = view.isUserInteractionEnabled
+                self.lockID = operation
+                self.isLocked = true
+                // Drain this window's pending native input before checkpointing.
+                window.endEditing(true)
+                guard self.lockID == operation, self.textView === view, self.viewID == id,
+                      self.mountGeneration == mount, view.window === window else { return }
+                view.isEditable = false
+                view.isUserInteractionEnabled = false
+            }
+        }, ownsInputLock: { [weak self] in
+            self?.lockID == operation && self?.isLocked == true
+        })
+    }
+}
+#endif
 
 private enum AnnotationOriginalEditorUIError: LocalizedError {
     case saveFirst, saveChangesFirst, unavailable, changed, closed
@@ -102,6 +200,10 @@ struct AnnotationOriginalEditorProductionEntry: View {
     @Binding var availability: AnnotationOriginalEditorAvailability
     let present: @MainActor (AnnotationOriginalEditorModal) -> Void
     var showsOpenButton: Bool = true
+    #if !MAKTABAH_EXTENSION
+    var plainDraftControl: AnnotationOriginalEditorPlainDraftControl? = nil
+    var admitPlainDraft: (@MainActor (AnnotationOriginalEditorModal) throws -> Void)? = nil
+    #endif
 
     @State private var inspected: AnnotationLocalEditorSnapshot?
     @State private var inspection: AnnotationLocalEditorSession?
@@ -118,6 +220,31 @@ struct AnnotationOriginalEditorProductionEntry: View {
         false
         #endif
     }
+
+
+    #if !MAKTABAH_EXTENSION
+    private var savedPlainDraftInput: AnnotationEditorSavedPlainDraftInput? {
+        guard availability == .plain, !childPresented, let snapshot = inspected,
+              let local = inspection, local.isCurrent, snapshot.sessionID == local.id,
+              let plainDraftControl else { return nil }
+        let generation = inspectionGeneration
+        let validate: @MainActor () throws -> Void = {
+            guard inspectionGeneration == generation, inspection === local, local.isCurrent,
+                  inspected?.sessionID == snapshot.sessionID,
+                  availability == .plain, !childPresented else {
+                throw AnnotationEditorSwitchError.staleCheckpoint
+            }
+            _ = try draft().captureSavedPlainText(annotation)
+        }
+        return .init(localSessionID: local.id, validate: validate, makeAccess: {
+            try validate()
+            return try plainDraftControl.makeAccess(captureOriginalText: {
+                try validate()
+                return try draft().captureSavedPlainText(annotation)
+            })
+        })
+    }
+    #endif
 
     private var entryError: String? {
         do {
@@ -153,7 +280,9 @@ struct AnnotationOriginalEditorProductionEntry: View {
                     allowsOriginalPlain: annotation.id == nil || availability.allowsPlainEditing,
                     validateSavedDraft: { try draft().requireUnchanged(annotation) },
                     captureFirstSaveDraft: { try draft().captureFirstSave(annotation) },
-                    present: { content in presentOwned(.init { content }) })
+                    savedPlainDraft: savedPlainDraftInput,
+                    present: { content in presentOwned(.init { content }) },
+                    admitSavedPlainDraft: { try admitOwnedPlainDraft($0) })
             }
             #endif
             ThemeSection {
@@ -324,6 +453,25 @@ struct AnnotationOriginalEditorProductionEntry: View {
         }
     }
 
+    #if !MAKTABAH_EXTENSION
+    private func admitOwnedPlainDraft(_ content: AnyView) throws {
+        guard !childPresented, let input = savedPlainDraftInput, let admitPlainDraft else {
+            throw AnnotationEditorSwitchError.unavailable
+        }
+        try input.validate()
+        let modal = AnnotationOriginalEditorModal {
+            content.onDisappear {
+                childPresented = false
+                Task { await inspectSavedNote() }
+            }
+        }
+        // Only this route requires an explicit acknowledgement that the
+        // original quick sheet retained the exact prepared native presentation.
+        try admitPlainDraft(modal)
+        childPresented = true
+    }
+    #endif
+
     private func presentOwned(_ modal: AnnotationOriginalEditorModal) {
         childPresented = true
         present(.init {
@@ -374,7 +522,8 @@ struct AnnotationOriginalEditorProductionEntry: View {
                 annotation: annotation, supportedFormats: formats
             )
             inspection = local
-            defer { local.retire() }
+            var retainsSuccessfulInspection = false
+            defer { if !retainsSuccessfulInspection { local.retire() } }
             let snapshot = try await local.read()
             try Task.checkCancellation()
             guard inspectionGeneration == generation, inspection === local else { return }
@@ -411,6 +560,7 @@ struct AnnotationOriginalEditorProductionEntry: View {
             // Foreground and child-dismissal refreshes can supersede this read.
             // Publish only a complete observation from the latest visible owner.
             guard inspectionGeneration == generation, inspection === local else { return }
+            retainsSuccessfulInspection = true
             inspected = snapshot
             linkedState = observedLinkedState
             availability = hasRichBody ? .rich : .plain
