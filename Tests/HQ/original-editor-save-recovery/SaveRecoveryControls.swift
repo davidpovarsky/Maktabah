@@ -427,12 +427,15 @@ struct OriginalEditorSaveRecoveryMain {
     @MainActor
     static func main() async throws {
         guard CommandLine.arguments.count == 2 else { fatalError("owned fixture directory required") }
-        // This unsigned standalone executable must never connect to real app-group data.
-        // Keep the original environment/lease implementation whole; refuse before any fixture.
-        guard MaktabahUserDataEnvironment.storage == nil else {
-            throw LocalCheckFailure("G4 component unexpectedly resolved real shared user data")
+        let root = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true).standardizedFileURL
+        // Platform group resolution is an explicit boundary. The original
+        // storage and lease must use this owned root before any fixture write.
+        let sharedRoot = root.appendingPathComponent("SharedUserData", isDirectory: true)
+        guard root.resolvingSymlinksInPath() == root,
+              MaktabahUserDataEnvironment.storage?.root == sharedRoot,
+              !MaktabahUserDataEnvironment.isExtension else {
+            throw LocalCheckFailure("G4 component escaped its explicit owned data namespace")
         }
-        let root = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: false)
         let cases = SaveRecoveryCases(root: root)
         await cases.execute()
@@ -444,6 +447,18 @@ struct OriginalEditorSaveRecoveryMain {
             "failed": cases.rows.filter { $0.status != "PASS" }.count]
         try JSONSerialization.data(withJSONObject: summary, options: [.prettyPrinted, .sortedKeys])
             .write(to: root.appendingPathComponent("SUMMARY.json"), options: .atomic)
+        let scope: [String: Any] = [
+            "owned_shared_root": sharedRoot.path,
+            "original_file_lease_created": FileManager.default.fileExists(
+                atPath: sharedRoot.appendingPathComponent("connections.lock").path),
+            "live_platform_group_resolved": false,
+            "signed_app_group_acceptance": false,
+        ]
+        try JSONSerialization.data(withJSONObject: scope, options: [.prettyPrinted, .sortedKeys])
+            .write(to: root.appendingPathComponent("SCOPED-STORAGE.json"), options: .atomic)
+        guard scope["original_file_lease_created"] as? Bool == true else {
+            throw LocalCheckFailure("original scoped connection lease was not exercised")
+        }
         guard summary["failed"] == 0 else { throw LocalCheckFailure("recovery component failures") }
     }
 }

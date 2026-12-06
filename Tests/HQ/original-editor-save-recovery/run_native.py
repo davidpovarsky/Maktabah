@@ -23,6 +23,7 @@ PREFIX = "Source/ChavrusaText/Annotations/LocalEditor/"
 MOUNT = PREFIX + "AnnotationOriginalEditorMount.swift"
 UI = PREFIX + "AnnotationOriginalEditorProductionUI.swift"
 CATALOG = PREFIX + "OriginalAnnotationEditor.xcstrings"
+ENVIRONMENT = "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift"
 BASE = "b474116f4cb515190f7323c480e15d1b0ceb12cb"
 CASES = [
     "actual_sqlite_busy_retains_one_capture_and_retries_original_intent",
@@ -49,11 +50,9 @@ SOURCES = [
     "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift",
     "Source/Features/Annotations/Database/AnnotationStore.swift",
     "Source/Core/Database/SQLiteDatabase.swift",
-    "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
     "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
     "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
     "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
-    "Tests/HQ/original-editor-save-recovery/UnusedIdentityActivationBoundary.swift",
     "Source/Core/CloudKit/SyncPendingStore.swift",
     "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift",
     "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift",
@@ -160,7 +159,8 @@ def main():
         for path in tracked_core:
             if path.endswith((".swift", ".json", ".resolved")):
                 captured[path] = original(path)
-        all_inputs = SOURCES + [UI, CATALOG, FIXTURE,
+        all_inputs = SOURCES + [UI, CATALOG, FIXTURE, ENVIRONMENT,
+            "Tests/HQ/original-editor-save-recovery/scoped_environment.py",
             "Tests/HQ/original-editor-save-recovery/close_shell.py",
             "Tests/HQ/original-editor-save-recovery/run_native.py"]
         if len({Path(p).name for p in SOURCES}) != len(SOURCES):
@@ -172,6 +172,15 @@ def main():
         dump(out / "SOURCE-INPUTS.json", report["source_inputs"])
         for path in SOURCES:
             (target / Path(path).name).write_bytes(captured[path])
+        environment_source = out / "original-MaktabahUserDataEnvironment.swift"
+        environment_source.write_bytes(captured[ENVIRONMENT])
+        environment_path = Path(__file__).with_name("scoped_environment.py")
+        environment_spec = importlib.util.spec_from_file_location("g4_scoped_environment", environment_path)
+        environment_module = importlib.util.module_from_spec(environment_spec)
+        environment_spec.loader.exec_module(environment_module)
+        report["fixture_group_boundary"] = environment_module.make_environment(
+            environment_source, target / "OwnedUserDataEnvironment.swift",
+            out / "FIXTURE-ENVIRONMENT-BINDING.json")
         marker = b"// The actual original SQLite driver calls this synchronous function"
         if captured[FIXTURE].count(marker) != 1:
             raise RuntimeError("Original fixture boundary changed")
@@ -292,6 +301,7 @@ let package = Package(name: "G4SaveRecovery", platforms: [.macOS(.v15)],
         rows = json.loads((fixture_root / "CASES.json").read_text())
         report["cases"] = rows
         report["summary"] = json.loads((fixture_root / "SUMMARY.json").read_text())
+        report["scoped_storage"] = json.loads((fixture_root / "SCOPED-STORAGE.json").read_text())
         if [row["name"] for row in rows] != CASES or any(row["status"] != "PASS" for row in rows):
             raise RuntimeError("Missing or failing actual new recovery control")
         report["status"] = "PASS_APPLE_FOUNDATION_HOST_RECOVERY_AND_EXACT_CLOSE_BOUNDARY"
@@ -308,7 +318,7 @@ let package = Package(name: "G4SaveRecovery", platforms: [.macOS(.v15)],
         report["source_unchanged"] = report["source_inputs"] == report["source_after"]
         if not report["source_unchanged"]:
             report["status"] = "FAILED"
-        for name in ("CASES.json", "SUMMARY.json"):
+        for name in ("CASES.json", "SUMMARY.json", "SCOPED-STORAGE.json"):
             path = out / "owned-fixtures" / name
             if path.is_file():
                 report[name] = json.loads(path.read_text())
