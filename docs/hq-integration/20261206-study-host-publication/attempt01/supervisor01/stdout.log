@@ -1,0 +1,1 @@
+{"status": "FAIL", "result": "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/native01/RESULT.json", "variants": {"baseline": {"total": 633, "passed": 405, "failed": 228, "pendingProviderCallbacks": 0}, "candidate": {"total": 633, "passed": 633, "failed": 0, "pendingProviderCallbacks": 0}}, "error": "FileNotFoundError(2, 'No such file or directory')"}

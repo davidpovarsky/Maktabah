@@ -1,0 +1,26 @@
+{
+  "kind": "Supplemental check after dispatch, against actual admission",
+  "captured": {
+    "admission": {
+      "at": "2026-12-06T18:49:44.774094+00:00",
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "free_bytes": 26969403392,
+      "required_bytes": 4831838208,
+      "own_incremental_bytes": 536870912,
+      "reclaimable_ram_bytes": 4647665664,
+      "required_reclaimable_ram_bytes": 1073741824,
+      "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4391.\nPages active:                                 282648.\nPages inactive:                               268816.\nPages speculative:                             10464.\nPages throttled:                                   0.\nPages wired down:                             272059.\nPages purgeable:                                4061.\n\"Translation faults\":                    50271307917.\nPages copy-on-write:                      1400628393.\nPages zero filled:                       21419750390.\nPages reactivated:                        3088007843.\nPages purged:                              172701270.\nFile-backed pages:                            268944.\nAnonymous pages:                              292984.\nPages stored in compressor:                   597510.\nPages occupied by compressor:                 176670.\nDecompressions:                           2823440124.\nCompressions:                             4107900356.\nPageins:                                  2411013202.\nPageouts:                                   10533711.\nSwapins:                                    42133903.\nSwapouts:                                   50829547.\n",
+      "peers": [],
+      "native_before": [
+        "44886 44764 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+        "46089 44559 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+      ],
+      "compiler_before": [],
+      "authorization": "Root bounded Mac1 host publication component; core G5 pair and guard continuation closed; no foreign process or simulator changes; app/full native UI owner remains build_release",
+      "sourceCommit": "18b1bab37bb2139b60663682d365a752b503e687"
+    },
+    "withExplicitFuture10Gi": true,
+    "requiredWithFuture": 15569256448
+  },
+  "combinedFuture6GiPlus10GiRequirement": 22011707392
+}

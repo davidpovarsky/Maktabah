@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-06T18:49:44.911169+00:00",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "scope": {
+    "hostExports": "Exact loadKey, preferences, selection, predicates, bindings, retry/move/open helpers and captured actions.",
+    "navigationBoundary": "Original open method calls a recording navigation owner, without presenting UI.",
+    "notAccepted": [
+      "native UI",
+      "real providers",
+      "SDK",
+      "whole app",
+      "Study22",
+      "Release114",
+      "TestFlight"
+    ],
+    "providerBoundary": "Controlled section/relationship delivery enters the original controller and actual LibraryStudyRepository.",
+    "readerBoundary": "Controlled reader publication fields; original availability/work-identity/set-mode accessors are copied verbatim.",
+    "stateBoundary": "Real SwiftUI.View conformance; retry uses shared reference storage and nonmutating setters matching original State value semantics.",
+    "viewBoundary": "Host View-builder branch conditions projected to scalar observations; this does not instantiate or inspect rendered UI.",
+    "wholeProductionController": "Only its outer iOS conditional is removed; all declarations and bodies unchanged."
+  },
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n"
+}

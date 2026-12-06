@@ -1,0 +1,22 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "-B",
+    "/Users/m1/builds/otz-study-host-publication-native02-e4c21e0a/source/Tests/HQ/study-layout/study_host_publication_continue.py",
+    "--prior",
+    "/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a",
+    "--prior-result-sha256",
+    "d1954a862c74cf4c98f0fe363c3b37166abeeee95a6e4c71b3398fc9958e2793",
+    "--preparation-sha256",
+    "e58d4f06c1a78b1fdfcfc1c65848cd8e08d3041d50ac0be8a3dd3568a3b002eb",
+    "--output",
+    "/Users/m1/builds/otz-study-host-publication-native02-e4c21e0a/native02"
+  ],
+  "cwd": "/Users/m1/builds/otz-study-host-publication-native02-e4c21e0a/source",
+  "env": {
+    "DEVELOPER_DIR": "/Applications/Xcode.app/Contents/Developer",
+    "SDKROOT": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "TMPDIR": "/Users/m1/builds/otz-study-host-publication-native02-e4c21e0a/tmp",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  }
+}

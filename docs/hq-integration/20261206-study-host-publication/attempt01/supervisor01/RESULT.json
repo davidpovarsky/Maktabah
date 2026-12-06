@@ -1,0 +1,8 @@
+{
+  "exitCode": 1,
+  "seconds": 32.997420334000005,
+  "finishedAt": "2026-12-06T18:50:17.798999+00:00",
+  "leaseJobKey": "f0ac09c1893ae2795fe84501",
+  "stdout": "{\"status\": \"FAIL\", \"result\": \"/Users/m1/builds/otz-study-host-publication-native01-e4c21e0a/native01/RESULT.json\", \"variants\": {\"baseline\": {\"total\": 633, \"passed\": 405, \"failed\": 228, \"pendingProviderCallbacks\": 0}, \"candidate\": {\"total\": 633, \"passed\": 633, \"failed\": 0, \"pendingProviderCallbacks\": 0}}, \"error\": \"FileNotFoundError(2, 'No such file or directory')\"}\n",
+  "stderr": "swift-driver version: 1.168.6 "
+}

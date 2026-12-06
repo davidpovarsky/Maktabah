@@ -1,0 +1,3181 @@
+{
+  "checks" : [
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/sourceOpen retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/commentaryOpen retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/retryError retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/retryLinks retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/returnBook retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/divider retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/toggle retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/earlier retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/later retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/defaults retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/clear retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/current\/layout typography changes keep source authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/edition\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/edition\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/edition\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/edition\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/edition\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/edition\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/edition\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/edition\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/mode\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/mode\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/mode\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/mode\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/mode\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/mode\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/mode\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/mode\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/bytes\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/bytes\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/bytes\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/bytes\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/bytes\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/bytes\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/bytes\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/bytes\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/work\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/work\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/work\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/work\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/work\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/work\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/work\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/work\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/unit\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/unit\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/unit\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/unit\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/unit\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/unit\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/unit\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/unit\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/request-token\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/request-token\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/request-token\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/request-token\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/request-token\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/request-token\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/request-token\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/request-token\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/publication-token\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/publication-token\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/publication-token\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/publication-token\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/publication-token\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/publication-token\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/publication-token\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/publication-token\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/generation\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/generation\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/generation\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/generation\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/generation\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/generation\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/generation\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/generation\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/readiness\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/readiness\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/readiness\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/readiness\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/readiness\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/readiness\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/readiness\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/readiness\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/error\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/error\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/error\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/error\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/error\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/error\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/before-task\/error\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/before-task\/error\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retained\/sourceOpen\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retained\/sourceOpen\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retained\/commentaryOpen\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retained\/commentaryOpen\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retained\/retryError\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retained\/retryError\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retained\/retryLinks\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retained\/retryLinks\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retained\/returnBook\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retained\/returnBook\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retained\/divider\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retained\/divider\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/toggle\/before source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/toggle\/after source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/earlier\/before source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/earlier\/after source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/later\/before source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/later\/after source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/defaults\/before source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/defaults\/after source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/clear\/before source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retained\/clear\/after source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/sourceOpen\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retry\/sourceOpen\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/commentaryOpen\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retry\/commentaryOpen\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/retryError\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retry\/retryError\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/retryLinks\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retry\/retryLinks\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/returnBook\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retry\/returnBook\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/divider\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retry\/divider\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/toggle\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retry\/toggle\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/earlier\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retry\/earlier\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/later\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retry\/later\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/defaults\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retry\/defaults\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/retry\/clear\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/retry\/clear\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/states\/source failure is current",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/states\/current failure and retry remain visible",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/states\/retry hides retained prior error before task",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/states\/current retry-in-progress remains visible",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/states\/retry completion restores current source",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/states\/current backend readiness error remains visible",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/states\/current empty section remains layout",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/states\/current relationship failure retains text and retry",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/states\/no controlled provider callback leaked",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/book\/sourceOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/book\/sourceOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/book\/commentaryOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/book\/commentaryOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/book\/retryError\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/book\/retryError\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/book\/retryLinks\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/book\/retryLinks\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/book\/returnBook\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/book\/returnBook\/retained action cannot mutate inactive Study",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/book\/divider\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/book\/divider\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/book\/toggle\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/book\/toggle\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/book\/earlier\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/book\/earlier\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/book\/later\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/book\/later\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/book\/defaults\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/book\/defaults\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/book\/clear\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/book\/clear\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/capabilities\/sourceOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/capabilities\/sourceOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/capabilities\/commentaryOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/capabilities\/commentaryOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/capabilities\/retryError\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/capabilities\/retryError\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/capabilities\/retryLinks\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/capabilities\/retryLinks\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/capabilities\/returnBook\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/capabilities\/returnBook\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/capabilities\/divider\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/capabilities\/divider\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/capabilities\/toggle\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/capabilities\/toggle\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/capabilities\/earlier\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/capabilities\/earlier\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/capabilities\/later\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/capabilities\/later\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/capabilities\/defaults\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/capabilities\/defaults\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/capabilities\/clear\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/capabilities\/clear\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/backend-transition\/sourceOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/backend-transition\/sourceOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/backend-transition\/commentaryOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/backend-transition\/commentaryOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/backend-transition\/retryError\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/backend-transition\/retryError\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/backend-transition\/retryLinks\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/backend-transition\/retryLinks\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/backend-transition\/returnBook\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/backend-transition\/returnBook\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/backend-transition\/divider\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/backend-transition\/divider\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/backend-transition\/toggle\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/backend-transition\/toggle\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/backend-transition\/earlier\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/backend-transition\/earlier\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/backend-transition\/later\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/backend-transition\/later\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/backend-transition\/defaults\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/backend-transition\/defaults\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "otzaria\/inactive\/backend-transition\/clear\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "otzaria\/inactive\/backend-transition\/clear\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/sourceOpen retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/commentaryOpen retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/retryError retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/retryLinks retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/returnBook retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/divider retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/toggle retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/earlier retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/later retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/defaults retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/clear retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/current\/layout typography changes keep source authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/edition\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/edition\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/edition\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/edition\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/edition\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/edition\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/edition\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/edition\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/mode\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/mode\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/mode\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/mode\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/mode\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/mode\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/mode\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/mode\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/bytes\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/bytes\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/bytes\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/bytes\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/bytes\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/bytes\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/bytes\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/bytes\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/work\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/work\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/work\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/work\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/work\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/work\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/work\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/work\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/unit\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/unit\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/unit\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/unit\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/unit\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/unit\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/unit\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/unit\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/request-token\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/request-token\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/request-token\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/request-token\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/request-token\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/request-token\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/request-token\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/request-token\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/publication-token\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/publication-token\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/publication-token\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/publication-token\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/publication-token\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/publication-token\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/publication-token\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/publication-token\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/generation\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/generation\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/generation\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/generation\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/generation\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/generation\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/generation\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/generation\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/readiness\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/readiness\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/readiness\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/readiness\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/readiness\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/readiness\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/readiness\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/readiness\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/error\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/error\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/error\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/error\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/error\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/error\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/before-task\/error\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/before-task\/error\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retained\/sourceOpen\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retained\/sourceOpen\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retained\/commentaryOpen\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retained\/commentaryOpen\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retained\/retryError\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retained\/retryError\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retained\/retryLinks\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retained\/retryLinks\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retained\/returnBook\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retained\/returnBook\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retained\/divider\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retained\/divider\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/toggle\/before source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/toggle\/after source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/earlier\/before source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/earlier\/after source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/later\/before source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/later\/after source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/defaults\/before source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/defaults\/after source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/clear\/before source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retained\/clear\/after source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/sourceOpen\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retry\/sourceOpen\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/commentaryOpen\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retry\/commentaryOpen\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/retryError\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retry\/retryError\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/retryLinks\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retry\/retryLinks\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/returnBook\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retry\/returnBook\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/divider\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retry\/divider\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/toggle\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retry\/toggle\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/earlier\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retry\/earlier\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/later\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retry\/later\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/defaults\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retry\/defaults\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/retry\/clear\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/retry\/clear\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/states\/source failure is current",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/states\/current failure and retry remain visible",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/states\/retry hides retained prior error before task",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/states\/current retry-in-progress remains visible",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/states\/retry completion restores current source",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/states\/current backend readiness error remains visible",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/states\/current empty section remains layout",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/states\/current relationship failure retains text and retry",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/states\/no controlled provider callback leaked",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/book\/sourceOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/book\/sourceOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/book\/commentaryOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/book\/commentaryOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/book\/retryError\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/book\/retryError\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/book\/retryLinks\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/book\/retryLinks\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/book\/returnBook\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/book\/returnBook\/retained action cannot mutate inactive Study",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/book\/divider\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/book\/divider\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/book\/toggle\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/book\/toggle\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/book\/earlier\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/book\/earlier\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/book\/later\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/book\/later\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/book\/defaults\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/book\/defaults\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/book\/clear\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/book\/clear\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/capabilities\/sourceOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/capabilities\/sourceOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/capabilities\/commentaryOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/capabilities\/commentaryOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/capabilities\/retryError\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/capabilities\/retryError\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/capabilities\/retryLinks\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/capabilities\/retryLinks\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/capabilities\/returnBook\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/capabilities\/returnBook\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/capabilities\/divider\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/capabilities\/divider\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/capabilities\/toggle\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/capabilities\/toggle\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/capabilities\/earlier\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/capabilities\/earlier\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/capabilities\/later\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/capabilities\/later\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/capabilities\/defaults\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/capabilities\/defaults\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/capabilities\/clear\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/capabilities\/clear\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/backend-transition\/sourceOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/backend-transition\/sourceOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/backend-transition\/commentaryOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/backend-transition\/commentaryOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/backend-transition\/retryError\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/backend-transition\/retryError\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/backend-transition\/retryLinks\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/backend-transition\/retryLinks\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/backend-transition\/returnBook\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/backend-transition\/returnBook\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/backend-transition\/divider\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/backend-transition\/divider\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/backend-transition\/toggle\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/backend-transition\/toggle\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/backend-transition\/earlier\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/backend-transition\/earlier\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/backend-transition\/later\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/backend-transition\/later\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/backend-transition\/defaults\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/backend-transition\/defaults\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefaria\/inactive\/backend-transition\/clear\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefaria\/inactive\/backend-transition\/clear\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/sourceOpen retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/commentaryOpen retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/retryError retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/retryLinks retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/returnBook retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/divider retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/toggle retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/earlier retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/later retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/defaults retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/clear retains original effect",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/current\/layout typography changes keep source authority",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/edition\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/edition\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/edition\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/edition\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/edition\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/edition\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/edition\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/edition\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/mode\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/mode\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/mode\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/mode\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/mode\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/mode\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/mode\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/mode\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/bytes\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/bytes\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/bytes\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/bytes\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/bytes\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/bytes\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/bytes\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/bytes\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/work\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/work\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/work\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/work\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/work\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/work\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/work\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/work\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/unit\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/unit\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/unit\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/unit\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/unit\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/unit\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/unit\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/unit\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/request-token\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/request-token\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/request-token\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/request-token\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/request-token\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/request-token\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/request-token\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/request-token\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/publication-token\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/publication-token\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/publication-token\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/publication-token\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/publication-token\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/publication-token\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/publication-token\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/publication-token\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/generation\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/generation\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/generation\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/generation\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/generation\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/generation\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/generation\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/generation\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/readiness\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/readiness\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/readiness\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/readiness\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/readiness\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/readiness\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/readiness\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/readiness\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/error\/text\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/error\/text\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/error\/text\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/error\/text\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/error\/error\/existing task identity observes exact source transition",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/error\/error\/original identity retired while study remains available",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/before-task\/error\/error\/no task or clearing was executed",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/before-task\/error\/error\/stale text metadata error hidden synchronously",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retained\/sourceOpen\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retained\/sourceOpen\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retained\/commentaryOpen\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retained\/commentaryOpen\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retained\/retryError\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retained\/retryError\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retained\/retryLinks\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retained\/retryLinks\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retained\/returnBook\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retained\/returnBook\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retained\/divider\/before source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retained\/divider\/after source publication",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/toggle\/before source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/toggle\/after source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/earlier\/before source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/earlier\/after source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/later\/before source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/later\/after source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/defaults\/before source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/defaults\/after source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/clear\/before source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retained\/clear\/after source publication",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/sourceOpen\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retry\/sourceOpen\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/commentaryOpen\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retry\/commentaryOpen\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/retryError\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retry\/retryError\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/retryLinks\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retry\/retryLinks\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/returnBook\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retry\/returnBook\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/divider\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retry\/divider\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/toggle\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retry\/toggle\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/earlier\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retry\/earlier\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/later\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retry\/later\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/defaults\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retry\/defaults\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/retry\/clear\/same original source identity restored",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/retry\/clear\/old callback cannot regain new request authority",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/states\/source failure is current",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/states\/current failure and retry remain visible",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/states\/retry hides retained prior error before task",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/states\/current retry-in-progress remains visible",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/states\/retry completion restores current source",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/states\/current backend readiness error remains visible",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/states\/current empty section remains layout",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/states\/current relationship failure retains text and retry",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/states\/no controlled provider callback leaked",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/book\/sourceOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/book\/sourceOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/book\/commentaryOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/book\/commentaryOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/book\/retryError\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/book\/retryError\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/book\/retryLinks\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/book\/retryLinks\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/book\/returnBook\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/book\/returnBook\/retained action cannot mutate inactive Study",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/book\/divider\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/book\/divider\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/book\/toggle\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/book\/toggle\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/book\/earlier\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/book\/earlier\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/book\/later\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/book\/later\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/book\/defaults\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/book\/defaults\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/book\/clear\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/book\/clear\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/sourceOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/sourceOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/commentaryOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/commentaryOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/retryError\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/retryError\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/retryLinks\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/retryLinks\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/returnBook\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/returnBook\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/divider\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/divider\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/toggle\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/toggle\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/earlier\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/earlier\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/later\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/later\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/defaults\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/defaults\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/clear\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/capabilities\/clear\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/sourceOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/sourceOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/commentaryOpen\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/commentaryOpen\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/retryError\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/retryError\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/retryLinks\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/retryLinks\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/returnBook\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/returnBook\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/divider\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/divider\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/toggle\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/toggle\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/earlier\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/earlier\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/later\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/later\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/defaults\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/defaults\/retained action cannot mutate inactive Study",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/clear\/original reader retained",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "name" : "sefariaEmbedded\/inactive\/backend-transition\/clear\/retained action cannot mutate inactive Study",
+      "passed" : false
+    }
+  ],
+  "failed" : 228,
+  "nativeUIExecuted" : false,
+  "originalProviderExecuted" : false,
+  "passed" : 405,
+  "pendingProviderCallbacks" : 0,
+  "providers" : [
+    "otzaria",
+    "sefaria",
+    "sefariaEmbedded"
+  ],
+  "scope" : "WHOLE_ORIGINAL_CONTROLLER_AND_EXACT_HOST_PREDICATE_ACTION_COMPONENT",
+  "total" : 633
+}

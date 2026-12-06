@@ -1,0 +1,16 @@
+{
+  "Tests/HQ/study-layout/export_study_host_action_tests.py": {
+    "originalExporterGitBlob": "671ff75b22e858c067717ad4b929ac13c8b9997a",
+    "originalExporterSHA256": "3ecfad4e85186a8ced6662f60bc6d8c61b6ecb24a869583cac0ac887a2756ed0",
+    "assertionBodySHA256": "e10ec252df4954062172633235a905e1bfeefb0ad3d37794b86288ce2049a5b4",
+    "candidateExporterSHA256": "e25b66dbe4ed93f5770736bc9f511a27ffa48622d20983467446ccf1b23e3c4b",
+    "assertionsUnchanged": true
+  },
+  "Tests/HQ/study-layout/export_study_host_selection_tests.py": {
+    "originalExporterGitBlob": "cd8015508b8991202c404ee6f142cc19112f9b47",
+    "originalExporterSHA256": "9ad840441a9e265adb58a66c9db68cc6ba2242695bbe2ec7a606c1ddf4788f71",
+    "assertionBodySHA256": "0c68d09218a9dcb12e73288d266dbbb8cd108e2973fbee85542425214c5d6ff5",
+    "candidateExporterSHA256": "846ec78e2dd4db7c12facf55a92136ef15c3ab8b191a45081872b0a4f9f4f953",
+    "assertionsUnchanged": true
+  }
+}
