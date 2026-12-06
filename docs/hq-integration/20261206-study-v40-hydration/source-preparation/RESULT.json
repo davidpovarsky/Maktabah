@@ -1,0 +1,20 @@
+{
+  "exit_code": 0,
+  "finished": "2026-12-06T16:05:53.834991+00:00",
+  "job_key": "871490508e59eb4eabff9e45",
+  "command": [
+    "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+    "-B",
+    "/Users/m1/builds/otz-reader-study-v40-e4c21e0a/source/Tests/HQ/study-layout/study_v40_hydration_checks.py",
+    "--prepare-only",
+    "--output",
+    "/Users/m1/builds/otz-reader-study-v40-e4c21e0a/native01",
+    "--core-repository",
+    "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/TorahInspectorKit"
+  ],
+  "stdout": "{\"status\": \"PREPARED_NOT_EXECUTED\", \"out\": \"/Users/m1/builds/otz-reader-study-v40-e4c21e0a/native01\", \"productionFiles\": 22, \"qualifiedCoreFiles\": 8, \"priorGateReused\": {\"path\": \"docs/hq-integration/full-v40-original-service-20261130/full-v40-service-catalog-86d319e6-attempt3/RESULT.json\", \"bytes\": 10673, \"sha256\": \"8bf9242bf4949c6e9d97082fc271c98a1091308220aaa95ea9bbd4337a6eabea\", \"status\": \"PASS_ORIGINAL_SWIFT_SERVICE_AND_CORE_STAGED_SOURCE_ONLY\", \"scope\": \"ACTUAL_ORIGINAL_SWIFT_SERVICE_AND_CORE_ON_STAGED_SOURCE_ONLY\", \"rerun\": false}, \"head\": \"540c3fa4cf52f0a4b0964032f8f1c0a3dce618b8\"}\n",
+  "stderr": "",
+  "source": "/Users/m1/builds/otz-reader-study-v40-e4c21e0a/source",
+  "head": "540c3fa4cf52f0a4b0964032f8f1c0a3dce618b8",
+  "status": "?? Tests/HQ/study-layout/StudyV40HydrationChecks.swift\n?? Tests/HQ/study-layout/study_v40_hydration_checks.py\n"
+}

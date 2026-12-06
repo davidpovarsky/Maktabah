@@ -1,0 +1,184 @@
+{
+  "schema": "otzaria.study-v40-hydration/1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "at": "2026-12-06T16:05:53.813694+00:00",
+  "head": "540c3fa4cf52f0a4b0964032f8f1c0a3dce618b8",
+  "productionInputs": {
+    "Source/Core/Database/SQLiteDatabase.swift": {
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    "Source/Core/Database/ZstdShim.swift": {
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": {
+      "bytes": 1363,
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": {
+      "bytes": 3082,
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d"
+    },
+    "Source/Otzaria/Core/String+OtzariaText.swift": {
+      "bytes": 5538,
+      "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d"
+    },
+    "Source/Otzaria/Data/OtzariaSchema.swift": {
+      "bytes": 8815,
+      "sha256": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d"
+    },
+    "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": {
+      "bytes": 10452,
+      "sha256": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3"
+    },
+    "Source/Otzaria/Domain/OtzariaModels.swift": {
+      "bytes": 5255,
+      "sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb"
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnit.swift": {
+      "bytes": 3559,
+      "sha256": "f551d74b50c1b8f2949ce3eadf0133df865c5bf9f5c1a382a75fec37c3b3d372"
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": {
+      "bytes": 2146,
+      "sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02"
+    },
+    "Source/Otzaria/Reading/OtzariaLineAnchor.swift": {
+      "bytes": 199,
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6"
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnitService.swift": {
+      "bytes": 32023,
+      "sha256": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe"
+    },
+    "Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift": {
+      "bytes": 1031,
+      "sha256": "1eef8a0721d48e644631db33bbc7ee524c5945e56c7e2f374d3080caaf544a9a"
+    },
+    "Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift": {
+      "bytes": 13357,
+      "sha256": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5"
+    },
+    "Source/Otzaria/Reading/OtzariaLineSourcesService.swift": {
+      "bytes": 29152,
+      "sha256": "3b28decbdc582787d6f5b5a9c313e99bb997e9854f96adbf8e005b6d73b0a361"
+    },
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": {
+      "bytes": 443,
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+    },
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "bytes": 12633,
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0"
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift": {
+      "bytes": 17632,
+      "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift": {
+      "bytes": 12693,
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848"
+    }
+  },
+  "helper": {
+    "bytes": 35539,
+    "sha256": "9119a6201cb7d148957cd2d64fba4846ef0bed24afca2ee49f0313743f2b44af"
+  },
+  "coreManifest": {
+    "bytes": 2319,
+    "sha256": "970998c728f6096054c0005aa93ef5c23a299c341b48052d47588fdb707f47e4"
+  },
+  "coreRepositoryReadOnly": "/Users/m1/caches/managed/sources/e3550f5715301b02eaed04de/checkouts/TorahInspectorKit",
+  "coreCommit": "23db0f84e88d9ee9c7053c49de86903fc7bb5785",
+  "coreTree": "39941eb7cebab6cf834c206c4317295b9c30761a",
+  "qualifiedCoreSources": {
+    "Models.swift": {
+      "bytes": 24592,
+      "sha256": "59a0c8639c8c778c67ff9c60db4b979e3ba7a39dff4c3fb669a54ae23dc113a0"
+    },
+    "ProviderProtocols.swift": {
+      "bytes": 510,
+      "sha256": "9f5f28f1d71a97831827dce5dfe2324a60460fc7760137b9527e4c3815d20273"
+    },
+    "TorahInspectorCoordinator.swift": {
+      "bytes": 461,
+      "sha256": "fccfc25ee56e165c6559aba52a1ccec39d10db6fd6a94a91c867cd38dc693116"
+    },
+    "TorahInspectorRepository.swift": {
+      "bytes": 17499,
+      "sha256": "519828f3d602811758d2698e00a06567b41d31d465b143175441f08873300040"
+    },
+    "TorahReaderScrollStateMachine.swift": {
+      "bytes": 3444,
+      "sha256": "90173f3198133c6a746d00c9a6af9ad8cd854f5643f924d98e9095133da5bbdc"
+    },
+    "TorahRelatedDocumentsAccessError.swift": {
+      "bytes": 355,
+      "sha256": "0ff22bb5a56ddff0235e7b6c5188c737b110cb2848d7e17dcaefc3ca1d6df2e6"
+    },
+    "TorahSourceTransfer.swift": {
+      "bytes": 3410,
+      "sha256": "994da5da2cb6b163083c7f3dea20cfe74c781211eea0f144b394a6d047affc97"
+    },
+    "TorahToolSelectorStateMachine.swift": {
+      "bytes": 2005,
+      "sha256": "34dda44a571764ea98e43449422340ad7a00dbe4b0d43c0036d7d48ad8119729"
+    }
+  },
+  "hostBoundary": {
+    "original": "docs/hq-integration/wave2-20261127/reader/FullV40InspectorNaturalTargets.swift",
+    "originalSHA256": "d8c92dbfe2c5daac1356da1651b82ba3ec2e8338691f2c40f309edf2f2595bb3",
+    "startByte": 0,
+    "endByte": 1052,
+    "bytes": 1052,
+    "sha256": "18335cad260cf5aba3a392731edafdd63429dfd156e9c7986d4aee521b5a43ee",
+    "scope": "Exact original database lifetime/category DTO/no-op logging host, no query injection"
+  },
+  "fixture": {
+    "bytes": 19990,
+    "sha256": "b6662768edefba3d7e08e8723b1a7510640a8d2f26e7c037abd2ea603ffeb0ac"
+  },
+  "driver": {
+    "bytes": 17028,
+    "sha256": "87f88e79c7bf9ec1b6064611171570787e1a246a83a1c46675b5b64bc113492d"
+  },
+  "archive": {
+    "path": "Tests/HQ/study-layout/full-v40-preparation/full-v40-pinned-review.tar.gz",
+    "bytes": 326193,
+    "sha256": "01deb2d513fb67fb20eee21d66997559737c01c881ac4f8a4ec8ecc19366aad6"
+  },
+  "extracted": {
+    "complete-pinned-workloads.json": {
+      "bytes": 3305286,
+      "sha256": "1eb82b9e8fd1b8d3a16ea274181da4f1331ce7b338557b64d6cec13874471fa1"
+    },
+    "bounded-long-targets/RESULT.json": {
+      "bytes": 56311,
+      "sha256": "217553e0c81fc8e05f2b3fb71f439bf4f8a2e072188783473b36b49e6bb454ec"
+    }
+  },
+  "priorGateReused": {
+    "path": "docs/hq-integration/full-v40-original-service-20261130/full-v40-service-catalog-86d319e6-attempt3/RESULT.json",
+    "bytes": 10673,
+    "sha256": "8bf9242bf4949c6e9d97082fc271c98a1091308220aaa95ea9bbd4337a6eabea",
+    "status": "PASS_ORIGINAL_SWIFT_SERVICE_AND_CORE_STAGED_SOURCE_ONLY",
+    "scope": "ACTUAL_ORIGINAL_SWIFT_SERVICE_AND_CORE_ON_STAGED_SOURCE_ONLY",
+    "rerun": false
+  },
+  "nativeExecution": false,
+  "originalIOSBridgeExecuted": false,
+  "nativeUIExecuted": false
+}
