@@ -1,0 +1,21 @@
+{
+  "workspace": "/Users/m1/builds/otz-toc-restoration-native03-e4c21e0a",
+  "workspace_lock_key": "4469bf773ca02810b4f2125d.workspace.lock",
+  "project": "Maktabah / Otzaria",
+  "profile": "reader-toc-restoration-native03",
+  "job_key": "fd8beccb230350116f7ade57",
+  "package_key": "b95b8a989a59f72d8b7ef612",
+  "derived": "/Users/m1/caches/managed/derived/fd8beccb230350116f7ade57",
+  "sources": "/Users/m1/caches/managed/sources/fd8beccb230350116f7ade57",
+  "packages": "/Users/m1/caches/managed/packages/b95b8a989a59f72d8b7ef612",
+  "state": "finished",
+  "pid": 30304,
+  "child_pid": null,
+  "started": "2026-12-06T21:12:26.254988+00:00",
+  "estimate_incremental_bytes": 0,
+  "before_bytes": 34044870656,
+  "command_kind": "focused-swift-regression",
+  "finished": "2026-12-06T21:13:02.959756+00:00",
+  "exit_code": 0,
+  "after_bytes": 33956708352
+}

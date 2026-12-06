@@ -1,0 +1,35 @@
+{
+  "gid": "1220084529541947",
+  "name": "[נועם | DEV][MAIN_SESSION] חיבור Reader, TOC/Sidebar, CommandPalette, Backends ו-per-window state",
+  "url": "https://app.asana.com/1/1219597879016953/task/1220084529541947",
+  "notes": "STATUS: BACKLOG / PLANNED. Connect new StudyWorkspaceStore to current Reader tab lifecycles (selectTab/closeTab/openBook/session restore) without cloning current model from scratch. Must preserve existing global viewer/search/author/annotations/history TabView; two-screen sidebar Library/TOC plan and existing Inspector TorahInspectorKit/FloatingPanel future sheet. App title search principal and new profile pill must coexist and avoid collision; in narrow width move to overflow, never clip controls. Page scroll/selection/highlights, TOC selected/expanded, current book title, Inspector session, context tools, and offline/production DB remain stable during profile/group switching. Per-window scene state; avoid changing active BackendCoordinator by switching study profile. If saved tabs belong to unavailable backend, retain dormant descriptor and display recoverable unavailable state rather than delete. Map deep links/search open-in-new-tab to currently active group. No repeated full DB load, no stale UI from async fetch; preserve existing P0 8401 defects as unresolved until QA. Source https://github.com/davidpovarsky/Maktabah/blob/fix/build-8601-ipad-backend-toc-otzaria-index-20261027/Source/UI/iOS/Managers/iOSNavigationManager.swift ; https://github.com/davidpovarsky/Maktabah/blob/fix/build-8601-ipad-backend-toc-otzaria-index-20261027/Source/Features/Reader/iOS/iOSReaderTabView.swift ; https://github.com/davidpovarsky/Maktabah/blob/fix/build-8601-ipad-backend-toc-otzaria-index-20261027/Source/UI/iOS/Views/iPadLayout.swift ; https://github.com/davidpovarsky/Maktabah/blob/fix/build-8601-ipad-backend-toc-otzaria-index-20261027/Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift ; https://github.com/davidpovarsky/Maktabah/blob/fix/build-8601-ipad-backend-toc-otzaria-index-20261027/Source/UI/iOS/Views/iOSMainView.swift. Any protected edit needs explicit diff/hunk owner approval per policy.\n\n[2026-11-02 | OWNER DEVICE SCREENSHOTS — READER TOP LAYOUT]\nWhile integrating Reader, TOC/Sidebar and profile/group tabs, ensure reader root occupies the window's available top/safe-area like the Authors tab; no extra blank top band or stacked, duplicated navigation bars. One properly owned toolbar + book-tab strip, reader text starts BELOW all controls without overlay/clipping, including inspector open/close and Stage Manager resizing. Existing tab/group work may resolve this; diagnose before independent patch. Acceptance pending physical iPad; no implementation claimed.",
+  "modified_at": "2026-11-20T12:33:11.295Z",
+  "comments": [
+    {
+      "gid": "1220738429760471",
+      "created_at": "2026-11-20T12:26:23.571Z",
+      "created_by": {
+        "gid": "1219597879016933",
+        "name": "דוד פוברסקי",
+        "resource_type": "user"
+      },
+      "resource_type": "story",
+      "text": "20.11.2026 12:30 UTC — נוסף ונבדק איסוף מדידות אמיתי ל־100 מעברי קבוצות; המשימה נשארת OPEN.\n\nמקור 42c9afa7b9ec8386c0fccd8fa5e9d3403b70abeb, ראיות 9f315877abe254d2e3a04a811865af1149faa2cb, מוזגו ונדחפו בענף ההמשך בקומיט 217af90483e065f11a0109096b7bee4f5cadd65b:\nhttps://github.com/davidpovarsky/Maktabah/commit/217af90483e065f11a0109096b7bee4f5cadd65b\nhttps://github.com/davidpovarsky/Maktabah/tree/9f315877abe254d2e3a04a811865af1149faa2cb/docs/hq-integration/groups100-application-metrics-20261120\n\nהקוד מודד את פעולת מעבר הקבוצה המקורית, כולל ההתמדה, בשעון מונוטוני; קורא phys_footprint דרך קורא הזיכרון המקורי בשני גבולות הפעולה; וכותב דרך תור הלוג המקורי. המדידה תחומה ל־DEBUG, דגל מפורש, miniTest10 ו־UUID ייעודי, עם תקרה של 512 פעולות. אין רישום טקסט קריאה/הערות. עסקאות, backend, cache ומודלי הקורא המקוריים נשמרו ואומתו בשחזור מלא של השינוי.\n\nמבחן ה־Native הקיים של 100 מעברים שומר את כל האורקלים המקוריים, ומוסיף התאמה של 100 רשומות האפליקציה ל־UUID/קבוצה/מסמכים/מהדורת מצב שנצפו בנפרד. הוא יצרף p50/p95/max של זמן הפעולה ו־200 דגימות זיכרון בגבולות. אין כאן first-pixel, זמן TextKit או peak RSS, ולא הומצא SLA.\n\nבוצעו בפועל 37/37 בקרות Foundation ללא כישלון; 3 בדיקות syntax בלבד עם אזהרות cross-target מפורשות. נבדקו עצמאית 31 קובצי ראיות, 7 מקורות ו־3 שחזורי מקור; נכלל רישום בקובץ הפרויקט המקורי. בדיקות fixture מסומנות כסינתטיות ואינן מדידות אפליקציה.\n\nNative/Apple על המקור החדש טרם הורץ; ההרצות הפעילות עדיין על F60a/M87b ואינן מכסות שינוי זה. קבלת המשימה עדיין דורשת את מטריצת המוצר, production DB, תנאי הנגישות/ריבוי חלונות וה־iPad הפיזי המקוריים. לא סומן DONE.",
+      "type": "comment",
+      "resource_subtype": "comment_added"
+    },
+    {
+      "gid": "1220738626357963",
+      "created_at": "2026-11-20T12:33:11.294Z",
+      "created_by": {
+        "gid": "1219597879016933",
+        "name": "דוד פוברסקי",
+        "resource_type": "user"
+      },
+      "resource_type": "story",
+      "text": "דיוק חותמת זמן בעדכון המדידות הקודם: התגובות נשלחו ב־12:26:19–12:26:23 UTC, ולא ב־12:30 שנכתב בטעות בכותרת. זמני ההרצות וקבלות המקור שבקובצי הראיות לא השתנו; Native על השינוי עדיין NOT_RUN.",
+      "type": "comment",
+      "resource_subtype": "comment_added"
+    }
+  ]
+}

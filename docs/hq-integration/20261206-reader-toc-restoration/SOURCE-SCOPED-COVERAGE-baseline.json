@@ -1,0 +1,2045 @@
+{
+  "entries": [
+    {
+      "group": "otzaria.codec",
+      "name": "original tab decoder preserves source-qualified preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.codec",
+      "name": "original tab encoder and cold decoder preserve preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.codec",
+      "name": "original tab fields remain byte-semantic equal",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.codec",
+      "name": "old payload without optional field remains valid",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.codec",
+      "name": "original ReaderState codec retains preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.codec",
+      "name": "preference participates in original ReaderState equality",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.codec",
+      "name": "old ReaderState still decodes with its sidebar state",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.codec",
+      "name": "original document copy preserves preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.codec",
+      "name": "original document copy creates independent identity",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.codec",
+      "name": "copy constructor refuses mismatched work preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.cold-tab",
+      "name": "pending preference survives synchronous capture before task",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.cold-tab",
+      "name": "pending task has not invented a published structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.cold-tab",
+      "name": "first original TOC publication uses restored alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.cold-tab",
+      "name": "original controller resolves the restored structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.cold-tab",
+      "name": "restored alternate feeds original navigation array",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.cold-tab",
+      "name": "original current section does not jump on restore",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.cold-tab",
+      "name": "existing active tab identity and sidebar fields survive",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.cold-tab",
+      "name": "original serialized disk writer preserves preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.cold-tab",
+      "name": "fresh reader from original saved session restores alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.cold-tab",
+      "name": "original selected setter publishes checkpoint-observable state",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.cold-tab",
+      "name": "selection metadata updates without moving original section",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.workspace",
+      "name": "original hydrate carries pending preference before deferred load",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.workspace",
+      "name": "original hydrate still defers all content and TOC requests",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.workspace",
+      "name": "original workspace capture preserves selected structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.workspace",
+      "name": "real Store copy and cold disk decode retain structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.workspace",
+      "name": "copied group keeps independent profile document and original identity",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.workspace",
+      "name": "cold copied group rehydrates its original alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.workspace",
+      "name": "later copied-group checkpoint retains its independent choice",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.workspace",
+      "name": "copy checkpoint leaves original group's preference unchanged",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.workspace",
+      "name": "workspace operations leave canonical migration bytes unchanged",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.staged-backend",
+      "name": "original staged value equality includes durable choice",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.staged-backend",
+      "name": "original staged restore sets choice before first task",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.staged-backend",
+      "name": "original backend publication restores alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.staged-backend",
+      "name": "staged restoration keeps source and tab identity",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.failure-retry",
+      "name": "original failure or cancellation state remains authoritative",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.failure-retry",
+      "name": "failed pending restoration still captures desired choice",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.failure-retry",
+      "name": "original retry retains unfinished preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.failure-retry",
+      "name": "successful retry removes original error and ends loading",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.failure-retry",
+      "name": "retry has no authority to move text destination",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.cancel-retry",
+      "name": "original failure or cancellation state remains authoritative",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.cancel-retry",
+      "name": "failed pending restoration still captures desired choice",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.cancel-retry",
+      "name": "original retry retains unfinished preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.cancel-retry",
+      "name": "successful retry removes original error and ends loading",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.cancel-retry",
+      "name": "retry has no authority to move text destination",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-removed",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-removed",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-removed",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-backend-mismatch",
+      "name": "foreign pending preference refused synchronously",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-backend-mismatch",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-backend-mismatch",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-backend-mismatch",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-work-mismatch",
+      "name": "foreign pending preference refused synchronously",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-work-mismatch",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-work-mismatch",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-work-mismatch",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-legacy",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-legacy",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-legacy",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-empty-tree",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-empty-tree",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-empty-tree",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-empty-tree",
+      "name": "valid empty structure keeps both tree and navigation empty",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-empty-tree",
+      "name": "loaded explicit reload still resolves original first structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-opaque-empty-id",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-opaque-empty-id",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-opaque-empty-id",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.fallback-opaque-empty-id",
+      "name": "opaque empty provider identifier remains usable",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.legacy-migration",
+      "name": "original legacy ReaderState migration carries durable choice",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.legacy-migration",
+      "name": "migration preserves sidebar and provider locator",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.legacy-migration",
+      "name": "migrated original cold tab restores alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.legacy-migration",
+      "name": "original migration writer retained choice on disk",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.legacy-migration",
+      "name": "migration did not overwrite its legacy source bytes",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.pending-book-owner",
+      "name": "retired pending owner cannot choose an old alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.pending-book-owner",
+      "name": "current provider still publishes its actual available structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.pending-book-owner",
+      "name": "fresh captured preference follows the accepted owner",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.pending-locator",
+      "name": "retired pending owner cannot choose an old alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.pending-locator",
+      "name": "current provider still publishes its actual available structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.pending-locator",
+      "name": "fresh captured preference follows the accepted owner",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.pending-cleanup",
+      "name": "retired pending owner cannot choose an old alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.pending-cleanup",
+      "name": "current provider still publishes its actual available structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.pending-cleanup",
+      "name": "fresh captured preference follows the accepted owner",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.source",
+      "name": "replacement owner is a distinct actual book",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.source",
+      "name": "equal-value new book reloads the original TOC",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.source",
+      "name": "new book uses its first structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.source",
+      "name": "new provider generation reloads",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.source",
+      "name": "new generation does not retain old alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.source",
+      "name": "old callback cannot clear another actual book",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.source",
+      "name": "changed work publishes original destination",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.source",
+      "name": "changed work publishes its own navigation",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.source",
+      "name": "cleanup retires TOC reuse",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.codec",
+      "name": "original tab decoder preserves source-qualified preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.codec",
+      "name": "original tab encoder and cold decoder preserve preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.codec",
+      "name": "original tab fields remain byte-semantic equal",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.codec",
+      "name": "old payload without optional field remains valid",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.codec",
+      "name": "original ReaderState codec retains preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.codec",
+      "name": "preference participates in original ReaderState equality",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.codec",
+      "name": "old ReaderState still decodes with its sidebar state",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.codec",
+      "name": "original document copy preserves preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.codec",
+      "name": "original document copy creates independent identity",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.codec",
+      "name": "copy constructor refuses mismatched work preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.cold-tab",
+      "name": "pending preference survives synchronous capture before task",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.cold-tab",
+      "name": "pending task has not invented a published structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.cold-tab",
+      "name": "first original TOC publication uses restored alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.cold-tab",
+      "name": "original controller resolves the restored structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.cold-tab",
+      "name": "restored alternate feeds original navigation array",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.cold-tab",
+      "name": "original current section does not jump on restore",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.cold-tab",
+      "name": "existing active tab identity and sidebar fields survive",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.cold-tab",
+      "name": "original serialized disk writer preserves preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.cold-tab",
+      "name": "fresh reader from original saved session restores alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.cold-tab",
+      "name": "original selected setter publishes checkpoint-observable state",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.cold-tab",
+      "name": "selection metadata updates without moving original section",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.workspace",
+      "name": "original hydrate carries pending preference before deferred load",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.workspace",
+      "name": "original hydrate still defers all content and TOC requests",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.workspace",
+      "name": "original workspace capture preserves selected structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.workspace",
+      "name": "real Store copy and cold disk decode retain structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.workspace",
+      "name": "copied group keeps independent profile document and original identity",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.workspace",
+      "name": "cold copied group rehydrates its original alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.workspace",
+      "name": "later copied-group checkpoint retains its independent choice",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.workspace",
+      "name": "copy checkpoint leaves original group's preference unchanged",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.workspace",
+      "name": "workspace operations leave canonical migration bytes unchanged",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.staged-backend",
+      "name": "original staged value equality includes durable choice",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.staged-backend",
+      "name": "original staged restore sets choice before first task",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.staged-backend",
+      "name": "original backend publication restores alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.staged-backend",
+      "name": "staged restoration keeps source and tab identity",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.failure-retry",
+      "name": "original failure or cancellation state remains authoritative",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.failure-retry",
+      "name": "failed pending restoration still captures desired choice",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.failure-retry",
+      "name": "original retry retains unfinished preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.failure-retry",
+      "name": "successful retry removes original error and ends loading",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.failure-retry",
+      "name": "retry has no authority to move text destination",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.cancel-retry",
+      "name": "original failure or cancellation state remains authoritative",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.cancel-retry",
+      "name": "failed pending restoration still captures desired choice",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.cancel-retry",
+      "name": "original retry retains unfinished preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.cancel-retry",
+      "name": "successful retry removes original error and ends loading",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.cancel-retry",
+      "name": "retry has no authority to move text destination",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-removed",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-removed",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-removed",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-backend-mismatch",
+      "name": "foreign pending preference refused synchronously",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-backend-mismatch",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-backend-mismatch",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-backend-mismatch",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-work-mismatch",
+      "name": "foreign pending preference refused synchronously",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-work-mismatch",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-work-mismatch",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-work-mismatch",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-legacy",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-legacy",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-legacy",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-empty-tree",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-empty-tree",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-empty-tree",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-empty-tree",
+      "name": "valid empty structure keeps both tree and navigation empty",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-empty-tree",
+      "name": "loaded explicit reload still resolves original first structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-opaque-empty-id",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-opaque-empty-id",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-opaque-empty-id",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.fallback-opaque-empty-id",
+      "name": "opaque empty provider identifier remains usable",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.legacy-migration",
+      "name": "original legacy ReaderState migration carries durable choice",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.legacy-migration",
+      "name": "migration preserves sidebar and provider locator",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.legacy-migration",
+      "name": "migrated original cold tab restores alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.legacy-migration",
+      "name": "original migration writer retained choice on disk",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.legacy-migration",
+      "name": "migration did not overwrite its legacy source bytes",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.pending-book-owner",
+      "name": "retired pending owner cannot choose an old alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.pending-book-owner",
+      "name": "current provider still publishes its actual available structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.pending-book-owner",
+      "name": "fresh captured preference follows the accepted owner",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.pending-locator",
+      "name": "retired pending owner cannot choose an old alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.pending-locator",
+      "name": "current provider still publishes its actual available structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.pending-locator",
+      "name": "fresh captured preference follows the accepted owner",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.pending-cleanup",
+      "name": "retired pending owner cannot choose an old alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.pending-cleanup",
+      "name": "current provider still publishes its actual available structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.pending-cleanup",
+      "name": "fresh captured preference follows the accepted owner",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.source",
+      "name": "replacement owner is a distinct actual book",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.source",
+      "name": "equal-value new book reloads the original TOC",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.source",
+      "name": "new book uses its first structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.source",
+      "name": "new provider generation reloads",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.source",
+      "name": "new generation does not retain old alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.source",
+      "name": "old callback cannot clear another actual book",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.source",
+      "name": "changed work publishes original destination",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.source",
+      "name": "changed work publishes its own navigation",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefaria.source",
+      "name": "cleanup retires TOC reuse",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.codec",
+      "name": "original tab decoder preserves source-qualified preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.codec",
+      "name": "original tab encoder and cold decoder preserve preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.codec",
+      "name": "original tab fields remain byte-semantic equal",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.codec",
+      "name": "old payload without optional field remains valid",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.codec",
+      "name": "original ReaderState codec retains preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.codec",
+      "name": "preference participates in original ReaderState equality",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.codec",
+      "name": "old ReaderState still decodes with its sidebar state",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.codec",
+      "name": "original document copy preserves preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.codec",
+      "name": "original document copy creates independent identity",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.codec",
+      "name": "copy constructor refuses mismatched work preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.cold-tab",
+      "name": "pending preference survives synchronous capture before task",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.cold-tab",
+      "name": "pending task has not invented a published structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.cold-tab",
+      "name": "first original TOC publication uses restored alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.cold-tab",
+      "name": "original controller resolves the restored structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.cold-tab",
+      "name": "restored alternate feeds original navigation array",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.cold-tab",
+      "name": "original current section does not jump on restore",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.cold-tab",
+      "name": "existing active tab identity and sidebar fields survive",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.cold-tab",
+      "name": "original serialized disk writer preserves preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.cold-tab",
+      "name": "fresh reader from original saved session restores alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.cold-tab",
+      "name": "original selected setter publishes checkpoint-observable state",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.cold-tab",
+      "name": "selection metadata updates without moving original section",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.workspace",
+      "name": "original hydrate carries pending preference before deferred load",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.workspace",
+      "name": "original hydrate still defers all content and TOC requests",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.workspace",
+      "name": "original workspace capture preserves selected structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.workspace",
+      "name": "real Store copy and cold disk decode retain structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.workspace",
+      "name": "copied group keeps independent profile document and original identity",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.workspace",
+      "name": "cold copied group rehydrates its original alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.workspace",
+      "name": "later copied-group checkpoint retains its independent choice",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.workspace",
+      "name": "copy checkpoint leaves original group's preference unchanged",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.workspace",
+      "name": "workspace operations leave canonical migration bytes unchanged",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.staged-backend",
+      "name": "original staged value equality includes durable choice",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.staged-backend",
+      "name": "original staged restore sets choice before first task",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.staged-backend",
+      "name": "original backend publication restores alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.staged-backend",
+      "name": "staged restoration keeps source and tab identity",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.failure-retry",
+      "name": "original failure or cancellation state remains authoritative",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.failure-retry",
+      "name": "failed pending restoration still captures desired choice",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.failure-retry",
+      "name": "original retry retains unfinished preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.failure-retry",
+      "name": "successful retry removes original error and ends loading",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.failure-retry",
+      "name": "retry has no authority to move text destination",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.cancel-retry",
+      "name": "original failure or cancellation state remains authoritative",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.cancel-retry",
+      "name": "failed pending restoration still captures desired choice",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.cancel-retry",
+      "name": "original retry retains unfinished preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.cancel-retry",
+      "name": "successful retry removes original error and ends loading",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.cancel-retry",
+      "name": "retry has no authority to move text destination",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-removed",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-removed",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-removed",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-backend-mismatch",
+      "name": "foreign pending preference refused synchronously",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-backend-mismatch",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-backend-mismatch",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-backend-mismatch",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-work-mismatch",
+      "name": "foreign pending preference refused synchronously",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-work-mismatch",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-work-mismatch",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-work-mismatch",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-legacy",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-legacy",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-legacy",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-empty-tree",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-empty-tree",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-empty-tree",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-empty-tree",
+      "name": "valid empty structure keeps both tree and navigation empty",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-empty-tree",
+      "name": "loaded explicit reload still resolves original first structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-opaque-empty-id",
+      "name": "actual available structure determines restored selection",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-opaque-empty-id",
+      "name": "resolved actual selection replaces durable preference",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-opaque-empty-id",
+      "name": "fallback leaves current original source in place",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.fallback-opaque-empty-id",
+      "name": "opaque empty provider identifier remains usable",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.legacy-migration",
+      "name": "original legacy ReaderState migration carries durable choice",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.legacy-migration",
+      "name": "migration preserves sidebar and provider locator",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.legacy-migration",
+      "name": "migrated original cold tab restores alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.legacy-migration",
+      "name": "original migration writer retained choice on disk",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.legacy-migration",
+      "name": "migration did not overwrite its legacy source bytes",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.pending-book-owner",
+      "name": "retired pending owner cannot choose an old alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.pending-book-owner",
+      "name": "current provider still publishes its actual available structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.pending-book-owner",
+      "name": "fresh captured preference follows the accepted owner",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.pending-locator",
+      "name": "retired pending owner cannot choose an old alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.pending-locator",
+      "name": "current provider still publishes its actual available structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.pending-locator",
+      "name": "fresh captured preference follows the accepted owner",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.pending-cleanup",
+      "name": "retired pending owner cannot choose an old alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.pending-cleanup",
+      "name": "current provider still publishes its actual available structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.pending-cleanup",
+      "name": "fresh captured preference follows the accepted owner",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": false,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.source",
+      "name": "replacement owner is a distinct actual book",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.source",
+      "name": "equal-value new book reloads the original TOC",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.source",
+      "name": "new book uses its first structure",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.source",
+      "name": "new provider generation reloads",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.source",
+      "name": "new generation does not retain old alternate",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.source",
+      "name": "old callback cannot clear another actual book",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.source",
+      "name": "changed work publishes original destination",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.source",
+      "name": "changed work publishes its own navigation",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "sefariaEmbedded.source",
+      "name": "cleanup retires TOC reuse",
+      "observationSHA256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc",
+      "passed": true,
+      "provenance": "prior exact source-bound unchanged control"
+    },
+    {
+      "group": "otzaria.stale",
+      "name": "latest equal-source restore wins before old completion",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": false,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "otzaria.stale",
+      "name": "original macOS state capture saves latest selection",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": false,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "otzaria.stale",
+      "name": "late cancelled generation cannot overwrite current choice",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": false,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "otzaria.stale",
+      "name": "late old completion preserves current source and loaded state",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": true,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "otzaria.stale",
+      "name": "prior work preference cannot select same-named foreign structure",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": true,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "otzaria.stale",
+      "name": "new source capture is bound to new work",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": false,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "sefaria.stale",
+      "name": "latest equal-source restore wins before old completion",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": false,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "sefaria.stale",
+      "name": "original macOS state capture saves latest selection",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": false,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "sefaria.stale",
+      "name": "late cancelled generation cannot overwrite current choice",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": false,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "sefaria.stale",
+      "name": "late old completion preserves current source and loaded state",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": true,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "sefaria.stale",
+      "name": "prior work preference cannot select same-named foreign structure",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": true,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "sefaria.stale",
+      "name": "new source capture is bound to new work",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": false,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "sefariaEmbedded.stale",
+      "name": "latest equal-source restore wins before old completion",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": false,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "sefariaEmbedded.stale",
+      "name": "original macOS state capture saves latest selection",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": false,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "sefariaEmbedded.stale",
+      "name": "late cancelled generation cannot overwrite current choice",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": false,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "sefariaEmbedded.stale",
+      "name": "late old completion preserves current source and loaded state",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": true,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "sefariaEmbedded.stale",
+      "name": "prior work preference cannot select same-named foreign structure",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": true,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "sefariaEmbedded.stale",
+      "name": "new source capture is bound to new work",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": false,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "health",
+      "name": "original SQLite identity writer is quiescent",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": true,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "health",
+      "name": "all controlled provider continuations retired",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": true,
+      "provenance": "fresh actual backend route or health control"
+    },
+    {
+      "group": "health",
+      "name": "real identity store did not fall back to defaults",
+      "observationSHA256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc",
+      "passed": true,
+      "provenance": "fresh actual backend route or health control"
+    }
+  ],
+  "freshExecutions": 21,
+  "prior18WrongRouteExecutionsExcluded": true,
+  "singleFresh291RunClaimed": false,
+  "sourceBoundRetained": 270
+}

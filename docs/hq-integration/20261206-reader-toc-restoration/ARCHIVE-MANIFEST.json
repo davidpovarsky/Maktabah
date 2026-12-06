@@ -1,0 +1,2891 @@
+{
+  "createdAt": "2026-12-06T21:18:33.887234+00:00",
+  "source": "6a7349b4e671995c228b528a79a1e642ca6752c5",
+  "exclusions": [
+    "reproducible module-cache",
+    "temporary compiler directories",
+    "Python bytecode"
+  ],
+  "files": [
+    {
+      "path": "native01/PACKET.json",
+      "bytes": 380,
+      "sha256": "3b6dc8147bf10460eed351852c4eea8a510d3a88c7792e6b3a593f1b2a548ae0"
+    },
+    {
+      "path": "native01/SOURCE-PACKET.tgz",
+      "bytes": 440043,
+      "sha256": "c6d42661177646ccca8c6199f0d949ec3a2e581a53a8cafb474b0dbd49ef0115"
+    },
+    {
+      "path": "native01/packet/PREPARATION.json",
+      "bytes": 85182,
+      "sha256": "ac2812295139dd88efdf79f8ae6bf0c20971775809b8e0bab00f53795eaef066"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/00-BookTOCViewModel.swift",
+      "bytes": 16481,
+      "sha256": "f23544927cc280322765ffcb1ee632c5bb6e632e8c3ec5fa35656f0428a84deb"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/01-TOCNode.swift",
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/02-TOC.swift",
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/03-LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/04-LegacyIdentityRegistry.swift",
+      "bytes": 13135,
+      "sha256": "cf726bf431b8ffa12bf64e733085fc0f80b8dc67b281db86d80066216493a34c"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/05-SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/06-TOCReadingLocationTracker.swift",
+      "bytes": 3789,
+      "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/07-BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/08-StringInterner.swift",
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/09-String+Arabic.swift",
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/10-String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/11-String+TextCleaning.swift",
+      "bytes": 146,
+      "sha256": "756fb513bcf4421e82bc8482fd44fa44fd38d90cb8333e79affc5446c93733d4"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/12-AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/13-LegacyIdentitySharedDatabase.swift",
+      "bytes": 7611,
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/14-SQLiteDatabase.swift",
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/15-MaktabahUserDataFileLease.swift",
+      "bytes": 3628,
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/16-LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/17-LibraryStudyLayoutPreferences.swift",
+      "bytes": 11604,
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/18-ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/19-ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/20-ReaderDestinationResolver.swift",
+      "bytes": 4737,
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/21-ReaderBackendPagingCoordinator.swift",
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/22-ReaderSessionRestoreCoordinator.swift",
+      "bytes": 2896,
+      "sha256": "3d9ecf798b4a2a99a58a8f7d354927d5a07a1ac6d5fadd8ededf346b1d9ba972"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/23-SerializedSessionWriter.swift",
+      "bytes": 8506,
+      "sha256": "1a14bb40887ec2d3cc49cea5393eb1e02508fb74832cbe32982f8f5bad9f0aa6"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/24-BookContent.swift",
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/25-AppMode.swift",
+      "bytes": 304,
+      "sha256": "d43c6980e3843aaa511513e1b7a4e8fe66fec791ce7e7d3cdef63c174abf9f9b"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/26-SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/27-StudyWorkspacePersistence.swift",
+      "bytes": 4159,
+      "sha256": "afbc5f229c48b3115aaddbad3e8e1280c2ea15b1e09ada0ffc318da3f62fbb76"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/28-StudyWorkspaceMappingOwnership.swift",
+      "bytes": 16626,
+      "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/29-StudyWorkspaceStore.swift",
+      "bytes": 15440,
+      "sha256": "6b2c24e2662f734557a11e1dfc85e27b6e3a56dd8d937366653cf1a3cf110d58"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/30-ReaderState.swift",
+      "bytes": 7528,
+      "sha256": "e1a4bd511863093f54187fa83f78a2907ec495d208a9b4808b54ca6f77d63887"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/31-BackendSessionIntegrityRepair.swift",
+      "bytes": 7166,
+      "sha256": "383021f39c0ca1857768331f91de17ce7a10a8379cf7805beea52decaf537d11"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/32-iOSReaderSessionManager.swift",
+      "bytes": 7283,
+      "sha256": "d37f419356609ee55a39c1af7608df4d7283aaaefed829a44be9bc1e03cff444"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/33-StudyWorkspaceModels.swift",
+      "bytes": 7685,
+      "sha256": "28dffd63a56f51d83788db3ec96927d59f51f006eddca24846be0dda0dbdaa69"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/34-Reader+Content.swift",
+      "bytes": 22862,
+      "sha256": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/Controls.swift",
+      "bytes": 29029,
+      "sha256": "d2963c035af3fcd252662def507311a4fc439af0295a9d5635ec6be14de307f4"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/OriginalNavigation.swift",
+      "bytes": 3300,
+      "sha256": "796b0deb132f997e79c4264de3e2eca665a78c1e4a854a5ecbb627d216b583ca"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/OriginalPreparedTransition.swift",
+      "bytes": 4884,
+      "sha256": "6da96d3ce3d5d7b9c77e59f282d7477c20fada71ad2f07231b15829daca083a8"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/OriginalTOCSelection.swift",
+      "bytes": 341,
+      "sha256": "36f98d354e42660183ff140335f0e86536cd1cf9572a43b17b12ab53b9e2b135"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/OriginalTargetIdentity.swift",
+      "bytes": 1014,
+      "sha256": "2fc05c3a0a2d09b9975b8e825149f1835629c22667f22f9e1744ea4644e72b62"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/OriginalViewModelState.swift",
+      "bytes": 467,
+      "sha256": "39f04511303364156b127e1773cc0d1df89b66dcc59e51cbe2b55b9eba45b002"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/ReaderRestorationBoundary.swift",
+      "bytes": 35439,
+      "sha256": "d915695924a6d90f6e3eb78067f283ee93cb5215443e2040d5d20f667c280fa9"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/source/Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "bytes": 7166,
+      "sha256": "383021f39c0ca1857768331f91de17ce7a10a8379cf7805beea52decaf537d11"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/source/Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift",
+      "bytes": 22205,
+      "sha256": "ea53b07a7956df598d2d4968ad5b350b1565e2b20da3de08c1e53c555d8a0dbd"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "bytes": 7685,
+      "sha256": "28dffd63a56f51d83788db3ec96927d59f51f006eddca24846be0dda0dbdaa69"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "bytes": 85388,
+      "sha256": "3455d1357826f7c6cd46c6a29c2268c2ecddbd0fff02de6ff9251bb90877c731"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/source/Source/Features/Reader/Models/ReaderState.swift",
+      "bytes": 7528,
+      "sha256": "e1a4bd511863093f54187fa83f78a2907ec495d208a9b4808b54ca6f77d63887"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/source/Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "bytes": 16481,
+      "sha256": "f23544927cc280322765ffcb1ee632c5bb6e632e8c3ec5fa35656f0428a84deb"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/source/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "bytes": 22862,
+      "sha256": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/source/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "bytes": 11932,
+      "sha256": "18370ba16f7a0fda9615b3c17fd17e8ddc213bbfe6173d6722287151caabfa3c"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/source/Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "bytes": 19704,
+      "sha256": "7cd89e2e14541b17df487fd4daa94a59a7223a803931ee0cc397656832e21710"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/source/Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/source/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 57096,
+      "sha256": "bb56d3e2b8e471e57d4951b58bccb27c82d0afc749568e84399cc25d16c83003"
+    },
+    {
+      "path": "native01/packet/inputs/baseline/source/Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "bytes": 7276,
+      "sha256": "146a3238aadf26e506353be14e841cf577f25053be327395850bbdfa83c11123"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/00-BookTOCViewModel.swift",
+      "bytes": 17282,
+      "sha256": "c73917ba5393b3e07fdc1a07254cbdd9f9f482a87373a879af4bf492784b111a"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/01-TOCNode.swift",
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/02-TOC.swift",
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/03-LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/04-LegacyIdentityRegistry.swift",
+      "bytes": 13135,
+      "sha256": "cf726bf431b8ffa12bf64e733085fc0f80b8dc67b281db86d80066216493a34c"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/05-SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/06-TOCReadingLocationTracker.swift",
+      "bytes": 3789,
+      "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/07-BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/08-StringInterner.swift",
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/09-String+Arabic.swift",
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/10-String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/11-String+TextCleaning.swift",
+      "bytes": 146,
+      "sha256": "756fb513bcf4421e82bc8482fd44fa44fd38d90cb8333e79affc5446c93733d4"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/12-AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/13-LegacyIdentitySharedDatabase.swift",
+      "bytes": 7611,
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/14-SQLiteDatabase.swift",
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/15-MaktabahUserDataFileLease.swift",
+      "bytes": 3628,
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/16-LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/17-LibraryStudyLayoutPreferences.swift",
+      "bytes": 11604,
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/18-ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/19-ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/20-ReaderDestinationResolver.swift",
+      "bytes": 4737,
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/21-ReaderBackendPagingCoordinator.swift",
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/22-ReaderSessionRestoreCoordinator.swift",
+      "bytes": 2896,
+      "sha256": "3d9ecf798b4a2a99a58a8f7d354927d5a07a1ac6d5fadd8ededf346b1d9ba972"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/23-SerializedSessionWriter.swift",
+      "bytes": 8506,
+      "sha256": "1a14bb40887ec2d3cc49cea5393eb1e02508fb74832cbe32982f8f5bad9f0aa6"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/24-BookContent.swift",
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/25-AppMode.swift",
+      "bytes": 304,
+      "sha256": "d43c6980e3843aaa511513e1b7a4e8fe66fec791ce7e7d3cdef63c174abf9f9b"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/26-SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/27-StudyWorkspacePersistence.swift",
+      "bytes": 4159,
+      "sha256": "afbc5f229c48b3115aaddbad3e8e1280c2ea15b1e09ada0ffc318da3f62fbb76"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/28-StudyWorkspaceMappingOwnership.swift",
+      "bytes": 16626,
+      "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/29-StudyWorkspaceStore.swift",
+      "bytes": 15440,
+      "sha256": "6b2c24e2662f734557a11e1dfc85e27b6e3a56dd8d937366653cf1a3cf110d58"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/30-ReaderState.swift",
+      "bytes": 7803,
+      "sha256": "97e1c88b8bd8083be9d24be5c716cbcb78d7247b51fc2d83caa58d5d5adc7456"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/31-BackendSessionIntegrityRepair.swift",
+      "bytes": 7881,
+      "sha256": "354b3ccbbf11db94d9ce528a062113a9f1cef4a1f5840cce26df70875749da6b"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/32-iOSReaderSessionManager.swift",
+      "bytes": 7351,
+      "sha256": "41839a42dbea2e50457248b99680d1be17e9a7ce438497090bbe6ad5c8ff133c"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/33-StudyWorkspaceModels.swift",
+      "bytes": 7731,
+      "sha256": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/34-Reader+Content.swift",
+      "bytes": 23040,
+      "sha256": "d66be49433b1f013d4b9eb7e5c5e4f98a3611705b5f6f0b9c3e6dacedce7bebd"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/Controls.swift",
+      "bytes": 29029,
+      "sha256": "d2963c035af3fcd252662def507311a4fc439af0295a9d5635ec6be14de307f4"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/OriginalNavigation.swift",
+      "bytes": 3300,
+      "sha256": "796b0deb132f997e79c4264de3e2eca665a78c1e4a854a5ecbb627d216b583ca"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/OriginalPreparedTransition.swift",
+      "bytes": 5146,
+      "sha256": "6d11533990bb25cd0c1c7f25566a4591b576cd63446e116dfd5b00d0e8cd804e"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/OriginalTOCSelection.swift",
+      "bytes": 341,
+      "sha256": "36f98d354e42660183ff140335f0e86536cd1cf9572a43b17b12ab53b9e2b135"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/OriginalTargetIdentity.swift",
+      "bytes": 1014,
+      "sha256": "2fc05c3a0a2d09b9975b8e825149f1835629c22667f22f9e1744ea4644e72b62"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/OriginalViewModelState.swift",
+      "bytes": 467,
+      "sha256": "39f04511303364156b127e1773cc0d1df89b66dcc59e51cbe2b55b9eba45b002"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/ReaderRestorationBoundary.swift",
+      "bytes": 37156,
+      "sha256": "b9047c886b95731f8a741f83ee2419af860fdbb61e433cf833cc93dbef962b0f"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/source/Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "bytes": 7881,
+      "sha256": "354b3ccbbf11db94d9ce528a062113a9f1cef4a1f5840cce26df70875749da6b"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/source/Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift",
+      "bytes": 22346,
+      "sha256": "cbcc2b173d467ea4b42e163c94dd8c4ea6c5d7f814e26511ac9c2ad32a9472a7"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "bytes": 7731,
+      "sha256": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "bytes": 85608,
+      "sha256": "4307041e8011f7f6b574fe297e03485ee55fa433ccccc7a15dbb76f1ceebfbf3"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/source/Source/Features/Reader/Models/ReaderState.swift",
+      "bytes": 7803,
+      "sha256": "97e1c88b8bd8083be9d24be5c716cbcb78d7247b51fc2d83caa58d5d5adc7456"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/source/Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "bytes": 17282,
+      "sha256": "c73917ba5393b3e07fdc1a07254cbdd9f9f482a87373a879af4bf492784b111a"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/source/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "bytes": 23040,
+      "sha256": "d66be49433b1f013d4b9eb7e5c5e4f98a3611705b5f6f0b9c3e6dacedce7bebd"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/source/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "bytes": 12139,
+      "sha256": "44524d181f6a165be23c16575a9e2c57c95b3db00aeea34240b720a05363bca8"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/source/Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "bytes": 20479,
+      "sha256": "8a28c0484348173331e2fdd48ae14b17123b7003b37586f058d80b6a81d06a80"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/source/Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 40192,
+      "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/source/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 57534,
+      "sha256": "eab7ffae7aae643402bae2087caf53867f9e83de5e34b1bebcf500217625dfe9"
+    },
+    {
+      "path": "native01/packet/inputs/candidate/source/Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "bytes": 7344,
+      "sha256": "76edad50b8a384ecd0cdd3223232edebe51dddc259aa58983c3052cdd7e85482"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "bytes": 7881,
+      "sha256": "354b3ccbbf11db94d9ce528a062113a9f1cef4a1f5840cce26df70875749da6b"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift",
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift",
+      "bytes": 4737,
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/ChavrusaText/Navigation/ReaderSessionRestoreCoordinator.swift",
+      "bytes": 2896,
+      "sha256": "3d9ecf798b4a2a99a58a8f7d354927d5a07a1ac6d5fadd8ededf346b1d9ba972"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/ChavrusaText/Navigation/SerializedSessionWriter.swift",
+      "bytes": 8506,
+      "sha256": "1a14bb40887ec2d3cc49cea5393eb1e02508fb74832cbe32982f8f5bad9f0aa6"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/ChavrusaText/Navigation/TOCReadingLocationTracker.swift",
+      "bytes": 3789,
+      "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/ChavrusaText/Navigation/TargetBackendBookResolver.swift",
+      "bytes": 14320,
+      "sha256": "609d29e370778a8d5e4675de12288f9b7f0636a7a280d3b36ad37f16c98d3b89"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift",
+      "bytes": 22346,
+      "sha256": "cbcc2b173d467ea4b42e163c94dd8c4ea6c5d7f814e26511ac9c2ad32a9472a7"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift",
+      "bytes": 16626,
+      "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "bytes": 7731,
+      "sha256": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "bytes": 85608,
+      "sha256": "4307041e8011f7f6b574fe297e03485ee55fa433ccccc7a15dbb76f1ceebfbf3"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspacePersistence.swift",
+      "bytes": 4159,
+      "sha256": "afbc5f229c48b3115aaddbad3e8e1280c2ea15b1e09ada0ffc318da3f62fbb76"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceStore.swift",
+      "bytes": 15440,
+      "sha256": "6b2c24e2662f734557a11e1dfc85e27b6e3a56dd8d937366653cf1a3cf110d58"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
+      "bytes": 7611,
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+      "bytes": 3628,
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Core/AppCoordinator/AppMode.swift",
+      "bytes": 304,
+      "sha256": "d43c6980e3843aaa511513e1b7a4e8fe66fec791ce7e7d3cdef63c174abf9f9b"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Core/Configuration/AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Core/Database/SQLiteDatabase.swift",
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Core/SearchEngine/SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Core/TextProcessing/String+Arabic.swift",
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Core/TextProcessing/String+TextCleaning.swift",
+      "bytes": 21065,
+      "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Core/TextProcessing/StringInterner.swift",
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Core/ViewModels/Protocols/ViewModelProtocols.swift",
+      "bytes": 1560,
+      "sha256": "516730838abbe437469bc561eaeafdb0905864582f116892e5db674a403aab95"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Features/Library/Models/BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Features/Reader/Models/BookContent.swift",
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Features/Reader/Models/ReaderState.swift",
+      "bytes": 7803,
+      "sha256": "97e1c88b8bd8083be9d24be5c716cbcb78d7247b51fc2d83caa58d5d5adc7456"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Features/Reader/Models/TOC.swift",
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Features/Reader/Models/TOCNode.swift",
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "bytes": 17282,
+      "sha256": "c73917ba5393b3e07fdc1a07254cbdd9f9f482a87373a879af4bf492784b111a"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "bytes": 23040,
+      "sha256": "d66be49433b1f013d4b9eb7e5c5e4f98a3611705b5f6f0b9c3e6dacedce7bebd"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+      "bytes": 8433,
+      "sha256": "d605ecd8bda986e1b399366c3437a61dd95db101f2f12b50620ea7c3c6d776a9"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+      "bytes": 3985,
+      "sha256": "1b884808738ff14381997db9549e729665a2ba46330c44ce0f473a851c4e9ab8"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "bytes": 12139,
+      "sha256": "44524d181f6a165be23c16575a9e2c57c95b3db00aeea34240b720a05363bca8"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "bytes": 20479,
+      "sha256": "8a28c0484348173331e2fdd48ae14b17123b7003b37586f058d80b6a81d06a80"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 40192,
+      "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/LibraryBackend/LegacyIdentityRegistry.swift",
+      "bytes": 12151,
+      "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+      "bytes": 11604,
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/Sefaria/Domain/SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 57534,
+      "sha256": "eab7ffae7aae643402bae2087caf53867f9e83de5e34b1bebcf500217625dfe9"
+    },
+    {
+      "path": "native01/packet/inputs/source/Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "bytes": 7344,
+      "sha256": "76edad50b8a384ecd0cdd3223232edebe51dddc259aa58983c3052cdd7e85482"
+    },
+    {
+      "path": "native01/packet/inputs/source/Tests/HQ/reader/TOCErrorRecoveryControls.py",
+      "bytes": 27644,
+      "sha256": "e7b2291a4304df782947acaa7c01470f809e1edb427a9fa5b40a5bc18cbe88e4"
+    },
+    {
+      "path": "native01/packet/inputs/source/Tests/HQ/reader/TOCStructureRestorationBoundary.swift",
+      "bytes": 13566,
+      "sha256": "f8ae0a807a0b27e23c4073b9c01e8d706a8801f873a9386abe22e7ea2e17f46d"
+    },
+    {
+      "path": "native01/packet/inputs/source/Tests/HQ/reader/TOCStructureRestorationControls.py",
+      "bytes": 20508,
+      "sha256": "f25100bede31a2dde4f76bb84ced94c803c09cb7ca58f06d6f41499afe272e21"
+    },
+    {
+      "path": "native01/packet/inputs/source/Tests/HQ/reader/TOCStructureRestorationTests.swift",
+      "bytes": 29029,
+      "sha256": "d2963c035af3fcd252662def507311a4fc439af0295a9d5635ec6be14de307f4"
+    },
+    {
+      "path": "native01/supervisor.py",
+      "bytes": 4802,
+      "sha256": "81df49af4e7826afefa024900b3321db020638a3d8ace61975452f8fea9e2f4c"
+    },
+    {
+      "path": "native01/supervisor01/ADMISSION.json",
+      "bytes": 2418,
+      "sha256": "3903e338d5d6934b33b973af74610a68bfe3757af545c6e3897652a1e94984a2"
+    },
+    {
+      "path": "native02/PACKET.json",
+      "bytes": 380,
+      "sha256": "8ef0cf660309fb20820de90d8d1130ffef990cd7ee78222cab6466e9b43f314f"
+    },
+    {
+      "path": "native02/SOURCE-PACKET.tgz",
+      "bytes": 443267,
+      "sha256": "14b9f1e98fd478871fa217c083c62828281d6501b2fe11a89734bb209c5beb96"
+    },
+    {
+      "path": "native02/native02/PREPARATION.json",
+      "bytes": 85182,
+      "sha256": "6ef80fb078a28b6ed45bb5a442a9135caef9dcbf79194bdad46fa0b50e7daed4"
+    },
+    {
+      "path": "native02/native02/RESULT.json",
+      "bytes": 30946,
+      "sha256": "18499e1a554db6b665006fc48806ff9844e0d79364ce9abf82b5fb67862f61c3"
+    },
+    {
+      "path": "native02/native02/baseline/OBSERVATION.json",
+      "bytes": 57996,
+      "sha256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc"
+    },
+    {
+      "path": "native02/native02/baseline/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native02/native02/baseline/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native02/native02/baseline/fixture/Maktabah/States/ios_reader_session.json",
+      "bytes": 854,
+      "sha256": "9ef72f7fbfa0edfc466d36571116b23b30b48194c0f04aae00a2e4eb5c6d581c"
+    },
+    {
+      "path": "native02/native02/baseline/fixture/Maktabah/States/viewer_state.json",
+      "bytes": 481,
+      "sha256": "20f5e6fb614d052a2eaea077e44adce1c0fa9fda15a10371a600d566f6f06e1a"
+    },
+    {
+      "path": "native02/native02/baseline/fixture/identity.sqlite",
+      "bytes": 4096,
+      "sha256": "2e96884c16791c7d4bde90a6db2c9da33c2a2aab3e52088adc148c368552a423"
+    },
+    {
+      "path": "native02/native02/baseline/fixture/identity.sqlite-shm",
+      "bytes": 32768,
+      "sha256": "91ac04390b075840a174759f594db624f0e61a4ef8e06d32b069600829e4f9a6"
+    },
+    {
+      "path": "native02/native02/baseline/fixture/identity.sqlite-wal",
+      "bytes": 243112,
+      "sha256": "727822af5ff575ccd758011f3f631687f2ca1390cd5a7c5f3ce53e7cc1e3aaac"
+    },
+    {
+      "path": "native02/native02/baseline/fixture/otzaria-workspace/canonical.json",
+      "bytes": 700,
+      "sha256": "9b7b453c2bd20822aaf2536c55dfc619a04509fc120cc55f9b3bfdc80db5ec2e"
+    },
+    {
+      "path": "native02/native02/baseline/fixture/otzaria-workspace/pre-workspace-ios-reader-session.json",
+      "bytes": 700,
+      "sha256": "9b7b453c2bd20822aaf2536c55dfc619a04509fc120cc55f9b3bfdc80db5ec2e"
+    },
+    {
+      "path": "native02/native02/baseline/fixture/otzaria-workspace/workspace.json",
+      "bytes": 4008,
+      "sha256": "d9f467fe41f50358422ab1037e4d97556436892780c74f746346901300e13ff0"
+    },
+    {
+      "path": "native02/native02/baseline/fixture/otzaria-workspace/workspace.json.bak",
+      "bytes": 4008,
+      "sha256": "6e6396bc2f8cfef0022c5f83d81a09048eb20d0b4e39da5d9d6ccc762c35ca60"
+    },
+    {
+      "path": "native02/native02/baseline/fixture/sefaria-workspace/canonical.json",
+      "bytes": 718,
+      "sha256": "e617658bc304e84b492625312a9085a90471a584cab044b8f3312a74ca91191c"
+    },
+    {
+      "path": "native02/native02/baseline/fixture/sefaria-workspace/pre-workspace-ios-reader-session.json",
+      "bytes": 718,
+      "sha256": "e617658bc304e84b492625312a9085a90471a584cab044b8f3312a74ca91191c"
+    },
+    {
+      "path": "native02/native02/baseline/fixture/sefaria-workspace/workspace.json",
+      "bytes": 4044,
+      "sha256": "c3e460ae8c2a74c5dd7129ba0cca2078ba923af20345d4e78a6cad9719e9952b"
+    },
+    {
+      "path": "native02/native02/baseline/fixture/sefaria-workspace/workspace.json.bak",
+      "bytes": 4044,
+      "sha256": "bc72b0390956bd05828110492016fef31bc1b843a4998383dc7f2a1ba57c45c0"
+    },
+    {
+      "path": "native02/native02/baseline/fixture/sefariaEmbedded-workspace/canonical.json",
+      "bytes": 742,
+      "sha256": "d7473627fcefec5e2881ac5ef35c451326e5b28c4757c7afc24b211eeb870bf2"
+    },
+    {
+      "path": "native02/native02/baseline/fixture/sefariaEmbedded-workspace/pre-workspace-ios-reader-session.json",
+      "bytes": 742,
+      "sha256": "d7473627fcefec5e2881ac5ef35c451326e5b28c4757c7afc24b211eeb870bf2"
+    },
+    {
+      "path": "native02/native02/baseline/fixture/sefariaEmbedded-workspace/workspace.json",
+      "bytes": 4094,
+      "sha256": "a7e51885b46fe8271ec2b28974bdd4c54a9ab47ab761a56f9c38384041090fc8"
+    },
+    {
+      "path": "native02/native02/baseline/fixture/sefariaEmbedded-workspace/workspace.json.bak",
+      "bytes": 4094,
+      "sha256": "9bb4c1fee1be4bb8b21ea1381dbd2954ba74dfcdd942288e74e8e106c4aa1c7b"
+    },
+    {
+      "path": "native02/native02/baseline/runtime.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native02/native02/baseline/runtime.stdout",
+      "bytes": 11373,
+      "sha256": "a0e059930576eb99b6ff0c597b72d2bd4e6ca87e1958b91aa10cb63e80acbfd2"
+    },
+    {
+      "path": "native02/native02/baseline/toc-restoration-controls",
+      "bytes": 3758712,
+      "sha256": "a7469af7b510924b259e2a0c868f9a58625b4679efded1aa01ba407f05761a8a"
+    },
+    {
+      "path": "native02/native02/candidate/OBSERVATION.json",
+      "bytes": 57870,
+      "sha256": "c4723d4e681a6f32781f77e6ce5a40c2212aeca4db127c63a75b05c7a8d6ca3a"
+    },
+    {
+      "path": "native02/native02/candidate/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native02/native02/candidate/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native02/native02/candidate/fixture/Maktabah/States/ios_reader_session.json",
+      "bytes": 1002,
+      "sha256": "18deac87f48057ff14bbab8c7c84f0a017035628a9087f1602bcc8a7a1b723ce"
+    },
+    {
+      "path": "native02/native02/candidate/fixture/Maktabah/States/viewer_state.json",
+      "bytes": 580,
+      "sha256": "1a581ca425130e7fdd4e62135deccec1403517b81d8a4ce193e67f6496dc3246"
+    },
+    {
+      "path": "native02/native02/candidate/fixture/identity.sqlite",
+      "bytes": 4096,
+      "sha256": "2e96884c16791c7d4bde90a6db2c9da33c2a2aab3e52088adc148c368552a423"
+    },
+    {
+      "path": "native02/native02/candidate/fixture/identity.sqlite-shm",
+      "bytes": 32768,
+      "sha256": "ef819f411efee319d892d8503fc7a531dd27173f79409f40a785237f871bcc0a"
+    },
+    {
+      "path": "native02/native02/candidate/fixture/identity.sqlite-wal",
+      "bytes": 243112,
+      "sha256": "fa8f229cfb329d5255629ecdf08c2449856349d98c69804b6e3c9cb3332dca06"
+    },
+    {
+      "path": "native02/native02/candidate/fixture/otzaria-workspace/canonical.json",
+      "bytes": 792,
+      "sha256": "eda6add7568a4f5d92ff593c931cad7d4b431c8521ad7ceb3edda2c179197946"
+    },
+    {
+      "path": "native02/native02/candidate/fixture/otzaria-workspace/pre-workspace-ios-reader-session.json",
+      "bytes": 792,
+      "sha256": "eda6add7568a4f5d92ff593c931cad7d4b431c8521ad7ceb3edda2c179197946"
+    },
+    {
+      "path": "native02/native02/candidate/fixture/otzaria-workspace/workspace.json",
+      "bytes": 4346,
+      "sha256": "004ae0bc37644fe08aca812da7f6a94fffbf97f09c34570cfd03fa72251d7139"
+    },
+    {
+      "path": "native02/native02/candidate/fixture/otzaria-workspace/workspace.json.bak",
+      "bytes": 4350,
+      "sha256": "0e420682eb0f90919908ef752c89bbc6222242c3b435f76dd08e0bd3fc1f9a2f"
+    },
+    {
+      "path": "native02/native02/candidate/fixture/sefaria-workspace/canonical.json",
+      "bytes": 809,
+      "sha256": "81c0f922ce2ed63b72a3d594040056deb3fcecc342f4ea44a301cf2acdfc2eb7"
+    },
+    {
+      "path": "native02/native02/candidate/fixture/sefaria-workspace/pre-workspace-ios-reader-session.json",
+      "bytes": 809,
+      "sha256": "81c0f922ce2ed63b72a3d594040056deb3fcecc342f4ea44a301cf2acdfc2eb7"
+    },
+    {
+      "path": "native02/native02/candidate/fixture/sefaria-workspace/workspace.json",
+      "bytes": 4380,
+      "sha256": "f7f1e17ec5dc2632092b2872acebf0b1dc7bc67ad5cd3324e9b68807c3cb8057"
+    },
+    {
+      "path": "native02/native02/candidate/fixture/sefaria-workspace/workspace.json.bak",
+      "bytes": 4384,
+      "sha256": "90cbc327ed786f5a5b2cc5d9fe24b4fe0c25c5749f546534686bbcb5814eb2f7"
+    },
+    {
+      "path": "native02/native02/candidate/fixture/sefariaEmbedded-workspace/canonical.json",
+      "bytes": 841,
+      "sha256": "409c5be2f2889a27d6db9bfb75f829ab881cca824adce5aec991b227f220fbe6"
+    },
+    {
+      "path": "native02/native02/candidate/fixture/sefariaEmbedded-workspace/pre-workspace-ios-reader-session.json",
+      "bytes": 841,
+      "sha256": "409c5be2f2889a27d6db9bfb75f829ab881cca824adce5aec991b227f220fbe6"
+    },
+    {
+      "path": "native02/native02/candidate/fixture/sefariaEmbedded-workspace/workspace.json",
+      "bytes": 4446,
+      "sha256": "e84af7f95d28d5ae78c2bb1ba570dd036575a4fc2bf78a1f6fd9b37469482cdd"
+    },
+    {
+      "path": "native02/native02/candidate/fixture/sefariaEmbedded-workspace/workspace.json.bak",
+      "bytes": 4450,
+      "sha256": "f48782f36480114aab2a451c87ce23e81fc4c3f089cfa23dc46d0cd2e26a4a90"
+    },
+    {
+      "path": "native02/native02/candidate/runtime.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native02/native02/candidate/runtime.stdout",
+      "bytes": 697,
+      "sha256": "c575b5294c72f5651187dcc41037187e5481585a3ca0aaeee2259596f3ad8df4"
+    },
+    {
+      "path": "native02/native02/candidate/toc-restoration-controls",
+      "bytes": 3831048,
+      "sha256": "c05971dae82fd3c15ad7c47fd6e8c8f52057770986233a5e2a411c1c77ecb3a8"
+    },
+    {
+      "path": "native02/packet/PREPARATION.json",
+      "bytes": 85182,
+      "sha256": "6ef80fb078a28b6ed45bb5a442a9135caef9dcbf79194bdad46fa0b50e7daed4"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/00-BookTOCViewModel.swift",
+      "bytes": 16481,
+      "sha256": "f23544927cc280322765ffcb1ee632c5bb6e632e8c3ec5fa35656f0428a84deb"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/01-TOCNode.swift",
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/02-TOC.swift",
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/03-LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/04-LegacyIdentityRegistry.swift",
+      "bytes": 13135,
+      "sha256": "cf726bf431b8ffa12bf64e733085fc0f80b8dc67b281db86d80066216493a34c"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/05-SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/06-TOCReadingLocationTracker.swift",
+      "bytes": 3789,
+      "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/07-BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/08-StringInterner.swift",
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/09-String+Arabic.swift",
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/10-String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/11-String+TextCleaning.swift",
+      "bytes": 146,
+      "sha256": "756fb513bcf4421e82bc8482fd44fa44fd38d90cb8333e79affc5446c93733d4"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/12-AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/13-LegacyIdentitySharedDatabase.swift",
+      "bytes": 7611,
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/14-SQLiteDatabase.swift",
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/15-MaktabahUserDataFileLease.swift",
+      "bytes": 3628,
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/16-LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/17-LibraryStudyLayoutPreferences.swift",
+      "bytes": 11604,
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/18-ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/19-ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/20-ReaderDestinationResolver.swift",
+      "bytes": 4737,
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/21-ReaderBackendPagingCoordinator.swift",
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/22-ReaderSessionRestoreCoordinator.swift",
+      "bytes": 2896,
+      "sha256": "3d9ecf798b4a2a99a58a8f7d354927d5a07a1ac6d5fadd8ededf346b1d9ba972"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/23-SerializedSessionWriter.swift",
+      "bytes": 8506,
+      "sha256": "1a14bb40887ec2d3cc49cea5393eb1e02508fb74832cbe32982f8f5bad9f0aa6"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/24-BookContent.swift",
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/25-AppMode.swift",
+      "bytes": 304,
+      "sha256": "d43c6980e3843aaa511513e1b7a4e8fe66fec791ce7e7d3cdef63c174abf9f9b"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/26-SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/27-StudyWorkspacePersistence.swift",
+      "bytes": 4159,
+      "sha256": "afbc5f229c48b3115aaddbad3e8e1280c2ea15b1e09ada0ffc318da3f62fbb76"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/28-StudyWorkspaceMappingOwnership.swift",
+      "bytes": 16626,
+      "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/29-StudyWorkspaceStore.swift",
+      "bytes": 15440,
+      "sha256": "6b2c24e2662f734557a11e1dfc85e27b6e3a56dd8d937366653cf1a3cf110d58"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/30-ReaderState.swift",
+      "bytes": 7528,
+      "sha256": "e1a4bd511863093f54187fa83f78a2907ec495d208a9b4808b54ca6f77d63887"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/31-BackendSessionIntegrityRepair.swift",
+      "bytes": 7166,
+      "sha256": "383021f39c0ca1857768331f91de17ce7a10a8379cf7805beea52decaf537d11"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/32-iOSReaderSessionManager.swift",
+      "bytes": 7283,
+      "sha256": "d37f419356609ee55a39c1af7608df4d7283aaaefed829a44be9bc1e03cff444"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/33-StudyWorkspaceModels.swift",
+      "bytes": 7685,
+      "sha256": "28dffd63a56f51d83788db3ec96927d59f51f006eddca24846be0dda0dbdaa69"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/34-Reader+Content.swift",
+      "bytes": 22862,
+      "sha256": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/Controls.swift",
+      "bytes": 33880,
+      "sha256": "9cfd1b29b87ebbb68a86b52a070ac031afefc7bea1249f5345d20cfbfdc4006a"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/OriginalNavigation.swift",
+      "bytes": 3300,
+      "sha256": "796b0deb132f997e79c4264de3e2eca665a78c1e4a854a5ecbb627d216b583ca"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/OriginalPreparedTransition.swift",
+      "bytes": 4884,
+      "sha256": "6da96d3ce3d5d7b9c77e59f282d7477c20fada71ad2f07231b15829daca083a8"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/OriginalTOCSelection.swift",
+      "bytes": 341,
+      "sha256": "36f98d354e42660183ff140335f0e86536cd1cf9572a43b17b12ab53b9e2b135"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/OriginalTargetIdentity.swift",
+      "bytes": 1014,
+      "sha256": "2fc05c3a0a2d09b9975b8e825149f1835629c22667f22f9e1744ea4644e72b62"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/OriginalViewModelState.swift",
+      "bytes": 467,
+      "sha256": "39f04511303364156b127e1773cc0d1df89b66dcc59e51cbe2b55b9eba45b002"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/ReaderRestorationBoundary.swift",
+      "bytes": 35439,
+      "sha256": "d915695924a6d90f6e3eb78067f283ee93cb5215443e2040d5d20f667c280fa9"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/source/Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "bytes": 7166,
+      "sha256": "383021f39c0ca1857768331f91de17ce7a10a8379cf7805beea52decaf537d11"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/source/Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift",
+      "bytes": 22205,
+      "sha256": "ea53b07a7956df598d2d4968ad5b350b1565e2b20da3de08c1e53c555d8a0dbd"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "bytes": 7685,
+      "sha256": "28dffd63a56f51d83788db3ec96927d59f51f006eddca24846be0dda0dbdaa69"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "bytes": 85388,
+      "sha256": "3455d1357826f7c6cd46c6a29c2268c2ecddbd0fff02de6ff9251bb90877c731"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/source/Source/Features/Reader/Models/ReaderState.swift",
+      "bytes": 7528,
+      "sha256": "e1a4bd511863093f54187fa83f78a2907ec495d208a9b4808b54ca6f77d63887"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/source/Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "bytes": 16481,
+      "sha256": "f23544927cc280322765ffcb1ee632c5bb6e632e8c3ec5fa35656f0428a84deb"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/source/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "bytes": 22862,
+      "sha256": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/source/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "bytes": 11932,
+      "sha256": "18370ba16f7a0fda9615b3c17fd17e8ddc213bbfe6173d6722287151caabfa3c"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/source/Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "bytes": 19704,
+      "sha256": "7cd89e2e14541b17df487fd4daa94a59a7223a803931ee0cc397656832e21710"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/source/Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/source/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 57096,
+      "sha256": "bb56d3e2b8e471e57d4951b58bccb27c82d0afc749568e84399cc25d16c83003"
+    },
+    {
+      "path": "native02/packet/inputs/baseline/source/Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "bytes": 7276,
+      "sha256": "146a3238aadf26e506353be14e841cf577f25053be327395850bbdfa83c11123"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/00-BookTOCViewModel.swift",
+      "bytes": 18138,
+      "sha256": "ac787bb0c178712c8ccc0d4f20c7197c7ca7e8bb1f2a6625a8ee526a3c79a18a"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/01-TOCNode.swift",
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/02-TOC.swift",
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/03-LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/04-LegacyIdentityRegistry.swift",
+      "bytes": 13135,
+      "sha256": "cf726bf431b8ffa12bf64e733085fc0f80b8dc67b281db86d80066216493a34c"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/05-SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/06-TOCReadingLocationTracker.swift",
+      "bytes": 3789,
+      "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/07-BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/08-StringInterner.swift",
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/09-String+Arabic.swift",
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/10-String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/11-String+TextCleaning.swift",
+      "bytes": 146,
+      "sha256": "756fb513bcf4421e82bc8482fd44fa44fd38d90cb8333e79affc5446c93733d4"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/12-AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/13-LegacyIdentitySharedDatabase.swift",
+      "bytes": 7611,
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/14-SQLiteDatabase.swift",
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/15-MaktabahUserDataFileLease.swift",
+      "bytes": 3628,
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/16-LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/17-LibraryStudyLayoutPreferences.swift",
+      "bytes": 11604,
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/18-ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/19-ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/20-ReaderDestinationResolver.swift",
+      "bytes": 4737,
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/21-ReaderBackendPagingCoordinator.swift",
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/22-ReaderSessionRestoreCoordinator.swift",
+      "bytes": 2896,
+      "sha256": "3d9ecf798b4a2a99a58a8f7d354927d5a07a1ac6d5fadd8ededf346b1d9ba972"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/23-SerializedSessionWriter.swift",
+      "bytes": 8506,
+      "sha256": "1a14bb40887ec2d3cc49cea5393eb1e02508fb74832cbe32982f8f5bad9f0aa6"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/24-BookContent.swift",
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/25-AppMode.swift",
+      "bytes": 304,
+      "sha256": "d43c6980e3843aaa511513e1b7a4e8fe66fec791ce7e7d3cdef63c174abf9f9b"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/26-SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/27-StudyWorkspacePersistence.swift",
+      "bytes": 4159,
+      "sha256": "afbc5f229c48b3115aaddbad3e8e1280c2ea15b1e09ada0ffc318da3f62fbb76"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/28-StudyWorkspaceMappingOwnership.swift",
+      "bytes": 16626,
+      "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/29-StudyWorkspaceStore.swift",
+      "bytes": 15440,
+      "sha256": "6b2c24e2662f734557a11e1dfc85e27b6e3a56dd8d937366653cf1a3cf110d58"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/30-ReaderState.swift",
+      "bytes": 7803,
+      "sha256": "97e1c88b8bd8083be9d24be5c716cbcb78d7247b51fc2d83caa58d5d5adc7456"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/31-BackendSessionIntegrityRepair.swift",
+      "bytes": 7881,
+      "sha256": "354b3ccbbf11db94d9ce528a062113a9f1cef4a1f5840cce26df70875749da6b"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/32-iOSReaderSessionManager.swift",
+      "bytes": 7351,
+      "sha256": "41839a42dbea2e50457248b99680d1be17e9a7ce438497090bbe6ad5c8ff133c"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/33-StudyWorkspaceModels.swift",
+      "bytes": 7731,
+      "sha256": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/34-Reader+Content.swift",
+      "bytes": 22862,
+      "sha256": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/Controls.swift",
+      "bytes": 33880,
+      "sha256": "9cfd1b29b87ebbb68a86b52a070ac031afefc7bea1249f5345d20cfbfdc4006a"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/OriginalNavigation.swift",
+      "bytes": 3300,
+      "sha256": "796b0deb132f997e79c4264de3e2eca665a78c1e4a854a5ecbb627d216b583ca"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/OriginalPreparedTransition.swift",
+      "bytes": 5146,
+      "sha256": "6d11533990bb25cd0c1c7f25566a4591b576cd63446e116dfd5b00d0e8cd804e"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/OriginalTOCSelection.swift",
+      "bytes": 341,
+      "sha256": "36f98d354e42660183ff140335f0e86536cd1cf9572a43b17b12ab53b9e2b135"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/OriginalTargetIdentity.swift",
+      "bytes": 1014,
+      "sha256": "2fc05c3a0a2d09b9975b8e825149f1835629c22667f22f9e1744ea4644e72b62"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/OriginalViewModelState.swift",
+      "bytes": 467,
+      "sha256": "39f04511303364156b127e1773cc0d1df89b66dcc59e51cbe2b55b9eba45b002"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/ReaderRestorationBoundary.swift",
+      "bytes": 37215,
+      "sha256": "0d3fad1d9518ed9c06d248c35792b5b2184139ad2340c82f335388dc745af649"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/source/Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "bytes": 7881,
+      "sha256": "354b3ccbbf11db94d9ce528a062113a9f1cef4a1f5840cce26df70875749da6b"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/source/Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift",
+      "bytes": 22346,
+      "sha256": "cbcc2b173d467ea4b42e163c94dd8c4ea6c5d7f814e26511ac9c2ad32a9472a7"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "bytes": 7731,
+      "sha256": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "bytes": 85561,
+      "sha256": "95dba7ae71b73f30a2f54a1113a89270e78f6dac266cc3eb34fec8a3bd0af86e"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/source/Source/Features/Reader/Models/ReaderState.swift",
+      "bytes": 7803,
+      "sha256": "97e1c88b8bd8083be9d24be5c716cbcb78d7247b51fc2d83caa58d5d5adc7456"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/source/Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "bytes": 18138,
+      "sha256": "ac787bb0c178712c8ccc0d4f20c7197c7ca7e8bb1f2a6625a8ee526a3c79a18a"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/source/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "bytes": 22862,
+      "sha256": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/source/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "bytes": 12106,
+      "sha256": "1d6a407620ee687795ae1a98b0ab977ec4840725913204960f81ac7de056d95a"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/source/Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "bytes": 20751,
+      "sha256": "983f5fd40ab13001006a4d72a667d3f50d84f8d71c9158f3a33181f548a30a1a"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/source/Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 40192,
+      "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/source/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 57448,
+      "sha256": "614a7aa7c23a4b28e3d8197910bcbc5d27afbbeb59249ec5a5f85a328d607d00"
+    },
+    {
+      "path": "native02/packet/inputs/candidate/source/Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "bytes": 7344,
+      "sha256": "76edad50b8a384ecd0cdd3223232edebe51dddc259aa58983c3052cdd7e85482"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "bytes": 7881,
+      "sha256": "354b3ccbbf11db94d9ce528a062113a9f1cef4a1f5840cce26df70875749da6b"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift",
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift",
+      "bytes": 4737,
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/ChavrusaText/Navigation/ReaderSessionRestoreCoordinator.swift",
+      "bytes": 2896,
+      "sha256": "3d9ecf798b4a2a99a58a8f7d354927d5a07a1ac6d5fadd8ededf346b1d9ba972"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/ChavrusaText/Navigation/SerializedSessionWriter.swift",
+      "bytes": 8506,
+      "sha256": "1a14bb40887ec2d3cc49cea5393eb1e02508fb74832cbe32982f8f5bad9f0aa6"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/ChavrusaText/Navigation/TOCReadingLocationTracker.swift",
+      "bytes": 3789,
+      "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/ChavrusaText/Navigation/TargetBackendBookResolver.swift",
+      "bytes": 14320,
+      "sha256": "609d29e370778a8d5e4675de12288f9b7f0636a7a280d3b36ad37f16c98d3b89"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift",
+      "bytes": 22346,
+      "sha256": "cbcc2b173d467ea4b42e163c94dd8c4ea6c5d7f814e26511ac9c2ad32a9472a7"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift",
+      "bytes": 16626,
+      "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "bytes": 7731,
+      "sha256": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "bytes": 85561,
+      "sha256": "95dba7ae71b73f30a2f54a1113a89270e78f6dac266cc3eb34fec8a3bd0af86e"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspacePersistence.swift",
+      "bytes": 4159,
+      "sha256": "afbc5f229c48b3115aaddbad3e8e1280c2ea15b1e09ada0ffc318da3f62fbb76"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceStore.swift",
+      "bytes": 15440,
+      "sha256": "6b2c24e2662f734557a11e1dfc85e27b6e3a56dd8d937366653cf1a3cf110d58"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
+      "bytes": 7611,
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+      "bytes": 3628,
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Core/AppCoordinator/AppMode.swift",
+      "bytes": 304,
+      "sha256": "d43c6980e3843aaa511513e1b7a4e8fe66fec791ce7e7d3cdef63c174abf9f9b"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Core/Configuration/AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Core/Database/SQLiteDatabase.swift",
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Core/SearchEngine/SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Core/TextProcessing/String+Arabic.swift",
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Core/TextProcessing/String+TextCleaning.swift",
+      "bytes": 21065,
+      "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Core/TextProcessing/StringInterner.swift",
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Core/ViewModels/Protocols/ViewModelProtocols.swift",
+      "bytes": 1560,
+      "sha256": "516730838abbe437469bc561eaeafdb0905864582f116892e5db674a403aab95"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Features/Library/Models/BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Features/Reader/Models/BookContent.swift",
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Features/Reader/Models/ReaderState.swift",
+      "bytes": 7803,
+      "sha256": "97e1c88b8bd8083be9d24be5c716cbcb78d7247b51fc2d83caa58d5d5adc7456"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Features/Reader/Models/TOC.swift",
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Features/Reader/Models/TOCNode.swift",
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "bytes": 18138,
+      "sha256": "ac787bb0c178712c8ccc0d4f20c7197c7ca7e8bb1f2a6625a8ee526a3c79a18a"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "bytes": 22862,
+      "sha256": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+      "bytes": 8433,
+      "sha256": "d605ecd8bda986e1b399366c3437a61dd95db101f2f12b50620ea7c3c6d776a9"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+      "bytes": 3985,
+      "sha256": "1b884808738ff14381997db9549e729665a2ba46330c44ce0f473a851c4e9ab8"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "bytes": 12106,
+      "sha256": "1d6a407620ee687795ae1a98b0ab977ec4840725913204960f81ac7de056d95a"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "bytes": 20751,
+      "sha256": "983f5fd40ab13001006a4d72a667d3f50d84f8d71c9158f3a33181f548a30a1a"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 40192,
+      "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/LibraryBackend/LegacyIdentityRegistry.swift",
+      "bytes": 12151,
+      "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+      "bytes": 11604,
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/Sefaria/Domain/SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 57448,
+      "sha256": "614a7aa7c23a4b28e3d8197910bcbc5d27afbbeb59249ec5a5f85a328d607d00"
+    },
+    {
+      "path": "native02/packet/inputs/source/Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "bytes": 7344,
+      "sha256": "76edad50b8a384ecd0cdd3223232edebe51dddc259aa58983c3052cdd7e85482"
+    },
+    {
+      "path": "native02/packet/inputs/source/Tests/HQ/reader/TOCErrorRecoveryControls.py",
+      "bytes": 27644,
+      "sha256": "e7b2291a4304df782947acaa7c01470f809e1edb427a9fa5b40a5bc18cbe88e4"
+    },
+    {
+      "path": "native02/packet/inputs/source/Tests/HQ/reader/TOCStructureRestorationBoundary.swift",
+      "bytes": 13566,
+      "sha256": "f8ae0a807a0b27e23c4073b9c01e8d706a8801f873a9386abe22e7ea2e17f46d"
+    },
+    {
+      "path": "native02/packet/inputs/source/Tests/HQ/reader/TOCStructureRestorationControls.py",
+      "bytes": 20508,
+      "sha256": "f25100bede31a2dde4f76bb84ced94c803c09cb7ca58f06d6f41499afe272e21"
+    },
+    {
+      "path": "native02/packet/inputs/source/Tests/HQ/reader/TOCStructureRestorationTests.swift",
+      "bytes": 33880,
+      "sha256": "9cfd1b29b87ebbb68a86b52a070ac031afefc7bea1249f5345d20cfbfdc4006a"
+    },
+    {
+      "path": "native02/supervisor.py",
+      "bytes": 4802,
+      "sha256": "aea6bdc38614debdbaed32a637d9a31f7feb9152da41e343a674793276a64fbf"
+    },
+    {
+      "path": "native02/supervisor02/ADMISSION.json",
+      "bytes": 2030,
+      "sha256": "46a227e1be08d038ab7ea32a2d40047274af09c4ce4d1e2b7ac8cbed86dd99ea"
+    },
+    {
+      "path": "native02/supervisor02/COMMAND.json",
+      "bytes": 902,
+      "sha256": "d9b9c26c76eabaed7bc9ab3c33e7657767c22107f6235b53d25cdb17b9936a9b"
+    },
+    {
+      "path": "native02/supervisor02/LEASE-CLOSED.json",
+      "bytes": 855,
+      "sha256": "5b80a1adbde1fcfd4f5d19768849ea732447391f39ee74cb2236e857c266cca2"
+    },
+    {
+      "path": "native02/supervisor02/RESULT.json",
+      "bytes": 1187,
+      "sha256": "f7a7cfbdcc697d129bd5ccd90df4e8b36fa7889431411c613d3e1d721cdf1c90"
+    },
+    {
+      "path": "native02/supervisor02/stderr.log",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "native02/supervisor02/stdout.log",
+      "bytes": 940,
+      "sha256": "cdb4ccff67add9a5b1bef73240eb4676c2b35b3e00d8319c021ab13cabf9545e"
+    },
+    {
+      "path": "native03/PACKET.json",
+      "bytes": 380,
+      "sha256": "dd737bd03eeccec2170b9e83c4a3dafac8193c3963e99b77225ab65968281fc6"
+    },
+    {
+      "path": "native03/SOURCE-PACKET.tgz",
+      "bytes": 456916,
+      "sha256": "1b91ecb972e7eef41631031e0996226ff7ef020a1a5158c59b2a9885e86a4945"
+    },
+    {
+      "path": "native03/SOURCE-REUSE-PREPARATION.json",
+      "bytes": 9989,
+      "sha256": "58013727c5c828f9ee05eaa200c7008101d380515917b9cdbaa39a051d06c2a2"
+    },
+    {
+      "path": "native03/native03/PREPARATION.json",
+      "bytes": 87737,
+      "sha256": "f4e2e662d2e3e14a1edb40a973da96fe64ec8b0ec778da0eee22fcc1a2a6c72b"
+    },
+    {
+      "path": "native03/native03/RESULT.json",
+      "bytes": 27811,
+      "sha256": "2f2337068b539eae63e3c1585b81a82492bc894499fce982ddfd2e58638d53a9"
+    },
+    {
+      "path": "native03/native03/SOURCE-BOUND-REUSE.json",
+      "bytes": 9850,
+      "sha256": "5c06478de044ed087064130108fedb9be9a4df89a2727d07501690b36f5daaa4"
+    },
+    {
+      "path": "native03/native03/baseline/OBSERVATION.json",
+      "bytes": 4720,
+      "sha256": "ab16977ad39e8c0db3fd4b5c3723b809966276495a604c64c9c9408457b787fc"
+    },
+    {
+      "path": "native03/native03/baseline/SOURCE-SCOPED-COVERAGE.json",
+      "bytes": 89624,
+      "sha256": "5795fd0475448f67c4fe7b30bfbb7dbc3ad9cf95090902b271c031a1fe25324c"
+    },
+    {
+      "path": "native03/native03/baseline/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native03/baseline/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native03/baseline/fixture/identity.sqlite",
+      "bytes": 4096,
+      "sha256": "2e96884c16791c7d4bde90a6db2c9da33c2a2aab3e52088adc148c368552a423"
+    },
+    {
+      "path": "native03/native03/baseline/fixture/identity.sqlite-shm",
+      "bytes": 32768,
+      "sha256": "6e87d8948d748eb094c3743ea7b155fa55045f406a983ab66449d0688587ad5c"
+    },
+    {
+      "path": "native03/native03/baseline/fixture/identity.sqlite-wal",
+      "bytes": 243112,
+      "sha256": "8050fec5d78d7c9e1c2969a8d03c01d69c813bbd66fbcb6abf47b88bf21490b6"
+    },
+    {
+      "path": "native03/native03/baseline/runtime.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native03/baseline/runtime.stdout",
+      "bytes": 920,
+      "sha256": "6da4a60ee64b491e378651db7b8d57a3ab2b563871386d4a0dfd97b7598dc9bf"
+    },
+    {
+      "path": "native03/native03/baseline/toc-restoration-controls",
+      "bytes": 3777976,
+      "sha256": "a0e593316e83aece9cf288ff0decaa7cf55e785a108f8251ef3412c0a7e91a79"
+    },
+    {
+      "path": "native03/native03/candidate/OBSERVATION.json",
+      "bytes": 4708,
+      "sha256": "0476a40c1b75e20b5d99caa8b5b1edd1367b90ecc9ec3f68dd5a31bbf9937f1a"
+    },
+    {
+      "path": "native03/native03/candidate/SOURCE-SCOPED-COVERAGE.json",
+      "bytes": 89489,
+      "sha256": "047e3f612caa6582ad45aebff983176f720db43526ac585e0d855da88a5081fa"
+    },
+    {
+      "path": "native03/native03/candidate/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native03/candidate/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native03/candidate/fixture/identity.sqlite",
+      "bytes": 4096,
+      "sha256": "2e96884c16791c7d4bde90a6db2c9da33c2a2aab3e52088adc148c368552a423"
+    },
+    {
+      "path": "native03/native03/candidate/fixture/identity.sqlite-shm",
+      "bytes": 32768,
+      "sha256": "fe824772c5ad16fb5483b6651df767bb2e84a20ee76583ff4ad4269d71309f44"
+    },
+    {
+      "path": "native03/native03/candidate/fixture/identity.sqlite-wal",
+      "bytes": 168952,
+      "sha256": "f291bfa8da69b1b7c0d2c07f3e398550cd23becd22674d5ddb7f44cebd36aa87"
+    },
+    {
+      "path": "native03/native03/candidate/runtime.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native03/candidate/runtime.stdout",
+      "bytes": 33,
+      "sha256": "10b46842594ef1929764e421bd8fa5bf1c521490eea1efbb263e76c458f75bd9"
+    },
+    {
+      "path": "native03/native03/candidate/toc-restoration-controls",
+      "bytes": 3850392,
+      "sha256": "0ddf78b33a6e1e4f4b509f4a2f9ea3d5a16cc6238fd13e73ab804895c04e24d6"
+    },
+    {
+      "path": "native03/packet/PREPARATION.json",
+      "bytes": 87737,
+      "sha256": "f4e2e662d2e3e14a1edb40a973da96fe64ec8b0ec778da0eee22fcc1a2a6c72b"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/00-BookTOCViewModel.swift",
+      "bytes": 16481,
+      "sha256": "f23544927cc280322765ffcb1ee632c5bb6e632e8c3ec5fa35656f0428a84deb"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/01-TOCNode.swift",
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/02-TOC.swift",
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/03-LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/04-LegacyIdentityRegistry.swift",
+      "bytes": 13135,
+      "sha256": "cf726bf431b8ffa12bf64e733085fc0f80b8dc67b281db86d80066216493a34c"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/05-SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/06-TOCReadingLocationTracker.swift",
+      "bytes": 3789,
+      "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/07-BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/08-StringInterner.swift",
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/09-String+Arabic.swift",
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/10-String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/11-String+TextCleaning.swift",
+      "bytes": 146,
+      "sha256": "756fb513bcf4421e82bc8482fd44fa44fd38d90cb8333e79affc5446c93733d4"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/12-AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/13-LegacyIdentitySharedDatabase.swift",
+      "bytes": 7611,
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/14-SQLiteDatabase.swift",
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/15-MaktabahUserDataFileLease.swift",
+      "bytes": 3628,
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/16-LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/17-LibraryStudyLayoutPreferences.swift",
+      "bytes": 11604,
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/18-ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/19-ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/20-ReaderDestinationResolver.swift",
+      "bytes": 4737,
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/21-ReaderBackendPagingCoordinator.swift",
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/22-ReaderSessionRestoreCoordinator.swift",
+      "bytes": 2896,
+      "sha256": "3d9ecf798b4a2a99a58a8f7d354927d5a07a1ac6d5fadd8ededf346b1d9ba972"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/23-SerializedSessionWriter.swift",
+      "bytes": 8506,
+      "sha256": "1a14bb40887ec2d3cc49cea5393eb1e02508fb74832cbe32982f8f5bad9f0aa6"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/24-BookContent.swift",
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/25-AppMode.swift",
+      "bytes": 304,
+      "sha256": "d43c6980e3843aaa511513e1b7a4e8fe66fec791ce7e7d3cdef63c174abf9f9b"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/26-SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/27-StudyWorkspacePersistence.swift",
+      "bytes": 4159,
+      "sha256": "afbc5f229c48b3115aaddbad3e8e1280c2ea15b1e09ada0ffc318da3f62fbb76"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/28-StudyWorkspaceMappingOwnership.swift",
+      "bytes": 16626,
+      "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/29-StudyWorkspaceStore.swift",
+      "bytes": 15440,
+      "sha256": "6b2c24e2662f734557a11e1dfc85e27b6e3a56dd8d937366653cf1a3cf110d58"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/30-ReaderState.swift",
+      "bytes": 7528,
+      "sha256": "e1a4bd511863093f54187fa83f78a2907ec495d208a9b4808b54ca6f77d63887"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/31-BackendSessionIntegrityRepair.swift",
+      "bytes": 7166,
+      "sha256": "383021f39c0ca1857768331f91de17ce7a10a8379cf7805beea52decaf537d11"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/32-iOSReaderSessionManager.swift",
+      "bytes": 7283,
+      "sha256": "d37f419356609ee55a39c1af7608df4d7283aaaefed829a44be9bc1e03cff444"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/33-StudyWorkspaceModels.swift",
+      "bytes": 7685,
+      "sha256": "28dffd63a56f51d83788db3ec96927d59f51f006eddca24846be0dda0dbdaa69"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/34-Reader+Content.swift",
+      "bytes": 22862,
+      "sha256": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/Controls.swift",
+      "bytes": 34444,
+      "sha256": "8c01f60b16003bba218f250e804684c220a806af9426d80e83d3d8a00c0f52c5"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/OriginalMacLoad.swift",
+      "bytes": 874,
+      "sha256": "31a5738a0c365358c02df96e2352dcf584b99a76755140f732f0d54be4265581"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/OriginalNavigation.swift",
+      "bytes": 3300,
+      "sha256": "796b0deb132f997e79c4264de3e2eca665a78c1e4a854a5ecbb627d216b583ca"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/OriginalPreparedTransition.swift",
+      "bytes": 4884,
+      "sha256": "6da96d3ce3d5d7b9c77e59f282d7477c20fada71ad2f07231b15829daca083a8"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/OriginalTOCSelection.swift",
+      "bytes": 341,
+      "sha256": "36f98d354e42660183ff140335f0e86536cd1cf9572a43b17b12ab53b9e2b135"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/OriginalTargetIdentity.swift",
+      "bytes": 1014,
+      "sha256": "2fc05c3a0a2d09b9975b8e825149f1835629c22667f22f9e1744ea4644e72b62"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/OriginalViewModelState.swift",
+      "bytes": 467,
+      "sha256": "39f04511303364156b127e1773cc0d1df89b66dcc59e51cbe2b55b9eba45b002"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/ReaderRestorationBoundary.swift",
+      "bytes": 35842,
+      "sha256": "91c17f5869dd4159e76fa887691333b2a098b605e88f13ca265517c9f8c71b2c"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/source/Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "bytes": 7166,
+      "sha256": "383021f39c0ca1857768331f91de17ce7a10a8379cf7805beea52decaf537d11"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/source/Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift",
+      "bytes": 22205,
+      "sha256": "ea53b07a7956df598d2d4968ad5b350b1565e2b20da3de08c1e53c555d8a0dbd"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "bytes": 7685,
+      "sha256": "28dffd63a56f51d83788db3ec96927d59f51f006eddca24846be0dda0dbdaa69"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "bytes": 85388,
+      "sha256": "3455d1357826f7c6cd46c6a29c2268c2ecddbd0fff02de6ff9251bb90877c731"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/source/Source/Features/Reader/Models/ReaderState.swift",
+      "bytes": 7528,
+      "sha256": "e1a4bd511863093f54187fa83f78a2907ec495d208a9b4808b54ca6f77d63887"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/source/Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "bytes": 16481,
+      "sha256": "f23544927cc280322765ffcb1ee632c5bb6e632e8c3ec5fa35656f0428a84deb"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/source/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "bytes": 22862,
+      "sha256": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/source/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "bytes": 11932,
+      "sha256": "18370ba16f7a0fda9615b3c17fd17e8ddc213bbfe6173d6722287151caabfa3c"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/source/Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "bytes": 19704,
+      "sha256": "7cd89e2e14541b17df487fd4daa94a59a7223a803931ee0cc397656832e21710"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/source/Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/source/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 57096,
+      "sha256": "bb56d3e2b8e471e57d4951b58bccb27c82d0afc749568e84399cc25d16c83003"
+    },
+    {
+      "path": "native03/packet/inputs/baseline/source/Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "bytes": 7276,
+      "sha256": "146a3238aadf26e506353be14e841cf577f25053be327395850bbdfa83c11123"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/00-BookTOCViewModel.swift",
+      "bytes": 18138,
+      "sha256": "ac787bb0c178712c8ccc0d4f20c7197c7ca7e8bb1f2a6625a8ee526a3c79a18a"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/01-TOCNode.swift",
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/02-TOC.swift",
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/03-LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/04-LegacyIdentityRegistry.swift",
+      "bytes": 13135,
+      "sha256": "cf726bf431b8ffa12bf64e733085fc0f80b8dc67b281db86d80066216493a34c"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/05-SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/06-TOCReadingLocationTracker.swift",
+      "bytes": 3789,
+      "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/07-BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/08-StringInterner.swift",
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/09-String+Arabic.swift",
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/10-String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/11-String+TextCleaning.swift",
+      "bytes": 146,
+      "sha256": "756fb513bcf4421e82bc8482fd44fa44fd38d90cb8333e79affc5446c93733d4"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/12-AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/13-LegacyIdentitySharedDatabase.swift",
+      "bytes": 7611,
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/14-SQLiteDatabase.swift",
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/15-MaktabahUserDataFileLease.swift",
+      "bytes": 3628,
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/16-LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/17-LibraryStudyLayoutPreferences.swift",
+      "bytes": 11604,
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/18-ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/19-ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/20-ReaderDestinationResolver.swift",
+      "bytes": 4737,
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/21-ReaderBackendPagingCoordinator.swift",
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/22-ReaderSessionRestoreCoordinator.swift",
+      "bytes": 2896,
+      "sha256": "3d9ecf798b4a2a99a58a8f7d354927d5a07a1ac6d5fadd8ededf346b1d9ba972"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/23-SerializedSessionWriter.swift",
+      "bytes": 8506,
+      "sha256": "1a14bb40887ec2d3cc49cea5393eb1e02508fb74832cbe32982f8f5bad9f0aa6"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/24-BookContent.swift",
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/25-AppMode.swift",
+      "bytes": 304,
+      "sha256": "d43c6980e3843aaa511513e1b7a4e8fe66fec791ce7e7d3cdef63c174abf9f9b"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/26-SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/27-StudyWorkspacePersistence.swift",
+      "bytes": 4159,
+      "sha256": "afbc5f229c48b3115aaddbad3e8e1280c2ea15b1e09ada0ffc318da3f62fbb76"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/28-StudyWorkspaceMappingOwnership.swift",
+      "bytes": 16626,
+      "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/29-StudyWorkspaceStore.swift",
+      "bytes": 15440,
+      "sha256": "6b2c24e2662f734557a11e1dfc85e27b6e3a56dd8d937366653cf1a3cf110d58"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/30-ReaderState.swift",
+      "bytes": 7803,
+      "sha256": "97e1c88b8bd8083be9d24be5c716cbcb78d7247b51fc2d83caa58d5d5adc7456"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/31-BackendSessionIntegrityRepair.swift",
+      "bytes": 7881,
+      "sha256": "354b3ccbbf11db94d9ce528a062113a9f1cef4a1f5840cce26df70875749da6b"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/32-iOSReaderSessionManager.swift",
+      "bytes": 7351,
+      "sha256": "41839a42dbea2e50457248b99680d1be17e9a7ce438497090bbe6ad5c8ff133c"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/33-StudyWorkspaceModels.swift",
+      "bytes": 7731,
+      "sha256": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/34-Reader+Content.swift",
+      "bytes": 22862,
+      "sha256": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/Controls.swift",
+      "bytes": 34444,
+      "sha256": "8c01f60b16003bba218f250e804684c220a806af9426d80e83d3d8a00c0f52c5"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/OriginalMacLoad.swift",
+      "bytes": 874,
+      "sha256": "31a5738a0c365358c02df96e2352dcf584b99a76755140f732f0d54be4265581"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/OriginalNavigation.swift",
+      "bytes": 3300,
+      "sha256": "796b0deb132f997e79c4264de3e2eca665a78c1e4a854a5ecbb627d216b583ca"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/OriginalPreparedTransition.swift",
+      "bytes": 5146,
+      "sha256": "6d11533990bb25cd0c1c7f25566a4591b576cd63446e116dfd5b00d0e8cd804e"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/OriginalTOCSelection.swift",
+      "bytes": 341,
+      "sha256": "36f98d354e42660183ff140335f0e86536cd1cf9572a43b17b12ab53b9e2b135"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/OriginalTargetIdentity.swift",
+      "bytes": 1014,
+      "sha256": "2fc05c3a0a2d09b9975b8e825149f1835629c22667f22f9e1744ea4644e72b62"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/OriginalViewModelState.swift",
+      "bytes": 467,
+      "sha256": "39f04511303364156b127e1773cc0d1df89b66dcc59e51cbe2b55b9eba45b002"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/ReaderRestorationBoundary.swift",
+      "bytes": 38085,
+      "sha256": "22763860945fa07eb7b6da92b1195ef93a9cb011181c061d592c0bcada00a147"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/source/Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "bytes": 7881,
+      "sha256": "354b3ccbbf11db94d9ce528a062113a9f1cef4a1f5840cce26df70875749da6b"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/source/Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift",
+      "bytes": 22346,
+      "sha256": "cbcc2b173d467ea4b42e163c94dd8c4ea6c5d7f814e26511ac9c2ad32a9472a7"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "bytes": 7731,
+      "sha256": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "bytes": 85561,
+      "sha256": "95dba7ae71b73f30a2f54a1113a89270e78f6dac266cc3eb34fec8a3bd0af86e"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/source/Source/Features/Reader/Models/ReaderState.swift",
+      "bytes": 7803,
+      "sha256": "97e1c88b8bd8083be9d24be5c716cbcb78d7247b51fc2d83caa58d5d5adc7456"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/source/Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "bytes": 18138,
+      "sha256": "ac787bb0c178712c8ccc0d4f20c7197c7ca7e8bb1f2a6625a8ee526a3c79a18a"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/source/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "bytes": 22862,
+      "sha256": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/source/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "bytes": 12113,
+      "sha256": "22e8ede6f31fe3040baa6b2801480dfeabb095c3fd2fc0451d3f6068e8962a65"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/source/Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "bytes": 21211,
+      "sha256": "2d3096ebf5965c72cbdfb2ebda8405140df9ead28f853db3594cdce1245c00dd"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/source/Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 40192,
+      "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/source/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 57448,
+      "sha256": "614a7aa7c23a4b28e3d8197910bcbc5d27afbbeb59249ec5a5f85a328d607d00"
+    },
+    {
+      "path": "native03/packet/inputs/candidate/source/Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "bytes": 7344,
+      "sha256": "76edad50b8a384ecd0cdd3223232edebe51dddc259aa58983c3052cdd7e85482"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "bytes": 7881,
+      "sha256": "354b3ccbbf11db94d9ce528a062113a9f1cef4a1f5840cce26df70875749da6b"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift",
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift",
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift",
+      "bytes": 4737,
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift",
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/ChavrusaText/Navigation/ReaderSessionRestoreCoordinator.swift",
+      "bytes": 2896,
+      "sha256": "3d9ecf798b4a2a99a58a8f7d354927d5a07a1ac6d5fadd8ededf346b1d9ba972"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/ChavrusaText/Navigation/SerializedSessionWriter.swift",
+      "bytes": 8506,
+      "sha256": "1a14bb40887ec2d3cc49cea5393eb1e02508fb74832cbe32982f8f5bad9f0aa6"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/ChavrusaText/Navigation/TOCReadingLocationTracker.swift",
+      "bytes": 3789,
+      "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/ChavrusaText/Navigation/TargetBackendBookResolver.swift",
+      "bytes": 14320,
+      "sha256": "609d29e370778a8d5e4675de12288f9b7f0636a7a280d3b36ad37f16c98d3b89"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift",
+      "bytes": 22346,
+      "sha256": "cbcc2b173d467ea4b42e163c94dd8c4ea6c5d7f814e26511ac9c2ad32a9472a7"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift",
+      "bytes": 16626,
+      "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "bytes": 7731,
+      "sha256": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "bytes": 85561,
+      "sha256": "95dba7ae71b73f30a2f54a1113a89270e78f6dac266cc3eb34fec8a3bd0af86e"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspacePersistence.swift",
+      "bytes": 4159,
+      "sha256": "afbc5f229c48b3115aaddbad3e8e1280c2ea15b1e09ada0ffc318da3f62fbb76"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceStore.swift",
+      "bytes": 15440,
+      "sha256": "6b2c24e2662f734557a11e1dfc85e27b6e3a56dd8d937366653cf1a3cf110d58"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
+      "bytes": 7611,
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+      "bytes": 3628,
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Core/AppCoordinator/AppMode.swift",
+      "bytes": 304,
+      "sha256": "d43c6980e3843aaa511513e1b7a4e8fe66fec791ce7e7d3cdef63c174abf9f9b"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Core/Configuration/AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Core/Database/SQLiteDatabase.swift",
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Core/SearchEngine/SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Core/TextProcessing/ReaderStateManager.swift",
+      "bytes": 7816,
+      "sha256": "c31e730edf90f4390041905465245b19f1903cfe529656bac776cb0fdbba18d0"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Core/TextProcessing/String+Arabic.swift",
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Core/TextProcessing/String+TextCleaning.swift",
+      "bytes": 21065,
+      "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Core/TextProcessing/StringInterner.swift",
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Core/ViewModels/Protocols/ViewModelProtocols.swift",
+      "bytes": 1560,
+      "sha256": "516730838abbe437469bc561eaeafdb0905864582f116892e5db674a403aab95"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Features/Library/Models/BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Features/Reader/Models/BookContent.swift",
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Features/Reader/Models/ReaderState.swift",
+      "bytes": 7803,
+      "sha256": "97e1c88b8bd8083be9d24be5c716cbcb78d7247b51fc2d83caa58d5d5adc7456"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Features/Reader/Models/TOC.swift",
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Features/Reader/Models/TOCNode.swift",
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "bytes": 18138,
+      "sha256": "ac787bb0c178712c8ccc0d4f20c7197c7ca7e8bb1f2a6625a8ee526a3c79a18a"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "bytes": 22862,
+      "sha256": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+      "bytes": 8433,
+      "sha256": "d605ecd8bda986e1b399366c3437a61dd95db101f2f12b50620ea7c3c6d776a9"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+      "bytes": 3985,
+      "sha256": "1b884808738ff14381997db9549e729665a2ba46330c44ce0f473a851c4e9ab8"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "bytes": 12113,
+      "sha256": "22e8ede6f31fe3040baa6b2801480dfeabb095c3fd2fc0451d3f6068e8962a65"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "bytes": 21211,
+      "sha256": "2d3096ebf5965c72cbdfb2ebda8405140df9ead28f853db3594cdce1245c00dd"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "bytes": 30521,
+      "sha256": "47f74b3788f6c3230fb5104c87d902be357116b3a01c3d6b2b989be6f3301510"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 40192,
+      "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/LibraryBackend/LegacyIdentityRegistry.swift",
+      "bytes": 12151,
+      "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+      "bytes": 11604,
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/Sefaria/Domain/SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "bytes": 57448,
+      "sha256": "614a7aa7c23a4b28e3d8197910bcbc5d27afbbeb59249ec5a5f85a328d607d00"
+    },
+    {
+      "path": "native03/packet/inputs/source/Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "bytes": 7344,
+      "sha256": "76edad50b8a384ecd0cdd3223232edebe51dddc259aa58983c3052cdd7e85482"
+    },
+    {
+      "path": "native03/packet/inputs/source/Tests/HQ/reader/TOCErrorRecoveryControls.py",
+      "bytes": 27644,
+      "sha256": "e7b2291a4304df782947acaa7c01470f809e1edb427a9fa5b40a5bc18cbe88e4"
+    },
+    {
+      "path": "native03/packet/inputs/source/Tests/HQ/reader/TOCStructureRestorationBoundary.swift",
+      "bytes": 13566,
+      "sha256": "f8ae0a807a0b27e23c4073b9c01e8d706a8801f873a9386abe22e7ea2e17f46d"
+    },
+    {
+      "path": "native03/packet/inputs/source/Tests/HQ/reader/TOCStructureRestorationControls.py",
+      "bytes": 32664,
+      "sha256": "f4e9314663d5fdd10168027c53fc587a6021ac1b5cbaba1da8e0a7b528c6bf1f"
+    },
+    {
+      "path": "native03/packet/inputs/source/Tests/HQ/reader/TOCStructureRestorationTests.swift",
+      "bytes": 34444,
+      "sha256": "8c01f60b16003bba218f250e804684c220a806af9426d80e83d3d8a00c0f52c5"
+    },
+    {
+      "path": "native03/supervisor.py",
+      "bytes": 4891,
+      "sha256": "d9c77f87e2a53672545b3910f27bfa59abc53e1f9bda20901d5ff7f3e796d100"
+    },
+    {
+      "path": "native03/supervisor03/ADMISSION.json",
+      "bytes": 1947,
+      "sha256": "b7c5f225d1e5e40c3e07e226f2bce370204798a5a1fcc2ba4648457e06b22ed9"
+    },
+    {
+      "path": "native03/supervisor03/COMMAND.json",
+      "bytes": 1001,
+      "sha256": "f1cc592bb253fc881831bfa4e8c39009e4b5ed8ee3a638488a20633525494a74"
+    },
+    {
+      "path": "native03/supervisor03/LEASE-CLOSED.json",
+      "bytes": 855,
+      "sha256": "a2e4cbad721ec21168d1dda39139d19d36e8aa04b89672d261f3944e4f967c1a"
+    },
+    {
+      "path": "native03/supervisor03/RESULT.json",
+      "bytes": 576,
+      "sha256": "f172c8ee7dd020e6f0b807126015495bf1e8ce934502de03365944abbb8befda"
+    },
+    {
+      "path": "native03/supervisor03/stderr.log",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "native03/supervisor03/stdout.log",
+      "bytes": 325,
+      "sha256": "2c9827bd47ac6dc573602fd7ab3bd1ba3a74444701d0bd92df7d66964ac2660b"
+    },
+    {
+      "path": "CLOSURE-WITNESS.json",
+      "bytes": 422,
+      "sha256": "ba9a870a3dad07b40f82d703f756c696e9524078612be09ef0b87e0c5472131e"
+    },
+    {
+      "path": "SENTINEL-NATIVE01.json",
+      "bytes": 1038,
+      "sha256": "b3d20ffd0ca42093f2fef887d94edbe0ee273dd1e4c19f8e6b17958c597380d5"
+    },
+    {
+      "path": "SENTINEL-NATIVE02.json",
+      "bytes": 2320,
+      "sha256": "5be46e998ab92fd54f4773bd07a2526a486ed8e003cfae1baf73160e4ae787b2"
+    },
+    {
+      "path": "SENTINEL-NATIVE03.json",
+      "bytes": 1769,
+      "sha256": "51bdb319263691b65960a75bc9988e3af847f869020076afadb69bdc81c0cc0b"
+    }
+  ]
+}

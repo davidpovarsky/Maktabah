@@ -1,0 +1,10 @@
+{
+  "at": "2026-12-06T21:18:33.768425+00:00",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "ownedLiveLeases": [],
+  "ownedPids": "",
+  "native01": "HOLD before any lease/compile/runtime",
+  "native02": "FAIL preserved; wrong-route18 executions not used for corrected path",
+  "native03": "PASS;21 fresh actual-route/health controls plus270 separately reused unaffected controls",
+  "foreignProcessActions": false
+}

@@ -1,0 +1,158 @@
+{
+  "checks" : [
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "otzaria.stale",
+      "name" : "latest equal-source restore wins before old completion",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "otzaria.stale",
+      "name" : "original macOS state capture saves latest selection",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "otzaria.stale",
+      "name" : "late cancelled generation cannot overwrite current choice",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.stale",
+      "name" : "late old completion preserves current source and loaded state",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "otzaria.stale",
+      "name" : "prior work preference cannot select same-named foreign structure",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "otzaria.stale",
+      "name" : "new source capture is bound to new work",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefaria.stale",
+      "name" : "latest equal-source restore wins before old completion",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefaria.stale",
+      "name" : "original macOS state capture saves latest selection",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefaria.stale",
+      "name" : "late cancelled generation cannot overwrite current choice",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.stale",
+      "name" : "late old completion preserves current source and loaded state",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefaria.stale",
+      "name" : "prior work preference cannot select same-named foreign structure",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefaria.stale",
+      "name" : "new source capture is bound to new work",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefariaEmbedded.stale",
+      "name" : "latest equal-source restore wins before old completion",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefariaEmbedded.stale",
+      "name" : "original macOS state capture saves latest selection",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefariaEmbedded.stale",
+      "name" : "late cancelled generation cannot overwrite current choice",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.stale",
+      "name" : "late old completion preserves current source and loaded state",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "sefariaEmbedded.stale",
+      "name" : "prior work preference cannot select same-named foreign structure",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : true,
+      "group" : "sefariaEmbedded.stale",
+      "name" : "new source capture is bound to new work",
+      "passed" : false
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "health",
+      "name" : "original SQLite identity writer is quiescent",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "health",
+      "name" : "all controlled provider continuations retired",
+      "passed" : true
+    },
+    {
+      "expectedBaselineFailure" : false,
+      "group" : "health",
+      "name" : "real identity store did not fall back to defaults",
+      "passed" : true
+    }
+  ],
+  "navigationRequests" : [
+    "otzaria|book:701",
+    "sefaria|Genesis",
+    "sefariaEmbedded|Genesis"
+  ],
+  "pendingNavigation" : 0,
+  "pendingStructures" : 0,
+  "qualification" : "Actual original TOC\/content\/codec\/session-writer\/Store\/persistence and source-bound original restoration declarations. Controlled transport\/catalog\/UI carrier and selected iOS setter arm. No app, mounted UI, live providers, native cold-launch or release acceptance.",
+  "registry" : {
+    "mutation" : 0,
+    "persisted" : 0,
+    "scheduled" : false,
+    "sharedStorageActive" : true
+  },
+  "setupErrors" : [
+
+  ],
+  "structureRequests" : [
+    "otzaria|book:701",
+    "otzaria|book:701",
+    "otzaria|book:702",
+    "sefaria|Genesis",
+    "sefaria|Genesis",
+    "sefaria|Exodus",
+    "sefariaEmbedded|Genesis",
+    "sefariaEmbedded|Genesis",
+    "sefariaEmbedded|Exodus"
+  ]
+}

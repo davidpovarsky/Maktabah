@@ -1,0 +1,769 @@
+{
+  "error": "Candidate original restoration checks failed: [('otzaria.stale', 'late cancelled generation cannot overwrite current choice'), ('otzaria.stale', 'latest equal-source restore wins before old completion'), ('otzaria.stale', 'new source capture is bound to new work'), ('sefaria.stale', 'late cancelled generation cannot overwrite current choice'), ('sefaria.stale', 'latest equal-source restore wins before old completion'), ('sefaria.stale', 'new source capture is bound to new work'), ('sefariaEmbedded.stale', 'late cancelled generation cannot overwrite current choice'), ('sefariaEmbedded.stale', 'latest equal-source restore wins before old completion'), ('sefariaEmbedded.stale', 'new source capture is bound to new work')]",
+  "expectedBaselineFailures": [
+    [
+      "otzaria.cancel-retry",
+      "failed pending restoration still captures desired choice"
+    ],
+    [
+      "otzaria.cancel-retry",
+      "original retry retains unfinished preference"
+    ],
+    [
+      "otzaria.codec",
+      "original ReaderState codec retains preference"
+    ],
+    [
+      "otzaria.codec",
+      "original document copy preserves preference"
+    ],
+    [
+      "otzaria.codec",
+      "original tab decoder preserves source-qualified preference"
+    ],
+    [
+      "otzaria.codec",
+      "original tab encoder and cold decoder preserve preference"
+    ],
+    [
+      "otzaria.codec",
+      "preference participates in original ReaderState equality"
+    ],
+    [
+      "otzaria.cold-tab",
+      "first original TOC publication uses restored alternate"
+    ],
+    [
+      "otzaria.cold-tab",
+      "fresh reader from original saved session restores alternate"
+    ],
+    [
+      "otzaria.cold-tab",
+      "original controller resolves the restored structure"
+    ],
+    [
+      "otzaria.cold-tab",
+      "original selected setter publishes checkpoint-observable state"
+    ],
+    [
+      "otzaria.cold-tab",
+      "original serialized disk writer preserves preference"
+    ],
+    [
+      "otzaria.cold-tab",
+      "pending preference survives synchronous capture before task"
+    ],
+    [
+      "otzaria.cold-tab",
+      "restored alternate feeds original navigation array"
+    ],
+    [
+      "otzaria.failure-retry",
+      "failed pending restoration still captures desired choice"
+    ],
+    [
+      "otzaria.failure-retry",
+      "original retry retains unfinished preference"
+    ],
+    [
+      "otzaria.fallback-backend-mismatch",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "otzaria.fallback-empty-tree",
+      "actual available structure determines restored selection"
+    ],
+    [
+      "otzaria.fallback-empty-tree",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "otzaria.fallback-empty-tree",
+      "valid empty structure keeps both tree and navigation empty"
+    ],
+    [
+      "otzaria.fallback-legacy",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "otzaria.fallback-opaque-empty-id",
+      "actual available structure determines restored selection"
+    ],
+    [
+      "otzaria.fallback-opaque-empty-id",
+      "opaque empty provider identifier remains usable"
+    ],
+    [
+      "otzaria.fallback-opaque-empty-id",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "otzaria.fallback-removed",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "otzaria.fallback-work-mismatch",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "otzaria.legacy-migration",
+      "migrated original cold tab restores alternate"
+    ],
+    [
+      "otzaria.legacy-migration",
+      "original legacy ReaderState migration carries durable choice"
+    ],
+    [
+      "otzaria.legacy-migration",
+      "original migration writer retained choice on disk"
+    ],
+    [
+      "otzaria.pending-book-owner",
+      "fresh captured preference follows the accepted owner"
+    ],
+    [
+      "otzaria.pending-cleanup",
+      "fresh captured preference follows the accepted owner"
+    ],
+    [
+      "otzaria.pending-locator",
+      "fresh captured preference follows the accepted owner"
+    ],
+    [
+      "otzaria.staged-backend",
+      "original backend publication restores alternate"
+    ],
+    [
+      "otzaria.staged-backend",
+      "original staged restore sets choice before first task"
+    ],
+    [
+      "otzaria.staged-backend",
+      "original staged value equality includes durable choice"
+    ],
+    [
+      "otzaria.stale",
+      "late cancelled generation cannot overwrite current choice"
+    ],
+    [
+      "otzaria.stale",
+      "latest equal-source restore wins before old completion"
+    ],
+    [
+      "otzaria.stale",
+      "new source capture is bound to new work"
+    ],
+    [
+      "otzaria.stale",
+      "original macOS state capture saves latest selection"
+    ],
+    [
+      "otzaria.workspace",
+      "cold copied group rehydrates its original alternate"
+    ],
+    [
+      "otzaria.workspace",
+      "copy checkpoint leaves original group's preference unchanged"
+    ],
+    [
+      "otzaria.workspace",
+      "later copied-group checkpoint retains its independent choice"
+    ],
+    [
+      "otzaria.workspace",
+      "original hydrate carries pending preference before deferred load"
+    ],
+    [
+      "otzaria.workspace",
+      "original workspace capture preserves selected structure"
+    ],
+    [
+      "otzaria.workspace",
+      "real Store copy and cold disk decode retain structure"
+    ],
+    [
+      "sefaria.cancel-retry",
+      "failed pending restoration still captures desired choice"
+    ],
+    [
+      "sefaria.cancel-retry",
+      "original retry retains unfinished preference"
+    ],
+    [
+      "sefaria.codec",
+      "original ReaderState codec retains preference"
+    ],
+    [
+      "sefaria.codec",
+      "original document copy preserves preference"
+    ],
+    [
+      "sefaria.codec",
+      "original tab decoder preserves source-qualified preference"
+    ],
+    [
+      "sefaria.codec",
+      "original tab encoder and cold decoder preserve preference"
+    ],
+    [
+      "sefaria.codec",
+      "preference participates in original ReaderState equality"
+    ],
+    [
+      "sefaria.cold-tab",
+      "first original TOC publication uses restored alternate"
+    ],
+    [
+      "sefaria.cold-tab",
+      "fresh reader from original saved session restores alternate"
+    ],
+    [
+      "sefaria.cold-tab",
+      "original controller resolves the restored structure"
+    ],
+    [
+      "sefaria.cold-tab",
+      "original selected setter publishes checkpoint-observable state"
+    ],
+    [
+      "sefaria.cold-tab",
+      "original serialized disk writer preserves preference"
+    ],
+    [
+      "sefaria.cold-tab",
+      "pending preference survives synchronous capture before task"
+    ],
+    [
+      "sefaria.cold-tab",
+      "restored alternate feeds original navigation array"
+    ],
+    [
+      "sefaria.failure-retry",
+      "failed pending restoration still captures desired choice"
+    ],
+    [
+      "sefaria.failure-retry",
+      "original retry retains unfinished preference"
+    ],
+    [
+      "sefaria.fallback-backend-mismatch",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "sefaria.fallback-empty-tree",
+      "actual available structure determines restored selection"
+    ],
+    [
+      "sefaria.fallback-empty-tree",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "sefaria.fallback-empty-tree",
+      "valid empty structure keeps both tree and navigation empty"
+    ],
+    [
+      "sefaria.fallback-legacy",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "sefaria.fallback-opaque-empty-id",
+      "actual available structure determines restored selection"
+    ],
+    [
+      "sefaria.fallback-opaque-empty-id",
+      "opaque empty provider identifier remains usable"
+    ],
+    [
+      "sefaria.fallback-opaque-empty-id",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "sefaria.fallback-removed",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "sefaria.fallback-work-mismatch",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "sefaria.legacy-migration",
+      "migrated original cold tab restores alternate"
+    ],
+    [
+      "sefaria.legacy-migration",
+      "original legacy ReaderState migration carries durable choice"
+    ],
+    [
+      "sefaria.legacy-migration",
+      "original migration writer retained choice on disk"
+    ],
+    [
+      "sefaria.pending-book-owner",
+      "fresh captured preference follows the accepted owner"
+    ],
+    [
+      "sefaria.pending-cleanup",
+      "fresh captured preference follows the accepted owner"
+    ],
+    [
+      "sefaria.pending-locator",
+      "fresh captured preference follows the accepted owner"
+    ],
+    [
+      "sefaria.staged-backend",
+      "original backend publication restores alternate"
+    ],
+    [
+      "sefaria.staged-backend",
+      "original staged restore sets choice before first task"
+    ],
+    [
+      "sefaria.staged-backend",
+      "original staged value equality includes durable choice"
+    ],
+    [
+      "sefaria.stale",
+      "late cancelled generation cannot overwrite current choice"
+    ],
+    [
+      "sefaria.stale",
+      "latest equal-source restore wins before old completion"
+    ],
+    [
+      "sefaria.stale",
+      "new source capture is bound to new work"
+    ],
+    [
+      "sefaria.stale",
+      "original macOS state capture saves latest selection"
+    ],
+    [
+      "sefaria.workspace",
+      "cold copied group rehydrates its original alternate"
+    ],
+    [
+      "sefaria.workspace",
+      "copy checkpoint leaves original group's preference unchanged"
+    ],
+    [
+      "sefaria.workspace",
+      "later copied-group checkpoint retains its independent choice"
+    ],
+    [
+      "sefaria.workspace",
+      "original hydrate carries pending preference before deferred load"
+    ],
+    [
+      "sefaria.workspace",
+      "original workspace capture preserves selected structure"
+    ],
+    [
+      "sefaria.workspace",
+      "real Store copy and cold disk decode retain structure"
+    ],
+    [
+      "sefariaEmbedded.cancel-retry",
+      "failed pending restoration still captures desired choice"
+    ],
+    [
+      "sefariaEmbedded.cancel-retry",
+      "original retry retains unfinished preference"
+    ],
+    [
+      "sefariaEmbedded.codec",
+      "original ReaderState codec retains preference"
+    ],
+    [
+      "sefariaEmbedded.codec",
+      "original document copy preserves preference"
+    ],
+    [
+      "sefariaEmbedded.codec",
+      "original tab decoder preserves source-qualified preference"
+    ],
+    [
+      "sefariaEmbedded.codec",
+      "original tab encoder and cold decoder preserve preference"
+    ],
+    [
+      "sefariaEmbedded.codec",
+      "preference participates in original ReaderState equality"
+    ],
+    [
+      "sefariaEmbedded.cold-tab",
+      "first original TOC publication uses restored alternate"
+    ],
+    [
+      "sefariaEmbedded.cold-tab",
+      "fresh reader from original saved session restores alternate"
+    ],
+    [
+      "sefariaEmbedded.cold-tab",
+      "original controller resolves the restored structure"
+    ],
+    [
+      "sefariaEmbedded.cold-tab",
+      "original selected setter publishes checkpoint-observable state"
+    ],
+    [
+      "sefariaEmbedded.cold-tab",
+      "original serialized disk writer preserves preference"
+    ],
+    [
+      "sefariaEmbedded.cold-tab",
+      "pending preference survives synchronous capture before task"
+    ],
+    [
+      "sefariaEmbedded.cold-tab",
+      "restored alternate feeds original navigation array"
+    ],
+    [
+      "sefariaEmbedded.failure-retry",
+      "failed pending restoration still captures desired choice"
+    ],
+    [
+      "sefariaEmbedded.failure-retry",
+      "original retry retains unfinished preference"
+    ],
+    [
+      "sefariaEmbedded.fallback-backend-mismatch",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "sefariaEmbedded.fallback-empty-tree",
+      "actual available structure determines restored selection"
+    ],
+    [
+      "sefariaEmbedded.fallback-empty-tree",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "sefariaEmbedded.fallback-empty-tree",
+      "valid empty structure keeps both tree and navigation empty"
+    ],
+    [
+      "sefariaEmbedded.fallback-legacy",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "sefariaEmbedded.fallback-opaque-empty-id",
+      "actual available structure determines restored selection"
+    ],
+    [
+      "sefariaEmbedded.fallback-opaque-empty-id",
+      "opaque empty provider identifier remains usable"
+    ],
+    [
+      "sefariaEmbedded.fallback-opaque-empty-id",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "sefariaEmbedded.fallback-removed",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "sefariaEmbedded.fallback-work-mismatch",
+      "resolved actual selection replaces durable preference"
+    ],
+    [
+      "sefariaEmbedded.legacy-migration",
+      "migrated original cold tab restores alternate"
+    ],
+    [
+      "sefariaEmbedded.legacy-migration",
+      "original legacy ReaderState migration carries durable choice"
+    ],
+    [
+      "sefariaEmbedded.legacy-migration",
+      "original migration writer retained choice on disk"
+    ],
+    [
+      "sefariaEmbedded.pending-book-owner",
+      "fresh captured preference follows the accepted owner"
+    ],
+    [
+      "sefariaEmbedded.pending-cleanup",
+      "fresh captured preference follows the accepted owner"
+    ],
+    [
+      "sefariaEmbedded.pending-locator",
+      "fresh captured preference follows the accepted owner"
+    ],
+    [
+      "sefariaEmbedded.staged-backend",
+      "original backend publication restores alternate"
+    ],
+    [
+      "sefariaEmbedded.staged-backend",
+      "original staged restore sets choice before first task"
+    ],
+    [
+      "sefariaEmbedded.staged-backend",
+      "original staged value equality includes durable choice"
+    ],
+    [
+      "sefariaEmbedded.stale",
+      "late cancelled generation cannot overwrite current choice"
+    ],
+    [
+      "sefariaEmbedded.stale",
+      "latest equal-source restore wins before old completion"
+    ],
+    [
+      "sefariaEmbedded.stale",
+      "new source capture is bound to new work"
+    ],
+    [
+      "sefariaEmbedded.stale",
+      "original macOS state capture saves latest selection"
+    ],
+    [
+      "sefariaEmbedded.workspace",
+      "cold copied group rehydrates its original alternate"
+    ],
+    [
+      "sefariaEmbedded.workspace",
+      "copy checkpoint leaves original group's preference unchanged"
+    ],
+    [
+      "sefariaEmbedded.workspace",
+      "later copied-group checkpoint retains its independent choice"
+    ],
+    [
+      "sefariaEmbedded.workspace",
+      "original hydrate carries pending preference before deferred load"
+    ],
+    [
+      "sefariaEmbedded.workspace",
+      "original workspace capture preserves selected structure"
+    ],
+    [
+      "sefariaEmbedded.workspace",
+      "real Store copy and cold disk decode retain structure"
+    ]
+  ],
+  "finishedAt": "2026-12-06T20:59:00.531664+00:00",
+  "nativeUIExecuted": false,
+  "preparationSHA256": "6ef80fb078a28b6ed45bb5a442a9135caef9dcbf79194bdad46fa0b50e7daed4",
+  "scope": "Complete original TOC/content/request/SQLite identity/codec/session-writer/Store/persistence sources; verbatim original reader and session/workspace restore/capture declarations with explicit carrier/transport/catalog/unused search-type boundaries. Only the original selected-setter iOS conditional arm is projected for host execution; no original product flags or code are altered. No live provider, mounted UI, full app, cold app relaunch, Study22 or release acceptance.",
+  "sourceHead": "ce222e517e05c66a97872de1133631675d603458",
+  "startedAt": "2026-12-06T20:58:26.484593+00:00",
+  "status": "FAIL",
+  "toolchain": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "SDKROOT": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "xcode": "Xcode 27.2\nBuild version 27B52\n"
+  },
+  "unaffectedPriorSuitesRerun": false,
+  "variants": {
+    "baseline": {
+      "binary": {
+        "bytes": 3758712,
+        "sha256": "a7469af7b510924b259e2a0c868f9a58625b4679efded1aa01ba407f05761a8a"
+      },
+      "checks": {
+        "failed": 135,
+        "passed": 156,
+        "total": 291
+      },
+      "compile": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-j",
+          "1",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-parse-as-library",
+          "-D",
+          "OTZ_IOS_RESTORE_PROJECTION",
+          "-module-cache-path",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/native02/module-cache",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/00-BookTOCViewModel.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/01-TOCNode.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/02-TOC.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/03-LibraryBackendModels.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/04-LegacyIdentityRegistry.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/05-SefariaModels.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/06-TOCReadingLocationTracker.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/07-BooksData.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/08-StringInterner.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/09-String+Arabic.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/10-String+ArabicDigits.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/11-String+TextCleaning.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/12-AppLogger.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/13-LegacyIdentitySharedDatabase.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/14-SQLiteDatabase.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/15-MaktabahUserDataFileLease.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/16-LibraryBackendProtocols.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/17-LibraryStudyLayoutPreferences.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/18-ReaderInitialContentRequest.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/19-ReaderContentLoadCoordinator.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/20-ReaderDestinationResolver.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/21-ReaderBackendPagingCoordinator.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/22-ReaderSessionRestoreCoordinator.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/23-SerializedSessionWriter.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/24-BookContent.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/25-AppMode.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/26-SearchMode.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/27-StudyWorkspacePersistence.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/28-StudyWorkspaceMappingOwnership.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/29-StudyWorkspaceStore.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/30-ReaderState.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/31-BackendSessionIntegrityRepair.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/32-iOSReaderSessionManager.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/33-StudyWorkspaceModels.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/34-Reader+Content.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/Controls.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/OriginalNavigation.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/OriginalPreparedTransition.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/OriginalTOCSelection.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/OriginalTargetIdentity.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/OriginalViewModelState.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/baseline/ReaderRestorationBoundary.swift",
+          "-o",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/native02/baseline/toc-restoration-controls"
+        ],
+        "exitCode": 0,
+        "seconds": 17.193846666952595,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "observation": {
+        "bytes": 57996,
+        "sha256": "87f4ac047bbe458eb4c43876a52e0e6939165a42f134f2722a6db297161daafc"
+      },
+      "registrySuite": "org.otzaria.component.toc.restore.8bffcf9694ac4f618346df2700517117",
+      "run": {
+        "argv": [
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/native02/baseline/toc-restoration-controls",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/native02/baseline/OBSERVATION.json",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/native02/baseline/fixture"
+        ],
+        "exitCode": 1,
+        "seconds": 2.4088348338846117,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 11373,
+          "sha256": "a0e059930576eb99b6ff0c597b72d2bd4e6ca87e1958b91aa10cb63e80acbfd2"
+        }
+      }
+    },
+    "candidate": {
+      "binary": {
+        "bytes": 3831048,
+        "sha256": "c05971dae82fd3c15ad7c47fd6e8c8f52057770986233a5e2a411c1c77ecb3a8"
+      },
+      "checks": {
+        "failed": 9,
+        "passed": 282,
+        "total": 291
+      },
+      "compile": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-j",
+          "1",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-parse-as-library",
+          "-D",
+          "OTZ_IOS_RESTORE_PROJECTION",
+          "-module-cache-path",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/native02/module-cache",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/00-BookTOCViewModel.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/01-TOCNode.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/02-TOC.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/03-LibraryBackendModels.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/04-LegacyIdentityRegistry.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/05-SefariaModels.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/06-TOCReadingLocationTracker.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/07-BooksData.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/08-StringInterner.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/09-String+Arabic.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/10-String+ArabicDigits.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/11-String+TextCleaning.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/12-AppLogger.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/13-LegacyIdentitySharedDatabase.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/14-SQLiteDatabase.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/15-MaktabahUserDataFileLease.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/16-LibraryBackendProtocols.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/17-LibraryStudyLayoutPreferences.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/18-ReaderInitialContentRequest.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/19-ReaderContentLoadCoordinator.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/20-ReaderDestinationResolver.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/21-ReaderBackendPagingCoordinator.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/22-ReaderSessionRestoreCoordinator.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/23-SerializedSessionWriter.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/24-BookContent.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/25-AppMode.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/26-SearchMode.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/27-StudyWorkspacePersistence.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/28-StudyWorkspaceMappingOwnership.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/29-StudyWorkspaceStore.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/30-ReaderState.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/31-BackendSessionIntegrityRepair.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/32-iOSReaderSessionManager.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/33-StudyWorkspaceModels.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/34-Reader+Content.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/Controls.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/OriginalNavigation.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/OriginalPreparedTransition.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/OriginalTOCSelection.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/OriginalTargetIdentity.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/OriginalViewModelState.swift",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/packet/inputs/candidate/ReaderRestorationBoundary.swift",
+          "-o",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/native02/candidate/toc-restoration-controls"
+        ],
+        "exitCode": 0,
+        "seconds": 12.137315542204306,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "observation": {
+        "bytes": 57870,
+        "sha256": "c4723d4e681a6f32781f77e6ce5a40c2212aeca4db127c63a75b05c7a8d6ca3a"
+      },
+      "registrySuite": "org.otzaria.component.toc.restore.b06c71192a3b4abb888f5f101771be23",
+      "run": {
+        "argv": [
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/native02/candidate/toc-restoration-controls",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/native02/candidate/OBSERVATION.json",
+          "/Users/m1/builds/otz-toc-restoration-native02-e4c21e0a/native02/candidate/fixture"
+        ],
+        "exitCode": 1,
+        "seconds": 2.29708116594702,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 697,
+          "sha256": "c575b5294c72f5651187dcc41037187e5481585a3ca0aaeee2259596f3ad8df4"
+        }
+      }
+    }
+  }
+}
