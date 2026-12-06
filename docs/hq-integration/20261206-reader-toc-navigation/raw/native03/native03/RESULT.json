@@ -1,0 +1,1569 @@
+{
+  "baselineReuse": {
+    "counts": {
+      "changedSetup": 18,
+      "combined": 219,
+      "reused": 198,
+      "sameHealthIDs": 3
+    },
+    "originalObservationSHA256": "411a3c05c4dd63f95820c781ad177f866b50e566fd3da270383f01e3a98459ae",
+    "originalPreparationSHA256": "d429a67655ad059fcd4eaa5fb52163a62a5d889103e2e42fa36d71b61ac4a32b",
+    "originalResultSHA256": "f9117c208c4efb0f90df865fb4719be4eae7dc169cb429b4083f285844c49b1d",
+    "originalStatus": "FAIL",
+    "rerunOriginalAssertionIDs": [
+      [
+        "otzaria.failure-retry",
+        "original failure state preserved"
+      ],
+      [
+        "otzaria.failure-retry",
+        "failed or cancelled load remains retryable"
+      ],
+      [
+        "otzaria.failure-retry",
+        "retry restores original loaded state"
+      ],
+      [
+        "otzaria.cancel-retry",
+        "original failure state preserved"
+      ],
+      [
+        "otzaria.cancel-retry",
+        "failed or cancelled load remains retryable"
+      ],
+      [
+        "otzaria.cancel-retry",
+        "retry restores original loaded state"
+      ],
+      [
+        "sefaria.failure-retry",
+        "original failure state preserved"
+      ],
+      [
+        "sefaria.failure-retry",
+        "failed or cancelled load remains retryable"
+      ],
+      [
+        "sefaria.failure-retry",
+        "retry restores original loaded state"
+      ],
+      [
+        "sefaria.cancel-retry",
+        "original failure state preserved"
+      ],
+      [
+        "sefaria.cancel-retry",
+        "failed or cancelled load remains retryable"
+      ],
+      [
+        "sefaria.cancel-retry",
+        "retry restores original loaded state"
+      ],
+      [
+        "sefariaEmbedded.failure-retry",
+        "original failure state preserved"
+      ],
+      [
+        "sefariaEmbedded.failure-retry",
+        "failed or cancelled load remains retryable"
+      ],
+      [
+        "sefariaEmbedded.failure-retry",
+        "retry restores original loaded state"
+      ],
+      [
+        "sefariaEmbedded.cancel-retry",
+        "original failure state preserved"
+      ],
+      [
+        "sefariaEmbedded.cancel-retry",
+        "failed or cancelled load remains retryable"
+      ],
+      [
+        "sefariaEmbedded.cancel-retry",
+        "retry restores original loaded state"
+      ],
+      [
+        "registry",
+        "original shared SQLite storage is active and quiescent"
+      ],
+      [
+        "provider",
+        "all controlled original requests completed"
+      ],
+      [
+        "registry",
+        "no original user defaults fallback"
+      ]
+    ],
+    "retainedFunctions": {
+      "empty": {
+        "bytes": 1021,
+        "sha256": "7726f8c987658efc03c7838d57ba1c2f3299fa326b4761bf9e52001a2fc7c172"
+      },
+      "inFlight": {
+        "bytes": 1113,
+        "sha256": "2662561e17eef51d6d28f9c3dc4f422be047553277543bf12bbb447f6e9bbc50"
+      },
+      "lateDefault": {
+        "bytes": 1581,
+        "sha256": "12eab077d9c69544de0a7fca04d17d8cd731cc972f2211ae5f1713188658d943"
+      },
+      "ordinary": {
+        "bytes": 3986,
+        "sha256": "7036ca3e9b07b5ebf2fd797c1f321206b6cdd387bd3f808345f6de0f9ee337d3"
+      },
+      "sourceChanges": {
+        "bytes": 2674,
+        "sha256": "b4d061c2abac46b414eec4bcfaf68d673fe9d5fe5295860bd03fb0aee57f2763"
+      },
+      "staleCompletion": {
+        "bytes": 1130,
+        "sha256": "05f75b75731d56e51dca6f8267fcd21f66ccf27902543216a83bd0c840da94dd"
+      }
+    },
+    "reusedAssertionIDs": [
+      [
+        "otzaria.ordinary",
+        "initial original structure"
+      ],
+      [
+        "otzaria.ordinary",
+        "initial actual navigation array"
+      ],
+      [
+        "otzaria.ordinary",
+        "initial original content destination"
+      ],
+      [
+        "otzaria.ordinary",
+        "picker selects original alternate"
+      ],
+      [
+        "otzaria.ordinary",
+        "alternate reaches original slider items"
+      ],
+      [
+        "otzaria.ordinary",
+        "structure selection does not navigate content"
+      ],
+      [
+        "otzaria.ordinary.next",
+        "synchronous selected structure retained"
+      ],
+      [
+        "otzaria.ordinary.next",
+        "synchronous original nodes retained"
+      ],
+      [
+        "otzaria.ordinary.next",
+        "selected structure remains after content"
+      ],
+      [
+        "otzaria.ordinary.next",
+        "original node identity remains after content"
+      ],
+      [
+        "otzaria.ordinary.next",
+        "original slider remains alternate"
+      ],
+      [
+        "otzaria.ordinary.next",
+        "no replacement TOC request"
+      ],
+      [
+        "otzaria.ordinary.next",
+        "original navigation destination"
+      ],
+      [
+        "otzaria.ordinary.previous",
+        "synchronous selected structure retained"
+      ],
+      [
+        "otzaria.ordinary.previous",
+        "synchronous original nodes retained"
+      ],
+      [
+        "otzaria.ordinary.previous",
+        "selected structure remains after content"
+      ],
+      [
+        "otzaria.ordinary.previous",
+        "original node identity remains after content"
+      ],
+      [
+        "otzaria.ordinary.previous",
+        "original slider remains alternate"
+      ],
+      [
+        "otzaria.ordinary.previous",
+        "no replacement TOC request"
+      ],
+      [
+        "otzaria.ordinary.previous",
+        "original navigation destination"
+      ],
+      [
+        "otzaria.ordinary.slider",
+        "synchronous selected structure retained"
+      ],
+      [
+        "otzaria.ordinary.slider",
+        "synchronous original nodes retained"
+      ],
+      [
+        "otzaria.ordinary.slider",
+        "selected structure remains after content"
+      ],
+      [
+        "otzaria.ordinary.slider",
+        "original node identity remains after content"
+      ],
+      [
+        "otzaria.ordinary.slider",
+        "original slider remains alternate"
+      ],
+      [
+        "otzaria.ordinary.slider",
+        "no replacement TOC request"
+      ],
+      [
+        "otzaria.ordinary.slider",
+        "original navigation destination"
+      ],
+      [
+        "otzaria.ordinary.toc",
+        "original node action reaches its locator"
+      ],
+      [
+        "otzaria.ordinary.toc",
+        "TOC action preserves the chosen structure"
+      ],
+      [
+        "otzaria.ordinary.toc",
+        "TOC action preserves alternate navigation"
+      ],
+      [
+        "otzaria.ordinary.reload",
+        "explicit reload clears original nodes synchronously"
+      ],
+      [
+        "otzaria.ordinary.reload",
+        "explicit reload makes one new request"
+      ],
+      [
+        "otzaria.ordinary.reload",
+        "removed alternate resolves to first original structure"
+      ],
+      [
+        "otzaria.ordinary.reload",
+        "explicit reload replaces node identities"
+      ],
+      [
+        "otzaria.ordinary.reload",
+        "reload never changes content destination"
+      ],
+      [
+        "otzaria.ordinary.reload",
+        "reload publishes current original navigation"
+      ],
+      [
+        "otzaria.empty",
+        "explicit empty structure clears slider"
+      ],
+      [
+        "otzaria.empty",
+        "empty structure retained during section navigation"
+      ],
+      [
+        "otzaria.empty",
+        "empty original navigation remains empty"
+      ],
+      [
+        "otzaria.empty",
+        "empty structure does not trigger default repopulation"
+      ],
+      [
+        "otzaria.empty",
+        "empty structure still permits original explicit next page"
+      ],
+      [
+        "otzaria.inflight",
+        "same owner keeps the in-flight original TOC"
+      ],
+      [
+        "otzaria.inflight",
+        "only one held TOC remains"
+      ],
+      [
+        "otzaria.inflight",
+        "latest content destination remains authoritative"
+      ],
+      [
+        "otzaria.inflight",
+        "held TOC finishes loaded"
+      ],
+      [
+        "otzaria.late-alternate",
+        "late original default cannot replace chosen items"
+      ],
+      [
+        "otzaria.late-alternate",
+        "late original default cannot reset the chosen tree"
+      ],
+      [
+        "otzaria.late-alternate",
+        "original bounded content resolution preserved"
+      ],
+      [
+        "otzaria.late-empty",
+        "late original default cannot replace chosen items"
+      ],
+      [
+        "otzaria.late-empty",
+        "late original default cannot reset the chosen tree"
+      ],
+      [
+        "otzaria.late-empty",
+        "original bounded content resolution preserved"
+      ],
+      [
+        "otzaria.initial-default",
+        "late original default cannot replace chosen items"
+      ],
+      [
+        "otzaria.initial-default",
+        "late original default cannot reset the chosen tree"
+      ],
+      [
+        "otzaria.initial-default",
+        "original bounded content resolution preserved"
+      ],
+      [
+        "otzaria.source",
+        "replacement owner is a distinct actual book"
+      ],
+      [
+        "otzaria.source",
+        "equal-value new book reloads the original TOC"
+      ],
+      [
+        "otzaria.source",
+        "new book uses its first structure"
+      ],
+      [
+        "otzaria.source",
+        "new provider generation reloads"
+      ],
+      [
+        "otzaria.source",
+        "new generation does not retain old alternate"
+      ],
+      [
+        "otzaria.source",
+        "old callback cannot clear another actual book"
+      ],
+      [
+        "otzaria.source",
+        "changed work publishes original destination"
+      ],
+      [
+        "otzaria.source",
+        "changed work publishes its own navigation"
+      ],
+      [
+        "otzaria.source",
+        "cleanup retires TOC reuse"
+      ],
+      [
+        "otzaria.stale",
+        "cancelled original TOC completion cannot replace new tree"
+      ],
+      [
+        "otzaria.stale",
+        "cancelled callback cannot replace current navigation"
+      ],
+      [
+        "otzaria.stale",
+        "current destination remains in new work"
+      ],
+      [
+        "sefaria.ordinary",
+        "initial original structure"
+      ],
+      [
+        "sefaria.ordinary",
+        "initial actual navigation array"
+      ],
+      [
+        "sefaria.ordinary",
+        "initial original content destination"
+      ],
+      [
+        "sefaria.ordinary",
+        "picker selects original alternate"
+      ],
+      [
+        "sefaria.ordinary",
+        "alternate reaches original slider items"
+      ],
+      [
+        "sefaria.ordinary",
+        "structure selection does not navigate content"
+      ],
+      [
+        "sefaria.ordinary.next",
+        "synchronous selected structure retained"
+      ],
+      [
+        "sefaria.ordinary.next",
+        "synchronous original nodes retained"
+      ],
+      [
+        "sefaria.ordinary.next",
+        "selected structure remains after content"
+      ],
+      [
+        "sefaria.ordinary.next",
+        "original node identity remains after content"
+      ],
+      [
+        "sefaria.ordinary.next",
+        "original slider remains alternate"
+      ],
+      [
+        "sefaria.ordinary.next",
+        "no replacement TOC request"
+      ],
+      [
+        "sefaria.ordinary.next",
+        "original navigation destination"
+      ],
+      [
+        "sefaria.ordinary.previous",
+        "synchronous selected structure retained"
+      ],
+      [
+        "sefaria.ordinary.previous",
+        "synchronous original nodes retained"
+      ],
+      [
+        "sefaria.ordinary.previous",
+        "selected structure remains after content"
+      ],
+      [
+        "sefaria.ordinary.previous",
+        "original node identity remains after content"
+      ],
+      [
+        "sefaria.ordinary.previous",
+        "original slider remains alternate"
+      ],
+      [
+        "sefaria.ordinary.previous",
+        "no replacement TOC request"
+      ],
+      [
+        "sefaria.ordinary.previous",
+        "original navigation destination"
+      ],
+      [
+        "sefaria.ordinary.slider",
+        "synchronous selected structure retained"
+      ],
+      [
+        "sefaria.ordinary.slider",
+        "synchronous original nodes retained"
+      ],
+      [
+        "sefaria.ordinary.slider",
+        "selected structure remains after content"
+      ],
+      [
+        "sefaria.ordinary.slider",
+        "original node identity remains after content"
+      ],
+      [
+        "sefaria.ordinary.slider",
+        "original slider remains alternate"
+      ],
+      [
+        "sefaria.ordinary.slider",
+        "no replacement TOC request"
+      ],
+      [
+        "sefaria.ordinary.slider",
+        "original navigation destination"
+      ],
+      [
+        "sefaria.ordinary.toc",
+        "original node action reaches its locator"
+      ],
+      [
+        "sefaria.ordinary.toc",
+        "TOC action preserves the chosen structure"
+      ],
+      [
+        "sefaria.ordinary.toc",
+        "TOC action preserves alternate navigation"
+      ],
+      [
+        "sefaria.ordinary.reload",
+        "explicit reload clears original nodes synchronously"
+      ],
+      [
+        "sefaria.ordinary.reload",
+        "explicit reload makes one new request"
+      ],
+      [
+        "sefaria.ordinary.reload",
+        "removed alternate resolves to first original structure"
+      ],
+      [
+        "sefaria.ordinary.reload",
+        "explicit reload replaces node identities"
+      ],
+      [
+        "sefaria.ordinary.reload",
+        "reload never changes content destination"
+      ],
+      [
+        "sefaria.ordinary.reload",
+        "reload publishes current original navigation"
+      ],
+      [
+        "sefaria.empty",
+        "explicit empty structure clears slider"
+      ],
+      [
+        "sefaria.empty",
+        "empty structure retained during section navigation"
+      ],
+      [
+        "sefaria.empty",
+        "empty original navigation remains empty"
+      ],
+      [
+        "sefaria.empty",
+        "empty structure does not trigger default repopulation"
+      ],
+      [
+        "sefaria.empty",
+        "empty structure still permits original explicit next page"
+      ],
+      [
+        "sefaria.inflight",
+        "same owner keeps the in-flight original TOC"
+      ],
+      [
+        "sefaria.inflight",
+        "only one held TOC remains"
+      ],
+      [
+        "sefaria.inflight",
+        "latest content destination remains authoritative"
+      ],
+      [
+        "sefaria.inflight",
+        "held TOC finishes loaded"
+      ],
+      [
+        "sefaria.late-alternate",
+        "late original default cannot replace chosen items"
+      ],
+      [
+        "sefaria.late-alternate",
+        "late original default cannot reset the chosen tree"
+      ],
+      [
+        "sefaria.late-alternate",
+        "original bounded content resolution preserved"
+      ],
+      [
+        "sefaria.late-empty",
+        "late original default cannot replace chosen items"
+      ],
+      [
+        "sefaria.late-empty",
+        "late original default cannot reset the chosen tree"
+      ],
+      [
+        "sefaria.late-empty",
+        "original bounded content resolution preserved"
+      ],
+      [
+        "sefaria.initial-default",
+        "late original default cannot replace chosen items"
+      ],
+      [
+        "sefaria.initial-default",
+        "late original default cannot reset the chosen tree"
+      ],
+      [
+        "sefaria.initial-default",
+        "original bounded content resolution preserved"
+      ],
+      [
+        "sefaria.source",
+        "replacement owner is a distinct actual book"
+      ],
+      [
+        "sefaria.source",
+        "equal-value new book reloads the original TOC"
+      ],
+      [
+        "sefaria.source",
+        "new book uses its first structure"
+      ],
+      [
+        "sefaria.source",
+        "new provider generation reloads"
+      ],
+      [
+        "sefaria.source",
+        "new generation does not retain old alternate"
+      ],
+      [
+        "sefaria.source",
+        "old callback cannot clear another actual book"
+      ],
+      [
+        "sefaria.source",
+        "changed work publishes original destination"
+      ],
+      [
+        "sefaria.source",
+        "changed work publishes its own navigation"
+      ],
+      [
+        "sefaria.source",
+        "cleanup retires TOC reuse"
+      ],
+      [
+        "sefaria.stale",
+        "cancelled original TOC completion cannot replace new tree"
+      ],
+      [
+        "sefaria.stale",
+        "cancelled callback cannot replace current navigation"
+      ],
+      [
+        "sefaria.stale",
+        "current destination remains in new work"
+      ],
+      [
+        "sefariaEmbedded.ordinary",
+        "initial original structure"
+      ],
+      [
+        "sefariaEmbedded.ordinary",
+        "initial actual navigation array"
+      ],
+      [
+        "sefariaEmbedded.ordinary",
+        "initial original content destination"
+      ],
+      [
+        "sefariaEmbedded.ordinary",
+        "picker selects original alternate"
+      ],
+      [
+        "sefariaEmbedded.ordinary",
+        "alternate reaches original slider items"
+      ],
+      [
+        "sefariaEmbedded.ordinary",
+        "structure selection does not navigate content"
+      ],
+      [
+        "sefariaEmbedded.ordinary.next",
+        "synchronous selected structure retained"
+      ],
+      [
+        "sefariaEmbedded.ordinary.next",
+        "synchronous original nodes retained"
+      ],
+      [
+        "sefariaEmbedded.ordinary.next",
+        "selected structure remains after content"
+      ],
+      [
+        "sefariaEmbedded.ordinary.next",
+        "original node identity remains after content"
+      ],
+      [
+        "sefariaEmbedded.ordinary.next",
+        "original slider remains alternate"
+      ],
+      [
+        "sefariaEmbedded.ordinary.next",
+        "no replacement TOC request"
+      ],
+      [
+        "sefariaEmbedded.ordinary.next",
+        "original navigation destination"
+      ],
+      [
+        "sefariaEmbedded.ordinary.previous",
+        "synchronous selected structure retained"
+      ],
+      [
+        "sefariaEmbedded.ordinary.previous",
+        "synchronous original nodes retained"
+      ],
+      [
+        "sefariaEmbedded.ordinary.previous",
+        "selected structure remains after content"
+      ],
+      [
+        "sefariaEmbedded.ordinary.previous",
+        "original node identity remains after content"
+      ],
+      [
+        "sefariaEmbedded.ordinary.previous",
+        "original slider remains alternate"
+      ],
+      [
+        "sefariaEmbedded.ordinary.previous",
+        "no replacement TOC request"
+      ],
+      [
+        "sefariaEmbedded.ordinary.previous",
+        "original navigation destination"
+      ],
+      [
+        "sefariaEmbedded.ordinary.slider",
+        "synchronous selected structure retained"
+      ],
+      [
+        "sefariaEmbedded.ordinary.slider",
+        "synchronous original nodes retained"
+      ],
+      [
+        "sefariaEmbedded.ordinary.slider",
+        "selected structure remains after content"
+      ],
+      [
+        "sefariaEmbedded.ordinary.slider",
+        "original node identity remains after content"
+      ],
+      [
+        "sefariaEmbedded.ordinary.slider",
+        "original slider remains alternate"
+      ],
+      [
+        "sefariaEmbedded.ordinary.slider",
+        "no replacement TOC request"
+      ],
+      [
+        "sefariaEmbedded.ordinary.slider",
+        "original navigation destination"
+      ],
+      [
+        "sefariaEmbedded.ordinary.toc",
+        "original node action reaches its locator"
+      ],
+      [
+        "sefariaEmbedded.ordinary.toc",
+        "TOC action preserves the chosen structure"
+      ],
+      [
+        "sefariaEmbedded.ordinary.toc",
+        "TOC action preserves alternate navigation"
+      ],
+      [
+        "sefariaEmbedded.ordinary.reload",
+        "explicit reload clears original nodes synchronously"
+      ],
+      [
+        "sefariaEmbedded.ordinary.reload",
+        "explicit reload makes one new request"
+      ],
+      [
+        "sefariaEmbedded.ordinary.reload",
+        "removed alternate resolves to first original structure"
+      ],
+      [
+        "sefariaEmbedded.ordinary.reload",
+        "explicit reload replaces node identities"
+      ],
+      [
+        "sefariaEmbedded.ordinary.reload",
+        "reload never changes content destination"
+      ],
+      [
+        "sefariaEmbedded.ordinary.reload",
+        "reload publishes current original navigation"
+      ],
+      [
+        "sefariaEmbedded.empty",
+        "explicit empty structure clears slider"
+      ],
+      [
+        "sefariaEmbedded.empty",
+        "empty structure retained during section navigation"
+      ],
+      [
+        "sefariaEmbedded.empty",
+        "empty original navigation remains empty"
+      ],
+      [
+        "sefariaEmbedded.empty",
+        "empty structure does not trigger default repopulation"
+      ],
+      [
+        "sefariaEmbedded.empty",
+        "empty structure still permits original explicit next page"
+      ],
+      [
+        "sefariaEmbedded.inflight",
+        "same owner keeps the in-flight original TOC"
+      ],
+      [
+        "sefariaEmbedded.inflight",
+        "only one held TOC remains"
+      ],
+      [
+        "sefariaEmbedded.inflight",
+        "latest content destination remains authoritative"
+      ],
+      [
+        "sefariaEmbedded.inflight",
+        "held TOC finishes loaded"
+      ],
+      [
+        "sefariaEmbedded.late-alternate",
+        "late original default cannot replace chosen items"
+      ],
+      [
+        "sefariaEmbedded.late-alternate",
+        "late original default cannot reset the chosen tree"
+      ],
+      [
+        "sefariaEmbedded.late-alternate",
+        "original bounded content resolution preserved"
+      ],
+      [
+        "sefariaEmbedded.late-empty",
+        "late original default cannot replace chosen items"
+      ],
+      [
+        "sefariaEmbedded.late-empty",
+        "late original default cannot reset the chosen tree"
+      ],
+      [
+        "sefariaEmbedded.late-empty",
+        "original bounded content resolution preserved"
+      ],
+      [
+        "sefariaEmbedded.initial-default",
+        "late original default cannot replace chosen items"
+      ],
+      [
+        "sefariaEmbedded.initial-default",
+        "late original default cannot reset the chosen tree"
+      ],
+      [
+        "sefariaEmbedded.initial-default",
+        "original bounded content resolution preserved"
+      ],
+      [
+        "sefariaEmbedded.source",
+        "replacement owner is a distinct actual book"
+      ],
+      [
+        "sefariaEmbedded.source",
+        "equal-value new book reloads the original TOC"
+      ],
+      [
+        "sefariaEmbedded.source",
+        "new book uses its first structure"
+      ],
+      [
+        "sefariaEmbedded.source",
+        "new provider generation reloads"
+      ],
+      [
+        "sefariaEmbedded.source",
+        "new generation does not retain old alternate"
+      ],
+      [
+        "sefariaEmbedded.source",
+        "old callback cannot clear another actual book"
+      ],
+      [
+        "sefariaEmbedded.source",
+        "changed work publishes original destination"
+      ],
+      [
+        "sefariaEmbedded.source",
+        "changed work publishes its own navigation"
+      ],
+      [
+        "sefariaEmbedded.source",
+        "cleanup retires TOC reuse"
+      ],
+      [
+        "sefariaEmbedded.stale",
+        "cancelled original TOC completion cannot replace new tree"
+      ],
+      [
+        "sefariaEmbedded.stale",
+        "cancelled callback cannot replace current navigation"
+      ],
+      [
+        "sefariaEmbedded.stale",
+        "current destination remains in new work"
+      ]
+    ]
+  },
+  "expectedBaselineFailures": [
+    [
+      "otzaria.empty",
+      "empty original navigation remains empty"
+    ],
+    [
+      "otzaria.empty",
+      "empty structure retained during section navigation"
+    ],
+    [
+      "otzaria.empty",
+      "explicit empty structure clears slider"
+    ],
+    [
+      "otzaria.inflight",
+      "only one held TOC remains"
+    ],
+    [
+      "otzaria.inflight",
+      "same owner keeps the in-flight original TOC"
+    ],
+    [
+      "otzaria.initial-default",
+      "late original default cannot replace chosen items"
+    ],
+    [
+      "otzaria.initial-default",
+      "late original default cannot reset the chosen tree"
+    ],
+    [
+      "otzaria.late-alternate",
+      "late original default cannot replace chosen items"
+    ],
+    [
+      "otzaria.late-empty",
+      "late original default cannot replace chosen items"
+    ],
+    [
+      "otzaria.ordinary",
+      "alternate reaches original slider items"
+    ],
+    [
+      "otzaria.ordinary.next",
+      "no replacement TOC request"
+    ],
+    [
+      "otzaria.ordinary.next",
+      "original node identity remains after content"
+    ],
+    [
+      "otzaria.ordinary.next",
+      "original slider remains alternate"
+    ],
+    [
+      "otzaria.ordinary.next",
+      "selected structure remains after content"
+    ],
+    [
+      "otzaria.ordinary.next",
+      "synchronous original nodes retained"
+    ],
+    [
+      "otzaria.ordinary.next",
+      "synchronous selected structure retained"
+    ],
+    [
+      "otzaria.ordinary.previous",
+      "no replacement TOC request"
+    ],
+    [
+      "otzaria.ordinary.previous",
+      "original node identity remains after content"
+    ],
+    [
+      "otzaria.ordinary.previous",
+      "original slider remains alternate"
+    ],
+    [
+      "otzaria.ordinary.previous",
+      "selected structure remains after content"
+    ],
+    [
+      "otzaria.ordinary.previous",
+      "synchronous original nodes retained"
+    ],
+    [
+      "otzaria.ordinary.previous",
+      "synchronous selected structure retained"
+    ],
+    [
+      "otzaria.ordinary.slider",
+      "no replacement TOC request"
+    ],
+    [
+      "otzaria.ordinary.slider",
+      "original navigation destination"
+    ],
+    [
+      "otzaria.ordinary.slider",
+      "original node identity remains after content"
+    ],
+    [
+      "otzaria.ordinary.slider",
+      "original slider remains alternate"
+    ],
+    [
+      "otzaria.ordinary.slider",
+      "selected structure remains after content"
+    ],
+    [
+      "otzaria.ordinary.slider",
+      "synchronous original nodes retained"
+    ],
+    [
+      "otzaria.ordinary.slider",
+      "synchronous selected structure retained"
+    ],
+    [
+      "otzaria.ordinary.toc",
+      "TOC action preserves alternate navigation"
+    ],
+    [
+      "otzaria.ordinary.toc",
+      "TOC action preserves the chosen structure"
+    ],
+    [
+      "otzaria.source",
+      "changed work publishes its own navigation"
+    ],
+    [
+      "sefaria.empty",
+      "empty original navigation remains empty"
+    ],
+    [
+      "sefaria.empty",
+      "empty structure retained during section navigation"
+    ],
+    [
+      "sefaria.empty",
+      "explicit empty structure clears slider"
+    ],
+    [
+      "sefaria.inflight",
+      "only one held TOC remains"
+    ],
+    [
+      "sefaria.inflight",
+      "same owner keeps the in-flight original TOC"
+    ],
+    [
+      "sefaria.initial-default",
+      "late original default cannot replace chosen items"
+    ],
+    [
+      "sefaria.initial-default",
+      "late original default cannot reset the chosen tree"
+    ],
+    [
+      "sefaria.late-alternate",
+      "late original default cannot replace chosen items"
+    ],
+    [
+      "sefaria.late-empty",
+      "late original default cannot replace chosen items"
+    ],
+    [
+      "sefaria.ordinary",
+      "alternate reaches original slider items"
+    ],
+    [
+      "sefaria.ordinary.next",
+      "no replacement TOC request"
+    ],
+    [
+      "sefaria.ordinary.next",
+      "original node identity remains after content"
+    ],
+    [
+      "sefaria.ordinary.next",
+      "original slider remains alternate"
+    ],
+    [
+      "sefaria.ordinary.next",
+      "selected structure remains after content"
+    ],
+    [
+      "sefaria.ordinary.next",
+      "synchronous original nodes retained"
+    ],
+    [
+      "sefaria.ordinary.next",
+      "synchronous selected structure retained"
+    ],
+    [
+      "sefaria.ordinary.previous",
+      "no replacement TOC request"
+    ],
+    [
+      "sefaria.ordinary.previous",
+      "original node identity remains after content"
+    ],
+    [
+      "sefaria.ordinary.previous",
+      "original slider remains alternate"
+    ],
+    [
+      "sefaria.ordinary.previous",
+      "selected structure remains after content"
+    ],
+    [
+      "sefaria.ordinary.previous",
+      "synchronous original nodes retained"
+    ],
+    [
+      "sefaria.ordinary.previous",
+      "synchronous selected structure retained"
+    ],
+    [
+      "sefaria.ordinary.slider",
+      "no replacement TOC request"
+    ],
+    [
+      "sefaria.ordinary.slider",
+      "original navigation destination"
+    ],
+    [
+      "sefaria.ordinary.slider",
+      "original node identity remains after content"
+    ],
+    [
+      "sefaria.ordinary.slider",
+      "original slider remains alternate"
+    ],
+    [
+      "sefaria.ordinary.slider",
+      "selected structure remains after content"
+    ],
+    [
+      "sefaria.ordinary.slider",
+      "synchronous original nodes retained"
+    ],
+    [
+      "sefaria.ordinary.slider",
+      "synchronous selected structure retained"
+    ],
+    [
+      "sefaria.ordinary.toc",
+      "TOC action preserves alternate navigation"
+    ],
+    [
+      "sefaria.ordinary.toc",
+      "TOC action preserves the chosen structure"
+    ],
+    [
+      "sefaria.source",
+      "changed work publishes its own navigation"
+    ],
+    [
+      "sefariaEmbedded.empty",
+      "empty original navigation remains empty"
+    ],
+    [
+      "sefariaEmbedded.empty",
+      "empty structure retained during section navigation"
+    ],
+    [
+      "sefariaEmbedded.empty",
+      "explicit empty structure clears slider"
+    ],
+    [
+      "sefariaEmbedded.inflight",
+      "only one held TOC remains"
+    ],
+    [
+      "sefariaEmbedded.inflight",
+      "same owner keeps the in-flight original TOC"
+    ],
+    [
+      "sefariaEmbedded.initial-default",
+      "late original default cannot replace chosen items"
+    ],
+    [
+      "sefariaEmbedded.initial-default",
+      "late original default cannot reset the chosen tree"
+    ],
+    [
+      "sefariaEmbedded.late-alternate",
+      "late original default cannot replace chosen items"
+    ],
+    [
+      "sefariaEmbedded.late-empty",
+      "late original default cannot replace chosen items"
+    ],
+    [
+      "sefariaEmbedded.ordinary",
+      "alternate reaches original slider items"
+    ],
+    [
+      "sefariaEmbedded.ordinary.next",
+      "no replacement TOC request"
+    ],
+    [
+      "sefariaEmbedded.ordinary.next",
+      "original node identity remains after content"
+    ],
+    [
+      "sefariaEmbedded.ordinary.next",
+      "original slider remains alternate"
+    ],
+    [
+      "sefariaEmbedded.ordinary.next",
+      "selected structure remains after content"
+    ],
+    [
+      "sefariaEmbedded.ordinary.next",
+      "synchronous original nodes retained"
+    ],
+    [
+      "sefariaEmbedded.ordinary.next",
+      "synchronous selected structure retained"
+    ],
+    [
+      "sefariaEmbedded.ordinary.previous",
+      "no replacement TOC request"
+    ],
+    [
+      "sefariaEmbedded.ordinary.previous",
+      "original node identity remains after content"
+    ],
+    [
+      "sefariaEmbedded.ordinary.previous",
+      "original slider remains alternate"
+    ],
+    [
+      "sefariaEmbedded.ordinary.previous",
+      "selected structure remains after content"
+    ],
+    [
+      "sefariaEmbedded.ordinary.previous",
+      "synchronous original nodes retained"
+    ],
+    [
+      "sefariaEmbedded.ordinary.previous",
+      "synchronous selected structure retained"
+    ],
+    [
+      "sefariaEmbedded.ordinary.slider",
+      "no replacement TOC request"
+    ],
+    [
+      "sefariaEmbedded.ordinary.slider",
+      "original navigation destination"
+    ],
+    [
+      "sefariaEmbedded.ordinary.slider",
+      "original node identity remains after content"
+    ],
+    [
+      "sefariaEmbedded.ordinary.slider",
+      "original slider remains alternate"
+    ],
+    [
+      "sefariaEmbedded.ordinary.slider",
+      "selected structure remains after content"
+    ],
+    [
+      "sefariaEmbedded.ordinary.slider",
+      "synchronous original nodes retained"
+    ],
+    [
+      "sefariaEmbedded.ordinary.slider",
+      "synchronous selected structure retained"
+    ],
+    [
+      "sefariaEmbedded.ordinary.toc",
+      "TOC action preserves alternate navigation"
+    ],
+    [
+      "sefariaEmbedded.ordinary.toc",
+      "TOC action preserves the chosen structure"
+    ],
+    [
+      "sefariaEmbedded.source",
+      "changed work publishes its own navigation"
+    ]
+  ],
+  "finishedAt": "2026-12-06T20:10:49.303367+00:00",
+  "lifecycle": {
+    "binary": {
+      "bytes": 433672,
+      "sha256": "ea3abdbf0f268a3e5b5bc1aa5ee580647f76b2eb023a63e6fa47084dea6c6e0e"
+    },
+    "checks": {
+      "failed": 0,
+      "passed": 34,
+      "total": 34
+    },
+    "compile": {
+      "argv": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-j",
+        "1",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/module-cache",
+        "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/lifecycle/BookTOCViewModel.swift",
+        "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/lifecycle/Checks.swift",
+        "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/lifecycle/Support.swift",
+        "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/lifecycle/TOCNode.swift",
+        "-o",
+        "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/lifecycle/original-lifecycle-controls"
+      ],
+      "exitCode": 0,
+      "seconds": 1.638237375067547,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "run": {
+      "argv": [
+        "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/lifecycle/original-lifecycle-controls"
+      ],
+      "exitCode": 0,
+      "seconds": 0.9285563330631703,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2148,
+        "sha256": "6d06ffab48ab7ebda937f43ab6d1c745a3f65f9186844b9caa0e36bbece015e1"
+      }
+    }
+  },
+  "nativeUIExecuted": false,
+  "preparationSHA256": "199244f01c7ce5b92cc32371f455d878ea493b4b9921c63ab208b9f79484ac47",
+  "scope": "Complete original BookTOCViewModel, Reader+Content, original request coordinator, SQLite identity registry, model/parser/string sources; exact original reader ownership/publication/lazy TOC/slider/page/TOC-selection declarations. Explicit provider, render, legacy-connection and remaining Reader carrier fields. No live provider, mounted UI, full application or release acceptance.",
+  "sourceHead": "16cac4f6b50fa6b489799ad4c4c3d65ae5af6b16",
+  "startedAt": "2026-12-06T20:10:24.583898+00:00",
+  "status": "PASS",
+  "toolchain": {
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "SDKROOT": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "xcode": "Xcode 27.2\nBuild version 27B52\n"
+  },
+  "variants": {
+    "baseline": {
+      "binary": {
+        "bytes": 2465032,
+        "sha256": "7b005e38853eaae19f7521970a6ea11f631447ad62654c236677181729e0e2bd"
+      },
+      "checks": {
+        "executed": 21,
+        "failed": 96,
+        "passed": 123,
+        "reused": 198,
+        "total": 219
+      },
+      "compile": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-j",
+          "1",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-parse-as-library",
+          "-module-cache-path",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/module-cache",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/00-BookTOCViewModel.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/01-TOCNode.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/02-TOC.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/03-LibraryBackendModels.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/04-LegacyIdentityRegistry.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/05-SefariaModels.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/06-TOCReadingLocationTracker.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/07-BooksData.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/08-StringInterner.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/09-String+Arabic.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/10-String+ArabicDigits.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/11-String+TextCleaning.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/12-AppLogger.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/13-LegacyIdentitySharedDatabase.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/14-SQLiteDatabase.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/15-MaktabahUserDataFileLease.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/16-LibraryBackendProtocols.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/17-ReaderInitialContentRequest.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/18-ReaderContentLoadCoordinator.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/19-ReaderDestinationResolver.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/20-ReaderBackendPagingCoordinator.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/21-BookContent.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/22-Reader+Content.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/Controls.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/OriginalNavigation.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/OriginalTOCSelection.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/OriginalViewModelState.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/baseline/ReaderBoundary.swift",
+          "-o",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/baseline/toc-navigation-controls"
+        ],
+        "exitCode": 0,
+        "seconds": 10.84926216606982,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "executedChecks": {
+        "failed": 0,
+        "passed": 21,
+        "total": 21
+      },
+      "observation": {
+        "bytes": 6965,
+        "sha256": "437ce7f543e98e2f7bfc8643c0b1ab14b6ed7f578fbdd2307f342a0a50a9c5ab"
+      },
+      "registrySuite": "org.otzaria.component.toc.continuity.df0c848c25b34e52b37fbe33c9b694e9",
+      "run": {
+        "argv": [
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/baseline/toc-navigation-controls",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/baseline/OBSERVATION.json",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/baseline/fixture/identity.sqlite",
+          "--retry-only"
+        ],
+        "exitCode": 0,
+        "seconds": 0.8853730829432607,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 33,
+          "sha256": "10b46842594ef1929764e421bd8fa5bf1c521490eea1efbb263e76c458f75bd9"
+        }
+      }
+    },
+    "candidate": {
+      "binary": {
+        "bytes": 2491368,
+        "sha256": "08f888d20b5047bf750d7073600cb3eef03d7e2300e02cddae00f03a8c28b40b"
+      },
+      "checks": {
+        "executed": 219,
+        "failed": 0,
+        "passed": 219,
+        "reused": 0,
+        "total": 219
+      },
+      "compile": {
+        "argv": [
+          "/usr/bin/xcrun",
+          "swiftc",
+          "-j",
+          "1",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-warnings-as-errors",
+          "-parse-as-library",
+          "-module-cache-path",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/module-cache",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/00-BookTOCViewModel.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/01-TOCNode.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/02-TOC.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/03-LibraryBackendModels.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/04-LegacyIdentityRegistry.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/05-SefariaModels.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/06-TOCReadingLocationTracker.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/07-BooksData.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/08-StringInterner.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/09-String+Arabic.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/10-String+ArabicDigits.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/11-String+TextCleaning.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/12-AppLogger.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/13-LegacyIdentitySharedDatabase.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/14-SQLiteDatabase.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/15-MaktabahUserDataFileLease.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/16-LibraryBackendProtocols.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/17-ReaderInitialContentRequest.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/18-ReaderContentLoadCoordinator.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/19-ReaderDestinationResolver.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/20-ReaderBackendPagingCoordinator.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/21-BookContent.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/22-Reader+Content.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/Controls.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/OriginalNavigation.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/OriginalTOCSelection.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/OriginalViewModelState.swift",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/packet/inputs/candidate/ReaderBoundary.swift",
+          "-o",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/candidate/toc-navigation-controls"
+        ],
+        "exitCode": 0,
+        "seconds": 7.619819124927744,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      },
+      "executedChecks": {
+        "failed": 0,
+        "passed": 219,
+        "total": 219
+      },
+      "observation": {
+        "bytes": 52375,
+        "sha256": "bf380a4eddcf58969c5047b053003253c772ffe2608a37f8c2947bb0a25f5e12"
+      },
+      "registrySuite": "org.otzaria.component.toc.continuity.291cca1992c84e09a8ffb83f96810331",
+      "run": {
+        "argv": [
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/candidate/toc-navigation-controls",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/candidate/OBSERVATION.json",
+          "/Users/m1/builds/otz-toc-navigation-native03-e4c21e0a/native03/candidate/fixture/identity.sqlite"
+        ],
+        "exitCode": 0,
+        "seconds": 2.2807005420327187,
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 34,
+          "sha256": "c74be582484830ac1deb5de25e7883ed921184cb6e323f66a68885a58eb4f15e"
+        }
+      }
+    }
+  }
+}

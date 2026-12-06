@@ -1,0 +1,8 @@
+{
+  "exitCode": 1,
+  "seconds": 13.219985333,
+  "finishedAt": "2026-12-06T20:00:32.855337+00:00",
+  "leaseJobKey": "d6cc8c140183abc35f97b207",
+  "stdout": "{\"status\": \"FAIL\", \"error\": \"Original baseline differs from preregistered oracle: {'unexpected': [('otzaria.cancel-retry', 'original failure state preserved'), ('otzaria.failure-retry', 'original failure state preserved'), ('sefaria.cancel-retry', 'original failure state preserved'), ('sefaria.failure-retry', 'original failure state preserved'), ('sefariaEmbedded.cancel-retry', 'original failure state preserved'), ('sefariaEmbedded.failure-retry', 'original failure state preserved')], 'missing': []}\", \"variants\": {\"baseline\": {\"compile\": 0, \"checks\": {\"total\": 219, \"passed\": 117, \"failed\": 102}}}, \"lifecycle\": null}\n",
+  "stderr": "swift-driver version: 1.168.6 "
+}

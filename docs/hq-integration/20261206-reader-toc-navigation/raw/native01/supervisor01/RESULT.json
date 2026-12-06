@@ -1,0 +1,8 @@
+{
+  "exitCode": 1,
+  "seconds": 5.952988041999999,
+  "finishedAt": "2026-12-06T19:55:53.122815+00:00",
+  "leaseJobKey": "e786c8debe91061205de1212",
+  "stdout": "{\"status\": \"FAIL\", \"error\": \"baseline native compilation failed\", \"variants\": {\"baseline\": {\"compile\": 1, \"checks\": null}}, \"lifecycle\": null}\n",
+  "stderr": "swift-driver version: 1.168.6 "
+}

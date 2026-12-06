@@ -1,0 +1,1322 @@
+{
+  "checks": [
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.ordinary",
+      "name": "initial original structure",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.ordinary",
+      "name": "initial actual navigation array",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.ordinary",
+      "name": "initial original content destination",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.ordinary",
+      "name": "picker selects original alternate",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary",
+      "name": "alternate reaches original slider items",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.ordinary",
+      "name": "structure selection does not navigate content",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.next",
+      "name": "synchronous selected structure retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.next",
+      "name": "synchronous original nodes retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.next",
+      "name": "selected structure remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.next",
+      "name": "original node identity remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.next",
+      "name": "original slider remains alternate",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.next",
+      "name": "no replacement TOC request",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.ordinary.next",
+      "name": "original navigation destination",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.previous",
+      "name": "synchronous selected structure retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.previous",
+      "name": "synchronous original nodes retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.previous",
+      "name": "selected structure remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.previous",
+      "name": "original node identity remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.previous",
+      "name": "original slider remains alternate",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.previous",
+      "name": "no replacement TOC request",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.ordinary.previous",
+      "name": "original navigation destination",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.slider",
+      "name": "synchronous selected structure retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.slider",
+      "name": "synchronous original nodes retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.slider",
+      "name": "selected structure remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.slider",
+      "name": "original node identity remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.slider",
+      "name": "original slider remains alternate",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.slider",
+      "name": "no replacement TOC request",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.slider",
+      "name": "original navigation destination",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.ordinary.toc",
+      "name": "original node action reaches its locator",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.toc",
+      "name": "TOC action preserves the chosen structure",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.ordinary.toc",
+      "name": "TOC action preserves alternate navigation",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.ordinary.reload",
+      "name": "explicit reload clears original nodes synchronously",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.ordinary.reload",
+      "name": "explicit reload makes one new request",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.ordinary.reload",
+      "name": "removed alternate resolves to first original structure",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.ordinary.reload",
+      "name": "explicit reload replaces node identities",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.ordinary.reload",
+      "name": "reload never changes content destination",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.ordinary.reload",
+      "name": "reload publishes current original navigation",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.empty",
+      "name": "explicit empty structure clears slider",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.empty",
+      "name": "empty structure retained during section navigation",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.empty",
+      "name": "empty original navigation remains empty",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.empty",
+      "name": "empty structure does not trigger default repopulation",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.empty",
+      "name": "empty structure still permits original explicit next page",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.inflight",
+      "name": "same owner keeps the in-flight original TOC",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.inflight",
+      "name": "only one held TOC remains",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.inflight",
+      "name": "latest content destination remains authoritative",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.inflight",
+      "name": "held TOC finishes loaded",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.late-alternate",
+      "name": "late original default cannot replace chosen items",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.late-alternate",
+      "name": "late original default cannot reset the chosen tree",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.late-alternate",
+      "name": "original bounded content resolution preserved",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.late-empty",
+      "name": "late original default cannot replace chosen items",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.late-empty",
+      "name": "late original default cannot reset the chosen tree",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.late-empty",
+      "name": "original bounded content resolution preserved",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.initial-default",
+      "name": "late original default cannot replace chosen items",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.initial-default",
+      "name": "late original default cannot reset the chosen tree",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.initial-default",
+      "name": "original bounded content resolution preserved",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.source",
+      "name": "replacement owner is a distinct actual book",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.source",
+      "name": "equal-value new book reloads the original TOC",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.source",
+      "name": "new book uses its first structure",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.source",
+      "name": "new provider generation reloads",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.source",
+      "name": "new generation does not retain old alternate",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.source",
+      "name": "old callback cannot clear another actual book",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.source",
+      "name": "changed work publishes original destination",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "otzaria.source",
+      "name": "changed work publishes its own navigation",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.source",
+      "name": "cleanup retires TOC reuse",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.failure-retry",
+      "name": "original failure state preserved",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.failure-retry",
+      "name": "failed or cancelled load remains retryable",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.failure-retry",
+      "name": "retry restores original loaded state",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.cancel-retry",
+      "name": "original failure state preserved",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.cancel-retry",
+      "name": "failed or cancelled load remains retryable",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.cancel-retry",
+      "name": "retry restores original loaded state",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.stale",
+      "name": "cancelled original TOC completion cannot replace new tree",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.stale",
+      "name": "cancelled callback cannot replace current navigation",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "otzaria.stale",
+      "name": "current destination remains in new work",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.ordinary",
+      "name": "initial original structure",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.ordinary",
+      "name": "initial actual navigation array",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.ordinary",
+      "name": "initial original content destination",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.ordinary",
+      "name": "picker selects original alternate",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary",
+      "name": "alternate reaches original slider items",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.ordinary",
+      "name": "structure selection does not navigate content",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.next",
+      "name": "synchronous selected structure retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.next",
+      "name": "synchronous original nodes retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.next",
+      "name": "selected structure remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.next",
+      "name": "original node identity remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.next",
+      "name": "original slider remains alternate",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.next",
+      "name": "no replacement TOC request",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.ordinary.next",
+      "name": "original navigation destination",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.previous",
+      "name": "synchronous selected structure retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.previous",
+      "name": "synchronous original nodes retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.previous",
+      "name": "selected structure remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.previous",
+      "name": "original node identity remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.previous",
+      "name": "original slider remains alternate",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.previous",
+      "name": "no replacement TOC request",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.ordinary.previous",
+      "name": "original navigation destination",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.slider",
+      "name": "synchronous selected structure retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.slider",
+      "name": "synchronous original nodes retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.slider",
+      "name": "selected structure remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.slider",
+      "name": "original node identity remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.slider",
+      "name": "original slider remains alternate",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.slider",
+      "name": "no replacement TOC request",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.slider",
+      "name": "original navigation destination",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.ordinary.toc",
+      "name": "original node action reaches its locator",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.toc",
+      "name": "TOC action preserves the chosen structure",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.ordinary.toc",
+      "name": "TOC action preserves alternate navigation",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.ordinary.reload",
+      "name": "explicit reload clears original nodes synchronously",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.ordinary.reload",
+      "name": "explicit reload makes one new request",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.ordinary.reload",
+      "name": "removed alternate resolves to first original structure",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.ordinary.reload",
+      "name": "explicit reload replaces node identities",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.ordinary.reload",
+      "name": "reload never changes content destination",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.ordinary.reload",
+      "name": "reload publishes current original navigation",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.empty",
+      "name": "explicit empty structure clears slider",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.empty",
+      "name": "empty structure retained during section navigation",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.empty",
+      "name": "empty original navigation remains empty",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.empty",
+      "name": "empty structure does not trigger default repopulation",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.empty",
+      "name": "empty structure still permits original explicit next page",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.inflight",
+      "name": "same owner keeps the in-flight original TOC",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.inflight",
+      "name": "only one held TOC remains",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.inflight",
+      "name": "latest content destination remains authoritative",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.inflight",
+      "name": "held TOC finishes loaded",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.late-alternate",
+      "name": "late original default cannot replace chosen items",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.late-alternate",
+      "name": "late original default cannot reset the chosen tree",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.late-alternate",
+      "name": "original bounded content resolution preserved",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.late-empty",
+      "name": "late original default cannot replace chosen items",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.late-empty",
+      "name": "late original default cannot reset the chosen tree",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.late-empty",
+      "name": "original bounded content resolution preserved",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.initial-default",
+      "name": "late original default cannot replace chosen items",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.initial-default",
+      "name": "late original default cannot reset the chosen tree",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.initial-default",
+      "name": "original bounded content resolution preserved",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.source",
+      "name": "replacement owner is a distinct actual book",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.source",
+      "name": "equal-value new book reloads the original TOC",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.source",
+      "name": "new book uses its first structure",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.source",
+      "name": "new provider generation reloads",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.source",
+      "name": "new generation does not retain old alternate",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.source",
+      "name": "old callback cannot clear another actual book",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.source",
+      "name": "changed work publishes original destination",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefaria.source",
+      "name": "changed work publishes its own navigation",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.source",
+      "name": "cleanup retires TOC reuse",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.failure-retry",
+      "name": "original failure state preserved",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.failure-retry",
+      "name": "failed or cancelled load remains retryable",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.failure-retry",
+      "name": "retry restores original loaded state",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.cancel-retry",
+      "name": "original failure state preserved",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.cancel-retry",
+      "name": "failed or cancelled load remains retryable",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.cancel-retry",
+      "name": "retry restores original loaded state",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.stale",
+      "name": "cancelled original TOC completion cannot replace new tree",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.stale",
+      "name": "cancelled callback cannot replace current navigation",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefaria.stale",
+      "name": "current destination remains in new work",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.ordinary",
+      "name": "initial original structure",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.ordinary",
+      "name": "initial actual navigation array",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.ordinary",
+      "name": "initial original content destination",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.ordinary",
+      "name": "picker selects original alternate",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary",
+      "name": "alternate reaches original slider items",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.ordinary",
+      "name": "structure selection does not navigate content",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.next",
+      "name": "synchronous selected structure retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.next",
+      "name": "synchronous original nodes retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.next",
+      "name": "selected structure remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.next",
+      "name": "original node identity remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.next",
+      "name": "original slider remains alternate",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.next",
+      "name": "no replacement TOC request",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.ordinary.next",
+      "name": "original navigation destination",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.previous",
+      "name": "synchronous selected structure retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.previous",
+      "name": "synchronous original nodes retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.previous",
+      "name": "selected structure remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.previous",
+      "name": "original node identity remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.previous",
+      "name": "original slider remains alternate",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.previous",
+      "name": "no replacement TOC request",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.ordinary.previous",
+      "name": "original navigation destination",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.slider",
+      "name": "synchronous selected structure retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.slider",
+      "name": "synchronous original nodes retained",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.slider",
+      "name": "selected structure remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.slider",
+      "name": "original node identity remains after content",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.slider",
+      "name": "original slider remains alternate",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.slider",
+      "name": "no replacement TOC request",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.slider",
+      "name": "original navigation destination",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.ordinary.toc",
+      "name": "original node action reaches its locator",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.toc",
+      "name": "TOC action preserves the chosen structure",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.ordinary.toc",
+      "name": "TOC action preserves alternate navigation",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.ordinary.reload",
+      "name": "explicit reload clears original nodes synchronously",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.ordinary.reload",
+      "name": "explicit reload makes one new request",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.ordinary.reload",
+      "name": "removed alternate resolves to first original structure",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.ordinary.reload",
+      "name": "explicit reload replaces node identities",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.ordinary.reload",
+      "name": "reload never changes content destination",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.ordinary.reload",
+      "name": "reload publishes current original navigation",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.empty",
+      "name": "explicit empty structure clears slider",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.empty",
+      "name": "empty structure retained during section navigation",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.empty",
+      "name": "empty original navigation remains empty",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.empty",
+      "name": "empty structure does not trigger default repopulation",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.empty",
+      "name": "empty structure still permits original explicit next page",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.inflight",
+      "name": "same owner keeps the in-flight original TOC",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.inflight",
+      "name": "only one held TOC remains",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.inflight",
+      "name": "latest content destination remains authoritative",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.inflight",
+      "name": "held TOC finishes loaded",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.late-alternate",
+      "name": "late original default cannot replace chosen items",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.late-alternate",
+      "name": "late original default cannot reset the chosen tree",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.late-alternate",
+      "name": "original bounded content resolution preserved",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.late-empty",
+      "name": "late original default cannot replace chosen items",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.late-empty",
+      "name": "late original default cannot reset the chosen tree",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.late-empty",
+      "name": "original bounded content resolution preserved",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.initial-default",
+      "name": "late original default cannot replace chosen items",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.initial-default",
+      "name": "late original default cannot reset the chosen tree",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.initial-default",
+      "name": "original bounded content resolution preserved",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.source",
+      "name": "replacement owner is a distinct actual book",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.source",
+      "name": "equal-value new book reloads the original TOC",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.source",
+      "name": "new book uses its first structure",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.source",
+      "name": "new provider generation reloads",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.source",
+      "name": "new generation does not retain old alternate",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.source",
+      "name": "old callback cannot clear another actual book",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.source",
+      "name": "changed work publishes original destination",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": true,
+      "group": "sefariaEmbedded.source",
+      "name": "changed work publishes its own navigation",
+      "passed": false
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.source",
+      "name": "cleanup retires TOC reuse",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.failure-retry",
+      "name": "original failure state preserved",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.failure-retry",
+      "name": "failed or cancelled load remains retryable",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.failure-retry",
+      "name": "retry restores original loaded state",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.cancel-retry",
+      "name": "original failure state preserved",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.cancel-retry",
+      "name": "failed or cancelled load remains retryable",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.cancel-retry",
+      "name": "retry restores original loaded state",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.stale",
+      "name": "cancelled original TOC completion cannot replace new tree",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.stale",
+      "name": "cancelled callback cannot replace current navigation",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "sefariaEmbedded.stale",
+      "name": "current destination remains in new work",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "registry",
+      "name": "original shared SQLite storage is active and quiescent",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "provider",
+      "name": "all controlled original requests completed",
+      "passed": true
+    },
+    {
+      "expectedBaselineFailure": false,
+      "group": "registry",
+      "name": "no original user defaults fallback",
+      "passed": true
+    }
+  ],
+  "executed": 21,
+  "freshObservationSHA256": "437ce7f543e98e2f7bfc8643c0b1ab14b6ed7f578fbdd2307f342a0a50a9c5ab",
+  "originalResultSHA256": "f9117c208c4efb0f90df865fb4719be4eae7dc169cb429b4083f285844c49b1d",
+  "reused": 198
+}

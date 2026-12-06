@@ -1,0 +1,15 @@
+{
+  "at": "2026-12-06T20:10:24.527321+00:00",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "free_bytes": 12976041984,
+  "required_bytes": 4831838208,
+  "own_incremental_bytes": 536870912,
+  "reclaimable_ram_bytes": 5604720640,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    41555.\nPages active:                                 299581.\nPages inactive:                               293394.\nPages speculative:                              7136.\nPages throttled:                                   0.\nPages wired down:                             223535.\nPages purgeable:                                2830.\n\"Translation faults\":                    50422044338.\nPages copy-on-write:                      1406360415.\nPages zero filled:                       21482831547.\nPages reactivated:                        3092423824.\nPages purged:                              173020171.\nFile-backed pages:                            321423.\nAnonymous pages:                              278688.\nPages stored in compressor:                   573723.\nPages occupied by compressor:                 149847.\nDecompressions:                           2827431375.\nCompressions:                             4113942300.\nPageins:                                  2418576130.\nPageouts:                                   10544909.\nSwapins:                                    42199506.\nSwapouts:                                   50844709.\n",
+  "peers": [],
+  "native_before": [],
+  "compiler_before": [],
+  "authorization": "Root authorized original TOC/navigation delta component under explicit Xcode27.2; core annotation native03 closed 19:51:47; current actual leases and OS4Gi/RAM1Gi retained; no foreign action or global Xcode switch; full app remains build_release",
+  "sourceCommit": "16cac4f6b50fa6b489799ad4c4c3d65ae5af6b16"
+}

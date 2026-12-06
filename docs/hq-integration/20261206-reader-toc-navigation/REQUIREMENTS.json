@@ -1,0 +1,172 @@
+{
+  "study04": {
+    "data": {
+      "gid": "1220997612378852",
+      "actual_time_minutes": null,
+      "assignee": null,
+      "assignee_status": "upcoming",
+      "completed": false,
+      "completed_at": null,
+      "created_at": "2026-11-29T19:17:47.991Z",
+      "due_at": null,
+      "due_on": null,
+      "followers": [
+        {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        }
+      ],
+      "hearted": false,
+      "hearts": [],
+      "liked": false,
+      "likes": [],
+      "memberships": [
+        {
+          "project": {
+            "gid": "1219602719070493",
+            "resource_subtype": "default_project",
+            "name": "אוצריא",
+            "resource_type": "project"
+          },
+          "section": {
+            "gid": "1219602719070494",
+            "name": "To Do",
+            "resource_type": "section"
+          }
+        }
+      ],
+      "modified_at": "2026-12-03T20:52:01.493Z",
+      "name": "[STUDY-04] ספריא: חיבור ספק הנתונים הראשון לאותו חוזה וניווט",
+      "notes": "IMPLEMENT_GAP\nלמפות section/segment/range, relations, translation/version, author/title ו־canonical locator מהספק הקיים לחוזה המשותף. להחזיר התאמה מקור־יעד מדויקת בריבוי טווחים וכיוונים; UI מקבל אותו טיפוס של אוצריא.\nלהשתמש בנתיב section/links/snippets וה־session/cache/cancellation המקוריים; לשמור semantics של errors/partial/empty/offline. פתיחת מקור/מפרש והערות נשארות בתוך provider הנכון.\nקבלה: תוכן מקור ומפרשים אמיתי, קטע בעל כמה מפרשים/טווח, תרגום ומהדורה, link target מדויק, כשל רשת/תוכן חלקי/שינוי לשונית. אותה פעולה ואותה פריסה עובדים בלי UI מיוחד לספק.\n\nדיווח: לרשום מקור מלא, קבצים שהשתנו, command/check ID, תוצאה, היקף ומגבלות. אין completed לפני עמידה בתנאי הקבלה. בעל הביצוע ומצב הקוד יתעדכנו בידי הרכז.\n\nתלויות ביצוע (קישורים בתיאור; שדה Dependencies אינו זמין בתוכנית Asana הנוכחית):\n[STUDY-02] חוזה StudyLayout משותף לכל שלושת המנועים\nhttps://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220976317117367\n\n[29.11.2026 21:43 Asia/Hebron | אבן דרך — דיווח רכז ובעלי המסלולים | הקבלה נשארת פתוחה]\nמימוש שכבת הנתונים הושלם ונקלט באינטגרציה: commit המקור5bdacc16be47e88d994c219bc9cc6b50bfbaeadf; cherry-pick באינטגרציה48f6e11f617e2abca10af3e0c5a8d8602de78970 בענף codex/unified-study-layouts-20261129.\nשלוש חבילות בדיקה ממוקדות הורצו בפועל ועברו ב־Swift6.3.3: (1) החוזה הנייטרלי — טווחים, cache וביטול, כולל שתי זהויות ספריא; (2) שירות SQLite/Otzaria המקורי — forward/inverse, suppressed side, עוגנים לא רציפים, coverage, אצוות401שורות וטעינת גוף מדורגת; (3) decoder המקורי של ספריא המוטמעת — שימור expanded anchors.\nקבלות: Tests/HQ/study-layout/receipts/*.json.\nהיקף זה הוא מימוש ובדיקות רכיב אמיתיות, לא קבלת UI/native או קבלת כל שלושת המנועים ביישום רץ. Apple/live-engine acceptance עדיין נדרשת. אין שינוי completed.\n\n[29.11.2026 22:18 Asia/Hebron | מועמד משולב פורסם — קבלה native עדיין פתוחה]\nמועמד d476c7d6f71a7131aabbfd6f9f3948f4d4d3e688 פורסם בענף codex/unified-study-layouts-20261129; worktree נקי לפי אימות הרכז. קוד המועמד נמסר ל־release_runner לבניית Apple.\nhttps://github.com/davidpovarsky/Maktabah/commit/d476c7d6f71a7131aabbfd6f9f3948f4d4d3e688\n\nמתאם ספריא מחובר לאותו UI ולארבע הפריסות. בדיקות neutral range/cache/cancel וזהות ספק עברו ברכיב; legacy oracle הוכן. live-engine/UI acceptance עדיין ממתינה.",
+      "num_hearts": 0,
+      "num_likes": 0,
+      "parent": {
+        "gid": "1220992695126280",
+        "name": "[IN PROGRESS][STUDY LAYOUTS] מקור ומפרשים יחד — ממשק מאוחד לאוצריא ולשני מנועי ספריא עד TestFlight",
+        "resource_type": "task",
+        "resource_subtype": "default_task"
+      },
+      "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220997612378852",
+      "projects": [
+        {
+          "gid": "1219602719070493",
+          "resource_subtype": "default_project",
+          "name": "אוצריא",
+          "resource_type": "project"
+        }
+      ],
+      "resource_type": "task",
+      "start_at": null,
+      "start_on": null,
+      "tags": [],
+      "resource_subtype": "default_task",
+      "workspace": {
+        "gid": "1219597879016953",
+        "name": "My Company",
+        "resource_type": "workspace"
+      },
+      "subtasks": [],
+      "comments": [
+        {
+          "gid": "1221148346500297",
+          "created_at": "2026-12-03T20:52:01.493Z",
+          "created_by": {
+            "gid": "1219597879016933",
+            "name": "דוד פוברסקי",
+            "resource_type": "user"
+          },
+          "resource_type": "story",
+          "text": "03.12.2026 | OTZ-FINAL-02-STUDY | אבן דרך ממוקדת, ללא סגירת קבלה\nנמצא ותוקן כשל ב-LibraryStudyReferenceCoverage: טווח פרקים/פסוקים דחה מקטעים קנוניים עמוקים יותר. ההשוואה כעת נעשית בעומק הטווח תוך שימור שני הגבולות וה-locator המלא; הורה קצר, ספר/צומת/מנוע אחר וטווח הפוך נדחים.\n\nמקור בסיס מאומת: 1642d47a25b9ea34d6743b71fad3f046654dcbc4.\nGoogle Swift6.4.3, strict concurrency: בדיקת רגרסיה חדשה44מקרים — מקור23PASS/21FAIL; תיקון44PASS/0FAIL. גם StudyDataAcceptance המקורי ללא שינוי עבר, כולל בידוד מהדורה/מנוע, מטמון, ביטול, retry וסדר עדי המקור. אלה בדיקות רכיב Foundation, ללא מנועים חיים או UI.\nLibraryStudyModels.swift לאחר תיקון SHA256: 235520d7d9d2e9926055f1bb550e87f21a68237c2fdaf28c19cd5cc2f9487d1a.\n\nארבעה קבצים בלבד staged בענף otz/final02-study-ranges-20261203, worktree /mnt/development/projects/agent-workspaces/Maktabah-otz-final02-study-convbd7fa161. בדיקת diff נקייה; יצירת commit רגיל נתקלה באובייקט Git היסטורי חסר, והרכז לקח בעלות על השלמת השחזור וה-commit (job1843). אין SHA חדש או טענת שילוב לפני אישורו.\nראיות: /mnt/development/projects/evidence/otz-final02-study-convbd7fa161/\nrange-baseline/RESULT.json; range-candidate/RESULT.json; range-candidate/DATA-RESULT.json; STUDY-RANGE-MANIFEST.json; STUDY14-NATIVE-LIMITS.json.\nPlanner הנוכחי תואם byte-for-byte ל-SHA dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8 של1447הבדיקות ההיסטוריות; לא הורץ שוב ולא הומר ל-native PASS.\n\nStudy22, source observer אמיתי של Embedded, VoiceOver/keyboard, שני חלונות OS, ביצועים, אופליין והפצה נשארים פתוחים. המטריצה וההיפותזה הלא-מאומתת על Picker מפרשים נשמרו ב-STUDY14-NATIVE-LIMITS.json.",
+          "type": "comment",
+          "resource_subtype": "comment_added"
+        }
+      ]
+    }
+  },
+  "study05": {
+    "data": {
+      "gid": "1220997612372794",
+      "actual_time_minutes": null,
+      "assignee": null,
+      "assignee_status": "upcoming",
+      "completed": false,
+      "completed_at": null,
+      "created_at": "2026-11-29T19:17:47.803Z",
+      "due_at": null,
+      "due_on": null,
+      "followers": [
+        {
+          "gid": "1219597879016933",
+          "name": "דוד פוברסקי",
+          "resource_type": "user"
+        }
+      ],
+      "hearted": false,
+      "hearts": [],
+      "liked": false,
+      "likes": [],
+      "memberships": [
+        {
+          "project": {
+            "gid": "1219602719070493",
+            "resource_subtype": "default_project",
+            "name": "אוצריא",
+            "resource_type": "project"
+          },
+          "section": {
+            "gid": "1219602719070494",
+            "name": "To Do",
+            "resource_type": "section"
+          }
+        }
+      ],
+      "modified_at": "2026-12-03T20:52:03.376Z",
+      "name": "[STUDY-05] ספריא המוטמעת: חיבור הספק השני ושמירת זהות המנוע",
+      "notes": "IMPLEMENT_GAP\nלמפות את המנוע השני של ספריא לפי המימוש החי, תוך שימוש בנתונים ובניווט המקוריים שלו. לשמר backend/work/segment מקוריים גם אם ref שווה ל־Sefaria אחר. חוזה הפריסה, controls ומצבי טעינה זהים.\nאין העברה אוטומטית למנוע האחר כדי להסוות פער יכולת. לחבר נתיב relationships/snippets/document אמיתי, מנגנוני session/generation ו־Notes המקוריים; לזהות ולתקן פערים המונעים את הפריסות המחויבות.\nקבלה: אותו source ref בשני מנועי ספריא אינו מדליף בחירה, הערות, cache או ניווט; פריסות מקור/מפרשים, offline לפי יכולת אמיתית, cancellation ותוכן חלקי.\n\nדיווח: לרשום מקור מלא, קבצים שהשתנו, command/check ID, תוצאה, היקף ומגבלות. אין completed לפני עמידה בתנאי הקבלה. בעל הביצוע ומצב הקוד יתעדכנו בידי הרכז.\n\nתלויות ביצוע (קישורים בתיאור; שדה Dependencies אינו זמין בתוכנית Asana הנוכחית):\n[STUDY-02] חוזה StudyLayout משותף לכל שלושת המנועים\nhttps://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220976317117367\n\n[29.11.2026 21:43 Asia/Hebron | אבן דרך — דיווח רכז ובעלי המסלולים | הקבלה נשארת פתוחה]\nמימוש שכבת הנתונים הושלם ונקלט באינטגרציה: commit המקור5bdacc16be47e88d994c219bc9cc6b50bfbaeadf; cherry-pick באינטגרציה48f6e11f617e2abca10af3e0c5a8d8602de78970 בענף codex/unified-study-layouts-20261129.\nשלוש חבילות בדיקה ממוקדות הורצו בפועל ועברו ב־Swift6.3.3: (1) החוזה הנייטרלי — טווחים, cache וביטול, כולל שתי זהויות ספריא; (2) שירות SQLite/Otzaria המקורי — forward/inverse, suppressed side, עוגנים לא רציפים, coverage, אצוות401שורות וטעינת גוף מדורגת; (3) decoder המקורי של ספריא המוטמעת — שימור expanded anchors.\nקבלות: Tests/HQ/study-layout/receipts/*.json.\nהיקף זה הוא מימוש ובדיקות רכיב אמיתיות, לא קבלת UI/native או קבלת כל שלושת המנועים ביישום רץ. Apple/live-engine acceptance עדיין נדרשת. אין שינוי completed.\n\n[29.11.2026 22:18 Asia/Hebron | מועמד משולב פורסם — קבלה native עדיין פתוחה]\nמועמד d476c7d6f71a7131aabbfd6f9f3948f4d4d3e688 פורסם בענף codex/unified-study-layouts-20261129; worktree נקי לפי אימות הרכז. קוד המועמד נמסר ל־release_runner לבניית Apple.\nhttps://github.com/davidpovarsky/Maktabah/commit/d476c7d6f71a7131aabbfd6f9f3948f4d4d3e688\n\nמתאם .sefariaEmbedded מחובר לאותו UI ולארבע הפריסות; decoder המקורי לשימור expanded anchors עבר בדיקות רכיב. observer אמיתי ל־Embedded נמצא בכתיבה לקראת native. בדיקותUI/live-engine טרם הורצו.\n\n[29.11.2026 22:47 Asia/Hebron | מקור קפוא, Draft PR ובדיקות נוספות — הפצה פתוחה]\nHEAD שפורסם:dd12809e43fe8f972ff33560a326e8e1f9621952, ענף codex/unified-study-layouts-20261129. מקור המוצר קפוא לפי הרכז.\nhttps://github.com/davidpovarsky/Maktabah/commit/dd12809e43fe8f972ff33560a326e8e1f9621952\nDraft PR5 אומת OPEN ו־draft; בסיס codex/otzaria-release-completion-20261129: https://github.com/davidpovarsky/Maktabah/pull/5 . לא בוצע merge בעקבות פתיחת PR.\n\nOriginalEmbeddedOracle במקורdd128 כולל producer שממתין ל־native host ready ואז מפעיל async switch. המקור נכתב; לא בוצעה הרצה שמוכיחה את מסלול Embedded.\n\nתוספת בדיקות בלבד ב־3קבצים נמצאת בדחיפה בעת עדכון זה; אין עדיין ייחוס SHA סופי לדחיפה זו. StudyLayoutAcceptanceTests האחרון:1,052שורות,66,107bytes, SHA256 de7e1c4ff96bcaa4a9cc520a5236e68dd9f5668a4a61fcf38a8fcff230936b6d. כעת13מקרים:10המקוריים ועוד3מקרי providers אמיתיים ליצירה/עריכת הערה, פתיחה קרה ושחזור, פתיחה בעורך המקורי המורחב ומחיקה. syntax PASS; טרם הורצו native.\n\n[30.11.2026 | אבן דרך 86d319e6 — תצפית מקור, נתוני v40 ושערי קבלה]\nמועמד חדש פורסם ונבדק נקי: 86d319e6b42939f0ef00b6462bbd81b1a6703ca0.\nhttps://github.com/davidpovarsky/Maktabah/commit/86d319e6b42939f0ef00b6462bbd81b1a6703ca0\nSourceTree fb2029be363196850e524c50c686245ce74eac01 ו־UI tree 824e8528a236dcf4d5487c8c44932f1ba95ddc4f נשמרו. Native tree החדש: 12c2b5105c6be1a521a1d1a84b92f53af927a306.\nתצפית ספריא המובנית הורחבה ל־11 קריאות אמיתיות: 9 נתונים ושתי בדיקות גבול של משאבים. נוספו catalog.toc, navigation.textToc והטקסט המקורי של Sforno on Genesis 1:11, עם דרישה לקשר מעוגן אמיתי ולתוכן לא ריק. SHA256 של הקובץ: 2b9f53d3884490244794bd6ab8182c310ee0c7485f7b999af4d73c0d5f4e2402. Swift 6.3.3 ב־Windows עבר syntax parse ב־0.244 שניות; זו אינה בדיקת טיפוסים של Apple או הרצת ה־observer. חבילת שלושת הספקים תיחתם רק אחרי תצפית embedded אמיתית חדשה.\nשער Study הנוסף עבר 39/39 בקרות Windows בפועל, לפי בעל מסלול הקבלה, עם אפס הרצות native. אימות השינויים מצא תוספות בלבד ל־workflows (82 ו־11 שורות), ללא שינוי או מחיקת שורות מקוריות; כל 114 מקרי Release ושני ה־oracles נשמרים, ו־16 selectors החדשים תואמים למקור ה־UI. יש הבחנה מפורשת בין LF/CRLF בקוד לבין bytes מדויקים של ראיות. קיבוע, ביקורת עצמאית מלאה ושילוב השער עוד נדרשים. הצלחת הבקרות אינה הצלחת 16 מקרי ה־UI.\nקבלת המנוע המובנה עדיין פתוחה; אין העתקת ראיות מספריא legacy.",
+      "num_hearts": 0,
+      "num_likes": 0,
+      "parent": {
+        "gid": "1220992695126280",
+        "name": "[IN PROGRESS][STUDY LAYOUTS] מקור ומפרשים יחד — ממשק מאוחד לאוצריא ולשני מנועי ספריא עד TestFlight",
+        "resource_type": "task",
+        "resource_subtype": "default_task"
+      },
+      "permalink_url": "https://app.asana.com/1/1219597879016953/project/1219602719070493/task/1220997612372794",
+      "projects": [
+        {
+          "gid": "1219602719070493",
+          "resource_subtype": "default_project",
+          "name": "אוצריא",
+          "resource_type": "project"
+        }
+      ],
+      "resource_type": "task",
+      "start_at": null,
+      "start_on": null,
+      "tags": [],
+      "resource_subtype": "default_task",
+      "workspace": {
+        "gid": "1219597879016953",
+        "name": "My Company",
+        "resource_type": "workspace"
+      },
+      "subtasks": [],
+      "comments": [
+        {
+          "gid": "1221148346503820",
+          "created_at": "2026-12-03T20:52:03.376Z",
+          "created_by": {
+            "gid": "1219597879016933",
+            "name": "דוד פוברסקי",
+            "resource_type": "user"
+          },
+          "resource_type": "story",
+          "text": "03.12.2026 | OTZ-FINAL-02-STUDY | אבן דרך ממוקדת, ללא סגירת קבלה\nנמצא ותוקן כשל ב-LibraryStudyReferenceCoverage: טווח פרקים/פסוקים דחה מקטעים קנוניים עמוקים יותר. ההשוואה כעת נעשית בעומק הטווח תוך שימור שני הגבולות וה-locator המלא; הורה קצר, ספר/צומת/מנוע אחר וטווח הפוך נדחים.\n\nמקור בסיס מאומת: 1642d47a25b9ea34d6743b71fad3f046654dcbc4.\nGoogle Swift6.4.3, strict concurrency: בדיקת רגרסיה חדשה44מקרים — מקור23PASS/21FAIL; תיקון44PASS/0FAIL. גם StudyDataAcceptance המקורי ללא שינוי עבר, כולל בידוד מהדורה/מנוע, מטמון, ביטול, retry וסדר עדי המקור. אלה בדיקות רכיב Foundation, ללא מנועים חיים או UI.\nLibraryStudyModels.swift לאחר תיקון SHA256: 235520d7d9d2e9926055f1bb550e87f21a68237c2fdaf28c19cd5cc2f9487d1a.\n\nארבעה קבצים בלבד staged בענף otz/final02-study-ranges-20261203, worktree /mnt/development/projects/agent-workspaces/Maktabah-otz-final02-study-convbd7fa161. בדיקת diff נקייה; יצירת commit רגיל נתקלה באובייקט Git היסטורי חסר, והרכז לקח בעלות על השלמת השחזור וה-commit (job1843). אין SHA חדש או טענת שילוב לפני אישורו.\nראיות: /mnt/development/projects/evidence/otz-final02-study-convbd7fa161/\nrange-baseline/RESULT.json; range-candidate/RESULT.json; range-candidate/DATA-RESULT.json; STUDY-RANGE-MANIFEST.json; STUDY14-NATIVE-LIMITS.json.\nPlanner הנוכחי תואם byte-for-byte ל-SHA dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8 של1447הבדיקות ההיסטוריות; לא הורץ שוב ולא הומר ל-native PASS.\n\nStudy22, source observer אמיתי של Embedded, VoiceOver/keyboard, שני חלונות OS, ביצועים, אופליין והפצה נשארים פתוחים. המטריצה וההיפותזה הלא-מאומתת על Picker מפרשים נשמרו ב-STUDY14-NATIVE-LIMITS.json.",
+          "type": "comment",
+          "resource_subtype": "comment_added"
+        }
+      ]
+    }
+  }
+}
