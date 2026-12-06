@@ -1,0 +1,825 @@
+{
+  "path": "RAW.tar.gz",
+  "bytes": 423511,
+  "sha256": "e3f31fcb629cc2e900c7d9384804c969a9bd384aebe16298609e3c5b7115139c",
+  "members": 163,
+  "exactReadback": true,
+  "files": [
+    {
+      "name": "preparation/ADMISSION.json",
+      "bytes": 1555,
+      "sha256": "fa4c3d8a5a23691c3ff24248b21df907d8f96241033eaa8456b7891c041a6002"
+    },
+    {
+      "name": "preparation/CLOSED-LEASE.json",
+      "bytes": 874,
+      "sha256": "a9489392ccfbc68f87091e93b0e8b2662bc23b691e4ce6c434b9e77787716519"
+    },
+    {
+      "name": "preparation/COMMANDS.json",
+      "bytes": 1404,
+      "sha256": "4f9ad876cddbea07edd3d4e02af67296f9889763872e4f57e6119b93ceefe056"
+    },
+    {
+      "name": "preparation/RESULT.json",
+      "bytes": 4269,
+      "sha256": "359e41e34127bcfd0475a228309c214e29fe69e6439276366d7a114ab79d4566"
+    },
+    {
+      "name": "preparation/checkout.stderr",
+      "bytes": 74,
+      "sha256": "7624e952b0d6030e6d31f32bb436efeea30b20b47341c6b22bf7f625291423a2"
+    },
+    {
+      "name": "preparation/checkout.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/fetch.stderr",
+      "bytes": 123,
+      "sha256": "ad1bfd1c1e9617af7d36e14c37eb5d80fc2c9798baab822da1415adc57bae403"
+    },
+    {
+      "name": "preparation/fetch.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/filter.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/filter.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/head.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/head.stdout",
+      "bytes": 41,
+      "sha256": "fc5ec3aba08d433cb274fb402b5c481a653ece710e3f3f69145447f8c422889f"
+    },
+    {
+      "name": "preparation/init.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/init.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/origin.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/origin.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/promisor.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/promisor.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-init.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-init.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-set.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/sparse-set.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/status.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/status.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "preparation/supervisor.py",
+      "bytes": 4778,
+      "sha256": "17cf7750ce869d2c6c4449e653b778f936d1b0550854e4b5a31dbaaaf595302b"
+    },
+    {
+      "name": "baseline01/COMMAND.json",
+      "bytes": 682,
+      "sha256": "629574a1e6aefe03191162c670d7104ae2e5d8e371a9a4fa4ba3493f9f22123e"
+    },
+    {
+      "name": "baseline01/INPUTS.json",
+      "bytes": 12788,
+      "sha256": "aa2907c5cff5f7b2ecc4e9f80383774fbd4fa63d695f1845711b060bfbee2cfb"
+    },
+    {
+      "name": "baseline01/RESULT.json",
+      "bytes": 28851,
+      "sha256": "4645c7ce48a1d1be19ac200a7e3f199a19795fc5f2ab2e27d673f59d43da3dcb"
+    },
+    {
+      "name": "baseline01/RUN-COMMAND.json",
+      "bytes": 197,
+      "sha256": "a8d9945901fe258259517bd175fe7deb3f3fa192d20a49a76c4d558d788af19f"
+    },
+    {
+      "name": "baseline01/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01/controls",
+      "bytes": 450216,
+      "sha256": "e63cfb1dc2b34323d4a35d56376d95db07582c16f9e9e6d0ae85a0d58adbf2b4"
+    },
+    {
+      "name": "baseline01/driver.py",
+      "bytes": 11882,
+      "sha256": "7e3dde16b469e6a62fb083a15213fd2607c708166c7df5621535c78590b5b527"
+    },
+    {
+      "name": "baseline01/original-inputs/OtzariaAppContainer.swift",
+      "bytes": 51946,
+      "sha256": "e3d154fa6f62f20639b7f9cb06418212404cd0962c55c1049daecba9db171e3b"
+    },
+    {
+      "name": "baseline01/original-inputs/OtzariaDataProfileRegistry.swift",
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    {
+      "name": "baseline01/original-inputs/OtzariaDatabaseAccessController.swift",
+      "bytes": 17462,
+      "sha256": "22e1d816a0fbbf8b54742ab699b6c13df3f5582e009f22427dcd3ed07d5a16ea"
+    },
+    {
+      "name": "baseline01/original-inputs/OtzariaSearchArtifactManifest.swift",
+      "bytes": 8049,
+      "sha256": "bd0615f1375b4d5be8b25ce35259a3d35b454638737f91c870c24e0134a48062"
+    },
+    {
+      "name": "baseline01/original-inputs/OtzariaSearchArtifactService.swift",
+      "bytes": 9476,
+      "sha256": "8870b5a1b5dd756e94bb43b6fe649409829804127eb02bc93af1f112da621d14"
+    },
+    {
+      "name": "baseline01/original-inputs/OtzariaSearchIndexManager.swift",
+      "bytes": 31993,
+      "sha256": "42d133b5c922fcc286dc1a40a3050d8fbd9641f8f37ca411398c9f540958277f"
+    },
+    {
+      "name": "baseline01/original-inputs/OtzariaSearchModels.swift",
+      "bytes": 18733,
+      "sha256": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9"
+    },
+    {
+      "name": "baseline01/original-inputs/OtzariaTextSearchViewModel.swift",
+      "bytes": 33234,
+      "sha256": "96d58901102745b00ef364bf49d94b701542a0120100625ceecf928c38f9ea8d"
+    },
+    {
+      "name": "baseline01/original-inputs/UnifiedSearchWorkspaceView.swift",
+      "bytes": 39256,
+      "sha256": "0f2542b10c1f4226f7d9b6a523650c7b6bd1294c39d73e56a1ed241606857e4f"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/already_ready_no_service/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/already_ready_no_service/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/cancelled_before_service_entry/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/cancelled_before_service_entry/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/cancelled_while_original_service_owner_is_held/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/cancelled_while_original_service_owner_is_held/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/current_failure/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/current_failure/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/current_success/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/current_success/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/missing_database_no_service/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/missing_database_no_service/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/original_current_progress_stages_and_success/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/original_current_progress_stages_and_success/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/retry_after_failure_acquires_new_owner/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/retry_after_failure_acquires_new_owner/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/same_path_republication_retires_old_completion/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/same_path_republication_retires_old_completion/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/second_call_preserves_pending_cancel_owner/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/second_call_preserves_pending_cancel_owner/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/second_call_preserves_pending_failure_owner/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/second_call_preserves_pending_failure_owner/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/second_call_preserves_pending_success_owner/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/second_call_preserves_pending_success_owner/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/separate_view_preserves_original_shared_service_rejection/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/separate_view_preserves_original_shared_service_rejection/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/source_aba_revision_retires_old_completion/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/source_aba_revision_retires_old_completion/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/source_changed_after_await_error_not_current_failure/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/source_changed_after_await_error_not_current_failure/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/source_changed_after_await_success_not_current_readiness/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/source_changed_after_await_success_not_current_readiness/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/source_cleared_after_await/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "baseline01/owned-fingerprint-inputs/source_cleared_after_await/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "baseline01/run.stderr",
+      "bytes": 833,
+      "sha256": "1c99867fd956298338711f05e4f403137e0259af2b3627b49726848cd3c529fc"
+    },
+    {
+      "name": "baseline01/run.stdout",
+      "bytes": 19366,
+      "sha256": "71560faaa152fcce5bd78f63811ea971d97545ccc5e7a6b62fbdd69d8c93102a"
+    },
+    {
+      "name": "baseline01/sources/OriginalManagedInstallWithDeclaredBoundaries.swift",
+      "bytes": 20766,
+      "sha256": "dc2b5f8011d407e384ff5c7bcd6f9443e70b989c3956af302a662dba79e7b2d6"
+    },
+    {
+      "name": "baseline01/sources/OtzariaManagedInstallOwnerControls.swift",
+      "bytes": 15824,
+      "sha256": "a8df8d44dbce98c97fc629295f4fd556631f0979d626f3559bce73746d6b2bff"
+    },
+    {
+      "name": "baseline01/swift-version.txt",
+      "bytes": 128,
+      "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908"
+    },
+    {
+      "name": "baseline01-supervisor/ADMISSION.json",
+      "bytes": 786,
+      "sha256": "c9c428abd1ca20129f8a6d4e6475d351081c474dfbfa34ae497c74c7b05825bb"
+    },
+    {
+      "name": "baseline01-supervisor/CLOSED-LEASE.json",
+      "bytes": 899,
+      "sha256": "179f6da0cb9ab38e7da53dd969a07edef268be442f48c9422a06d71e96c57c16"
+    },
+    {
+      "name": "baseline01-supervisor/COMMAND.json",
+      "bytes": 575,
+      "sha256": "ed51f08aa15bc81c1659247e683aa60b3674ad463365cebb26085c27dc6fe630"
+    },
+    {
+      "name": "baseline01-supervisor/RESULT.json",
+      "bytes": 30488,
+      "sha256": "98f7104ff9eef8bfd79659569d7f6f6a6005283af127226083627e6164c99118"
+    },
+    {
+      "name": "baseline01-supervisor/TEST-PREPARATION-STATUS.txt",
+      "bytes": 177,
+      "sha256": "96d3c871f35b55a79883372b0adcce592f8d8608d57086c853fefcd53b96753c"
+    },
+    {
+      "name": "baseline01-supervisor/TEST-PREPARATION.json",
+      "bytes": 1710,
+      "sha256": "e5c157e0cfe80960854d09d0a6866a8cda4743d266adc4dda484c10de70d8987"
+    },
+    {
+      "name": "baseline01-supervisor/sparse-add.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01-supervisor/sparse-add.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01-supervisor/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline01-supervisor/stdout",
+      "bytes": 108,
+      "sha256": "0dad649f3ffed4df7f9fc2fd8d50bb687f02fe3a28bc8945f04fce3add519d45"
+    },
+    {
+      "name": "baseline01-supervisor/supervisor.py",
+      "bytes": 43568,
+      "sha256": "aac1fea00b08f08c5bcab30fc493cb7e2f15c688ac1a6f96c9f2512dbc8540a2"
+    },
+    {
+      "name": "candidate01/COMMAND.json",
+      "bytes": 685,
+      "sha256": "004afb1303fb8045377c753bba7ee1c32e130ac0ae684ce9ca3d8608e87a7827"
+    },
+    {
+      "name": "candidate01/INPUTS.json",
+      "bytes": 12789,
+      "sha256": "ab10310a70a8a15c414dd47c226ec43eafb05485d7b6fef8ce0984af5b79ee89"
+    },
+    {
+      "name": "candidate01/RESULT.json",
+      "bytes": 24752,
+      "sha256": "32cd28d55dd07734ffbac8bdb7f524c75a6fd00c9d59047d2b51370a41be2584"
+    },
+    {
+      "name": "candidate01/RUN-COMMAND.json",
+      "bytes": 199,
+      "sha256": "a7da24c2cf85a981d72680bb9ddfc22e7f9ce1823c41fe50508bcb030dde5ce2"
+    },
+    {
+      "name": "candidate01/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate01/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate01/controls",
+      "bytes": 450856,
+      "sha256": "9f2e83f5cdec219269f60c70977150d3d7b9f0995cd7d9dd2d4c42be7d6de32b"
+    },
+    {
+      "name": "candidate01/driver.py",
+      "bytes": 11882,
+      "sha256": "7e3dde16b469e6a62fb083a15213fd2607c708166c7df5621535c78590b5b527"
+    },
+    {
+      "name": "candidate01/original-inputs/OtzariaAppContainer.swift",
+      "bytes": 51946,
+      "sha256": "e3d154fa6f62f20639b7f9cb06418212404cd0962c55c1049daecba9db171e3b"
+    },
+    {
+      "name": "candidate01/original-inputs/OtzariaDataProfileRegistry.swift",
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    {
+      "name": "candidate01/original-inputs/OtzariaDatabaseAccessController.swift",
+      "bytes": 17462,
+      "sha256": "22e1d816a0fbbf8b54742ab699b6c13df3f5582e009f22427dcd3ed07d5a16ea"
+    },
+    {
+      "name": "candidate01/original-inputs/OtzariaSearchArtifactManifest.swift",
+      "bytes": 8049,
+      "sha256": "bd0615f1375b4d5be8b25ce35259a3d35b454638737f91c870c24e0134a48062"
+    },
+    {
+      "name": "candidate01/original-inputs/OtzariaSearchArtifactService.swift",
+      "bytes": 9476,
+      "sha256": "8870b5a1b5dd756e94bb43b6fe649409829804127eb02bc93af1f112da621d14"
+    },
+    {
+      "name": "candidate01/original-inputs/OtzariaSearchIndexManager.swift",
+      "bytes": 31993,
+      "sha256": "42d133b5c922fcc286dc1a40a3050d8fbd9641f8f37ca411398c9f540958277f"
+    },
+    {
+      "name": "candidate01/original-inputs/OtzariaSearchModels.swift",
+      "bytes": 18733,
+      "sha256": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9"
+    },
+    {
+      "name": "candidate01/original-inputs/OtzariaTextSearchViewModel.swift",
+      "bytes": 34297,
+      "sha256": "b7ffeb85ebcb013c4e2a1bfebdc953a9de23cfd8092095ce330cf3dae43e2781"
+    },
+    {
+      "name": "candidate01/original-inputs/UnifiedSearchWorkspaceView.swift",
+      "bytes": 39256,
+      "sha256": "0f2542b10c1f4226f7d9b6a523650c7b6bd1294c39d73e56a1ed241606857e4f"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/already_ready_no_service/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/already_ready_no_service/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/cancelled_before_service_entry/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/cancelled_before_service_entry/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/cancelled_while_original_service_owner_is_held/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/cancelled_while_original_service_owner_is_held/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/current_failure/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/current_failure/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/current_success/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/current_success/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/missing_database_no_service/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/missing_database_no_service/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/original_current_progress_stages_and_success/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/original_current_progress_stages_and_success/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/retry_after_failure_acquires_new_owner/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/retry_after_failure_acquires_new_owner/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/same_path_republication_retires_old_completion/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/same_path_republication_retires_old_completion/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/second_call_preserves_pending_cancel_owner/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/second_call_preserves_pending_cancel_owner/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/second_call_preserves_pending_failure_owner/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/second_call_preserves_pending_failure_owner/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/second_call_preserves_pending_success_owner/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/second_call_preserves_pending_success_owner/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/separate_view_preserves_original_shared_service_rejection/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/separate_view_preserves_original_shared_service_rejection/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/source_aba_revision_retires_old_completion/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/source_aba_revision_retires_old_completion/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/source_changed_after_await_error_not_current_failure/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/source_changed_after_await_error_not_current_failure/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/source_changed_after_await_success_not_current_readiness/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/source_changed_after_await_success_not_current_readiness/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/source_cleared_after_await/source-A.fingerprint",
+      "bytes": 36,
+      "sha256": "20a7932d1d28eabfcc9181c7d31ba5d7dcbd148927b7bab3c829803fc5fa76d4"
+    },
+    {
+      "name": "candidate01/owned-fingerprint-inputs/source_cleared_after_await/source-B.fingerprint",
+      "bytes": 36,
+      "sha256": "3d03e90e877f817e3551167e7819550a93f51070d20beb3909641075168bcc4c"
+    },
+    {
+      "name": "candidate01/run.stderr",
+      "bytes": 833,
+      "sha256": "1c99867fd956298338711f05e4f403137e0259af2b3627b49726848cd3c529fc"
+    },
+    {
+      "name": "candidate01/run.stdout",
+      "bytes": 16950,
+      "sha256": "d9d8bde6965feb99169ac0110c394025891306c6d663359577433fc52fb310e4"
+    },
+    {
+      "name": "candidate01/sources/OriginalManagedInstallWithDeclaredBoundaries.swift",
+      "bytes": 21829,
+      "sha256": "5176c77e4533aa05bf562c4438ca9a1894eded9d3249e87916208a6276bfb21b"
+    },
+    {
+      "name": "candidate01/sources/OtzariaManagedInstallOwnerControls.swift",
+      "bytes": 15824,
+      "sha256": "a8df8d44dbce98c97fc629295f4fd556631f0979d626f3559bce73746d6b2bff"
+    },
+    {
+      "name": "candidate01/swift-version.txt",
+      "bytes": 128,
+      "sha256": "1b207d5b85484205225f907ee34c5c63fcf5ba15260fad7ceb129191841e9908"
+    },
+    {
+      "name": "candidate01-supervisor/ADMISSION.json",
+      "bytes": 787,
+      "sha256": "e6d9f74fbc48bddb90acdbff2207a75dc0618f880f8c80783711678ea89ff5e2"
+    },
+    {
+      "name": "candidate01-supervisor/CLOSED-LEASE.json",
+      "bytes": 901,
+      "sha256": "1f83eab9351de71e5299633901a563bdf1e5f3f5a8cfcbfad11c1411fbbeca2b"
+    },
+    {
+      "name": "candidate01-supervisor/COMMAND.json",
+      "bytes": 576,
+      "sha256": "72ed54190dbb24811ed15b351029296a93f8cd58ae540fc008e1b4669646326a"
+    },
+    {
+      "name": "candidate01-supervisor/PRODUCT-INVERSE.json",
+      "bytes": 5067,
+      "sha256": "6d847ccf84a55af319a764dcc832924ecc51d800d0bcbbbbe9d69def2c2f1993"
+    },
+    {
+      "name": "candidate01-supervisor/PRODUCT.patch",
+      "bytes": 2712,
+      "sha256": "5c88464d56ab43336ce494ae08cc736c3b59a4a541cbc504a395ff0f6d24b099"
+    },
+    {
+      "name": "candidate01-supervisor/RESULT.json",
+      "bytes": 26333,
+      "sha256": "a5fbd00bd21f584845529d569046d5aa9dc7a44bf5e274bff43100b5292012b4"
+    },
+    {
+      "name": "candidate01-supervisor/stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate01-supervisor/stdout",
+      "bytes": 109,
+      "sha256": "50ea4d191a18b5452c00374e79be1d4c50dca4478e7ded665b65b681eba2b9c8"
+    },
+    {
+      "name": "candidate01-supervisor/supervisor.py",
+      "bytes": 9276,
+      "sha256": "590bab96e7e0f5e5069971c0626de429064a9b606c3c94c6a82ac725adc46018"
+    },
+    {
+      "name": "test-source/OtzariaManagedInstallOwnerFixtures.swift",
+      "bytes": 7439,
+      "sha256": "75aa723cc68ddfb1b6759a7db52cb88f108efa895ba467e9a45ae25d33782d52"
+    },
+    {
+      "name": "test-source/OtzariaManagedInstallOwnerControls.swift",
+      "bytes": 15824,
+      "sha256": "a8df8d44dbce98c97fc629295f4fd556631f0979d626f3559bce73746d6b2bff"
+    },
+    {
+      "name": "test-source/OtzariaManagedInstallOwnerTests.py",
+      "bytes": 11882,
+      "sha256": "7e3dde16b469e6a62fb083a15213fd2607c708166c7df5621535c78590b5b527"
+    },
+    {
+      "name": "candidate-source-delta/PRODUCT-INVERSE.json",
+      "bytes": 5067,
+      "sha256": "6d847ccf84a55af319a764dcc832924ecc51d800d0bcbbbbe9d69def2c2f1993"
+    },
+    {
+      "name": "candidate-source-delta/PRODUCT.patch.gz",
+      "bytes": 882,
+      "sha256": "c289b147d9d2d828d64d7b9099b62cda7b3ed3c1f4dbc15cfeead92174fccdd6"
+    },
+    {
+      "name": "candidate-source-delta/LOSSLESS-ENCODING.json",
+      "bytes": 1403,
+      "sha256": "4d3722661e6396a459af1b833fddf814a3442682abd5c0ddefcaad0fcf1f208c"
+    }
+  ],
+  "excluded": "Owned module-cache and publication command receipts remain pinned on Mac; all qualification sources, binaries and receipts are included"
+}
