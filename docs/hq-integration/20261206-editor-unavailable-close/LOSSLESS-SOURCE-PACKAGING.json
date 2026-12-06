@@ -1,0 +1,102 @@
+{
+  "schema": "otzaria-retained-editor-lossless-source-packaging/v1",
+  "at": "2026-12-06T22:45:32.518416+00:00",
+  "originalProofTip": "23e7ac72b6aead003ca5e6301ae67a17f5826763",
+  "reason": "Only four immutable generated snapshots have an additional accepted blank line at EOF; preserve exact raw bytes using deterministic gzip, without trimming.",
+  "files": [
+    {
+      "rawPath": "Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/HostModels.swift",
+      "rawBytes": 9549,
+      "rawSHA256": "97ad0aae806e2a9962fc73614de42c9e8be557ad73f2cf6dcf044a42ea6a6b11",
+      "mode": 420,
+      "carrierPath": "Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/HostModels.swift.gz",
+      "carrierBytes": 2669,
+      "carrierSHA256": "a0d1ce9d9d8612d2e5bc933fd77c6e037ac62b5a838daadd6cdaab8a112ec71c",
+      "decompressionExact": true
+    },
+    {
+      "rawPath": "Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/MappingOwnership.swift",
+      "rawBytes": 5865,
+      "rawSHA256": "3ddcd7aed3d3122426e73d9f9615fc46bf6c44688e1d3f390e6abfa62c5ae57e",
+      "mode": 420,
+      "carrierPath": "Tests/HQ/unified-editors/unavailable-close/source-inputs-01/generated/MappingOwnership.swift.gz",
+      "carrierBytes": 1823,
+      "carrierSHA256": "a7e596dbd821b5e130ccbb58ffcd568a3892adb02bccb6ecb3852abb3bd900db",
+      "decompressionExact": true
+    },
+    {
+      "rawPath": "Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/HostModels.swift",
+      "rawBytes": 9549,
+      "rawSHA256": "97ad0aae806e2a9962fc73614de42c9e8be557ad73f2cf6dcf044a42ea6a6b11",
+      "mode": 420,
+      "carrierPath": "Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/HostModels.swift.gz",
+      "carrierBytes": 2669,
+      "carrierSHA256": "a0d1ce9d9d8612d2e5bc933fd77c6e037ac62b5a838daadd6cdaab8a112ec71c",
+      "decompressionExact": true
+    },
+    {
+      "rawPath": "Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/MappingOwnership.swift",
+      "rawBytes": 5865,
+      "rawSHA256": "3ddcd7aed3d3122426e73d9f9615fc46bf6c44688e1d3f390e6abfa62c5ae57e",
+      "mode": 420,
+      "carrierPath": "Tests/HQ/unified-editors/unavailable-close/observation-inputs-01/generated/MappingOwnership.swift.gz",
+      "carrierBytes": 1823,
+      "carrierSHA256": "a7e596dbd821b5e130ccbb58ffcd568a3892adb02bccb6ecb3852abb3bd900db",
+      "decompressionExact": true
+    }
+  ],
+  "helperSHA256": "80a5211c40f1ea39a16f696f7823ebfb0fc2be46d5f70fe66d73793fe3328264",
+  "restores": [
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+        "/Users/m1/builds/otz-editor-unavailable-close-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/unpack-inputs.py",
+        "--inputs",
+        "/Users/m1/builds/otz-editor-unavailable-close-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01",
+        "--output",
+        "/Users/m1/builds/otz-editor-unavailable-close-e4c21e0a/evidence/lossless-packaging-restore01/source-inputs-01"
+      ],
+      "exit": 0,
+      "receipt": {
+        "status": "RESTORED_EXACT_INPUTS",
+        "inputs": "/Users/m1/builds/otz-editor-unavailable-close-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/source-inputs-01",
+        "output": "/Users/m1/builds/otz-editor-unavailable-close-e4c21e0a/evidence/lossless-packaging-restore01/source-inputs-01",
+        "files": 32,
+        "bytes": 441678,
+        "originalManifestSHA256": "f7b3b8d7ec8de132fcb4647169c4669add8826a23af1cb9b148f491e817cbff1",
+        "compilerInvoked": false,
+        "testsReplayed": false
+      }
+    },
+    {
+      "command": [
+        "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+        "/Users/m1/builds/otz-editor-unavailable-close-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/unpack-inputs.py",
+        "--inputs",
+        "/Users/m1/builds/otz-editor-unavailable-close-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01",
+        "--output",
+        "/Users/m1/builds/otz-editor-unavailable-close-e4c21e0a/evidence/lossless-packaging-restore01/observation-inputs-01"
+      ],
+      "exit": 0,
+      "receipt": {
+        "status": "RESTORED_EXACT_INPUTS",
+        "inputs": "/Users/m1/builds/otz-editor-unavailable-close-e4c21e0a/source/Tests/HQ/unified-editors/unavailable-close/observation-inputs-01",
+        "output": "/Users/m1/builds/otz-editor-unavailable-close-e4c21e0a/evidence/lossless-packaging-restore01/observation-inputs-01",
+        "files": 36,
+        "bytes": 511255,
+        "originalManifestSHA256": "068f1ac69417969883e5b89268170df9d1130fd2ee0ae750b972fc093a967e6b",
+        "compilerInvoked": false,
+        "testsReplayed": false
+      }
+    }
+  ],
+  "rawArchivesUnchanged": {
+    "docs/hq-integration/20261206-editor-unavailable-close/NATIVE-RAW-EVIDENCE.tar.gz": "7a59e2e59dff409edf675e3eb32cd3b6abc609d5902e2e8fe4529e2f27f5ce76",
+    "docs/hq-integration/20261206-editor-unavailable-close/OBSERVATION-RAW-EVIDENCE.tar.gz": "16c52224a98775cba37179c478f67b6fa574ce60b0a29dbca838825aa2cbd7e2"
+  },
+  "productFilesChanged": false,
+  "nativeCompilerInvoked": false,
+  "acceptedTestsReplayed": false,
+  "stagingRecovery": "Original git add refused paths outside this own sparse definition. Exact owned paths are staged with the documented git add --sparse option; no source or accepted input is changed.",
+  "stagingFailureFile": "LOSSLESS-SOURCE-PACKAGING-STAGING-FAILURE.txt"
+}
