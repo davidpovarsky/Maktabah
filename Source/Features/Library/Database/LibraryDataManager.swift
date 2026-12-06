@@ -89,20 +89,21 @@ final class LibraryDataManager: Sendable {
             let newTask = Task { [self] in
                 do {
                     if let generic = try await MaktabahBackendAdapter.loadLibraryIfNeeded() {
-                        let contextIsCurrent = await MainActor.run {
-                            BackendCoordinator.shared.activeBackendID == requestedBackend
-                                && BackendCoordinator.shared.generation == requestedBackendGeneration
-                        }
-                        state.withLock { s in
-                            guard contextIsCurrent, s.loadGeneration == loadGeneration else { return }
-                            s.allRootCategories = generic.roots
-                            s.categoryMap = Self.categoryMapPreservingFirstOccurrence(generic.roots)
-                            s.booksById = generic.books
-                            s.archives = [:]
-                            s.archivesBuiltFromFullData = true
-                            s.isDataLoaded = true
-                            s.loadedBackendID = requestedBackend
-                            s.loadedBackendGeneration = requestedBackendGeneration
+                        await MainActor.run {
+                            guard !Task.isCancelled,
+                                  BackendCoordinator.shared.activeBackendID == requestedBackend,
+                                  BackendCoordinator.shared.generation == requestedBackendGeneration else { return }
+                            state.withLock { s in
+                                guard s.loadGeneration == loadGeneration else { return }
+                                s.allRootCategories = generic.roots
+                                s.categoryMap = Self.categoryMapPreservingFirstOccurrence(generic.roots)
+                                s.booksById = generic.books
+                                s.archives = [:]
+                                s.archivesBuiltFromFullData = true
+                                s.isDataLoaded = true
+                                s.loadedBackendID = requestedBackend
+                                s.loadedBackendGeneration = requestedBackendGeneration
+                            }
                         }
                         state.withLock { s in
                             if s.loadGeneration == loadGeneration {

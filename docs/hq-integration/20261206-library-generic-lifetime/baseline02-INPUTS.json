@@ -1,0 +1,222 @@
+{
+  "head": "daa5d4cba5ef993d005b572252cb6f053c22c259",
+  "baseline": "daa5d4cba5ef993d005b572252cb6f053c22c259",
+  "inputs": [
+    {
+      "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+      "bytes": 47964,
+      "sha256": "047687d9a927aa96307ad11ffaa79c461fc2567c35ff0525e69a160377639ef0",
+      "baselineSHA256": "047687d9a927aa96307ad11ffaa79c461fc2567c35ff0525e69a160377639ef0",
+      "identicalToBaseline": true
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/LibraryViewModel.swift",
+      "bytes": 11914,
+      "sha256": "70a31e00e7d9b6a37fb6fd64ed58f6588d4d4eed04834f9b465b06593e937560",
+      "baselineSHA256": "70a31e00e7d9b6a37fb6fd64ed58f6588d4d4eed04834f9b465b06593e937560",
+      "identicalToBaseline": true
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/Extensions/ObserversLibrary.swift",
+      "bytes": 3614,
+      "sha256": "ae79ca191e498df036717dc318b1dc62a168c9edc1abac78957d75446dc60b2c",
+      "baselineSHA256": "ae79ca191e498df036717dc318b1dc62a168c9edc1abac78957d75446dc60b2c",
+      "identicalToBaseline": true
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 39930,
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250",
+      "baselineSHA256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250",
+      "identicalToBaseline": true
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "baselineSHA256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "identicalToBaseline": true
+    },
+    {
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "bytes": 15008,
+      "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052",
+      "baselineSHA256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052",
+      "identicalToBaseline": true
+    }
+  ],
+  "excerpts": [
+    {
+      "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+      "label": "original owner state/getters/private init",
+      "line": 12,
+      "bytes": 1588,
+      "sha256": "038f3c22096f03fe8223e3645fab9f50420677c48efd044750a5cb9e4e33f8ff",
+      "verbatim": true,
+      "compiled": true
+    },
+    {
+      "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+      "label": "complete native owner method region",
+      "line": 194,
+      "bytes": 2351,
+      "sha256": "a98b905b58aa0ab6a728061de2543c927a92d1a753092144f811ff7c6a06598e",
+      "verbatim": true,
+      "compiled": true
+    },
+    {
+      "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+      "label": "func loadData() async",
+      "line": 69,
+      "bytes": 4258,
+      "sha256": "4d7a38a828f76871189b36dcaabca44ec2247c88195d91ded746b7913e62f47d",
+      "verbatim": true,
+      "compiled": true,
+      "compiledVerbatim": false,
+      "adaptation": "testOnlySchedulingAdaptation"
+    },
+    {
+      "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+      "label": "func reloadAllData() async",
+      "line": 157,
+      "bytes": 548,
+      "sha256": "bd965a1d3454f1ec57c2d205dbceaad81b79f2fc6239905c9411ba3323546b17",
+      "verbatim": true,
+      "compiled": true
+    },
+    {
+      "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+      "label": "private struct DatabaseCatalogData:",
+      "line": 174,
+      "bytes": 184,
+      "sha256": "6dc1356816a20fc0b350229e6f422dd25b0c115683a3d68d9b8e87daffcb4965",
+      "verbatim": true,
+      "compiled": true
+    },
+    {
+      "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+      "label": "private static func flattenCategories(",
+      "line": 260,
+      "bytes": 182,
+      "sha256": "141a06ae3f53aa09c365ad95ceb01ebcc26e44b04fb4f34f064ba51cd7dbc47e",
+      "verbatim": true,
+      "compiled": true
+    },
+    {
+      "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+      "label": "private static func categoryMapPreservingFirstOccurrence(",
+      "line": 264,
+      "bytes": 329,
+      "sha256": "cb3367ae640f70cc6f55cc0987b31a2bf3a6896850d6bba2f0a8909588ee4aa0",
+      "verbatim": true,
+      "compiled": true
+    },
+    {
+      "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+      "label": "private func applyBundleDownloadMetadataIfNeeded(",
+      "line": 295,
+      "bytes": 1328,
+      "sha256": "31eb63c38f5b6edc49a35a5504505425ce3c8e2a840d6c0946a0f01b3d1b35aa",
+      "verbatim": true,
+      "compiled": true
+    },
+    {
+      "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+      "label": "func resetState()",
+      "line": 351,
+      "bytes": 808,
+      "sha256": "1eff2b2c16e8597dc030ba4f8f55d511f96dd33ceecd3e81cbaac7666b2c0b39",
+      "verbatim": true,
+      "compiled": true
+    },
+    {
+      "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+      "label": "private func fetchDatabaseCategoriesAndBooks()",
+      "line": 180,
+      "bytes": 658,
+      "sha256": "62d2d2733e28d9a21ed68ea9a4577f610e23f2b1f3b366a8450f612e0f098c74",
+      "verbatim": true,
+      "compiled": false
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/LibraryViewModel.swift",
+      "label": "func refreshLibrary() async",
+      "line": 219,
+      "bytes": 767,
+      "sha256": "74d1dbeb0ab7dfc76742f26432293422fabe549252652ffc759a95eb7d6af311",
+      "verbatim": true,
+      "compiled": false
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "label": "original committed backend publication statements",
+      "occurrences": 2,
+      "sha256": "aa8e1307b26574cdb9b8241036718d55ae4bc4df965b589f87439533166cbcd7",
+      "bytes": 160,
+      "verbatim": true,
+      "compiled": true
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "label": "struct ResourceWitness:",
+      "line": 270,
+      "bytes": 772,
+      "sha256": "94dfc824c45eeac45f2048c98a69793899bbc79c347bdb00bf6adcaae4f0938f",
+      "verbatim": true,
+      "compiled": true
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "label": "func observeResourceWitness(",
+      "line": 292,
+      "bytes": 412,
+      "sha256": "b5a5aa745d56d99d1fdaf2823a880412ad5700dfb7bde2294c3311a3c2a8522f",
+      "verbatim": true,
+      "compiled": true
+    }
+  ],
+  "scope": "Original LibraryDataManager generic return-hop regression with public Swift TaskExecutor scheduling; no SQL/provider/app acceptance.",
+  "SQLProviderOrAppAcceptance": false,
+  "boundaries": [
+    "generic adapter/provider acquisition",
+    "presentation data types",
+    "native/metadata/cache types link only; not invoked",
+    "public TaskExecutor controls existing runtime jobs without product instrumentation"
+  ],
+  "testOnlySchedulingAdaptation": {
+    "original": "let newTask = Task { [self] in",
+    "compiled": "let newTask = Task(executorPreference: FixtureExecutorContext.current) { [self] in",
+    "occurrences": 1,
+    "reason": "SE-0417 explicitly excludes unstructured Task from preference inheritance. Only its test executor is selected; the original closure body, cancellation, state and await boundaries are unchanged.",
+    "productionSourceEdited": false,
+    "reference": "https://github.com/swiftlang/swift-evolution/blob/main/proposals/0417-task-executor-preference.md"
+  },
+  "nativeFetchBoundary": {
+    "originalWitnessSHA256": "62d2d2733e28d9a21ed68ea9a4577f610e23f2b1f3b366a8450f612e0f098c74",
+    "compiled": false,
+    "reason": "The original detached database fetch may finish after its awaiting owner is cancelled. The fixture holds only this async return, without running SQL or replacing production fetching."
+  },
+  "tests": [
+    {
+      "path": "Tests/HQ/library/LibraryGenericLifetimeFixtures.swift",
+      "bytes": 9037,
+      "sha256": "ae951d96df336fc7ca551b1227ed608dddcf692214aeb4fd823b7d809850fffb"
+    },
+    {
+      "path": "Tests/HQ/library/LibraryGenericLifetimeControls.swift",
+      "bytes": 11859,
+      "sha256": "3ed5565b3f3034ab4ae3207c6ed17d2170cc0ddd180826bec62e4ce368d9425f"
+    }
+  ],
+  "originalTaskExecutorAPI": {
+    "path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk/usr/lib/swift/_Concurrency.swiftmodule/arm64e-apple-macos.swiftinterface",
+    "sha256": "eae690c16125f9e38a983ae9570b6be61b1fe0125fc44a1afbea665ea8963b19",
+    "publicAPIs": [
+      "TaskExecutor",
+      "Task.detached(executorPreference:)",
+      "UnownedJob.runSynchronously(on:)"
+    ]
+  },
+  "compiledFixtureSHA256": "41eb0937dea51e15fcb22b260deb9960aa16e78ff77541dbeaac345e22b98cde",
+  "driverSHA256": "b9e07825f6f6eaf3713ddefd330e0357866af0b1334e6d4910c3748a14c4feb4"
+}
