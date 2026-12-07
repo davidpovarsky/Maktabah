@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-07T23:59:58.074658+00:00",
+  "command": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "-B",
+    "/Users/m1/builds/otz-release-provider-475cf768/source/Scripts/CI/study-layout-source-oracle.py",
+    "audit-original-pack",
+    "--root",
+    "/Users/m1/builds/otz-release-provider-475cf768/source",
+    "--partial",
+    "/Users/m1/builds/otz-study-original-provider-derivation-native01-475cf768/provider-oracle/source-inputs/extended-final-flat-46ff0188/partial-original-provider-cases-extended-native.json"
+  ],
+  "derivationSource": "92ae5ec5da219425e263dabd96199913cd42cd6b",
+  "exitCode": 0,
+  "nativeUIAcceptance": false,
+  "source": "c32fbbb21390bd2a1de55d5e1f9038d68337e9ad",
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 751,
+    "sha256": "3af22e876bd8590bb6da328b2f7156d168fa234d2061bd9ec11c22f53144328d"
+  }
+}
