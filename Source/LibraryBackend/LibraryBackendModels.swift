@@ -244,6 +244,19 @@ struct LibraryNavigationStructure: Codable, Hashable, Identifiable, Sendable {
     let nodes: [LibraryTOCNode]
 }
 
+/// A durable TOC preference is scoped to its provider and work, never a row
+/// index or a process-local book identity. Older sessions omit this value.
+struct ReaderTOCStructureSelection: Codable, Equatable, Sendable {
+    let backend: BackendID
+    let workKey: String
+    let structureID: String
+
+    func normalized(for locator: TextLocator?) -> Self? {
+        guard let locator, locator.backend == backend, locator.workKey == workKey else { return nil }
+        return self
+    }
+}
+
 struct LibraryMetadataField: Codable, Hashable, Identifiable, Sendable {
     let key: String
     let label: String

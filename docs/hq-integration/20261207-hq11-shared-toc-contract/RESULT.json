@@ -1,0 +1,68 @@
+{
+  "finished": "2026-12-07T12:51:04.135140+00:00",
+  "head": "7e9909992589ce51a06dc3937a110fb9235f3a84",
+  "checks": [
+    {
+      "name": "ios-extension-contract",
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-parse-as-library",
+        "-D",
+        "MAKTABAH_EXTENSION",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/hq11-shared-contract03/module-cache",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+        "-target",
+        "arm64-apple-ios27.2-simulator",
+        "-typecheck",
+        "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/Source/LibraryBackend/LibraryBackendModels.swift",
+        "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/hq11-shared-contract03/Witness.swift"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native-contract-build",
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-parse-as-library",
+        "-D",
+        "MAKTABAH_EXTENSION",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/hq11-shared-contract03/module-cache",
+        "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/Source/LibraryBackend/LibraryBackendModels.swift",
+        "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/hq11-shared-contract03/Witness.swift",
+        "-o",
+        "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/hq11-shared-contract03/shared-toc-contract"
+      ],
+      "exit_code": 0,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "native-contract-run",
+      "argv": [
+        "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/hq11-shared-contract03/shared-toc-contract"
+      ],
+      "exit_code": 0,
+      "log_sha256": "68e52000107234f81a89309509d108af4bd8a7ffca49f5ce78487fdd5ed99f2f"
+    },
+    {
+      "name": "project-target-verifier",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "Scripts/CI/verify-otzaria-xcode-project.py"
+      ],
+      "exit_code": 0,
+      "log_sha256": "8ae988ed59ab85194f69749b8ac079f2254ea613c4f6df7624865d6379c771c8"
+    }
+  ],
+  "exit_code": 0,
+  "scope": "Shared original model compiler/runtime and explicit app/extension Sources closure; not full app or UI acceptance"
+}

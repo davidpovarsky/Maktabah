@@ -1,0 +1,17 @@
+{
+  "base": "7e9909992589ce51a06dc3937a110fb9235f3a84",
+  "source_paths": {
+    "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift": {
+      "before_sha256": "354b3ccbbf11db94d9ce528a062113a9f1cef4a1f5840cce26df70875749da6b",
+      "after_sha256": "04ca3305a2dcc1520d17125a470167c3c48ec9dad4659e125c43e3b503d3fdfe"
+    },
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "before_sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "after_sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    }
+  },
+  "moved_declaration_sha256": "6784ffdc557239f3d93918d678e8af419972b2d38e3f25f3aa0c00e87f99a11a",
+  "same_single_type_without_semantic_change": true,
+  "pbx_unchanged": true,
+  "no_preparation_or_sdk_regeneration": true
+}
