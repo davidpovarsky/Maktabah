@@ -1,0 +1,572 @@
+{
+  "archive": {
+    "bytes": 9282418,
+    "sha256": "85e9c872f9660c6215bef32de8884c23ce6c6fcf228d9def5f914f1cffbefa08"
+  },
+  "kind": "ACTUAL_FRESH_ORIGINAL_DERIVATION_RAW_CLOSURE",
+  "memberCount": 96,
+  "members": {
+    "controller/ADMISSION.json": {
+      "bytes": 2315,
+      "sha256": "637a9eca068a5ed45d8f0390b8df7993d7bbc62bda7a131a1dc1286689b293c9"
+    },
+    "controller/COMMAND.json": {
+      "bytes": 1162,
+      "sha256": "82ef822ea5e83a76e05cb5dd90c11198903a0d877e0264c2e92793301e5726bf"
+    },
+    "controller/LEASE-CLOSED.json": {
+      "bytes": 1113,
+      "sha256": "40fefa8b44b8e6d4da9aabc9546167e7c597eac41a4df94d4dbb1abd2a9f27a8"
+    },
+    "controller/RESULT.json": {
+      "bytes": 765,
+      "sha256": "d5a1984accd4781e661b02dde2effd9afe84b8399be84ad26dc5bd39bf35f198"
+    },
+    "controller/SUPERVISOR.py": {
+      "bytes": 11538,
+      "sha256": "009c6871010bb8ece9f6170ec3d99da9015ec3abe391c6f267993b16c8884b9b"
+    },
+    "controller/derive-COMMAND.json": {
+      "bytes": 911,
+      "sha256": "1f603123d7581da7c4e76d34aa51db6785360b5c39f058bf26985c3ce752c810"
+    },
+    "controller/derive.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/derive.stdout.log": {
+      "bytes": 306,
+      "sha256": "4dea0f1a8dd502dee6e149a74a734d5930288f73f4937422f4c88f2daff0f8ee"
+    },
+    "controller/frozen-source-COMMAND.json": {
+      "bytes": 263,
+      "sha256": "d406a757597c6bfc4f1eea03e34672210069463adf9d31e7f4fed0f2f4cfced4"
+    },
+    "controller/frozen-source.stderr.log": {
+      "bytes": 54,
+      "sha256": "5073a5ae32e4dd81be9a7424e1462a54137cdc993568e12bc49550153a1c0ac1"
+    },
+    "controller/frozen-source.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/input-applicability-COMMAND.json": {
+      "bytes": 309,
+      "sha256": "be20ab0ce7c5f14aaf942cdfd6c52e4c5c5bc93897659347c8bc4aa3ef2ed071"
+    },
+    "controller/input-applicability.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/input-applicability.stdout.log": {
+      "bytes": 334,
+      "sha256": "2d9529414bdabbad3bc066c31e18b6ac51bf1fefab23f67042074438985a7232"
+    },
+    "controller/recipe-review-COMMAND.json": {
+      "bytes": 854,
+      "sha256": "b6c4f118cfa2bf27f68611d4475525ccefce6ee9d0b8c44d29f829cd2a43e32a"
+    },
+    "controller/recipe-review.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/recipe-review.stdout.log": {
+      "bytes": 314,
+      "sha256": "1d6a7c5209adcb944e43f36547c88398764dce967081ed8cf549a20c47f992bc"
+    },
+    "controller/source-contract-audit-COMMAND.json": {
+      "bytes": 311,
+      "sha256": "d1672aced2472a4eb8926ab1535fcd075767023c5c0459844293fb50f1b85db9"
+    },
+    "controller/source-contract-audit.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/source-contract-audit.stdout.log": {
+      "bytes": 884,
+      "sha256": "a95237e6e68a66a6e8c08cb7680fabc959d51e0722f3afb4b7ec7571e74283df"
+    },
+    "controller/sparse-init-COMMAND.json": {
+      "bytes": 219,
+      "sha256": "6bb2fb71ad20d4968999c3251f5f94a7f757ff4e4801651094851e1ec4509bd4"
+    },
+    "controller/sparse-init.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/sparse-init.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/sparse-paths-COMMAND.json": {
+      "bytes": 316,
+      "sha256": "593d7b741836c2c300ae4af2f2adffdc13acd9f8cca6984812f940b09e0d78a7"
+    },
+    "controller/sparse-paths.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/sparse-paths.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "controller/worktree-source-COMMAND.json": {
+      "bytes": 462,
+      "sha256": "0d11c7fad8f29373bb87012253f7c421c31929da06bfad5acc2f962d71d8f1b3"
+    },
+    "controller/worktree-source.stderr.log": {
+      "bytes": 75,
+      "sha256": "d9453021b2cbe6fc3fd64fef2ee96406316839627257df262f37f457bcdab3e9"
+    },
+    "controller/worktree-source.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "proofs/DERIVATION-ADMISSION.json": {
+      "bytes": 2315,
+      "sha256": "637a9eca068a5ed45d8f0390b8df7993d7bbc62bda7a131a1dc1286689b293c9"
+    },
+    "proofs/DERIVATION-COMMAND.json": {
+      "bytes": 1162,
+      "sha256": "82ef822ea5e83a76e05cb5dd90c11198903a0d877e0264c2e92793301e5726bf"
+    },
+    "proofs/DERIVATION-LEASE-CLOSED.json": {
+      "bytes": 1113,
+      "sha256": "40fefa8b44b8e6d4da9aabc9546167e7c597eac41a4df94d4dbb1abd2a9f27a8"
+    },
+    "proofs/DERIVATION-RESULT.json": {
+      "bytes": 35636,
+      "sha256": "8781d7b8fb4af0eb7f239a6138348eb3c090a0b20ff7a3871689afb0a2655262"
+    },
+    "proofs/ORIGINAL-CUSTODY-RECOVERY.json": {
+      "bytes": 35516,
+      "sha256": "5f6a760f73d0dc78b5267313c09a4af7c0248f71d5a4a839bb5faf6b5a1217c1"
+    },
+    "proofs/ORIGINAL-SEALER-AUDIT.json": {
+      "bytes": 8780,
+      "sha256": "fb7b698e301568a623361e908214b0efae279f1997d31436da162c2fd1e3602b"
+    },
+    "proofs/RAW-INPUT-APPLICABILITY.json": {
+      "bytes": 54664,
+      "sha256": "0cbfe5acabf86473c3f617752b9a4f50a1a9bcf04aac89e0342e036679ef7722"
+    },
+    "proofs/RECIPE-REVIEW.json": {
+      "bytes": 11852,
+      "sha256": "932e6936f5f75ae82fafb6fa40ab00fc1895acfaa45e50b3e80ff511257efb69"
+    },
+    "proofs/SOURCE-CONTRACT-AUDIT.json": {
+      "bytes": 21328,
+      "sha256": "cd347f35a60d97792b00cb2f7a594abab9b41c13e7280261d71bca05bdcbad62"
+    },
+    "proofs/STAGE-01-CONTEXT.json": {
+      "bytes": 1673,
+      "sha256": "fce42a35103667bca94690d4c6c0d9f6cc9e9797123c8f538da55cda379b6b84"
+    },
+    "proofs/STAGE-01-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "proofs/STAGE-01-STDOUT.json": {
+      "bytes": 472,
+      "sha256": "9a26713d5d36bcabc2ed5d8df35a99d6f0502eca7382390b283129e984736d48"
+    },
+    "proofs/STAGE-02-CONTEXT.json": {
+      "bytes": 1686,
+      "sha256": "618aa39ed0d973ca125e5ca23d155ee88fabe8a7e4528ab0c6cf14c49c44b7cd"
+    },
+    "proofs/STAGE-02-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "proofs/STAGE-02-STDOUT.json": {
+      "bytes": 706,
+      "sha256": "7ba5f74dea7670a31d3ce0eb9d27b4a02e05e54553ef00fdfe91b152d7e4a914"
+    },
+    "proofs/STAGE-03-CONTEXT.json": {
+      "bytes": 1686,
+      "sha256": "904f801d92cf7c8f0add2e259111a9504c58e12f76a26ee6be43a2dd9b465d02"
+    },
+    "proofs/STAGE-03-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "proofs/STAGE-03-STDOUT.json": {
+      "bytes": 2707,
+      "sha256": "cf6106238ef508cfc4ce935c440b98e437a978e127cd23e2b856fc495502f374"
+    },
+    "runtime/ENVIRONMENT.json": {
+      "bytes": 616,
+      "sha256": "968e67df5b06a5390e41e08a467718e843d9c476cbc537378040fa55b13d35fe"
+    },
+    "runtime/RAW-INPUTS-AFTER.json": {
+      "bytes": 6716,
+      "sha256": "f0148e77775153876fd3b1c8ef3c753b14ef725c1a8ae404f31f005cdf839acb"
+    },
+    "runtime/RAW-INPUTS-BEFORE.json": {
+      "bytes": 6716,
+      "sha256": "f0148e77775153876fd3b1c8ef3c753b14ef725c1a8ae404f31f005cdf839acb"
+    },
+    "runtime/RESULT.json": {
+      "bytes": 35636,
+      "sha256": "8781d7b8fb4af0eb7f239a6138348eb3c090a0b20ff7a3871689afb0a2655262"
+    },
+    "runtime/SOURCE-AFTER.json": {
+      "bytes": 665,
+      "sha256": "ce630f030f9247790b8c4c5d6668f8acfd25c08ad1e98cdd4f4663c7ef7a5704"
+    },
+    "runtime/SOURCE-BEFORE.json": {
+      "bytes": 665,
+      "sha256": "ce630f030f9247790b8c4c5d6668f8acfd25c08ad1e98cdd4f4663c7ef7a5704"
+    },
+    "runtime/STAGE-01-CONTEXT.json": {
+      "bytes": 1673,
+      "sha256": "fce42a35103667bca94690d4c6c0d9f6cc9e9797123c8f538da55cda379b6b84"
+    },
+    "runtime/STAGE-01-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runtime/STAGE-01-STDOUT.json": {
+      "bytes": 472,
+      "sha256": "9a26713d5d36bcabc2ed5d8df35a99d6f0502eca7382390b283129e984736d48"
+    },
+    "runtime/STAGE-02-CONTEXT.json": {
+      "bytes": 1686,
+      "sha256": "618aa39ed0d973ca125e5ca23d155ee88fabe8a7e4528ab0c6cf14c49c44b7cd"
+    },
+    "runtime/STAGE-02-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runtime/STAGE-02-STDOUT.json": {
+      "bytes": 706,
+      "sha256": "7ba5f74dea7670a31d3ce0eb9d27b4a02e05e54553ef00fdfe91b152d7e4a914"
+    },
+    "runtime/STAGE-03-CONTEXT.json": {
+      "bytes": 1686,
+      "sha256": "904f801d92cf7c8f0add2e259111a9504c58e12f76a26ee6be43a2dd9b465d02"
+    },
+    "runtime/STAGE-03-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "runtime/STAGE-03-STDOUT.json": {
+      "bytes": 2707,
+      "sha256": "cf6106238ef508cfc4ce935c440b98e437a978e127cd23e2b856fc495502f374"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/Ramban-on-Genesis-1-v3.json": {
+      "bytes": 186770,
+      "sha256": "602abd2fc2aeb7d560874d5c76d2021fee06a909568f7eda430b86ea0808ad47"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/Ramban-on-Genesis-1-v3.json.receipt.json": {
+      "bytes": 395,
+      "sha256": "99b1fe844dd54be057e9f34137094cd8217ad2c4628668bd05b0f2c9dbc26502"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/Sforno-on-Genesis-1-v3.json": {
+      "bytes": 54026,
+      "sha256": "16c84ee7e533fcf47b0bf9f1f5430908a05e6bee4f41dc7bd7d96eb2196fa5dd"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/Sforno-on-Genesis-1-v3.json.receipt.json": {
+      "bytes": 394,
+      "sha256": "974f7f74a621f7acc023776367d751258de856d4bf8a0715ff6add9303eb9b52"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/original-provider-pack-audit.json": {
+      "bytes": 8780,
+      "sha256": "fb7b698e301568a623361e908214b0efae279f1997d31436da162c2fd1e3602b"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/otzaria-28-2143-raw.txt": {
+      "bytes": 123,
+      "sha256": "9184bb13df72f2844c0e7317fdac944347b2b5ec8729e0924f5afdd533a81394"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/otzaria-28-2183-raw.txt": {
+      "bytes": 129,
+      "sha256": "50d6a4362105f044c407848f9e7b9eebccf7eb2a289203fcf5827255762fa45b"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/otzaria-3276-756-raw.txt": {
+      "bytes": 962,
+      "sha256": "a7c8eb4ad4e50bb4a8aa8e7fd19604c3862f08a83132fc9f3d087babed81e126"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/otzaria-3276-774-raw.txt": {
+      "bytes": 278,
+      "sha256": "52a8dd4719413e69761359fe871476aa6b06133887cdbe5f5487f8766fe884d5"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/otzaria-extended-selected-source-proof.json": {
+      "bytes": 229923,
+      "sha256": "2180474935606bbb68f27c8d445c0db136ca5682eb48593a39427aad2812c824"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/otzaria-full-canonical-paragraph-scan.json": {
+      "bytes": 11761,
+      "sha256": "19fdd3e179afac2499c47b786191a4f50b6e2cd820d6dd981c0e91e20cc3f048"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/otzaria-official-archive-receipt.json": {
+      "bytes": 1036,
+      "sha256": "2f635d787bb30609e861dc3ffafe40f3d29aa9d323077a7e76112a7c13ef385c"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/otzaria-official-miniTest10.db.zst": {
+      "bytes": 7774478,
+      "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/otzaria-psalms-119-original-relationship-counts.json": {
+      "bytes": 31467,
+      "sha256": "5fbb72974cad01e2b06b51ee1867d589ec59a2e48cfac6086708bf01ef663d8a"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/otzaria-selected-source-proof.json": {
+      "bytes": 2766,
+      "sha256": "d470df5f7dea8728b364d8684bb2d81e666ebf07cf06845ed60fda6a605c65ca"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/partial-original-provider-cases-extended-native.json": {
+      "bytes": 73525,
+      "sha256": "16dd91e196e44a39420978b580c0e375ec14a51acc6966c1ced385aad4f0824d"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/sefaria-Exodus-index.json": {
+      "bytes": 12335,
+      "sha256": "28e43fc9ee7541f7eed51af17a54e36598b1db59a97bd23a7338e093735e8c13"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/sefaria-Genesis-1-related-receipt.json": {
+      "bytes": 488,
+      "sha256": "852415ec6a72b2c3dfbf1c5787184261cf08b87823a87488c21fad63d4cc68b1"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/sefaria-Genesis-1-related.json.gz": {
+      "bytes": 1285865,
+      "sha256": "f6b6ee19f4383ebc8cf63fd1634437fe468875e29177be6cb93a8ce8dcef4acd"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/sefaria-Genesis-1-v3.json": {
+      "bytes": 62815,
+      "sha256": "fd7024d35add6989c1527b567ab47f469efedbdd15887a4a2de4dfd73d34a492"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/sefaria-Rashi-on-Genesis-1-v3.json": {
+      "bytes": 56232,
+      "sha256": "1d75bee8b84ceb9e6637285c379519efdd9d7cfe5f33b55496502c5cca93ade7"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/sefaria-extended-selected-source-proof.json": {
+      "bytes": 5813,
+      "sha256": "3e753dd5dcda4c5ef4a4d6276b7bdd3305320af09f62fe6a636bb6024b04d71e"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/sefaria-ramban-both-original-witness.json": {
+      "bytes": 3424,
+      "sha256": "25bcc257b4b25ddef41d1ee88c8453904fec8021c5e7b25ca02ecada3268624e"
+    },
+    "runtime/provider-oracle/source-inputs/extended-final-flat-46ff0188/sefaria-selected-source-proof.json": {
+      "bytes": 1793,
+      "sha256": "b7bb370a71dfac4af43194d4aba35066dd47de5382008b493dd505d94d1490ce"
+    },
+    "runtime/provider-oracle/source-inputs/extended-original/otzaria-extended-selected-source-proof.json": {
+      "bytes": 229923,
+      "sha256": "2180474935606bbb68f27c8d445c0db136ca5682eb48593a39427aad2812c824"
+    },
+    "runtime/provider-oracle/source-inputs/extended-original/otzaria-full-canonical-paragraph-scan.json": {
+      "bytes": 11761,
+      "sha256": "19fdd3e179afac2499c47b786191a4f50b6e2cd820d6dd981c0e91e20cc3f048"
+    },
+    "runtime/provider-oracle/source-inputs/extended-original/paired-mode/partial-original-provider-cases-extended-paired.json": {
+      "bytes": 73180,
+      "sha256": "3ba09fa2967dd68e1c44756d91073ab2d5e16674a066839927c8621d5627cbfb"
+    },
+    "runtime/provider-oracle/source-inputs/extended-original/paired-mode/sefaria-ramban-both-original-witness.json": {
+      "bytes": 3424,
+      "sha256": "25bcc257b4b25ddef41d1ee88c8453904fec8021c5e7b25ca02ecada3268624e"
+    },
+    "runtime/provider-oracle/source-inputs/extended-original/partial-original-provider-cases-extended.json": {
+      "bytes": 51214,
+      "sha256": "309b471cc4967611a4abdb19e0a521b28840dd9312958e0141b02f800ddc2aab"
+    },
+    "runtime/provider-oracle/source-inputs/extended-original/sefaria-extended-selected-source-proof.json": {
+      "bytes": 5813,
+      "sha256": "3e753dd5dcda4c5ef4a4d6276b7bdd3305320af09f62fe6a636bb6024b04d71e"
+    },
+    "runtime/provider-oracle/source-inputs/partial-original-provider-cases-extended-paired.json": {
+      "bytes": 73180,
+      "sha256": "3ba09fa2967dd68e1c44756d91073ab2d5e16674a066839927c8621d5627cbfb"
+    },
+    "scripts/input-applicability.py": {
+      "bytes": 3681,
+      "sha256": "1d16c3d0390104d5f66d268cdd44b379d3aa936abf458c13b961694709d87ed8"
+    },
+    "scripts/source-contract-audit.py": {
+      "bytes": 10318,
+      "sha256": "60cf99256fea77d82a8451216c9af0dcd239b326e026b1301723d21ee85892aa"
+    },
+    "scripts/supervise-original-derivation01.py": {
+      "bytes": 11538,
+      "sha256": "009c6871010bb8ece9f6170ec3d99da9015ec3abe391c6f267993b16c8884b9b"
+    }
+  },
+  "nativeUIAcceptance": false,
+  "originalCustody": {
+    "archiveSHA256": "0f32327615302fa46d357205a4df246a2c2fdd344851ac9035dcf06c48ced156",
+    "bytes": 35516,
+    "sha256": "5f6a760f73d0dc78b5267313c09a4af7c0248f71d5a4a839bb5faf6b5a1217c1"
+  },
+  "originalRawInputs": {
+    "official-miniTest10/28-2143.txt": {
+      "bytes": 123,
+      "sha256": "9184bb13df72f2844c0e7317fdac944347b2b5ec8729e0924f5afdd533a81394"
+    },
+    "official-miniTest10/28-2143.zst": {
+      "bytes": 63,
+      "sha256": "b2ff29edb0fecdd161c8b44a957d5df44ab6a3a34198e8e1ccc3828fea8827c8"
+    },
+    "official-miniTest10/28-2183.txt": {
+      "bytes": 129,
+      "sha256": "50d6a4362105f044c407848f9e7b9eebccf7eb2a289203fcf5827255762fa45b"
+    },
+    "official-miniTest10/28-2183.zst": {
+      "bytes": 71,
+      "sha256": "f3f7716f9b152732829c150cef3e241588fbceaa3fe4358af59d1b8b0366202d"
+    },
+    "official-miniTest10/3276-756.txt": {
+      "bytes": 962,
+      "sha256": "a7c8eb4ad4e50bb4a8aa8e7fd19604c3862f08a83132fc9f3d087babed81e126"
+    },
+    "official-miniTest10/3276-756.zst": {
+      "bytes": 268,
+      "sha256": "5486c5112e4d9d147f55ae68e0c682a1711b1a7b4fe7231bb8bb1fbf01837d6d"
+    },
+    "official-miniTest10/3276-774.txt": {
+      "bytes": 278,
+      "sha256": "52a8dd4719413e69761359fe871476aa6b06133887cdbe5f5487f8766fe884d5"
+    },
+    "official-miniTest10/3276-774.zst": {
+      "bytes": 98,
+      "sha256": "6ee22b307b7b744ff17d5c50a6b17c0d83dbafafbbe390605776ac638b18fea9"
+    },
+    "official-miniTest10/miniTest10-seforim.db": {
+      "bytes": 15470592,
+      "sha256": "d3d9bfcc2320a987a0391ad23fa72abcf6fd1fa0f3cba95adc05096e05a9edef"
+    },
+    "official-miniTest10/miniTest10-seforim.db.zst": {
+      "bytes": 7774478,
+      "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3"
+    },
+    "official-miniTest10/official-archive-receipt.json": {
+      "bytes": 1036,
+      "sha256": "2f635d787bb30609e861dc3ffafe40f3d29aa9d323077a7e76112a7c13ef385c"
+    },
+    "official-miniTest10/original-zstd-dictionary.bin": {
+      "bytes": 2097152,
+      "sha256": "7b08b7c3534c9f9cd0e8f18414b4326aeeb64cfd574cc0f12d83b6f92bd6a396"
+    },
+    "official-miniTest10/selected-source-proof.json": {
+      "bytes": 2766,
+      "sha256": "d470df5f7dea8728b364d8684bb2d81e666ebf07cf06845ed60fda6a605c65ca"
+    },
+    "sefaria-legacy/Exodus-index.json": {
+      "bytes": 12335,
+      "sha256": "28e43fc9ee7541f7eed51af17a54e36598b1db59a97bd23a7338e093735e8c13"
+    },
+    "sefaria-legacy/Genesis-1-related-receipt.json": {
+      "bytes": 488,
+      "sha256": "852415ec6a72b2c3dfbf1c5787184261cf08b87823a87488c21fad63d4cc68b1"
+    },
+    "sefaria-legacy/Genesis-1-related.json.gz": {
+      "bytes": 1285865,
+      "sha256": "f6b6ee19f4383ebc8cf63fd1634437fe468875e29177be6cb93a8ce8dcef4acd"
+    },
+    "sefaria-legacy/Genesis-1-v3.json": {
+      "bytes": 62815,
+      "sha256": "fd7024d35add6989c1527b567ab47f469efedbdd15887a4a2de4dfd73d34a492"
+    },
+    "sefaria-legacy/Rashi-on-Genesis-1-v3.json": {
+      "bytes": 56232,
+      "sha256": "1d75bee8b84ceb9e6637285c379519efdd9d7cfe5f33b55496502c5cca93ade7"
+    },
+    "sefaria-legacy/selected-source-proof.json": {
+      "bytes": 1793,
+      "sha256": "b7bb370a71dfac4af43194d4aba35066dd47de5382008b493dd505d94d1490ce"
+    },
+    "source-inputs/extended-final-flat-46ff0188/seal_final_original_provider_pack.py": {
+      "bytes": 12485,
+      "sha256": "a080b0b244d3efb1ad40543a68245fbdfc6fd6bfd3553794805de1ee2d8f09eb"
+    },
+    "source-inputs/extended-original/Ibn-Ezra-on-Genesis-1-v3.json": {
+      "bytes": 58133,
+      "sha256": "b1ec9b64868aa82d409afe347cf97b5616f53636a7544e2798c78677d94439c1"
+    },
+    "source-inputs/extended-original/Ibn-Ezra-on-Genesis-1-v3.json.receipt.json": {
+      "bytes": 398,
+      "sha256": "ec7e05b7883151aa7d5ac62926c805fc3389442b00e39c5f6e6a55a660affc4b"
+    },
+    "source-inputs/extended-original/Ramban-on-Genesis-1-v3.json": {
+      "bytes": 186770,
+      "sha256": "602abd2fc2aeb7d560874d5c76d2021fee06a909568f7eda430b86ea0808ad47"
+    },
+    "source-inputs/extended-original/Ramban-on-Genesis-1-v3.json.receipt.json": {
+      "bytes": 395,
+      "sha256": "99b1fe844dd54be057e9f34137094cd8217ad2c4628668bd05b0f2c9dbc26502"
+    },
+    "source-inputs/extended-original/Sforno-on-Genesis-1-v3.json": {
+      "bytes": 54026,
+      "sha256": "16c84ee7e533fcf47b0bf9f1f5430908a05e6bee4f41dc7bd7d96eb2196fa5dd"
+    },
+    "source-inputs/extended-original/Sforno-on-Genesis-1-v3.json.receipt.json": {
+      "bytes": 394,
+      "sha256": "974f7f74a621f7acc023776367d751258de856d4bf8a0715ff6add9303eb9b52"
+    },
+    "source-inputs/extended-original/derive_original_extended_oracle.py": {
+      "bytes": 17226,
+      "sha256": "d0510c18818e6f2208937b00dac7c132f337979ce1f76851b31f69acb36396e7"
+    },
+    "source-inputs/extended-original/paired-mode/derive_original_paired_mode_oracle.py": {
+      "bytes": 6539,
+      "sha256": "a21d9366731c2c4dc216a405d476b93466648cd54fc88ddb1e5dee734dcdf873"
+    },
+    "source-inputs/otzaria-28-2143-raw.txt": {
+      "bytes": 123,
+      "sha256": "9184bb13df72f2844c0e7317fdac944347b2b5ec8729e0924f5afdd533a81394"
+    },
+    "source-inputs/otzaria-28-2183-raw.txt": {
+      "bytes": 129,
+      "sha256": "50d6a4362105f044c407848f9e7b9eebccf7eb2a289203fcf5827255762fa45b"
+    },
+    "source-inputs/otzaria-3276-756-raw.txt": {
+      "bytes": 962,
+      "sha256": "a7c8eb4ad4e50bb4a8aa8e7fd19604c3862f08a83132fc9f3d087babed81e126"
+    },
+    "source-inputs/otzaria-3276-774-raw.txt": {
+      "bytes": 278,
+      "sha256": "52a8dd4719413e69761359fe871476aa6b06133887cdbe5f5487f8766fe884d5"
+    },
+    "source-inputs/otzaria-official-archive-receipt.json": {
+      "bytes": 1036,
+      "sha256": "2f635d787bb30609e861dc3ffafe40f3d29aa9d323077a7e76112a7c13ef385c"
+    },
+    "source-inputs/otzaria-official-miniTest10.db.zst": {
+      "bytes": 7774478,
+      "sha256": "e9e6dedd2ceaadbe46234612c359e5bd8add00c348be8eaeba85cf029fa5c4d3"
+    },
+    "source-inputs/otzaria-selected-source-proof.json": {
+      "bytes": 2766,
+      "sha256": "d470df5f7dea8728b364d8684bb2d81e666ebf07cf06845ed60fda6a605c65ca"
+    },
+    "source-inputs/partial-original-provider-cases.json": {
+      "bytes": 13040,
+      "sha256": "0e94a2d7ab723d3f82e82b94b9f285ba6f143345657f7beb89d2c66ab662b575"
+    },
+    "source-inputs/sefaria-Exodus-index.json": {
+      "bytes": 12335,
+      "sha256": "28e43fc9ee7541f7eed51af17a54e36598b1db59a97bd23a7338e093735e8c13"
+    },
+    "source-inputs/sefaria-Genesis-1-related-receipt.json": {
+      "bytes": 488,
+      "sha256": "852415ec6a72b2c3dfbf1c5787184261cf08b87823a87488c21fad63d4cc68b1"
+    },
+    "source-inputs/sefaria-Genesis-1-related.json.gz": {
+      "bytes": 1285865,
+      "sha256": "f6b6ee19f4383ebc8cf63fd1634437fe468875e29177be6cb93a8ce8dcef4acd"
+    },
+    "source-inputs/sefaria-Genesis-1-v3.json": {
+      "bytes": 62815,
+      "sha256": "fd7024d35add6989c1527b567ab47f469efedbdd15887a4a2de4dfd73d34a492"
+    },
+    "source-inputs/sefaria-Rashi-on-Genesis-1-v3.json": {
+      "bytes": 56232,
+      "sha256": "1d75bee8b84ceb9e6637285c379519efdd9d7cfe5f33b55496502c5cca93ade7"
+    },
+    "source-inputs/sefaria-selected-source-proof.json": {
+      "bytes": 1793,
+      "sha256": "b7bb370a71dfac4af43194d4aba35066dd47de5382008b493dd505d94d1490ce"
+    }
+  },
+  "readbackEveryMemberVerified": true,
+  "source": "c8142aea70ef9fe69a4230d97fb7cd7c2c9f8f58"
+}

@@ -1,16 +1,20 @@
 {
-  "at": "2026-12-06T22:10:36.671797+00:00",
-  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
-  "free_bytes": 10023567360,
-  "required_bytes": 4831838208,
-  "own_incremental_bytes": 536870912,
-  "reclaimable_ram_bytes": 4984324096,
-  "required_reclaimable_ram_bytes": 1073741824,
-  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    66810.\nPages active:                                 235158.\nPages inactive:                               217765.\nPages speculative:                             19644.\nPages throttled:                                   0.\nPages wired down:                             250534.\nPages purgeable:                                1790.\n\"Translation faults\":                    50670163891.\nPages copy-on-write:                      1415171138.\nPages zero filled:                       21582947326.\nPages reactivated:                        3102137479.\nPages purged:                              173473091.\nFile-backed pages:                            250852.\nAnonymous pages:                              221715.\nPages stored in compressor:                   856876.\nPages occupied by compressor:                 225137.\nDecompressions:                           2834119861.\nCompressions:                             4124537592.\nPageins:                                  2434978384.\nPageouts:                                   10553541.\nSwapins:                                    42205840.\nSwapouts:                                   50844709.\n",
-  "peers": [],
-  "native_before": [],
+  "actualOutputWorkspace": "/Users/m1/builds/otz-study-original-provider-derivation-native01-9227dcfc",
+  "at": "2026-12-07T15:29:14.176317+00:00",
+  "authorization": "Root assigned actual original rederivation against c8142. Original dfb56d runner, 955bd2 helper and all three recipe assertions remain unchanged. Isolated source and fresh outputs; no consumer, app provider, hosted observer or UI execution.",
   "compiler_before": [],
-  "actualOutputWorkspace": "/Users/m1/builds/otz-study-original-provider-derivation-native01-e4c21e0a",
-  "sourceCommit": "8e7f12845a3880c773a8245988d43c6ad681f9c8",
-  "authorization": "Root reviewed exact dfb56d runner and955bd2 ROOT-only helper and authorized genuine original derivation on8e7. Original0.5Gi output+actual peers+4GiOS/RAM1Gi guards; core compiler closed; source Git witness read-only; no foreign action, app provider, native UI or acceptance gate relaxation."
+  "free_bytes": 37429796864,
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "native_before": [
+    "70612 70608 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+    "72675 72052 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ],
+  "own_incremental_bytes": 536870912,
+  "peers": [],
+  "reclaimable_ram_bytes": 3764600832,
+  "required_bytes": 4831838208,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "sourceCommit": "c8142aea70ef9fe69a4230d97fb7cd7c2c9f8f58",
+  "storageSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    11131.\nPages active:                                 218179.\nPages inactive:                               216818.\nPages speculative:                              1824.\nPages throttled:                                   0.\nPages wired down:                             326283.\nPages purgeable:                                2168.\n\"Translation faults\":                    51772875893.\nPages copy-on-write:                      1466838427.\nPages zero filled:                       21974067802.\nPages reactivated:                        3135842497.\nPages purged:                              177796986.\nFile-backed pages:                            149816.\nAnonymous pages:                              287005.\nPages stored in compressor:                   658021.\nPages occupied by compressor:                 240813.\nDecompressions:                           2862721079.\nCompressions:                             4169262375.\nPageins:                                  2478395377.\nPageouts:                                   10728681.\nSwapins:                                    42304847.\nSwapouts:                                   51057645.\n"
 }
