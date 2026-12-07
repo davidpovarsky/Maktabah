@@ -1,20 +1,17 @@
 {
-  "actualOutputWorkspace": "/Users/m1/builds/otz-study-original-provider-derivation-native01-9227dcfc",
-  "at": "2026-12-07T15:29:14.176317+00:00",
-  "authorization": "Root assigned actual original rederivation against c8142. Original dfb56d runner, 955bd2 helper and all three recipe assertions remain unchanged. Isolated source and fresh outputs; no consumer, app provider, hosted observer or UI execution.",
+  "actualOutputWorkspace": "/Users/m1/builds/otz-study-original-provider-derivation-native01-475cf768",
+  "at": "2026-12-07T23:58:51.616071+00:00",
+  "authorization": "Root assigned actual original rederivation against92ae, including accepted Sefaria cancellation. Original dfb56d runner, 955bd2 helper and all three recipe assertions remain unchanged. Isolated source and fresh outputs; no consumer, app provider, hosted observer or UI execution.",
   "compiler_before": [],
-  "free_bytes": 37429796864,
+  "free_bytes": 61103075328,
   "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
-  "native_before": [
-    "70612 70608 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
-    "72675 72052 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
-  ],
+  "native_before": [],
   "own_incremental_bytes": 536870912,
   "peers": [],
-  "reclaimable_ram_bytes": 3764600832,
+  "reclaimable_ram_bytes": 4714610688,
   "required_bytes": 4831838208,
   "required_reclaimable_ram_bytes": 1073741824,
-  "sourceCommit": "c8142aea70ef9fe69a4230d97fb7cd7c2c9f8f58",
+  "sourceCommit": "92ae5ec5da219425e263dabd96199913cd42cd6b",
   "storageSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
-  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    11131.\nPages active:                                 218179.\nPages inactive:                               216818.\nPages speculative:                              1824.\nPages throttled:                                   0.\nPages wired down:                             326283.\nPages purgeable:                                2168.\n\"Translation faults\":                    51772875893.\nPages copy-on-write:                      1466838427.\nPages zero filled:                       21974067802.\nPages reactivated:                        3135842497.\nPages purged:                              177796986.\nFile-backed pages:                            149816.\nAnonymous pages:                              287005.\nPages stored in compressor:                   658021.\nPages occupied by compressor:                 240813.\nDecompressions:                           2862721079.\nCompressions:                             4169262375.\nPageins:                                  2478395377.\nPageouts:                                   10728681.\nSwapins:                                    42304847.\nSwapouts:                                   51057645.\n"
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     6129.\nPages active:                                 282440.\nPages inactive:                               277685.\nPages speculative:                              3943.\nPages throttled:                                   0.\nPages wired down:                             252274.\nPages purgeable:                                1703.\n\"Translation faults\":                    52626866595.\nPages copy-on-write:                      1514920674.\nPages zero filled:                       22257216548.\nPages reactivated:                        3153782615.\nPages purged:                              179435100.\nFile-backed pages:                            344846.\nAnonymous pages:                              219222.\nPages stored in compressor:                   622571.\nPages occupied by compressor:                 192577.\nDecompressions:                           2878385660.\nCompressions:                             4196655340.\nPageins:                                  2537299946.\nPageouts:                                   10839201.\nSwapins:                                    42350564.\nSwapouts:                                   51057665.\n"
 }
