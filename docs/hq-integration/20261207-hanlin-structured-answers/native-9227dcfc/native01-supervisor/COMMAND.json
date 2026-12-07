@@ -1,0 +1,18 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "-B",
+    "/Users/m1/builds/otz-hanlin-structured-mac1-e4c21e0a/source/Tests/HQ/hanlin-consumer/run-structured-answer-controls.py",
+    "execute",
+    "--prepared",
+    "/Users/m1/builds/otz-hanlin-structured-mac1-e4c21e0a/controls-prepared02",
+    "--result",
+    "/Users/m1/builds/otz-hanlin-structured-mac1-e4c21e0a/native01",
+    "--swift",
+    "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift"
+  ],
+  "cwd": "/Users/m1/builds/otz-hanlin-structured-mac1-e4c21e0a/source",
+  "driver_sha256": "798a0dd969174f8c9d35e758922e1369738c1f2912d4c68c0083ab03c8cb3eda",
+  "max_seconds": 660,
+  "scope": "Whole original app persistence owner, exact complete stateless input projector and host lifetime admission; original ContentLimits declaration; actual original SDK contracts/data only. No original Session execution, model provider, A2UI processor/renderer, iOS UI, full app, SDK Release or signing acceptance."
+}

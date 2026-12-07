@@ -1,0 +1,10 @@
+{
+  "argv": [
+    "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "--version"
+  ],
+  "developer_dir": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "exit": 0,
+  "stderr": "swift-driver version: 1.168.6 ",
+  "stdout": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n"
+}

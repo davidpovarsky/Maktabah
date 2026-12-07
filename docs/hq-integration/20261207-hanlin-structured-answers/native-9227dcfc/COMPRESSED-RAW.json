@@ -1,0 +1,42 @@
+{
+  "native01-supervisor/driver.stdout.log.gz": {
+    "original_path": "native01-supervisor/driver.stdout.log",
+    "uncompressed_bytes": 2334,
+    "uncompressed_sha256": "0d28ebb1723a7c3abd64a349c442dab0387e23e0a8253b2fa8293480b3cbf040"
+  },
+  "native01-supervisor/driver.stderr.log.gz": {
+    "original_path": "native01-supervisor/driver.stderr.log",
+    "uncompressed_bytes": 0,
+    "uncompressed_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "native04-9227dcfc/swift-test.log.gz": {
+    "original_path": "native04-9227dcfc/swift-test.log",
+    "uncompressed_bytes": 11283,
+    "uncompressed_sha256": "9e935cfd70b6a8f47bfd73b8aff35fa0e85eb344b0e15d22504fceef6676621a"
+  },
+  "native03-9227dcfc/swift-test.log.gz": {
+    "original_path": "native03-9227dcfc/swift-test.log",
+    "uncompressed_bytes": 13855,
+    "uncompressed_sha256": "196a8f4133aef8e1b9cf7caad55812fdf8db594c8264a77264f6b3fb8dc20cda"
+  },
+  "native01/swift-test.log.gz": {
+    "original_path": "native01/swift-test.log",
+    "uncompressed_bytes": 196,
+    "uncompressed_sha256": "e007ebbe2198b479b000d23d67a8b28867ff873f6104fe12da97911658e660d8"
+  },
+  "native04-supervisor-9227dcfc/driver.log.gz": {
+    "original_path": "native04-supervisor-9227dcfc/driver.log",
+    "uncompressed_bytes": 3864,
+    "uncompressed_sha256": "6fc94c4b3c50f900d28797862579708e225d833ee422944ad621dd1691b30bb2"
+  },
+  "native03-supervisor-9227dcfc/driver.log.gz": {
+    "original_path": "native03-supervisor-9227dcfc/driver.log",
+    "uncompressed_bytes": 2334,
+    "uncompressed_sha256": "14259f1bb1822a3039b5ae638366f85942c3d461c3de1083a46e3d9cf9a54996"
+  },
+  "native02-supervisor-9227dcfc/driver.log.gz": {
+    "original_path": "native02-supervisor-9227dcfc/driver.log",
+    "uncompressed_bytes": 20339,
+    "uncompressed_sha256": "a37f9e05fe590de805a5ba7b1c160c91782c4a091a989322274ecf71c431fff8"
+  }
+}
