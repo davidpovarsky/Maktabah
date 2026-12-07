@@ -1284,9 +1284,17 @@ def main():
                   no_fixture_or_app_model_mocks=True, signing=False, archive=False, distribution=False)
     if args.build_for_testing:
         report.update(scope="SIMULATOR_BUILD_FOR_REAL_UI", signing="SIMULATOR_AD_HOC_ONLY")
+    compiler_retry = retry_admission = None
     try:
-        report.update(preflight(config, args.local_engine_artifacts)
-                      if args.local_engine_artifacts else preflight(config))
+        if args.prepared_compile_manifest:
+            compiler_retry = runpy.run_path(str(ROOT / "Scripts/CI/prepared_compile_retry.py"))
+            report.update(compiler_retry["preflight"](
+                ROOT, args.prepared_compile_manifest, args.prepared_compile_sha256, config,
+                lambda: preflight(config, args.local_engine_artifacts)
+                    if args.local_engine_artifacts else preflight(config)))
+        else:
+            report.update(preflight(config, args.local_engine_artifacts)
+                          if args.local_engine_artifacts else preflight(config))
         if args.build_for_testing:
             verify_zayit_test_metadata(report)
         require(sys.platform == "darwin", "Actual Apple check requires macOS/Xcode")
@@ -1295,9 +1303,7 @@ def main():
         report["sdk_path"] = capture("xcrun", "--sdk", "iphonesimulator", "--show-sdk-path")
         report["sdk_version"] = capture("xcrun", "--sdk", "iphonesimulator", "--show-sdk-version")
         report["developer_dir"] = os.environ.get("DEVELOPER_DIR") or capture("xcode-select", "-p")
-        compiler_retry = retry_admission = None
         if args.prepared_compile_manifest:
-            compiler_retry = runpy.run_path(str(ROOT / "Scripts/CI/prepared_compile_retry.py"))
             retry_admission = compiler_retry["admit"](
                 ROOT, args.prepared_compile_manifest, args.prepared_compile_sha256,
                 config, report, OUT, args.original_editor_admission)

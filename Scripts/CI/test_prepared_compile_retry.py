@@ -2,12 +2,16 @@
 """Failure-preparation boundary controls; not native app/runtime acceptance."""
 import ast
 import copy
+import hashlib
+import json
+import os
 import importlib.util
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 CI = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("retry", CI / "prepared_compile_retry.py")
@@ -162,6 +166,152 @@ class RetryBoundaryTests(unittest.TestCase):
                 and n.value.args[0].id == "command")
             return [ast.dump(n, include_attributes=False) for n in body[start:]]
         self.assertEqual(postbuild(prior), postbuild(current))
+
+class GeneratedCustodyTests(unittest.TestCase):
+    """Small physical Git/filesystem transaction controls, not SDK admission."""
+    def setUp(self):
+        self.directory = tempfile.TemporaryDirectory(prefix="otz-custody-control-")
+        self.addCleanup(self.directory.cleanup)
+        self.root = Path(self.directory.name).resolve()
+        self.prepared = {"PROJECT": "Maktabah.xcodeproj/project.pbxproj",
+            "TRACKED": {"Maktabah.xcodeproj/project.pbxproj", "Source/PrivacyInfo.xcprivacy"},
+            "OUTPUTS": ("Maktabah.xcodeproj/project.pbxproj", "Source/PrivacyInfo.xcprivacy",
+                ".xcode.env", ".xcode.env.local", "Maktabah.xcworkspace/contents.xcworkspacedata",
+                "Maktabah.xcworkspace/xcshareddata/swiftpm/Package.resolved", "Podfile.lock")}
+        self.canonical = {name: ("original source " + name + "\n").encode()
+                          for name in self.prepared["TRACKED"]}
+        for name, raw in self.canonical.items():
+            target = self.root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
+        self.git("init", "-q")
+        self.git("config", "user.name", "Local custody control")
+        self.git("config", "user.email", "custody-control@invalid.example")
+        self.git("add", ".")
+        self.git("-c", "commit.gpgsign=false", "commit", "-qm", "Original custody control fixture")
+        (self.root / R.EVIDENCE).mkdir(parents=True)
+        self.original = {}
+        for name in self.prepared["OUTPUTS"]:
+            target = self.root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(("actual prepared " + name + "\n").encode())
+            target.chmod(0o640)
+            self.original[name] = self.identity(target)
+        self.value = {"canonical_project": {
+            "sha256": hashlib.sha256(self.canonical[self.prepared["PROJECT"]]).hexdigest()}}
+        self.prior = {"generated_configuration": [{"original_sha256":
+            hashlib.sha256(self.canonical["Source/PrivacyInfo.xcprivacy"]).hexdigest()}]}
+        self.capture_sha = "a" * 64
+
+    def git(self, *args):
+        return subprocess.check_output(["git", *args], cwd=self.root,
+            env=dict(os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull),
+            stderr=subprocess.STDOUT)
+
+    def identity(self, path):
+        stat = path.stat()
+        return (stat.st_dev, stat.st_ino, stat.st_mode, stat.st_uid, stat.st_gid,
+                stat.st_size, stat.st_mtime_ns, path.read_bytes())
+
+    def invoke(self, callback):
+        return R.generated_preflight_custody(self.root, "build/fixture-capture.json",
+            self.capture_sha, self.value, self.prior, self.prepared, callback)
+
+    def record(self):
+        return json.loads((self.root / R.EVIDENCE /
+            ("preflight-custody-" + self.capture_sha[:16]) / "CUSTODY.json").read_text())
+
+    def assertRestored(self):
+        self.assertEqual({name: self.identity(self.root / name)
+                          for name in self.prepared["OUTPUTS"]}, self.original)
+        receipt = self.record()
+        self.assertEqual(receipt["status"], "ORIGINAL_GENERATED_OUTPUTS_RESTORED")
+        self.assertTrue(receipt["all_original_outputs_restored"])
+        self.assertEqual(receipt["restoration_errors"], [])
+
+    def checkCleanSourceView(self):
+        for name in self.prepared["OUTPUTS"]:
+            if name in self.prepared["TRACKED"]:
+                self.assertEqual((self.root / name).read_bytes(), self.canonical[name])
+            else:
+                self.assertFalse((self.root / name).exists())
+        self.assertEqual(self.git("diff", "--name-only", "HEAD", "--",
+                                  *sorted(self.prepared["TRACKED"])), b"")
+
+    def test_success_restores_every_original_inode_mode_time_and_byte(self):
+        def original_gate():
+            self.checkCleanSourceView()
+            return {"original_gate": "PASS"}
+        self.assertEqual(self.invoke(original_gate), {"original_gate": "PASS"})
+        self.assertRestored()
+        self.assertTrue(self.record()["original_preflight_passed"])
+
+    def test_failed_gate_restores_all_generated_outputs(self):
+        def original_gate():
+            self.checkCleanSourceView()
+            raise RuntimeError("Original source gate rejected")
+        with self.assertRaisesRegex(RuntimeError, "Original source gate rejected"):
+            self.invoke(original_gate)
+        self.assertRestored()
+        self.assertNotIn("original_preflight_passed", self.record())
+
+    def test_interrupt_during_original_gate_restores_all_outputs(self):
+        def original_gate():
+            self.checkCleanSourceView()
+            raise KeyboardInterrupt()
+        with self.assertRaises(KeyboardInterrupt):
+            self.invoke(original_gate)
+        self.assertRestored()
+
+    def test_interrupt_after_hold_rename_restores_unrecorded_hold(self):
+        original_rename = Path.rename
+        def interrupt_after_rename(path, target):
+            result = original_rename(path, target)
+            if path == self.root / self.prepared["PROJECT"]:
+                raise KeyboardInterrupt()
+            return result
+        with mock.patch.object(Path, "rename", interrupt_after_rename):
+            with self.assertRaises(KeyboardInterrupt):
+                self.invoke(lambda: self.fail("Gate must not run during incomplete custody"))
+        self.assertRestored()
+
+    def test_interrupt_after_canonical_publication_restores_original(self):
+        original_replace = Path.replace
+        def interrupt_after_replace(path, target):
+            result = original_replace(path, target)
+            if path.name == "0.canonical":
+                raise KeyboardInterrupt()
+            return result
+        with mock.patch.object(Path, "replace", interrupt_after_replace):
+            with self.assertRaises(KeyboardInterrupt):
+                self.invoke(lambda: self.fail("Gate must not run during incomplete custody"))
+        self.assertRestored()
+
+    def test_foreign_replacement_is_preserved_and_other_originals_restore(self):
+        altered = "Source/PrivacyInfo.xcprivacy"
+        def original_gate():
+            self.checkCleanSourceView()
+            (self.root / altered).write_bytes(b"foreign replacement must survive\n")
+        with self.assertRaisesRegex(RuntimeError, "Generated-output restoration blocked"):
+            self.invoke(original_gate)
+        receipt = self.record()
+        self.assertFalse(receipt["all_original_outputs_restored"])
+        self.assertEqual([item["path"] for item in receipt["restoration_errors"]], [altered])
+        self.assertEqual((self.root / altered).read_bytes(), b"foreign replacement must survive\n")
+        row = next(item for item in receipt["rows"] if item["path"] == altered)
+        held = self.root / R.EVIDENCE / ("preflight-custody-" + self.capture_sha[:16]) / row["held"]
+        self.assertEqual(self.identity(held), self.original[altered])
+        for name in self.prepared["OUTPUTS"]:
+            if name != altered:
+                self.assertEqual(self.identity(self.root / name), self.original[name])
+
+    def test_second_use_of_same_capture_cannot_overwrite_custody(self):
+        self.invoke(lambda: None)
+        receipt = self.record()
+        with self.assertRaisesRegex(RuntimeError, "already has a preflight custody record"):
+            self.invoke(lambda: self.fail("Duplicate capture cannot run original gate"))
+        self.assertRestored()
+        self.assertEqual(self.record(), receipt)
 
 
 if __name__ == "__main__":
