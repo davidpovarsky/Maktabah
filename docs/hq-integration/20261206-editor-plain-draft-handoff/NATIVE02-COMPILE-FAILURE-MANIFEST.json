@@ -1,0 +1,66 @@
+{
+  "bytes": 11071,
+  "sha256": "cc2991e4b9d2da0289c3033b126a24dc4e74e71cf5ae3204598fc107e48a9d91",
+  "files": [
+    {
+      "path": "ADMISSION02.json",
+      "bytes": 2428,
+      "sha256": "019af5a03d9277368bba8873eacaa4e10810edf0ec3dd590fab189e6e4365fd8"
+    },
+    {
+      "path": "ADMITTED02.json",
+      "bytes": 338,
+      "sha256": "1ecdc80e124e92857b809599d16f09d4404e8ec870e8fc3731bf6044a7578736"
+    },
+    {
+      "path": "NATIVE-COMMAND02.json",
+      "bytes": 437,
+      "sha256": "b0852e8224bc6af964a62dda334ab8099bc126555388870a70222297e1ea77e8"
+    },
+    {
+      "path": "NATIVE-CONTROLLER02.json",
+      "bytes": 703,
+      "sha256": "38e1c7a995ca3a89c52f10d7d77241041b37eccbd5e2d3fbdf544ad154d6e2d6"
+    },
+    {
+      "path": "NATIVE-SUPERVISOR02.py",
+      "bytes": 9407,
+      "sha256": "5384ab5f031daec33c926612732b7f432ce9ac7a4b33facfa193467e1483a4be"
+    },
+    {
+      "path": "SOURCE-CUSTODY.json",
+      "bytes": 15409,
+      "sha256": "4f464fd166c4d3d61defb3229d1ee303e96cc0b9688df29f07dff2b42b7ed699"
+    },
+    {
+      "path": "STAGE02.py",
+      "bytes": 4208,
+      "sha256": "d86bf6309adc5779460621587be5820efcd1b4c87cde179453fa9e962820130e"
+    },
+    {
+      "path": "native-attempt02/RESULT.json",
+      "bytes": 3540,
+      "sha256": "fa400050aa582e27f3579409b6a89d0e296f9f37f0268b587187241f6f1e8160"
+    },
+    {
+      "path": "native-attempt02/original-notebook-session-module.stderr",
+      "bytes": 910,
+      "sha256": "920af854aed3235a3fce6daf971f74a91d29bab2b2757a63900e53d6979c1467"
+    },
+    {
+      "path": "native-attempt02/original-notebook-session-module.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native-controller02.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "native-controller02.stdout",
+      "bytes": 1379,
+      "sha256": "80151bb2045d4f19e944ecf0c5e1ac59b9c43d60abfa0737c3a587183f47e039"
+    }
+  ]
+}
