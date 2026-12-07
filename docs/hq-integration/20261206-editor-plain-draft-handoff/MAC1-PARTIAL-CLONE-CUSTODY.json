@@ -1,0 +1,10 @@
+{
+  "workspace": "/Users/m1/builds/otz-editor-plain-draft-source-mac1-e4c21e0a/source",
+  "source": "5d4b9d7ba6b49529bfa28ff17dca06f91ee0e67c",
+  "observedAllocatedKiB": 550036,
+  "gitAllocatedKiB": 545628,
+  "originalCloneForecastBytes": 268435456,
+  "limitation": "Authenticated partial clone and archive object reads allocated more than the initial clone forecast. Actual OS margin remained intact; no host exclusivity or capacity prediction accuracy claimed. Own new source is preserved; no foreign data touched.",
+  "sourcePreparation01": "Archive step timed out after30seconds; no native invocation. All source and54raw inputs committed before timeout.",
+  "nextArchive": "Disable lazy fetching explicitly; preserve exact Git archive or report missing objects, no synthetic HEAD."
+}
