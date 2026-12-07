@@ -1,0 +1,445 @@
+{
+  "head": "a9b7253cbc25f9a6882ca11c74453cda424397ef",
+  "inputs": [
+    {
+      "path": "Tests/HQ/search/GlobalSearchBookScopeFixtures.swift",
+      "bytes": 6735,
+      "sha256": "6fec55429cf3c22a674a3b2afc4bb44f7726d97f6ac2f1d3ef7346642b7907ed"
+    },
+    {
+      "path": "Tests/HQ/search/GlobalSearchStartLifetimeFixtures.swift",
+      "bytes": 11543,
+      "sha256": "836f678a5c3f6edc12f8f0a7cf3a699836a4f512165c47348cb76703d6cada7e"
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "bytes": 40192,
+      "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+    },
+    {
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "bytes": 16723,
+      "sha256": "daf836211e166d1aa9584eade9a7ff60fe2ef7b3b9a75256b6acf2e9b9f22b5a"
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "bytes": 14635,
+      "sha256": "21340c25760da56e2b341fbe3c7dfd371e3440dfae44350b513feafa150bea6d"
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/SearchViewModel.swift",
+      "bytes": 5237,
+      "sha256": "5a4814d73b7620e566a24d85d1c72634b68470290fdbdfd58f01e67476083bcd"
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "bytes": 43361,
+      "sha256": "5733c7392c490f68cfefd71e7e8f6409cfa412db700ea7a49bb113bec9bea0b2"
+    },
+    {
+      "path": "Source/ChavrusaText/Search/UI/GlobalSearchSessionPresentation.swift",
+      "bytes": 4855,
+      "sha256": "d5a016f50fcce1091485d104b17a08bc2e6c4cbbaa662bd67f9e6d783f3339da"
+    },
+    {
+      "path": "Source/LibraryBackend/LegacyIdentityRegistry.swift",
+      "bytes": 12151,
+      "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025"
+    },
+    {
+      "path": "Source/Features/Search/Models/SearchResultItem.swift",
+      "bytes": 6608,
+      "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544"
+    },
+    {
+      "path": "Source/Features/Library/Models/BooksData.swift",
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "Source/Core/SearchEngine/SearchMode.swift",
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchScope.swift",
+      "bytes": 383,
+      "sha256": "cab28b0ad32261adaa4ba0f40fdfa7f3ea54432ff820d218a3938e7c1f46eeb1"
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaSearchMode.swift",
+      "bytes": 738,
+      "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876"
+    },
+    {
+      "path": "Source/Otzaria/Search/OtzariaSearchModels.swift",
+      "bytes": 18733,
+      "sha256": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9"
+    },
+    {
+      "path": "Source/Otzaria/Compatibility/OtzariaSearchResultResolver.swift",
+      "bytes": 860,
+      "sha256": "0ff00db96ed5cfb271fbc707576c342f1b08ab99b26b03b010e2f81e60be5f7d"
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift",
+      "bytes": 4737,
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    {
+      "path": "Source/ChavrusaText/SearchContinuation/OriginalSearchPageLedger.swift",
+      "bytes": 9858,
+      "sha256": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d"
+    },
+    {
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "Source/SefariaEmbedded/Adapters/SefariaEmbeddedSearchAdapter.swift",
+      "bytes": 3616,
+      "sha256": "eddbc975617471ca124ded9781f21a192f1e0113f1760e485b46655d8dffc883"
+    }
+  ],
+  "excerpts": [
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "label": "func search(_ request: LibrarySearchRequest)",
+      "line": 794,
+      "bytes": 307,
+      "sha256": "1c36faa4daed28c05ee23d2d29131da11920bacf7d88ff661586420cc01f2667",
+      "verbatim": true
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "label": "private func validate(_ requestGeneration: UInt64)",
+      "line": 903,
+      "bytes": 200,
+      "sha256": "09a5c55ed73c18cfc5a03c9d18b51cc4fcea71b29c0b0439aff892037cce4e55",
+      "verbatim": true
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "label": "private func perform<T: Sendable>(",
+      "line": 908,
+      "bytes": 551,
+      "sha256": "8e39c958d549249d7cb0b5c86de919a36e31ced3fb17c4a9357efc185a8d7b80",
+      "verbatim": true
+    },
+    {
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "label": "nonisolated static var usesGenericModels: Bool",
+      "line": 43,
+      "bytes": 442,
+      "sha256": "0d93dd364ba8a8b9840a9798a3f2519c03a7685ea387c4276968f95eba45b1d8",
+      "verbatim": true
+    },
+    {
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "label": "static func genericSearchScope(bookIDs: Set<Int>, in manager: LibraryDataManager)",
+      "line": 9,
+      "bytes": 1481,
+      "sha256": "7501d7097918dc7ae02066d9c03c760f96fa39178cb4b7787d5fd163ccdc9b10",
+      "verbatim": true
+    },
+    {
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "label": "static func searchItem(from hit: LibrarySearchHit)",
+      "line": 188,
+      "bytes": 4195,
+      "sha256": "b92803cd5969bc62ca4866a44e782a31a21e75c914a9ca9fa9119e28e4f51c04",
+      "verbatim": true
+    },
+    {
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "label": "static func resolveBook(for locator: TextLocator, in manager: LibraryDataManager)",
+      "line": 278,
+      "bytes": 3245,
+      "sha256": "72d6d386a6e78c950fb3c9e23ba9d72cd3346dcd9f50326a9eb5335c00e9d8eb",
+      "verbatim": true
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "label": "func effectiveBackendSearchOptions()",
+      "line": 9,
+      "bytes": 487,
+      "sha256": "b0a82824d2737d7c0632b586cb3e96be59609147a6e822683c2485e60e085bf3",
+      "verbatim": true
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "label": "private func recordOriginalBackendPage(",
+      "line": 91,
+      "bytes": 1034,
+      "sha256": "a7ea5d234de6da7872346f9423beab4f24708b58f777b6571e280a82bd5d56a9",
+      "verbatim": true
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "label": "func setSelectedBooks(_ bookIds: Set<Int>)",
+      "line": 118,
+      "bytes": 88,
+      "sha256": "84f21a16243f2b20d3ad62a3cb85402662d3b654b1a20ddd579a73d9a68f886a",
+      "verbatim": true
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "label": "func startSearch() async",
+      "line": 122,
+      "bytes": 6047,
+      "sha256": "b4182fc1b83356aed28e92a4e0ea23c00b0d56ecd254a6876781901d0d212dc3",
+      "verbatim": true
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "label": "func stopSearch()",
+      "line": 284,
+      "bytes": 475,
+      "sha256": "b264f3842c7b82d9f3c94936d64c6bf2a6265955f4d4c0d4aa20d0521642f6e3",
+      "verbatim": true
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "label": "func clearResults()",
+      "line": 301,
+      "bytes": 224,
+      "sha256": "8ac65043767601394f7b43200f83ce3372e071a8e59d3e557294a7ea132eed65",
+      "verbatim": true
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "label": "func resolveTablesToScan()",
+      "line": 317,
+      "bytes": 361,
+      "sha256": "a92a0489afbc24f228a18ef34f58fd049e3a647cf2683110613cf08fbeebd7ae",
+      "verbatim": true
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "label": "func loadNextBackendPage()",
+      "line": 24,
+      "bytes": 3079,
+      "sha256": "74b0c561ce7a1f08ed632f81a87fb2cb519a34dd463de851de8efe701edb30d4",
+      "verbatim": true
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/SearchViewModel.swift",
+      "label": "nonisolated func cancelCompletionDismiss()",
+      "line": 164,
+      "bytes": 154,
+      "sha256": "8e96bfc0b1f8ae4ebc5abda93be816d2c435b278dfb94437891d0c50eb0e4395",
+      "verbatim": true
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/SearchViewModel.swift",
+      "label": "nonisolated func clearSearchWork()",
+      "line": 171,
+      "bytes": 169,
+      "sha256": "58844830785db6b75df99fce8cc78ce1f8039186ad265cd047fa26224dae9e34",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "Original controller state declarations including observers and weak model",
+      "line": 21,
+      "bytes": 4579,
+      "sha256": "57522a15de81c3d2feb2eac85c2f7930925b8d4107881edf7e5c7c3a0fe7ac8e",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "var isSefaria: Bool",
+      "line": 284,
+      "bytes": 93,
+      "sha256": "b3256adbddc60c1d4ef4d9bf70c773684f88ac2472e388ac3414b09738c09079",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "var availableScopes: [UnifiedSearchScope]",
+      "line": 288,
+      "bytes": 223,
+      "sha256": "74fd60f67a6d0d279cc6070388e3f98385608fc59434bc0899ff8b4872bb8456",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "func runSearch()",
+      "line": 344,
+      "bytes": 1572,
+      "sha256": "3fd7c1b8f9017f8a9f8e00c92ab7500b9d1318471fb7c39cf478349244339e66",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "private func runSefariaSearch(query: String)",
+      "line": 389,
+      "bytes": 2161,
+      "sha256": "4ff83e128617585ccb9c5d557e71fbdaffeb711a777bba8943c8d2c056e18139",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "func cancelSearch()",
+      "line": 812,
+      "bytes": 412,
+      "sha256": "0e6fdc9fae7ca5f33bfc899f4e2679c1e0eff8360675f294ae43acad44e74628",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "func clearResults()",
+      "line": 780,
+      "bytes": 402,
+      "sha256": "18b679cacb195b3fb8a33a1247e20957928bfd47e903052ab3edca6c6cd1c10b",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "func clearFilter()",
+      "line": 831,
+      "bytes": 112,
+      "sha256": "77709642002d9f4290f019c0798691a59ffcc6e386072e37b11df350b8aa5d8a",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "func handleBackendChanged()",
+      "line": 836,
+      "bytes": 326,
+      "sha256": "86a2716f40a4fd304236965f5a042f0b30ad56b66e2352423f8c76b45a123b15",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "private func stopEngineWork()",
+      "line": 795,
+      "bytes": 512,
+      "sha256": "c323cf86374757b4e50e5046adea5495aab469201b91335ff03edb4b309dfcb4",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "private var originalBackendIsBusy: Bool",
+      "line": 848,
+      "bytes": 413,
+      "sha256": "66eb645713e2d058a7a088b2a4079db5a313c9f9063f099815d75e462458f0c7",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "private func nativeContinuationInputChanged()",
+      "line": 855,
+      "bytes": 351,
+      "sha256": "a0236929b929ad6463c732c75d9497308dc91fa1cdf4c5a04357df023f4d9589",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "private func observeSefariaState(generation: Int)",
+      "line": 435,
+      "bytes": 727,
+      "sha256": "a3691e2596e746c537a4c1f232527a4ca8a5cd1c341eb6c91714bbe99393f76a",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "func searchInBook(_ item: SearchResultItem)",
+      "line": 595,
+      "bytes": 830,
+      "sha256": "67435704095de418f72a639abbc33bf804f45d208671562136b1a40d180ec535",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "private func prepareCatalogSearchBook(_ item: SearchResultItem, backend: BackendID)",
+      "line": 621,
+      "bytes": 2242,
+      "sha256": "e253b1e51bb840d13001cb62b0fcb0c3136bdf19a24f7a077374a3dcebf51f20",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "private func catalogSearchBook(from item: SearchResultItem, backend: BackendID)",
+      "line": 665,
+      "bytes": 711,
+      "sha256": "d9c333b50b1c38f106a9885ed9df70a9a3b34f7b5cc7a0aa04b9defbe010edb7",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "func resolveBook(from item: SearchResultItem)",
+      "line": 769,
+      "bytes": 470,
+      "sha256": "882ec4e5f0c80dbddd8ace2e05f7263f902473d6c5e17e1685b83bf71b4d62de",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "label": "func configurationDidChange()",
+      "line": 825,
+      "bytes": 213,
+      "sha256": "fb7181e11377d42811b68102b24a83efd013717f297c0fdcbe38ab92f86ca442",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ChavrusaText/Search/UI/GlobalSearchSessionPresentation.swift",
+      "label": "var supportsSefariaOptions: Bool",
+      "line": 6,
+      "bytes": 184,
+      "sha256": "0328ef8150bbd00389c7c7e1c7e862f848583080dc641586e61850c4c83991ba",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ChavrusaText/Search/UI/GlobalSearchSessionPresentation.swift",
+      "label": "var requestConfiguration: [String]",
+      "line": 18,
+      "bytes": 1666,
+      "sha256": "247548765a4631e43ac8111d4368b1b7d1ca7aa31c8a7fdb6b8ba0a091af44a9",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ChavrusaText/Search/UI/GlobalSearchSessionPresentation.swift",
+      "label": "var resultsAreDirty: Bool",
+      "line": 46,
+      "bytes": 138,
+      "sha256": "1d2e330e53c74e2af12ad7c7040617078b038a50f195fb2b10386963a52a06f3",
+      "verbatim": true
+    },
+    {
+      "path": "Source/ChavrusaText/Search/UI/GlobalSearchSessionPresentation.swift",
+      "label": "var optionsValidationMessage: String?",
+      "line": 73,
+      "bytes": 874,
+      "sha256": "cdd301fd68a3c558428fbb7f74b65499843238bf0f5dad1a7cb5eeaa8e726497",
+      "verbatim": true
+    }
+  ],
+  "boundaries": [
+    "Controlled catalog readiness only; original LibraryDataManager loader not executed",
+    "Explicit provider captures query, returns fixture page",
+    "Explicit Embedded runtime/RPC ports; original adapter whole file",
+    "Original controller properties and methods; no SwiftUI/Combine observation wiring"
+  ],
+  "appUIEngineOrSQLAcceptance": false,
+  "registryWiring": {
+    "onlyChange": "shared initializer injects owned UserDefaults",
+    "wholeFileInverse": true,
+    "sha256": "f268c44641cfaeee3cf05a96e627a251cabb07b6c0dbde003e3f8a9d09f534bf"
+  },
+  "fixtureSHA256": "38bb5c28ad4735238e5ab2b3de1f2dcdb52afd17f568870a3e3ebfb677e8c28a",
+  "controlsSHA256": "f5a9e7f7780d1753021c343ef44b9485bcb81b7fce995a88f933509a08663967",
+  "composedHarnessSHA256": "d2fa8dde0876da6a6d96dde02843a5d3ec060d3901a0d35954607b85c6786b3a",
+  "driverSHA256": "e6071b82620e35dd41ccd26af88b6947a64d8b6b3622bdb3d3ffccd41d1ca55b"
+}
