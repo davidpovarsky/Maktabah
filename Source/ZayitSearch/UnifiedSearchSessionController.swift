@@ -101,6 +101,8 @@ final class UnifiedSearchSessionController {
     private var acceptsEngineUpdates = false
     private var searchGeneration = 0
     private var isPreparingZayitSearch = false
+    private var searchBookResolutionTask: Task<Void, Never>?
+    private var searchBookResolutionID: UUID?
 
     init() {
         #if os(iOS)
@@ -597,12 +599,11 @@ final class UnifiedSearchSessionController {
         guard let book = resolveBook(from: item) else { return }
 
         if isSefaria {
-            // The original generic request maps scope through the loaded catalog.
-            // A synthetic cold-catalog book must not become an unfiltered search.
-            guard let locator = item.backendLocator,
-                  let scopedLocator = LibraryDataManager.shared.booksById[book.id]?.backendLocator,
-                  scopedLocator.backend == backend,
-                  scopedLocator.workKey == locator.workKey else { return }
+            guard item.backendLocator != nil else { return }
+            if catalogSearchBook(from: item, backend: backend) == nil {
+                prepareCatalogSearchBook(item, backend: backend)
+                return
+            }
         } else {
             guard book.id > 0 else { return }
         }
@@ -612,6 +613,66 @@ final class UnifiedSearchSessionController {
         resultKitabFilter = ""
         searchViewModel?.setSelectedBooks([bookId])
         runSearch()
+    }
+
+    /// A cold search result keeps its original locator while the existing
+    /// coalesced library loader prepares the canonical catalog and server filter.
+    /// Canceling this caller never cancels another consumer of that shared load.
+    private func prepareCatalogSearchBook(_ item: SearchResultItem, backend: BackendID) {
+        guard let model = searchViewModel else { return }
+        stopEngineWork()
+        let operation = UUID()
+        let generation = searchGeneration
+        let backendGeneration = BackendCoordinator.shared.generation
+        let configuration = requestConfiguration
+        let manager = LibraryDataManager.shared
+        isSearching = true
+        errorMessage = nil
+        searchBookResolutionID = operation
+        searchBookResolutionTask = Task { @MainActor [weak self, weak model] in
+            guard !Task.isCancelled else { return }
+            await manager.loadData()
+            guard let self, self.searchBookResolutionID == operation else { return }
+            defer {
+                if self.searchBookResolutionID == operation {
+                    self.searchBookResolutionID = nil
+                    self.searchBookResolutionTask = nil
+                    self.isSearching = false
+                }
+            }
+            guard !Task.isCancelled, let model, self.searchViewModel === model,
+                  self.searchGeneration == generation,
+                  BackendCoordinator.shared.activeBackendID == backend,
+                  BackendCoordinator.shared.generation == backendGeneration,
+                  self.requestConfiguration == configuration,
+                  !self.resultsAreDirty, !self.wasCancelled else { return }
+            guard self.catalogSearchBook(from: item, backend: backend) != nil else {
+                self.errorMessage = String(
+                    localized: "Search in this book is not available until its library catalog is ready.",
+                    defaultValue: "לא ניתן להכין חיפוש בספר זה. יש להמתין לטעינת הספרייה ולנסות שוב."
+                )
+                return
+            }
+            // The original action owns submission. Clear only this preparation
+            // before its synchronous selection changes invalidate input owners.
+            self.searchBookResolutionID = nil
+            self.searchBookResolutionTask = nil
+            self.isSearching = false
+            self.searchInBook(item)
+        }
+    }
+
+    private func catalogSearchBook(from item: SearchResultItem, backend: BackendID) -> BooksData? {
+        let manager = LibraryDataManager.shared
+        guard manager.isDataLoaded, manager.loadedBackendID == backend,
+              manager.loadedBackendGeneration == BackendCoordinator.shared.generation,
+              let locator = item.backendLocator, locator.backend == backend,
+              let book = resolveBook(from: item),
+              let catalogBook = manager.booksById[book.id],
+              let scopedLocator = catalogBook.backendLocator,
+              scopedLocator.backend == backend,
+              scopedLocator.workKey == locator.workKey else { return nil }
+        return catalogBook
     }
 
     func openResult(_ item: SearchResultItem, using manager: iOSNavigationManager) {
@@ -785,12 +846,19 @@ final class UnifiedSearchSessionController {
     // MARK: - Original continuation observation (no provider/cache replacement)
 
     private var originalBackendIsBusy: Bool {
+        if searchBookResolutionTask != nil { return true }
         if isSefaria { return searchViewModel.map { $0.isSearching || $0.isLoadingMoreBackendResults } ?? false }
         if scope == .zayit { return isPreparingZayitSearch || zayitSession.model.isLoading || zayitSession.model.isLoadingMore }
         return otzaria.isSearching || otzaria.isLoadingMore
     }
 
     private func nativeContinuationInputChanged() {
+        if let task = searchBookResolutionTask {
+            task.cancel()
+            searchBookResolutionTask = nil
+            searchBookResolutionID = nil
+            isSearching = false
+        }
         #if os(iOS)
         nativeSearchContinuation.originalInputDidChange()
         #endif
