@@ -1,0 +1,21 @@
+{
+  "available_bytes": 16110292992,
+  "estimate_incremental_bytes": 536870912,
+  "manager": "/Users/m1/.local/share/mac-storage/mac_storage.py",
+  "manager_sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "margin_bytes": 4294967296,
+  "peer_reserved_bytes": 0,
+  "peers": [],
+  "plan": {
+    "derived": "/Users/m1/caches/managed/derived/335cc68d06336a275ca0319b",
+    "job_key": "335cc68d06336a275ca0319b",
+    "package_key": "5cee50dc03c3d378d232f501",
+    "packages": "/Users/m1/caches/managed/packages/5cee50dc03c3d378d232f501",
+    "profile": "core-book-page-ownership-native-native03-baseline-active-page",
+    "project": "Maktabah-Otzaria",
+    "sources": "/Users/m1/caches/managed/sources/335cc68d06336a275ca0319b",
+    "workspace": "/Users/m1/builds/otz-search-book-page-ownership-9227dcfc/source",
+    "workspace_lock_key": "61abf557da6c6fdfd364edfe.workspace.lock"
+  },
+  "required_bytes": 4831838208
+}

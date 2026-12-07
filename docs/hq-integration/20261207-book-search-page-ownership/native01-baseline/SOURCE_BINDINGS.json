@@ -1,0 +1,265 @@
+{
+  "bindings": [
+    {
+      "bytes": 5237,
+      "capture": "source-original/Source/Features/Search/ViewModel/SearchViewModel.swift",
+      "git_blob": "2c4283bd58af31cb17d081e7e549cef6b8ce22e1",
+      "kind": "complete original file",
+      "path": "Source/Features/Search/ViewModel/SearchViewModel.swift",
+      "sha256": "5a4814d73b7620e566a24d85d1c72634b68470290fdbdfd58f01e67476083bcd"
+    },
+    {
+      "bytes": 14635,
+      "capture": "source-original/Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "git_blob": "8509ba91ee68411ab4347cee994f2df7a3898079",
+      "kind": "complete original file",
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "sha256": "21340c25760da56e2b341fbe3c7dfd371e3440dfae44350b513feafa150bea6d"
+    },
+    {
+      "bytes": 729,
+      "capture": "source-original/Source/Core/SearchEngine/SearchMode.swift",
+      "git_blob": "60e757d67309fcee32f4818178a739b1c8630f3b",
+      "kind": "complete original file",
+      "path": "Source/Core/SearchEngine/SearchMode.swift",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "bytes": 9858,
+      "capture": "source-original/Source/ChavrusaText/SearchContinuation/OriginalSearchPageLedger.swift",
+      "git_blob": "5d5d8c96d19a7261b85df3c69d6f6c3d887faf00",
+      "kind": "complete original file",
+      "path": "Source/ChavrusaText/SearchContinuation/OriginalSearchPageLedger.swift",
+      "sha256": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d"
+    },
+    {
+      "bytes": 32908,
+      "capture": "source-original/Source/LibraryBackend/LibraryBackendModels.swift",
+      "git_blob": "3c121c137f133fbeae5ef9548e2ad369a84273ff",
+      "kind": "complete original file",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    },
+    {
+      "bytes": 169,
+      "kind": "verbatim original declaration",
+      "marker": "enum LibrarySearchMode:",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "906359ef55cfe31a478cd78ef465fb8370f4218af5d16364d4932402e8ba56fc"
+    },
+    {
+      "bytes": 155,
+      "kind": "verbatim original declaration",
+      "marker": "enum LibrarySearchMatchMode:",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "e0ce40eb3c5555c9836e4f411ca06b3dece6ce6d1c5ac185cf95f7e893d51be2"
+    },
+    {
+      "bytes": 175,
+      "kind": "verbatim original declaration",
+      "marker": "enum LibrarySearchSortOrder:",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "cc0e4363df50911b118d61940d0c626f7c062e6ff6e505827acdae1eb25a5a86"
+    },
+    {
+      "bytes": 285,
+      "kind": "verbatim original declaration",
+      "marker": "struct LibrarySearchOptions:",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "51c39ec6753d0a0e15aba71d5fce41f583ede9af0d648d25212a8935fac6b5c1"
+    },
+    {
+      "bytes": 368,
+      "kind": "verbatim original declaration",
+      "marker": "struct LibrarySearchHit:",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "0dd35c5645f98404db34142b67cc1b908daea1f72873965a82820ec135675b79"
+    },
+    {
+      "bytes": 452,
+      "kind": "verbatim original declaration",
+      "marker": "struct LibrarySearchPage:",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "d8378be1b18b5c35d0d4163b06e030778132af81c00f17870f9fa4749cd252a5"
+    },
+    {
+      "bytes": 2710,
+      "kind": "verbatim original declaration",
+      "marker": "public struct BackendPaginationState:",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "9e2b0131be90081f8e5a214acc145982ba6ecb6935d94873a79be1317df83224"
+    },
+    {
+      "bytes": 1979,
+      "kind": "verbatim original declaration",
+      "marker": "enum LibraryBackendError:",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "b9bb02d38e20258311b332d754a8eb714934e4d4955dc1e871abf505d9e6fe40"
+    },
+    {
+      "bytes": 378,
+      "kind": "verbatim original declaration",
+      "marker": "struct LibrarySearchRequest:",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "c95080db0fc9a403ec6580e3d958707cc4f217c6cec116bedbaf1d43baa6056e"
+    },
+    {
+      "bytes": 40192,
+      "capture": "source-original/Source/LibraryBackend/BackendCoordinator.swift",
+      "git_blob": "9a9c14eb01cd68814e06d475da04fc22c8093e91",
+      "kind": "complete original file",
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+    },
+    {
+      "bytes": 304,
+      "kind": "verbatim original declaration",
+      "marker": "func search(_ request: LibrarySearchRequest)",
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "sha256": "3f99c9ab496dc28235c2d83869c4478fd977a62ea87a361ab1ef7491995326ab"
+    },
+    {
+      "bytes": 197,
+      "kind": "verbatim original declaration",
+      "marker": "private func validate(_ requestGeneration:",
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "sha256": "62f714a83f0a300668102155463a1f9ad6f019f1ada1ceb618da95bb45083fee"
+    },
+    {
+      "bytes": 548,
+      "kind": "verbatim original declaration",
+      "marker": "private func perform<T: Sendable>",
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "sha256": "93a447f37e6c6a83f96ab3fa97fc0ae3f16006d888d69efc6a7ae29a53d0f22c"
+    },
+    {
+      "bytes": 874,
+      "kind": "verbatim original declaration",
+      "marker": "func withExclusiveResourceUpdate<Result>",
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "sha256": "67ec65dfc0fb98eabb437d0286f2dd625c7c86136c50a645c2cfb6bf589dd116"
+    },
+    {
+      "bytes": 16723,
+      "capture": "source-original/Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "git_blob": "92d69dceb72dc58ff2de64b1af312202bcbd56a3",
+      "kind": "complete original file",
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "sha256": "daf836211e166d1aa9584eade9a7ff60fe2ef7b3b9a75256b6acf2e9b9f22b5a"
+    },
+    {
+      "bytes": 1478,
+      "kind": "verbatim original declaration",
+      "marker": "static func genericSearchScope(",
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "sha256": "f76d9af6e147079fd9075cfbb662441c9d0c2f9b66d4caf03ae03f6b86461b9e"
+    },
+    {
+      "bytes": 439,
+      "kind": "verbatim original declaration",
+      "marker": "nonisolated static var usesGenericModels:",
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "sha256": "ccf90fcb9bb4c62015fcb40f89bf006741a4489ee3667116ebf97399988b8cba"
+    },
+    {
+      "bytes": 6004,
+      "capture": "source-original/Source/Features/Reader/iOS/Toolbar/iOSBookSearchView.swift",
+      "git_blob": "b1c1b4a1c0b7d5ad24cf3425142e4f76afcd1a56",
+      "kind": "complete original file",
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSBookSearchView.swift",
+      "sha256": "580ee709da51687a8f8bf6bf44c25db594784985b3e2bb3a3eaeb7367982ab90"
+    },
+    {
+      "bytes": 7508,
+      "capture": "source-original/Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift",
+      "git_blob": "875b36bd84ca95ec7525961eb0d12082b7902937",
+      "kind": "complete original file",
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift",
+      "sha256": "c1b6cba3cc07597dfb498be9830c82e5014c695db94df21b56bc2cbd359b505f"
+    },
+    {
+      "bytes": 14504,
+      "capture": "source-original/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "git_blob": "65878825739ffe9208116a379a00f3deecc33430",
+      "kind": "complete original file",
+      "path": "Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "sha256": "c74c2d2ab01321f0bbfcb2fefe61a07b370637ab50a7fa782c537e5648d61a41"
+    },
+    {
+      "bytes": 2403,
+      "capture": "source-original/Source/Features/Search/ViewModel/Extensions/Search+Observers.swift",
+      "git_blob": "699b57ae1060ed66cd4b3c8e245a089507706062",
+      "kind": "complete original file",
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Observers.swift",
+      "sha256": "bc26d24c27aff4160a2df7805d05af872a6dfb5e89fb11cdd046e55b3cea3f3b"
+    }
+  ],
+  "compiled": [
+    {
+      "bytes": 9958,
+      "path": "Boundary.swift",
+      "sha256": "f6bc063f0b246d3ce4faa4cf4daf236e8ea05662066b820e945bfaa2ad77ddf3"
+    },
+    {
+      "bytes": 11797,
+      "path": "Cases.swift",
+      "sha256": "ac7c874dc9cf24d9ed52e661698e0bae714ea85e15b814879dd4af978cb9656d"
+    },
+    {
+      "bytes": 6698,
+      "path": "OriginalModels.swift",
+      "sha256": "ec4100e8f1206ee445816baff816533ee8a72ae1e4b6c93dad0a347822d1c5d7"
+    },
+    {
+      "bytes": 9858,
+      "path": "OriginalSearchPageLedger.swift",
+      "sha256": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d"
+    },
+    {
+      "bytes": 14635,
+      "path": "Search+Execution.swift",
+      "sha256": "21340c25760da56e2b341fbe3c7dfd371e3440dfae44350b513feafa150bea6d"
+    },
+    {
+      "bytes": 729,
+      "path": "SearchMode.swift",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "bytes": 5237,
+      "path": "SearchViewModel.swift",
+      "sha256": "5a4814d73b7620e566a24d85d1c72634b68470290fdbdfd58f01e67476083bcd"
+    }
+  ],
+  "complete_product_files": [
+    "Source/Features/Search/ViewModel/SearchViewModel.swift",
+    "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+    "Source/Core/SearchEngine/SearchMode.swift",
+    "Source/ChavrusaText/SearchContinuation/OriginalSearchPageLedger.swift"
+  ],
+  "controls": [
+    {
+      "bytes": 6175,
+      "path": "Boundary.swift",
+      "sha256": "a0bb3d42cc92af5dbb1bf44bcfb905bcdfc01680ce05cef020f306ee0691cd40"
+    },
+    {
+      "bytes": 11797,
+      "path": "Cases.swift",
+      "sha256": "ac7c874dc9cf24d9ed52e661698e0bae714ea85e15b814879dd4af978cb9656d"
+    },
+    {
+      "bytes": 10035,
+      "path": "run_controls.py",
+      "sha256": "f764d8a7912dfa65d00b1f8290ac5a1e1ea492e19fbd0dd76b41fdd8ed3355aa"
+    }
+  ],
+  "ports": [
+    "provider rows and scheduling",
+    "library catalogue fixture",
+    "row DTO mapping",
+    "native scanner disabled",
+    "UI notifications absent"
+  ],
+  "revision": "552ec1d1caed70ea122f296eeb25d570a5d50602"
+}

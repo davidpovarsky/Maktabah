@@ -1,0 +1,21 @@
+{
+  "assertions" : 7,
+  "cases" : 1,
+  "failed" : 1,
+  "fullAppUI" : "NOT_RUN",
+  "nativeProviders" : "BOUNDARY_PORTS",
+  "passed" : 0,
+  "results" : [
+    {
+      "failures" : [
+        "failed fresh initial request cannot leave a prior generation continuation",
+        "failure cannot skip to an old page without the first page"
+      ],
+      "name" : "failed fresh submission cannot reuse the prior search cursor",
+      "observations" : [
+
+      ],
+      "passed" : false
+    }
+  ]
+}

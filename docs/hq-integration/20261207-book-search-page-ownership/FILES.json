@@ -1,0 +1,200 @@
+{
+  "files": [
+    {
+      "bytes": 2169,
+      "path": "ACCEPTANCE.json",
+      "sha256": "5c71cc5075618422a788b0cf8a012c45e458a7e81463c9a2acb9a77898c1a918"
+    },
+    {
+      "bytes": 17992,
+      "path": "CAPTURED_INPUTS.json",
+      "sha256": "9b903767864f0e70245895a9239c5087d10e119dc39ae4005ecfa5bc80c1d288"
+    },
+    {
+      "bytes": 6174,
+      "path": "HANDOFF.md",
+      "sha256": "2e194933f826237a15ffbd4b2446a612c95a4706e92f336b4a745bc1becb99c2"
+    },
+    {
+      "bytes": 2741,
+      "path": "INDEPENDENT_REVIEW.json",
+      "sha256": "80db32c9e29b61579dd6f076f74b162e1e06853ae28b3bd855f7e5d513cc04a5"
+    },
+    {
+      "bytes": 735,
+      "path": "PRESERVATION_ADMISSION.json",
+      "sha256": "b667f6fe03cef8e65ed8b93c08a85daec6f81fa2ea93309f801f07ad07383c0d"
+    },
+    {
+      "bytes": 1541,
+      "path": "PROVENANCE.json",
+      "sha256": "563726b544ca6dee71fd7af49e7cdb69b11a37dab2ace942254293fe0312acfa"
+    },
+    {
+      "bytes": 212895,
+      "path": "captured-inputs.tar.gz",
+      "sha256": "68434c273f2b173af679b447811a68af5924ebaa5ae204856ec3bddf710e2725"
+    },
+    {
+      "bytes": 931,
+      "path": "native01-baseline/ADMISSION.json",
+      "sha256": "6bcb39e78ff91112f0cacf66ec3190a68d056e845f74bddbf05e17e859e59a7e"
+    },
+    {
+      "bytes": 1189,
+      "path": "native01-baseline/COMMAND.json",
+      "sha256": "a3252c9c2d613d344d732c38536f6c0cc693dc198688081437966480d7d6af99"
+    },
+    {
+      "bytes": 4714,
+      "path": "native01-baseline/RESULT.json",
+      "sha256": "05d8a9ff484051894c785991aab7294aa08e15933e9e1e154fa142450237b837"
+    },
+    {
+      "bytes": 10600,
+      "path": "native01-baseline/SOURCE_BINDINGS.json",
+      "sha256": "9020efb7cda1fc097766ff048c2ded4a8eb48c4eb653f2776382662f78465c2b"
+    },
+    {
+      "bytes": 0,
+      "path": "native01-baseline/compile.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "native01-baseline/compile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "native01-baseline/runtime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3952,
+      "path": "native01-baseline/runtime.stdout.json",
+      "sha256": "730af6a17abbbdb53b207bf427ca2af059714605d1916a46ae090c830484f342"
+    },
+    {
+      "bytes": 945,
+      "path": "native02-baseline-fresh-initial/ADMISSION.json",
+      "sha256": "478e334332c0037483a6f9f490cad4b4603afb0fe196583346dadbb8d16512a2"
+    },
+    {
+      "bytes": 1315,
+      "path": "native02-baseline-fresh-initial/COMMAND.json",
+      "sha256": "08102a152d0463317b48c9e98e35e4375add818f28c941945110beec6418a888"
+    },
+    {
+      "bytes": 1264,
+      "path": "native02-baseline-fresh-initial/RESULT.json",
+      "sha256": "430f96ef626dfe88265dfda25b6b93743dc6d69a41766baa16edf2aafcc9dd6a"
+    },
+    {
+      "bytes": 10600,
+      "path": "native02-baseline-fresh-initial/SOURCE_BINDINGS.json",
+      "sha256": "61bba60894f6b42e568781bc3e6997161a402f6bedb4f0b3d82e260028fb9442"
+    },
+    {
+      "bytes": 0,
+      "path": "native02-baseline-fresh-initial/compile.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "native02-baseline-fresh-initial/compile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "native02-baseline-fresh-initial/runtime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 490,
+      "path": "native02-baseline-fresh-initial/runtime.stdout.json",
+      "sha256": "b8410311a9aab2f75d04d2671ae162f890a6ede416548c49f9da896a578ac262"
+    },
+    {
+      "bytes": 943,
+      "path": "native03-baseline-active-page/ADMISSION.json",
+      "sha256": "56bc876e8fc0b7f2c9870b126804bb02eeb209cdb334978afbc3e74b3780076e"
+    },
+    {
+      "bytes": 1297,
+      "path": "native03-baseline-active-page/COMMAND.json",
+      "sha256": "46fc8ccb5d370aa4dcd780b8eeb3eb0fdf38aa1ab01518684e79d6854e4fa57d"
+    },
+    {
+      "bytes": 1322,
+      "path": "native03-baseline-active-page/RESULT.json",
+      "sha256": "68f82cefdad81163f7f8a73395bcad36195168d87c68d3f4390acad480f3b190"
+    },
+    {
+      "bytes": 10600,
+      "path": "native03-baseline-active-page/SOURCE_BINDINGS.json",
+      "sha256": "5bf2a59b5848bf7a18f16d5e087f01d9e1df206bd69c6af7bdd4687c460c1201"
+    },
+    {
+      "bytes": 0,
+      "path": "native03-baseline-active-page/compile.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "native03-baseline-active-page/compile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "native03-baseline-active-page/runtime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 553,
+      "path": "native03-baseline-active-page/runtime.stdout.json",
+      "sha256": "fad7d03e805ad89a7d82dddf23cf11f2dddb0e8d5380d2004167d805bf396236"
+    },
+    {
+      "bytes": 928,
+      "path": "native04-fixed/ADMISSION.json",
+      "sha256": "cdd0b7d28a1f87b33d8ff9b5d79b310896fbf3f7ed8dcc7f3f50cf51b7c2906d"
+    },
+    {
+      "bytes": 1162,
+      "path": "native04-fixed/COMMAND.json",
+      "sha256": "e19f49c6a225aeb8409a564ad098019e5e1a0731d37389cccb56ba7d9a74ce5d"
+    },
+    {
+      "bytes": 3338,
+      "path": "native04-fixed/RESULT.json",
+      "sha256": "991b309e00f790a654a3523325e2bfbd0661066b30ecf1e0cd3775fbabeb3751"
+    },
+    {
+      "bytes": 10600,
+      "path": "native04-fixed/SOURCE_BINDINGS.json",
+      "sha256": "da6c2e0e649559f9c530c636b771c373252e24012186910ec378a52921ecf099"
+    },
+    {
+      "bytes": 0,
+      "path": "native04-fixed/compile.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "native04-fixed/compile.stdout.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "native04-fixed/runtime.stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2699,
+      "path": "native04-fixed/runtime.stdout.json",
+      "sha256": "04c9e1f4a4db1e8912ea5df6eb3cc058a37f39ba7d2dc08c90dced81fee032b9"
+    }
+  ],
+  "total_bytes": 313689
+}

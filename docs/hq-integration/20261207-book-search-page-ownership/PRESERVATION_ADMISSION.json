@@ -1,0 +1,18 @@
+{
+  "available_bytes": 15946096640,
+  "estimate_incremental_bytes": 8388608,
+  "margin_bytes": 4294967296,
+  "peer_count": 0,
+  "plan": {
+    "derived": "/Users/m1/caches/managed/derived/622b4fdeb8fb5061814f59f6",
+    "job_key": "622b4fdeb8fb5061814f59f6",
+    "package_key": "5cee50dc03c3d378d232f501",
+    "packages": "/Users/m1/caches/managed/packages/5cee50dc03c3d378d232f501",
+    "profile": "core-book-page-proof-preservation",
+    "project": "Maktabah-Otzaria",
+    "sources": "/Users/m1/caches/managed/sources/622b4fdeb8fb5061814f59f6",
+    "workspace": "/Users/m1/builds/otz-search-book-page-ownership-9227dcfc/source",
+    "workspace_lock_key": "61abf557da6c6fdfd364edfe.workspace.lock"
+  },
+  "required_bytes": 4303355904
+}

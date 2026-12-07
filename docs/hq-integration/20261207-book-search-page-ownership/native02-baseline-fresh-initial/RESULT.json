@@ -1,0 +1,35 @@
+{
+  "compile": "PASS",
+  "compile_exit_code": 0,
+  "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "controls": {
+    "assertions": 7,
+    "cases": 1,
+    "failed": 1,
+    "fullAppUI": "NOT_RUN",
+    "nativeProviders": "BOUNDARY_PORTS",
+    "passed": 0,
+    "results": [
+      {
+        "failures": [
+          "failed fresh initial request cannot leave a prior generation continuation",
+          "failure cannot skip to an old page without the first page"
+        ],
+        "name": "failed fresh submission cannot reuse the prior search cursor",
+        "observations": [],
+        "passed": false
+      }
+    ]
+  },
+  "duration_seconds": 9.219,
+  "free_after_bytes": 17423224832,
+  "full_app_ui": "NOT_RUN",
+  "native_provider_execution": "NOT_RUN",
+  "raw_evidence": "/Users/m1/builds/otz-search-book-page-ownership-9227dcfc/native02-baseline-fresh-initial",
+  "runtime": "FAIL",
+  "runtime_exit_code": 1,
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+  "selected_case": "failed fresh submission cannot reuse the prior search cursor",
+  "source_revision": "552ec1d1caed70ea122f296eeb25d570a5d50602",
+  "status": "RUNTIME_FAILED"
+}
