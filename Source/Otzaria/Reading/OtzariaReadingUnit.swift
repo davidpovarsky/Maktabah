@@ -105,12 +105,37 @@ extension ReaderViewModel {
             return
         }
 
+        let bookLocator = currentBook.backendLocator
+        guard bookLocator == nil || bookLocator?.backend == .otzaria else { return }
+        let destination = currentDestination
         let anchorLineIndex = currentContentId
         otzariaUnitMode = mode
+        guard self.currentBook === currentBook,
+              currentBook.backendLocator == bookLocator,
+              OtzariaBackendActivation.isActive else { return }
 
         OtzariaFileLogger.shared.log(
             "[ReaderViewModel] set unit mode bookId=\(currentBook.id) mode=\(mode.storageValue) anchorLineIndex=\(anchorLineIndex)"
         )
+
+        if let bookLocator {
+            // Keep the original qualified destination, including an in-flight
+            // navigation target. The original loader owns cancellation, the
+            // selected edition and publication consumed by Study.
+            if let destination,
+               destination.sectionLocator.backend == bookLocator.backend,
+               destination.sectionLocator.workKey == bookLocator.workKey,
+               destination.focusLocator.map({
+                   $0.backend == bookLocator.backend && $0.workKey == bookLocator.workKey
+               }) ?? true {
+                loadBackendContent(destination)
+            } else {
+                // Qualified IDs belong to the original registry, not raw
+                // Otzaria line indices. Reuse its existing resolution path.
+                fetchContentById(anchorLineIndex)
+            }
+            return
+        }
 
         guard let content = bookConnection.getContent(
             bkid: String(currentBook.id),

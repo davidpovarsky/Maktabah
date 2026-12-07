@@ -1,0 +1,22 @@
+{
+  "remote": "ref: refs/heads/main\tHEAD\n4203de5fd77beb119e5826e039be1a61325f7be0\tHEAD\n",
+  "upstreamSHA": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "localMergeBase": {
+    "exit": 255,
+    "value": "",
+    "stderr": "error: Could not read eac633bc469859573fdaaf7029d0a6ae68c21817\nerror: could not parse commit eac633bc469859573fdaaf7029d0a6ae68c21817\n"
+  },
+  "Source/Features/Reader/ViewModel/ReaderViewModel.swift": {
+    "classification": "UPSTREAM_OWNED",
+    "bytes": 7939,
+    "sha256": "8b53314c05ab68443140d4a0b3047f41bdc10d9ef9be96461e030a49c81becbb",
+    "upstreamURL": "https://raw.githubusercontent.com/bismillah-100/Maktabah/4203de5fd77beb119e5826e039be1a61325f7be0/Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+    "snapshot": "upstream-ReaderViewModel.swift",
+    "hasDownstreamPredicate": false
+  },
+  "Source/Otzaria/Reading/OtzariaReadingUnit.swift": {
+    "classification": "DOWNSTREAM_OWNED",
+    "upstreamStatus": 404,
+    "upstreamURL": "https://raw.githubusercontent.com/bismillah-100/Maktabah/4203de5fd77beb119e5826e039be1a61325f7be0/Source/Otzaria/Reading/OtzariaReadingUnit.swift"
+  }
+}
