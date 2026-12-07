@@ -1,0 +1,23 @@
+{
+  "argv": [
+    "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+    "test",
+    "--scratch-path",
+    "/Users/m1/builds/otz-hanlin-structured-mac1-e4c21e0a/native01/scratch",
+    "-j",
+    "1",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "--filter",
+    "OtzariaHanlinStructuredAnswerTests"
+  ],
+  "boundary": "Whole original app persistence owner, exact complete stateless input projector and host lifetime admission; original ContentLimits declaration; actual original SDK contracts/data only. No original Session execution, model provider, A2UI processor/renderer, iOS UI, full app, SDK Release or signing acceptance.",
+  "cwd": "/Users/m1/builds/otz-hanlin-structured-mac1-e4c21e0a/controls-prepared02/package",
+  "environment": {
+    "CLANG_MODULE_CACHE_PATH": "/Users/m1/builds/otz-hanlin-structured-mac1-e4c21e0a/native01/clang-cache",
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "TMPDIR": "/Users/m1/builds/otz-hanlin-structured-mac1-e4c21e0a/native01/tmp"
+  },
+  "maximum_seconds": 600,
+  "source_sha256": "2ca229d6f32a56342d3553134ec3a65ab8ce4fbc39d9c9d3e28f5c574f4cb080"
+}

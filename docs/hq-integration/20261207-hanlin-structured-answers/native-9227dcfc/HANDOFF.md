@@ -1,0 +1,11 @@
+# Native structured-answer controls — 7 December 2026
+
+Actual Mac1 native04 ran at13:01:13–13:01:50 UTC under original mac-storage plan, workspace flock and bounded lease. All25 expected XCTest methods passed,0 failures and0 warning lines. The Swift6 driver used strict-concurrency=complete and the original SDK50b69740252c519d46a46ec0e766b17cf25c8064 declarations.
+
+Candidate fixture source9f9b6ade8a91a4239383dc85dd69d92ff10a42d6 preserves product507b3f6bc93f3451962265d05140f7c96823049d unchanged.68 of69 prepared inputs remain byte-identical; the one changed fixture uses original HanlinObject instead of a Swift Dictionary. The same25 assertions and actual original canonical JSON decoder remain. Earlier native01 failed before compilation because resolving the Swift symlink changed its driver to swift-frontend; f129fa4 fixes only lexical invocation. Native02 failed before any test because mac-storage build is specifically an xcodebuild wrapper. Native03 actually compiled original modules, then failed at two fixture dictionary type errors. Their raw failures remain alongside the successful result. An initial reprepare selected the source packet instead of the contract packet; the unchanged expected hash refused it before creating prepared inputs. The correct original committed contract packet was then reused.
+
+Native04 executes the complete original app persistence owner, exact complete stateless interaction projector and host lifetime admission, and original SDK contracts/data and ContentLimits. It verifies original64-run bounds, early failures, UTF-8 recovery, real disk reopen, namespace/conversation ownership, canonical run addresses and resolved follow-up envelopes. It does not execute the original AgentSession, model provider, A2UI processor or renderer, UIKit view, full SDK/app, signing or distribution. Those gates remain open. No mocked lifecycle replaces an original product implementation.
+
+Source input SHA256:2dee48b2fec6ecbb0ba30675d628d0c289a2e156a779589ee529f9b93589b8d5.
+Raw test log SHA256:9e935cfd70b6a8f47bfd73b8aff35fa0e85eb344b0e15d22504fceef6676621a.
+Background job:job_c06518f859ca; terminal0, child cleared and growth0. Original0.5GiB forecast+4GiB OS margin retained. Native03 job4f479fb56c6c terminal1 retained. New branch:otz/hanlin-structured-acceptance-9227dcfc.
