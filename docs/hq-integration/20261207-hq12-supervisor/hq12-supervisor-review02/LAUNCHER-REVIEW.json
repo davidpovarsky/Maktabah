@@ -1,0 +1,14 @@
+{
+  "scope": "READ_ONLY_CONTROLLER_REVIEW_NOT_EXECUTED",
+  "watcher_sha256": "7f5567c0472baa03eafbda11ed1641f6c9e9883ccad6cfa36a39edcb8de7be9a",
+  "coordinator_template_sha256": "03281de83c39b6082ca6605223d8ddcc7cf19fc532962570916221aa5ef1c234",
+  "watcher_diff_sha256": "b2c647af2dc205d7a2ec0aaac153298b5de613350416de9212b8b9baab3c4eea",
+  "coordinator_diff_sha256": "986d414becc8045004461b32622bb0bac0a92c8a1e03d00406a4b1fd609559b4",
+  "all_original_coordinator_functions_unchanged": true,
+  "original_watcher_no_native_condition_unchanged": true,
+  "initial_growth_bytes": 5368709120,
+  "compiler_growth_bytes": 10737418240,
+  "margin_bytes": 4294967296,
+  "supervisor_sha256": "8f71bb440245c9e65cdeb58424ed9992665e1772aeb66701e9a1c091e2b139ad",
+  "final_spec": "PENDING_ORIGINAL_SOURCE_PREPARATION"
+}
