@@ -6,14 +6,24 @@
       "sha256": "5c71cc5075618422a788b0cf8a012c45e458a7e81463c9a2acb9a77898c1a918"
     },
     {
+      "bytes": 10335,
+      "path": "ARCHIVE_MANIFEST.json",
+      "sha256": "af348473dbf9827fb599a346483046aad3b1614ef799c1045890899f9da3df98"
+    },
+    {
+      "bytes": 2351,
+      "path": "ARCHIVE_RESULT.json",
+      "sha256": "af2ec5384d485776d9ff0ec09a5464e868ade92139fe9ae4c68c620925e267da"
+    },
+    {
       "bytes": 17992,
       "path": "CAPTURED_INPUTS.json",
       "sha256": "9b903767864f0e70245895a9239c5087d10e119dc39ae4005ecfa5bc80c1d288"
     },
     {
-      "bytes": 6174,
+      "bytes": 6613,
       "path": "HANDOFF.md",
-      "sha256": "2e194933f826237a15ffbd4b2446a612c95a4706e92f336b4a745bc1becb99c2"
+      "sha256": "ef777f52cdc4ed5529f1adee55894afcb56b2f413c9c5bea70851ebb1fe5e296"
     },
     {
       "bytes": 2741,
@@ -196,5 +206,5 @@
       "sha256": "04c9e1f4a4db1e8912ea5df6eb3cc058a37f39ba7d2dc08c90dced81fee032b9"
     }
   ],
-  "total_bytes": 313689
+  "total_bytes": 326814
 }

@@ -1,0 +1,59 @@
+{
+  "admission": {
+    "estimate_incremental_bytes": 9134204,
+    "free_bytes": 11844055040,
+    "margin_bytes": 4294967296,
+    "peer_count": 0,
+    "required_bytes": 4304101500
+  },
+  "bytes": 244709,
+  "free_after_bytes": 13182283776,
+  "get": {
+    "command": [
+      "/opt/homebrew/bin/python3.12",
+      "/Users/m1/.local/bin/archive-object.py",
+      "get",
+      "--remote",
+      "evidence/Maktabah-Otzaria/conv-9227dcfc3ed74da0baa2c7a3511287d1/core-search/book-search-page-76d6c10a-acceptance.tar.gz",
+      "--sha256",
+      "bddff617b5bdff873cd9c4cc47fe5d17386fe3381eb3d35bd427923292af7850",
+      "--dest",
+      "/Users/m1/builds/otz-search-book-page-ownership-9227dcfc/archive01/restored/book-search-page-76d6c10a-acceptance.tar.gz"
+    ],
+    "duration_seconds": 4.051,
+    "groupWasOpenAfterParent": false,
+    "processGroup": 51155,
+    "returncode": 0,
+    "timedOut": false
+  },
+  "localDeleted": false,
+  "members": 46,
+  "original_source_unchanged": true,
+  "product_commit": "76d6c10a11d34a42c3d4dcf58e698e75346b2443",
+  "put": {
+    "command": [
+      "/opt/homebrew/bin/python3.12",
+      "/Users/m1/.local/bin/archive-object.py",
+      "put",
+      "--category",
+      "evidence",
+      "--subpath",
+      "Maktabah-Otzaria/conv-9227dcfc3ed74da0baa2c7a3511287d1/core-search",
+      "--source",
+      "/Users/m1/builds/otz-search-book-page-ownership-9227dcfc/archive01/book-search-page-76d6c10a-acceptance.tar.gz"
+    ],
+    "duration_seconds": 7.571,
+    "groupWasOpenAfterParent": false,
+    "processGroup": 50943,
+    "returncode": 0,
+    "timedOut": false
+  },
+  "remote": "dev_archive_crypt:evidence/Maktabah-Otzaria/conv-9227dcfc3ed74da0baa2c7a3511287d1/core-search/book-search-page-76d6c10a-acceptance.tar.gz",
+  "restored_archive": "/Users/m1/builds/otz-search-book-page-ownership-9227dcfc/archive01/restored/book-search-page-76d6c10a-acceptance.tar.gz",
+  "restored_members_verified": 46,
+  "restored_tree": "/Users/m1/builds/otz-search-book-page-ownership-9227dcfc/archive01/restored/tree",
+  "sha256": "bddff617b5bdff873cd9c4cc47fe5d17386fe3381eb3d35bd427923292af7850",
+  "source": "/Users/m1/builds/otz-search-book-page-ownership-9227dcfc/archive01/book-search-page-76d6c10a-acceptance.tar.gz",
+  "source_commit": "8043a26e6c4a331d20a5038ecd4c1045f66737b3",
+  "status": "ENCRYPTED_PUT_READBACK_RESTORE_VERIFIED"
+}
