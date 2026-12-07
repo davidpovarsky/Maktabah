@@ -1,0 +1,1528 @@
+{
+  "path": "RAW-NATIVE-CUSTODY.tar.gz",
+  "bytes": 2085174,
+  "sha256": "bc364997d7ad690d696afe92ecacf93d01be976aacc1ba62df8cedccc52bd810",
+  "members": [
+    {
+      "path": "native01/ADMISSION01.json",
+      "bytes": 2426,
+      "sha256": "b875985de3b6543231fdcd98bcad08491412017b065858dc68c97b63b65189bf"
+    },
+    {
+      "path": "native01/ADMITTED01.json",
+      "bytes": 338,
+      "sha256": "67e0a227e8bb0139b0cbf8e8209ba9e05be2e27e8cb5de80c118628adc9e966f"
+    },
+    {
+      "path": "native01/IMMUTABLE-GIT-INPUT.tar",
+      "bytes": 256000,
+      "sha256": "94e17fef6fa3f484d93a9dad8886b666c64e0c0c05ecb6d1dc04082309b3b8c9"
+    },
+    {
+      "path": "native01/NATIVE-COMMAND01.json",
+      "bytes": 437,
+      "sha256": "47e424d8e1e82c3bf3965bf5195b7d498ce85650740b568dddcc2f86a3ca3f8a"
+    },
+    {
+      "path": "native01/NATIVE-CONTROLLER01.json",
+      "bytes": 409,
+      "sha256": "e99109b0439d6828ed19b5e8dbc0e16cdab5bc68d881d208f4043c79b686a241"
+    },
+    {
+      "path": "native01/NATIVE-SUPERVISOR01.py",
+      "bytes": 9363,
+      "sha256": "64f12b7e23fed4994de43926ebf9098b48a01b236e7ce4e7b95f10e6e0df259c"
+    },
+    {
+      "path": "native01/SOURCE-CUSTODY.json",
+      "bytes": 13603,
+      "sha256": "cf2be7c71755f043548a0fad82f2d354c3136461064dac213a2baefe39ca2be4"
+    },
+    {
+      "path": "native01/native-controller01.stderr",
+      "bytes": 1449,
+      "sha256": "be9fbdf5dbc352867b0b082668e585b8079430d8ba76a20aed38a16e22235cca"
+    },
+    {
+      "path": "native01/native-controller01.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native02/ADMISSION02.json",
+      "bytes": 2428,
+      "sha256": "019af5a03d9277368bba8873eacaa4e10810edf0ec3dd590fab189e6e4365fd8"
+    },
+    {
+      "path": "native02/ADMITTED02.json",
+      "bytes": 338,
+      "sha256": "1ecdc80e124e92857b809599d16f09d4404e8ec870e8fc3731bf6044a7578736"
+    },
+    {
+      "path": "native02/IMMUTABLE-GIT-INPUT.tar",
+      "bytes": 276480,
+      "sha256": "50ae5dd7dcc9f7f147983c1a0d6db8b5ed8f6c8dc46f1421fbdc83beb2a3044f"
+    },
+    {
+      "path": "native02/NATIVE-COMMAND02.json",
+      "bytes": 437,
+      "sha256": "b0852e8224bc6af964a62dda334ab8099bc126555388870a70222297e1ea77e8"
+    },
+    {
+      "path": "native02/NATIVE-CONTROLLER02.json",
+      "bytes": 703,
+      "sha256": "38e1c7a995ca3a89c52f10d7d77241041b37eccbd5e2d3fbdf544ad154d6e2d6"
+    },
+    {
+      "path": "native02/NATIVE-SUPERVISOR02.py",
+      "bytes": 9407,
+      "sha256": "5384ab5f031daec33c926612732b7f432ce9ac7a4b33facfa193467e1483a4be"
+    },
+    {
+      "path": "native02/SOURCE-CUSTODY.json",
+      "bytes": 15409,
+      "sha256": "4f464fd166c4d3d61defb3229d1ee303e96cc0b9688df29f07dff2b42b7ed699"
+    },
+    {
+      "path": "native02/STAGE02.py",
+      "bytes": 4208,
+      "sha256": "d86bf6309adc5779460621587be5820efcd1b4c87cde179453fa9e962820130e"
+    },
+    {
+      "path": "native02/native-attempt02/RESULT.json",
+      "bytes": 3540,
+      "sha256": "fa400050aa582e27f3579409b6a89d0e296f9f37f0268b587187241f6f1e8160"
+    },
+    {
+      "path": "native02/native-attempt02/fixture-sdk/NotebookKit.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "native02/native-attempt02/fixture-sdk/NotebookKit.swiftdoc",
+      "bytes": 20800,
+      "sha256": "c7c4044d681c9dc7d654086b3095d312add5f8e9cadf14a50d81cd108ef2304c"
+    },
+    {
+      "path": "native02/native-attempt02/fixture-sdk/NotebookKit.swiftmodule",
+      "bytes": 193692,
+      "sha256": "48f9e00a7d578cef58da16034854d90a01be8d35f2de570738bdb777e332b09d"
+    },
+    {
+      "path": "native02/native-attempt02/fixture-sdk/NotebookKit.swiftsourceinfo",
+      "bytes": 51608,
+      "sha256": "e2adac6522f0255604a8196480a789167ce45426e8a25e3ccb3b5bda2eee55e2"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/CASES.json",
+      "bytes": 7214,
+      "sha256": "7ae5397385e9aa4a6fa348cccf4f3efb6142f9f1a16dddf802edcbe30c3e2877"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/EXTRACTIONS.json",
+      "bytes": 17467,
+      "sha256": "7446ecc813ecf7b7a0290f88bd33c932197cbfddb77b8c572fc3ccbc2332fd52"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/baseline/AnnotationEditorAvailability.swift",
+      "bytes": 2116,
+      "sha256": "5f616953f5fe68b8269c574648e2d3e6e0864174b45f95b1449c0dd3fd120916"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/baseline/AnnotationEditorDraftSwitch.swift",
+      "bytes": 6307,
+      "sha256": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/baseline/AnnotationEditorPreferences.swift",
+      "bytes": 5424,
+      "sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/baseline/CombinedControls.swift",
+      "bytes": 40441,
+      "sha256": "7d8a8da92b60af1c83fb5ef941470ba2422896af0f37d2a2bb552e2ae761f13a"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/baseline/OriginalViewRequest.swift",
+      "bytes": 1221,
+      "sha256": "989f2b6626fcc1f654bae46a4d8c233292435d74e87fbaafa01489def9de9afe"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/candidate/AnnotationEditorAvailability.swift",
+      "bytes": 2484,
+      "sha256": "fbd8a9699e448516ad711e3b5b420a8edce92c4966d8146c4166b848f86a0306"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/candidate/AnnotationEditorDraftSwitch.swift",
+      "bytes": 11827,
+      "sha256": "5f85dd103007d5fe36c2a2bc763dbeaf4a0d86848ad576164421b4fc5ed604ed"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/candidate/AnnotationEditorPreferences.swift",
+      "bytes": 5424,
+      "sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/candidate/CombinedControls.swift",
+      "bytes": 60865,
+      "sha256": "68f5905510e456b80c72493d122d9477c99eb78d373178630b931902b3ec8574"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/candidate/OriginalViewRequest.swift",
+      "bytes": 2025,
+      "sha256": "35bc59190f5c8d1100d8bc7c088d4bc2643e4d2d81bf0cf5858c97d7f7e9a3aa"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/common/HostModels.swift",
+      "bytes": 9549,
+      "sha256": "97ad0aae806e2a9962fc73614de42c9e8be557ad73f2cf6dcf044a42ea6a6b11"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/common/HostPorts.swift",
+      "bytes": 13563,
+      "sha256": "6192ce64aba8da5e35bb3a7e4a9d0a1f8a9a3b8a1c3f7b8103d029a2ea52151d"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/common/MappingOwnership.swift",
+      "bytes": 5865,
+      "sha256": "3ddcd7aed3d3122426e73d9f9615fc46bf6c44688e1d3f390e6abfa62c5ae57e"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/common/OriginalModels.swift",
+      "bytes": 2554,
+      "sha256": "80628a8376f3e12e16211f0b0d12d2dcbaa1d6b69c43c01c4f4d1b3bc353019e"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/common/OriginalProjection.swift",
+      "bytes": 4385,
+      "sha256": "8c5f3f29685c952b4dd9dfec0086f3ae00d69dc38dc32351a38d54be7b8ab266"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/common/OriginalSavedStorage.swift",
+      "bytes": 15211,
+      "sha256": "f7ca0d42746348794ec38eaee6c943bad57e9c369000570f810a6fce531734b4"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/common/OriginalSourceObservation.swift",
+      "bytes": 12431,
+      "sha256": "0c13f9e401bc7d66c55b17d91612ee249dee1a4e8c12fb0cf2f761dd617b5593"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/ios/OriginalQuickEditorControl.swift",
+      "bytes": 8075,
+      "sha256": "4ff02e8738ec2568fe8d893392b7eec861748116aa967e62b72d6280575e9f71"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/ios/Ports.swift",
+      "bytes": 381,
+      "sha256": "18fca1cbe9d75c6e872fb63073d3afb9a54c884eff254746c6904fd975e5b153"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/baseline/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "bytes": 63461,
+      "sha256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+      "bytes": 2116,
+      "sha256": "5f616953f5fe68b8269c574648e2d3e6e0864174b45f95b1449c0dd3fd120916"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "bytes": 20696,
+      "sha256": "d785f2389474bd84a096a5c06e9d5644e8ee0a04c47ce22c0743e0c7968bf527"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift",
+      "bytes": 6307,
+      "sha256": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+      "bytes": 5424,
+      "sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "bytes": 15769,
+      "sha256": "fd96fb1608f8d52683727388bbc5f50cf692c66e08b8eaff6774230803b71396"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/candidate/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+      "bytes": 9791,
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/candidate/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "bytes": 70671,
+      "sha256": "e18390a7597def1243fdcca3340d9c3ed3119694f80615aa50cc1c7e77db97a3"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/candidate/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorSourceObservation.swift",
+      "bytes": 12757,
+      "sha256": "e0a36120496bbca80ab93ea1881b238cb9eae4f73fc7f6b58561735446ca6fe9"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+      "bytes": 2484,
+      "sha256": "fbd8a9699e448516ad711e3b5b420a8edce92c4966d8146c4166b848f86a0306"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "bytes": 27246,
+      "sha256": "bb979de93bc780531973902b9c01b05eedfd5f6d0a622e4d9d8ad36f696ab677"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift",
+      "bytes": 11827,
+      "sha256": "5f85dd103007d5fe36c2a2bc763dbeaf4a0d86848ad576164421b4fc5ed604ed"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+      "bytes": 5424,
+      "sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
+      "bytes": 20298,
+      "sha256": "a41be47476a1be76097a16c96a04fbdec84825ef4209c7b5e5640714bc464a80"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "bytes": 26524,
+      "sha256": "1c79afc26f927b2d05256e6a860cbc5232cceecbe19bb099999892b6f494f1e4"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationProjection.swift",
+      "bytes": 4689,
+      "sha256": "d60a9f1375b14b1da6d0a89743234b67c1ce877b157bd6593948e5638788f0ab"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationStorage.swift",
+      "bytes": 27011,
+      "sha256": "c44f1720b65426e48e4b4ef23c0207a0c7edd63677727fc6c3aad8d21203ce85"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/candidate/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift",
+      "bytes": 16626,
+      "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/candidate/Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+      "bytes": 33907,
+      "sha256": "12a5a03b836cada0239e197b864165824824c3b81122d55c541616613494b50d"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/candidate/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/EditorController+Embedding.swift",
+      "bytes": 675,
+      "sha256": "e033afc1ca3e0a24a88d8abfa2a7babb62cbaf5e3b2219c81236724d5c8e5619"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraft.swift",
+      "bytes": 4404,
+      "sha256": "a8312624d130d0509305e845db9a45e199c7b32645ba2fbc65bd23e5ddc3b466"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+      "bytes": 42424,
+      "sha256": "c25aab5b32d1b4a3adca3ac315a22155ca3b30f5c5efebfb1d006a3705a9c1d7"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift",
+      "bytes": 5482,
+      "sha256": "2d267fca094897ef6ea10d27a46cd907c12f73e9b69405f4b441b60f43ea7297"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+      "bytes": 5289,
+      "sha256": "9195fe417939a5023d25712734f254c975e0fdb953c1b8e29c56340b9a8e6892"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/Markdown/NoteSyntax.swift",
+      "bytes": 3863,
+      "sha256": "4c6fee3eb7184aef9768ad05049f7496a7b7e74268dc3a57f956072fe0de7fb1"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/sdk/EditorController+Embedding.swift",
+      "bytes": 675,
+      "sha256": "e033afc1ca3e0a24a88d8abfa2a7babb62cbaf5e3b2219c81236724d5c8e5619"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/sdk/EmbeddedReference.swift",
+      "bytes": 1494,
+      "sha256": "16173ff9a63fa2e28801f4b4089b7b2c68c813ed97cad7ce88a1b5952d094a2b"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/sdk/NoteSyntax.swift",
+      "bytes": 1396,
+      "sha256": "f5c5df91f536d4877dede61a61c62b84dca7b5d74d412d2191e063ccb88ec931"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/sdk/NotebookEditorDraft.swift",
+      "bytes": 4404,
+      "sha256": "a8312624d130d0509305e845db9a45e199c7b32645ba2fbc65bd23e5ddc3b466"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/sdk/NotebookEditorSession.swift",
+      "bytes": 42424,
+      "sha256": "c25aab5b32d1b4a3adca3ac315a22155ca3b30f5c5efebfb1d006a3705a9c1d7"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/sdk/NotebookEditorStorage.swift",
+      "bytes": 5482,
+      "sha256": "2d267fca094897ef6ea10d27a46cd907c12f73e9b69405f4b441b60f43ea7297"
+    },
+    {
+      "path": "native02/native-attempt02/inputs/sdk/SDKViewportPorts.swift",
+      "bytes": 2675,
+      "sha256": "9f7042fedf939aad7d085c19911ad2f739d45d89c26f72ae3e247c5e6a2947e8"
+    },
+    {
+      "path": "native02/native-attempt02/original-notebook-session-module.stderr",
+      "bytes": 910,
+      "sha256": "920af854aed3235a3fce6daf971f74a91d29bab2b2757a63900e53d6979c1467"
+    },
+    {
+      "path": "native02/native-attempt02/original-notebook-session-module.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native02/native-controller02.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "native02/native-controller02.stdout",
+      "bytes": 1379,
+      "sha256": "80151bb2045d4f19e944ecf0c5e1ac59b9c43d60abfa0737c3a587183f47e039"
+    },
+    {
+      "path": "native03/ADMISSION03.json",
+      "bytes": 2420,
+      "sha256": "6a1899d77e6d826b3c54c4622c1b80f19c6fd85f8cc38472178d69741610f13b"
+    },
+    {
+      "path": "native03/ADMITTED03.json",
+      "bytes": 338,
+      "sha256": "741f2c3b9ddc9dd39df0cfae307fe2e6817aab5dd981e15f71135e34916f0422"
+    },
+    {
+      "path": "native03/IMMUTABLE-GIT-INPUT.tar",
+      "bytes": 276480,
+      "sha256": "ba07625641d15f428161287b997dc711e55ef11db88bd65bba3ce2cb51d11cc4"
+    },
+    {
+      "path": "native03/NATIVE-COMMAND03.json",
+      "bytes": 437,
+      "sha256": "7ab671f86b4b0cc4c4813fb8963edbcd5cfb9b8623d9922d7176e9b42200475d"
+    },
+    {
+      "path": "native03/NATIVE-CONTROLLER03.json",
+      "bytes": 1141,
+      "sha256": "6489ded53a32bc8bf5026a85e851d9b4606e503cce18f4911710c0dfbc86e5d4"
+    },
+    {
+      "path": "native03/NATIVE-SUPERVISOR03.py",
+      "bytes": 9407,
+      "sha256": "b2578e051d4f75764042e00d2c1186db862632cf2d8abb41e93516cf2fee4812"
+    },
+    {
+      "path": "native03/SOURCE-CUSTODY.json",
+      "bytes": 15409,
+      "sha256": "759a7c520485d14401d07afac883d70c6789d53ea4683125d998a4b58e05274b"
+    },
+    {
+      "path": "native03/STAGE03.py",
+      "bytes": 4315,
+      "sha256": "0bee14a3a1880cd6162219817c43c6064c257a53d930b0bee508c1713d54a023"
+    },
+    {
+      "path": "native03/native-attempt03/PlainDraft-baseline",
+      "bytes": 1233936,
+      "sha256": "0f361b38b37fe2b2157b703577257b43eb2313004adfda9dd7c239a71a6f3aa8"
+    },
+    {
+      "path": "native03/native-attempt03/PlainDraft-candidate",
+      "bytes": 1641960,
+      "sha256": "98d00bc5fd45fc3331982cff38a94ab2c96f6878adb05ca662367f2b28b01ff5"
+    },
+    {
+      "path": "native03/native-attempt03/RESULT.json",
+      "bytes": 72869,
+      "sha256": "d8ad4395202f4f0232afc75a40a178ff26efec3df39e15398aeae65ec84e0145"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-01.stdout",
+      "bytes": 134,
+      "sha256": "bb2a7c76ebcb04b6da9adaec99778e31baee7eb48e37bb3e5f9fc1c4641ac6ad"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-02.stdout",
+      "bytes": 135,
+      "sha256": "36ec7b3b3a3a4b492dd06702424e84c93983414398767726b211de0283fbce98"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-03.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-03.stdout",
+      "bytes": 133,
+      "sha256": "2dbf3782bd68742e20d684e9a36c075bd55debc1722102213febff5fa234989f"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-04.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-04.stdout",
+      "bytes": 138,
+      "sha256": "d21df0076a614f912d5290f1d5a2648398f2186dd3cea51db72ed4f46553204e"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-05.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-05.stdout",
+      "bytes": 133,
+      "sha256": "68636093cbce63d9b0c5025fcca89975d9b7e9f3e1b8d3a470e7a37825bdd4f4"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-06.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-06.stdout",
+      "bytes": 133,
+      "sha256": "517aec1d63ba40273d5bac0aa3585dd78a2e64b5e9688daecd4efe6c0c9537bd"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-07.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-07.stdout",
+      "bytes": 137,
+      "sha256": "170405a8083f96486b41e9e5a93ba15c0001f0e195a05aeebcfb209b62620564"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-08.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-08.stdout",
+      "bytes": 137,
+      "sha256": "105a471adb9ecb54e7831b8936ce446533eeb172533066522dd700f2508e0224"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-09.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-09.stdout",
+      "bytes": 93,
+      "sha256": "0fb6414dcb8ccacbc02865dd5fdb44a24790d99583f52a9bbfa043e0876f2eec"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-10.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-10.stdout",
+      "bytes": 92,
+      "sha256": "e1b23536d772374ef4ca91ebed5434d76fd19894f577b7c7f171f588a88bf005"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-11.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-11.stdout",
+      "bytes": 97,
+      "sha256": "c6d1f1733f2bcc293f0332aa5170e4adce3856d75866b3b994a07b41a1d56c15"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-12.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-12.stdout",
+      "bytes": 103,
+      "sha256": "34ffbe206d0c83f63444a5b615f2bf240fba447704200dedc8fca80eedd0bf3e"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-13.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-13.stdout",
+      "bytes": 97,
+      "sha256": "c8ecc4ba48378b3c3bf84f2d4693e79d521b40e52cc91349b39ac0867d8e94b3"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-14.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-14.stdout",
+      "bytes": 94,
+      "sha256": "b37e4dade71b64e9538ecbbba69dba5210596285eea93fb384024ab0f1afced8"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-15.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-15.stdout",
+      "bytes": 92,
+      "sha256": "3f4caea48f0e76e14295a6dd92954117bbe819cdfe764188d56bfb0d75ffffb5"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-16.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-16.stdout",
+      "bytes": 101,
+      "sha256": "881ccb8e1f08b9bbf4cff61e07e8a22aabf0971381fc15d02e28fb981c50b83a"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/baseline-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-01.stdout",
+      "bytes": 94,
+      "sha256": "186f331e750cf245d84b5df6cf4182b6e5f3c1eec2248cfeb8df33746eef8127"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-02.stdout",
+      "bytes": 95,
+      "sha256": "77baf950a69b6dcd65bd6dd255e581695ba6d4937b07eb944ecaed02d856ee5f"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-03.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-03.stdout",
+      "bytes": 93,
+      "sha256": "30eebc8114d074a84acdf2b679a2ddb8116f8b42577dd36f01f2d2c44f986ac3"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-04.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-04.stdout",
+      "bytes": 98,
+      "sha256": "b4bc1eb4e3f4956499e435bb5c69aa80fffe3cdeee04d377f13b46e86c904c9c"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-05.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-05.stdout",
+      "bytes": 93,
+      "sha256": "4c0403dc53a143eb6e08d81f3aaa442345648cf4756a8f851ac329f23b9a7a97"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-06.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-06.stdout",
+      "bytes": 93,
+      "sha256": "b5b6e01f8d9963ca51142b9561a0f129a9561b543a94a0f9d1b25a3e4eca66f7"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-07.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-07.stdout",
+      "bytes": 97,
+      "sha256": "bccc9db5ddaa080b17df4b44c62810ddd6f97dbe4fe6b222cfbfe499ba0e283d"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-08.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-08.stdout",
+      "bytes": 97,
+      "sha256": "6364d382c918f9ee1016adff3eca24a292f0b2d8df2b163dea9fd688e1618c61"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-09.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-09.stdout",
+      "bytes": 93,
+      "sha256": "0fb6414dcb8ccacbc02865dd5fdb44a24790d99583f52a9bbfa043e0876f2eec"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-10.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-10.stdout",
+      "bytes": 92,
+      "sha256": "e1b23536d772374ef4ca91ebed5434d76fd19894f577b7c7f171f588a88bf005"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-11.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-11.stdout",
+      "bytes": 97,
+      "sha256": "c6d1f1733f2bcc293f0332aa5170e4adce3856d75866b3b994a07b41a1d56c15"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-12.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-12.stdout",
+      "bytes": 103,
+      "sha256": "34ffbe206d0c83f63444a5b615f2bf240fba447704200dedc8fca80eedd0bf3e"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-13.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-13.stdout",
+      "bytes": 97,
+      "sha256": "c8ecc4ba48378b3c3bf84f2d4693e79d521b40e52cc91349b39ac0867d8e94b3"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-14.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-14.stdout",
+      "bytes": 94,
+      "sha256": "b37e4dade71b64e9538ecbbba69dba5210596285eea93fb384024ab0f1afced8"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-15.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-15.stdout",
+      "bytes": 92,
+      "sha256": "3f4caea48f0e76e14295a6dd92954117bbe819cdfe764188d56bfb0d75ffffb5"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-16.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-16.stdout",
+      "bytes": 101,
+      "sha256": "881ccb8e1f08b9bbf4cff61e07e8a22aabf0971381fc15d02e28fb981c50b83a"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-17.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-17.stdout",
+      "bytes": 94,
+      "sha256": "3e67095e0f2950e23e420226510961c8ae72fda2db16a62c8495bdc2c8127cf1"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-18.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-18.stdout",
+      "bytes": 93,
+      "sha256": "2575caab1099deb288660f2d4d84c4a5f24d239b58b1936613efccdae38d7974"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-19.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-19.stdout",
+      "bytes": 94,
+      "sha256": "d8048ea025af79aa253b1dee5ba25b7ad2271f35d4d04b813e744a66acef0d93"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-20.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-20.stdout",
+      "bytes": 87,
+      "sha256": "9be7555becf30ec77ce2d1fca49abbbe27620036ec015ce67d17204c70719880"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-21.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-21.stdout",
+      "bytes": 92,
+      "sha256": "b39c023de468dc90401b1198db113e52299890ba53d9e328d1d53db43eaab67d"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-22.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-22.stdout",
+      "bytes": 89,
+      "sha256": "c4cd79f665f58fcc3f9ebcfadde575962734f799be797ad7ab101c94c7ca4cb6"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-23.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-23.stdout",
+      "bytes": 97,
+      "sha256": "ac53bcfa5d992771843c52a004ddbdf44eeb3ed7389342a9052f94702223bc49"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-24.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-24.stdout",
+      "bytes": 91,
+      "sha256": "29f9a07c75cb4e437bf36f5bb69f4f6dd41f704a4d9079d9d6dfa3356daf19ab"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-25.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-25.stdout",
+      "bytes": 84,
+      "sha256": "f46c19328d28799744443dd6e1fbadfc0dcb2160f0487328c9d83ea5c530a441"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-26.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-26.stdout",
+      "bytes": 85,
+      "sha256": "def764d32ce5dc5165b463f3f948893fd34984b06ee0d544b1e8f75b83ceacb3"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-27.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-27.stdout",
+      "bytes": 83,
+      "sha256": "edd5e83e145c3d4b07f704ce7f159dfe6b5574cd2133170841b4ae74281e39d6"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-28.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-28.stdout",
+      "bytes": 96,
+      "sha256": "b008f1a57d69c6c767b439656e45f7c33478625fb2cd7c60a397f2778e186fdf"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-29.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-29.stdout",
+      "bytes": 93,
+      "sha256": "28a8b4c0d4f371b998a8ac68c7552d6c863ec3757832ebade01166b03be00cac"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-30.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-30.stdout",
+      "bytes": 106,
+      "sha256": "6a34c1845e5e354b23ff9edceac21fb6debb9923ec23a9834c3e4d1ce217821a"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-31.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-31.stdout",
+      "bytes": 91,
+      "sha256": "20b0a17d038c1909ba843921cfe0e16ddf87ddfe661f5a01366ef034cf027923"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-32.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-32.stdout",
+      "bytes": 88,
+      "sha256": "8d8f009673379da95d6e0985a271f02350736a4812113c2e301caadc5967f891"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-33.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-33.stdout",
+      "bytes": 89,
+      "sha256": "5c126a00e71b15e06c43cbe9f9c2f2d9eff55dc467494f7ef2c19be518087c5e"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-34.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-34.stdout",
+      "bytes": 96,
+      "sha256": "bfce1a30e524c9cea58f287e1d532ac6279ba155f9c4624f2ef0e2380f96beb1"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-35.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-35.stdout",
+      "bytes": 93,
+      "sha256": "db2e90cdb3df845bf32e07303d222b8450de90108a1678c84735653f7dc0220d"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-36.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-36.stdout",
+      "bytes": 92,
+      "sha256": "c522b1e6e13dcddb33b4dcfa5f5238d20e4a3487fed51719fb4a8b0db25038c7"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-37.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-37.stdout",
+      "bytes": 103,
+      "sha256": "6d085af84f6c9f558e33b8634d353cabc953f24b80f6881be52afb48d6e2956f"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-38.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-38.stdout",
+      "bytes": 89,
+      "sha256": "8667a0498eff369f5f4bb10b895e7af3f254ff83f60fd9f2db3c4f315cc2758b"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-39.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-39.stdout",
+      "bytes": 90,
+      "sha256": "310d3d8672164328b37073b4d1338a6dc60d63a62cf3ae3e18300164ea81a70e"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-40.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-40.stdout",
+      "bytes": 96,
+      "sha256": "c678ddf3cc249d1794f490e6736eb96ddf780a555053a61a5bfa72bf4dc6ed03"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-41.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-41.stdout",
+      "bytes": 96,
+      "sha256": "62eec5144a45a031864bab3725fce43714702eeef5c554cbe98cbff9903813ea"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-42.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-42.stdout",
+      "bytes": 92,
+      "sha256": "6cfc5e7dbdc7951576fc3028b13a5da0ce89cec0bea5c5c96e5655ee02041bb5"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-43.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-43.stdout",
+      "bytes": 95,
+      "sha256": "cd7119fbb7c5cc2cfe19e00a14495388ae2e989edb738b3aafd24241ba613f39"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-44.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-44.stdout",
+      "bytes": 88,
+      "sha256": "156d0ddcfa6a8704d5e9d8e3e30ff303bd1f4aac0729b1e61591d3e16a907c22"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-45.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-45.stdout",
+      "bytes": 99,
+      "sha256": "6f8c429ae498744e6245452262671b70b551006056ae717e85aa5858bc90f4a6"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-46.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-46.stdout",
+      "bytes": 93,
+      "sha256": "147ddb0801e2980d67bc1d1837d6f29eba46ed84837b5e5bc546fde2d69f5c36"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-47.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-47.stdout",
+      "bytes": 91,
+      "sha256": "6c8d399b3c7164463591f8429fff10cb8ab7f2a031a4401b4612df1332b76d64"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-48.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-48.stdout",
+      "bytes": 94,
+      "sha256": "9cfe60c865400423d307a640a528ed3e485bc66fb175fb09a62a04fa26ebada7"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-49.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-49.stdout",
+      "bytes": 109,
+      "sha256": "9ce91905ff26363522a2d8f8c07b286de6455188201993d5433178763b8464b6"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-50.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-50.stdout",
+      "bytes": 95,
+      "sha256": "995e1a3a80a22180d3818e96aa2e10a29a21ee41380c98e37bc934d72023d05f"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-51.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-51.stdout",
+      "bytes": 103,
+      "sha256": "55b40cae7812da83426096f749b13a960c10082886a728cd0cb06924f9092ea8"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-52.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-52.stdout",
+      "bytes": 102,
+      "sha256": "988f54f2654971db41ccfedcf73be0d98bca41cbb40b904742a8a8d30d5b0005"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/candidate-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/fixture-sdk/NotebookKit.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "native03/native-attempt03/fixture-sdk/NotebookKit.swiftdoc",
+      "bytes": 20800,
+      "sha256": "c7c4044d681c9dc7d654086b3095d312add5f8e9cadf14a50d81cd108ef2304c"
+    },
+    {
+      "path": "native03/native-attempt03/fixture-sdk/NotebookKit.swiftmodule",
+      "bytes": 194268,
+      "sha256": "5d1c31f394377937a3ca6e94b1998e29dccd7ef146dfe6c58a7fe34e66f05be8"
+    },
+    {
+      "path": "native03/native-attempt03/fixture-sdk/NotebookKit.swiftsourceinfo",
+      "bytes": 51772,
+      "sha256": "77f96fbbec2dc8a734e195702ff0e67bcc9ca23c5148c33fd721c653f19bb8e4"
+    },
+    {
+      "path": "native03/native-attempt03/fixture-sdk/libNotebookKit.dylib",
+      "bytes": 511544,
+      "sha256": "73a960b526daff2dca9e08340d7c68f287907d60dd9e670d506359d8b23321d6"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/CASES.json",
+      "bytes": 7214,
+      "sha256": "7ae5397385e9aa4a6fa348cccf4f3efb6142f9f1a16dddf802edcbe30c3e2877"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/EXTRACTIONS.json",
+      "bytes": 17467,
+      "sha256": "7446ecc813ecf7b7a0290f88bd33c932197cbfddb77b8c572fc3ccbc2332fd52"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/baseline/AnnotationEditorAvailability.swift",
+      "bytes": 2116,
+      "sha256": "5f616953f5fe68b8269c574648e2d3e6e0864174b45f95b1449c0dd3fd120916"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/baseline/AnnotationEditorDraftSwitch.swift",
+      "bytes": 6307,
+      "sha256": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/baseline/AnnotationEditorPreferences.swift",
+      "bytes": 5424,
+      "sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/baseline/CombinedControls.swift",
+      "bytes": 40441,
+      "sha256": "7d8a8da92b60af1c83fb5ef941470ba2422896af0f37d2a2bb552e2ae761f13a"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/baseline/OriginalViewRequest.swift",
+      "bytes": 1221,
+      "sha256": "989f2b6626fcc1f654bae46a4d8c233292435d74e87fbaafa01489def9de9afe"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/candidate/AnnotationEditorAvailability.swift",
+      "bytes": 2484,
+      "sha256": "fbd8a9699e448516ad711e3b5b420a8edce92c4966d8146c4166b848f86a0306"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/candidate/AnnotationEditorDraftSwitch.swift",
+      "bytes": 11827,
+      "sha256": "5f85dd103007d5fe36c2a2bc763dbeaf4a0d86848ad576164421b4fc5ed604ed"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/candidate/AnnotationEditorPreferences.swift",
+      "bytes": 5424,
+      "sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/candidate/CombinedControls.swift",
+      "bytes": 60865,
+      "sha256": "68f5905510e456b80c72493d122d9477c99eb78d373178630b931902b3ec8574"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/candidate/OriginalViewRequest.swift",
+      "bytes": 2025,
+      "sha256": "35bc59190f5c8d1100d8bc7c088d4bc2643e4d2d81bf0cf5858c97d7f7e9a3aa"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/common/HostModels.swift",
+      "bytes": 9549,
+      "sha256": "97ad0aae806e2a9962fc73614de42c9e8be557ad73f2cf6dcf044a42ea6a6b11"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/common/HostPorts.swift",
+      "bytes": 13563,
+      "sha256": "6192ce64aba8da5e35bb3a7e4a9d0a1f8a9a3b8a1c3f7b8103d029a2ea52151d"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/common/MappingOwnership.swift",
+      "bytes": 5865,
+      "sha256": "3ddcd7aed3d3122426e73d9f9615fc46bf6c44688e1d3f390e6abfa62c5ae57e"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/common/OriginalModels.swift",
+      "bytes": 2554,
+      "sha256": "80628a8376f3e12e16211f0b0d12d2dcbaa1d6b69c43c01c4f4d1b3bc353019e"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/common/OriginalProjection.swift",
+      "bytes": 4385,
+      "sha256": "8c5f3f29685c952b4dd9dfec0086f3ae00d69dc38dc32351a38d54be7b8ab266"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/common/OriginalSavedStorage.swift",
+      "bytes": 15211,
+      "sha256": "f7ca0d42746348794ec38eaee6c943bad57e9c369000570f810a6fce531734b4"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/common/OriginalSourceObservation.swift",
+      "bytes": 12431,
+      "sha256": "0c13f9e401bc7d66c55b17d91612ee249dee1a4e8c12fb0cf2f761dd617b5593"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/ios/OriginalQuickEditorControl.swift",
+      "bytes": 8075,
+      "sha256": "4ff02e8738ec2568fe8d893392b7eec861748116aa967e62b72d6280575e9f71"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/ios/Ports.swift",
+      "bytes": 381,
+      "sha256": "18fca1cbe9d75c6e872fb63073d3afb9a54c884eff254746c6904fd975e5b153"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/baseline/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "bytes": 63461,
+      "sha256": "341564fdff16c655b15ec3cfe2e4ffdfa10f463650b2cfcda61e13c47b8805fb"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+      "bytes": 2116,
+      "sha256": "5f616953f5fe68b8269c574648e2d3e6e0864174b45f95b1449c0dd3fd120916"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "bytes": 20696,
+      "sha256": "d785f2389474bd84a096a5c06e9d5644e8ee0a04c47ce22c0743e0c7968bf527"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift",
+      "bytes": 6307,
+      "sha256": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+      "bytes": 5424,
+      "sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/baseline/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "bytes": 15769,
+      "sha256": "fd96fb1608f8d52683727388bbc5f50cf692c66e08b8eaff6774230803b71396"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/candidate/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+      "bytes": 9791,
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/candidate/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "bytes": 70671,
+      "sha256": "e18390a7597def1243fdcca3340d9c3ed3119694f80615aa50cc1c7e77db97a3"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/candidate/Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorSourceObservation.swift",
+      "bytes": 12757,
+      "sha256": "e0a36120496bbca80ab93ea1881b238cb9eae4f73fc7f6b58561735446ca6fe9"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+      "bytes": 2484,
+      "sha256": "fbd8a9699e448516ad711e3b5b420a8edce92c4966d8146c4166b848f86a0306"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "bytes": 27246,
+      "sha256": "bb979de93bc780531973902b9c01b05eedfd5f6d0a622e4d9d8ad36f696ab677"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift",
+      "bytes": 11827,
+      "sha256": "5f85dd103007d5fe36c2a2bc763dbeaf4a0d86848ad576164421b4fc5ed604ed"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+      "bytes": 5424,
+      "sha256": "85b978b7ee67ca05146df33d4bd0e23c858dad69a66b4ec0b5d2e3c51a6fb062"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
+      "bytes": 20298,
+      "sha256": "a41be47476a1be76097a16c96a04fbdec84825ef4209c7b5e5640714bc464a80"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "bytes": 26524,
+      "sha256": "1c79afc26f927b2d05256e6a860cbc5232cceecbe19bb099999892b6f494f1e4"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationProjection.swift",
+      "bytes": 4689,
+      "sha256": "d60a9f1375b14b1da6d0a89743234b67c1ce877b157bd6593948e5638788f0ab"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/candidate/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationStorage.swift",
+      "bytes": 27011,
+      "sha256": "c44f1720b65426e48e4b4ef23c0207a0c7edd63677727fc6c3aad8d21203ce85"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/candidate/Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift",
+      "bytes": 16626,
+      "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/candidate/Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+      "bytes": 33907,
+      "sha256": "12a5a03b836cada0239e197b864165824824c3b81122d55c541616613494b50d"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/candidate/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/EditorController+Embedding.swift",
+      "bytes": 675,
+      "sha256": "e033afc1ca3e0a24a88d8abfa2a7babb62cbaf5e3b2219c81236724d5c8e5619"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraft.swift",
+      "bytes": 4404,
+      "sha256": "a8312624d130d0509305e845db9a45e199c7b32645ba2fbc65bd23e5ddc3b466"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+      "bytes": 42424,
+      "sha256": "c25aab5b32d1b4a3adca3ac315a22155ca3b30f5c5efebfb1d006a3705a9c1d7"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift",
+      "bytes": 5482,
+      "sha256": "2d267fca094897ef6ea10d27a46cd907c12f73e9b69405f4b441b60f43ea7297"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+      "bytes": 5289,
+      "sha256": "9195fe417939a5023d25712734f254c975e0fdb953c1b8e29c56340b9a8e6892"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/original-source/sdk/Packages/NotebookKit/Sources/NotebookKit/Markdown/NoteSyntax.swift",
+      "bytes": 3863,
+      "sha256": "4c6fee3eb7184aef9768ad05049f7496a7b7e74268dc3a57f956072fe0de7fb1"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/sdk/EditorController+Embedding.swift",
+      "bytes": 675,
+      "sha256": "e033afc1ca3e0a24a88d8abfa2a7babb62cbaf5e3b2219c81236724d5c8e5619"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/sdk/EmbeddedReference.swift",
+      "bytes": 1494,
+      "sha256": "16173ff9a63fa2e28801f4b4089b7b2c68c813ed97cad7ce88a1b5952d094a2b"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/sdk/NoteSyntax.swift",
+      "bytes": 1396,
+      "sha256": "f5c5df91f536d4877dede61a61c62b84dca7b5d74d412d2191e063ccb88ec931"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/sdk/NotebookEditorDraft.swift",
+      "bytes": 4404,
+      "sha256": "a8312624d130d0509305e845db9a45e199c7b32645ba2fbc65bd23e5ddc3b466"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/sdk/NotebookEditorSession.swift",
+      "bytes": 42424,
+      "sha256": "c25aab5b32d1b4a3adca3ac315a22155ca3b30f5c5efebfb1d006a3705a9c1d7"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/sdk/NotebookEditorStorage.swift",
+      "bytes": 5482,
+      "sha256": "2d267fca094897ef6ea10d27a46cd907c12f73e9b69405f4b441b60f43ea7297"
+    },
+    {
+      "path": "native03/native-attempt03/inputs/sdk/SDKViewportPorts.swift",
+      "bytes": 2728,
+      "sha256": "fb44423886d23fb59c9ffd47156067f61eb7aa490c749008b8fc1a2cf754069c"
+    },
+    {
+      "path": "native03/native-attempt03/ios-original-quick-control-typecheck.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/ios-original-quick-control-typecheck.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/original-notebook-session-module.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-attempt03/original-notebook-session-module.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "native03/native-controller03.stderr",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "native03/native-controller03.stdout",
+      "bytes": 1358,
+      "sha256": "ab7ea52faa45b44b9b715e27650df3b74c63e778cfc70e451dea654dfae5e5af"
+    },
+    {
+      "path": "closed-leases/35f45b5a633a738220be43d5.json",
+      "bytes": 1081,
+      "sha256": "e939eb419ddef29743f0eda511073b71df326698e2dbb9db4787f5ba042b3ed2"
+    },
+    {
+      "path": "closed-leases/68cda7a416a2582faf6e2244.json",
+      "bytes": 868,
+      "sha256": "fcad091f46c55b60b0a27c579ef7564a67a1631015190c9c36847b0d88048504"
+    },
+    {
+      "path": "closed-leases/02c45e7ab78de1402b574ac6.json",
+      "bytes": 1081,
+      "sha256": "6b50e2f677b8ec162c56b0304bf3cf41cf527c86b4db964171f3b4ea07c44a75"
+    },
+    {
+      "path": "closed-leases/d943cc0c385bfb2e7d240a63.json",
+      "bytes": 1081,
+      "sha256": "9827ac5245475d317c41e68daa82e78140d2ee731f2ecfdb7f31103b1f1ee80a"
+    },
+    {
+      "path": "closed-leases/8473ac101deba0082cd3775e.json",
+      "bytes": 881,
+      "sha256": "77b0fa37c59fcdf07b5cb16bf4ba47ba874da46b21f20b4d431b590f14c6c0ef"
+    },
+    {
+      "path": "closed-leases/ae2128f3c0ca84f144619bae.json",
+      "bytes": 881,
+      "sha256": "23ce743f3ebe22aa7cad13a273fe6f9798526237ed265db671b4bb2b9522e07d"
+    },
+    {
+      "path": "closed-leases/64ffe803ed1d185aea7a4d03.json",
+      "bytes": 882,
+      "sha256": "fdb843a42f7aaf789cf379181707debe6bd8c300915065c2858ebd6c679ca5f3"
+    },
+    {
+      "path": "closed-leases/4ebd953222fe995bf7c9b33d.json",
+      "bytes": 882,
+      "sha256": "383124fb2c0a4df151c526d13b50a0e57a99b363ca258ebd97de53c2856043b4"
+    }
+  ],
+  "readback": "Every member byte-exact; compiler caches omitted, not a filesystem metadata restoration claim"
+}

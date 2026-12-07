@@ -1,0 +1,1643 @@
+{
+  "schema": "otzaria-original-plain-draft-handoff/v1",
+  "status": "PASS",
+  "startedAt": "2026-12-07T00:06:47.655016+00:00",
+  "scope": "new local→Notebook handoff only; full original Notebook session/storage/draft and host guards; explicit renderer/SQLite/native-window boundaries; no existing accepted suite replay",
+  "inputManifestSHA256": "d5b34a9e980a5287339f4b826212de49985580f3d56c5bab66171fcfebcf1666",
+  "toolchain": {
+    "compiler": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "version": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+    "macOSSDK": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "iOSSimulatorSDK": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+    "Xcode": "Xcode 27.2\nBuild version 27B52\n",
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer"
+  },
+  "commands": [
+    {
+      "phase": "original-notebook-session-module",
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-emit-library",
+        "-emit-module",
+        "-module-name",
+        "NotebookKit",
+        "-emit-module-path",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/fixture-sdk/NotebookKit.swiftmodule",
+        "-o",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/fixture-sdk/libNotebookKit.dylib",
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/module-cache",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/sdk/NotebookEditorSession.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/sdk/NotebookEditorStorage.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/sdk/NotebookEditorDraft.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/sdk/EditorController+Embedding.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/sdk/NoteSyntax.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/sdk/EmbeddedReference.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/sdk/SDKViewportPorts.swift"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 5.371821666136384
+    },
+    {
+      "phase": "ios-original-quick-control-typecheck",
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-typecheck",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/module-cache",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/candidate/AnnotationEditorPreferences.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/candidate/AnnotationEditorAvailability.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/candidate/AnnotationEditorDraftSwitch.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/ios/Ports.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/ios/OriginalQuickEditorControl.swift"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 3.5922095000278205
+    },
+    {
+      "phase": "baseline-compile",
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/module-cache",
+        "-I",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/fixture-sdk",
+        "-L",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/fixture-sdk",
+        "-lNotebookKit",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/fixture-sdk",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/common/HostModels.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/common/MappingOwnership.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/common/HostPorts.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/common/OriginalModels.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/common/OriginalSavedStorage.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/common/OriginalProjection.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/common/OriginalSourceObservation.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/baseline/AnnotationEditorPreferences.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/baseline/AnnotationEditorAvailability.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/baseline/AnnotationEditorDraftSwitch.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/baseline/OriginalViewRequest.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/baseline/CombinedControls.swift",
+        "-o",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-baseline"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 3.8447567499242723
+    },
+    {
+      "phase": "baseline-01",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-baseline",
+        "matched_dirty_hebrew"
+      ],
+      "exit": 1,
+      "elapsedSeconds": 0.4056617501191795
+    },
+    {
+      "phase": "baseline-02",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-baseline",
+        "matched_dirty_unicode"
+      ],
+      "exit": 1,
+      "elapsedSeconds": 0.0330202910117805
+    },
+    {
+      "phase": "baseline-03",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-baseline",
+        "matched_dirty_empty"
+      ],
+      "exit": 1,
+      "elapsedSeconds": 0.019984749844297767
+    },
+    {
+      "phase": "baseline-04",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-baseline",
+        "matched_dirty_whitespace"
+      ],
+      "exit": 1,
+      "elapsedSeconds": 0.01639241585507989
+    },
+    {
+      "phase": "baseline-05",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-baseline",
+        "matched_dirty_large"
+      ],
+      "exit": 1,
+      "elapsedSeconds": 0.014521459117531776
+    },
+    {
+      "phase": "baseline-06",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-baseline",
+        "matched_dirty_emoji"
+      ],
+      "exit": 1,
+      "elapsedSeconds": 0.014344666851684451
+    },
+    {
+      "phase": "baseline-07",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-baseline",
+        "matched_dirty_selection"
+      ],
+      "exit": 1,
+      "elapsedSeconds": 0.01497679203748703
+    },
+    {
+      "phase": "baseline-08",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-baseline",
+        "matched_dirty_multiline"
+      ],
+      "exit": 1,
+      "elapsedSeconds": 0.014684000052511692
+    },
+    {
+      "phase": "baseline-09",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-baseline",
+        "matched_guard_style"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.01445445790886879
+    },
+    {
+      "phase": "baseline-10",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-baseline",
+        "matched_guard_tags"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014673375058919191
+    },
+    {
+      "phase": "baseline-11",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-baseline",
+        "matched_guard_unmounted"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014444999862462282
+    },
+    {
+      "phase": "baseline-12",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-baseline",
+        "matched_guard_native_mismatch"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014471583999693394
+    },
+    {
+      "phase": "baseline-13",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-baseline",
+        "matched_guard_not_ready"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014233458088710904
+    },
+    {
+      "phase": "baseline-14",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-baseline",
+        "matched_guard_opaque"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014710874995216727
+    },
+    {
+      "phase": "baseline-15",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-baseline",
+        "matched_guard_rich"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.015461375005543232
+    },
+    {
+      "phase": "baseline-16",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-baseline",
+        "matched_guard_retired_owner"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.01555404206737876
+    },
+    {
+      "phase": "candidate-compile",
+      "argv": [
+        "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-target",
+        "arm64-apple-macosx14.0",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/module-cache",
+        "-I",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/fixture-sdk",
+        "-L",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/fixture-sdk",
+        "-lNotebookKit",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/fixture-sdk",
+        "-D",
+        "CANDIDATE",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/common/HostModels.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/common/MappingOwnership.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/common/HostPorts.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/common/OriginalModels.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/common/OriginalSavedStorage.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/common/OriginalProjection.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/common/OriginalSourceObservation.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/candidate/AnnotationEditorPreferences.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/candidate/AnnotationEditorAvailability.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/candidate/AnnotationEditorDraftSwitch.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/candidate/OriginalViewRequest.swift",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/inputs/candidate/CombinedControls.swift",
+        "-o",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 4.285991417011246
+    },
+    {
+      "phase": "candidate-01",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "matched_dirty_hebrew"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.19074954208917916
+    },
+    {
+      "phase": "candidate-02",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "matched_dirty_unicode"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.024917625123634934
+    },
+    {
+      "phase": "candidate-03",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "matched_dirty_empty"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.01813920889981091
+    },
+    {
+      "phase": "candidate-04",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "matched_dirty_whitespace"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.015133291948586702
+    },
+    {
+      "phase": "candidate-05",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "matched_dirty_large"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.015575374942272902
+    },
+    {
+      "phase": "candidate-06",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "matched_dirty_emoji"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014675040962174535
+    },
+    {
+      "phase": "candidate-07",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "matched_dirty_selection"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014466833090409636
+    },
+    {
+      "phase": "candidate-08",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "matched_dirty_multiline"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014646416995674372
+    },
+    {
+      "phase": "candidate-09",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "matched_guard_style"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014658124884590507
+    },
+    {
+      "phase": "candidate-10",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "matched_guard_tags"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.01443641702644527
+    },
+    {
+      "phase": "candidate-11",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "matched_guard_unmounted"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014553291955962777
+    },
+    {
+      "phase": "candidate-12",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "matched_guard_native_mismatch"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014578707981854677
+    },
+    {
+      "phase": "candidate-13",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "matched_guard_not_ready"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014362625079229474
+    },
+    {
+      "phase": "candidate-14",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "matched_guard_opaque"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014916084008291364
+    },
+    {
+      "phase": "candidate-15",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "matched_guard_rich"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014907874865457416
+    },
+    {
+      "phase": "candidate-16",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "matched_guard_retired_owner"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.01455470803193748
+    },
+    {
+      "phase": "candidate-17",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "full_handoff_hebrew"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.016718042083084583
+    },
+    {
+      "phase": "candidate-18",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "full_handoff_large"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.0515885001514107
+    },
+    {
+      "phase": "candidate-19",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "exact_unicode_bytes"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.015108334133401513
+    },
+    {
+      "phase": "candidate-20",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "empty_source"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.015198624925687909
+    },
+    {
+      "phase": "candidate-21",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "whitespace_source"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.01530083385296166
+    },
+    {
+      "phase": "candidate-22",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "full_selection"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.015206208918243647
+    },
+    {
+      "phase": "candidate-23",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "selection_and_baseline"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.01523016719147563
+    },
+    {
+      "phase": "candidate-24",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "invalid_selection"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014728875132277608
+    },
+    {
+      "phase": "candidate-25",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "nul_source"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014544999925419688
+    },
+    {
+      "phase": "candidate-26",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "body_budget"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.05110774980857968
+    },
+    {
+      "phase": "candidate-27",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "wrong_key"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.015017833095043898
+    },
+    {
+      "phase": "candidate-28",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "unsupported_checkpoint"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.015170291997492313
+    },
+    {
+      "phase": "candidate-29",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "target_load_failure"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.015208667144179344
+    },
+    {
+      "phase": "candidate-30",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "source_lock_restores_prior_state"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.015377999981865287
+    },
+    {
+      "phase": "candidate-31",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "baseline_revision"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.01518074981868267
+    },
+    {
+      "phase": "candidate-32",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "baseline_title"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.015783209120854735
+    },
+    {
+      "phase": "candidate-33",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "baseline_opaque"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.015110291773453355
+    },
+    {
+      "phase": "candidate-34",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "baseline_normalization"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.015674249967560172
+    },
+    {
+      "phase": "candidate-35",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "cancel_before_start"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.01486329105682671
+    },
+    {
+      "phase": "candidate-36",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "cancel_during_load"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.01701979199424386
+    },
+    {
+      "phase": "candidate-37",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "cancel_retry_late_completion"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.019236375112086535
+    },
+    {
+      "phase": "candidate-38",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "source_edit_aba"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.01706662494689226
+    },
+    {
+      "phase": "candidate-39",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "source_mount_aba"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.017304165987297893
+    },
+    {
+      "phase": "candidate-40",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "source_window_lifetime"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.016958791995421052
+    },
+    {
+      "phase": "candidate-41",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "source_db_lifetime_aba"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.01671941694803536
+    },
+    {
+      "phase": "candidate-42",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "source_profile_aba"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.016737458994612098
+    },
+    {
+      "phase": "candidate-43",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "source_scene_lifetime"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.01696883304975927
+    },
+    {
+      "phase": "candidate-44",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "source_row_aba"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.016883541829884052
+    },
+    {
+      "phase": "candidate-45",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "source_inspection_refresh"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.01718279207125306
+    },
+    {
+      "phase": "candidate-46",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "publication_refusal"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.0154362500179559
+    },
+    {
+      "phase": "candidate-47",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "registration_ack"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.01536741596646607
+    },
+    {
+      "phase": "candidate-48",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "registration_refusal"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.01513016689568758
+    },
+    {
+      "phase": "candidate-49",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "synchronous_cancel_after_admission"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.015000333078205585
+    },
+    {
+      "phase": "candidate-50",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "target_controller_aba"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.015475290827453136
+    },
+    {
+      "phase": "candidate-51",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "original_inspection_retention"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014615250052884221
+    },
+    {
+      "phase": "candidate-52",
+      "argv": [
+        "/usr/bin/sandbox-exec",
+        "-p",
+        "(version 1) (allow default) (deny network*) (deny file-write* (subpath \"/Users/m1/validation\")) (deny file-write* (subpath \"/Users/m1/Library/Group Containers\")) (deny file-write* (subpath \"/Users/m1/builds/otz-integration-sdk-82e3b3e5\")) (deny file-write* (subpath \"/Users/m1/builds/otz-resume-integration-e4c21e0a\"))",
+        "/Users/m1/builds/otz-editor-plain-draft-native03-e4c21e0a/evidence/native-attempt03/PlainDraft-candidate",
+        "failed_inspection_retirement"
+      ],
+      "exit": 0,
+      "elapsedSeconds": 0.014674625126644969
+    }
+  ],
+  "variants": {
+    "baseline": {
+      "compileExit": 0,
+      "cases": [
+        {
+          "assertions": 5,
+          "case": "matched_dirty_hebrew",
+          "completed": true,
+          "failures": [
+            "supported dirty plain draft is offered"
+          ],
+          "status": "FAIL",
+          "exit": 1,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 5,
+          "case": "matched_dirty_unicode",
+          "completed": true,
+          "failures": [
+            "supported dirty plain draft is offered"
+          ],
+          "status": "FAIL",
+          "exit": 1,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 5,
+          "case": "matched_dirty_empty",
+          "completed": true,
+          "failures": [
+            "supported dirty plain draft is offered"
+          ],
+          "status": "FAIL",
+          "exit": 1,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 5,
+          "case": "matched_dirty_whitespace",
+          "completed": true,
+          "failures": [
+            "supported dirty plain draft is offered"
+          ],
+          "status": "FAIL",
+          "exit": 1,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 5,
+          "case": "matched_dirty_large",
+          "completed": true,
+          "failures": [
+            "supported dirty plain draft is offered"
+          ],
+          "status": "FAIL",
+          "exit": 1,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 5,
+          "case": "matched_dirty_emoji",
+          "completed": true,
+          "failures": [
+            "supported dirty plain draft is offered"
+          ],
+          "status": "FAIL",
+          "exit": 1,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 5,
+          "case": "matched_dirty_selection",
+          "completed": true,
+          "failures": [
+            "supported dirty plain draft is offered"
+          ],
+          "status": "FAIL",
+          "exit": 1,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 5,
+          "case": "matched_dirty_multiline",
+          "completed": true,
+          "failures": [
+            "supported dirty plain draft is offered"
+          ],
+          "status": "FAIL",
+          "exit": 1,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "matched_guard_style",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "matched_guard_tags",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "matched_guard_unmounted",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "matched_guard_native_mismatch",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "matched_guard_not_ready",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "matched_guard_opaque",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "matched_guard_rich",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "matched_guard_retired_owner",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        }
+      ],
+      "binarySHA256": "0f361b38b37fe2b2157b703577257b43eb2313004adfda9dd7c239a71a6f3aa8",
+      "PASS": 8,
+      "FAIL": 8,
+      "assertions": 72,
+      "matchesExpected": true
+    },
+    "candidate": {
+      "compileExit": 0,
+      "cases": [
+        {
+          "assertions": 5,
+          "case": "matched_dirty_hebrew",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 5,
+          "case": "matched_dirty_unicode",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 5,
+          "case": "matched_dirty_empty",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 5,
+          "case": "matched_dirty_whitespace",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 5,
+          "case": "matched_dirty_large",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 5,
+          "case": "matched_dirty_emoji",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 5,
+          "case": "matched_dirty_selection",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 5,
+          "case": "matched_dirty_multiline",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "matched_guard_style",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "matched_guard_tags",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "matched_guard_unmounted",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "matched_guard_native_mismatch",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "matched_guard_not_ready",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "matched_guard_opaque",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "matched_guard_rich",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "matched_guard_retired_owner",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 15,
+          "case": "full_handoff_hebrew",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 15,
+          "case": "full_handoff_large",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 15,
+          "case": "exact_unicode_bytes",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 15,
+          "case": "empty_source",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 15,
+          "case": "whitespace_source",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 15,
+          "case": "full_selection",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 17,
+          "case": "selection_and_baseline",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 6,
+          "case": "invalid_selection",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 6,
+          "case": "nul_source",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 6,
+          "case": "body_budget",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "wrong_key",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "unsupported_checkpoint",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 6,
+          "case": "target_load_failure",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 6,
+          "case": "source_lock_restores_prior_state",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "baseline_revision",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "baseline_title",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "baseline_opaque",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "baseline_normalization",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "cancel_before_start",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 8,
+          "case": "cancel_during_load",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 23,
+          "case": "cancel_retry_late_completion",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 8,
+          "case": "source_edit_aba",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 8,
+          "case": "source_mount_aba",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 8,
+          "case": "source_window_lifetime",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 8,
+          "case": "source_db_lifetime_aba",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 8,
+          "case": "source_profile_aba",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 8,
+          "case": "source_scene_lifetime",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 8,
+          "case": "source_row_aba",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 8,
+          "case": "source_inspection_refresh",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 6,
+          "case": "publication_refusal",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 16,
+          "case": "registration_ack",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 8,
+          "case": "registration_refusal",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 15,
+          "case": "synchronous_cancel_after_admission",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "target_controller_aba",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 4,
+          "case": "original_inspection_retention",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        },
+        {
+          "assertions": 3,
+          "case": "failed_inspection_retirement",
+          "completed": true,
+          "failures": [],
+          "status": "PASS",
+          "exit": 0,
+          "matchedExpectedOutcome": true
+        }
+      ],
+      "binarySHA256": "98d00bc5fd45fc3331982cff38a94ab2c96f6878adb05ca662367f2b28b01ff5",
+      "PASS": 52,
+      "FAIL": 0,
+      "assertions": 388,
+      "matchesExpected": true
+    }
+  },
+  "NOT_RUN": 0,
+  "excludedNativeAcceptance": [
+    "UIKit appearance",
+    "original text renderer/parser/undo",
+    "SQLite transaction",
+    "full app",
+    "device",
+    "SDK release"
+  ],
+  "inputFilesUnchanged": true,
+  "endedAt": "2026-12-07T00:07:06.554288+00:00",
+  "elapsedSeconds": 18.899064749944955,
+  "PASS": 52,
+  "FAIL": 0,
+  "assertions": 388,
+  "SKIP": 0
+}
