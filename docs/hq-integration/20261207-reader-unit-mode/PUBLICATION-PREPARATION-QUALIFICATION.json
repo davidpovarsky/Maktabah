@@ -1,0 +1,14 @@
+{
+  "runtimeReexecuted": false,
+  "exactGeneratedCompilationInputsIdentical": true,
+  "changedInput": [
+    "Tests/HQ/reader/ReaderUnitModePublicationControls.py"
+  ],
+  "reason": "Future fixture uses the build-owner relocated original type once from LibraryBackendModels; present tested source still takes original path. No product/generated/fixture change.",
+  "preparation": {
+    "prepared": "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-publication01",
+    "preparationSHA256": "2a752034656905284adb2724ae55adb0164f24fdec4cd8f6f8f2c082ea8d5f73",
+    "revision": null,
+    "inputs": 37
+  }
+}
