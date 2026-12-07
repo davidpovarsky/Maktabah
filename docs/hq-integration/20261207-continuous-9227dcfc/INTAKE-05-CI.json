@@ -1,0 +1,61 @@
+{
+  "status": "CI_SOURCE_AND_SCOPED_ACCEPTANCE_INTAKE_VERIFIED",
+  "base": "ed30ed5aa22a3dc54dd69a040f057c7a0a63a464",
+  "upstream": "4d4e75e01802ca6cfba89e25b7497d0e2dd87f93",
+  "mapping": [
+    {
+      "original": "36fbbeaaefcf72e7848a18bbe470630d308a7a66",
+      "integrated": "ee559553fe35ad941958b6a2f97b72826cc34b37"
+    },
+    {
+      "original": "77dbcd266c0e9e9cc2f5622e785a228fe1c29553",
+      "integrated": "84481b88ab38b3426585b2e61c3990b0f8eb23f9"
+    },
+    {
+      "original": "3962cd6af928c6eeb31cb5672294423e46dd259a",
+      "integrated": "5ba1328cec83a1546b5d17c13979333b831fd3b5"
+    },
+    {
+      "original": "5e9c3070af110516218b5bb3cf4f8cff65fe1b0d",
+      "integrated": "d3d70461871255812ac507c88b212e98e4298186"
+    },
+    {
+      "original": "9b6198bdb4efd0f13f782811aa2d636623636e6c",
+      "integrated": "e2d9d3c93481dac4e8081447a1002125cfb5fff0"
+    },
+    {
+      "original": "ded6dbbd639dff33f5bb087ab72027abdfd3a239",
+      "integrated": "c0efb60743755441968b3d7f23c6837249149370"
+    },
+    {
+      "original": "4d4e75e01802ca6cfba89e25b7497d0e2dd87f93",
+      "integrated": "94df94450c8a27e8e66cb1a2616fae623a60d1ea"
+    }
+  ],
+  "paths": 44,
+  "code_hashes": {
+    "Scripts/CI/final_integration_source.py": "68a87f4100d468ac253597054bdde370ca4a507c6c42fb0e12bab9bff3196e0f",
+    "Scripts/CI/hq-stage2-focused-apple.py": "a094ecf2f3d07351ad752c3a680d59f5136d005324e0cc72e185e89d2c3e074a",
+    "Scripts/CI/prepared_compile_retry.py": "b8da910fc60eefadaaa7be4f4ee34bba7dec114717334019afb77082905792e8",
+    "Scripts/CI/reviewed-selected15-overlay.inputs.json": "e994a58a5433f370bc7851e5f57738c90b7b4e9cf77636c5acc924ab210175d4",
+    "Scripts/CI/reviewed_selected15_overlay.py": "9a1bd39481e06349b9f0b545a6145f7ddac082af363dbfa4759216f691431319",
+    "Scripts/CI/reviewed_selected15_vendor.py": "e27ac3d9e1bb2ebc12864f4eb65f62ef82acd20cea5deb0ca48f7c299337e9f3",
+    "Scripts/CI/test_prepared_compile_retry.py": "1df4df2a23a204c50a39636ef72fd07270889286c8f7be1ca02a2afdd43d5590",
+    "Scripts/CI/test_reviewed_selected15_overlay.py": "64f44afcc671ec23374647135640cd45c61e8fd43e27bf4bd84e3dad87b0e815"
+  },
+  "source_tree_unchanged": true,
+  "native_project_unchanged": true,
+  "accepted_unique_controls": 32,
+  "execution_receipts": "21 retry/custody;8 overlay after fixture-mode correction;3 new derived-source controls plus2 affected prior checks rerun",
+  "root_review_asana": "1221238504765275",
+  "reader_custody_review_asana": "1221237293991252",
+  "original_failed_attempts_retained": true,
+  "native_app_runtime_archive_distribution": false,
+  "head": "94df94450c8a27e8e66cb1a2616fae623a60d1ea",
+  "at": "2026-12-07T14:39:01.323993+00:00",
+  "prior_intake_attempt": {
+    "job": "job_2236e3290173",
+    "status": "FAILED_BEFORE_SOURCE_CHANGE",
+    "reason": "Read-only GIT_NO_LAZY_FETCH blocked missing original promisor blob5adfb0657308cea7d432ce5540fa46ba12fa204b. Normal authorized Git merge hydrates required original objects; no hook/gate/authentication changed."
+  }
+}

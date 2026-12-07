@@ -20,3 +20,13 @@ The original native SDK lifetime and all six content limits remain; whole-answer
 Current Apple GET evidence is preserved in ../20261207-current-apple-baseline. The existing11301 is VALID and listed for חברותא; this is not a new release.
 
 HQ11 original evidence labels, corrected after direct revalidation: build/hq-stage2/result.json is48,278,414 bytes, SHA2563aefdbf65ac6e45ea4812961a7b518055c335e5c43814d8c68dfc9c24849dfd0; build/hq-stage2/simulator-build-for-testing.log is19,886,895 bytes, SHA256d1b10b10fbc6c47eee5ecbda9a3d3b527ac6e54aa75c5158de39421807bf79a9. These original files were not modified.
+
+## Intake05: original compiler continuation and book-search request ownership
+
+INTAKE-05-CI.json records seven provenance-preserving commits from36fbbeaa through4d4e75e0. All44 changed paths match the accepted donor. CI source admission retains original SDK producers, prepared input inventory, full source verification, fresh six-generator Expo witness and existing runtime tail. The selected15 overlay allows only the reviewed original facade change and preserves all217 remaining vendor entries. The original source preparer remains byte-identical.
+
+Accepted CI coverage is32 unique controls:21 retry/custody,8 overlay after the recorded fixture-mode correction, and3 new derived-source checks. Two affected earlier checks were rerun with those3. The earlier failed combined attempt is retained and is not labeled PASS. Root review1221238504765275 and independent custody review1221237293991252 remain scoped controls, not native app acceptance.
+
+INTAKE-05-SEARCH.json records product76d6c10a adopted as44f8714c, evidence8043a26e as7f02147f and archive documentationb1bd9230 as5a9e61d3. Both actual production files match the donor. Root verified all84 captured inputs, the four original result records and the exact two compiled source differences. Final13 cases/87 assertions PASS follows10 unique baseline failures and3 baseline passes. The original provider and UI ports are explicit; real SQLite/network-provider, installed UI and whole-app acceptance remain open. Archive46 members/244709 bytes was independently restored after upload; this does not resolve the separate Reader403 archive failure.
+
+The integrated Source tree is34820e79a9330289f92586b859a10d7add7724d7. Vendor, canonical project and both native/UI test trees remain exactly as Intake04. This receipt freezes product source for the unchanged original R5 preparer; later operational evidence will not silently change that source.

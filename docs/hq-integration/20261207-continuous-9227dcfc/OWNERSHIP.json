@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-07T14:07:02.901830+00:00",
+  "at": "2026-12-07T14:56:29.431110+00:00",
   "conversation": "conv-9227dcfc3ed74da0baa2c7a3511287d1",
   "root_run": "chat-3c9189ba508e43bdbdd5e87935616480",
   "final_publisher": "Existing Unified Documents PRO03 / MAIN_SESSION; no competing distribution",
@@ -14,8 +14,9 @@
         "docs/hq-integration/20261207-continuous-9227dcfc",
         "docs/hq-integration/20261207-current-apple-baseline"
       ],
-      "scope": "Sole integration writer; original release coordination",
-      "active_external_runs": []
+      "scope": "Sole integration/source-review writer and physical consumer executor; original release coordination",
+      "active_external_runs": [],
+      "source_freeze": "INTAKE-05 receipt commit to become exact original preparer application_source_sha"
     },
     {
       "agent": "/root/build_release",
@@ -23,7 +24,6 @@
       "host": "Mac2",
       "branch": "otz/hq11-shared-toc-contract-9227dcfc",
       "worktree": "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc",
-      "published_draft": "3962cd6af928c6eeb31cb5672294423e46dd259a",
       "files": [
         "Scripts/CI/prepared_compile_retry.py",
         "Scripts/CI/hq-stage2-focused-apple.py",
@@ -33,8 +33,9 @@
         "Scripts/CI/reviewed_selected15_vendor.py",
         "Owned focused CI controls and handoff"
       ],
-      "scope": "Original retry/overlay fixes; custody review findings in progress; original native admission next",
-      "active_external_runs": []
+      "scope": "Accepted CI32 frozen; final HQ11 capture04 PASS and lock/lease closed; original HQ12 external supervisor under review. Full native admission held for actual free capacity and native peer.",
+      "active_external_runs": [],
+      "published": "4d4e75e01802ca6cfba89e25b7497d0e2dd87f93"
     },
     {
       "agent": "/root/reader_study",
@@ -44,24 +45,24 @@
       "worktree": "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/source",
       "published": "b8afa005c50be8a6081bc9bcbe34e6777a5b2a0c",
       "files": [
-        "Read-only independent prepared_compile_retry.py custody review"
+        "Operational source-only rebind-controller01.py and three isolated physical controls; no shared product edits"
       ],
-      "scope": "Reader fixes accepted in552; Study22 source audit complete; independent CI custody reviewer, not writer",
+      "scope": "Accepted Reader source retained; sole source-controller writer; candidate83123 pending root/Core independent review; no consumer writes",
       "active_external_runs": []
     },
     {
       "agent": "/root/core_search",
       "run": "chat-5a0d81d1cb9b451da1f37a328f99dfcb",
       "host": "Mac1",
-      "branch": "otz/hanlin-replay-budgets-9227dcfc",
-      "worktree": "/Users/m1/builds/otz-hanlin-replay-budgets-9227dcfc/source",
-      "published": "6ff37cdc035dc742cad83925ee80bb26a6be4388",
+      "branch": "otz/search-book-page-ownership-9227dcfc",
+      "worktree": "/Users/m1/builds/otz-search-book-page-ownership-9227dcfc/source",
+      "published": "b1bd923018c3a3124bfc057c45f154adcc965d3f",
       "files": [
-        "Next Core/Search/Storage active-path audit; no new source ownership claimed yet"
+        "Read-only independent source-controller cancellation/lease/exclusive custody review; subsequent HQ12 review with Build"
       ],
-      "scope": "A2UI17 delivered; coldsearch accepted; original SQLite5500/17 not repeated",
+      "scope": "Book search13/87 accepted/integrated44f8714; coldsearch/A2UI prior acceptance retained; original SQLite5500/17 not repeated",
       "active_external_runs": []
     }
   ],
-  "integrated_source_tree": "d9ca34ea70eb250bf8ef1c4acf9f14a481cc41b2"
+  "integrated_source_tree": "34820e79a9330289f92586b859a10d7add7724d7"
 }

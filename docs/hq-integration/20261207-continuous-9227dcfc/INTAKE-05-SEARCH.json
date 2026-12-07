@@ -1,0 +1,43 @@
+{
+  "status": "BOOK_SEARCH_SOURCE_AND_RAW_ACCEPTANCE_VERIFIED",
+  "upstream": "b1bd923018c3a3124bfc057c45f154adcc965d3f",
+  "product": "76d6c10a11d34a42c3d4dcf58e698e75346b2443",
+  "base_integrated": "94df94450c8a27e8e66cb1a2616fae623a60d1ea",
+  "mapping": [
+    {
+      "original": "76d6c10a11d34a42c3d4dcf58e698e75346b2443",
+      "integrated": "44f8714c8a0916df40cc00590a319e9db8032c25"
+    },
+    {
+      "original": "8043a26e6c4a331d20a5038ecd4c1045f66737b3",
+      "integrated": "7f02147fee234e00a35414be40dda0af3ec5850a"
+    },
+    {
+      "original": "b1bd923018c3a3124bfc057c45f154adcc965d3f",
+      "integrated": "5a9e61d305104871dbcfe0f7369583ba9477b558"
+    }
+  ],
+  "changed_paths": 47,
+  "source_files": {
+    "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift": "d241dccf98a1cd210c8552fc57a5e146a79c58e47b145c5a672e7073d7f1e1d3",
+    "Source/Features/Search/ViewModel/SearchViewModel.swift": "5e404d7efbeea57e74f77e5887e9a0a84a165ed7d178c4ae2de36a5ae44e5ea1"
+  },
+  "captured_packet_sha256": "68434c273f2b173af679b447811a68af5924ebaa5ae204856ec3bddf710e2725",
+  "captured_members_verified": 84,
+  "final_result_sha256": "991b309e00f790a654a3523325e2bfbd0661066b30ecf1e0cd3775fbabeb3751",
+  "accepted_cases": 13,
+  "assertions": 87,
+  "baseline_unique_failed": 10,
+  "baseline_unique_passed": 3,
+  "only_compiled_changes": [
+    "Search+Execution.swift",
+    "SearchViewModel.swift"
+  ],
+  "root_review_asana": "1221238387160603",
+  "archive_verified": true,
+  "archive_sha256": "bddff617b5bdff873cd9c4cc47fe5d17386fe3381eb3d35bd427923292af7850",
+  "native_ui_or_provider_acceptance": false,
+  "source_tree": "34820e79a9330289f92586b859a10d7add7724d7",
+  "head": "5a9e61d305104871dbcfe0f7369583ba9477b558",
+  "at": "2026-12-07T14:47:47.884359+00:00"
+}
