@@ -1,0 +1,48 @@
+{
+  "status": "SOURCE_PREPARED_EXECUTION_HELD_CAPACITY",
+  "at": "2026-12-07T13:52:42.513374+00:00",
+  "new_overlay_controls": {
+    "count": 7,
+    "status": "NOT_RUN"
+  },
+  "new_custody_controls": {
+    "count": 7,
+    "status": "NOT_RUN"
+  },
+  "existing_retry_controls": "10 PASS ON36fb ONLY; revised helper NOT_RUN",
+  "full_build": "NOT_RUN",
+  "runtime": "NOT_RUN",
+  "archive": false,
+  "distribution": false,
+  "capture": "9437 historical unchanged; new capture NOT_RUN",
+  "files": {
+    "Scripts/CI/final_integration_source.py": {
+      "bytes": 75366,
+      "sha256": "9f6a1f8a57ab295b573195c48506644aadef9165cbdb65a590de3298064a7429"
+    },
+    "Scripts/CI/reviewed_selected15_overlay.py": {
+      "bytes": 18597,
+      "sha256": "9a1bd39481e06349b9f0b545a6145f7ddac082af363dbfa4759216f691431319"
+    },
+    "Scripts/CI/reviewed-selected15-overlay.inputs.json": {
+      "bytes": 17328,
+      "sha256": "e994a58a5433f370bc7851e5f57738c90b7b4e9cf77636c5acc924ab210175d4"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.py": {
+      "bytes": 92192,
+      "sha256": "a094ecf2f3d07351ad752c3a680d59f5136d005324e0cc72e185e89d2c3e074a"
+    },
+    "Scripts/CI/prepared_compile_retry.py": {
+      "bytes": 23621,
+      "sha256": "cf6cb21127811afdc842dbc8ba0d5b5de595155f99547d4025ca1f4d826c42d4"
+    },
+    "Scripts/CI/test_prepared_compile_retry.py": {
+      "bytes": 16896,
+      "sha256": "5462d9977a852cdaa4f2f3c6738f97f8942305cc03387dc7104253f50dbe07e6"
+    },
+    "Scripts/CI/test_reviewed_selected15_overlay.py": {
+      "bytes": 8557,
+      "sha256": "3087c1ba2e2ed87d16636cae4ace5e7bcf687f764282d816d1af99d1c9fd3040"
+    }
+  }
+}

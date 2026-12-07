@@ -181,7 +181,7 @@ def capture(root, output):
             "app_build_accepted": False, "runtime_accepted": False}
 
 
-def inspect(root, manifest, expected_sha256, config, report, admission):
+def retained_capture(root, manifest, expected_sha256):
     root = Path(root).resolve(strict=True)
     path = owned(root, manifest)
     require(manifest.startswith("build/") and re.fullmatch(r"[a-f0-9]{64}", expected_sha256 or "")
@@ -191,6 +191,10 @@ def inspect(root, manifest, expected_sha256, config, report, admission):
             and value.get("root") == str(root) and value.get("helper_sha256") == digest(__file__)
             and value.get("app_build_accepted") is False and value.get("runtime_accepted") is False,
             "Unsupported or relocated failed-preparation capture")
+    for name, expected in value["preparation_producers"].items():
+        require(digest(owned(root, name)) == expected
+                and (root / name).read_bytes() == git(root, "show", "HEAD:" + name),
+                "Original preparation producer changed: " + name)
     warm, prepared, sdk = modules(root)
     require(value.get("input_roots") == warm["INPUT_ROOTS"], "Retained preparation membership changed")
     prior_path = owned(root, value["prior_build"]["path"])
@@ -199,13 +203,127 @@ def inspect(root, manifest, expected_sha256, config, report, admission):
     require(failed_compilation(prior) == value["compiler_command"]
             and prior["checkout_sha"] == value["captured_checkout_sha"],
             "Original compiler/source receipt changed")
+    return root, value, prior, warm, prepared, sdk
+
+
+def verify_retained_inventory(root, value, warm):
+    warm["compare_inventory"](value["evidence_inventory"],
+        warm["inventory"](root, [value["prior_evidence"]]))
+    warm["compare_inventory"](value["prepared_inventory"], warm["inventory"](root, value["input_roots"]))
+
+
+def preflight(root, manifest, expected_sha256, config, original_preflight):
+    """Run the unchanged clean-source gate with reversible authenticated custody.
+
+    No source status is filtered and no prepared file is silently allowed. Only
+    exact prior generated outputs are held; all original source gates execute.
+    """
+    root, value, prior, warm, prepared, _ = retained_capture(root, manifest, expected_sha256)
+    stable_configuration(value["prior_configuration"], config)
+    require(owned(root, INPUTS).read_bytes() == git(root, "show", "HEAD:" + INPUTS)
+            and config == json.loads(owned(root, INPUTS).read_bytes()),
+            "Preflight configuration is not the exact committed input")
+    require(warm["canonical_project"](root) == value["canonical_project"]
+            and owned(root, HQ).read_bytes() == git(root, "show", "HEAD:" + HQ)
+            and original_functions(owned(root, HQ).read_bytes()) == value["original_hq_functions"],
+            "Original canonical project or source-only preflight implementation changed")
+    verify_retained_inventory(root, value, warm)
+    return generated_preflight_custody(root, manifest, expected_sha256, value, prior,
+                                       prepared, original_preflight)
+
+
+def generated_preflight_custody(root, manifest, expected_sha256, value, prior, prepared, original_preflight):
+    """Preserve exact physical outputs after the caller authenticates capture."""
+    head = git(root, "rev-parse", "HEAD")
+    custody = owned(root, EVIDENCE + "/preflight-custody-" + expected_sha256[:16], exists=False)
+    require(not custody.exists(), "This capture already has a preflight custody record")
+    custody.mkdir()
+    rows = []
+    state = {"status": "HOLDING_ORIGINAL_GENERATED_OUTPUTS", "manifest": manifest,
+             "manifest_sha256": expected_sha256, "source_sha": head.decode().strip(),
+             "app_build_accepted": False, "rows": rows}
+    receipt = custody / "CUSTODY.json"
+
+    def save():
+        temporary = receipt.with_name("CUSTODY.tmp")
+        temporary.write_text(json.dumps(state, indent=2) + "\n")
+        temporary.replace(receipt)
+
+    def identity(path):
+        require(path.is_file() and not path.is_symlink() and path.resolve() == path,
+                "Generated-output custody is not a physical regular file")
+        info = path.stat()
+        return {"inode": info.st_ino, "device": info.st_dev, "mode": info.st_mode,
+                "uid": info.st_uid, "gid": info.st_gid, "bytes": info.st_size,
+                "mtime_ns": info.st_mtime_ns, "sha256": digest(path)}
+
+    save()
+    try:
+        for index, name in enumerate(prepared["OUTPUTS"]):
+            path = owned(root, name)
+            row = {"path": name, "held": str(index), "original": identity(path), "restored": False}
+            canonical = git(root, "show", "HEAD:" + name) if name in prepared["TRACKED"] else None
+            if canonical is not None:
+                expected = (value["canonical_project"]["sha256"] if name == prepared["PROJECT"]
+                            else prior["generated_configuration"][0]["original_sha256"])
+                require(hashlib.sha256(canonical).hexdigest() == expected,
+                        "Original canonical source changed under a generated output")
+                row["canonical_sha256"] = expected
+            rows.append(row)
+            save()
+            path.rename(custody / row["held"])
+            row["held_complete"] = True
+            save()
+            if canonical is not None:
+                temporary = custody / (str(index) + ".canonical")
+                with temporary.open("xb") as stream:
+                    stream.write(canonical)
+                temporary.replace(path)
+        state["status"] = "ORIGINAL_CLEAN_SOURCE_PREFLIGHT_RUNNING"
+        save()
+        result = original_preflight()
+        require(git(root, "rev-parse", "HEAD") == head, "Source changed during original preflight")
+        state["original_preflight_passed"] = True
+        return result
+    finally:
+        errors = []
+        for row in reversed(rows):
+            try:
+                path = root / row["path"]
+                held = custody / row["held"]
+                if not held.exists():
+                    require(not row.get("held_complete") and identity(path) == row["original"],
+                            "An original generated output lost its custody identity")
+                    row["restored"] = True
+                    save()
+                    continue
+                require(identity(held) == row["original"], "Original held generated output changed")
+                if "canonical_sha256" in row:
+                    require(not path.is_symlink() and (not path.exists()
+                            or (path.is_file() and digest(path) == row["canonical_sha256"])),
+                            "Original preflight changed its temporary canonical source")
+                else:
+                    require(not path.exists() and not path.is_symlink(),
+                            "Original preflight unexpectedly created a held generated output")
+                held.replace(path)
+                require(identity(path) == row["original"], "Original generated output did not restore exactly")
+                row["restored"] = True
+                save()
+            except Exception as error:
+                errors.append({"path": row["path"], "error": str(error)})
+        state["status"] = ("ORIGINAL_GENERATED_OUTPUTS_RESTORED" if not errors
+                           else "ORIGINAL_OUTPUTS_RETAINED_RESTORATION_BLOCKED")
+        state["all_original_outputs_restored"] = all(row["restored"] for row in rows)
+        state["restoration_errors"] = errors
+        save()
+        require(not errors, "Generated-output restoration blocked; originals retained in " + str(custody))
+
+
+def inspect(root, manifest, expected_sha256, config, report, admission):
+    root, value, prior, warm, prepared, sdk = retained_capture(root, manifest, expected_sha256)
     require(value["sdk_admission_path"] == admission, "Original SDK admission route changed")
     stable_configuration(value["prior_configuration"], config)
     require(warm["canonical_project"](root) == value["canonical_project"], "Canonical project changed")
-    for name, expected in value["preparation_producers"].items():
-        require(digest(owned(root, name)) == expected
-                and (root / name).read_bytes() == git(root, "show", "HEAD:" + name),
-                "Original preparation producer changed: " + name)
     require(original_functions(owned(root, HQ).read_bytes()) == value["original_hq_functions"],
             "Original preparation/compiler/post-build functions changed")
     require(owned(root, HQ).read_bytes() == git(root, "show", "HEAD:" + HQ),

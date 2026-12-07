@@ -123,9 +123,19 @@ def selected15_vendor_module():
     return runpy.run_path(str(Path(__file__).with_name("reviewed_selected15_vendor.py")))
 
 
+def selected15_overlay_module():
+    return runpy.run_path(str(Path(__file__).with_name("reviewed_selected15_overlay.py")))
+
+
 def application_review_selection(root, reference):
     """Read only the exact authenticated review's original contract selection."""
     composed = composed_vendor_module()
+    if isinstance(reference, dict) and reference.get("manifest") == "Scripts/CI/reviewed-selected15-overlay.inputs.json":
+        previous, selected = integration_release_vendor_module(), selected15_vendor_module()
+        overlay = selected15_overlay_module()
+        _, review, _ = overlay["load_review"](root, reference, globals(), composed, previous, selected)
+        return {"application": review["application"], "selection": selected["SELECTION"],
+                "contract_key": "SDK15_GRAPH_CONTRACT"}
     if isinstance(reference, dict) and reference.get("manifest") == "Scripts/CI/reviewed-selected15-vendor.inputs.json":
         previous = integration_release_vendor_module()
         selected = selected15_vendor_module()
@@ -241,6 +251,10 @@ def verify_reviewed_vendor(root, source, reference, *, prepared_host=None):
     composed = composed_vendor_module()
     successor = integration_release_vendor_module()
     selected = selected15_vendor_module()
+    overlay = selected15_overlay_module()
+    if overlay["required"](root, source, globals()) or reference == overlay["REFERENCE"]:
+        gate = globals() if prepared_host is None else dict(globals(), prepared_native_host_source=prepared_host)
+        return overlay["verify_vendor"](root, source, reference, gate, composed, system, successor, selected)
     if selected["required"](root, source, globals(), successor) or reference == selected["REFERENCE"]:
         gate = globals() if prepared_host is None else dict(globals(), prepared_native_host_source=prepared_host)
         return selected["verify_vendor"](root, source, reference, gate, composed, system, successor)
@@ -327,6 +341,9 @@ def verify_reviewed_build_inputs(before, after, review):
     composed = composed_vendor_module()
     successor = integration_release_vendor_module()
     selected = selected15_vendor_module()
+    overlay = selected15_overlay_module()
+    if review.get("manifest") == overlay["REVIEW_PATH"]:
+        return overlay["verify_build_inputs"](before, after, review, globals(), system, selected)
     if review.get("manifest") == selected["REVIEW_PATH"]:
         return selected["verify_build_inputs"](before, after, review, globals(), system)
     if review.get("manifest") == successor["REVIEW_PATH"]:
@@ -392,7 +409,10 @@ def reviewed_vendor_source_plan(root, config, *, prepared_report=None):
     composed = composed_vendor_module()
     successor = integration_release_vendor_module()
     selected = selected15_vendor_module()
-    if review["manifest"] == selected["REVIEW_PATH"]:
+    overlay = selected15_overlay_module()
+    if review["manifest"] == overlay["REVIEW_PATH"]:
+        additional = overlay["additional_consumer_paths"](review, globals(), system, selected)
+    elif review["manifest"] == selected["REVIEW_PATH"]:
         additional = selected["additional_consumer_paths"](review, globals(), system)
     elif review["manifest"] == successor["REVIEW_PATH"]:
         additional = successor["additional_consumer_paths"](review, globals(), system)
@@ -798,6 +818,9 @@ def reviewed_vendor_consumer_paths(review):
     composed = composed_vendor_module()
     successor = integration_release_vendor_module()
     selected = selected15_vendor_module()
+    overlay = selected15_overlay_module()
+    if review.get("manifest") == overlay["REVIEW_PATH"]:
+        return overlay["consumer_paths"](review, globals(), system, selected)
     if review.get("manifest") == selected["REVIEW_PATH"]:
         return selected["consumer_paths"](review, globals(), system)
     if review.get("manifest") == successor["REVIEW_PATH"]:
@@ -1156,6 +1179,9 @@ def application_vendor_transition(root, source, reference):
     composed = composed_vendor_module()
     successor = integration_release_vendor_module()
     selected = selected15_vendor_module()
+    overlay = selected15_overlay_module()
+    if overlay["required"](root, source, globals()) or reference == overlay["REFERENCE"]:
+        return overlay["application_transition"](root, source, reference, globals(), composed, successor, selected)
     if selected["required"](root, source, globals(), successor) or reference == selected["REFERENCE"]:
         return selected["application_transition"](root, source, reference, globals(), composed, successor)
     if successor["required"](root, source, globals()) or reference == successor["REFERENCE"]:
@@ -1168,6 +1194,9 @@ def verify_application_vendor_host_status(root, previous_review):
     composed = composed_vendor_module()
     successor = integration_release_vendor_module()
     selected = selected15_vendor_module()
+    overlay = selected15_overlay_module()
+    if previous_review.get("manifest") == overlay["REVIEW_PATH"]:
+        return overlay["verify_host_status"](root, previous_review, globals(), composed, successor, selected)
     if previous_review.get("manifest") == selected["REVIEW_PATH"]:
         return selected["verify_host_status"](root, previous_review, globals(), composed, successor)
     if previous_review.get("manifest") == successor["REVIEW_PATH"]:

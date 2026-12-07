@@ -1,0 +1,453 @@
+{
+  "application": {
+    "acceptance": "ORIGINAL_INSTALLATION_AND_PHYSICAL_SOURCE_INVENTORY_ONLY",
+    "application_contract": "package-graph-sdk15-v1",
+    "contract": {
+      "path": "Scripts/CI/hanlin-application-sdk15.inputs.json",
+      "sha256": "982407501c642641a5cba81903634694d1f31854dd586821ff944af3d39d0e01"
+    },
+    "generated_sha256": {
+      "Package.swift": "edd64f685959e30f862a200011814cf45858c196c0e8c9ac2fe7f0146f6cb939",
+      "docs/agent-sdk/unified-package-manifest.json": "92c16f5da155183a5cae9ab2ab6ec88528763fa708d5669092427b7dbc12e0ff"
+    },
+    "mode": "application-v1",
+    "native_acceptance": false,
+    "native_prepared_binding_sha256": "d0faa98b744c96c318eacc6522e242fa9d1c2eed961f538e5ccb2d577928b8c4",
+    "native_prepared_source_sha256": {
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle": "6ec4f91b442f8c387f2ea339f503b5a39082878811806cb58179236d06323aed",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json": "71c9d33ca106b100af05bbb627934736fc082bfcf2bb33c412ead9eb0c5840b5",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist": "06a9c2c6630712a6761042823033448a59a6242cf6e93ddd57edabad88ff724b",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt": "ecab392c89bea2ecf2153f046c9107dec788736ed800907c2c51ab353a5d4a06",
+      "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": "7d5519c036d4bf4e354cb7419f7f15fcece3610bd10acd1fa414201aa99c8b60"
+    },
+    "original_app_admission": false,
+    "products": [
+      "HanlinAgentCore",
+      "HanlinApplication",
+      "HanlinChatCore",
+      "HanlinChatUI",
+      "HanlinExternalBridge",
+      "HanlinExternalBridgeUI",
+      "HanlinHostContracts",
+      "HanlinMiniAppsBridge",
+      "HanlinMiniAppsPicker",
+      "HanlinPlatformContracts",
+      "HanlinPresentationKit",
+      "HanlinRichUI",
+      "HanlinScriptExtensions",
+      "HanlinScriptUI",
+      "HanlinTorahTools"
+    ],
+    "revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+    "tree": "7d0e745996965a4adb1e2a0cab49ab79d3b7f820",
+    "verifier": {
+      "path": "Scripts/CI/hanlin_application_source.py",
+      "sha256": "b69f3515e4ef47e9e83294d9e83f571cb9e1f60b9d9f69d83298f0a05c29f0a0"
+    }
+  },
+  "base_source": "7e9909992589ce51a06dc3937a110fb9235f3a84",
+  "base_vendor_tree": "f28381a0ce1cd7bd84b78c675ce56c1b48ba2e53",
+  "compiled_producer_admission": "PENDING_CURRENT_SOURCE_MATCHING_NATIVE_ACCEPTANCE",
+  "metadata_source": "2bf288ebceb5a6e4e8c2e6818de964462d2ea18e",
+  "native_acceptance": "NOT_CLAIMED",
+  "native_qualified": false,
+  "original_selected15_helper": {
+    "current_sha256": "e27ac3d9e1bb2ebc12864f4eb65f62ef82acd20cea5deb0ca48f7c299337e9f3",
+    "metadata_sha256": "0ebc8d4b4169ecdfca6b6f397262fc1e330e299e936bc7ff81133980600201c8",
+    "path": "Scripts/CI/reviewed_selected15_vendor.py"
+  },
+  "preserved_inventory": {
+    "entries": 217,
+    "sha256": "b75fb1f72b095517c41a84786e368eec38c979a99ffaf98a00ab875c0dfb1782"
+  },
+  "prior_review": {
+    "manifest": "Scripts/CI/reviewed-selected15-vendor.inputs.json",
+    "sha256": "6a723e2b8a57935b9311268c67b666f8a728ab820c80b0fe614ea73706a37bf0"
+  },
+  "schema": "otzaria.reviewed-selected15-overlay-source/1",
+  "scope": "EXACT_COLD_SEARCH_FACADE_OVERLAY_ON_UNCHANGED_SELECTED15_ONLY",
+  "sefaria_producer_scope": {
+    "accepted_entries": 27,
+    "accepted_tree": "fd3d2540c9f05b6cc930ae46f59da724edd9cdce",
+    "changes": [
+      {
+        "after": {
+          "bytes": 5519,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "c9cf691feac0d3be90fea0846e48ef25a4c0f4d7",
+          "sha256": "c821d61dc6095b3877375a389287f0db1579eba2ba86edefae486360d205562d"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 6054,
+          "sha256": "b5eaf821e39b7898a7c1cbe89747fefdeb4eca8963202b9b8a8e6b757f7603e7"
+        },
+        "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaOriginalTextReadControls.js"
+      },
+      {
+        "after": {
+          "bytes": 6040,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1696c674ee90e548100eff1cb76578220a0dcecf",
+          "sha256": "820c85afc039a3847cad855ab4c630f1acf18978feecc379999bd259c8508a82"
+        },
+        "before": {
+          "bytes": 5774,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "3d736ec0312cf622694e079f45ac31ee9de00941",
+          "sha256": "cf839401d7b4a576094a19efe0407d9c10098e907ecdbe8a1c37b6f87284ad8a"
+        },
+        "patch": {
+          "bytes": 1270,
+          "sha256": "339b61d2a2e2e257570d14271e8ae296a396aa243c3c56cb68e66204ba289e1f"
+        },
+        "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js"
+      },
+      {
+        "after": {
+          "bytes": 1689,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "2a6aa20bee9c784572bb7274f6c4f0c1021a40c2",
+          "sha256": "ae2689cbaf594f7a9d51e21dc62ece06c2b1f568032d274ec36e50d3bd3b3567"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 2067,
+          "sha256": "4cafafe6e255ebd446f202ed2e62dc6e9c6e04a24ec54f050f9430af14eeb98d"
+        },
+        "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaStoragePaths.js"
+      },
+      {
+        "after": {
+          "bytes": 3491,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "b2a183355e23b8f79e75f6b94642b6e6f7f74ca1",
+          "sha256": "486ecfb8e603247c65dee48c1593085e254b43d85c67b1626c05fe7847f53817"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 3925,
+          "sha256": "249c104717b0e5af10dc5aedaa9b24473b51e9357d802df2f22da64358e1e173"
+        },
+        "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSemanticTargets.js"
+      },
+      {
+        "after": {
+          "bytes": 3673,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "8d84e3037ce76e16da02b4aefa0749effd52776c",
+          "sha256": "746c0b832dae0647cfe8e884b422b11d1bb4dc2f882a56b255c0e54d67e9caa6"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 4100,
+          "sha256": "59081550898035145ad51b69c3d3cb9047db92e7a311195705bd9b9dfa5fdd73"
+        },
+        "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurface.js"
+      },
+      {
+        "after": {
+          "bytes": 11442,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "c026f8c43ecef9235ba625c493989db3d577f071",
+          "sha256": "6b8029cd72fa1c5a60ca764e8b2fef8b8e4f6370939e243bf1ce3e984080befc"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 12042,
+          "sha256": "c28a74b4c51b88b88b47e02413df7155f59870811c52985de216999d69d2fd67"
+        },
+        "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurfaceRegistry.js"
+      },
+      {
+        "after": {
+          "bytes": 28391,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "3fe7707b10d4620c639f6b92295332b5bcc0a7cf",
+          "sha256": "36018310f519a567790e27c6719da77fcee47e94706795f576bb0193a846a364"
+        },
+        "before": {
+          "bytes": 17000,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "646a2acad39ca67c81dc88d4aef82f045a39ab35",
+          "sha256": "3a60f0953a76c9bcf945d4fd4dfdc152a22dce4851e4ea5ba3d4230a7c00be9d"
+        },
+        "patch": {
+          "bytes": 18452,
+          "sha256": "f16cc3ced6eab15ac236419029180f0b72d9a1d57e2199a2a54d119129442042"
+        },
+        "path": "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js"
+      },
+      {
+        "after": {
+          "bytes": 108,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "7e51de1d7ab8ac0582c493d5ff118aba6ff9aef4",
+          "sha256": "db5ec88d257b5aca9b261f184979f9b68116023206419c89619d384d1054b846"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 439,
+          "sha256": "de574162ce2a50d94cf6574b07c62839237cce1839c8693bb6eba8afb15a5e3b"
+        },
+        "path": "Vendor/SefariaMobile/Integration/Patches/.gitattributes"
+      },
+      {
+        "after": {
+          "bytes": 4864,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "c93ba788a0442e12546dccb0cd47f13f5c894f46",
+          "sha256": "89e11d6bce35e1de889a9346c926535a3119722dbc7381ca18a69aaae9f3c554"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 5267,
+          "sha256": "21b7b81bc9163a65b2921b77172d4e665b46d78a41d24ebf064c8aa330072493"
+        },
+        "path": "Vendor/SefariaMobile/Integration/Patches/NATIVE_AUTH_OWNERSHIP.md"
+      },
+      {
+        "after": {
+          "bytes": 3711,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "7f2ba8013b0c213d287cc9715a3c96b42a506f7b",
+          "sha256": "179b772fcd133af2735cf6dcd607f56d39d2b5b6c2f0660a9f163b5198988bb0"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 4161,
+          "sha256": "80dc4edeff81f39c010bd40cdc3612cfae1616dd8a4f52f29959306275771c69"
+        },
+        "path": "Vendor/SefariaMobile/Integration/Patches/NATIVE_EXTENSION_COMPATIBILITY.md"
+      },
+      {
+        "after": {
+          "bytes": 5581,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "7302ff4301257252d673ccdc5c1911ada387845b",
+          "sha256": "b01de08ee3609c911729a014473a1a86acd2154074e123fef10c516fa184b650"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 5999,
+          "sha256": "998a6e2d60d67f79fc85e20097292f82b783c6ef3285cfd02dd03b0ebd4fe85d"
+        },
+        "path": "Vendor/SefariaMobile/Integration/Patches/native-extension-auth-v1.json"
+      },
+      {
+        "after": {
+          "bytes": 11797,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "fbb7cffcfc2367d383743a72e254c58d3c728ec6",
+          "sha256": "7c2936fdfdc71e41e83531a991797065c95f0c90c1f37094dc38f1ef747f0208"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 12480,
+          "sha256": "dde1388803db2e58da658d8fb525a68c2a9e4e5b18c95ba05c8833e5a64c1102"
+        },
+        "path": "Vendor/SefariaMobile/Integration/Patches/native-extension-compatibility-v2.json"
+      },
+      {
+        "after": {
+          "bytes": 3238,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d75dc6232116b5955da0edf3ba790a2395d78f0c",
+          "sha256": "8c3817b507f2b87ee336480014975c74ff6afd626919d712b50c05874f0c0808"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 3722,
+          "sha256": "786dd90d1e1b2e34db0a07a356ca6c547df0fe635c9ede71096a18221fed0ce4"
+        },
+        "path": "Vendor/SefariaMobile/Integration/Patches/original-native-auth-extension-v1.patch"
+      },
+      {
+        "after": {
+          "bytes": 9128,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "4135df46cd543ea32516406934ff14c7f35491a3",
+          "sha256": "3bdc287c8f9ad9079d472fd3e35f3cf9f6e4e908ae886c21245f49ef935566d1"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 9745,
+          "sha256": "685e22f55c55edc788d3d235a2322cc923c44023df54acf5cf2005fe536059a8"
+        },
+        "path": "Vendor/SefariaMobile/Integration/Patches/original-native-extension-helpers-v2.patch"
+      },
+      {
+        "after": {
+          "bytes": 2556,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "90ec5a7be63f0d2e97f6d1cda4382201a915c39a",
+          "sha256": "6bacfd778199941b0a3a72880c0b68d51ccfe1187e03ac5f1db9d6ba573ac034"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 2988,
+          "sha256": "3bbb80575b0200e6dc276acbda30557901beac1d0dd2f61fd1b14bb22148110e"
+        },
+        "path": "Vendor/SefariaMobile/Integration/Patches/original-storage-paths-v1.json"
+      },
+      {
+        "after": {
+          "bytes": 2772,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "902f1e8ee9b18ff066859d26c4530f3cb4858dcd",
+          "sha256": "c08762f5186441d3cd4d772bedc6ccb5971891085bfbe8fd58d2ef6caae6542c"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 3219,
+          "sha256": "1ed8a75b7a76c2ae0fd0625c8de16c8b807c9cf516ae8e6f189e8791f6f1ab39"
+        },
+        "path": "Vendor/SefariaMobile/Integration/Patches/original-storage-paths-v1.patch"
+      },
+      {
+        "after": {
+          "bytes": 717,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a5ef893c60a6165d18bb679037c6d1dc309574d9",
+          "sha256": "24bc7188ee553d1bb3cca0db64dc79bbdc0ace36a12003c7643dc145e7d0e920"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 1108,
+          "sha256": "a717a0a7afe1d97511d23a702adb3a1e4440e8aa552d6d564f234261d4864a15"
+        },
+        "path": "Vendor/SefariaMobile/Integration/Transformers/embedded-transformer.js"
+      },
+      {
+        "after": {
+          "bytes": 2237,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "2af0c9122f60bfece0d147ccce6c077cb8e92ac5",
+          "sha256": "6f5a1bf84942d0bf0e226cbd27636f9dd276729832ff345e3b45e97885937471"
+        },
+        "before": null,
+        "patch": {
+          "bytes": 2665,
+          "sha256": "bffc2eef11dcbef5e87d81add85ff778218e5fa8ce156e0044f0704a8a64b01c"
+        },
+        "path": "Vendor/SefariaMobile/Integration/Transformers/original-storage-patch.js"
+      },
+      {
+        "after": {
+          "bytes": 943,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d734299a2fe75a49b2de069caf7af7ba8ef5647f",
+          "sha256": "ec1ec2b42cde8e445eeb75d19c1c746a5df738523cb82400a5d5f7b2b748400c"
+        },
+        "before": {
+          "bytes": 755,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "9d6c2840673d5a1250d979d84bcde86069e98033",
+          "sha256": "6f59be52fb5bf22b13925d8b008d466053161cbc34a4b514257216cd8d75ddb2"
+        },
+        "patch": {
+          "bytes": 879,
+          "sha256": "8417fb693f187c84f20e7c1ee164bfdfc491c6d8c65ac4ed74609388992e2781"
+        },
+        "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.m"
+      },
+      {
+        "after": {
+          "bytes": 9223,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "463fdc5dc0a44324aa83fa6db9c236b68d376e71",
+          "sha256": "7a65c41499eb4dd3d7213ae256f442e7e2ec0ddddf965f29f55b7e6d7e8f4ca0"
+        },
+        "before": {
+          "bytes": 6205,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "5abb64ffc21de52daab497185c897e0b925441b7",
+          "sha256": "2508c9835d1c2177ca1c10e4bfe1b749bb8b1ed5cabd0e685a81768ecce2b852"
+        },
+        "patch": {
+          "bytes": 6965,
+          "sha256": "24e555c734d7739f0fbb50341b0ffa185344e51ff0a2f218e0bf5ec3c6d1b368"
+        },
+        "path": "Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift"
+      },
+      {
+        "after": {
+          "bytes": 2278,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6184d0d05aae7dcad4ec292bb7f3c465fdaab658",
+          "sha256": "5098fda46b239b67c52dce2f2d6385a03e5ce4e5684036e59a96dd303cd734c8"
+        },
+        "before": {
+          "bytes": 2071,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "6f9a44b08b3b3030ff3473b642e8283477de1aff",
+          "sha256": "abedeb8b3bd8f4adb0fa9d1a38812fd513761c2f4bfc5ef0504cdc551456ed10"
+        },
+        "patch": {
+          "bytes": 1382,
+          "sha256": "e2e3ff2c535158a67596741c40b240a2e79f2ad27a170f611cd6c33b2a12d49e"
+        },
+        "path": "Vendor/SefariaMobile/Integration/metro.config.embedded.js"
+      }
+    ],
+    "preserved_entries": 6,
+    "preserved_entries_sha256": "0fdd03e34f3946992db7808b773f0e181c73e2195658d6619616a09bfe97b1ef",
+    "producer": "70810eec46ad1fec6f30d983bf31e5f922dacb61",
+    "producer_entries": 11,
+    "producer_tree": "d1f16ed47a5809e9cfc9a0e33c7fb5e7533a0f51",
+    "root": "Vendor/SefariaMobile"
+  },
+  "source": "3816151cc551d4f1b2364654007a687e77eb4874",
+  "transition": {
+    "adopted_component": "3816151cc551d4f1b2364654007a687e77eb4874",
+    "adopted_parent": "16594fbec69837ec659afb5b9608c6180af8693d",
+    "after": {
+      "bytes": 28391,
+      "kind": "blob",
+      "mode": "100644",
+      "object": "3fe7707b10d4620c639f6b92295332b5bcc0a7cf",
+      "sha256": "36018310f519a567790e27c6719da77fcee47e94706795f576bb0193a846a364"
+    },
+    "before": {
+      "bytes": 26201,
+      "kind": "blob",
+      "mode": "100644",
+      "object": "7e1179521a4e7a25154e07023d7a0457b2b0a177",
+      "sha256": "b3f67da13b056e83c61263fcb9c7d288d33788e34d9583dcf5c7cf46cb83e3c0"
+    },
+    "original_component": "a9b7253cbc25f9a6882ca11c74453cda424397ef",
+    "original_parent": "7e9909992589ce51a06dc3937a110fb9235f3a84",
+    "patch": {
+      "bytes": 4032,
+      "sha256": "19b6ea5c040cea36ffe506febe620c0654c127d73c0acc8a1ff8e011d8c34bbd"
+    },
+    "path": "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js"
+  },
+  "vendor_tree": "040e49d5e20669b7bef30f9c7508275c3141759d"
+}

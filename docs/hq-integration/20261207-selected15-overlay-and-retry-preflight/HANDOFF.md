@@ -1,0 +1,116 @@
+# Selected15 facade successor and prepared preflight custody
+
+## Status
+
+This is a source-only continuation proposal. The seven new real-Git overlay controls
+and seven new physical-filesystem custody controls are prepared but **NOT_RUN**.
+The existing ten retry controls passed for published36fb before these edits; that
+result is historical and does not qualify the new helper.
+
+At the root agent's last capacity receipt (2026-12-07T13:45Z), both Macs were below
+the unchanged4GiB operating-system floor. No native compiler, new118,834-entry
+capture, test process, transfer staging, SDK rebuild, archive or upload was
+launched for this continuation. Root owns capacity recovery and final source rebind.
+
+## Closed source transition
+
+The new immutable review is
+Scripts/CI/reviewed-selected15-overlay.inputs.json, SHA-256
+e994a58a5433f370bc7851e5f57738c90b7b4e9cf77636c5acc924ab210175d4.
+
+It admits only Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js:
+- baseline7e9909992589ce51a06dc3937a110fb9235f3a84;
+- original componenta9b7253cbc25f9a6882ca11c74453cda424397ef, direct parentbaseline;
+- adopted component3816151cc551d4f1b2364654007a687e77eb4874,
+  parent16594fbec69837ec659afb5b9608c6180af8693d;
+- original file SHA-256b3f67da13b056e83c61263fcb9c7d288d33788e34d9583dcf5c7cf46cb83e3c0,
+ 26,201bytes;
+- new file SHA-25636018310f519a567790e27c6719da77fcee47e94706795f576bb0193a846a364,
+ 28,391bytes;
+- exact original/adopted patch4,032bytes,
+ SHA-25619b6ea5c040cea36ffe506febe620c0654c127d73c0acc8a1ff8e011d8c34bbd;
+- Vendor tree040e49d5e20669b7bef30f9c7508275c3141759d.
+
+All217 other Vendor entries, including Hanlin50b6974 and all other SDK gitlinks,
+must remain exact. Their canonical inventory SHA-256 is
+b75fb1f72b095517c41a84786e368eec38c979a99ffaf98a00ab875c0dfb1782.
+The original Sefaria producer and its21 changed-path rows stay authoritative;
+only the facade's accepted object/patch and resulting accepted subtree are updated.
+The entire original Zayit scope remains unchanged.
+
+The original selected15 review6a723e2b8a57935b9311268c67b666f8a728ab820c80b0fe614ea73706a37bf0
+is unchanged. The new verifier runs the original selected15 source verifier from a
+genuine temporary Git snapshot at the authentic2bf metadata carrier and7e source,
+using the same object database. This is historical source identity only.
+
+Current-source admission then requires exact adopted-source ancestry, the new
+Vendor tree, all217 preserved objects, exact original and adopted patches,
+unchanged original qualification/contract/ignore/gitmodule metadata, and both
+original producer verifiers. The original physical Vendor check, complete
+Hanlin check=True installation/marker check, Notebook checkout verification and
+host-status checks still run against the actual current consumer. No synthetic
+SDK observation, altered prior acceptance or status filtering is used.
+
+The original selected15 helper's verification functions remain identical; its
+current module SHA-256e27ac3d9e1bb2ebc12864f4eb65f62ef82acd20cea5deb0ca48f7c299337e9f3
+contains36fb's single retry-helper provenance entry. Final source provenance now
+adds exactly the overlay helper and immutable review after the original ordered
+closure. Root should derive/deduplicate the actual closure using the original
+preparer, rather than substitute a hard-coded count.
+
+## Prepared retry preflight
+
+The original clean-source preflight ran before retry admission. It therefore saw
+the retained CocoaPods project/privacy/workspace outputs and correctly rejected
+them as dirty source. The new helper addresses that phase boundary without
+changing any original HQ preflight, compiler or post-build function.
+
+Before the unchanged preflight, it authenticates the immutable failed-preparation
+capture, exact original producer bytes, unchanged dependency configuration,
+canonical project, committedHQ entrypoint and complete retained inventory. It
+temporarily holds only the seven original declared generated outputs under a
+new custody directory, writes only the authenticated canonical tracked project
+and privacy bytes, and calls the unchanged source preflight.
+
+On success, failure or a handled interrupt it restores the original files by
+rename, checking inode/device/mode/owner/size/mtime/hash identities. If another
+writer creates a foreign replacement, that file is preserved, the original is
+retained in custody, all other recoverable outputs are restored, and admission
+fails with an explicit retained-restoration receipt. No existing custody
+directory can be reused or overwritten. A hard process termination may leave
+the original files in that recorded custody directory; preserve the receipt and
+restore from its exact recorded identities under the original exclusive lease
+before retrying. It is not authority to replace a foreign file.
+
+The previous capture9437c074e1cce5f79a47f0c658e3fe66c234601740dd2df978bd5493d1e35695
+is immutable historical evidence for helper4ae5cc0020f0bf3ca0d41ddd75270b97e904297172401c0d16db979507a3a41a.
+It cannot admit the revised helper. After code review/freeze and a passing
+original capacity plan, take one new capture before the physical consumer changes.
+Do not rewrite or repeatedly recapture the historical evidence.
+
+## Verification and next action
+
+Source edits were parsed during editing and whitespace-reviewed. No execution of
+the14 new controls has occurred. Once original capacity admission passes:
+
+1. Run test_prepared_compile_retry.py (the10 original controls plus7 custody controls).
+2. Run test_reviewed_selected15_overlay.py (7 small controls using actual original/adopted
+   Git objects, negative tree/reference/SDK/acceptance cases and original ordered provenance).
+3. Independently review and integrate the exact commits. Freeze the product source
+   after all accepted Reader/Core/A2UI leaves.
+4. Root creates the new source review using the explicit overlay reference and the
+   unchanged original prepare-system-phase-source.py; commit only its original
+   six generated outputs and run its full source verifier.
+5. Capture once with the frozen retry helper while the physical consumer is still2bf,
+   preserve custody, rebind/restore exact generated outputs, then use the originalHQ
+   supervisor, original47SDK admission and exact compiler argv. The original
+   Sefaria bundle producer must rebuild the changed facade and all six original
+   Expo witnesses must bind the current source.
+6. Full compilation still requires10GiB headroom plus4GiB operating-system reserve
+   and actual peer growth. No runtime/archive/TestFlight claim is made.
+
+The originalHQ11 result.json is48,278,414bytes,
+SHA-2563aefdbf65ac6e45ea4812961a7b518055c335e5c43814d8c68dfc9c24849dfd0.
+Its simulator-build-for-testing.log is19,886,895bytes,
+SHA-256d1b10b10fbc6c47eee5ecbda9a3d3b527ac6e54aa75c5158de39421807bf79a9.
+Both were directly rehashed unchanged during this source-only review.

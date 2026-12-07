@@ -2,22 +2,22 @@
 
 ## Accepted scope
 
-HQ11 remains FAILED on prepared checkout 2bf288ebceb5a6e4e8c2e6818de964462d2ea18e, product 7e9909992589ce51a06dc3937a110fb9235f3a84. Its original result remains byte-identical, SHA-256 3aefdbf65ac6e45ea4812961a7b518055c335e5c43814d8c68dfc9c24849dfd0. The original stdout/compiler logs and supervisor are preserved.
+HQ11 remains FAILED on prepared checkout 2bf288ebceb5a6e4e8c2e6818de964462d2ea18e, product 7e9909992589ce51a06dc3937a110fb9235f3a84. Its original result.json remains byte-identical: 48,278,414 bytes, SHA-256 3aefdbf65ac6e45ea4812961a7b518055c335e5c43814d8c68dfc9c24849dfd0. The simulator-build-for-testing.log is 19,886,895 bytes, SHA-256 d1b10b10fbc6c47eee5ecbda9a3d3b527ac6e54aa75c5158de39421807bf79a9. The original stdout/compiler logs and supervisor are preserved.
 
 The new path captures and rechecks preparation only. It never relabels that failure as a successful app build. The existing successful-build mac-prepared-inputs route is unchanged.
 
-Actual acceptance on Mac2:
+Historical acceptance on Mac2 for commit36fb (not acceptance of later helper edits):
 - Unmodified prepared_native_host_source.verify passed on 1,347 Source/Vendor files, 50 exact clean SwiftPM pins, all six original Expo witnesses, the original Pods/private project/privacy/Node provenance.
 - Final capture and read-only admission passed at 2026-12-07T13:20:35Z. 118,834 preparation entries and 673 retained evidence entries were rehashed. Original SDK admission/distribution invariants and physical consumer Python import paths were verified.
 - 10 focused controls pass, including the command-line refusal to omit original SDK/capacity gates, changed dependency/project/artifact rejection, exact compiler arguments, closed JavaScript overlay scope, and provenance membership. All original HQ helper ASTs and the complete compiler/post-build tail remain equal to the original source. The existing provenance declaration changes by exactly one additional path.
 - This is not new-source admission, full app/extension compilation, UI/runtime, Release, archive, signing, or distribution acceptance.
 
-## Active immutable capture
+## Historical immutable capture for36fb
 
 Physical prepared consumer:
 `/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer`
 
-Use:
+Do not use this capture with a revised helper. It remains historical:
 - manifest: `build/hq11-preserved-9227dcfc02/capture.json`
 - SHA-256: `9437c074e1cce5f79a47f0c658e3fe66c234601740dd2df978bd5493d1e35695`
 - exact helper SHA-256: `4ae5cc0020f0bf3ca0d41ddd75270b97e904297172401c0d16db979507a3a41a`
@@ -67,6 +67,8 @@ result = runpy.run_path(str(root / 'Scripts/CI/final_integration_source.py'))['v
 Retain the exact original result, SHA and GitHub ref readback. The previous result at warm-source-preparation09/original-full-source-result.json (5fa7927fb004292705d9fcac198e692fc093cc3c4202daaa13679bebb24132f4) belongs only to 2bf/7e and cannot substitute for the new verification.
 
 ## Compiler retry
+
+The manifest/SHA examples below are the historical36fb pair. The later preflight-custody revision requires a new immutable capture after review and a passing original capacity plan; do not execute the old pair with the revised helper.
 
 The existing original HQ main accepts these additional explicit arguments:
 ```text
