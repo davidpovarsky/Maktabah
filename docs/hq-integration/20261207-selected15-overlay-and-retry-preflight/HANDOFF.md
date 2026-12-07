@@ -2,15 +2,11 @@
 
 ## Status
 
-This is a source-only continuation proposal. The eight new overlay controls
-and eleven new physical-filesystem custody controls are prepared but **NOT_RUN**.
-The existing ten retry controls passed for published36fb before these edits; that
-result is historical and does not qualify the new helper.
+The published source atded6dbbd639dff33f5bb087ab72027abdfd3a239 has32 unique focused source/custody controls with actual scoped passing evidence:21 original retry/custody controls,8 overlay controls, and3 original derived-metadata controls. Two configuration controls were rerun with the3 new controls, giving5/5 on the final binding change. The earlier overlay fixture failure remains preserved as0tests before fixture correction. No full app compilation, UI/runtime, Release, archive or TestFlight acceptance is claimed.
 
-At the root agent's last capacity receipt (2026-12-07T13:45Z), both Macs were below
-the unchanged4GiB operating-system floor. No native compiler, new118,834-entry
-capture, test process, transfer staging, SDK rebuild, archive or upload was
-launched for this continuation. Root owns capacity recovery and final source rebind.
+Current retryhelperSHA isb8da910fc60eefadaaa7be4f4ee34bba7dec114717334019afb77082905792e8. The physical custody function remains AST-identical to independently acceptedb8b4eed1; the changed source-binding path passed actual original7e→2bf metadata controls. Original ordered profile_input_additions contains exactly118 paths; PROFILE-INPUTS.json isSHA5bc03c02fced6b80dec123f76698fb8bcaedd4cd2c3698f93bb5c3c9fc1076b3. Root owns independent final review, integration and original source rebind. No helper edits are pending.
+
+Mac capacity recovered externally and the original managed gates admitted the focused controls and one b8 capture. No cleanup is attributed to this worker. Capturebb652 passed unchanged-source admission but is historical for the earlier b8 helper; the final helper needs a new immutable capture after independent review. All prior captures and HQ11 failure bytes remain preserved.
 
 ## Closed source transition
 
@@ -92,12 +88,11 @@ Do not rewrite or repeatedly recapture the historical evidence.
 
 ## Verification and next action
 
-Source edits were parsed during editing and whitespace-reviewed. No execution of
-the19 new controls has occurred. Once original capacity admission passes:
+The actual receipts now cover32 unique controls with component reuse explicitly recorded. Complete these remaining integration steps under the original capacity admission:
 
-1. Run test_prepared_compile_retry.py (the10 original controls plus11 custody controls).
-2. Run test_reviewed_selected15_overlay.py (8 small controls using actual original/adopted
-   Git objects, negative tree/reference/SDK/acceptance cases and original ordered provenance).
+1. Reuse the21 accepted retry/custody controls and the5 passing derived-metadata controls; repeat only an invalidated boundary.
+2. Reuse the8 passing test_reviewed_selected15_overlay.py controls using actual original/adopted
+   Git objects, negative tree/reference/SDK/acceptance cases and original ordered provenance.
 3. Independently review and integrate the exact commits. Freeze the product source
    after all accepted Reader/Core/A2UI leaves.
 4. Root creates the new source review using the explicit overlay reference and the
@@ -128,3 +123,5 @@ At14:10:11Z the21 retry/custody controls passed on exact helperb8b4eed1 and test
 The one b8 capture finished at14:16:28Z: build/hq11-preserved-9227dcfc03/capture.json, SHAbb652324245053a255f4f22267a8ce3423af2f1f3a245df36d71f6fb7cd6aa06. It validated118,834 preparation entries,673 retained evidence entries, the exact original compiler and9 original producer files. Consumer lease1ad43ebe2e151996f1c114f6 is closed. Root then identified the original source preparer necessarily regenerates otzaria_test_additions_sha256 from its project-review metadata. Capturebb652 is preserved historical after the following helper correction; it must not admit the revised helper.
 
 The new derived-hash branch leaves MUTABLE_CONFIG unchanged. When this one hash differs, it authenticates the old captured Git blob and current committed blob, preserves every engine/test/exclusion field, binds the new project review to the actual product-source metadata and its exact previous review, verifies the actual project patch, and executes the unchanged original final.verify_additions and HQ.verify_otzaria_test_additions. It therefore supports root's authentic older source manifest without transplanting2bf's generated history. Other dependency/engine/resource/SDK configuration changes still fail. Original preflight returns that exact proof and retry inspection must see the same proof. Three focused controls use the genuine7e input and original2bf preparer output and reject altered engine/resources/SDK/digest/history. Those new controls are prepared and not yet executed at this commit. The already accepted physical custody function is AST-identical.
+
+Final derived binding execution:5/5 PASS at14:26:12Z, including3 new controls, logSHA5e77557f58f061c1cd48f0aa82f7a4cdd1c0ae18d2fb2f4e8fa29522066d0c96. Originals and current source were verified on macOS/Python3.12.16/Git; this supplies no native app acceptance.

@@ -1,0 +1,10 @@
+test_actual_original_preparer_digest_transition_executes_original_verifiers (__main__.OriginalAdditionsRebindingTests.test_actual_original_preparer_digest_transition_executes_original_verifiers) ... ok
+test_changed_engine_entries_or_rewritten_review_history_remain_rejected (__main__.OriginalAdditionsRebindingTests.test_changed_engine_entries_or_rewritten_review_history_remain_rejected) ... ok
+test_real_transition_rejects_engine_resource_sdk_or_unproven_digest_changes (__main__.OriginalAdditionsRebindingTests.test_real_transition_rejects_engine_resource_sdk_or_unproven_digest_changes) ... ok
+test_rebinds_product_source_without_relabeling_dependency_inputs (__main__.RetryBoundaryTests.test_rebinds_product_source_without_relabeling_dependency_inputs) ... ok
+test_rejects_dependency_artifact_project_drift (__main__.RetryBoundaryTests.test_rejects_dependency_artifact_project_drift) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.674s
+
+OK
