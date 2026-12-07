@@ -1,0 +1,21 @@
+{
+  "base": "7e9909992589ce51a06dc3937a110fb9235f3a84",
+  "testedProduct": "8b167b69c74538cfaef16afbdb16200f1a0372b2",
+  "files": {
+    "Source/Otzaria/Reading/OtzariaReadingUnit.swift": {
+      "bytes": 4821,
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a",
+      "gitBlob": "4962daae3a863c36f5e8eb4c774f7193635d3046"
+    },
+    "Source/Features/Reader/ViewModel/ReaderViewModel.swift": {
+      "bytes": 21491,
+      "sha256": "efe4a3a7d74f609dcb2961393a4edd18e450ee4af8ce390536ee07014c66061a",
+      "gitBlob": "f6094a5676db6478e2c26b7f2dedd245b601870f"
+    },
+    "Tests/HQ/reader/ReaderUnitModePublicationTests.swift": {
+      "bytes": 21412,
+      "sha256": "82760fc98e53072372c37eb846a20b6b1c0bc0ac3c73f0f1efaa0cc103828a20",
+      "gitBlob": "435e1ebb6670f07f0526d989a0e8f9b7fcbdd009"
+    }
+  }
+}

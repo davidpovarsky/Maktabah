@@ -140,8 +140,13 @@ def prepare(args):
     emit("OriginalViewModelState.swift", "import Foundation\n" + extract(state, "public enum ViewModelState:") + "\n",
          [state], "exact original state enum")
     selection_path = "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift"
-    emit("OriginalTOCSelection.swift", "import Foundation\n" + extract(selection_path, "struct ReaderTOCStructureSelection:") + "\n",
-         [selection_path], "exact original declaration, once; product relocation remains build owner's task")
+    shared_models = "Source/LibraryBackend/LibraryBackendModels.swift"
+    if "struct ReaderTOCStructureSelection:" not in raw[shared_models].decode():
+        emit("OriginalTOCSelection.swift", "import Foundation\n" + extract(selection_path, "struct ReaderTOCStructureSelection:") + "\n",
+             [selection_path], "exact original declaration, once; product relocation remains build owner's task")
+    # When the build owner's unchanged shared-contract relocation is present,
+    # the whole original LibraryBackendModels input already supplies this type.
+    # Never add a second test or product declaration.
     unit_extension = extract(UNIT, "extension ReaderViewModel {")
     emit("OriginalUnitModeAction.swift", "import Foundation\n" + unit_extension + "\n", [UNIT],
          "exact iOS action extension executed in original MainActor carrier; OS wrapper excluded")

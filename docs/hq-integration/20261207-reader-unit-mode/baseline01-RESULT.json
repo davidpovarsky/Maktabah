@@ -1,0 +1,146 @@
+{
+  "checks": {
+    "failed": 32,
+    "passed": 63,
+    "total": 95
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "--version"
+      ],
+      "exitCode": 0,
+      "name": "swift-version",
+      "seconds": 0.12867412506602705,
+      "stderr": {
+        "bytes": 30,
+        "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+      },
+      "stdout": {
+        "bytes": 98,
+        "sha256": "4b59da256292ae42e3f04ef6d06ea3e139678613a3cd3d0dc37a6757c0bd290a"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "exitCode": 0,
+      "name": "sdk",
+      "seconds": 0.0064618331380188465,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 104,
+        "sha256": "ef0267694b48b092db5b5d7800411bba8eaad357d65f739b69b5c8b262c50409"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-parse-as-library",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/native-baseline01/module-cache",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/00-BookTOCViewModel.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/01-TOCNode.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/02-TOC.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/03-LibraryBackendModels.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/04-LegacyIdentityRegistry.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/05-SefariaModels.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/06-TOCReadingLocationTracker.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/07-BooksData.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/08-StringInterner.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/09-String+Arabic.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/10-String+ArabicDigits.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/11-String+TextCleaning.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/12-AppLogger.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/13-LegacyIdentitySharedDatabase.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/14-SQLiteDatabase.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/15-MaktabahUserDataFileLease.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/16-LibraryBackendProtocols.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/17-ReaderInitialContentRequest.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/18-ReaderContentLoadCoordinator.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/19-ReaderDestinationResolver.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/20-ReaderBackendPagingCoordinator.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/21-BookContent.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/22-OtzariaLineAnchor.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/23-OtzariaReadingUnit.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/24-Reader+Content.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/OriginalNavigation.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/OriginalTOCSelection.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/OriginalUnitMapper.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/OriginalUnitModeAction.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/OriginalViewModelState.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/ReaderBoundary.swift",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/packet-baseline01/generated/UnitControls.swift",
+        "-o",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/native-baseline01/reader-unit-mode-controls"
+      ],
+      "exitCode": 0,
+      "name": "compile",
+      "seconds": 11.82728537521325,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/native-baseline01/reader-unit-mode-controls",
+        "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/native-baseline01/OBSERVATION.json"
+      ],
+      "exitCode": 1,
+      "name": "runtime",
+      "seconds": 0.6110893751028925,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 40,
+        "sha256": "277b92b4ab7ea3aadea2b6395d0491f5833e2f0fc4b711a4f8465e1116d196f7"
+      }
+    }
+  ],
+  "compileExit": 0,
+  "defaultsEmptyAfterCleanup": true,
+  "finishedAt": "2026-12-07T13:02:46.917613+00:00",
+  "inputsUnchangedAfter": true,
+  "nativeUIExecuted": false,
+  "observation": {
+    "bytes": 16495,
+    "sha256": "4debb601b0db4a2f0095eea10c9b510d3d3b6722b84d603d11319b829f31e32b"
+  },
+  "pendingProviderCallbacks": 0,
+  "preparationSHA256": "dd3feb3318920e1152f6de1bd9c3846eaf1d484dc09e8d5308843f2c98e4a127",
+  "realProviderExecuted": false,
+  "registryQuiescent": true,
+  "runtimeExit": 1,
+  "scope": "Original Reader unit-mode action, content loader, publication and request owner.\n\nReuse the existing TOC continuity boundary and original-source extraction.\nOnly new finite unit-mode controls execute. Provider data, legacy connection,\nremaining Reader/UI fields and bridge preference are explicit test boundaries.\nThe whole original identity registry/SQLite/model/TOC/content/request sources\nand exact original Otzaria unit mapper execute on Apple Swift. This is a native\ncomponent result; no rendered iOS, corpus, SDK or TestFlight acceptance.\n",
+  "setupErrors": [],
+  "startedAt": "2026-12-07T13:02:34.332802+00:00",
+  "status": "FAIL_COMPONENT",
+  "suite": "org.otzaria.reader-unit-mode.9ebc19fb214d482bbe6d2f382eab6b84",
+  "toolchain": {
+    "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "version": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n"
+  }
+}

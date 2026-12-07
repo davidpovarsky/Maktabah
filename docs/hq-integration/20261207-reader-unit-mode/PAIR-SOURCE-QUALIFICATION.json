@@ -1,0 +1,11 @@
+{
+  "delta": [
+    "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+    "Source/Otzaria/Reading/OtzariaReadingUnit.swift"
+  ],
+  "unchangedInputs": 35,
+  "fixtureIdentical": true,
+  "baselineResultSHA256": "c2a0cc7e946056857495e1df7a47659a42aea06ffe0f53cb4e79a67560b171dc",
+  "baseline95Retained": true,
+  "supervisorSHA256": "25429907b182b32b211ced05aea6067367d7ffdd07e2b3d99766ab42e7f1d0ce"
+}
