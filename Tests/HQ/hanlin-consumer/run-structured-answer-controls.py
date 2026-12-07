@@ -183,4 +183,9 @@ if __name__ == "__main__":
     p.add_argument("--swift", type=Path)
     a = p.parse_args()
     if a.mode == "prepare": prepare(a.repo.resolve(strict=True), a.contracts.resolve(strict=True), a.prepared)
-    else: raise SystemExit(execute(a.prepared.resolve(strict=True), a.swift.resolve(strict=True), a.result))
+    else:
+        # Swift dispatches package commands by the invoked executable name.
+        # Resolving the swift symlink changes argv[0] to swift-frontend.
+        assert a.swift is not None and a.swift.is_file(), "Swift driver must exist."
+        swift_driver = Path(os.path.abspath(os.fspath(a.swift)))
+        raise SystemExit(execute(a.prepared.resolve(strict=True), swift_driver, a.result))
