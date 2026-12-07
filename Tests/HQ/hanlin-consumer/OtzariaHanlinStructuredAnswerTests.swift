@@ -382,4 +382,65 @@ final class OtzariaHanlinStructuredAnswerTests: XCTestCase {
         XCTAssertEqual(try projected(["message": .string(message)]), message)
         XCTAssertThrowsError(try projected(["message": .string(message), "grant": .string("not allowed")]))
     }
+    func testOriginal64RunLimitRefusesTheNextTurnWithoutGrowingState() {
+        var admission = OtzariaHanlinStructuredPresentationAdmission()
+        XCTAssertEqual(HanlinA2UIContentLimits.maximumRuns, 64)
+        for _ in 0..<HanlinA2UIContentLimits.maximumRuns {
+            XCTAssertTrue(admission.canBeginTurn)
+            admission.observeOriginalRun(UUID())
+        }
+        XCTAssertFalse(admission.canBeginTurn)
+        XCTAssertFalse(admission.hasFailed, "A reached limit preserves the completed presentation.")
+        let accepted = admission.runIDs
+        admission.observeOriginalRun(UUID())
+        XCTAssertFalse(admission.canBeginTurn)
+        XCTAssertTrue(admission.hasFailed)
+        XCTAssertEqual(admission.runIDs, accepted, "Unexpected overflow cannot grow the retained set.")
+    }
+
+    func testRepeatedFramesAndCompletionCountTheOriginalRunOnlyOnce() {
+        var admission = OtzariaHanlinStructuredPresentationAdmission()
+        let run = UUID()
+        for _ in 0..<512 { admission.observeOriginalRun(run) }
+        XCTAssertEqual(admission.runIDs, Set([run]))
+        XCTAssertTrue(admission.canBeginTurn)
+        for _ in 1..<HanlinA2UIContentLimits.maximumRuns { admission.observeOriginalRun(UUID()) }
+        XCTAssertFalse(admission.canBeginTurn)
+        XCTAssertEqual(admission.runIDs.count, HanlinA2UIContentLimits.maximumRuns)
+        XCTAssertFalse(admission.hasFailed)
+        admission.observeOriginalRun(run)
+        XCTAssertFalse(admission.hasFailed, "The same completion is idempotent even at the limit.")
+    }
+
+    func testOriginalConsumerFailureBlocksAdmissionBeforeTheRunLimit() {
+        var admission = OtzariaHanlinStructuredPresentationAdmission()
+        let run = UUID()
+        admission.observeOriginalRun(run)
+        XCTAssertTrue(admission.canBeginTurn)
+        admission.originalConsumerFailed()
+        XCTAssertTrue(admission.hasFailed)
+        XCTAssertFalse(admission.canBeginTurn)
+        let accepted = admission.runIDs
+        for _ in 0..<128 {
+            admission.observeOriginalRun(run)
+            admission.observeOriginalRun(UUID())
+        }
+        XCTAssertEqual(admission.runIDs, accepted)
+        XCTAssertFalse(admission.canBeginTurn, "Neither old completions nor later identities revive a failed consumer.")
+    }
+
+    func testCompletionOnlyRunsAndAnEarlyFailureStayBoundToTheirOwner() {
+        var owner = OtzariaHanlinStructuredPresentationAdmission()
+        // No frame or persisted structured address is needed to consume an
+        // original completion's lifetime slot.
+        for _ in 0..<17 { owner.observeOriginalRun(UUID()) }
+        XCTAssertEqual(owner.runIDs.count, 17)
+        owner.originalConsumerFailed()
+        let freshOwner = OtzariaHanlinStructuredPresentationAdmission()
+        XCTAssertTrue(freshOwner.canBeginTurn)
+        XCTAssertTrue(freshOwner.runIDs.isEmpty)
+        XCTAssertFalse(owner.canBeginTurn, "A separate owner cannot reset this consumer's admission.")
+        XCTAssertEqual(owner.runIDs.count, 17)
+    }
+
 }

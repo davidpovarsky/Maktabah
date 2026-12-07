@@ -498,6 +498,32 @@ enum OtzariaHanlinConnectionDiagnostic {
     }
 }
 
+/// Mirrors only the original consumer's lifetime admission. It grants no run,
+/// renderer, persistence or interaction authority and never resets that consumer.
+struct OtzariaHanlinStructuredPresentationAdmission {
+    private(set) var runIDs = Set<UUID>()
+    private(set) var hasFailed = false
+
+    var canBeginTurn: Bool {
+        !hasFailed && runIDs.count < HanlinA2UIContentLimits.maximumRuns
+    }
+
+    /// Completion-only, cancelled and failed original runs consume the same
+    /// SDK budget; repeated frames and completion for one run consume it once.
+    mutating func observeOriginalRun(_ runID: UUID) {
+        guard !hasFailed, !runIDs.contains(runID) else { return }
+        guard runIDs.count < HanlinA2UIContentLimits.maximumRuns else {
+            hasFailed = true
+            return
+        }
+        runIDs.insert(runID)
+    }
+
+    /// The public original consumer exposes failure through receive/drain,
+    /// not a remaining-budget API. Never infer health from an empty source.
+    mutating func originalConsumerFailed() { hasFailed = true }
+}
+
 /// Scene-owned presentation state around the original SDK session and engine.
 /// The original Core/scene adapter remains the only source of host authority.
 @MainActor @Observable
@@ -523,6 +549,8 @@ final class OtzariaHanlinChatSession: Identifiable {
     private(set) var messageCapabilities: [UUID: [HanlinCapabilityAttachment]] = [:]
     private(set) var structuredRuns: [UUID: UUID] = [:]
     private(set) var visibleStructuredMessages = Set<UUID>()
+    private(set) var structuredDisplayRevision: UInt64 = 0
+    private var structuredAdmission = OtzariaHanlinStructuredPresentationAdmission()
     private(set) var capabilityCatalog: [HanlinComposerCapabilityDescriptor] = []
     private(set) var supportsModelTools = true
     private(set) var assistantServices: HanlinAssistantServices?
@@ -716,6 +744,12 @@ final class OtzariaHanlinChatSession: Identifiable {
     private var canBeginTurn: Bool {
         isConfigured && !closed && !storageFailed && !isStreaming && !isConnecting && !isNavigating
             && operation == nil && stopOperation == nil && turnStop == nil && sourceNavigation == nil && messages.count <= 254
+            && (!supportsStructuredResponses || structuredAdmission.canBeginTurn)
+    }
+
+    var structuredAnswerRequiresReopen: Bool {
+        supportsStructuredResponses && !closed && !isStreaming && operation == nil && stopOperation == nil
+            && !structuredAdmission.canBeginTurn
     }
 
     var canSend: Bool {
@@ -967,7 +1001,10 @@ final class OtzariaHanlinChatSession: Identifiable {
                     OtzariaHanlinConnectionDiagnostic.observeRunCompletion(completion,
                         matchingSession: self.map { completion.session == $0.identity } ?? false)
                     guard let self, !self.closed, completion.session == self.identity else { return }
-                    self.structuredConsumer?.completed(completion)
+                    if let consumer = self.structuredConsumer {
+                        self.structuredAdmission.observeOriginalRun(completion.runID)
+                        consumer.completed(completion)
+                    }
                     if case .completed = completion.outcome, self.turnStop?.isRequested != true {
                         self.completedSourceRuns.insert(completion.runID)
                     } else {
@@ -1364,6 +1401,7 @@ final class OtzariaHanlinChatSession: Identifiable {
                 if self.structuredRuns[answerID] != nil {
                     guard self.structuredRuns[answerID] == sourceRunID,
                           self.structuredConsumer?.producerStreamDrained(runID: sourceRunID) == true else {
+                        self.structuredAdmission.originalConsumerFailed()
                         throw HanlinHostError.resultMismatch
                     }
                     self.completedStructuredRuns.insert(sourceRunID)
@@ -1458,13 +1496,23 @@ final class OtzariaHanlinChatSession: Identifiable {
                   !structuredRuns.contains(where: { $0.key != messageID && $0.value == runID }) else {
                 throw HanlinHostError.resultMismatch
             }
-            guard try consumer.receive(original) else { return }
-            guard let projection = consumer.source?.registeredProjection(runID: runID, messageID: messageID),
-                  projection.plainText.utf8.count <= 262_144 else { throw HanlinHostError.outputLimitExceeded }
-            structuredRuns[messageID] = runID
-            messages[index].content = projection.plainText
-            if consumer.hasRenderableModelPart(runID: runID, part: part) {
-                visibleStructuredMessages.insert(messageID)
+            structuredAdmission.observeOriginalRun(runID)
+            do {
+                guard try consumer.receive(original) else { return }
+                guard let projection = consumer.source?.registeredProjection(runID: runID, messageID: messageID),
+                      projection.plainText.utf8.count <= 262_144 else { throw HanlinHostError.outputLimitExceeded }
+                structuredRuns[messageID] = runID
+                messages[index].content = projection.plainText
+                if consumer.hasRenderableModelPart(runID: runID, part: part) {
+                    visibleStructuredMessages.insert(messageID)
+                }
+                // Pure A2UI can change size without changing its plaintext.
+                structuredDisplayRevision &+= 1
+            } catch {
+                // Earlier aggregate frame/wire/message exhaustion is also
+                // terminal for host admission; preserve the original SDK error.
+                structuredAdmission.originalConsumerFailed()
+                throw error
             }
         case .file:
             // File attachments still require their original media owner.
