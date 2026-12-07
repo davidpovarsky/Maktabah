@@ -15,9 +15,32 @@ import AI_Hanlin
 struct OtzariaHanlinConversationInteractionSource: HanlinHostInteractionSource {
     static func userMessage(for request: HanlinHostInteractionRequest) throws -> String {
         guard request.actionID == "continue_conversation",
-              case .object(let parameters) = request.arguments,
-              Set(parameters.keys) == ["message"], case .string(let message)? = parameters["message"],
-              !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              case .object(let parameters) = request.arguments else { throw HanlinHostError.invalidArguments }
+        let message: String
+        if Set(parameters.keys) == ["message"], case .string(let value)? = parameters["message"] {
+            message = value
+        } else {
+            // The original A2UI renderer serializes RendererAction, not the
+            // smaller OpenUI action object. Its resolved context is user input;
+            // only the same conversation continuation is supported here.
+            let required: Set<String> = ["name", "surfaceId", "sourceComponentId", "timestamp", "context"]
+            let keys = Set(parameters.keys)
+            guard required.isSubset(of: keys), keys.isSubset(of: required.union(["userMessage", "metadata"])),
+                  case .string(let name)? = parameters["name"], name == request.actionID,
+                  case .string(let surface)? = parameters["surfaceId"], !surface.isEmpty, surface.utf8.count <= 512,
+                  case .string(let component)? = parameters["sourceComponentId"], !component.isEmpty, component.utf8.count <= 512,
+                  case .string(let timestamp)? = parameters["timestamp"], !timestamp.isEmpty, timestamp.utf8.count <= 128,
+                  case .object(let context)? = parameters["context"], Set(context.keys) == ["message"],
+                  case .string(let value)? = context["message"] else { throw HanlinHostError.invalidArguments }
+            if let supplied = parameters["userMessage"], case .string = supplied {} else if parameters["userMessage"] != nil {
+                throw HanlinHostError.invalidArguments
+            }
+            if let supplied = parameters["metadata"], case .object = supplied {} else if parameters["metadata"] != nil {
+                throw HanlinHostError.invalidArguments
+            }
+            message = value
+        }
+        guard !message.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
               message.utf8.count <= 32_768 else { throw HanlinHostError.invalidArguments }
         return message
     }
@@ -498,6 +521,8 @@ final class OtzariaHanlinChatSession: Identifiable {
     private(set) var sources: [OtzariaHanlinSourceLink] = []
     private(set) var draftCapabilities: [HanlinCapabilityAttachment] = [] { didSet { historyChanged() } }
     private(set) var messageCapabilities: [UUID: [HanlinCapabilityAttachment]] = [:]
+    private(set) var structuredRuns: [UUID: UUID] = [:]
+    private(set) var visibleStructuredMessages = Set<UUID>()
     private(set) var capabilityCatalog: [HanlinComposerCapabilityDescriptor] = []
     private(set) var supportsModelTools = true
     private(set) var assistantServices: HanlinAssistantServices?
@@ -562,6 +587,10 @@ final class OtzariaHanlinChatSession: Identifiable {
     @ObservationIgnored private var agent: HanlinAgentSession?
     @ObservationIgnored private var model: HanlinModelReference?
     @ObservationIgnored private var modelSystemPrompt: String?
+    @ObservationIgnored private var supportsStructuredResponses = false
+    @ObservationIgnored private var structuredConsumer: HanlinA2UIPresentationConsumer?
+    @ObservationIgnored private var structuredHistory: HanlinA2UIPresentationConsumer?
+    @ObservationIgnored private var completedStructuredRuns = Set<UUID>()
     @ObservationIgnored private var catalogHostBinding: OtzariaHanlinCatalogHostBinding?
     @ObservationIgnored private var preparingCatalogBinding: OtzariaHanlinCatalogHostBinding?
     @ObservationIgnored private var connectionOperationID: UUID?
@@ -616,6 +645,7 @@ final class OtzariaHanlinChatSession: Identifiable {
             messages = history.messages; reasoning = history.reasoning; sources = history.sources
             draftCapabilities = history.draftCapabilities ?? []
             messageCapabilities = history.messageCapabilities ?? [:]
+            structuredRuns = history.structuredRuns ?? [:]
             activities = history.activities.map {
                 var value = $0
                 if value.isActive { value.isActive = false; value.status = String(localized: "Interrupted") }
@@ -623,6 +653,7 @@ final class OtzariaHanlinChatSession: Identifiable {
             }
             for (id, snapshot) in history.presentations { messageStates[id] = MessageOpenUIStateStore(snapshot: snapshot) }
             if let record = try store.load(identity.conversationID, namespace: identity.context.namespace) {
+                try restoreStructuredAnswers(history, from: record)
                 for source in history.sources {
                     let receipts = history.activities.compactMap { activity -> OtzariaHanlinRestoredCatalogSource? in
                         guard activity.messageID == source.messageID, !activity.isActive,
@@ -653,7 +684,8 @@ final class OtzariaHanlinChatSession: Identifiable {
         let history = OtzariaHanlinHistory(draft: draft, selectedProfile: selectedProfile, messages: messages,
             presentations: messageStates.mapValues(\.snapshot), activities: activities, reasoning: reasoning, sources: sources,
             draftCapabilities: draftCapabilities.isEmpty ? nil : draftCapabilities,
-            messageCapabilities: messageCapabilities.isEmpty ? nil : messageCapabilities)
+            messageCapabilities: messageCapabilities.isEmpty ? nil : messageCapabilities,
+            structuredRuns: structuredRuns.isEmpty ? nil : structuredRuns)
         historyRevision = try store.saveHistory(history, replacing: historyRevision)
     }
 
@@ -879,6 +911,8 @@ final class OtzariaHanlinChatSession: Identifiable {
                 case .catalog(let prepared, _):
                     engine = prepared.engine; reference = prepared.reference; systemPrompt = prepared.systemPrompt
                 }
+                let structuredResponses = HanlinNativeStructuredResponse.supports(await engine.providerDescriptor)
+                try await self.requireCurrent()
                 OtzariaHanlinConnectionDiagnostic.record(.engineConstructed)
                 try self.onConnectionConfigured(request.id)
                 if case .catalog(_, let binding) = request.source {
@@ -933,6 +967,7 @@ final class OtzariaHanlinChatSession: Identifiable {
                     OtzariaHanlinConnectionDiagnostic.observeRunCompletion(completion,
                         matchingSession: self.map { completion.session == $0.identity } ?? false)
                     guard let self, !self.closed, completion.session == self.identity else { return }
+                    self.structuredConsumer?.completed(completion)
                     if case .completed = completion.outcome, self.turnStop?.isRequested != true {
                         self.completedSourceRuns.insert(completion.runID)
                     } else {
@@ -940,9 +975,10 @@ final class OtzariaHanlinChatSession: Identifiable {
                         self.revokeConversationControls(runID: completion.runID)
                     }
                 }
-                session.onSessionInvalidated = { [weak self] _ in
+                session.onSessionInvalidated = { [weak self] original in
                     OtzariaHanlinConnectionDiagnostic.record(.sessionInvalidated, flags: [.closed: self?.closed ?? true])
                     guard let self, !self.closed else { return }
+                    self.structuredConsumer?.invalidate(original)
                     self.onClose()
                 }
                 if request.allowsBackgroundUse {
@@ -956,6 +992,12 @@ final class OtzariaHanlinChatSession: Identifiable {
                 self.agent = session
                 self.model = reference
                 self.modelSystemPrompt = systemPrompt
+                self.supportsStructuredResponses = structuredResponses
+                if structuredResponses {
+                    self.structuredConsumer = HanlinA2UIPresentationConsumer(session: session) { [weak self] request, key in
+                        self?.requestStructuredContinuation(request, key: key)
+                    }
+                }
                 self.supportsModelTools = request.supportsTools
                 if !request.supportsTools { self.capabilityCatalog.removeAll(); self.currentToolReferences.removeAll() }
                 self.isConfigured = true
@@ -1261,24 +1303,39 @@ final class OtzariaHanlinChatSession: Identifiable {
                 try await self.requireCurrent()
                 let readInstructions = try self.currentWorkReadScope?.modelInstructions()
                     ?? "This conversation has no permission to read a book or selection or modify library data."
+                let presentationInstructions = self.supportsStructuredResponses
+                    ? HanlinMediaCatalog.modelGuidance
+                        + "\nUse only A2UI action name continue_conversation with context {message: the exact follow-up shown to the user}. No action may execute a tool or change application data directly."
+                    : OpenUICatalogs.instructions(for: profile)
                 let instructions = (self.modelSystemPrompt.map { $0 + "\n\n" } ?? "")
-                    + OpenUICatalogs.instructions(for: profile)
+                    + presentationInstructions
                     + "\nUse only the host's current advertised catalog. " + readInstructions
                     + " Do not invent citations or application actions."
                     + " The host adds an Open source control for successful catalog.resolveReference and reader.getSection receipts."
-                    + " An optional original OpenUI Button may use {type: \"open_source\", params: {resultID: \"the exact requestId of that successful receipt in this answer\"}} as its action."
-                    + " For a user-selected conversational follow-up, an original OpenUI Button may use {type: \"continue_conversation\", params: {message: \"the exact follow-up question shown to the user\"}}. This starts another conversation turn only after the user activates it."
+                    + (self.supportsStructuredResponses ? "" :
+                        " An optional original OpenUI Button may use {type: \"open_source\", params: {resultID: \"the exact requestId of that successful receipt in this answer\"}} as its action."
+                        + " For a user-selected conversational follow-up, an original OpenUI Button may use {type: \"continue_conversation\", params: {message: \"the exact follow-up question shown to the user\"}}. This starts another conversation turn only after the user activates it.")
                     + " The host resolves the destination; do not generate application URLs or emit tool, note, or write actions."
                 OtzariaHanlinConnectionDiagnostic.record(.streamOpening)
                 guard !stop.isRequested else { throw CancellationError() }
+                let structuredResponse: HanlinNativeStructuredResponse?
+                if self.supportsStructuredResponses {
+                    structuredResponse = .init(messageID: answerID) { [weak self] parts in
+                        guard let self, !self.closed, !self.storageFailed, self.agent === agent,
+                              self.turnStop?.isRequested != true else { throw HanlinHostError.staleContext }
+                        try self.validateOwner()
+                        try HanlinA2UIPresentationConsumer.validateCompleteParts(parts)
+                    }
+                } else { structuredResponse = nil }
                 let stream: AsyncThrowingStream<HanlinAgentEvent, Error>
                 if let interaction {
                     stream = try await agent.continueInteraction(interaction, messages: history,
                         modelReference: model, maxSteps: 8, systemPrompt: instructions,
-                        presentationReference: profile.profile.reference.key)
+                        structuredResponse: structuredResponse, presentationReference: profile.profile.reference.key)
                 } else {
                     stream = try await agent.stream(messages: history, systemPrompt: instructions,
-                        modelReference: model, maxSteps: 8, presentationReference: profile.profile.reference.key)
+                        modelReference: model, maxSteps: 8, structuredResponse: structuredResponse,
+                        presentationReference: profile.profile.reference.key)
                 }
                 OtzariaHanlinConnectionDiagnostic.record(.streamOpened)
                 var sourceRunID: UUID?
@@ -1292,7 +1349,7 @@ final class OtzariaHanlinChatSession: Identifiable {
                     if let sourceRunID {
                         guard sourceRunID == event.runID else { throw HanlinHostError.resultMismatch }
                     } else { sourceRunID = event.runID }
-                    try self.receive(event.event, messageID: answerID, runID: event.runID)
+                    try self.receive(event, messageID: answerID)
                     try self.checkpoint()
                 }
                 try Task.checkCancellation()
@@ -1304,11 +1361,20 @@ final class OtzariaHanlinChatSession: Identifiable {
                 // Producer completion can precede buffered tool events. Admit
                 // controls only after this consumer drains that completed run.
                 try self.admitSourceControls(messageID: answerID, runID: sourceRunID, agent: agent)
-                try self.admitConversationControls(messageID: answerID, runID: sourceRunID, agent: agent)
+                if self.structuredRuns[answerID] != nil {
+                    guard self.structuredRuns[answerID] == sourceRunID,
+                          self.structuredConsumer?.producerStreamDrained(runID: sourceRunID) == true else {
+                        throw HanlinHostError.resultMismatch
+                    }
+                    self.completedStructuredRuns.insert(sourceRunID)
+                } else {
+                    try self.admitConversationControls(messageID: answerID, runID: sourceRunID, agent: agent)
+                }
                 self.completedNoteMessages.insert(answerID)
                 OtzariaHanlinConnectionDiagnostic.record(.streamFinished)
             } catch {
                 self.completedNoteMessages.remove(answerID)
+                self.discardStructuredAnswer(messageID: answerID)
                 self.revokeSourceControls(messageID: answerID)
                 self.revokeConversationControls(messageID: answerID)
                 if let interaction { self.revokeConversationControls(origin: interaction.origin) }
@@ -1332,7 +1398,8 @@ final class OtzariaHanlinChatSession: Identifiable {
         return true
     }
 
-    private func receive(_ event: HanlinAISDKStreamEvent, messageID: UUID, runID: UUID) throws {
+    private func receive(_ original: HanlinAgentEvent, messageID: UUID) throws {
+        let event = original.event, runID = original.runID
         OtzariaHanlinConnectionDiagnostic.observeStreamEvent(event)
         switch event {
         case .textDelta(let delta):
@@ -1383,9 +1450,24 @@ final class OtzariaHanlinChatSession: Identifiable {
             if let index = activities.firstIndex(where: { $0.id == callID && $0.messageID == messageID }) {
                 activities[index].status = String(localized: "Denied"); activities[index].isActive = false
             }
-        case .file, .structuredPart:
-            // These require an original host media/structured-action owner;
-            // do not silently display an empty successful answer or invent one.
+        case .structuredPart(let part):
+            guard supportsStructuredResponses, original.session == identity, part.messageID == messageID,
+                  let consumer = structuredConsumer,
+                  let index = messages.firstIndex(where: { $0.id == messageID && $0.role == "assistant" }),
+                  structuredRuns[messageID].map({ $0 == runID }) ?? true,
+                  !structuredRuns.contains(where: { $0.key != messageID && $0.value == runID }) else {
+                throw HanlinHostError.resultMismatch
+            }
+            guard try consumer.receive(original) else { return }
+            guard let projection = consumer.source?.registeredProjection(runID: runID, messageID: messageID),
+                  projection.plainText.utf8.count <= 262_144 else { throw HanlinHostError.outputLimitExceeded }
+            structuredRuns[messageID] = runID
+            messages[index].content = projection.plainText
+            if consumer.hasRenderableModelPart(runID: runID, part: part) {
+                visibleStructuredMessages.insert(messageID)
+            }
+        case .file:
+            // File attachments still require their original media owner.
             throw HanlinHostError.unsupportedProviderCapability
         default: break
         }
@@ -1641,6 +1723,82 @@ final class OtzariaHanlinChatSession: Identifiable {
         return .object(["status": .string("queued")])
     }
 
+    /// Read-only replay uses only the SDK's original canonical record. The host
+    /// persists addresses, never frames, renderer state, grants or live callbacks.
+    private func restoreStructuredAnswers(_ history: OtzariaHanlinHistory, from record: HanlinConversationRecord) throws {
+        structuredRuns = try history.recoveredStructuredRuns(from: record,
+            namespace: identity.context.namespace, conversationID: identity.conversationID)
+        let recent = messages.filter { structuredRuns[$0.id] != nil }.suffix(HanlinA2UIContentLimits.maximumRuns)
+        guard !recent.isEmpty else { return }
+        let reader = HanlinA2UIPresentationConsumer(readOnly: identity)
+        var accepted = false
+        defer { if !accepted { reader.invalidate(identity) } }
+        for message in recent {
+            guard let run = structuredRuns[message.id] else { throw HanlinHostError.invalidRecord }
+            // Explicit SDK metadata deletion can leave host text without frames.
+            // That row stays visible with an unavailable-content explanation.
+            guard try !record.structuredEntries(runID: run, messageID: message.id).isEmpty else { continue }
+            try reader.replay(record, runID: run, messageID: message.id)
+            guard let projection = reader.source?.registeredProjection(runID: run, messageID: message.id),
+                  let index = messages.firstIndex(where: { $0.id == message.id }) else {
+                throw HanlinHostError.invalidRecord
+            }
+            messages[index].content = try OtzariaHanlinHistory.recoveredStructuredText(
+                saved: message.content, canonical: projection.plainText)
+        }
+        structuredHistory = reader
+        accepted = true
+    }
+
+    func structuredProjection(for message: HanlinChatMessage) -> HanlinChatContentProjection? {
+        guard !closed, let run = structuredRuns[message.id] else { return nil }
+        let projection = structuredConsumer?.source?.registeredProjection(runID: run, messageID: message.id)
+            ?? structuredHistory?.source?.registeredProjection(runID: run, messageID: message.id)
+        guard let projection, projection.plainText.utf8.elementsEqual(message.content.utf8) else { return nil }
+        return projection
+    }
+
+    func canUseStructuredAnswer(messageID: UUID) -> Bool {
+        guard canBeginTurn, let run = structuredRuns[messageID],
+              completedStructuredRuns.contains(run) else { return false }
+        return (try? validateOwner()) != nil
+    }
+
+    private func requestStructuredContinuation(_ request: HanlinHostInteractionRequest, key: HanlinA2UIResultKey) {
+        do {
+            guard canUseStructuredAnswer(messageID: request.origin.messageID),
+                  request.origin.session == identity, structuredRuns[request.origin.messageID] == request.origin.runID,
+                  key.runID == request.origin.runID, key.resultID == request.origin.partID,
+                  key.origin == .model(messageID: request.origin.messageID),
+                  let consumer = structuredConsumer, consumer.isCurrent(key),
+                  let message = messages.first(where: { $0.id == request.origin.messageID }),
+                  let projection = structuredProjection(for: message),
+                  let part = projection.parts.first(where: { $0.id == request.origin.partID }),
+                  let surface = projection.surface(for: part), surface.key == key,
+                  surface.isReceivingFinished, !surface.isReadOnly,
+                  let agent else { throw HanlinHostError.staleContext }
+            let prompt = try OtzariaHanlinConversationInteractionSource.userMessage(for: request)
+            try validateOwner()
+            try agent.admitInteraction(request.origin)
+            guard beginTurn(prompt: prompt, selectedCapabilities: [], interaction: request) else {
+                throw HanlinHostError.staleContext
+            }
+        } catch {
+            if !closed { errorMessage = String(localized: "The request could not be completed. The original conversation context may have changed.") }
+        }
+    }
+
+    private func discardStructuredAnswer(messageID: UUID) {
+        guard let run = structuredRuns[messageID] else { return }
+        completedStructuredRuns.remove(run)
+        visibleStructuredMessages.remove(messageID)
+        guard let consumer = structuredConsumer,
+              let projection = consumer.source?.registeredProjection(runID: run, messageID: messageID) else { return }
+        for part in projection.parts {
+            if case .surface(let key) = part.content { _ = consumer.discard(key) }
+        }
+    }
+
     func close() { onClose() }
 
     /// Revocation is synchronous before async SDK cancellation or sheet dismissal.
@@ -1665,6 +1823,10 @@ final class OtzariaHanlinChatSession: Identifiable {
         pendingNavigation?.cancel(); sourceNavigation = nil
         revokeSourceControls()
         revokeConversationControls()
+        structuredConsumer?.invalidate(identity); structuredConsumer = nil
+        structuredHistory?.invalidate(identity); structuredHistory = nil
+        completedStructuredRuns.removeAll(); visibleStructuredMessages.removeAll()
+        supportsStructuredResponses = false
         let prior = agent
         let priorHost = composedHost
         let originalLibrary = host
@@ -1677,7 +1839,7 @@ final class OtzariaHanlinChatSession: Identifiable {
         pendingSourceReceipts.removeAll(); completedSourceRuns.removeAll()
         completedNoteMessages.removeAll()
         restoredCatalogSources.removeAll()
-        draftCapabilities.removeAll(); messageCapabilities.removeAll()
+        draftCapabilities.removeAll(); messageCapabilities.removeAll(); structuredRuns.removeAll()
         isConfigured = false; isConnecting = false; isStreaming = false; isNavigating = false
         // Retain the SAME original cancellation work. Joining the real SDK
         // producer, tool executions and ordered persistence may fail closed;
