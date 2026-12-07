@@ -1,0 +1,11 @@
+{
+  "qualifiedFixtureSource": "ce2477194ec4055c96a6c1dfbb3535d88c7d7650",
+  "unchangedProduct": "2124e4a3b994c5ab4e0f71f2b61c9babb249fe8f",
+  "rawInputFiles": 54,
+  "changedRawInputFiles": [
+    "sdk/SDKViewportPorts.swift"
+  ],
+  "manifestSHA256": "d5b34a9e980a5287339f4b826212de49985580f3d56c5bab66171fcfebcf1666",
+  "oldFailurePreserved": "NATIVE02-COMPILE-FAILURE.tar.gz",
+  "acceptedControlsReplayed": false
+}
