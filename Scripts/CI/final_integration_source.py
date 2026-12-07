@@ -506,7 +506,13 @@ def verify_build_binding(before, after, value, manifest_path, expected_sha256, a
         composed = composed_vendor_module()
         successor = integration_release_vendor_module()
         selected = selected15_vendor_module()
-        if (vendor_review.get("manifest") == selected["REVIEW_PATH"]
+        overlay = selected15_overlay_module()
+        if (vendor_review.get("manifest") == overlay["REVIEW_PATH"]
+                and vendor_review.get("manifest_sha256") == overlay["REVIEW_SHA256"]):
+            require(after.get("hanlin_source_mode") == "application-v1",
+                    "Original selected15 overlay application build mode differs")
+            additional_fields.add("hanlin_source_mode")
+        elif (vendor_review.get("manifest") == selected["REVIEW_PATH"]
                 and vendor_review.get("manifest_sha256") == selected["REVIEW_SHA256"]):
             require(after.get("hanlin_source_mode") == "application-v1",
                     "Original selected15 application build mode differs")

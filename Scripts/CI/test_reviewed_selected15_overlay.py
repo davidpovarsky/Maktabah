@@ -150,6 +150,48 @@ class Selected15OverlayTests(unittest.TestCase):
         self.assertEqual(selected["selection"], "package-graph-sdk15-v1")
         self.assertEqual(selected["contract_key"], "SDK15_GRAPH_CONTRACT")
 
+    def test_original_build_fields_remain_closed_with_exact_overlay_reference(self):
+        # Exercise the real source-plan binder using original committed build
+        # inputs and original System declarations. This is not an SDK observation.
+        system = G["system_vendor_module"]()
+        baseline = G["strict_json"](G["git"](ROOT, "show", G["INTEGRATION_BASE"] + ":" + G["INPUTS"]))
+        current = G["strict_json"](G["git"](ROOT, "show", O["METADATA"] + ":" + G["INPUTS"]))
+        system_review = G["strict_json"](G["committed_bytes"](ROOT, system["REVIEW_PATH"]))
+        plan = {"manifest": O["REVIEW_PATH"], "manifest_sha256": O["REVIEW_SHA256"],
+            "scope": O["SCOPE"], "vendor_tree": O["TREE"],
+            "hanlin_source_mode": "application-v1", "hanlin_application_contract": S["SELECTION"],
+            "compiled_producer_admission": O["PENDING"], "native_qualified": False,
+            "original_hanlin_application": {"revision": self.selected_review["application"]["revision"],
+                                            "products": S["PRODUCTS"]},
+            "historical_predecessor": {"manifest": system["REVIEW_PATH"],
+                "manifest_sha256": system["REVIEW_SHA256"], "native_qualified": False,
+                "consumer_inputs": system["CONSUMERS"], "build_inputs": system_review["build_inputs"]}}
+        trees = {path: G["text"](self.root, "rev-parse", O["SOURCE"] + ":" + path)
+                 for path in G["ROOTS"]}
+        manifest_path, manifest_sha, additions_sha = "Scripts/CI/final-integration-source.inputs.json", "a" * 64, "b" * 64
+        current.update(application_source_sha=O["SOURCE"],
+            application_trees={path: tree for path, tree in trees.items() if path != "Maktabah-iOSUITests"},
+            final_product_source={"manifest": manifest_path, "sha256": manifest_sha},
+            otzaria_test_additions_sha256=additions_sha)
+        transition = G["verify_reviewed_build_inputs"](baseline, current, plan)
+        value = {"application_source_sha": O["SOURCE"], "application_trees": trees,
+            "hanlin_source": self.selected_review["application"]["revision"],
+            "reviewed_build_input_transition": transition,
+            "preserved_build_inputs_canonical_sha256": G["canonical"]({
+                key: item for key, item in baseline.items() if key not in G["BINDING_FIELDS"]})}
+        self.assertEqual(G["verify_build_binding"](baseline, current, value,
+            manifest_path, manifest_sha, additions_sha, plan), transition)
+        for changed in (dict(current, unreviewed_native_skip=True),
+                        {key: item for key, item in current.items() if key != "hanlin_source_mode"}):
+            with self.assertRaises(RuntimeError):
+                G["verify_build_binding"](baseline, changed, value, manifest_path,
+                    manifest_sha, additions_sha, plan)
+        wrong = copy.deepcopy(plan)
+        wrong["manifest_sha256"] = "0" * 64
+        with self.assertRaises(RuntimeError):
+            G["verify_build_binding"](baseline, current, value, manifest_path,
+                manifest_sha, additions_sha, wrong)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
