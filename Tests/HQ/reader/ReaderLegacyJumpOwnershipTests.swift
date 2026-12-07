@@ -217,7 +217,7 @@ final class BookConnection: @unchecked Sendable {
             case "backend": BackendCoordinator.shared.activeBackendID = .sefariaEmbedded
             case "generation": BackendCoordinator.shared.generation += 1
             case "adapter": OtzariaBookConnectionAdapter.isEnabled = true
-            case "destination": reader.currentDestination = LibraryReaderDestination(sectionLocator: locator)
+            case "destination": reader.currentDestination = LibraryReaderDestination(sectionLocator: locator, focusLocator: nil)
             default: fatalError()
             }
             let before = reader.contentText
