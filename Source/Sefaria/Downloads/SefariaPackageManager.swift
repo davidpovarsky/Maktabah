@@ -85,24 +85,34 @@ actor SefariaPackageManager: OfflineLibraryProviding, OfflineWorkProviding {
         packageIDs: Set<String>,
         progress: @escaping @Sendable (OfflineInstallProgress) -> Void
     ) async throws {
+        try Task.checkCancellation()
         cleanupStagingIfNeeded()
         guard activeInstall == nil else { throw LibraryBackendError.invalidResponse("an install is already running") }
         let task = Task { try await performInstall(packageIDs: packageIDs, progress: progress) }
         activeInstall = task
         defer { activeInstall = nil }
-        try await task.value
+        try await withTaskCancellationHandler {
+            try await task.value
+        } onCancel: {
+            task.cancel()
+        }
     }
 
     func install(
         workKeys: Set<String>,
         progress: @escaping @Sendable (OfflineInstallProgress) -> Void
     ) async throws {
+        try Task.checkCancellation()
         cleanupStagingIfNeeded()
         guard activeInstall == nil else { throw LibraryBackendError.invalidResponse("an install is already running") }
         let task = Task { try await performWorkInstall(workKeys: workKeys, progress: progress) }
         activeInstall = task
         defer { activeInstall = nil }
-        try await task.value
+        try await withTaskCancellationHandler {
+            try await task.value
+        } onCancel: {
+            task.cancel()
+        }
     }
 
     func availableUpdates() async throws -> OfflineUpdateSummary {
@@ -110,11 +120,16 @@ actor SefariaPackageManager: OfflineLibraryProviding, OfflineWorkProviding {
     }
 
     func update(progress: @escaping @Sendable (OfflineInstallProgress) -> Void) async throws {
+        try Task.checkCancellation()
         guard activeInstall == nil else { throw LibraryBackendError.invalidResponse("an install is already running") }
         let task = Task { try await updates.update(progress: progress) }
         activeInstall = task
         defer { activeInstall = nil }
-        try await task.value
+        try await withTaskCancellationHandler {
+            try await task.value
+        } onCancel: {
+            task.cancel()
+        }
     }
 
     func cancelInstall() async {
@@ -228,6 +243,7 @@ actor SefariaPackageManager: OfflineLibraryProviding, OfflineWorkProviding {
                 throw LibraryBackendError.corruptData("package \(package.id) contains no book archives")
             }
             let titleUpdates = try await updates.snapshot(for: titles)
+            try Task.checkCancellation()
             try SefariaFileTransaction.atomicReplace(payload, target: target)
             state.packages[package.id] = .init(id: package.id, installedAt: Date(),
                 schemaVersion: SefariaExportContract.currentSchema, bundlePaths: bundlePaths,
@@ -276,6 +292,7 @@ actor SefariaPackageManager: OfflineLibraryProviding, OfflineWorkProviding {
         }
 
         let timestamps = try await updates.snapshot(for: workKeys)
+        try Task.checkCancellation()
         try manager.createDirectory(at: paths.schemaRoot, withIntermediateDirectories: true)
         try SefariaFileTransaction.atomicReplace(staged, target: paths.standaloneWorks)
 
