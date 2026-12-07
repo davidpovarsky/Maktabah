@@ -2,7 +2,7 @@
 
 ## Status
 
-This is a source-only continuation proposal. The seven new real-Git overlay controls
+This is a source-only continuation proposal. The eight new overlay controls
 and seven new physical-filesystem custody controls are prepared but **NOT_RUN**.
 The existing ten retry controls passed for published36fb before these edits; that
 result is historical and does not qualify the new helper.
@@ -42,6 +42,8 @@ The original selected15 review6a723e2b8a57935b9311268c67b666f8a728ab820c80b0fe61
 is unchanged. The new verifier runs the original selected15 source verifier from a
 genuine temporary Git snapshot at the authentic2bf metadata carrier and7e source,
 using the same object database. This is historical source identity only.
+
+The final build binder also recognizes only this exact overlay manifest/SHA when retaining the original hanlin_source_mode field; all other build-field checks remain closed.
 
 Current-source admission then requires exact adopted-source ancestry, the new
 Vendor tree, all217 preserved objects, exact original and adopted patches,
@@ -91,10 +93,10 @@ Do not rewrite or repeatedly recapture the historical evidence.
 ## Verification and next action
 
 Source edits were parsed during editing and whitespace-reviewed. No execution of
-the14 new controls has occurred. Once original capacity admission passes:
+the15 new controls has occurred. Once original capacity admission passes:
 
 1. Run test_prepared_compile_retry.py (the10 original controls plus7 custody controls).
-2. Run test_reviewed_selected15_overlay.py (7 small controls using actual original/adopted
+2. Run test_reviewed_selected15_overlay.py (8 small controls using actual original/adopted
    Git objects, negative tree/reference/SDK/acceptance cases and original ordered provenance).
 3. Independently review and integrate the exact commits. Freeze the product source
    after all accepted Reader/Core/A2UI leaves.

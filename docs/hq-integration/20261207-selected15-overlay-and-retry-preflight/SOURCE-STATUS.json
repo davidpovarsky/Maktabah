@@ -2,7 +2,7 @@
   "status": "SOURCE_PREPARED_EXECUTION_HELD_CAPACITY",
   "at": "2026-12-07T13:52:42.513374+00:00",
   "new_overlay_controls": {
-    "count": 7,
+    "count": 8,
     "status": "NOT_RUN"
   },
   "new_custody_controls": {
@@ -17,8 +17,8 @@
   "capture": "9437 historical unchanged; new capture NOT_RUN",
   "files": {
     "Scripts/CI/final_integration_source.py": {
-      "bytes": 75366,
-      "sha256": "9f6a1f8a57ab295b573195c48506644aadef9165cbdb65a590de3298064a7429"
+      "bytes": 75780,
+      "sha256": "68a87f4100d468ac253597054bdde370ca4a507c6c42fb0e12bab9bff3196e0f"
     },
     "Scripts/CI/reviewed_selected15_overlay.py": {
       "bytes": 18597,
@@ -41,8 +41,9 @@
       "sha256": "5462d9977a852cdaa4f2f3c6738f97f8942305cc03387dc7104253f50dbe07e6"
     },
     "Scripts/CI/test_reviewed_selected15_overlay.py": {
-      "bytes": 8557,
-      "sha256": "3087c1ba2e2ed87d16636cae4ace5e7bcf687f764282d816d1af99d1c9fd3040"
+      "bytes": 11702,
+      "sha256": "7a7a8211bc98ac6a1320ab208c23d822ff4945f142e615ed5111295a8dd9916c"
     }
-  }
+  },
+  "followup": "Source review added ninth exact build-field dispatcher and original build-input boundary control; execution still held"
 }
