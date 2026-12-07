@@ -7,6 +7,7 @@
 'use strict';
 
 import { NativeModules } from 'react-native';
+import { SearchState } from '@sefaria/search';
 import { libraryDirectory, expansionDirectory, isExtensionHost } from './ChavrusaStoragePaths';
 import { ChavrusaVisibleSurfaces } from './ChavrusaVisibleSurfaceRegistry';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -100,6 +101,46 @@ export async function loadTextWithProvenance(ref, context = true, versions, fall
     isOffline: false,
     origin: 'remote',
   };
+}
+
+// Resolve book identities against the original engine's search hierarchy.
+// Its search_toc differs from the browsing TOC. A missing or ambiguous book
+// must never silently become an unfiltered or partial-set request.
+function originalWorkSearchFilters(workKeys) {
+  if (!Array.isArray(workKeys) || workKeys.some(key => typeof key !== 'string' || key.length === 0)) {
+    throw new Error('Search book scope is invalid.');
+  }
+  if (workKeys.length === 0) { return null; }
+  const toc = global.Sefaria?.search_toc;
+  if (!Array.isArray(toc) || toc.length === 0) {
+    throw new Error('Original search catalog is not ready.');
+  }
+  const requested = new Set(workKeys);
+  const paths = new Map();
+  const visit = (items, parents) => {
+    for (const item of items) {
+      if (!item || typeof item !== 'object') { continue; }
+      if (typeof item.category === 'string') {
+        if (Array.isArray(item.contents)) { visit(item.contents, [...parents, item.category]); }
+      } else if (typeof item.title === 'string' && requested.has(item.title)) {
+        const path = [...parents, item.title].join('/');
+        if (paths.has(item.title) && paths.get(item.title) !== path) {
+          throw new Error('Search book scope has an ambiguous original path.');
+        }
+        paths.set(item.title, path);
+      }
+    }
+  };
+  visit(toc, []);
+  const filters = [...requested].map(key => {
+    if (!paths.has(key)) { throw new Error('A selected book is missing from the original search catalog.'); }
+    return paths.get(key);
+  });
+  const fields = SearchState.metadataByType.text.aggregation_field_array;
+  if (!Array.isArray(fields) || fields.length !== 1 || typeof fields[0] !== 'string') {
+    throw new Error('Original text search filter contract is unavailable.');
+  }
+  return { filters, filterFields: filters.map(() => fields[0]) };
 }
 
 export class ChavrusaRPCFacade {
@@ -358,6 +399,10 @@ export class ChavrusaRPCFacade {
           if (!global.Sefaria?.search?.execute_query) {
             throw new Error('Sefaria search engine not initialized');
           }
+          const scoped = originalWorkSearchFilters(params.scopeWorkKeys ?? []);
+          if (scoped && (params.type || 'text') !== 'text') {
+            throw new Error('Book scope requires the original text search engine.');
+          }
           const queryProps = {
             query: params.query,
             start: params.offset || 0,
@@ -365,8 +410,8 @@ export class ChavrusaRPCFacade {
             type: params.type || 'text',
             field: params.field || 'exact',
             exact: params.exact || false,
-            applied_filters: params.appliedFilters || [],
-            appliedFilterAggTypes: params.appliedFilterAggTypes || [],
+            applied_filters: scoped ? scoped.filters : (params.appliedFilters || []),
+            appliedFilterAggTypes: scoped ? scoped.filterFields : (params.appliedFilterAggTypes || []),
             sort_type: params.sortType || 'relevance',
           };
           const rawSearchData = await global.Sefaria.search.execute_query(queryProps);

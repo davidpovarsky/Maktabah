@@ -31,19 +31,22 @@ extension SearchViewModel {
         backendPaginationErrorMessage = nil
         let generation = backendSearchGeneration
         let requestQuery = query
-        let selectedBooks = selectedBookIds.compactMap { ldm.booksById[$0] }
-        let scopedBooks = selectedBooks.filter { $0.backendLocator != nil }
-        let scopeWorkKeys = scopedBooks.compactMap(\.backendLocator?.workKey)
-        let candidateFilters = scopedBooks.compactMap(\.backendSearchPath).filter { !$0.isEmpty }
-        let backendFilters = candidateFilters.count == scopedBooks.count ? candidateFilters : []
+        let resolvedScope: (workKeys: [String], filters: [String])
+        do {
+            resolvedScope = try MaktabahBackendAdapter.genericSearchScope(bookIDs: selectedBookIds, in: ldm)
+        } catch {
+            isLoadingMoreBackendResults = false
+            backendPaginationErrorMessage = error.localizedDescription
+            return
+        }
         let options = effectiveBackendSearchOptions()
         let request = LibrarySearchRequest(
             query: requestQuery, offset: offset, limit: backendPageSize,
-            filters: backendFilters, scopeWorkKeys: scopeWorkKeys, options: options
+            filters: resolvedScope.filters, scopeWorkKeys: resolvedScope.workKeys, options: options
         )
         let configuration = LibrarySearchRequest(
             query: requestQuery, offset: 0, limit: backendPageSize,
-            filters: backendFilters, scopeWorkKeys: scopeWorkKeys, options: options
+            filters: resolvedScope.filters, scopeWorkKeys: resolvedScope.workKeys, options: options
         )
 
         loadMoreBackendWork.withLock {
@@ -164,11 +167,16 @@ extension SearchViewModel {
 
         if MaktabahBackendAdapter.usesGenericModels {
             let requestQuery = query
-            let selectedBooks = selectedBookIds.compactMap { ldm.booksById[$0] }
-            let scopedBooks = selectedBooks.filter { $0.backendLocator != nil }
-            let scopeWorkKeys = scopedBooks.compactMap(\.backendLocator?.workKey)
-            let candidateFilters = scopedBooks.compactMap(\.backendSearchPath).filter { !$0.isEmpty }
-            let backendFilters = candidateFilters.count == scopedBooks.count ? candidateFilters : []
+            let resolvedScope: (workKeys: [String], filters: [String])
+            do {
+                resolvedScope = try MaktabahBackendAdapter.genericSearchScope(bookIDs: selectedBookIds, in: ldm)
+            } catch {
+                // Retire any original page/search owner before publishing the refusal.
+                stopSearch()
+                paginationState.reset()
+                state = .error(error.localizedDescription)
+                return
+            }
             let options = effectiveBackendSearchOptions()
 
             backendSearchGeneration &+= 1
@@ -176,7 +184,7 @@ extension SearchViewModel {
             originalPageLedger.invalidate(generation: generation)
             let request = LibrarySearchRequest(
                 query: requestQuery, offset: 0, limit: backendPageSize,
-                filters: backendFilters, scopeWorkKeys: scopeWorkKeys, options: options
+                filters: resolvedScope.filters, scopeWorkKeys: resolvedScope.workKeys, options: options
             )
             let attempt = originalPageLedger.begin(
                 generation: generation,

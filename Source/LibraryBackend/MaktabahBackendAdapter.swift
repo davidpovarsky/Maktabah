@@ -2,6 +2,41 @@ import Foundation
 
 @MainActor
 enum MaktabahBackendAdapter {
+
+    /// Resolve the whole selected set through the original, current catalog.
+    /// Dropping an unresolved ID would silently turn a book search into a
+    /// broader request, especially while the catalog is loading or replacing.
+    static func genericSearchScope(bookIDs: Set<Int>, in manager: LibraryDataManager)
+        throws -> (workKeys: [String], filters: [String]) {
+        guard !bookIDs.isEmpty else { return ([], []) }
+        let coordinator = BackendCoordinator.shared
+        let backend = coordinator.activeBackendID
+        guard !coordinator.usesNativeMaktabahDataPath,
+              manager.isDataLoaded, manager.loadedBackendID == backend,
+              manager.loadedBackendGeneration == coordinator.generation else {
+            throw LibraryBackendError.staleRequest
+        }
+        let books = manager.booksById
+        var workKeys: [String] = []
+        var filters: [String] = []
+        var everyBookHasFilter = true
+        for id in bookIDs.sorted() {
+            guard let book = books[id], let locator = book.backendLocator,
+                  locator.backend == backend, !locator.workKey.isEmpty else {
+                throw LibraryBackendError.invalidLocator
+            }
+            workKeys.append(locator.workKey)
+            if let path = book.backendSearchPath, !path.isEmpty {
+                filters.append(path)
+            } else {
+                everyBookHasFilter = false
+            }
+        }
+        // Embedded resolves these exact work keys against the original
+        // engine's search_toc inside its RPC. Legacy keeps its original
+        // complete-filter or work-key fallback route.
+        return (workKeys, everyBookHasFilter ? filters : [])
+    }
     /// Whether the active backend provides its own catalog/text path instead of
     /// Maktabah's native SQLite data.  Replaces the former ``usesGenericModels``
     /// which hard-coded ``selected == .sefaria``.

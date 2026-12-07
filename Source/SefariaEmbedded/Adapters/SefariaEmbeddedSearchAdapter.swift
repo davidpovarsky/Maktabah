@@ -33,6 +33,7 @@ final class SefariaEmbeddedSearchAdapter: LibrarySearchProviding, Sendable {
             "type": "text",
             "field": "exact",
             "appliedFilters": request.filters,
+            "scopeWorkKeys": request.scopeWorkKeys,
             "sortType": "relevance",
         ]
 
