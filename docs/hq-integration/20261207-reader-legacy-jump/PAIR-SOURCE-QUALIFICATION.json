@@ -1,0 +1,201 @@
+{
+  "allOriginalTasksJoinedPerRun": 30,
+  "base": "a0f057a10d761e55c83ce1bade129063503181ef",
+  "baselineFailuresPreserved": [
+    {
+      "actual": false,
+      "expected": true,
+      "group": "inverted-page-page",
+      "name": "older_cannot_replace_content",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "inverted-page-page",
+      "name": "older_cannot_emit_callback",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "inverted-page-part",
+      "name": "older_cannot_replace_content",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "inverted-page-part",
+      "name": "older_cannot_emit_callback",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "inverted-part-page",
+      "name": "older_cannot_replace_content",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "inverted-part-page",
+      "name": "older_cannot_emit_callback",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "inverted-part-part",
+      "name": "older_cannot_replace_content",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "inverted-part-part",
+      "name": "older_cannot_emit_callback",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "same-page-inverted",
+      "name": "same_arguments_do_not_reauthorize_old",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "same-page-inverted",
+      "name": "only_latest_callback",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "synchronous-next",
+      "name": "older_cannot_replace_sync_result",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "synchronous-next",
+      "name": "only_sync_callback",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "synchronous-previous",
+      "name": "older_cannot_replace_sync_result",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "synchronous-previous",
+      "name": "only_sync_callback",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "synchronous-identity",
+      "name": "older_cannot_replace_sync_result",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "synchronous-identity",
+      "name": "only_sync_callback",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "latest-empty-query",
+      "name": "older_cannot_replace_empty_latest",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "latest-empty-query",
+      "name": "no_content_callback",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "initial-owner",
+      "name": "jump_cannot_publish_over_new_initial",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "initial-owner",
+      "name": "stale_jump_callback_absent",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "scope-book-aba",
+      "name": "stale_content_not_published",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "scope-book-aba",
+      "name": "stale_callback_absent",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "scope-destination",
+      "name": "stale_content_not_published",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "scope-destination",
+      "name": "stale_callback_absent",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "reentrant-synchronous-publication",
+      "name": "newer_whole_display_retained",
+      "passed": false
+    },
+    {
+      "actual": false,
+      "expected": true,
+      "group": "reentrant-synchronous-publication",
+      "name": "stale_tail_callback_stopped",
+      "passed": false
+    }
+  ],
+  "baselineInputCount": 37,
+  "baselineResultSHA256": "8c40cc944048098f2e24e421274ef0d3f19ea5c2a9280a50945c71316f65e30d",
+  "candidateInputCount": 37,
+  "candidateResultSHA256": "3febf72aef050067c37a9d12da5bfdbefbf2f0f999d35fd1ae1023c018b90b89",
+  "changedOnly": [
+    "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+    "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+    "Source/Features/Reader/ViewModel/ReaderViewModel.swift"
+  ],
+  "fixtureInitializerCompileFailurePreserved": "6f9d41ad5a3246e51ebc85d04a5cbdf201eb8c3d46809233eaa480681399a8d7",
+  "identicalOrderedAssertions": 95,
+  "product": "d1153ec6a0fa845c5482a0b32f249bcb51c016e9",
+  "unchangedInputCount": 34
+}

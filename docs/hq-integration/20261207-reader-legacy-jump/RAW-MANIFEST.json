@@ -1,0 +1,1146 @@
+{
+  "archive": "NATIVE-RAW.tgz",
+  "bytes": 2137722,
+  "completeReadbackVerified": true,
+  "excludedRegenerableOnly": [
+    "module-cache",
+    "__pycache__"
+  ],
+  "localDeletion": false,
+  "memberCount": 283,
+  "members": {
+    "fixture-stage01/ADMISSION.json": {
+      "bytes": 606,
+      "sha256": "019d5453189fab80ee0290d19efd4cb1824f8840364723ba3eaabd1772b63e6c"
+    },
+    "fixture-stage01/COMMANDS.jsonl": {
+      "bytes": 551,
+      "sha256": "e62d5ea226a2fd73e7fc727f1fc6f3b0aed199fd2a65e6d31692a8815785d971"
+    },
+    "fixture-stage01/INITIAL-SETUP-REFUSAL.json": {
+      "bytes": 723,
+      "sha256": "98031e3a4d2fc9a7be238b1e9d707d7ee3d916fca035d05b1f7dcf1e587027c8"
+    },
+    "fixture-stage01/LEASE-CLOSED.json": {
+      "bytes": 859,
+      "sha256": "019af9b2a48ff642145a1637f2f1395f466d8e2ab3e40df730739271d4b9795b"
+    },
+    "fixture-stage02/BEFORE.py": {
+      "bytes": 16757,
+      "sha256": "7380fd97f0bd066e3a015337f047f0b7fa08bd10b52474fda0bab9cf616aef47"
+    },
+    "fixture-stage02/COMMANDS.jsonl": {
+      "bytes": 1580,
+      "sha256": "f825c3bb12a0b8f77b79677c3fd5e7b3313f6c8a0ba2fbe7ae08c55c863efedd"
+    },
+    "fixture-stage02/LEASE-CLOSED.json": {
+      "bytes": 795,
+      "sha256": "217122ef44e5405aa5d9f666e09851451629487fbf0b1fd8c029dc8fe07547e3"
+    },
+    "fixture-stage03/COMMANDS.jsonl": {
+      "bytes": 1664,
+      "sha256": "27870074c272baa9a258ec520ff85353fd42c64d1d237a8800d34039ac0cd547"
+    },
+    "fixture-stage03/LEASE-CLOSED.json": {
+      "bytes": 795,
+      "sha256": "fce3a2b81bbf3f5dbded96ea823776e00f91869c7bb03f4da3793d876564147c"
+    },
+    "native-baseline01/RESULT.json": {
+      "bytes": 6669,
+      "sha256": "6f9d41ad5a3246e51ebc85d04a5cbdf201eb8c3d46809233eaa480681399a8d7"
+    },
+    "native-baseline01/compile.stderr": {
+      "bytes": 1238,
+      "sha256": "0a6ef4b6ad99fd2746e84f5dfc83449a0cca824794114755ad75743a94928170"
+    },
+    "native-baseline01/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-baseline01/sdk.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-baseline01/sdk.stdout": {
+      "bytes": 104,
+      "sha256": "ef0267694b48b092db5b5d7800411bba8eaad357d65f739b69b5c8b262c50409"
+    },
+    "native-baseline01/swift-version.stderr": {
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    "native-baseline01/swift-version.stdout": {
+      "bytes": 98,
+      "sha256": "4b59da256292ae42e3f04ef6d06ea3e139678613a3cd3d0dc37a6757c0bd290a"
+    },
+    "native-baseline02/OBSERVATION.json": {
+      "bytes": 16056,
+      "sha256": "693df9adcfe2c6ab8a23d3ab48b224170ad4a3e283e5765126eb85daa73feb31"
+    },
+    "native-baseline02/RESULT.json": {
+      "bytes": 7621,
+      "sha256": "8c40cc944048098f2e24e421274ef0d3f19ea5c2a9280a50945c71316f65e30d"
+    },
+    "native-baseline02/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-baseline02/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-baseline02/reader-legacy-jump-controls": {
+      "bytes": 2609256,
+      "sha256": "88c4e00cdfee91b56a8fa4c5b9a44c86dc7cc24689b97f05bda5f035a70c7e87"
+    },
+    "native-baseline02/runtime.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-baseline02/runtime.stdout": {
+      "bytes": 39,
+      "sha256": "b76a56e55507031f62e3a81a890236e8c61e59d3312b3ecb8f8b098f86f30832"
+    },
+    "native-baseline02/sdk.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-baseline02/sdk.stdout": {
+      "bytes": 104,
+      "sha256": "ef0267694b48b092db5b5d7800411bba8eaad357d65f739b69b5c8b262c50409"
+    },
+    "native-baseline02/swift-version.stderr": {
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    "native-baseline02/swift-version.stdout": {
+      "bytes": 98,
+      "sha256": "4b59da256292ae42e3f04ef6d06ea3e139678613a3cd3d0dc37a6757c0bd290a"
+    },
+    "native-candidate01/OBSERVATION.json": {
+      "bytes": 16004,
+      "sha256": "546fb7e74ab7036755c33baee4557d0f940feeb3fe151376f96363331d1afd20"
+    },
+    "native-candidate01/RESULT.json": {
+      "bytes": 7655,
+      "sha256": "3febf72aef050067c37a9d12da5bfdbefbf2f0f999d35fd1ae1023c018b90b89"
+    },
+    "native-candidate01/compile.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-candidate01/compile.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-candidate01/reader-legacy-jump-controls": {
+      "bytes": 2609720,
+      "sha256": "37afdbd36f17a8b011111290e9ed9461dc02897b9fba0f4a4681bbe9f859d449"
+    },
+    "native-candidate01/runtime.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-candidate01/runtime.stdout": {
+      "bytes": 38,
+      "sha256": "bd7f37386aa6bd39c3555af58a0d1a66aca2100282d466f1c87069cd25528513"
+    },
+    "native-candidate01/sdk.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-candidate01/sdk.stdout": {
+      "bytes": 104,
+      "sha256": "ef0267694b48b092db5b5d7800411bba8eaad357d65f739b69b5c8b262c50409"
+    },
+    "native-candidate01/swift-version.stderr": {
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    "native-candidate01/swift-version.stdout": {
+      "bytes": 98,
+      "sha256": "4b59da256292ae42e3f04ef6d06ea3e139678613a3cd3d0dc37a6757c0bd290a"
+    },
+    "packet-baseline01/PREPARATION.json": {
+      "bytes": 39416,
+      "sha256": "991880a1ffbaab7563f34ed8194c292fdcc629162f4a47754260edb5c9bee809"
+    },
+    "packet-baseline01/generated/00-BookTOCViewModel.swift": {
+      "bytes": 18138,
+      "sha256": "ac787bb0c178712c8ccc0d4f20c7197c7ca7e8bb1f2a6625a8ee526a3c79a18a"
+    },
+    "packet-baseline01/generated/01-TOCNode.swift": {
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    "packet-baseline01/generated/02-TOC.swift": {
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    "packet-baseline01/generated/03-LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    "packet-baseline01/generated/04-LegacyIdentityRegistry.swift": {
+      "bytes": 13135,
+      "sha256": "cf726bf431b8ffa12bf64e733085fc0f80b8dc67b281db86d80066216493a34c"
+    },
+    "packet-baseline01/generated/05-SefariaModels.swift": {
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    "packet-baseline01/generated/06-TOCReadingLocationTracker.swift": {
+      "bytes": 3789,
+      "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982"
+    },
+    "packet-baseline01/generated/07-BooksData.swift": {
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    "packet-baseline01/generated/08-StringInterner.swift": {
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    "packet-baseline01/generated/09-String+Arabic.swift": {
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    "packet-baseline01/generated/10-String+ArabicDigits.swift": {
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    "packet-baseline01/generated/11-String+TextCleaning.swift": {
+      "bytes": 146,
+      "sha256": "756fb513bcf4421e82bc8482fd44fa44fd38d90cb8333e79affc5446c93733d4"
+    },
+    "packet-baseline01/generated/12-AppLogger.swift": {
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    "packet-baseline01/generated/13-LegacyIdentitySharedDatabase.swift": {
+      "bytes": 7611,
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+    },
+    "packet-baseline01/generated/14-SQLiteDatabase.swift": {
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    "packet-baseline01/generated/15-MaktabahUserDataFileLease.swift": {
+      "bytes": 3628,
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    "packet-baseline01/generated/16-LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    "packet-baseline01/generated/17-ReaderInitialContentRequest.swift": {
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    "packet-baseline01/generated/18-ReaderContentLoadCoordinator.swift": {
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    "packet-baseline01/generated/19-ReaderDestinationResolver.swift": {
+      "bytes": 4737,
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    "packet-baseline01/generated/20-ReaderBackendPagingCoordinator.swift": {
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    "packet-baseline01/generated/21-BookContent.swift": {
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    "packet-baseline01/generated/22-OtzariaLineAnchor.swift": {
+      "bytes": 199,
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6"
+    },
+    "packet-baseline01/generated/23-OtzariaReadingUnit.swift": {
+      "bytes": 4821,
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a"
+    },
+    "packet-baseline01/generated/24-Reader+Content.swift": {
+      "bytes": 22862,
+      "sha256": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458"
+    },
+    "packet-baseline01/generated/LegacyJumpControls.swift": {
+      "bytes": 21243,
+      "sha256": "b1d23cb167f554cc8dc568efc5677fdf49c055ee46d79effb55b0a14959614be"
+    },
+    "packet-baseline01/generated/OriginalNavigation.swift": {
+      "bytes": 8697,
+      "sha256": "788a0e42d8d116faec06d005da1dde3a2af0cb4487765bbcdcc0c87df0871f08"
+    },
+    "packet-baseline01/generated/OriginalTOCSelection.swift": {
+      "bytes": 353,
+      "sha256": "9852dbe3adaad4de49676c0d88a70e2686a4cc549bc73ba38c77c99301489c02"
+    },
+    "packet-baseline01/generated/OriginalViewModelState.swift": {
+      "bytes": 467,
+      "sha256": "39f04511303364156b127e1773cc0d1df89b66dcc59e51cbe2b55b9eba45b002"
+    },
+    "packet-baseline01/generated/ReaderBoundary.swift": {
+      "bytes": 19211,
+      "sha256": "a5f40b30489c7477f23d31e26bbfd3c0392b412179b0e8d357cab4ef95ed14d3"
+    },
+    "packet-baseline01/inputs/Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift": {
+      "bytes": 7881,
+      "sha256": "354b3ccbbf11db94d9ce528a062113a9f1cef4a1f5840cce26df70875749da6b"
+    },
+    "packet-baseline01/inputs/Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift": {
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    "packet-baseline01/inputs/Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift": {
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    "packet-baseline01/inputs/Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift": {
+      "bytes": 4737,
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    "packet-baseline01/inputs/Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift": {
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    "packet-baseline01/inputs/Source/ChavrusaText/Navigation/TOCReadingLocationTracker.swift": {
+      "bytes": 3789,
+      "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982"
+    },
+    "packet-baseline01/inputs/Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift": {
+      "bytes": 7611,
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+    },
+    "packet-baseline01/inputs/Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift": {
+      "bytes": 3628,
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    "packet-baseline01/inputs/Source/Core/Configuration/AppLogger.swift": {
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    "packet-baseline01/inputs/Source/Core/Database/SQLiteDatabase.swift": {
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    "packet-baseline01/inputs/Source/Core/TextProcessing/String+Arabic.swift": {
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    "packet-baseline01/inputs/Source/Core/TextProcessing/String+ArabicDigits.swift": {
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    "packet-baseline01/inputs/Source/Core/TextProcessing/String+TextCleaning.swift": {
+      "bytes": 21065,
+      "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+    },
+    "packet-baseline01/inputs/Source/Core/TextProcessing/StringInterner.swift": {
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    "packet-baseline01/inputs/Source/Core/ViewModels/Protocols/ViewModelProtocols.swift": {
+      "bytes": 1560,
+      "sha256": "516730838abbe437469bc561eaeafdb0905864582f116892e5db674a403aab95"
+    },
+    "packet-baseline01/inputs/Source/Features/Library/Models/BooksData.swift": {
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    "packet-baseline01/inputs/Source/Features/Reader/Models/BookContent.swift": {
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    "packet-baseline01/inputs/Source/Features/Reader/Models/TOC.swift": {
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    "packet-baseline01/inputs/Source/Features/Reader/Models/TOCNode.swift": {
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    "packet-baseline01/inputs/Source/Features/Reader/ViewModel/BookTOCViewModel.swift": {
+      "bytes": 18138,
+      "sha256": "ac787bb0c178712c8ccc0d4f20c7197c7ca7e8bb1f2a6625a8ee526a3c79a18a"
+    },
+    "packet-baseline01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift": {
+      "bytes": 22862,
+      "sha256": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458"
+    },
+    "packet-baseline01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift": {
+      "bytes": 8433,
+      "sha256": "d605ecd8bda986e1b399366c3437a61dd95db101f2f12b50620ea7c3c6d776a9"
+    },
+    "packet-baseline01/inputs/Source/Features/Reader/ViewModel/ReaderViewModel.swift": {
+      "bytes": 21491,
+      "sha256": "efe4a3a7d74f609dcb2961393a4edd18e450ee4af8ce390536ee07014c66061a"
+    },
+    "packet-baseline01/inputs/Source/LibraryBackend/LegacyIdentityRegistry.swift": {
+      "bytes": 12151,
+      "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025"
+    },
+    "packet-baseline01/inputs/Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    "packet-baseline01/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    "packet-baseline01/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift": {
+      "bytes": 13244,
+      "sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108"
+    },
+    "packet-baseline01/inputs/Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift": {
+      "bytes": 23906,
+      "sha256": "53a9650d793f94b04e3e5d50c25a329dbbf607957107280879e084f6916c3c87"
+    },
+    "packet-baseline01/inputs/Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift": {
+      "bytes": 17632,
+      "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b"
+    },
+    "packet-baseline01/inputs/Source/Otzaria/Reading/OtzariaLineAnchor.swift": {
+      "bytes": 199,
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6"
+    },
+    "packet-baseline01/inputs/Source/Otzaria/Reading/OtzariaReadingUnit.swift": {
+      "bytes": 4821,
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a"
+    },
+    "packet-baseline01/inputs/Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    "packet-baseline01/inputs/Tests/HQ/reader/ReaderLegacyJumpOwnershipControls.py": {
+      "bytes": 16756,
+      "sha256": "6904db7a04f3d0b2c0c8899f670a8745ccc00e9d6d3e16f9c4b8555b85e53d7a"
+    },
+    "packet-baseline01/inputs/Tests/HQ/reader/ReaderLegacyJumpOwnershipTests.swift": {
+      "bytes": 21243,
+      "sha256": "b1d23cb167f554cc8dc568efc5677fdf49c055ee46d79effb55b0a14959614be"
+    },
+    "packet-baseline01/inputs/Tests/HQ/reader/TOCErrorRecoveryControls.py": {
+      "bytes": 27644,
+      "sha256": "e7b2291a4304df782947acaa7c01470f809e1edb427a9fa5b40a5bc18cbe88e4"
+    },
+    "packet-baseline01/inputs/Tests/HQ/reader/TOCNavigationContinuityBoundary.swift": {
+      "bytes": 10125,
+      "sha256": "3958c2ffba30ca85c743c10b7a219ba69970f9e874902c353c1994e7db389fe0"
+    },
+    "packet-baseline01/inputs/Tests/HQ/reader/TOCNavigationContinuityControls.py": {
+      "bytes": 26105,
+      "sha256": "9da49e3116ae70a01460cc5737cb3b65c422b71e845c9f6a442c25ed529dd625"
+    },
+    "packet-baseline02/PREPARATION.json": {
+      "bytes": 39416,
+      "sha256": "1794325495902597f30075fe2765447d42a48569502464f3963a7090d0e9a784"
+    },
+    "packet-baseline02/generated/00-BookTOCViewModel.swift": {
+      "bytes": 18138,
+      "sha256": "ac787bb0c178712c8ccc0d4f20c7197c7ca7e8bb1f2a6625a8ee526a3c79a18a"
+    },
+    "packet-baseline02/generated/01-TOCNode.swift": {
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    "packet-baseline02/generated/02-TOC.swift": {
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    "packet-baseline02/generated/03-LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    "packet-baseline02/generated/04-LegacyIdentityRegistry.swift": {
+      "bytes": 13135,
+      "sha256": "cf726bf431b8ffa12bf64e733085fc0f80b8dc67b281db86d80066216493a34c"
+    },
+    "packet-baseline02/generated/05-SefariaModels.swift": {
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    "packet-baseline02/generated/06-TOCReadingLocationTracker.swift": {
+      "bytes": 3789,
+      "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982"
+    },
+    "packet-baseline02/generated/07-BooksData.swift": {
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    "packet-baseline02/generated/08-StringInterner.swift": {
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    "packet-baseline02/generated/09-String+Arabic.swift": {
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    "packet-baseline02/generated/10-String+ArabicDigits.swift": {
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    "packet-baseline02/generated/11-String+TextCleaning.swift": {
+      "bytes": 146,
+      "sha256": "756fb513bcf4421e82bc8482fd44fa44fd38d90cb8333e79affc5446c93733d4"
+    },
+    "packet-baseline02/generated/12-AppLogger.swift": {
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    "packet-baseline02/generated/13-LegacyIdentitySharedDatabase.swift": {
+      "bytes": 7611,
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+    },
+    "packet-baseline02/generated/14-SQLiteDatabase.swift": {
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    "packet-baseline02/generated/15-MaktabahUserDataFileLease.swift": {
+      "bytes": 3628,
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    "packet-baseline02/generated/16-LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    "packet-baseline02/generated/17-ReaderInitialContentRequest.swift": {
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    "packet-baseline02/generated/18-ReaderContentLoadCoordinator.swift": {
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    "packet-baseline02/generated/19-ReaderDestinationResolver.swift": {
+      "bytes": 4737,
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    "packet-baseline02/generated/20-ReaderBackendPagingCoordinator.swift": {
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    "packet-baseline02/generated/21-BookContent.swift": {
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    "packet-baseline02/generated/22-OtzariaLineAnchor.swift": {
+      "bytes": 199,
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6"
+    },
+    "packet-baseline02/generated/23-OtzariaReadingUnit.swift": {
+      "bytes": 4821,
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a"
+    },
+    "packet-baseline02/generated/24-Reader+Content.swift": {
+      "bytes": 22862,
+      "sha256": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458"
+    },
+    "packet-baseline02/generated/LegacyJumpControls.swift": {
+      "bytes": 21262,
+      "sha256": "dad03ba6c381eb8dba774132398a43ab66a791df35b974ecd0d7aaae1530178f"
+    },
+    "packet-baseline02/generated/OriginalNavigation.swift": {
+      "bytes": 8697,
+      "sha256": "788a0e42d8d116faec06d005da1dde3a2af0cb4487765bbcdcc0c87df0871f08"
+    },
+    "packet-baseline02/generated/OriginalTOCSelection.swift": {
+      "bytes": 353,
+      "sha256": "9852dbe3adaad4de49676c0d88a70e2686a4cc549bc73ba38c77c99301489c02"
+    },
+    "packet-baseline02/generated/OriginalViewModelState.swift": {
+      "bytes": 467,
+      "sha256": "39f04511303364156b127e1773cc0d1df89b66dcc59e51cbe2b55b9eba45b002"
+    },
+    "packet-baseline02/generated/ReaderBoundary.swift": {
+      "bytes": 19211,
+      "sha256": "a5f40b30489c7477f23d31e26bbfd3c0392b412179b0e8d357cab4ef95ed14d3"
+    },
+    "packet-baseline02/inputs/Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift": {
+      "bytes": 7881,
+      "sha256": "354b3ccbbf11db94d9ce528a062113a9f1cef4a1f5840cce26df70875749da6b"
+    },
+    "packet-baseline02/inputs/Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift": {
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    "packet-baseline02/inputs/Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift": {
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    "packet-baseline02/inputs/Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift": {
+      "bytes": 4737,
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    "packet-baseline02/inputs/Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift": {
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    "packet-baseline02/inputs/Source/ChavrusaText/Navigation/TOCReadingLocationTracker.swift": {
+      "bytes": 3789,
+      "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982"
+    },
+    "packet-baseline02/inputs/Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift": {
+      "bytes": 7611,
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+    },
+    "packet-baseline02/inputs/Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift": {
+      "bytes": 3628,
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    "packet-baseline02/inputs/Source/Core/Configuration/AppLogger.swift": {
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    "packet-baseline02/inputs/Source/Core/Database/SQLiteDatabase.swift": {
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    "packet-baseline02/inputs/Source/Core/TextProcessing/String+Arabic.swift": {
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    "packet-baseline02/inputs/Source/Core/TextProcessing/String+ArabicDigits.swift": {
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    "packet-baseline02/inputs/Source/Core/TextProcessing/String+TextCleaning.swift": {
+      "bytes": 21065,
+      "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+    },
+    "packet-baseline02/inputs/Source/Core/TextProcessing/StringInterner.swift": {
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    "packet-baseline02/inputs/Source/Core/ViewModels/Protocols/ViewModelProtocols.swift": {
+      "bytes": 1560,
+      "sha256": "516730838abbe437469bc561eaeafdb0905864582f116892e5db674a403aab95"
+    },
+    "packet-baseline02/inputs/Source/Features/Library/Models/BooksData.swift": {
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    "packet-baseline02/inputs/Source/Features/Reader/Models/BookContent.swift": {
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    "packet-baseline02/inputs/Source/Features/Reader/Models/TOC.swift": {
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    "packet-baseline02/inputs/Source/Features/Reader/Models/TOCNode.swift": {
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    "packet-baseline02/inputs/Source/Features/Reader/ViewModel/BookTOCViewModel.swift": {
+      "bytes": 18138,
+      "sha256": "ac787bb0c178712c8ccc0d4f20c7197c7ca7e8bb1f2a6625a8ee526a3c79a18a"
+    },
+    "packet-baseline02/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift": {
+      "bytes": 22862,
+      "sha256": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458"
+    },
+    "packet-baseline02/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift": {
+      "bytes": 8433,
+      "sha256": "d605ecd8bda986e1b399366c3437a61dd95db101f2f12b50620ea7c3c6d776a9"
+    },
+    "packet-baseline02/inputs/Source/Features/Reader/ViewModel/ReaderViewModel.swift": {
+      "bytes": 21491,
+      "sha256": "efe4a3a7d74f609dcb2961393a4edd18e450ee4af8ce390536ee07014c66061a"
+    },
+    "packet-baseline02/inputs/Source/LibraryBackend/LegacyIdentityRegistry.swift": {
+      "bytes": 12151,
+      "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025"
+    },
+    "packet-baseline02/inputs/Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    "packet-baseline02/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    "packet-baseline02/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift": {
+      "bytes": 13244,
+      "sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108"
+    },
+    "packet-baseline02/inputs/Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift": {
+      "bytes": 23906,
+      "sha256": "53a9650d793f94b04e3e5d50c25a329dbbf607957107280879e084f6916c3c87"
+    },
+    "packet-baseline02/inputs/Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift": {
+      "bytes": 17632,
+      "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b"
+    },
+    "packet-baseline02/inputs/Source/Otzaria/Reading/OtzariaLineAnchor.swift": {
+      "bytes": 199,
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6"
+    },
+    "packet-baseline02/inputs/Source/Otzaria/Reading/OtzariaReadingUnit.swift": {
+      "bytes": 4821,
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a"
+    },
+    "packet-baseline02/inputs/Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    "packet-baseline02/inputs/Tests/HQ/reader/ReaderLegacyJumpOwnershipControls.py": {
+      "bytes": 16756,
+      "sha256": "6904db7a04f3d0b2c0c8899f670a8745ccc00e9d6d3e16f9c4b8555b85e53d7a"
+    },
+    "packet-baseline02/inputs/Tests/HQ/reader/ReaderLegacyJumpOwnershipTests.swift": {
+      "bytes": 21262,
+      "sha256": "dad03ba6c381eb8dba774132398a43ab66a791df35b974ecd0d7aaae1530178f"
+    },
+    "packet-baseline02/inputs/Tests/HQ/reader/TOCErrorRecoveryControls.py": {
+      "bytes": 27644,
+      "sha256": "e7b2291a4304df782947acaa7c01470f809e1edb427a9fa5b40a5bc18cbe88e4"
+    },
+    "packet-baseline02/inputs/Tests/HQ/reader/TOCNavigationContinuityBoundary.swift": {
+      "bytes": 10125,
+      "sha256": "3958c2ffba30ca85c743c10b7a219ba69970f9e874902c353c1994e7db389fe0"
+    },
+    "packet-baseline02/inputs/Tests/HQ/reader/TOCNavigationContinuityControls.py": {
+      "bytes": 26105,
+      "sha256": "9da49e3116ae70a01460cc5737cb3b65c422b71e845c9f6a442c25ed529dd625"
+    },
+    "packet-candidate01/PREPARATION.json": {
+      "bytes": 39378,
+      "sha256": "768d42a33542123f9fef9f8f98d8fa30b4e09cbe99e91143246cff1c249a3972"
+    },
+    "packet-candidate01/generated/00-BookTOCViewModel.swift": {
+      "bytes": 18138,
+      "sha256": "ac787bb0c178712c8ccc0d4f20c7197c7ca7e8bb1f2a6625a8ee526a3c79a18a"
+    },
+    "packet-candidate01/generated/01-TOCNode.swift": {
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    "packet-candidate01/generated/02-TOC.swift": {
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    "packet-candidate01/generated/03-LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    "packet-candidate01/generated/04-LegacyIdentityRegistry.swift": {
+      "bytes": 13135,
+      "sha256": "cf726bf431b8ffa12bf64e733085fc0f80b8dc67b281db86d80066216493a34c"
+    },
+    "packet-candidate01/generated/05-SefariaModels.swift": {
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    "packet-candidate01/generated/06-TOCReadingLocationTracker.swift": {
+      "bytes": 3789,
+      "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982"
+    },
+    "packet-candidate01/generated/07-BooksData.swift": {
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    "packet-candidate01/generated/08-StringInterner.swift": {
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    "packet-candidate01/generated/09-String+Arabic.swift": {
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    "packet-candidate01/generated/10-String+ArabicDigits.swift": {
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    "packet-candidate01/generated/11-String+TextCleaning.swift": {
+      "bytes": 146,
+      "sha256": "756fb513bcf4421e82bc8482fd44fa44fd38d90cb8333e79affc5446c93733d4"
+    },
+    "packet-candidate01/generated/12-AppLogger.swift": {
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    "packet-candidate01/generated/13-LegacyIdentitySharedDatabase.swift": {
+      "bytes": 7611,
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+    },
+    "packet-candidate01/generated/14-SQLiteDatabase.swift": {
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    "packet-candidate01/generated/15-MaktabahUserDataFileLease.swift": {
+      "bytes": 3628,
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    "packet-candidate01/generated/16-LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    "packet-candidate01/generated/17-ReaderInitialContentRequest.swift": {
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    "packet-candidate01/generated/18-ReaderContentLoadCoordinator.swift": {
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    "packet-candidate01/generated/19-ReaderDestinationResolver.swift": {
+      "bytes": 4737,
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    "packet-candidate01/generated/20-ReaderBackendPagingCoordinator.swift": {
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    "packet-candidate01/generated/21-BookContent.swift": {
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    "packet-candidate01/generated/22-OtzariaLineAnchor.swift": {
+      "bytes": 199,
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6"
+    },
+    "packet-candidate01/generated/23-OtzariaReadingUnit.swift": {
+      "bytes": 4821,
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a"
+    },
+    "packet-candidate01/generated/24-Reader+Content.swift": {
+      "bytes": 23197,
+      "sha256": "f54e3f3ea7d3d2af2ac8527cbc285ca55fbe1dbceaaf0541dcd2220934d93891"
+    },
+    "packet-candidate01/generated/LegacyJumpControls.swift": {
+      "bytes": 21262,
+      "sha256": "dad03ba6c381eb8dba774132398a43ab66a791df35b974ecd0d7aaae1530178f"
+    },
+    "packet-candidate01/generated/OriginalNavigation.swift": {
+      "bytes": 9215,
+      "sha256": "ac0da7a432c6c51d2fc0d47b953b24504d873b542b7d6ff8028ee9c7d4eb6eca"
+    },
+    "packet-candidate01/generated/OriginalTOCSelection.swift": {
+      "bytes": 353,
+      "sha256": "9852dbe3adaad4de49676c0d88a70e2686a4cc549bc73ba38c77c99301489c02"
+    },
+    "packet-candidate01/generated/OriginalViewModelState.swift": {
+      "bytes": 467,
+      "sha256": "39f04511303364156b127e1773cc0d1df89b66dcc59e51cbe2b55b9eba45b002"
+    },
+    "packet-candidate01/generated/ReaderBoundary.swift": {
+      "bytes": 19518,
+      "sha256": "dd4cab3224d00ad1742f63aa11ed48085b9f203b0421149aabbbff04ffde0d20"
+    },
+    "packet-candidate01/inputs/Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift": {
+      "bytes": 7881,
+      "sha256": "354b3ccbbf11db94d9ce528a062113a9f1cef4a1f5840cce26df70875749da6b"
+    },
+    "packet-candidate01/inputs/Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift": {
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d"
+    },
+    "packet-candidate01/inputs/Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift": {
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    "packet-candidate01/inputs/Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift": {
+      "bytes": 4737,
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3"
+    },
+    "packet-candidate01/inputs/Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift": {
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    "packet-candidate01/inputs/Source/ChavrusaText/Navigation/TOCReadingLocationTracker.swift": {
+      "bytes": 3789,
+      "sha256": "eb868d58ffa7752dee5eae82228c9ccffbc36bd02812ccfd8a0d01c054541982"
+    },
+    "packet-candidate01/inputs/Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift": {
+      "bytes": 7611,
+      "sha256": "00351e697ef775ae3322d5d792298eba0a9e6adf7ef07f9a2dbbe47b30dfbc88"
+    },
+    "packet-candidate01/inputs/Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift": {
+      "bytes": 3628,
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    "packet-candidate01/inputs/Source/Core/Configuration/AppLogger.swift": {
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    "packet-candidate01/inputs/Source/Core/Database/SQLiteDatabase.swift": {
+      "bytes": 29975,
+      "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
+    },
+    "packet-candidate01/inputs/Source/Core/TextProcessing/String+Arabic.swift": {
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    "packet-candidate01/inputs/Source/Core/TextProcessing/String+ArabicDigits.swift": {
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    "packet-candidate01/inputs/Source/Core/TextProcessing/String+TextCleaning.swift": {
+      "bytes": 21065,
+      "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+    },
+    "packet-candidate01/inputs/Source/Core/TextProcessing/StringInterner.swift": {
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    "packet-candidate01/inputs/Source/Core/ViewModels/Protocols/ViewModelProtocols.swift": {
+      "bytes": 1560,
+      "sha256": "516730838abbe437469bc561eaeafdb0905864582f116892e5db674a403aab95"
+    },
+    "packet-candidate01/inputs/Source/Features/Library/Models/BooksData.swift": {
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    "packet-candidate01/inputs/Source/Features/Reader/Models/BookContent.swift": {
+      "bytes": 719,
+      "sha256": "82983363bf2fd19e7294fcef37e6502ad8b5b7781547faa49415608657a90ef5"
+    },
+    "packet-candidate01/inputs/Source/Features/Reader/Models/TOC.swift": {
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50"
+    },
+    "packet-candidate01/inputs/Source/Features/Reader/Models/TOCNode.swift": {
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152"
+    },
+    "packet-candidate01/inputs/Source/Features/Reader/ViewModel/BookTOCViewModel.swift": {
+      "bytes": 18138,
+      "sha256": "ac787bb0c178712c8ccc0d4f20c7197c7ca7e8bb1f2a6625a8ee526a3c79a18a"
+    },
+    "packet-candidate01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift": {
+      "bytes": 23197,
+      "sha256": "f54e3f3ea7d3d2af2ac8527cbc285ca55fbe1dbceaaf0541dcd2220934d93891"
+    },
+    "packet-candidate01/inputs/Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift": {
+      "bytes": 8951,
+      "sha256": "0d96546b5b0087a7ee0abe6a57564750ee6f5c0875dee6914a7c1c0bd2c9a364"
+    },
+    "packet-candidate01/inputs/Source/Features/Reader/ViewModel/ReaderViewModel.swift": {
+      "bytes": 21798,
+      "sha256": "3827ddd2457cfbc768dedc53977f9cc58fb4f042f15138e4deac39cb8baf2e12"
+    },
+    "packet-candidate01/inputs/Source/LibraryBackend/LegacyIdentityRegistry.swift": {
+      "bytes": 12151,
+      "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025"
+    },
+    "packet-candidate01/inputs/Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32419,
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    "packet-candidate01/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    "packet-candidate01/inputs/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift": {
+      "bytes": 13244,
+      "sha256": "4d1d0b45f3e1edc8bc4887eb46ccd8940f74759a869eca62b316cb8d9bb61108"
+    },
+    "packet-candidate01/inputs/Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift": {
+      "bytes": 23906,
+      "sha256": "53a9650d793f94b04e3e5d50c25a329dbbf607957107280879e084f6916c3c87"
+    },
+    "packet-candidate01/inputs/Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift": {
+      "bytes": 17632,
+      "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b"
+    },
+    "packet-candidate01/inputs/Source/Otzaria/Reading/OtzariaLineAnchor.swift": {
+      "bytes": 199,
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6"
+    },
+    "packet-candidate01/inputs/Source/Otzaria/Reading/OtzariaReadingUnit.swift": {
+      "bytes": 4821,
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a"
+    },
+    "packet-candidate01/inputs/Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    "packet-candidate01/inputs/Tests/HQ/reader/ReaderLegacyJumpOwnershipControls.py": {
+      "bytes": 16756,
+      "sha256": "6904db7a04f3d0b2c0c8899f670a8745ccc00e9d6d3e16f9c4b8555b85e53d7a"
+    },
+    "packet-candidate01/inputs/Tests/HQ/reader/ReaderLegacyJumpOwnershipTests.swift": {
+      "bytes": 21262,
+      "sha256": "dad03ba6c381eb8dba774132398a43ab66a791df35b974ecd0d7aaae1530178f"
+    },
+    "packet-candidate01/inputs/Tests/HQ/reader/TOCErrorRecoveryControls.py": {
+      "bytes": 27644,
+      "sha256": "e7b2291a4304df782947acaa7c01470f809e1edb427a9fa5b40a5bc18cbe88e4"
+    },
+    "packet-candidate01/inputs/Tests/HQ/reader/TOCNavigationContinuityBoundary.swift": {
+      "bytes": 10125,
+      "sha256": "3958c2ffba30ca85c743c10b7a219ba69970f9e874902c353c1994e7db389fe0"
+    },
+    "packet-candidate01/inputs/Tests/HQ/reader/TOCNavigationContinuityControls.py": {
+      "bytes": 26105,
+      "sha256": "9da49e3116ae70a01460cc5737cb3b65c422b71e845c9f6a442c25ed529dd625"
+    },
+    "product-edit01/COMMANDS.jsonl": {
+      "bytes": 7504,
+      "sha256": "9d2e000157cb10121909497c9dd36ee68e9cd5926c0a7176c027d24f60fa2162"
+    },
+    "product-edit01/INVERSE.json": {
+      "bytes": 827,
+      "sha256": "1fe962a0ff7eef6e22991f8bc5f3982a5ad66543eec5060112453d2f98e782af"
+    },
+    "product-edit01/LEASE-CLOSED.json": {
+      "bytes": 795,
+      "sha256": "c700ea89f8fc2961d9438f197c0395fbd59484b9a37cdea60724b1debb416ee9"
+    },
+    "product-edit01/PRODUCT.diff": {
+      "bytes": 5452,
+      "sha256": "457edea033fc8e97eef3d53090a5fb99ad550b01faf02ef97bb228d5a9b4ebaa"
+    },
+    "product-edit01/before/Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift": {
+      "bytes": 22862,
+      "sha256": "3b1d2471ee009f58d462e7a0377701b6e33921610b01b289ece322630fd76458"
+    },
+    "product-edit01/before/Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift": {
+      "bytes": 8433,
+      "sha256": "d605ecd8bda986e1b399366c3437a61dd95db101f2f12b50620ea7c3c6d776a9"
+    },
+    "product-edit01/before/Source/Features/Reader/ViewModel/ReaderViewModel.swift": {
+      "bytes": 21491,
+      "sha256": "efe4a3a7d74f609dcb2961393a4edd18e450ee4af8ce390536ee07014c66061a"
+    },
+    "setup01/ADMISSION.json": {
+      "bytes": 603,
+      "sha256": "2de4e09850e78b4b54e86706db06cf2584c6eb92b9ca8e8dfc5eaafb62ec9083"
+    },
+    "setup01/LEASE-CLOSED.json": {
+      "bytes": 918,
+      "sha256": "37e99878fc7a173fb213181f56f7b6134ee036c23855c932a109defb323131f8"
+    },
+    "setup01/commands.jsonl": {
+      "bytes": 1556,
+      "sha256": "76abcb4830413b3da1b873440cdeb257ef338ce5af2884976b80ac1d2d5992e6"
+    },
+    "supervisor-baseline01/ADMISSION.json": {
+      "bytes": 670,
+      "sha256": "fbf5682b3bb2414207652e4288077f5ce90439fb3a4bef0cb8ca23a96285ea82"
+    },
+    "supervisor-baseline01/COMMAND.json": {
+      "bytes": 428,
+      "sha256": "002726821f5366436d6e1ce96b67946e136c6e4fd7ebb00f5852785084b59f99"
+    },
+    "supervisor-baseline01/LEASE-CLOSED.json": {
+      "bytes": 944,
+      "sha256": "5ba56263781de38f0a1de061678da2058b68f61516e77c01cde5467620b04bd5"
+    },
+    "supervisor-baseline01/PROCESSES.txt": {
+      "bytes": 389762,
+      "sha256": "154ec07f06953abcc9a88325c3070f23e8c72e3a1f09c4dcbc6b3f90a30b8d0c"
+    },
+    "supervisor-baseline01/STARTED.json": {
+      "bytes": 128,
+      "sha256": "12aa567cf47e44e7eb064a7eb9044d5a3519c8c94ae9ffe3a9c60a620d69a607"
+    },
+    "supervisor-baseline01/SUPERVISOR.py": {
+      "bytes": 6053,
+      "sha256": "d5993a82ebe21cb5d06c4c767c4b69e46710e2f220bb0a4d82fe173959947bb8"
+    },
+    "supervisor-baseline01/VM-STAT.txt": {
+      "bytes": 1247,
+      "sha256": "5235ab69636e347e00d89b32b56e7367f27d44b2185a839fda81f8364ded77c9"
+    },
+    "supervisor-baseline01/driver.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "supervisor-baseline01/driver.stdout": {
+      "bytes": 731,
+      "sha256": "73ee6c72d4b610dac16aeb8d330aa45f3711ab81f4e425de0740c4f244147387"
+    },
+    "supervisor-baseline02/ADMISSION.json": {
+      "bytes": 670,
+      "sha256": "a029fc0519fe293249f06f07347ca36b3163cc7bc1fc92682b9e7275bd82541c"
+    },
+    "supervisor-baseline02/COMMAND.json": {
+      "bytes": 428,
+      "sha256": "bc90959e56a675611adc8dfaafeca19a07ce85472df2eb846fcb167c809564bc"
+    },
+    "supervisor-baseline02/LEASE-CLOSED.json": {
+      "bytes": 944,
+      "sha256": "62f6d42449d7be2294df4ab5c1463731b58c756fb2a743af2868c229e0703124"
+    },
+    "supervisor-baseline02/PROCESSES.txt": {
+      "bytes": 389665,
+      "sha256": "40d634e24b7f68cacc8ff8a9d6a2ac50f43f8014698f8cd7bb2993d38faa8689"
+    },
+    "supervisor-baseline02/STARTED.json": {
+      "bytes": 128,
+      "sha256": "6542477209de9a884d512234e7db1ac292d02d2be9586afdcef4d378a2736110"
+    },
+    "supervisor-baseline02/SUPERVISOR.py": {
+      "bytes": 6053,
+      "sha256": "d5993a82ebe21cb5d06c4c767c4b69e46710e2f220bb0a4d82fe173959947bb8"
+    },
+    "supervisor-baseline02/VM-STAT.txt": {
+      "bytes": 1247,
+      "sha256": "d24663d5d810d2397e6134071de276ddd70133b2d814ccc8b89463c4ee40b442"
+    },
+    "supervisor-baseline02/driver.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "supervisor-baseline02/driver.stdout": {
+      "bytes": 1057,
+      "sha256": "052e09a20fd8ae3468f13e9957e542e8b41df57721467d81ec97f0ec04ee6738"
+    },
+    "supervisor-candidate01/ADMISSION.json": {
+      "bytes": 671,
+      "sha256": "9875cc0676b46d3939baf331660e413c4dfd77a5129ff51901d5be224b4ab3f9"
+    },
+    "supervisor-candidate01/COMMAND.json": {
+      "bytes": 430,
+      "sha256": "12e4db7f71a07f9cc1e5dc52ae16e1ce84014b23750e4a3b0f9e60648bfcfc08"
+    },
+    "supervisor-candidate01/LEASE-CLOSED.json": {
+      "bytes": 945,
+      "sha256": "9d1727356e9980ea8ad5bb29262bc6203520f19386858d65a8f60802677d420e"
+    },
+    "supervisor-candidate01/PROCESSES.txt": {
+      "bytes": 391043,
+      "sha256": "5427441b99970c997db7f63a13aaaf2176e313d30814a9ec870342dd96aa6937"
+    },
+    "supervisor-candidate01/STARTED.json": {
+      "bytes": 128,
+      "sha256": "5cccb5e734f13838eac72d78513f447a96caadd75d00eb4761f605e6b03af842"
+    },
+    "supervisor-candidate01/SUPERVISOR.py": {
+      "bytes": 6053,
+      "sha256": "d5993a82ebe21cb5d06c4c767c4b69e46710e2f220bb0a4d82fe173959947bb8"
+    },
+    "supervisor-candidate01/VM-STAT.txt": {
+      "bytes": 1247,
+      "sha256": "84efc5cf24dd3e6109a0049a229f0edb87d9408e33b6c55c19db9ee7707bd373"
+    },
+    "supervisor-candidate01/driver.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "supervisor-candidate01/driver.stdout": {
+      "bytes": 1056,
+      "sha256": "75dcf79e946038e456e4e89ab76e4f5cc3fd6aa6fbe768caf72b02ac1549ed0c"
+    },
+    "upstream-reference01/REFERENCE.json": {
+      "bytes": 2927,
+      "sha256": "ffd4f46f0b3d2b56ca932a00105c1a995f9ba4febfeb3010b4609928acde1206"
+    },
+    "upstream-reference01/Reader+Content.swift": {
+      "bytes": 2288,
+      "sha256": "d0325f0d2c74d7471f084f741833eac38bdc62850bacdfa767c76d557e3bcf84"
+    },
+    "upstream-reference01/Reader+Navigation.swift": {
+      "bytes": 3305,
+      "sha256": "da3186c1ab94e9285dc46b19b56d13d3ba11b452c3151fd09e2ff7767f0c0dc9"
+    },
+    "upstream-reference01/ReaderViewModel.swift": {
+      "bytes": 7939,
+      "sha256": "8b53314c05ab68443140d4a0b3047f41bdc10d9ef9be96461e030a49c81becbb"
+    }
+  },
+  "sha256": "cbc724cdad9016de6ef2e5ad5262672e4522849d894cb199f06919dfd4782c6d"
+}

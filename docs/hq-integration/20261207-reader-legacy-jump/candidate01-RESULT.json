@@ -1,0 +1,146 @@
+{
+  "checks": {
+    "failed": 0,
+    "passed": 95,
+    "total": 95
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "--version"
+      ],
+      "exitCode": 0,
+      "name": "swift-version",
+      "seconds": 0.12305033300071955,
+      "stderr": {
+        "bytes": 30,
+        "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+      },
+      "stdout": {
+        "bytes": 98,
+        "sha256": "4b59da256292ae42e3f04ef6d06ea3e139678613a3cd3d0dc37a6757c0bd290a"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "exitCode": 0,
+      "name": "sdk",
+      "seconds": 0.005971334176138043,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 104,
+        "sha256": "ef0267694b48b092db5b5d7800411bba8eaad357d65f739b69b5c8b262c50409"
+      }
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-parse-as-library",
+        "-sdk",
+        "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/native-candidate01/module-cache",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/00-BookTOCViewModel.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/01-TOCNode.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/02-TOC.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/03-LibraryBackendModels.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/04-LegacyIdentityRegistry.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/05-SefariaModels.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/06-TOCReadingLocationTracker.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/07-BooksData.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/08-StringInterner.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/09-String+Arabic.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/10-String+ArabicDigits.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/11-String+TextCleaning.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/12-AppLogger.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/13-LegacyIdentitySharedDatabase.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/14-SQLiteDatabase.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/15-MaktabahUserDataFileLease.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/16-LibraryBackendProtocols.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/17-ReaderInitialContentRequest.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/18-ReaderContentLoadCoordinator.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/19-ReaderDestinationResolver.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/20-ReaderBackendPagingCoordinator.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/21-BookContent.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/22-OtzariaLineAnchor.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/23-OtzariaReadingUnit.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/24-Reader+Content.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/LegacyJumpControls.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/OriginalNavigation.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/OriginalTOCSelection.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/OriginalViewModelState.swift",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/packet-candidate01/generated/ReaderBoundary.swift",
+        "-o",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/native-candidate01/reader-legacy-jump-controls"
+      ],
+      "exitCode": 0,
+      "name": "compile",
+      "seconds": 11.443295917008072,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/native-candidate01/reader-legacy-jump-controls",
+        "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/native-candidate01/OBSERVATION.json"
+      ],
+      "exitCode": 0,
+      "name": "runtime",
+      "seconds": 0.6001530420035124,
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 38,
+        "sha256": "bd7f37386aa6bd39c3555af58a0d1a66aca2100282d466f1c87069cd25528513"
+      }
+    }
+  ],
+  "compileExit": 0,
+  "defaultsEmptyAfterCleanup": true,
+  "finishedAt": "2026-12-07T13:27:07.405304+00:00",
+  "inputsUnchangedAfter": true,
+  "nativeUIExecuted": false,
+  "observation": {
+    "bytes": 16004,
+    "sha256": "546fb7e74ab7036755c33baee4557d0f940feeb3fe151376f96363331d1afd20"
+  },
+  "originalTasksCreated": 30,
+  "originalTasksJoined": 30,
+  "outstandingLegacyReads": 0,
+  "preparationSHA256": "768d42a33542123f9fef9f8f98d8fa30b4e09cbe99e91143246cff1c249a3972",
+  "realProviderExecuted": false,
+  "registryQuiescent": true,
+  "runtimeExit": 0,
+  "scope": "Original Reader legacy navigation task ownership and publication regression.\n\nThe actual complete navigation Tasks are retained through an exact reversible\nhandle-only seam, and await Task.value proves completion. The original Content\nextension, coordinator, publisher, observed Reader properties and model/registry\nsources compile unchanged. Synchronous DB queries and remaining UI/provider\nfields are explicit ports; the gates force old-query/new-query completion order.\nNo SQL correctness, rendered iOS/App, corpus, SDK or release acceptance claim.\n",
+  "setupErrors": [],
+  "startedAt": "2026-12-07T13:26:55.224975+00:00",
+  "status": "PASS_COMPONENT",
+  "suite": "org.otzaria.reader-legacy-jump.3954b6b0f2794669a68fee4597464bef",
+  "toolchain": {
+    "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "version": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n"
+  }
+}

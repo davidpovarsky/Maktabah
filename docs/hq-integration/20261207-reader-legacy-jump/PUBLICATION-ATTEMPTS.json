@@ -1,0 +1,56 @@
+{
+  "attempts": [
+    {
+      "failure": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_9e97b066ca7947d79665fe98dd9c7e2c/script.py\", line 46, in <module>\n    run(['git','add','--sparse',str(D)]);run(['git','diff','--cached','--check']);run(['git','commit','-m','Preserve paired original legacy jump ownership proof and failure evidence [skip ci]'])\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_9e97b066ca7947d79665fe98dd9c7e2c/script.py\", line 9, in run\n    assert z.returncode==0,z.stdout+z.stderr\nAssertionError: docs/hq-integration/20261207-reader-legacy-jump/PRODUCT.diff:8: trailing whitespace.\n+ \ndocs/hq-integration/20261207-reader-legacy-jump/PRODUCT.diff:26: trailing whitespace.\n+ \ndocs/hq-integration/20261207-reader-legacy-jump/PRODUCT.diff:43: trailing whitespace.\n+ \ndocs/hq-integration/20261207-reader-legacy-jump/PRODUCT.diff:56: trailing whitespace.\n+ \ndocs/hq-integration/20261207-reader-legacy-jump/PRODUCT.diff:73: trailing whitespace.\n+ \ndocs/hq-integration/20261207-reader-legacy-jump/PRODUCT.diff:89: trailing whitespace.\n+ \ndocs/hq-integration/20261207-reader-legacy-jump/component_supervisor.py:89: new blank line at EOF.\n\n",
+      "leaseClosed": {
+        "after_bytes": 8647155712,
+        "before_bytes": 8651821056,
+        "derived": "/Users/m1/caches/managed/derived/8059f7e2801bed9cda4a0de2",
+        "ephemeral": false,
+        "estimate_incremental_bytes": 0,
+        "exit_code": 1,
+        "finished": "2026-12-07T13:29:06.420722+00:00",
+        "job_key": "8059f7e2801bed9cda4a0de2",
+        "owner": "agent-9a4bfcbe50cc4de58d41dbb18c8cbf85",
+        "package_key": "61facd9d1370a9fea0bda22e",
+        "packages": "/Users/m1/caches/managed/packages/61facd9d1370a9fea0bda22e",
+        "pid": 7585,
+        "profile": "reader-legacy-proof01-9227dcfc",
+        "project": "Maktabah / Otzaria",
+        "sources": "/Users/m1/caches/managed/sources/8059f7e2801bed9cda4a0de2",
+        "started": "2026-12-07T13:29:05.581887+00:00",
+        "state": "finished",
+        "workspace": "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc",
+        "workspace_lock_key": "3e94df23d7d825ebee2d9691.workspace.lock"
+      },
+      "path": "proof-publication01"
+    },
+    {
+      "failure": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_9bc872ffb15b4f3fad4f139843a83a5d/script.py\", line 16, in <module>\n    run(['git','rm','--cached','--',str(f)]);f.unlink()\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_9bc872ffb15b4f3fad4f139843a83a5d/script.py\", line 9, in run\n    assert z.returncode==0,z.stdout+z.stderr\nAssertionError: The following paths and/or pathspecs matched paths that exist\noutside of your sparse-checkout definition, so will not be\nupdated in the index:\n/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/source/docs/hq-integration/20261207-reader-legacy-jump/PRODUCT.diff\nhint: If you intend to update such entries, try one of the following:\nhint: * Use the --sparse option.\nhint: * Disable or modify the sparsity rules.\nhint: Disable this message with \"git config set advice.updateSparsePath false\"\n\n",
+      "leaseClosed": {
+        "after_bytes": 8676327424,
+        "before_bytes": 8676380672,
+        "derived": "/Users/m1/caches/managed/derived/e8e0bafb5ecfbeaa3e975844",
+        "ephemeral": false,
+        "estimate_incremental_bytes": 0,
+        "exit_code": 1,
+        "finished": "2026-12-07T13:30:31.957028+00:00",
+        "job_key": "e8e0bafb5ecfbeaa3e975844",
+        "owner": "agent-9a4bfcbe50cc4de58d41dbb18c8cbf85",
+        "package_key": "61facd9d1370a9fea0bda22e",
+        "packages": "/Users/m1/caches/managed/packages/61facd9d1370a9fea0bda22e",
+        "pid": 8029,
+        "profile": "reader-legacy-proof02-9227dcfc",
+        "project": "Maktabah / Otzaria",
+        "sources": "/Users/m1/caches/managed/sources/e8e0bafb5ecfbeaa3e975844",
+        "started": "2026-12-07T13:30:31.915051+00:00",
+        "state": "finished",
+        "workspace": "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc",
+        "workspace_lock_key": "3e94df23d7d825ebee2d9691.workspace.lock"
+      },
+      "path": "proof-publication02"
+    }
+  ],
+  "remedy": "Serialize exact raw diff and supervisor into lossless JSON, explicitly update our allocated sparse docs. Original bytes stay unchanged in native archive/workspace. No whitespace gate disabled.",
+  "sourceProductUnchanged": true
+}
