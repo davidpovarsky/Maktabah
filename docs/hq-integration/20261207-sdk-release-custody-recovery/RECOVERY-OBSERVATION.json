@@ -1,0 +1,298 @@
+{
+  "asana_request": "1221243608698965",
+  "at": "2026-12-07T16:04:50.506015+00:00",
+  "graph_inputs": [
+    {
+      "expected": {
+        "bytes": 102472119,
+        "mtime_ns": 1796514580904519621,
+        "sha256": "1cd225b464d5331df0dd5a5d777b6dd78370510b70704b2c6207030b1d8a8f30"
+      },
+      "original_compiler_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor.symbols.json",
+      "original_evidence_donor": {
+        "bytes": 102472119,
+        "device": 16777231,
+        "inode": 24823266,
+        "matches_bytes": true,
+        "matches_compiler_mtime": false,
+        "mtime_ns": 1796517470533787817,
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-postbuild03-evidence/actual-public-symbol-graphs/AnytypeOriginalEditor.symbols.json",
+        "sha256": "1cd225b464d5331df0dd5a5d777b6dd78370510b70704b2c6207030b1d8a8f30"
+      },
+      "quarantine_present": false,
+      "required_quarantine_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived-preserved/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor.symbols.json"
+    },
+    {
+      "expected": {
+        "bytes": 1453,
+        "mtime_ns": 1796514580931466844,
+        "sha256": "6e28da0f81e33e5f1b68587a308876bc5f501c0b2ee9e58eb0a6937e8be39a57"
+      },
+      "original_compiler_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@Cache.symbols.json",
+      "original_evidence_donor": {
+        "bytes": 1453,
+        "device": 16777231,
+        "inode": 20593179,
+        "matches_bytes": true,
+        "matches_compiler_mtime": false,
+        "mtime_ns": 1796520542992423153,
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-postbuild03-evidence/actual-public-symbol-graphs/AnytypeOriginalEditor@Cache.symbols.json",
+        "sha256": "6e28da0f81e33e5f1b68587a308876bc5f501c0b2ee9e58eb0a6937e8be39a57"
+      },
+      "quarantine_present": false,
+      "required_quarantine_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived-preserved/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@Cache.symbols.json"
+    },
+    {
+      "expected": {
+        "bytes": 3894,
+        "mtime_ns": 1796514580906597407,
+        "sha256": "6720281a8b583889d40ee84ecf0fa916f3e0b40e658ea79791c0213ff94a6495"
+      },
+      "original_compiler_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@Combine.symbols.json",
+      "original_evidence_donor": {
+        "bytes": 3894,
+        "device": 16777231,
+        "inode": 20593180,
+        "matches_bytes": true,
+        "matches_compiler_mtime": false,
+        "mtime_ns": 1796520542993156110,
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-postbuild03-evidence/actual-public-symbol-graphs/AnytypeOriginalEditor@Combine.symbols.json",
+        "sha256": "6720281a8b583889d40ee84ecf0fa916f3e0b40e658ea79791c0213ff94a6495"
+      },
+      "quarantine_present": false,
+      "required_quarantine_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived-preserved/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@Combine.symbols.json"
+    },
+    {
+      "expected": {
+        "bytes": 34317,
+        "mtime_ns": 1796514580932811007,
+        "sha256": "5c6be30229d643638c2dd6cb022fc8d8bdd6379751f2477fc79c02e76d16812a"
+      },
+      "original_compiler_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@CoreFoundation.symbols.json",
+      "original_evidence_donor": {
+        "bytes": 34317,
+        "device": 16777231,
+        "inode": 20593181,
+        "matches_bytes": true,
+        "matches_compiler_mtime": false,
+        "mtime_ns": 1796520542993759858,
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-postbuild03-evidence/actual-public-symbol-graphs/AnytypeOriginalEditor@CoreFoundation.symbols.json",
+        "sha256": "5c6be30229d643638c2dd6cb022fc8d8bdd6379751f2477fc79c02e76d16812a"
+      },
+      "quarantine_present": false,
+      "required_quarantine_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived-preserved/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@CoreFoundation.symbols.json"
+    },
+    {
+      "expected": {
+        "bytes": 7968,
+        "mtime_ns": 1796514580934220420,
+        "sha256": "32140e32c828b4f63244d7de9f5e6623179c6e9d182f52ded0095a982a55db08"
+      },
+      "original_compiler_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@Foundation.symbols.json",
+      "original_evidence_donor": {
+        "bytes": 7968,
+        "device": 16777231,
+        "inode": 20593182,
+        "matches_bytes": true,
+        "matches_compiler_mtime": false,
+        "mtime_ns": 1796520542994332982,
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-postbuild03-evidence/actual-public-symbol-graphs/AnytypeOriginalEditor@Foundation.symbols.json",
+        "sha256": "32140e32c828b4f63244d7de9f5e6623179c6e9d182f52ded0095a982a55db08"
+      },
+      "quarantine_present": false,
+      "required_quarantine_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived-preserved/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@Foundation.symbols.json"
+    },
+    {
+      "expected": {
+        "bytes": 37518,
+        "mtime_ns": 1796514580917048089,
+        "sha256": "b431b7833ffbef8be7a30729aff9a5543f8dba689cfb5970d07e653b85718857"
+      },
+      "original_compiler_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@ProtobufMessages.symbols.json",
+      "original_evidence_donor": {
+        "bytes": 37518,
+        "device": 16777231,
+        "inode": 20593183,
+        "matches_bytes": true,
+        "matches_compiler_mtime": false,
+        "mtime_ns": 1796520542994929939,
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-postbuild03-evidence/actual-public-symbol-graphs/AnytypeOriginalEditor@ProtobufMessages.symbols.json",
+        "sha256": "b431b7833ffbef8be7a30729aff9a5543f8dba689cfb5970d07e653b85718857"
+      },
+      "quarantine_present": false,
+      "required_quarantine_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived-preserved/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@ProtobufMessages.symbols.json"
+    },
+    {
+      "expected": {
+        "bytes": 9235,
+        "mtime_ns": 1796514580930587221,
+        "sha256": "26a1c944d742bceada596dcac3d62ec4bd75cc93f6a8af559650120c81324937"
+      },
+      "original_compiler_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@SecureService.symbols.json",
+      "original_evidence_donor": {
+        "bytes": 9235,
+        "device": 16777231,
+        "inode": 20593184,
+        "matches_bytes": true,
+        "matches_compiler_mtime": false,
+        "mtime_ns": 1796520542995396813,
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-postbuild03-evidence/actual-public-symbol-graphs/AnytypeOriginalEditor@SecureService.symbols.json",
+        "sha256": "26a1c944d742bceada596dcac3d62ec4bd75cc93f6a8af559650120c81324937"
+      },
+      "quarantine_present": false,
+      "required_quarantine_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived-preserved/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@SecureService.symbols.json"
+    },
+    {
+      "expected": {
+        "bytes": 85941,
+        "mtime_ns": 1796514580908867943,
+        "sha256": "aa0da1265ae42e171f05d056aaa35ef16b88e50433259b4217ff8943ee8dc00e"
+      },
+      "original_compiler_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@Services.symbols.json",
+      "original_evidence_donor": {
+        "bytes": 85941,
+        "device": 16777231,
+        "inode": 24832051,
+        "matches_bytes": true,
+        "matches_compiler_mtime": false,
+        "mtime_ns": 1796517470779219961,
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-postbuild03-evidence/actual-public-symbol-graphs/AnytypeOriginalEditor@Services.symbols.json",
+        "sha256": "aa0da1265ae42e171f05d056aaa35ef16b88e50433259b4217ff8943ee8dc00e"
+      },
+      "quarantine_present": false,
+      "required_quarantine_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived-preserved/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@Services.symbols.json"
+    },
+    {
+      "expected": {
+        "bytes": 2865,
+        "mtime_ns": 1796514580931218678,
+        "sha256": "78f5f4c5ca9caf55061c47eec9b593540121fd08bc199cef9bf42dd8232952bc"
+      },
+      "original_compiler_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@SwiftUI.symbols.json",
+      "original_evidence_donor": {
+        "bytes": 2865,
+        "device": 16777231,
+        "inode": 20593186,
+        "matches_bytes": true,
+        "matches_compiler_mtime": false,
+        "mtime_ns": 1796520542996812309,
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-postbuild03-evidence/actual-public-symbol-graphs/AnytypeOriginalEditor@SwiftUI.symbols.json",
+        "sha256": "78f5f4c5ca9caf55061c47eec9b593540121fd08bc199cef9bf42dd8232952bc"
+      },
+      "quarantine_present": false,
+      "required_quarantine_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived-preserved/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@SwiftUI.symbols.json"
+    },
+    {
+      "expected": {
+        "bytes": 352664,
+        "mtime_ns": 1796514580915721259,
+        "sha256": "a5a1d331d197757d5914dbc0d25b3baa744eb5c3d2c12107e198dc156ec9adfb"
+      },
+      "original_compiler_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@SwiftUICore.symbols.json",
+      "original_evidence_donor": {
+        "bytes": 352664,
+        "device": 16777231,
+        "inode": 24826081,
+        "matches_bytes": true,
+        "matches_compiler_mtime": false,
+        "mtime_ns": 1796517470781982912,
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-postbuild03-evidence/actual-public-symbol-graphs/AnytypeOriginalEditor@SwiftUICore.symbols.json",
+        "sha256": "a5a1d331d197757d5914dbc0d25b3baa744eb5c3d2c12107e198dc156ec9adfb"
+      },
+      "quarantine_present": false,
+      "required_quarantine_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived-preserved/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@SwiftUICore.symbols.json"
+    },
+    {
+      "expected": {
+        "bytes": 361733,
+        "mtime_ns": 1796514580929987514,
+        "sha256": "3007ab9d4ce1d9027d4d083fec271fdc7196a0fc52e7899e1182a42a280e0dcf"
+      },
+      "original_compiler_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@UIKit.symbols.json",
+      "original_evidence_donor": {
+        "bytes": 361733,
+        "device": 16777231,
+        "inode": 24826010,
+        "matches_bytes": true,
+        "matches_compiler_mtime": false,
+        "mtime_ns": 1796517470784977654,
+        "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-postbuild03-evidence/actual-public-symbol-graphs/AnytypeOriginalEditor@UIKit.symbols.json",
+        "sha256": "3007ab9d4ce1d9027d4d083fec271fdc7196a0fc52e7899e1182a42a280e0dcf"
+      },
+      "quarantine_present": false,
+      "required_quarantine_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived-preserved/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/DerivedSources/OriginalEditorSymbolGraphs/AnytypeOriginalEditor@UIKit.symbols.json"
+    },
+    {
+      "expected": {
+        "bytes": 19220284,
+        "mtime_ns": 1796514577701793237,
+        "sha256": "542104afa15a87fce72c5ef7632a31b4f4648d1097db46f889cfdc03ef778612"
+      },
+      "original_compiler_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/Objects-normal/arm64/AnytypeOriginalEditor.swiftmodule",
+      "quarantine_present": false,
+      "required_quarantine_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/producer-derived-preserved/Build/Intermediates.noindex/Anytype.build/Debug-Anytype-iphonesimulator/AnytypeOriginalEditor.build/Objects-normal/arm64/AnytypeOriginalEditor.swiftmodule"
+    }
+  ],
+  "new_native_acceptance": false,
+  "new_native_builds": 0,
+  "original_graph_restore_contract_found": false,
+  "original_graph_restored": false,
+  "predecessor_exports": [
+    {
+      "name": "distribution-postbuild01-partial-preserved",
+      "present": false
+    },
+    {
+      "name": "distribution-postbuild02-partial-preserved",
+      "present": false
+    }
+  ],
+  "qualification_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/distribution/QUALIFICATION.json",
+  "qualification_sha256": "dd0a210540d3056170c30f07aa524012e5e906cad64ed98f1bc580ef9fd4198c",
+  "receipts": {
+    "sdk-original-git-hydration01/RESULT.json": {
+      "bytes": 7190,
+      "sha256": "e00ab2674cd27713ca8c89518aaae310a8a3c9fb6fed31fd614e5a748e564c02",
+      "source_path": "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/sdk-original-git-hydration01/RESULT.json"
+    },
+    "sdk-original-git-hydration01/SUPERVISOR-RESULT.json": {
+      "bytes": 1275,
+      "sha256": "8a1cfe27cd759d7f190383637d57d1e446ee91dc05d7659da6a6b7ddc1aedfc4",
+      "source_path": "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/sdk-original-git-hydration01/SUPERVISOR-RESULT.json"
+    },
+    "sdk-original-git-hydration01/run.py": {
+      "bytes": 3758,
+      "sha256": "b2ffff67d1a1e9b9c0302f242db0f4049e1cad907651b20f03b2563389c6c046",
+      "source_path": "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/sdk-original-git-hydration01/run.py"
+    },
+    "sdk-original-git-hydration01/supervise.py": {
+      "bytes": 3353,
+      "sha256": "05f237820cb4182e6a8bb44af6c1ee35f5e8173780f599eeb04d42c65c6bad2c",
+      "source_path": "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/sdk-original-git-hydration01/supervise.py"
+    },
+    "sdk-release-source-admission01/SUPERVISOR-RESULT.json": {
+      "bytes": 1286,
+      "sha256": "dcecc1bdfe24ce470279667a980fc7dc20314182ad5e13d45a56da1cda0d2845",
+      "source_path": "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/sdk-release-source-admission01/SUPERVISOR-RESULT.json"
+    },
+    "sdk-release-source-admission01/run.py": {
+      "bytes": 6069,
+      "sha256": "52a2caa964b36e9bf50a0b997e18b6528246500c15f158caf93c87747e1959de",
+      "source_path": "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/sdk-release-source-admission01/run.py"
+    },
+    "sdk-release-source-admission01/source-admission.log": {
+      "bytes": 167756,
+      "sha256": "a9cb2e8934e41420c3f77ba1c685d0b017a35162ea6805c2489c060de1d87021",
+      "source_path": "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/sdk-release-source-admission01/source-admission.log"
+    },
+    "sdk-release-source-admission01/supervise.py": {
+      "bytes": 3374,
+      "sha256": "2b134f9349e2712cbbe45723f133a32a3ce148fa5188acdea9ffabb85379bf63",
+      "source_path": "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/sdk-release-source-admission01/supervise.py"
+    }
+  },
+  "required_bytes": 122589991,
+  "schema": "otzaria.original-sdk-custody-recovery-observation/1",
+  "source": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer",
+  "source_sha": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
+}

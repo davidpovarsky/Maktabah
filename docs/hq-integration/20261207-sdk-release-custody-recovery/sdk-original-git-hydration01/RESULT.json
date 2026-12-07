@@ -1,0 +1,185 @@
+{
+  "scope": "ORIGINAL_RELEASE_SOURCE_GIT_HYDRATION_ONLY",
+  "source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+  "tree_entries": 531,
+  "unique_tree_blobs": 487,
+  "missing_original_blobs": [
+    "0a776380b94a69f3ef795eae826dfd31093d7380",
+    "0e7fa63b0298886312dab75758ac9cdfb965c420",
+    "16d6cd1b604c8dc29aee1a2f8802a7df3fb73de0",
+    "1bf62787cd425001ec9b8c941aa7b7d4f9967f8f",
+    "4c870094b1213a167f8bc951fcf1a2440113b263",
+    "681ebd48309d37417f6967b4331d92fbd9839bb5",
+    "961cd87ff7bc9708012722b18b6768e6fbfdcacf",
+    "b5442953ab04e00d0fb44d44fc9ece8727ab8820",
+    "c6d78cd06de5bd4ff9e0f5a43bc13b75a8f34149",
+    "e4f7516dd1161bc545839ee4a4bedc45da9e613b",
+    "e93f8d247149ccdbf2ac3839a20f992f2cc982dc"
+  ],
+  "physical_originals": {
+    "Tools/OriginalEditor/HostedSDK/device-a0e-evidence/BD9_COMPOSITION_PASS.json": {
+      "device": 16777231,
+      "inode": 16547236,
+      "mode": 33188,
+      "bytes": 3013,
+      "mtime_ns": 1796502281898442745,
+      "sha256": "bfc00401fb2522fb32597ca097aa03350233812e656b1baa64f3a52022555ecb"
+    },
+    "Tools/OriginalEditor/HostedSDK/device-a0e-evidence/device-cancellation-execution-1/RESULT.json": {
+      "device": 16777231,
+      "inode": 16547250,
+      "mode": 33188,
+      "bytes": 12491,
+      "mtime_ns": 1796502281899502951,
+      "sha256": "6e5e94b0e2c2fe901d7e999e7abfaf6d83948f3cd1336a8120a4212084569e7f"
+    },
+    "Tools/OriginalEditor/HostedSDK/native-device-actual-20261130/COMMAND_SUMMARY.json": {
+      "device": 16777231,
+      "inode": 16547264,
+      "mode": 33188,
+      "bytes": 1569,
+      "mtime_ns": 1796502281900528283,
+      "sha256": "79265c131fbac268a26a05bf6346592d5f508f6bcbe7f58007039c25d43acfbe"
+    },
+    "Tools/OriginalEditor/HostedSDK/native-device-actual-20261130/HANDOFF_MANIFEST.json": {
+      "device": 16777231,
+      "inode": 16547265,
+      "mode": 33188,
+      "bytes": 15892,
+      "mtime_ns": 1796502281900613491,
+      "sha256": "473b981f484b57edc1e9a0c49a574e4c7ddc877446ea42b85212321610a730cb"
+    },
+    "Tools/OriginalEditor/HostedSDK/native-device-actual-20261130/build/actual-device-fixtures-20261130-controller/RESULT.json": {
+      "device": 16777231,
+      "inode": 16547277,
+      "mode": 33188,
+      "bytes": 5078,
+      "mtime_ns": 1796502281901950613,
+      "sha256": "3d0921066edc8986dd7711f076496afcedc8b60dd72bdc45fa69636c683e6a12"
+    },
+    "Tools/OriginalEditor/HostedSDK/native-device-actual-20261130/build/actual-device-fixtures-20261130-controller/python-device.stdout.log": {
+      "device": 16777231,
+      "inode": 16547282,
+      "mode": 33188,
+      "bytes": 6524,
+      "mtime_ns": 1796502281902348571,
+      "sha256": "45a5e450cac0ef9aa6f3197f0595e6e5a694412d7b2547f162e92a48e2d13b20"
+    },
+    "Tools/OriginalEditor/HostedSDK/native-device-actual-20261130/build/actual-device-fixtures-20261130-controller/two-device.stdout.log": {
+      "device": 16777231,
+      "inode": 16547286,
+      "mode": 33188,
+      "bytes": 9428,
+      "mtime_ns": 1796502281902621487,
+      "sha256": "ce5475ff4d7e83e5d0120657dc92261f55b1ca2d6401233b7f7ad61ba040d5f1"
+    },
+    "Tools/OriginalEditor/HostedSDK/native-device-actual-20261130/build/python-device-evidence/RESULT.json": {
+      "device": 16777231,
+      "inode": 16547291,
+      "mode": 33188,
+      "bytes": 6524,
+      "mtime_ns": 1796502281903433277,
+      "sha256": "45a5e450cac0ef9aa6f3197f0595e6e5a694412d7b2547f162e92a48e2d13b20"
+    },
+    "Tools/OriginalEditor/HostedSDK/native-device-actual-20261130/build/two-device-evidence/RESULT.json": {
+      "device": 16777231,
+      "inode": 16547306,
+      "mode": 33188,
+      "bytes": 9428,
+      "mtime_ns": 1796502281905664564,
+      "sha256": "ce5475ff4d7e83e5d0120657dc92261f55b1ca2d6401233b7f7ad61ba040d5f1"
+    },
+    "Tools/OriginalEditor/SharedRuntime/verify_framework_ownership.py": {
+      "device": 16777231,
+      "inode": 16547587,
+      "mode": 33188,
+      "bytes": 18596,
+      "mtime_ns": 1796502281930919097,
+      "sha256": "e235c753c4b898017d74c37f7386a3251d9f0221062552d69540b1b72a9139c1"
+    },
+    "Tools/OriginalEditor/hosted_sdk_observer.py": {
+      "device": 16777231,
+      "inode": 16547656,
+      "mode": 33188,
+      "bytes": 13500,
+      "mtime_ns": 1796502281938059750,
+      "sha256": "ea0050789565748f975de1298d801a3ac144deb86477691718f11142724a28f8"
+    },
+    "Tools/OriginalEditor/original_project.pbxproj": {
+      "device": 16777231,
+      "inode": 24829980,
+      "mode": 33188,
+      "bytes": 117644,
+      "mtime_ns": 1796524144146628351,
+      "sha256": "d051bbc11c82705b4f473b1d51c2e5fedbce015b8ccaa2d5eca00f16fdd1cd59"
+    },
+    "Tools/OriginalEditor/run_framework_acceptance.py": {
+      "device": 16777231,
+      "inode": 16547677,
+      "mode": 33188,
+      "bytes": 47632,
+      "mtime_ns": 1796502281941423493,
+      "sha256": "51944452de1d5fa6ca6d6fc9a9f89097ab7c15445763d2b2d7251a198d21b8b4"
+    }
+  },
+  "metadata": {
+    ".git/HEAD": {
+      "device": 16777231,
+      "inode": 16547725,
+      "mode": 33188,
+      "bytes": 60,
+      "mtime_ns": 1796502281961212453,
+      "sha256": "7ce9a74ebd34ac5989fdd7443ff6c8a2a39a4322dc7bf9b6916c5e9720bf0ee7"
+    },
+    ".git/config": {
+      "device": 16777231,
+      "inode": 16939591,
+      "mode": 33188,
+      "bytes": 479,
+      "mtime_ns": 1796504329134914677,
+      "sha256": "10f6b954226d200c6d9656cae96bea3faec26b0e6cf3d806876c8af19ee7e25c"
+    },
+    ".git/index": {
+      "device": 16777231,
+      "inode": 29004890,
+      "mode": 33188,
+      "bytes": 2341155,
+      "mtime_ns": 1796570320468589656,
+      "sha256": "0d031195404078f1967363ee02c94b47a408a73669f62050d342cd4a3941d742"
+    },
+    ".git/objects/info/alternates": {
+      "device": 16777231,
+      "inode": 16547005,
+      "mode": 33188,
+      "bytes": 69,
+      "mtime_ns": 1796502278575784944,
+      "sha256": "c8d98f14abc7d970efaa247cab8d1f3cd15f49dbc411abc5f5dc2a76c77ba7dc"
+    }
+  },
+  "diagnostic_stderr": "error: unable to normalize alternate object path: /Users/m1/builds/pinkha-final02-current-20261203/source/.git/objects\n",
+  "source_reconstructed": false,
+  "status": "PASS_ORIGINAL_PROMISOR_BLOBS_HYDRATED",
+  "finished_at": "2026-12-07T15:35:16.671767+00:00",
+  "hydrated_unique_blobs": 11,
+  "missing_after": 0,
+  "hydrated_metadata_rows": [
+    "0a776380b94a69f3ef795eae826dfd31093d7380 blob 6524",
+    "0e7fa63b0298886312dab75758ac9cdfb965c420 blob 9428",
+    "16d6cd1b604c8dc29aee1a2f8802a7df3fb73de0 blob 12491",
+    "1bf62787cd425001ec9b8c941aa7b7d4f9967f8f blob 117644",
+    "4c870094b1213a167f8bc951fcf1a2440113b263 blob 18596",
+    "681ebd48309d37417f6967b4331d92fbd9839bb5 blob 3013",
+    "961cd87ff7bc9708012722b18b6768e6fbfdcacf blob 5078",
+    "b5442953ab04e00d0fb44d44fc9ece8727ab8820 blob 1569",
+    "c6d78cd06de5bd4ff9e0f5a43bc13b75a8f34149 blob 15892",
+    "e4f7516dd1161bc545839ee4a4bedc45da9e613b blob 13500",
+    "e93f8d247149ccdbf2ac3839a20f992f2cc982dc blob 47632"
+  ],
+  "source_files_and_metadata_unchanged": true,
+  "alternate_configuration_unchanged": true,
+  "working_source_reconstructed": false,
+  "original_Git_promisor_protocol": true,
+  "HQ_consumer_touched": false,
+  "native_compiler_executed": false,
+  "runtime": "NOT_RUN"
+}
