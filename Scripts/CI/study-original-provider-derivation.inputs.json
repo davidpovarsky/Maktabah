@@ -1,23 +1,21 @@
 {
-  "schema": 1,
-  "status": "BOUND_ORIGINAL_INPUT_DERIVATION",
-  "kind": "REVIEWED_INDEPENDENT_SOURCE_INPUT_CONTRACT",
+  "derivationSource": "c8142aea70ef9fe69a4230d97fb7cd7c2c9f8f58",
   "historicalSource": "46ff01884809489a7f046f8c2c6ee712da23431b",
+  "kind": "REVIEWED_INDEPENDENT_SOURCE_INPUT_CONTRACT",
+  "nativeUIAcceptance": false,
   "partialSHA256": "16dd91e196e44a39420978b580c0e375ec14a51acc6966c1ced385aad4f0824d",
-  "derivationSource": "8e7f12845a3880c773a8245988d43c6ad681f9c8",
-  "providerObjects": {
-    "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift": "887c4868b646de768a9e9d7108161db86b3604b9",
-    "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": "1f8e48c75023f40642ad087b1082aa836e6437f8",
-    "Source/LibraryBackend": "0ee4f5993efb2725459be7d0ceffef8e9b9ec3d0",
-    "Source/Otzaria": "14cec6c840817f411edb1a862c3ed1bf16617cee",
-    "Source/Sefaria": "480a5436e2b31504d65a336a401db87820fc2425",
-    "Source/SefariaEmbedded": "d94fc0bafa8cac414e74686fa88ca098a726163c",
-    "Vendor/SefariaMobile/Upstream": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c"
-  },
   "producerFiles": {
+    "ORIGINAL-CUSTODY.json": {
+      "bytes": 1737,
+      "sha256": "f1c02ccea5b4a5fe7f37c82aff51d6f91a944d8a60508aaa3161f5498a1525f2"
+    },
     "prepare_original_recipe_review.py": {
       "bytes": 9407,
       "sha256": "955bd2dfb58386edac41ce5afdc089c833959cf7b7b3018b4e5634b7a5e01029"
+    },
+    "recipes/source-inputs/extended-final-flat-46ff0188/seal_final_original_provider_pack.py": {
+      "bytes": 12485,
+      "sha256": "a080b0b244d3efb1ad40543a68245fbdfc6fd6bfd3553794805de1ee2d8f09eb"
     },
     "recipes/source-inputs/extended-original/derive_original_extended_oracle.py": {
       "bytes": 17226,
@@ -27,14 +25,6 @@
       "bytes": 6539,
       "sha256": "a21d9366731c2c4dc216a405d476b93466648cd54fc88ddb1e5dee734dcdf873"
     },
-    "recipes/source-inputs/extended-final-flat-46ff0188/seal_final_original_provider_pack.py": {
-      "bytes": 12485,
-      "sha256": "a080b0b244d3efb1ad40543a68245fbdfc6fd6bfd3553794805de1ee2d8f09eb"
-    },
-    "ORIGINAL-CUSTODY.json": {
-      "bytes": 1737,
-      "sha256": "f1c02ccea5b4a5fe7f37c82aff51d6f91a944d8a60508aaa3161f5498a1525f2"
-    },
     "run_original_provider_derivation.py": {
       "bytes": 14423,
       "sha256": "dfb56d67588909fb75861142b3cd7f13752e1d4ad0c6c388cf979de8ce99df19"
@@ -42,20 +32,20 @@
   },
   "proofs": {
     "DERIVATION-ADMISSION.json": {
-      "bytes": 2115,
-      "sha256": "15bbc16f7402395dfe9cba0f9ac71ad20a9554bd5902b7700722098bfc0a6eed"
+      "bytes": 2315,
+      "sha256": "637a9eca068a5ed45d8f0390b8df7993d7bbc62bda7a131a1dc1286689b293c9"
     },
     "DERIVATION-COMMAND.json": {
-      "bytes": 1091,
-      "sha256": "6dae4e3d294437b2f4577ab447cba065ca5e76c544be2dc8c1bc4b0ac044dc2e"
+      "bytes": 1162,
+      "sha256": "82ef822ea5e83a76e05cb5dd90c11198903a0d877e0264c2e92793301e5726bf"
     },
     "DERIVATION-LEASE-CLOSED.json": {
-      "bytes": 1010,
-      "sha256": "8b40b763ea452b56c9a64a5a2ebb071022d395cd3601df08c097ab5fa669fca1"
+      "bytes": 1113,
+      "sha256": "40fefa8b44b8e6d4da9aabc9546167e7c597eac41a4df94d4dbb1abd2a9f27a8"
     },
     "DERIVATION-RESULT.json": {
-      "bytes": 35501,
-      "sha256": "5dfe6ac9ceebefe3d5972c1eae4f514600c4446380572ff87a69b1cb5bd513bb"
+      "bytes": 35636,
+      "sha256": "8781d7b8fb4af0eb7f239a6138348eb3c090a0b20ff7a3871689afb0a2655262"
     },
     "ORIGINAL-CUSTODY-RECOVERY.json": {
       "bytes": 35516,
@@ -67,15 +57,19 @@
     },
     "RAW-INPUT-APPLICABILITY.json": {
       "bytes": 54664,
-      "sha256": "2f4ca887a237e37e39447f8ed47833e9295385f8a6d5dc949eb1a1b927124913"
+      "sha256": "0cbfe5acabf86473c3f617752b9a4f50a1a9bcf04aac89e0342e036679ef7722"
     },
     "RECIPE-REVIEW.json": {
       "bytes": 11852,
-      "sha256": "6432631f552be33e288fa0c57fb7836e97defb42c96414be8a11a8789590dada"
+      "sha256": "932e6936f5f75ae82fafb6fa40ab00fc1895acfaa45e50b3e80ff511257efb69"
+    },
+    "SOURCE-CONTRACT-AUDIT.json": {
+      "bytes": 21328,
+      "sha256": "cd347f35a60d97792b00cb2f7a594abab9b41c13e7280261d71bca05bdcbad62"
     },
     "STAGE-01-CONTEXT.json": {
       "bytes": 1673,
-      "sha256": "7cc62f2ca5c585dfccf337c9042996cc8dedcca70c646a799a7d53bff2f8518a"
+      "sha256": "fce42a35103667bca94690d4c6c0d9f6cc9e9797123c8f538da55cda379b6b84"
     },
     "STAGE-01-STDERR.txt": {
       "bytes": 0,
@@ -87,7 +81,7 @@
     },
     "STAGE-02-CONTEXT.json": {
       "bytes": 1686,
-      "sha256": "651348fac0f15c978996a8b5f0efb0cbb2f97078717eaf6d67664135b3ef14ca"
+      "sha256": "618aa39ed0d973ca125e5ca23d155ee88fabe8a7e4528ab0c6cf14c49c44b7cd"
     },
     "STAGE-02-STDERR.txt": {
       "bytes": 0,
@@ -99,7 +93,7 @@
     },
     "STAGE-03-CONTEXT.json": {
       "bytes": 1686,
-      "sha256": "b3934e7b8599fc37fca2870b759c9f5f2af993a609e7a7c3bdf974c1da9f9094"
+      "sha256": "904f801d92cf7c8f0add2e259111a9504c58e12f76a26ee6be43a2dd9b465d02"
     },
     "STAGE-03-STDERR.txt": {
       "bytes": 0,
@@ -107,12 +101,18 @@
     },
     "STAGE-03-STDOUT.json": {
       "bytes": 2707,
-      "sha256": "0103e284def785ab853eb257f4e4026ca9868a104ebaa6da81247f005fa06cdf"
-    },
-    "SOURCE-CONTRACT-AUDIT.json": {
-      "bytes": 17794,
-      "sha256": "7aaf5121a73b2b1cac7b2b896094ca98cf8ff304d7b676c7cc249cd0be567bc6"
+      "sha256": "cf6106238ef508cfc4ce935c440b98e437a978e127cd23e2b856fc495502f374"
     }
   },
-  "nativeUIAcceptance": false
+  "providerObjects": {
+    "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift": "887c4868b646de768a9e9d7108161db86b3604b9",
+    "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+    "Source/LibraryBackend": "1db7ca0fe860de736624facb887f440dac5c319b",
+    "Source/Otzaria": "0ea9ec7820cf4475ab5ecaabd1d7da53b50e4203",
+    "Source/Sefaria": "480a5436e2b31504d65a336a401db87820fc2425",
+    "Source/SefariaEmbedded": "cffb76f1613b7bf5d0ed0d2bf3da979cfead7d29",
+    "Vendor/SefariaMobile/Upstream": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c"
+  },
+  "schema": 1,
+  "status": "BOUND_ORIGINAL_INPUT_DERIVATION"
 }
