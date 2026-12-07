@@ -1,0 +1,9 @@
+{
+  "job": "job_1c2265d249e1",
+  "output": "{\"status\": \"HELD\", \"admission\": {\"at\": \"2026-12-06T23:57:05.674777+00:00\", \"beforeBytes\": 7956664320, \"needBytes\": 67108864, \"marginBytes\": 4294967296, \"requiredBytes\": 18320719872, \"peers\": [{\"workspace\": \"/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer\", \"project\": \"Maktabah / Otzaria\", \"pid\": 37032, \"child_pid\": 37035, \"estimate_incremental_bytes\": 10737418240}, {\"workspace\": \"/Users/m1/builds/hanlin-integration-release-7d404929/source\", \"project\": \"HanlinAI\", \"pid\": 52026, \"child_pid\": 52041, \"estimate_incremental_bytes\": 3221225472}], \"native\": false, \"originalModuleSHA256\": \"612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9\"}, \"path\": \"/Users/m1/builds/otz-editor-plain-draft-handoff-e4c21e0a/evidence/source-preparation-05\"}",
+  "exit_code": 75,
+  "started_at": "2026-12-06T23:57:05.122185+00:00",
+  "finished_at": "2026-12-06T23:57:05.680840+00:00",
+  "nativeExecuted": false,
+  "sourceChanged": false
+}

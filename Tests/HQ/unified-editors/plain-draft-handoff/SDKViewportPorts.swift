@@ -18,6 +18,7 @@ public struct TodoPart {}
     var selection = NSRange(location: 0, length: 0)
     public private(set) var inspectionGeneration: UInt64 = 0
     public var isReadOnly = true
+    public private(set) var isWaitingForText = false
     public var allowsTitleEditing = false
     public var supportedCommands = Set<FormatCommand>()
     public var titleText = ""

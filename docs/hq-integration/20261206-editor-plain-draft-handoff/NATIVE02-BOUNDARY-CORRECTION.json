@@ -1,0 +1,10 @@
+{
+  "status": "FIXTURE_BOUNDARY_CORRECTED",
+  "native02Status": "SDK_COMPONENT_COMPILE_FAILED",
+  "runtimeCases": 0,
+  "NOT_RUN": 68,
+  "originalDeclaration": "public private(set) var isWaitingForText = false",
+  "originalSDKPin": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+  "originalControllerSHA256": "2e70931042cbb88855e3ebd06777eb07d2c908feeea73b196a8c0f1e04301add",
+  "change": "Only missing renderer-port readiness property; native renderer and app gates remain excluded. Full original SDK files, six product files, strict flags and assertions unchanged."
+}
