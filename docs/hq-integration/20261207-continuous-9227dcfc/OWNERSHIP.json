@@ -1,0 +1,50 @@
+{
+  "conversation_id": "conv-9227dcfc3ed74da0baa2c7a3511287d1",
+  "root_run": "chat-3c9189ba508e43bdbdd5e87935616480",
+  "owners": [
+    {
+      "agent": "root",
+      "machine": "Mac1",
+      "workspace": "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+      "branch": "otz/final-continuous-9227dcfc",
+      "sha": "337eb4d28ce8a7157d6f51b28e80ec8d2ca73d78",
+      "work": "Integration, G4/A2UI acceptance, capacity, manifest binding, reporting"
+    },
+    {
+      "agent": "build_release",
+      "machine": "Mac2",
+      "workspace": "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc",
+      "branch": "otz/hq11-shared-toc-contract-9227dcfc",
+      "sha": "1a023a244bebfbe05d830273f8bba6781f16f7a1",
+      "work": "Original failed compilation retry admission, retained prep audit, original native build operator",
+      "files": [
+        "Original HQ runner and prepared compilation retry helper"
+      ]
+    },
+    {
+      "agent": "reader_study",
+      "machine": "Mac1",
+      "workspace": "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/source",
+      "branch": "otz/reader-unit-mode-9227dcfc",
+      "sha": "8b167b69c74538cfaef16afbdb16200f1a0372b2",
+      "files": [
+        "OtzariaReadingUnit.swift:setOtzariaUnitMode",
+        "ReaderViewModel.swift:matchingBackendBookContent"
+      ],
+      "work": "Mode/publication native95/95; original baseline63/95; publishing evidence then next Reader gap"
+    },
+    {
+      "agent": "core_search",
+      "machine": "Mac1",
+      "workspace": "/Users/m1/builds/otz-search-cold-book-scope-e4c21e0a/source",
+      "branch": "otz/search-cold-acceptance-9227dcfc",
+      "sha": "acd6c491d5efa4a3b37beacf3e863fc19e7e0376",
+      "work": "Search32native +21JS accepted; independent A2UI review found frame/text reopen blockers, moving to isolated original-host fix",
+      "files": [
+        "Next isolated OtzariaHanlinChatSession.swift and targeted fixture only; root owns previous A2UI evidence branch"
+      ]
+    }
+  ],
+  "policy": "No concurrent edits of same files; SDK producer and original Unified Documents / MAIN_SESSION final publisher unchanged; no new uploader.",
+  "observed_at": "2026-12-07T13:10:20.691542+00:00"
+}
