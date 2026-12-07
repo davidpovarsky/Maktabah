@@ -1,0 +1,218 @@
+--- 83123-rebind-controller01.py
++++ root-rebind-resume02.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""One reviewed source-only continuation of warm-source-preparation09.py.
++"""Resume the exact restored rebind01 source-audit failure using original gates.
+ 
+ This is an operational controller, not a product CI admission replacement.
+ Nothing runs on import. Invocation requires the root agent's exact reviewed
+@@ -27,6 +27,9 @@
+ ROOT = Path("/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer")
+ BASE = Path("/Users/m1/builds/otz-integration-release-82e3b3e5/continuous-9227dcfc-source-preparation")
+ OLD = "2bf288ebceb5a6e4e8c2e6818de964462d2ea18e"
++RESUME_SOURCE = "c8142aea70ef9fe69a4230d97fb7cd7c2c9f8f58"
++RESUME_BRANCH = "otz/continuous-native-c8142aea-9227dcfc"
++ORIGINAL_CONTROLLER_SHA = "83123af3222f074953915e878599987cb63049cc4362b6ce626e3d44539fd667"
+ PREPARER_SHA = "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821"
+ PREVIOUS_MANIFEST_SHA = "77a8c7ae9302e9dfecbd48e9d3df485082ec753fc56c84b9f088ea7ae74766d3"
+ SOURCE_PHASE_GROWTH = 256 * 1024 ** 2
+@@ -179,7 +182,7 @@
+         self.spec = json.loads(self.spec_path.read_bytes())
+         spec = self.spec
+         require(spec["schema"] == "otzaria.continuous-source-rebind-review/1", "Wrong SPEC schema")
+-        require(Path(__file__).absolute() == BASE / "rebind-controller01.py", "Use the reviewed one-time controller path")
++        require(Path(__file__).absolute() == BASE / "rebind-controller02.py", "Use the reviewed one-time controller path")
+         require(digest(physical_file(Path(__file__).absolute())) == spec["controllerSHA256"],
+                 "Controller differs from the reviewed candidate")
+         require(spec["sourcePhaseGrowthBytes"] == SOURCE_PHASE_GROWTH, "Source capacity estimate changed")
+@@ -502,66 +505,142 @@
+         self.save("START.json", self.record)
+ 
+     def authenticate_original(self):
+-        require(git("rev-parse", "HEAD").decode().strip() == OLD, "Consumer moved before custody")
++        require(git("rev-parse", "HEAD").decode().strip() == RESUME_SOURCE,
++                "Consumer differs from the authenticated restored predecessor")
++        require(git("branch", "--show-current").decode().strip() == RESUME_BRANCH,
++                "Restored predecessor branch changed")
+         expected_status = {" M " + name for name in TRACKED} | {
+             "?? " + name for name in GENERATED if name not in TRACKED} | {" M Vendor/HanlinSDK"}
+-        require(set(status().decode().splitlines()) == expected_status, "Unexpected original consumer changes")
++        require(set(status().decode().splitlines()) == expected_status, "Unexpected resumed consumer changes")
+         require(not git("diff", "--cached", "--name-only", "-z", "HEAD"), "Unowned staged changes")
++
++        def predecessor(name, expected_sha):
++            path = physical_file(BASE / name)
++            require(digest(path) == expected_sha, "Predecessor evidence changed: " + name)
++            return json.loads(path.read_bytes())
++
++        prior_spec = predecessor("SPEC-rebind01.json",
++            "59a5eb444f5fb2de2fe498be3d6c3b67cc92024835eee692a3a2db8f5546b808")
++        prior_result = predecessor("rebind01/RESULT.json",
++            "535c60a8bc7466962a0ce1e576dd2da9c8f7168cb9846f819f2263b848d96a7e")
++        prior_custody = predecessor("rebind01/CUSTODY-RESULT.json",
++            "4a4a70a1222d50d6369635a4eb40da394545b06567e52377e15a1b7860f81992")
++        prior_auth_path = physical_file(BASE / "rebind01/ORIGINAL-AUTHENTICATION.json")
++        require(digest(prior_auth_path) ==
++                "b5b00ab81b0375b1802c5f9c71064d64201a29e7263050979a1f33ec5e676078",
++                "Original pre-transition authentication changed")
++        require(digest(physical_file(BASE / "rebind01/original-provider-input-readiness.log")) ==
++                "a04495be585a3de238d8ec7ecced77637b80bab12001e49a662f01c717428b8b",
++                "Actual original provider-object rejection changed")
++        require(prior_spec["sourceSHA"] == RESUME_SOURCE
++                and prior_spec["controllerSHA256"] == ORIGINAL_CONTROLLER_SHA
++                and prior_result["controller_sha256"] == ORIGINAL_CONTROLLER_SHA
++                and prior_result["spec_sha256"] ==
++                    "59a5eb444f5fb2de2fe498be3d6c3b67cc92024835eee692a3a2db8f5546b808"
++                and prior_result["captured_checkout"] == OLD
++                and prior_result["source"] == prior_result["final_checkout_sha"] == RESUME_SOURCE
++                and prior_result["final_branch"] == RESUME_BRANCH
++                and prior_result["state"] == "finished" and prior_result["exit_code"] == 1
++                and prior_result["status"] == "FAILED"
++                and prior_result["error"] ==
++                    "RuntimeError: Original command failed: original-provider-input-readiness.log"
++                and prior_result["child_pid"] is None and prior_result["child_process_group"] is None
++                and prior_result["remaining_owned_child_pids"] == []
++                and prior_result["estimate_incremental_bytes"] == 0
++                and prior_result["all_thirteen_original_outputs_restored"] is True
++                and prior_result["retained_roots_pins_and_payload_unchanged"] is True
++                and prior_result["native_build_admitted"] is False,
++                "Predecessor is not the exact terminal source-audit failure")
++        require(prior_result["commands"] == [
++                    {"exit_code": 0, "log": "original-capture-authentication.log"},
++                    {"exit_code": 0, "log": "fetch-final-frozen-source.log"},
++                    {"exit_code": 0, "log": "switch-final-frozen-source.log"},
++                    {"exit_code": 1, "log": "original-provider-input-readiness.log"}],
++                "Predecessor progressed beyond its authenticated source boundary")
++        require(prior_custody["all_thirteen_original_outputs_restored"] is True
++                and prior_custody["errors"] == []
++                and len(prior_custody["rows"]) == len(GENERATED)
++                and {row["path"] for row in prior_custody["rows"]} == set(GENERATED),
++                "Predecessor physical restoration was incomplete")
++        for key in ("generatedInputs", "retainedPaths", "installedPayloadIdentity"):
++            require(self.spec[key] == prior_spec[key], "Resume changed original physical review: " + key)
++        for row in prior_custody["rows"]:
++            require(row["restored"] is True
++                    and row["original"] == self.spec["generatedInputs"][row["path"]],
++                    "Predecessor original identity differs")
+         for name in GENERATED:
+             path = self.guard(ROOT / name)
+             require(stat.S_ISREG(path.lstat().st_mode) or stat.S_ISLNK(path.lstat().st_mode),
+                     "Generated leaf is neither an original file nor link: " + name)
+-            require(identity(path) == self.spec["generatedInputs"][name], "Reviewed generated identity changed: " + name)
++            require(identity(path) == self.spec["generatedInputs"][name],
++                    "Reviewed generated identity changed: " + name)
+         self.verify_retained_paths()
+         require(digest(self.guard(ROOT / PAYLOAD)) == PAYLOAD_SHA
+-                and (ROOT / PAYLOAD).stat().st_size == PAYLOAD_BYTES, "Installed original payload is not exact")
+-        require(digest(physical_file(self.guard(ROOT / PARTIAL))) == PARTIAL_SHA, "Original partial source changed")
++                and (ROOT / PAYLOAD).stat().st_size == PAYLOAD_BYTES, "Installed original payload changed")
++        require(digest(physical_file(self.guard(ROOT / PARTIAL))) == PARTIAL_SHA, "Original partial changed")
++        for name in OUTPUTS:
++            raw = physical_file(self.guard(ROOT / name)).read_bytes()
++            require(raw == git("show", RESUME_SOURCE + ":" + name)
++                    and {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()} ==
++                        prior_result["actual_metadata_files_retained"][name],
++                    "Resumed metadata is not the exact unprepared product source: " + name)
++        require(digest(ROOT / MANIFEST) == PREVIOUS_MANIFEST_SHA,
++                "Resume must retain the original preceding integration manifest")
++
+         result = ROOT / "build/hq-stage2/result.json"
+         require(digest(physical_file(result)) == self.spec["hqResultSHA256"], "HQ11 failed receipt changed")
+         supervisor_path = physical_file(Path(self.spec["supervisorPath"]))
+-        require(digest(supervisor_path) == self.spec["supervisorSHA256"], "HQ11 supervisor receipt changed")
++        require(digest(supervisor_path) == self.spec["supervisorSHA256"], "HQ11 supervisor changed")
+         supervisor = json.loads(supervisor_path.read_bytes())
+         require(supervisor["state"] == "finished" and supervisor["exit_code"] == 1
+                 and supervisor["child_still_alive"] is False and supervisor.get("child_pid") is None,
+                 "HQ11 is not terminal")
+-        # Use a fresh process for the old original gates. No old imported
+-        # dispatcher is reused after switching the application source.
+-        code = '''from pathlib import Path
++        # Reauthenticate the immutable original preparation at the actual current
++        # source. The captured checkout remains OLD; the current config is not
++        # relabelled as the previously prepared configuration.
++        code = """from pathlib import Path
+ import hashlib,json,runpy,sys
+-root,helper,capture,capture_sha,helper_sha,out,old,result_sha=sys.argv[1:]
++root,helper,capture,capture_sha,helper_sha,out,old,result_sha,previous_auth,previous_auth_sha,resume=sys.argv[1:]
+ root=Path(root);helper=Path(helper)
+ assert hashlib.sha256(helper.read_bytes()).hexdigest()==helper_sha
++assert hashlib.sha256(Path(previous_auth).read_bytes()).hexdigest()==previous_auth_sha
++previous=json.loads(Path(previous_auth).read_bytes())
+ retry=runpy.run_path(str(helper))
+ r,value,prior,warm,prepared,sdk=retry["retained_capture"](root,capture,capture_sha)
+ assert r==root and value["captured_checkout_sha"]==old and value["prior_build"]["sha256"]==result_sha
+ retry["verify_retained_inventory"](root,value,warm)
+ sdk["require_unchanged"](root,prior["original_editor_distribution"])
+-config=json.loads((root/"Scripts/CI/hq-stage2-focused-apple.inputs.json").read_bytes())
+-assert config==value["prior_configuration"]
+-gate=runpy.run_path(str(root/"Scripts/CI/final_integration_source.py"))
+-gate["prepared_native_host_source"]=(config,prior)
+-status=runpy.run_path(str(root/"Scripts/CI/reviewed_composed_notebook_vendor.py"))["application_host_status"](root,gate)
+-assert status==" M Vendor/HanlinSDK\\0"
++assert previous["captured_checkout"]==old and previous["capture_sha256"]==capture_sha
++assert previous["helper_sha256"]==helper_sha and previous["prior_result_sha256"]==result_sha
++assert previous["canonical_project"]==value["canonical_project"]
++assert previous["original_generated_configuration"]==prior["generated_configuration"]
+ assert hashlib.sha256(helper.read_bytes()).hexdigest()==helper_sha
+-receipt={"status":"ORIGINAL_CAPTURE_AND_GENERATED_INPUTS_AUTHENTICATED","captured_checkout":old,
+-"capture_sha256":capture_sha,"helper_sha256":helper_sha,"prior_result_sha256":result_sha,
+-"original_host_status":status,"canonical_project":value["canonical_project"],
+-"original_generated_configuration":prior["generated_configuration"],"native_build_admitted":False}
++receipt={"status":"ORIGINAL_PREPARATION_REAUTHENTICATED_AFTER_RESTORED_SOURCE_AUDIT_FAILURE",
++"captured_checkout":old,"resumed_checkout":resume,"capture_sha256":capture_sha,"helper_sha256":helper_sha,
++"prior_result_sha256":result_sha,"previous_authentication_sha256":previous_auth_sha,
++"canonical_project":value["canonical_project"],"original_generated_configuration":prior["generated_configuration"],
++"current_configuration_claimed_prepared":False,"native_build_admitted":False}
+ with Path(out).open("x") as f:json.dump(receipt,f,sort_keys=True,indent=2);f.write("\\n")
+-'''
++"""
+         auth_path = self.guard(self.out / "ORIGINAL-AUTHENTICATION.json")
+         capture_relative = self.spec["capturePath"]
+-        require(isinstance(capture_relative, str) and capture_relative.startswith("build/")
+-                and Path(capture_relative).as_posix() == capture_relative
+-                and not Path(capture_relative).is_absolute()
+-                and all(part not in (".", "..") for part in Path(capture_relative).parts), "Unsafe capture path")
++        require(capture_relative == prior_spec["capturePath"]
++                and self.spec["captureSHA256"] == prior_spec["captureSHA256"]
++                and self.spec["retryHelperSHA256"] == prior_spec["retryHelperSHA256"],
++                "Resume replaced the final immutable helper/capture")
+         capture_path = physical_file(ROOT / capture_relative)
+         require(digest(capture_path) == self.spec["captureSHA256"], "Final helper-bound capture changed")
+         self.command([sys.executable, "-B", "-c", code, str(ROOT), str(self.helper),
+                       capture_relative, self.spec["captureSHA256"], self.spec["retryHelperSHA256"],
+-                      str(auth_path), OLD, self.spec["hqResultSHA256"]], "original-capture-authentication.log", timeout=600)
++                      str(auth_path), OLD, self.spec["hqResultSHA256"], str(prior_auth_path),
++                      "b5b00ab81b0375b1802c5f9c71064d64201a29e7263050979a1f33ec5e676078",
++                      RESUME_SOURCE], "original-capture-reauthentication.log", timeout=600)
+         self.auth = json.loads(physical_file(auth_path).read_bytes())
+-        self.record["original_authentication_sha256"] = digest(auth_path)
++        self.record.update(original_authentication_sha256=digest(auth_path),
++                           resume_from_source=RESUME_SOURCE, resume_from_branch=RESUME_BRANCH,
++                           predecessor_result_sha256=
++                               "535c60a8bc7466962a0ce1e576dd2da9c8f7168cb9846f819f2263b848d96a7e",
++                           predecessor_original_outputs_restored=True)
+ 
+     def fetch_frozen_source(self):
+         self.command(["git", "-c", "gc.auto=0", "fetch", "--no-tags", "origin", self.source],
+@@ -591,7 +670,11 @@
+             require(hashlib.sha256(raw).hexdigest() == expected[name]
+                     and git("show", self.source + ":" + name) == raw, "Canonical tracked bytes changed: " + name)
+             self.canonical[name] = (raw, int(old_entry[0], 8) & 0o777)
+-        require(git("rev-parse", "HEAD").decode().strip() == OLD, "Fetch moved the consumer")
++        require(git("rev-parse", "HEAD").decode().strip() == RESUME_SOURCE, "Fetch moved the resumed consumer")
++        git("merge-base", "--is-ancestor", RESUME_SOURCE, self.source)
++        for name in ("Source", "Vendor", "Maktabah.xcodeproj", "Maktabah-iOSUITests", "Maktabah-iOSNativeTests"):
++            require(git("rev-parse", RESUME_SOURCE + ":" + name) == git("rev-parse", self.source + ":" + name),
++                    "Original derivation evidence continuation changed frozen product objects: " + name)
+ 
+     def hold_generated(self):
+         self.verify_retained_paths()
+@@ -869,5 +952,5 @@
+ 
+ 
+ if __name__ == "__main__":
+-    require(len(sys.argv) == 3, "Usage: rebind-controller01.py REVIEWED-SPEC.json SPEC-SHA256")
++    require(len(sys.argv) == 3, "Usage: rebind-controller02.py REVIEWED-SPEC.json SPEC-SHA256")
+     raise SystemExit(Rebind(sys.argv[1], sys.argv[2]).run())

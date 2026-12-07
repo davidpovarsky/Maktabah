@@ -1,0 +1,35 @@
+{
+  "status": "ORIGINAL_OPERATIONAL_EVIDENCE_INTAKE_VERIFIED",
+  "at": "2026-12-07T15:34:08.862755+00:00",
+  "previous": "c8142aea70ef9fe69a4230d97fb7cd7c2c9f8f58",
+  "upstream": "28fbeb383fadad1719bf76be21a4136359b84eea",
+  "mapping": [
+    {
+      "original": "ba68e476f9a86ca457a405b18b9a3053185ba5f7",
+      "integrated": "89f30a3bae38d25319afe39d810e8dad5e232d93",
+      "paths": 11
+    },
+    {
+      "original": "28fbeb383fadad1719bf76be21a4136359b84eea",
+      "integrated": "f9b95978f14d1e5294c95e1b0c5129520691a8e0",
+      "paths": 20
+    }
+  ],
+  "paths": 31,
+  "all_product_trees_unchanged": {
+    "Source": "34820e79a9330289f92586b859a10d7add7724d7",
+    "Vendor": "040e49d5e20669b7bef30f9c7508275c3141759d",
+    "Maktabah.xcodeproj": "5c2b8aaf884b1b4baa4285e1f8bf76e5fe0ad415",
+    "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
+    "Maktabah-iOSNativeTests": "bb8420e67326bad074ed81c3b68e58322a13f976"
+  },
+  "accepted_scope": {
+    "HQ11finalcapture": "dbfdb82a48238e48bca81911327122b175bcbbec80932c62aa728fa02cb99a82",
+    "HQ12supervisor": "8f71bb440245c9e65cdeb58424ed9992665e1772aeb66701e9a1c091e2b139ad",
+    "controls": 13,
+    "controls_result": "687a28c0c8acb90ff2630cc04f4bf30289266033843e2a322e228da3b1e18c2b",
+    "runtime_or_app_acceptance": false
+  },
+  "source_gate_status": "Consumerc814 originalpackauditFAILED; original rederivation actualPASS8781d7b8 pending authenticated artifact publication/intake; new finalSOURCE not yet frozen",
+  "head": "f9b95978f14d1e5294c95e1b0c5129520691a8e0"
+}

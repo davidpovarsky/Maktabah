@@ -1,5 +1,5 @@
 {
-  "at": "2026-12-07T14:56:29.431110+00:00",
+  "at": "2026-12-07T15:46:59.655526+00:00",
   "conversation": "conv-9227dcfc3ed74da0baa2c7a3511287d1",
   "root_run": "chat-3c9189ba508e43bdbdd5e87935616480",
   "final_publisher": "Existing Unified Documents PRO03 / MAIN_SESSION; no competing distribution",
@@ -16,7 +16,11 @@
       ],
       "scope": "Sole integration/source-review writer and physical consumer executor; original release coordination",
       "active_external_runs": [],
-      "source_freeze": "INTAKE-05 receipt commit to become exact original preparer application_source_sha"
+      "source_freeze": "INTAKE-06 receipt commit is exact new application source; product trees remain c8142. Consumer is c8142 unprepared after preserved rebind01 failure. Resume02 is source-reviewed, NOT_RUN.",
+      "operational_controller": {
+        "sha256": "dbf52b3a5d8c5903a0ff2beae8bea4d7b19ab87fd6f2c1e05494814b2ee9f503",
+        "review": "Build independent source review; no physical/cancellation primitives changed from actual tested controller01."
+      }
     },
     {
       "agent": "/root/build_release",
@@ -33,36 +37,42 @@
         "Scripts/CI/reviewed_selected15_vendor.py",
         "Owned focused CI controls and handoff"
       ],
-      "scope": "Accepted CI32 frozen; final HQ11 capture04 PASS and lock/lease closed; original HQ12 external supervisor under review. Full native admission held for actual free capacity and native peer.",
+      "scope": "HQ12 supervisor8f71 reviewed and13 controls PASS; HQ12 NOT_RUN pending original source preparer. SDK Release original source admission failed before compiler: required retained Debug compiler graph absent; authenticated archive recovery investigating.",
       "active_external_runs": [],
-      "published": "4d4e75e01802ca6cfba89e25b7497d0e2dd87f93"
+      "published": "28fbeb383fadad1719bf76be21a4136359b84eea"
     },
     {
       "agent": "/root/reader_study",
       "run": "chat-8bbb80a3c89b4571964737d57095efda",
       "host": "Mac1 read-only Mac2 review",
-      "branch": "otz/reader-legacy-jump-9227dcfc",
-      "worktree": "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/source",
-      "published": "b8afa005c50be8a6081bc9bcbe34e6777a5b2a0c",
+      "branch": "otz/study-original-rederivation-9227dcfc",
+      "worktree": "/Users/m1/builds/otz-study-original-provider-derivation-9227dcfc/source",
+      "published": "3a77d96c22435626569d77c53f1d4602437ab109",
       "files": [
-        "Operational source-only rebind-controller01.py and three isolated physical controls; no shared product edits"
+        "Original provider derivation proof and contract (delivered)",
+        "Read-only independent SefariaPackageManager.swift review",
+        "Original Study22 bootstrap/asset investigation"
       ],
-      "scope": "Accepted Reader source retained; sole source-controller writer; candidate83123 pending root/Core independent review; no consumer writes",
+      "scope": "Actual42-input/3-original-recipe rederivation PASS,15+11+52 assertions; no three-provider or native UI claim. Study22 prerequisites handed to Build; independent cancellation review active.",
       "active_external_runs": []
     },
     {
       "agent": "/root/core_search",
       "run": "chat-5a0d81d1cb9b451da1f37a328f99dfcb",
       "host": "Mac1",
-      "branch": "otz/search-book-page-ownership-9227dcfc",
-      "worktree": "/Users/m1/builds/otz-search-book-page-ownership-9227dcfc/source",
+      "branch": "otz/sefaria-install-cancellation-9227dcfc",
+      "worktree": "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/source",
       "published": "b1bd923018c3a3124bfc057c45f154adcc965d3f",
       "files": [
-        "Read-only independent source-controller cancellation/lease/exclusive custody review; subsequent HQ12 review with Build"
+        "Source/Sefaria/Downloads/SefariaPackageManager.swift",
+        "Owned focused original installer controls/evidence"
       ],
-      "scope": "Book search13/87 accepted/integrated44f8714; coldsearch/A2UI prior acceptance retained; original SQLite5500/17 not repeated",
-      "active_external_runs": []
+      "scope": "Next-wave only, excluded from current source cutoff: actual baseline14 controls/114 assertions,5PASS9FAIL; candidate01 held before compiler by external GSD UI. Reader independent review assigned.",
+      "active_external_runs": [],
+      "local_candidate": "f6325a7b7e452c483a6a49324046a3a728bca1f0"
     }
   ],
-  "integrated_source_tree": "34820e79a9330289f92586b859a10d7add7724d7"
+  "integrated_source_tree": "34820e79a9330289f92586b859a10d7add7724d7",
+  "last_published_root": "c8142aea70ef9fe69a4230d97fb7cd7c2c9f8f58",
+  "latest_integrated_parent": "6f29bf24ff4b8c8257ef9fe73101173e8673b59a"
 }

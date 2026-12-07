@@ -1,0 +1,52 @@
+{
+  "status": "ACTUAL_ORIGINAL_REDERIVATION_INTAKE_VERIFIED",
+  "at": "2026-12-07T15:40:09.235523+00:00",
+  "upstream": "3a77d96c22435626569d77c53f1d4602437ab109",
+  "mapping": [
+    {
+      "original": "761a1494b5deb7970258338c04fff6fd2d119428",
+      "integrated": "b6e0efccf55bf4d9e9b57048250674c82432f22b"
+    },
+    {
+      "original": "3a77d96c22435626569d77c53f1d4602437ab109",
+      "integrated": "6f29bf24ff4b8c8257ef9fe73101173e8673b59a"
+    }
+  ],
+  "paths": 23,
+  "derivationSource": "c8142aea70ef9fe69a4230d97fb7cd7c2c9f8f58",
+  "rawArchive": {
+    "bytes": 9282418,
+    "sha256": "85e9c872f9660c6215bef32de8884c23ce6c6fcf228d9def5f914f1cffbefa08"
+  },
+  "verifiedMembers": 96,
+  "originalRecipes": 3,
+  "originalAssertionCounts": [
+    15,
+    11,
+    52
+  ],
+  "rawInputs": 42,
+  "rawInputBytes": 36316250,
+  "sourceComparisons": 15,
+  "rawRows": 187,
+  "rawDifferences": 0,
+  "actualResultSHA256": "8781d7b8fb4af0eb7f239a6138348eb3c090a0b20ff7a3871689afb0a2655262",
+  "originalIntakeExit": 0,
+  "originalIntakeStdoutSHA256": "1749796645fb6d4d1b95c66ddd567e57bc56c0bb64268c138151d58ee258044a",
+  "unchangedProductObjects": {
+    "Maktabah-iOSNativeTests": "bb8420e67326bad074ed81c3b68e58322a13f976",
+    "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
+    "Maktabah.xcodeproj/project.pbxproj": "e3f6d34ee6aa9f4f2a39ef54bf42a3b8fcd27723",
+    "Source": "34820e79a9330289f92586b859a10d7add7724d7",
+    "Vendor": "040e49d5e20669b7bef30f9c7508275c3141759d"
+  },
+  "unchangedVerifierAndProducerObjects": {
+    "Scripts/CI/study-layout-source-oracle.py": "d6768834a5ea8d230f1ad5b306ac504f762aa0b3",
+    "Scripts/CI/study_layout_original_derivation.py": "66f3eae70ad119efad16423baafcf4b7c66f8f25",
+    "Scripts/CI/study_layout_source_contract.py": "c70563e8871f5047b71ee79eab85aec245875c64",
+    "Tests/HQ/study-layout/original-provider-derivation": "a1bb74e01ebe7375e320c1ba2eec858cb7ac49ba"
+  },
+  "completeThreeProviderOracle": false,
+  "nativeUIAcceptance": false,
+  "head": "6f29bf24ff4b8c8257ef9fe73101173e8673b59a"
+}
