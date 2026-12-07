@@ -1,6 +1,6 @@
 {
-  "status": "29_FOCUSED_CONTROLS_ACCEPTED_ORIGINAL_DERIVED_METADATA_FIX_PENDING",
-  "at": "2026-12-07T14:25:02.146138+00:00",
+  "status": "32_UNIQUE_FOCUSED_CONTROLS_ACCEPTED_FINAL_CAPTURE_REVIEW_PENDING",
+  "at": "2026-12-07T14:29:19.416316+00:00",
   "new_overlay_controls": {
     "count": 8,
     "status": "PASS"
@@ -9,7 +9,7 @@
     "count": 11,
     "status": "PASS_COMPONENT_REUSED_UNCHANGED_AST"
   },
-  "existing_retry_controls": "10 PASS ON36fb ONLY; revised helper NOT_RUN",
+  "existing_retry_controls": "10 PASS with2 revised configuration controls rerunPASS",
   "full_build": "NOT_RUN",
   "runtime": "NOT_RUN",
   "archive": false,
@@ -49,11 +49,13 @@
   "capacity": "Mac2 live free30.3GB; original admission is rechecked before actual launch; no cleanup by this worker",
   "original_retry_controls": {
     "count": 10,
-    "status": "PASS_ON_B8; changed source-binding path gets targeted controls"
+    "status": "PASS_COMPONENT_SCOPE_REUSED;2invalidatedcontrols rerunPASS"
   },
   "new_derived_metadata_controls": {
     "count": 3,
-    "status": "PREPARED_NOT_RUN"
+    "status": "PASS",
+    "targeted_executed_count": 5,
+    "includes_two_invalidated_existing_configuration_controls": true
   },
   "captures": {
     "9437": "historical4ae helper immutable",
@@ -71,6 +73,20 @@
     "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-overlay-controls07--test_reviewed_selected15_overlay.py.log": "56e0d79f73db8530de23e77ef00cf7e652cacd3beda9996bd98eb52a69215475",
     "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-retry-admission04--CAPTURE.json": "f00e8795c8964f5ef863dc63eade5dd64f9ee3738b2562d3903b2ec678972e8d",
     "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-retry-admission04--RESULT.json": "5bfa6b1a6766704ecf7811ce73027a043d3d97f595e0b482c4fa678df7a25f41",
-    "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-retry-admission04--SUPERVISOR-RESULT.json": "5f214d66ef9ef384560581b3ed5391352828496966bf597edd315ca97513b5fd"
+    "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-retry-admission04--SUPERVISOR-RESULT.json": "5f214d66ef9ef384560581b3ed5391352828496966bf597edd315ca97513b5fd",
+    "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-derived-controls08--RESULT.json": "bb19a619d29360573b40ec88a24ae845e127e58aa76e1320d46bdfe53382bcfb",
+    "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-derived-controls08--SUPERVISOR-RESULT.json": "032f882ad0b03320e1d11ddeb870f75e6013d1ca5aaa428341f41c22d9e763ab",
+    "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-derived-controls08--test_prepared_compile_retry.py.log": "5e77557f58f061c1cd48f0aa82f7a4cdd1c0ae18d2fb2f4e8fa29522066d0c96"
+  },
+  "publication": {
+    "commit": "ded6dbbd639dff33f5bb087ab72027abdfd3a239",
+    "remote_readback": "PASS",
+    "at": "2026-12-07T14:26:27.493289+00:00"
+  },
+  "final_helper_sha256": "b8da910fc60eefadaaa7be4f4ee34bba7dec114717334019afb77082905792e8",
+  "ordered_provenance": {
+    "count": 118,
+    "path": "PROFILE-INPUTS.json",
+    "sha256": "5bc03c02fced6b80dec123f76698fb8bcaedd4cd2c3698f93bb5c3c9fc1076b3"
   }
 }
