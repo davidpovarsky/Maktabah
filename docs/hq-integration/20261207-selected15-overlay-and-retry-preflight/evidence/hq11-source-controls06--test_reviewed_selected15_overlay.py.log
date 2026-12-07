@@ -1,0 +1,14 @@
+setUpClass (__main__.Selected15OverlayTests) ... ERROR
+
+======================================================================
+ERROR: setUpClass (__main__.Selected15OverlayTests)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/Scripts/CI/test_reviewed_selected15_overlay.py", line 50, in setUpClass
+    raise RuntimeError("Fixture input is not original regular metadata")
+RuntimeError: Fixture input is not original regular metadata
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.294s
+
+FAILED (errors=1)

@@ -1,0 +1,39 @@
+{
+  "status": "OVERLAY_SOURCE_CONTROLS_PASS",
+  "checkout_sha": "9b6198bdb4efd0f13f782811aa2d636623636e6c",
+  "finished_at": "2026-12-07T14:15:52.073193+00:00",
+  "scope": "Actual macOS Python/Git/physical-filesystem controls; no native app compilation",
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "source_sha256": {
+    "prepared_compile_retry.py": "b8b4eed1934cfe74493cb089ea76f00670f1915e5cd363c971a2051df1af4faf",
+    "test_prepared_compile_retry.py": "2ce4374e4ebf5a1df626264e70f0874b83d654801456ef4b6594a9c4fa59c384",
+    "final_integration_source.py": "68a87f4100d468ac253597054bdde370ca4a507c6c42fb0e12bab9bff3196e0f",
+    "reviewed_selected15_vendor.py": "e27ac3d9e1bb2ebc12864f4eb65f62ef82acd20cea5deb0ca48f7c299337e9f3",
+    "reviewed_selected15_overlay.py": "9a1bd39481e06349b9f0b545a6145f7ddac082af363dbfa4759216f691431319",
+    "reviewed-selected15-overlay.inputs.json": "e994a58a5433f370bc7851e5f57738c90b7b4e9cf77636c5acc924ab210175d4",
+    "test_reviewed_selected15_overlay.py": "64f44afcc671ec23374647135640cd45c61e8fd43e27bf4bd84e3dad87b0e815",
+    "hq-stage2-focused-apple.py": "a094ecf2f3d07351ad752c3a680d59f5136d005324e0cc72e185e89d2c3e074a"
+  },
+  "checks": [
+    {
+      "name": "test_reviewed_selected15_overlay.py",
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "-B",
+        "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/Scripts/CI/test_reviewed_selected15_overlay.py"
+      ],
+      "started_at": "2026-12-07T14:15:15.920799+00:00",
+      "finished_at": "2026-12-07T14:15:52.052813+00:00",
+      "exit_code": 0,
+      "test_count": 8,
+      "expected_count": 8,
+      "log": "test_reviewed_selected15_overlay.py.log",
+      "log_sha256": "56e0d79f73db8530de23e77ef00cf7e652cacd3beda9996bd98eb52a69215475"
+    }
+  ],
+  "app_build_executed": false,
+  "runtime": "NOT_RUN",
+  "archive": false,
+  "distribution": false
+}

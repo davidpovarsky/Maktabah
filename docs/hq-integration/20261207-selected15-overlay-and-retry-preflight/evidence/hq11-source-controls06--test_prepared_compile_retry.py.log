@@ -1,0 +1,26 @@
+test_actual_sigint_during_restoration_propagates_after_all_outputs_restore (__main__.GeneratedCustodyTests.test_actual_sigint_during_restoration_propagates_after_all_outputs_restore) ... ok
+test_failed_gate_restores_all_generated_outputs (__main__.GeneratedCustodyTests.test_failed_gate_restores_all_generated_outputs) ... ok
+test_foreign_canonical_metadata_change_is_preserved (__main__.GeneratedCustodyTests.test_foreign_canonical_metadata_change_is_preserved) ... ok
+test_foreign_replacement_is_preserved_and_other_originals_restore (__main__.GeneratedCustodyTests.test_foreign_replacement_is_preserved_and_other_originals_restore) ... ok
+test_interrupt_after_canonical_publication_restores_original (__main__.GeneratedCustodyTests.test_interrupt_after_canonical_publication_restores_original) ... ok
+test_interrupt_after_hold_rename_restores_unrecorded_hold (__main__.GeneratedCustodyTests.test_interrupt_after_hold_rename_restores_unrecorded_hold) ... ok
+test_interrupt_during_original_gate_restores_all_outputs (__main__.GeneratedCustodyTests.test_interrupt_during_original_gate_restores_all_outputs) ... ok
+test_parent_alias_never_restores_into_foreign_directory (__main__.GeneratedCustodyTests.test_parent_alias_never_restores_into_foreign_directory) ... ok
+test_same_byte_foreign_canonical_inode_is_preserved (__main__.GeneratedCustodyTests.test_same_byte_foreign_canonical_inode_is_preserved) ... ok
+test_second_use_of_same_capture_cannot_overwrite_custody (__main__.GeneratedCustodyTests.test_second_use_of_same_capture_cannot_overwrite_custody) ... ok
+test_success_restores_every_original_inode_mode_time_and_byte (__main__.GeneratedCustodyTests.test_success_restores_every_original_inode_mode_time_and_byte) ... ok
+test_accepts_only_completed_preparation_with_actual_compiler_failure (__main__.RetryBoundaryTests.test_accepts_only_completed_preparation_with_actual_compiler_failure) ... ok
+test_cli_cannot_resume_without_original_gates (__main__.RetryBoundaryTests.test_cli_cannot_resume_without_original_gates) ... ok
+test_original_hq_helpers_and_postbuild_tail_unchanged (__main__.RetryBoundaryTests.test_original_hq_helpers_and_postbuild_tail_unchanged) ... ok
+test_owned_paths_reject_alias_escape_and_noncanonical_names (__main__.RetryBoundaryTests.test_owned_paths_reject_alias_escape_and_noncanonical_names) ... ok
+test_permits_only_reviewed_javascript_overlay_rebuild (__main__.RetryBoundaryTests.test_permits_only_reviewed_javascript_overlay_rebuild) ... ok
+test_rebinds_product_source_without_relabeling_dependency_inputs (__main__.RetryBoundaryTests.test_rebinds_product_source_without_relabeling_dependency_inputs) ... ok
+test_rejects_compiler_signing_profile_or_flag_changes (__main__.RetryBoundaryTests.test_rejects_compiler_signing_profile_or_flag_changes) ... ok
+test_rejects_dependency_artifact_project_drift (__main__.RetryBoundaryTests.test_rejects_dependency_artifact_project_drift) ... ok
+test_rejects_preparation_and_other_command_failures (__main__.RetryBoundaryTests.test_rejects_preparation_and_other_command_failures) ... ok
+test_retry_is_in_original_execution_provenance_once (__main__.RetryBoundaryTests.test_retry_is_in_original_execution_provenance_once) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 2.307s
+
+OK

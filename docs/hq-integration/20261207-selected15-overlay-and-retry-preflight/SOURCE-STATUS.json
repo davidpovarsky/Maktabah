@@ -1,13 +1,13 @@
 {
-  "status": "INDEPENDENT_CUSTODY_SOURCE_REVIEW_PASS_NATIVE_CONTROLS_PENDING",
-  "at": "2026-12-07T14:08:17.301617+00:00",
+  "status": "29_FOCUSED_CONTROLS_ACCEPTED_ORIGINAL_DERIVED_METADATA_FIX_PENDING",
+  "at": "2026-12-07T14:25:02.146138+00:00",
   "new_overlay_controls": {
     "count": 8,
-    "status": "NOT_RUN"
+    "status": "PASS"
   },
   "new_custody_controls": {
     "count": 11,
-    "status": "NOT_RUN"
+    "status": "PASS_COMPONENT_REUSED_UNCHANGED_AST"
   },
   "existing_retry_controls": "10 PASS ON36fb ONLY; revised helper NOT_RUN",
   "full_build": "NOT_RUN",
@@ -33,18 +33,44 @@
       "sha256": "a094ecf2f3d07351ad752c3a680d59f5136d005324e0cc72e185e89d2c3e074a"
     },
     "Scripts/CI/prepared_compile_retry.py": {
-      "bytes": 24523,
-      "sha256": "b8b4eed1934cfe74493cb089ea76f00670f1915e5cd363c971a2051df1af4faf"
+      "bytes": 30764,
+      "sha256": "b8da910fc60eefadaaa7be4f4ee34bba7dec114717334019afb77082905792e8"
     },
     "Scripts/CI/test_prepared_compile_retry.py": {
-      "bytes": 21518,
-      "sha256": "2ce4374e4ebf5a1df626264e70f0874b83d654801456ef4b6594a9c4fa59c384"
+      "bytes": 27289,
+      "sha256": "1df4df2a23a204c50a39636ef72fd07270889286c8f7be1ca02a2afdd43d5590"
     },
     "Scripts/CI/test_reviewed_selected15_overlay.py": {
-      "bytes": 11702,
-      "sha256": "7a7a8211bc98ac6a1320ab208c23d822ff4945f142e615ed5111295a8dd9916c"
+      "bytes": 11783,
+      "sha256": "64f44afcc671ec23374647135640cd45c61e8fd43e27bf4bd84e3dad87b0e815"
     }
   },
   "followup": "Reader three findings fixed; canonical physical identity, owned target ancestry, short SIGINT restoration critical section; four additional controls prepared",
-  "capacity": "Mac2 live free30.3GB; original admission is rechecked before actual launch; no cleanup by this worker"
+  "capacity": "Mac2 live free30.3GB; original admission is rechecked before actual launch; no cleanup by this worker",
+  "original_retry_controls": {
+    "count": 10,
+    "status": "PASS_ON_B8; changed source-binding path gets targeted controls"
+  },
+  "new_derived_metadata_controls": {
+    "count": 3,
+    "status": "PREPARED_NOT_RUN"
+  },
+  "captures": {
+    "9437": "historical4ae helper immutable",
+    "bb652": "b8helper PASS unchanged2bf source; historical after derived metadata fix"
+  },
+  "independent_review_asana": "https://app.asana.com/0/1221006210489998/1221006210489998",
+  "independent_review_comment": "1221237293991252",
+  "receipts": {
+    "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-source-controls06--RESULT.json": "0cdc8abc063e53e683ac3ad7e98b64ed817116ffb6d71f3477870250a6fc6db7",
+    "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-source-controls06--SUPERVISOR-RESULT.json": "dbec8145e0f32fd0f47eb34d2b8c7bc393f808df6d7ad4f1235a056a68efc12a",
+    "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-source-controls06--test_prepared_compile_retry.py.log": "b076cc7859c689cf9f2568c7bad3e620f048704441da37453d08645ceb27dcd1",
+    "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-source-controls06--test_reviewed_selected15_overlay.py.log": "00a2aae27cb06bbe5144b79b760d57f89e730c253b8a4ee4265596191b42a04a",
+    "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-overlay-controls07--RESULT.json": "2b7db6d5e359b96dd122412b576558879aced1f5a87694d558f76e7c3899b4f7",
+    "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-overlay-controls07--SUPERVISOR-RESULT.json": "00e2ccb2e162ef555e76a2b6a070a608026f31a9902b6eafc587ead1c5559802",
+    "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-overlay-controls07--test_reviewed_selected15_overlay.py.log": "56e0d79f73db8530de23e77ef00cf7e652cacd3beda9996bd98eb52a69215475",
+    "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-retry-admission04--CAPTURE.json": "f00e8795c8964f5ef863dc63eade5dd64f9ee3738b2562d3903b2ec678972e8d",
+    "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-retry-admission04--RESULT.json": "5bfa6b1a6766704ecf7811ce73027a043d3d97f595e0b482c4fa678df7a25f41",
+    "docs/hq-integration/20261207-selected15-overlay-and-retry-preflight/evidence/hq11-retry-admission04--SUPERVISOR-RESULT.json": "5f214d66ef9ef384560581b3ed5391352828496966bf597edd315ca97513b5fd"
+  }
 }

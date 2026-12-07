@@ -1,0 +1,13 @@
+test_exact_current_objects_replay_original_selected15_and_producer_checks (__main__.Selected15OverlayTests.test_exact_current_objects_replay_original_selected15_and_producer_checks) ... ok
+test_old_reference_cannot_downgrade_current_source_route (__main__.Selected15OverlayTests.test_old_reference_cannot_downgrade_current_source_route) ... ok
+test_old_source_cannot_claim_the_new_adoption (__main__.Selected15OverlayTests.test_old_source_cannot_claim_the_new_adoption) ... ok
+test_original_build_fields_remain_closed_with_exact_overlay_reference (__main__.Selected15OverlayTests.test_original_build_fields_remain_closed_with_exact_overlay_reference) ... ok
+test_original_contract_selection_and_ordered_provenance_are_retained (__main__.Selected15OverlayTests.test_original_contract_selection_and_ordered_provenance_are_retained) ... ok
+test_original_sdk_change_fails_exact_tree_boundary (__main__.Selected15OverlayTests.test_original_sdk_change_fails_exact_tree_boundary) ... ok
+test_sdk_selection_acceptance_and_other_producer_rows_cannot_change (__main__.Selected15OverlayTests.test_sdk_selection_acceptance_and_other_producer_rows_cannot_change) ... ok
+test_unreviewed_facade_bytes_fail_exact_tree_boundary (__main__.Selected15OverlayTests.test_unreviewed_facade_bytes_fail_exact_tree_boundary) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 35.591s
+
+OK
