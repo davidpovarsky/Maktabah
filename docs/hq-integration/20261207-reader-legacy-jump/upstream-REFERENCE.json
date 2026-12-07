@@ -1,0 +1,36 @@
+{
+  "time": "2026-12-07T13:24:08.480423+00:00",
+  "upstreamHEAD": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "rows": [
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "upstreamHEAD": "4203de5fd77beb119e5826e039be1a61325f7be0",
+      "bytes": 7939,
+      "sha256": "8b53314c05ab68443140d4a0b3047f41bdc10d9ef9be96461e030a49c81becbb",
+      "url": "https://raw.githubusercontent.com/bismillah-100/Maktabah/4203de5fd77beb119e5826e039be1a61325f7be0/Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "originalNavigation": null,
+      "hasPublisher": true,
+      "hasInitialRequestOwner": false
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "upstreamHEAD": "4203de5fd77beb119e5826e039be1a61325f7be0",
+      "bytes": 2288,
+      "sha256": "d0325f0d2c74d7471f084f741833eac38bdc62850bacdfa767c76d557e3bcf84",
+      "url": "https://raw.githubusercontent.com/bismillah-100/Maktabah/4203de5fd77beb119e5826e039be1a61325f7be0/Source/Features/Reader/ViewModel/Extensions/Reader%2BContent.swift",
+      "originalNavigation": null,
+      "hasPublisher": false,
+      "hasInitialRequestOwner": false
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+      "upstreamHEAD": "4203de5fd77beb119e5826e039be1a61325f7be0",
+      "bytes": 3305,
+      "sha256": "da3186c1ab94e9285dc46b19b56d13d3ba11b452c3151fd09e2ff7767f0c0dc9",
+      "url": "https://raw.githubusercontent.com/bismillah-100/Maktabah/4203de5fd77beb119e5826e039be1a61325f7be0/Source/Features/Reader/ViewModel/Extensions/Reader%2BNavigation.swift",
+      "originalNavigation": "    func jumpToPart(_ part: Int) {\n        guard let book = currentBook else { return }\n        let bkid = String(book.id)\n        Task.detached { [weak self] in\n            guard let self else { return }\n            let minPage = await bookConnection.getMinPagesInPart(bkid: bkid, part: part)\n            guard let result = await bookConnection.getContent(\n                bkid: bkid, part: part, page: minPage\n            )\n            else { return }\n\n            await MainActor.run { [result] in\n                self.updateContentState(with: result)\n            }\n        }\n    }\n\n    func jumpToPage(_ page: Int) {\n        guard let book = currentBook else { return }\n        let bkid = String(book.id)\n        let part = currentPart ?? -1 <= 1 ? 1 : currentPart!\n        Task.detached { [weak self] in\n            guard let self else { return }\n            guard let result = await bookConnection.getContent(\n                bkid: bkid, part: part, page: page\n            )\n            else { return }\n\n            await MainActor.run { [result] in\n                self.updateContentState(with: result)\n            }\n        }\n    }\n}\n",
+      "hasPublisher": false,
+      "hasInitialRequestOwner": false
+    }
+  ]
+}
