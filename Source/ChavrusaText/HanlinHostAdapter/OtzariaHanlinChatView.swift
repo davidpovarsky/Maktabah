@@ -344,9 +344,13 @@ struct OtzariaHanlinChatView: View {
                                     }
                                     .disclosureGroupStyle(HanlinMotionDisclosureStyle())
                                 }
-                                if message.content.isEmpty && session.isStreaming && message.id == session.messages.last?.id {
+                                if message.content.isEmpty && session.isStreaming && message.id == session.messages.last?.id
+                                    && !session.visibleStructuredMessages.contains(message.id) {
                                     ProgressView().accessibilityLabel(String(localized: "Thinking"))
                                 }
+                                if session.structuredRuns[message.id] != nil {
+                                    structuredAnswer(message)
+                                } else {
                                 ForEach(OpenUIInlineParts.split(message.content, identity: state.identity,
                                     catalogs: state.profile.catalogs.map(\.reference),
                                     isStreaming: session.isStreaming && message.id == session.messages.last?.id)) { part in
@@ -367,6 +371,7 @@ struct OtzariaHanlinChatView: View {
                                             }
                                         }
                                     }
+                                }
                                 ForEach(session.sources.filter { $0.messageID == message.id }) { source in
                                     Button {
                                         session.requestNavigation(source)
@@ -403,6 +408,41 @@ struct OtzariaHanlinChatView: View {
                 reader.scrollTo(last.id, anchor: .bottom)
             }
         }
+    }
+
+    @ViewBuilder
+    private func structuredAnswer(_ message: HanlinChatMessage) -> some View {
+        if let projection = session.structuredProjection(for: message) {
+            ForEach(projection.parts) { part in
+                switch part.content {
+                case .markdown(let text):
+                    HanlinMarkdownView(text: text)
+                case .surface:
+                    if let surface = projection.surface(for: part) {
+                        HanlinA2UIProjectedResultView(projection: surface)
+                            .disabled(!surface.isReadOnly && !session.canUseStructuredAnswer(messageID: message.id))
+                            .accessibilityElement(children: .contain)
+                            .accessibilityIdentifier("otzaria-hanlin-structured-" + part.id.uuidString)
+                    } else { structuredUnavailable }
+                case .unavailable:
+                    structuredUnavailable
+                }
+            }
+        } else {
+            // A bounded historical renderer may omit older surfaces. Retain the
+            // original text and say that its interactive content is unavailable.
+            if !message.content.isEmpty { HanlinMarkdownView(text: message.content) }
+            structuredUnavailable
+        }
+    }
+
+    private var structuredUnavailable: some View {
+        ContentUnavailableView(
+            String(localized: "Content unavailable", bundle: HanlinLocalization.bundle),
+            systemImage: "rectangle.slash",
+            description: Text("This content could not be displayed.", bundle: HanlinLocalization.bundle)
+        )
+        .accessibilityIdentifier("otzaria-hanlin-structured-unavailable")
     }
 
     private func composer(availableHeight: CGFloat) -> some View {

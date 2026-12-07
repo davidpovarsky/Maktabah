@@ -34,6 +34,39 @@ struct OtzariaHanlinHistory: Codable, Hashable, Sendable {
     // never restored grants or permission to execute a capability.
     var draftCapabilities: [HanlinCapabilityAttachment]? = nil
     var messageCapabilities: [UUID: [HanlinCapabilityAttachment]]? = nil
+    // Only a row-to-run address. Canonical structured frames remain in the
+    // original SDK metadata; this value never restores interaction authority.
+    var structuredRuns: [UUID: UUID]? = nil
+
+    /// SDK persistence precedes event delivery. Recover a missing host address
+    /// after interruption without copying frames or restoring live authority.
+    func recoveredStructuredRuns(from record: HanlinConversationRecord,
+                                 namespace: HanlinConversationNamespace, conversationID: UUID) throws -> [UUID: UUID] {
+        try validate(namespace: namespace, conversationID: conversationID)
+        try record.validate()
+        guard record.namespace == namespace, record.conversationID == conversationID else {
+            throw HanlinHostError.invalidRecord
+        }
+        let assistants = Set(messages.filter { $0.role == "assistant" }.map(\.id))
+        var recovered = structuredRuns ?? [:]
+        for entry in record.entries {
+            guard case .structuredPart(let part, _) = entry.payload, assistants.contains(part.messageID) else { continue }
+            if let previous = recovered[part.messageID], previous != entry.runID { throw HanlinHostError.invalidRecord }
+            guard !recovered.contains(where: { $0.key != part.messageID && $0.value == entry.runID }) else {
+                throw HanlinHostError.invalidRecord
+            }
+            recovered[part.messageID] = entry.runID
+        }
+        return recovered
+    }
+
+    /// The original SDK may have durably saved more output than the consumer
+    /// had checkpointed. Only an exact UTF-8 prefix may advance to that source.
+    static func recoveredStructuredText(saved: String, canonical: String) throws -> String {
+        guard canonical.utf8.count <= 262_144,
+              canonical.utf8.starts(with: saved.utf8) else { throw HanlinHostError.invalidRecord }
+        return canonical
+    }
 
     func validate(namespace: HanlinConversationNamespace, conversationID: UUID) throws {
         guard draft.utf8.count <= 32_768, messages.count <= 256,
@@ -50,6 +83,9 @@ struct OtzariaHanlinHistory: Codable, Hashable, Sendable {
             }
         }
         let assistants = Set(messages.filter { $0.role == "assistant" }.map(\.id))
+        let structured = structuredRuns ?? [:]
+        guard Set(structured.keys).isSubset(of: assistants),
+              Set(structured.values).count == structured.count else { throw HanlinHostError.invalidRecord }
         guard Set(presentations.keys) == assistants, Set(reasoning.keys).isSubset(of: assistants),
               reasoning.values.allSatisfy({ $0.utf8.count <= 262_144 }),
               activities.allSatisfy({ assistants.contains($0.messageID)
