@@ -16,11 +16,16 @@ import Synchronization
 final class SearchViewModel: ViewModelBase {
     // MARK: - Shared State
 
-    var query: String = ""
-    var searchMode: SearchMode = .phrase
+    var query: String = "" {
+        didSet { if oldValue != query { backendSearchInputDidChange() } }
+    }
+    var searchMode: SearchMode = .phrase {
+        didSet { if oldValue != searchMode { backendSearchInputDidChange() } }
+    }
     var nearDistance: Int = UserDefaults.standard.searchNearDistance {
         didSet {
             UserDefaults.standard.searchNearDistance = nearDistance
+            if oldValue != nearDistance { backendSearchInputDidChange() }
         }
     }
 
@@ -32,8 +37,12 @@ final class SearchViewModel: ViewModelBase {
     var currentTable: String = ""
     var totalRowsInTable: Int = 0
     var completedRowsInTable: Int = 0
-    var selectedBookIds: Set<Int> = []
-    var backendSearchOptions = LibrarySearchOptions()
+    var selectedBookIds: Set<Int> = [] {
+        didSet { if oldValue != selectedBookIds { backendSearchInputDidChange() } }
+    }
+    var backendSearchOptions = LibrarySearchOptions() {
+        didSet { if oldValue != backendSearchOptions { backendSearchInputDidChange() } }
+    }
     var paginationState = BackendPaginationState()
     var backendNextOffset: Int? { paginationState.nextOffset }
     var backendTotalResults: Int { paginationState.totalResults }
