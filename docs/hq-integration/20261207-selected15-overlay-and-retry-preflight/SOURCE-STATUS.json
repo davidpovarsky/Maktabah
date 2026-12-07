@@ -1,12 +1,12 @@
 {
-  "status": "SOURCE_PREPARED_EXECUTION_HELD_CAPACITY",
-  "at": "2026-12-07T13:52:42.513374+00:00",
+  "status": "INDEPENDENT_CUSTODY_SOURCE_REVIEW_PASS_NATIVE_CONTROLS_PENDING",
+  "at": "2026-12-07T14:08:17.301617+00:00",
   "new_overlay_controls": {
     "count": 8,
     "status": "NOT_RUN"
   },
   "new_custody_controls": {
-    "count": 7,
+    "count": 11,
     "status": "NOT_RUN"
   },
   "existing_retry_controls": "10 PASS ON36fb ONLY; revised helper NOT_RUN",
@@ -33,17 +33,18 @@
       "sha256": "a094ecf2f3d07351ad752c3a680d59f5136d005324e0cc72e185e89d2c3e074a"
     },
     "Scripts/CI/prepared_compile_retry.py": {
-      "bytes": 23621,
-      "sha256": "cf6cb21127811afdc842dbc8ba0d5b5de595155f99547d4025ca1f4d826c42d4"
+      "bytes": 24523,
+      "sha256": "b8b4eed1934cfe74493cb089ea76f00670f1915e5cd363c971a2051df1af4faf"
     },
     "Scripts/CI/test_prepared_compile_retry.py": {
-      "bytes": 16896,
-      "sha256": "5462d9977a852cdaa4f2f3c6738f97f8942305cc03387dc7104253f50dbe07e6"
+      "bytes": 21518,
+      "sha256": "2ce4374e4ebf5a1df626264e70f0874b83d654801456ef4b6594a9c4fa59c384"
     },
     "Scripts/CI/test_reviewed_selected15_overlay.py": {
       "bytes": 11702,
       "sha256": "7a7a8211bc98ac6a1320ab208c23d822ff4945f142e615ed5111295a8dd9916c"
     }
   },
-  "followup": "Source review added ninth exact build-field dispatcher and original build-input boundary control; execution still held"
+  "followup": "Reader three findings fixed; canonical physical identity, owned target ancestry, short SIGINT restoration critical section; four additional controls prepared",
+  "capacity": "Mac2 live free30.3GB; original admission is rechecked before actual launch; no cleanup by this worker"
 }

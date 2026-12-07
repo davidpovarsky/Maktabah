@@ -1,0 +1,20 @@
+{
+  "status": "INDEPENDENT_SOURCE_REVIEW_PASS_EXECUTION_REQUIRED",
+  "reviewer": "/root/reader_study",
+  "at": "2026-12-07T14:08:17.301617+00:00",
+  "base": "3962cd6af928c6eeb31cb5672294423e46dd259a",
+  "files": {
+    "Scripts/CI/prepared_compile_retry.py": "b8b4eed1934cfe74493cb089ea76f00670f1915e5cd363c971a2051df1af4faf",
+    "Scripts/CI/test_prepared_compile_retry.py": "2ce4374e4ebf5a1df626264e70f0874b83d654801456ef4b6594a9c4fa59c384"
+  },
+  "scope": "prepared preflight custody only; no Vendor/SDK acceptance",
+  "findings_addressed": [
+    "Canonical temporary physical identity recorded before publication; same-byte foreign replacement retained",
+    "Owned target and held ancestry checked before restoration mutation; foreign symlink tree preserved",
+    "SIGINT deferred only through seven-file restoration and receipt; original mask/cancellation restored"
+  ],
+  "added_physical_controls": 4,
+  "retry_and_custody_control_count": 21,
+  "tests_executed": false,
+  "original_capture_9437_unchanged": true
+}
