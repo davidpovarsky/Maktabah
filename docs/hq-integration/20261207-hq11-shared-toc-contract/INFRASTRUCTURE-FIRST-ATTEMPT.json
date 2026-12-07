@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_ca231945b1d0",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 64,
+    "created_at": 1796647651.343023,
+    "started_at": "2026-12-07T12:47:31.392914+00:00",
+    "finished_at": "2026-12-07T12:47:34.066807+00:00",
+    "duration_s": 2.67,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 240,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"managed_build\": {\"workspace\": \"/Users/m1/builds/otz-hq11-shared-contract-9227dcfc\", \"workspace_lock_key\": \"3f69a2d9dee9c1f1722d01f5.workspace.lock\", \"project\": \"Maktabah / Otzaria\", \"profile\": \"hq11-shared-toc-contract-9227dcfc\", \"job_key\": \"3f9d922ae06a21c337c3ed19\", \"package_key\": \"5b0d15806dfcc05b97c2ef0c\", \"derived\": \"/Users/m1/caches/managed/derived/3f9d922ae06a21c337c3ed19\", \"sources\": \"/Users/m1/caches/managed/sources/3f9d922ae06a21c337c3ed19\", \"packages\": \"/Users/m1/caches/managed/packages/5b0d15806dfcc05b97c2ef0c\"}, \"available_bytes\": 7695630336}\n2026-12-07 13:47:32.338 xcodebuild[14467:26082565] Writing error result bundle to /var/folders/1f/wqsrnvhj13bgqwn0l2m11lcr0000gn/T/ResultBundle_2026-07-12_13-47-0032.xcresult\nxcodebuild: error: The flag -scheme, -testProductsPath, or -xctestrun is required when specifying -derivedDataPath."
+  }
+}

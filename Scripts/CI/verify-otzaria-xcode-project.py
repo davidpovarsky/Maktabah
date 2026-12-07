@@ -102,6 +102,44 @@ def project_relative_path(identifier, seen=frozenset()):
 resolved_source_paths = {identifier: project_relative_path(identifier)
                          for identifier, item in objects.items()
                          if item.get('isa') == 'PBXFileReference'}
+# Backend transitions are compiled by all native extensions as well as the
+# reader apps. Their durable TOC value belongs to the shared model contract,
+# not an app-only session file. Verify its single owner and every consumer's
+# actual Sources phase, preserving the original target graph.
+toc_contract = 'Source/LibraryBackend/LibraryBackendModels.swift'
+toc_declaration = re.compile(r'\bstruct\s+ReaderTOCStructureSelection\b')
+toc_owners = [
+    source.relative_to(root).as_posix()
+    for source in (root / 'Source').rglob('*.swift')
+    if '.build' not in source.relative_to(root).parts
+    and toc_declaration.search(source.read_text(encoding='utf-8'))
+]
+if toc_owners != [toc_contract]:
+    missing.append(f'Shared TOC contract requires one model owner, found {toc_owners}')
+toc_consumers = {
+    'Source/LibraryBackend/BackendCoordinator.swift',
+    'Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift',
+    'Source/Features/Reader/Models/ReaderState.swift',
+    'Source/Features/Reader/ViewModel/BookTOCViewModel.swift',
+    'Source/Features/Reader/ViewModel/ReaderViewModel.swift',
+}
+for native_target in objects.values():
+    if native_target.get('isa') != 'PBXNativeTarget':
+        continue
+    target_sources = [
+        resolved_source_paths.get(objects[build_file].get('fileRef'))
+        for phase_id in native_target['buildPhases']
+        if objects[phase_id]['isa'] == 'PBXSourcesBuildPhase'
+        for build_file in objects[phase_id]['files']
+    ]
+    if toc_consumers.intersection(target_sources):
+        count = target_sources.count(toc_contract)
+        if count != 1:
+            missing.append(
+                f"Shared TOC contract requires exactly one source membership in "
+                f"{native_target['name']}, found {count}: {toc_contract}"
+            )
+
 target = objects['F30576DD2FA46222005732C6']
 # Notebook's first Save calls these original implementations from the iOS
 # editor. Require real resolved paths, exactly one app registration, and no

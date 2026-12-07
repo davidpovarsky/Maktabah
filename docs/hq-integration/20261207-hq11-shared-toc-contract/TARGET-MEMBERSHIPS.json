@@ -1,0 +1,64 @@
+{
+  "observed": "2026-12-07T12:51:45.811071+00:00",
+  "production_project_sha256": "7ab0767a5a351e6bcbfa3e03afd0d40ca5f0e49d11e291597b0b08675159694b",
+  "targets": [
+    {
+      "target": "MaktabahAction",
+      "coordinator_memberships": 1,
+      "shared_model_memberships": 1
+    },
+    {
+      "target": "Maktabah",
+      "coordinator_memberships": 1,
+      "shared_model_memberships": 1
+    },
+    {
+      "target": "MaktabahShare",
+      "coordinator_memberships": 1,
+      "shared_model_memberships": 1
+    },
+    {
+      "target": "MaktabahSpotlightPreview",
+      "coordinator_memberships": 1,
+      "shared_model_memberships": 1
+    },
+    {
+      "target": "MaktabahSystemIntents",
+      "coordinator_memberships": 1,
+      "shared_model_memberships": 1
+    },
+    {
+      "target": "Maktabah-iOS",
+      "coordinator_memberships": 1,
+      "shared_model_memberships": 1
+    },
+    {
+      "target": "Maktabah-Direct",
+      "coordinator_memberships": 1,
+      "shared_model_memberships": 1
+    }
+  ],
+  "mutation_checks": [
+    {
+      "target": "MaktabahAction",
+      "rejected": true,
+      "exit_code": 1
+    },
+    {
+      "target": "MaktabahShare",
+      "rejected": true,
+      "exit_code": 1
+    },
+    {
+      "target": "MaktabahSpotlightPreview",
+      "rejected": true,
+      "exit_code": 1
+    },
+    {
+      "target": "MaktabahSystemIntents",
+      "rejected": true,
+      "exit_code": 1
+    }
+  ],
+  "full_app_acceptance": false
+}
