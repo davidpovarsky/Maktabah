@@ -53,7 +53,13 @@ extension ReaderViewModel {
         return request
     }
 
-    private func contentRequestIsCurrent(_ request: ReaderInitialContentRequest, book: BooksData) -> Bool {
+    /// Legacy detached jumps use the same invocation owner as original loads.
+    func beginLegacyNavigationContentRequest(for book: BooksData) -> ReaderInitialContentRequest? {
+        guard currentBook === book, book.backendLocator == nil else { return nil }
+        return claimContentRequest(nil, input: .initial(nil), book: book)
+    }
+
+    func contentRequestIsCurrent(_ request: ReaderInitialContentRequest, book: BooksData) -> Bool {
         guard let actual = request.state, currentBook === book,
               request.source == contentRequestSource(book: book, input: request.source.input,
                 originalDestination: request.source.originalDestination),
