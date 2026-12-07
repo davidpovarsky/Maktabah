@@ -1,0 +1,24 @@
+{
+  "OS_margin_bytes": 4294967296,
+  "free_bytes": 33048223744,
+  "manager_sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "native_processes": [],
+  "own_growth_bytes": 536870912,
+  "peer_growth_bytes": 0,
+  "peers": [],
+  "plan": {
+    "derived": "/Users/m1/caches/managed/derived/94ddefd3acfb23a7bd459c5d",
+    "job_key": "94ddefd3acfb23a7bd459c5d",
+    "package_key": "6206f1e44144e43bab9678a4",
+    "packages": "/Users/m1/caches/managed/packages/6206f1e44144e43bab9678a4",
+    "profile": "core-sefaria-cancellation-baseline02",
+    "project": "Maktabah / Otzaria",
+    "sources": "/Users/m1/caches/managed/sources/94ddefd3acfb23a7bd459c5d",
+    "workspace": "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/source",
+    "workspace_lock_key": "cc191e69f223f0225142d0f3.workspace.lock"
+  },
+  "reclaimable_RAM_bytes": 4689182720,
+  "required_RAM_bytes": 1073741824,
+  "required_bytes": 4831838208,
+  "time": "2026-12-07T15:39:10.228242+00:00"
+}

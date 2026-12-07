@@ -1,0 +1,94 @@
+{
+  "all_file_hashes_verified": true,
+  "archive_unchanged": true,
+  "bytes": 1518748,
+  "commands": [
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3.12",
+        "/Users/m1/.local/bin/archive-object.py",
+        "put",
+        "--category",
+        "evidence",
+        "--subpath",
+        "Maktabah-Otzaria/conv-9227dcfc3ed74da0baa2c7a3511287d1/core-storage",
+        "--source",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/evidence-packet02/sefaria-install-cancellation-f6325a7b-acceptance.tar.gz"
+      ],
+      "exit_code": 0,
+      "stderr": "put.stderr",
+      "stdout": "put.stdout"
+    },
+    {
+      "argv": [
+        "/opt/homebrew/bin/python3.12",
+        "/Users/m1/.local/bin/archive-object.py",
+        "get",
+        "--remote",
+        "dev_archive_crypt:evidence/Maktabah-Otzaria/conv-9227dcfc3ed74da0baa2c7a3511287d1/core-storage/sefaria-install-cancellation-f6325a7b-acceptance.tar.gz",
+        "--sha256",
+        "8e513f37b1e515016f8c2afe29adf093c8e2fc783fffb5a81e3139fdf2665617",
+        "--dest",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/archive01/restored/sefaria-install-cancellation-f6325a7b-acceptance.tar.gz"
+      ],
+      "exit_code": 0,
+      "stderr": "get.stderr",
+      "stdout": "get.stdout"
+    },
+    {
+      "argv": [
+        "/usr/bin/tar",
+        "--acls",
+        "--xattrs",
+        "--fflags",
+        "-xpf",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/archive01/restored/sefaria-install-cancellation-f6325a7b-acceptance.tar.gz",
+        "-C",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/archive01/restore-tree"
+      ],
+      "exit_code": 0,
+      "stderr": "extract.stderr",
+      "stdout": "extract.stdout"
+    }
+  ],
+  "files_verified": 550,
+  "finished": "2026-12-07T15:56:48.345135+00:00",
+  "helper_sha256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "local_deleted": false,
+  "members_verified": 842,
+  "metadata_verified": [
+    "mode",
+    "uid",
+    "gid",
+    "mtime_ns",
+    "flags",
+    "xattr_value_sha256"
+  ],
+  "remote": "dev_archive_crypt:evidence/Maktabah-Otzaria/conv-9227dcfc3ed74da0baa2c7a3511287d1/core-storage/sefaria-install-cancellation-f6325a7b-acceptance.tar.gz",
+  "restore": {
+    "at": "2026-12-07T15:56:46.137379+00:00",
+    "bytes": 1518748,
+    "destination": "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/archive01/restored/sefaria-install-cancellation-f6325a7b-acceptance.tar.gz",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "remote": "dev_archive_crypt:evidence/Maktabah-Otzaria/conv-9227dcfc3ed74da0baa2c7a3511287d1/core-storage/sefaria-install-cancellation-f6325a7b-acceptance.tar.gz",
+    "schema": 1,
+    "sha256": "8e513f37b1e515016f8c2afe29adf093c8e2fc783fffb5a81e3139fdf2665617",
+    "status": "VERIFIED_RESTORE_OK"
+  },
+  "restored_archive": "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/archive01/restored/sefaria-install-cancellation-f6325a7b-acceptance.tar.gz",
+  "restored_tree": "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/archive01/restore-tree",
+  "sha256": "8e513f37b1e515016f8c2afe29adf093c8e2fc783fffb5a81e3139fdf2665617",
+  "source": "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/evidence-packet02/sefaria-install-cancellation-f6325a7b-acceptance.tar.gz",
+  "status": "VERIFIED_ENCRYPTED_ARCHIVE_AND_RESTORE",
+  "upload": {
+    "at": "2026-12-07T15:56:42.237143+00:00",
+    "bytes": 1518748,
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "local_deleted": false,
+    "remote": "dev_archive_crypt:evidence/Maktabah-Otzaria/conv-9227dcfc3ed74da0baa2c7a3511287d1/core-storage/sefaria-install-cancellation-f6325a7b-acceptance.tar.gz",
+    "schema": 1,
+    "sha256": "8e513f37b1e515016f8c2afe29adf093c8e2fc783fffb5a81e3139fdf2665617",
+    "source": "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/evidence-packet02/sefaria-install-cancellation-f6325a7b-acceptance.tar.gz",
+    "status": "VERIFIED_OFFLOAD_OK"
+  }
+}

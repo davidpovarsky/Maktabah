@@ -1,0 +1,62 @@
+[
+  {
+    "bytes": 2353,
+    "path": "compiled/Boundary.swift",
+    "sha256": "903ba320fea0715f8a9946d2cd9023227c22b384370e89bed46de7ec7317f490"
+  },
+  {
+    "bytes": 13552,
+    "path": "compiled/CancellationControls.swift",
+    "sha256": "6c7449d739fe9b2e9ba30f3ee26bdfa3f6028205e61e8808cc12cb7578fe8b75"
+  },
+  {
+    "bytes": 4295,
+    "path": "compiled/OriginalOfflineContracts.swift",
+    "sha256": "208c575d19fe1aa7b5a091622b9044dd2eb860bdd1b7fa275ff3e8446930ec85"
+  },
+  {
+    "bytes": 2191,
+    "path": "compiled/SefariaArchiveValidator.swift",
+    "sha256": "f3d96447e09d190682da075e7c4c162d6f228e6a5ee9b8bcb1d842c2bf746c85"
+  },
+  {
+    "bytes": 4087,
+    "path": "compiled/SefariaBundleDownloadService.swift",
+    "sha256": "36ce31bbfd44ae58438f9b4ee0c8cf0758ad1308da16d4fedfd6a628e112f2ae"
+  },
+  {
+    "bytes": 5397,
+    "path": "compiled/SefariaExportContractAndState.swift",
+    "sha256": "ff0dc2402e511b186b0a5a83cee3aa1edc19509fbfaf13f5e9dc5ea9f5e96c0b"
+  },
+  {
+    "bytes": 18752,
+    "path": "compiled/SefariaHTTPClient.swift",
+    "sha256": "f6715c83c9bdc0e7ee1f58bcadf4cda00970de3e533149c59b2a448c2bc29620"
+  },
+  {
+    "bytes": 2368,
+    "path": "compiled/SefariaNetworkConfiguration.swift",
+    "sha256": "649ee30d66557af5ee27126306bc7700e7f6f9166aabec41d6fc2960a4e11ee3"
+  },
+  {
+    "bytes": 3416,
+    "path": "compiled/SefariaOfflinePaths.swift",
+    "sha256": "80fdab8d43ddeba9eed2a16741ff37fef51392e911826b4f64c10e9165a0b1a6"
+  },
+  {
+    "bytes": 18535,
+    "path": "compiled/SefariaPackageManager.swift",
+    "sha256": "71acf82c15cc6fb681722cf7415aabc3630d56aebaa555169cf125965ad9a378"
+  },
+  {
+    "bytes": 1203,
+    "path": "compiled/SefariaPackagePolicy.swift",
+    "sha256": "1d601a8a035b135e6ca85ea2a86bb6f5c19d7ea32792626b494aad56b5c466fe"
+  },
+  {
+    "bytes": 10018,
+    "path": "compiled/SefariaUpdateManager.swift",
+    "sha256": "c6118a397cd2b9aad9205533d1e30a966a755cc833c4aa2508a537e6332fb45d"
+  }
+]

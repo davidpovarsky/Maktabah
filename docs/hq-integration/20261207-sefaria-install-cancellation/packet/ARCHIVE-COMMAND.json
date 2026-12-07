@@ -1,0 +1,14 @@
+[
+  "/usr/bin/tar",
+  "--format=pax",
+  "--acls",
+  "--xattrs",
+  "--fflags",
+  "--no-recursion",
+  "-czf",
+  "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/evidence-packet02/sefaria-install-cancellation-f6325a7b-acceptance.tar.gz",
+  "-C",
+  "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc",
+  "-T",
+  "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/evidence-packet02/ARCHIVE-PATHS.txt"
+]

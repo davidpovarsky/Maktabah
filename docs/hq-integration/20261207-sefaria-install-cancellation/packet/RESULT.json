@@ -1,0 +1,28 @@
+{
+  "archive": "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/evidence-packet02/sefaria-install-cancellation-f6325a7b-acceptance.tar.gz",
+  "archive_bytes": 1518748,
+  "archive_container": "macOS bsdtar PAX with ACL/xattrs/fflags, original timestamps; no recursion over excluded cache",
+  "archive_sha256": "8e513f37b1e515016f8c2afe29adf093c8e2fc783fffb5a81e3139fdf2665617",
+  "baseline": "c8142aea70ef9fe69a4230d97fb7cd7c2c9f8f58",
+  "excluded": [
+    "baseline02/module-cache",
+    "candidate02/module-cache"
+  ],
+  "files": 550,
+  "finished": "2026-12-07T15:54:12.122750+00:00",
+  "manifest_sha256": "c940bb7ac75b9bfb081c254ef8f641e1dd8ac3c112c9c17b90d64cce7ebd22f6",
+  "members": 842,
+  "remote_archive": "NOT_YET_UPLOADED",
+  "retention": "All native executable/dylib/Swift module products retained. No local file removed.",
+  "review": {
+    "comment": "1221243241169342",
+    "scope": "Independent Reader source/data-safety review; no reviewer test rerun or standalone receipt",
+    "task": "1220539630830553"
+  },
+  "source": "f6325a7b7e452c483a6a49324046a3a728bca1f0",
+  "source_patch_sha256": "ebbc25c6dcb624d7036d9dd926fa9ccbb8d846f7f317811da97f38ab62c9692a",
+  "status": "VERIFIED_CLOSED_EVIDENCE_PACKET",
+  "uncompressed_file_bytes": 5700915,
+  "verified_member_data": true,
+  "verified_mode_uid_gid": true
+}
