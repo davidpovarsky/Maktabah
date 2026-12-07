@@ -90,6 +90,12 @@ struct OtzariaHanlinChatView: View {
                     .accessibilityIdentifier("otzaria-hanlin-book-access")
                 }
                 if let error = session.errorMessage { HanlinChatErrorBanner(errorMessage: error) }
+                if session.structuredAnswerRequiresReopen {
+                    Text(String(localized: "Close and reopen this conversation to continue sending messages."))
+                        .font(.footnote).foregroundStyle(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading).padding(.horizontal).padding(.vertical, 8)
+                        .accessibilityIdentifier("otzaria-hanlin-structured-reopen")
+                }
                 if session.isConfigured && !session.supportsModelTools {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(String(localized: "This model supports text only. Book access, tools, skills and MCP are unavailable for this connection."))
@@ -402,9 +408,14 @@ struct OtzariaHanlinChatView: View {
             .onChange(of: session.messages.last?.content) { _, _ in
                 if let last = session.messages.last { reader.scrollTo(last.id, anchor: .bottom) }
             }
+            .onChange(of: session.structuredDisplayRevision) { _, _ in
+                guard let last = session.messages.last, session.structuredRuns[last.id] != nil else { return }
+                reader.scrollTo(last.id, anchor: .bottom)
+            }
             .onChange(of: session.isStreaming) { _, isStreaming in
                 guard !isStreaming, let last = session.messages.last,
-                      session.sources.contains(where: { $0.messageID == last.id }) else { return }
+                      session.sources.contains(where: { $0.messageID == last.id })
+                        || session.structuredRuns[last.id] != nil else { return }
                 reader.scrollTo(last.id, anchor: .bottom)
             }
         }

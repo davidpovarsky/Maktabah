@@ -15,7 +15,9 @@ MANIFEST = "85f549ecc3f6863feb45ecc59361aaadafe936d313c4bb71b4e9c7d67ad589de"
 SESSION = "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift"
 STORE = "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift"
 TEST = "Tests/HQ/hanlin-consumer/OtzariaHanlinStructuredAnswerTests.swift"
-BOUNDARY = ("Whole original app persistence owner and exact complete stateless input projector; "
+LIFETIME = "6189f25bfe469d615d3ac1f0d9863e49e1bd27c890baa57e174931b5d7e302e4"
+LIFETIME_FILE = "docs/hq-integration/20261207-hanlin-structured-answers/ORIGINAL-LIFETIME-CONTRACTS.json"
+BOUNDARY = ("Whole original app persistence owner, exact complete stateless input projector and host lifetime admission; original ContentLimits declaration; "
             "actual original SDK contracts/data only. No original Session execution, model provider, "
             "A2UI processor/renderer, iOS UI, full app, SDK Release or signing acceptance.")
 
@@ -27,6 +29,13 @@ def projector(text):
     end = text.index("\n/// The original SDK requires", start)
     result = text[start:end].rstrip()
     assert result.endswith("}") and result.count("func prepareInteraction(") == 1
+    return result + "\n"
+
+def lifetime_admission(text):
+    start = text.index("struct OtzariaHanlinStructuredPresentationAdmission {")
+    end = text.index("\n/// Scene-owned presentation state", start)
+    result = text[start:end].rstrip()
+    assert result.endswith("}") and result.count("func observeOriginalRun(") == 1
     return result + "\n"
 
 def prepare(repo, packet, output):
@@ -42,6 +51,13 @@ def prepare(repo, packet, output):
     assert manifest["sdk_revision"] == SDK
     for name, binding in manifest["files"].items():
         assert len(files[name]) == binding["bytes"] and digest(files[name]) == binding["sha256"]
+    lifetime_raw = (repo / LIFETIME_FILE).read_bytes(); assert digest(lifetime_raw) == LIFETIME
+    lifetime = json.loads(lifetime_raw); assert lifetime["sdk_revision"] == SDK
+    for path, row in lifetime["files"].items():
+        value = row["text"].encode()
+        assert len(value) == row["bytes"] and digest(value) == row["sha256"]
+        assert hashlib.sha1(("blob %d\0" % len(value)).encode() + value).hexdigest() == row["git_blob"]
+        assert row["revision"] == SDK and row["original_path"] == path
     output.mkdir(parents=True)
     package = output / "package"; inputs = {}
     def put(name, value, origin):
@@ -72,6 +88,13 @@ def prepare(repo, packet, output):
                  + projector(source.decode())).encode()
         put("Sources/" + module + "/ActualInteractionSource.swift", value,
             {**origin, "extraction": "Complete original stateless struct up to the next unchanged declaration."})
+    limits_path = "Packages/HanlinPresentationSDK/Sources/HanlinA2UI/A2UI/HanlinA2UIContentLimits.swift"
+    limits = lifetime["files"][limits_path]
+    put("Sources/OtzariaStructuredAnswerBoundary/OriginalHanlinA2UIContentLimits.swift", limits["text"].encode(),
+        {k: v for k, v in limits.items() if k != "text"})
+    put("Sources/OtzariaStructuredAnswerBoundary/ActualStructuredAdmission.swift",
+        ("import Foundation\n\n" + lifetime_admission(current.decode())).encode(),
+        {"path": SESSION, "sha256": digest(current), "extraction": "Whole host admission struct only; no original consumer replacement."})
     put("Sources/OtzariaStructuredAnswerBoundary/OtzariaHanlinConversationStore.swift", (repo / STORE).read_bytes(),
         {"path": STORE, "scope": "Whole unmodified candidate file."})
     test = (repo / TEST).read_bytes()
@@ -91,11 +114,11 @@ let package = Package(name: "OtzariaStructuredAnswerCheck", platforms: [.macOS(.
     put("Package.swift", package_manifest.encode(), {"scope": BOUNDARY})
     source = {"schema": "otzaria.structured-answer-focused-controls/1", "sdk_revision": SDK, "baseline": BASE,
         "candidate_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip(),
-        "repository": str(repo), "packet_sha256": PACKET, "manifest_sha256": MANIFEST,
+        "repository": str(repo), "packet_sha256": PACKET, "manifest_sha256": MANIFEST, "lifetime_sha256": LIFETIME,
         "session_sha256": digest(current), "store_sha256": digest((repo / STORE).read_bytes()),
         "test_sha256": digest(test), "inputs": inputs, "boundary": BOUNDARY,
         "expected_tests": sorted(set(re.findall(r"func (test[A-Za-z0-9_]+)\(", test.decode())))}
-    assert len(source["expected_tests"]) == 21
+    assert len(source["expected_tests"]) == 25
     save(output / "SOURCE.json", source)
     save(output / "PREPARED.json", {"status": "PREPARED_NOT_EXECUTED", "source_sha256": digest((output / "SOURCE.json").read_bytes()),
                                   "files": len(inputs), "native_executed": False, "boundary": BOUNDARY})
@@ -119,7 +142,7 @@ def execute(output, swift, result):
             assert len(raw) == row["bytes"] and digest(raw) == row["sha256"], path
     verify()
     expected = source["expected_tests"]
-    assert len(expected) == 21 and source["sdk_revision"] == SDK
+    assert len(expected) == 25 and source["sdk_revision"] == SDK and source["lifetime_sha256"] == LIFETIME
     env = dict(os.environ)
     env["DEVELOPER_DIR"] = "/Applications/Xcode_27.2.app/Contents/Developer"
     env.pop("SDKROOT", None)
@@ -143,7 +166,7 @@ def execute(output, swift, result):
     raw = (result / "swift-test.log").read_bytes(); text = raw.decode(errors="replace")
     passed = sorted(name for name in expected if any("Test Case " in line and "passed" in line
         and re.search(r"\b" + re.escape(name) + r"\b", line) for line in text.splitlines()))
-    aggregate = "Executed 21 tests, with 0 failures (0 unexpected)" in text
+    aggregate = "Executed 25 tests, with 0 failures (0 unexpected)" in text
     valid = code == 0 and passed == expected and aggregate
     value = {"status": "PASS" if valid else "FAIL", "exit_code": code, "elapsed_seconds": time.monotonic()-started,
         "expected_tests": expected, "passed_tests": passed, "aggregate_zero_failures": aggregate,
