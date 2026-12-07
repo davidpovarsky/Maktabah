@@ -1,0 +1,67 @@
+{
+  "onlyCase": "all_original_search_toc_work_keys_match_original_FilterNode_paths",
+  "status": "PASS",
+  "PASS": 1,
+  "FAIL": 0,
+  "cases": [
+    {
+      "name": "all_original_search_toc_work_keys_match_original_FilterNode_paths",
+      "status": "PASS",
+      "detail": {
+        "workKeys": 6602,
+        "pathComparisonSHA256": "207f752ab28229a1eaaa9babcef928631bd53d29a6a9a58a8d529036ed5cf5ab"
+      }
+    }
+  ],
+  "bindings": [
+    {
+      "file": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/node_modules/@sefaria/search/searchState.js",
+      "bytes": 8962,
+      "sha256": "4fb49eb0a0636be6975a0b566f5e1489326ee7cb11ee21b16a3a2ca9de2db5ba"
+    },
+    {
+      "file": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/node_modules/@sefaria/search/search.js",
+      "bytes": 11988,
+      "sha256": "8e941e161ba8de168d2fcfa2c396f69657b5ffca7d6c591bee167cdce234d55e"
+    },
+    {
+      "file": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/node_modules/@sefaria/search/FilterNode.js",
+      "bytes": 5129,
+      "sha256": "03fb0994b13f6e0ffbc490780e89aa3caffcef66071c0e2d3e891c09c1843d9a"
+    },
+    {
+      "file": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/ios/sources/search_toc.json",
+      "bytes": 829599,
+      "sha256": "6d90cc6d333333f8f6bd6aeda723a3b3fb8a2733d6b3b518baa808a86c058c05"
+    },
+    {
+      "file": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/ios/sources/toc.json",
+      "bytes": 4172545,
+      "sha256": "0622b6567fd9e5d1950315007abd9d0e93f8716a9f8c92431b44116eb3a8a963"
+    }
+  ],
+  "sourceExcerpts": [
+    {
+      "label": "whole originalWorkSearchFilters",
+      "offset": 3880,
+      "bytes": 1622,
+      "sha256": "dfdc234001507e15922bf0a826e7bb1e43b0509516feff831d60871d3a4a7300"
+    },
+    {
+      "label": "whole original search.query switch case",
+      "offset": 16174,
+      "bytes": 4411,
+      "sha256": "c21e4f120e05d53c522c2928085c28bbb17e41de6cf3fe4e08b00f6d1e7f50b4"
+    }
+  ],
+  "bridgeSHA256": "36018310f519a567790e27c6719da77fcee47e94706795f576bb0193a846a364",
+  "testSHA256": "edc14cb19810f4a522cd9cde7dbaaadc75bc512e3c94bddd7069568c97b4ef96",
+  "node": "v22.23.5",
+  "limits": [
+    "Exact original resolver and query switch block; native envelope/RN transport not executed",
+    "Whole original Search/SearchState/FilterNode modules, explicit fetch reply port; no live network",
+    "Original search_toc asset; duplicate/missing controls mutate isolated clones only",
+    "Original path oracle uses original _build with explicit positive-count port; no real aggregations",
+    "No whole-app/UI/SDK/signing acceptance"
+  ]
+}

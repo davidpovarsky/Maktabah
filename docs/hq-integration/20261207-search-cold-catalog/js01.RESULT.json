@@ -1,0 +1,217 @@
+{
+  "status": "FAIL",
+  "PASS": 20,
+  "FAIL": 1,
+  "cases": [
+    {
+      "name": "all_original_search_toc_work_keys_match_original_FilterNode_paths",
+      "status": "FAIL",
+      "error": "Error: A selected book is missing from the original search catalog.\n    at evalmachine.<anonymous>:28:34\n    at Array.map (<anonymous>)\n    at Object.originalWorkSearchFilters (evalmachine.<anonymous>:27:34)\n    at /Users/m1/builds/otz-search-contract-9227dcfc/OriginalSearchTOCScopeControls.cjs:83:42\n    at test (/Users/m1/builds/otz-search-contract-9227dcfc/OriginalSearchTOCScopeControls.cjs:53:56)\n    at main (/Users/m1/builds/otz-search-contract-9227dcfc/OriginalSearchTOCScopeControls.cjs:82:8)\n    at Object.<anonymous> (/Users/m1/builds/otz-search-contract-9227dcfc/OriginalSearchTOCScopeControls.cjs:159:1)\n    at Module._compile (node:internal/modules/cjs/loader:1781:14)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1913:10)\n    at Module.load (node:internal/modules/cjs/loader:1505:32)"
+    },
+    {
+      "name": "same_original_work_key_deduplicates_in_requested_order",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "empty_scope_does_not_require_catalog",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "invalid_null_scope_refuses_before_dispatch",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "invalid_string_scope_refuses_before_dispatch",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "invalid_object_scope_refuses_before_dispatch",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "invalid_nonstring_scope_refuses_before_dispatch",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "invalid_empty_key_scope_refuses_before_dispatch",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "missing_work_key_refuses_whole_selection_before_dispatch",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "unready_missing_search_toc_refuses_before_dispatch",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "unready_empty_search_toc_refuses_before_dispatch",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "unready_malformed_search_toc_refuses_before_dispatch",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "ambiguous_original_book_path_refuses_before_dispatch",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "duplicate_identical_original_path_is_idempotent",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "scoped_sheet_query_refuses_before_dispatch",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "source_SearchState_aggregation_contract_is_required",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "original_execute_query_wire_overrides_stale_browse_filters",
+      "status": "PASS",
+      "detail": {
+        "wire": {
+          "type": "text",
+          "query": "scope",
+          "field": "exact",
+          "source_proj": true,
+          "slop": 10,
+          "start": 40,
+          "size": 20,
+          "filters": [
+            "Tanakh/Torah/Genesis",
+            "Tanakh/Torah/Exodus"
+          ],
+          "filter_fields": [
+            "path",
+            "path"
+          ],
+          "sort_method": "score",
+          "sort_fields": [
+            "pagesheetrank"
+          ],
+          "sort_reverse": false,
+          "sort_score_missing": 0.04
+        },
+        "result": {
+          "hits": [
+            {
+              "ref": "Genesis 1:1",
+              "heRef": "בראשית א:א",
+              "title": "Genesis",
+              "workKey": "Genesis",
+              "snippet": "fixture highlight",
+              "score": 1,
+              "language": "hebrew"
+            }
+          ],
+          "total": 1,
+          "start": 40,
+          "size": 20,
+          "fidelity": {
+            "schemaVersion": 1,
+            "rawHitsPresent": true,
+            "rawHitCount": 1,
+            "processedHitCount": 1,
+            "rawStart": 40,
+            "rawSize": 20,
+            "totalPresent": true,
+            "totalValue": 1,
+            "totalRelation": "eq",
+            "sourceCursorPresent": false,
+            "sourceCursorValid": false,
+            "sourceNextOffset": null
+          }
+        }
+      }
+    },
+    {
+      "name": "unscoped_legacy_filters_and_metadata_remain_original",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "omitted_scope_preserves_global_original_query",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "original_fetch_failure_propagates",
+      "status": "PASS",
+      "detail": null
+    },
+    {
+      "name": "original_empty_query_rejection_is_preserved",
+      "status": "PASS",
+      "detail": null
+    }
+  ],
+  "bindings": [
+    {
+      "file": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/node_modules/@sefaria/search/searchState.js",
+      "bytes": 8962,
+      "sha256": "4fb49eb0a0636be6975a0b566f5e1489326ee7cb11ee21b16a3a2ca9de2db5ba"
+    },
+    {
+      "file": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/node_modules/@sefaria/search/search.js",
+      "bytes": 11988,
+      "sha256": "8e941e161ba8de168d2fcfa2c396f69657b5ffca7d6c591bee167cdce234d55e"
+    },
+    {
+      "file": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/node_modules/@sefaria/search/FilterNode.js",
+      "bytes": 5129,
+      "sha256": "03fb0994b13f6e0ffbc490780e89aa3caffcef66071c0e2d3e891c09c1843d9a"
+    },
+    {
+      "file": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/ios/sources/search_toc.json",
+      "bytes": 829599,
+      "sha256": "6d90cc6d333333f8f6bd6aeda723a3b3fb8a2733d6b3b518baa808a86c058c05"
+    },
+    {
+      "file": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Vendor/SefariaMobile/Upstream/ios/sources/toc.json",
+      "bytes": 4172545,
+      "sha256": "0622b6567fd9e5d1950315007abd9d0e93f8716a9f8c92431b44116eb3a8a963"
+    }
+  ],
+  "sourceExcerpts": [
+    {
+      "label": "whole originalWorkSearchFilters",
+      "offset": 3880,
+      "bytes": 1622,
+      "sha256": "dfdc234001507e15922bf0a826e7bb1e43b0509516feff831d60871d3a4a7300"
+    },
+    {
+      "label": "whole original search.query switch case",
+      "offset": 16174,
+      "bytes": 4411,
+      "sha256": "c21e4f120e05d53c522c2928085c28bbb17e41de6cf3fe4e08b00f6d1e7f50b4"
+    }
+  ],
+  "bridgeSHA256": "36018310f519a567790e27c6719da77fcee47e94706795f576bb0193a846a364",
+  "testSHA256": "4fbf3847960ef151bc2c8767c58c26daffb980e5efe7001c19bb675f9e516060",
+  "node": "v22.23.5",
+  "limits": [
+    "Exact original resolver and query switch block; native envelope/RN transport not executed",
+    "Whole original Search/SearchState/FilterNode modules, explicit fetch reply port; no live network",
+    "Original search_toc asset; duplicate/missing controls mutate isolated clones only",
+    "Original path oracle uses original _build with explicit positive-count port; no real aggregations",
+    "No whole-app/UI/SDK/signing acceptance"
+  ]
+}

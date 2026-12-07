@@ -1,0 +1,101 @@
+{
+  "status": "FOCUSED_COMPONENT_ACCEPTANCE_PASS",
+  "product": "a9b7253cbc25f9a6882ca11c74453cda424397ef",
+  "base": "7e9909992589ce51a06dc3937a110fb9235f3a84",
+  "parentConversation": "conv-9227dcfc3ed74da0baa2c7a3511287d1",
+  "agent": "agent-b29c2b753ef0482c98d6d982a51a0b32",
+  "run": "chat-5a0d81d1cb9b451da1f37a328f99dfcb",
+  "native": {
+    "PASS": 32,
+    "FAIL": 0,
+    "compileExit": 0,
+    "runExit": 0,
+    "evidence": "/Users/m1/builds/otz-search-cold-book-scope-e4c21e0a/acceptance-9227dcfc/native03",
+    "resultSHA256": "f5ad4844356029425a6354183a6b8c7a207916c6d3be712d2b27a6ec0e16d2f6",
+    "inputsSHA256": "e2d7107e6ea0acb6a77f0be4167b80a7a3512a9367fe41f789c81c2a4255c9b1",
+    "binarySHA256": "f7f0120b02883d23dbddf7046f0f090f4840efd20ac90a6a030b2494fb4d8a88"
+  },
+  "js": {
+    "uniqueAccepted": 21,
+    "run01": {
+      "PASS": 20,
+      "FAIL": 1,
+      "fixtureFailure": "Original FilterNode leaf output includes one authentic empty category; test oracle initially classified it as book",
+      "resultSHA256": "7bfeb17ccc6c6c4ebc1424e8c4dad5d54055f627ced502c33d6a59a578ba5d5f"
+    },
+    "run02": {
+      "PASS": 1,
+      "FAIL": 0,
+      "onlyCase": "all_original_search_toc_work_keys_match_original_FilterNode_paths",
+      "resultSHA256": "fbc5ff147655df29cabe90b3bae8a52480154a2f7fcf236f919bceceea0aff13"
+    },
+    "allOriginalBookKeys": 6602,
+    "sourceUnchanged": true,
+    "reused20Cases": [
+      "same_original_work_key_deduplicates_in_requested_order",
+      "empty_scope_does_not_require_catalog",
+      "invalid_null_scope_refuses_before_dispatch",
+      "invalid_string_scope_refuses_before_dispatch",
+      "invalid_object_scope_refuses_before_dispatch",
+      "invalid_nonstring_scope_refuses_before_dispatch",
+      "invalid_empty_key_scope_refuses_before_dispatch",
+      "missing_work_key_refuses_whole_selection_before_dispatch",
+      "unready_missing_search_toc_refuses_before_dispatch",
+      "unready_empty_search_toc_refuses_before_dispatch",
+      "unready_malformed_search_toc_refuses_before_dispatch",
+      "ambiguous_original_book_path_refuses_before_dispatch",
+      "duplicate_identical_original_path_is_idempotent",
+      "scoped_sheet_query_refuses_before_dispatch",
+      "source_SearchState_aggregation_contract_is_required",
+      "original_execute_query_wire_overrides_stale_browse_filters",
+      "unscoped_legacy_filters_and_metadata_remain_original",
+      "omitted_scope_preserves_global_original_query",
+      "original_fetch_failure_propagates",
+      "original_empty_query_rejection_is_preserved"
+    ],
+    "evidence": "/Users/m1/builds/otz-search-contract-9227dcfc",
+    "bridgeSHA256": "36018310f519a567790e27c6719da77fcee47e94706795f576bb0193a846a364"
+  },
+  "preservedFailures": [
+    {
+      "name": "native01",
+      "kind": "Test call fixture missing mandatory offset/limit",
+      "runtime": "NOT_RUN",
+      "sha256": "3b079d82f69b81d793ce2129b35dd6a4e4a668c4fa7ff041ebbd1d63e09bc577"
+    },
+    {
+      "name": "native02",
+      "kind": "Test catalog boundary actor annotation incompatible with synchronous original resolver",
+      "runtime": "NOT_RUN",
+      "sha256": "d36ef6bbeef708ca49d9a60b645551f7f2870cb0fcb3fa92c7a0afe06f3bb647"
+    },
+    {
+      "name": "js01",
+      "kind": "One test oracle mistakenly included an empty original category as book",
+      "productSourceChanged": false
+    }
+  ],
+  "reusedPriorEvidence": {
+    "warmBookScope": {
+      "candidatePASS": 24,
+      "baselinePASS": 10,
+      "baselineFAIL": 14,
+      "newInvocations": 0
+    },
+    "SQLite": {
+      "Linux": 5500,
+      "Darwin": 5500,
+      "newInvocations": 0
+    },
+    "values": {
+      "PASS": 17,
+      "newInvocations": 0
+    }
+  },
+  "limitations": [
+    "Original LibraryDataManager.loadData coalescing and real catalog/database loading not executed by these controls",
+    "Native controller uses whole original state/method excerpts but explicit catalog/provider/RPC ports and excludes Combine/SwiftUI observation wiring",
+    "JS uses whole original resolver/query branch and original Search0.10.0 engine/SearchState/FilterNode plus actual search_toc; fetch is an explicit response fixture",
+    "Full app, real device/simulator UI, RN transport, JS bundle preparation, SDK Release, signing, Archive, TestFlight are not accepted here"
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "head": "a9b7253cbc25f9a6882ca11c74453cda424397ef",
+  "compileExit": 0,
+  "PASS": 32,
+  "FAIL": 0,
+  "NOT_RUN": 0,
+  "appUIEngineOrSQLAcceptance": false,
+  "toolchain": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "runExit": 0,
+  "binarySHA256": "f7f0120b02883d23dbddf7046f0f090f4840efd20ac90a6a030b2494fb4d8a88",
+  "cases": [
+    {
+      "cancelledTask": false,
+      "case": "legacy_cold_catalog_resumes_exact_scope",
+      "dispatchCount": 1,
+      "hadError": false,
+      "isSearching": false,
+      "scopeWorkKeys": [
+        [
+          "Genesis"
+        ]
+      ],
+      "status": "PASS",
+      "submissionRevision": 1
+    },
+    {
+      "cancelledTask": false,
+      "case": "embedded_cold_catalog_resumes_exact_scope",
+      "dispatchCount": 1,
+      "hadError": false,
+      "isSearching": false,
+      "scopeWorkKeys": [
+        [
+          "Genesis"
+        ]
+      ],
+      "status": "PASS",
+      "submissionRevision": 1
+    },
+    {
+      "cancelledTask": false,
+      "case": "canonical_cold_catalog_resumes_exact_scope",
+      "dispatchCount": 1,
+      "hadError": false,
+      "isSearching": false,
+      "scopeWorkKeys": [
+        [
+          "Genesis"
+        ]
+      ],
+      "status": "PASS",
+      "submissionRevision": 1
+    },
+    {
+      "cancelledTask": true,
+      "case": "cancel_pending_catalog",
+      "dispatchCount": 0,
+      "hadError": false,
+      "isSearching": false,
+      "scopeWorkKeys": [],
+      "status": "PASS",
+      "submissionRevision": 0
+    },
+    {
+      "cancelledTask": true,
+      "case": "query_change_retires_pending",
+      "dispatchCount": 0,
+      "hadError": false,
+      "isSearching": false,
+      "scopeWorkKeys": [],
+      "status": "PASS",
+      "submissionRevision": 0
+    },
+    {
+      "cancelledTask": true,
+      "case": "query_aba_retires_pending",
+      "dispatchCount": 0,
+      "hadError": false,
+      "isSearching": false,
+      "scopeWorkKeys": [],
+      "status": "PASS",
+      "submissionRevision": 0
+    },
+    {
+      "cancelledTask": true,
+      "case": "selected_ids_change_retires_pending",
+      "dispatchCount": 0,
+      "hadError": false,
+      "isSearching": false,
+      "scopeWorkKeys": [],
+      "status": "PASS",
+      "submissionRevision": 0
+    },
+    {
+      "cancelledTask": true,
+      "case": "scope_change_retires_pending",
+      "dispatchCount": 0,
+      "hadError": false,
+      "isSearching": false,
+      "scopeWorkKeys": [],
+      "status": "PASS",
+      "submissionRevision": 0
+    },
+    {
+      "cancelledTask": true,
+      "case": "options_change_retires_pending",
+      "dispatchCount": 0,
+      "hadError": false,
+      "isSearching": false,
+      "scopeWorkKeys": [],
+      "status": "PASS",
+      "submissionRevision": 0
+    },
+    {
+      "cancelledTask": true,
+      "case": "presentation_change_retires_pending",
+      "dispatchCount": 0,
+      "hadError": false,
+      "isSearching": false,
+      "scopeWorkKeys": [],
+      "status": "PASS",
+      "submissionRevision": 0
+    },
+    {
+      "cancelledTask": false,
+      "case": "backend_generation_change_refuses_late_ready",
+      "dispatchCount": 0,
+      "hadError": false,
+      "isSearching": false,
+      "scopeWorkKeys": [],
+      "status": "PASS",
+      "submissionRevision": 0
+    },
+    {
+      "cancelledTask": false,
+      "case": "backend_change_refuses_late_ready",
+      "dispatchCount": 0,
+      "hadError": false,
+      "isSearching": false,
+      "scopeWorkKeys": [],
+      "status": "PASS",
+      "submissionRevision": 0
+    },
+    {
+      "cancelledTask": true,
+      "case": "model_replacement_retires_pending",
+      "dispatchCount": 0,
+      "hadError": false,
+      "isSearching": false,
+      "scopeWorkKeys": [],
+      "status": "PASS",
+      "submissionRevision": 0
+    },
+    {
+      "cancelledTask": true,
+      "case": "clear_results_retires_pending",
+      "dispatchCount": 0,
+      "hadError": false,
+      "isSearching": false,
+      "scopeWorkKeys": [],
+      "status": "PASS",
+      "submissionRevision": 0
+    },
+    {
+      "cancelledTask": false,
+      "case": "missing_book_after_catalog_ready_reports_error",
+      "dispatchCount": 0,
+      "hadError": true,
+      "isSearching": false,
+      "scopeWorkKeys": [],
+      "status": "PASS",
+      "submissionRevision": 0
+    },
+    {
+      "cancelledTask": false,
+      "case": "failed_catalog_load_reports_error",
+      "dispatchCount": 0,
+      "hadError": true,
+      "isSearching": false,
+      "scopeWorkKeys": [],
+      "status": "PASS",
+      "submissionRevision": 0
+    },
+    {
+      "cancelledTask": false,
+      "case": "wrong_backend_catalog_reports_error",
+      "dispatchCount": 0,
+      "hadError": true,
+      "isSearching": false,
+      "scopeWorkKeys": [],
+      "status": "PASS",
+      "submissionRevision": 0
+    },
+    {
+      "cancelledTask": false,
+      "case": "wrong_generation_catalog_reports_error",
+      "dispatchCount": 0,
+      "hadError": true,
+      "isSearching": false,
+      "scopeWorkKeys": [],
+      "status": "PASS",
+      "submissionRevision": 0
+    },
+    {
+      "case": "replacement_late_first",
+      "dispatchCount": 1,
+      "newerOwnerPreserved": true,
+      "status": "PASS"
+    },
+    {
+      "case": "canonical_identity_after_load",
+      "status": "PASS"
+    },
+    {
+      "case": "partial_filters_retain_complete_work_set",
+      "status": "PASS"
+    },
+    {
+      "case": "unknown_selection_refuses_whole_scope",
+      "status": "PASS"
+    },
+    {
+      "case": "foreign_selection_refuses_whole_scope",
+      "status": "PASS"
+    },
+    {
+      "case": "unscoped_search_does_not_require_catalog",
+      "status": "PASS"
+    },
+    {
+      "case": "initial_refusal_retires_previous_page_owner",
+      "dispatchCount": 0,
+      "oldTaskCancelled": true,
+      "status": "PASS"
+    },
+    {
+      "case": "page_refusal_clears_busy_preserves_cursor",
+      "status": "PASS"
+    },
+    {
+      "case": "stale_catalog_generation_refused",
+      "status": "PASS"
+    },
+    {
+      "case": "embedded_first_page_scope_rpc",
+      "status": "PASS"
+    },
+    {
+      "case": "embedded_next_page_scope_rpc",
+      "status": "PASS"
+    },
+    {
+      "case": "embedded_global_scope_rpc",
+      "status": "PASS"
+    },
+    {
+      "case": "embedded_rpc_failure_propagates",
+      "status": "PASS"
+    },
+    {
+      "case": "embedded_readiness_failure_no_rpc",
+      "status": "PASS"
+    }
+  ],
+  "scope": "Original controller state/methods, full generic SearchViewModel execution/stop/page methods, adapter request mapping and original Embedded adapter; explicit catalog/provider/RPC ports",
+  "SKIP": 0,
+  "elapsedSeconds": 5.069189750123769,
+  "exitCode": 0
+}
