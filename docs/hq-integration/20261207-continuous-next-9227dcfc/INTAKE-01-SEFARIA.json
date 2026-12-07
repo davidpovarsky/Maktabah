@@ -1,0 +1,95 @@
+{
+  "status": "NEXT_WAVE_COMPONENT_INTAKE_VERIFIED",
+  "at": "2026-12-07T16:08:19.446518+00:00",
+  "frozen_application_source": "0e44d75bf72e4a751671ee186f7365e61fa34552",
+  "frozen_prepared_consumer": "1ffff6179234e3b87b3c2855985b248f3cfa7055",
+  "next_branch": "otz/continuous-next-9227dcfc",
+  "mapping": [
+    {
+      "original": "f6325a7b7e452c483a6a49324046a3a728bca1f0",
+      "integrated": "ab0863b01dafcbd4923356688bc81a23756df458"
+    },
+    {
+      "original": "f2f0769d2a3b240ab4d2e0e62d5ce8d840b2b8da",
+      "integrated": "ffacec6ade4ff7b852189c1129ff65d9c955041c"
+    }
+  ],
+  "product_files": [
+    "Source/Sefaria/Downloads/SefariaPackageManager.swift"
+  ],
+  "all_changed_paths_verified": 52,
+  "proof_manifest_payloads": 45,
+  "original_harness_files": [
+    {
+      "path": "Tests/HQ/sefaria-install-cancellation/Boundary.swift",
+      "bytes": 2353,
+      "sha256": "903ba320fea0715f8a9946d2cd9023227c22b384370e89bed46de7ec7317f490",
+      "matchingCapturedMembers": [
+        "baseline02/compiled/Boundary.swift",
+        "baseline02/harness/Boundary.swift",
+        "candidate02/compiled/Boundary.swift",
+        "candidate02/harness/Boundary.swift"
+      ]
+    },
+    {
+      "path": "Tests/HQ/sefaria-install-cancellation/CancellationControls.swift",
+      "bytes": 13552,
+      "sha256": "6c7449d739fe9b2e9ba30f3ee26bdfa3f6028205e61e8808cc12cb7578fe8b75",
+      "matchingCapturedMembers": [
+        "baseline02/compiled/CancellationControls.swift",
+        "baseline02/harness/CancellationControls.swift",
+        "candidate02/compiled/CancellationControls.swift",
+        "candidate02/harness/CancellationControls.swift"
+      ]
+    },
+    {
+      "path": "Tests/HQ/sefaria-install-cancellation/ManagerObservation.swift",
+      "bytes": 264,
+      "sha256": "5a855b870ba9c1c753f34571563761a931e71ed14df79be9563fac66c7ba45e4",
+      "matchingCapturedMembers": [
+        "baseline02/harness/ManagerObservation.swift",
+        "candidate02/harness/ManagerObservation.swift"
+      ]
+    },
+    {
+      "path": "Tests/HQ/sefaria-install-cancellation/UpdateObservation.swift",
+      "bytes": 649,
+      "sha256": "a5168b9a3830a9f269caae6685c444a004cc6a0f4f56fe44441dc1cd3df96765",
+      "matchingCapturedMembers": [
+        "baseline02/harness/UpdateObservation.swift",
+        "candidate02/harness/UpdateObservation.swift"
+      ]
+    },
+    {
+      "path": "Tests/HQ/sefaria-install-cancellation/run_controls.py",
+      "bytes": 21604,
+      "sha256": "107dcd5180823c18c1e9731af3b8308eaca6bc1113319a8bf46ace19f335eb53",
+      "matchingCapturedMembers": [
+        "baseline02/harness/run_controls.py",
+        "candidate02/harness/run_controls.py"
+      ]
+    }
+  ],
+  "raw_archive_sha256": "8e513f37b1e515016f8c2afe29adf093c8e2fc783fffb5a81e3139fdf2665617",
+  "archive_members_verified": 842,
+  "archive_files_verified": 550,
+  "source_bindings_per_run": 44,
+  "compiled_inputs_per_run": 12,
+  "baseline": {
+    "accepted": 5,
+    "selected": 14,
+    "assertions": 114
+  },
+  "candidate": {
+    "accepted": 14,
+    "selected": 14,
+    "assertions": 114
+  },
+  "independent_review_asana": "1221243241169342",
+  "initial_verification_job": "job_9c5c0284609c",
+  "initial_verification_boundary": "All45 proof payloads,842rawentries/550filebytes,44sourcebindings+12compiledinputsperrun,28actualcase receipt hashes verified; onlycompletecompiledmanager differed. Bothcherry-picks succeeded; later scope assertion omitted5deliveredharnessfiles and stopped beforepublication. No testsrerun or productrollback. This continuation verifies5actualharness hashes againstbothrawruns andall52postimages.",
+  "first_failed_attempt_retained": true,
+  "native_UI_acceptance": false,
+  "tests_repeated": false,
+  "source_tree": "7560c58b2f9cae1705f756c5fea56614cfbf3d40"
+}

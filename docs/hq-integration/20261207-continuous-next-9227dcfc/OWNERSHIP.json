@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-07T16:08:19.446518+00:00",
+  "root": {
+    "agent": "/root",
+    "workspace": "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+    "branch": "otz/continuous-next-9227dcfc",
+    "scope": "Sole next-wave integrator; frozen application branch retained at0e44; no physical consumer writes"
+  },
+  "build": {
+    "agent": "/root/build_release",
+    "host": "Mac2",
+    "consumer": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+    "prepared": "1ffff6179234e3b87b3c2855985b248f3cfa7055",
+    "scope": "Sole HQ12 execution, actualinputpreparation33879/33884; originalcapacitygates"
+  },
+  "core": {
+    "agent": "/root/core_search",
+    "scope": "Exclusive original BulkActionLibrary.swift cancellation presentation after fresh externalownercheck; installer leaf delivered/frozen"
+  },
+  "reader": {
+    "agent": "/root/reader_study",
+    "scope": "Read-only original G6 Go continuation owner/readiness on GCP; original source derivation/archive delivered"
+  },
+  "final_publisher": "Original Unified Documents PRO03 / MAIN_SESSION"
+}
