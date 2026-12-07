@@ -395,6 +395,100 @@ class GeneratedCustodyTests(unittest.TestCase):
         self.assertRestored()
         self.assertEqual(signal.pthread_sigmask(signal.SIG_BLOCK, set()), previous_mask)
 
+class OriginalAdditionsRebindingTests(unittest.TestCase):
+    """Use genuine original7e inputs and original2bf preparer outputs."""
+    @classmethod
+    def setUpClass(cls):
+        cls.directory = tempfile.TemporaryDirectory(prefix="otz-original-additions-control-")
+        cls.root = Path(cls.directory.name).resolve()
+        cls.donor = CI.parents[1]
+        cls.before_commit = "7e9909992589ce51a06dc3937a110fb9235f3a84"
+        cls.after_commit = "2bf288ebceb5a6e4e8c2e6818de964462d2ea18e"
+        cls.additions = "Scripts/CI/hq-stage2-otzaria-test-additions.json"
+        cls.env = dict(os.environ, GIT_CONFIG_NOSYSTEM="1", GIT_CONFIG_GLOBAL=os.devnull,
+            GIT_ATTR_NOSYSTEM="1", GIT_NO_LAZY_FETCH="1",
+            GIT_AUTHOR_NAME="Original additions control", GIT_COMMITTER_NAME="Original additions control",
+            GIT_AUTHOR_EMAIL="source-control@invalid.example", GIT_COMMITTER_EMAIL="source-control@invalid.example")
+        cls.git("init", "-q")
+        objects = R.git(cls.donor, "rev-parse", "--path-format=absolute", "--git-path", "objects").decode().strip()
+        (cls.root / ".git/objects/info/alternates").write_text(objects + "\n")
+        cls.git("config", "core.autocrlf", "false")
+        cls.git("config", "core.hooksPath", str(cls.root / ".empty-hooks"))
+        cls.git("read-tree", cls.after_commit)
+        cls.git("update-ref", "HEAD", cls.after_commit)
+        cls.before = json.loads(R.git(cls.donor, "show", cls.before_commit + ":" + R.INPUTS))
+        cls.after = json.loads(R.git(cls.donor, "show", cls.after_commit + ":" + R.INPUTS))
+        for name in (R.HQ, R.INPUTS, cls.additions, "Scripts/CI/final_integration_source.py"):
+            raw = R.git(cls.donor, "show", cls.after_commit + ":" + name)
+            target = cls.root / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
+            mode = cls.git("ls-tree", "HEAD", "--", name).decode().split()[0]
+            target.chmod(int(mode, 8) & 0o777)
+        cls.original_additions = (cls.root / cls.additions).read_bytes()
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.directory.cleanup()
+
+    @classmethod
+    def git(cls, *args, input=None):
+        return subprocess.check_output(["git", *args], cwd=cls.root, env=cls.env,
+            input=input, stderr=subprocess.STDOUT, timeout=90)
+
+    def tearDown(self):
+        self.git("read-tree", self.after_commit)
+        self.git("update-ref", "HEAD", self.after_commit)
+        (self.root / self.additions).write_bytes(self.original_additions)
+
+    def test_actual_original_preparer_digest_transition_executes_original_verifiers(self):
+        self.assertNotEqual(self.before["otzaria_test_additions_sha256"],
+                            self.after["otzaria_test_additions_sha256"])
+        proof = R.stable_configuration(self.before, self.after,
+            root=self.root, captured_checkout=self.before_commit)
+        self.assertEqual(proof["scope"], "ORIGINAL_SOURCE_REVIEW_METADATA_ONLY")
+        self.assertEqual(proof["application_source_sha"], self.before_commit)
+        self.assertEqual(proof["after_sha256"], self.after["otzaria_test_additions_sha256"])
+        self.assertEqual(proof["original_engine_verification"]["mode"], "EXACT_NEW_TEST_FILES_ONLY")
+        self.assertGreater(proof["original_engine_verification"]["preserved_producer_entries"], 0)
+        self.assertGreater(proof["original_engine_verification"]["reviewed_added_regular_files"], 0)
+        self.assertFalse(proof["native_qualified"])
+
+    def test_real_transition_rejects_engine_resource_sdk_or_unproven_digest_changes(self):
+        for name, value in (("engine_producer_sha", "0" * 40),
+                            ("resource_bundle_sha256", "0" * 64),
+                            ("hanlin_gitlink", "0" * 40),
+                            ("otzaria_test_additions_sha256", "0" * 64)):
+            changed = copy.deepcopy(self.after)
+            changed[name] = value
+            with self.subTest(field=name), self.assertRaises(RuntimeError):
+                R.stable_configuration(self.before, changed,
+                    root=self.root, captured_checkout=self.before_commit)
+        with self.assertRaisesRegex(RuntimeError, "requires original source authentication"):
+            R.stable_configuration(self.before, self.after)
+
+    def test_changed_engine_entries_or_rewritten_review_history_remain_rejected(self):
+        for change in ("engine_entry", "review_history"):
+            self.git("read-tree", self.after_commit)
+            value = json.loads(self.original_additions)
+            if change == "engine_entry":
+                value["entries"][0]["blob"] = "0" * 40
+            else:
+                value["final_integrated_project_review"]["previous_review_preserved"]["native_acceptance"] = "CLAIMED"
+            raw = (json.dumps(value, sort_keys=True, indent=2) + "\n").encode()
+            blob = self.git("hash-object", "-w", "--stdin", input=raw).decode().strip()
+            self.git("update-index", "--add", "--cacheinfo", "100644", blob, self.additions)
+            tree = self.git("write-tree").decode().strip()
+            child = self.git("commit-tree", tree, "-p", self.after_commit,
+                "-m", "Local unreviewed metadata mutation control").decode().strip()
+            self.git("update-ref", "HEAD", child)
+            (self.root / self.additions).write_bytes(raw)
+            changed = copy.deepcopy(self.after)
+            changed["otzaria_test_additions_sha256"] = hashlib.sha256(raw).hexdigest()
+            with self.subTest(change=change), self.assertRaises(RuntimeError):
+                R.stable_configuration(self.before, changed,
+                    root=self.root, captured_checkout=self.before_commit)
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

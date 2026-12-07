@@ -87,13 +87,96 @@ def failed_compilation(prior):
     return commands[-1]
 
 
-def stable_configuration(before, after):
-    require({k:v for k,v in before.items() if k not in MUTABLE_CONFIG}
-            == {k:v for k,v in after.items() if k not in MUTABLE_CONFIG},
+def verify_test_additions_rebinding(root, captured_checkout, before, after):
+    """Authenticate the original preparer's source-review-only digest change.
+
+    The manifest remains a pinned engine/test input. Only its current project
+    review may be regenerated from the actual committed product source, with
+    the exact prior review and original engine/exclusion verifiers retained.
+    """
+    root = Path(root).resolve(strict=True)
+    additions = "Scripts/CI/hq-stage2-otzaria-test-additions.json"
+    binding_path = "Scripts/CI/final_integration_source.py"
+    project = "Maktabah.xcodeproj/project.pbxproj"
+    require(re.fullmatch(r"[a-f0-9]{40}", captured_checkout or ""),
+            "Derived test-additions binding needs the captured source identity")
+    old_raw = git(root, "show", captured_checkout + ":" + additions)
+    current_raw = owned(root, additions).read_bytes()
+    require(current_raw == git(root, "show", "HEAD:" + additions),
+            "Derived test-additions input is not committed")
+    lf = lambda raw: raw.decode("utf-8").replace("\r\n", "\n").replace("\r", "\n").encode("utf-8")
+    require(hashlib.sha256(lf(old_raw)).hexdigest() == before["otzaria_test_additions_sha256"]
+            and hashlib.sha256(lf(current_raw)).hexdigest() == after["otzaria_test_additions_sha256"],
+            "Original or current derived test-additions digest differs")
+    old, current = json.loads(old_raw), json.loads(current_raw)
+    source = after["application_source_sha"]
+    source_input = json.loads(git(root, "show", source + ":" + additions))
+    retained = lambda value: {key: item for key, item in value.items()
+                              if key != "final_integrated_project_review"}
+    require(retained(old) == retained(source_input) == retained(current),
+            "An engine test, producer input, exclusion or historical contract changed")
+    previous_profile = json.loads(git(root, "show",
+        source + ":Scripts/CI/final-integration-source.inputs.json"))
+    project_blob = git(root, "rev-parse", source + ":" + project).decode().strip()
+    require(git(root, "rev-parse", "HEAD:" + project).decode().strip() == project_blob,
+            "Derived source review changed the canonical project")
+    patch = git(root, "diff", "--binary", "--full-index", "--no-ext-diff",
+                previous_profile["application_source_sha"], source, "--", project)
+    review = current["final_integrated_project_review"]
+    require(set(review) == {"application_source_sha", "reviewed_project_blob", "native_acceptance",
+                "standalone_engine_tests_not_in_app_target", "previous_review_preserved",
+                "project_delta_from_previous_review", "source_review_scope"}
+            and review["application_source_sha"] == source
+            and review["reviewed_project_blob"] == project_blob
+            and review["native_acceptance"] == "NOT_CLAIMED"
+            and review["standalone_engine_tests_not_in_app_target"] is True
+            and review["previous_review_preserved"] == source_input["final_integrated_project_review"]
+            and review["project_delta_from_previous_review"] == {
+                "bytes": len(patch), "sha256": hashlib.sha256(patch).hexdigest()}
+            and isinstance(review["source_review_scope"], str) and review["source_review_scope"].strip(),
+            "Derived project review is not the exact original source transition")
+    hq_raw, binding_raw = owned(root, HQ).read_bytes(), owned(root, binding_path).read_bytes()
+    require(hq_raw == git(root, "show", "HEAD:" + HQ)
+            and binding_raw == git(root, "show", "HEAD:" + binding_path)
+            and original_functions(hq_raw) == original_functions(git(
+                root, "show", captured_checkout + ":" + HQ))
+            and original_functions(binding_raw)["verify_additions"] == original_functions(git(
+                root, "show", captured_checkout + ":" + binding_path))["verify_additions"],
+            "Original additions/exclusion verifier changed")
+    binding = runpy.run_path(str(root / binding_path))
+    baseline = json.loads(git(root, "show", binding["INTEGRATION_BASE"] + ":" + additions))
+    binding["verify_additions"](baseline, current, project_blob)
+    original_hq = runpy.run_path(str(root / HQ))
+    require(original_hq["ROOT"] == root and original_hq["TEST_ADDITIONS_MANIFEST"] == root / additions,
+            "Original additions verifier resolved a different source")
+    observed = original_hq["verify_otzaria_test_additions"](after)
+    require(observed["manifest_sha256_lf"] == after["otzaria_test_additions_sha256"]
+            and observed["producer_sha"] == before["engine_producer_sha"]
+            and owned(root, additions).read_bytes() == current_raw,
+            "Original engine additions observation changed")
+    return {"scope": "ORIGINAL_SOURCE_REVIEW_METADATA_ONLY",
+        "before_sha256": before["otzaria_test_additions_sha256"],
+        "after_sha256": after["otzaria_test_additions_sha256"],
+        "captured_checkout": captured_checkout, "application_source_sha": source,
+        "preserved_review_source": source_input["final_integrated_project_review"]["application_source_sha"],
+        "original_engine_verification": observed, "native_qualified": False}
+
+
+def stable_configuration(before, after, *, root=None, captured_checkout=None):
+    derived = "otzaria_test_additions_sha256"
+    changed = before.get(derived) != after.get(derived)
+    fields = MUTABLE_CONFIG | ({derived} if changed else set())
+    require({k:v for k,v in before.items() if k not in fields}
+            == {k:v for k,v in after.items() if k not in fields},
             "A dependency/engine/resource preparation input changed")
     require(before["application_trees"]["Maktabah.xcodeproj"]
             == after["application_trees"]["Maktabah.xcodeproj"],
             "Canonical native project changed; original Pods preparation is required")
+    if changed:
+        require(root is not None and captured_checkout is not None,
+                "Changed test-additions digest requires original source authentication")
+        return verify_test_additions_rebinding(root, captured_checkout, before, after)
+    return None
 
 
 def original_functions(raw):
@@ -220,7 +303,8 @@ def preflight(root, manifest, expected_sha256, config, original_preflight):
     exact prior generated outputs are held; all original source gates execute.
     """
     root, value, prior, warm, prepared, _ = retained_capture(root, manifest, expected_sha256)
-    stable_configuration(value["prior_configuration"], config)
+    derived = stable_configuration(value["prior_configuration"], config, root=root,
+                                   captured_checkout=value["captured_checkout_sha"])
     require(owned(root, INPUTS).read_bytes() == git(root, "show", "HEAD:" + INPUTS)
             and config == json.loads(owned(root, INPUTS).read_bytes()),
             "Preflight configuration is not the exact committed input")
@@ -229,8 +313,11 @@ def preflight(root, manifest, expected_sha256, config, original_preflight):
             and original_functions(owned(root, HQ).read_bytes()) == value["original_hq_functions"],
             "Original canonical project or source-only preflight implementation changed")
     verify_retained_inventory(root, value, warm)
-    return generated_preflight_custody(root, manifest, expected_sha256, value, prior,
-                                       prepared, original_preflight)
+    result = generated_preflight_custody(root, manifest, expected_sha256, value, prior,
+                                         prepared, original_preflight)
+    if derived is not None:
+        result["prepared_test_additions_source_rebind"] = derived
+    return result
 
 
 def generated_preflight_custody(root, manifest, expected_sha256, value, prior, prepared, original_preflight):
@@ -334,7 +421,10 @@ def generated_preflight_custody(root, manifest, expected_sha256, value, prior, p
 def inspect(root, manifest, expected_sha256, config, report, admission):
     root, value, prior, warm, prepared, sdk = retained_capture(root, manifest, expected_sha256)
     require(value["sdk_admission_path"] == admission, "Original SDK admission route changed")
-    stable_configuration(value["prior_configuration"], config)
+    derived = stable_configuration(value["prior_configuration"], config, root=root,
+                                   captured_checkout=value["captured_checkout_sha"])
+    require(derived is None or report.get("prepared_test_additions_source_rebind") == derived,
+            "Current preflight lacks its exact original additions source proof")
     require(warm["canonical_project"](root) == value["canonical_project"], "Canonical project changed")
     require(original_functions(owned(root, HQ).read_bytes()) == value["original_hq_functions"],
             "Original preparation/compiler/post-build functions changed")
