@@ -46,12 +46,13 @@ class Selected15OverlayTests(unittest.TestCase):
         for name in paths:
             raw = G["committed_bytes"](ROOT, name)
             entry = G["source_object"](ROOT, "HEAD", name)
-            if entry["mode"] != "100644" or entry["kind"] != "blob":
-                raise RuntimeError("Fixture input is not original regular metadata")
+            if entry["mode"] not in ("100644", "100755") or entry["kind"] != "blob":
+                raise RuntimeError("Fixture input is not original regular metadata: " + name)
             cls.git("update-index", "--add", "--cacheinfo", entry["mode"], entry["object"], name)
             target = cls.root / name
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_bytes(raw)
+            target.chmod(int(entry["mode"], 8) & 0o777)
         tree = cls.git("write-tree").decode().strip()
         cls.head = cls.git("commit-tree", tree, "-p", O["SOURCE"],
                           "-m", "Local exact overlay source-control fixture only").decode().strip()
