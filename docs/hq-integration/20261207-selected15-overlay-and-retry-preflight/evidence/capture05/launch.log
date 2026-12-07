@@ -1,0 +1,27 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/hq11-retry-admission05/supervise.py", line 7, in <module>
+    plan=storage.plan(types.SimpleNamespace(workspace=str(root),project='Maktabah / Otzaria',profile='hq11-retained-retry-admission-9227dcfc05',dependency_file=[]))
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/.local/share/mac-storage/mac_storage.py", line 491, in plan
+    job,pkg=key_for(w,args.project,args.profile,args.dependency_file or [])
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/.local/share/mac-storage/mac_storage.py", line 467, in key_for
+    tool=ok(['/usr/bin/xcodebuild','-version'],15)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/.local/share/mac-storage/mac_storage.py", line 37, in ok
+    r=cmd(args,timeout)
+      ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/.local/share/mac-storage/mac_storage.py", line 35, in cmd
+    return subprocess.run(list(map(str,args)),capture_output=True,text=True,timeout=timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 550, in run
+    stdout, stderr = process.communicate(input, timeout=timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1209, in communicate
+    stdout, stderr = self._communicate(input, endtime, timeout)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 2116, in _communicate
+    self._check_timeout(endtime, orig_timeout, stdout, stderr)
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/subprocess.py", line 1253, in _check_timeout
+    raise TimeoutExpired(
+subprocess.TimeoutExpired: Command '['/usr/bin/xcodebuild', '-version']' timed out after 15 seconds

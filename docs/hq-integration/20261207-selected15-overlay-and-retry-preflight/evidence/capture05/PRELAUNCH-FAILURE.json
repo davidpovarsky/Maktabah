@@ -1,0 +1,17 @@
+{
+  "status": "PRELAUNCH_INFRASTRUCTURE_FAILED",
+  "observed_at": "2026-12-07T14:44:14.136732+00:00",
+  "stage": "unchanged mac_storage.plan /usr/bin/xcodebuild -version",
+  "error": "TimeoutExpired after original 15 seconds",
+  "log_sha256": "0e7613b42033a7db22d299f4816fc3b75de8e4a66347ba8643cf69e03e0f005a",
+  "supervisor_pid": 74989,
+  "supervisor_terminal": true,
+  "workspace_lock_acquired": false,
+  "lease_created": false,
+  "child_started": false,
+  "capture_started": false,
+  "capture_target_absent": true,
+  "app_build_executed": false,
+  "runtime": "NOT_RUN",
+  "original_gate_unchanged": true
+}
