@@ -184,8 +184,13 @@ class ReaderViewModel: ViewModelBase {
     private var matchingBackendBookContent: BookContent? {
         guard let token = loadedBackendContentToken, let content = loadedBackendBookContent,
               canRetainBackendContent(version: loadedBackendTextVersion, token: token),
-              backendSection?.locator == token.sectionLocator,
-              content.backendLocator == token.sectionLocator,
+              let section = backendSection,
+              content.backendLocator == section.locator,
+              section.locator.backend == token.backend,
+              section.locator.workKey == token.workKey,
+              (section.locator == token.sectionLocator
+                || (token.backend == .otzaria
+                    && section.segments.contains { $0.locator == token.sectionLocator })),
               content.id == currentContentId, content.nash == contentText else { return nil }
         return content
     }
