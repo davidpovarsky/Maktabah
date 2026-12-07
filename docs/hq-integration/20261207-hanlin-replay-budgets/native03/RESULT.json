@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "exitCode": 0,
+  "product": "3f7d2aa69ca1dc35b32bf8de374ed1198f62e43e",
+  "sdk": "50b69740252c519d46a46ec0e766b17cf25c8064",
+  "expected": [
+    "testOriginalPerMessageTextLimitRemainsAWholeRowBoundary"
+  ],
+  "passed": [
+    "testOriginalPerMessageTextLimitRemainsAWholeRowBoundary"
+  ],
+  "PASS": 1,
+  "warnings": [],
+  "unchangedInputs": true,
+  "elapsedSeconds": 26.53902337490581,
+  "logSHA256": "054e21490c2884af77b7a681b15e1d793e04f37bccfb7e8815a9f693353fcf48",
+  "sourceSHA256": "847ecf8fea84584daabf4978c8c5e9223e285745ca5bdfe81c6e44d115c24926",
+  "fullAppOrRendererAcceptance": false,
+  "caseOnly": "testOriginalPerMessageTextLimitRemainsAWholeRowBoundary"
+}

@@ -1,0 +1,43 @@
+{
+  "source": "/Users/m1/builds/otz-hanlin-replay-budgets-9227dcfc/archive01/hanlin-replay-budgets-3f7d2aa-controls.tar.gz",
+  "sha256": "901c8b5341dcb4e46a6c27b9373886e8cb332cdd68b9c4f8048f719f5314265e",
+  "bytes": 669977,
+  "members": 44,
+  "remote": "dev_archive_crypt:evidence/Maktabah-Otzaria/conv-9227dcfc3ed74da0baa2c7a3511287d1/core-search/hanlin-replay-budgets-3f7d2aa-controls.tar.gz",
+  "localDeleted": false,
+  "put": {
+    "command": [
+      "/opt/homebrew/bin/python3.12",
+      "/Users/m1/.local/bin/archive-object.py",
+      "put",
+      "--category",
+      "evidence",
+      "--subpath",
+      "Maktabah-Otzaria/conv-9227dcfc3ed74da0baa2c7a3511287d1/core-search",
+      "--source",
+      "/Users/m1/builds/otz-hanlin-replay-budgets-9227dcfc/archive01/hanlin-replay-budgets-3f7d2aa-controls.tar.gz"
+    ],
+    "returncode": 0,
+    "timedOut": false,
+    "processGroup": 17492,
+    "groupWasOpenAfterParent": false
+  },
+  "get": {
+    "command": [
+      "/opt/homebrew/bin/python3.12",
+      "/Users/m1/.local/bin/archive-object.py",
+      "get",
+      "--remote",
+      "evidence/Maktabah-Otzaria/conv-9227dcfc3ed74da0baa2c7a3511287d1/core-search/hanlin-replay-budgets-3f7d2aa-controls.tar.gz",
+      "--sha256",
+      "901c8b5341dcb4e46a6c27b9373886e8cb332cdd68b9c4f8048f719f5314265e",
+      "--dest",
+      "/Users/m1/builds/otz-hanlin-replay-budgets-9227dcfc/archive01/restored/hanlin-replay-budgets-3f7d2aa-controls.tar.gz"
+    ],
+    "returncode": 0,
+    "timedOut": false,
+    "processGroup": 17527,
+    "groupWasOpenAfterParent": false
+  },
+  "status": "ENCRYPTED_PUT_READBACK_RESTORE_VERIFIED"
+}

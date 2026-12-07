@@ -1,0 +1,21 @@
+{
+  "reviewer": "/root/reader_study",
+  "outcome": "SOURCE_REVIEW_CLEAR",
+  "product": "3f7d2aa69ca1dc35b32bf8de374ed1198f62e43e",
+  "base": "41f268d7688b0691f71d275aae17c1725aeb901b",
+  "sdk": "50b69740252c519d46a46ec0e766b17cf25c8064",
+  "sourceSHA256": "c9cdc5a33ffe823b79e4b04fff0776e5fe79bb933b1cbc9f498525ce9a1a226c",
+  "originalSDKBlobsVerified": 10,
+  "sourceChanged": false,
+  "testsRerun": false,
+  "qualification": "17 unique accepted across native02 16PASS/1FAIL and corrected native03 1PASS. Not a single all-17 green run.",
+  "resultSHA256": {
+    "native02": "7a4da3f26f65157b94e89b8308a44c6d697f99d84db5633dd5d9dcfd04ba5821",
+    "native03": "e8ef08e27a30334f263e1a915e69fd6a9227e25945a19ef5b29f742e99268f1b"
+  },
+  "findings": "All six original capacity bounds unchanged; identity/order/namespace validation precedes capacity selection; whole contiguous suffix with intact canonical data; exact UTF8 projection budget; original complete validation before canonical persistence; no live grants restored.",
+  "custody": "Actual reviewer collaboration messages and Asana comment; no independent local reviewer receipt exists",
+  "asanaTask": "1221006210489998",
+  "asanaComment": "1221236011626887",
+  "asanaCreatedAt": "2026-12-07T13:47:49Z"
+}

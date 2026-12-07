@@ -1,0 +1,20 @@
+{
+  "pid": 7203,
+  "started": 1133913.793697916,
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/otz-hanlin-replay-budgets-9227dcfc/native01/package",
+    "--scratch-path",
+    "/Users/m1/builds/otz-hanlin-replay-budgets-9227dcfc/native01/build",
+    "-j",
+    "2",
+    "-Xswiftc",
+    "-strict-concurrency=complete",
+    "-Xswiftc",
+    "-warnings-as-errors",
+    "--filter",
+    "HanlinReplayBudgetTests"
+  ]
+}
