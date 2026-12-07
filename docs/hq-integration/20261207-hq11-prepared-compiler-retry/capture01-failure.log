@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/Scripts/CI/prepared_compile_retry.py", line 286, in <module>
+    print(json.dumps(capture(args.root, args.output), indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/Scripts/CI/prepared_compile_retry.py", line 125, in capture
+    require(tools["tools"]["xcodebuild"]["version"] == prior["xcode"]
+  File "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/Scripts/CI/prepared_compile_retry.py", line 33, in require
+    raise RuntimeError(message)
+RuntimeError: Original compiler/toolchain changed before capture

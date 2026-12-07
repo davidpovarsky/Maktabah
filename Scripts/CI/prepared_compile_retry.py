@@ -1,0 +1,304 @@
+#!/usr/bin/env python3
+"""Retain original failed-build preparation and resume only its compiler route.
+
+This receipt never confers app, UI, runtime, archive, or distribution acceptance.
+The original HQ still executes its native compiler and every post-build gate.
+"""
+import argparse
+import ast
+import base64
+import copy
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import runpy
+import subprocess
+import sys
+import zipfile
+
+SCHEMA = "otzaria.original-prepared-compiler-retry/1"
+STATUS = "ORIGINAL_PREPARATION_CAPTURED_AFTER_COMPILER_FAILURE"
+HQ = "Scripts/CI/hq-stage2-focused-apple.py"
+INPUTS = "Scripts/CI/hq-stage2-focused-apple.inputs.json"
+EVIDENCE = "build/hq-stage2"
+MUTABLE_CONFIG = {"application_source_sha", "application_trees", "final_product_source", "mac_shared_composition"}
+COPY_FIELDS = ("native_context", "artifact_inputs", "resource_inputs", "hanlin_sdk_source",
+               "generated_configuration", "package_alternates_relocation")
+
+
+def require(value, message):
+    if not value:
+        raise RuntimeError(message)
+
+
+def digest(path):
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def git(root, *args):
+    return subprocess.check_output(["git", *args], cwd=root,
+        env=dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0"), timeout=90)
+
+
+def owned(root, name, *, exists=True):
+    relative = Path(name)
+    require(isinstance(name, str) and relative.as_posix() == name and not relative.is_absolute()
+            and relative.parts and all(x not in (".", "..") for x in relative.parts),
+            "Invalid retained preparation path")
+    path = root / relative
+    require(path.resolve().is_relative_to(root) and not any(
+        p.is_symlink() for p in (path, *path.parents) if p.is_relative_to(root)),
+        "Retained preparation path is aliased")
+    require(not exists or path.exists(), "Missing retained preparation path: " + name)
+    return path
+
+
+def modules(root):
+    # Capture may be launched from the review worktree before the consumer moves.
+    # Original SDK helpers must still resolve imports in that physical consumer.
+    ci = owned(root, "Scripts/CI")
+    if not sys.path or sys.path[0] != str(ci):
+        sys.path.insert(0, str(ci))
+    return (runpy.run_path(str(root / "Scripts/CI/mac-prepared-inputs.py")),
+            runpy.run_path(str(root / "Scripts/CI/prepared_native_host_source.py")),
+            runpy.run_path(str(root / "Scripts/CI/hq-original-editor-distribution.py")))
+
+
+def failed_compilation(prior):
+    require(prior.get("status") == "FAILED" and prior.get("scope") == "SIMULATOR_BUILD_FOR_REAL_UI"
+            and prior.get("runtime") == "NOT_RUN" and prior.get("archive") is False
+            and prior.get("distribution") is False, "Only a failed original Simulator compile may resume")
+    require(prior.get("error") == "Focused command failed; inspect build/hq-stage2/simulator-build-for-testing.log",
+            "Failure did not occur at the original native compiler")
+    commands = prior.get("commands", [])
+    require(commands and commands[-1][:2] == ["xcodebuild", "build-for-testing"]
+            and "-disableAutomaticPackageResolution" in commands[-1],
+            "Missing original final compiler invocation")
+    require(prior.get("actual_source_inputs_verified", 0) > 0
+            and prior.get("actual_package_checkouts")
+            and isinstance(prior.get("prepared_native_host_source"), dict)
+            and isinstance(prior.get("original_editor_distribution"), dict),
+            "Failed compile lacks completed original preparation and SDK admission")
+    return commands[-1]
+
+
+def stable_configuration(before, after):
+    require({k:v for k,v in before.items() if k not in MUTABLE_CONFIG}
+            == {k:v for k,v in after.items() if k not in MUTABLE_CONFIG},
+            "A dependency/engine/resource preparation input changed")
+    require(before["application_trees"]["Maktabah.xcodeproj"]
+            == after["application_trees"]["Maktabah.xcodeproj"],
+            "Canonical native project changed; original Pods preparation is required")
+
+
+def original_functions(raw):
+    tree = ast.parse(raw)
+    return {node.name: ast.dump(node, include_attributes=False) for node in tree.body
+            if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name != "main"}
+
+
+def approved_vendor_delta(changed, bundle_plan):
+    overlays = bundle_plan.get("overlay_paths", [])
+    require(bundle_plan.get("mode") == "REBUILD_EXACT_REVIEWED_JS" or not changed,
+            "Changed Vendor input has no original reviewed bundle plan")
+    require(set(changed).issubset(overlays),
+            "Prepared Vendor producer changed outside the exact reviewed JavaScript overlays")
+    return bool(changed)
+
+
+def capture(root, output):
+    root = Path(root).resolve(strict=True)
+    target = owned(root, output, exists=False)
+    require(output.startswith("build/") and not target.exists(), "Capture must use a new owned build directory")
+    warm, prepared, sdk = modules(root)
+    prior_path = owned(root, EVIDENCE + "/result.json")
+    prior_raw = prior_path.read_bytes()
+    prior = json.loads(prior_raw)
+    command = failed_compilation(prior)
+    head = git(root, "rev-parse", "HEAD").decode().strip()
+    require(head == prior["checkout_sha"], "Capture must precede changing the failed checkout")
+    config = json.loads(owned(root, INPUTS).read_bytes())
+    prepared["verify"](root, config, prior)
+    sdk["require_unchanged"](root, prior["original_editor_distribution"])
+    exported = json.loads(owned(root, EVIDENCE + "/original-editor/actual-exported-api.json").read_bytes())
+    require(exported.get("status") == "ACTUAL_EXPORTED_API_TYPECHECK_PASS",
+            "Original exported SDK compiler admission did not finish")
+    tools = warm["toolchain"]()
+    # HQ records stdout; the complete prepared toolchain also retains stderr
+    # (the Swift driver reports its own version there). Compare like receipts.
+    original_hq = runpy.run_path(str(root / HQ))
+    require(original_hq["capture"]("xcodebuild", "-version") == prior["xcode"]
+            and original_hq["capture"]("xcrun", "swiftc", "--version") == prior["swift"]
+            and tools["sdk_version"] == prior["sdk_version"],
+            "Original compiler/toolchain changed before capture")
+    inventory = warm["inventory"](root, warm["INPUT_ROOTS"])
+    target.mkdir()
+    snapshot = target / "hq-evidence"
+    snapshot.mkdir()
+    # APFS clones preserve exact original evidence without another cache copy.
+    # Immutable artifact ZIP/TAR inputs stay at their existing managed paths.
+    for child in sorted((root / EVIDENCE).iterdir()):
+        if child.name != "inputs":
+            subprocess.run(["/bin/cp", "-cR", str(child), str(snapshot / child.name)], check=True)
+    require((snapshot / "result.json").read_bytes() == prior_raw, "Failed receipt snapshot differs")
+    relative = snapshot.relative_to(root).as_posix()
+    saved = warm["inventory"](root, [relative])
+    original_roots = [p.relative_to(root).as_posix() for p in sorted((root / EVIDENCE).iterdir())
+                      if p.name != "inputs"]
+    original = warm["inventory"](root, original_roots)
+    restored = {EVIDENCE + name[len(relative):]: value for name, value in saved.items()
+                if name != relative}
+    warm["compare_inventory"](original, restored)
+    producers = {name: digest(root / name) for name in prepared["PRODUCERS"]
+                 if name not in (HQ, INPUTS)}
+    producers.update({name: digest(root / name) for name in (
+        "Scripts/CI/mac-prepared-inputs.py", "Scripts/CI/prepared_native_host_source.py")})
+    value = {"schema": SCHEMA, "status": STATUS, "root": str(root),
+        "captured_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
+        "captured_checkout_sha": head, "helper_sha256": digest(__file__),
+        "prior_build": {"path": relative + "/result.json", "sha256": hashlib.sha256(prior_raw).hexdigest()},
+        "prior_evidence": relative, "evidence_inventory": saved,
+        "prior_configuration": config, "preparation_producers": producers,
+        "original_hq_functions": original_functions(git(root, "show", head + ":" + HQ)),
+        "canonical_project": warm["canonical_project"](root),
+        "input_roots": warm["INPUT_ROOTS"], "prepared_inventory": inventory,
+        "toolchain": tools, "compiler_command": command,
+        "sdk_admission_path": prior["original_editor_distribution"]["admission_path"],
+        "app_build_accepted": False, "runtime_accepted": False}
+    result = target / "capture.json"
+    with result.open("x") as stream:
+        json.dump(value, stream, sort_keys=True, indent=2)
+        stream.write("\n")
+    require(prior_path.read_bytes() == prior_raw and git(root, "rev-parse", "HEAD").decode().strip() == head,
+            "Original failed source/receipt changed during capture")
+    return {"status": STATUS, "manifest": result.relative_to(root).as_posix(), "sha256": digest(result),
+            "prior_build_sha256": value["prior_build"]["sha256"],
+            "prepared_entries": len(inventory), "retained_evidence_entries": len(saved),
+            "app_build_accepted": False, "runtime_accepted": False}
+
+
+def inspect(root, manifest, expected_sha256, config, report, admission):
+    root = Path(root).resolve(strict=True)
+    path = owned(root, manifest)
+    require(manifest.startswith("build/") and re.fullmatch(r"[a-f0-9]{64}", expected_sha256 or "")
+            and digest(path) == expected_sha256, "Retained preparation manifest identity changed")
+    value = json.loads(path.read_bytes())
+    require(value.get("schema") == SCHEMA and value.get("status") == STATUS
+            and value.get("root") == str(root) and value.get("helper_sha256") == digest(__file__)
+            and value.get("app_build_accepted") is False and value.get("runtime_accepted") is False,
+            "Unsupported or relocated failed-preparation capture")
+    warm, prepared, sdk = modules(root)
+    require(value.get("input_roots") == warm["INPUT_ROOTS"], "Retained preparation membership changed")
+    prior_path = owned(root, value["prior_build"]["path"])
+    require(digest(prior_path) == value["prior_build"]["sha256"], "Original failed receipt changed")
+    prior = json.loads(prior_path.read_bytes())
+    require(failed_compilation(prior) == value["compiler_command"]
+            and prior["checkout_sha"] == value["captured_checkout_sha"],
+            "Original compiler/source receipt changed")
+    require(value["sdk_admission_path"] == admission, "Original SDK admission route changed")
+    stable_configuration(value["prior_configuration"], config)
+    require(warm["canonical_project"](root) == value["canonical_project"], "Canonical project changed")
+    for name, expected in value["preparation_producers"].items():
+        require(digest(owned(root, name)) == expected
+                and (root / name).read_bytes() == git(root, "show", "HEAD:" + name),
+                "Original preparation producer changed: " + name)
+    require(original_functions(owned(root, HQ).read_bytes()) == value["original_hq_functions"],
+            "Original preparation/compiler/post-build functions changed")
+    require(owned(root, HQ).read_bytes() == git(root, "show", "HEAD:" + HQ),
+            "HQ retry entrypoint is not committed")
+    require(report["checkout_sha"] == git(root, "rev-parse", "HEAD").decode().strip(),
+            "Current source checkout changed")
+    subprocess.run(["git", "merge-base", "--is-ancestor", prior["application_source_sha"],
+                    config["application_source_sha"]], cwd=root, check=True)
+    changed = git(root, "diff", "--name-only", prior["checkout_sha"], "HEAD", "--", "Vendor").decode().splitlines()
+    regenerate_bundle = approved_vendor_delta(changed, report.get("embedded_bundle_build", {}))
+    warm["compare_inventory"](value["evidence_inventory"],
+        warm["inventory"](root, [value["prior_evidence"]]))
+    warm["compare_inventory"](value["prepared_inventory"], warm["inventory"](root, value["input_roots"]))
+    require(value["toolchain"] == warm["toolchain"](), "Original toolchain or macro authorization changed")
+    sdk["require_unchanged"](root, prior["original_editor_distribution"])
+    require(prior["package_pins"] == report["package_pins"] and prior["hanlin_gitlink"] == report["hanlin_gitlink"],
+            "Original dependency identity changed")
+    return value, prior, regenerate_bundle
+
+
+def admit(root, manifest, expected_sha256, config, report, out, admission):
+    root = Path(root).resolve(strict=True)
+    require(Path(out) == root / EVIDENCE, "Retry must retain the original build/evidence layout")
+    value, prior, regenerate_bundle = inspect(root, manifest, expected_sha256, config, report, admission)
+    preserved = owned(root, value["prior_evidence"])
+    current_witness = root / EVIDENCE / "generated-expo-provider-generation.json"
+    historical_witness = current_witness.with_name("generated-expo-provider-generation.before-retry-" +
+                                                 expected_sha256[:12] + ".json")
+    require(not historical_witness.exists() and current_witness.is_file(),
+            "This capture has already started its compiler retry")
+    require(current_witness.read_bytes() == (preserved / current_witness.name).read_bytes(),
+            "Original generation witness changed after capture")
+    baseline = (preserved / "generated-Maktabah-project.pbxproj").read_bytes()
+    require(hashlib.sha256(baseline).hexdigest() ==
+            prior["prepared_native_host_source"]["outputs"]["Maktabah.xcodeproj/project.pbxproj"]["sha256"],
+            "Original pre-SDK CocoaPods project changed")
+    generation = json.loads((preserved / "generated-expo-provider-generation.json").read_bytes())
+    provider_inputs = {}
+    for row in generation["targets"]:
+        raw = base64.b64decode(row["before_base64"], validate=True)
+        require(hashlib.sha256(raw).hexdigest() == row["before_sha256"]
+                and digest(owned(root, row["provider_path"])) == row["after_sha256"],
+                "Original bootstrap/provider witness changed")
+        provider_inputs[row["provider_path"]] = raw
+    original_bundle = None
+    if regenerate_bundle:
+        items = [row for row in config["artifacts"] if "tar" not in row]
+        require(len(items) == 1, "Original resource artifact identity is ambiguous")
+        item = items[0]
+        archive = owned(root, EVIDENCE + "/inputs/" + str(item["id"]) + ".zip")
+        require(digest(archive) == item["sha256"], "Original resource archive changed")
+        with zipfile.ZipFile(archive) as packed:
+            matches = [entry for entry in packed.infolist() if entry.filename == "build/jsbundle/main.jsbundle"]
+            require(len(matches) == 1, "Original resource archive lost its exact bundle")
+            original_bundle = packed.read(matches[0])
+        require(hashlib.sha256(original_bundle).hexdigest() == config["resource_bundle_sha256"],
+                "Original baseline bundle member changed")
+    # All retained bytes and current inputs have been verified before mutation.
+    # Restore only exact original producer inputs, never synthesized substitutes.
+    current_witness.rename(historical_witness)
+    (root / "Maktabah.xcodeproj/project.pbxproj").write_bytes(baseline)
+    for name, raw in provider_inputs.items():
+        owned(root, name).write_bytes(raw)
+    for key in COPY_FIELDS:
+        if key in prior:
+            report[key] = copy.deepcopy(prior[key])
+    report["native_context"].pop("pre_original_editor_project_sha256", None)
+    report["native_context"]["generated_project_sha256"] = hashlib.sha256(baseline).hexdigest()
+    if original_bundle is not None:
+        owned(root, "build/jsbundle/main.jsbundle").write_bytes(original_bundle)
+    else:
+        report["embedded_bundle_build"] = copy.deepcopy(prior["embedded_bundle_build"])
+    report["prepared_compiler_retry"] = {
+        "manifest": manifest, "manifest_sha256": expected_sha256,
+        "prior_build": value["prior_build"], "prior_status": prior["status"],
+        "prior_checkout_sha": prior["checkout_sha"], "current_checkout_sha": report["checkout_sha"],
+        "original_preparation_only": True, "prior_app_build_accepted": False,
+        "regenerate_original_expo_targets": len(generation["targets"]),
+        "regenerate_reviewed_embedded_bundle": regenerate_bundle,
+        "pod_install_repeated": False, "package_resolution_repeated": False,
+        "original_sdk_admission_required": True, "native_build_skipped": False}
+    return {"value": value, "regenerate_bundle": regenerate_bundle}
+
+
+def validate_command(admission, command):
+    require(command == admission["value"]["compiler_command"],
+            "Compiler retry changed the original native invocation or acceptance profile")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(__doc__)
+    parser.add_argument("command", choices=["capture"])
+    parser.add_argument("--root", type=Path, required=True)
+    parser.add_argument("--output", required=True)
+    args = parser.parse_args()
+    print(json.dumps(capture(args.root, args.output), indent=2))

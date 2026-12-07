@@ -1,0 +1,15 @@
+{
+  "created_at": "2026-12-07T13:16:11.374849+00:00",
+  "capture_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq11-preserved-9227dcfc01/capture.json",
+  "capture_sha256": "52cf28a5c2bd149f5a7b67f3cd24929ba6a698a7ea12fbd8ff499f732a7fc843",
+  "helper_sha256": "732074c51c7319cd515a94c8175f3f2f20d78200e4d84c235a26abde9c677bd7",
+  "prior_build": {
+    "path": "build/hq11-preserved-9227dcfc01/hq-evidence/result.json",
+    "sha256": "3aefdbf65ac6e45ea4812961a7b518055c335e5c43814d8c68dfc9c24849dfd0"
+  },
+  "prepared_entries": 118834,
+  "retained_evidence_entries": 673,
+  "original_failure_preserved": true,
+  "app_build_accepted": false,
+  "runtime_accepted": false
+}

@@ -1,0 +1,11 @@
+{
+  "exit_code": 0,
+  "finished_at": "2026-12-07T13:25:00.089944+00:00",
+  "files": {
+    "Scripts/CI/prepared_compile_retry.py": "4ae5cc0020f0bf3ca0d41ddd75270b97e904297172401c0d16db979507a3a41a",
+    "Scripts/CI/hq-stage2-focused-apple.py": "4cecf0ccce838b58794d75975ee0172b56dfbb356cf1d435f932537899e2bb78",
+    "Scripts/CI/reviewed_selected15_vendor.py": "e27ac3d9e1bb2ebc12864f4eb65f62ef82acd20cea5deb0ca48f7c299337e9f3",
+    "Scripts/CI/test_prepared_compile_retry.py": "0c96f84d638c32bba30913e968fe42ddbcc86bbab2212d104a153a0130a5134f"
+  },
+  "scope": "10 original retry admission/provenance controls; no app execution"
+}

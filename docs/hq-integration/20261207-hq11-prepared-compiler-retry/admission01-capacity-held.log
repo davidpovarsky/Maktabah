@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/hq11-retry-admission01/supervise.py", line 15, in <module>
+    assert free>=own+margin+growth,('Original auxiliary capacity blocked',free,own+margin+growth)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('Original auxiliary capacity blocked', 6852104192, 8053063680)

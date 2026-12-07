@@ -1,0 +1,10 @@
+swift-driver version: 1.168.6 {
+  "status": "ORIGINAL_PREPARATION_CAPTURED_AFTER_COMPILER_FAILURE",
+  "manifest": "build/hq11-preserved-9227dcfc01/capture.json",
+  "sha256": "52cf28a5c2bd149f5a7b67f3cd24929ba6a698a7ea12fbd8ff499f732a7fc843",
+  "prior_build_sha256": "3aefdbf65ac6e45ea4812961a7b518055c335e5c43814d8c68dfc9c24849dfd0",
+  "prepared_entries": 118834,
+  "retained_evidence_entries": 673,
+  "app_build_accepted": false,
+  "runtime_accepted": false
+}
