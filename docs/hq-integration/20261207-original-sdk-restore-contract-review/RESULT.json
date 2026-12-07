@@ -1,0 +1,63 @@
+{
+  "schema": "otzaria.original-sdk-restore-contract-review/1",
+  "at": "2026-12-07T16:16:01.640321+00:00",
+  "reviewer": "/root",
+  "scope": "Read-only original source and two authenticated metadata manifests; no helper import/execution, graphbodyre-scan, archiveget, source/cachewrite or physicalprovenancechange",
+  "inputs": [
+    {
+      "original_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/failed-export-sharing-20261206/restore_failed_export_v1.py",
+      "retained_path": "original-inputs/restore_failed_export_v1.py",
+      "bytes": 5656,
+      "sha256": "71f618de6aa7f3bf3008970a548950b583f4a7fc4e5d11681c3bb5cfac46260c"
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/failed-export-sharing-20261206/metadata_observer_v2.py",
+      "retained_path": "original-inputs/metadata_observer_v2.py",
+      "bytes": 3239,
+      "sha256": "f6ce8d684f0e073509868714565910353e1c972e388509cd7cd8a899c3c2b729"
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/failed-export-sharing-20261206/archive_failed_export_v3.py",
+      "retained_path": "original-inputs/archive_failed_export_v3.py",
+      "bytes": 6089,
+      "sha256": "3cd5e9da2f47bc8f6f3ab03a2663b904fffd0c5d068980a9e05333c1343cfcf3"
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-package-cache-control/Tools/OriginalEditor/ApplicationRelease/application_postbuild_input.py",
+      "retained_path": "original-inputs/application_postbuild_input.py",
+      "bytes": 15376,
+      "sha256": "d5edb3e0b108be447d1c422dfa1cc5fb3f134f16784503366f0e5cdb4ce55878"
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/docs/hq-integration/20261207-sdk-release-custody-recovery/RECOVERY-OBSERVATION.json",
+      "retained_path": "original-inputs/RECOVERY-OBSERVATION.json",
+      "bytes": 20156,
+      "sha256": "f5fcb54d186177193d350be244db03c0ad8c5c36e99abb416fa6b1c2506641bd"
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/failed-export-sharing-20261206/E3-metadata-restore03/RESULT.json",
+      "retained_path": "original-inputs/E3-METADATA-RESTORE03-RESULT.json",
+      "bytes": 1112,
+      "sha256": "b19033db2cdcebbc97ce468d8e02abd84afb647dfe3ab3c21da3096a0dc901c6"
+    }
+  ],
+  "verdict": "NO_EXISTING_MISSING_COMPILER_GRAPH_RESTORE_ROUTE_IN_REVIEWED_E3_E4_HELPERS",
+  "required_compiler_inputs": 12,
+  "required_graph_byte_matches_in_E3": 0,
+  "required_graph_byte_matches_in_E4": 0,
+  "required_graph_count": 11,
+  "module_byte_matches_in_each_archive": 1,
+  "module_original_mtime_matches": false,
+  "original_helper_requires_live_source_snapshot_equal": true,
+  "original_restore_replacement_permitted": false,
+  "existing_restore_destination_already_used": true,
+  "partial_exports_include_raw_evidence": false,
+  "conclusions": [
+    "The exact original restore is separate-copy validation against still-live original source, followed by snapshot(source)==the authenticated manifest. It cannot qualify a missing originalsource.",
+    "E3 and E4 preserve9475/9477 partialdistributionfiles, expressly excluding raw evidence; neither metadata manifest contains any of the11 requiredsymbolgraph SHA256values. Only theexportedmodulebytesmatch, with a differentoriginalcompiler mtime.",
+    "Original application_postbuild_input.verify_files requires exactnonaliasedproducer-derived-preservedquarantine and eachoriginalsize/mtime_ns/sha256. Exportedbyteequality alone doesnot satisfy it.",
+    "Do not downloadE3/E4 to solve thiscompilergraphgap. An authentic originalgraphrestorecontract or a newlyqualified originalproducercohort is required; no alternativecache/timestamp reconstruction is admitted."
+  ],
+  "native_acceptance": false,
+  "original_owner_request": "Asana1221243608698965 onG7 1221057340948111"
+}

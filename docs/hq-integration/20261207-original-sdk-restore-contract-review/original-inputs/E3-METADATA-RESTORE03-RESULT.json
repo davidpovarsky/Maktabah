@@ -1,0 +1,22 @@
+{
+  "all_original_inodes_unchanged": true,
+  "complete_bytes_and_metadata_match": true,
+  "directory_birthtimes": 598,
+  "file_birthtimes": 8832,
+  "finished": "2026-12-06T02:48:07.400048+00:00",
+  "free_after": 14675185664,
+  "free_before": 14683156480,
+  "growth_budget_bytes": 134217728,
+  "lease": "/Users/m1/.local/state/mac-storage/leases/ba8ce4f88c6639ded831f189.json",
+  "manifest_sha256": "b9fe55dda4bb8ce15ecd9d5329507d5670282e4e4ea4d9e293d17f8d876bfc8d",
+  "original_get_sha256": "744d46a85daa84a48846614895fbaf231fdf2a4b403efe48895bce5f42316e5a",
+  "replacement_permitted": false,
+  "requires_e4_verified_archive_and_restore": true,
+  "restore_complete": true,
+  "restored_birthtime_entries": 9430,
+  "restored_copy": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/failed-export-sharing-20261206/E3-restore01/restored/distribution-postbuild01-partial-preserved",
+  "restored_manifest_sha256": "a3b48741ccc066f53b2744d4d2c80405167e8aec1365935dd69fe5b2af39ad76",
+  "source_changed": false,
+  "started": "2026-12-06T02:47:56.503278+00:00",
+  "status": "ENCRYPTED_FRESH_GET_FULL_METADATA_RESTORE_PASS"
+}

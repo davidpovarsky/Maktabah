@@ -1,0 +1,134 @@
+{
+  "at": "2026-12-07T16:13:31.946903+00:00",
+  "manifests": [
+    {
+      "archive": "E3",
+      "compiler_input_matches": [
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@Cache.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@Combine.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@CoreFoundation.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@Foundation.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@ProtobufMessages.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@SecureService.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@Services.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@SwiftUI.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@SwiftUICore.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@UIKit.symbols.json"
+        },
+        {
+          "byte_matches": [
+            {
+              "bytes": 19220284,
+              "mtime_ns_matches": false,
+              "path": "Frameworks/AnytypeOriginalEditor.framework/Modules/AnytypeOriginalEditor.swiftmodule/arm64-apple-ios-simulator.swiftmodule"
+            }
+          ],
+          "original": "AnytypeOriginalEditor.swiftmodule"
+        }
+      ],
+      "files": 9475,
+      "manifest": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/failed-export-sharing-20261206/E3-archive02/physical-before.json",
+      "original_scope": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/distribution-postbuild01-partial-preserved",
+      "raw_evidence_paths_included": false,
+      "sha256": "b9fe55dda4bb8ce15ecd9d5329507d5670282e4e4ea4d9e293d17f8d876bfc8d"
+    },
+    {
+      "archive": "E4",
+      "compiler_input_matches": [
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@Cache.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@Combine.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@CoreFoundation.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@Foundation.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@ProtobufMessages.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@SecureService.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@Services.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@SwiftUI.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@SwiftUICore.symbols.json"
+        },
+        {
+          "byte_matches": [],
+          "original": "AnytypeOriginalEditor@UIKit.symbols.json"
+        },
+        {
+          "byte_matches": [
+            {
+              "bytes": 19220284,
+              "mtime_ns_matches": false,
+              "path": "Frameworks/AnytypeOriginalEditor.framework/Modules/AnytypeOriginalEditor.swiftmodule/arm64-apple-ios-simulator.swiftmodule"
+            }
+          ],
+          "original": "AnytypeOriginalEditor.swiftmodule"
+        }
+      ],
+      "files": 9477,
+      "manifest": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/failed-export-sharing-20261206/E4-archive02/physical-before.json",
+      "original_scope": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-debug02-work/distribution-postbuild02-partial-preserved",
+      "raw_evidence_paths_included": false,
+      "sha256": "3cfb48065e9f79b0afef105f33baef1119aff727121ee7161cd7c8a6c742efb8"
+    }
+  ],
+  "read_only": true
+}
