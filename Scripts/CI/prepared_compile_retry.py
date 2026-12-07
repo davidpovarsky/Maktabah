@@ -15,6 +15,7 @@ import os
 from pathlib import Path
 import re
 import runpy
+import signal
 import subprocess
 import sys
 import zipfile
@@ -245,8 +246,10 @@ def generated_preflight_custody(root, manifest, expected_sha256, value, prior, p
     receipt = custody / "CUSTODY.json"
 
     def save():
-        temporary = receipt.with_name("CUSTODY.tmp")
-        temporary.write_text(json.dumps(state, indent=2) + "\n")
+        owned(root, receipt.relative_to(root).as_posix(), exists=False)
+        temporary = owned(root, receipt.with_name("CUSTODY.tmp").relative_to(root).as_posix(), exists=False)
+        with temporary.open("x") as stream:
+            stream.write(json.dumps(state, indent=2) + "\n")
         temporary.replace(receipt)
 
     def identity(path):
@@ -278,6 +281,8 @@ def generated_preflight_custody(root, manifest, expected_sha256, value, prior, p
                 temporary = custody / (str(index) + ".canonical")
                 with temporary.open("xb") as stream:
                     stream.write(canonical)
+                row["canonical_identity"] = identity(temporary)
+                save()
                 temporary.replace(path)
         state["status"] = "ORIGINAL_CLEAN_SOURCE_PREFLIGHT_RUNNING"
         save()
@@ -286,37 +291,44 @@ def generated_preflight_custody(root, manifest, expected_sha256, value, prior, p
         state["original_preflight_passed"] = True
         return result
     finally:
-        errors = []
-        for row in reversed(rows):
-            try:
-                path = root / row["path"]
-                held = custody / row["held"]
-                if not held.exists():
-                    require(not row.get("held_complete") and identity(path) == row["original"],
-                            "An original generated output lost its custody identity")
+        # The original supervisor uses SIGINT for a bounded cancellation. Defer
+        # it only across the seven-file restoration, then restore the original
+        # signal mask so cancellation propagates after custody is recorded.
+        prior_mask = signal.pthread_sigmask(signal.SIG_BLOCK, {signal.SIGINT})
+        try:
+            errors = []
+            for row in reversed(rows):
+                try:
+                    path = owned(root, row["path"], exists=False)
+                    held = owned(root, (custody / row["held"]).relative_to(root).as_posix(), exists=False)
+                    if not held.exists():
+                        require(not row.get("held_complete") and identity(path) == row["original"],
+                                "An original generated output lost its custody identity")
+                        row["restored"] = True
+                        save()
+                        continue
+                    require(identity(held) == row["original"], "Original held generated output changed")
+                    if "canonical_sha256" in row:
+                        require(not path.is_symlink() and (not path.exists()
+                                or (path.is_file() and identity(path) == row.get("canonical_identity"))),
+                                "Original preflight replaced or changed its temporary canonical source")
+                    else:
+                        require(not path.exists() and not path.is_symlink(),
+                                "Original preflight unexpectedly created a held generated output")
+                    held.replace(path)
+                    require(identity(path) == row["original"], "Original generated output did not restore exactly")
                     row["restored"] = True
                     save()
-                    continue
-                require(identity(held) == row["original"], "Original held generated output changed")
-                if "canonical_sha256" in row:
-                    require(not path.is_symlink() and (not path.exists()
-                            or (path.is_file() and digest(path) == row["canonical_sha256"])),
-                            "Original preflight changed its temporary canonical source")
-                else:
-                    require(not path.exists() and not path.is_symlink(),
-                            "Original preflight unexpectedly created a held generated output")
-                held.replace(path)
-                require(identity(path) == row["original"], "Original generated output did not restore exactly")
-                row["restored"] = True
-                save()
-            except Exception as error:
-                errors.append({"path": row["path"], "error": str(error)})
-        state["status"] = ("ORIGINAL_GENERATED_OUTPUTS_RESTORED" if not errors
-                           else "ORIGINAL_OUTPUTS_RETAINED_RESTORATION_BLOCKED")
-        state["all_original_outputs_restored"] = all(row["restored"] for row in rows)
-        state["restoration_errors"] = errors
-        save()
-        require(not errors, "Generated-output restoration blocked; originals retained in " + str(custody))
+                except Exception as error:
+                    errors.append({"path": row["path"], "error": str(error)})
+            state["status"] = ("ORIGINAL_GENERATED_OUTPUTS_RESTORED" if not errors
+                               else "ORIGINAL_OUTPUTS_RETAINED_RESTORATION_BLOCKED")
+            state["all_original_outputs_restored"] = all(row["restored"] for row in rows)
+            state["restoration_errors"] = errors
+            save()
+            require(not errors, "Generated-output restoration blocked; originals retained in " + str(custody))
+        finally:
+            signal.pthread_sigmask(signal.SIG_SETMASK, prior_mask)
 
 
 def inspect(root, manifest, expected_sha256, config, report, admission):

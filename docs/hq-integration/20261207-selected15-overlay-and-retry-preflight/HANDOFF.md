@@ -3,7 +3,7 @@
 ## Status
 
 This is a source-only continuation proposal. The eight new overlay controls
-and seven new physical-filesystem custody controls are prepared but **NOT_RUN**.
+and eleven new physical-filesystem custody controls are prepared but **NOT_RUN**.
 The existing ten retry controls passed for published36fb before these edits; that
 result is historical and does not qualify the new helper.
 
@@ -78,7 +78,7 @@ On success, failure or a handled interrupt it restores the original files by
 rename, checking inode/device/mode/owner/size/mtime/hash identities. If another
 writer creates a foreign replacement, that file is preserved, the original is
 retained in custody, all other recoverable outputs are restored, and admission
-fails with an explicit retained-restoration receipt. No existing custody
+fails with an explicit retained-restoration receipt. The temporary canonical file also has a recorded physical identity; identical bytes alone never authorize overwriting a foreign inode or changed metadata. Both target and held ancestry are revalidated immediately before restoration. SIGINT is deferred only across restoration and its receipt, then the original mask is restored so cancellation propagates. No existing custody
 directory can be reused or overwritten. A hard process termination may leave
 the original files in that recorded custody directory; preserve the receipt and
 restore from its exact recorded identities under the original exclusive lease
@@ -93,9 +93,9 @@ Do not rewrite or repeatedly recapture the historical evidence.
 ## Verification and next action
 
 Source edits were parsed during editing and whitespace-reviewed. No execution of
-the15 new controls has occurred. Once original capacity admission passes:
+the19 new controls has occurred. Once original capacity admission passes:
 
-1. Run test_prepared_compile_retry.py (the10 original controls plus7 custody controls).
+1. Run test_prepared_compile_retry.py (the10 original controls plus11 custody controls).
 2. Run test_reviewed_selected15_overlay.py (8 small controls using actual original/adopted
    Git objects, negative tree/reference/SDK/acceptance cases and original ordered provenance).
 3. Independently review and integrate the exact commits. Freeze the product source
@@ -116,3 +116,7 @@ SHA-2563aefdbf65ac6e45ea4812961a7b518055c335e5c43814d8c68dfc9c24849dfd0.
 Its simulator-build-for-testing.log is19,886,895bytes,
 SHA-256d1b10b10fbc6c47eee5ecbda9a3d3b527ac6e54aa75c5158de39421807bf79a9.
 Both were directly rehashed unchanged during this source-only review.
+
+## Independent custody review
+
+Reader reviewed the exact revised helperb8b4eed1934cfe74493cb089ea76f00670f1915e5cd363c971a2051df1af4faf and tests2ce4374e4ebf5a1df626264e70f0874b83d654801456ef4b6594a9c4fa59c384, with no remaining scoped source blocker. This is source-review acceptance only; actual21 retry/custody and8 overlay controls remain pending in this receipt. Both Mac capacities recovered externally; no cleanup is attributed to this worker. GCP was inspected read-only, with no staged test repo or test run.

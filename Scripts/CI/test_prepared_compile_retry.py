@@ -5,6 +5,7 @@ import copy
 import hashlib
 import json
 import os
+import signal
 import importlib.util
 from pathlib import Path
 import subprocess
@@ -312,6 +313,87 @@ class GeneratedCustodyTests(unittest.TestCase):
             self.invoke(lambda: self.fail("Duplicate capture cannot run original gate"))
         self.assertRestored()
         self.assertEqual(self.record(), receipt)
+
+    def assertBlockedOriginalRetained(self, altered, foreign_identity):
+        self.assertEqual(self.identity(self.root / altered), foreign_identity)
+        receipt = self.record()
+        self.assertFalse(receipt["all_original_outputs_restored"])
+        row = next(item for item in receipt["rows"] if item["path"] == altered)
+        held = self.root / R.EVIDENCE / ("preflight-custody-" + self.capture_sha[:16]) / row["held"]
+        self.assertEqual(self.identity(held), self.original[altered])
+        self.assertEqual([item["path"] for item in receipt["restoration_errors"]], [altered])
+        for name in self.prepared["OUTPUTS"]:
+            if name != altered:
+                self.assertEqual(self.identity(self.root / name), self.original[name])
+
+    def test_same_byte_foreign_canonical_inode_is_preserved(self):
+        altered = "Source/PrivacyInfo.xcprivacy"
+        observed = {}
+        def original_gate():
+            self.checkCleanSourceView()
+            target = self.root / altered
+            replacement = self.root / "build/foreign-canonical-file"
+            replacement.write_bytes(target.read_bytes())
+            replacement.replace(target)
+            observed["identity"] = self.identity(target)
+        with self.assertRaisesRegex(RuntimeError, "Generated-output restoration blocked"):
+            self.invoke(original_gate)
+        self.assertBlockedOriginalRetained(altered, observed["identity"])
+
+    def test_foreign_canonical_metadata_change_is_preserved(self):
+        altered = "Source/PrivacyInfo.xcprivacy"
+        observed = {}
+        def original_gate():
+            self.checkCleanSourceView()
+            target = self.root / altered
+            target.chmod(target.stat().st_mode ^ 0o100)
+            observed["identity"] = self.identity(target)
+        with self.assertRaisesRegex(RuntimeError, "Generated-output restoration blocked"):
+            self.invoke(original_gate)
+        self.assertBlockedOriginalRetained(altered, observed["identity"])
+
+    def test_parent_alias_never_restores_into_foreign_directory(self):
+        outside_directory = tempfile.TemporaryDirectory(prefix="otz-foreign-custody-control-")
+        self.addCleanup(outside_directory.cleanup)
+        outside = Path(outside_directory.name).resolve()
+        (outside / "xcshareddata/swiftpm").mkdir(parents=True)
+        (outside / "foreign-marker").write_bytes(b"preserve foreign tree\n")
+        before = sorted(str(path.relative_to(outside)) for path in outside.rglob("*"))
+        def original_gate():
+            self.checkCleanSourceView()
+            parent = self.root / "Maktabah.xcworkspace"
+            parent.rename(self.root / "build/retained-original-workspace")
+            parent.symlink_to(outside, target_is_directory=True)
+        with self.assertRaisesRegex(RuntimeError, "Generated-output restoration blocked"):
+            self.invoke(original_gate)
+        self.assertEqual(sorted(str(path.relative_to(outside)) for path in outside.rglob("*")), before)
+        self.assertEqual((outside / "foreign-marker").read_bytes(), b"preserve foreign tree\n")
+        blocked = [name for name in self.prepared["OUTPUTS"] if name.startswith("Maktabah.xcworkspace/")]
+        receipt = self.record()
+        self.assertEqual(sorted(item["path"] for item in receipt["restoration_errors"]), sorted(blocked))
+        for row in receipt["rows"]:
+            if row["path"] in blocked:
+                held = self.root / R.EVIDENCE / ("preflight-custody-" + self.capture_sha[:16]) / row["held"]
+                self.assertEqual(self.identity(held), self.original[row["path"]])
+            else:
+                self.assertEqual(self.identity(self.root / row["path"]), self.original[row["path"]])
+
+    def test_actual_sigint_during_restoration_propagates_after_all_outputs_restore(self):
+        previous_mask = signal.pthread_sigmask(signal.SIG_BLOCK, set())
+        original_replace = Path.replace
+        interrupted = []
+        def signal_after_first_restore(path, target):
+            result = original_replace(path, target)
+            if path.name == "6" and path.parent.name.startswith("preflight-custody-"):
+                interrupted.append(True)
+                os.kill(os.getpid(), signal.SIGINT)
+            return result
+        with mock.patch.object(Path, "replace", signal_after_first_restore):
+            with self.assertRaises(KeyboardInterrupt):
+                self.invoke(lambda: None)
+        self.assertEqual(interrupted, [True])
+        self.assertRestored()
+        self.assertEqual(signal.pthread_sigmask(signal.SIG_BLOCK, set()), previous_mask)
 
 
 if __name__ == "__main__":
