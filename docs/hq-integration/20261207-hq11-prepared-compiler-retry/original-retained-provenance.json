@@ -1,0 +1,24 @@
+{
+  "started_at": "2026-12-07T12:56:54.429962+00:00",
+  "scope": "READ_ONLY_ORIGINAL_PREPARED_INPUT_PROVENANCE_NOT_BUILD_ACCEPTANCE",
+  "prior_receipt_sha256": "3aefdbf65ac6e45ea4812961a7b518055c335e5c43814d8c68dfc9c24849dfd0",
+  "checkout_sha": "2bf288ebceb5a6e4e8c2e6818de964462d2ea18e",
+  "prior_status": "FAILED",
+  "app_build_accepted": false,
+  "runtime_accepted": false,
+  "status": "ORIGINAL_PREPARED_PROVENANCE_PASS",
+  "permitted_generated_paths": [
+    " M Maktabah.xcodeproj/project.pbxproj",
+    " M Source/PrivacyInfo.xcprivacy",
+    "?? .xcode.env",
+    "?? .xcode.env.local",
+    "?? Maktabah.xcworkspace/contents.xcworkspacedata",
+    "?? Maktabah.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+    "?? Podfile.lock"
+  ],
+  "actual_source_inputs_verified": 1347,
+  "resolved_package_count": 50,
+  "expo_targets": 6,
+  "finished_at": "2026-12-07T12:56:58.184797+00:00",
+  "prior_receipt_unchanged": true
+}

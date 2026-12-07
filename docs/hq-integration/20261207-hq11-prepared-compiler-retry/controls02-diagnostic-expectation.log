@@ -1,0 +1,22 @@
+test_accepts_only_completed_preparation_with_actual_compiler_failure (__main__.RetryBoundaryTests.test_accepts_only_completed_preparation_with_actual_compiler_failure) ... ok
+test_cli_cannot_resume_without_original_gates (__main__.RetryBoundaryTests.test_cli_cannot_resume_without_original_gates) ... FAIL
+test_original_hq_helpers_and_postbuild_tail_unchanged (__main__.RetryBoundaryTests.test_original_hq_helpers_and_postbuild_tail_unchanged) ... ok
+test_owned_paths_reject_alias_escape_and_noncanonical_names (__main__.RetryBoundaryTests.test_owned_paths_reject_alias_escape_and_noncanonical_names) ... ok
+test_permits_only_reviewed_javascript_overlay_rebuild (__main__.RetryBoundaryTests.test_permits_only_reviewed_javascript_overlay_rebuild) ... ok
+test_rebinds_product_source_without_relabeling_dependency_inputs (__main__.RetryBoundaryTests.test_rebinds_product_source_without_relabeling_dependency_inputs) ... ok
+test_rejects_compiler_signing_profile_or_flag_changes (__main__.RetryBoundaryTests.test_rejects_compiler_signing_profile_or_flag_changes) ... ok
+test_rejects_dependency_artifact_project_drift (__main__.RetryBoundaryTests.test_rejects_dependency_artifact_project_drift) ... ok
+test_rejects_preparation_and_other_command_failures (__main__.RetryBoundaryTests.test_rejects_preparation_and_other_command_failures) ... ok
+
+======================================================================
+FAIL: test_cli_cannot_resume_without_original_gates (__main__.RetryBoundaryTests.test_cli_cannot_resume_without_original_gates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/Scripts/CI/test_prepared_compile_retry.py", line 126, in test_cli_cannot_resume_without_original_gates
+    self.assertIn("Compiler retry requires original SDK admission, original capacity gate", response.stderr)
+AssertionError: 'Compiler retry requires original SDK admission, original capacity gate' not found in 'Traceback (most recent call last):\n  File "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/Scripts/CI/hq-stage2-focused-apple.py", line 1414, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/Scripts/CI/hq-stage2-focused-apple.py", line 1243, in main\n    require(not args.compiler_capacity_plans or\n  File "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/Scripts/CI/hq-stage2-focused-apple.py", line 47, in require\n    raise RuntimeError(message)\nRuntimeError: Compiler capacity wait requires the actual native build route\n'
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.607s
+
+FAILED (failures=1)

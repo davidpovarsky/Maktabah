@@ -1,0 +1,14 @@
+test_accepts_only_completed_preparation_with_actual_compiler_failure (__main__.RetryBoundaryTests.test_accepts_only_completed_preparation_with_actual_compiler_failure) ... ok
+test_cli_cannot_resume_without_original_gates (__main__.RetryBoundaryTests.test_cli_cannot_resume_without_original_gates) ... ok
+test_original_hq_helpers_and_postbuild_tail_unchanged (__main__.RetryBoundaryTests.test_original_hq_helpers_and_postbuild_tail_unchanged) ... ok
+test_owned_paths_reject_alias_escape_and_noncanonical_names (__main__.RetryBoundaryTests.test_owned_paths_reject_alias_escape_and_noncanonical_names) ... ok
+test_permits_only_reviewed_javascript_overlay_rebuild (__main__.RetryBoundaryTests.test_permits_only_reviewed_javascript_overlay_rebuild) ... ok
+test_rebinds_product_source_without_relabeling_dependency_inputs (__main__.RetryBoundaryTests.test_rebinds_product_source_without_relabeling_dependency_inputs) ... ok
+test_rejects_compiler_signing_profile_or_flag_changes (__main__.RetryBoundaryTests.test_rejects_compiler_signing_profile_or_flag_changes) ... ok
+test_rejects_dependency_artifact_project_drift (__main__.RetryBoundaryTests.test_rejects_dependency_artifact_project_drift) ... ok
+test_rejects_preparation_and_other_command_failures (__main__.RetryBoundaryTests.test_rejects_preparation_and_other_command_failures) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.364s
+
+OK

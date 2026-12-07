@@ -1232,6 +1232,9 @@ def main():
     ap.add_argument("--prepared-inputs-manifest",
                     help="Exact local capture from an actual successful prior app/UI-runner build")
     ap.add_argument("--prepared-inputs-sha256", help="Reviewed SHA256 of that immutable capture")
+    ap.add_argument("--prepared-compile-manifest",
+                    help="Exact original preparation capture after a failed native compiler")
+    ap.add_argument("--prepared-compile-sha256", help="Reviewed SHA256 of that failed-preparation capture")
     ap.add_argument("--local-engine-artifacts",
                     help="Directory with exact original Mac-built engine archives; installed frameworks must match")
     ap.add_argument("--compiler-capacity-plans",
@@ -1244,6 +1247,13 @@ def main():
             "Local component artifacts cannot reuse a prior whole-app preparation receipt")
     require(bool(args.prepared_inputs_manifest) == bool(args.prepared_inputs_sha256),
             "Prepared input reuse requires both the capture and its reviewed SHA256")
+    require(bool(args.prepared_compile_manifest) == bool(args.prepared_compile_sha256),
+            "Failed compiler preparation requires its capture and reviewed SHA256")
+    require(not args.prepared_compile_manifest or
+            (args.build_for_testing and args.original_editor_admission and args.compiler_capacity_plans
+             and not args.preflight_only and not args.prepare_inputs_only and not args.prepared_inputs_manifest
+             and not args.original_editor_routes),
+            "Compiler retry requires original SDK admission, original capacity gate and a real Simulator build")
     require(not (args.original_editor_routes and args.original_editor_admission),
             "Select one original SDK admission mechanism")
     require(not args.original_editor_routes or (args.build_for_testing and not args.preflight_only),
@@ -1285,7 +1295,16 @@ def main():
         report["sdk_path"] = capture("xcrun", "--sdk", "iphonesimulator", "--show-sdk-path")
         report["sdk_version"] = capture("xcrun", "--sdk", "iphonesimulator", "--show-sdk-version")
         report["developer_dir"] = os.environ.get("DEVELOPER_DIR") or capture("xcode-select", "-p")
-        if args.prepared_inputs_manifest:
+        compiler_retry = retry_admission = None
+        if args.prepared_compile_manifest:
+            compiler_retry = runpy.run_path(str(ROOT / "Scripts/CI/prepared_compile_retry.py"))
+            retry_admission = compiler_retry["admit"](
+                ROOT, args.prepared_compile_manifest, args.prepared_compile_sha256,
+                config, report, OUT, args.original_editor_admission)
+            prepare_original_hanlin(config, report, verify_only=True, audit_context="prepared-reuse")
+            if retry_admission["regenerate_bundle"]:
+                prepare_matching_embedded_bundle(config, report)
+        elif args.prepared_inputs_manifest:
             prepared = runpy.run_path(str(ROOT / "Scripts/CI/mac-prepared-inputs.py"))
             prepared["admit"](ROOT, args.prepared_inputs_manifest, args.prepared_inputs_sha256, config, report)
             prepare_original_hanlin(config, report, verify_only=True, audit_context="prepared-reuse")
@@ -1295,7 +1314,10 @@ def main():
             restore(config, report)
             rebuild_matching_zayit_framework(report)
             prepare_matching_embedded_bundle(config, report)
-        install_real_pods(report, original_editor=bool(args.original_editor_admission or args.original_editor_routes))
+        if compiler_retry is not None:
+            observe_installed_pods(report, generate_expo=True)
+        else:
+            install_real_pods(report, original_editor=bool(args.original_editor_admission or args.original_editor_routes))
         for framework, header in [("Vendor/OtzariaSearchEngine/OtzariaSearchEngine.xcframework", "otzaria_search_engine.h"),
                                   ("Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework", "maktabah_zayit_search.h")]:
             logged(["bash", "Scripts/CI/verify-xcframework.sh", framework, header], header + ".log", report)
@@ -1303,13 +1325,15 @@ def main():
         common = ["-workspace", "Maktabah.xcworkspace", "-scheme", "Maktabah-iOS", "-clonedSourcePackagesDirPath", "build/SourcePackages"]
         help_text = subprocess.run(["xcodebuild", "-help"], stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True).stdout
         require("-onlyUsePackageVersionsFromResolvedFile" in help_text, "Installed Xcode lacks pinned-only package resolution")
-        logged(["xcodebuild", "-resolvePackageDependencies", *common, "-onlyUsePackageVersionsFromResolvedFile"], "resolve-packages.log", report)
+        if compiler_retry is None:
+            logged(["xcodebuild", "-resolvePackageDependencies", *common, "-onlyUsePackageVersionsFromResolvedFile"], "resolve-packages.log", report)
         lock = ROOT / "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved"
         require(pins(lock) == report["package_pins"], "Xcode changed committed package revisions")
         require(pins(ROOT / "Maktabah.xcworkspace/xcshareddata/swiftpm/Package.resolved") == report["package_pins"], "Workspace changed committed package revisions")
         shutil.copyfile(lock, OUT / "resolved-Package.resolved")
         shutil.copyfile(ROOT / "Maktabah.xcworkspace/xcshareddata/swiftpm/Package.resolved", OUT / "workspace-Package.resolved")
-        relocate_verified_package_alternates(report)
+        if compiler_retry is None:
+            relocate_verified_package_alternates(report)
         verify_actual_sources(report)
         verify_selected_zayit_files(report)
         authorize_pinned_equatable_macro(report)
@@ -1344,6 +1368,8 @@ def main():
                    "RCT_NO_LAUNCH_PACKAGER=1", "SKIP_BUNDLING=1", "FAIL_ON_MISSING_BUNDLE=1"]
         if args.simulator_data_profile:
             command.append("OTZARIA_DEFAULT_DATA_PROFILE=" + args.simulator_data_profile)
+        if compiler_retry is not None:
+            compiler_retry["validate_command"](retry_admission, command)
         if args.compiler_capacity_plans:
             before_capacity_project = digest(ROOT / "Maktabah.xcodeproj/project.pbxproj")
             capacity = runpy.run_path(str(ROOT / "Scripts/CI/compiler_phase_capacity.py"))
