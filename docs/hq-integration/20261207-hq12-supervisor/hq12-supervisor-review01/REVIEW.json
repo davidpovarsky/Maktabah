@@ -1,0 +1,11 @@
+{
+  "scope": "SOURCE_REVIEW_ONLY_NOT_EXECUTED",
+  "original_sha256": "9c0d2b02b350f42c80d83bf4baa91dc417b6796b821bab53eb9ba2110384e8a0",
+  "candidate_sha256": "87b3a4b92d138add5f41fcf2c52a22b37ac9b9dbd145ae0bb96148da41259a92",
+  "diff_sha256": "929621acd6cd8d66f8571c63f68473465f07eb34ea5ba14e5606768a08bf221b",
+  "candidate": "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/hq12-supervisor-review01/supervise-original-hq-debug-app.py",
+  "diff": "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc/build/hq12-supervisor-review01/supervisor.patch",
+  "CI_source_changed": false,
+  "consumer_changed": false,
+  "app_build_executed": false
+}

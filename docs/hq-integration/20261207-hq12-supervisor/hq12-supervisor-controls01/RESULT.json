@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "scope": "HQ12_SUPERVISOR_PHYSICAL_EVIDENCE_AND_OWNED_CHILD_CONTROLS",
+  "finished_at": "2026-12-07T15:05:22.385185+00:00",
+  "seconds": 1.0601404159679078,
+  "exit_code": 0,
+  "unique_controls": 13,
+  "executed_controls": [
+    "test_complete_current_observation_survives_partial_next_row",
+    "test_destination_inserted_at_atomic_move_is_not_overwritten",
+    "test_empty_or_partial_first_observation_waits",
+    "test_existing_custody_is_not_overwritten",
+    "test_foreign_changed_trace_is_preserved_without_mutation",
+    "test_old_checkout_and_changed_plan_do_not_authorize",
+    "test_owned_descendant_is_closed_after_leader_exit",
+    "test_parent_alias_inserted_at_move_cannot_redirect_file",
+    "test_redirected_trace_ancestor_is_rejected",
+    "test_retains_original_trace_exact_inode_and_bytes",
+    "test_same_bytes_foreign_source_at_move_is_retained_and_rejected",
+    "test_sigint_during_popen_is_forwarded_after_registration",
+    "test_sigterm_during_popen_is_forwarded_after_registration"
+  ],
+  "source_hashes": {
+    "supervisor": "8f71bb440245c9e65cdeb58424ed9992665e1772aeb66701e9a1c091e2b139ad",
+    "controls": "53e31be727eb2dea1a2a15c5347c006157f6016019cba7d50cdb944acaca06a1"
+  },
+  "source_unchanged": true,
+  "log_sha256": "6e5f34053a67846023341a21faaabfa01ddd8fbdb02b1946cb0bde62b37e7a0e",
+  "platform": "darwin",
+  "app_build_executed": false,
+  "SDK_compiler_executed": false,
+  "runtime": "NOT_RUN",
+  "old_CI_controls_repeated": false,
+  "shared_primitive_controls_repeated": false
+}

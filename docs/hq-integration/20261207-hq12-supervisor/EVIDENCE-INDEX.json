@@ -1,0 +1,74 @@
+{
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-controls01/RESULT.json": {
+    "bytes": 1543,
+    "sha256": "687a28c0c8acb90ff2630cc04f4bf30289266033843e2a322e228da3b1e18c2b"
+  },
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-controls01/SUPERVISOR-RESULT.json": {
+    "bytes": 1001,
+    "sha256": "1f643fc2eebc59bcadc679def6c5e79df8e67f171adfbb8de98d0e21c8dc2bb4"
+  },
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-controls01/controls.log": {
+    "bytes": 1942,
+    "sha256": "6e5f34053a67846023341a21faaabfa01ddd8fbdb02b1946cb0bde62b37e7a0e"
+  },
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-controls01/run.py": {
+    "bytes": 1764,
+    "sha256": "784456b3b165b6000c28ee94049db1ad580a670f0053dd19c7c1dcde65a27568"
+  },
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-controls01/supervise.py": {
+    "bytes": 2687,
+    "sha256": "6fc15d41aa8160f3816e8061a6d048c21ce3c7c5ac203da48fcd770b41b2b387"
+  },
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-review01/REVIEW.json": {
+    "bytes": 650,
+    "sha256": "d639aebacb5e50bf37d9b1c3e46a94a03d89ee2eae67198bf026a32bc896ff79"
+  },
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-review01/supervise-original-hq-debug-app.py": {
+    "bytes": 13047,
+    "sha256": "87b3a4b92d138add5f41fcf2c52a22b37ac9b9dbd145ae0bb96148da41259a92"
+  },
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-review01/supervisor.patch": {
+    "bytes": 12585,
+    "sha256": "929621acd6cd8d66f8571c63f68473465f07eb34ea5ba14e5606768a08bf221b"
+  },
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-review01/test_supervisor_evidence.py": {
+    "bytes": 4693,
+    "sha256": "f3c2f3ed438cfff148d390dc52c60dfaa638ec215ed92121178e980f752fd992"
+  },
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-review02/LAUNCHER-REVIEW.json": {
+    "bytes": 805,
+    "sha256": "b23b14904a7cc73e55a7e681151ce51db8e12c673d94a7929e25f24875db2168"
+  },
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-review02/REVIEW.json": {
+    "bytes": 758,
+    "sha256": "f710af023ae8ad0e6e8994770a4709fbbe4d6de711e451a6efaa171a2668ccaf"
+  },
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-review02/coordinator-template.py": {
+    "bytes": 6401,
+    "sha256": "03281de83c39b6082ca6605223d8ddcc7cf19fc532962570916221aa5ef1c234"
+  },
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-review02/coordinator.patch": {
+    "bytes": 1100,
+    "sha256": "986d414becc8045004461b32622bb0bac0a92c8a1e03d00406a4b1fd609559b4"
+  },
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-review02/supervise-original-hq-debug-app.py": {
+    "bytes": 22129,
+    "sha256": "8f71bb440245c9e65cdeb58424ed9992665e1772aeb66701e9a1c091e2b139ad"
+  },
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-review02/supervisor-from-87b3.patch": {
+    "bytes": 18016,
+    "sha256": "cfee49b7d751de9e4c566a7941ef9a42fc96feecbd9ace9096c42ff3b333bf8a"
+  },
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-review02/test_supervisor_evidence.py": {
+    "bytes": 11090,
+    "sha256": "53e31be727eb2dea1a2a15c5347c006157f6016019cba7d50cdb944acaca06a1"
+  },
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-review02/wait-for-original-preparation-capacity.py": {
+    "bytes": 7042,
+    "sha256": "7f5567c0472baa03eafbda11ed1641f6c9e9883ccad6cfa36a39edcb8de7be9a"
+  },
+  "docs/hq-integration/20261207-hq12-supervisor/hq12-supervisor-review02/watcher.patch": {
+    "bytes": 5293,
+    "sha256": "b2c647af2dc205d7a2ec0aaac153298b5de613350416de9212b8b9baab3c4eea"
+  }
+}
