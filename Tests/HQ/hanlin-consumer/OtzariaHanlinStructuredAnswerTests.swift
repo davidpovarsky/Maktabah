@@ -255,20 +255,20 @@ final class OtzariaHanlinStructuredAnswerTests: XCTestCase {
         XCTAssertFalse(String(decoding: try JSONEncoder().encode(history), as: UTF8.self).contains("createSurface"))
     }
 
-    private func request(_ values: [String: HanlinJSONValue],
+    private func request(_ values: HanlinObject<HanlinJSONValue>,
                          action: String = "continue_conversation") throws -> HanlinHostInteractionRequest {
         let (_, identity, _, answer) = try fixture()
         return .init(origin: .init(session: identity, runID: UUID(), messageID: answer.id, partID: UUID()),
                      actionID: action, arguments: .object(values))
     }
 
-    private func action(_ message: String = "  הסבר עוד\n") -> [String: HanlinJSONValue] {
+    private func action(_ message: String = "  הסבר עוד\n") -> HanlinObject<HanlinJSONValue> {
         ["name": .string("continue_conversation"), "surfaceId": .string("surface-1"),
          "sourceComponentId": .string("follow-up"), "timestamp": .string("2026-12-07T00:00:00Z"),
          "context": .object(["message": .string(message)])]
     }
 
-    private func projected(_ values: [String: HanlinJSONValue],
+    private func projected(_ values: HanlinObject<HanlinJSONValue>,
                            action: String = "continue_conversation") throws -> String {
         try OtzariaStructuredAnswerBoundary.OtzariaHanlinConversationInteractionSource
             .userMessage(for: request(values, action: action))
@@ -295,7 +295,7 @@ final class OtzariaHanlinStructuredAnswerTests: XCTestCase {
 
     func testRendererEnvelopeRequiresEveryOriginalFieldAndRejectsUnknownRootKeys() async throws {
         for key in ["name", "surfaceId", "sourceComponentId", "timestamp", "context"] {
-            var values = action(); values.removeValue(forKey: key)
+            var values = action(); values[key] = nil
             XCTAssertThrowsError(try projected(values), "Missing \(key)")
         }
         for key in ["name", "surfaceId", "sourceComponentId", "timestamp"] {
