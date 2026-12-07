@@ -1,0 +1,33 @@
+{
+  "status": "FAIL",
+  "exitCode": 1,
+  "product": "3f7d2aa69ca1dc35b32bf8de374ed1198f62e43e",
+  "sdk": "50b69740252c519d46a46ec0e766b17cf25c8064",
+  "expected": [
+    "testCapacityWindowNeverSkipsAnOversizedMiddleRunOrReplaysItPartially",
+    "testChangedRunAddressFailsEvenWhenItsRowWouldExceedCapacity",
+    "testCompleteDecoderCountsAllSegmentsAgainstHostBudget",
+    "testCompleteDecoderPreservesExactHostUTF8Boundary",
+    "testExistingOversizedCanonicalTextPreservesSavedPrefixAndReopensUnavailable",
+    "testForeignNamespaceAndConversationFailBeforeCapacityFallback",
+    "testHostCompleteValidationUsesOriginalIdempotenceAndMessageIdentity",
+    "testMalformedOrderFailsBeforeCapacityFallback",
+    "testMissingCanonicalFramesDoNotConsumeTheOriginalRunBudget",
+    "testOriginal4096FrameFailureAndWholeRecentSuffixThroughActualRestore",
+    "testOriginalAggregateWireBudgetAdmitsWholeSuffixUsingTypedRecord",
+    "testOriginalCompleteDecoderNowRefusesOversizeBeforeReturningAnyCanonicalPart",
+    "testOriginalIdempotentCanonicalReplayCountsOnce",
+    "testOriginalPerMessagePartLimitLeavesWholeAnswerUnavailable",
+    "testOriginalPerMessageTextLimitRemainsAWholeRowBoundary",
+    "testOriginalRunAndMessageLimitRetainsNewest64CompleteAnswers",
+    "testSelectedCanonicalPrefixMismatchStillFailsClosed"
+  ],
+  "passed": [],
+  "PASS": 0,
+  "warnings": [],
+  "unchangedInputs": true,
+  "elapsedSeconds": 19.767571958946064,
+  "logSHA256": "6d3ca10d1ac66bad32186d4e47cfcf76efa315efed5f7cfae3d4cec135a9a536",
+  "sourceSHA256": "f1e90e26b3fb05924146a8f0e32dad8578df9d06609fbb55d3707eaba38a2273",
+  "fullAppOrRendererAcceptance": false
+}

@@ -1,0 +1,149 @@
+{
+  "product": "3f7d2aa69ca1dc35b32bf8de374ed1198f62e43e",
+  "files": {
+    "ACCEPTANCE.json": {
+      "bytes": 9104,
+      "sha256": "62a9f5884f3aea3af4dd39840674c472eb7301bfbcca577cfde6a81a8622c486"
+    },
+    "ARCHIVE-RESULT.json": {
+      "bytes": 1620,
+      "sha256": "b9dd3281b7419d4f47629ce77e360149ce3391a009f075e3e6a5ddfb5831e5c6"
+    },
+    "CAPTURED-PACKAGES.tgz": {
+      "bytes": 398759,
+      "sha256": "e7b2ca4be0a76371fea7d88359a36d431a2d29a2f918c17b1765d163e878c1f4"
+    },
+    "HANDOFF.md": {
+      "bytes": 11499,
+      "sha256": "9989b41b0d3caf1b2e10d8167bc29ccaf316b9801e809760b9999e15ef2d31e4"
+    },
+    "INDEPENDENT-REVIEW.json": {
+      "bytes": 1259,
+      "sha256": "60ed5122b5d03e790723d43fbf98df41ea8a549283bf736e3388af41380cf274"
+    },
+    "LIVE-BUDGET-ROUTE-SOURCES.json": {
+      "bytes": 29075,
+      "sha256": "839f6aa5b32000c607c473db79c093c2fe3395cd858a3788ba12b92dc0b36d96"
+    },
+    "REUSE-PROOF.json": {
+      "bytes": 2726,
+      "sha256": "a25f876520dd760963aa55c16944db047af004cbabeac087a6e89f729015ba68"
+    },
+    "native01/COMMAND.json": {
+      "bytes": 442,
+      "sha256": "d510245a57725ff60062002556b9049c4a95900fbe9d9d243b54af9ad2ef418c"
+    },
+    "native01/INPUTS.json": {
+      "bytes": 44836,
+      "sha256": "f1e90e26b3fb05924146a8f0e32dad8578df9d06609fbb55d3707eaba38a2273"
+    },
+    "native01/PROCESS.json": {
+      "bytes": 536,
+      "sha256": "590ff140b63e70c4614dd0687abb8760598c83c7196e205a0b4318e5db141aab"
+    },
+    "native01/RESULT.json": {
+      "bytes": 1644,
+      "sha256": "c38eef11ee6a5c0c128c7f2f498d800c155c2312917ceec44e1a7d9db45b3cb4"
+    },
+    "native01/native.log.gz": {
+      "bytes": 2781,
+      "sha256": "fa3d1d64a9a96216ca9b57c1e933c946d37dcb3cebd3c0e286a6db4df652e269"
+    },
+    "native01-ADMISSION.json": {
+      "bytes": 692,
+      "sha256": "86302deea6c9c003790e6be8b214dab27b898e5e865087b4c66d3d8d99ea2aac"
+    },
+    "native01-FIXTURE-CORRECTION.json": {
+      "bytes": 644,
+      "sha256": "4b4ec67388a0cc2f2ff8a11250734f0b9bd4216c6bbf38022c4903a6ca8dcd18"
+    },
+    "native01-SUPERVISOR.json": {
+      "bytes": 879,
+      "sha256": "1979cf8bd16a66d4f79a4a40bb1e68981b22fc3dd71a156d2b593dc8ccaa45d3"
+    },
+    "native01-driver.stderr.gz": {
+      "bytes": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    "native01-driver.stdout.gz": {
+      "bytes": 851,
+      "sha256": "63532e867cdd87ef7d6c2411fc9cd0f0a7b0493a2d0dd24fb48879eeb63467e7"
+    },
+    "native02/COMMAND.json": {
+      "bytes": 442,
+      "sha256": "1ecbddc547f1560a4c3611e5ad76d73ac5cc8418c23b8da7752f62aca55601a8"
+    },
+    "native02/INPUTS.json": {
+      "bytes": 45822,
+      "sha256": "73446064c0efd3c72c59df8e5862ebe6ebdf53c60311a141fc7be4e8d638871c"
+    },
+    "native02/PROCESS.json": {
+      "bytes": 536,
+      "sha256": "0ef5292425e197f6810cdba6479c796a5423e7a8be6a15e7d18c2d122f93f14a"
+    },
+    "native02/RESULT.json": {
+      "bytes": 2734,
+      "sha256": "7a4da3f26f65157b94e89b8308a44c6d697f99d84db5633dd5d9dcfd04ba5821"
+    },
+    "native02/native.log.gz": {
+      "bytes": 1524,
+      "sha256": "e518533c1b508fe6f34cca02200582edf5c047fcf8faedd5cbd4d2392a61f8d7"
+    },
+    "native02-ADMISSION.json": {
+      "bytes": 1504,
+      "sha256": "1bf96fde35d261e424376578f9549275a14209082445af3058501a63c0fb58a8"
+    },
+    "native02-FIXTURE-CORRECTION.json": {
+      "bytes": 751,
+      "sha256": "c3909edec6921970e8bcb4349db3c50027dac92d6a10cdb2a6c88d5a895dc184"
+    },
+    "native02-SUPERVISOR.json": {
+      "bytes": 879,
+      "sha256": "b8c24e5dafb74aa9ee0a506af689891ea1ae80be3f88759acc6c27aebe64dc41"
+    },
+    "native02-driver.stderr.gz": {
+      "bytes": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    "native02-driver.stdout.gz": {
+      "bytes": 875,
+      "sha256": "036145b0131f13c63f70af6f1c7ab4c395d7e2edf5011e94b01dfe611d3a5d86"
+    },
+    "native03/COMMAND.json": {
+      "bytes": 474,
+      "sha256": "fa935ed3b6d1bc98773a6daedb1c81fd62667f0003663ac564e630ce4ab979d6"
+    },
+    "native03/INPUTS.json": {
+      "bytes": 44734,
+      "sha256": "847ecf8fea84584daabf4978c8c5e9223e285745ca5bdfe81c6e44d115c24926"
+    },
+    "native03/PROCESS.json": {
+      "bytes": 569,
+      "sha256": "fb57d4d294005c98a5c35ed92b4c84196426b6cc9de9ab2b086087897f17205d"
+    },
+    "native03/RESULT.json": {
+      "bytes": 693,
+      "sha256": "e8ef08e27a30334f263e1a915e69fd6a9227e25945a19ef5b29f742e99268f1b"
+    },
+    "native03/native.log.gz": {
+      "bytes": 754,
+      "sha256": "b83d782995a41405d0a65f8ddff446b3b52ef747e231c02543f31d7d2c1b92cb"
+    },
+    "native03-ADMISSION.json": {
+      "bytes": 692,
+      "sha256": "120216cd3ca9cac7f172c65bfa4d90f21bc1b52c338965e70060362c1c805b4a"
+    },
+    "native03-SUPERVISOR.json": {
+      "bytes": 881,
+      "sha256": "ded380597c27eb62942aa8e524a77995957f1b71ba0751bf4ecd7440f9bd8c88"
+    },
+    "native03-driver.stderr.gz": {
+      "bytes": 20,
+      "sha256": "9ceffb7310338057cfe71a4ae1e2c98d2c485d81cdef906532a801f457a38d64"
+    },
+    "native03-driver.stdout.gz": {
+      "bytes": 397,
+      "sha256": "8f434dfae1dc8bc5cde99f2b66364ff07e8f09864f8e424f4d957736c66af3e5"
+    }
+  }
+}

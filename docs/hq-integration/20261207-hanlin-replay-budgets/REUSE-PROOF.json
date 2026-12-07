@@ -1,0 +1,29 @@
+{
+  "source": "3f7d2aa69ca1dc35b32bf8de374ed1198f62e43e",
+  "unchangedPackageInputs": 78,
+  "totalPackageInputs": 79,
+  "changedInput": "Tests/HanlinReplayBudgetTests/ReplayBudgetTests.swift",
+  "onlyChangedMethod": "testOriginalPerMessageTextLimitRemainsAWholeRowBoundary",
+  "reusedPassedMethods": {
+    "testCapacityWindowNeverSkipsAnOversizedMiddleRunOrReplaysItPartially": "67faaa86b790c11edeb3852c80995af97d3f72b2215c9cb3695ecbe3becd8d01",
+    "testChangedRunAddressFailsEvenWhenItsRowWouldExceedCapacity": "8a55c5cc23ad5fdbb6e9592941dae57328732f865cc3bb701b1385f0c6273b33",
+    "testCompleteDecoderCountsAllSegmentsAgainstHostBudget": "e80a34b31fde9f5dbca9656a36a9881b908b0894e8b9ab75c8e7c554f43496be",
+    "testCompleteDecoderPreservesExactHostUTF8Boundary": "772b7a5caf50595799ca19f8fdf4ed092d7e78879057bcb9234877917ab98b4c",
+    "testExistingOversizedCanonicalTextPreservesSavedPrefixAndReopensUnavailable": "4cc3e57dcd2353d4ed038201ed923327de6e7ea530baaa9cd6f4bbc8c7785150",
+    "testForeignNamespaceAndConversationFailBeforeCapacityFallback": "80259755a74912c20589bb26478fe48118ca635a4dc53b29dbecdeff5309ded6",
+    "testHostCompleteValidationUsesOriginalIdempotenceAndMessageIdentity": "c6de5c8f7fb088bfc8b46fbaffdff6fe2718bb329bbbfeb4af4d077525d09f94",
+    "testMalformedOrderFailsBeforeCapacityFallback": "20af1ade651e7c1252de9a154bf6875c24c83cc0eea704245bc5148fa97721b3",
+    "testMissingCanonicalFramesDoNotConsumeTheOriginalRunBudget": "110856517c8d0f0cc96debf10395c25cd4dee72292b98e3b9349dadea9459389",
+    "testOriginal4096FrameFailureAndWholeRecentSuffixThroughActualRestore": "66705f0731e418c397303ffc303fcf668780233743340d12552835454261ec2f",
+    "testOriginalAggregateWireBudgetAdmitsWholeSuffixUsingTypedRecord": "986ca9e417d1c1b91683d77134e98154501af856b9d7e4ae00c88f07447c2cca",
+    "testOriginalCompleteDecoderNowRefusesOversizeBeforeReturningAnyCanonicalPart": "05ffa47ed52302b6beb2f0f49207a869b458114dce38bed1838828796c7af1ef",
+    "testOriginalIdempotentCanonicalReplayCountsOnce": "f0430860094266477f07c7f754c826cf2fa585abeaa5b6a118eda3151fc4038b",
+    "testOriginalPerMessagePartLimitLeavesWholeAnswerUnavailable": "9f2571adb4fa4659a6bbfdb145e91287e5995bd2b086d15d477f43c2dd1bd78a",
+    "testOriginalRunAndMessageLimitRetainsNewest64CompleteAnswers": "6ecfaf9d0a797d3fde9ab7b740e0141b8e5eaaf9bff462172d72253f0ddf5ef2",
+    "testSelectedCanonicalPrefixMismatchStillFailsClosed": "e0ba93d6dfe8167699ed7b46b6d29123d8e58a757187d6b8143d3cbdb44902cc"
+  },
+  "uniqueAccepted": 17,
+  "allExpectedAccepted": true,
+  "native02InputsSHA256": "73446064c0efd3c72c59df8e5862ebe6ebdf53c60311a141fc7be4e8d638871c",
+  "native03InputsSHA256": "847ecf8fea84584daabf4978c8c5e9223e285745ca5bdfe81c6e44d115c24926"
+}

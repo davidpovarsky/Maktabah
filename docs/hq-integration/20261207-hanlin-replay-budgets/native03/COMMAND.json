@@ -1,0 +1,16 @@
+[
+  "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift",
+  "test",
+  "--package-path",
+  "/Users/m1/builds/otz-hanlin-replay-budgets-9227dcfc/native03/package",
+  "--scratch-path",
+  "/Users/m1/builds/otz-hanlin-replay-budgets-9227dcfc/native03/build",
+  "-j",
+  "2",
+  "-Xswiftc",
+  "-strict-concurrency=complete",
+  "-Xswiftc",
+  "-warnings-as-errors",
+  "--filter",
+  "testOriginalPerMessageTextLimitRemainsAWholeRowBoundary"
+]
