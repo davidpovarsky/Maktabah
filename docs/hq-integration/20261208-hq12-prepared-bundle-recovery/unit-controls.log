@@ -1,0 +1,12 @@
+test_actual_original_metro_argv_and_log (__main__.OriginalProducerControls.test_actual_original_metro_argv_and_log) ... ok
+test_all_original_hq_functions_preserved (__main__.OriginalProducerControls.test_all_original_hq_functions_preserved) ... ok
+test_original_producer_drift_is_rejected (__main__.OriginalProducerControls.test_original_producer_drift_is_rejected) ... ok
+test_interruption_preserves_failure_and_propagates (__main__.PreparedPhaseMechanicalControls.test_interruption_preserves_failure_and_propagates) ... ok
+test_original_producer_failure_remains_failure (__main__.PreparedPhaseMechanicalControls.test_original_producer_failure_remains_failure) ... ok
+test_physical_source_drift_after_producer_is_rejected (__main__.PreparedPhaseMechanicalControls.test_physical_source_drift_after_producer_is_rejected) ... ok
+test_success_reverifies_after_publishing_real_bundle_identity (__main__.PreparedPhaseMechanicalControls.test_success_reverifies_after_publishing_real_bundle_identity) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.098s
+
+OK

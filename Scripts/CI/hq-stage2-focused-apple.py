@@ -1308,8 +1308,6 @@ def main():
                 ROOT, args.prepared_compile_manifest, args.prepared_compile_sha256,
                 config, report, OUT, args.original_editor_admission)
             prepare_original_hanlin(config, report, verify_only=True, audit_context="prepared-reuse")
-            if retry_admission["regenerate_bundle"]:
-                prepare_matching_embedded_bundle(config, report)
         elif args.prepared_inputs_manifest:
             prepared = runpy.run_path(str(ROOT / "Scripts/CI/mac-prepared-inputs.py"))
             prepared["admit"](ROOT, args.prepared_inputs_manifest, args.prepared_inputs_sha256, config, report)
@@ -1346,6 +1344,15 @@ def main():
         if config.get("hanlin_source_mode") == "application-v1" and (args.original_editor_admission or args.original_editor_routes):
             prepared_host = runpy.run_path(str(ROOT / "Scripts/CI/prepared_native_host_source.py"))
             report[prepared_host["FIELD"]] = prepared_host["capture"](ROOT, config, report, OUT.relative_to(ROOT).as_posix())
+        if compiler_retry is not None and retry_admission["regenerate_bundle"]:
+            bundle_phase_path = "Scripts/CI/prepared_embedded_bundle.py"
+            bundle_phase_raw = subprocess.check_output(["git", "show", "HEAD:" + bundle_phase_path], cwd=ROOT)
+            require((ROOT / bundle_phase_path).read_bytes() == bundle_phase_raw,
+                    "Prepared bundle phase differs from committed source")
+            bundle_phase = runpy.run_path(str(ROOT / bundle_phase_path))
+            bundle_phase["prepare"](ROOT, config, report, retry_admission["value"], logged)
+            require((ROOT / bundle_phase_path).read_bytes() == bundle_phase_raw,
+                    "Prepared bundle phase changed during original Metro execution")
         original_editor = None
         if args.original_editor_routes:
             route_module = runpy.run_path(str(ROOT / "Scripts/CI/original_editor_sdk_routes.py"))
