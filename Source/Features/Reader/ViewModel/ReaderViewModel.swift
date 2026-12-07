@@ -429,6 +429,11 @@ class ReaderViewModel: ViewModelBase {
 
     func updateContentState(with content: BookContent, validating isCurrent: (() -> Bool)? = nil) {
         guard isCurrent?() ?? true else { return }
+        // A newer synchronous legacy publication retires detached page/part loads.
+        // Qualified render-mode publications retain their original backend token.
+        if isCurrent == nil, let book = currentBook, book.backendLocator == nil {
+            contentLoadCoordinator.invalidate()
+        }
         let previousContentId = currentContentId
         contentText = content.nash
         guard isCurrent?() ?? true else { return }

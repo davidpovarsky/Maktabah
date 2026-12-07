@@ -144,7 +144,8 @@ extension ReaderViewModel {
     }
 
     func jumpToPart(_ part: Int) {
-        guard let book = currentBook, book.backendLocator == nil else { return }
+        guard let book = currentBook, book.backendLocator == nil,
+              let request = beginLegacyNavigationContentRequest(for: book) else { return }
         let bkid = String(book.id)
         let connection = bookConnection
         let database = connection.db
@@ -155,14 +156,16 @@ extension ReaderViewModel {
         Task.detached { [weak self] in
             guard let self else { return }
             let minPage = connection.getMinPagesInPart(bkid: bkid, part: part)
-            guard let result = connection.getContent(
+            let result = connection.getContent(
                 bkid: bkid, part: part, page: minPage
             )
-            else { return }
 
             await MainActor.run { [result] in
+                defer { self.contentLoadCoordinator.finishInitialContentRequest(request) }
+                guard let result else { return }
                 self.updateContentState(with: result, validating: {
-                    self.currentBook === book
+                    self.contentRequestIsCurrent(request, book: book)
+                        && self.currentBook === book
                         && self.currentBook?.backendLocator == nil
                         && self.bookConnection === connection
                         && connection.db === database
@@ -176,7 +179,8 @@ extension ReaderViewModel {
     }
 
     func jumpToPage(_ page: Int) {
-        guard let book = currentBook, book.backendLocator == nil else { return }
+        guard let book = currentBook, book.backendLocator == nil,
+              let request = beginLegacyNavigationContentRequest(for: book) else { return }
         let bkid = String(book.id)
         let part = currentPart ?? -1 <= 1 ? 1 : currentPart!
         let connection = bookConnection
@@ -187,14 +191,16 @@ extension ReaderViewModel {
         let adapterEnabled = OtzariaBookConnectionAdapter.isEnabled
         Task.detached { [weak self] in
             guard let self else { return }
-            guard let result = connection.getContent(
+            let result = connection.getContent(
                 bkid: bkid, part: part, page: page
             )
-            else { return }
 
             await MainActor.run { [result] in
+                defer { self.contentLoadCoordinator.finishInitialContentRequest(request) }
+                guard let result else { return }
                 self.updateContentState(with: result, validating: {
-                    self.currentBook === book
+                    self.contentRequestIsCurrent(request, book: book)
+                        && self.currentBook === book
                         && self.currentBook?.backendLocator == nil
                         && self.bookConnection === connection
                         && connection.db === database
