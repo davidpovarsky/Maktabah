@@ -1,0 +1,1053 @@
+{
+  "accepted": 5,
+  "app_group_migration": "NOT_RUN",
+  "assertions": 114,
+  "cases": [
+    {
+      "app_group_migration": "NOT_RUN",
+      "checks": [
+        {
+          "name": "original owner slot released only after awaited child finished",
+          "status": "PASS"
+        },
+        {
+          "name": "accepted original operation completes",
+          "status": "PASS"
+        },
+        {
+          "name": "package state matches committed archive",
+          "status": "PASS"
+        },
+        {
+          "name": "committed archive equals the original downloaded ZIP bytes",
+          "status": "PASS"
+        },
+        {
+          "name": "committed archive passes original title validator",
+          "status": "PASS"
+        },
+        {
+          "name": "unselected saved book bytes preserved",
+          "status": "PASS"
+        },
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": 0,
+      "first_outcome": "success",
+      "full_app_ui": "NOT_RUN",
+      "http_requests": 4,
+      "name": "normal-package",
+      "phases": [
+        "preparing",
+        "validating",
+        "downloading",
+        "installing",
+        "finished"
+      ],
+      "production_endpoint": "NOT_RUN",
+      "status": "PASS",
+      "swift_receipt_sha256": "b252250129423c2e83da63735d8b97055a374cabdedc0d3e206ca2ef2abe00a3"
+    },
+    {
+      "app_group_migration": "NOT_RUN",
+      "checks": [
+        {
+          "name": "original owner slot released only after awaited child finished",
+          "status": "PASS"
+        },
+        {
+          "name": "accepted original operation completes",
+          "status": "PASS"
+        },
+        {
+          "name": "standalone state matches committed archive",
+          "status": "PASS"
+        },
+        {
+          "name": "committed archive equals the original downloaded ZIP bytes",
+          "status": "PASS"
+        },
+        {
+          "name": "committed archive passes original title validator",
+          "status": "PASS"
+        },
+        {
+          "name": "unselected saved book bytes preserved",
+          "status": "PASS"
+        },
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": 0,
+      "first_outcome": "success",
+      "full_app_ui": "NOT_RUN",
+      "http_requests": 3,
+      "name": "normal-work",
+      "phases": [
+        "preparing",
+        "validating",
+        "downloading",
+        "installing",
+        "finished"
+      ],
+      "production_endpoint": "NOT_RUN",
+      "status": "PASS",
+      "swift_receipt_sha256": "1cc7493c820f3f1c472804c723d975d33f200ebab54ecd48d6ef9a7316bd851c"
+    },
+    {
+      "app_group_migration": "NOT_RUN",
+      "checks": [
+        {
+          "name": "original owner slot released only after awaited child finished",
+          "status": "PASS"
+        },
+        {
+          "name": "accepted original operation completes",
+          "status": "PASS"
+        },
+        {
+          "name": "standalone state matches committed archive",
+          "status": "PASS"
+        },
+        {
+          "name": "committed archive equals the original downloaded ZIP bytes",
+          "status": "PASS"
+        },
+        {
+          "name": "committed archive passes original title validator",
+          "status": "PASS"
+        },
+        {
+          "name": "original update covers both actual destinations",
+          "status": "PASS"
+        },
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": 0,
+      "first_outcome": "success",
+      "full_app_ui": "NOT_RUN",
+      "http_requests": 4,
+      "name": "normal-update",
+      "phases": [
+        "preparing",
+        "preparing",
+        "validating",
+        "downloading",
+        "installing",
+        "finished"
+      ],
+      "production_endpoint": "NOT_RUN",
+      "status": "PASS",
+      "swift_receipt_sha256": "c4cb24ab92a04278890997231895351b7b4d9535f38728d51c5dd807b4079e5f"
+    },
+    {
+      "app_group_migration": "NOT_RUN",
+      "checks": [
+        {
+          "name": "original owner slot released only after awaited child finished",
+          "status": "PASS"
+        },
+        {
+          "name": "cancelled invocation returns a cancellation outcome",
+          "status": "FAIL"
+        },
+        {
+          "name": "all previously committed bytes and physical file identities preserved",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish finished progress",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish a new standalone archive",
+          "status": "PASS"
+        },
+        {
+          "name": "pre-cancelled invocation never starts original child work",
+          "status": "FAIL"
+        },
+        {
+          "name": "pre-cancelled invocation does not perform staging cleanup",
+          "status": "FAIL"
+        },
+        {
+          "name": "pre-cancelled invocation emits no HTTP requests",
+          "status": "FAIL"
+        },
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": 1,
+      "first_outcome": "success",
+      "full_app_ui": "NOT_RUN",
+      "http_requests": 4,
+      "name": "precancel-package",
+      "phases": [
+        "preparing",
+        "validating",
+        "downloading",
+        "installing",
+        "finished"
+      ],
+      "production_endpoint": "NOT_RUN",
+      "status": "FAIL",
+      "swift_receipt_sha256": "2408216ce95259d21a942a27cef947dd86bde2a38d7c69cd7e4c63bc22b590c6"
+    },
+    {
+      "app_group_migration": "NOT_RUN",
+      "checks": [
+        {
+          "name": "original owner slot released only after awaited child finished",
+          "status": "PASS"
+        },
+        {
+          "name": "cancelled invocation returns a cancellation outcome",
+          "status": "FAIL"
+        },
+        {
+          "name": "all previously committed bytes and physical file identities preserved",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish finished progress",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish a new standalone archive",
+          "status": "FAIL"
+        },
+        {
+          "name": "pre-cancelled invocation never starts original child work",
+          "status": "FAIL"
+        },
+        {
+          "name": "pre-cancelled invocation does not perform staging cleanup",
+          "status": "FAIL"
+        },
+        {
+          "name": "pre-cancelled invocation emits no HTTP requests",
+          "status": "FAIL"
+        },
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": 1,
+      "first_outcome": "success",
+      "full_app_ui": "NOT_RUN",
+      "http_requests": 3,
+      "name": "precancel-work",
+      "phases": [
+        "preparing",
+        "validating",
+        "downloading",
+        "installing",
+        "finished"
+      ],
+      "production_endpoint": "NOT_RUN",
+      "status": "FAIL",
+      "swift_receipt_sha256": "6f9357cc3341602ec1644ff42cec995c72756eafe32e18fe8b632bb65981cf8d"
+    },
+    {
+      "app_group_migration": "NOT_RUN",
+      "checks": [
+        {
+          "name": "original owner slot released only after awaited child finished",
+          "status": "PASS"
+        },
+        {
+          "name": "cancelled invocation returns a cancellation outcome",
+          "status": "FAIL"
+        },
+        {
+          "name": "all previously committed bytes and physical file identities preserved",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish finished progress",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish a new standalone archive",
+          "status": "PASS"
+        },
+        {
+          "name": "pre-cancelled invocation never starts original child work",
+          "status": "FAIL"
+        },
+        {
+          "name": "pre-cancelled invocation does not perform staging cleanup",
+          "status": "PASS"
+        },
+        {
+          "name": "pre-cancelled invocation emits no HTTP requests",
+          "status": "FAIL"
+        },
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": 1,
+      "first_outcome": "success",
+      "full_app_ui": "NOT_RUN",
+      "http_requests": 4,
+      "name": "precancel-update",
+      "phases": [
+        "preparing",
+        "preparing",
+        "validating",
+        "downloading",
+        "installing",
+        "finished"
+      ],
+      "production_endpoint": "NOT_RUN",
+      "status": "FAIL",
+      "swift_receipt_sha256": "831ff41d42308c0c5dbcc72ea3a56df43ddc6834be706e5a6fa0dbc62f9b9ca6"
+    },
+    {
+      "app_group_migration": "NOT_RUN",
+      "checks": [
+        {
+          "name": "original owner slot released only after awaited child finished",
+          "status": "PASS"
+        },
+        {
+          "name": "cancelled invocation returns a cancellation outcome",
+          "status": "FAIL"
+        },
+        {
+          "name": "all previously committed bytes and physical file identities preserved",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish finished progress",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish a new standalone archive",
+          "status": "PASS"
+        },
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": 1,
+      "first_outcome": "success",
+      "full_app_ui": "NOT_RUN",
+      "http_requests": 4,
+      "name": "waiting-package",
+      "phases": [
+        "preparing",
+        "validating",
+        "downloading",
+        "installing",
+        "finished"
+      ],
+      "production_endpoint": "NOT_RUN",
+      "status": "FAIL",
+      "swift_receipt_sha256": "254092268e79522034f66c9fce677a08979bdbfcc97860b7f582c215857d8ca2"
+    },
+    {
+      "app_group_migration": "NOT_RUN",
+      "checks": [
+        {
+          "name": "original owner slot released only after awaited child finished",
+          "status": "PASS"
+        },
+        {
+          "name": "cancelled invocation returns a cancellation outcome",
+          "status": "FAIL"
+        },
+        {
+          "name": "all previously committed bytes and physical file identities preserved",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish finished progress",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish a new standalone archive",
+          "status": "FAIL"
+        },
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": 1,
+      "first_outcome": "success",
+      "full_app_ui": "NOT_RUN",
+      "http_requests": 3,
+      "name": "waiting-work",
+      "phases": [
+        "preparing",
+        "validating",
+        "downloading",
+        "installing",
+        "finished"
+      ],
+      "production_endpoint": "NOT_RUN",
+      "status": "FAIL",
+      "swift_receipt_sha256": "f12dae9e2ee40191266fb436687d353b3ebad0acb64661b59ba90a3d21469cdb"
+    },
+    {
+      "app_group_migration": "NOT_RUN",
+      "checks": [
+        {
+          "name": "original owner slot released only after awaited child finished",
+          "status": "PASS"
+        },
+        {
+          "name": "cancelled invocation returns a cancellation outcome",
+          "status": "FAIL"
+        },
+        {
+          "name": "all previously committed bytes and physical file identities preserved",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish finished progress",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish a new standalone archive",
+          "status": "PASS"
+        },
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": 1,
+      "first_outcome": "success",
+      "full_app_ui": "NOT_RUN",
+      "http_requests": 4,
+      "name": "waiting-update",
+      "phases": [
+        "preparing",
+        "preparing",
+        "validating",
+        "downloading",
+        "installing",
+        "finished"
+      ],
+      "production_endpoint": "NOT_RUN",
+      "status": "FAIL",
+      "swift_receipt_sha256": "29c5ee79516bfa37a2ba228acafd23ec51f5985017e050d53a16cc1ef3c5dd79"
+    },
+    {
+      "app_group_migration": "NOT_RUN",
+      "checks": [
+        {
+          "name": "actual child was cancelled before snapshot actor resumed",
+          "status": "PASS"
+        },
+        {
+          "name": "controlled actor suspension ended without timeout",
+          "status": "PASS"
+        },
+        {
+          "name": "original owner slot released only after awaited child finished",
+          "status": "PASS"
+        },
+        {
+          "name": "cancelled invocation returns a cancellation outcome",
+          "status": "FAIL"
+        },
+        {
+          "name": "all previously committed bytes and physical file identities preserved",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish finished progress",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish a new standalone archive",
+          "status": "PASS"
+        },
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "child_cancelled_before_snapshot_resume": true,
+      "exit_code": 1,
+      "first_outcome": "success",
+      "full_app_ui": "NOT_RUN",
+      "http_requests": 4,
+      "name": "snapshot-package",
+      "phases": [
+        "preparing",
+        "validating",
+        "downloading",
+        "installing",
+        "finished"
+      ],
+      "production_endpoint": "NOT_RUN",
+      "status": "FAIL",
+      "swift_receipt_sha256": "11970e21204af0b49d08183e449251de95f6a301b53bd511f04aad3e62448d63"
+    },
+    {
+      "app_group_migration": "NOT_RUN",
+      "checks": [
+        {
+          "name": "actual child was cancelled before snapshot actor resumed",
+          "status": "PASS"
+        },
+        {
+          "name": "controlled actor suspension ended without timeout",
+          "status": "PASS"
+        },
+        {
+          "name": "original owner slot released only after awaited child finished",
+          "status": "PASS"
+        },
+        {
+          "name": "cancelled invocation returns a cancellation outcome",
+          "status": "FAIL"
+        },
+        {
+          "name": "all previously committed bytes and physical file identities preserved",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish finished progress",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish a new standalone archive",
+          "status": "FAIL"
+        },
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "child_cancelled_before_snapshot_resume": true,
+      "exit_code": 1,
+      "first_outcome": "success",
+      "full_app_ui": "NOT_RUN",
+      "http_requests": 3,
+      "name": "snapshot-work",
+      "phases": [
+        "preparing",
+        "validating",
+        "downloading",
+        "installing",
+        "finished"
+      ],
+      "production_endpoint": "NOT_RUN",
+      "status": "FAIL",
+      "swift_receipt_sha256": "c3893db07c2a79727e9e6bd17b74a4d7f60917751ab2faa6319dd881de071447"
+    },
+    {
+      "app_group_migration": "NOT_RUN",
+      "checks": [
+        {
+          "name": "original owner slot released only after awaited child finished",
+          "status": "PASS"
+        },
+        {
+          "name": "cancelled invocation returns a cancellation outcome",
+          "status": "FAIL"
+        },
+        {
+          "name": "all previously committed bytes and physical file identities preserved",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish finished progress",
+          "status": "FAIL"
+        },
+        {
+          "name": "cancelled invocation does not publish a new standalone archive",
+          "status": "FAIL"
+        },
+        {
+          "name": "concurrent replacement rejected while successor owns slot",
+          "status": "PASS"
+        },
+        {
+          "name": "completed old owner and rejected replacement do not cancel successor",
+          "status": "PASS"
+        },
+        {
+          "name": "new owner completes after cancelled owner closes",
+          "status": "PASS"
+        },
+        {
+          "name": "successor publishes its own completion",
+          "status": "PASS"
+        },
+        {
+          "name": "standalone state matches committed archive",
+          "status": "PASS"
+        },
+        {
+          "name": "committed archive equals the original downloaded ZIP bytes",
+          "status": "PASS"
+        },
+        {
+          "name": "committed archive passes original title validator",
+          "status": "PASS"
+        },
+        {
+          "name": "unselected saved book bytes preserved",
+          "status": "PASS"
+        },
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": 1,
+      "first_outcome": "success",
+      "full_app_ui": "NOT_RUN",
+      "http_requests": 6,
+      "name": "successor-work",
+      "phases": [
+        "preparing",
+        "validating",
+        "downloading",
+        "installing",
+        "finished"
+      ],
+      "production_endpoint": "NOT_RUN",
+      "status": "FAIL",
+      "successor_outcome": "success",
+      "swift_receipt_sha256": "5d2d176ee684340d781484c904d1aef74cfb640e1f12fbdd3e0a7ffc41f3f11e"
+    },
+    {
+      "app_group_migration": "NOT_RUN",
+      "checks": [
+        {
+          "name": "original owner slot released only after awaited child finished",
+          "status": "PASS"
+        },
+        {
+          "name": "accepted original operation completes",
+          "status": "PASS"
+        },
+        {
+          "name": "package state matches committed archive",
+          "status": "PASS"
+        },
+        {
+          "name": "committed archive equals the original downloaded ZIP bytes",
+          "status": "PASS"
+        },
+        {
+          "name": "committed archive passes original title validator",
+          "status": "PASS"
+        },
+        {
+          "name": "unselected saved book bytes preserved",
+          "status": "PASS"
+        },
+        {
+          "name": "actual child cancelled only after complete publication",
+          "status": "PASS"
+        },
+        {
+          "name": "late cancellation preserves committed archive and state",
+          "status": "PASS"
+        },
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": 0,
+      "first_outcome": "success",
+      "full_app_ui": "NOT_RUN",
+      "http_requests": 4,
+      "name": "latecancel-package",
+      "phases": [
+        "preparing",
+        "validating",
+        "downloading",
+        "installing",
+        "finished"
+      ],
+      "production_endpoint": "NOT_RUN",
+      "status": "PASS",
+      "swift_receipt_sha256": "2f65a8ea2a11fb9904e89d44ee859b90b52ddb73fde9de57e8c46871199068b1"
+    },
+    {
+      "app_group_migration": "NOT_RUN",
+      "checks": [
+        {
+          "name": "original owner slot released only after awaited child finished",
+          "status": "PASS"
+        },
+        {
+          "name": "accepted original operation completes",
+          "status": "PASS"
+        },
+        {
+          "name": "standalone state matches committed archive",
+          "status": "PASS"
+        },
+        {
+          "name": "committed archive equals the original downloaded ZIP bytes",
+          "status": "PASS"
+        },
+        {
+          "name": "committed archive passes original title validator",
+          "status": "PASS"
+        },
+        {
+          "name": "unselected saved book bytes preserved",
+          "status": "PASS"
+        },
+        {
+          "name": "actual child cancelled only after complete publication",
+          "status": "PASS"
+        },
+        {
+          "name": "late cancellation preserves committed archive and state",
+          "status": "PASS"
+        },
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": 0,
+      "first_outcome": "success",
+      "full_app_ui": "NOT_RUN",
+      "http_requests": 3,
+      "name": "latecancel-work",
+      "phases": [
+        "preparing",
+        "validating",
+        "downloading",
+        "installing",
+        "finished"
+      ],
+      "production_endpoint": "NOT_RUN",
+      "status": "PASS",
+      "swift_receipt_sha256": "82aca58e8bf719b455eeed3dae84f8e1f96c5e16463f9d6884d2332a8addb25a"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "5",
+        "-parse-as-library",
+        "-emit-library",
+        "-emit-module",
+        "-module-name",
+        "ZIPFoundation",
+        "-emit-module-path",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/modules/ZIPFoundation.swiftmodule",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/module-cache",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+BackingConfiguration.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+Deprecated.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+Helpers.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+MemoryFile.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+Progress.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+Reading.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+ReadingDeprecated.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+Writing.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+WritingDeprecated.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+ZIP64.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Data+Compression.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Data+CompressionDeprecated.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Data+Serialization.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Date+ZIP.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Entry+Serialization.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Entry+ZIP64.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Entry.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/FileManager+ZIP.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/FileManager+ZIPDeprecated.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/URL+ZIP.swift",
+        "-o",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/modules/libZIPFoundation.dylib"
+      ],
+      "exit_code": 0,
+      "log": "compile-zip.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 6.76472020149231
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-parse-as-library",
+        "-emit-library",
+        "-emit-module",
+        "-module-name",
+        "MaktabahBackgroundCore",
+        "-emit-module-path",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/modules/MaktabahBackgroundCore.swiftmodule",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/module-cache",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/original-source/Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift",
+        "-o",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/modules/libMaktabahBackgroundCore.dylib"
+      ],
+      "exit_code": 0,
+      "log": "compile-background.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 1.8535940647125244
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/module-cache",
+        "-I",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/modules",
+        "-L",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/modules",
+        "-lZIPFoundation",
+        "-lMaktabahBackgroundCore",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/modules",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/compiled/Boundary.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/compiled/CancellationControls.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/compiled/OriginalOfflineContracts.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/compiled/SefariaArchiveValidator.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/compiled/SefariaBundleDownloadService.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/compiled/SefariaExportContractAndState.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/compiled/SefariaHTTPClient.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/compiled/SefariaNetworkConfiguration.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/compiled/SefariaOfflinePaths.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/compiled/SefariaPackageManager.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/compiled/SefariaPackagePolicy.swift",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/compiled/SefariaUpdateManager.swift",
+        "-o",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/CancellationControls"
+      ],
+      "exit_code": 0,
+      "log": "compile-controls.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 2.9973630905151367
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/CancellationControls",
+        "normal-package",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/cases/normal-package/store",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/fixtures",
+        "62998"
+      ],
+      "exit_code": 0,
+      "log": "case-normal-package.log",
+      "log_sha256": "13b3cfcbbb702aa611e023a278120f6488d18a2cc8547c47288f466966018404",
+      "seconds": 0.6842529773712158
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/CancellationControls",
+        "normal-work",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/cases/normal-work/store",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/fixtures",
+        "63003"
+      ],
+      "exit_code": 0,
+      "log": "case-normal-work.log",
+      "log_sha256": "9dbcdf19fcf585bfcb7c5b8dc27e6f09bcf2bb5ceb682676af74304a5c08aab0",
+      "seconds": 0.16264915466308594
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/CancellationControls",
+        "normal-update",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/cases/normal-update/store",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/fixtures",
+        "63007"
+      ],
+      "exit_code": 0,
+      "log": "case-normal-update.log",
+      "log_sha256": "c72c6035700c5ecc6c19a7f42a9f6b44f01df5af8abada02dbc68e4fc24d7e5a",
+      "seconds": 0.18184137344360352
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/CancellationControls",
+        "precancel-package",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/cases/precancel-package/store",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/fixtures",
+        "63012"
+      ],
+      "exit_code": 1,
+      "log": "case-precancel-package.log",
+      "log_sha256": "f972abebd1ac1643256f0164eab118a0d22a6ea9172672b7f201bb134cb20bf5",
+      "seconds": 0.16269183158874512
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/CancellationControls",
+        "precancel-work",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/cases/precancel-work/store",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/fixtures",
+        "63017"
+      ],
+      "exit_code": 1,
+      "log": "case-precancel-work.log",
+      "log_sha256": "22c1d07c91af3454c22fc53b6377bed23e68eec44f833804058139de0c0dd1e5",
+      "seconds": 0.1668860912322998
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/CancellationControls",
+        "precancel-update",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/cases/precancel-update/store",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/fixtures",
+        "63021"
+      ],
+      "exit_code": 1,
+      "log": "case-precancel-update.log",
+      "log_sha256": "1109b81593671612e0dae1cc46f488d325c6dd627fc70afa5a54351a94952827",
+      "seconds": 0.20889997482299805
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/CancellationControls",
+        "waiting-package",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/cases/waiting-package/store",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/fixtures",
+        "63026"
+      ],
+      "exit_code": 1,
+      "log": "case-waiting-package.log",
+      "log_sha256": "7db5be3e5b0208fe1e3bf3ff0fe9559232243b1466e48d29066163c87697d1f5",
+      "seconds": 0.1925370693206787
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/CancellationControls",
+        "waiting-work",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/cases/waiting-work/store",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/fixtures",
+        "63031"
+      ],
+      "exit_code": 1,
+      "log": "case-waiting-work.log",
+      "log_sha256": "78d749332ad2eae13a53648d11af6a4a6313ac13c2298acbb071bd1fd3301886",
+      "seconds": 0.18800926208496094
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/CancellationControls",
+        "waiting-update",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/cases/waiting-update/store",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/fixtures",
+        "63035"
+      ],
+      "exit_code": 1,
+      "log": "case-waiting-update.log",
+      "log_sha256": "164f57ab968e76430ea6bb770629a66bd585b73d7f781af3fc6cea1acddf64bf",
+      "seconds": 0.1752917766571045
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/CancellationControls",
+        "snapshot-package",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/cases/snapshot-package/store",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/fixtures",
+        "63040"
+      ],
+      "exit_code": 1,
+      "log": "case-snapshot-package.log",
+      "log_sha256": "a99d566d24489dc158507ebb506ec8cc63080c55051d4cc100670810406ed9be",
+      "seconds": 0.40846776962280273
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/CancellationControls",
+        "snapshot-work",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/cases/snapshot-work/store",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/fixtures",
+        "63045"
+      ],
+      "exit_code": 1,
+      "log": "case-snapshot-work.log",
+      "log_sha256": "fb240b5ae763e789a2676df9ab569c1b75e2e08cbf4785c07703e5f652d38c7f",
+      "seconds": 0.20062518119812012
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/CancellationControls",
+        "successor-work",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/cases/successor-work/store",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/fixtures",
+        "63049"
+      ],
+      "exit_code": 1,
+      "log": "case-successor-work.log",
+      "log_sha256": "572ced8f34b834c1dd5030acb9d77b22d0269b2fcf9cbccef24d48345efd8da5",
+      "seconds": 0.3736138343811035
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/CancellationControls",
+        "latecancel-package",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/cases/latecancel-package/store",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/fixtures",
+        "63056"
+      ],
+      "exit_code": 0,
+      "log": "case-latecancel-package.log",
+      "log_sha256": "29f54352603747e64d5c6902d13ca7459024e8a3625fae8ce45b7dd218d97015",
+      "seconds": 0.2028510570526123
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/CancellationControls",
+        "latecancel-work",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/cases/latecancel-work/store",
+        "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/baseline02/fixtures",
+        "63061"
+      ],
+      "exit_code": 0,
+      "log": "case-latecancel-work.log",
+      "log_sha256": "819250cbd76c31714cba6272e0d2c6af58fe0ec8ad45a2b498d4370b77fb1a1f",
+      "seconds": 0.15173029899597168
+    }
+  ],
+  "compile": "PASS",
+  "executable_sha256": "b597fcc0a830f22cf38851b860569ef960df3d185b5a8493d38570cfd259d19c",
+  "finished": "2026-12-07T15:39:31.337497+00:00",
+  "full_app_ui": "NOT_RUN",
+  "production_endpoint": "NOT_RUN",
+  "runtime": "EXECUTED",
+  "seconds": 21.10724925994873,
+  "selected": 14,
+  "source_bindings_sha256": "744c0e58febc8816398e61881a79dd9c1779c64d002af52559067a487ae1879b",
+  "source_revision": "c8142aea70ef9fe69a4230d97fb7cd7c2c9f8f58",
+  "status": "FAIL",
+  "zip_revision": "22787ffb59de99e5dc1fbfe80b19c97a904ad48d"
+}

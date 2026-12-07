@@ -1,0 +1,49 @@
+[
+  {
+    "argv": [
+      "/opt/homebrew/bin/python3.12",
+      "/Users/m1/.local/bin/archive-object.py",
+      "put",
+      "--category",
+      "evidence",
+      "--subpath",
+      "Maktabah-Otzaria/conv-9227dcfc3ed74da0baa2c7a3511287d1/core-storage",
+      "--source",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/evidence-packet02/sefaria-install-cancellation-f6325a7b-acceptance.tar.gz"
+    ],
+    "exit_code": 0,
+    "stderr": "put.stderr",
+    "stdout": "put.stdout"
+  },
+  {
+    "argv": [
+      "/opt/homebrew/bin/python3.12",
+      "/Users/m1/.local/bin/archive-object.py",
+      "get",
+      "--remote",
+      "dev_archive_crypt:evidence/Maktabah-Otzaria/conv-9227dcfc3ed74da0baa2c7a3511287d1/core-storage/sefaria-install-cancellation-f6325a7b-acceptance.tar.gz",
+      "--sha256",
+      "8e513f37b1e515016f8c2afe29adf093c8e2fc783fffb5a81e3139fdf2665617",
+      "--dest",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/archive01/restored/sefaria-install-cancellation-f6325a7b-acceptance.tar.gz"
+    ],
+    "exit_code": 0,
+    "stderr": "get.stderr",
+    "stdout": "get.stdout"
+  },
+  {
+    "argv": [
+      "/usr/bin/tar",
+      "--acls",
+      "--xattrs",
+      "--fflags",
+      "-xpf",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/archive01/restored/sefaria-install-cancellation-f6325a7b-acceptance.tar.gz",
+      "-C",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/archive01/restore-tree"
+    ],
+    "exit_code": 0,
+    "stderr": "extract.stderr",
+    "stdout": "extract.stdout"
+  }
+]

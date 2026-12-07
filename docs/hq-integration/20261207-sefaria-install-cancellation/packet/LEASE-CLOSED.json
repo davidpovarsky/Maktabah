@@ -1,0 +1,21 @@
+{
+  "after_bytes": 29749878784,
+  "child_pid": null,
+  "conversation": "conv-9227dcfc3ed74da0baa2c7a3511287d1",
+  "derived": "/Users/m1/caches/managed/derived/9441a0703b38bb98e5bb8c49",
+  "estimate_incremental_bytes": 0,
+  "finished": "2026-12-07T15:54:12.122941+00:00",
+  "job_key": "9441a0703b38bb98e5bb8c49",
+  "owner": "agent-b29c2b753ef0482c98d6d982a51a0b32",
+  "package_key": "6206f1e44144e43bab9678a4",
+  "packages": "/Users/m1/caches/managed/packages/6206f1e44144e43bab9678a4",
+  "pid": 83761,
+  "profile": "core-sefaria-evidence-packet02",
+  "project": "Maktabah / Otzaria",
+  "source": "f6325a7b7e452c483a6a49324046a3a728bca1f0",
+  "sources": "/Users/m1/caches/managed/sources/9441a0703b38bb98e5bb8c49",
+  "started": "2026-12-07T15:54:09.887693+00:00",
+  "state": "finished",
+  "workspace": "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/source",
+  "workspace_lock_key": "cc191e69f223f0225142d0f3.workspace.lock"
+}

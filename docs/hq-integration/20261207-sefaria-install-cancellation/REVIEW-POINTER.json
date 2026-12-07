@@ -1,0 +1,9 @@
+{
+  "kind": "pointer to actual Asana discussion, not a standalone review receipt",
+  "task_id": "1220539630830553",
+  "comment_id": "1221243241169342",
+  "created_at": "2026-12-07T15:51:36.978Z",
+  "reviewer": "/root/reader_study",
+  "scope": "source and original component evidence; no reviewer tests or source changes",
+  "qualification": "data-safety acceptance; original URLError.cancelled remains; UI/native application NOT_RUN"
+}

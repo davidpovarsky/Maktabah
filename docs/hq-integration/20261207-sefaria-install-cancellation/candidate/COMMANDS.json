@@ -1,0 +1,292 @@
+[
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "5",
+      "-parse-as-library",
+      "-emit-library",
+      "-emit-module",
+      "-module-name",
+      "ZIPFoundation",
+      "-emit-module-path",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/modules/ZIPFoundation.swiftmodule",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/module-cache",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+BackingConfiguration.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+Deprecated.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+Helpers.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+MemoryFile.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+Progress.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+Reading.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+ReadingDeprecated.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+Writing.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+WritingDeprecated.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+ZIP64.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Data+Compression.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Data+CompressionDeprecated.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Data+Serialization.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Date+ZIP.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Entry+Serialization.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Entry+ZIP64.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Entry.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/FileManager+ZIP.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/FileManager+ZIPDeprecated.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/URL+ZIP.swift",
+      "-o",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/modules/libZIPFoundation.dylib"
+    ],
+    "exit_code": 0,
+    "log": "compile-zip.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "seconds": 6.898768901824951
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-emit-library",
+      "-emit-module",
+      "-module-name",
+      "MaktabahBackgroundCore",
+      "-emit-module-path",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/modules/MaktabahBackgroundCore.swiftmodule",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/module-cache",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/original-source/Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift",
+      "-o",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/modules/libMaktabahBackgroundCore.dylib"
+    ],
+    "exit_code": 0,
+    "log": "compile-background.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "seconds": 1.6894252300262451
+  },
+  {
+    "argv": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-parse-as-library",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/module-cache",
+      "-I",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/modules",
+      "-L",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/modules",
+      "-lZIPFoundation",
+      "-lMaktabahBackgroundCore",
+      "-Xlinker",
+      "-rpath",
+      "-Xlinker",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/modules",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/compiled/Boundary.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/compiled/CancellationControls.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/compiled/OriginalOfflineContracts.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/compiled/SefariaArchiveValidator.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/compiled/SefariaBundleDownloadService.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/compiled/SefariaExportContractAndState.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/compiled/SefariaHTTPClient.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/compiled/SefariaNetworkConfiguration.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/compiled/SefariaOfflinePaths.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/compiled/SefariaPackageManager.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/compiled/SefariaPackagePolicy.swift",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/compiled/SefariaUpdateManager.swift",
+      "-o",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/CancellationControls"
+    ],
+    "exit_code": 0,
+    "log": "compile-controls.log",
+    "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "seconds": 3.0627593994140625
+  },
+  {
+    "argv": [
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/CancellationControls",
+      "normal-package",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/cases/normal-package/store",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/fixtures",
+      "63572"
+    ],
+    "exit_code": 0,
+    "log": "case-normal-package.log",
+    "log_sha256": "13b3cfcbbb702aa611e023a278120f6488d18a2cc8547c47288f466966018404",
+    "seconds": 0.8384239673614502
+  },
+  {
+    "argv": [
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/CancellationControls",
+      "normal-work",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/cases/normal-work/store",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/fixtures",
+      "63578"
+    ],
+    "exit_code": 0,
+    "log": "case-normal-work.log",
+    "log_sha256": "9dbcdf19fcf585bfcb7c5b8dc27e6f09bcf2bb5ceb682676af74304a5c08aab0",
+    "seconds": 0.16238713264465332
+  },
+  {
+    "argv": [
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/CancellationControls",
+      "normal-update",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/cases/normal-update/store",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/fixtures",
+      "63582"
+    ],
+    "exit_code": 0,
+    "log": "case-normal-update.log",
+    "log_sha256": "c72c6035700c5ecc6c19a7f42a9f6b44f01df5af8abada02dbc68e4fc24d7e5a",
+    "seconds": 0.1691279411315918
+  },
+  {
+    "argv": [
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/CancellationControls",
+      "precancel-package",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/cases/precancel-package/store",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/fixtures",
+      "63587"
+    ],
+    "exit_code": 0,
+    "log": "case-precancel-package.log",
+    "log_sha256": "477c5be9d78c4c817dcbfdde27643e1fcb9abbedbcc06b06d1ee87f1fbad3552",
+    "seconds": 0.14345097541809082
+  },
+  {
+    "argv": [
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/CancellationControls",
+      "precancel-work",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/cases/precancel-work/store",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/fixtures",
+      "63588"
+    ],
+    "exit_code": 0,
+    "log": "case-precancel-work.log",
+    "log_sha256": "7c9a091a9484b8db57c5134f26c39cfba3709a5af7a22e081ff61fa5e9f275ce",
+    "seconds": 0.10841083526611328
+  },
+  {
+    "argv": [
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/CancellationControls",
+      "precancel-update",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/cases/precancel-update/store",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/fixtures",
+      "63589"
+    ],
+    "exit_code": 0,
+    "log": "case-precancel-update.log",
+    "log_sha256": "e595d0d7b68ebe1239f2cc6ac5d93bcf9fe758d3a52545bebc0fd15834d963d1",
+    "seconds": 0.13877129554748535
+  },
+  {
+    "argv": [
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/CancellationControls",
+      "waiting-package",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/cases/waiting-package/store",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/fixtures",
+      "63590"
+    ],
+    "exit_code": 0,
+    "log": "case-waiting-package.log",
+    "log_sha256": "a5c71fb0b110a828f206feab314255142d3e11e5e5377e150f95bbd3e9ac695e",
+    "seconds": 0.21170496940612793
+  },
+  {
+    "argv": [
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/CancellationControls",
+      "waiting-work",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/cases/waiting-work/store",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/fixtures",
+      "63592"
+    ],
+    "exit_code": 0,
+    "log": "case-waiting-work.log",
+    "log_sha256": "381b540a4a6f4d38d20e66a470c17779b02d2772572ca99dadde7cdf7fcefe66",
+    "seconds": 0.18595409393310547
+  },
+  {
+    "argv": [
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/CancellationControls",
+      "waiting-update",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/cases/waiting-update/store",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/fixtures",
+      "63595"
+    ],
+    "exit_code": 0,
+    "log": "case-waiting-update.log",
+    "log_sha256": "f96582025968900d735a9c10e188f9a8e832d8af9af3488475d0a255ada0f0fe",
+    "seconds": 0.16446423530578613
+  },
+  {
+    "argv": [
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/CancellationControls",
+      "snapshot-package",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/cases/snapshot-package/store",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/fixtures",
+      "63597"
+    ],
+    "exit_code": 0,
+    "log": "case-snapshot-package.log",
+    "log_sha256": "563d107b5b78dc13205f98a72846fb4e80015ca4f7b8e43449e6e3875a7bcef4",
+    "seconds": 0.20469307899475098
+  },
+  {
+    "argv": [
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/CancellationControls",
+      "snapshot-work",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/cases/snapshot-work/store",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/fixtures",
+      "63602"
+    ],
+    "exit_code": 0,
+    "log": "case-snapshot-work.log",
+    "log_sha256": "474af06a57c1f5a7ebcdf6fc1e2106268108c9e84a391019d8a49b7c5ae47c9a",
+    "seconds": 0.23865318298339844
+  },
+  {
+    "argv": [
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/CancellationControls",
+      "successor-work",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/cases/successor-work/store",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/fixtures",
+      "63606"
+    ],
+    "exit_code": 0,
+    "log": "case-successor-work.log",
+    "log_sha256": "18c083008063a8eb00ba4006b479042dbdf4532762f195938c4a606dda94ce7f",
+    "seconds": 0.15675902366638184
+  },
+  {
+    "argv": [
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/CancellationControls",
+      "latecancel-package",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/cases/latecancel-package/store",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/fixtures",
+      "63611"
+    ],
+    "exit_code": 0,
+    "log": "case-latecancel-package.log",
+    "log_sha256": "29f54352603747e64d5c6902d13ca7459024e8a3625fae8ce45b7dd218d97015",
+    "seconds": 0.11534619331359863
+  },
+  {
+    "argv": [
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/CancellationControls",
+      "latecancel-work",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/cases/latecancel-work/store",
+      "/Users/m1/builds/otz-sefaria-install-cancellation-9227dcfc/candidate02/fixtures",
+      "63616"
+    ],
+    "exit_code": 0,
+    "log": "case-latecancel-work.log",
+    "log_sha256": "819250cbd76c31714cba6272e0d2c6af58fe0ec8ad45a2b498d4370b77fb1a1f",
+    "seconds": 0.14841294288635254
+  }
+]
