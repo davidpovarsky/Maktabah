@@ -1,0 +1,62 @@
+[
+  {
+    "bytes": 545,
+    "method": "GET",
+    "path": "/v1/apps?filter%5BbundleId%5D=com.davidpovarsky.chavrusatext&fields%5Bapps%5D=name%2CbundleId&limit=200",
+    "received_at": "2026-12-07T13:41:08.987774+00:00",
+    "request_headers_or_authentication_recorded": false,
+    "requested_at": "2026-12-07T13:41:08.475341+00:00",
+    "response": "GET-01.json",
+    "sha256": "0b1836cb1c3e24fc7caab495930ac7b6910e221b3e04be7abac600da53b61fae"
+  },
+  {
+    "bytes": 3191,
+    "method": "GET",
+    "path": "/v1/builds?filter%5Bapp%5D=6809559414&filter%5Bversion%5D=11301&fields%5Bbuilds%5D=version%2CuploadedDate%2CprocessingState%2Cexpired%2CpreReleaseVersion%2Capp%2CbuildBetaDetail&fields%5BpreReleaseVersions%5D=version%2Cplatform&include=preReleaseVersion%2Capp%2CbuildBetaDetail&fields%5Bapps%5D=bundleId&fields%5BbuildBetaDetails%5D=internalBuildState&limit=200",
+    "received_at": "2026-12-07T13:41:09.935398+00:00",
+    "request_headers_or_authentication_recorded": false,
+    "requested_at": "2026-12-07T13:41:08.988027+00:00",
+    "response": "GET-02.json",
+    "sha256": "3c30125d9f9371bc23b33ce3dda70445e66e29968cc60a57c05ef3f39e15c7a0"
+  },
+  {
+    "bytes": 1254,
+    "method": "GET",
+    "path": "/v1/betaGroups/04958ecd-edac-4820-b277-8cc626e1ff64?fields%5BbetaGroups%5D=name%2CisInternalGroup%2ChasAccessToAllBuilds%2Capp&include=app&fields%5Bapps%5D=bundleId",
+    "received_at": "2026-12-07T13:41:10.558160+00:00",
+    "request_headers_or_authentication_recorded": false,
+    "requested_at": "2026-12-07T13:41:09.935905+00:00",
+    "response": "GET-03.json",
+    "sha256": "1f5a6119bc9720fbcafe875e6ad3f31d85b2a74ceebfbf3fbeb1560c00fcabe0"
+  },
+  {
+    "bytes": 921,
+    "method": "GET",
+    "path": "/v1/builds/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e/buildBetaDetail?fields%5BbuildBetaDetails%5D=internalBuildState%2Cbuild&include=build&fields%5Bbuilds%5D=version",
+    "received_at": "2026-12-07T13:41:11.322149+00:00",
+    "request_headers_or_authentication_recorded": false,
+    "requested_at": "2026-12-07T13:41:10.559288+00:00",
+    "response": "GET-04.json",
+    "sha256": "4b3ebe256822227cedfe02e7dcb39f972a379b763877d7e945334d651751143a"
+  },
+  {
+    "bytes": 4938,
+    "method": "GET",
+    "path": "/v1/betaGroups/04958ecd-edac-4820-b277-8cc626e1ff64/relationships/builds?limit=200",
+    "received_at": "2026-12-07T13:41:11.930742+00:00",
+    "request_headers_or_authentication_recorded": false,
+    "requested_at": "2026-12-07T13:41:11.322617+00:00",
+    "response": "GET-05.json",
+    "sha256": "6f6fe0c87d0ec368fe0c9e199e04b6eb8d3b1afb02bfb3555da4b1aabde92b6d"
+  },
+  {
+    "bytes": 27193,
+    "method": "GET",
+    "path": "/v1/builds?filter%5Bapp%5D=6809559414&sort=-uploadedDate&limit=20&fields%5Bbuilds%5D=version%2CuploadedDate%2CprocessingState%2Cexpired%2CpreReleaseVersion%2Capp&include=preReleaseVersion%2Capp&fields%5BpreReleaseVersions%5D=version%2Cplatform&fields%5Bapps%5D=bundleId",
+    "received_at": "2026-12-07T13:41:12.749151+00:00",
+    "request_headers_or_authentication_recorded": false,
+    "requested_at": "2026-12-07T13:41:11.933624+00:00",
+    "response": "GET-06.json",
+    "sha256": "b440519a2a874afc2903e24b6005b72058d89b312c6a004b2996719e50cf6914"
+  }
+]

@@ -1,0 +1,738 @@
+{
+  "data": [
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-12-03T12:42:19-08:00",
+        "version": "11301"
+      },
+      "id": "1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-11-09T18:40:04-08:00",
+        "version": "11201"
+      },
+      "id": "78f4cf1f-d84a-4a57-aa1d-de472790916c",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/78f4cf1f-d84a-4a57-aa1d-de472790916c"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/78f4cf1f-d84a-4a57-aa1d-de472790916c/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/78f4cf1f-d84a-4a57-aa1d-de472790916c/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/78f4cf1f-d84a-4a57-aa1d-de472790916c/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/78f4cf1f-d84a-4a57-aa1d-de472790916c/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-11-09T15:34:25-08:00",
+        "version": "11001"
+      },
+      "id": "3ad95949-abf0-46d4-afa5-62609dd80dea",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/3ad95949-abf0-46d4-afa5-62609dd80dea"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/3ad95949-abf0-46d4-afa5-62609dd80dea/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/3ad95949-abf0-46d4-afa5-62609dd80dea/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/3ad95949-abf0-46d4-afa5-62609dd80dea/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/3ad95949-abf0-46d4-afa5-62609dd80dea/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-11-09T12:33:24-08:00",
+        "version": "10901"
+      },
+      "id": "3e2f77e7-b9e5-452b-b268-84a0908b1e2a",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/3e2f77e7-b9e5-452b-b268-84a0908b1e2a"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/3e2f77e7-b9e5-452b-b268-84a0908b1e2a/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/3e2f77e7-b9e5-452b-b268-84a0908b1e2a/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/3e2f77e7-b9e5-452b-b268-84a0908b1e2a/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/3e2f77e7-b9e5-452b-b268-84a0908b1e2a/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-11-09T07:09:49-08:00",
+        "version": "10701"
+      },
+      "id": "00ce1524-94dd-4fe2-bcaa-750ae1d3a5fe",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/00ce1524-94dd-4fe2-bcaa-750ae1d3a5fe"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/00ce1524-94dd-4fe2-bcaa-750ae1d3a5fe/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/00ce1524-94dd-4fe2-bcaa-750ae1d3a5fe/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/00ce1524-94dd-4fe2-bcaa-750ae1d3a5fe/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/00ce1524-94dd-4fe2-bcaa-750ae1d3a5fe/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-11-09T00:29:49-08:00",
+        "version": "10601"
+      },
+      "id": "97bff7e2-0fe6-457a-9db0-bf32794e88c2",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/97bff7e2-0fe6-457a-9db0-bf32794e88c2"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/97bff7e2-0fe6-457a-9db0-bf32794e88c2/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/97bff7e2-0fe6-457a-9db0-bf32794e88c2/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/97bff7e2-0fe6-457a-9db0-bf32794e88c2/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/97bff7e2-0fe6-457a-9db0-bf32794e88c2/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-11-08T13:11:45-08:00",
+        "version": "10401"
+      },
+      "id": "bb00cef6-216b-4ae2-a660-d4cc1e45728e",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/bb00cef6-216b-4ae2-a660-d4cc1e45728e"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/bb00cef6-216b-4ae2-a660-d4cc1e45728e/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/bb00cef6-216b-4ae2-a660-d4cc1e45728e/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/bb00cef6-216b-4ae2-a660-d4cc1e45728e/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/bb00cef6-216b-4ae2-a660-d4cc1e45728e/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-11-08T11:17:06-08:00",
+        "version": "10301"
+      },
+      "id": "0f6c6bbd-dc26-4e37-a97b-6e8c8c7a6855",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/0f6c6bbd-dc26-4e37-a97b-6e8c8c7a6855"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/0f6c6bbd-dc26-4e37-a97b-6e8c8c7a6855/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/0f6c6bbd-dc26-4e37-a97b-6e8c8c7a6855/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/0f6c6bbd-dc26-4e37-a97b-6e8c8c7a6855/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/0f6c6bbd-dc26-4e37-a97b-6e8c8c7a6855/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-11-07T23:56:13-08:00",
+        "version": "10101"
+      },
+      "id": "c9e541c9-6883-4828-96be-b78060c6287c",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/c9e541c9-6883-4828-96be-b78060c6287c"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/c9e541c9-6883-4828-96be-b78060c6287c/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/c9e541c9-6883-4828-96be-b78060c6287c/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/c9e541c9-6883-4828-96be-b78060c6287c/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/c9e541c9-6883-4828-96be-b78060c6287c/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-11-04T02:17:48-08:00",
+        "version": "10001"
+      },
+      "id": "bbb94d8b-a1f7-4e4c-95f0-3ce990280284",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/bbb94d8b-a1f7-4e4c-95f0-3ce990280284"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/bbb94d8b-a1f7-4e4c-95f0-3ce990280284/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/bbb94d8b-a1f7-4e4c-95f0-3ce990280284/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/bbb94d8b-a1f7-4e4c-95f0-3ce990280284/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/bbb94d8b-a1f7-4e4c-95f0-3ce990280284/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-11-03T18:06:16-08:00",
+        "version": "9801"
+      },
+      "id": "2c512159-772f-4644-b4c4-9cb09e7ccdce",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/2c512159-772f-4644-b4c4-9cb09e7ccdce"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/2c512159-772f-4644-b4c4-9cb09e7ccdce/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/2c512159-772f-4644-b4c4-9cb09e7ccdce/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/2c512159-772f-4644-b4c4-9cb09e7ccdce/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/2c512159-772f-4644-b4c4-9cb09e7ccdce/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-11-01T12:52:03-08:00",
+        "version": "9401"
+      },
+      "id": "2e585cbd-77cf-4334-a8a3-1a3f31be688d",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/2e585cbd-77cf-4334-a8a3-1a3f31be688d"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/2e585cbd-77cf-4334-a8a3-1a3f31be688d/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/2e585cbd-77cf-4334-a8a3-1a3f31be688d/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/2e585cbd-77cf-4334-a8a3-1a3f31be688d/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/2e585cbd-77cf-4334-a8a3-1a3f31be688d/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-10-27T13:21:16-07:00",
+        "version": "8701"
+      },
+      "id": "e670ca5d-f022-449b-afe7-1514296138da",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/e670ca5d-f022-449b-afe7-1514296138da"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/e670ca5d-f022-449b-afe7-1514296138da/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/e670ca5d-f022-449b-afe7-1514296138da/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/e670ca5d-f022-449b-afe7-1514296138da/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/e670ca5d-f022-449b-afe7-1514296138da/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-10-26T08:14:03-07:00",
+        "version": "8601"
+      },
+      "id": "773800f9-e148-42a2-a095-2856abed1962",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/773800f9-e148-42a2-a095-2856abed1962"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/773800f9-e148-42a2-a095-2856abed1962/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/773800f9-e148-42a2-a095-2856abed1962/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/773800f9-e148-42a2-a095-2856abed1962/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/773800f9-e148-42a2-a095-2856abed1962/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-10-25T02:43:35-07:00",
+        "version": "8401"
+      },
+      "id": "aaad950b-80ef-4a05-aa09-a1b6a3f6d1c3",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/aaad950b-80ef-4a05-aa09-a1b6a3f6d1c3"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/aaad950b-80ef-4a05-aa09-a1b6a3f6d1c3/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/aaad950b-80ef-4a05-aa09-a1b6a3f6d1c3/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/aaad950b-80ef-4a05-aa09-a1b6a3f6d1c3/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/aaad950b-80ef-4a05-aa09-a1b6a3f6d1c3/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-10-21T20:33:18-07:00",
+        "version": "8301"
+      },
+      "id": "34a79c3f-05eb-47a2-bc02-714479770176",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/34a79c3f-05eb-47a2-bc02-714479770176"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/34a79c3f-05eb-47a2-bc02-714479770176/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/34a79c3f-05eb-47a2-bc02-714479770176/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/34a79c3f-05eb-47a2-bc02-714479770176/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/34a79c3f-05eb-47a2-bc02-714479770176/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-10-21T04:45:54-07:00",
+        "version": "6601"
+      },
+      "id": "529d4604-f920-41d7-86a5-dbd57ff909da",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/529d4604-f920-41d7-86a5-dbd57ff909da"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/529d4604-f920-41d7-86a5-dbd57ff909da/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/529d4604-f920-41d7-86a5-dbd57ff909da/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/529d4604-f920-41d7-86a5-dbd57ff909da/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/529d4604-f920-41d7-86a5-dbd57ff909da/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-10-20T09:18:17-07:00",
+        "version": "6401"
+      },
+      "id": "795907ab-265a-4e9a-9225-3f214c60ad19",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/795907ab-265a-4e9a-9225-3f214c60ad19"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/795907ab-265a-4e9a-9225-3f214c60ad19/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/795907ab-265a-4e9a-9225-3f214c60ad19/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/795907ab-265a-4e9a-9225-3f214c60ad19/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/795907ab-265a-4e9a-9225-3f214c60ad19/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-10-19T17:24:09-07:00",
+        "version": "6101"
+      },
+      "id": "67844391-a099-4500-964a-25a0e1912868",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/67844391-a099-4500-964a-25a0e1912868"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/67844391-a099-4500-964a-25a0e1912868/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/67844391-a099-4500-964a-25a0e1912868/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/67844391-a099-4500-964a-25a0e1912868/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/67844391-a099-4500-964a-25a0e1912868/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    },
+    {
+      "attributes": {
+        "expired": false,
+        "processingState": "VALID",
+        "uploadedDate": "2026-10-18T14:50:11-07:00",
+        "version": "5901"
+      },
+      "id": "540bc67c-2e9b-4eb2-a7f8-410ca931f8cd",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/builds/540bc67c-2e9b-4eb2-a7f8-410ca931f8cd"
+      },
+      "relationships": {
+        "app": {
+          "data": {
+            "id": "6809559414",
+            "type": "apps"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/540bc67c-2e9b-4eb2-a7f8-410ca931f8cd/app",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/540bc67c-2e9b-4eb2-a7f8-410ca931f8cd/relationships/app"
+          }
+        },
+        "preReleaseVersion": {
+          "data": {
+            "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+            "type": "preReleaseVersions"
+          },
+          "links": {
+            "related": "https://api.appstoreconnect.apple.com/v1/builds/540bc67c-2e9b-4eb2-a7f8-410ca931f8cd/preReleaseVersion",
+            "self": "https://api.appstoreconnect.apple.com/v1/builds/540bc67c-2e9b-4eb2-a7f8-410ca931f8cd/relationships/preReleaseVersion"
+          }
+        }
+      },
+      "type": "builds"
+    }
+  ],
+  "included": [
+    {
+      "attributes": {
+        "platform": "IOS",
+        "version": "1.0.0"
+      },
+      "id": "66a45f87-e2f6-429a-aca5-7baf80ab9d1f",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/preReleaseVersions/66a45f87-e2f6-429a-aca5-7baf80ab9d1f"
+      },
+      "type": "preReleaseVersions"
+    },
+    {
+      "attributes": {
+        "bundleId": "com.davidpovarsky.chavrusatext"
+      },
+      "id": "6809559414",
+      "links": {
+        "self": "https://api.appstoreconnect.apple.com/v1/apps/6809559414"
+      },
+      "type": "apps"
+    }
+  ],
+  "links": {
+    "next": "https://api.appstoreconnect.apple.com/v1/builds?fields%5Bbuilds%5D=app%2CprocessingState%2CpreReleaseVersion%2Cexpired%2CuploadedDate%2Cversion&fields%5BpreReleaseVersions%5D=version%2Cplatform&fields%5Bapps%5D=bundleId&filter%5Bapp%5D=6809559414&include=app%2CpreReleaseVersion&sort=-uploadedDate&cursor=FA&limit=20",
+    "self": "https://api.appstoreconnect.apple.com/v1/builds?fields%5BpreReleaseVersions%5D=version%2Cplatform&fields%5Bbuilds%5D=app%2CprocessingState%2CpreReleaseVersion%2Cexpired%2CuploadedDate%2Cversion&fields%5Bapps%5D=bundleId&filter%5Bapp%5D=6809559414&include=app%2CpreReleaseVersion&sort=-uploadedDate&limit=20"
+  },
+  "meta": {
+    "paging": {
+      "limit": 20,
+      "nextCursor": "FA",
+      "total": 52
+    }
+  }
+}

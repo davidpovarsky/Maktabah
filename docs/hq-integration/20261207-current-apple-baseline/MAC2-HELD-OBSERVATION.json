@@ -1,0 +1,49 @@
+{
+  "scope": "Read-back metadata of original immutable capacity-held receipts; original raw paths remain on Mac2",
+  "workspace": "/Users/m1/builds/otz-integration-release-82e3b3e5/asc-current-9227dcfc-01",
+  "job": "job_6c84880c1d6a",
+  "observed_receipts": {
+    "ADMISSION.json": {
+      "bytes": 275,
+      "sha256": "f3ed16d5e26d4af622841b67c9dac9ad060945205c19e4b926f764e245236d2d",
+      "data": {
+        "at": "2026-12-07T13:36:42.869607+00:00",
+        "free_bytes": 3142901760,
+        "own_bytes": 67108864,
+        "peers": [],
+        "required_bytes": 4362076160,
+        "scope": "Original64MiB readonly ASC profile; reuse previous authenticated environment, no installation or signing mutation"
+      }
+    },
+    "SUPERVISOR-RESULT.json": {
+      "bytes": 1144,
+      "sha256": "5d18ba9f73ab38cbdbdf5c22239685102a4a4b3426095ce7b12c34c03b9ccd53",
+      "data": {
+        "child_pid": null,
+        "child_still_alive": false,
+        "conversation": "conv-9227dcfc3ed74da0baa2c7a3511287d1",
+        "dependency_reused_without_installation": "/Users/m1/builds/otz-integration-release-82e3b3e5/asc-baseline-e4c21e0a-04/asc-venv",
+        "derived": "/Users/m1/caches/managed/derived/dcf634933eb7230f20b0e1ac",
+        "error": "HELD_ACTUAL_READONLY_ASC_CAPACITY",
+        "error_type": "AssertionError",
+        "estimate_incremental_bytes": 0,
+        "exit_code": 1,
+        "finished": "2026-12-07T13:36:42.871250+00:00",
+        "free_bytes_after": 3142885376,
+        "job_key": "dcf634933eb7230f20b0e1ac",
+        "owner": "/root",
+        "package_key": "5d75f5937e2b8b022fdd597a",
+        "packages": "/Users/m1/caches/managed/packages/5d75f5937e2b8b022fdd597a",
+        "pid": 30410,
+        "profile": "otz-asc-current-9227dcfc-01",
+        "project": "Maktabah / Otzaria",
+        "read_only_ASC": true,
+        "sources": "/Users/m1/caches/managed/sources/dcf634933eb7230f20b0e1ac",
+        "started": "2026-12-07T13:36:42.871237+00:00",
+        "state": "finished",
+        "workspace": "/Users/m1/builds/otz-integration-release-82e3b3e5/asc-current-9227dcfc-01",
+        "workspace_lock_key": "95f96a340d8da21befb939e4.workspace.lock"
+      }
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "appId": "6809559414",
+  "buildBetaDetailId": "1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e",
+  "buildId": "1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e",
+  "buildNumber": "11301",
+  "bundleId": "com.davidpovarsky.chavrusatext",
+  "expired": false,
+  "internalBuildState": "IN_BETA_TESTING",
+  "internalGroup": {
+    "access": "ALL_BUILDS",
+    "appId": "6809559414",
+    "buildListed": true,
+    "hasAccessToAllBuilds": true,
+    "id": "04958ecd-edac-4820-b277-8cc626e1ff64",
+    "isInternalGroup": true,
+    "name": "\u05d7\u05d1\u05e8\u05d5\u05ea\u05d0"
+  },
+  "observedAt": "2026-12-07T13:41:11.931772+00:00",
+  "physicalDeviceAcceptance": false,
+  "platform": "IOS",
+  "processingState": "VALID",
+  "uploadedDate": "2026-12-03T12:42:19-08:00",
+  "verificationScope": "INTERNAL_GROUP",
+  "verificationState": "VERIFIED",
+  "version": "1.0.0"
+}

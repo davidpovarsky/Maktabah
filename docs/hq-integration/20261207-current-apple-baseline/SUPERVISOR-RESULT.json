@@ -1,0 +1,23 @@
+{
+  "child_pid": null,
+  "child_still_alive": false,
+  "conversation": "conv-9227dcfc3ed74da0baa2c7a3511287d1",
+  "derived": "/Users/m1/caches/managed/derived/595a7dd524b5c27a4e6664bb",
+  "estimate_incremental_bytes": 0,
+  "exit_code": 0,
+  "finished": "2026-12-07T13:41:12.810900+00:00",
+  "free_bytes_after": 4981309440,
+  "job_key": "595a7dd524b5c27a4e6664bb",
+  "owner": "/root",
+  "package_key": "8add1bac5da9cd3952428fb1",
+  "packages": "/Users/m1/caches/managed/packages/8add1bac5da9cd3952428fb1",
+  "pid": 15514,
+  "profile": "otz-asc-current-9227dcfc-mac1-01",
+  "project": "Maktabah / Otzaria",
+  "read_only_ASC": true,
+  "sources": "/Users/m1/caches/managed/sources/595a7dd524b5c27a4e6664bb",
+  "started": "2026-12-07T13:41:04.682446+00:00",
+  "state": "finished",
+  "workspace": "/Users/m1/builds/otz-asc-current-9227dcfc-01",
+  "workspace_lock_key": "8c4eabf4888ae8a956656c60.workspace.lock"
+}

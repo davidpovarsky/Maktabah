@@ -1,50 +1,67 @@
 {
-  "conversation_id": "conv-9227dcfc3ed74da0baa2c7a3511287d1",
+  "at": "2026-12-07T14:07:02.901830+00:00",
+  "conversation": "conv-9227dcfc3ed74da0baa2c7a3511287d1",
   "root_run": "chat-3c9189ba508e43bdbdd5e87935616480",
+  "final_publisher": "Existing Unified Documents PRO03 / MAIN_SESSION; no competing distribution",
   "owners": [
     {
-      "agent": "root",
-      "machine": "Mac1",
-      "workspace": "/Users/m1/builds/otz-resume-integration-e4c21e0a",
+      "agent": "/root",
+      "host": "Mac1",
       "branch": "otz/final-continuous-9227dcfc",
-      "sha": "337eb4d28ce8a7157d6f51b28e80ec8d2ca73d78",
-      "work": "Integration, G4/A2UI acceptance, capacity, manifest binding, reporting"
-    },
-    {
-      "agent": "build_release",
-      "machine": "Mac2",
-      "workspace": "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc",
-      "branch": "otz/hq11-shared-toc-contract-9227dcfc",
-      "sha": "1a023a244bebfbe05d830273f8bba6781f16f7a1",
-      "work": "Original failed compilation retry admission, retained prep audit, original native build operator",
+      "worktree": "/Users/m1/builds/otz-resume-integration-e4c21e0a",
       "files": [
-        "Original HQ runner and prepared compilation retry helper"
-      ]
-    },
-    {
-      "agent": "reader_study",
-      "machine": "Mac1",
-      "workspace": "/Users/m1/builds/otz-reader-unit-mode-9227dcfc/source",
-      "branch": "otz/reader-unit-mode-9227dcfc",
-      "sha": "8b167b69c74538cfaef16afbdb16200f1a0372b2",
-      "files": [
-        "OtzariaReadingUnit.swift:setOtzariaUnitMode",
-        "ReaderViewModel.swift:matchingBackendBookContent"
+        "Integration intake and original final-source review/metadata",
+        "docs/hq-integration/20261207-continuous-9227dcfc",
+        "docs/hq-integration/20261207-current-apple-baseline"
       ],
-      "work": "Mode/publication native95/95; original baseline63/95; publishing evidence then next Reader gap"
+      "scope": "Sole integration writer; original release coordination",
+      "active_external_runs": []
     },
     {
-      "agent": "core_search",
-      "machine": "Mac1",
-      "workspace": "/Users/m1/builds/otz-search-cold-book-scope-e4c21e0a/source",
-      "branch": "otz/search-cold-acceptance-9227dcfc",
-      "sha": "acd6c491d5efa4a3b37beacf3e863fc19e7e0376",
-      "work": "Search32native +21JS accepted; independent A2UI review found frame/text reopen blockers, moving to isolated original-host fix",
+      "agent": "/root/build_release",
+      "run": "chat-e35a1e24fea54550ab89554a016820cc",
+      "host": "Mac2",
+      "branch": "otz/hq11-shared-toc-contract-9227dcfc",
+      "worktree": "/Users/m1/builds/otz-hq11-shared-contract-9227dcfc",
+      "published_draft": "3962cd6af928c6eeb31cb5672294423e46dd259a",
       "files": [
-        "Next isolated OtzariaHanlinChatSession.swift and targeted fixture only; root owns previous A2UI evidence branch"
-      ]
+        "Scripts/CI/prepared_compile_retry.py",
+        "Scripts/CI/hq-stage2-focused-apple.py",
+        "Scripts/CI/reviewed_selected15_overlay.py",
+        "Scripts/CI/reviewed-selected15-overlay.inputs.json",
+        "Scripts/CI/final_integration_source.py",
+        "Scripts/CI/reviewed_selected15_vendor.py",
+        "Owned focused CI controls and handoff"
+      ],
+      "scope": "Original retry/overlay fixes; custody review findings in progress; original native admission next",
+      "active_external_runs": []
+    },
+    {
+      "agent": "/root/reader_study",
+      "run": "chat-8bbb80a3c89b4571964737d57095efda",
+      "host": "Mac1 read-only Mac2 review",
+      "branch": "otz/reader-legacy-jump-9227dcfc",
+      "worktree": "/Users/m1/builds/otz-reader-legacy-jump-9227dcfc/source",
+      "published": "b8afa005c50be8a6081bc9bcbe34e6777a5b2a0c",
+      "files": [
+        "Read-only independent prepared_compile_retry.py custody review"
+      ],
+      "scope": "Reader fixes accepted in552; Study22 source audit complete; independent CI custody reviewer, not writer",
+      "active_external_runs": []
+    },
+    {
+      "agent": "/root/core_search",
+      "run": "chat-5a0d81d1cb9b451da1f37a328f99dfcb",
+      "host": "Mac1",
+      "branch": "otz/hanlin-replay-budgets-9227dcfc",
+      "worktree": "/Users/m1/builds/otz-hanlin-replay-budgets-9227dcfc/source",
+      "published": "6ff37cdc035dc742cad83925ee80bb26a6be4388",
+      "files": [
+        "Next Core/Search/Storage active-path audit; no new source ownership claimed yet"
+      ],
+      "scope": "A2UI17 delivered; coldsearch accepted; original SQLite5500/17 not repeated",
+      "active_external_runs": []
     }
   ],
-  "policy": "No concurrent edits of same files; SDK producer and original Unified Documents / MAIN_SESSION final publisher unchanged; no new uploader.",
-  "observed_at": "2026-12-07T13:10:20.691542+00:00"
+  "integrated_source_tree": "d9ca34ea70eb250bf8ef1c4acf9f14a481cc41b2"
 }

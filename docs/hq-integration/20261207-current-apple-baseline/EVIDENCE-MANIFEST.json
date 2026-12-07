@@ -1,0 +1,127 @@
+{
+  "source": "552ec1d1caed70ea122f296eeb25d570a5d50602",
+  "files": [
+    {
+      "original_path": "/Users/m1/builds/otz-asc-current-9227dcfc-01/ADMISSION.json",
+      "published_path": "ADMISSION.json",
+      "bytes": 316,
+      "sha256": "3e7fa59ba1669216b9897f949a48a455a69567eb885bd5f1654a326fb48cf302",
+      "published_sha256": "3e7fa59ba1669216b9897f949a48a455a69567eb885bd5f1654a326fb48cf302",
+      "lossless_gzip": false
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-asc-current-9227dcfc-01/GET-01.json",
+      "published_path": "GET-01.json",
+      "bytes": 545,
+      "sha256": "0b1836cb1c3e24fc7caab495930ac7b6910e221b3e04be7abac600da53b61fae",
+      "published_sha256": "0b1836cb1c3e24fc7caab495930ac7b6910e221b3e04be7abac600da53b61fae",
+      "lossless_gzip": false
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-asc-current-9227dcfc-01/GET-02.json",
+      "published_path": "GET-02.json",
+      "bytes": 3191,
+      "sha256": "3c30125d9f9371bc23b33ce3dda70445e66e29968cc60a57c05ef3f39e15c7a0",
+      "published_sha256": "3c30125d9f9371bc23b33ce3dda70445e66e29968cc60a57c05ef3f39e15c7a0",
+      "lossless_gzip": false
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-asc-current-9227dcfc-01/GET-03.json",
+      "published_path": "GET-03.json",
+      "bytes": 1254,
+      "sha256": "1f5a6119bc9720fbcafe875e6ad3f31d85b2a74ceebfbf3fbeb1560c00fcabe0",
+      "published_sha256": "1f5a6119bc9720fbcafe875e6ad3f31d85b2a74ceebfbf3fbeb1560c00fcabe0",
+      "lossless_gzip": false
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-asc-current-9227dcfc-01/GET-04.json",
+      "published_path": "GET-04.json",
+      "bytes": 921,
+      "sha256": "4b3ebe256822227cedfe02e7dcb39f972a379b763877d7e945334d651751143a",
+      "published_sha256": "4b3ebe256822227cedfe02e7dcb39f972a379b763877d7e945334d651751143a",
+      "lossless_gzip": false
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-asc-current-9227dcfc-01/GET-05.json",
+      "published_path": "GET-05.json",
+      "bytes": 4938,
+      "sha256": "6f6fe0c87d0ec368fe0c9e199e04b6eb8d3b1afb02bfb3555da4b1aabde92b6d",
+      "published_sha256": "6f6fe0c87d0ec368fe0c9e199e04b6eb8d3b1afb02bfb3555da4b1aabde92b6d",
+      "lossless_gzip": false
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-asc-current-9227dcfc-01/GET-06.json",
+      "published_path": "GET-06.json",
+      "bytes": 27193,
+      "sha256": "b440519a2a874afc2903e24b6005b72058d89b312c6a004b2996719e50cf6914",
+      "published_sha256": "b440519a2a874afc2903e24b6005b72058d89b312c6a004b2996719e50cf6914",
+      "lossless_gzip": false
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-asc-current-9227dcfc-01/GET-INDEX.json",
+      "published_path": "GET-INDEX.json",
+      "bytes": 3211,
+      "sha256": "6d8854ee2400952eb97c578863fe0da1b4e0f48b55722f65ad3c77b638e28ac8",
+      "published_sha256": "6d8854ee2400952eb97c578863fe0da1b4e0f48b55722f65ad3c77b638e28ac8",
+      "lossless_gzip": false
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-asc-current-9227dcfc-01/ORIGINAL-VERIFIER-RESULT.json",
+      "published_path": "ORIGINAL-VERIFIER-RESULT.json",
+      "bytes": 836,
+      "sha256": "405837ec1ddbddcfc3031372de09ba3161d782ef1e30e2f09d6fda0abad3aacd",
+      "published_sha256": "405837ec1ddbddcfc3031372de09ba3161d782ef1e30e2f09d6fda0abad3aacd",
+      "lossless_gzip": false
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-asc-current-9227dcfc-01/RESULT.json",
+      "published_path": "RESULT.json",
+      "bytes": 5395,
+      "sha256": "7f355a9d89e84a207ebf31e802727909afaea4d90072a4f6f63a71b54e79bc78",
+      "published_sha256": "7f355a9d89e84a207ebf31e802727909afaea4d90072a4f6f63a71b54e79bc78",
+      "lossless_gzip": false
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-asc-current-9227dcfc-01/SUPERVISOR-RESULT.json",
+      "published_path": "SUPERVISOR-RESULT.json",
+      "bytes": 907,
+      "sha256": "c23fb8b32b6bb128e051c24af53281d7d580838efbba1d975f8c42f81838e82a",
+      "published_sha256": "c23fb8b32b6bb128e051c24af53281d7d580838efbba1d975f8c42f81838e82a",
+      "lossless_gzip": false
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-asc-current-9227dcfc-01/run-original-current-asc.py",
+      "published_path": "run-original-current-asc.py",
+      "bytes": 3538,
+      "sha256": "6b6cc4001c817997ce388d39646b2953c998106f9fa53fe176626015c5463481",
+      "published_sha256": "6b6cc4001c817997ce388d39646b2953c998106f9fa53fe176626015c5463481",
+      "lossless_gzip": false
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-asc-current-9227dcfc-01/tooling-requirements.txt",
+      "published_path": "tooling-requirements.txt",
+      "bytes": 63,
+      "sha256": "4e092010700fc6961b29f70ceafa46af0d837c3a59d2849bd8da9385d8f3e02e",
+      "published_sha256": "4e092010700fc6961b29f70ceafa46af0d837c3a59d2849bd8da9385d8f3e02e",
+      "lossless_gzip": false
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-asc-current-9227dcfc-01/dependency-install.log",
+      "published_path": "dependency-install.log.gz",
+      "bytes": 1107,
+      "sha256": "8c8353ec55c17ce203209e08aed182b0de842cb2d8e29576e4e256024f3577c0",
+      "published_sha256": "3205bf0a993a40fb1d74b5f54392e6b57572b5f7e1bc3f2167872b769e0a06ad",
+      "lossless_gzip": true
+    },
+    {
+      "original_path": "/Users/m1/builds/otz-asc-current-9227dcfc-01/stdout.log",
+      "published_path": "stdout.log.gz",
+      "bytes": 4447,
+      "sha256": "b428e5973450128cb6e73d232213e85c93d3c888683fd28e63d2688d1945cd32",
+      "published_sha256": "303f384d5b519ce56653f9dd22a2fc19435153efc1eee1f198ae54278eff0639",
+      "lossless_gzip": true
+    }
+  ],
+  "actual_gets": 6,
+  "new_release": false
+}

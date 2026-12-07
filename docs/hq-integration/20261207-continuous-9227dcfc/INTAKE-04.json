@@ -1,0 +1,68 @@
+{
+  "status": "INTAKE_SOURCE_AND_EVIDENCE_VERIFIED",
+  "at": "2026-12-07T14:05:14.891919+00:00",
+  "base_integrated": "552ec1d1caed70ea122f296eeb25d570a5d50602",
+  "upstream_tip": "6ff37cdc035dc742cad83925ee80bb26a6be4388",
+  "mapping": [
+    {
+      "original": "e554b945ccbcc01d17f0717073dd626b5437f4fa",
+      "integrated": "5b6cf3f918b503eda81e191fc22e5a76922a5671"
+    },
+    {
+      "original": "5586f27caf6aea03740181a5bd37f079f026e266",
+      "integrated": "660baac7526dd82c4f7d4e6cb4f09a516c123187"
+    },
+    {
+      "original": "507b3f6bc93f3451962265d05140f7c96823049d",
+      "integrated": "73bbcaeb12f9ea81bc37ed9e1b70ce61cf629c00"
+    },
+    {
+      "original": "f129fa4d899f117f545e92703cb66f650907c65e",
+      "integrated": "8416aa1c8c99849a095f49789ab10c666b350dd2"
+    },
+    {
+      "original": "9f9b6ade8a91a4239383dc85dd69d92ff10a42d6",
+      "integrated": "cd7eb78319c42dd5e60fcfb41674bc4e23f5b540"
+    },
+    {
+      "original": "41f268d7688b0691f71d275aae17c1725aeb901b",
+      "integrated": "60d49ebef4543cf662c5975d28851a7e3c235b0c"
+    },
+    {
+      "original": "3f7d2aa69ca1dc35b32bf8de374ed1198f62e43e",
+      "integrated": "67a16c867f6ee153219d7c4f38985568827423e4"
+    },
+    {
+      "original": "6ff37cdc035dc742cad83925ee80bb26a6be4388",
+      "integrated": "bb10b1d5230dcfb52fa19737c8a2180facb17e01"
+    }
+  ],
+  "changed_paths": 88,
+  "product_files": [
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+      "sha256": "c9cdc5a33ffe823b79e4b04fff0776e5fe79bb933b1cbc9f498525ce9a1a226c"
+    },
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+      "sha256": "caa413d232fafeacb61e5ca24906ff0f7603b2929b9ee680e0936fc1ed279dbb"
+    },
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift",
+      "sha256": "53767a65407dcd58bf8f36199a2a13f3ae904335e643b2c3ee47e992693d3566"
+    }
+  ],
+  "evidence_files_verified": 36,
+  "captured_inputs_verified": 235,
+  "accepted_unique": 17,
+  "native_attempts": {
+    "native01": "COMPILER_FAILED_0_RUNTIME",
+    "native02": "16PASS_1FIXTURE_FAIL",
+    "native03": "1PASS_CORRECTED_CASE_ONLY"
+  },
+  "fixture_changed_path": "Tests/HanlinReplayBudgetTests/ReplayBudgetTests.swift",
+  "source_tree": "d9ca34ea70eb250bf8ef1c4acf9f14a481cc41b2",
+  "head_before_receipt": "bb10b1d5230dcfb52fa19737c8a2180facb17e01",
+  "full_app_native_ui_or_release_acceptance": false,
+  "tests_rerun": false
+}

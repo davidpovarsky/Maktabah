@@ -1,0 +1,182 @@
+{
+  "baseline": {
+    "appId": "6809559414",
+    "buildBetaDetailId": "1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e",
+    "buildId": "1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e",
+    "buildNumber": "11301",
+    "bundleId": "com.davidpovarsky.chavrusatext",
+    "expired": false,
+    "internalBuildState": "IN_BETA_TESTING",
+    "internalGroup": {
+      "access": "ALL_BUILDS",
+      "appId": "6809559414",
+      "buildListed": true,
+      "hasAccessToAllBuilds": true,
+      "id": "04958ecd-edac-4820-b277-8cc626e1ff64",
+      "isInternalGroup": true,
+      "name": "חברותא"
+    },
+    "physicalDeviceAcceptance": false,
+    "platform": "IOS",
+    "processingState": "VALID",
+    "uploadedDate": "2026-12-03T12:42:19-08:00",
+    "verificationScope": "INTERNAL_GROUP",
+    "verificationState": "VERIFIED",
+    "version": "1.0.0"
+  },
+  "exit_code": 0,
+  "finished": "2026-12-07T13:41:12.749432+00:00",
+  "latest_page_has_older": true,
+  "latest_twenty": [
+    {
+      "expired": false,
+      "id": "1b6d6d0f-e994-45cb-9b8c-f1fe2ea0658e",
+      "processingState": "VALID",
+      "uploadedDate": "2026-12-03T12:42:19-08:00",
+      "version": "11301"
+    },
+    {
+      "expired": false,
+      "id": "78f4cf1f-d84a-4a57-aa1d-de472790916c",
+      "processingState": "VALID",
+      "uploadedDate": "2026-11-09T18:40:04-08:00",
+      "version": "11201"
+    },
+    {
+      "expired": false,
+      "id": "3ad95949-abf0-46d4-afa5-62609dd80dea",
+      "processingState": "VALID",
+      "uploadedDate": "2026-11-09T15:34:25-08:00",
+      "version": "11001"
+    },
+    {
+      "expired": false,
+      "id": "3e2f77e7-b9e5-452b-b268-84a0908b1e2a",
+      "processingState": "VALID",
+      "uploadedDate": "2026-11-09T12:33:24-08:00",
+      "version": "10901"
+    },
+    {
+      "expired": false,
+      "id": "00ce1524-94dd-4fe2-bcaa-750ae1d3a5fe",
+      "processingState": "VALID",
+      "uploadedDate": "2026-11-09T07:09:49-08:00",
+      "version": "10701"
+    },
+    {
+      "expired": false,
+      "id": "97bff7e2-0fe6-457a-9db0-bf32794e88c2",
+      "processingState": "VALID",
+      "uploadedDate": "2026-11-09T00:29:49-08:00",
+      "version": "10601"
+    },
+    {
+      "expired": false,
+      "id": "bb00cef6-216b-4ae2-a660-d4cc1e45728e",
+      "processingState": "VALID",
+      "uploadedDate": "2026-11-08T13:11:45-08:00",
+      "version": "10401"
+    },
+    {
+      "expired": false,
+      "id": "0f6c6bbd-dc26-4e37-a97b-6e8c8c7a6855",
+      "processingState": "VALID",
+      "uploadedDate": "2026-11-08T11:17:06-08:00",
+      "version": "10301"
+    },
+    {
+      "expired": false,
+      "id": "c9e541c9-6883-4828-96be-b78060c6287c",
+      "processingState": "VALID",
+      "uploadedDate": "2026-11-07T23:56:13-08:00",
+      "version": "10101"
+    },
+    {
+      "expired": false,
+      "id": "bbb94d8b-a1f7-4e4c-95f0-3ce990280284",
+      "processingState": "VALID",
+      "uploadedDate": "2026-11-04T02:17:48-08:00",
+      "version": "10001"
+    },
+    {
+      "expired": false,
+      "id": "2c512159-772f-4644-b4c4-9cb09e7ccdce",
+      "processingState": "VALID",
+      "uploadedDate": "2026-11-03T18:06:16-08:00",
+      "version": "9801"
+    },
+    {
+      "expired": false,
+      "id": "2e585cbd-77cf-4334-a8a3-1a3f31be688d",
+      "processingState": "VALID",
+      "uploadedDate": "2026-11-01T12:52:03-08:00",
+      "version": "9401"
+    },
+    {
+      "expired": false,
+      "id": "e670ca5d-f022-449b-afe7-1514296138da",
+      "processingState": "VALID",
+      "uploadedDate": "2026-10-27T13:21:16-07:00",
+      "version": "8701"
+    },
+    {
+      "expired": false,
+      "id": "773800f9-e148-42a2-a095-2856abed1962",
+      "processingState": "VALID",
+      "uploadedDate": "2026-10-26T08:14:03-07:00",
+      "version": "8601"
+    },
+    {
+      "expired": false,
+      "id": "aaad950b-80ef-4a05-aa09-a1b6a3f6d1c3",
+      "processingState": "VALID",
+      "uploadedDate": "2026-10-25T02:43:35-07:00",
+      "version": "8401"
+    },
+    {
+      "expired": false,
+      "id": "34a79c3f-05eb-47a2-bc02-714479770176",
+      "processingState": "VALID",
+      "uploadedDate": "2026-10-21T20:33:18-07:00",
+      "version": "8301"
+    },
+    {
+      "expired": false,
+      "id": "529d4604-f920-41d7-86a5-dbd57ff909da",
+      "processingState": "VALID",
+      "uploadedDate": "2026-10-21T04:45:54-07:00",
+      "version": "6601"
+    },
+    {
+      "expired": false,
+      "id": "795907ab-265a-4e9a-9225-3f214c60ad19",
+      "processingState": "VALID",
+      "uploadedDate": "2026-10-20T09:18:17-07:00",
+      "version": "6401"
+    },
+    {
+      "expired": false,
+      "id": "67844391-a099-4500-964a-25a0e1912868",
+      "processingState": "VALID",
+      "uploadedDate": "2026-10-19T17:24:09-07:00",
+      "version": "6101"
+    },
+    {
+      "expired": false,
+      "id": "540bc67c-2e9b-4eb2-a7f8-410ca931f8cd",
+      "processingState": "VALID",
+      "uploadedDate": "2026-10-18T14:50:11-07:00",
+      "version": "5901"
+    }
+  ],
+  "new_build_number_allocated": false,
+  "new_build_uploaded": false,
+  "original_validation_logic_changed": false,
+  "original_verifier_sha256": "8f2e997aaa0246ef3ab379d422dc58c25a986c084914ba17e328772cd581c4b2",
+  "physical_device_acceptance": false,
+  "request_count": 6,
+  "source": "552ec1d1caed70ea122f296eeb25d570a5d50602",
+  "started": "2026-12-07T13:41:08.475062+00:00",
+  "status": "ORIGINAL_GET_ONLY_CURRENT_BASELINE_AND_LATEST_OBSERVED",
+  "write_requests": 0
+}
