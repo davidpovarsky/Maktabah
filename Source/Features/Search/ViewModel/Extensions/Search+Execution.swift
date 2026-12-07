@@ -21,6 +21,20 @@ extension SearchViewModel {
         return options
     }
 
+    /// The original book-search sheet binds these inputs directly. Retire its
+    /// generic request owner before a different query/scope can reuse the cursor.
+    /// Keep already displayed rows and their source counts until a new submission.
+    func backendSearchInputDidChange() {
+        guard MaktabahBackendAdapter.usesGenericModels else { return }
+        stopSearch()
+        paginationState = BackendPaginationState(
+            nextOffset: nil, totalResults: paginationState.totalResults,
+            loadedCount: paginationState.loadedCount,
+            lastCommittedOffset: paginationState.lastCommittedOffset
+        )
+        backendPaginationErrorMessage = nil
+    }
+
     func loadNextBackendPage() {
         guard !isSearching,
               !isLoadingMoreBackendResults,
@@ -60,6 +74,12 @@ extension SearchViewModel {
         )
         let task = Task { @MainActor [weak self] in
             guard let self else { return }
+            defer {
+                if self.backendSearchGeneration == generation {
+                    self.isLoadingMoreBackendResults = false
+                    self.loadMoreBackendWork.withLock { $0 = nil }
+                }
+            }
             do {
                 let page = try await BackendCoordinator.shared.search(request)
                 try Task.checkCancellation()
@@ -81,7 +101,6 @@ extension SearchViewModel {
                 print("Error loading next page: \(error)")
                 #endif
             }
-            self.isLoadingMoreBackendResults = false
         }
         loadMoreBackendWork.withLock { $0 = task }
     }
@@ -179,6 +198,11 @@ extension SearchViewModel {
             }
             let options = effectiveBackendSearchOptions()
 
+            // A fresh submission owns a new first page, even when its inputs
+            // equal the previous search. Its old page task/cursor cannot survive.
+            loadMoreBackendWork.withLock { $0?.cancel(); $0 = nil }
+            isLoadingMoreBackendResults = false
+            paginationState.reset()
             backendSearchGeneration &+= 1
             let generation = backendSearchGeneration
             originalPageLedger.invalidate(generation: generation)
