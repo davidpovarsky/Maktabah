@@ -1,0 +1,131 @@
+{
+  "schema": 1,
+  "phase": "baseline",
+  "source": "373704c31a72cca6a255e8ad8aafa43c17115093",
+  "preparationSHA256": "7a38edb0343e290d5f52552fa254d6cb50bc94769a81a033793a8eff116e8a97",
+  "inputs": {
+    "bytes": 16090349,
+    "sha256": "06f27da0eb68a803eace52aa372c7be8b54e0a5b0d93789e79e14cf0c8007806",
+    "vectors": 51676,
+    "cohorts": {
+      "controlled-component-benchmark": 36,
+      "exact-floating-extreme": 644,
+      "exact-floating-stress": 1906,
+      "exhaustive-dyadic": 49086,
+      "retained-native-height-input": 4
+    }
+  },
+  "sources": {
+    "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift": {
+      "bytes": 3795,
+      "sha256": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8",
+      "gitBlob": "b7723d4c81e0f699dc5bb0c2b2dc4b69ee25d59b",
+      "local": "LibraryStudyColumnPlan.swift"
+    },
+    "Tests/HQ/study-layout/StudyColumnChecks.swift": {
+      "bytes": 12958,
+      "sha256": "c710b39654e29d4d376f2c0e71de693a9a7fbf118237fc6c672c940d1b35621e",
+      "gitBlob": "d1a82f1385fb41aeae1602c248be397ebd93a7ba",
+      "local": "StudyColumnChecks.original.swift"
+    },
+    "Tests/HQ/study-layout/StudyColumnCostChecks.swift": {
+      "bytes": 5745,
+      "sha256": "73f476c371b1615783282d7a8355a20f314847b54089a107b9519e9a1cbbbf65",
+      "gitBlob": "0ea4608319b409cbfd5e78c8ec24a316174eb116",
+      "local": "StudyColumnCostChecks.swift"
+    },
+    "Tests/HQ/study-layout/study_column_cost_checks.py": {
+      "bytes": 16834,
+      "sha256": "5c26a21364a1708c80a0be6bdcd9e3da96ae8d6c29a59a50beea58823a9ebbf6",
+      "gitBlob": "150448cf30515dea505863a9f6226e84e9d916ac",
+      "local": "study_column_cost_checks.py"
+    },
+    "Tests/HQ/study-layout/column-checks-receipt.json": {
+      "bytes": 1230,
+      "sha256": "14232d6c8d6c192bc6061b7be8241fd3f6d300c4d809f09063342176fef9b048",
+      "gitBlob": "a3b94cd7d7275dd23d1aaac5be0a7a17ea35df6d",
+      "local": "historical-1447.json"
+    },
+    "Tests/HQ/study-layout/native-columns-component-receipt.json": {
+      "bytes": 14228,
+      "sha256": "49ea49876640a9bdc9f7a1129a7f4ba50720f3a9930ac1673d3e2d91f27b37ab",
+      "gitBlob": "9a91b10a6ecae6980e43c811827cefb445a22ef8",
+      "local": "original-native-frames.json"
+    }
+  },
+  "status": "PASS_ORIGINAL_COMPONENT_BASELINE",
+  "scope": "Exact Foundation component; recorded native height inputs only; no live native viewport/provider/app claim",
+  "flags": [
+    "-swift-version",
+    "6",
+    "-strict-concurrency=complete",
+    "-O",
+    "-parse-as-library",
+    "-target",
+    "arm64-apple-macosx15.0"
+  ],
+  "target": "arm64-apple-macosx15.0",
+  "toolchain": {
+    "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "xcode": "Xcode 27.2\nBuild version 27B52",
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+    "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+  },
+  "compile": {
+    "name": "compile",
+    "argv": [
+      "/usr/bin/xcrun",
+      "--sdk",
+      "macosx",
+      "swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-O",
+      "-parse-as-library",
+      "-target",
+      "arm64-apple-macosx15.0",
+      "-sdk",
+      "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-study-column-planner-e4c21e0a/native-baseline02/module-cache",
+      "/Users/m1/builds/otz-study-column-planner-e4c21e0a/packet-baseline01/LibraryStudyColumnPlan.swift",
+      "/Users/m1/builds/otz-study-column-planner-e4c21e0a/packet-baseline01/OriginalPartitionControls.swift",
+      "/Users/m1/builds/otz-study-column-planner-e4c21e0a/packet-baseline01/StudyColumnCostChecks.swift",
+      "-o",
+      "/Users/m1/builds/otz-study-column-planner-e4c21e0a/native-baseline02/StudyColumnCostChecks"
+    ],
+    "exitCode": 0,
+    "seconds": 5.3068707920610905
+  },
+  "binary": {
+    "bytes": 200024,
+    "sha256": "490997720f0a87abed39dd0f939ad4031c3107791555a92c65b9cde4b25b90e5"
+  },
+  "run": {
+    "name": "run",
+    "argv": [
+      "/Users/m1/builds/otz-study-column-planner-e4c21e0a/native-baseline02/StudyColumnCostChecks",
+      "/Users/m1/builds/otz-study-column-planner-e4c21e0a/packet-baseline01/INPUTS.json",
+      "/Users/m1/builds/otz-study-column-planner-e4c21e0a/native-baseline02"
+    ],
+    "exitCode": 0,
+    "seconds": 1.8848769580945373
+  },
+  "observation": {
+    "benchmarkCount": 36,
+    "failures": [],
+    "newAssertions": 201622,
+    "originalPartitionAssertions": 1040,
+    "status": "PASS_EXACT_ORIGINAL_PARTITION_CONTROLS",
+    "vectorCount": 51676
+  },
+  "ranges": {
+    "bytes": 5340590,
+    "sha256": "13511e55569c5b2f0550e73de89e1ff40ef09a96101a1f7dfe9a76d86fe1f335"
+  },
+  "measurements": {
+    "sha256": "a413ab438a820db1b6c229b3862c4c5a421a20d05fc31e24ea01d3b6169dbaf5",
+    "cases": 36
+  }
+}

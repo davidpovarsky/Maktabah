@@ -1,0 +1,19 @@
+{
+  "time": "2026-12-06T23:58:11.193233+00:00",
+  "source": "b8626f99562bce590e45e18264535b9f706878fb",
+  "profile": "original-study-column-candidate-e4c21e0a-01",
+  "ownerPID": 92858,
+  "freeBytes": 6267658240,
+  "requiredBytes": 4831838208,
+  "ownGrowthBytes": 536870912,
+  "OSMarginBytes": 4294967296,
+  "peers": [],
+  "nativeProcesses": [],
+  "observedUnleased": [],
+  "ourUnleasedForecastBytes": 0,
+  "forecastOwnership": "This lane's conservative remaining-output estimate only",
+  "reclaimableRAMBytes": 4326146048,
+  "requiredRAMBytes": 1073741824,
+  "storageSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "scope": "one exact Foundation candidate; accepted baseline reused without replay; no global process gate"
+}

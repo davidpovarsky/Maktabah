@@ -1,0 +1,86 @@
+{
+  "source": "b8626f99562bce590e45e18264535b9f706878fb",
+  "baseline": "373704c31a72cca6a255e8ad8aafa43c17115093",
+  "files": {
+    "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift": {
+      "bytes": 6621,
+      "sha256": "a37d9ec06b7e0b2464960ac35ff7817fe119e343e11ff3f474f27f7c8346bc19",
+      "gitBlob": "0084622a4fcc6770fd00881291c945d4cc523e87"
+    },
+    "Tests/HQ/study-layout/StudyColumnCostChecks.swift": {
+      "bytes": 5745,
+      "sha256": "73f476c371b1615783282d7a8355a20f314847b54089a107b9519e9a1cbbbf65",
+      "gitBlob": "0ea4608319b409cbfd5e78c8ec24a316174eb116"
+    },
+    "Tests/HQ/study-layout/study_column_cost_checks.py": {
+      "bytes": 16834,
+      "sha256": "5c26a21364a1708c80a0be6bdcd9e3da96ae8d6c29a59a50beea58823a9ebbf6",
+      "gitBlob": "150448cf30515dea505863a9f6226e84e9d916ac"
+    }
+  },
+  "nativeInputs": {
+    "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift": {
+      "bytes": 6621,
+      "sha256": "a37d9ec06b7e0b2464960ac35ff7817fe119e343e11ff3f474f27f7c8346bc19",
+      "gitBlob": "0084622a4fcc6770fd00881291c945d4cc523e87",
+      "local": "LibraryStudyColumnPlan.swift"
+    },
+    "Tests/HQ/study-layout/StudyColumnChecks.swift": {
+      "bytes": 12958,
+      "sha256": "c710b39654e29d4d376f2c0e71de693a9a7fbf118237fc6c672c940d1b35621e",
+      "gitBlob": "d1a82f1385fb41aeae1602c248be397ebd93a7ba",
+      "local": "StudyColumnChecks.original.swift"
+    },
+    "Tests/HQ/study-layout/StudyColumnCostChecks.swift": {
+      "bytes": 5745,
+      "sha256": "73f476c371b1615783282d7a8355a20f314847b54089a107b9519e9a1cbbbf65",
+      "gitBlob": "0ea4608319b409cbfd5e78c8ec24a316174eb116",
+      "local": "StudyColumnCostChecks.swift"
+    },
+    "Tests/HQ/study-layout/study_column_cost_checks.py": {
+      "bytes": 16834,
+      "sha256": "5c26a21364a1708c80a0be6bdcd9e3da96ae8d6c29a59a50beea58823a9ebbf6",
+      "gitBlob": "150448cf30515dea505863a9f6226e84e9d916ac",
+      "local": "study_column_cost_checks.py"
+    },
+    "Tests/HQ/study-layout/column-checks-receipt.json": {
+      "bytes": 1230,
+      "sha256": "14232d6c8d6c192bc6061b7be8241fd3f6d300c4d809f09063342176fef9b048",
+      "gitBlob": "a3b94cd7d7275dd23d1aaac5be0a7a17ea35df6d",
+      "local": "historical-1447.json"
+    },
+    "Tests/HQ/study-layout/native-columns-component-receipt.json": {
+      "bytes": 14228,
+      "sha256": "49ea49876640a9bdc9f7a1129a7f4ba50720f3a9930ac1673d3e2d91f27b37ab",
+      "gitBlob": "9a91b10a6ecae6980e43c811827cefb445a22ef8",
+      "local": "original-native-frames.json"
+    }
+  },
+  "baselineResultSHA256": "e02bae4474a293b27d17bdca0f2eb2541f97a08d0eef4541cd4cffb1fc5af828",
+  "candidateResultSHA256": "fbaba1844eba056d31cc34a8217140c28b61fba071aafbe74fac4c14eebaeb34",
+  "rangeOutputs": {
+    "bytes": 5340590,
+    "sha256": "13511e55569c5b2f0550e73de89e1ff40ef09a96101a1f7dfe9a76d86fe1f335"
+  },
+  "inputVectors": {
+    "bytes": 16090349,
+    "sha256": "06f27da0eb68a803eace52aa372c7be8b54e0a5b0d93789e79e14cf0c8007806",
+    "vectors": 51676,
+    "cohorts": {
+      "controlled-component-benchmark": 36,
+      "exact-floating-extreme": 644,
+      "exact-floating-stress": 1906,
+      "exhaustive-dyadic": 49086,
+      "retained-native-height-input": 4
+    }
+  },
+  "baselinePreparationSHA256": "7a38edb0343e290d5f52552fa254d6cb50bc94769a81a033793a8eff116e8a97",
+  "candidatePreparationSHA256": "d73739874d50157c12788e277bc03cafc926a37f4a0c35db0a54b5365a0748c7",
+  "unchangedNonPartitionSuffixSHA256": "80830150d2ab21e5ea89c49d608a49d2a83b9ff2a9dada067317f50a4dd04436",
+  "unchanged407Scope": "Historical portable evidence only; not a new Mac27.2 execution",
+  "archive": {
+    "path": "COLUMN-RAW.tgz",
+    "bytes": 1120881,
+    "sha256": "591a93326072b80d612d4ebbe4de5cc8948d264602ae73f1d22b1170dc7c056b"
+  }
+}
