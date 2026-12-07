@@ -1,0 +1,61 @@
+{
+  "at": "2026-12-07T13:35:32.931292+00:00",
+  "base": "7736e8191bac19c63e0636b5c09152c89c5cf998",
+  "integrated_before_receipt": "559c7b1b82c3d0cef7fefd41911e91d0d763e36d",
+  "component": "b8afa005c50be8a6081bc9bcbe34e6777a5b2a0c",
+  "mapping": [
+    {
+      "original": "f278b42df287b32c03c3cd28ec39cad024c8dfd6",
+      "integrated": "1e0b3cbf0d3f531837322af3124edaca352a31a6"
+    },
+    {
+      "original": "14ccd204fee8877fd98a52df012263b93a01536c",
+      "integrated": "7525137616f39aba166ae41d849e43cd57ac408f"
+    },
+    {
+      "original": "d1153ec6a0fa845c5482a0b32f249bcb51c016e9",
+      "integrated": "c90efecd1455bde66dcbb6d236c08c8a6a1ac358"
+    },
+    {
+      "original": "b8afa005c50be8a6081bc9bcbe34e6777a5b2a0c",
+      "integrated": "559c7b1b82c3d0cef7fefd41911e91d0d763e36d"
+    }
+  ],
+  "product_bytes": [
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "sha256": "f54e3f3ea7d3d2af2ac8527cbc285ca55fbe1dbceaaf0541dcd2220934d93891",
+      "componentBytesEqual": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+      "sha256": "0d96546b5b0087a7ee0abe6a57564750ee6f5c0875dee6914a7c1c0bd2c9a364",
+      "componentBytesEqual": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "sha256": "3827ddd2457cfbc768dedc53977f9cc58fb4f042f15138e4deac39cb8baf2e12",
+      "componentBytesEqual": true
+    }
+  ],
+  "root_review": "Existing ReaderInitialContentRequest only; original provider queries and scope guards preserved; latest synchronous unqualified publication retires prior requests; nil results finish original request. Independent full283member raw archive verification, no suite rerun.",
+  "evidence": {
+    "archive_sha256": "cbc724cdad9016de6ef2e5ad5262672e4522849d894cb199f06919dfd4782c6d",
+    "archive_bytes": 2137722,
+    "members": 283,
+    "candidate_result": "3febf72aef050067c37a9d12da5bfdbefbf2f0f999d35fd1ae1023c018b90b89",
+    "baseline_result": "8c40cc944048098f2e24e421274ef0d3f19ea5c2a9280a50945c71316f65e30d",
+    "candidate": {
+      "passed": 95,
+      "failed": 0
+    },
+    "baseline": {
+      "passed": 69,
+      "failed": 26
+    },
+    "joined_actual_tasks_each": 30,
+    "unchanged_inputs": 34,
+    "total_inputs": 37
+  },
+  "full_app_UI_or_release_accepted": false
+}

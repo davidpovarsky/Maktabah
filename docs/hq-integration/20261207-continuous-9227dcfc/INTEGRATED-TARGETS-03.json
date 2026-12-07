@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-07T13:31:34.695918+00:00",
+  "source": "7736e8191bac19c63e0636b5c09152c89c5cf998",
+  "command": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "-B",
+    "Scripts/CI/verify-otzaria-xcode-project.py"
+  ],
+  "exit": 0,
+  "stdout": "Verified Maktabah-iOS app/package source ownership for 196 Otzaria Swift files, Notebook first Save, both search frameworks, and required dictionaries\n",
+  "stderr": "",
+  "scope": "Original static target/source closure on combined source. Restored original canonical PBX/Package with sparse-checkout add; no source edits, native execution or UI acceptance. Earlier missing-file and unsupported sparse flag attempts retained."
+}

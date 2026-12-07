@@ -1,0 +1,8 @@
+{
+  "at": "2026-12-07T13:26:00.207741+00:00",
+  "source": "7736e8191bac19c63e0636b5c09152c89c5cf998",
+  "exit": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"/Users/m1/builds/otz-resume-integration-e4c21e0a/Scripts/CI/verify-otzaria-xcode-project.py\", line 14, in <module>\n    text = project_path.read_text(encoding=\"utf-8\")\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py\", line 1027, in read_text\n    with self.open(mode='r', encoding=encoding, errors=errors) as f:\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-resume-integration-e4c21e0a/Maktabah.xcodeproj/project.pbxproj'\n",
+  "scope": "Original static target/source closure on actual combined source; no native suite replay or full-app acceptance"
+}

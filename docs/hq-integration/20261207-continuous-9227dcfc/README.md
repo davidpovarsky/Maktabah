@@ -6,3 +6,7 @@ The shared TOC declaration exists once in LibraryBackendModels and is already in
 OWNERSHIP.json records agents, worktrees, source and reserved files. ASANA-GRAPH.json records all138 project tasks and217 unique recursive tasks, all child links read at observation, with connector50-comment history limit. Original central mailbox and final publisher agreement remain unchanged.
 
 No full app, installed UI, Archive, AppleVALID or TestFlight acceptance is claimed by this source intake.
+
+## Legacy Reader intake
+
+INTAKE-03.json records the four original commits ending b8afa005, independently reviewed three-file fix and283-member raw evidence verification. Original95 component assertions passed after26 baseline failures; all30 original Tasks joined. No query-provider/UI/full-app acceptance. INTEGRATED-TARGETS-03.json records original target/source verifier PASS on7736; the two earlier setup failures are retained.

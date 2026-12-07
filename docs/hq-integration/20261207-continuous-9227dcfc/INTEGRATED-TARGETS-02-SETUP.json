@@ -1,0 +1,16 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_9c5e891f2294457ea8369184cdd6a236/script.py"
+  ],
+  "output": "error: unknown option `no-cone'\nusage: git sparse-checkout add [--skip-checks] (--stdin | <patterns>)\n\n    --skip-checks         skip some sanity checks on the given paths that might give false positives\n    --[no-]stdin          read patterns from standard in\n\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_9c5e891f2294457ea8369184cdd6a236/script.py\", line 5, in <module>\n    subprocess.run(['git','sparse-checkout','add','--no-cone','/Maktabah.xcodeproj/project.pbxproj','/Package.swift'],cwd=p,check=True)\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 528, in run\n    raise CalledProcessError(retcode, process.args,\nsubprocess.CalledProcessError: Command '['git', 'sparse-checkout', 'add', '--no-cone', '/Maktabah.xcodeproj/project.pbxproj', '/Package.swift']' returned non-zero exit status 129.",
+  "duration": 0.12,
+  "returncode": 1,
+  "_notice": "You have 3 unread SentinelX notification(s) (job results and/or announcements). Call notifications_check to read them.",
+  "hub_request_id": "hreq_efb67863754c4b38"
+}
