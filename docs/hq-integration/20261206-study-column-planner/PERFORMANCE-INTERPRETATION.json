@@ -1,0 +1,369 @@
+{
+  "sourceResultSHA256": "fbaba1844eba056d31cc34a8217140c28b61fba071aafbe74fac4c14eebaeb34",
+  "scope": "Controlled pure Foundation cost only; no native viewport/provider/full-v40 claim",
+  "oneColumnRatiosQualified": false,
+  "rawResultUnmodified": true,
+  "twoThreeColumnLargeAggregateSpeedup": 50.45368316198346,
+  "comparisons": [
+    {
+      "id": "benchmark/original-long-pattern/100/1",
+      "fragments": 100,
+      "columns": 1,
+      "baselineMedianNanoseconds": 8583,
+      "candidateMedianNanoseconds": 41,
+      "rawAutomaticRatio": 209.34146341463415,
+      "qualifiedSpeedup": null,
+      "qualification": "No ratio claimed: candidate samples at or below timing resolution"
+    },
+    {
+      "id": "benchmark/original-long-pattern/100/2",
+      "fragments": 100,
+      "columns": 2,
+      "baselineMedianNanoseconds": 21709,
+      "candidateMedianNanoseconds": 9500,
+      "rawAutomaticRatio": 2.2851578947368423,
+      "qualifiedSpeedup": 2.2851578947368423,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/original-long-pattern/100/3",
+      "fragments": 100,
+      "columns": 3,
+      "baselineMedianNanoseconds": 33334,
+      "candidateMedianNanoseconds": 12500,
+      "rawAutomaticRatio": 2.66672,
+      "qualifiedSpeedup": 2.66672,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/fractional-pattern/100/1",
+      "fragments": 100,
+      "columns": 1,
+      "baselineMedianNanoseconds": 7959,
+      "candidateMedianNanoseconds": 42,
+      "rawAutomaticRatio": 189.5,
+      "qualifiedSpeedup": null,
+      "qualification": "No ratio claimed: candidate samples at or below timing resolution"
+    },
+    {
+      "id": "benchmark/fractional-pattern/100/2",
+      "fragments": 100,
+      "columns": 2,
+      "baselineMedianNanoseconds": 20083,
+      "candidateMedianNanoseconds": 8625,
+      "rawAutomaticRatio": 2.328463768115942,
+      "qualifiedSpeedup": 2.328463768115942,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/fractional-pattern/100/3",
+      "fragments": 100,
+      "columns": 3,
+      "baselineMedianNanoseconds": 33417,
+      "candidateMedianNanoseconds": 11542,
+      "rawAutomaticRatio": 2.8952521226823773,
+      "qualifiedSpeedup": 2.8952521226823773,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/equal-44/100/1",
+      "fragments": 100,
+      "columns": 1,
+      "baselineMedianNanoseconds": 7916,
+      "candidateMedianNanoseconds": 42,
+      "rawAutomaticRatio": 188.47619047619048,
+      "qualifiedSpeedup": null,
+      "qualification": "No ratio claimed: candidate samples at or below timing resolution"
+    },
+    {
+      "id": "benchmark/equal-44/100/2",
+      "fragments": 100,
+      "columns": 2,
+      "baselineMedianNanoseconds": 20042,
+      "candidateMedianNanoseconds": 7333,
+      "rawAutomaticRatio": 2.7331242329196783,
+      "qualifiedSpeedup": 2.7331242329196783,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/equal-44/100/3",
+      "fragments": 100,
+      "columns": 3,
+      "baselineMedianNanoseconds": 33125,
+      "candidateMedianNanoseconds": 10417,
+      "rawAutomaticRatio": 3.1798982432562157,
+      "qualifiedSpeedup": 3.1798982432562157,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/original-long-pattern/500/1",
+      "fragments": 500,
+      "columns": 1,
+      "baselineMedianNanoseconds": 169375,
+      "candidateMedianNanoseconds": 41,
+      "rawAutomaticRatio": 4131.09756097561,
+      "qualifiedSpeedup": null,
+      "qualification": "No ratio claimed: candidate samples at or below timing resolution"
+    },
+    {
+      "id": "benchmark/original-long-pattern/500/2",
+      "fragments": 500,
+      "columns": 2,
+      "baselineMedianNanoseconds": 439959,
+      "candidateMedianNanoseconds": 45166,
+      "rawAutomaticRatio": 9.74093344551211,
+      "qualifiedSpeedup": 9.74093344551211,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/original-long-pattern/500/3",
+      "fragments": 500,
+      "columns": 3,
+      "baselineMedianNanoseconds": 753625,
+      "candidateMedianNanoseconds": 68084,
+      "rawAutomaticRatio": 11.069047059514718,
+      "qualifiedSpeedup": 11.069047059514718,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/fractional-pattern/500/1",
+      "fragments": 500,
+      "columns": 1,
+      "baselineMedianNanoseconds": 174083,
+      "candidateMedianNanoseconds": 42,
+      "rawAutomaticRatio": 4144.833333333333,
+      "qualifiedSpeedup": null,
+      "qualification": "No ratio claimed: candidate samples at or below timing resolution"
+    },
+    {
+      "id": "benchmark/fractional-pattern/500/2",
+      "fragments": 500,
+      "columns": 2,
+      "baselineMedianNanoseconds": 450125,
+      "candidateMedianNanoseconds": 46708,
+      "rawAutomaticRatio": 9.637000085638434,
+      "qualifiedSpeedup": 9.637000085638434,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/fractional-pattern/500/3",
+      "fragments": 500,
+      "columns": 3,
+      "baselineMedianNanoseconds": 743250,
+      "candidateMedianNanoseconds": 72917,
+      "rawAutomaticRatio": 10.193096260131382,
+      "qualifiedSpeedup": 10.193096260131382,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/equal-44/500/1",
+      "fragments": 500,
+      "columns": 1,
+      "baselineMedianNanoseconds": 169125,
+      "candidateMedianNanoseconds": 41,
+      "rawAutomaticRatio": 4125.0,
+      "qualifiedSpeedup": null,
+      "qualification": "No ratio claimed: candidate samples at or below timing resolution"
+    },
+    {
+      "id": "benchmark/equal-44/500/2",
+      "fragments": 500,
+      "columns": 2,
+      "baselineMedianNanoseconds": 437625,
+      "candidateMedianNanoseconds": 41792,
+      "rawAutomaticRatio": 10.471501722817765,
+      "qualifiedSpeedup": 10.471501722817765,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/equal-44/500/3",
+      "fragments": 500,
+      "columns": 3,
+      "baselineMedianNanoseconds": 743209,
+      "candidateMedianNanoseconds": 66583,
+      "rawAutomaticRatio": 11.16214349008005,
+      "qualifiedSpeedup": 11.16214349008005,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/original-long-pattern/2006/1",
+      "fragments": 2006,
+      "columns": 1,
+      "baselineMedianNanoseconds": 2635500,
+      "candidateMedianNanoseconds": 0,
+      "rawAutomaticRatio": 2635500.0,
+      "qualifiedSpeedup": null,
+      "qualification": "No ratio claimed: candidate samples at or below timing resolution"
+    },
+    {
+      "id": "benchmark/original-long-pattern/2006/2",
+      "fragments": 2006,
+      "columns": 2,
+      "baselineMedianNanoseconds": 7043041,
+      "candidateMedianNanoseconds": 216292,
+      "rawAutomaticRatio": 32.56265141567881,
+      "qualifiedSpeedup": 32.56265141567881,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/original-long-pattern/2006/3",
+      "fragments": 2006,
+      "columns": 3,
+      "baselineMedianNanoseconds": 11953875,
+      "candidateMedianNanoseconds": 339625,
+      "rawAutomaticRatio": 35.197276407802725,
+      "qualifiedSpeedup": 35.197276407802725,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/fractional-pattern/2006/1",
+      "fragments": 2006,
+      "columns": 1,
+      "baselineMedianNanoseconds": 2679166,
+      "candidateMedianNanoseconds": 41,
+      "rawAutomaticRatio": 65345.51219512195,
+      "qualifiedSpeedup": null,
+      "qualification": "No ratio claimed: candidate samples at or below timing resolution"
+    },
+    {
+      "id": "benchmark/fractional-pattern/2006/2",
+      "fragments": 2006,
+      "columns": 2,
+      "baselineMedianNanoseconds": 7050000,
+      "candidateMedianNanoseconds": 224333,
+      "rawAutomaticRatio": 31.42649543312843,
+      "qualifiedSpeedup": 31.42649543312843,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/fractional-pattern/2006/3",
+      "fragments": 2006,
+      "columns": 3,
+      "baselineMedianNanoseconds": 11985500,
+      "candidateMedianNanoseconds": 357000,
+      "rawAutomaticRatio": 33.57282913165266,
+      "qualifiedSpeedup": 33.57282913165266,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/equal-44/2006/1",
+      "fragments": 2006,
+      "columns": 1,
+      "baselineMedianNanoseconds": 2687625,
+      "candidateMedianNanoseconds": 41,
+      "rawAutomaticRatio": 65551.82926829268,
+      "qualifiedSpeedup": null,
+      "qualification": "No ratio claimed: candidate samples at or below timing resolution"
+    },
+    {
+      "id": "benchmark/equal-44/2006/2",
+      "fragments": 2006,
+      "columns": 2,
+      "baselineMedianNanoseconds": 7040167,
+      "candidateMedianNanoseconds": 209458,
+      "rawAutomaticRatio": 33.611354066208975,
+      "qualifiedSpeedup": 33.611354066208975,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/equal-44/2006/3",
+      "fragments": 2006,
+      "columns": 3,
+      "baselineMedianNanoseconds": 11937792,
+      "candidateMedianNanoseconds": 336208,
+      "rawAutomaticRatio": 35.50716223290344,
+      "qualifiedSpeedup": 35.50716223290344,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/original-long-pattern/4096/1",
+      "fragments": 4096,
+      "columns": 1,
+      "baselineMedianNanoseconds": 11073041,
+      "candidateMedianNanoseconds": 42,
+      "rawAutomaticRatio": 263643.8333333333,
+      "qualifiedSpeedup": null,
+      "qualification": "No ratio claimed: candidate samples at or below timing resolution"
+    },
+    {
+      "id": "benchmark/original-long-pattern/4096/2",
+      "fragments": 4096,
+      "columns": 2,
+      "baselineMedianNanoseconds": 29199292,
+      "candidateMedianNanoseconds": 495500,
+      "rawAutomaticRatio": 58.92894450050454,
+      "qualifiedSpeedup": 58.92894450050454,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/original-long-pattern/4096/3",
+      "fragments": 4096,
+      "columns": 3,
+      "baselineMedianNanoseconds": 49633459,
+      "candidateMedianNanoseconds": 769333,
+      "rawAutomaticRatio": 64.51492266677758,
+      "qualifiedSpeedup": 64.51492266677758,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/fractional-pattern/4096/1",
+      "fragments": 4096,
+      "columns": 1,
+      "baselineMedianNanoseconds": 11071167,
+      "candidateMedianNanoseconds": 42,
+      "rawAutomaticRatio": 263599.21428571426,
+      "qualifiedSpeedup": null,
+      "qualification": "No ratio claimed: candidate samples at or below timing resolution"
+    },
+    {
+      "id": "benchmark/fractional-pattern/4096/2",
+      "fragments": 4096,
+      "columns": 2,
+      "baselineMedianNanoseconds": 29274916,
+      "candidateMedianNanoseconds": 511459,
+      "rawAutomaticRatio": 57.238050361808085,
+      "qualifiedSpeedup": 57.238050361808085,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/fractional-pattern/4096/3",
+      "fragments": 4096,
+      "columns": 3,
+      "baselineMedianNanoseconds": 49701500,
+      "candidateMedianNanoseconds": 813209,
+      "rawAutomaticRatio": 61.117744638832086,
+      "qualifiedSpeedup": 61.117744638832086,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/equal-44/4096/1",
+      "fragments": 4096,
+      "columns": 1,
+      "baselineMedianNanoseconds": 11078166,
+      "candidateMedianNanoseconds": 0,
+      "rawAutomaticRatio": 11078166.0,
+      "qualifiedSpeedup": null,
+      "qualification": "No ratio claimed: candidate samples at or below timing resolution"
+    },
+    {
+      "id": "benchmark/equal-44/4096/2",
+      "fragments": 4096,
+      "columns": 2,
+      "baselineMedianNanoseconds": 29321917,
+      "candidateMedianNanoseconds": 484500,
+      "rawAutomaticRatio": 60.519952528379775,
+      "qualifiedSpeedup": 60.519952528379775,
+      "qualification": "Median of three controlled Foundation calls"
+    },
+    {
+      "id": "benchmark/equal-44/4096/3",
+      "fragments": 4096,
+      "columns": 3,
+      "baselineMedianNanoseconds": 49963291,
+      "candidateMedianNanoseconds": 801750,
+      "rawAutomaticRatio": 62.317793576551296,
+      "qualifiedSpeedup": 62.317793576551296,
+      "qualification": "Median of three controlled Foundation calls"
+    }
+  ]
+}

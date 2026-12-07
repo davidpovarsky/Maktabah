@@ -1,0 +1,24 @@
+{
+  "status": "HELD_BEFORE_LEASE_OR_COMPILER",
+  "time": "2026-12-06T23:49:27.580202+00:00",
+  "source": "373704c31a72cca6a255e8ad8aafa43c17115093",
+  "profile": "original-study-column-baseline-e4c21e0a-01",
+  "ownerPID": 91072,
+  "freeBytes": 5295345664,
+  "requiredBytes": 5905580032,
+  "ownGrowthBytes": 536870912,
+  "OSMarginBytes": 4294967296,
+  "peers": [],
+  "nativeProcesses": [
+    "90106 89946 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ],
+  "observedUnleased": [
+    "90106 89946 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild"
+  ],
+  "ourUnleasedForecastBytes": 1073741824,
+  "forecastOwnership": "This lane's conservative remaining-output estimate only",
+  "reclaimableRAMBytes": 3532554240,
+  "requiredRAMBytes": 1073741824,
+  "storageSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "scope": "one original Foundation baseline; no global process gate"
+}

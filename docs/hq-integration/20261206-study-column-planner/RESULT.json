@@ -1,0 +1,431 @@
+{
+  "schema": 1,
+  "phase": "candidate",
+  "source": "b8626f99562bce590e45e18264535b9f706878fb",
+  "preparationSHA256": "d73739874d50157c12788e277bc03cafc926a37f4a0c35db0a54b5365a0748c7",
+  "inputs": {
+    "bytes": 16090349,
+    "sha256": "06f27da0eb68a803eace52aa372c7be8b54e0a5b0d93789e79e14cf0c8007806",
+    "vectors": 51676,
+    "cohorts": {
+      "controlled-component-benchmark": 36,
+      "exact-floating-extreme": 644,
+      "exact-floating-stress": 1906,
+      "exhaustive-dyadic": 49086,
+      "retained-native-height-input": 4
+    }
+  },
+  "sources": {
+    "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift": {
+      "bytes": 6621,
+      "sha256": "a37d9ec06b7e0b2464960ac35ff7817fe119e343e11ff3f474f27f7c8346bc19",
+      "gitBlob": "0084622a4fcc6770fd00881291c945d4cc523e87",
+      "local": "LibraryStudyColumnPlan.swift"
+    },
+    "Tests/HQ/study-layout/StudyColumnChecks.swift": {
+      "bytes": 12958,
+      "sha256": "c710b39654e29d4d376f2c0e71de693a9a7fbf118237fc6c672c940d1b35621e",
+      "gitBlob": "d1a82f1385fb41aeae1602c248be397ebd93a7ba",
+      "local": "StudyColumnChecks.original.swift"
+    },
+    "Tests/HQ/study-layout/StudyColumnCostChecks.swift": {
+      "bytes": 5745,
+      "sha256": "73f476c371b1615783282d7a8355a20f314847b54089a107b9519e9a1cbbbf65",
+      "gitBlob": "0ea4608319b409cbfd5e78c8ec24a316174eb116",
+      "local": "StudyColumnCostChecks.swift"
+    },
+    "Tests/HQ/study-layout/study_column_cost_checks.py": {
+      "bytes": 16834,
+      "sha256": "5c26a21364a1708c80a0be6bdcd9e3da96ae8d6c29a59a50beea58823a9ebbf6",
+      "gitBlob": "150448cf30515dea505863a9f6226e84e9d916ac",
+      "local": "study_column_cost_checks.py"
+    },
+    "Tests/HQ/study-layout/column-checks-receipt.json": {
+      "bytes": 1230,
+      "sha256": "14232d6c8d6c192bc6061b7be8241fd3f6d300c4d809f09063342176fef9b048",
+      "gitBlob": "a3b94cd7d7275dd23d1aaac5be0a7a17ea35df6d",
+      "local": "historical-1447.json"
+    },
+    "Tests/HQ/study-layout/native-columns-component-receipt.json": {
+      "bytes": 14228,
+      "sha256": "49ea49876640a9bdc9f7a1129a7f4ba50720f3a9930ac1673d3e2d91f27b37ab",
+      "gitBlob": "9a91b10a6ecae6980e43c811827cefb445a22ef8",
+      "local": "original-native-frames.json"
+    }
+  },
+  "status": "PASS_EXACT_PARTITION_EQUIVALENCE",
+  "scope": "Exact Foundation component; recorded native height inputs only; no live native viewport/provider/app claim",
+  "flags": [
+    "-swift-version",
+    "6",
+    "-strict-concurrency=complete",
+    "-O",
+    "-parse-as-library",
+    "-target",
+    "arm64-apple-macosx15.0"
+  ],
+  "target": "arm64-apple-macosx15.0",
+  "toolchain": {
+    "developerDir": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "xcode": "Xcode 27.2\nBuild version 27B52",
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+    "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+  },
+  "compile": {
+    "name": "compile",
+    "argv": [
+      "/usr/bin/xcrun",
+      "--sdk",
+      "macosx",
+      "swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-O",
+      "-parse-as-library",
+      "-target",
+      "arm64-apple-macosx15.0",
+      "-sdk",
+      "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-study-column-planner-e4c21e0a/native-candidate01/module-cache",
+      "/Users/m1/builds/otz-study-column-planner-e4c21e0a/packet-candidate01/LibraryStudyColumnPlan.swift",
+      "/Users/m1/builds/otz-study-column-planner-e4c21e0a/packet-candidate01/OriginalPartitionControls.swift",
+      "/Users/m1/builds/otz-study-column-planner-e4c21e0a/packet-candidate01/StudyColumnCostChecks.swift",
+      "-o",
+      "/Users/m1/builds/otz-study-column-planner-e4c21e0a/native-candidate01/StudyColumnCostChecks"
+    ],
+    "exitCode": 0,
+    "seconds": 3.6663320830557495
+  },
+  "binary": {
+    "bytes": 200088,
+    "sha256": "e09c43963ba2bb7f0a91d0168880f4ccdaacdd39d4af49fbb82f4c695889b96d"
+  },
+  "run": {
+    "name": "run",
+    "argv": [
+      "/Users/m1/builds/otz-study-column-planner-e4c21e0a/native-candidate01/StudyColumnCostChecks",
+      "/Users/m1/builds/otz-study-column-planner-e4c21e0a/packet-candidate01/INPUTS.json",
+      "/Users/m1/builds/otz-study-column-planner-e4c21e0a/native-candidate01"
+    ],
+    "exitCode": 0,
+    "seconds": 0.939435665961355
+  },
+  "observation": {
+    "benchmarkCount": 36,
+    "failures": [],
+    "newAssertions": 201622,
+    "originalPartitionAssertions": 1040,
+    "status": "PASS_EXACT_ORIGINAL_PARTITION_CONTROLS",
+    "vectorCount": 51676
+  },
+  "ranges": {
+    "bytes": 5340590,
+    "sha256": "13511e55569c5b2f0550e73de89e1ff40ef09a96101a1f7dfe9a76d86fe1f335"
+  },
+  "measurements": {
+    "sha256": "b243d80d41fcd537df664b68d3dc0d45a74a63fa4540ec684b26ad9fc31086e0",
+    "cases": 36
+  },
+  "exactBaselineReuse": {
+    "path": "/Users/m1/builds/otz-study-column-planner-e4c21e0a/native-baseline02",
+    "resultSHA256": "e02bae4474a293b27d17bdca0f2eb2541f97a08d0eef4541cd4cffb1fc5af828",
+    "allRangeOutputsByteEqual": true,
+    "nativeBaselineReplayed": false
+  },
+  "performance": {
+    "scope": "Controlled pure Foundation vectors; not real v40 rendering or perceived scroll latency",
+    "comparisons": [
+      {
+        "id": "benchmark/original-long-pattern/100/1",
+        "fragments": 100,
+        "columns": 1,
+        "baselineMedianNanoseconds": 8583,
+        "candidateMedianNanoseconds": 41,
+        "speedup": 209.34146341463415
+      },
+      {
+        "id": "benchmark/original-long-pattern/100/2",
+        "fragments": 100,
+        "columns": 2,
+        "baselineMedianNanoseconds": 21709,
+        "candidateMedianNanoseconds": 9500,
+        "speedup": 2.2851578947368423
+      },
+      {
+        "id": "benchmark/original-long-pattern/100/3",
+        "fragments": 100,
+        "columns": 3,
+        "baselineMedianNanoseconds": 33334,
+        "candidateMedianNanoseconds": 12500,
+        "speedup": 2.66672
+      },
+      {
+        "id": "benchmark/fractional-pattern/100/1",
+        "fragments": 100,
+        "columns": 1,
+        "baselineMedianNanoseconds": 7959,
+        "candidateMedianNanoseconds": 42,
+        "speedup": 189.5
+      },
+      {
+        "id": "benchmark/fractional-pattern/100/2",
+        "fragments": 100,
+        "columns": 2,
+        "baselineMedianNanoseconds": 20083,
+        "candidateMedianNanoseconds": 8625,
+        "speedup": 2.328463768115942
+      },
+      {
+        "id": "benchmark/fractional-pattern/100/3",
+        "fragments": 100,
+        "columns": 3,
+        "baselineMedianNanoseconds": 33417,
+        "candidateMedianNanoseconds": 11542,
+        "speedup": 2.8952521226823773
+      },
+      {
+        "id": "benchmark/equal-44/100/1",
+        "fragments": 100,
+        "columns": 1,
+        "baselineMedianNanoseconds": 7916,
+        "candidateMedianNanoseconds": 42,
+        "speedup": 188.47619047619048
+      },
+      {
+        "id": "benchmark/equal-44/100/2",
+        "fragments": 100,
+        "columns": 2,
+        "baselineMedianNanoseconds": 20042,
+        "candidateMedianNanoseconds": 7333,
+        "speedup": 2.7331242329196783
+      },
+      {
+        "id": "benchmark/equal-44/100/3",
+        "fragments": 100,
+        "columns": 3,
+        "baselineMedianNanoseconds": 33125,
+        "candidateMedianNanoseconds": 10417,
+        "speedup": 3.1798982432562157
+      },
+      {
+        "id": "benchmark/original-long-pattern/500/1",
+        "fragments": 500,
+        "columns": 1,
+        "baselineMedianNanoseconds": 169375,
+        "candidateMedianNanoseconds": 41,
+        "speedup": 4131.09756097561
+      },
+      {
+        "id": "benchmark/original-long-pattern/500/2",
+        "fragments": 500,
+        "columns": 2,
+        "baselineMedianNanoseconds": 439959,
+        "candidateMedianNanoseconds": 45166,
+        "speedup": 9.74093344551211
+      },
+      {
+        "id": "benchmark/original-long-pattern/500/3",
+        "fragments": 500,
+        "columns": 3,
+        "baselineMedianNanoseconds": 753625,
+        "candidateMedianNanoseconds": 68084,
+        "speedup": 11.069047059514718
+      },
+      {
+        "id": "benchmark/fractional-pattern/500/1",
+        "fragments": 500,
+        "columns": 1,
+        "baselineMedianNanoseconds": 174083,
+        "candidateMedianNanoseconds": 42,
+        "speedup": 4144.833333333333
+      },
+      {
+        "id": "benchmark/fractional-pattern/500/2",
+        "fragments": 500,
+        "columns": 2,
+        "baselineMedianNanoseconds": 450125,
+        "candidateMedianNanoseconds": 46708,
+        "speedup": 9.637000085638434
+      },
+      {
+        "id": "benchmark/fractional-pattern/500/3",
+        "fragments": 500,
+        "columns": 3,
+        "baselineMedianNanoseconds": 743250,
+        "candidateMedianNanoseconds": 72917,
+        "speedup": 10.193096260131382
+      },
+      {
+        "id": "benchmark/equal-44/500/1",
+        "fragments": 500,
+        "columns": 1,
+        "baselineMedianNanoseconds": 169125,
+        "candidateMedianNanoseconds": 41,
+        "speedup": 4125.0
+      },
+      {
+        "id": "benchmark/equal-44/500/2",
+        "fragments": 500,
+        "columns": 2,
+        "baselineMedianNanoseconds": 437625,
+        "candidateMedianNanoseconds": 41792,
+        "speedup": 10.471501722817765
+      },
+      {
+        "id": "benchmark/equal-44/500/3",
+        "fragments": 500,
+        "columns": 3,
+        "baselineMedianNanoseconds": 743209,
+        "candidateMedianNanoseconds": 66583,
+        "speedup": 11.16214349008005
+      },
+      {
+        "id": "benchmark/original-long-pattern/2006/1",
+        "fragments": 2006,
+        "columns": 1,
+        "baselineMedianNanoseconds": 2635500,
+        "candidateMedianNanoseconds": 0,
+        "speedup": 2635500.0
+      },
+      {
+        "id": "benchmark/original-long-pattern/2006/2",
+        "fragments": 2006,
+        "columns": 2,
+        "baselineMedianNanoseconds": 7043041,
+        "candidateMedianNanoseconds": 216292,
+        "speedup": 32.56265141567881
+      },
+      {
+        "id": "benchmark/original-long-pattern/2006/3",
+        "fragments": 2006,
+        "columns": 3,
+        "baselineMedianNanoseconds": 11953875,
+        "candidateMedianNanoseconds": 339625,
+        "speedup": 35.197276407802725
+      },
+      {
+        "id": "benchmark/fractional-pattern/2006/1",
+        "fragments": 2006,
+        "columns": 1,
+        "baselineMedianNanoseconds": 2679166,
+        "candidateMedianNanoseconds": 41,
+        "speedup": 65345.51219512195
+      },
+      {
+        "id": "benchmark/fractional-pattern/2006/2",
+        "fragments": 2006,
+        "columns": 2,
+        "baselineMedianNanoseconds": 7050000,
+        "candidateMedianNanoseconds": 224333,
+        "speedup": 31.42649543312843
+      },
+      {
+        "id": "benchmark/fractional-pattern/2006/3",
+        "fragments": 2006,
+        "columns": 3,
+        "baselineMedianNanoseconds": 11985500,
+        "candidateMedianNanoseconds": 357000,
+        "speedup": 33.57282913165266
+      },
+      {
+        "id": "benchmark/equal-44/2006/1",
+        "fragments": 2006,
+        "columns": 1,
+        "baselineMedianNanoseconds": 2687625,
+        "candidateMedianNanoseconds": 41,
+        "speedup": 65551.82926829268
+      },
+      {
+        "id": "benchmark/equal-44/2006/2",
+        "fragments": 2006,
+        "columns": 2,
+        "baselineMedianNanoseconds": 7040167,
+        "candidateMedianNanoseconds": 209458,
+        "speedup": 33.611354066208975
+      },
+      {
+        "id": "benchmark/equal-44/2006/3",
+        "fragments": 2006,
+        "columns": 3,
+        "baselineMedianNanoseconds": 11937792,
+        "candidateMedianNanoseconds": 336208,
+        "speedup": 35.50716223290344
+      },
+      {
+        "id": "benchmark/original-long-pattern/4096/1",
+        "fragments": 4096,
+        "columns": 1,
+        "baselineMedianNanoseconds": 11073041,
+        "candidateMedianNanoseconds": 42,
+        "speedup": 263643.8333333333
+      },
+      {
+        "id": "benchmark/original-long-pattern/4096/2",
+        "fragments": 4096,
+        "columns": 2,
+        "baselineMedianNanoseconds": 29199292,
+        "candidateMedianNanoseconds": 495500,
+        "speedup": 58.92894450050454
+      },
+      {
+        "id": "benchmark/original-long-pattern/4096/3",
+        "fragments": 4096,
+        "columns": 3,
+        "baselineMedianNanoseconds": 49633459,
+        "candidateMedianNanoseconds": 769333,
+        "speedup": 64.51492266677758
+      },
+      {
+        "id": "benchmark/fractional-pattern/4096/1",
+        "fragments": 4096,
+        "columns": 1,
+        "baselineMedianNanoseconds": 11071167,
+        "candidateMedianNanoseconds": 42,
+        "speedup": 263599.21428571426
+      },
+      {
+        "id": "benchmark/fractional-pattern/4096/2",
+        "fragments": 4096,
+        "columns": 2,
+        "baselineMedianNanoseconds": 29274916,
+        "candidateMedianNanoseconds": 511459,
+        "speedup": 57.238050361808085
+      },
+      {
+        "id": "benchmark/fractional-pattern/4096/3",
+        "fragments": 4096,
+        "columns": 3,
+        "baselineMedianNanoseconds": 49701500,
+        "candidateMedianNanoseconds": 813209,
+        "speedup": 61.117744638832086
+      },
+      {
+        "id": "benchmark/equal-44/4096/1",
+        "fragments": 4096,
+        "columns": 1,
+        "baselineMedianNanoseconds": 11078166,
+        "candidateMedianNanoseconds": 0,
+        "speedup": 11078166.0
+      },
+      {
+        "id": "benchmark/equal-44/4096/2",
+        "fragments": 4096,
+        "columns": 2,
+        "baselineMedianNanoseconds": 29321917,
+        "candidateMedianNanoseconds": 484500,
+        "speedup": 60.519952528379775
+      },
+      {
+        "id": "benchmark/equal-44/4096/3",
+        "fragments": 4096,
+        "columns": 3,
+        "baselineMedianNanoseconds": 49963291,
+        "candidateMedianNanoseconds": 801750,
+        "speedup": 62.317793576551296
+      }
+    ],
+    "largeAggregateSpeedup": 57.525064968059596
+  }
+}
