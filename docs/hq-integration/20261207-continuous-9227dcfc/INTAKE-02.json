@@ -1,0 +1,45 @@
+{
+  "observed_at": "2026-12-07T13:19:30.210700+00:00",
+  "before": "16594fbec69837ec659afb5b9608c6180af8693d",
+  "mapping": [
+    {
+      "source": "a9b7253cbc25f9a6882ca11c74453cda424397ef",
+      "integrated": "3816151cc551d4f1b2364654007a687e77eb4874"
+    },
+    {
+      "source": "acd6c491d5efa4a3b37beacf3e863fc19e7e0376",
+      "integrated": "bb79968a5e604f6317b65bb059347df4515b77d7"
+    },
+    {
+      "source": "0b604a3a9b717ca0d2e7c5280a80f397036fa6e0",
+      "integrated": "ad0498fde4005667fb60bde66455455f6b913a90"
+    },
+    {
+      "source": "8b167b69c74538cfaef16afbdb16200f1a0372b2",
+      "integrated": "ef952485b073b9d63bc5b130371be6a952d62b1b"
+    },
+    {
+      "source": "a0f057a10d761e55c83ce1bade129063503181ef",
+      "integrated": "dd6a360c28821e704f22a01f8b8503a3e88b5b9b"
+    }
+  ],
+  "reader_raw_archive_sha256": "e5ae7ad402a7808fcbb8e24f5b9cdcd84cc313b73bd2a6ca0a5b87e6f76a3352",
+  "reader_verified_members": 259,
+  "search_actual_native_pass": 32,
+  "search_unique_JS_cases": 21,
+  "reader_baseline": {
+    "pass": 63,
+    "fail": 32
+  },
+  "reader_candidate": {
+    "pass": 95,
+    "fail": 0
+  },
+  "changed_product_files_match_tested_donors": true,
+  "runtime_replay": false,
+  "full_app": false,
+  "UI": false,
+  "archive": false,
+  "distribution": false,
+  "JS_final_bundle_regeneration_required": true
+}
