@@ -1,0 +1,42 @@
+{
+  "status": "UNCHANGED_SOURCE_READ_ONLY_RETRY_ADMISSION_PASS",
+  "finished_at": "2026-12-07T14:45:27.527467+00:00",
+  "capture": {
+    "status": "ORIGINAL_PREPARATION_CAPTURED_AFTER_COMPILER_FAILURE",
+    "manifest": "build/hq11-preserved-9227dcfc04/capture.json",
+    "sha256": "dbfdb82a48238e48bca81911327122b175bcbbec80932c62aa728fa02cb99a82",
+    "prior_build_sha256": "3aefdbf65ac6e45ea4812961a7b518055c335e5c43814d8c68dfc9c24849dfd0",
+    "prepared_entries": 118834,
+    "retained_evidence_entries": 673,
+    "app_build_accepted": false,
+    "runtime_accepted": false
+  },
+  "prior_build_sha256": "3aefdbf65ac6e45ea4812961a7b518055c335e5c43814d8c68dfc9c24849dfd0",
+  "source_sha": "2bf288ebceb5a6e4e8c2e6818de964462d2ea18e",
+  "prior_build_status": "FAILED",
+  "original_source_and_preparation_unchanged": true,
+  "verified_prepared_entries": 118834,
+  "verified_retained_evidence_entries": 673,
+  "preparation_producers": {
+    "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": "4e8de5a5d0b45093904d0062cffbba6d72319caf61f37720e5bd2a235c7d2cd3",
+    "Podfile": "76df2328289aceaf79848f6c04787a2922653fef7853df408e3933d3a8639018",
+    "Scripts/CI/glog-textual-headers.rb": "ed41e4f5d1c25e822e5e2cc892d28e0ea3a9fe5b9493a2e4c4036167259ccdc0",
+    "Scripts/CI/hq-original-editor-app-target.rb": "2f691b65c9850c95c2b726c43447a57ac748852bcfa157deea66494fc8723a48",
+    "Scripts/CI/hq-original-editor-distribution.py": "18fd17f97c9e9b8a60628a2431755299a45c79441e623834b364434b879f91fe",
+    "Scripts/CI/hq-original-editor-ruby-context.rb": "7e565a53dce6b54cde0bc097c5081c698ac661b35be57e26809ec8b8b5fae719",
+    "Scripts/CI/mac-prepared-inputs.py": "38f403c94b4289ec43e13bbb97d7ce9b288a353e710e4a406a50f05dcc08a6c9",
+    "Scripts/CI/original_expo_provider_generation.py": "b1c51262efa61a027aaee6ca66f2456e04a0b1bcbb97db07fb55e6259c273e62",
+    "Scripts/CI/prepared_native_host_source.py": "c506a6038048967fb0b1071c1dcf093c015282b8d8651c36c6bb469b65832906"
+  },
+  "retry_helper_sha256": "b8da910fc60eefadaaa7be4f4ee34bba7dec114717334019afb77082905792e8",
+  "compiler_command_exact": true,
+  "original_sdk_import_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/Scripts/CI/original_editor_saved_body_abi.py",
+  "original_sdk_import_sha256": "06deb356bd730fb1e7309d1f44243b55633682167ea50549f6319c5d6d899c70",
+  "rejected_controls": [
+    "Retained preparation manifest identity changed",
+    "Compiler retry changed the original native invocation or acceptance profile"
+  ],
+  "new_source_admitted": false,
+  "app_build_executed": false,
+  "runtime": "NOT_RUN"
+}
