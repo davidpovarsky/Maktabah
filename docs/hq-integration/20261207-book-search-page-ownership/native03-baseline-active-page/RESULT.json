@@ -1,0 +1,36 @@
+{
+  "compile": "PASS",
+  "compile_exit_code": 0,
+  "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "controls": {
+    "assertions": 6,
+    "cases": 1,
+    "failed": 1,
+    "fullAppUI": "NOT_RUN",
+    "nativeProviders": "BOUNDARY_PORTS",
+    "passed": 0,
+    "results": [
+      {
+        "failures": [
+          "new submission cancels the prior original page owner",
+          "fresh initial completion cannot inherit an old page spinner",
+          "fresh source continuation is available without waiting for retired provider"
+        ],
+        "name": "fresh same-input submission retires an active page task",
+        "observations": [],
+        "passed": false
+      }
+    ]
+  },
+  "duration_seconds": 5.567,
+  "free_after_bytes": 16077418496,
+  "full_app_ui": "NOT_RUN",
+  "native_provider_execution": "NOT_RUN",
+  "raw_evidence": "/Users/m1/builds/otz-search-book-page-ownership-9227dcfc/native03-baseline-active-page",
+  "runtime": "FAIL",
+  "runtime_exit_code": 1,
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX.sdk",
+  "selected_case": "fresh same-input submission retires an active page task",
+  "source_revision": "552ec1d1caed70ea122f296eeb25d570a5d50602",
+  "status": "RUNTIME_FAILED"
+}

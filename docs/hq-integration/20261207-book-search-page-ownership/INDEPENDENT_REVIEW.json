@@ -1,0 +1,19 @@
+{
+  "task": "1219602829324283",
+  "source": "76d6c10a11d34a42c3d4dcf58e698e75346b2443",
+  "status": "SOURCE_REVIEW_CLEAR",
+  "read_back": "Asana get_task exact comment verified",
+  "comment": {
+    "gid": "1221238387160603",
+    "created_at": "2026-12-07T14:32:48.250Z",
+    "created_by": {
+      "gid": "1219597879016933",
+      "name": "דוד פוברסקי",
+      "resource_type": "user"
+    },
+    "resource_type": "story",
+    "text": "[ROOT independent review] R03 book-search page ownership — SOURCE_REVIEW_CLEAR, 07.12.2026.\n\nReviewed immutable product 76d6c10a11d34a42c3d4dcf58e698e75346b2443 on base552ec1d1. Exactly two product files: SearchViewModel.swift and Extensions/Search+Execution.swift. The real route is Reader bottom toolbar → iOSBookSearchView → original SearchViewModel; this is not an unused legacy view.\n\nThe fix uses existing stopSearch/backendSearchGeneration and OriginalSearchPageLedger. Actual input changes cancel old requests and remove the old continuation while preserving already committed rows/counts. Same-value assignments retain current authority. A fresh submission resets cursor/page ownership even for identical inputs; current-generation page completion/cancellation releases its loading state, and an old generation cannot clear its successor. Existing native scanner behavior remains under the original usesGenericModels branch.\n\nRoot read the complete product delta and unchanged original stopSearch implementation, original coordinator resource-update/perform bindings, compiled inputs and actual final result991b309e00f790a654a3523325e2bfbd0661066b30ecf1e0cd3775fbabeb3751. Source bindings da6c2e0e649559f9c530c636b771c373252e24012186910ec378a52921ecf099. Final native04:13/13 cases,87 assertions, zero compiler warnings, runtimePASS. Original11-case baseline:8FAIL/3PASS; two subsequently discovered first-page cases each reproduced separately asFAIL; no redundant baseline11 rerun. The final run tests all13 once.\n\nComplete original VM/Execution/SearchMode/ledger execute; original request/options/pagination/scope/coordinator methods are verbatim. Provider rows/scheduling, catalogue fixture, row DTO mapping and absent UI notifications remain explicit ports. No full app, real provider, iPhone/iPad UI or release acceptance is inferred. Accepted cold32+21 and SQLite5500/17 were not rerun.\n\nRoot will integrate the published product and final evidence in the existing integration lane before source freeze, if publication finishes before preparation. No task closure based only on this component acceptance.\nhttps://github.com/davidpovarsky/Maktabah/commit/76d6c10a11d34a42c3d4dcf58e698e75346b2443",
+    "type": "comment",
+    "resource_subtype": "comment_added"
+  }
+}

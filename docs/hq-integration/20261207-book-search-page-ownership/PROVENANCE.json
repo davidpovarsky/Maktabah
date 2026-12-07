@@ -1,0 +1,27 @@
+{
+  "base": "552ec1d1caed70ea122f296eeb25d570a5d50602",
+  "merge_base": "NOT_RESOLVED: existing partial object graph misses parent eac633bc469859573fdaaf7029d0a6ae68c21817; no upstream sync performed",
+  "paths": [
+    {
+      "base_blob": "2c4283bd58af31cb17d081e7e549cef6b8ce22e1",
+      "classification": "UPSTREAM_OWNED / existing shared generic-backend integration seam",
+      "path": "Source/Features/Search/ViewModel/SearchViewModel.swift",
+      "product_blob": "20e16724451a3603b14a21144c330e07c518824d",
+      "product_sha256": "5e404d7efbeea57e74f77e5887e9a0a84a165ed7d178c4ae2de36a5ae44e5ea1",
+      "upstream_blob": "98ff8f399d666910ce9076eb4536ce03649fc9c1",
+      "upstream_sha256": "7be63764ee0f833c7c2339f60f55178812148bb9727b1fbfda82128e865971a1"
+    },
+    {
+      "base_blob": "8509ba91ee68411ab4347cee994f2df7a3898079",
+      "classification": "UPSTREAM_OWNED / existing shared generic-backend integration seam",
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "product_blob": "59133cba64a2a58f72e23a642987544ae1098142",
+      "product_sha256": "d241dccf98a1cd210c8552fc57a5e146a79c58e47b145c5a672e7073d7f1e1d3",
+      "upstream_blob": "553a799d1f872c657de3342f72531d4b50e09aa7",
+      "upstream_sha256": "46819b0297fbe1d2691d7091e41e57716420086779fcd9854aecff6646a44c74"
+    }
+  ],
+  "product": "76d6c10a11d34a42c3d4dcf58e698e75346b2443",
+  "upstream_remote": "https://github.com/bismillah-100/Maktabah",
+  "upstream_remote_head": "4203de5fd77beb119e5826e039be1a61325f7be0"
+}

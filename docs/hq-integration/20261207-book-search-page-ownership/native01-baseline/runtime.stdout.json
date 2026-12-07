@@ -1,0 +1,136 @@
+{
+  "assertions" : 72,
+  "cases" : 11,
+  "failed" : 8,
+  "fullAppUI" : "NOT_RUN",
+  "nativeProviders" : "BOUNDARY_PORTS",
+  "passed" : 3,
+  "results" : [
+    {
+      "failures" : [
+        "changed input must not reuse the old continuation",
+        "changed input retires original generation",
+        "changed input exposes no reusable continuation or stale spinner",
+        "no mixed-query\/book\/options page can append after input changed"
+      ],
+      "name" : "query edit after initial page refuses old offset",
+      "observations" : [
+        "requests before=1, after=2; last=שאילתה ב, offset=100"
+      ],
+      "passed" : false
+    },
+    {
+      "failures" : [
+        "changed input must not reuse the old continuation",
+        "changed input retires original generation",
+        "changed input exposes no reusable continuation or stale spinner",
+        "no mixed-query\/book\/options page can append after input changed"
+      ],
+      "name" : "book identity edit refuses old offset",
+      "observations" : [
+        "requests before=1, after=2; last=שאילתה א, offset=100"
+      ],
+      "passed" : false
+    },
+    {
+      "failures" : [
+        "changed input must not reuse the old continuation",
+        "changed input retires original generation",
+        "changed input exposes no reusable continuation or stale spinner",
+        "no mixed-query\/book\/options page can append after input changed"
+      ],
+      "name" : "search mode edit refuses old offset",
+      "observations" : [
+        "requests before=1, after=2; last=שאילתה א, offset=100"
+      ],
+      "passed" : false
+    },
+    {
+      "failures" : [
+        "changed input must not reuse the old continuation",
+        "changed input retires original generation",
+        "changed input exposes no reusable continuation or stale spinner",
+        "no mixed-query\/book\/options page can append after input changed"
+      ],
+      "name" : "near distance edit refuses old offset",
+      "observations" : [
+        "requests before=1, after=2; last=שאילתה א, offset=100"
+      ],
+      "passed" : false
+    },
+    {
+      "failures" : [
+        "changed input must not reuse the old continuation",
+        "changed input retires original generation",
+        "changed input exposes no reusable continuation or stale spinner",
+        "no mixed-query\/book\/options page can append after input changed"
+      ],
+      "name" : "provider options edit refuses old offset",
+      "observations" : [
+        "requests before=1, after=2; last=שאילתה א, offset=100"
+      ],
+      "passed" : false
+    },
+    {
+      "failures" : [
+        "late original A page cannot append or retain a spinner under B input",
+        "late page cannot resurrect old continuation"
+      ],
+      "name" : "held page cannot publish after query edit",
+      "observations" : [
+
+      ],
+      "passed" : false
+    },
+    {
+      "failures" : [
+        "returning to old text requires fresh submission, never revives old page"
+      ],
+      "name" : "query ABA cannot restore retired page authority",
+      "observations" : [
+
+      ],
+      "passed" : false
+    },
+    {
+      "failures" : [
+
+      ],
+      "name" : "identical assignments preserve current request authority",
+      "observations" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "failures" : [
+
+      ],
+      "name" : "fresh submission owns new zero offset and ignores retired failure",
+      "observations" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "failures" : [
+
+      ],
+      "name" : "original native scanner input behavior remains untouched",
+      "observations" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "failures" : [
+        "terminal provider cancellation releases loading"
+      ],
+      "name" : "same backend resource cancellation releases current page owner",
+      "observations" : [
+
+      ],
+      "passed" : false
+    }
+  ]
+}

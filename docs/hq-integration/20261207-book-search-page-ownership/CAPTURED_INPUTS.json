@@ -1,0 +1,429 @@
+{
+  "archive": "captured-inputs.tar.gz",
+  "bytes": 212895,
+  "members": [
+    {
+      "bytes": 9958,
+      "path": "native01-baseline/compiled/Boundary.swift",
+      "sha256": "f6bc063f0b246d3ce4faa4cf4daf236e8ea05662066b820e945bfaa2ad77ddf3"
+    },
+    {
+      "bytes": 11797,
+      "path": "native01-baseline/compiled/Cases.swift",
+      "sha256": "ac7c874dc9cf24d9ed52e661698e0bae714ea85e15b814879dd4af978cb9656d"
+    },
+    {
+      "bytes": 6698,
+      "path": "native01-baseline/compiled/OriginalModels.swift",
+      "sha256": "ec4100e8f1206ee445816baff816533ee8a72ae1e4b6c93dad0a347822d1c5d7"
+    },
+    {
+      "bytes": 9858,
+      "path": "native01-baseline/compiled/OriginalSearchPageLedger.swift",
+      "sha256": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d"
+    },
+    {
+      "bytes": 14635,
+      "path": "native01-baseline/compiled/Search+Execution.swift",
+      "sha256": "21340c25760da56e2b341fbe3c7dfd371e3440dfae44350b513feafa150bea6d"
+    },
+    {
+      "bytes": 729,
+      "path": "native01-baseline/compiled/SearchMode.swift",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "bytes": 5237,
+      "path": "native01-baseline/compiled/SearchViewModel.swift",
+      "sha256": "5a4814d73b7620e566a24d85d1c72634b68470290fdbdfd58f01e67476083bcd"
+    },
+    {
+      "bytes": 6175,
+      "path": "native01-baseline/controls-source/Boundary.swift",
+      "sha256": "a0bb3d42cc92af5dbb1bf44bcfb905bcdfc01680ce05cef020f306ee0691cd40"
+    },
+    {
+      "bytes": 11797,
+      "path": "native01-baseline/controls-source/Cases.swift",
+      "sha256": "ac7c874dc9cf24d9ed52e661698e0bae714ea85e15b814879dd4af978cb9656d"
+    },
+    {
+      "bytes": 10035,
+      "path": "native01-baseline/controls-source/run_controls.py",
+      "sha256": "f764d8a7912dfa65d00b1f8290ac5a1e1ea492e19fbd0dd76b41fdd8ed3355aa"
+    },
+    {
+      "bytes": 9858,
+      "path": "native01-baseline/source-original/Source/ChavrusaText/SearchContinuation/OriginalSearchPageLedger.swift",
+      "sha256": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d"
+    },
+    {
+      "bytes": 729,
+      "path": "native01-baseline/source-original/Source/Core/SearchEngine/SearchMode.swift",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "bytes": 6004,
+      "path": "native01-baseline/source-original/Source/Features/Reader/iOS/Toolbar/iOSBookSearchView.swift",
+      "sha256": "580ee709da51687a8f8bf6bf44c25db594784985b3e2bb3a3eaeb7367982ab90"
+    },
+    {
+      "bytes": 7508,
+      "path": "native01-baseline/source-original/Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift",
+      "sha256": "c1b6cba3cc07597dfb498be9830c82e5014c695db94df21b56bc2cbd359b505f"
+    },
+    {
+      "bytes": 14635,
+      "path": "native01-baseline/source-original/Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "sha256": "21340c25760da56e2b341fbe3c7dfd371e3440dfae44350b513feafa150bea6d"
+    },
+    {
+      "bytes": 2403,
+      "path": "native01-baseline/source-original/Source/Features/Search/ViewModel/Extensions/Search+Observers.swift",
+      "sha256": "bc26d24c27aff4160a2df7805d05af872a6dfb5e89fb11cdd046e55b3cea3f3b"
+    },
+    {
+      "bytes": 5237,
+      "path": "native01-baseline/source-original/Source/Features/Search/ViewModel/SearchViewModel.swift",
+      "sha256": "5a4814d73b7620e566a24d85d1c72634b68470290fdbdfd58f01e67476083bcd"
+    },
+    {
+      "bytes": 40192,
+      "path": "native01-baseline/source-original/Source/LibraryBackend/BackendCoordinator.swift",
+      "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+    },
+    {
+      "bytes": 32908,
+      "path": "native01-baseline/source-original/Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    },
+    {
+      "bytes": 16723,
+      "path": "native01-baseline/source-original/Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "sha256": "daf836211e166d1aa9584eade9a7ff60fe2ef7b3b9a75256b6acf2e9b9f22b5a"
+    },
+    {
+      "bytes": 14504,
+      "path": "native01-baseline/source-original/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "sha256": "c74c2d2ab01321f0bbfcb2fefe61a07b370637ab50a7fa782c537e5648d61a41"
+    },
+    {
+      "bytes": 9958,
+      "path": "native02-baseline-fresh-initial/compiled/Boundary.swift",
+      "sha256": "f6bc063f0b246d3ce4faa4cf4daf236e8ea05662066b820e945bfaa2ad77ddf3"
+    },
+    {
+      "bytes": 12922,
+      "path": "native02-baseline-fresh-initial/compiled/Cases.swift",
+      "sha256": "969f2e24277be9461054facd03e257a518780d3b00fefb008d3226212ad16a26"
+    },
+    {
+      "bytes": 6698,
+      "path": "native02-baseline-fresh-initial/compiled/OriginalModels.swift",
+      "sha256": "ec4100e8f1206ee445816baff816533ee8a72ae1e4b6c93dad0a347822d1c5d7"
+    },
+    {
+      "bytes": 9858,
+      "path": "native02-baseline-fresh-initial/compiled/OriginalSearchPageLedger.swift",
+      "sha256": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d"
+    },
+    {
+      "bytes": 14635,
+      "path": "native02-baseline-fresh-initial/compiled/Search+Execution.swift",
+      "sha256": "21340c25760da56e2b341fbe3c7dfd371e3440dfae44350b513feafa150bea6d"
+    },
+    {
+      "bytes": 729,
+      "path": "native02-baseline-fresh-initial/compiled/SearchMode.swift",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "bytes": 5237,
+      "path": "native02-baseline-fresh-initial/compiled/SearchViewModel.swift",
+      "sha256": "5a4814d73b7620e566a24d85d1c72634b68470290fdbdfd58f01e67476083bcd"
+    },
+    {
+      "bytes": 6175,
+      "path": "native02-baseline-fresh-initial/controls-source/Boundary.swift",
+      "sha256": "a0bb3d42cc92af5dbb1bf44bcfb905bcdfc01680ce05cef020f306ee0691cd40"
+    },
+    {
+      "bytes": 12922,
+      "path": "native02-baseline-fresh-initial/controls-source/Cases.swift",
+      "sha256": "969f2e24277be9461054facd03e257a518780d3b00fefb008d3226212ad16a26"
+    },
+    {
+      "bytes": 10318,
+      "path": "native02-baseline-fresh-initial/controls-source/run_controls.py",
+      "sha256": "5e46bc92c261793bac4246df6c0a03ab08e3fbe336eaea7b7d2bd729746d2d8b"
+    },
+    {
+      "bytes": 9858,
+      "path": "native02-baseline-fresh-initial/source-original/Source/ChavrusaText/SearchContinuation/OriginalSearchPageLedger.swift",
+      "sha256": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d"
+    },
+    {
+      "bytes": 729,
+      "path": "native02-baseline-fresh-initial/source-original/Source/Core/SearchEngine/SearchMode.swift",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "bytes": 6004,
+      "path": "native02-baseline-fresh-initial/source-original/Source/Features/Reader/iOS/Toolbar/iOSBookSearchView.swift",
+      "sha256": "580ee709da51687a8f8bf6bf44c25db594784985b3e2bb3a3eaeb7367982ab90"
+    },
+    {
+      "bytes": 7508,
+      "path": "native02-baseline-fresh-initial/source-original/Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift",
+      "sha256": "c1b6cba3cc07597dfb498be9830c82e5014c695db94df21b56bc2cbd359b505f"
+    },
+    {
+      "bytes": 14635,
+      "path": "native02-baseline-fresh-initial/source-original/Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "sha256": "21340c25760da56e2b341fbe3c7dfd371e3440dfae44350b513feafa150bea6d"
+    },
+    {
+      "bytes": 2403,
+      "path": "native02-baseline-fresh-initial/source-original/Source/Features/Search/ViewModel/Extensions/Search+Observers.swift",
+      "sha256": "bc26d24c27aff4160a2df7805d05af872a6dfb5e89fb11cdd046e55b3cea3f3b"
+    },
+    {
+      "bytes": 5237,
+      "path": "native02-baseline-fresh-initial/source-original/Source/Features/Search/ViewModel/SearchViewModel.swift",
+      "sha256": "5a4814d73b7620e566a24d85d1c72634b68470290fdbdfd58f01e67476083bcd"
+    },
+    {
+      "bytes": 40192,
+      "path": "native02-baseline-fresh-initial/source-original/Source/LibraryBackend/BackendCoordinator.swift",
+      "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+    },
+    {
+      "bytes": 32908,
+      "path": "native02-baseline-fresh-initial/source-original/Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    },
+    {
+      "bytes": 16723,
+      "path": "native02-baseline-fresh-initial/source-original/Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "sha256": "daf836211e166d1aa9584eade9a7ff60fe2ef7b3b9a75256b6acf2e9b9f22b5a"
+    },
+    {
+      "bytes": 14504,
+      "path": "native02-baseline-fresh-initial/source-original/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "sha256": "c74c2d2ab01321f0bbfcb2fefe61a07b370637ab50a7fa782c537e5648d61a41"
+    },
+    {
+      "bytes": 9958,
+      "path": "native03-baseline-active-page/compiled/Boundary.swift",
+      "sha256": "f6bc063f0b246d3ce4faa4cf4daf236e8ea05662066b820e945bfaa2ad77ddf3"
+    },
+    {
+      "bytes": 14436,
+      "path": "native03-baseline-active-page/compiled/Cases.swift",
+      "sha256": "ac0d23c8864b6b97808996142ddb9e037f7fd890c8d9e79f0218c073381c5d1b"
+    },
+    {
+      "bytes": 6698,
+      "path": "native03-baseline-active-page/compiled/OriginalModels.swift",
+      "sha256": "ec4100e8f1206ee445816baff816533ee8a72ae1e4b6c93dad0a347822d1c5d7"
+    },
+    {
+      "bytes": 9858,
+      "path": "native03-baseline-active-page/compiled/OriginalSearchPageLedger.swift",
+      "sha256": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d"
+    },
+    {
+      "bytes": 14635,
+      "path": "native03-baseline-active-page/compiled/Search+Execution.swift",
+      "sha256": "21340c25760da56e2b341fbe3c7dfd371e3440dfae44350b513feafa150bea6d"
+    },
+    {
+      "bytes": 729,
+      "path": "native03-baseline-active-page/compiled/SearchMode.swift",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "bytes": 5237,
+      "path": "native03-baseline-active-page/compiled/SearchViewModel.swift",
+      "sha256": "5a4814d73b7620e566a24d85d1c72634b68470290fdbdfd58f01e67476083bcd"
+    },
+    {
+      "bytes": 6175,
+      "path": "native03-baseline-active-page/controls-source/Boundary.swift",
+      "sha256": "a0bb3d42cc92af5dbb1bf44bcfb905bcdfc01680ce05cef020f306ee0691cd40"
+    },
+    {
+      "bytes": 14436,
+      "path": "native03-baseline-active-page/controls-source/Cases.swift",
+      "sha256": "ac0d23c8864b6b97808996142ddb9e037f7fd890c8d9e79f0218c073381c5d1b"
+    },
+    {
+      "bytes": 10318,
+      "path": "native03-baseline-active-page/controls-source/run_controls.py",
+      "sha256": "5e46bc92c261793bac4246df6c0a03ab08e3fbe336eaea7b7d2bd729746d2d8b"
+    },
+    {
+      "bytes": 9858,
+      "path": "native03-baseline-active-page/source-original/Source/ChavrusaText/SearchContinuation/OriginalSearchPageLedger.swift",
+      "sha256": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d"
+    },
+    {
+      "bytes": 729,
+      "path": "native03-baseline-active-page/source-original/Source/Core/SearchEngine/SearchMode.swift",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "bytes": 6004,
+      "path": "native03-baseline-active-page/source-original/Source/Features/Reader/iOS/Toolbar/iOSBookSearchView.swift",
+      "sha256": "580ee709da51687a8f8bf6bf44c25db594784985b3e2bb3a3eaeb7367982ab90"
+    },
+    {
+      "bytes": 7508,
+      "path": "native03-baseline-active-page/source-original/Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift",
+      "sha256": "c1b6cba3cc07597dfb498be9830c82e5014c695db94df21b56bc2cbd359b505f"
+    },
+    {
+      "bytes": 14635,
+      "path": "native03-baseline-active-page/source-original/Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "sha256": "21340c25760da56e2b341fbe3c7dfd371e3440dfae44350b513feafa150bea6d"
+    },
+    {
+      "bytes": 2403,
+      "path": "native03-baseline-active-page/source-original/Source/Features/Search/ViewModel/Extensions/Search+Observers.swift",
+      "sha256": "bc26d24c27aff4160a2df7805d05af872a6dfb5e89fb11cdd046e55b3cea3f3b"
+    },
+    {
+      "bytes": 5237,
+      "path": "native03-baseline-active-page/source-original/Source/Features/Search/ViewModel/SearchViewModel.swift",
+      "sha256": "5a4814d73b7620e566a24d85d1c72634b68470290fdbdfd58f01e67476083bcd"
+    },
+    {
+      "bytes": 40192,
+      "path": "native03-baseline-active-page/source-original/Source/LibraryBackend/BackendCoordinator.swift",
+      "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+    },
+    {
+      "bytes": 32908,
+      "path": "native03-baseline-active-page/source-original/Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    },
+    {
+      "bytes": 16723,
+      "path": "native03-baseline-active-page/source-original/Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "sha256": "daf836211e166d1aa9584eade9a7ff60fe2ef7b3b9a75256b6acf2e9b9f22b5a"
+    },
+    {
+      "bytes": 14504,
+      "path": "native03-baseline-active-page/source-original/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "sha256": "c74c2d2ab01321f0bbfcb2fefe61a07b370637ab50a7fa782c537e5648d61a41"
+    },
+    {
+      "bytes": 9958,
+      "path": "native04-fixed/compiled/Boundary.swift",
+      "sha256": "f6bc063f0b246d3ce4faa4cf4daf236e8ea05662066b820e945bfaa2ad77ddf3"
+    },
+    {
+      "bytes": 14436,
+      "path": "native04-fixed/compiled/Cases.swift",
+      "sha256": "ac0d23c8864b6b97808996142ddb9e037f7fd890c8d9e79f0218c073381c5d1b"
+    },
+    {
+      "bytes": 6698,
+      "path": "native04-fixed/compiled/OriginalModels.swift",
+      "sha256": "ec4100e8f1206ee445816baff816533ee8a72ae1e4b6c93dad0a347822d1c5d7"
+    },
+    {
+      "bytes": 9858,
+      "path": "native04-fixed/compiled/OriginalSearchPageLedger.swift",
+      "sha256": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d"
+    },
+    {
+      "bytes": 15825,
+      "path": "native04-fixed/compiled/Search+Execution.swift",
+      "sha256": "d241dccf98a1cd210c8552fc57a5e146a79c58e47b145c5a672e7073d7f1e1d3"
+    },
+    {
+      "bytes": 729,
+      "path": "native04-fixed/compiled/SearchMode.swift",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "bytes": 5669,
+      "path": "native04-fixed/compiled/SearchViewModel.swift",
+      "sha256": "5e404d7efbeea57e74f77e5887e9a0a84a165ed7d178c4ae2de36a5ae44e5ea1"
+    },
+    {
+      "bytes": 6175,
+      "path": "native04-fixed/controls-source/Boundary.swift",
+      "sha256": "a0bb3d42cc92af5dbb1bf44bcfb905bcdfc01680ce05cef020f306ee0691cd40"
+    },
+    {
+      "bytes": 14436,
+      "path": "native04-fixed/controls-source/Cases.swift",
+      "sha256": "ac0d23c8864b6b97808996142ddb9e037f7fd890c8d9e79f0218c073381c5d1b"
+    },
+    {
+      "bytes": 10318,
+      "path": "native04-fixed/controls-source/run_controls.py",
+      "sha256": "5e46bc92c261793bac4246df6c0a03ab08e3fbe336eaea7b7d2bd729746d2d8b"
+    },
+    {
+      "bytes": 9858,
+      "path": "native04-fixed/source-original/Source/ChavrusaText/SearchContinuation/OriginalSearchPageLedger.swift",
+      "sha256": "b3b81fa58bf651d41d4acddb2488473ea5192a1b20e3adb9783d9ea0c489146d"
+    },
+    {
+      "bytes": 729,
+      "path": "native04-fixed/source-original/Source/Core/SearchEngine/SearchMode.swift",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "bytes": 6004,
+      "path": "native04-fixed/source-original/Source/Features/Reader/iOS/Toolbar/iOSBookSearchView.swift",
+      "sha256": "580ee709da51687a8f8bf6bf44c25db594784985b3e2bb3a3eaeb7367982ab90"
+    },
+    {
+      "bytes": 7508,
+      "path": "native04-fixed/source-original/Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift",
+      "sha256": "c1b6cba3cc07597dfb498be9830c82e5014c695db94df21b56bc2cbd359b505f"
+    },
+    {
+      "bytes": 15825,
+      "path": "native04-fixed/source-original/Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "sha256": "d241dccf98a1cd210c8552fc57a5e146a79c58e47b145c5a672e7073d7f1e1d3"
+    },
+    {
+      "bytes": 2403,
+      "path": "native04-fixed/source-original/Source/Features/Search/ViewModel/Extensions/Search+Observers.swift",
+      "sha256": "bc26d24c27aff4160a2df7805d05af872a6dfb5e89fb11cdd046e55b3cea3f3b"
+    },
+    {
+      "bytes": 5669,
+      "path": "native04-fixed/source-original/Source/Features/Search/ViewModel/SearchViewModel.swift",
+      "sha256": "5e404d7efbeea57e74f77e5887e9a0a84a165ed7d178c4ae2de36a5ae44e5ea1"
+    },
+    {
+      "bytes": 40192,
+      "path": "native04-fixed/source-original/Source/LibraryBackend/BackendCoordinator.swift",
+      "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+    },
+    {
+      "bytes": 32908,
+      "path": "native04-fixed/source-original/Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    },
+    {
+      "bytes": 16723,
+      "path": "native04-fixed/source-original/Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "sha256": "daf836211e166d1aa9584eade9a7ff60fe2ef7b3b9a75256b6acf2e9b9f22b5a"
+    },
+    {
+      "bytes": 14504,
+      "path": "native04-fixed/source-original/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "sha256": "c74c2d2ab01321f0bbfcb2fefe61a07b370637ab50a7fa782c537e5648d61a41"
+    }
+  ],
+  "original_control_sources_reconstructed_only_when_exact_recorded_sha256_matches": true,
+  "read_back": "PASS",
+  "sha256": "68434c273f2b173af679b447811a68af5924ebaa5ae204856ec3bddf710e2725"
+}

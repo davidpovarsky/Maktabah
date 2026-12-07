@@ -1,0 +1,140 @@
+{
+  "assertions" : 87,
+  "cases" : 13,
+  "failed" : 0,
+  "fullAppUI" : "NOT_RUN",
+  "nativeProviders" : "BOUNDARY_PORTS",
+  "passed" : 13,
+  "results" : [
+    {
+      "failures" : [
+
+      ],
+      "name" : "query edit after initial page refuses old offset",
+      "observations" : [
+        "requests before=1, after=1; last=שאילתה א, offset=0"
+      ],
+      "passed" : true
+    },
+    {
+      "failures" : [
+
+      ],
+      "name" : "book identity edit refuses old offset",
+      "observations" : [
+        "requests before=1, after=1; last=שאילתה א, offset=0"
+      ],
+      "passed" : true
+    },
+    {
+      "failures" : [
+
+      ],
+      "name" : "search mode edit refuses old offset",
+      "observations" : [
+        "requests before=1, after=1; last=שאילתה א, offset=0"
+      ],
+      "passed" : true
+    },
+    {
+      "failures" : [
+
+      ],
+      "name" : "near distance edit refuses old offset",
+      "observations" : [
+        "requests before=1, after=1; last=שאילתה א, offset=0"
+      ],
+      "passed" : true
+    },
+    {
+      "failures" : [
+
+      ],
+      "name" : "provider options edit refuses old offset",
+      "observations" : [
+        "requests before=1, after=1; last=שאילתה א, offset=0"
+      ],
+      "passed" : true
+    },
+    {
+      "failures" : [
+
+      ],
+      "name" : "held page cannot publish after query edit",
+      "observations" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "failures" : [
+
+      ],
+      "name" : "query ABA cannot restore retired page authority",
+      "observations" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "failures" : [
+
+      ],
+      "name" : "identical assignments preserve current request authority",
+      "observations" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "failures" : [
+
+      ],
+      "name" : "fresh submission owns new zero offset and ignores retired failure",
+      "observations" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "failures" : [
+
+      ],
+      "name" : "original native scanner input behavior remains untouched",
+      "observations" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "failures" : [
+
+      ],
+      "name" : "same backend resource cancellation releases current page owner",
+      "observations" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "failures" : [
+
+      ],
+      "name" : "failed fresh submission cannot reuse the prior search cursor",
+      "observations" : [
+
+      ],
+      "passed" : true
+    },
+    {
+      "failures" : [
+
+      ],
+      "name" : "fresh same-input submission retires an active page task",
+      "observations" : [
+
+      ],
+      "passed" : true
+    }
+  ]
+}

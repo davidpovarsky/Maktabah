@@ -1,0 +1,72 @@
+{
+  "accepted_old_suites_rerun": [],
+  "actual_sqlite_and_network_provider": "NOT_RUN",
+  "base": "552ec1d1caed70ea122f296eeb25d570a5d50602",
+  "baseline_failed": 10,
+  "baseline_passed": 3,
+  "baseline_unique_cases": 13,
+  "captured_source_manifest": "CAPTURED_INPUTS.json",
+  "final_single_run": {
+    "assertions": 87,
+    "cases": 13,
+    "passed": 13,
+    "warnings": 0
+  },
+  "independent_review": {
+    "comment": "1221238387160603",
+    "created_at": "2026-12-07T14:32:48.250Z",
+    "reviewer": "root",
+    "status": "SOURCE_REVIEW_CLEAR",
+    "task": "1219602829324283"
+  },
+  "new_native_app_ui": "NOT_RUN",
+  "only_compiled_input_differences_native03_to_native04": [
+    "Search+Execution.swift",
+    "SearchViewModel.swift"
+  ],
+  "ownership_comment": "1221237292704568",
+  "product": "76d6c10a11d34a42c3d4dcf58e698e75346b2443",
+  "runs": [
+    {
+      "assertions": 72,
+      "attempt": "native01-baseline",
+      "cases": 11,
+      "duration_seconds": 16.366,
+      "failed": 8,
+      "passed": 3,
+      "result_sha256": "05d8a9ff484051894c785991aab7294aa08e15933e9e1e154fa142450237b837",
+      "source": "552ec1d1caed70ea122f296eeb25d570a5d50602"
+    },
+    {
+      "assertions": 7,
+      "attempt": "native02-baseline-fresh-initial",
+      "cases": 1,
+      "duration_seconds": 9.219,
+      "failed": 1,
+      "passed": 0,
+      "result_sha256": "430f96ef626dfe88265dfda25b6b93743dc6d69a41766baa16edf2aafcc9dd6a",
+      "source": "552ec1d1caed70ea122f296eeb25d570a5d50602"
+    },
+    {
+      "assertions": 6,
+      "attempt": "native03-baseline-active-page",
+      "cases": 1,
+      "duration_seconds": 5.567,
+      "failed": 1,
+      "passed": 0,
+      "result_sha256": "68f82cefdad81163f7f8a73395bcad36195168d87c68d3f4390acad480f3b190",
+      "source": "552ec1d1caed70ea122f296eeb25d570a5d50602"
+    },
+    {
+      "assertions": 87,
+      "attempt": "native04-fixed",
+      "cases": 13,
+      "duration_seconds": 4.396,
+      "failed": 0,
+      "passed": 13,
+      "result_sha256": "991b309e00f790a654a3523325e2bfbd0661066b30ecf1e0cd3775fbabeb3751",
+      "source": "76d6c10a11d34a42c3d4dcf58e698e75346b2443"
+    }
+  ],
+  "task": "1219602829324283"
+}
