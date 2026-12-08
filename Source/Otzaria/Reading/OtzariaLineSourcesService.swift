@@ -1,6 +1,8 @@
 import Foundation
 import SQLite3
+#if !OTZARIA_INSPECTOR_MAPPING_TESTS
 import TorahInspectorCore
+#endif
 
 /// A relationship occurrence retains the precise side and source row that
 /// matched the displayed unit. The Inspector's historical aggregate is unchanged.
@@ -11,6 +13,7 @@ struct OtzariaAnchoredLinkedSource: Sendable {
     let source: OtzariaLinkedSource
 }
 
+#if !OTZARIA_INSPECTOR_MAPPING_TESTS
 /// A capability snapshot belongs to one live SQLite connection with read-only main.
 /// Values retain no database handle/lease and no mutable ZSTD decoder. Version
 /// reads and reconstruction stay outside this short metadata-cache lock.
@@ -729,3 +732,4 @@ public enum OtzariaLineSourcesService {
         OtzariaMaktabahBridge.clearCategoryCache()
     }
 }
+#endif
