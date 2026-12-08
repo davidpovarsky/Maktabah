@@ -97,7 +97,7 @@ def historical_source(root, review, gate, composed, previous, selected, overlay)
     retained = {}
     for name in names:
         raw = gate["git"](root, "show", BASE + ":" + name)
-        if name != CONTRACT_PATH:
+        if name not in (CONTRACT_PATH, ".gitmodules"):
             require(raw == gate["committed_bytes"](root, name),
                     "Retained historical source metadata changed: " + name)
         retained[name] = raw
@@ -162,9 +162,19 @@ def verify_source_objects(root, source, review, gate, composed, previous, select
         require(gate["sha"](gate["git"](root, "show", revision + ":" + CONTRACT_PATH))
                     == CONTRACT_SHA256,
                 "Current original SDK contract differs at the admitted source")
-    notebook = gate["load_notebook_vendor_review"](root, {
-        "manifest": gate["NOTEBOOK_REVIEW_PATH"], "sha256": gate["NOTEBOOK_REVIEW_SHA256"]})
-    gitmodules = gate["verify_notebook_gitmodules"](root, source, head, notebook)
+    # The original Notebook and every other submodule stanza remain byte-exact.
+    # The Sefaria successor source656 changed only its canonical upstream URL.
+    old_modules = gate["git"](root, "show", BASE + ":.gitmodules")
+    old_url = b"url = https://github.com/Sefaria/Sefaria-Mobile.git"
+    new_url = b"url = https://github.com/davidpovarsky/Sefaria-Mobile.git"
+    require(old_modules.count(old_url) == 1 and new_url not in old_modules,
+            "Original Sefaria submodule URL is not unique")
+    expected_modules = old_modules.replace(old_url, new_url)
+    require(all(gate["git"](root, "show", revision + ":.gitmodules") == expected_modules
+                for revision in (SOURCE, source, head))
+            and gate["committed_bytes"](root, ".gitmodules") == expected_modules,
+            "Current submodule declaration changed outside the exact Sefaria URL")
+    gitmodules = gate["sha"](expected_modules)
     require(review["producer_scopes"]["zayit"] == prior["producer_scopes"]["zayit"]
             and set(review["producer_scopes"]) == {"zayit", "sefaria"},
             "An unrelated original producer scope changed")
