@@ -1,0 +1,295 @@
+"""Closed current native15 source transition using unchanged original verifiers.
+
+Historical source is checked at its authentic Git snapshot. Current native
+installation is checked by the original selected15 reader. Neither observation
+confers application runtime, signing, Release or TestFlight acceptance.
+"""
+import os
+from pathlib import Path
+import runpy
+import subprocess
+import tempfile
+
+MODULE_PATH = "Scripts/CI/reviewed_current_native15_vendor.py"
+REVIEW_PATH = "Scripts/CI/reviewed-current-native15-vendor.inputs.json"
+REVIEW_SHA256 = "427b9af50657f447423e49e05f3e746904f681f08ebf6f2026e4157e9009eaf4"
+REFERENCE = {"manifest": REVIEW_PATH, "sha256": REVIEW_SHA256}
+SCHEMA = "otzaria.reviewed-current-native15-vendor-source/1"
+SCOPE = "EXACT_ORIGINAL_NATIVE15_AND_SEFARIA_COHORT_SOURCE_TRANSITION_ONLY"
+SOURCE = "290fdd755bd53ff104da1db6d6ba2b0e5177f108"
+BASE = "d95ce32d90df163474f9e4c2a3fed22ef57e2242"
+TREE = "7da671708ff77986e5924bcea7f22caf08264644"
+SELECTION = "package-graph-sdk15-v1"
+CONTRACT_PATH = "Scripts/CI/hanlin-application-sdk15.inputs.json"
+CONTRACT_SHA256 = "c5fed3fce2c0f3b5c2beda6aade8bac7eb53d0d88b99673be374d94e28834220"
+PROOF_PATH = "docs/hq-integration/20261208-native15-source/INSTALL-INVENTORY.json"
+PROOF_SHA256 = "b3116d574ad6344fae391006c625f847a088c512a613b14219be8510f6020085"
+PENDING = "PENDING_CURRENT_SOURCE_MATCHING_NATIVE_ACCEPTANCE"
+TRANSITION_PATHS = [
+    "Vendor/HanlinSDK",
+    "Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js",
+    "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurfaceRegistry.js",
+    "Vendor/SefariaMobile/Integration/Patches/native-extension-auth-v1.json",
+    "Vendor/SefariaMobile/Integration/Patches/native-extension-compatibility-expo58-host-v3.json",
+    "Vendor/SefariaMobile/Integration/Patches/original-storage-paths-v1.json",
+    "Vendor/SefariaMobile/Integration/Transformers/original-storage-patch.js",
+    "Vendor/SefariaMobile/Upstream",
+]
+
+
+def required(root, source, gate):
+    return gate["source_is_ancestor"](root, SOURCE, gate["text"](root, "rev-parse", "HEAD"))
+
+
+def load_review(root, reference, gate):
+    require = gate["require"]
+    require(reference == REFERENCE, "Missing exact current native15 source review")
+    raw = gate["committed_bytes"](root, REVIEW_PATH)
+    require(gate["sha"](raw) == REVIEW_SHA256, "Current native15 review changed")
+    review = gate["strict_json"](raw)
+    require(set(review) == {
+        "schema", "scope", "source", "base_source", "base_vendor_tree", "vendor_tree",
+        "prior_review", "transitions", "preserved_inventory", "producer_scopes",
+        "application", "original_helpers", "installation_proof", "native_qualified",
+        "native_acceptance", "compiled_producer_admission"},
+        "Unexpected current native15 source review fields")
+    require(review["schema"] == SCHEMA and review["scope"] == SCOPE
+            and review["source"] == SOURCE and review["base_source"] == BASE
+            and review["vendor_tree"] == TREE and review["native_qualified"] is False
+            and review["native_acceptance"] == "NOT_CLAIMED"
+            and review["compiled_producer_admission"] == PENDING
+            and [row["path"] for row in review["transitions"]] == TRANSITION_PATHS
+            and review["installation_proof"] == {"path": PROOF_PATH, "sha256": PROOF_SHA256}
+            and review["application"]["contract"] == {
+                "path": CONTRACT_PATH, "sha256": CONTRACT_SHA256}
+            and review["application"]["application_contract"] == SELECTION
+            and review["application"]["native_acceptance"] is False
+            and review["application"]["original_app_admission"] is False,
+            "Unpinned native15 source or acceptance scope")
+    for name, digest in review["original_helpers"].items():
+        original = gate["git"](root, "show", BASE + ":" + name)
+        require(gate["sha"](original) == digest
+                and gate["committed_bytes"](root, name) == original,
+                "Original source verifier changed: " + name)
+    require(gate["sha"](gate["committed_bytes"](root, CONTRACT_PATH)) == CONTRACT_SHA256
+            and gate["sha"](gate["committed_bytes"](root, PROOF_PATH)) == PROOF_SHA256,
+            "Original current application contract or physical proof changed")
+    return review
+
+
+def historical_source(root, review, gate, composed, previous, selected, overlay):
+    """Execute the unchanged historical overlay against its real old Git tree."""
+    require, text = gate["require"], gate["text"]
+    require(review["prior_review"] == overlay["REFERENCE"]
+            and text(root, "rev-parse", BASE + ":Vendor") == review["base_vendor_tree"]
+            and gate["source_is_ancestor"](root, BASE, SOURCE),
+            "Historical overlay identity or ancestry changed")
+    old_review, old_selected, prior = overlay["load_review"](
+        root, overlay["REFERENCE"], gate, composed, previous, selected)
+    names = list(dict.fromkeys([
+        ".gitmodules", ".gitignore", overlay["REVIEW_PATH"],
+        selected["REVIEW_PATH"], selected["VERIFIER_PATH"], selected["CONTRACT_PATH"],
+        "Scripts/CI/hanlin-application-source.inputs.json",
+        "Scripts/CI/hanlin-application-package-graph.inputs.json",
+        previous["REVIEW_PATH"], composed["APPLICATION_REVIEW_PATH"],
+        gate["NOTEBOOK_REVIEW_PATH"],
+        *(row["path"] for row in old_selected["qualification_inputs"])]))
+    retained = {}
+    for name in names:
+        raw = gate["git"](root, "show", BASE + ":" + name)
+        if name != CONTRACT_PATH:
+            require(raw == gate["committed_bytes"](root, name),
+                    "Retained historical source metadata changed: " + name)
+        retained[name] = raw
+    objects = text(root, "rev-parse", "--path-format=absolute", "--git-path", "objects")
+    require(Path(objects).is_absolute() and "\n" not in objects and "\r" not in objects,
+            "Invalid original Git object directory")
+    with tempfile.TemporaryDirectory(prefix="maktabah-original-native15-predecessor-") as directory:
+        snapshot = Path(directory).resolve()
+        env = dict(os.environ, GIT_ATTR_NOSYSTEM="1", GIT_NO_LAZY_FETCH="1")
+        def run(*args):
+            return subprocess.check_output(["git", *args], cwd=snapshot, env=env, timeout=90)
+        run("init", "-q")
+        (snapshot / ".git/objects/info/alternates").write_bytes((objects + "\n").encode())
+        run("config", "core.autocrlf", "false")
+        run("config", "core.hooksPath", str(snapshot / ".empty-hooks"))
+        run("read-tree", BASE)
+        run("update-ref", "HEAD", BASE)
+        for name, raw in retained.items():
+            target = snapshot / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(raw)
+        actual = overlay["verify_source_objects"](
+            snapshot, BASE, old_review, old_selected, prior, gate, composed, previous, selected)
+        require(run("rev-parse", "HEAD").decode().strip() == BASE
+                and actual["observed_head"] == BASE and actual["native_qualified"] is False
+                and actual["entries"] == gate["vendor_entries"](root, BASE),
+                "Historical overlay replay lost original identity")
+    return actual, prior
+
+
+def verify_source_objects(root, source, review, gate, composed, previous, selected, overlay):
+    require, text = gate["require"], gate["text"]
+    head = text(root, "rev-parse", "HEAD")
+    require(gate["source_is_ancestor"](root, SOURCE, source)
+            and gate["source_is_ancestor"](root, source, head)
+            and all(text(root, "rev-parse", revision + ":Vendor") == TREE
+                    for revision in (SOURCE, source, head)),
+            "Current native15 source ancestry or exact Vendor tree differs")
+    old, prior = historical_source(root, review, gate, composed, previous, selected, overlay)
+    before, after = old["entries"], gate["vendor_entries"](root, source)
+    changed = sorted(name for name in before.keys() | after.keys()
+                     if before.get(name) != after.get(name))
+    kept = {name: row for name, row in before.items() if name not in TRANSITION_PATHS}
+    require(changed == TRANSITION_PATHS
+            and review["preserved_inventory"] == {
+                "entries": len(kept), "sha256": gate["canonical"](kept)}
+            and {name: row for name, row in after.items()
+                 if name not in TRANSITION_PATHS} == kept,
+            "Original Vendor source changed outside the exact reviewed transition")
+    for row in review["transitions"]:
+        name = row["path"]
+        require(gate["source_object"](root, BASE, name) == row["before"]
+                and gate["source_object"](root, SOURCE, name) == row["after"]
+                and gate["source_object"](root, source, name) == row["after"]
+                and gate["source_object"](root, head, name) == row["after"]
+                and gate["source_is_ancestor"](root, row["component"], SOURCE)
+                and gate["source_object"](root, row["component"], name) == row["after"]
+                and gate["vendor_patch"](root, BASE, SOURCE, name) == row["patch"]
+                and type(row["reason"]) is str and bool(row["reason"].strip()),
+                "Original current component or reviewed exact patch changed: " + name)
+    for revision in (SOURCE, source, head):
+        require(gate["sha"](gate["git"](root, "show", revision + ":" + CONTRACT_PATH))
+                    == CONTRACT_SHA256,
+                "Current original SDK contract differs at the admitted source")
+    notebook = gate["load_notebook_vendor_review"](root, {
+        "manifest": gate["NOTEBOOK_REVIEW_PATH"], "sha256": gate["NOTEBOOK_REVIEW_SHA256"]})
+    gitmodules = gate["verify_notebook_gitmodules"](root, source, head, notebook)
+    require(review["producer_scopes"]["zayit"] == prior["producer_scopes"]["zayit"]
+            and set(review["producer_scopes"]) == {"zayit", "sefaria"},
+            "An unrelated original producer scope changed")
+    scopes = {name: gate["verify_vendor_scope"](root, source, scope)
+              for name, scope in review["producer_scopes"].items()}
+    return {"observed_head": head, "entries": after, "producer_scopes": scopes,
+            "gitmodules_sha256": gitmodules, "historical_overlay_source": {
+                "source": BASE, "vendor_tree": review["base_vendor_tree"],
+                "review": dict(overlay["REFERENCE"]), "native_qualified": False}}
+
+
+def original_application_observation(root, review, gate, selected):
+    # Execute the exact original function, including complete check=True inventory.
+    observed, marker = selected["original_application_observation"](root, review, gate)
+    proof = gate["strict_json"](gate["committed_bytes"](root, PROOF_PATH))
+    gate["require"](marker == PROOF_SHA256 and observed == proof,
+                    "Current original installed SDK differs from its authentic physical proof")
+    return observed, marker
+
+
+def application_transition(root, source, reference, gate, composed, previous, selected):
+    review = load_review(root, reference, gate)
+    original = selected["application_transition"](
+        root, source, selected["REFERENCE"], gate, composed, previous)
+    return {"reference": dict(REFERENCE), "hanlin_source": review["application"]["revision"],
+            "hanlin_source_mode": "application-v1",
+            "profile_input_paths": list(dict.fromkeys([
+                *original["profile_input_paths"], MODULE_PATH, REVIEW_PATH, PROOF_PATH,
+                "Scripts/CI/reviewed_selected15_overlay.py",
+                "Scripts/CI/reviewed-selected15-overlay.inputs.json"]))}
+
+
+def verify_vendor(root, source, reference, gate, composed, system, previous, selected, overlay):
+    root = Path(root).resolve(strict=True)
+    review = load_review(root, reference, gate)
+    identity = verify_source_objects(root, source, review, gate, composed, previous, selected, overlay)
+    physical = gate["_verify_regular_git_files"](root, {
+        name: row for name, row in identity["entries"].items() if row["kind"] == "blob"})
+    prior, _ = previous["load_review"](root, previous["REFERENCE"], gate, composed)
+    notebook = previous["verify_notebook"](root, prior, gate)
+    predecessor = composed["replay_original_system"](root, gate, system)
+    observed, marker = original_application_observation(root, review, gate, selected)
+    status = composed["application_host_status"](root, gate)
+    gate["require"](gate["text"](root, "rev-parse", "HEAD") == identity["observed_head"],
+                    "Current native15 host changed during source admission")
+    return {"scope": SCOPE, "manifest": REVIEW_PATH, "manifest_sha256": REVIEW_SHA256,
+            "application_source_sha": source, "observed_head": identity["observed_head"],
+            "vendor_tree": TREE, "reviewed_product_source": SOURCE,
+            "physical_source_sha256": physical, "gitmodules_sha256": identity["gitmodules_sha256"],
+            "original_notebook_sdk": notebook, "producer_scopes": identity["producer_scopes"],
+            "build_inputs": predecessor["build_inputs"], "consumer_inputs": predecessor["consumer_inputs"],
+            "historical_predecessor": predecessor,
+            "historical_overlay_source": identity["historical_overlay_source"],
+            "original_hanlin_application": observed, "original_hanlin_marker_sha256": marker,
+            "hanlin_source_mode": "application-v1", "hanlin_application_contract": SELECTION,
+            "host_status": status, "compiled_producer_admission": PENDING,
+            "native_qualified": False, "new_app_build_required": True,
+            "new_metro_bundle_required": True}
+
+
+def verify_host_status(root, observation, gate, composed, selected):
+    root = Path(root).resolve(strict=True)
+    review = load_review(root, {"manifest": observation.get("manifest"),
+        "sha256": observation.get("manifest_sha256")}, gate)
+    head = gate["text"](root, "rev-parse", "HEAD")
+    gate["require"](observation.get("scope") == SCOPE
+            and observation.get("native_qualified") is False
+            and observation.get("vendor_tree") == TREE
+            and observation.get("hanlin_source_mode") == "application-v1"
+            and observation.get("hanlin_application_contract") == SELECTION
+            and observation.get("observed_head") == head
+            and gate["source_is_ancestor"](root, SOURCE, observation["application_source_sha"])
+            and gate["source_is_ancestor"](root, observation["application_source_sha"], head)
+            and gate["text"](root, "rev-parse", head + ":Vendor") == TREE,
+            "Current native15 host source changed")
+    observed, marker = original_application_observation(root, review, gate, selected)
+    gate["require"](observed == observation.get("original_hanlin_application")
+            and marker == observation.get("original_hanlin_marker_sha256"),
+            "Current original SDK changed after source admission")
+    status = composed["application_host_status"](root, gate)
+    gate["require"](type(observation.get("host_status")) is str
+            and status == observation["host_status"]
+            and gate["text"](root, "rev-parse", "HEAD") == head,
+            "Current host changed during full original source recheck")
+    return status
+
+
+def predecessor(review, gate, system):
+    gate["require"](review.get("manifest") == REVIEW_PATH
+            and review.get("manifest_sha256") == REVIEW_SHA256
+            and review.get("scope") == SCOPE and review.get("vendor_tree") == TREE
+            and review.get("hanlin_source_mode") == "application-v1"
+            and review.get("hanlin_application_contract") == SELECTION
+            and review.get("native_qualified") is False
+            and review.get("compiled_producer_admission") == PENDING,
+            "Unpinned current native15 consumer plan")
+    prior = review["historical_predecessor"]
+    gate["require"](prior.get("manifest") == system["REVIEW_PATH"]
+            and prior.get("manifest_sha256") == system["REVIEW_SHA256"]
+            and prior.get("native_qualified") is False,
+            "Original System predecessor changed or was relabelled")
+    return prior
+
+
+def consumer_paths(review, gate, system):
+    return system["consumer_paths"](predecessor(review, gate, system), gate)
+
+
+def additional_consumer_paths(review, gate, system):
+    return system["additional_consumer_paths"](predecessor(review, gate, system), gate)
+
+
+def verify_build_inputs(before, after, review, gate, system, selected):
+    prior = predecessor(review, gate, system)
+    gate["require"]("hanlin_source_mode" not in before
+            and after.get("hanlin_source_mode") == "application-v1"
+            and after.get("hanlin_gitlink") == review["original_hanlin_application"]["revision"]
+            and review["original_hanlin_application"]["products"] == selected["PRODUCTS"],
+            "Current original application mode or complete product selection differs")
+    original = system["verify_system_build_inputs"](
+        before, {key: value for key, value in after.items() if key != "hanlin_source_mode"},
+        prior, gate)
+    return {"original_system": original, "hanlin_application": {
+        "field": "hanlin_source_mode", "before": "ABSENT", "after": "application-v1",
+        "revision": review["original_hanlin_application"]["revision"],
+        "application_contract": SELECTION, "review_manifest": REVIEW_PATH,
+        "review_sha256": REVIEW_SHA256, "preserved_overlay_review":
+            review["historical_overlay_source"]["review"]}}

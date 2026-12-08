@@ -127,9 +127,18 @@ def selected15_overlay_module():
     return runpy.run_path(str(Path(__file__).with_name("reviewed_selected15_overlay.py")))
 
 
+def current_native15_module():
+    return runpy.run_path(str(Path(__file__).with_name("reviewed_current_native15_vendor.py")))
+
+
 def application_review_selection(root, reference):
     """Read only the exact authenticated review's original contract selection."""
     composed = composed_vendor_module()
+    current = current_native15_module()
+    if isinstance(reference, dict) and reference.get("manifest") == current["REVIEW_PATH"]:
+        review = current["load_review"](root, reference, globals())
+        return {"application": review["application"], "selection": current["SELECTION"],
+                "contract_key": "SDK15_GRAPH_CONTRACT"}
     if isinstance(reference, dict) and reference.get("manifest") == "Scripts/CI/reviewed-selected15-overlay.inputs.json":
         previous, selected = integration_release_vendor_module(), selected15_vendor_module()
         overlay = selected15_overlay_module()
@@ -252,6 +261,10 @@ def verify_reviewed_vendor(root, source, reference, *, prepared_host=None):
     successor = integration_release_vendor_module()
     selected = selected15_vendor_module()
     overlay = selected15_overlay_module()
+    current = current_native15_module()
+    if current["required"](root, source, globals()) or reference == current["REFERENCE"]:
+        gate = globals() if prepared_host is None else dict(globals(), prepared_native_host_source=prepared_host)
+        return current["verify_vendor"](root, source, reference, gate, composed, system, successor, selected, overlay)
     if overlay["required"](root, source, globals()) or reference == overlay["REFERENCE"]:
         gate = globals() if prepared_host is None else dict(globals(), prepared_native_host_source=prepared_host)
         return overlay["verify_vendor"](root, source, reference, gate, composed, system, successor, selected)
@@ -342,6 +355,9 @@ def verify_reviewed_build_inputs(before, after, review):
     successor = integration_release_vendor_module()
     selected = selected15_vendor_module()
     overlay = selected15_overlay_module()
+    current = current_native15_module()
+    if review.get("manifest") == current["REVIEW_PATH"]:
+        return current["verify_build_inputs"](before, after, review, globals(), system, selected)
     if review.get("manifest") == overlay["REVIEW_PATH"]:
         return overlay["verify_build_inputs"](before, after, review, globals(), system, selected)
     if review.get("manifest") == selected["REVIEW_PATH"]:
@@ -410,7 +426,10 @@ def reviewed_vendor_source_plan(root, config, *, prepared_report=None):
     successor = integration_release_vendor_module()
     selected = selected15_vendor_module()
     overlay = selected15_overlay_module()
-    if review["manifest"] == overlay["REVIEW_PATH"]:
+    current = current_native15_module()
+    if review["manifest"] == current["REVIEW_PATH"]:
+        additional = current["additional_consumer_paths"](review, globals(), system)
+    elif review["manifest"] == overlay["REVIEW_PATH"]:
         additional = overlay["additional_consumer_paths"](review, globals(), system, selected)
     elif review["manifest"] == selected["REVIEW_PATH"]:
         additional = selected["additional_consumer_paths"](review, globals(), system)
@@ -507,7 +526,13 @@ def verify_build_binding(before, after, value, manifest_path, expected_sha256, a
         successor = integration_release_vendor_module()
         selected = selected15_vendor_module()
         overlay = selected15_overlay_module()
-        if (vendor_review.get("manifest") == overlay["REVIEW_PATH"]
+        current = current_native15_module()
+        if (vendor_review.get("manifest") == current["REVIEW_PATH"]
+                and vendor_review.get("manifest_sha256") == current["REVIEW_SHA256"]):
+            require(after.get("hanlin_source_mode") == "application-v1",
+                    "Current original native15 application build mode differs")
+            additional_fields.add("hanlin_source_mode")
+        elif (vendor_review.get("manifest") == overlay["REVIEW_PATH"]
                 and vendor_review.get("manifest_sha256") == overlay["REVIEW_SHA256"]):
             require(after.get("hanlin_source_mode") == "application-v1",
                     "Original selected15 overlay application build mode differs")
@@ -827,6 +852,9 @@ def reviewed_vendor_consumer_paths(review):
     successor = integration_release_vendor_module()
     selected = selected15_vendor_module()
     overlay = selected15_overlay_module()
+    current = current_native15_module()
+    if review.get("manifest") == current["REVIEW_PATH"]:
+        return current["consumer_paths"](review, globals(), system)
     if review.get("manifest") == overlay["REVIEW_PATH"]:
         return overlay["consumer_paths"](review, globals(), system, selected)
     if review.get("manifest") == selected["REVIEW_PATH"]:
@@ -1188,6 +1216,9 @@ def application_vendor_transition(root, source, reference):
     successor = integration_release_vendor_module()
     selected = selected15_vendor_module()
     overlay = selected15_overlay_module()
+    current = current_native15_module()
+    if current["required"](root, source, globals()) or reference == current["REFERENCE"]:
+        return current["application_transition"](root, source, reference, globals(), composed, successor, selected)
     if overlay["required"](root, source, globals()) or reference == overlay["REFERENCE"]:
         return overlay["application_transition"](root, source, reference, globals(), composed, successor, selected)
     if selected["required"](root, source, globals(), successor) or reference == selected["REFERENCE"]:
@@ -1203,6 +1234,9 @@ def verify_application_vendor_host_status(root, previous_review):
     successor = integration_release_vendor_module()
     selected = selected15_vendor_module()
     overlay = selected15_overlay_module()
+    current = current_native15_module()
+    if previous_review.get("manifest") == current["REVIEW_PATH"]:
+        return current["verify_host_status"](root, previous_review, globals(), composed, selected)
     if previous_review.get("manifest") == overlay["REVIEW_PATH"]:
         return overlay["verify_host_status"](root, previous_review, globals(), composed, successor, selected)
     if previous_review.get("manifest") == selected["REVIEW_PATH"]:

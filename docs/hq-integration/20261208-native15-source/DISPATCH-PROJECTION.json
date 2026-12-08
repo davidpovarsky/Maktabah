@@ -1,0 +1,55 @@
+{
+  "currentSHA256": "e9159671d680f63c2e7ea8da03de3b8c8729271b83a04c47f8cef21930037aa1",
+  "exactInverse": true,
+  "injections": [
+    {
+      "after": "return runpy.run_path(str(Path(__file__).with_name(\"reviewed_selected15_overlay.py\")))\n\n\ndef current_native15_module():\n    return runpy.run_path(str(Path(__file__).with_name(\"reviewed_current_native15_vendor.py\")))",
+      "before": "return runpy.run_path(str(Path(__file__).with_name(\"reviewed_selected15_overlay.py\")))",
+      "function": "selected15_overlay_module"
+    },
+    {
+      "after": "    composed = composed_vendor_module()\n    current = current_native15_module()\n    if isinstance(reference, dict) and reference.get(\"manifest\") == current[\"REVIEW_PATH\"]:\n        review = current[\"load_review\"](root, reference, globals())\n        return {\"application\": review[\"application\"], \"selection\": current[\"SELECTION\"],\n                \"contract_key\": \"SDK15_GRAPH_CONTRACT\"}",
+      "before": "    composed = composed_vendor_module()",
+      "function": "application_review_selection"
+    },
+    {
+      "after": "    overlay = selected15_overlay_module()\n    current = current_native15_module()\n    if current[\"required\"](root, source, globals()) or reference == current[\"REFERENCE\"]:\n        gate = globals() if prepared_host is None else dict(globals(), prepared_native_host_source=prepared_host)\n        return current[\"verify_vendor\"](root, source, reference, gate, composed, system, successor, selected, overlay)",
+      "before": "    overlay = selected15_overlay_module()",
+      "function": "verify_reviewed_vendor"
+    },
+    {
+      "after": "    overlay = selected15_overlay_module()\n    current = current_native15_module()\n    if review.get(\"manifest\") == current[\"REVIEW_PATH\"]:\n        return current[\"verify_build_inputs\"](before, after, review, globals(), system, selected)",
+      "before": "    overlay = selected15_overlay_module()",
+      "function": "verify_reviewed_build_inputs"
+    },
+    {
+      "after": "    current = current_native15_module()\n    if review[\"manifest\"] == current[\"REVIEW_PATH\"]:\n        additional = current[\"additional_consumer_paths\"](review, globals(), system)\n    elif review[\"manifest\"] == overlay[\"REVIEW_PATH\"]:",
+      "before": "    if review[\"manifest\"] == overlay[\"REVIEW_PATH\"]:",
+      "function": "reviewed_vendor_source_plan"
+    },
+    {
+      "after": "        current = current_native15_module()\n        if (vendor_review.get(\"manifest\") == current[\"REVIEW_PATH\"]\n                and vendor_review.get(\"manifest_sha256\") == current[\"REVIEW_SHA256\"]):\n            require(after.get(\"hanlin_source_mode\") == \"application-v1\",\n                    \"Current original native15 application build mode differs\")\n            additional_fields.add(\"hanlin_source_mode\")\n        elif (vendor_review.get(\"manifest\") == overlay[\"REVIEW_PATH\"]",
+      "before": "        if (vendor_review.get(\"manifest\") == overlay[\"REVIEW_PATH\"]",
+      "function": "verify_build_binding"
+    },
+    {
+      "after": "    overlay = selected15_overlay_module()\n    current = current_native15_module()\n    if review.get(\"manifest\") == current[\"REVIEW_PATH\"]:\n        return current[\"consumer_paths\"](review, globals(), system)",
+      "before": "    overlay = selected15_overlay_module()",
+      "function": "reviewed_vendor_consumer_paths"
+    },
+    {
+      "after": "    overlay = selected15_overlay_module()\n    current = current_native15_module()\n    if current[\"required\"](root, source, globals()) or reference == current[\"REFERENCE\"]:\n        return current[\"application_transition\"](root, source, reference, globals(), composed, successor, selected)",
+      "before": "    overlay = selected15_overlay_module()",
+      "function": "application_vendor_transition"
+    },
+    {
+      "after": "    overlay = selected15_overlay_module()\n    current = current_native15_module()\n    if previous_review.get(\"manifest\") == current[\"REVIEW_PATH\"]:\n        return current[\"verify_host_status\"](root, previous_review, globals(), composed, selected)",
+      "before": "    overlay = selected15_overlay_module()",
+      "function": "verify_application_vendor_host_status"
+    }
+  ],
+  "originalSHA256": "c7f7d97735cb297b6fe161b09c2f2f75f2414baec7058f6e21d7e76d3bd19860",
+  "originalSource": "290fdd755bd53ff104da1db6d6ba2b0e5177f108",
+  "path": "Scripts/CI/final_integration_source.py",
+  "schema": "otzaria.current-native15-dispatch-projection/1"
+}
