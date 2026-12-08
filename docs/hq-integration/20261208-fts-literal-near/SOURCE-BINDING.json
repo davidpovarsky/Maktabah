@@ -1,0 +1,85 @@
+{
+  "after_source_files": {
+    "Source/Core/Database/SQLiteDatabase.swift": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+    "Source/Core/SearchEngine/FtsQueryParser.swift": "e6eb718586e44745bfd8778557b92c7180e6bf6822415c497ad696877e9347d1",
+    "Source/Core/SearchEngine/SearchMode.swift": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e",
+    "Source/Core/TextProcessing/String+Arabic.swift": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+    "Tests/HQ/search/FTSLiteralNearAcceptance.swift": "97c2b0db13160c3813fe4f52850368a4ac08716f8e80135cf8fb5890dc636b22",
+    "Tests/HQ/sqlite/SQLiteMemoryStatusControl.c": "fa5df948773d2d387851e9fc08582e6a8af99c0b6dae69e2c8d6406eb03b1d48",
+    "Tests/HQ/sqlite/SQLiteMemoryStatusControl.h": "450607db36e006bb03ffc3a05710b3cf3282464b4c06dda3650153605aef3b89",
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+    "build/fts-literal-near/candidate01/actual/owned-fixture-f36a0d22-9fbf-454e-b9c7-4289ba0fa1cb/OriginalSearchDeclarations.swift": "a9f287e60215b0fa2d549fbed12c981c412b525d82cb649430e963fc12c4987a"
+  },
+  "baseline_result": {
+    "failed": 14,
+    "job": "job_69d6b27694e0",
+    "passed": 7,
+    "path": "baseline01/actual/RESULT.json",
+    "sha256": "9b24c4171ebd90791c3545128a678f34e1f13c544586af89f1cf6c3cd339a832"
+  },
+  "before_source_files": {
+    "Source/Core/Database/SQLiteDatabase.swift": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+    "Source/Core/SearchEngine/FtsQueryParser.swift": "d258becbeb7578a43319fa1df1dbdff927cd51882eec5c2ad656f539449774d3",
+    "Source/Core/SearchEngine/SearchMode.swift": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e",
+    "Source/Core/TextProcessing/String+Arabic.swift": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+    "Tests/HQ/search/FTSLiteralNearAcceptance.swift": "97c2b0db13160c3813fe4f52850368a4ac08716f8e80135cf8fb5890dc636b22",
+    "Tests/HQ/sqlite/SQLiteMemoryStatusControl.c": "fa5df948773d2d387851e9fc08582e6a8af99c0b6dae69e2c8d6406eb03b1d48",
+    "Tests/HQ/sqlite/SQLiteMemoryStatusControl.h": "450607db36e006bb03ffc3a05710b3cf3282464b4c06dda3650153605aef3b89",
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+    "build/fts-literal-near/baseline01/actual/owned-fixture-c5bd0948-48d1-4b98-9e8f-a18489e1937c/OriginalSearchDeclarations.swift": "a9f287e60215b0fa2d549fbed12c981c412b525d82cb649430e963fc12c4987a"
+  },
+  "candidate_result": {
+    "failed": 0,
+    "job": "job_cfdd530abd3d",
+    "passed": 21,
+    "path": "candidate01/actual/RESULT.json",
+    "sha256": "5fdd329733a3071d70ff745703f9d138acdcc1a98b943d107859b87447fd35c9",
+    "skipped": 0
+  },
+  "execution_parent": "1664e991347ab81c3b468c3039eccb44581e2df7",
+  "host": "macOS-27.0-arm64-arm-64bit",
+  "native_app_ui_executed": false,
+  "only_compiler_input_difference": {
+    "Source/Core/SearchEngine/FtsQueryParser.swift": [
+      "d258becbeb7578a43319fa1df1dbdff927cd51882eec5c2ad656f539449774d3",
+      "e6eb718586e44745bfd8778557b92c7180e6bf6822415c497ad696877e9347d1"
+    ]
+  },
+  "original_memory_control": {
+    "command": [
+      "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-isysroot",
+      "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+      "-c",
+      "/Users/m1/builds/otz-fts-literal-near-492f9042/Tests/HQ/sqlite/SQLiteMemoryStatusControl.c",
+      "-o",
+      "/Users/m1/builds/otz-fts-literal-near-492f9042/build/fts-literal-near/candidate01/actual/owned-fixture-f36a0d22-9fbf-454e-b9c7-4289ba0fa1cb/SQLiteMemoryStatusControl.o"
+    ],
+    "compile_exit": 0,
+    "compiler": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+    "compiler_sha256": "04988adaddb282c8c074a1a55f8221452f18f64df3ca0006135f62031710377b",
+    "object_sha256": "e6a27ff6e7c93083f73a06cf10bda1f26af9fef619f459a11fecd7507a17096c",
+    "purpose": "Test-only fixed-signature call to original sqlite3_config before initialization",
+    "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "sqlite_header_sha256": "08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa",
+    "sqlite_link_stub_sha256": "cc7ad13aaf71fb960a9b29c2483e79e09af99e795838cca2e21fa53da42d625e"
+  },
+  "production_database_opened": false,
+  "same_generated_original_declarations": true,
+  "same_harness": true,
+  "same_original_grammar_regexes": true,
+  "same_original_word_and_distance_helper": true,
+  "same_runner_sha256": "52406878895cb68af9eb3a66c655cd11bdbb81315c36b4d176d7714c867df0bf",
+  "schema": "otzaria.focused-fts-literal-near-native/1",
+  "sourceID": "2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl",
+  "source_reference_files": {
+    "Source/Core/TextProcessing/String+TextCleaning.swift": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+    "Source/LibraryBackend/LibraryBackendModels.swift": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+  },
+  "sqlite": "3.54.0",
+  "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0"
+}

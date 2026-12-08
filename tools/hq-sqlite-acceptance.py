@@ -29,18 +29,48 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifacts-dir", type=Path, default=ROOT / "build/artifacts/sqlite-source")
     parser.add_argument("--source-db", action="append", type=Path, default=[])
-    parser.add_argument("--suite", choices=("original", "text-binding"), default="original")
+    parser.add_argument("--suite", choices=("original", "text-binding", "fts-literal-near"), default="original")
     args = parser.parse_args()
     artifacts = args.artifacts_dir.resolve()
     artifacts.mkdir(parents=True, exist_ok=True)
     owned = artifacts / ("owned-fixture-" + str(uuid.uuid4()))
     owned.mkdir()
+    harnesses = {
+        "original": "Tests/HQ/sqlite/SQLiteDatabaseAcceptance.swift",
+        "text-binding": "Tests/HQ/sqlite/SQLiteDatabaseTextBindingAcceptance.swift",
+        "fts-literal-near": "Tests/HQ/search/FTSLiteralNearAcceptance.swift",
+    }
     sources = [
         ROOT / "Source/Core/Database/SQLiteDatabase.swift",
         ROOT / "Tests/HQ/sqlite/UnusedZstdBoundary.swift",
-        ROOT / "Tests/HQ/sqlite" / ("SQLiteDatabaseTextBindingAcceptance.swift"
-                                    if args.suite == "text-binding" else "SQLiteDatabaseAcceptance.swift"),
+        ROOT / harnesses[args.suite],
     ]
+    reference_sources = []
+    if args.suite == "fts-literal-near":
+        sources += [ROOT / name for name in [
+            "Source/Core/SearchEngine/FtsQueryParser.swift",
+            "Source/Core/SearchEngine/SearchMode.swift",
+            "Source/Core/TextProcessing/String+Arabic.swift",
+        ]]
+        # Exact original declarations keep unrelated app UI outside this component check.
+        mode_source = ROOT / "Source/LibraryBackend/LibraryBackendModels.swift"
+        text_source = ROOT / "Source/Core/TextProcessing/String+TextCleaning.swift"
+        modes, text = mode_source.read_text(), text_source.read_text()
+        mode_start = "enum LibrarySearchMode:"
+        mode_end = "\nenum LibrarySearchMatchMode:"
+        method_start = "    func removingHarakat() -> String {"
+        method_end = "\n    func removingHarakatWithEvents("
+        if any(body.count(marker) != 1 for body, marker in [
+            (modes, mode_start), (modes, mode_end), (text, method_start), (text, method_end)
+        ]):
+            raise RuntimeError("Original declaration projection boundaries changed")
+        original_modes = modes[modes.index(mode_start):modes.index(mode_end, modes.index(mode_start))]
+        original_method = text[text.index(method_start):text.index(method_end, text.index(method_start))]
+        declarations = owned / "OriginalSearchDeclarations.swift"
+        declarations.write_text("import Foundation\n" + original_modes
+                                + "\nextension String {\n" + original_method + "\n}\n")
+        sources.append(declarations)
+        reference_sources = [mode_source, text_source]
     compiler = shutil.which("swiftc")
     if compiler is None:
         raise RuntimeError("An existing Swift compiler is required; no toolchain installation is performed")
@@ -107,6 +137,7 @@ def main():
         "suite": args.suite,
         "source_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "source_files": {str(p.relative_to(ROOT)).replace("\\", "/"): digest(p) for p in sources + control_sources},
+        "source_reference_files": {p.relative_to(ROOT).as_posix(): digest(p) for p in reference_sources},
         "command": command, "compile_exit": None,
         "owned_fixture": str(owned), "real_source_readonly_count": len(oracles),
         "native_ui_executed": 0, "physical_device_executed": 0,

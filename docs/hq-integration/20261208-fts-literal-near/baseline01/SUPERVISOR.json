@@ -1,0 +1,578 @@
+{
+  "status": "OBSERVED_BASELINE_RESULT",
+  "startedAt": "2026-12-08T17:54:42.853860+00:00",
+  "owner": "/root/rn_expo_producer",
+  "originalSupervisorSHA256": "8f71bb440245c9e65cdeb58424ed9992665e1772aeb66701e9a1c091e2b139ad",
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "/Users/m1/builds/otz-fts-literal-near-492f9042/tools/hq-sqlite-acceptance.py",
+    "--suite",
+    "fts-literal-near",
+    "--artifacts-dir",
+    "/Users/m1/builds/otz-fts-literal-near-492f9042/build/fts-literal-near/baseline01/actual"
+  ],
+  "child_pid": 25267,
+  "child_process_group": 25267,
+  "childReturnCode": 1,
+  "owned_group_termination": [],
+  "remaining_owned_child_pids": [],
+  "owned_group_hold": false,
+  "remainingOwnedChildren": [],
+  "finishedAt": "2026-12-08T17:54:46.429388+00:00",
+  "actualResultSHA256": "9b24c4171ebd90791c3545128a678f34e1f13c544586af89f1cf6c3cd339a832",
+  "actualCompileExit": 0,
+  "actualExecuteExit": 1,
+  "cases": [
+    {
+      "actual_document_ids": [],
+      "actual_keywords": [],
+      "compiled_query": "",
+      "distance": 10,
+      "error": "Actual FTS5 documents [] differ from independent expected [1, 2, 3, 5, 7, 9, 15, 16, 19, 20]",
+      "expected_document_ids": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "expected_keywords": [
+        "near"
+      ],
+      "input": "near",
+      "mode": 0,
+      "name": "literal_near_mode_0",
+      "status": "FAIL"
+    },
+    {
+      "actual_document_ids": [],
+      "actual_keywords": [],
+      "compiled_query": "",
+      "distance": 10,
+      "error": "Actual FTS5 documents [] differ from independent expected [1, 2, 3, 5, 7, 9, 15, 16, 19, 20]",
+      "expected_document_ids": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "expected_keywords": [
+        "near"
+      ],
+      "input": "near",
+      "mode": 1,
+      "name": "literal_near_mode_1",
+      "status": "FAIL"
+    },
+    {
+      "actual_document_ids": [],
+      "actual_keywords": [],
+      "compiled_query": "",
+      "distance": 10,
+      "error": "Actual FTS5 documents [] differ from independent expected [1, 2, 3, 5, 7, 9, 15, 16, 19, 20]",
+      "expected_document_ids": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "expected_keywords": [
+        "near"
+      ],
+      "input": "near",
+      "mode": 2,
+      "name": "literal_near_mode_2",
+      "status": "FAIL"
+    },
+    {
+      "actual_document_ids": [],
+      "actual_keywords": [],
+      "compiled_query": "",
+      "distance": 10,
+      "error": "Actual FTS5 documents [] differ from independent expected [1, 2, 3, 5, 7, 9, 15, 16, 19, 20]",
+      "expected_document_ids": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "expected_keywords": [
+        "near"
+      ],
+      "input": "near",
+      "mode": 3,
+      "name": "literal_near_mode_3",
+      "status": "FAIL"
+    },
+    {
+      "actual_document_ids": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        19,
+        20
+      ],
+      "actual_keywords": [
+        "east"
+      ],
+      "compiled_query": "\"east\"",
+      "distance": 10,
+      "error": "Actual FTS5 documents [3, 4, 5, 6, 7, 8, 19, 20] differ from independent expected [3]",
+      "expected_document_ids": [
+        3
+      ],
+      "expected_keywords": [
+        "near east"
+      ],
+      "input": "near east",
+      "mode": 0,
+      "name": "literal_phrase_near_east",
+      "status": "FAIL"
+    },
+    {
+      "actual_document_ids": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        19,
+        20
+      ],
+      "actual_keywords": [
+        "east"
+      ],
+      "compiled_query": "\"east\"",
+      "distance": 10,
+      "error": "Actual FTS5 documents [3, 4, 5, 6, 7, 8, 19, 20] differ from independent expected [3, 5, 7, 19, 20]",
+      "expected_document_ids": [
+        3,
+        5,
+        7,
+        19,
+        20
+      ],
+      "expected_keywords": [
+        "near",
+        "east"
+      ],
+      "input": "near east",
+      "mode": 1,
+      "name": "literal_all_terms_near_east",
+      "status": "FAIL"
+    },
+    {
+      "actual_document_ids": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        19,
+        20
+      ],
+      "actual_keywords": [
+        "east"
+      ],
+      "compiled_query": "\"east\"",
+      "distance": 10,
+      "error": "Actual FTS5 documents [3, 4, 5, 6, 7, 8, 19, 20] differ from independent expected [1, 2, 3, 4, 5, 6, 7, 8, 9, 15, 16, 19, 20]",
+      "expected_document_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "expected_keywords": [
+        "near",
+        "east"
+      ],
+      "input": "near east",
+      "mode": 2,
+      "name": "literal_any_terms_near_east",
+      "status": "FAIL"
+    },
+    {
+      "actual_document_ids": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        19,
+        20
+      ],
+      "actual_keywords": [
+        "east"
+      ],
+      "compiled_query": "\"east\"",
+      "distance": 1,
+      "error": "Actual FTS5 documents [3, 4, 5, 6, 7, 8, 19, 20] differ from independent expected [3, 5, 7, 19]",
+      "expected_document_ids": [
+        3,
+        5,
+        7,
+        19
+      ],
+      "expected_keywords": [
+        "near",
+        "east"
+      ],
+      "input": "near east",
+      "mode": 3,
+      "name": "literal_terms_in_near_mode",
+      "status": "FAIL"
+    },
+    {
+      "actual_document_ids": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        19,
+        20
+      ],
+      "actual_keywords": [
+        "east"
+      ],
+      "compiled_query": "\"east\"",
+      "distance": 10,
+      "error": "Actual FTS5 documents [3, 4, 5, 6, 7, 8, 19, 20] differ from independent expected [5]",
+      "expected_document_ids": [
+        5
+      ],
+      "expected_keywords": [
+        "east near"
+      ],
+      "input": "east near",
+      "mode": 0,
+      "name": "literal_trailing_near",
+      "status": "FAIL"
+    },
+    {
+      "actual_document_ids": [],
+      "actual_keywords": [],
+      "compiled_query": "",
+      "distance": 10,
+      "error": "Actual FTS5 documents [] differ from independent expected [1, 2, 3, 5, 7, 9, 15, 16, 19, 20]",
+      "expected_document_ids": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "expected_keywords": [
+        "NEAR"
+      ],
+      "input": "NEAR",
+      "mode": 1,
+      "name": "literal_uppercase_near",
+      "status": "FAIL"
+    },
+    {
+      "actual_document_ids": [],
+      "actual_keywords": [],
+      "compiled_query": "",
+      "distance": 10,
+      "error": "Actual FTS5 documents [] differ from independent expected [1, 2, 3, 5, 7, 9, 15, 16, 19, 20]",
+      "expected_document_ids": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "expected_keywords": [
+        "NEAR"
+      ],
+      "input": "\uff2e\uff25\uff21\uff32",
+      "mode": 1,
+      "name": "literal_compatibility_near",
+      "status": "FAIL"
+    },
+    {
+      "actual_document_ids": [
+        10,
+        11
+      ],
+      "actual_keywords": [
+        "alpha",
+        "beta",
+        "1"
+      ],
+      "compiled_query": "NEAR(\"alpha\" \"beta\", 1)",
+      "distance": 10,
+      "error": "Original reader keywords [\"alpha\", \"beta\", \"1\"] differ from [\"alpha\", \"beta\"]",
+      "expected_document_ids": [
+        10,
+        11
+      ],
+      "expected_keywords": [
+        "alpha",
+        "beta"
+      ],
+      "input": "NEAR(alpha beta, 1)",
+      "mode": 1,
+      "name": "original_explicit_function",
+      "status": "FAIL"
+    },
+    {
+      "actual_document_ids": [
+        10,
+        11
+      ],
+      "actual_keywords": [
+        "alpha",
+        "beta"
+      ],
+      "compiled_query": "NEAR(\"alpha\" \"beta\", 1)",
+      "distance": 10,
+      "expected_document_ids": [
+        10,
+        11
+      ],
+      "expected_keywords": [
+        "alpha",
+        "beta"
+      ],
+      "input": "alpha NEAR/1 beta",
+      "mode": 1,
+      "name": "original_explicit_infix",
+      "status": "PASS"
+    },
+    {
+      "actual_document_ids": [
+        10,
+        11
+      ],
+      "actual_keywords": [
+        "alpha",
+        "beta"
+      ],
+      "compiled_query": "NEAR(\"alpha\" \"beta\", 1)",
+      "distance": 10,
+      "expected_document_ids": [
+        10,
+        11
+      ],
+      "expected_keywords": [
+        "alpha",
+        "beta"
+      ],
+      "input": "alpha NEAR/\u0661 beta",
+      "mode": 1,
+      "name": "original_explicit_arabic_distance",
+      "status": "PASS"
+    },
+    {
+      "actual_document_ids": [],
+      "actual_keywords": [
+        "east",
+        "1"
+      ],
+      "compiled_query": "\"east\" AND \"1\"",
+      "distance": 10,
+      "error": "Actual FTS5 documents [] differ from independent expected [3, 5, 7, 19]",
+      "expected_document_ids": [
+        3,
+        5,
+        7,
+        19
+      ],
+      "expected_keywords": [
+        "near",
+        "east"
+      ],
+      "input": "NEAR(near east, 1)",
+      "mode": 1,
+      "name": "literal_near_inside_function",
+      "status": "FAIL"
+    },
+    {
+      "actual_document_ids": [
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        19,
+        20
+      ],
+      "actual_keywords": [
+        "east"
+      ],
+      "compiled_query": "\"east\"",
+      "distance": 10,
+      "error": "Actual FTS5 documents [3, 4, 5, 6, 7, 8, 19, 20] differ from independent expected [3, 5, 7, 19]",
+      "expected_document_ids": [
+        3,
+        5,
+        7,
+        19
+      ],
+      "expected_keywords": [
+        "near",
+        "east"
+      ],
+      "input": "near NEAR/1 east",
+      "mode": 1,
+      "name": "literal_near_inside_infix",
+      "status": "FAIL"
+    },
+    {
+      "actual_document_ids": [
+        13
+      ],
+      "actual_keywords": [
+        "\u05e9\u05dc\u05d5\u05dd \u05e2\u05d5\u05dc\u05dd"
+      ],
+      "compiled_query": "\"\u05e9\u05dc\u05d5\u05dd \u05e2\u05d5\u05dc\u05dd\"",
+      "distance": 10,
+      "expected_document_ids": [
+        13
+      ],
+      "expected_keywords": [
+        "\u05e9\u05dc\u05d5\u05dd \u05e2\u05d5\u05dc\u05dd"
+      ],
+      "input": "\u05e9\u05dc\u05d5\u05dd \u05e2\u05d5\u05dc\u05dd",
+      "mode": 0,
+      "name": "original_hebrew_phrase",
+      "status": "PASS"
+    },
+    {
+      "actual_document_ids": [
+        14
+      ],
+      "actual_keywords": [
+        "\u0643\u062a\u0627\u0628",
+        "\u0639\u0644\u0645"
+      ],
+      "compiled_query": "\"\u0643\u062a\u0627\u0628\" AND \"\u0639\u0644\u0645\"",
+      "distance": 10,
+      "expected_document_ids": [
+        14
+      ],
+      "expected_keywords": [
+        "\u0643\u062a\u0627\u0628",
+        "\u0639\u0644\u0645"
+      ],
+      "input": "\u0643\u0650\u062a\u064e\u0627\u0628 \u0639\u0650\u0644\u0652\u0645",
+      "mode": 1,
+      "name": "original_arabic_normalization",
+      "status": "PASS"
+    },
+    {
+      "actual_document_ids": [
+        10,
+        11,
+        12
+      ],
+      "actual_keywords": [
+        "alpha",
+        "beta"
+      ],
+      "compiled_query": "\"alpha\" AND \"beta\"",
+      "distance": 10,
+      "expected_document_ids": [
+        10,
+        11,
+        12
+      ],
+      "expected_keywords": [
+        "alpha",
+        "beta"
+      ],
+      "input": "alpha beta",
+      "mode": 1,
+      "name": "original_plain_all_terms",
+      "status": "PASS"
+    },
+    {
+      "actual_document_ids": [
+        21
+      ],
+      "actual_keywords": [
+        "nearly"
+      ],
+      "compiled_query": "\"nearly\"",
+      "distance": 10,
+      "expected_document_ids": [
+        21
+      ],
+      "expected_keywords": [
+        "nearly"
+      ],
+      "input": "nearly",
+      "mode": 1,
+      "name": "original_near_prefix_word",
+      "status": "PASS"
+    },
+    {
+      "actual_document_ids": [],
+      "actual_keywords": [],
+      "compiled_query": "",
+      "distance": 10,
+      "expected_document_ids": [],
+      "expected_keywords": [],
+      "input": " \n\t ",
+      "mode": 0,
+      "name": "original_empty_query",
+      "status": "PASS"
+    }
+  ],
+  "passed": 7,
+  "failed": 14,
+  "sqliteVersion": "3.54.0"
+}
