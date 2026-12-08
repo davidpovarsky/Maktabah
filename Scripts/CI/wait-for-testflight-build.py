@@ -192,21 +192,33 @@ def internal_group_status(client: Client, result: dict, group_id: str,
 
 
 def query(client: Client, bundle_id: str, version: str, build_number: str,
-          *, internal_group_id: str | None = None,
+          *, app_id: str | None = None, internal_group_id: str | None = None,
           require_group_build_relationship: bool = False) -> dict | None:
-    app_query = urllib.parse.urlencode({
-        "filter[bundleId]": bundle_id, "fields[apps]": "name,bundleId", "limit": "200",
-    })
-    apps = []
-    for response in pages(client, f"/v1/apps?{app_query}"):
-        for row in response["data"]:
-            app = resource(row, "apps")
-            require(attributes(app).get("bundleId") == bundle_id,
-                    "Returned app bundle ID differs from the requested bundle")
-            apps.append(app)
-    require(len(apps) == 1,
-            f"Expected one App Store Connect app for {bundle_id}, found {len(apps)}")
-    app = apps[0]
+    if app_id is not None:
+        require(isinstance(app_id, str) and bool(app_id.strip()),
+                "Explicit App Store Connect app ID must not be empty")
+        app_query = urllib.parse.urlencode({"fields[apps]": "name,bundleId"})
+        response = client.get(f"/v1/apps/{urllib.parse.quote(app_id, safe='')}?{app_query}")
+        require(isinstance(response, dict), "Malformed App Store Connect app response")
+        app = resource(response.get("data"), "apps")
+        require(app["id"] == app_id,
+                "Returned app ID differs from the requested app")
+        require(attributes(app).get("bundleId") == bundle_id,
+                "Returned app bundle ID differs from the requested bundle")
+    else:
+        app_query = urllib.parse.urlencode({
+            "filter[bundleId]": bundle_id, "fields[apps]": "name,bundleId", "limit": "200",
+        })
+        apps = []
+        for response in pages(client, f"/v1/apps?{app_query}"):
+            for row in response["data"]:
+                app = resource(row, "apps")
+                require(attributes(app).get("bundleId") == bundle_id,
+                        "Returned app bundle ID differs from the requested bundle")
+                apps.append(app)
+        require(len(apps) == 1,
+                f"Expected one App Store Connect app for {bundle_id}, found {len(apps)}")
+        app = apps[0]
 
     build_query = urllib.parse.urlencode({
         "filter[app]": app["id"], "filter[version]": build_number,
@@ -307,6 +319,8 @@ def main() -> int:
     parser.add_argument("--key-id", required=True)
     parser.add_argument("--issuer-id", required=True)
     parser.add_argument("--bundle-id", required=True)
+    parser.add_argument("--app-id",
+                        help="Read this exact existing Apple app ID; its bundle ID is still required and verified")
     parser.add_argument("--version", required=True)
     parser.add_argument("--build-number", required=True)
     parser.add_argument("--output", type=Path, required=True)
@@ -319,6 +333,8 @@ def main() -> int:
     args = parser.parse_args()
     if args.timeout_seconds < 0 or args.interval_seconds < 0:
         parser.error("Timeout and interval must be nonnegative")
+    if args.app_id is not None and not args.app_id.strip():
+        parser.error("--app-id must not be empty")
     if args.internal_group_id is not None and not args.internal_group_id.strip():
         parser.error("--internal-group-id must not be empty")
     if args.require_group_build_relationship and args.internal_group_id is None:
@@ -342,7 +358,7 @@ def main() -> int:
     while True:
         try:
             observed = query(client, bundle_id=args.bundle_id, version=args.version,
-                             build_number=args.build_number,
+                             build_number=args.build_number, app_id=args.app_id,
                              internal_group_id=args.internal_group_id,
                              require_group_build_relationship=args.require_group_build_relationship)
             if observed is not None:

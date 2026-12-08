@@ -82,6 +82,8 @@ class FixtureClient:
         page = int(parse_qs(parsed.query).get("cursor", ["0"])[0])
         if parsed.path == "/v1/apps":
             value = self.apps[page]
+        elif parsed.path == "/v1/apps/" + APP:
+            value = {"data": self.apps[0]["data"][0]}
         elif parsed.path == "/v1/builds":
             value = self.builds[page]
         elif parsed.path == "/v1/betaGroups/" + GROUP:
@@ -112,6 +114,46 @@ class ResponseIdentity(unittest.TestCase):
         self.assertEqual(result["processingState"], "VALID")
         self.assertIs(result["expired"], False)
         self.assertFalse(any("betaGroup" in path for path in self.api.calls))
+
+    def test_explicit_app_id_avoids_collection_lookup_and_retains_group_gates(self):
+        result = self.query(app_id=APP, internal_group_id=GROUP,
+                            require_group_build_relationship=True)
+        self.assertEqual(result["appId"], APP)
+        self.assertEqual(result["verificationState"], "VERIFIED")
+        self.assertEqual(urlsplit(self.api.calls[0]).path, "/v1/apps/" + APP)
+        self.assertFalse(any(urlsplit(path).path == "/v1/apps" for path in self.api.calls))
+        self.assertTrue(any("relationships/builds" in path for path in self.api.calls))
+
+    def test_explicit_app_wrong_id_or_bundle_is_rejected_before_build_lookup(self):
+        for mutate in (lambda row: row.update(id="wrong-app"),
+                       lambda row: row["attributes"].update(bundleId="wrong.bundle")):
+            with self.subTest(mutation=mutate):
+                self.api = FixtureClient()
+                mutate(self.api.apps[0]["data"][0])
+                with self.assertRaises(RuntimeError):
+                    self.query(app_id=APP)
+                self.assertEqual(len(self.api.calls), 1)
+
+    def test_explicit_app_malformed_resource_is_rejected(self):
+        for mutate in (lambda row: row.update(type="other"),
+                       lambda row: row.pop("attributes")):
+            with self.subTest(mutation=mutate):
+                self.api = FixtureClient()
+                mutate(self.api.apps[0]["data"][0])
+                with self.assertRaises(RuntimeError):
+                    self.query(app_id=APP)
+
+    def test_explicit_empty_app_id_is_rejected_without_api_access(self):
+        for value in ("", " "):
+            with self.subTest(value=value), self.assertRaises(RuntimeError):
+                self.query(app_id=value)
+        self.assertEqual(self.api.calls, [])
+
+    def test_explicit_app_id_does_not_bypass_group_membership(self):
+        self.api.members = [{"data": []}]
+        result = self.query(app_id=APP, internal_group_id=GROUP,
+                            require_group_build_relationship=True)
+        self.assertNotEqual(result["verificationState"], "VERIFIED")
 
     def test_wrong_app_bundle_is_rejected(self):
         self.api.apps[0]["data"][0]["attributes"]["bundleId"] = "wrong.bundle"
