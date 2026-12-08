@@ -178,11 +178,95 @@ bad = proof.merge('wholeNormalizedInventoryEqual' => false)
 deny.call('reject unverified same-byte owner assertion', 'Actual admitted SDK/catalog equality') {
   m.register_embed_owner!(aggregate, bad)
 }
+# Read the failed real installation's generated project without saving it.
+# These Pod metadata fixtures describe only the actual source-free vendored
+# paths; native/SDK admission remains the separate original whole-byte proof.
+actual_path = root.join('Pods/Pods.xcodeproj')
+actual_project_bytes = Digest::SHA256.file(actual_path.join('project.pbxproj')).hexdigest
+actual = Xcodeproj::Project.open(actual_path)
+actual_sandbox = Pod::Sandbox.new(root.join('Pods'))
+actual_names = %w[ExpoAsset ExpoModulesCore ExpoModulesJSI ExpoModulesWorklets]
+actual_pods = actual_names.map do |name|
+  directory = actual_sandbox.pod_dir(name)
+  relative = name == 'ExpoModulesJSI' ? "Products/#{name}.xcframework" : "#{name}.xcframework"
+  raise "Missing actual vendored input #{name}" unless directory.join(relative, 'Info.plist').file?
+  original = Pod::Specification.from_file(actual_sandbox.specification_path(name))
+  spec = Pod::Spec.new do |value|
+    value.name = original.name
+    value.version = original.version
+    value.summary = 'Projection control using the actual installed vendored tree'
+    value.source = original.source
+    value.vendored_frameworks = relative
+  end
+  accessor = Pod::Sandbox::FileAccessor.new(directory, spec.consumer(:ios))
+  Pod::PodTarget.new(actual_sandbox, Pod::BuildType.static_library, configurations, [], platform,
+                    [spec], [definition], [accessor])
+end
+actual_installer = Struct.new(:pod_targets, :pods_project).new(actual_pods, actual)
+actual_targets = actual.targets.select { |target| actual_names.include?(target.name) }
+check.call('actual four source-free vendored Pods are original aggregate targets') {
+  actual_targets.size == 4 && actual_targets.all? { |target| target.isa == 'PBXAggregateTarget' } &&
+    actual_pods.none?(&:should_build?)
+}
+structure = ->(target) {
+  { 'target' => target.to_hash,
+    'phases' => target.build_phases.map(&:to_hash),
+    'dependencies' => target.dependencies.map(&:to_hash) }
+}
+actual_before = actual.targets.to_h { |target| [target.uuid, Marshal.load(Marshal.dump(structure.call(target)))] }
+actual_configs = actual.targets.to_h { |target| [target.uuid, Marshal.load(Marshal.dump(
+  target.build_configurations.to_h { |configuration| [configuration.uuid, configuration.to_hash] }))] }
+project_configs = Marshal.load(Marshal.dump(actual.build_configurations.map(&:to_hash)))
+actual_records = m.install_release_flavor!(actual_installer)
+check.call('actual aggregates select their unchanged original Release definitions') {
+  actual_records.size == 4 && actual_records.all? { |record|
+    record.fetch('afterDefinitions').values.all? { |value|
+      value == record.fetch('beforeDefinitions').fetch('Release') &&
+        value.include?('POD_CONFIGURATION_RELEASE=1') &&
+        value.none? { |item| item.match?(/\ADEBUG(?:=|\z)/) }
+    }
+  }
+}
+check.call('actual script phases dependencies and target structures stay identical') {
+  actual.targets.all? { |target| structure.call(target) == actual_before.fetch(target.uuid) }
+}
+check.call('actual unrelated target and project configurations stay identical') {
+  actual.build_configurations.map(&:to_hash) == project_configs &&
+    actual.targets.reject { |target| actual_names.include?(target.name) }.all? { |target|
+      target.build_configurations.to_h { |configuration| [configuration.uuid, configuration.to_hash] } ==
+        actual_configs.fetch(target.uuid)
+    }
+}
+first_pod = actual_pods.first
+first_pod.define_singleton_method(:should_build?) { true }
+deny.call('reject compilable aggregate binary wrapper', 'Compiled implementation cannot use an aggregate') {
+  m.install_release_flavor!(actual_installer)
+}
+first_pod.singleton_class.remove_method(:should_build?)
+first_actual = actual_targets.find { |target| target.name == first_pod.label }
+unexpected_phase = actual.new(Xcodeproj::Project::Object::PBXSourcesBuildPhase)
+# Xcodeproj itself rejects adding Sources to an aggregate. Inject the malformed
+# reader result only in memory to exercise our guard independently as well.
+deny.call('original Xcodeproj rejects an aggregate Sources phase', 'Type checking error') {
+  first_actual.build_phases << unexpected_phase
+}
+original_phases = first_actual.build_phases.to_a
+first_actual.define_singleton_method(:build_phases) { original_phases + [unexpected_phase] }
+deny.call('reject Sources phase on source-free aggregate', 'Compiled implementation cannot use an aggregate') {
+  m.install_release_flavor!(actual_installer)
+}
+first_actual.singleton_class.remove_method(:build_phases)
+unexpected_phase.remove_from_project
+check.call('actual failed project bytes remain unchanged on disk') {
+  Digest::SHA256.file(actual_path.join('project.pbxproj')).hexdigest == actual_project_bytes
+}
+
 report = { 'schema' => 'otzaria.original-expo-pod-generator-controls/1',
   'status' => 'PASS', 'checks' => checks, 'count' => checks.size,
   'cocoapods' => Pod::VERSION, 'xcodeproj' => Xcodeproj::VERSION,
   'expoGeneratorSHA256' => Digest::SHA256.file(expo).hexdigest,
-  'projectionSHA256' => Digest::SHA256.file(root.join('Scripts/CI/original-expo-pod-projection.rb')).hexdigest,
+  'projectionSHA256' => Digest::SHA256.file(Pathname.new(__dir__).join('../../../Scripts/CI/original-expo-pod-projection.rb')).hexdigest,
+  'actualProjectSHA256' => actual_project_bytes, 'actualProjection' => actual_records,
   'nativeCompile' => false, 'sdkAdmission' => false, 'consumerChanged' => false }
 project.save
 out.join('RESULT.json').write(JSON.pretty_generate(report) + "\n")

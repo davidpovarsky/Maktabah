@@ -48,7 +48,7 @@ module MaktabahOriginalExpoPodProjection
              'The three original autolinked Expo binary Pods are required')
     project_before = Marshal.load(Marshal.dump(installer.pods_project.build_configurations.map(&:build_settings)))
     selected_names = selected.map(&:label)
-    unselected_before = installer.pods_project.native_targets.reject { |target| selected_names.include?(target.name) }
+    unselected_before = installer.pods_project.targets.reject { |target| selected_names.include?(target.name) }
       .to_h { |target| [target.uuid, Marshal.load(Marshal.dump(target.build_configurations.map(&:build_settings)))] }
     records = selected.map do |pod|
       require!(pod.library_specs.all? { |spec| spec.root.name == pod.pod_name },
@@ -59,14 +59,25 @@ module MaktabahOriginalExpoPodProjection
       frameworks = pod.file_accessors.flat_map(&:vendored_frameworks).uniq
       require!(frameworks.any? { |path| Pathname.new(path).basename.to_s == "#{pod.pod_name}.xcframework" },
                "Missing original vendored XCFramework for #{pod.label}")
-      native = installer.pods_project.native_targets.find { |target| target.name == pod.label }
+      native = installer.pods_project.targets.find { |target| target.name == pod.label }
       require!(native, "Missing original generated binary wrapper #{pod.label}")
-      original_dummy = Pod::Generator::DummySource.new(pod.label).generate
-      native.source_build_phase.files_references.each do |reference|
-        path = reference.real_path
-        require!(path.basename.to_s == "#{pod.label}-dummy.m" && path.file? &&
-                 path.read == original_dummy,
-                 "Unexpected compiled implementation in binary wrapper #{pod.label}")
+      case native
+      when Xcodeproj::Project::Object::PBXAggregateTarget
+        # CocoaPods creates this original placeholder for source-free vendored
+        # products. Its copy/configuration scripts still need the real flavor.
+        require!(!pod.should_build? &&
+                 native.build_phases.none? { |phase| phase.isa == 'PBXSourcesBuildPhase' },
+                 "Compiled implementation cannot use an aggregate binary wrapper #{pod.label}")
+      when Xcodeproj::Project::Object::PBXNativeTarget
+        original_dummy = Pod::Generator::DummySource.new(pod.label).generate
+        native.source_build_phase.files_references.each do |reference|
+          path = reference.real_path
+          require!(path.basename.to_s == "#{pod.label}-dummy.m" && path.file? &&
+                   path.read == original_dummy,
+                   "Unexpected compiled implementation in binary wrapper #{pod.label}")
+        end
+      else
+        require!(false, "Unrecognized original generated binary wrapper #{pod.label}")
       end
       require!(native.build_configurations.any? { |config| config.name == 'Release' },
                "Missing actual Release configuration for #{pod.label}")
@@ -87,7 +98,7 @@ module MaktabahOriginalExpoPodProjection
     require!(installer.pods_project.build_configurations.map(&:build_settings) == project_before,
              'Project compiler settings changed')
     unselected_before.each do |uuid, settings|
-      target = installer.pods_project.native_targets.find { |item| item.uuid == uuid }
+      target = installer.pods_project.targets.find { |item| item.uuid == uuid }
       require!(target && target.build_configurations.map(&:build_settings) == settings,
                'A source Pod or application/test configuration changed')
     end
