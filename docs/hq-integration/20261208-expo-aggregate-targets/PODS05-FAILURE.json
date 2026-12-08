@@ -1,0 +1,9 @@
+{
+  "phase": "ORIGINAL_RUBY_OBSERVED_PODS",
+  "type": "RuntimeError",
+  "error": "Focused command failed; inspect build/current-host-pods05/pod-install.log",
+  "at": "2026-12-08T21:27:37.385390+00:00",
+  "source": "e7441fbebbcd67b55ee51d3ef0ca0a5a1d924d2f",
+  "native_builds": 0,
+  "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/otz-host-current-492f9042-evidence/current-host-pods05-supervisor.py\", line 63, in <module>\n    call('ORIGINAL_RUBY_OBSERVED_PODS',lambda:hq.install_real_pods(report,original_editor=True))\n  File \"/Users/m1/builds/otz-host-current-492f9042-evidence/current-host-pods05-supervisor.py\", line 34, in call\n    result=fn()\n           ^^^^\n  File \"/Users/m1/builds/otz-host-current-492f9042-evidence/current-host-pods05-supervisor.py\", line 63, in <lambda>\n    call('ORIGINAL_RUBY_OBSERVED_PODS',lambda:hq.install_real_pods(report,original_editor=True))\n                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/m1/builds/otz-host-current-492f9042/source/Scripts/CI/hq-stage2-focused-apple.py\", line 852, in install_real_pods\n    pod_exit = logged([\"pod\", \"install\"], \"pod-install.log\", report,\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/m1/builds/otz-host-current-492f9042/source/Scripts/CI/hq-stage2-focused-apple.py\", line 571, in logged\n    require(result.returncode == 0, \"Focused command failed; inspect \" + str(path.relative_to(ROOT)))\n  File \"/Users/m1/builds/otz-host-current-492f9042/source/Scripts/CI/hq-stage2-focused-apple.py\", line 47, in require\n    raise RuntimeError(message)\nRuntimeError: Focused command failed; inspect build/current-host-pods05/pod-install.log\n"
+}

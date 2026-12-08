@@ -1,0 +1,158 @@
+{
+  "projectSHA256": "5d4c303daa0597183a98ed439d88ed7b49f0057008a6f1abed49c60b852784a9",
+  "targets": [
+    {
+      "name": "ExpoAsset",
+      "isa": "PBXAggregateTarget",
+      "definitions": {
+        "Release": [
+          "POD_CONFIGURATION_RELEASE=1",
+          "COCOAPODS=1"
+        ],
+        "Debug": [
+          "POD_CONFIGURATION_DEBUG=1",
+          "DEBUG=1",
+          "COCOAPODS=1"
+        ]
+      },
+      "phases": [
+        {
+          "isa": "PBXShellScriptBuildPhase",
+          "name": "[CP] Copy XCFrameworks",
+          "files": [
+
+          ],
+          "scriptSHA256": "4c216cfbc61b455c0e7c87271c826e6fa4d05a8211ed749916c0c711f1538d41"
+        },
+        {
+          "isa": "PBXShellScriptBuildPhase",
+          "name": "[CP-User] [Expo] Switch ExpoAsset XCFramework for build configuration",
+          "files": [
+
+          ],
+          "scriptSHA256": "195dbb9bbf443098608582b8993bad151f3aa59ae5386cb696378af05adc37bb"
+        },
+        {
+          "isa": "PBXShellScriptBuildPhase",
+          "name": "[CP-User] [Expo] Resolve ExpoAsset dSYM source maps",
+          "files": [
+
+          ],
+          "scriptSHA256": "4623a971f3c6ca0085391489717376471ff53ab4c9aa5b770ca361509b730040"
+        }
+      ]
+    },
+    {
+      "name": "ExpoModulesCore",
+      "isa": "PBXAggregateTarget",
+      "definitions": {
+        "Release": [
+          "POD_CONFIGURATION_RELEASE=1",
+          "COCOAPODS=1",
+          "POD_CONFIGURATION_RELEASE=1",
+          "EXPO_MODULES_CORE_VERSION=58.1.0"
+        ],
+        "Debug": [
+          "POD_CONFIGURATION_DEBUG=1",
+          "DEBUG=1",
+          "COCOAPODS=1",
+          "POD_CONFIGURATION_DEBUG=1",
+          "DEBUG=1",
+          "EXPO_MODULES_CORE_VERSION=58.1.0"
+        ]
+      },
+      "phases": [
+        {
+          "isa": "PBXShellScriptBuildPhase",
+          "name": "[CP] Copy XCFrameworks",
+          "files": [
+
+          ],
+          "scriptSHA256": "df2c39a7fc2c6a2c7afb1ac8ff6eac565cf4644b365ba2930d9d758dc375a823"
+        },
+        {
+          "isa": "PBXShellScriptBuildPhase",
+          "name": "[CP-User] [Expo] Switch ExpoModulesCore XCFramework for build configuration",
+          "files": [
+
+          ],
+          "scriptSHA256": "4ef261b49e37feee43ec65beb67d160058c8fef0cc7b10e891f498030c39808b"
+        },
+        {
+          "isa": "PBXShellScriptBuildPhase",
+          "name": "[CP-User] [Expo] Resolve ExpoModulesCore dSYM source maps",
+          "files": [
+
+          ],
+          "scriptSHA256": "371f32904734aaee1d3056e243bbe34b50e6fcaaf1b3819ca63219c2276866bb"
+        }
+      ]
+    },
+    {
+      "name": "ExpoModulesJSI",
+      "isa": "PBXAggregateTarget",
+      "definitions": {
+        "Release": [
+          "POD_CONFIGURATION_RELEASE=1",
+          "COCOAPODS=1"
+        ],
+        "Debug": [
+          "POD_CONFIGURATION_DEBUG=1",
+          "DEBUG=1",
+          "COCOAPODS=1"
+        ]
+      },
+      "phases": [
+        {
+          "isa": "PBXShellScriptBuildPhase",
+          "name": "[CP] Copy XCFrameworks",
+          "files": [
+
+          ],
+          "scriptSHA256": "1aba764f5e58612080ca9486bd9bbba6e6c0b6ae842a1600069c9aba158503ab"
+        }
+      ]
+    },
+    {
+      "name": "ExpoModulesWorklets",
+      "isa": "PBXAggregateTarget",
+      "definitions": {
+        "Release": [
+          "POD_CONFIGURATION_RELEASE=1",
+          "COCOAPODS=1"
+        ],
+        "Debug": [
+          "POD_CONFIGURATION_DEBUG=1",
+          "DEBUG=1",
+          "COCOAPODS=1"
+        ]
+      },
+      "phases": [
+        {
+          "isa": "PBXShellScriptBuildPhase",
+          "name": "[CP] Copy XCFrameworks",
+          "files": [
+
+          ],
+          "scriptSHA256": "7ba52593750d813bef5cce71896e828eef87c3e069f058775773bcf15f5ab5b1"
+        },
+        {
+          "isa": "PBXShellScriptBuildPhase",
+          "name": "[CP-User] [Expo] Switch ExpoModulesWorklets XCFramework for build configuration",
+          "files": [
+
+          ],
+          "scriptSHA256": "5b1bafafe340ae5979c198c0a3f1fb9101ee4ae3326c8d8ad6c765e098dc47af"
+        },
+        {
+          "isa": "PBXShellScriptBuildPhase",
+          "name": "[CP-User] [Expo] Resolve ExpoModulesWorklets dSYM source maps",
+          "files": [
+
+          ],
+          "scriptSHA256": "519e66b3a105b3f5cb497a8250f2cb7b32fd2bbfd2adf9f430b6022bd6aab25f"
+        }
+      ]
+    }
+  ]
+}
