@@ -1,0 +1,194 @@
+{
+  "status": "SCOPED_NATIVE_CALLER_ACCEPTED",
+  "product": "f3b64192d2e9a06c9e16a7ae29e569eff8c2875a",
+  "parent": "f2f0769d2a3b240ab4d2e0e62d5ce8d840b2b8da",
+  "branch": "otz/bulk-download-cancellation-recovery-492f9042",
+  "observed_at": "2026-12-08T16:12:52.533323+00:00",
+  "canonical_frozen_source": "6567494e91280ca8a3e397f04e325963961e039a",
+  "canonical_source_bindings": [
+    {
+      "path": "Source/Features/Library/ViewModel/Extensions/BulkActionLibrary.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/LibraryViewModel.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/Core/ViewModels/Base/ViewModelBase.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/UI/iOS/Views/iOSMainView.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/UI/macOS/Modal+Overlay/ProgressBooksDownload.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/Otzaria/Compatibility/OtzariaLibraryPolicy.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/Otzaria/Compatibility/OtzariaBackendActivation.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/Features/Library/Models/Library.xcstrings",
+      "matches_baseline": true
+    }
+  ],
+  "candidate_source_bindings": [
+    {
+      "path": "Source/Features/Library/ViewModel/Extensions/BulkActionLibrary.swift",
+      "matches_baseline": false
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/LibraryViewModel.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/Core/ViewModels/Base/ViewModelBase.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/UI/iOS/Views/iOSMainView.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/UI/macOS/Modal+Overlay/ProgressBooksDownload.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/Otzaria/Compatibility/OtzariaLibraryPolicy.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/Otzaria/Compatibility/OtzariaBackendActivation.swift",
+      "matches_baseline": true
+    },
+    {
+      "path": "Source/Features/Library/Models/Library.xcstrings",
+      "matches_baseline": true
+    }
+  ],
+  "baseline_result_sha256": "9b2d355093f58aa80aa46e4f7dc47a55e74b5800b9eb55b1c1d962d0d4bc6c88",
+  "candidate_result_sha256": "7f76bef109eea0c6931d84251482111929892f89154e724a906b2e57886d8d72",
+  "candidate_new_cases": 7,
+  "candidate_assertions": 98,
+  "reused_baseline_cases": [
+    "structured-cancellation",
+    "success",
+    "success-after-caller-cancellation"
+  ],
+  "reused_assertions": 42,
+  "combined_distinct_cases": 10,
+  "new_repeated_full_suite": false,
+  "case_comparisons": [
+    {
+      "case": "provider-url-cancellation",
+      "baseline": "FAIL",
+      "candidate": "PASS",
+      "assertions": 14,
+      "baseline_alert": "The operation couldn’t be completed. (NSURLErrorDomain error -999.)",
+      "candidate_alert": null
+    },
+    {
+      "case": "caller-url-cancellation",
+      "baseline": "FAIL",
+      "candidate": "PASS",
+      "assertions": 14,
+      "baseline_alert": "The operation couldn’t be completed. (NSURLErrorDomain error -999.)",
+      "candidate_alert": null
+    },
+    {
+      "case": "bridged-url-cancellation",
+      "baseline": "FAIL",
+      "candidate": "PASS",
+      "assertions": 14,
+      "baseline_alert": "Cancelled URL request",
+      "candidate_alert": null
+    },
+    {
+      "case": "offline-error",
+      "baseline": "PASS",
+      "candidate": "PASS",
+      "assertions": 14,
+      "baseline_alert": "The operation couldn’t be completed. (NSURLErrorDomain error -1009.)",
+      "candidate_alert": "The operation couldn’t be completed. (NSURLErrorDomain error -1009.)"
+    },
+    {
+      "case": "foreign-domain-same-code",
+      "baseline": "PASS",
+      "candidate": "PASS",
+      "assertions": 14,
+      "baseline_alert": "Foreign failure with code -999",
+      "candidate_alert": "Foreign failure with code -999"
+    },
+    {
+      "case": "corrupt-library",
+      "baseline": "PASS",
+      "candidate": "PASS",
+      "assertions": 14,
+      "baseline_alert": "Downloaded library data is corrupt: HQ damaged archive",
+      "candidate_alert": "Downloaded library data is corrupt: HQ damaged archive"
+    },
+    {
+      "case": "error-after-caller-cancellation",
+      "baseline": "PASS",
+      "candidate": "PASS",
+      "assertions": 14,
+      "baseline_alert": "The operation couldn’t be completed. (NSURLErrorDomain error -1009.)",
+      "candidate_alert": "The operation couldn’t be completed. (NSURLErrorDomain error -1009.)"
+    }
+  ],
+  "fixture_swift_bytes_unchanged": true,
+  "runner_original_sha256": "3c8db45e4f075492ecd21dc75fd6a8b7359fa545bfbd9c0caf0522a61b42c873",
+  "runner_current_sha256": "4170d2aa159ee0137248b8173063f1c36db276471c18afb6b3d692e0caa93113",
+  "archive": {
+    "path": "SOURCE-BOUND-RAW.zip",
+    "sha256": "a733c9a1bcf3ac915e419dc58da35edc1b370cca40bb83fd8cde818343f8fbd4",
+    "bytes": 228551,
+    "members": 96,
+    "readback_verified": true
+  },
+  "app_ui": "NOT_RUN",
+  "installer": "NOT_RERUN",
+  "signing": "NOT_RUN",
+  "TestFlight": "NOT_RUN",
+  "owner": "agent-bbebad9d4f57466785da1305ba515f44",
+  "conversation_id": "conv-492f9042dcb94bc081e99d97a1aba144"
+}
