@@ -188,13 +188,39 @@ def selected_sdk_input():
     return json.loads(ADMISSION.read_bytes())
 
 
-def source_context(*, projection_output=None, require_current_build=False):
+def source_context(*, projection_output=None, require_current_build=False, local_debug_admission=None):
     require(re.fullmatch(r"[a-f0-9]{40}", SOURCE), "Reviewed process-resume application source is not frozen")
     head = git("rev-parse", "HEAD")
     require(head == os.environ["EXPECTED_CHECKOUT_SHA"], "Wrong immutable qualification checkout")
     subprocess.run(["git", "merge-base", "--is-ancestor", SOURCE, head], cwd=ROOT, check=True, timeout=90)
     dependency_adoption = qualified_dependency_source()
-    sdk_input = selected_sdk_input()
+    selected_admission, prepared_report = ADMISSION, None
+    if local_debug_admission is not None:
+        require(require_current_build and not HOSTED_ADMISSION,
+                "Explicit local Debug requires its current build and no hosted selector")
+        require(isinstance(local_debug_admission, str)
+                and local_debug_admission.startswith("Scripts/CI/")
+                and local_debug_admission.endswith(".json"),
+                "Local Debug admission must be a committed CI input")
+        api = runpy.run_path(str(ROOT / "Scripts/CI/hq-original-editor-distribution.py"))
+        selected_admission = api["owned_path"](ROOT, local_debug_admission)
+        raw = selected_admission.read_bytes()
+        require(raw == subprocess.check_output(
+                    ["git", "show", "HEAD:" + local_debug_admission], cwd=ROOT, timeout=90),
+                "Local Debug admission differs from committed source")
+        sdk_input = json.loads(raw)
+        runpy.run_path(str(ROOT / "Scripts/CI/original_editor_local_admission.py"))[
+            "validate_configuration"](sdk_input)
+        require(sdk_input.get("configuration") == "Debug"
+                and sdk_input.get("platform") == "iphonesimulator"
+                and not {"successful_debug_job_scope", "hosted_input_schema",
+                         "hosted_producer", "hosted_transport", "artifact_kind"}.intersection(sdk_input),
+                "Local Debug source cannot use a hosted or Release SDK identity")
+        api["preflight_hanlin_source"](ROOT, sdk_input)
+        prepared_report = runpy.run_path(str(ROOT / "Scripts/CI/prepared_native_host_source.py"))[
+            "successful_build_report"](ROOT)
+    else:
+        sdk_input = selected_sdk_input()
     local = sdk_input.get("producer_kind") == "local-mac"
     hosted = sdk_input.get("hosted_input_schema") is not None
     mac_source, hosted_source, projection = None, None, None
@@ -202,18 +228,27 @@ def source_context(*, projection_output=None, require_current_build=False):
         runpy.run_path(str(ROOT / "Scripts/CI/original_editor_local_admission.py"))["validate_configuration"](sdk_input)
         composition = composed_product_source(historical_control_source=HISTORICAL_CONTROL_SOURCE)
         source_binding = json.loads((ROOT / "Scripts/CI/hq-stage2-focused-apple.inputs.json").read_bytes()).get("final_product_source")
+        require(local_debug_admission is None or source_binding is not None,
+                "Current local Debug requires its complete original final source profile")
         if source_binding is not None:
-            require(source_binding == {"manifest": "Scripts/CI/final-integration-source.inputs.json",
-                                       "sha256": "4d6da0883818fe730218e8f3b3222c47cb536e15b37cdf5fe5e929bfce7d1ece"},
-                    "Unreviewed integrated source profile")
+            if local_debug_admission is None:
+                require(source_binding == {"manifest": "Scripts/CI/final-integration-source.inputs.json",
+                                           "sha256": "4d6da0883818fe730218e8f3b3222c47cb536e15b37cdf5fe5e929bfce7d1ece"},
+                        "Unreviewed integrated source profile")
+            else:
+                require(isinstance(source_binding, dict) and set(source_binding) == {"manifest", "sha256"}
+                        and source_binding["manifest"] == "Scripts/CI/final-integration-source.inputs.json"
+                        and re.fullmatch(r"[a-f0-9]{64}", source_binding["sha256"]),
+                        "Unfrozen current local Debug source profile")
             mac_source = runpy.run_path(str(ROOT / "Scripts/CI/final_integration_source.py"))["verify"](
-                ROOT, ROOT / source_binding["manifest"], source_binding["sha256"])
+                ROOT, ROOT / source_binding["manifest"], source_binding["sha256"],
+                **({"prepared_report": prepared_report} if local_debug_admission is not None else {}))
         else:
             mac_source = runpy.run_path(str(ROOT / "Scripts/CI/original_editor_mac_source.py"))["verify"](
                 ROOT, MAC_SOURCE_INPUTS, MAC_SOURCE_SHA256)
         product_source, hanlin = mac_source["application_source_sha"], mac_source["hanlin_source"]
         projection = runpy.run_path(str(ROOT / "Scripts/CI/original_editor_mac_projection.py"))["verify"](
-            ROOT, mac_source, ADMISSION, require_current_build=require_current_build)
+            ROOT, mac_source, selected_admission, require_current_build=require_current_build)
         if projection_output:
             write(OUT / projection_output, projection)
     elif hosted:
@@ -244,7 +279,7 @@ def source_context(*, projection_output=None, require_current_build=False):
             "mac_source_composition": mac_source,
             **({"hosted_source_composition": hosted_source} if hosted else {}),
             "generated_projection_contract": projection["binding"] if projection else None,
-            "execution_inputs": execution_inputs, "sdk_admission_sha256": digest(ADMISSION),
+            "execution_inputs": execution_inputs, "sdk_admission_sha256": digest(selected_admission),
             "native116_catalog_sha256": digest(FULL), "release114_manifest_sha256": digest(RELEASE)}
 
 

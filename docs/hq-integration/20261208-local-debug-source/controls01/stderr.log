@@ -1,0 +1,23 @@
+test_local_context_requires_current_build_and_restores_environment (__main__.ConsumerContextControls.test_local_context_requires_current_build_and_restores_environment) ... ok
+test_actual_local_sdk_identity_binds_without_hosted_fields (__main__.LocalBuildBindingControls.test_actual_local_sdk_identity_binds_without_hosted_fields) ... ok
+test_coherent_raw_and_build_edit_cannot_replace_actual_local_execution (__main__.LocalBuildBindingControls.test_coherent_raw_and_build_edit_cannot_replace_actual_local_execution) ... ok
+test_failed_or_other_checkout_cannot_borrow_local_sdk_receipts (__main__.LocalBuildBindingControls.test_failed_or_other_checkout_cannot_borrow_local_sdk_receipts) ... ok
+test_hosted_scope_or_full_routes_cannot_be_added_to_local_build (__main__.LocalBuildBindingControls.test_hosted_scope_or_full_routes_cannot_be_added_to_local_build) ... ok
+test_actual_original_schema3_contract_reaches_original_preflight (__main__.LocalSelectorControls.test_actual_original_schema3_contract_reaches_original_preflight) ... ok
+test_local_record_cannot_claim_any_hosted_identity (__main__.LocalSelectorControls.test_local_record_cannot_claim_any_hosted_identity) ... ok
+test_original_hanlin_preflight_failure_is_not_a_hosted_fallback (__main__.LocalSelectorControls.test_original_hanlin_preflight_failure_is_not_a_hosted_fallback) ... ok
+test_release_device_and_incomplete_original_receipts_refuse (__main__.LocalSelectorControls.test_release_device_and_incomplete_original_receipts_refuse) ... ok
+test_uncommitted_input_cannot_enter (__main__.LocalSelectorControls.test_uncommitted_input_cannot_enter) ... ok
+test_current_build_cannot_be_optional_for_local_observation (__main__.OriginalLocalSourceContextControls.test_current_build_cannot_be_optional_for_local_observation) ... ok
+test_current_success_calls_complete_source_and_original_projection (__main__.OriginalLocalSourceContextControls.test_current_success_calls_complete_source_and_original_projection) ... ok
+test_local_admission_bytes_and_source_reference_remain_bound (__main__.OriginalLocalSourceContextControls.test_local_admission_bytes_and_source_reference_remain_bound) ... ok
+test_malformed_source_reference_cannot_use_historical_fallback (__main__.OriginalLocalSourceContextControls.test_malformed_source_reference_cannot_use_historical_fallback) ... ok
+test_no_preparation_only_or_failed_build_can_enter (__main__.OriginalLocalSourceContextControls.test_no_preparation_only_or_failed_build_can_enter) ... ok
+test_original_complete_source_failure_stops_before_projection (__main__.OriginalLocalSourceContextControls.test_original_complete_source_failure_stops_before_projection) ... ok
+test_original_projection_failure_is_not_accepted (__main__.OriginalLocalSourceContextControls.test_original_projection_failure_is_not_accepted) ... ok
+test_report_from_old_checkout_cannot_be_relabelled (__main__.OriginalLocalSourceContextControls.test_report_from_old_checkout_cannot_be_relabelled) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 8.105s
+
+OK

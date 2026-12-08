@@ -556,7 +556,7 @@ def verify_additions(before, after, project_blob):
             "Integrated project exclusion is not explicitly reviewed")
 
 
-def verify(root, manifest, expected_sha256):
+def verify(root, manifest, expected_sha256, *, prepared_report=None):
     root = Path(root).resolve(strict=True)
     manifest = Path(manifest)
     name = manifest.relative_to(root).as_posix() if manifest.is_absolute() else manifest.as_posix()
@@ -582,7 +582,9 @@ def verify(root, manifest, expected_sha256):
     require(pins.get("swift-ai-sdk") == value["swift_ai_sdk_source"], "Shared Swift AI SDK source differs")
     vendor_review = None
     if requires_reviewed_vendor(root, source) or "reviewed_vendor_source" in value:
-        vendor_review = verify_reviewed_vendor(root, source, value.get("reviewed_vendor_source"))
+        vendor_review = verify_reviewed_vendor(root, source, value.get("reviewed_vendor_source"),
+            prepared_host=(json.loads(committed_bytes(root, INPUTS)), prepared_report)
+                if prepared_report is not None else None)
     else:
         vendor_delta = text(root, "diff", "--name-only", HISTORICAL_SOURCE, source, "--", "Vendor").splitlines()
         require(vendor_delta == ["Vendor/HanlinSDK"], "An original engine or shared vendor changed without review")
