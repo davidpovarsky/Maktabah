@@ -53,6 +53,7 @@ env:
   SCHEME: Maktabah-iOS
   PRODUCT_NAME: Maktabah
   APP_BUNDLE_ID: com.davidpovarsky.chavrusatext
+  APP_STORE_CONNECT_APP_ID: '6809559414'
   TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
   DATA_PROFILE: ${{ inputs.data_profile }}
   MINI_PROFILE_TAG: otzaria-miniTest10-v6
@@ -650,6 +651,7 @@ jobs:
           import jwt
 
           bundle_id = os.environ["APP_BUNDLE_ID"]
+          app_id = os.environ["APP_STORE_CONNECT_APP_ID"]
           with open(os.environ["ASC_KEY_PATH"], "rb") as key_file:
               private_key = key_file.read()
           now = int(time.time())
@@ -659,24 +661,25 @@ jobs:
               algorithm="ES256",
               headers={"kid": os.environ["ASC_KEY_ID"], "typ": "JWT"},
           )
-          query = urllib.parse.urlencode({"filter[bundleId]": bundle_id, "fields[apps]": "name,bundleId,sku"})
+          query = urllib.parse.urlencode({"fields[apps]": "name,bundleId,sku"})
           request = urllib.request.Request(
-              f"https://api.appstoreconnect.apple.com/v1/apps?{query}",
+              f"https://api.appstoreconnect.apple.com/v1/apps/{urllib.parse.quote(app_id, safe='')}?{query}",
               headers={"Authorization": f"Bearer {token}"},
           )
           try:
               with urllib.request.urlopen(request, timeout=30) as response:
-                  apps = json.load(response).get("data", [])
+                  app = json.load(response).get("data")
           except urllib.error.HTTPError as error:
               print(f"::error::App Store Connect app-record preflight failed with HTTP {error.code}. Check ASC API key access.")
               sys.exit(1)
-          if not apps:
-              print(f"::error::No App Store Connect app record exists for {bundle_id}.")
-              print("::error::Please create the iOS app record in App Store Connect before running. Use: Name: ChavrusaText, Bundle ID: "
-                    f"{bundle_id}, SKU: chavrusatext-ios, Primary Locale: en-US.")
+          if not isinstance(app, dict) or app.get("type") != "apps" or app.get("id") != app_id:
+              print("::error::App Store Connect returned a different or malformed app identity.")
               sys.exit(1)
-          attributes = apps[0].get("attributes", {})
-          print(f"Found App Store Connect app record: {attributes.get('name', '<unnamed>')} ({bundle_id}) [ID: {apps[0].get('id')}]")
+          attributes = app.get("attributes")
+          if not isinstance(attributes, dict) or attributes.get("bundleId") != bundle_id:
+              print("::error::App Store Connect app does not match the required Bundle ID.")
+              sys.exit(1)
+          print(f"Found App Store Connect app record: {attributes.get('name', '<unnamed>')} ({bundle_id}) [ID: {app_id}]")
           PY
 
           "$RUNNER_TEMP/asc-venv/bin/python" Scripts/CI/app-store-connect-provisioning.py inspect \
@@ -1355,6 +1358,7 @@ jobs:
             --key-id "$ASC_KEY_ID" \
             --issuer-id "$ASC_ISSUER_ID" \
             --bundle-id "$APP_BUNDLE_ID" \
+            --app-id "$APP_STORE_CONNECT_APP_ID" \
             --version "1.0.0" \
             --build-number "$BUILD_NUMBER" \
             --internal-group-id 04958ecd-edac-4820-b277-8cc626e1ff64 \
