@@ -20,8 +20,11 @@ WHOLE_FILES = [
     "Source/Core/Database/ZstdShim.swift",
     "Source/Core/Configuration/AppLogger.swift",
     "Source/Core/TextProcessing/String+Arabic.swift",
-    "Tests/ArchiveFTSReadRecovery/main.swift",
 ]
+SUITES = {
+    "read-recovery": "Tests/ArchiveFTSReadRecovery/main.swift",
+    "text-binding": "Tests/ArchiveFTSTextBinding/main.swift",
+}
 
 def sha(raw):
     return hashlib.sha256(raw).hexdigest()
@@ -53,6 +56,7 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--zstd-archive", type=Path, required=True)
     parser.add_argument("--module-cache", type=Path)
+    parser.add_argument("--suite", choices=tuple(SUITES), default="read-recovery")
     args = parser.parse_args()
     root = args.root.resolve(strict=True)
     output = args.output.resolve()
@@ -68,7 +72,7 @@ def main():
     sources = output / "sources"
     sources.mkdir()
     inventory, compiled = [], []
-    for index, name in enumerate(WHOLE_FILES):
+    for index, name in enumerate([*WHOLE_FILES, SUITES[args.suite]]):
         raw = (root / name).read_bytes()
         destination = sources / (str(index) + "-" + Path(name).name)
         destination.write_bytes(raw)
@@ -114,6 +118,7 @@ def main():
     record = {
         "schema": "otzaria.archive-fts-read-recovery-component/1",
         "scope": "WHOLE_ORIGINAL_FTS_HELPER_REAL_APPLE_SQLITE_AND_ORIGINAL_ZSTD_NO_APP_ACCEPTANCE",
+        "suite": args.suite,
         "source": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(),
         "started": now(), "command": command, "inputs": inventory,
         "runner_sha256": sha(Path(__file__).read_bytes()),

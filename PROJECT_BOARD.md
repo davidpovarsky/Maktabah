@@ -316,3 +316,8 @@ Original SYS-R3/R4/R5/R6 source is restored on current1642 without changing bund
 ## 2026-12-08 — recovered provider bulk cancellation
 
 The original bulk caller now treats typed and bridged cancelled URL errors as cancellation while retaining offline/corrupt/foreign-domain failures. Product f3b64192d adds two lines to the existing provider hook. Scoped Apple Swift caller controls: seven affected cases/98 assertions PASS; three unchanged baseline cases/42 assertions reused. Frozen release6567494 remains unchanged; source-bound next-wave intake required. See docs/hq-integration/20261208-bulk-download-cancellation-recovery/HANDOFF.md.
+
+
+## 2026-12-08 — next-wave original FTS UTF-8 binding
+
+Original ArchiveDatabaseTools unified/legacy indexing now binds the complete UTF-8 byte count and propagates native binding failures. Whole-original Apple SQLite/Zstd component baseline1/9, fixed9/9, identical nine cases: English/Hebrew NUL suffixes, genuine compressed input, ordinary text and actual SQLITE_TOOBIG rollback/metadata. Two production hunks only; original read-recovery suite was not replayed. Existing indexes need the original rebuild route; no automatic migration or app/corpus acceptance claimed. First TestFlight candidate remains unchanged. See docs/hq-integration/20261208-archive-fts-text-binding/HANDOFF.md.

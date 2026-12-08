@@ -181,8 +181,12 @@ enum ArchiveDatabaseTools {
                 sqlite3_reset(insertFtsStmt)
                 sqlite3_clear_bindings(insertFtsStmt)
                 sqlite3_bind_int64(insertFtsStmt, 1, packedRowId)
-                _ = normalized.withCString { ptr in
-                    sqlite3_bind_text(insertFtsStmt, 2, ptr, -1, sqliteTransient)
+                let byteCount = sqlite3_uint64(normalized.utf8.count)
+                let bindStatus = normalized.withCString { ptr in
+                    sqlite3_bind_text64(insertFtsStmt, 2, ptr, byteCount, sqliteTransient, UInt8(SQLITE_UTF8))
+                }
+                guard bindStatus == SQLITE_OK else {
+                    throw sqliteError(db, message: "Error bind unified FTS \(sourceTable).")
                 }
                 if sqlite3_step(insertFtsStmt) != SQLITE_DONE {
                     throw sqliteError(db, message: "Error insert unified FTS \(sourceTable).")
@@ -238,8 +242,12 @@ enum ArchiveDatabaseTools {
         sqlite3_clear_bindings(insertStmt)
         sqlite3_bind_int64(insertStmt, 1, rowId)
 
-        _ = normalized.withCString {
-            sqlite3_bind_text(insertStmt, 2, $0, -1, sqliteTransient)
+        let byteCount = sqlite3_uint64(normalized.utf8.count)
+        let bindStatus = normalized.withCString {
+            sqlite3_bind_text64(insertStmt, 2, $0, byteCount, sqliteTransient, UInt8(SQLITE_UTF8))
+        }
+        guard bindStatus == SQLITE_OK else {
+            throw sqliteError(db, message: "Error bind FTS \(ftsTable).")
         }
 
         if sqlite3_step(insertStmt) != SQLITE_DONE {
