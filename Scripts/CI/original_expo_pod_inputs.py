@@ -214,6 +214,20 @@ def verify_app_static_owner(proof, symbols):
             "ownerBinarySHA256": proof["ownerBinary"]["sha256"], "duplicateDefinitions": False}
 
 
+def admission_comparison_identity(admitted, config):
+    configuration, platform = config.get("configuration"), config.get("platform", "iphonesimulator")
+    require((configuration, platform) in {("Debug", "iphonesimulator"),
+                                         ("Release", "iphonesimulator"), ("Release", "iphoneos")},
+            "Unsupported original SDK configuration/platform")
+    return {"configuration": configuration, "platform": platform,
+            "admissionPath": admitted["admission_path"], "admissionSHA256": admitted["admission_sha256"]}
+
+
+def comparison_key(comparison):
+    return tuple(comparison[name] for name in
+                 ("framework", "configuration", "platform", "admissionPath", "admissionSHA256"))
+
+
 def prepare(root, hanlin_root, catalog_path, assets, admission_paths, hermes_tar, output):
     root, hanlin_root, catalog_path, assets = map(lambda p: Path(p).resolve(strict=True),
                                                [root, hanlin_root, catalog_path, assets])
@@ -257,8 +271,8 @@ def prepare(root, hanlin_root, catalog_path, assets, admission_paths, hermes_tar
         evidence.mkdir()
         admitted = sdk["admit"](root, Path(path), evidence)
         config = json.loads((root / admitted["admission_path"]).read_text())
-        platform = config.get("platform", "iphonesimulator")
-        require(platform in {"iphoneos", "iphonesimulator"}, "Unknown SDK platform")
+        identity = admission_comparison_identity(admitted, config)
+        platform = identity["platform"]
         require(admitted["hanlin_source"]["revision"] == source["sourceCommit"],
                 "SDK and normalized native catalog use different Hanlin sources")
         require(all(name + ".framework" in admitted["dynamic_frameworks"] for name in FRAMEWORKS),
@@ -268,12 +282,13 @@ def prepare(root, hanlin_root, catalog_path, assets, admission_paths, hermes_tar
             actual = root / admitted["distribution_root"] / "Frameworks" / (name + ".framework")
             expected, observed = tree_inventory(normalized), tree_inventory(actual)
             require(observed == expected, "Whole normalized SDK framework differs: " + name + "/" + platform)
-            comparisons.append({"framework": name, "platform": platform,
+            comparisons.append({"framework": name, **identity,
                                 "normalized": str(normalized), "sdk": str(actual), "inventory": expected})
         admissions.append({"result": admitted, "evidence": file_record(evidence / "distribution-admission.json")})
         static_owners.append(observe_static_asset_owner(root, admitted, platform))
     require(admissions, "At least one actual original SDK platform admission is required")
-    require(len({c["platform"] for c in comparisons}) == len(admissions), "Duplicate SDK platform admission")
+    require(len({(c["configuration"], c["platform"]) for c in comparisons}) == len(admissions),
+            "Duplicate SDK configuration/platform admission")
 
     # React Native's original local-tar consumers keep their original prepare
     # scripts, headers and dependencies. Only the normalized framework bytes vary.
@@ -369,7 +384,7 @@ def verify(root, receipt_path):
     require(receipt["catalogProducerSource"] == catalog["sourceCommit"], "Original catalog producer changed")
     sdk = runpy.run_path(str(root / "Scripts/CI/hq-original-editor-distribution.py"))
     require(receipt["sdkAdmissions"], "No original SDK admission")
-    expected_comparisons, expected_static_owners = {}, []
+    expected_comparisons, expected_static_owners, variants = {}, [], set()
     records = {record["target"]: record for record in catalog["artifacts"]}
     for admission in receipt["sdkAdmissions"]:
         require(file_record(admission["evidence"]["path"]) == admission["evidence"], "Original SDK receipt changed")
@@ -383,10 +398,13 @@ def verify(root, receipt_path):
         require(admitted["hanlin_source"]["revision"] == receipt["catalogSource"]["sourceCommit"],
                 "Shared verified installed Hanlin source changed")
         sdk["require_unchanged"](root, admitted)
-        platform = config.get("platform", "iphonesimulator")
-        require(platform in {"iphoneos", "iphonesimulator"}, "Unsupported admitted SDK platform")
+        identity = admission_comparison_identity(admitted, config)
+        platform = identity["platform"]
+        variant = (identity["configuration"], platform)
+        require(variant not in variants, "Duplicate SDK configuration/platform admission")
+        variants.add(variant)
         for name in [*FRAMEWORKS, *STATIC_FRAMEWORKS]:
-            key = (name, platform)
+            key = comparison_key({"framework": name, **identity})
             require(key not in expected_comparisons, "Duplicate shared native ownership")
             expected_comparisons[key] = (str(selected_framework(hanlin_root / records[name]["installPath"], platform)),
                 str(root / admitted["distribution_root"] / "Frameworks" / (name + ".framework")))
@@ -396,11 +414,11 @@ def verify(root, receipt_path):
     require(receipt["assetNormalizedInventory"] == tree_inventory(hanlin_root / records["ExpoAsset"]["installPath"]),
             "Original static Asset native input changed")
     require(len(receipt["wholeFrameworkComparisons"]) == len(expected_comparisons)
-            and {(item["framework"], item["platform"]) for item in receipt["wholeFrameworkComparisons"]}
+            and {comparison_key(item) for item in receipt["wholeFrameworkComparisons"]}
                 == set(expected_comparisons), "Incomplete normalized framework ownership proof")
     for comparison in receipt["wholeFrameworkComparisons"]:
         require((comparison["normalized"], comparison["sdk"]) == expected_comparisons[
-            (comparison["framework"], comparison["platform"])], "Shared framework owner paths changed")
+            comparison_key(comparison)], "Shared framework owner paths changed")
         require(tree_inventory(comparison["normalized"]) == comparison["inventory"]
                 == tree_inventory(comparison["sdk"]), "Normalized shared framework ownership changed")
     require(receipt["embedOwner"] == {"ownerTarget": "Maktabah-iOS", "frameworks": FRAMEWORKS,
