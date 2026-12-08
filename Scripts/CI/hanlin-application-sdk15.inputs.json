@@ -8,9 +8,9 @@
       "sha256": "783e10837e4203056b0505104fae75d2debb77fc793ae4a538a419bb6a321076"
     },
     "Scripts/SDK/native_artifacts.py": {
-      "bytes": 51216,
-      "gitBlob": "f97fc6671262e81379088c9c773f66bae7c79f52",
-      "sha256": "c575f418c05bbf2f5f6b05110274045441cab1548eb9931406b907d31164c650"
+      "bytes": 52464,
+      "gitBlob": "936799cff6fdeb96aa81d5cb70dd529d2ad7aca1",
+      "sha256": "2cdbb387559036b3659d0f5a6db4935e07d8308246f1f1f1d485df8e1a5d57e0"
     }
   },
   "destination": "Vendor/HanlinSDK",
@@ -48,15 +48,15 @@
     "Vendor/NodeMobile/Package.swift": "3a62865fa76b8d306e37702c5964920492c9b0a2abcdd478258948a944049d61"
   },
   "metadataQualificationEvidence": {
-    "directory": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-selected15-qualification",
-    "generatorReceiptSHA256": "e0c1c2ab25d4714918c8428eaa58742fbb4c58e0ff696d9dac3b84bfb1f63dcc",
-    "graphReceiptSHA256": "7f711ea2160fdb512ccf73a22605fd30f918c6a0f25905d18844bf7fec689fa8",
-    "toolchain": "Actual Xcode27.2 Swift6.4.2; unchanged original generator, package description and package graph closure APIs."
+    "directory": "/Users/m1/builds/otz-hanlin-normalization-492f9042/selected15-qualification01",
+    "generatorReceiptSHA256": "9177128011df9edd614baeb7abf4fd09fe6970b3e0d473ea0c9b17bb98c231d0",
+    "graphReceiptSHA256": "d686cafd3781f2912b5582eb89ff51d648f33d87db15af4705554cc667ffe2f9",
+    "toolchain": "Actual Xcode 27.2; unchanged original generator and package graph APIs."
   },
   "nativeCatalog": {
-    "bytes": 29918,
-    "gitBlob": "1a246f8457d94ce8054b161208bfb8f17646f6e0",
-    "sha256": "0c0f9d6b9c20f173b9256dfe7fd1c70333d54ff50c52bb22a3248a29edceaea4"
+    "bytes": 32101,
+    "gitBlob": "3e7d4fdcca727952b597b9cedf66e755d0bf0474",
+    "sha256": "9f2545b307d0f22825144a90dcc68eaa1f46a8bb9c9f1f9532e600ea05dba98a"
   },
   "packageName": "HanlinSDK",
   "products": [
@@ -880,7 +880,7 @@
             {
               "identity": "sources",
               "nameForTargetDependencyResolutionOnly": "HanlinExpoNativeCore",
-              "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources",
+              "path": "/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources",
               "productFilter": null,
               "traits": [
                 {
@@ -895,7 +895,7 @@
             {
               "identity": "node",
               "nameForTargetDependencyResolutionOnly": "HanlinNodeBridge",
-              "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/AI_HLY/Downstream/RuntimeCore/Node",
+              "path": "/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/AI_HLY/Downstream/RuntimeCore/Node",
               "productFilter": null,
               "traits": [
                 {
@@ -909,7 +909,7 @@
       "name": "HanlinSDK",
       "packageKind": {
         "root": [
-          "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source"
+          "/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15"
         ]
       },
       "pkgConfig": null,
@@ -1385,7 +1385,7 @@
               "kind": {
                 "unsafeFlags": {
                   "_0": [
-                    "-F/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/../HanlinExpoRuntime/Artifacts/ModularFrameworks",
+                    "-F/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/../HanlinExpoRuntime/Artifacts/ModularFrameworks",
                     "-Xlinker",
                     "-undefined",
                     "-Xlinker",
@@ -1560,11 +1560,11 @@
                     "-Xcc",
                     "-Wno-non-modular-include-in-framework-module",
                     "-Xcc",
-                    "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+                    "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
                     "-Xcc",
-                    "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
+                    "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
                     "-Xcc",
-                    "-F/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+                    "-F/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
                     "-Xcc",
                     "-F../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
                     "-Xcc",
@@ -1572,7 +1572,7 @@
                     "-Xcc",
                     "-FPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
                     "-Xcc",
-                    "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+                    "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
                     "-Xcc",
                     "-I../Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
                     "-Xcc",
@@ -1580,7 +1580,7 @@
                     "-Xcc",
                     "-IPackages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
                     "-Xcc",
-                    "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+                    "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
                     "-Xcc",
                     "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
                     "-Xcc",
@@ -1588,7 +1588,7 @@
                     "-Xcc",
                     "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
                     "-Xcc",
-                    "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+                    "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
                     "-Xcc",
                     "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
                     "-Xcc",
@@ -1596,7 +1596,7 @@
                     "-Xcc",
                     "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
                     "-Xcc",
-                    "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+                    "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
                     "-Xcc",
                     "-I../Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
                     "-Xcc",
@@ -1841,11 +1841,11 @@
                     "-Xcc",
                     "-Wno-non-modular-include-in-framework-module",
                     "-Xcc",
-                    "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+                    "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
                     "-Xcc",
-                    "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
+                    "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoRuntime/../HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
                     "-Xcc",
-                    "-F/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
+                    "-F/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
                     "-Xcc",
                     "-F../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
                     "-Xcc",
@@ -1853,7 +1853,7 @@
                     "-Xcc",
                     "-FPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks",
                     "-Xcc",
-                    "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+                    "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
                     "-Xcc",
                     "-I../Packages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
                     "-Xcc",
@@ -1861,7 +1861,7 @@
                     "-Xcc",
                     "-IPackages/HanlinExpoRuntime/Artifacts/ReactModularHeaders",
                     "-Xcc",
-                    "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+                    "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
                     "-Xcc",
                     "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
                     "-Xcc",
@@ -1869,7 +1869,7 @@
                     "-Xcc",
                     "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
                     "-Xcc",
-                    "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+                    "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
                     "-Xcc",
                     "-I../Packages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
                     "-Xcc",
@@ -1877,7 +1877,7 @@
                     "-Xcc",
                     "-IPackages/HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
                     "-Xcc",
-                    "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
+                    "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
                     "-Xcc",
                     "-I../Packages/HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers",
                     "-Xcc",
@@ -5167,7 +5167,7 @@
       },
       "traits": []
     },
-    "descriptionSHA256": "f502b3776a92a78c6de12517bd46cbf543c461294dddece9ad27972ca792dbf4",
+    "descriptionSHA256": "98c1555dc1a279ebdafe7baf0cb361ca7d0697148bff0c152325ddd542ab28bb",
     "generatedSHA256": {
       "Package.swift": "edd64f685959e30f862a200011814cf45858c196c0e8c9ac2fe7f0146f6cb939",
       "docs/agent-sdk/unified-package-manifest.json": "92c16f5da155183a5cae9ab2ab6ec88528763fa708d5669092427b7dbc12e0ff"
@@ -5192,7 +5192,7 @@
     "nativePreparedSourceQualification": {
       "archiveBytes": 40469,
       "archiveSHA256": "38cb9a54ef21b4d488650072820a21a0ea8313fc7fdabcba0aa819b6573bdfa9",
-      "bindingSHA256": "d0faa98b744c96c318eacc6522e242fa9d1c2eed961f538e5ccb2d577928b8c4",
+      "bindingSHA256": "b21f905c017780927508b544dd2817b6a06879422c232cf9af5cf16ae4172746",
       "filesSHA256": {
         "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle": "6ec4f91b442f8c387f2ea339f503b5a39082878811806cb58179236d06323aed",
         "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json": "71c9d33ca106b100af05bbb627934736fc082bfcf2bb33c412ead9eb0c5840b5",
@@ -5200,12 +5200,12 @@
         "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt": "ecab392c89bea2ecf2153f046c9107dec788736ed800907c2c51ab353a5d4a06",
         "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": "7d5519c036d4bf4e354cb7419f7f15fcece3610bd10acd1fa414201aa99c8b60"
       },
-      "sourceRevision": "50b69740252c519d46a46ec0e766b17cf25c8064",
-      "sourceTree": "7d0e745996965a4adb1e2a0cab49ab79d3b7f820",
+      "sourceRevision": "284b54803ab9708526cb19afcd5b89f36b72b141",
+      "sourceTree": "f7c708e596465c387c654a63b8a31ade3d83c01a",
       "status": "QUALIFIED_ORIGINAL_PUBLISHED_SUPPORT",
       "target": "HanlinExpoWidgetRuntimeSupport"
     },
-    "originalDescriptionSHA256": "9e62687f4be6fa9dd215b50fbf0d121d158fb5be92cae876c9f73505034add46",
+    "originalDescriptionSHA256": "065a8e2c0de6e653798735980378ca7c1562885e275caec39e2bece5db5ba64f",
     "packageGraphQualification": {
       "generatedManifest": {
         "applicationModule": "AI_Hanlin",
@@ -6071,7 +6071,7 @@
                   {
                     "identity": "nodemobile",
                     "nameForTargetDependencyResolutionOnly": "HanlinNodeMobileBinary",
-                    "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Vendor/NodeMobile",
+                    "path": "/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Vendor/NodeMobile",
                     "productFilter": null,
                     "traits": [
                       {
@@ -6085,7 +6085,7 @@
             "name": "HanlinNodeBridge",
             "packageKind": {
               "root": [
-                "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/AI_HLY/Downstream/RuntimeCore/Node"
+                "/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/AI_HLY/Downstream/RuntimeCore/Node"
               ]
             },
             "pkgConfig": null,
@@ -6157,8 +6157,8 @@
             },
             "traits": []
           },
-          "returnReceiptSHA256": "feee9184c3d8993cc1cb5437ed3579e65f22dee294e8ef28f90d1226e8da9084",
-          "sha256": "8eb5e555517581b986af477840f6b0fba383c2d0090364fe3583d297012e16f3"
+          "returnReceiptSHA256": "db4708bbe867dfed85a298e36bb4cdd0c26fccabb9c645b0f5ac44685903289b",
+          "sha256": "ddfeb8f4baf3535c28ee94d1173398c06ccee44cf0ea593ff52e01991ccedffa"
         },
         "Packages/HanlinExpoNativeAPI/Artifacts": {
           "description": {
@@ -6169,7 +6169,7 @@
             "name": "HanlinExpoLibffi",
             "packageKind": {
               "root": [
-                "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Artifacts"
+                "/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Artifacts"
               ]
             },
             "pkgConfig": null,
@@ -6213,8 +6213,8 @@
             },
             "traits": []
           },
-          "returnReceiptSHA256": "81ebcb56c6984d634bfdb2d8b1ae805cc09a529dd969be8c6f6f8ea18e46cc7e",
-          "sha256": "bfb1d18aa1de372e87ad5dd0fc32b9b4ba7d0191964e27f41745d2e73004733b"
+          "returnReceiptSHA256": "2f284a4d42be4fe63b89127760583a1628dced1d35ab4e7c4c907e9b4e52b13d",
+          "sha256": "720cf3f268d60edc52f5b1f5730da24c7d76b837c6bcea7e7b2a9c7d8dffc415"
         },
         "Packages/HanlinExpoNativeAPI/Sources": {
           "description": {
@@ -6227,7 +6227,7 @@
                   {
                     "identity": "artifacts",
                     "nameForTargetDependencyResolutionOnly": "HanlinExpoLibffi",
-                    "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Artifacts",
+                    "path": "/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Artifacts",
                     "productFilter": null,
                     "traits": [
                       {
@@ -6241,7 +6241,7 @@
             "name": "HanlinExpoNativeCore",
             "packageKind": {
               "root": [
-                "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources"
+                "/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources"
               ]
             },
             "pkgConfig": null,
@@ -6295,16 +6295,16 @@
                           "-DWORKLETS_VERSION=0.13.0",
                           "-Wno-quoted-include-in-framework-header",
                           "-Wno-non-modular-include-in-framework-module",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/Common/cpp",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/apple",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated/rnworklets",
-                          "-F/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactModularHeaders",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers"
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/Common/cpp",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/apple",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated/rnworklets",
+                          "-F/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers"
                         ]
                       }
                     },
@@ -6338,7 +6338,7 @@
                     "kind": {
                       "unsafeFlags": {
                         "_0": [
-                          "-F/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
+                          "-F/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
                           "-Xlinker",
                           "-undefined",
                           "-Xlinker",
@@ -6389,35 +6389,35 @@
                           "-DFOLLY_USE_LIBCPP=1",
                           "-DFOLLY_CFG_NO_COROUTINES=1",
                           "-DTARGET_ENGINE_HERMES=1",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework/ios-arm64/ExpoModulesCore.framework/Headers",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ExpoModulesCore.xcframework/ios-arm64/ExpoModulesCore.framework/Headers",
                           "-DNS_GSD_BACKEND_HERMES=1",
                           "-DNATIVESCRIPT_REACT_NATIVE=1",
                           "-DREACT_NATIVE_PRODUCTION=1",
                           "-DRN_DEBUG_STRING_CONVERTIBLE=0",
                           "-Wno-quoted-include-in-framework-header",
                           "-Wno-non-modular-include-in-framework-module",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/ios",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/hermes",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared/bridge",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/metadata/include",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/ios/vendor/libffi/include",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/generated",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/generated/NativeScriptNativeApiSpec",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/Common/cpp",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/apple",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated/rnworklets",
-                          "-F/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactModularHeaders",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
-                          "-I/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers"
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/include",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/bridge",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/ios",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/hermes",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/ffi/objc/shared/bridge",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/native-api/metadata/include",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/nativescript/ios/vendor/libffi/include",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/generated",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoNativeAPICore/generated/NativeScriptNativeApiSpec",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/include",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/Common/cpp",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/apple",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/HanlinExpoWorklets/generated/rnworklets",
+                          "-F/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactModularHeaders",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks/react.framework/Headers/react",
+                          "-I/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ReactNativeDependencies.xcframework/Headers"
                         ]
                       }
                     },
@@ -6451,7 +6451,7 @@
                     "kind": {
                       "unsafeFlags": {
                         "_0": [
-                          "-F/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
+                          "-F/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Packages/HanlinExpoNativeAPI/Sources/../../HanlinExpoRuntime/Artifacts/ModularFrameworks",
                           "-Xlinker",
                           "-undefined",
                           "-Xlinker",
@@ -6470,8 +6470,8 @@
             },
             "traits": []
           },
-          "returnReceiptSHA256": "a0d72b65a3b40bb874c9ee1eb616b25f4a89b73d6df5e74920bcf9fc607709a8",
-          "sha256": "ca74eafae96135a1ba5ba7f0c473ca67353865f7cd786505048145c284183fdf"
+          "returnReceiptSHA256": "ba6ff0a2bae3259a9405d7086c3d1499376a6c1d4fa247d14c751c5117d72cc3",
+          "sha256": "437f45ebf5960f74bb8519b9c6b1ccbe74cc86190c05e4e70bc1b63ecd67dec0"
         },
         "Vendor/NodeMobile": {
           "description": {
@@ -6482,7 +6482,7 @@
             "name": "HanlinNodeMobileBinary",
             "packageKind": {
               "root": [
-                "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source/Vendor/NodeMobile"
+                "/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Vendor/NodeMobile"
               ]
             },
             "pkgConfig": null,
@@ -6531,12 +6531,12 @@
             },
             "traits": []
           },
-          "returnReceiptSHA256": "78718ad2bd5bcb7f932676d62291d21173c18da94b95c81f5d44666094077265",
-          "sha256": "ebe89b335fca25ee1b1007a7ee5854037adecfa7a9d714ac53991e7e9f8ff314"
+          "returnReceiptSHA256": "81c37a7828de4dad4e441a211094f27f2f36cdc7be6c8c49cc5497fe1b70faf0",
+          "sha256": "e372495c98a6c92047a93221ee4e24214d95e413f797bcf90277bf2173e4945b"
         }
       },
-      "receiptSHA256": "7f711ea2160fdb512ccf73a22605fd30f918c6a0f25905d18844bf7fec689fa8",
-      "rootDescriptionSHA256": "f502b3776a92a78c6de12517bd46cbf543c461294dddece9ad27972ca792dbf4",
+      "receiptSHA256": "d686cafd3781f2912b5582eb89ff51d648f33d87db15af4705554cc667ffe2f9",
+      "rootDescriptionSHA256": "98c1555dc1a279ebdafe7baf0cb361ca7d0697148bff0c152325ddd542ab28bb",
       "selectedProducts": [
         "HanlinAgentCore",
         "HanlinApplication",
@@ -6637,12 +6637,12 @@
         "/Scripts/NativeScript/build-metadata-tool.py",
         "/Scripts/NativeScript/metadata_public_headers.py"
       ],
-      "sourceRevision": "50b69740252c519d46a46ec0e766b17cf25c8064",
-      "sourceRoot": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk50-graph-source",
-      "sourceTree": "7d0e745996965a4adb1e2a0cab49ab79d3b7f820",
+      "sourceRevision": "284b54803ab9708526cb19afcd5b89f36b72b141",
+      "sourceRoot": "/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15",
+      "sourceTree": "f7c708e596465c387c654a63b8a31ade3d83c01a",
       "status": "QUALIFIED_ORIGINAL_SELECTED_PACKAGE_GRAPH"
     },
-    "receiptSHA256": "e0c1c2ab25d4714918c8428eaa58742fbb4c58e0ff696d9dac3b84bfb1f63dcc",
+    "receiptSHA256": "9177128011df9edd614baeb7abf4fd09fe6970b3e0d473ea0c9b17bb98c231d0",
     "selectedProducts": [
       "HanlinAgentCore",
       "HanlinApplication",
@@ -6732,21 +6732,19 @@
       "Scripts/NativeScript/metadata_public_headers.py",
       "Vendor/NodeMobile/Package.swift"
     ],
-    "sourceRevision": "50b69740252c519d46a46ec0e766b17cf25c8064",
-    "sourceTree": "7d0e745996965a4adb1e2a0cab49ab79d3b7f820",
+    "sourceRevision": "284b54803ab9708526cb19afcd5b89f36b72b141",
+    "sourceTree": "f7c708e596465c387c654a63b8a31ade3d83c01a",
     "status": "QUALIFIED_ORIGINAL_GENERATOR",
     "targetCount": 82
   },
   "publishedNativeCohort": {
-    "artifactId": 15812850452,
-    "artifactSHA256": "6aff68e3fa1e52af930487bdd2eeb9ea64d4d84d30a2fdb9d5b9b538e6b2fdbb",
-    "canonicalSourceCommit": "50b69740252c519d46a46ec0e766b17cf25c8064",
-    "catalogSHA256": "0c0f9d6b9c20f173b9256dfe7fd1c70333d54ff50c52bb22a3248a29edceaea4",
-    "publicationReceiptSHA256": "db990faebcd7f7f17ac915ad43685dd4b7bd1298e3f025174eaf20700ba33245",
-    "qualificationScope": "Original native component only; physical installer and full application acceptance are separate required evidence.",
-    "releaseID": 470590764,
-    "releaseTag": "sdk-native-v1-25893428600b8dddf2baf28d4e7b7331b372d48f1ec81b4568bfe0ab76c826f9",
-    "sourceCommit": "3aeb0fd6fbe13fe101665626a38efb8191318c16",
+    "canonicalSourceCommit": "284b54803ab9708526cb19afcd5b89f36b72b141",
+    "catalogSHA256": "9f2545b307d0f22825144a90dcc68eaa1f46a8bb9c9f1f9532e600ea05dba98a",
+    "publicationReceiptSHA256": "789962661c6fef4eeecc44d8e5b396de811c1d18a5d5ee8c7a62327f617afc81",
+    "qualificationScope": "Original native component publication; physical source installation and full application acceptance are separate evidence.",
+    "releaseID": 474074271,
+    "releaseTag": "sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1",
+    "sourceCommit": "f6c7bf772ca971e1ed81c526fd0ef60278ecec9e",
     "state": "published"
   },
   "repository": "https://github.com/davidpovarsky/hanlin-ai.git",
@@ -6792,9 +6790,9 @@
       "sha256": "f2c25489fb57ed52710b760fcf75eb3ad1a9e6ac3f2badc8c051b5f363a2a4df"
     }
   },
-  "revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+  "revision": "284b54803ab9708526cb19afcd5b89f36b72b141",
   "runtimeAcceptance": false,
   "schema": "maktabah-hanlin-original-application-package-graph-v1",
-  "supportQualificationEvidence": "docs/hq-integration/20261205-sdk15-published-intake/WIDGET-SUPPORT-QUALIFICATION.json",
-  "tree": "7d0e745996965a4adb1e2a0cab49ab79d3b7f820"
+  "supportQualificationEvidence": "docs/hq-integration/20261208-sdk15-successor-intake/WIDGET-SUPPORT-QUALIFICATION.json",
+  "tree": "f7c708e596465c387c654a63b8a31ade3d83c01a"
 }
