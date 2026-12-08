@@ -1,0 +1,91 @@
+{
+  "added_paths": [
+    "Scripts/CI/study-layout-native.py",
+    "Scripts/CI/study_layout_gate.py",
+    "Scripts/CI/verify-study-layout-release-gate.py"
+  ],
+  "base": "fe3c88fef9b85f149abfd436aaebc687e07c466f",
+  "checks": [
+    {
+      "name": "exact_three_path_inverse_preserves_all_prior_guard_bytes",
+      "passed": true
+    },
+    {
+      "name": "actual_profile_expressions_retain_all_historical_and_previous_13_paths",
+      "passed": true,
+      "profiles": {
+        "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+          "all_prior_ordered_members_retained": true,
+          "new_projected_count": 213,
+          "original_profile_count": 197,
+          "prior_projected_count": 210
+        },
+        "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+          "all_prior_ordered_members_retained": true,
+          "new_projected_count": 235,
+          "original_profile_count": 219,
+          "prior_projected_count": 232
+        }
+      }
+    },
+    {
+      "controller": {
+        "derived": {
+          "bytes": 16434,
+          "sha256": "10c8e19b0226f02e57461e8a6f5650ccae028299392696ac5a763d6a1a8365e3"
+        },
+        "descriptor": {
+          "path": "Scripts/CI/current-sefaria-source-preparer.inputs.json",
+          "sha256": "a83b1a53b0a89fbf2dad33c9f23a442cd53504b22e03de681b05013fa73bfb28"
+        },
+        "driver": {
+          "path": "Scripts/CI/prepare-current-sefaria-source.py",
+          "sha256": "fa332cb0f427d5fcf124a4b318c7c1350f70aa87a20e0d098b352a1a5ac88c4f"
+        },
+        "guard": {
+          "path": "Scripts/CI/reviewed_current_native15_vendor.py",
+          "sha256": "12ec03c47a8e7be9752e2ec6e5bfffadcab4aa3113187e8b5652dd53e7a17fce"
+        },
+        "inverse": {
+          "exact": true,
+          "sha256": "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821"
+        },
+        "native_acceptance": false,
+        "original": {
+          "path": "Scripts/CI/prepare-system-phase-source.py",
+          "sha256": "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821"
+        },
+        "resource_proof": {
+          "path": "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json",
+          "sha256": "1923d11c8460f92b2c1e9c8c7c9a263fbc93f3276dff6b541787207ffe8b1786"
+        },
+        "schema": "otzaria.current-sefaria-source-preparer/1",
+        "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_WITH_ORIGINAL_PREDICATES"
+      },
+      "name": "unchanged_original_controller_authenticates_actual_new_guard_hash",
+      "passed": true
+    },
+    {
+      "name": "product_six_metadata_and_historical_verifiers_unchanged",
+      "passed": true,
+      "product_trees": {
+        "Maktabah-iOSNativeTests": "bb8420e67326bad074ed81c3b68e58322a13f976",
+        "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
+        "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
+        "Source": "353f18f0fae20d77c1b507cc8e89272313d23d35",
+        "Vendor": "7da671708ff77986e5924bcea7f22caf08264644"
+      }
+    }
+  ],
+  "descriptor_sha256": "a83b1a53b0a89fbf2dad33c9f23a442cd53504b22e03de681b05013fa73bfb28",
+  "final_preparer_executions": 0,
+  "guard_sha256": "12ec03c47a8e7be9752e2ec6e5bfffadcab4aa3113187e8b5652dd53e7a17fce",
+  "native_runs": 0,
+  "next": "Wait for genuine SDK inputs, combined Study helpers and root frozen source before the one final six-file preparation.",
+  "passed": 4,
+  "schema": "otzaria.study-local-execution-path-source-controls/1",
+  "scope": "EXACT_PATH_EXPRESSION_AND_CONTROLLER_IDENTITY_ONLY",
+  "simulator_qualification_claim": false,
+  "source": "f2d3ff1d84005440bda3fae8376d3623cf3cb341",
+  "status": "PASS_SOURCE_ONLY_PENDING_FINAL_SOURCE_FREEZE"
+}

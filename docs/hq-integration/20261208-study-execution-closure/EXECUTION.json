@@ -1,0 +1,14 @@
+{
+  "archive": {
+    "bytes": 7375,
+    "path": "docs/hq-integration/20261208-study-execution-closure/source-controls-with-retained-first-failure.zip",
+    "sha256": "ae2f268612428d14aec57188e21d2b3295ee3b3acf137993cbc7a686a88db41c"
+  },
+  "final_preparer_executions": 0,
+  "initial_attempt": "FAIL before final controller check: exact declared resource proof was absent from sparse view; no guard failure or native execution.",
+  "native_runs": 0,
+  "production_commit": "f2d3ff1d84005440bda3fae8376d3623cf3cb341",
+  "recovery": "Materialized only the original committed RESOURCE-OBSERVATION.json SHA1923d11c8460f92b2c1e9c8c7c9a263fbc93f3276dff6b541787207ffe8b1786 and ran unchanged source-control script once. First failure retained.",
+  "result_sha256": "5039d97c4b22f011bfe0a28bd97c851514c4c94d7b518c83f7e164a811767d03",
+  "status": "SOURCE_ONLY_CONTROLS_PASS"
+}
