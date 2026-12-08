@@ -59,6 +59,8 @@ extension LibraryViewModel {
                     }
                 } catch is CancellationError {
                     await MainActor.run { self?.isBulkDownloading = false; onFinished(nil) }
+                } catch let error as URLError where error.code == .cancelled {
+                    await MainActor.run { self?.isBulkDownloading = false; onFinished(nil) }
                 } catch {
                     await MainActor.run { self?.isBulkDownloading = false; onFinished(error.localizedDescription) }
                 }
