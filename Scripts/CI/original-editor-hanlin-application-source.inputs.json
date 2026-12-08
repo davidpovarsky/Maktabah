@@ -10,8 +10,8 @@
     "selector": "package-graph-sdk15-v1",
     "tree": "7d0e745996965a4adb1e2a0cab49ab79d3b7f820",
     "vendorReview": {
-      "manifest": "Scripts/CI/reviewed-selected15-vendor.inputs.json",
-      "sha256": "6a723e2b8a57935b9311268c67b666f8a728ab820c80b0fe614ea73706a37bf0"
+      "manifest": "Scripts/CI/reviewed-selected15-overlay.inputs.json",
+      "sha256": "e994a58a5433f370bc7851e5f57738c90b7b4e9cf77636c5acc924ab210175d4"
     }
   },
   "applicationProofSHA256": "52db7335fd11ca88fc4d41a55a9d066c2c99a94bf0ae2dbfe388992c7226b34b",

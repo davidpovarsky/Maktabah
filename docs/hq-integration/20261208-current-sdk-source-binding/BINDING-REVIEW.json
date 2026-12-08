@@ -1,0 +1,79 @@
+{
+  "admission_changed_fields": [
+    "/shared_runtime/host_application_source_contract/sha256"
+  ],
+  "application_compile": "NOT_RUN",
+  "base_source": "49f107bfcbaab2007eb7f1925fb96f658c35baaf",
+  "consumer_written": false,
+  "contract_changed_fields": [
+    "/application/vendorReview/manifest",
+    "/application/vendorReview/sha256"
+  ],
+  "controls": {
+    "actual_stale_previous_binding": "REFUSED",
+    "exact_current_binding": "PASS",
+    "fixture_symbol_boundary": "EXPLICIT_FAKE_OBSERVATIONS_IN_UNCHANGED_ORIGINAL_SUITE",
+    "native_acceptance": false,
+    "original_ownership_cases": 19
+  },
+  "files": {
+    "Scripts/CI/local-application-sdk-ownership-review-f34d0ffe.json": {
+      "after_bytes": 4489,
+      "after_sha256": "07227b3623448dd3a4428ca7fa18f527310936f2f046e00ca6aa3ababb73b904",
+      "before_bytes": 4489,
+      "before_sha256": "7d7ad30ea38fc5b4f65a36253c4514396d4d7f972662b6003961272cf946ad57"
+    },
+    "Scripts/CI/original-editor-application50b-debug03.inputs.json": {
+      "after_bytes": 7159364,
+      "after_sha256": "c8cf507b8ee5f37b67ed302bd135805cee6df5e63eedbf6c6bcee1eea9541309",
+      "before_bytes": 7159364,
+      "before_sha256": "7faf1e90de35290158024edd351b035220e0d49ada4bc2e4635f0b2b41e2ee3a"
+    },
+    "Scripts/CI/original-editor-hanlin-application-source.inputs.json": {
+      "after_bytes": 2700,
+      "after_sha256": "80cb5a3ef34e40f4f46892df1873b7502cf2b6077fd5723326cd9c1e945294c9",
+      "before_bytes": 2699,
+      "before_sha256": "0f49a6ca35353f4cbcafb2a301aa5266e917c0ae93b4dd2efbadf65c7f544389"
+    },
+    "Scripts/CI/original_editor_application_ownership.py": {
+      "after_bytes": 14317,
+      "after_sha256": "0b6b963b0a91f217137ff3db666c8a32577f3ffe873253be82aa3093d9d62e7e",
+      "before_bytes": 14317,
+      "before_sha256": "2953745547ebd9d1d9a6792bf30e6f534a8833e858e6b1ed244d25c3affba57c"
+    }
+  },
+  "helper_change": "Exactly one REVIEW_SHA256 literal; AST otherwise identical",
+  "native_acceptance": false,
+  "new_sdk_runtime_acceptance": false,
+  "original_api_packet_path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-cohort-review/release-first-475cf768-application-rebind01",
+  "original_api_packet_sha256": "7a31d2884d01a9db4f05c9de22b8afb38b281157802c0ad4063a3dab5faaf1c3",
+  "ownership_review_changed_fields": [
+    "/admission/canonical_sha256",
+    "/admission/sha256",
+    "/source_contract/sha256"
+  ],
+  "schema": "otzaria.current-shared-sdk-binding-review/1",
+  "status": "EXACT_CURRENT_METADATA_REBOUND_ORIGINAL_POLICY_CONTROLS_PASS",
+  "unchanged_control_sha256": "eb219c6f8c2e4c23ab099f8174d8bac1e8fca5f80d0750d55313a76cdc589fa0",
+  "unchanged_ownership_canonical_sha256": "69db4f73776ee7a14dbb2e648427f01a34eb527d89627e51a6527c397fae1b17",
+  "unchanged_postbuild_sha256": "4a53b7f6392667e63e09cfc2767251f2fdd471f510d1069138fd3d29868b8122",
+  "unchanged_producer": {
+    "archive_sha256": "2aa4fc08a95fe10522dd743b285566f6f647fb06884728d486d9175106069be0",
+    "configuration": "Debug",
+    "control_sha": "9e26543d5fc567e84508e2897d367bffc1e4ff05",
+    "distribution_manifest_sha256": "be437bef540a960f2a9e0081808126627fc557acf7b178afb89b9fa55de31667",
+    "hanlin_source_sha256": "0e037e1ef5fabae00760da201d36ae4060f3fd42ddae4679e8f6d86bc46a05e4",
+    "local_execution_sha256": "a3c6c4a744b680a2705b59bc0157632ac3ad01e0b1e5ce360ac01f6983bce4c2",
+    "original_source_sha256": "f8e17fc155184c89f5558291f57afd5a4e5f4dc2b101e2e88f6d09ae76b2c2c4",
+    "platform": "iphonesimulator",
+    "producer_kind": "local-mac",
+    "qualification_sha256": "dd0a210540d3056170c30f07aa524012e5e906cad64ed98f1bc580ef9fd4198c",
+    "repository": "davidpovarsky/anytype-swift",
+    "run_attempt": 1,
+    "run_id": "local-b8279783-2661-4e9a-a366-035cfaf4ca9f",
+    "schema": 3,
+    "source_sha": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+    "source_tree": "86c43fdb81a52a80eaaaf8ab2a089be20943cdb2"
+  },
+  "unchanged_qualification_canonical_sha256": "bf267b86dcb18e31e948bfe374ab272663248232359fdc62a3a52a6b04f1eb8f"
+}

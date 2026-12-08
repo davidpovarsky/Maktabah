@@ -1,9 +1,9 @@
 {
   "admission": {
     "bytes": 7159364,
-    "canonical_sha256": "f511bb6ec9100ac5dd0d8a2e85bf4b1670800be2ede66d3afbcb9e09cede19e9",
+    "canonical_sha256": "4aac290a1487af712730ebb04ab54a64486c6a80671334b58b551ca5fa1eb847",
     "path": "Scripts/CI/original-editor-application50b-debug03.inputs.json",
-    "sha256": "7faf1e90de35290158024edd351b035220e0d49ada4bc2e4635f0b2b41e2ee3a"
+    "sha256": "c8cf507b8ee5f37b67ed302bd135805cee6df5e63eedbf6c6bcee1eea9541309"
   },
   "app_acceptance": false,
   "application_consumer_helper_sha256": "53fee0356c53db9798abec4a641e5dca56b00f41f3a90337618f6e39137d014f",
@@ -100,6 +100,6 @@
   "scope": "EXACT_LOCAL_DEBUG_APPLICATION_COHORT_ONLY_NO_APP_ACCEPTANCE",
   "source_contract": {
     "path": "Scripts/CI/original-editor-hanlin-application-source.inputs.json",
-    "sha256": "0f49a6ca35353f4cbcafb2a301aa5266e917c0ae93b4dd2efbadf65c7f544389"
+    "sha256": "80cb5a3ef34e40f4f46892df1873b7502cf2b6077fd5723326cd9c1e945294c9"
   }
 }

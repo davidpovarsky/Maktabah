@@ -1,0 +1,70 @@
+{
+  "actual_prepared_proof": {
+    "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-stage2/hanlin-sdk-inputs.json",
+    "sha256": "a189e3cd9ce64f865b8fdee2fdd425cbecf2e95caa2d6e0acdb8bcedeacdb239"
+  },
+  "actual_prepared_report": {
+    "path": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer/build/hq-stage2/result.json",
+    "sha256": "dba35917ee1e246f5bdbff68da0ba01342fe6ec08a36d1ec3a41bc699e320eb5"
+  },
+  "admission": {
+    "after_sha256": "c8cf507b8ee5f37b67ed302bd135805cee6df5e63eedbf6c6bcee1eea9541309",
+    "before_sha256": "7faf1e90de35290158024edd351b035220e0d49ada4bc2e4635f0b2b41e2ee3a",
+    "changed_fields": [
+      "/shared_runtime/host_application_source_contract/sha256"
+    ],
+    "path": "Scripts/CI/original-editor-application50b-debug03.inputs.json"
+  },
+  "all_other_admission_fields_unchanged": true,
+  "all_other_contract_fields_unchanged": true,
+  "application_proof_canonical_sha256": "52db7335fd11ca88fc4d41a55a9d066c2c99a94bf0ae2dbfe388992c7226b34b",
+  "application_selection": {
+    "contract": {
+      "path": "Scripts/CI/hanlin-application-sdk15.inputs.json",
+      "sha256": "982407501c642641a5cba81903634694d1f31854dd586821ff944af3d39d0e01"
+    },
+    "profileQualificationSHA256": "7cd71a3c2beaac9f2840e0fe583c05cc75368cbdc5cc9acc2c32bb6c30575fc5",
+    "revision": "50b69740252c519d46a46ec0e766b17cf25c8064",
+    "schema": "maktabah-hanlin-original-application-package-graph-v1",
+    "selector": "package-graph-sdk15-v1",
+    "tree": "7d0e745996965a4adb1e2a0cab49ab79d3b7f820",
+    "vendorReview": {
+      "manifest": "Scripts/CI/reviewed-selected15-overlay.inputs.json",
+      "sha256": "e994a58a5433f370bc7851e5f57738c90b7b4e9cf77636c5acc924ab210175d4"
+    }
+  },
+  "consumer_files_written": false,
+  "contract": {
+    "after_sha256": "80cb5a3ef34e40f4f46892df1873b7502cf2b6077fd5723326cd9c1e945294c9",
+    "before_sha256": "0f49a6ca35353f4cbcafb2a301aa5266e917c0ae93b4dd2efbadf65c7f544389",
+    "changed_fields": [
+      "/application/vendorReview/manifest",
+      "/application/vendorReview/sha256"
+    ],
+    "path": "Scripts/CI/original-editor-hanlin-application-source.inputs.json"
+  },
+  "created_at": "2026-12-08T01:00:51.681039+00:00",
+  "final_committed_original_preflight": "REQUIRED_AFTER_ROOT_INTAKE",
+  "native_acceptance": false,
+  "original_api_inputs": {
+    "Scripts/CI/original-editor-application50b-debug03.inputs.json": "7faf1e90de35290158024edd351b035220e0d49ada4bc2e4635f0b2b41e2ee3a",
+    "Scripts/CI/original-editor-hanlin-application-source.inputs.json": "0f49a6ca35353f4cbcafb2a301aa5266e917c0ae93b4dd2efbadf65c7f544389",
+    "Scripts/CI/original_editor_hanlin_application_source.py": "53fee0356c53db9798abec4a641e5dca56b00f41f3a90337618f6e39137d014f",
+    "Scripts/CI/runtime27_hanlin_source.py": "a5b145e733d0e0574b9b630e43637413e5cd4e17acc48285d216c7b67b0a2331"
+  },
+  "original_apis": [
+    "original_api",
+    "read_config",
+    "read_application_contract",
+    "application_selection",
+    "producer_binding",
+    "canonical_sha256"
+  ],
+  "postimages": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-cohort-review/release-first-475cf768-application-rebind01/postimages",
+  "producer_binding_unchanged": true,
+  "schema": "otzaria.original-shared-application-metadata-rebind/1",
+  "sdk_rebuild_for_metadata": false,
+  "source_head": "da322a728e9ff8829ab764af2f7c57a5d4186638",
+  "source_root": "/Users/m1/builds/otz-integration-sdk-82e3b3e5/sdk15-published-consumer",
+  "status": "ORIGINAL_APIS_AND_COMPLETE_PREPARED_PROOF_PASS"
+}

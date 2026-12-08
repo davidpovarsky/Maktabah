@@ -1,0 +1,26 @@
+{
+  "app_compile": "NOT_RUN",
+  "fixture_boundary": "Original published qualification metadata; symbol/image tests explicitly use fake observation boundaries as documented in the unchanged original suite.",
+  "native_acceptance": false,
+  "new_sdk_runtime_acceptance": false,
+  "rows": [
+    {
+      "exit_code": 0,
+      "name": "original-ownership-controls",
+      "stderr": "test_app_contract_is_explicit_local_and_has_no_app_credit (__main__.LocalApplicationOwnershipControls.test_app_contract_is_explicit_local_and_has_no_app_credit) ... ok\ntest_app_dispatch_cannot_fall_back_when_local_field_remains (__main__.LocalApplicationOwnershipControls.test_app_dispatch_cannot_fall_back_when_local_field_remains) ... ok\ntest_app_source_owner_or_mode_drift_is_rejected (__main__.LocalApplicationOwnershipControls.test_app_source_owner_or_mode_drift_is_rejected) ... ok\ntest_compiled_control_and_continuation_cannot_be_retargeted (__main__.LocalApplicationOwnershipControls.test_compiled_control_and_continuation_cannot_be_retargeted) ... ok\ntest_exact_published_metadata_and_original_source_pin (__main__.LocalApplicationOwnershipControls.test_exact_published_metadata_and_original_source_pin) ... ok\ntest_hosted_aliases_are_rejected (__main__.LocalApplicationOwnershipControls.test_hosted_aliases_are_rejected) ... ok\ntest_logging_revision_adoption_and_lock_cannot_drift (__main__.LocalApplicationOwnershipControls.test_logging_revision_adoption_and_lock_cannot_drift) ... ok\ntest_missing_app_proof_or_implementation_is_rejected (__main__.LocalApplicationOwnershipControls.test_missing_app_proof_or_implementation_is_rejected) ... ok\ntest_missing_explicit_mode_does_not_fall_back (__main__.LocalApplicationOwnershipControls.test_missing_explicit_mode_does_not_fall_back) ... ok\ntest_missing_implementation_or_logging_or_alias_is_rejected (__main__.LocalApplicationOwnershipControls.test_missing_implementation_or_logging_or_alias_is_rejected) ... ok\ntest_missing_or_unknown_explicit_pin_is_rejected (__main__.LocalApplicationOwnershipControls.test_missing_or_unknown_explicit_pin_is_rejected) ... ok\ntest_old_hosted_selector_still_rejects_actual_local_owner (__main__.LocalApplicationOwnershipControls.test_old_hosted_selector_still_rejects_actual_local_owner) ... ok\ntest_provider_admission_source_binding_cannot_be_replaced (__main__.LocalApplicationOwnershipControls.test_provider_admission_source_binding_cannot_be_replaced) ... ok\ntest_reuse_cannot_accept_hosted_alias_or_missing_local_proof (__main__.LocalApplicationOwnershipControls.test_reuse_cannot_accept_hosted_alias_or_missing_local_proof) ... ok\ntest_reuse_preserves_original_image_and_binding_guards (__main__.LocalApplicationOwnershipControls.test_reuse_preserves_original_image_and_binding_guards) ... ok\ntest_source_contract_owner_or_lock_mismatch_is_rejected (__main__.LocalApplicationOwnershipControls.test_source_contract_owner_or_lock_mismatch_is_rejected) ... ok\ntest_source_tree_owner_attempt_transport_and_variant_are_closed (__main__.LocalApplicationOwnershipControls.test_source_tree_owner_attempt_transport_and_variant_are_closed) ... ok\ntest_unfinished_or_other_qualification_is_rejected (__main__.LocalApplicationOwnershipControls.test_unfinished_or_other_qualification_is_rejected) ... ok\ntest_unique_provider_algorithm_is_original_and_complete (__main__.LocalApplicationOwnershipControls.test_unique_provider_algorithm_is_original_and_complete) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 7.219s\n\nOK\n",
+      "stderr_sha256": "63a43f97dbc9dc18616c6b83bc15de3694603f8b7989f064d234776577ebb37b",
+      "stdout": "",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "exit_code": 0,
+      "name": "current-and-historical-binding",
+      "stderr": "",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout": "{\"current_exact_metadata\": \"PASS\", \"historical_binding\": \"REFUSED\", \"reason\": \"Local Application ownership requires its exact explicit source selector\", \"native_acceptance\": false}\n",
+      "stdout_sha256": "c3081b839e4c1d0510a2c38d663411ca0cd84b1d69aa97aa64f04120465f79ec"
+    }
+  ],
+  "source_changes": "CURRENT_METADATA_AND_SINGLE_REVIEW_PIN_ONLY",
+  "status": "ORIGINAL_OWNERSHIP_POLICY_AND_BINDING_CONTROLS_PASS"
+}

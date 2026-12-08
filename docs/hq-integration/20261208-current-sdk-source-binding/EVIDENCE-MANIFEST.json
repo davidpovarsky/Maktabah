@@ -1,0 +1,58 @@
+{
+  "BINDING-REVIEW.json": {
+    "bytes": 4020,
+    "sha256": "2345ba5ffc98002f3423042eb7b9bb7845a31bf89a0751f6f071ed423dcc91bd"
+  },
+  "CONTROL-SCRIPT.py": {
+    "bytes": 2157,
+    "sha256": "0a7771a3afba2dcf60f377dfede25ee25872de7cd53673ed035f03bea16a7031"
+  },
+  "EXACT-METADATA-MIGRATION-SCRIPT.py": {
+    "bytes": 5949,
+    "sha256": "f3372a55ad62b71c54c9bdf6d085ccf4fa03f230000ae343c97816171aa77b84"
+  },
+  "EXACT-METADATA.patch.json": {
+    "bytes": 4035,
+    "sha256": "6cdeb65752a288c31a04dff71bd5b92054ebb753744d9bc671af267213690f00"
+  },
+  "ORIGINAL-API-REBIND-RESULT.json": {
+    "bytes": 3581,
+    "sha256": "7a31d2884d01a9db4f05c9de22b8afb38b281157802c0ad4063a3dab5faaf1c3"
+  },
+  "PREVIOUS-OWNERSHIP-HELPER.py": {
+    "bytes": 14317,
+    "sha256": "2953745547ebd9d1d9a6792bf30e6f534a8833e858e6b1ed244d25c3affba57c"
+  },
+  "PREVIOUS-OWNERSHIP-REVIEW.json": {
+    "bytes": 4489,
+    "sha256": "7d7ad30ea38fc5b4f65a36253c4514396d4d7f972662b6003961272cf946ad57"
+  },
+  "README.md": {
+    "bytes": 3972,
+    "sha256": "60d7dab92c68c528d79c23a38c12e973a8679bb002618954e9baeb9cceec9f9c"
+  },
+  "controls01/RESULT.json": {
+    "bytes": 4405,
+    "sha256": "799c7ea2669b60e3f404490818c9707c6177bb133aec01b626311d174efedfa1"
+  },
+  "controls01/current-and-historical-binding.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "controls01/current-and-historical-binding.stdout.log": {
+    "bytes": 181,
+    "sha256": "c3081b839e4c1d0510a2c38d663411ca0cd84b1d69aa97aa64f04120465f79ec"
+  },
+  "controls01/original-ownership-controls.stderr.log": {
+    "bytes": 3153,
+    "sha256": "63a43f97dbc9dc18616c6b83bc15de3694603f8b7989f064d234776577ebb37b"
+  },
+  "controls01/original-ownership-controls.stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "generate-final-source-review.py": {
+    "bytes": 6329,
+    "sha256": "7f8893b92eabb8043a8ad875cec9c50eba6e9744757410e05cd10e9f6e504be1"
+  }
+}
