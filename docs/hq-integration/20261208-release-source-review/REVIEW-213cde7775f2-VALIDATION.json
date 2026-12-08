@@ -1,0 +1,38 @@
+{
+  "added_product_rows": 1,
+  "application_trees": {
+    "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
+    "Maktabah.xcodeproj": "5c2b8aaf884b1b4baa4285e1f8bf76e5fe0ad415",
+    "Source": "7560c58b2f9cae1705f756c5fea56614cfbf3d40",
+    "Vendor": "040e49d5e20669b7bef30f9c7508275c3141759d"
+  },
+  "archive": false,
+  "at": "2026-12-08T00:05:42.568777+00:00",
+  "candidate": "213cde7775f2142b106ab2daa3a50cc52fe159a9",
+  "consumer_mutated": false,
+  "hq12_dispatcher_sha256": "96b74a71d6c11c59426b3ff2278ddcc7c44855e6c2fc51800fb4a1e6b3a2203d",
+  "hq12_retry_adapter_sha256": "8cb4c59cdc1e3152d51f60dc07b8f25f57fe9dc0bb291ef124a3d0cca6a0c744",
+  "native_test_delta": [],
+  "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
+  "native_ui_executed": false,
+  "new_component_count": 26,
+  "ordered_profile_provenance_count": 118,
+  "original_preparer_run": false,
+  "original_review": {
+    "path": "/Users/m1/builds/otz-release-provider-475cf768/REVIEW-0e44-ORIGINAL.json",
+    "sha256": "8c5bcae5eadefb9990b54d57f93a7c0963bc0dd21e108a3e564516ffb478e3ba"
+  },
+  "previous_manifest_sha256": "77a8c7ae9302e9dfecbd48e9d3df485082ec753fc56c84b9f088ea7ae74766d3",
+  "product_source_matches_latest_92ae": true,
+  "retained_product_rows": 48,
+  "schema": "otzaria.release-first-source-review-validation/1",
+  "source_provider_contract_sha256": "433712213bd9167d0e13d814c348bc72ed7a71f5eef873dd62ef9b77d4f72631",
+  "source_review": {
+    "bytes": 61114,
+    "path": "/Users/m1/builds/otz-release-provider-475cf768/REVIEW-213cde7775f2.json",
+    "sha256": "088692af06fea23e1d07ec4c7dc9fb848a0fa67757a77a01cae31e60a51dd483"
+  },
+  "status": "REVIEWED_SOURCE_READY_FOR_ORIGINAL_PREPARER",
+  "total_product_rows": 49,
+  "upload": false
+}
