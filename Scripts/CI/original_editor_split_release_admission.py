@@ -5,6 +5,8 @@ distinct real Release compiler and (when present) its bounded postbuild owner.
 It adds no compiler, resource, UI, signature or shared-ownership acceptance.
 """
 from datetime import datetime
+import hashlib
+import uuid
 import json
 from pathlib import Path
 import subprocess
@@ -16,6 +18,7 @@ PROFILE_PATH = Path(__file__).with_name('original-editor-split-release-917570b6.
 PROFILE_SHA256 = '222004cb60016dcc0f262a3a2fae8be9a9cdc04a7e4ed79e266bf25fc15cd42c'
 SCHEMA = 'otzaria.original-editor.split-release-provenance/1'
 POSTBUILD_SCHEMA = 'otzaria.original-editor.release-device-postbuild-execution/1'
+SIMULATOR_POSTBUILD_SCHEMA = 'otzaria.original-editor.release-simulator-postbuild-execution/1'
 
 
 def require(value, message):
@@ -202,6 +205,102 @@ def validate_archived_abi(values, config, heart, before):
             'native_builds_replayed': 0, 'new_sdk_or_ui_credit': False}
 
 
+def validate_simulator_postbuild_runtime(config, qualification, continuation, post, debug_owner):
+    """Bind a new actual Simulator runtime without relabelling its compiler."""
+    require(config['platform'] == 'iphonesimulator'
+            and continuation['schema'] == SIMULATOR_POSTBUILD_SCHEMA
+            and 'consumer_continuation' not in qualification
+            and 'release_consumer_execution' not in config
+            and type(post.get('runtime')) is dict,
+            'Simulator postbuild requires its exact single runtime continuation')
+    pinned = post['runtime']
+    runtime = continuation.get('runtime_execution', {})
+    compiled = qualification['execution_identity']['local_execution']
+    control = continuation['controller']
+    descriptor_sha = hashlib.sha256(
+        (json.dumps(runtime, indent=2, sort_keys=True) + '\n').encode()).hexdigest()
+    require(split.canonical(runtime) == pinned['execution']['canonical_sha256']
+            and descriptor_sha == pinned['execution']['sha256']
+            == continuation['runtime_execution_sha256']
+            and runtime.get('schema') == 'otzaria.original-editor.release-execution/1'
+            and runtime.get('repository') == config['repository']
+            and runtime.get('source_sha') == config['source_sha']
+            and runtime.get('source_tree') == compiled['source_tree']
+            and runtime.get('execution_id') == continuation['execution_id']
+            and runtime.get('execution_id') not in {config['run_id'], debug_owner['run_id']}
+            and runtime.get('control_sha') == control['sha'] == post['controller_sha']
+            and runtime.get('control_tree') == control['tree']
+            and runtime.get('control_root') == control['root']
+            and runtime.get('control_files') == control['files']
+            and runtime.get('root') == compiled['root'] == continuation['root']
+            and runtime.get('work_root') == compiled['work_root'] == continuation['work_root']
+            and runtime.get('evidence_root') == continuation['evidence_root']
+            and runtime.get('evidence_root') != compiled['evidence_root']
+            and continuation['runtime_execution_path'] ==
+                str(Path(continuation['evidence_root']) / 'release-execution.json')
+            and runtime.get('configuration') == 'Release-Anytype'
+            and runtime.get('platform') == 'iphonesimulator'
+            and runtime.get('architectures') == ['arm64']
+            and runtime.get('host') == compiled['host']
+            and runtime['host'].get('system') == 'Darwin'
+            and runtime['host'].get('architecture') == 'arm64'
+            and runtime['host'].get('hostname')
+            and runtime.get('acceptance') == 'PROVENANCE_ONLY_NOT_ACCEPTANCE'
+            and runtime.get('purpose') == 'ACTUAL_ORIGINAL_RELEASE_SIMULATOR_POSTBUILD_NOT_COMPILER'
+            and runtime.get('compiled_execution_id') == config['run_id']
+            and runtime.get('compiled_execution_sha256') == config['local_execution_sha256']
+            and runtime.get('original_inputs_sha256') == post['original_inputs_sha256']
+            and runtime.get('started_at') == continuation['started_at'],
+            'Actual Simulator runtime descriptor differs from its distinct original owner')
+    uuid_value = runtime['execution_id']
+    require(uuid_value.startswith('local-')
+            and str(uuid.UUID(uuid_value[6:])) == uuid_value[6:],
+            'Actual Simulator continuation UUID is malformed')
+    preflight = qualification.get('preflight', {})
+    require(split.canonical(preflight) == pinned['preflight_canonical_sha256']
+            and preflight.get('status') == 'PREFLIGHT_PASS_UI_NOT_RUN'
+            and preflight.get('platform') == 'iphonesimulator'
+            and {k: preflight.get(k) for k in ('source_sha', 'run_id', 'run_attempt')} ==
+                {'source_sha': config['source_sha'], 'run_id': uuid_value, 'run_attempt': '1'}
+            and all(preflight.get(k) == qualification.get(k) for k in ('xcode', 'swift', 'sdk')),
+            'Actual Simulator preflight does not belong to its runtime continuation')
+    selected = preflight.get('selected', {}).get('ipad', {})
+    udid = selected.get('udid', '')
+    require(isinstance(udid, str) and str(uuid.UUID(udid)).upper() == udid.upper()
+            and udid != pinned['original_compiler_simulator_udid']
+            and selected.get('name') == 'OriginalEditor-Release-' + uuid_value + '-ipad',
+            'Simulator continuation reused or renamed another owner device')
+    capture = qualification.get('capture_identity', {})
+    require(split.canonical(capture) == pinned['capture_canonical_sha256']
+            and capture.get('schema') == 'otzaria.original-editor.release-capture-identity/1'
+            and capture.get('release_execution_id') == uuid_value
+            and capture.get('release_execution_sha256') == descriptor_sha
+            and capture.get('descriptor') ==
+                str(Path(continuation['evidence_root']) / 'release-capture-local-execution.json')
+            and capture.get('original_debug_execution_id') == debug_owner['run_id']
+            and capture.get('original_debug_execution_sha256') == debug_owner['local_execution_sha256']
+            and capture.get('scope') == 'actual_resource_runs_only'
+            and capture.get('acceptance') == 'PROVENANCE_ONLY_NOT_ACCEPTANCE',
+            'Actual original capture identity replaced the runtime or qualified Debug owner')
+    cleanup = qualification.get('owned_simulator_cleanup', {})
+    require(split.canonical(cleanup) == pinned['cleanup_canonical_sha256']
+            and cleanup == {'status': 'PASS', 'udid': udid, 'name': selected['name'],
+                            'owned_simulator_removed': True},
+            'Actual Simulator continuation did not clean up its own exact device')
+    started = datetime.fromisoformat(runtime['started_at'])
+    compiled_started = datetime.fromisoformat(compiled['started_at'])
+    finished = datetime.fromisoformat(qualification['finished_at'])
+    require(started.tzinfo is not None and compiled_started.tzinfo is not None
+            and finished.tzinfo is not None and finished >= started >= compiled_started,
+            'Actual compiler and Simulator runtime execution ordering differs')
+    return {'schema': SIMULATOR_POSTBUILD_SCHEMA,
+            'execution_id': uuid_value, 'controller_sha': post['controller_sha'],
+            'execution_sha256': descriptor_sha, 'owned_simulator_udid': udid,
+            'capture_canonical_sha256': pinned['capture_canonical_sha256'],
+            'cleanup_canonical_sha256': pinned['cleanup_canonical_sha256'],
+            'compiler_execution_id': config['run_id'],
+            'scope': 'ACTUAL_ORIGINAL_SIMULATOR_POSTBUILD_IDENTITY_ONLY'}
+
 def validate_controls(config, qualification, before):
     p, debug, variant = validate_configuration(config)
     require(split.canonical(qualification) == variant['qualification']['canonical_sha256']
@@ -234,9 +333,11 @@ def validate_controls(config, qualification, before):
                 'Unreviewed Release continuation')
         return result, None
     continuation = config['release_postbuild_execution']
+    post_schema = (SIMULATOR_POSTBUILD_SCHEMA if config['platform'] == 'iphonesimulator'
+                   else POSTBUILD_SCHEMA)
     require(continuation == qualification.get('resumed_from')
             and split.canonical(continuation) == post['canonical_sha256']
-            and continuation['schema'] == POSTBUILD_SCHEMA
+            and continuation['schema'] == post_schema
             and continuation['source_sha'] == SOURCE
             and continuation['compiled_owner'] == qualification['execution_identity']
             and continuation['compiled_control']['sha'] == config['control_sha']
@@ -260,7 +361,7 @@ def validate_controls(config, qualification, before):
     finished = datetime.fromisoformat(qualification['finished_at'])
     require(started.tzinfo is not None and finished.tzinfo is not None and finished >= started,
             'Actual Release postbuild did not finish after its own start')
-    proof = {'schema': POSTBUILD_SCHEMA,
+    proof = {'schema': post_schema,
              'compiler_control_sha': config['control_sha'],
              'compiler_execution_id': config['run_id'],
              'controller_sha': post['controller_sha'],
@@ -268,6 +369,9 @@ def validate_controls(config, qualification, before):
              'original_inputs_sha256': post['original_inputs_sha256'],
              'new_framework_builds': 0,
              'scope': 'ACTUAL_ORIGINAL_RELEASE_POSTBUILD_PROVENANCE_ONLY'}
+    if config['platform'] == 'iphonesimulator':
+        proof['runtime_provenance'] = validate_simulator_postbuild_runtime(
+            config, qualification, continuation, post, owner)
     consumer = variant.get('consumer_continuation')
     if consumer is None:
         require('consumer_continuation' not in qualification and 'release_consumer_execution' not in config,
