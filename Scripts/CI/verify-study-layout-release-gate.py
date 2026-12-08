@@ -183,18 +183,59 @@ def verify(args):
                 "original_release_gate_sha256": gate.digest(args.original_gate)}
 
 
+def verify_local(args):
+    """Consume the original local full Release and the same complete Study gate."""
+    provenance = gate.local_owned(ROOT, args.local_provenance)
+    gate.require(provenance.name == "RESULT.json" and provenance.parent.name == "evidence",
+                 "Local Study requires its original in-place producer result")
+    gate.local_study_base(ROOT, provenance.parent, "evidence")
+    gate.require(gate.digest(provenance) == args.local_provenance_sha256,
+                 "Pin the exact completed local Study result")
+    result = gate.read(provenance.parent, "RESULT.json")
+    producer = result.get("local_producer", {})
+    record = producer["parent_provenance"]
+    parent = gate.local_release_parent(ROOT, record["path"], record["sha256"])
+    gate.require(parent["provenance"] == record and parent["source"]["checkout_sha"] == args.expected_sha,
+                 "Study parent belongs to another exact Release candidate")
+    previous = json.loads(args.original_gate.read_bytes())
+    gate.require(previous == {"distribution_started": False, **parent["verified"]},
+                 "The original complete local Release gate must pass first for this exact parent")
+    verified = gate.verify_evidence(provenance.parent, parent["source"], None, local_parent=parent)
+    return {**verified, "local_provenance": gate.local_record(ROOT, provenance),
+            "parent_provenance": parent["provenance"],
+            "original_release_gate_sha256": gate.digest(args.original_gate)}
+
+
 def main():
     parser = argparse.ArgumentParser(__doc__)
-    parser.add_argument("--run", required=True, type=int)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--run", type=int)
+    mode.add_argument("--local-provenance", type=Path)
+    parser.add_argument("--local-provenance-sha256")
     parser.add_argument("--expected-sha", required=True)
     parser.add_argument("--original-gate", required=True, type=Path)
     parser.add_argument("--out", required=True, type=Path)
     args = parser.parse_args()
+    if args.local_provenance:
+        if not args.local_provenance_sha256 or not gate.re.fullmatch(r"[a-f0-9]{64}", args.local_provenance_sha256):
+            parser.error("Pin the actual local Study result digest")
+        if args.out.exists() or args.out.is_symlink():
+            parser.error("Preserve the previous local Study gate receipt")
+        original = gate.local_api(ROOT, "verify-runtime27-release-gate.py")
+        sealed = [ROOT / base for base in original["LOCAL_EVIDENCE_ROOTS"] + original["LOCAL_PRODUCT_ROOTS"]]
+        sealed.append((ROOT / args.local_provenance).resolve().parent.parent)
+        if any(args.out.resolve().is_relative_to(path.resolve()) for path in sealed):
+            parser.error("Keep gate outputs outside both sealed local evidence/product owners")
+    elif args.local_provenance_sha256:
+        parser.error("Local result digest requires the explicit local route")
     report = {"status": "FAIL", "scope": "ADDITIONAL_STUDY22_AND_ORIGINAL_EMBEDDED_OBSERVER",
               "original_release114_replaced": False}
     try:
-        gate.require(args.run > 0, "Missing actual acceptance run")
-        report.update(verify(args))
+        if args.local_provenance:
+            report.update(verify_local(args))
+        else:
+            gate.require(args.run > 0, "Missing actual acceptance run")
+            report.update(verify(args))
         return 0
     except (ValueError, OSError, KeyError, TypeError, subprocess.SubprocessError) as error:
         report["error"] = type(error).__name__ + ": " + str(error)

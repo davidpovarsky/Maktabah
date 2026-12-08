@@ -5,14 +5,19 @@ changes provider text, infers a passed case, or substitutes portable controls fo
 Apple execution. Its test-only callers are kept outside the release CLI.
 """
 from datetime import datetime, timezone
+from contextlib import redirect_stdout
 import hashlib
+import io
 import json
+import os
 from pathlib import Path, PurePosixPath
 import plistlib
 import re
 import runpy
 import stat
 import subprocess
+import tempfile
+from types import SimpleNamespace
 import unicodedata
 import uuid
 import zipfile
@@ -86,6 +91,7 @@ RPCS = {
 MAX_FILE = 20_000_000
 MAX_CORE_ARCHIVE = 512 * 1024**2
 MAX_CORE_EXPANDED = 1024**3
+LOCAL_STUDY_KIND = "LOCAL_MAC_STUDY22"
 
 
 def require(value, message):
@@ -716,6 +722,12 @@ def verify_build_binding(root, source, run, result, producer_jobs, imported_asse
     original = observer.get("original_app_and_ui_before")
     require(original and original == observer.get("original_app_and_ui_after"), "Observer build changed original app/UI")
     test_runs = observer.get("test_runs", {})
+    verify_test_products(root, products, test_runs, original)
+    return observer, context
+
+
+def verify_test_products(root, products, test_runs, original):
+    """The same actual app/UI/native products are required in both executions."""
     require(set(test_runs) == {"ui", "observer"}, "Both genuine schemes must have actual test products")
     ui_path = test_runs["ui"]["path"]
     prefixes = ("build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app",
@@ -753,28 +765,291 @@ def verify_build_binding(root, source, run, result, producer_jobs, imported_asse
             relative(resolved)
             require(any(p["path"] == resolved and p["kind"] == "directory" for p in products),
                     "Original observer test bundle is absent from admitted products")
-    return observer, context
+
+
+def local_api(repository, name):
+    require(unchanged_source_file(repository, "Scripts/CI/" + name),
+            "Modified original local release helper: " + name)
+    return runpy.run_path(str(Path(repository) / "Scripts/CI" / name))
+
+
+def local_owned(repository, path):
+    repository = Path(repository).resolve(strict=True)
+    path = Path(path)
+    path = path if path.is_absolute() else repository / relative(path.as_posix())
+    require(path.is_relative_to(repository) and path.resolve(strict=True) == path and not path.is_symlink(),
+            "Missing or aliased local Study input")
+    relative(path.relative_to(repository).as_posix())
+    return path
+
+
+def local_record(repository, path):
+    """Use streaming records for real products/raw evidence, including empty logs."""
+    path = local_owned(repository, path)
+    require(path.is_file(), "Local Study record is not a regular file")
+    return {"path": path.relative_to(Path(repository).resolve()).as_posix(),
+            "bytes": path.stat().st_size, "sha256": digest(path)}
+
+
+def local_release_parent(repository, provenance_path, provenance_sha256):
+    """Authenticate the original complete in-place local Release, never a CI ID."""
+    repository = Path(repository).resolve(strict=True)
+    require(os.getuid() == 501 and os.geteuid() == 501, "Local Study requires the original m1 execution user")
+    require(not any(os.environ.get(key) for key in
+                    ("GITHUB_RUN_ID", "GITHUB_RUN_ATTEMPT", "GITHUB_SHA", "GITHUB_JOB",
+                     "ORIGINAL_EDITOR_HOSTED_ROUTES", "ORIGINAL_EDITOR_HOSTED_ADMISSION"))
+            and os.environ.get("GITHUB_ACTIONS") != "true", "Local Study cannot inherit hosted execution selectors")
+    source = source_identity(repository)
+    original = local_api(repository, "verify-runtime27-release-gate.py")
+    path = local_owned(repository, provenance_path)
+    verified = original["verify_local_release"](repository, path, provenance_sha256, source["checkout_sha"])
+    receipt = json.loads(path.read_bytes())
+    context = original["read_local_release_context"](repository, expected_record=receipt["context"])
+    require(context["identity"]["uid"] == 501, "Parent Release belongs to another local user")
+    return {"repository": str(repository), "provenance": local_record(repository, path),
+            "execution_id": context["execution_id"], "identity": context["identity"],
+            "context": receipt["context"], "completed_at": receipt["completed_at"],
+            "hosted_context": {**context["identity"], "local_execution_id": context["execution_id"],
+                               "local_context": receipt["context"]},
+            "products": receipt["products"], "evidence": receipt["evidence"],
+            "source": source, "verified": verified}
+
+
+def local_product_inventory(repository):
+    return local_api(repository, "verify-runtime27-release-gate.py")["local_inventory"](
+        Path(repository).resolve(strict=True), products=True)
+
+
+def local_sealed_record(repository, parent, path):
+    row = local_record(repository, path)
+    members = [p for p in parent["evidence"] if p["path"] == row["path"]]
+    actual = Path(repository) / row["path"]
+    require(len(members) == 1 and members[0]["kind"] == "file"
+            and {k: members[0][k] for k in row} == row
+            and members[0]["mode"] == stat.S_IMODE(actual.stat().st_mode)
+            and members[0]["mtime_ns"] == actual.stat().st_mtime_ns,
+            "Study input is not the exact sealed parent evidence: " + row["path"])
+    return row
+
+
+def local_build_binding(repository, parent):
+    """Reuse the actual native observer and sealed SDK proof without rewriting it."""
+    repository = Path(repository).resolve(strict=True)
+    require(parent["repository"] == str(repository)
+            and local_record(repository, parent["provenance"]["path"]) == parent["provenance"],
+            "Local parent envelope changed")
+    products = local_product_inventory(repository)
+    require(products == parent["products"], "Actual local Release products changed")
+    build_path = "build/hq-stage2/result.json"
+    hosted_path = "build/artifacts/runtime27-hosted/hosted-build-receipt.json"
+    result_path = "build/artifacts/runtime27-hosted/RESULT.json"
+    original_build = local_sealed_record(repository, parent, build_path)
+    hosted_build = local_sealed_record(repository, parent, hosted_path)
+    hosted_result = local_sealed_record(repository, parent, result_path)
+    build = read(repository, build_path)
+    producer = local_api(repository, "study-layout-native.py")
+    runs = producer["original_test_runs"](repository / "build/DerivedData/Build/Products")
+    test_runs = {key: local_record(repository, path) for key, path in runs.items()}
+    hosted = local_api(repository, "runtime27-hosted-source-inputs.py")
+    observer = hosted["local_shared_settings_binding"](
+        repository, parent["hosted_context"], read(repository, hosted_path), runs["observer"])
+    # verify(after_ui=True) writes original SDK evidence. It must not run again
+    # after the complete parent's immutable product/evidence seal.
+    routes = local_api(repository, "original_editor_sdk_routes.py")
+    route_path = "build/hq-stage2/original-editor-routes.json"
+    route_record = local_sealed_record(repository, parent, route_path)
+    require(route_record["sha256"] == build["original_editor_routes"]["sha256"], "Original SDK route binding differs")
+    row, admitted = routes["admitted_route"](repository, route_path, route_record["sha256"], "Debug", "iphonesimulator")
+    routes["sdk_api"](repository)["require_unchanged"](repository, admitted)
+    admission = local_sealed_record(repository, parent, row["path"])
+    require(admission["sha256"] == row["sha256"], "Original SDK admission binding differs")
+    embedding_path = relative(row["evidence"] + "/app-embedding.json")
+    after_path = relative(row["evidence"] + "/after-ui-built-app-distribution-verification.json")
+    embedding_record = local_sealed_record(repository, parent, embedding_path)
+    after_record = local_sealed_record(repository, parent, after_path)
+    embedding, after = read(repository, embedding_path), read(repository, after_path)
+    app = repository / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
+    require(embedding.get("status") == "EXACT_PRODUCTS_PRESENT" and embedding.get("overwritten_products") == 0
+            and embedding.get("codesign_on_copy") is False and embedding.get("remove_headers_on_copy") is False
+            and embedding.get("target") == str(app), "Parent SDK embedding targets another product")
+    require(after == {"status": "EXACT_ORIGINAL_DISTRIBUTION_EMBEDDED",
+                     "dynamic_frameworks": admitted["dynamic_frameworks"], "resource_bundles": admitted["resource_bundles"],
+                     "native_editor_ui_tests": 0, "production_or_device_qualification": False},
+            "Missing original sealed SDK after-UI proof")
+    return {"parent_provenance": parent["provenance"], "original_build": original_build,
+            "hosted_build": hosted_build, "hosted_result": hosted_result, "test_runs": test_runs,
+            "products": products, "observer_binding": observer, "sdk_routes": route_record,
+            "sdk_admission": admission, "sdk_embedding": embedding_record, "sdk_after_ui": after_record}
+
+
+def local_study_base(repository, path, child):
+    repository = Path(repository).resolve(strict=True)
+    path = local_owned(repository, path)
+    name = path.relative_to(repository).as_posix()
+    require(re.fullmatch(r"build/study-layout-local[0-9]{2,}/" + re.escape(child), name) is not None,
+            "Local Study output is not a separate owned directory")
+    return path.parent
+
+
+def local_source_binding(repository, parent, archive_path, archive_sha256,
+                         source_oracle_relative, source_embedded_relative, extracted_source_root):
+    """Replay only the original pure packaging of sealed provider observations."""
+    repository = Path(repository).resolve(strict=True)
+    archive = local_owned(repository, archive_path)
+    base = local_study_base(repository, archive, "original-source-package.zip")
+    extracted = local_owned(repository, extracted_source_root)
+    require(extracted == base / "evidence/source" and extracted.is_dir(), "Original package was extracted elsewhere")
+    archive_record = local_record(repository, archive)
+    require(0 < archive_record["bytes"] <= MAX_CORE_ARCHIVE
+            and re.fullmatch(r"[a-f0-9]{64}", archive_sha256 or "")
+            and archive_record["sha256"] == archive_sha256, "Retained original package digest differs")
+    oracle = local_owned(repository, relative(source_oracle_relative))
+    embedded = local_owned(repository, relative(source_embedded_relative))
+    require(embedded.is_dir(), "Missing original embedded observation directory")
+    inputs = {source_oracle_relative: local_sealed_record(repository, parent, oracle)}
+    oracle_value = json.loads(oracle.read_bytes())
+    for case in oracle_value["cases"]:
+        for witness in case["evidence"]:
+            path = oracle.parent / relative(witness["relativePath"], flat=True)
+            observed = local_sealed_record(repository, parent, path)
+            require(observed["bytes"] == witness["bytes"] and observed["sha256"] == witness["sha256"],
+                    "Original provider witness differs from sealed parent")
+            inputs[observed["path"]] = observed
+    for item in inventory(embedded, exclude=()):
+        observed = local_sealed_record(repository, parent, embedded / item["path"])
+        inputs[observed["path"]] = observed
+    package = verify_input_package(extracted, parent["source"])
+    members = inventory(extracted, exclude=())
+    with tempfile.TemporaryDirectory(prefix="study-local-source-", dir=repository / "build") as directory:
+        directory = Path(directory)
+        restored = directory / "restored"
+        extract_archive(archive, restored, flat=True)
+        require(inventory(restored, exclude=()) == members, "Source archive and extracted original members differ")
+        producer = local_api(repository, "study-layout-native.py")
+        expected = directory / "original-package"
+        with redirect_stdout(io.StringIO()):
+            require(producer["package_inputs"](SimpleNamespace(oracle=str(oracle), embedded=str(embedded),
+                                                               output=str(expected))) == 0,
+                    "Original source packaging did not complete")
+        require(inventory(expected, exclude=()) == members, "Package differs from actual sealed original provider inputs")
+    return {"kind": "LOCAL_SEALED_ORIGINAL_SOURCE_PACKAGE", "parent_provenance": parent["provenance"],
+            "archive": archive_record, "source_oracle": source_oracle_relative,
+            "source_embedded": source_embedded_relative, "inputs": [inputs[key] for key in sorted(inputs)],
+            "files": members, "source_trees": package["source_trees"], "embedded_payloads": package["embedded_payloads"]}
+
+
+def local_raw_binding(repository, raw_root, supplemental_roots=()):
+    repository = Path(repository).resolve(strict=True)
+    raw = local_owned(repository, raw_root)
+    base = local_study_base(repository, raw, "raw")
+    roots = [raw, *[local_owned(repository, path) for path in supplemental_roots]]
+    require(roots == [raw, base / "fixture-work"] and all(path.is_dir() for path in roots),
+            "Local raw seal must include the exact raw and isolated fixture work directories")
+    require(not list(raw.glob("shutdown-*.json")), "Original owned-device cleanup failed")
+    names = [path.relative_to(repository).as_posix() for path in roots]
+    def validate(name):
+        relative(name)
+        require(any(name == prefix or name.startswith(prefix + "/") for prefix in names),
+                "Raw member leaves its original local Study owner")
+        return PurePosixPath(name)
+    handoff = local_api(repository, "runtime27_release_handoff.py")
+    rows = []
+    for root in roots:
+        for path in [root, *sorted(root.rglob("*"))]:
+            require(not path.is_symlink(), "Local raw evidence contains an alias")
+            rows.append(handoff["member_record"](repository, path, path_validator=validate))
+    rows.sort(key=lambda row: row["path"])
+    require(len({row["path"].casefold() for row in rows}) == len(rows), "Colliding local raw members")
+    return {"roots": names, "members": rows, "sha256": sha(canonical(rows))}
+
+
+def verify_local_fixture_binding(root, result):
+    """Bind the original fixture's cwd output and device marker to carried proof."""
+    root = Path(root)
+    for role, label in (("ipad", "13"), ("iphone", "phone")):
+        original = root.parent / "fixture-work" / role
+        name = "build/artifacts/miniTest10-native-fixture-install-" + label + ".json"
+        require(file_bytes(root, role + "/fixture.json") == file_bytes(original, name),
+                "Carried fixture differs from the actual isolated original fixture output")
+        marker = file_bytes(original, "sim_udid.txt").decode("utf-8")
+        require(marker == result["executions"][role]["device"]["udid"],
+                "Original fixture device marker differs from actual native execution")
+
+
+def verify_local_producer(root, source, result, parent, *, now=None):
+    repository = Path(parent["repository"])
+    base = local_study_base(repository, root, "evidence")
+    producer = result.get("local_producer", {})
+    require(not any(key in result for key in ("producer", "raw_artifact", "runner_route_observation")),
+            "Local Study contains invented hosted identity")
+    require(set(producer) == {"kind", "execution_id", "producer_pid", "parent_execution_id", "parent_provenance", "identity"}
+            and producer["kind"] == LOCAL_STUDY_KIND and type(producer["producer_pid"]) is int
+            and producer["producer_pid"] > 0 and str(uuid.UUID(producer["execution_id"])) == producer["execution_id"]
+            and uuid.UUID(producer["execution_id"]).version == 4
+            and producer["execution_id"] != parent["execution_id"]
+            and producer["parent_execution_id"] == parent["execution_id"]
+            and producer["parent_provenance"] == parent["provenance"] and producer["identity"] == parent["identity"]
+            and source == parent["source"], "Local Study producer/parent/source identity differs")
+    completed = timestamp(result["completed_at"])
+    current = now or datetime.now(timezone.utc)
+    require(timestamp(parent["completed_at"]) <= timestamp(result["started_at"]) <= completed <= current
+            and (current - completed).total_seconds() <= 24 * 3600, "Local Study execution time is stale/outside its parent")
+    require(result.get("local_raw") == local_raw_binding(repository, base / "raw", (base / "fixture-work",)),
+            "Local native raw/fixture evidence changed")
+    verify_local_fixture_binding(root, result)
+
+
+def verify_local_build_binding(root, result, parent):
+    repository = Path(parent["repository"])
+    binding = local_build_binding(repository, parent)
+    require(read(root, "build/local-build-binding.json") == binding
+            and result.get("original_product_verification") == binding
+            and result.get("products_before") == binding["products"] == result.get("products_after"),
+            "Study did not reuse the complete sealed local products/SDK")
+    original = file_bytes(root, "build/original-build.json")
+    require(len(original) == binding["original_build"]["bytes"]
+            and sha(original) == binding["original_build"]["sha256"], "Retained local build receipt changed")
+    prefixes = ("build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app",
+                "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah-iOSUITests-Runner.app")
+    selected = [p for p in binding["products"] if p["path"] == binding["test_runs"]["ui"]["path"]
+                or any(p["path"] == k or p["path"].startswith(k + "/") for k in prefixes)]
+    verify_test_products(root, binding["products"], binding["test_runs"], selected)
+    proof = read(root, "source-local.json")
+    source = local_source_binding(repository, parent, proof["archive"]["path"], proof["archive"]["sha256"],
+                                 proof["source_oracle"], proof["source_embedded"], Path(root) / "source")
+    require(proof == source, "Local source package binding changed")
+    return binding, parent["hosted_context"], source
 
 
 def verify_evidence(root, source, run, *, raw_artifact=None, native_pending=False, producer_jobs=None,
-                    imported_assets=None, source_asset=None):
+                    imported_assets=None, source_asset=None, local_parent=None):
     root = Path(root)
     result = read(root, "RESULT.json")
     expected_status = "NATIVE_EXECUTION_PASS_PENDING_ARTIFACT" if native_pending else "STUDY_LAYOUT_ACCEPTANCE_PASS"
+    if local_parent is not None:
+        require(run is None and raw_artifact is None and producer_jobs is None
+                and imported_assets is None and source_asset is None, "Local Study cannot mix hosted transport predicates")
+        expected_status = "NATIVE_EXECUTION_PASS_PENDING_LOCAL_SEAL" if native_pending else "LOCAL_STUDY_LAYOUT_ACCEPTANCE_PASS"
     require(result.get("schema") == SCHEMA and result.get("status") == expected_status, "Study evidence is incomplete/failed")
     require(result.get("source") == source, "Study source/test/driver binding differs")
-    require(result.get("producer") == {"repository": REPOSITORY, "workflow": WORKFLOW,
-            "run_id": run["id"], "run_attempt": run["run_attempt"], "checkout_sha": run["head_sha"]},
-            "Study producer is another workflow/source/attempt")
     require(result.get("files") == inventory(root), "Study evidence files changed or are missing")
-    require(timestamp(run["created_at"]) <= timestamp(result["started_at"])
-            <= timestamp(result["completed_at"]) <= timestamp(run["updated_at"]), "Study execution time is outside its run")
+    if local_parent is None:
+        require(result.get("producer") == {"repository": REPOSITORY, "workflow": WORKFLOW,
+                "run_id": run["id"], "run_attempt": run["run_attempt"], "checkout_sha": run["head_sha"]},
+                "Study producer is another workflow/source/attempt")
+        require(timestamp(run["created_at"]) <= timestamp(result["started_at"])
+                <= timestamp(result["completed_at"]) <= timestamp(run["updated_at"]), "Study execution time is outside its run")
+    else:
+        verify_local_producer(root, source, result, local_parent)
     build = read(root, "build/original-build.json")
     require(build.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS" and build.get("checkout_sha") == source["checkout_sha"]
             and build.get("application_trees") == {p: source["trees"][p] for p in ("Source", "Vendor", "Maktabah.xcodeproj")},
             "No exact admitted original app build")
-    observer_build, build_context = verify_build_binding(root, source, run, result, producer_jobs, imported_assets)
-    descriptor = verify_source_asset_binding(root, source_asset, native_pending=native_pending)
+    if local_parent is None:
+        observer_build, build_context = verify_build_binding(root, source, run, result, producer_jobs, imported_assets)
+        descriptor = verify_source_asset_binding(root, source_asset, native_pending=native_pending)
+    else:
+        observer_build, build_context, descriptor = verify_local_build_binding(root, result, local_parent)
     package = verify_input_package(root / "source", source)
     require(result.get("oracle") == package["oracle"], "UI execution used another source oracle")
     actual = verify_observation(root / "observer")
@@ -821,11 +1096,14 @@ def verify_evidence(root, source, run, *, raw_artifact=None, native_pending=Fals
     require(executions["observer"]["device"]["udid"] == executions["ipad"]["device"]["udid"]
             != executions["iphone"]["device"]["udid"], "Study device ownership aliases")
     verify_study_interactions(root, source, result, package, executions["ipad"]["device"], guard)
-    if not native_pending:
+    if not native_pending and local_parent is None:
         require(raw_artifact is not None, "Missing actual native raw artifact")
         verify_artifact_metadata(raw_artifact, run, RAW_ARTIFACT, result.get("raw_artifact"))
+    identity = ({"acceptance_run": run["id"], "run_attempt": run["run_attempt"]} if local_parent is None else
+                {"provenance_kind": LOCAL_STUDY_KIND, "execution_id": result["local_producer"]["execution_id"],
+                 "parent_execution_id": local_parent["execution_id"]})
     return {"status": "STUDY_LAYOUT_RELEASE_GATE_PASS", "checkout_sha": source["checkout_sha"],
-            "acceptance_run": run["id"], "run_attempt": run["run_attempt"], "required_ui_passed": len(PAD) + len(PHONE),
+            **identity, "required_ui_passed": len(PAD) + len(PHONE),
             "same_book_provider_cases_passed": len(TAB_CASES), "actual_study_speech_provider_cases_passed": len(SPEECH_CASES),
             "keyboard_scope": "ORIGINAL_HID_ESCAPE_RETURN_NOT_FULL_KEYBOARD_TRAVERSAL",
             "separate_original_observer_passed": 1, "failed": 0, "skipped": 0,

@@ -1,0 +1,18 @@
+test_failed_shutdown_cannot_be_hidden_by_resealing_raw_inventory (__main__.LocalEnvelopeControls.test_failed_shutdown_cannot_be_hidden_by_resealing_raw_inventory) ... ok
+test_local_output_cannot_alias_or_overwrite_parent_roots (__main__.LocalEnvelopeControls.test_local_output_cannot_alias_or_overwrite_parent_roots) ... ok
+test_raw_alias_and_foreign_fixture_owner_are_rejected (__main__.LocalEnvelopeControls.test_raw_alias_and_foreign_fixture_owner_are_rejected) ... ok
+test_raw_and_fixture_byte_tampering_is_rejected (__main__.LocalEnvelopeControls.test_raw_and_fixture_byte_tampering_is_rejected) ... ok
+test_real_file_inventory_accepts_empty_native_stderr_without_native_credit (__main__.LocalEnvelopeControls.test_real_file_inventory_accepts_empty_native_stderr_without_native_credit) ... ok
+test_stale_and_before_parent_execution_are_rejected (__main__.LocalEnvelopeControls.test_stale_and_before_parent_execution_are_rejected) ... ok
+test_wrong_parent_machine_uuid_pid_and_invented_workflow_are_rejected (__main__.LocalEnvelopeControls.test_wrong_parent_machine_uuid_pid_and_invented_workflow_are_rejected) ... ok
+test_exact_parent_is_delegated_to_original_full_verifier_and_failure_propagates (__main__.LocalParentControls.test_exact_parent_is_delegated_to_original_full_verifier_and_failure_propagates) ... ok
+test_sealed_provider_bytes_and_mtime_both_bind_original_parent (__main__.LocalParentControls.test_sealed_provider_bytes_and_mtime_both_bind_original_parent) ... ok
+test_archive_cannot_claim_unrelated_extracted_members (__main__.LocalSourceControls.test_archive_cannot_claim_unrelated_extracted_members) ... ok
+test_different_resealed_oracle_rejected_by_original_packaging_reproduction (__main__.LocalSourceControls.test_different_resealed_oracle_rejected_by_original_packaging_reproduction) ... ok
+test_mutated_original_provider_rejected_without_trusting_new_package_hash (__main__.LocalSourceControls.test_mutated_original_provider_rejected_without_trusting_new_package_hash) ... ok
+test_original_pure_package_roundtrip_accepts_only_same_sealed_bytes (__main__.LocalSourceControls.test_original_pure_package_roundtrip_accepts_only_same_sealed_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 3.585s
+
+OK
