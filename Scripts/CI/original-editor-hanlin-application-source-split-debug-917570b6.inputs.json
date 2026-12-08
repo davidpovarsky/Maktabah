@@ -1,0 +1,52 @@
+{
+  "application": {
+    "contract": {
+      "path": "Scripts/CI/hanlin-application-sdk15.inputs.json",
+      "sha256": "c5fed3fce2c0f3b5c2beda6aade8bac7eb53d0d88b99673be374d94e28834220"
+    },
+    "profileQualificationSHA256": "6ac76942608543bd1e77b728255d2278dd074fe84d235a09fdbaa8440be1c718",
+    "revision": "284b54803ab9708526cb19afcd5b89f36b72b141",
+    "schema": "maktabah-hanlin-original-application-package-graph-v1",
+    "selector": "package-graph-sdk15-v1",
+    "tree": "f7c708e596465c387c654a63b8a31ade3d83c01a",
+    "vendorReview": {
+      "manifest": "Scripts/CI/reviewed-current-native15-vendor.inputs.json",
+      "sha256": "427b9af50657f447423e49e05f3e746904f681f08ebf6f2026e4157e9009eaf4"
+    }
+  },
+  "applicationProofSHA256": "b3116d574ad6344fae391006c625f847a088c512a613b14219be8510f6020085",
+  "bindingStatus": "BOUND_ORIGINAL_SHARED_APPLICATION_SOURCE",
+  "compiledSourceInventory": {
+    "canonical_sha256": "a1febcecf24a6e819532e09277221d16f8e6331f1b1f6009bf95649c901600f2",
+    "files": 24444
+  },
+  "consumerAPI": {
+    "path": "Scripts/CI/runtime27_hanlin_source.py",
+    "sha256": "a5b145e733d0e0574b9b630e43637413e5cd4e17acc48285d216c7b67b0a2331"
+  },
+  "mode": "application-v1",
+  "nativeAcceptance": false,
+  "originalPackageLockSHA256": "d3010d548a4bbffc77331a50bf33ce48bfa20f05b04c9caef1b75fea94e04d97",
+  "producer": {
+    "archive_sha256": "a0e73a5fc5f7b7b574e7fbe0ae5399b8ae191e3450b027cd3126ebdc7fe51306",
+    "clang_manifest_sha256": "d3648a38ed83cb9a1acdd924ee2c300dcd184aae6361d29fd6ae06575a2de00a",
+    "configuration": "Debug",
+    "distribution_manifest_sha256": "66c2e427124c4b45d695a5d2a27bd5435d771276e5d7a60c06f169084b168975",
+    "hanlin_revision": "284b54803ab9708526cb19afcd5b89f36b72b141",
+    "hanlin_source_sha256": "3068d883b91cbcd3b9cd707ef0edd43798f8d66c27916f2d515c0ab0830106bd",
+    "original_source_sha256": "d16342c08af3058229997e664cc4e446b54989a066c955b2ec5f06b34ec0c8bd",
+    "platform": "iphonesimulator",
+    "producer_kind": "local-mac",
+    "qualification_sha256": "74a8b34e2408fd607ca97ba1adc694eec8788cce178ea8019b7049bf8d234830",
+    "repository": "davidpovarsky/anytype-swift",
+    "run_attempt": "1",
+    "run_id": "local-ee2fdc2e-75c0-4631-8535-a05bed8266fc",
+    "source_sha": "917570b6e00a86235f62261ea31e4f0277f0a42d",
+    "source_tree": "e282a59cc3e45ca257edd743e1b0209960f7b769",
+    "swift_ai_revision": "abf0921c6e89e6521cc2b510ff11016b45a0ef08"
+  },
+  "producerOwnershipSHA256": "92c6c71a0ff1c3cb07f16e5c2abf384420a29062f461b0339c1201390a5fd63b",
+  "remainingBindings": [],
+  "schema": "otzaria.shared-editor-hanlin-application-source/1",
+  "scope": "EXACT_COMPLETE_APPLICATION_PROOF_AND_ORIGINAL_SHARED_COMPILED_SOURCE"
+}

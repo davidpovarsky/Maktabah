@@ -1,0 +1,38 @@
+{
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_split_admission.py"
+      ],
+      "finished_at": "2026-12-08T19:31:56.491506+00:00",
+      "returncode": 0,
+      "started_at": "2026-12-08T19:31:55.319528+00:00",
+      "stderr_sha256": "d6fc6a055c98830bad08df5a21d88d5639ad51a1fcb2eba120281a8f8e3d8899",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "t_replace_debug_controller (__main__.SplitDebugAdmissionTests.test_new_release_controller_cannot_replace_debug_controller) ... ok\ntest_original_compiler_status_cannot_be_relabelled (__main__.SplitDebugAdmissionTests.test_original_compiler_status_cannot_be_relabelled) ... ok\ntest_original_source_observation_changed (__main__.SplitDebugAdmissionTests.test_original_source_observation_changed) ... ok\ntest_receipt_file_bytes_changed (__main__.SplitDebugAdmissionTests.test_receipt_file_bytes_changed) ... ok\ntest_release_is_not_debug (__main__.SplitDebugAdmissionTests.test_release_is_not_debug) ... ok\ntest_replaced_native_abi_receipt (__main__.SplitDebugAdmissionTests.test_replaced_native_abi_receipt) ... ok\ntest_synthetic_postbuild_fields_rejected (__main__.SplitDebugAdmissionTests.test_synthetic_postbuild_fields_rejected) ... ok\ntest_wrong_native_source (__main__.SplitDebugAdmissionTests.test_wrong_native_source) ... ok\ntest_wrong_qualification (__main__.SplitDebugAdmissionTests.test_wrong_qualification) ... ok\ntest_wrong_source (__main__.SplitDebugAdmissionTests.test_wrong_source) ... ok\n\n----------------------------------------------------------------------\nRan 17 tests in 1.081s\n\nOK\n"
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py"
+      ],
+      "finished_at": "2026-12-08T19:31:56.844656+00:00",
+      "returncode": 1,
+      "started_at": "2026-12-08T19:31:56.491555+00:00",
+      "stderr_sha256": "b733a83687dc848e18b4469d2a32584c40b71e96f9b3320e4b697522383bbca0",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "edComponentControls.test_unfinished_debug_or_editor_credit_remains_rejected)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py\", line 59, in setUp\n    control = json.loads(control_path.read_bytes())\n                         ^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py\", line 1019, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py\", line 1013, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'\n\n----------------------------------------------------------------------\nRan 21 tests in 0.125s\n\nFAILED (errors=21)\n"
+    }
+  ],
+  "fixture": {
+    "bytes": 4390268,
+    "path": "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/fixtures/original-editor-split-debug-917570b6.json.gz",
+    "sha256": "f66056eaf94a4a7b7de15ee116ea47a724d46edf9259de8b230e27ab45f96586"
+  },
+  "new_native_builds": 0,
+  "real_input_qualification": "74a8b34e2408fd607ca97ba1adc694eec8788cce178ea8019b7049bf8d234830",
+  "status": "FAIL"
+}

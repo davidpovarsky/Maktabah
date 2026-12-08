@@ -1,0 +1,14 @@
+{
+  "app_source": "f816fcd7f1b6ed2c49393f91cc458998364d886c",
+  "error": "Archived native verification requires its exact reviewed current producer",
+  "expected_failure": true,
+  "qualification": {
+    "bytes": 7078649,
+    "canonical_sha256": "d4c5d30fe6d685961a6cd0029ae76b7f32194380b42f47cfc30244e233e8d9d5",
+    "producer_path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-work/distribution/QUALIFICATION.json",
+    "sha256": "74a8b34e2408fd607ca97ba1adc694eec8788cce178ea8019b7049bf8d234830"
+  },
+  "sdk_source": "917570b6e00a86235f62261ea31e4f0277f0a42d",
+  "status": "OBSERVED_CURRENT_SPLIT_INPUT_REJECTED",
+  "type": "RuntimeError"
+}

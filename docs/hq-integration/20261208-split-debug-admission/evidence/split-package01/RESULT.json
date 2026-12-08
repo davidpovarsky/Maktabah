@@ -1,0 +1,29 @@
+{
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "10",
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/prepare-local-original-editor-input.py",
+    "--producer-root",
+    "/Users/m1/builds/otz-sdk-successor-475cf768/source",
+    "--producer-evidence",
+    "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-finalize01-evidence",
+    "--abi-receipt",
+    "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-evidence/original-native-adoption.json",
+    "--destination",
+    "build/original-editor-split-debug-917570b6"
+  ],
+  "cwd": "/Users/m1/builds/otz-debug-sdk-admission-492f9042",
+  "finished_at": "2026-12-08T19:27:58.185646+00:00",
+  "free_bytes": 25242820608,
+  "free_bytes_after": 24558235648,
+  "qualification_sha256": "74a8b34e2408fd607ca97ba1adc694eec8788cce178ea8019b7049bf8d234830",
+  "returncode": 0,
+  "sdk_rebuild": false,
+  "source": "917570b6e00a86235f62261ea31e4f0277f0a42d",
+  "started_at": "2026-12-08T19:26:58.537653+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "508db97b07f8a2dcc397800c22a6ae7971e3d48da4e1d128ad9a77ae5e2f4c0f"
+}

@@ -1,0 +1,320 @@
+EEEEEEEEEEEEEEEEEEEEE
+======================================================================
+ERROR: test_abi_reference_cannot_borrow_execution_or_add_fresh_status (__main__.ArchivedComponentControls.test_abi_reference_cannot_borrow_execution_or_add_fresh_status)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_collector_ignores_old_schema_without_reverification (__main__.ArchivedComponentControls.test_collector_ignores_old_schema_without_reverification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_collector_rejects_changed_verifier_before_executing_original (__main__.ArchivedComponentControls.test_collector_rejects_changed_verifier_before_executing_original)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_collector_rejects_foreign_head_before_executing_original (__main__.ArchivedComponentControls.test_collector_rejects_foreign_head_before_executing_original)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_debug_route_cannot_be_used_for_release_or_github_artifacts (__main__.ArchivedComponentControls.test_debug_route_cannot_be_used_for_release_or_github_artifacts)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_exact_native_identity_stays_historical_and_debug_stays_local (__main__.ArchivedComponentControls.test_exact_native_identity_stays_historical_and_debug_stays_local)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_framework_heart_cannot_substitute_native_source_binary_or_credit (__main__.ArchivedComponentControls.test_framework_heart_cannot_substitute_native_source_binary_or_credit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_missing_extra_and_unselected_transport_routes_are_rejected (__main__.ArchivedComponentControls.test_missing_extra_and_unselected_transport_routes_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_observation_flags_preserve_json_types (__main__.ArchivedComponentControls.test_observation_flags_preserve_json_types)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_packaging_unfinished_debug_cannot_reach_new_collector_or_archive (__main__.ArchivedComponentControls.test_packaging_unfinished_debug_cannot_reach_new_collector_or_archive)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_raw_and_rehashed_historical_component_substitution_is_rejected (__main__.ArchivedComponentControls.test_raw_and_rehashed_historical_component_substitution_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_rehashed_changed_native_or_generated_inputs_are_rejected (__main__.ArchivedComponentControls.test_rehashed_changed_native_or_generated_inputs_are_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_rehashed_changed_verifier_source_is_rejected (__main__.ArchivedComponentControls.test_rehashed_changed_verifier_source_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_rehashed_observation_cannot_change_source_digest_or_award_new_credit (__main__.ArchivedComponentControls.test_rehashed_observation_cannot_change_source_digest_or_award_new_credit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_release_cannot_lose_language_or_use_other_variant (__main__.ArchivedComponentControls.test_release_cannot_lose_language_or_use_other_variant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_release_cannot_omit_archived_receipts_or_claim_debug_schema (__main__.ArchivedComponentControls.test_release_cannot_omit_archived_receipts_or_claim_debug_schema)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_release_cannot_use_its_uuid_as_original_abi_owner (__main__.ArchivedComponentControls.test_release_cannot_use_its_uuid_as_original_abi_owner)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_release_device_keeps_physical_runtime_not_run (__main__.ArchivedComponentControls.test_release_device_keeps_physical_runtime_not_run)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_release_same_uuid_as_debug_is_rejected (__main__.ArchivedComponentControls.test_release_same_uuid_as_debug_is_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_release_simulator_retains_debug_abi_owner_and_current_compiler (__main__.ArchivedComponentControls.test_release_simulator_retains_debug_abi_owner_and_current_compiler)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+======================================================================
+ERROR: test_unfinished_debug_or_editor_credit_remains_rejected (__main__.ArchivedComponentControls.test_unfinished_debug_or_editor_credit_remains_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 59, in setUp
+    control = json.loads(control_path.read_bytes())
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1019, in read_bytes
+    with self.open(mode='rb') as f:
+         ^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 1013, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-debug-sdk-admission-492f9042/Tests/HQ/original-editor-external-debug-control-9e26543.json'
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.125s
+
+FAILED (errors=21)

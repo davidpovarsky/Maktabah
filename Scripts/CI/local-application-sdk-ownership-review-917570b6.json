@@ -1,0 +1,138 @@
+{
+  "admission": {
+    "bytes": 853800,
+    "canonical_sha256": "d0b200eb504bb1750cf324ae83ef3ba4d2d3b6b7e930a8016a46a67e18f3751e",
+    "path": "Scripts/CI/original-editor-split-debug-917570b6.inputs.json",
+    "sha256": "2abf0047bc5dcb8b162e90f7fac602ea8afee87a5db331b0dc20cd89c9d8ad6d"
+  },
+  "app_acceptance": false,
+  "application_consumer_helper_sha256": "26948e8f277a6cc84c1ff75b15ee880f5f704ed3d3166e24e479032e17c65aea",
+  "configuration": {
+    "archive_sha256": "a0e73a5fc5f7b7b574e7fbe0ae5399b8ae191e3450b027cd3126ebdc7fe51306",
+    "configuration": "Debug",
+    "control_sha": "3d6309af1e184636303017c0089cae33b6967b94",
+    "distribution_manifest_sha256": "66c2e427124c4b45d695a5d2a27bd5435d771276e5d7a60c06f169084b168975",
+    "hanlin_source_sha256": "3068d883b91cbcd3b9cd707ef0edd43798f8d66c27916f2d515c0ab0830106bd",
+    "local_execution_sha256": "a297114ea43a3579fcc9ce8b1402aedb468875b17eb803c7230129d04ebaebd4",
+    "original_source_sha256": "d16342c08af3058229997e664cc4e446b54989a066c955b2ec5f06b34ec0c8bd",
+    "platform": "iphonesimulator",
+    "producer_kind": "local-mac",
+    "qualification_sha256": "74a8b34e2408fd607ca97ba1adc694eec8788cce178ea8019b7049bf8d234830",
+    "repository": "davidpovarsky/anytype-swift",
+    "run_attempt": 1,
+    "run_id": "local-ee2fdc2e-75c0-4631-8535-a05bed8266fc",
+    "schema": 3,
+    "source_sha": "917570b6e00a86235f62261ea31e4f0277f0a42d",
+    "source_tree": "e282a59cc3e45ca257edd743e1b0209960f7b769"
+  },
+  "dependency_module_owners": {
+    "Logging": "Logging_35C93DA702091ECE_PackageProduct"
+  },
+  "direct_host_link_products": [
+    "HanlinHostContracts",
+    "HanlinAgentCore",
+    "HanlinChatCore",
+    "HanlinScriptUI",
+    "HanlinChatUI",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinPlatformContracts",
+    "FloatingPanel",
+    "TorahInspectorCore",
+    "TorahInspectorUI",
+    "ZIPFoundation"
+  ],
+  "execution_control_sha256": "b6238b3708800b7a6531b094757dac503fbcf65abd6ea24b13f8468bdbfadfac",
+  "existing_seal_sha256": "d99aadab87b584ed72362aa60309fb05875c0213d9a90aca452eebdc4c00f559",
+  "implementation_modules": [
+    "AI_Hanlin",
+    "HanlinHostContracts",
+    "HanlinAgentCore",
+    "HanlinChatCore",
+    "HanlinScriptUI",
+    "HanlinChatUI",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinPlatformContracts",
+    "FloatingPanel",
+    "TorahInspectorCore",
+    "TorahInspectorUI",
+    "ZIPFoundation"
+  ],
+  "legacy_consumer_helper_sha256": "5618cedec8a74a251bcf1de9ba6f47d479c0c42717eda1a7218ed5988762aec5",
+  "logger_manifest_sha256": "14beaca123a13e4e84aa8d788b55f2d4ee8e3ffe88903ce58a4883b7fb41baf2",
+  "logging_package": {
+    "identity": "swift-log",
+    "kind": "remoteSourceControl",
+    "location": "https://github.com/apple/swift-log.git",
+    "state": {
+      "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91"
+    }
+  },
+  "logging_revision_pin_adoption": {
+    "actual_state": {
+      "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91"
+    },
+    "original_state": {
+      "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "version": "1.6.2"
+    },
+    "revision_changed": false
+  },
+  "native_acceptance": false,
+  "original_control_sources": {
+    "Tools/OriginalEditor/ApplicationRelease/REUSED_ORIGINAL_CONTROLS.json": "4a13d227badc306755ff8c0357a93676db4cafb6cfdf9d1941e6d36272349c82",
+    "Tools/OriginalEditor/ApplicationRelease/application_additional_native_seals.py": "b9b50ac1f3f52d74df845f3db3f953f1f849e5b55cd0d2276744e6e1e39b9acc",
+    "Tools/OriginalEditor/ApplicationRelease/application_clang_product_closure.py": "875f92f96290d78d3b1709e92a651aaf503a69b4e332ff8a5b74a535ac434f91",
+    "Tools/OriginalEditor/ApplicationRelease/application_consumer_failure_capture.py": "8f4c5d0c4c8c51c79c5bb97a10657d5d6efcd31520110c81b538c1857934538c",
+    "Tools/OriginalEditor/ApplicationRelease/application_framework_consumer_retention.py": "f3cec74c2aaae8ab66403638dc9aa6ff8bcef0b4881660c9beec8694404735eb",
+    "Tools/OriginalEditor/ApplicationRelease/application_framework_products.py": "6228f21496166c9d9a30fbb9c11e01af94b7e5335aa6832088fb28164d97f71d",
+    "Tools/OriginalEditor/ApplicationRelease/application_fresh_postbuild_input.py": "6ac5ff6b2e65937c31b30fbf6bcd121b52b157dd997d089894d301775ad8fa07",
+    "Tools/OriginalEditor/ApplicationRelease/application_hanlin_clang.py": "5d870aa135827c869c5a3f1ce402ed75e037e8dea1cbe3ba757c7b4ed9f268ff",
+    "Tools/OriginalEditor/ApplicationRelease/application_logging_ownership.py": "9efb6e1554d586c575ee4fe80954b59bcac11298f01a0f14d5e599162d15623d",
+    "Tools/OriginalEditor/ApplicationRelease/application_native_device_export.py": "64dd4425f1cd9664fc229fd938f47cdcd82eb6badff6de054b684d78e60445c6",
+    "Tools/OriginalEditor/ApplicationRelease/application_native_simulator_signing.py": "9c942334b53ccbec3a3faea27f63a06d128f461a79b5205d033ad55db6ded2a5",
+    "Tools/OriginalEditor/ApplicationRelease/application_native_source_identity.py": "c65adab9f27872f0da999d374d5f9a08f031eb6e7600a9d03b5074a97404e94c",
+    "Tools/OriginalEditor/ApplicationRelease/application_postbuild_input.py": "6c59e081f45e6676d1e689e1781ab340d5f7162a4553a8d793c88e7ec9d0ee30",
+    "Tools/OriginalEditor/ApplicationRelease/application_python_device_export.py": "6f15f64591629baf4a26cb392d7d57c47d650e4da6751e180295ddf9b6e37be3",
+    "Tools/OriginalEditor/ApplicationRelease/application_relocate_package_cache.py": "b14318e4608cd2a8c06dd0807880465c77a8c034c1d7486301e13091d979eb9c",
+    "Tools/OriginalEditor/ApplicationRelease/archived_packet_inputs.py": "a9637a3d64e12cda05efbe39b0de6936fed9f9d8fb3d2134818ca0c301e622d8",
+    "Tools/OriginalEditor/ApplicationRelease/collect_application_compiler_symbolgraphs.py": "ab57b45655d9afb0ef2f3dff8ba541f86e0006f392187f367c23c2f46acf0efe",
+    "Tools/OriginalEditor/ApplicationRelease/collect_release_graphs.py": "1fbffa8521e1e3e74a97e6004c08bab48c88ac91b5383fbdb2a9b679686ffb34",
+    "Tools/OriginalEditor/ApplicationRelease/release_clang.py": "47f9464d8403f68534a1365f752a392c25270879357d702be1f1d49d7b16d602",
+    "Tools/OriginalEditor/ApplicationRelease/release_consumer_failure_capture.py": "6f23b1f0771e5486289b8455a9783d522f7d428ea906277f4693a6d2405a7d01",
+    "Tools/OriginalEditor/ApplicationRelease/release_consumer_project.py": "5ba557c2c8f95500f3fab133668cc533308d80c47c6f43dd1b6bbd3b31618ec8",
+    "Tools/OriginalEditor/ApplicationRelease/release_contract.py": "7deff31fd0fdfb34f57df314be46da341da977c5fca6caf189d933f6d2b7dd51",
+    "Tools/OriginalEditor/ApplicationRelease/release_install_names.py": "4da4f90d452e924bdc9acf847dc3fed97c777d21242383ae8bd3de1755d0a6a9",
+    "Tools/OriginalEditor/ApplicationRelease/release_launch_services.py": "2f17b4d61996a195e706f5f3f85381fef40ddcd7052c56e0decb22ea4fc4ce8a",
+    "Tools/OriginalEditor/ApplicationRelease/release_ownership.py": "3837ec150b3a622a3d7d0c625e8a2368ed3a95ac03fe77e2a5dadf5bf6f4b121",
+    "Tools/OriginalEditor/ApplicationRelease/release_process.py": "26cd7d8d713d5c84c21a5b35afca3d5c7bd00dab796cc13a5a9510457162d503",
+    "Tools/OriginalEditor/ApplicationRelease/release_signing.py": "da2933575783c6e5c620b24aaf0629be5e03e96a9235d77fdc69f559109f55ec",
+    "Tools/OriginalEditor/ApplicationRelease/release_surface.py": "e2f9afa1b415c35dc91e35365485c348b86d4f3c42ac218d8a2f694389e921bb",
+    "Tools/OriginalEditor/ApplicationRelease/release_symbols.py": "980a969633a98d93d51c572dc55b99d5dd2155fd144b9b1c4a8ada2ff049d4b2",
+    "Tools/OriginalEditor/ApplicationRelease/run_application_debug_fresh_postbuild.py": "097257739b75f7ddf12148b247c2fc6561c9e58ddc7d8c6295dbc5ec7641b986",
+    "Tools/OriginalEditor/ApplicationRelease/run_application_debug_postbuild.py": "f714dcc6ae52f90f2fb964822479b90887b29a4d946b2d0bbc87bf49fca31fb0",
+    "Tools/OriginalEditor/ApplicationRelease/run_application_debug_requalification.py": "6e1119dac579cdb96c60892c8087d538691f7e369fc3ece7024fdf4b98fbf1b0",
+    "Tools/OriginalEditor/ApplicationRelease/run_application_debug_runtime.py": "320bf1fab491eb8db49986b092a736a616cbfd44d915e645def6b57e11106386",
+    "Tools/OriginalEditor/ApplicationRelease/run_release.py": "94e6699b422ff8e08f1505ea9bd7d138f9b620d72a64d11509748ea28d9e6b79",
+    "Tools/OriginalEditor/ApplicationRelease/test_application_lib_duplicates.py": "57cb444bdc375d010ec994288b814e590c812cc05f1c8eb158562c00709e47ec",
+    "Tools/OriginalEditor/ApplicationRelease/test_application_node_duplicates.py": "f97eee7e571ea3b75e9ab878096d6947d40d4448e5cc2a40042afa88fa5e7c18",
+    "Tools/OriginalEditor/ApplicationRelease/test_release_install_names.py": "6b904aca6be3c7da3967a4458521424986351c2b8c39009974ef2dd5e67b6de7",
+    "Tools/OriginalEditor/ApplicationRelease/test_release_signing.py": "d625d12f31aa72f023c5a18a9eebe8b85c7053ad71062c19aaa001ce4df77c86",
+    "Tools/OriginalEditor/ApplicationRelease/verify_application_framework_ownership.py": "2112be57ee1a863c2d9b6ff61a844fcff1b957c331abb56783e2cb48c49be8d0"
+  },
+  "original_package_lock": {
+    "pin_count": 79,
+    "sha256": "d3010d548a4bbffc77331a50bf33ce48bfa20f05b04c9caef1b75fea94e04d97"
+  },
+  "ownership_canonical_sha256": "92c6c71a0ff1c3cb07f16e5c2abf384420a29062f461b0339c1201390a5fd63b",
+  "packaging_continuation_sha256": "be8939e5030aeae7cc757162fcdf205cf68d79ac7fffda28eb5bd97995116f7d",
+  "qualification_canonical_sha256": "d4c5d30fe6d685961a6cd0029ae76b7f32194380b42f47cfc30244e233e8d9d5",
+  "schema": "otzaria.local-application-shared-ownership-review/1",
+  "scope": "EXACT_LOCAL_DEBUG_APPLICATION_COHORT_ONLY_NO_APP_ACCEPTANCE",
+  "source_contract": {
+    "path": "Scripts/CI/original-editor-hanlin-application-source-split-debug-917570b6.inputs.json",
+    "sha256": "b6a0cfa88a33b199a814dd6a1045de91c6dbf2313b90064ac604d66b230f6e16"
+  },
+  "split_host_execution_sha256": "f5056e1b4e2ded4f9bbdb673c1d50eb754ff1b4f460af19ae6de612fdbeb6c4e"
+}

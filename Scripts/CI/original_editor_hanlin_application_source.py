@@ -129,6 +129,14 @@ def application_selection(root, config, api):
 
 def application_variant(config):
     """Select one complete original variant before any producer restoration."""
+    if config.get('source_sha') == '917570b6e00a86235f62261ea31e4f0277f0a42d':
+        require(type(config.get('schema')) is int and config['schema'] == 3
+                and config.get('configuration') == 'Debug' and config.get('platform') == 'iphonesimulator'
+                and config.get('variant', 'debug-simulator') == 'debug-simulator',
+                'Current split source has only its genuinely qualified Debug variant')
+        return {'name': 'debug-simulator', 'schema': 3, 'configuration': 'Debug',
+                'platform': 'iphonesimulator',
+                'path': 'Scripts/CI/original-editor-hanlin-application-source-split-debug-917570b6.inputs.json'}
     rows = VARIANT_CONTRACTS
     keys = {'name', 'schema', 'configuration', 'platform', 'path'}
     require(isinstance(rows, (tuple, list)) and len(rows) == 3

@@ -1,0 +1,18 @@
+{
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py",
+    "ArchivedComponentControls.test_collector_rejects_changed_verifier_before_executing_original",
+    "ArchivedComponentControls.test_packaging_unfinished_debug_cannot_reach_new_collector_or_archive"
+  ],
+  "finished_at": "2026-12-08T19:37:29.134091+00:00",
+  "prior_19_cases_not_rerun": true,
+  "product_guards_changed": false,
+  "reason": "macOS default /var temporary alias failed existing strict path checks before the intended assertions; exact original tests rerun in owned canonical temp root",
+  "returncode": 0,
+  "status": "PASS",
+  "stderr_sha256": "ad61be9b74efb8a4b8ae7d0427622d79c722d44dc55c2f4aeb51140568dfc278",
+  "summary": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.008s\n\nOK\n",
+  "tmpdir": "/Users/m1/builds/otz-debug-sdk-admission-492f9042/build/split-admission-controls03/tmp"
+}

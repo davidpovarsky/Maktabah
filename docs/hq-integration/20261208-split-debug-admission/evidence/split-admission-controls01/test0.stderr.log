@@ -1,0 +1,22 @@
+test_actual_completed_split_receipts (__main__.SplitDebugAdmissionTests.test_actual_completed_split_receipts) ... ok
+test_aliased_consumer_and_compiler_identity (__main__.SplitDebugAdmissionTests.test_aliased_consumer_and_compiler_identity) ... ok
+test_compiled_shared_ownership_changed (__main__.SplitDebugAdmissionTests.test_compiled_shared_ownership_changed) ... ok
+test_device_is_not_simulator (__main__.SplitDebugAdmissionTests.test_device_is_not_simulator) ... ok
+test_editor_ui_credit_cannot_be_added (__main__.SplitDebugAdmissionTests.test_editor_ui_credit_cannot_be_added) ... ok
+test_missing_ownership_receipt (__main__.SplitDebugAdmissionTests.test_missing_ownership_receipt) ... ok
+test_missing_real_consumer_receipt (__main__.SplitDebugAdmissionTests.test_missing_real_consumer_receipt) ... ok
+test_new_release_controller_cannot_replace_debug_controller (__main__.SplitDebugAdmissionTests.test_new_release_controller_cannot_replace_debug_controller) ... ok
+test_original_compiler_status_cannot_be_relabelled (__main__.SplitDebugAdmissionTests.test_original_compiler_status_cannot_be_relabelled) ... ok
+test_original_source_observation_changed (__main__.SplitDebugAdmissionTests.test_original_source_observation_changed) ... ok
+test_receipt_file_bytes_changed (__main__.SplitDebugAdmissionTests.test_receipt_file_bytes_changed) ... ok
+test_release_is_not_debug (__main__.SplitDebugAdmissionTests.test_release_is_not_debug) ... ok
+test_replaced_native_abi_receipt (__main__.SplitDebugAdmissionTests.test_replaced_native_abi_receipt) ... ok
+test_synthetic_postbuild_fields_rejected (__main__.SplitDebugAdmissionTests.test_synthetic_postbuild_fields_rejected) ... ok
+test_wrong_native_source (__main__.SplitDebugAdmissionTests.test_wrong_native_source) ... ok
+test_wrong_qualification (__main__.SplitDebugAdmissionTests.test_wrong_qualification) ... ok
+test_wrong_source (__main__.SplitDebugAdmissionTests.test_wrong_source) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 1.081s
+
+OK
