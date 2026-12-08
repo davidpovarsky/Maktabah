@@ -261,7 +261,7 @@ def run(args):
     output = Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     controller = root / "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutController.swift"
-    identity = root / "Source/Core/TextProcessing/SourceTextIdentity.swift"
+    identity = root / "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift"
     original = controller.read_text()
     if not original.startswith("#if os(iOS)\n") or not original.endswith("#endif\n"):
         raise ValueError("Expected exactly the original outer iOS conditional")

@@ -33,7 +33,7 @@ PRODUCTION = [
     "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
     "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift",
     "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
-    "Source/Core/TextProcessing/SourceTextIdentity.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift",
 ]
 BOUNDARIES = {
     "scope": "portable native exact-source Study LinkedTexts display-state/context regression",

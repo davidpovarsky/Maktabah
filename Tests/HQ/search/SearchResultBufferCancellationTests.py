@@ -23,7 +23,7 @@ SOURCES = [
     "Source/Features/Search/Models/SearchResultItem.swift",
     "Source/Features/Search/Models/CopyableResult.swift",
     "Source/LibraryBackend/LibraryBackendModels.swift",
-    "Source/Core/TextProcessing/String+ArabicDigits.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
     "Source/Extensions/NSAttributedString+Archiving.swift",
 ]
 

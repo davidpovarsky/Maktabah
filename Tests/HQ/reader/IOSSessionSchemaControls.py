@@ -39,7 +39,7 @@ SOURCES = [
     "Source/Features/Search/Models/CopyableResult.swift",
     "Source/Core/TextProcessing/StringInterner.swift",
     "Source/Core/TextProcessing/String+Arabic.swift",
-    "Source/Core/TextProcessing/String+ArabicDigits.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
     "Source/Core/TextProcessing/String+TextCleaning.swift",
     "Source/Core/Configuration/Typhography/ArabicFont.swift",
     "Source/Extensions/NSAttributedString+Archiving.swift",

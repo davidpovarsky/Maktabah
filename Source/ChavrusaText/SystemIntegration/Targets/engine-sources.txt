@@ -23,11 +23,11 @@ Source/Core/SearchEngine/FtsQueryParser.swift
 Source/Core/SearchEngine/SearchMode.swift
 Source/Core/TextProcessing/ArabicTextRenderer.swift
 Source/Core/TextProcessing/String+Arabic.swift
-Source/Core/TextProcessing/String+ArabicDigits.swift
+Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift
 Source/Core/TextProcessing/String+Search.swift
 Source/Core/TextProcessing/String+TextCleaning.swift
 Source/Core/TextProcessing/StringExt.swift
-Source/Core/TextProcessing/SourceTextIdentity.swift
+Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift
 Source/Core/TextProcessing/StringInterner.swift
 Source/Core/TextProcessing/TextStorage.swift
 Source/Core/TextProcessing/TextViewState.swift
@@ -150,7 +150,7 @@ Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift
 Source/SefariaEmbedded/Runtime/SefariaRuntimeManager.swift
 Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.m
 Vendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift
-Source/Core/Collections/Array+Chunked.swift
+Source/ChavrusaText/SharedOriginal/Collections/Array+Chunked.swift
 Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift
 Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift
 Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift

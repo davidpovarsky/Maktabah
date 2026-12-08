@@ -52,7 +52,7 @@
     "Source/ChavrusaText/SystemIntegration/Hanlin/Intents/MaktabahHanlinConnectionEntity.swift",
     "Source/ChavrusaText/SystemIntegration/Snippets/MaktabahPassageAnswerSnippet.swift",
     "Source/ChavrusaText/SystemIntegration/Hanlin/Configuration/MaktabahHanlinConnectionLifecycle.swift",
-    "Source/Core/TextProcessing/SourceTextIdentity.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift",
     "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
     "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinSharedAccountConnection.swift"
   ],
@@ -107,7 +107,7 @@
     {
       "anchorFilename": "StringExt.swift",
       "sources": [
-        "Source/Core/TextProcessing/SourceTextIdentity.swift"
+        "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift"
       ]
     },
     {
@@ -404,7 +404,7 @@
     "Maktabah-iOSUITests": [
       "Source/LibraryBackend/LibraryBackendModels.swift",
       "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
-      "Source/Core/TextProcessing/SourceTextIdentity.swift"
+      "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift"
     ],
     "Maktabah": [
       "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift",

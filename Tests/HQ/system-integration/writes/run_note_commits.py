@@ -25,7 +25,7 @@ if not objects:
     raise SystemExit("Missing original ActionCore object files; do not substitute its contracts.")
 paths = [
     "Source/Core/Database/SQLiteDatabase.swift",
-    "Source/Core/Collections/Array+Chunked.swift",
+    "Source/ChavrusaText/SharedOriginal/Collections/Array+Chunked.swift",
     "Source/Core/CloudKit/SyncPendingStore.swift",
     "Source/LibraryBackend/LibraryBackendModels.swift",
     "Source/LibraryBackend/LegacyIdentityRegistry.swift",

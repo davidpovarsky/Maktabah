@@ -43,7 +43,7 @@ SOURCES = [
     "Tests/HQ/local-annotation-cloud/LocalAnnotationCloudBoundary.swift",
     "Tests/HQ/sqlite/UnusedZstdBoundary.swift",
     "Tests/HQ/local-annotation-editor/LocalAnnotationEditorBoundary.swift",
-    "Source/Core/TextProcessing/SourceTextIdentity.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift",
     "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift",
     "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift",
     FIXTURE_DIR + "MenuPorts.swift",

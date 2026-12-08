@@ -40,7 +40,7 @@ WHOLE = [
     "Source/Features/Narrator/Models/TarjamahResult.swift",
     "Source/Features/Narrator/Models/TarjamahMen.swift",
     "Source/Extensions/NSAttributedString+Archiving.swift",
-    "Source/Core/TextProcessing/String+ArabicDigits.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
     "Source/Features/Bookmarks/Models/GroupedResult.swift",
     "Source/Features/Bookmarks/Models/FolderNode.swift",
     "Source/Core/SearchEngine/SearchMode.swift",

@@ -1,0 +1,37 @@
+{
+  "allowed_change": "One independently reviewed digest plus scope comment; original predicates and four-file ownership map unchanged",
+  "controls": [
+    {
+      "case": "original-reviewed-manifest",
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "observed_required_reason": "Verified Maktabah-iOS app/package source ownership",
+      "status": "PASS",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "8ae988ed59ab85194f69749b8ac079f2254ea613c4f6df7624865d6379c771c8"
+    },
+    {
+      "case": "unreviewed-single-byte-manifest",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "observed_required_reason": "Root SPM ownership changed",
+      "status": "PASS",
+      "stderr_sha256": "9281a7aeb4cd7d9ef95cdb8875762185529c802712f2534a61a8da13f753f101",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "case": "component-graph-env-refusal",
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "observed_required_reason": "Root SPM app ownership requires the original non-component package graph",
+      "status": "PASS",
+      "stderr_sha256": "167ad0d39d43c184e1495a77b15330ba550e21be60d82d94171d3a61c6a91d9e",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "native_acceptance": false,
+  "reviewed_manifest_sha256": "122619661f9b59861717118e18f9109297efb3f501f88aa316d2a154fd44fcdc",
+  "status": "REVIEWED_MANIFEST_AND_EXACT_OWNERSHIP_CONTROLS_PASS",
+  "verifier_after_sha256": "3039ab68ed9ac0bba10d0d8e8f6f8f550920c94c4c5a68a2f9de33fdc4352d65",
+  "verifier_before_sha256": "958914eabfad2f6eb0686f00087f990186776a142276b65881fbddab67df06fd"
+}

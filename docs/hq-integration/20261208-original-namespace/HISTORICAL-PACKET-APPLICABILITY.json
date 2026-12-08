@@ -1,0 +1,45 @@
+{
+  "already_stale_before_relocation": [
+    {
+      "actual": "bf1cddbc04fa4e1b803ab22c15be52fc4db805424f18910b29589ca303ab152b",
+      "expected": "3602e7af22324addee21157dc5b8d3915e181aa946e093c9b11d0f68a0a21f24",
+      "path": "Package.swift"
+    },
+    {
+      "actual": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521",
+      "expected": "59ccab3a7cb5004592e7c70889d57ce74a8679209ba7565069441ffb0d70c6dc",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift"
+    },
+    {
+      "actual": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171",
+      "expected": "9db707eb4b41d187adcc668fe50f69f59d830eb9209bf9ad04b28a5b9813254c",
+      "path": "Source/Core/Database/SQLiteDatabase.swift"
+    },
+    {
+      "actual": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54",
+      "expected": "5c0c7056b2ca1abc16111b65f528b1d280bd052af21970f63258827581b3e3c6",
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift"
+    },
+    {
+      "actual": "54610a8f0acd0b8986343602f34fa7945a945bae69080128fe5037d1c621cbbd",
+      "expected": "58f3be9e7e1d5b9291236bbda7dd51c6aaac47664816e7c9d784833830862f55",
+      "path": "Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift"
+    },
+    {
+      "actual": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+      "expected": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift"
+    },
+    {
+      "actual": "b54733ce70e28e9326d7e5073a04c8830c47bb4ed100a73aa72565bc2dccdaaf",
+      "expected": "6ea67f639b923df9c7fb605dea944ab0168c59dd1f36f67cdb48f346d5a95a00",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift"
+    },
+    {
+      "actual": "db6e08a5e436bf38db37af732755beab236e5b52bfa4b1d166501fd50536e06c",
+      "expected": "aac053ac7dea75abe5eadac90f29e1605118ab20a886c9d1065f5b58d46342b9",
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift"
+    }
+  ],
+  "packet_rows": 86
+}

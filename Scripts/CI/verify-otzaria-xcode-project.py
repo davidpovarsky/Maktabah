@@ -219,10 +219,13 @@ elif not root_package.is_file() or root_package.is_symlink():
 # identifier helper. That helper remains subject to the app-source scan.
 # The reviewed fc4 successor changes only the Inspector revision literal
 # from the 19-source manifest; its source ownership remains identical.
+# The reviewed namespace relocation changes only three component source paths;
+# the default graph and these exact four SPM-only source owners are unchanged.
 elif hashlib.sha256(root_package.read_bytes()).hexdigest() not in (
     '8f9ca14cf03ad4790aef8de0d5f7e13bdce5e734e0977e2a7dbc9cbd947ccf69',
     '3602e7af22324addee21157dc5b8d3915e181aa946e093c9b11d0f68a0a21f24',
     'bf1cddbc04fa4e1b803ab22c15be52fc4db805424f18910b29589ca303ab152b',
+    '122619661f9b59861717118e18f9109297efb3f501f88aa316d2a154fd44fcdc',
 ):
     missing.append('Root SPM ownership changed: re-review Package.swift and the exact source map')
 else:

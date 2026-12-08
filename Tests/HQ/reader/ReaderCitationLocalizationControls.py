@@ -42,7 +42,7 @@ SOURCE_PATHS = [
     "Source/Features/Library/Models/BooksData.swift",
     "Source/Core/TextProcessing/StringInterner.swift",
     "Source/Core/TextProcessing/String+Arabic.swift",
-    "Source/Core/TextProcessing/String+ArabicDigits.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
     "Source/Core/TextProcessing/String+TextCleaning.swift",
     "Source/Core/Configuration/AppLogger.swift",
     "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",

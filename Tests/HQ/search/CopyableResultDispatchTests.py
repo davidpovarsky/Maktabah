@@ -28,7 +28,7 @@ SOURCES = [
     "Source/Features/Narrator/Models/TarjamahResult.swift",
     "Source/Features/Narrator/Models/TarjamahMen.swift",
     "Source/Extensions/NSAttributedString+Archiving.swift",
-    "Source/Core/TextProcessing/String+ArabicDigits.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
 ]
 
 ENDPOINT_LOOKUP = "let pasteboard = NSPasteboard.general"

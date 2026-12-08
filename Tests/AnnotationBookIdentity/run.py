@@ -21,7 +21,7 @@ FULL_SOURCES = [
     "Source/Features/Annotations/Models/AnnotationChangeTypes.swift",
     "Source/Extensions/RandomAccessCollection+Insertion.swift",
     "Source/Core/TextProcessing/String+Arabic.swift",
-    "Source/Core/TextProcessing/String+ArabicDigits.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
     "Source/Core/TextProcessing/StringInterner.swift",
 ]
 TREE = "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift"

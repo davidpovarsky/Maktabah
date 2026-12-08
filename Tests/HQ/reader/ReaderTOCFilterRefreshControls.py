@@ -26,7 +26,7 @@ SOURCES = [
     "Source/Features/Reader/Models/TOCNode.swift",
     "Source/Features/Reader/Models/TOC.swift",
     "Source/LibraryBackend/LibraryBackendModels.swift",
-    "Source/Core/TextProcessing/String+ArabicDigits.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
     "Source/UI/macOS/Add-On View/SearchField/DSFSearchField.swift",
     "Source/UI/macOS/ScrollView/RTLScrollView.swift",
     "Source/UI/macOS/Add-On View/BundledArabicTextField.swift",

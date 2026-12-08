@@ -50,7 +50,7 @@ WHOLE = [
     "Source/Features/Library/Models/BooksData.swift",
     "Source/Core/TextProcessing/StringInterner.swift",
     "Source/Core/TextProcessing/String+Arabic.swift",
-    "Source/Core/TextProcessing/String+ArabicDigits.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
     "Source/LibraryBackend/LibraryBackendModels.swift",
     "Source/LibraryBackend/LibraryBackendProtocols.swift",
     "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",

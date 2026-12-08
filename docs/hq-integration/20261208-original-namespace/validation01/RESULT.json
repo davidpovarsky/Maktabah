@@ -1,0 +1,433 @@
+{
+  "active_path_updates": {
+    "Maktabah.xcodeproj/project.pbxproj": {
+      "after_sha256": "24366d1145b29c13c86ef0559ae48058902a45d26a5acf66affa1e8e904c093d",
+      "before_sha256": "7ab0767a5a351e6bcbfa3e03afd0d40ca5f0e49d11e291597b0b08675159694b"
+    },
+    "Package.swift": {
+      "after_sha256": "122619661f9b59861717118e18f9109297efb3f501f88aa316d2a154fd44fcdc",
+      "before_sha256": "bf1cddbc04fa4e1b803ab22c15be52fc4db805424f18910b29589ca303ab152b"
+    },
+    "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt": {
+      "after_sha256": "1f026ee9f76c8917f103645e033a2d4c10b9fff28dd182f8ae1e88655b295d1e",
+      "before_sha256": "1479d7957156dd91245320210d0002bf744243101bc59f9ba01969abd93a5754"
+    },
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": {
+      "after_sha256": "ce7fc0cbef2870b56c9b62a99dd73da732cbc7dd68d56f204acd26433128774b",
+      "before_sha256": "0e98c691bff642e0b119cea95285bb3fa92d825275b2efc4efb80059344a5c72"
+    },
+    "Tests/AnnotationBatchTagIndices/run.py": {
+      "after_sha256": "4db8163e5e2b2d76ddfd7a50f0ab089d394ae82739f69ba7dcd864f8992d2be7",
+      "before_sha256": "c782a1ebe204d7191ad1feb5e3dcf2bd0f2292933deb049744e7bed8dd592334"
+    },
+    "Tests/AnnotationBookIdentity/run.py": {
+      "after_sha256": "d97f6839e9c59521ffd88b86e7a5ca7852ac63abf879dc85f5307d7c4c97cc5b",
+      "before_sha256": "9f371754dc36f96bc3d0999ad227b66f1b4a4aeb036371690214cfb15971c2fe"
+    },
+    "Tests/AnnotationComponents/source-separation.json": {
+      "after_sha256": "8c185f1cc3baaae258183d6b4ca10dcd93b6d0a0badeba4f75169fc2a0270afa",
+      "before_sha256": "0dfe15112aa74ad2082077d08908731cc102954a3d4e08a998abb60044087ca8"
+    },
+    "Tests/AnnotationComponents/xcode-additions.json": {
+      "after_sha256": "38a5311fb122d7768f109285e978b1aa0618acd3b1eb23dbfc816085b2219f81",
+      "before_sha256": "b4c37667e2cfdb2bb40ac8a26a938692efd46b90c067f8d86cbb0b6726475e90"
+    },
+    "Tests/AnnotationTagDeleteIndices/run.py": {
+      "after_sha256": "4b968863712d9b386a5e2330a1cb78408539ad0403b6954ded27c7178490d973",
+      "before_sha256": "73b91beff84ab90e89b3cd2a4e3824702576d302203087105fa051cf79b0c328"
+    },
+    "Tests/AnnotationTagSelection/run.py": {
+      "after_sha256": "e6667b760af07a341a51866120b2d5598dba68d24912167368c9e4750befba99",
+      "before_sha256": "8a822b4a4a474b34068572ac25075ebbc0c0a89aec982e9d727822424a0d7e94"
+    },
+    "Tests/AnnotationUntaggedUpdate/run.py": {
+      "after_sha256": "026321c5a547d65a53f126798f0290af5a5d238a7349475bcc102642c88cb293",
+      "before_sha256": "8f15139ff72defe298cc7b57d125389e16bcd603ca44532441e994d930859405"
+    },
+    "Tests/HQ/bookmarks/ResultWriterQuerySnapshotControls.py": {
+      "after_sha256": "09b52dd9d121428277fb203bd82aff2cca2abcd2a3d54a2c1d7100f756b5cd8c",
+      "before_sha256": "af52b3b5b5f30e399901b84d33724f0e7938b470917231fe3916b7f8729ce89b"
+    },
+    "Tests/HQ/history/history_missing_book_controls.py": {
+      "after_sha256": "97d1378ff45a536c7a4ef0e6389dde5aa1e3307722e05a640882096384b8fb4a",
+      "before_sha256": "4afe8508ae4650113721c2478a7d478f8441367f144f45136e2d658146ca3fea"
+    },
+    "Tests/HQ/library/LibraryAuthorPaginationControls.py": {
+      "after_sha256": "a3c0e031a10e212ce95d1b99d106d5eecf2669ee332e7daf2b032a12b3c27f56",
+      "before_sha256": "d14352c06531f250da3a797c5d4b82cf7e4ed2be828686e1a2d9681040885c7e"
+    },
+    "Tests/HQ/reader-annotation-menu/run_native.py": {
+      "after_sha256": "20d42b2c0bd12d518705338a07b9350c73b269b467d0bb8bfa5101f8a6884532",
+      "before_sha256": "86e2222d558b14ee113adbbc8510a9487ee9a7e75434c516ea10469d8e6e1a53"
+    },
+    "Tests/HQ/reader-session/reader_session_migration_controls.py": {
+      "after_sha256": "f3846dce196ec2e3f4766939a561f659aa33ee380da0a839ae5ab25f0682920f",
+      "before_sha256": "7b86fc348444f4dd7c3e8d9d7769865ae50bfb05910755eb3842d662a64becf4"
+    },
+    "Tests/HQ/reader/IOSEmptySessionControls.py": {
+      "after_sha256": "afce39ed0382a537421fd32d0bd3c65dc9dbcd35650f608bd58f91f0bc10645d",
+      "before_sha256": "c01652671b7886b16c411567d94e9da476bca409ae3c083346c3d148104dfb8f"
+    },
+    "Tests/HQ/reader/IOSSessionSchemaControls.py": {
+      "after_sha256": "05a10385dc1d8a9b69a89cd2d3fbb41887ad6b7b03a323e8a160b983d491213a",
+      "before_sha256": "9cbcf0450a752fedef9d4c67e1d1669a04724a63eb90e5ff7bb40e4633247d34"
+    },
+    "Tests/HQ/reader/ReaderBookAnnotationUpdateControls.py": {
+      "after_sha256": "18c538105d40565c05ca19cb52fa46f85d430748506837ee290bb5d189e251ce",
+      "before_sha256": "3cc5298650d27fcc590bfc9726386924e4df81434edb268fcabc490a6cf89c1b"
+    },
+    "Tests/HQ/reader/ReaderCitationLocalizationControls.py": {
+      "after_sha256": "cea4b39f342fc29ed954b3224ca33fce535b89b1e5bb027b51113cda366b1c13",
+      "before_sha256": "f18a0dcf9763530fa42398e92c46501572ce3b8637c2c6208ddc905040d13a47"
+    },
+    "Tests/HQ/reader/ReaderJumpSourceIntegrityControls.py": {
+      "after_sha256": "bea7e6deabd454184d79f172efb001b307b43626367cea67b47381f46eb56eb4",
+      "before_sha256": "0bca94ba7c5d5b96c0df82948f8c74e7352a0a7f070c260e443b45945402502a"
+    },
+    "Tests/HQ/reader/ReaderNavigationLimitsControls.py": {
+      "after_sha256": "e2ceb292c9e237080ed66134f61c5d3fda9c09148523841f6c3db3d4bcdd0a4d",
+      "before_sha256": "2f574944461d8b8449e2871d599f52430616d342aec61b38fc034ef6a53549f7"
+    },
+    "Tests/HQ/reader/ReaderTOCFilterRefreshControls.py": {
+      "after_sha256": "3d5ff10bd2ee78f9bd6766025b5fb471549333cf245b1035eb779f28c725f9c8",
+      "before_sha256": "75724ace716ae3a07a54442c70adf1f67857f5d0e30627db52467932f3d5a1ea"
+    },
+    "Tests/HQ/reader/TOCErrorRecoveryControls.py": {
+      "after_sha256": "449a3f7f69f5d9d8684fe06adc6325994fc3bdbd5acb0323e6adfa6e723ac373",
+      "before_sha256": "e7b2291a4304df782947acaa7c01470f809e1edb427a9fa5b40a5bc18cbe88e4"
+    },
+    "Tests/HQ/reader/TOCStructureSelectionControls.py": {
+      "after_sha256": "3540efb1da87355ccba18c33f05c0fd8d9339de2b2ba22bbba72320cc1c66473",
+      "before_sha256": "d430661815b9802a3e4f7ccd305c3e36c5331a2ec68a9dcf054dc3af9ebe9bf7"
+    },
+    "Tests/HQ/search/CopyableResultDispatchTests.py": {
+      "after_sha256": "25e446489442f88213fb87d74762352d3106ea122786425f8cdde2b1f957b444",
+      "before_sha256": "c8d86ab4b3a8b59ddff32fd9b3a4b752bfda9aeae50b0b4a6c999769963a395f"
+    },
+    "Tests/HQ/search/SearchResultBufferCancellationTests.py": {
+      "after_sha256": "2a16f394f997792dd0a579fdccd494f0f8330104aac247ac81c526adffd9af12",
+      "before_sha256": "4fc8100183111bfa92b6a54b9e76c82337e7d4ec108aba1776c62b4f5e62c989"
+    },
+    "Tests/HQ/search/SearchResultCopySourceTests.py": {
+      "after_sha256": "c3648c7be362b8b4e8d1b45da9ce5d05aeb7c7012fc47f6fa27a31f92430fa02",
+      "before_sha256": "8fff18b56ed660120c9e15a3c742f5c71a7e36ead78b1a2c529bc6cbade8c90a"
+    },
+    "Tests/HQ/study-layout/study_context_lifetime_identity_controls.py": {
+      "after_sha256": "89e083683f674411866c28a8b7b024335681eda438f06f9af36838f85b7ef9d7",
+      "before_sha256": "e7be152b06367e99232e0828ccb2a70ad51904da541350fc39de190895c8c922"
+    },
+    "Tests/HQ/study-layout/study_controller_source_identity_controls.py": {
+      "after_sha256": "ae4f36548db572663af1fd3d0ed63555ad7d8f017280111c4426f9fc51178a47",
+      "before_sha256": "87ae22b94377e86e8c03ee883016bf4b97cae6ded77416f9e5026d12817627f7"
+    },
+    "Tests/HQ/study-layout/study_host_publication_checks.py": {
+      "after_sha256": "9ee4109ea830ea774c316c66238acaf2bfa2c817f8c47eb758900efdd28db53c",
+      "before_sha256": "91a542551ac767eba432f78780148253c5dba62fb7231632677bfc83bb8178c4"
+    },
+    "Tests/HQ/study-layout/study_linked_text_snapshot_checks.py": {
+      "after_sha256": "b0c68b5dde6055c29ec092fb6e1158e1bd623d5c6adea5c2f6d550951e297694",
+      "before_sha256": "4b0ea593de66be7da3a4a77c75124c1a2ff901d35a93366475da41c5613a1070"
+    },
+    "Tests/HQ/study-layout/study_linked_text_visibility_checks.py": {
+      "after_sha256": "e729b8471a68acabb0ca7d8c02a1f7c18c788d58a334bfba8ef965bbac705025",
+      "before_sha256": "4881b55bb9972aa7b632a3af240fc93c69a4502c5eadba0eca38a075708d6011"
+    },
+    "Tests/HQ/system-integration/writes/run_note_commits.py": {
+      "after_sha256": "87da30c28d548cd40f2b8052f51dc2bf140250e444c06a2d6d81d1208ac85abd",
+      "before_sha256": "2878daa346fdfaff96dac17beed375285bc2d0001cc2be5d80a5cc52e72fee73"
+    }
+  },
+  "archive": false,
+  "base": "f35fdf2e17b482a3d3a48502bbeaaa5f77d40059",
+  "distribution": false,
+  "historical_contracts_unchanged": [
+    "Tests/AnnotationComponents/source-inputs.json",
+    "Tests/AnnotationComponents/shared-storage-component-equivalence.json",
+    "Tests/HQ/system-integration/release/phase-source/r2-prepared.json"
+  ],
+  "memberships": {
+    "Source/Core/Collections/Array+Chunked.swift": {
+      "destination": "Source/ChavrusaText/SharedOriginal/Collections/Array+Chunked.swift",
+      "file_references": [
+        "31018CA6A0903FCB5766D09C",
+        "80360843E0D4B5D85DF812DE"
+      ],
+      "source_memberships": [
+        {
+          "build_id": "ADEB7EEC152B0F89109BC185",
+          "file_ref": "80360843E0D4B5D85DF812DE",
+          "phase_id": "1784A3A104EF797F8BF241AC",
+          "target": "MaktabahAction",
+          "target_id": "E7DB4E266EA0A730A28AF4DD"
+        },
+        {
+          "build_id": "0223858C5F3C8656C319B188",
+          "file_ref": "31018CA6A0903FCB5766D09C",
+          "phase_id": "4B3202242EDAFE85003B95D1",
+          "target": "Maktabah",
+          "target_id": "4B3202272EDAFE85003B95D1"
+        },
+        {
+          "build_id": "798D8372F5220A217B1EBD51",
+          "file_ref": "80360843E0D4B5D85DF812DE",
+          "phase_id": "6816C5DE2E4A5D7D29B54E6E",
+          "target": "MaktabahShare",
+          "target_id": "FA8F239DCEBD598462DDE4FA"
+        },
+        {
+          "build_id": "675C56F413A64AABB5C15821",
+          "file_ref": "80360843E0D4B5D85DF812DE",
+          "phase_id": "624BFAACCDE4D95D178F803C",
+          "target": "MaktabahSpotlightPreview",
+          "target_id": "F6ECDC9818CEE264FFF08A88"
+        },
+        {
+          "build_id": "A9DA3F3B421AF79543F47085",
+          "file_ref": "80360843E0D4B5D85DF812DE",
+          "phase_id": "23401D9AE2BDCF02CCBA07EE",
+          "target": "MaktabahSystemIntents",
+          "target_id": "2D2AA56E77D91C1C5D1DBB8D"
+        },
+        {
+          "build_id": "55989F1D56E72057B2D62794",
+          "file_ref": "31018CA6A0903FCB5766D09C",
+          "phase_id": "F30576E22FA46222005732C6",
+          "target": "Maktabah-iOS",
+          "target_id": "F30576DD2FA46222005732C6"
+        },
+        {
+          "build_id": "53802E91B1ADEDCBA488AB3F",
+          "file_ref": "31018CA6A0903FCB5766D09C",
+          "phase_id": "4B7C90A52F83494200454BE1",
+          "target": "Maktabah-Direct",
+          "target_id": "4B7C90A02F83494200454BE1"
+        }
+      ]
+    },
+    "Source/Core/Configuration/ReusableFunc+Alerts.swift": {
+      "destination": "Source/ChavrusaText/SharedOriginal/Configuration/ReusableFunc+Alerts.swift",
+      "file_references": [
+        "ACE9F24B985E90F5CC779938"
+      ],
+      "source_memberships": [
+        {
+          "build_id": "B1A1A3BC5AF347F8CAFB7887",
+          "file_ref": "ACE9F24B985E90F5CC779938",
+          "phase_id": "4B3202242EDAFE85003B95D1",
+          "target": "Maktabah",
+          "target_id": "4B3202272EDAFE85003B95D1"
+        },
+        {
+          "build_id": "FFA0264F6B48F9DD604BA00A",
+          "file_ref": "ACE9F24B985E90F5CC779938",
+          "phase_id": "F30576E22FA46222005732C6",
+          "target": "Maktabah-iOS",
+          "target_id": "F30576DD2FA46222005732C6"
+        },
+        {
+          "build_id": "C7D8741EF3E0E4664698EB25",
+          "file_ref": "ACE9F24B985E90F5CC779938",
+          "phase_id": "4B7C90A52F83494200454BE1",
+          "target": "Maktabah-Direct",
+          "target_id": "4B7C90A02F83494200454BE1"
+        }
+      ]
+    },
+    "Source/Core/TextProcessing/SourceTextIdentity.swift": {
+      "destination": "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift",
+      "file_references": [
+        "E62E916FE3014E4D7DB23D06"
+      ],
+      "source_memberships": [
+        {
+          "build_id": "F208C54A2E4FFD79965560EF",
+          "file_ref": "E62E916FE3014E4D7DB23D06",
+          "phase_id": "F30578042FA46222005732C6",
+          "target": "Maktabah-iOSUITests",
+          "target_id": "F30578012FA46222005732C6"
+        },
+        {
+          "build_id": "A1C6F1220D959090E9C47486",
+          "file_ref": "E62E916FE3014E4D7DB23D06",
+          "phase_id": "1784A3A104EF797F8BF241AC",
+          "target": "MaktabahAction",
+          "target_id": "E7DB4E266EA0A730A28AF4DD"
+        },
+        {
+          "build_id": "40987BDFFB439F88EEEA8827",
+          "file_ref": "E62E916FE3014E4D7DB23D06",
+          "phase_id": "4B3202242EDAFE85003B95D1",
+          "target": "Maktabah",
+          "target_id": "4B3202272EDAFE85003B95D1"
+        },
+        {
+          "build_id": "9338A4381C87CED224AF8777",
+          "file_ref": "E62E916FE3014E4D7DB23D06",
+          "phase_id": "6816C5DE2E4A5D7D29B54E6E",
+          "target": "MaktabahShare",
+          "target_id": "FA8F239DCEBD598462DDE4FA"
+        },
+        {
+          "build_id": "96FA3DBF0008A51CBC78C65F",
+          "file_ref": "E62E916FE3014E4D7DB23D06",
+          "phase_id": "624BFAACCDE4D95D178F803C",
+          "target": "MaktabahSpotlightPreview",
+          "target_id": "F6ECDC9818CEE264FFF08A88"
+        },
+        {
+          "build_id": "FA60874E95990001FDAD92D1",
+          "file_ref": "E62E916FE3014E4D7DB23D06",
+          "phase_id": "23401D9AE2BDCF02CCBA07EE",
+          "target": "MaktabahSystemIntents",
+          "target_id": "2D2AA56E77D91C1C5D1DBB8D"
+        },
+        {
+          "build_id": "4BDC0814A8B651058E9756F6",
+          "file_ref": "E62E916FE3014E4D7DB23D06",
+          "phase_id": "F30576E22FA46222005732C6",
+          "target": "Maktabah-iOS",
+          "target_id": "F30576DD2FA46222005732C6"
+        },
+        {
+          "build_id": "7D212F0D74545F1A234B507A",
+          "file_ref": "E62E916FE3014E4D7DB23D06",
+          "phase_id": "4B7C90A52F83494200454BE1",
+          "target": "Maktabah-Direct",
+          "target_id": "4B7C90A02F83494200454BE1"
+        }
+      ]
+    },
+    "Source/Core/TextProcessing/String+ArabicDigits.swift": {
+      "destination": "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
+      "file_references": [
+        "6E5CCBC9FDD8F6A553D7E72D",
+        "DC65646573A51CBAC4F81BE9"
+      ],
+      "source_memberships": [
+        {
+          "build_id": "CEF0D4BFE082060DBC2ABE9A",
+          "file_ref": "6E5CCBC9FDD8F6A553D7E72D",
+          "phase_id": "1784A3A104EF797F8BF241AC",
+          "target": "MaktabahAction",
+          "target_id": "E7DB4E266EA0A730A28AF4DD"
+        },
+        {
+          "build_id": "831889B0DDB3A5AFECE67960",
+          "file_ref": "DC65646573A51CBAC4F81BE9",
+          "phase_id": "4B3202242EDAFE85003B95D1",
+          "target": "Maktabah",
+          "target_id": "4B3202272EDAFE85003B95D1"
+        },
+        {
+          "build_id": "23B67D0200E810ABF623C982",
+          "file_ref": "6E5CCBC9FDD8F6A553D7E72D",
+          "phase_id": "6816C5DE2E4A5D7D29B54E6E",
+          "target": "MaktabahShare",
+          "target_id": "FA8F239DCEBD598462DDE4FA"
+        },
+        {
+          "build_id": "5F8A39CDAE9A8EB2188F479C",
+          "file_ref": "6E5CCBC9FDD8F6A553D7E72D",
+          "phase_id": "624BFAACCDE4D95D178F803C",
+          "target": "MaktabahSpotlightPreview",
+          "target_id": "F6ECDC9818CEE264FFF08A88"
+        },
+        {
+          "build_id": "1B9B767B19E37C31D68AD2D0",
+          "file_ref": "6E5CCBC9FDD8F6A553D7E72D",
+          "phase_id": "23401D9AE2BDCF02CCBA07EE",
+          "target": "MaktabahSystemIntents",
+          "target_id": "2D2AA56E77D91C1C5D1DBB8D"
+        },
+        {
+          "build_id": "EC4863FD23393584A8049EB8",
+          "file_ref": "DC65646573A51CBAC4F81BE9",
+          "phase_id": "F30576E22FA46222005732C6",
+          "target": "Maktabah-iOS",
+          "target_id": "F30576DD2FA46222005732C6"
+        },
+        {
+          "build_id": "5E7E197FF5B7440B7774D2D2",
+          "file_ref": "DC65646573A51CBAC4F81BE9",
+          "phase_id": "4B7C90A52F83494200454BE1",
+          "target": "Maktabah-Direct",
+          "target_id": "4B7C90A02F83494200454BE1"
+        }
+      ]
+    }
+  },
+  "moved_files": [
+    {
+      "new": "Source/ChavrusaText/SharedOriginal/Collections/Array+Chunked.swift",
+      "old": "Source/Core/Collections/Array+Chunked.swift",
+      "sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213"
+    },
+    {
+      "new": "Source/ChavrusaText/SharedOriginal/Configuration/ReusableFunc+Alerts.swift",
+      "old": "Source/Core/Configuration/ReusableFunc+Alerts.swift",
+      "sha256": "d1de2b91325e373239ef74be6f61ea731e92f8d8734b9433aa4eb2da4c2b1aa9"
+    },
+    {
+      "new": "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift",
+      "old": "Source/Core/TextProcessing/SourceTextIdentity.swift",
+      "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb"
+    },
+    {
+      "new": "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
+      "old": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    }
+  ],
+  "native_compilation": "NOT_RUN",
+  "native_tests": "NOT_RUN",
+  "original-project-membership": {
+    "returncode": 1,
+    "stderr": "Missing Maktabah-iOS project membership:\n  Root SPM ownership changed: re-review Package.swift and the exact source map\n  Source/Otzaria/SharedCorpus/OtzariaCorpusProvenance.swift\n  Source/Otzaria/SharedCorpus/OtzariaCorpusProvider.swift\n  Source/Otzaria/SharedCorpus/OtzariaCorpusReader.swift\n  Source/Otzaria/SharedZayit/OtzariaSharedZayitRuntime.swift\n",
+    "stdout": ""
+  },
+  "original-source-separation": {
+    "returncode": 1,
+    "stderr": "Traceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/Users/m1/builds/otz-original-namespace-475cf768/source/Tests/AnnotationComponents/verify_packet.py\", line 117, in verify_separation\n    verify_annotation_separation(root, record)\n  File \"/Users/m1/builds/otz-original-namespace-475cf768/source/Tests/AnnotationComponents/verify_packet.py\", line 41, in verify_annotation_separation\n    require(sha256(resolution) == item[\"movedSHA256\"],\n  File \"/Users/m1/builds/otz-original-namespace-475cf768/source/Tests/AnnotationComponents/verify_packet.py\", line 20, in require\n    raise RuntimeError(message)\nRuntimeError: Original annotation resolution body changed\n",
+    "stdout": ""
+  },
+  "pbx_all_other_objects_equal": true,
+  "pbx_changed_objects": {
+    "31018CA6A0903FCB5766D09C": {
+      "after": "Source/ChavrusaText/SharedOriginal/Collections/Array+Chunked.swift",
+      "before": "Source/Core/Collections/Array+Chunked.swift"
+    },
+    "6E5CCBC9FDD8F6A553D7E72D": {
+      "after": "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
+      "before": "Source/Core/TextProcessing/String+ArabicDigits.swift"
+    },
+    "80360843E0D4B5D85DF812DE": {
+      "after": "Source/ChavrusaText/SharedOriginal/Collections/Array+Chunked.swift",
+      "before": "Source/Core/Collections/Array+Chunked.swift"
+    },
+    "ACE9F24B985E90F5CC779938": {
+      "after": "Source/ChavrusaText/SharedOriginal/Configuration/ReusableFunc+Alerts.swift",
+      "before": "Source/Core/Configuration/ReusableFunc+Alerts.swift"
+    },
+    "DC65646573A51CBAC4F81BE9": {
+      "after": "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
+      "before": "Source/Core/TextProcessing/String+ArabicDigits.swift"
+    },
+    "E62E916FE3014E4D7DB23D06": {
+      "after": "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift",
+      "before": "Source/Core/TextProcessing/SourceTextIdentity.swift"
+    }
+  },
+  "pbx_object_count": 3986,
+  "provider_derivation_source": "92ae5ec5da219425e263dabd96199913cd42cd6b",
+  "provider_rederivation_required": false,
+  "status": "EXACT_RELOCATION_AND_NATIVE_TARGET_MEMBERSHIP_PASS_NOT_COMPILED",
+  "unchanged_provider_objects": {
+    "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift": "887c4868b646de768a9e9d7108161db86b3604b9",
+    "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+    "Source/LibraryBackend": "1db7ca0fe860de736624facb887f440dac5c319b",
+    "Source/Otzaria": "0ea9ec7820cf4475ab5ecaabd1d7da53b50e4203",
+    "Source/Sefaria": "787b9eacb959724a89c536551eb3872515b05db2",
+    "Source/SefariaEmbedded": "cffb76f1613b7bf5d0ed0d2bf3da979cfead7d29",
+    "Vendor/SefariaMobile/Upstream": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c"
+  }
+}

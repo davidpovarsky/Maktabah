@@ -52,9 +52,9 @@ WHOLE = [
     "Source/LibraryBackend/LibraryBackendModels.swift",
     "Source/Features/Library/Models/BooksData.swift",
     "Source/Core/TextProcessing/String+Arabic.swift",
-    "Source/Core/TextProcessing/String+ArabicDigits.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
     "Source/Core/TextProcessing/StringInterner.swift",
-    "Source/Core/TextProcessing/SourceTextIdentity.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift",
     "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
     "Source/ChavrusaText/Annotations/ReaderAnnotationRefreshCoordinator.swift",
 ]

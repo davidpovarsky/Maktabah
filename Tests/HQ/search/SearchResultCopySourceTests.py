@@ -22,7 +22,7 @@ ORIGINALS = [
     pathlib.Path("Source/Features/Search/Models/SearchResultItem.swift"),
     pathlib.Path("Source/LibraryBackend/LibraryBackendModels.swift"),
     pathlib.Path("Source/Extensions/NSAttributedString+Archiving.swift"),
-    pathlib.Path("Source/Core/TextProcessing/String+ArabicDigits.swift"),
+    pathlib.Path("Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift"),
 ]
 
 HARNESS = r'''

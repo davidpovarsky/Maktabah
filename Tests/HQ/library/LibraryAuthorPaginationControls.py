@@ -33,7 +33,7 @@ WHOLE = [
     "Source/Features/Library/Models/LibraryUpdate.swift",
     "Source/Core/TextProcessing/StringInterner.swift",
     "Source/Core/TextProcessing/String+Arabic.swift",
-    "Source/Core/TextProcessing/String+ArabicDigits.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
     "Source/Extensions/RandomAccessCollection+Insertion.swift",
     "Source/Core/SearchEngine/SerialTaskQueue.swift",
 ]

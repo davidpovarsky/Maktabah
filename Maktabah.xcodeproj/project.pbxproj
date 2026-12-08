@@ -7396,9 +7396,9 @@
 			sourceTree = SOURCE_ROOT;
 		};
 		19485582C73F03AF8C387E2E /* Annotation+LibraryResolution.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Annotation+LibraryResolution.swift"; path = "Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift"; sourceTree = SOURCE_ROOT; };
-		ACE9F24B985E90F5CC779938 /* ReusableFunc+Alerts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReusableFunc+Alerts.swift"; path = "Source/Core/Configuration/ReusableFunc+Alerts.swift"; sourceTree = SOURCE_ROOT; };
-		31018CA6A0903FCB5766D09C /* Array+Chunked.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Array+Chunked.swift"; path = "Source/Core/Collections/Array+Chunked.swift"; sourceTree = SOURCE_ROOT; };
-		DC65646573A51CBAC4F81BE9 /* String+ArabicDigits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "String+ArabicDigits.swift"; path = "Source/Core/TextProcessing/String+ArabicDigits.swift"; sourceTree = SOURCE_ROOT; };
+		ACE9F24B985E90F5CC779938 /* ReusableFunc+Alerts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ReusableFunc+Alerts.swift"; path = "Source/ChavrusaText/SharedOriginal/Configuration/ReusableFunc+Alerts.swift"; sourceTree = SOURCE_ROOT; };
+		31018CA6A0903FCB5766D09C /* Array+Chunked.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "Array+Chunked.swift"; path = "Source/ChavrusaText/SharedOriginal/Collections/Array+Chunked.swift"; sourceTree = SOURCE_ROOT; };
+		DC65646573A51CBAC4F81BE9 /* String+ArabicDigits.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "String+ArabicDigits.swift"; path = "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift"; sourceTree = SOURCE_ROOT; };
 		1E02A4A25DB03135581D9FBB /* AnnotationEditorPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/AnnotationEditorPreferences.swift"; sourceTree = "<group>"; };
 		93BB70C5F8D3E961D30F1CB8 /* AnnotationEditorAvailability.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/AnnotationEditorAvailability.swift"; sourceTree = "<group>"; };
 		D94E5B27CE2E3BD4D2D8A356 /* AnnotationEditorDraftSwitch.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift"; sourceTree = "<group>"; };
@@ -7666,7 +7666,7 @@
 		80360843E0D4B5D85DF812DE /* Array+Chunked.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
-			path = "Source/Core/Collections/Array+Chunked.swift";
+			path = "Source/ChavrusaText/SharedOriginal/Collections/Array+Chunked.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 		E57A5197D67A9D89981691BF /* AnnotationCoordinator.swift */ = {
@@ -7891,13 +7891,13 @@
 		6E5CCBC9FDD8F6A553D7E72D /* String+ArabicDigits.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
-			path = "Source/Core/TextProcessing/String+ArabicDigits.swift";
+			path = "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 		E62E916FE3014E4D7DB23D06 /* SourceTextIdentity.swift */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
-			path = "Source/Core/TextProcessing/SourceTextIdentity.swift";
+			path = "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift";
 			sourceTree = SOURCE_ROOT;
 		};
 		EE816F2C173E2FBB5D000326 /* AnnotationExchangeUnifiedDocumentsModels.swift */ = {

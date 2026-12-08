@@ -34,7 +34,7 @@ FULL_SOURCES = [
     "Source/Features/Annotations/Models/AnnotationEvent.swift",
     "Source/Extensions/RandomAccessCollection+Insertion.swift",
     "Source/Core/TextProcessing/String+Arabic.swift",
-    "Source/Core/TextProcessing/String+ArabicDigits.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
     "Source/Core/TextProcessing/StringInterner.swift",
 ]
 EXTRACTED_INPUTS = [REPOSITORY, DEFAULTS, VIEW_MODEL, CLEANING, OUTLINE]

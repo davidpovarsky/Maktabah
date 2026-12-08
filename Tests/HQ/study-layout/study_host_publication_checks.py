@@ -32,7 +32,7 @@ PRODUCTION = [
     "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
     "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift",
     "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
-    "Source/Core/TextProcessing/SourceTextIdentity.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift",
     "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
 ]
 SCOPE = {

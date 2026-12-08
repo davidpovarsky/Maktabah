@@ -2,9 +2,9 @@
   "status": "ROOT_REGISTRATION_PENDING",
   "paths": [
     "Source/LibraryBackend/Annotations/Annotation+LibraryResolution.swift",
-    "Source/Core/Configuration/ReusableFunc+Alerts.swift",
-    "Source/Core/Collections/Array+Chunked.swift",
-    "Source/Core/TextProcessing/String+ArabicDigits.swift"
+    "Source/ChavrusaText/SharedOriginal/Configuration/ReusableFunc+Alerts.swift",
+    "Source/ChavrusaText/SharedOriginal/Collections/Array+Chunked.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift"
   ],
   "targets": [
     {

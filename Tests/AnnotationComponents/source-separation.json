@@ -35,8 +35,8 @@
   },
   "helpers": {
     "remaining": "Source/Core/Configuration/ReusableFunc.swift",
-    "alerts": "Source/Core/Configuration/ReusableFunc+Alerts.swift",
-    "array": "Source/Core/Collections/Array+Chunked.swift",
+    "alerts": "Source/ChavrusaText/SharedOriginal/Configuration/ReusableFunc+Alerts.swift",
+    "array": "Source/ChavrusaText/SharedOriginal/Collections/Array+Chunked.swift",
     "alertsHeader": "// Original platform alert implementation and shared helper type; consumed by the app and repository.\n#if canImport(AppKit)\nimport AppKit\n#elseif canImport(UIKit)\nimport UIKit\n#endif\n\n@MainActor\nclass ReusableFunc {\n",
     "arrayHeader": "// Original collection helper, shared by production repositories and UI.\n\n",
     "originalSHA256": "dcfbf50da4a828231dcaeb0d83da6eaecbaade6bfc7e47ad691ad026853e87b7",
@@ -46,7 +46,7 @@
   },
   "arabicDigits": {
     "remaining": "Source/Core/TextProcessing/String+Arabic.swift",
-    "moved": "Source/Core/TextProcessing/String+ArabicDigits.swift",
+    "moved": "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
     "newHeader": "// Original digit conversion, shared by annotation persistence and reader text.\nimport Foundation\n\n",
     "originalSHA256": "7be1f7712869a79f2481f454fcc1707e931438d313cdc71c8e5fece498cafdf3",
     "bodySHA256": [

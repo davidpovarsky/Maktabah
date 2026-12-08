@@ -185,7 +185,7 @@ def run(args):
     root, output = Path(args.root).resolve(), Path(args.output).resolve()
     output.mkdir(parents=True, exist_ok=False)
     context = root / "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift"
-    identity = root / "Source/Core/TextProcessing/SourceTextIdentity.swift"
+    identity = root / "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift"
     annotated = root / "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyAnnotatedText.swift"
     lifetime = original_lifetime(annotated.read_text())
     (output / "Context.swift").write_bytes(context.read_bytes())

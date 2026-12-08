@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/Users/m1/builds/otz-original-namespace-475cf768/source/Tests/AnnotationComponents/verify_packet.py", line 117, in verify_separation
+    verify_annotation_separation(root, record)
+  File "/Users/m1/builds/otz-original-namespace-475cf768/source/Tests/AnnotationComponents/verify_packet.py", line 41, in verify_annotation_separation
+    require(sha256(resolution) == item["movedSHA256"],
+  File "/Users/m1/builds/otz-original-namespace-475cf768/source/Tests/AnnotationComponents/verify_packet.py", line 20, in require
+    raise RuntimeError(message)
+RuntimeError: Original annotation resolution body changed

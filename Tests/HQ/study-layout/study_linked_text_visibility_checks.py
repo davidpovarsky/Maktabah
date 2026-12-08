@@ -34,7 +34,7 @@ PRODUCTION = [
     "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift",
     "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift",
     "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
-    "Source/Core/TextProcessing/SourceTextIdentity.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift",
 ]
 BOUNDARIES = {
     "scope": "native component: exact LinkedTexts visibility/publication methods and complete original repository",

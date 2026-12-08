@@ -14,7 +14,7 @@ import time
 FULL_SOURCES = [
     "Source/Features/Annotations/macOS/OutlineView/AnnotationTagVC.swift",
     "Source/Core/Configuration/AppLogger.swift",
-    "Source/Core/Configuration/ReusableFunc+Alerts.swift",
+    "Source/ChavrusaText/SharedOriginal/Configuration/ReusableFunc+Alerts.swift",
     "Source/UI/macOS/Add-On View/TableCellViews/CellIViewIdentifier.swift",
     "Source/UI/macOS/Add-On View/BundledArabicTextField.swift",
     "Source/Extensions/PlatformColor+Hex.swift",
