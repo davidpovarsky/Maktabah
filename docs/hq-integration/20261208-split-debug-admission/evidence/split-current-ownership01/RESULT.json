@@ -1,0 +1,39 @@
+{
+  "actual_distribution": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-work/distribution",
+  "app_acceptance": false,
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_original_editor_split_application_ownership"
+  ],
+  "distribution_proof_sha256": "bd7fa7e399d45c43e11540a545d685165f80b5782c9c73c8bed8d7e2ef818c36",
+  "finished_at": "2026-12-08T19:44:14.516878+00:00",
+  "git_head": "ed241257766a8681d4e0efb0781d64f0dbeeb8c8",
+  "logs": {
+    "test.stderr.log": {
+      "bytes": 1998,
+      "sha256": "d341d71f4558a654bbb3ed2c5ee9e3ef1dd033894f2b87cac4060ce2f3eb3bc7"
+    },
+    "test.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "native_build_executed": false,
+  "packet": {
+    "bytes": 3022,
+    "files": 15,
+    "path": "/Users/m1/builds/otz-debug-sdk-admission-492f9042/build/original-editor-split-debug-917570b6/PACKET.json",
+    "payload_bytes": 662911602,
+    "sha256": "3de82af17275d6ae1fa5db6320e17838bc7b20476d903b7ade8a4f1083528887"
+  },
+  "qualification_sha256": "74a8b34e2408fd607ca97ba1adc694eec8788cce178ea8019b7049bf8d234830",
+  "schema": "otzaria.split-debug-current-ownership-observation/1",
+  "started_at": "2026-12-08T19:44:10.610943+00:00",
+  "status": "PASS_CURRENT_ADMISSION_AND_ACTUAL_ORIGINAL_LOGGING_IMAGES",
+  "unit_cases": 9,
+  "unit_exit": 0
+}

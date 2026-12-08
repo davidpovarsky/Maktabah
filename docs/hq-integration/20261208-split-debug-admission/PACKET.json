@@ -1,0 +1,66 @@
+{
+  "admission_sha256": "2abf0047bc5dcb8b162e90f7fac602ea8afee87a5db331b0dc20cd89c9d8ad6d",
+  "files": {
+    "build/original-editor-split-debug-917570b6/abi_archived_component.json": {
+      "bytes": 8294,
+      "sha256": "61bbbba15e2645a261066a21633e9ecd2bd6539d9eae4559798ee87734d3d8f3"
+    },
+    "build/original-editor-split-debug-917570b6/abi_archived_verification.json": {
+      "bytes": 12504,
+      "sha256": "55d804ae4345de8cce3b54d26b145abfe2e0cf2dcb834a8594a5197dcfbd0010"
+    },
+    "build/original-editor-split-debug-917570b6/framework-distribution.json": {
+      "bytes": 2985969,
+      "sha256": "66c2e427124c4b45d695a5d2a27bd5435d771276e5d7a60c06f169084b168975"
+    },
+    "build/original-editor-split-debug-917570b6/framework.zip": {
+      "bytes": 638852884,
+      "sha256": "a0e73a5fc5f7b7b574e7fbe0ae5399b8ae191e3450b027cd3126ebdc7fe51306"
+    },
+    "build/original-editor-split-debug-917570b6/local-execution.json": {
+      "bytes": 999,
+      "sha256": "a297114ea43a3579fcc9ce8b1402aedb468875b17eb803c7230129d04ebaebd4"
+    },
+    "build/original-editor-split-debug-917570b6/original-hanlin-snapshot.json": {
+      "bytes": 4623954,
+      "sha256": "3068d883b91cbcd3b9cd707ef0edd43798f8d66c27916f2d515c0ab0830106bd"
+    },
+    "build/original-editor-split-debug-917570b6/qualified-import-abi.json": {
+      "bytes": 9118,
+      "sha256": "6a470277c2399bac8250a0b836e274e0a7fb02b3ecd1c712b954919f9cbfbcbe"
+    },
+    "build/original-editor-split-debug-917570b6/source-after.json": {
+      "bytes": 492599,
+      "sha256": "744e49e266b9b485adba33737a432f4b1dfd11280fd19f5688c924a4bb1d5af1"
+    },
+    "build/original-editor-split-debug-917570b6/source-before.json": {
+      "bytes": 492599,
+      "sha256": "744e49e266b9b485adba33737a432f4b1dfd11280fd19f5688c924a4bb1d5af1"
+    },
+    "build/original-editor-split-debug-917570b6/split_compiler_execution.json": {
+      "bytes": 579164,
+      "sha256": "84bc79845cd16b07af849813bee19f1ab08bf70fdfdb45a94d35431ead0c7b04"
+    },
+    "build/original-editor-split-debug-917570b6/split_compiler_handoff.json": {
+      "bytes": 6271601,
+      "sha256": "0457e4bcfcc62ada107ffdc6a76a0d709490a6c3d46414548131d5054ccec34b"
+    },
+    "build/original-editor-split-debug-917570b6/split_consumer_execution.json": {
+      "bytes": 876870,
+      "sha256": "8d7645ac9b09983e3089a52df2ecc018d3435d8cd7ba824133f6cc4390ea9473"
+    },
+    "build/original-editor-split-debug-917570b6/split_consumer_result.json": {
+      "bytes": 686339,
+      "sha256": "a1e13abe2c128c2d175119d10411843ad93eaf8e84d2052c5d54d60c7527299e"
+    },
+    "build/original-editor-split-debug-917570b6/split_finalization_execution.json": {
+      "bytes": 2139715,
+      "sha256": "5e4ece22faecbdc930197a3b0cf6b927fb548fedbca9b6ddaa6e73eb53f56de7"
+    },
+    "build/original-editor-split-debug-917570b6/split_ownership.json": {
+      "bytes": 4878993,
+      "sha256": "19f0aa9e0c6a239306f69df625198001627731d1b71a0b2199d622c8ecf3e2c2"
+    }
+  },
+  "schema": "otzaria.local-sdk-transport-packet/1"
+}
