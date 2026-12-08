@@ -87,7 +87,7 @@ def historical_source(root, review, gate, composed, previous, selected, overlay)
     old_review, old_selected, prior = overlay["load_review"](
         root, overlay["REFERENCE"], gate, composed, previous, selected)
     names = list(dict.fromkeys([
-        ".gitmodules", ".gitignore", overlay["REVIEW_PATH"],
+        ".gitmodules", ".gitignore", *review["original_helpers"], overlay["REVIEW_PATH"],
         selected["REVIEW_PATH"], selected["VERIFIER_PATH"], selected["CONTRACT_PATH"],
         "Scripts/CI/hanlin-application-source.inputs.json",
         "Scripts/CI/hanlin-application-package-graph.inputs.json",
