@@ -140,6 +140,17 @@ def selected_debug(root, admission):
     require(os.environ.get("ORIGINAL_EDITOR_HOSTED_ADMISSION") in (None, "", admission),
             "Explicit Debug SDK conflicts with inherited admission")
     api = module(root, "hq-original-editor-distribution.py")
+    candidate = committed_json(root, admission)
+    if candidate.get("producer_kind") == "local-mac":
+        require(candidate.get("schema") == 3
+                and candidate.get("configuration") == "Debug"
+                and candidate.get("platform") == "iphonesimulator"
+                and not {debug_job.FIELD, "hosted_input_schema", "artifact_kind",
+                         "hosted_producer", "hosted_transport"}.intersection(candidate),
+                "Local Debug cannot borrow a hosted job or another SDK variant")
+        module(root, "original_editor_local_admission.py")["validate_configuration"](candidate)
+        api["preflight_hanlin_source"](root, candidate)
+        return candidate
     hosted = module(root, "original_editor_hosted_admission.py")
     path = hosted["select_admission"](root, admission, api)
     config = read(path)
@@ -149,13 +160,20 @@ def selected_debug(root, admission):
 
 
 def source_context(root, admission, *, current_build=False):
-    selected_debug(root, admission)
+    selected = selected_debug(root, admission)
     # The original current_app_source invokes the complete, committed original
     # source gate. The existing native driver also checks generated projection,
     # current product trees, original history and every execution input byte.
-    with environment({"ORIGINAL_EDITOR_HOSTED_ADMISSION": admission}):
-        original = module(root, "runtime27-original-editor-native.py")
-        source = original["source_context"](require_current_build=current_build)
+    if selected.get("producer_kind") == "local-mac":
+        require(current_build, "Local Debug observation requires its actual current successful HQ build")
+        with environment({"ORIGINAL_EDITOR_HOSTED_ADMISSION": ""}):
+            original = module(root, "runtime27-original-editor-native.py")
+            source = original["source_context"](
+                require_current_build=True, local_debug_admission=admission)
+    else:
+        with environment({"ORIGINAL_EDITOR_HOSTED_ADMISSION": admission}):
+            original = module(root, "runtime27-original-editor-native.py")
+            source = original["source_context"](require_current_build=current_build)
     source["reviewed_driver_inputs"] = handoff.reviewed_driver_inputs(root)
     return source
 
@@ -253,9 +271,20 @@ def validate_build_binding(build, context, config, admission, admission_sha, raw
     require(raw.get("schema") == 3 and all(admitted.get(key) == value for key, value in raw.items())
             and admitted.get("admission_path") == admission
             and admitted.get("admission_sha256") == admission_sha
-            and admitted.get("source_sha") == config["source_sha"]
-            and admitted.get("hosted_producer", {}).get(debug_job.FIELD) == config[debug_job.FIELD],
+            and admitted.get("source_sha") == config["source_sha"],
             "Build is not bound to the exact original single-admission receipt")
+    if config.get("producer_kind") == "local-mac":
+        module(ROOT, "original_editor_local_admission.py")["validate_configuration"](config)
+        require(admitted.get("producer_kind") == raw.get("producer_kind") == "local-mac"
+                and not {"hosted_producer", "hosted_input_schema", "hosted_transport",
+                         debug_job.FIELD}.intersection(raw)
+                and all(admitted.get(key) == raw.get(key) == config[key]
+                        for key in ("run_id", "run_attempt", "local_execution_sha256",
+                                    "archive_sha256", "local_receipts")),
+                "Current build lost its genuine original local SDK execution binding")
+    else:
+        require(admitted.get("hosted_producer", {}).get(debug_job.FIELD) == config[debug_job.FIELD],
+                "Build lost its exact original successful Debug job scope")
     require(plan.get("receipt_sha256") == raw_sha and plan.get("configuration") == "Debug"
             and plan.get("platform") == "iphonesimulator" and plan.get("source_sha") == config["source_sha"],
             "Original app target plan does not bind this Debug admission")

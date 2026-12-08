@@ -1,0 +1,38 @@
+{
+  "files": [
+    {
+      "after_sha256": "baa4b552a2830cc3ff1be041f25d584f8ba1a307de7626b8f0c2599ab58e60fb",
+      "before_sha256": "cc64827932ab26fe3d8a0035d4656c1af1ba9a8e857cf7e49b9d343428a73be6",
+      "changed_functions": [
+        "selected_debug",
+        "source_context",
+        "validate_build_binding"
+      ],
+      "path": "Scripts/CI/runtime27-debug-consumer.py",
+      "top_level_unchanged": true,
+      "unchanged_functions": 43
+    },
+    {
+      "after_sha256": "84e165e846a7120f7468e3ecfca5cb25030d8ce6d83c66de7ca07efc9d08270b",
+      "before_sha256": "8b7f1ab66729207084364d04c41f48bafd7b4ee4082700217b7f345afeb9a5b8",
+      "changed_functions": [
+        "source_context"
+      ],
+      "path": "Scripts/CI/runtime27-original-editor-native.py",
+      "top_level_unchanged": true,
+      "unchanged_functions": 25
+    },
+    {
+      "after_sha256": "c7f7d97735cb297b6fe161b09c2f2f75f2414baec7058f6e21d7e76d3bd19860",
+      "before_sha256": "68a87f4100d468ac253597054bdde370ca4a507c6c42fb0e12bab9bff3196e0f",
+      "changed_functions": [
+        "verify"
+      ],
+      "path": "Scripts/CI/final_integration_source.py",
+      "top_level_unchanged": true,
+      "unchanged_functions": 53
+    }
+  ],
+  "scope": "POLICY_CONTROLS_ONLY_NO_NATIVE_OR_SDK_ACCEPTANCE",
+  "status": "EXACT_BOUNDED_ORIGINAL_FUNCTION_DELTA"
+}

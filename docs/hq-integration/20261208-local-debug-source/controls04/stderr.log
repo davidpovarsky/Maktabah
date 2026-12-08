@@ -1,0 +1,9 @@
+test_actual_local_sdk_identity_binds_without_hosted_fields (__main__.LocalBuildBindingControls.test_actual_local_sdk_identity_binds_without_hosted_fields) ... ok
+test_coherent_raw_and_build_edit_cannot_replace_actual_local_execution (__main__.LocalBuildBindingControls.test_coherent_raw_and_build_edit_cannot_replace_actual_local_execution) ... ok
+test_failed_or_other_checkout_cannot_borrow_local_sdk_receipts (__main__.LocalBuildBindingControls.test_failed_or_other_checkout_cannot_borrow_local_sdk_receipts) ... ok
+test_hosted_scope_or_full_routes_cannot_be_added_to_local_build (__main__.LocalBuildBindingControls.test_hosted_scope_or_full_routes_cannot_be_added_to_local_build) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.210s
+
+OK

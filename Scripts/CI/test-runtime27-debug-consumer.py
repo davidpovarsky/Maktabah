@@ -90,7 +90,8 @@ class RefusalControls(unittest.TestCase):
             original_select = Mock(return_value=path)
             modules = {"hq-original-editor-distribution.py": {"original_api": True},
                        "original_editor_hosted_admission.py": {"select_admission": original_select}}
-            with patch.dict(os.environ, {}, clear=True), patch.object(driver, "module", side_effect=lambda root, name: modules[name]):
+            with patch.dict(os.environ, {}, clear=True), patch.object(driver, "committed_json", return_value=config), \
+                    patch.object(driver, "module", side_effect=lambda root, name: modules[name]):
                 value = driver.selected_debug(Path(folder), "Scripts/CI/pin.json")
             original_select.assert_called_once_with(Path(folder), "Scripts/CI/pin.json", {"original_api": True})
             return value
