@@ -46,3 +46,28 @@ Committed Debug input: `Scripts/CI/original-editor-split-debug-917570b6.inputs.j
 Root owns canonical app intake, original full host admission, actual HQ/app builds, signing and TestFlight. The intended existing command is the original HQ runner with `--build-for-testing --original-editor-admission Scripts/CI/original-editor-split-debug-917570b6.inputs.json --simulator-data-profile production`.
 
 No owner approval was executed or changed. No protected SDK source, controller, qualification, existing old SDK consumer or signing packet was mutated.
+
+## Completed current ownership observation
+
+On 2026-12-08 19:44:10–19:44:14 UTC, Sentinel job `job_04313c2c87eb` executed the new current ownership controls and then the unchanged original distribution observation against the real protected SDK distribution.
+
+- Current exact source/application ownership: 9 PASS, 0 FAIL.
+- Actual original distribution Logging image identities, load topology and original79-pin lock: PASS.
+- Observation proof SHA256: `bd7fa7e399d45c43e11540a545d685165f80b5782c9c73c8bed8d7e2ef818c36`.
+- No symbol fixtures, binaries, qualification or protected files were changed for this real observation.
+- This is SDK distribution/admission evidence. It does not establish app embedding, UI, host runtime or Release acceptance.
+
+The first source commit was `ed241257766a8681d4e0efb0781d64f0dbeeb8c8`. This evidence commit changes no tested helper, source contract, review or admission bytes.
+
+## Portable original packet
+
+`build/original-editor-split-debug-917570b6/PACKET.json` is the actual original schema `otzaria.local-sdk-transport-packet/1`.
+
+- Packet SHA256: `3de82af17275d6ae1fa5db6320e17838bc7b20476d903b7ade8a4f1083528887`.
+- Exact final admission SHA256: `2abf0047bc5dcb8b162e90f7fac602ea8afee87a5db331b0dc20cd89c9d8ad6d`.
+-15 original files, 662,911,602 total payload bytes, all actual whole-file hashes checked.
+- Packet member paths are relative to the producing worktree root.
+- For the unchanged original transport stage, copy this manifest as `<cache>/<archiveSHA>/PACKET.json` and each member at its exact listed relative path beneath that directory.
+- The consumer restores the original archive normally. No Mac1 producer path is required at the consumer and no GitHub asset identity is claimed.
+
+Root/JSI own the actual stream to the new Mac2 host and subsequent full original host preflight. The current source-metadata owner must first integrate the fixed Vendor review and final source preparation. Those host actions remain pending in this handoff.

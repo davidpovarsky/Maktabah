@@ -1,0 +1,25 @@
+{
+  "binding": {
+    "admission_sha256": "2abf0047bc5dcb8b162e90f7fac602ea8afee87a5db331b0dc20cd89c9d8ad6d",
+    "app_acceptance_granted": false,
+    "compiled_control_sha256": "b6238b3708800b7a6531b094757dac503fbcf65abd6ea24b13f8468bdbfadfac",
+    "logging_profile_sha256": "961b10effb7686a8bdd19207934e904cb30593235a71ba938fa0d9c34a026b7d",
+    "ownership_sha256": "92c6c71a0ff1c3cb07f16e5c2abf384420a29062f461b0339c1201390a5fd63b",
+    "packaging_continuation_sha256": "be8939e5030aeae7cc757162fcdf205cf68d79ac7fffda28eb5bd97995116f7d",
+    "producer_identity": {
+      "run_attempt": "1",
+      "run_id": "local-ee2fdc2e-75c0-4631-8535-a05bed8266fc",
+      "source_sha": "917570b6e00a86235f62261ea31e4f0277f0a42d"
+    },
+    "qualification_sha256": "74a8b34e2408fd607ca97ba1adc694eec8788cce178ea8019b7049bf8d234830",
+    "schema": "otzaria.local-application-ownership-source-binding/1",
+    "source_contract": {
+      "path": "Scripts/CI/original-editor-hanlin-application-source-split-debug-917570b6.inputs.json",
+      "sha256": "b6a0cfa88a33b199a814dd6a1045de91c6dbf2313b90064ac604d66b230f6e16"
+    },
+    "source_review_sha256": "3f7c7e7709c428c40b34baac17fd14a2f595f2523196573da7aec08b4cd533d2",
+    "source_tree": "e282a59cc3e45ca257edd743e1b0209960f7b769",
+    "split_host_execution_sha256": "f5056e1b4e2ded4f9bbdb673c1d50eb754ff1b4f460af19ae6de612fdbeb6c4e"
+  },
+  "schema": "otzaria.local-application-distribution-ownership/1"
+}

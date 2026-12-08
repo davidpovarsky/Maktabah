@@ -1,0 +1,14 @@
+test_app_contract_has_no_historical_or_missing_ownership_fallback (test_original_editor_split_application_ownership.SplitApplicationOwnershipControls.test_app_contract_has_no_historical_or_missing_ownership_fallback) ... ok
+test_current_source_cannot_be_selected_as_release_or_device (test_original_editor_split_application_ownership.SplitApplicationOwnershipControls.test_current_source_cannot_be_selected_as_release_or_device) ... ok
+test_different_transported_admission_or_execution_is_rejected (test_original_editor_split_application_ownership.SplitApplicationOwnershipControls.test_different_transported_admission_or_execution_is_rejected) ... ok
+test_exact_actual_completed_cohort_and_application_pin (test_original_editor_split_application_ownership.SplitApplicationOwnershipControls.test_exact_actual_completed_cohort_and_application_pin) ... ok
+test_original_logging_owner_declaration_and_lock_remain_required (test_original_editor_split_application_ownership.SplitApplicationOwnershipControls.test_original_logging_owner_declaration_and_lock_remain_required) ... ok
+test_other_or_incomplete_qualification_rejected (test_original_editor_split_application_ownership.SplitApplicationOwnershipControls.test_other_or_incomplete_qualification_rejected) ... ok
+test_source_contract_and_producer_lock_cannot_be_retargeted (test_original_editor_split_application_ownership.SplitApplicationOwnershipControls.test_source_contract_and_producer_lock_cannot_be_retargeted) ... ok
+test_split_and_finalization_are_not_synthetic_postbuild (test_original_editor_split_application_ownership.SplitApplicationOwnershipControls.test_split_and_finalization_are_not_synthetic_postbuild) ... ok
+test_unreviewed_compiler_source_tree_owner_and_archive_rejected (test_original_editor_split_application_ownership.SplitApplicationOwnershipControls.test_unreviewed_compiler_source_tree_owner_and_archive_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 2.711s
+
+OK
