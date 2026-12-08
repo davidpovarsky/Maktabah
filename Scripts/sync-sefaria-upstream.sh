@@ -4,9 +4,9 @@ set -euo pipefail
 # Scripts/sync-sefaria-upstream.sh
 # Synchronizes the pinned upstream Sefaria-Mobile repository to the verified SHA.
 
-PINNED_SHA="${1:-2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c}"
+PINNED_SHA="${1:-cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f}"
 TARGET_DIR="Vendor/SefariaMobile/Upstream"
-REPO_URL="https://github.com/Sefaria/Sefaria-Mobile.git"
+REPO_URL="https://github.com/davidpovarsky/Sefaria-Mobile.git"
 
 echo "=== Syncing Sefaria-Mobile Upstream Dependency ==="
 echo "Target Directory: $TARGET_DIR"

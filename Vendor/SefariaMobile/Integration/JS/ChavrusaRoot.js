@@ -116,7 +116,7 @@ export const setupChavrusaRPCBridge = (sessionGeneration = 1) => {
     ChavrusaRPCFacade.sendEventToNative('ready', {
       timestamp: Date.now(),
       version: '1.0',
-      upstreamLockedSHA: '2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c',
+      upstreamLockedSHA: 'cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f',
       generation: sessionGeneration,
     });
   }

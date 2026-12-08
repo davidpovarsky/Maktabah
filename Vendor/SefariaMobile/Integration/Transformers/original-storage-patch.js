@@ -12,7 +12,7 @@ const manifest = JSON.parse(manifestBytes);
 const digest = input => crypto.createHash('sha256').update(input).digest('hex');
 
 if (manifest.schema !== 'maktabah.sefaria-original-storage-paths/1'
-    || manifest.upstream_gitlink !== '2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c'
+    || manifest.upstream_gitlink !== 'cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f'
     || manifest.scope !== 'ORIGINAL_LIBRARY_PATH_CONFIGURATION_ONLY'
     || JSON.stringify(manifest.files.map(row => row.path)) !== '["DownloadControl.js","offline.js"]'
     || digest(fs.readFileSync(patchPath)) !== manifest.patch_sha256) {
