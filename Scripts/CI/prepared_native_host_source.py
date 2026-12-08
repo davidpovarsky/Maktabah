@@ -30,8 +30,8 @@ OUTPUTS = (PROJECT, PRIVACY, ".xcode.env", ".xcode.env.local", WORKSPACE, WORKSP
 TRACKED = {PROJECT, PRIVACY}
 REACT_ROOT = "Vendor/SefariaMobile/Upstream"
 REACT_GENERATORS = {
-    "node_modules/react-native/scripts/react_native_pods.rb": "bd090959a5ff31edcd1c391a44a4e5f342969a33e11f9d4ecd457bda2a2eef73",
-    "node_modules/react-native/scripts/cocoapods/utils.rb": "fbfc6134fcd70219565865d3bd3f3d16cd523e39fb34cc4da3fe2a9d83880f5f",
+    "node_modules/react-native/scripts/react_native_pods.rb": "be89b72edc5702652aef035c1cf86e608e1366ea4a7f28df53929e5b76eb8721",
+    "node_modules/react-native/scripts/cocoapods/utils.rb": "d165cdb2ceb3742864060977403322c15b1ee01d18a1e0dc54f3f769e9e54635",
 }
 PRODUCERS = (HQ, "Scripts/CI/original_expo_provider_generation.py",
              "Scripts/CI/glog-textual-headers.rb",

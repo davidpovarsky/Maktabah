@@ -1,0 +1,102 @@
+{
+  "actual_original_generator": "/Users/m1/builds/otz-expo-cohort-475cf768/Vendor/SefariaMobile/Upstream/node_modules/react-native/scripts/cocoapods/utils.rb",
+  "authentic_package": {
+    "cache_archive": "/Users/m1/.npm/_cacache/content-v2/sha512/c1/a8/d670b67ddc608dee4e14c21e024b82f6021f2885cbe43979ef2189a1e18beeaa1a398f700f67daa8ccafa742b1d64a06aeab887c0f71cde4328af384ab1c",
+    "cache_bytes": 4193797,
+    "git_sha": "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f",
+    "locked_react_native": {
+      "bin": {
+        "react-native": "cli.js"
+      },
+      "dependencies": {
+        "@react-native/asset-utils": "0.88.1",
+        "@react-native/codegen": "0.88.1",
+        "@react-native/community-cli-plugin": "0.88.1",
+        "@react-native/gradle-plugin": "0.88.1",
+        "@react-native/normalize-colors": "0.88.1",
+        "@react-native/virtualized-lists": "0.88.1",
+        "anser": "^1.4.9",
+        "ansi-regex": "^5.0.0",
+        "base64-js": "^1.5.1",
+        "flow-enums-runtime": "^0.0.6",
+        "flow-parser": "0.327.0",
+        "hermes-compiler": "260318099.0.5",
+        "invariant": "^2.2.4",
+        "memoize-one": "^5.0.0",
+        "metro-runtime": "^0.87.1",
+        "metro-source-map": "^0.87.1",
+        "nullthrows": "^1.1.1",
+        "pretty-format": "^29.7.0",
+        "promise": "^8.3.0",
+        "react-devtools-core": "^6.1.5",
+        "react-refresh": "^0.14.0",
+        "regenerator-runtime": "^0.13.2",
+        "scheduler": "0.28.0",
+        "semver": "^7.1.3",
+        "stacktrace-parser": "^0.1.10",
+        "tinyglobby": "^0.2.15",
+        "whatwg-fetch": "^3.0.0",
+        "ws": "^7.5.10",
+        "yargs": "^17.6.2"
+      },
+      "engines": {
+        "node": "^22.13.0 || ^24.3.0 || >= 26.0.0"
+      },
+      "integrity": "sha512-wajWcLZ93GCN7k4Uwh4CS4L2Ah8ohcvkOXnvIYmh4Yvuqho5j3APZ9qozK+nQrHWSgauq4h8D3HN5DKK84SrHA==",
+      "license": "MIT",
+      "peerDependencies": {
+        "@types/react": "^19.1.1",
+        "react": "^19.3.0"
+      },
+      "peerDependenciesMeta": {
+        "@types/react": {
+          "optional": true
+        }
+      },
+      "resolved": "https://registry.npmjs.org/react-native/-/react-native-0.88.1.tgz",
+      "version": "0.88.1"
+    },
+    "npm_lock_sha256": "aa6f5988b249f37ff94e053ee877d41ee6dd2d68fb374c5abf2c53661ebcb5cd",
+    "original_generators": {
+      "scripts/cocoapods/utils.rb": {
+        "bytes": 45196,
+        "sha256": "d165cdb2ceb3742864060977403322c15b1ee01d18a1e0dc54f3f769e9e54635"
+      },
+      "scripts/react_native_pods.rb": {
+        "bytes": 34248,
+        "sha256": "be89b72edc5702652aef035c1cf86e608e1366ea4a7f28df53929e5b76eb8721"
+      }
+    },
+    "source": "/Users/m1/builds/otz-expo-cohort-475cf768/Vendor/SefariaMobile/Upstream"
+  },
+  "fixture_scope": "Only actual original Node environment emission and source-bound generator verification",
+  "native_build_or_runtime_acceptance": false,
+  "observed": {
+    "current_reader_result": {
+      "bytes": 67024,
+      "executable": "/opt/homebrew/Cellar/node@22/22.23.5_2/bin/node",
+      "generators": {
+        "Vendor/SefariaMobile/Upstream/node_modules/react-native/scripts/cocoapods/utils.rb": {
+          "bytes": 45196,
+          "sha256": "d165cdb2ceb3742864060977403322c15b1ee01d18a1e0dc54f3f769e9e54635"
+        },
+        "Vendor/SefariaMobile/Upstream/node_modules/react-native/scripts/react_native_pods.rb": {
+          "bytes": 34248,
+          "sha256": "be89b72edc5702652aef035c1cf86e608e1366ea4a7f28df53929e5b76eb8721"
+        }
+      },
+      "sha256": "ddfc59e29730b01e27541de009c2fdc3b5e95ad9f7056d6fe6825045288f55d6"
+    },
+    "old_reader_rejected_current_generators": "Original pinned React environment generator changed"
+  },
+  "producer_command": [
+    "ruby",
+    "ReactNativePodsUtils.create_xcode_env_if_missing"
+  ],
+  "producer_exit_code": 0,
+  "schema": "otzaria.current-react-environment-generator-observation/1",
+  "source_module_sha256": "24465560770670248b6570e65b44a6a4707b812e12a3ef5ed67cddc84ce0ea88",
+  "source_sha": "290fdd755bd53ff104da1db6d6ba2b0e5177f108",
+  "status": "PASS_ORIGINAL_REACT_ENVIRONMENT_COMPATIBILITY",
+  "two_hash_substitutions_inverse_exact": true
+}
