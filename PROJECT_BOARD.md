@@ -309,3 +309,8 @@ Integrated four reviewed Scripts/CI postimages over555b: six original Node packa
 ## OTZ-FINAL-03 — native extension integration, 2026-12-03
 
 Original SYS-R3/R4/R5/R6 source is restored on current1642 without changing bundle IDs or App Groups. The four-target manifest retains the current shared engine closure and resolves Hanlin products through the current SDK99 root package. Original captured annotation connection, shared refresh observer and current ActionCore mutation contracts are integrated. Native component evidence: 14 mutation tests and 10 original SQLite transaction groups passed on Mac1; Spotlight readiness 8 controls passed. Guided-tour VoiceOver and same-scene Inspector ownership are repaired. Signed extension, real Siri/Spotlight/Share and current full-app gates remain open; existing release ownership is unchanged. Exact receipts are under docs/hq-integration/20261203-final03-*; no source inspection is counted as native runtime acceptance.
+
+
+## 2026-12-08 — recovered provider bulk cancellation
+
+The original bulk caller now treats typed and bridged cancelled URL errors as cancellation while retaining offline/corrupt/foreign-domain failures. Product f3b64192d adds two lines to the existing provider hook. Scoped Apple Swift caller controls: seven affected cases/98 assertions PASS; three unchanged baseline cases/42 assertions reused. Frozen release6567494 remains unchanged; source-bound next-wave intake required. See docs/hq-integration/20261208-bulk-download-cancellation-recovery/HANDOFF.md.
