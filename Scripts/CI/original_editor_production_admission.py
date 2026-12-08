@@ -5,6 +5,7 @@ import re
 import uuid
 
 import original_editor_saved_body_abi as saved_body_abi
+import original_editor_split_release_admission as split_release
 from original_editor_local_admission import (FILES_MINIAPPS_CONTRACT, restore_archive,
                                              validate_abi_adapter, validate_public_contract,
                                              ARCHIVED_APPLICATION_SCHEMA, ARCHIVED_APPLICATION_ROLES,
@@ -62,6 +63,11 @@ def validate_configuration(config):
     if config['platform'] == 'iphoneos':
         require(re.fullmatch(r'[A-Z0-9]{10}', config.get('signing_team_id', '')),
                 'Device distribution lacks its reviewed app signing team')
+    if split_release.selected(config):
+        split_release.validate_configuration(config)
+    else:
+        require(not {'release_postbuild_execution', 'release_consumer_execution'} & set(config),
+                'Current split Release continuations require their exact source route')
 
 
 def read_receipts(root, config, api):
@@ -131,9 +137,13 @@ def validate_provenance(root, config, qualification, api):
         require(config['run_id'] != original['execution_id']
                 and config['local_execution_sha256'] != original_identity['local_execution_sha256'],
                 'Release must retain its separate compiler execution from the Debug ABI owner')
-        archived_proof = validate_archived_application_abi(
-            values, config, qualification.get('heart', {}), abi_before,
-            source_before_role='abi_source_before')
+        if split_release.selected(config):
+            archived_proof = split_release.validate_archived_abi(
+                values, config, qualification.get('heart', {}), abi_before)
+        else:
+            archived_proof = validate_archived_application_abi(
+                values, config, qualification.get('heart', {}), abi_before,
+                source_before_role='abi_source_before')
     elif saved_body_route:
         require(contract == FILES_MINIAPPS_CONTRACT, 'Saved-body Release requires the exact complete files contract')
         saved_body_proof = saved_body_abi.validate(
@@ -169,7 +179,11 @@ def validate_provenance(root, config, qualification, api):
     else:
         require(observations == [] and qualification.get('device_runtime') == 'NOT_RUN',
                 'A device compiler result cannot claim physical-device execution')
-    debug_control_proof = validate_release_debug_control_binding(config, qualification, abi_before)
+    postbuild_proof = None
+    if split_release.selected(config):
+        debug_control_proof, postbuild_proof = split_release.validate_controls(config, qualification, abi_before)
+    else:
+        debug_control_proof = validate_release_debug_control_binding(config, qualification, abi_before)
     return {'producer_kind': 'local-mac', 'local_execution_sha256': config['local_execution_sha256'],
             'local_receipts': config['local_receipts'], 'control_sha': config['control_sha'],
             'native_source_tree': config['native_source_tree'], 'configuration': 'Release',
@@ -177,6 +191,7 @@ def validate_provenance(root, config, qualification, api):
             'qualification_sha256': config['qualification_sha256'],
             'signing_team_id': config.get('signing_team_id'), 'native_stageb_qualified': False,
             **({'debug_controller_provenance': debug_control_proof} if debug_control_proof else {}),
+            **({'release_postbuild_provenance': postbuild_proof} if postbuild_proof else {}),
             **({'saved_body_abi_provenance': saved_body_proof} if saved_body_proof else {}),
             **({'archived_native_component_provenance': archived_proof} if archived_proof else {}),
             **({'public_host_contract_sha256': contract} if contract else {})}
