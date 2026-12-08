@@ -1,0 +1,27 @@
+{
+  "sourceSHA": "287edd997831d81e63331209c8c8e3ef686be808",
+  "branch": "otz/sqlite-text-binding-492f9042",
+  "upstream": "bismillah-100/Maktabah@4203de5fd77beb119e5826e039be1a61325f7be0",
+  "mergeBase": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+  "files": [
+    {
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "ownership": "UPSTREAM_OWNED with existing downstream hooks",
+      "plannedDelta": "Only original String parameter binder uses explicit full UTF8 length; all locks/caches/transactions/readers retained",
+      "downstreamAlternative": "Private central binder cannot be corrected by caller adapters without bypassing original storage; one original bind call is the minimal hook"
+    },
+    {
+      "path": "tools/hq-sqlite-acceptance.py",
+      "ownership": "DOWNSTREAM_OWNED",
+      "plannedDelta": "Add opt-in focused text-binding fixture; original default suite and process/compiler flow retained"
+    },
+    {
+      "path": "Tests/HQ/sqlite/SQLiteDatabaseTextBindingAcceptance.swift",
+      "ownership": "DOWNSTREAM_OWNED_NEW",
+      "plannedDelta": "10 real SQLite native cases in owned fixture DBs; no production database or mock SQLite"
+    }
+  ],
+  "baselineSourceSHA256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171",
+  "testSHA256": "fb326c97ca6e5c9ee19c1213f96b6e014cc9059b5c89859a53c15a00e74d74e0",
+  "retainedEvidence": "f67 lifetime and0ad OtzariaSQLiteStatement plus existing21 generic error-propagation controls not rerun; distinct binder input defect"
+}

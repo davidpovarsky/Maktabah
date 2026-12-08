@@ -29,6 +29,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifacts-dir", type=Path, default=ROOT / "build/artifacts/sqlite-source")
     parser.add_argument("--source-db", action="append", type=Path, default=[])
+    parser.add_argument("--suite", choices=("original", "text-binding"), default="original")
     args = parser.parse_args()
     artifacts = args.artifacts_dir.resolve()
     artifacts.mkdir(parents=True, exist_ok=True)
@@ -37,7 +38,8 @@ def main():
     sources = [
         ROOT / "Source/Core/Database/SQLiteDatabase.swift",
         ROOT / "Tests/HQ/sqlite/UnusedZstdBoundary.swift",
-        ROOT / "Tests/HQ/sqlite/SQLiteDatabaseAcceptance.swift",
+        ROOT / "Tests/HQ/sqlite" / ("SQLiteDatabaseTextBindingAcceptance.swift"
+                                    if args.suite == "text-binding" else "SQLiteDatabaseAcceptance.swift"),
     ]
     compiler = shutil.which("swiftc")
     if compiler is None:
@@ -102,6 +104,7 @@ def main():
     report = {
         "observed_at": datetime.datetime.now(datetime.timezone.utc).isoformat(),
         "host": platform.platform(), "swift": compiler_version.strip(),
+        "suite": args.suite,
         "source_sha": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "source_files": {str(p.relative_to(ROOT)).replace("\\", "/"): digest(p) for p in sources + control_sources},
         "command": command, "compile_exit": None,

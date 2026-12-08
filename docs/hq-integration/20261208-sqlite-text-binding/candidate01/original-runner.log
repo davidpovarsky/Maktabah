@@ -1,0 +1,55 @@
+swift-driver version: 1.168.6 {
+  "cases" : [
+    {
+      "name" : "embedded_nul_unicode",
+      "status" : "PASS"
+    },
+    {
+      "name" : "leading_nul",
+      "status" : "PASS"
+    },
+    {
+      "name" : "trailing_nul",
+      "status" : "PASS"
+    },
+    {
+      "name" : "multiple_nul",
+      "status" : "PASS"
+    },
+    {
+      "name" : "cached_statement_rebinding",
+      "status" : "PASS"
+    },
+    {
+      "name" : "exact_predicate_keeps_nul_suffix_identity",
+      "status" : "PASS"
+    },
+    {
+      "name" : "committed_wal_value_survives_connection_reopen",
+      "status" : "PASS"
+    },
+    {
+      "name" : "complete_length_limit_failure_and_cache_recovery",
+      "status" : "PASS"
+    },
+    {
+      "name" : "legacy_empty_and_plain_unicode",
+      "status" : "PASS"
+    },
+    {
+      "name" : "sql_null_remains_distinct_from_empty_text",
+      "status" : "PASS"
+    }
+  ],
+  "failed" : 0,
+  "native_app_ui_executed" : false,
+  "passed" : 10,
+  "production_database_opened" : false,
+  "skipped" : 0,
+  "sqlite_is_real" : true,
+  "sqlite_source_id" : "2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl",
+  "sqlite_version" : "3.54.0",
+  "suite" : "sqlite-database-text-binding"
+}
+
+{"status": "EXECUTED_PASS_ACTUAL_SQLITE", "compile_exit": 0, "owned_fixture": "/Users/m1/builds/otz-sqlite-text-binding-492f9042/build/sqlite-text-binding/candidate01/actual/owned-fixture-20d334a8-2f4a-43d6-ba87-66109d6c7707", "source_files": {"Source/Core/Database/SQLiteDatabase.swift": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2", "Tests/HQ/sqlite/UnusedZstdBoundary.swift": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6", "Tests/HQ/sqlite/SQLiteDatabaseTextBindingAcceptance.swift": "fb326c97ca6e5c9ee19c1213f96b6e014cc9059b5c89859a53c15a00e74d74e0", "Tests/HQ/sqlite/SQLiteMemoryStatusControl.c": "fa5df948773d2d387851e9fc08582e6a8af99c0b6dae69e2c8d6406eb03b1d48", "Tests/HQ/sqlite/SQLiteMemoryStatusControl.h": "450607db36e006bb03ffc3a05710b3cf3282464b4c06dda3650153605aef3b89"}}

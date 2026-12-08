@@ -1,0 +1,125 @@
+{
+  "observed_at": "2026-12-08T17:34:06.228544+00:00",
+  "host": "macOS-27.0-arm64-arm-64bit",
+  "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "suite": "text-binding",
+  "source_sha": "287edd997831d81e63331209c8c8e3ef686be808",
+  "source_files": {
+    "Source/Core/Database/SQLiteDatabase.swift": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171",
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+    "Tests/HQ/sqlite/SQLiteDatabaseTextBindingAcceptance.swift": "fb326c97ca6e5c9ee19c1213f96b6e014cc9059b5c89859a53c15a00e74d74e0",
+    "Tests/HQ/sqlite/SQLiteMemoryStatusControl.c": "fa5df948773d2d387851e9fc08582e6a8af99c0b6dae69e2c8d6406eb03b1d48",
+    "Tests/HQ/sqlite/SQLiteMemoryStatusControl.h": "450607db36e006bb03ffc3a05710b3cf3282464b4c06dda3650153605aef3b89"
+  },
+  "command": [
+    "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "-parse-as-library",
+    "-swift-version",
+    "6",
+    "-Xfrontend",
+    "-strict-concurrency=complete",
+    "-sdk",
+    "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "-import-objc-header",
+    "/Users/m1/builds/otz-sqlite-text-binding-492f9042/Tests/HQ/sqlite/SQLiteMemoryStatusControl.h",
+    "/Users/m1/builds/otz-sqlite-text-binding-492f9042/Source/Core/Database/SQLiteDatabase.swift",
+    "/Users/m1/builds/otz-sqlite-text-binding-492f9042/Tests/HQ/sqlite/UnusedZstdBoundary.swift",
+    "/Users/m1/builds/otz-sqlite-text-binding-492f9042/Tests/HQ/sqlite/SQLiteDatabaseTextBindingAcceptance.swift",
+    "/Users/m1/builds/otz-sqlite-text-binding-492f9042/build/sqlite-text-binding/baseline01/actual/owned-fixture-57888ddb-eb6a-4b93-ae6d-9d74a3a037a5/SQLiteMemoryStatusControl.o",
+    "-o",
+    "/Users/m1/builds/otz-sqlite-text-binding-492f9042/build/sqlite-text-binding/baseline01/actual/owned-fixture-57888ddb-eb6a-4b93-ae6d-9d74a3a037a5/sqlite-acceptance"
+  ],
+  "compile_exit": 0,
+  "owned_fixture": "/Users/m1/builds/otz-sqlite-text-binding-492f9042/build/sqlite-text-binding/baseline01/actual/owned-fixture-57888ddb-eb6a-4b93-ae6d-9d74a3a037a5",
+  "real_source_readonly_count": 0,
+  "native_ui_executed": 0,
+  "physical_device_executed": 0,
+  "sqlite_is_real": true,
+  "zstd_boundary_is_unexecuted": true,
+  "memory_status_control": {
+    "compiler": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+    "compiler_sha256": "04988adaddb282c8c074a1a55f8221452f18f64df3ca0006135f62031710377b",
+    "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "sqlite_header_sha256": "08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa",
+    "sqlite_link_stub_sha256": "cc7ad13aaf71fb960a9b29c2483e79e09af99e795838cca2e21fa53da42d625e",
+    "command": [
+      "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-isysroot",
+      "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+      "-c",
+      "/Users/m1/builds/otz-sqlite-text-binding-492f9042/Tests/HQ/sqlite/SQLiteMemoryStatusControl.c",
+      "-o",
+      "/Users/m1/builds/otz-sqlite-text-binding-492f9042/build/sqlite-text-binding/baseline01/actual/owned-fixture-57888ddb-eb6a-4b93-ae6d-9d74a3a037a5/SQLiteMemoryStatusControl.o"
+    ],
+    "purpose": "Test-only fixed-signature call to original sqlite3_config before initialization",
+    "compile_exit": 0,
+    "object_sha256": "e6a27ff6e7c93083f73a06cf10bda1f26af9fef619f459a11fecd7507a17096c"
+  },
+  "execute_exit": 1,
+  "actual_sqlite": {
+    "cases": [
+      {
+        "error": "Stored UTF-8 bytes differ from the complete bound String",
+        "name": "embedded_nul_unicode",
+        "status": "FAIL"
+      },
+      {
+        "error": "Stored UTF-8 bytes differ from the complete bound String",
+        "name": "leading_nul",
+        "status": "FAIL"
+      },
+      {
+        "error": "Stored UTF-8 bytes differ from the complete bound String",
+        "name": "trailing_nul",
+        "status": "FAIL"
+      },
+      {
+        "error": "Stored UTF-8 bytes differ from the complete bound String",
+        "name": "multiple_nul",
+        "status": "FAIL"
+      },
+      {
+        "error": "Stored UTF-8 bytes differ from the complete bound String",
+        "name": "cached_statement_rebinding",
+        "status": "FAIL"
+      },
+      {
+        "error": "A bound exact query matched the prefix instead of the full value",
+        "name": "exact_predicate_keeps_nul_suffix_identity",
+        "status": "FAIL"
+      },
+      {
+        "error": "Stored UTF-8 bytes differ from the complete bound String",
+        "name": "committed_wal_value_survives_connection_reopen",
+        "status": "FAIL"
+      },
+      {
+        "error": "Truncation silently bypassed SQLite's complete-value length limit",
+        "name": "complete_length_limit_failure_and_cache_recovery",
+        "status": "FAIL"
+      },
+      {
+        "name": "legacy_empty_and_plain_unicode",
+        "status": "PASS"
+      },
+      {
+        "name": "sql_null_remains_distinct_from_empty_text",
+        "status": "PASS"
+      }
+    ],
+    "failed": 8,
+    "native_app_ui_executed": false,
+    "passed": 2,
+    "production_database_opened": false,
+    "skipped": 0,
+    "sqlite_is_real": true,
+    "sqlite_source_id": "2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl",
+    "sqlite_version": "3.54.0",
+    "suite": "sqlite-database-text-binding"
+  },
+  "status": "FAILED"
+}

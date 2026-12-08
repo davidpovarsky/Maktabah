@@ -1,0 +1,53 @@
+{
+  "cases" : [
+    {
+      "name" : "embedded_nul_unicode",
+      "status" : "PASS"
+    },
+    {
+      "name" : "leading_nul",
+      "status" : "PASS"
+    },
+    {
+      "name" : "trailing_nul",
+      "status" : "PASS"
+    },
+    {
+      "name" : "multiple_nul",
+      "status" : "PASS"
+    },
+    {
+      "name" : "cached_statement_rebinding",
+      "status" : "PASS"
+    },
+    {
+      "name" : "exact_predicate_keeps_nul_suffix_identity",
+      "status" : "PASS"
+    },
+    {
+      "name" : "committed_wal_value_survives_connection_reopen",
+      "status" : "PASS"
+    },
+    {
+      "name" : "complete_length_limit_failure_and_cache_recovery",
+      "status" : "PASS"
+    },
+    {
+      "name" : "legacy_empty_and_plain_unicode",
+      "status" : "PASS"
+    },
+    {
+      "name" : "sql_null_remains_distinct_from_empty_text",
+      "status" : "PASS"
+    }
+  ],
+  "failed" : 0,
+  "native_app_ui_executed" : false,
+  "passed" : 10,
+  "production_database_opened" : false,
+  "skipped" : 0,
+  "sqlite_is_real" : true,
+  "sqlite_source_id" : "2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl",
+  "sqlite_version" : "3.54.0",
+  "suite" : "sqlite-database-text-binding"
+}
