@@ -539,6 +539,8 @@ jobs:
             -D OTZARIA_INSPECTOR_MAPPING_TESTS \
             Source/LibraryBackend/LibraryBackendModels.swift \
             Source/LibraryBackend/LibraryBackendProtocols.swift \
+            Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift \
+            Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift \
             Source/LibraryBackend/LibraryPresentationPolicy+Display.swift \
             Source/LibraryBackend/BackendCoordinator.swift \
             Source/LibraryBackend/LegacyIdentityRegistry.swift \
