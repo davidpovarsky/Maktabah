@@ -84,6 +84,18 @@ def reviewed_cohort(value):
     return review, hashlib.sha256(raw).hexdigest()
 
 
+def validate_release_continuation_presence(config, review):
+    """Check declared roles only; the caller must admit the genuine full cohort."""
+    for field in ('release_postbuild_execution', 'release_consumer_execution'):
+        checksum = field + '_sha256'
+        require((field in config) == (checksum in review),
+                'Release application continuation presence differs: ' + field)
+        if field in config:
+            require(type(config[field]) is dict and bool(config[field])
+                    and value_digest(config[field]) == review[checksum],
+                    'Release application continuation bytes differ: ' + field)
+
+
 def selected(config):
     """The existing, explicit Application source pin is the only selector."""
     review, review_sha = reviewed_cohort(config)
@@ -102,10 +114,9 @@ def selected(config):
             'Unreviewed local Application source, owner, variant or transport')
     if release:
         release_provenance.validate_configuration(config)
-        require(value_digest(config.get('debug_execution_control')) == review['release_debug_execution_control_sha256']
-                and value_digest(config.get('release_postbuild_execution')) == review.get('release_postbuild_execution_sha256')
-                and value_digest(config.get('release_consumer_execution')) == review.get('release_consumer_execution_sha256'),
-                'Release application original compiler/export/consumer custody changed')
+        require(value_digest(config.get('debug_execution_control')) == review['release_debug_execution_control_sha256'],
+                'Release application original Debug compiler custody changed')
+        validate_release_continuation_presence(config, review)
         return True
     require(value_digest(config.get('execution_control')) == review['execution_control_sha256'],
             'Local Application compiled controller changed')
@@ -244,8 +255,9 @@ def binding(identity, profile):
             'compiled_control_sha256': review['execution_control_sha256'],
             **({'release_reused_controls_sha256': review['release_reused_controls_sha256'],
                 'release_debug_execution_control_sha256': review['release_debug_execution_control_sha256'],
-                'release_postbuild_execution_sha256': review.get('release_postbuild_execution_sha256'),
-                'release_consumer_execution_sha256': review.get('release_consumer_execution_sha256')}
+                **{name: review[name] for name in
+                   ('release_postbuild_execution_sha256', 'release_consumer_execution_sha256')
+                   if name in review}}
                if review['configuration']['configuration'] == 'Release' else
                {'split_host_execution_sha256': review['split_host_execution_sha256'],
                 'packaging_continuation_sha256': review['packaging_continuation_sha256']}
