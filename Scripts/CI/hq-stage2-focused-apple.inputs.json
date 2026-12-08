@@ -1,5 +1,5 @@
 {
-  "application_source_sha": "2baa442971c582104093e3d5540dd2c94057d64f",
+  "application_source_sha": "0f3c78d1579402a343637415d84b700c36b4b0db",
   "application_trees": {
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
     "Source": "353f18f0fae20d77c1b507cc8e89272313d23d35",
@@ -78,7 +78,7 @@
   },
   "final_product_source": {
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
-    "sha256": "953cdc023f34defbf6a85bc5fcda9c21f44e927494b98419f71bb2b6772d0801"
+    "sha256": "dc3b1eb9caac0f0bff46cab302e0f0b67c06669a9dca9528aa74565a73410762"
   },
   "hanlin_gitlink": "284b54803ab9708526cb19afcd5b89f36b72b141",
   "hanlin_source_mode": "application-v1",
@@ -89,7 +89,7 @@
     "new_runtime_acceptance_required": true,
     "previous_application_source_sha": "7d5510dd29af2b66d740de136352916868c341ed"
   },
-  "otzaria_test_additions_sha256": "0ebd094d9644c30c1543afcf03e2cd0f35489ce19cd1d824a81064c674556904",
+  "otzaria_test_additions_sha256": "ba76277dbe82db0163e63a50db83c588a157ec63f3a4c2b6bd3ca74ca6e9f6cf",
   "rebuild_zayit_framework": false,
   "resource_bundle_sha256": "9094dbbfd97292abc5329213c5c3476476bff4afe63bcf798a06b1fb77eb9530",
   "resource_producer_sha": "70810eec46ad1fec6f30d983bf31e5f922dacb61",
@@ -123,5 +123,5 @@
       "size": 1810962
     }
   },
-  "sefaria_gitlink": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c"
+  "sefaria_gitlink": "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f"
 }
