@@ -1,0 +1,101 @@
+{
+  "admission": {
+    "bytes": 2183041,
+    "canonical_sha256": "af66ab69630f59e32ada72b132cdd335f8e0d49dc1fe90e99be67750ba8a8d86",
+    "path": "Scripts/CI/original-editor-split-release-device-917570b6.inputs.json",
+    "sha256": "aa36da5942113f847d7675580b489f5ad0fb77a6961979cb17707ee0445989f5"
+  },
+  "app_acceptance": false,
+  "application_consumer_helper_sha256": "94ac52a14fec16939cbf14cb691a83b95d3fecbf48404da42c98e9dcbdb7fe4b",
+  "configuration": {
+    "archive_sha256": "ae8f6755fc02354ca87fcbc5c28c04499e6ada7efcc5789425865f94f55345c3",
+    "configuration": "Release",
+    "control_sha": "e259e3460db9a567aecadc557d09626c73fdc82a",
+    "distribution_manifest_sha256": "fcc524978a922d22c389f2df1d297bf3c3b55e42410db5bed4d3d8c08df265de",
+    "hanlin_source_sha256": "3068d883b91cbcd3b9cd707ef0edd43798f8d66c27916f2d515c0ab0830106bd",
+    "local_execution_sha256": "99429923a710e9d616206e263a1786802bdd820775913bbe77f11bbe5b7a6afb",
+    "original_source_sha256": "6539ea84ad77defeddf1822fe626b5e9cc1ce6382bd51dd8c0d5f37d782cb1ab",
+    "platform": "iphoneos",
+    "producer_kind": "local-mac",
+    "qualification_sha256": "a00097604c659eaac276de14202ee3e1cfade0f0817ddc9b06bf6dc82afd2264",
+    "repository": "davidpovarsky/anytype-swift",
+    "run_attempt": 1,
+    "run_id": "local-d59d4451-58a3-4e35-938f-a57359f6e47a",
+    "schema": "otzaria.original-editor.production-input/1",
+    "source_sha": "917570b6e00a86235f62261ea31e4f0277f0a42d",
+    "source_tree": "e282a59cc3e45ca257edd743e1b0209960f7b769"
+  },
+  "dependency_module_owners": {
+    "Logging": "Logging_35C93DA702091ECE_PackageProduct"
+  },
+  "direct_host_link_products": [
+    "HanlinHostContracts",
+    "HanlinAgentCore",
+    "HanlinChatCore",
+    "HanlinScriptUI",
+    "HanlinChatUI",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinPlatformContracts",
+    "FloatingPanel",
+    "TorahInspectorCore",
+    "TorahInspectorUI",
+    "ZIPFoundation"
+  ],
+  "execution_control_sha256": "c780302ab1dff8a34f4a1e788fb6fdab4afc970fa6503d319eb289a27d1dca14",
+  "existing_seal_sha256": "d99aadab87b584ed72362aa60309fb05875c0213d9a90aca452eebdc4c00f559",
+  "implementation_modules": [
+    "AI_Hanlin",
+    "HanlinHostContracts",
+    "HanlinAgentCore",
+    "HanlinChatCore",
+    "HanlinScriptUI",
+    "HanlinChatUI",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinPlatformContracts",
+    "FloatingPanel",
+    "TorahInspectorCore",
+    "TorahInspectorUI",
+    "ZIPFoundation"
+  ],
+  "legacy_consumer_helper_sha256": "5618cedec8a74a251bcf1de9ba6f47d479c0c42717eda1a7218ed5988762aec5",
+  "logger_manifest_sha256": "14beaca123a13e4e84aa8d788b55f2d4ee8e3ffe88903ce58a4883b7fb41baf2",
+  "logging_package": {
+    "identity": "swift-log",
+    "kind": "remoteSourceControl",
+    "location": "https://github.com/apple/swift-log.git",
+    "state": {
+      "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91"
+    }
+  },
+  "logging_revision_pin_adoption": {
+    "actual_state": {
+      "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91"
+    },
+    "original_state": {
+      "revision": "96a2f8a0fa41e9e09af4585e2724c4e825410b91",
+      "version": "1.6.2"
+    },
+    "revision_changed": false
+  },
+  "native_acceptance": false,
+  "original_package_lock": {
+    "pin_count": 79,
+    "sha256": "d3010d548a4bbffc77331a50bf33ce48bfa20f05b04c9caef1b75fea94e04d97"
+  },
+  "ownership_canonical_sha256": "c25848b2ab0e5d2fc8f06a00170c42e532e08277885e44b00d775a2644a75944",
+  "qualification_canonical_sha256": "6932c4e206ba3ddbfecf35cb36e62ea2b0e5190864aa960fa8ac39851425f5d0",
+  "qualification_status": "ACTUAL_ORIGINAL_RELEASE_DEVICE_BUILD_LINK_API_PLATFORM_PASS",
+  "release_consumer_execution_sha256": "7c5f17bf9fd108a9c4f8c19e4ff5cd4d732a97ab22871feb0345ddeac200ed52",
+  "release_debug_execution_control_sha256": "a338478c24c7bddee81a052a73776bd75ef506a890b8a36619fee9ac08bcb4c1",
+  "release_postbuild_execution_sha256": "7bc1c557dea4fa7fe2817595e2b755bf3b134d2351b9cdcfb8d4a7cc0bef8d7f",
+  "release_reused_controls_sha256": "587acd7bd047d998808e854195a4083bc9b1309f4e3b39710d3555905edfaa9a",
+  "schema": "otzaria.local-application-shared-ownership-review/1",
+  "scope": "EXACT_LOCAL_RELEASE_APPLICATION_COHORT_ONLY_NO_APP_ACCEPTANCE",
+  "source_contract": {
+    "path": "Scripts/CI/original-editor-hanlin-application-source-split-release-device-917570b6.inputs.json",
+    "sha256": "61d76e92eac9c95c35237f67d9f75c0c9f0cfb7c44d4d7b6043620d19e81d296"
+  },
+  "variant": "release-device"
+}

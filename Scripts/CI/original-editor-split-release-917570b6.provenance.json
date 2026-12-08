@@ -12,6 +12,24 @@
   "source_sha": "917570b6e00a86235f62261ea31e4f0277f0a42d",
   "variants": {
     "iphoneos": {
+      "application": {
+        "admission": {
+          "bytes": 2183041,
+          "canonical_sha256": "af66ab69630f59e32ada72b132cdd335f8e0d49dc1fe90e99be67750ba8a8d86",
+          "path": "Scripts/CI/original-editor-split-release-device-917570b6.inputs.json",
+          "sha256": "aa36da5942113f847d7675580b489f5ad0fb77a6961979cb17707ee0445989f5"
+        },
+        "review": {
+          "bytes": 4459,
+          "path": "Scripts/CI/local-application-sdk-release-device-ownership-review-917570b6.json",
+          "sha256": "d04edb8518adce039574463cc798381f8922612163bac62cef787963d338c57f"
+        },
+        "source_contract": {
+          "path": "Scripts/CI/original-editor-hanlin-application-source-split-release-device-917570b6.inputs.json",
+          "sha256": "61d76e92eac9c95c35237f67d9f75c0c9f0cfb7c44d4d7b6043620d19e81d296"
+        },
+        "source_tree": "e282a59cc3e45ca257edd743e1b0209960f7b769"
+      },
       "canonical_fields": {
         "debug_execution_control": "a338478c24c7bddee81a052a73776bd75ef506a890b8a36619fee9ac08bcb4c1",
         "distribution_files": "eeb1995cff17a8a7b0b50556196ac120621386606f5ccd33b30fa77c36d0d6b2",

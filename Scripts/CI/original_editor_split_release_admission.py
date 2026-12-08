@@ -7,12 +7,13 @@ It adds no compiler, resource, UI, signature or shared-ownership acceptance.
 from datetime import datetime
 import json
 from pathlib import Path
+import subprocess
 
 import original_editor_split_admission as split
 
 SOURCE = split.SOURCE
 PROFILE_PATH = Path(__file__).with_name('original-editor-split-release-917570b6.provenance.json')
-PROFILE_SHA256 = 'f2bfab769bed93678ec834437ea041cd33e13edf3833c9a7c006c660131aa0e5'
+PROFILE_SHA256 = '222004cb60016dcc0f262a3a2fae8be9a9cdc04a7e4ed79e266bf25fc15cd42c'
 SCHEMA = 'otzaria.original-editor.split-release-provenance/1'
 POSTBUILD_SCHEMA = 'otzaria.original-editor.release-device-postbuild-execution/1'
 
@@ -41,6 +42,53 @@ def profile():
     return value, debug
 
 
+
+def application_review(value):
+    """Read a committed Host annotation for one genuine completed Release owner."""
+    p, _ = profile()
+    matches = [row for row in p['variants'].values()
+               if value.get('source_sha') == SOURCE
+               and str(value.get('run_id')) == str(row['configuration_fields']['run_id'])]
+    require(len(matches) == 1,
+            'No genuine completed Release application owner is registered')
+    variant = matches[0]
+    binding = variant.get('application')
+    require(type(binding) is dict,
+            'Completed Release producer lacks its explicit Host application binding')
+    pin = binding['review']
+    relative = Path(pin['path'])
+    require(relative.parent.as_posix() == 'Scripts/CI' and relative.suffix == '.json',
+            'Release ownership review escaped its original CI source')
+    path = PROFILE_PATH.parent / relative.name
+    require(path.is_file() and not path.is_symlink() and path.stat().st_size == pin['bytes']
+            and split.digest(path) == pin['sha256']
+            and path.read_bytes() == subprocess.check_output(
+                ['git', 'show', 'HEAD:' + relative.as_posix()], cwd=PROFILE_PATH.parents[2]),
+            'Release ownership review differs from its committed source')
+    review = json.loads(path.read_bytes())
+    require(review.get('schema') == 'otzaria.local-application-shared-ownership-review/1'
+            and review.get('scope') == 'EXACT_LOCAL_RELEASE_APPLICATION_COHORT_ONLY_NO_APP_ACCEPTANCE'
+            and review.get('native_acceptance') is False and review.get('app_acceptance') is False
+            and review['admission'] == binding['admission']
+            and review['source_contract'] == binding['source_contract']
+            and review['configuration']['source_tree'] == binding['source_tree']
+            and review['qualification_canonical_sha256'] == variant['qualification']['canonical_sha256']
+            and all(review['configuration'].get(k) == expected
+                    for k, expected in variant['configuration_fields'].items()
+                    if k in review['configuration']),
+            'Release application review changed its original producer or acceptance scope')
+    return review, pin['sha256'], variant
+
+
+def is_application_owner(value):
+    """Identity-only dispatch; the selected review still verifies every input."""
+    if not selected(value):
+        return False
+    p, _ = profile()
+    return any(str(value.get('run_id')) == str(row['configuration_fields']['run_id'])
+               for row in p['variants'].values())
+
+
 def validate_configuration(config):
     p, debug = profile()
     variant = p['variants'].get(config.get('platform'))
@@ -58,8 +106,23 @@ def validate_configuration(config):
     for name, expected in variant['configuration_fields'].items():
         require(config.get(name) == expected,
                 'Actual original Release configuration changed: ' + name)
+    shared = config.get('shared_runtime', {})
+    application_fields = {'hanlin_source_mode', 'host_application_source_contract'}
+    bound = bool(application_fields & set(shared))
+    if bound:
+        binding = variant.get('application')
+        require(type(binding) is dict
+                and application_fields <= set(shared)
+                and shared['hanlin_source_mode'] == 'application-v1'
+                and shared['host_application_source_contract'] == binding['source_contract']
+                and config.get('source_tree') == binding['source_tree']
+                and split.canonical(config) == binding['admission']['canonical_sha256'],
+                'Release Host annotations differ from their exact original application binding')
     for name, expected in variant.get('canonical_fields', {}).items():
-        require(split.canonical(config.get(name)) == expected,
+        observed = config.get(name)
+        if name == 'shared_runtime' and bound:
+            observed = {k: v for k, v in shared.items() if k not in application_fields}
+        require(split.canonical(observed) == expected,
                 'Actual original Release structured field changed: ' + name)
     for name, row in variant['receipts'].items():
         actual = config.get('local_receipts', {}).get(name, {})
