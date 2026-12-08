@@ -1,0 +1,61 @@
+{
+  "status": "PASS_ACTUAL_XCODE_DEBUG_BINARY_RELEASE_SELECTORS",
+  "argv": [
+    "/usr/bin/xcodebuild",
+    "-project",
+    "/Users/m1/builds/otz-expo-cohort-475cf768/expo-pod-projection-review06/Pods/Pods.xcodeproj",
+    "-alltargets",
+    "-configuration",
+    "Debug",
+    "-sdk",
+    "iphonesimulator",
+    "-showBuildSettings",
+    "-json"
+  ],
+  "returncode": 0,
+  "rows": [
+    {
+      "target": "ExpoModulesCore",
+      "configuration": "Debug",
+      "definitions": "COCOAPODS=1 RELEASE_NATIVE=1 PRESERVED_TARGET=1"
+    },
+    {
+      "target": "ExpoModulesJSI",
+      "configuration": "Debug",
+      "definitions": "COCOAPODS=1 RELEASE_NATIVE=1 PRESERVED_TARGET=1"
+    },
+    {
+      "target": "ExpoModulesWorklets",
+      "configuration": "Debug",
+      "definitions": "COCOAPODS=1 RELEASE_NATIVE=1 PRESERVED_TARGET=1"
+    },
+    {
+      "target": "ExpoBrownfield",
+      "configuration": "Debug",
+      "definitions": "COCOAPODS=1 RELEASE_NATIVE=1 PRESERVED_TARGET=1"
+    },
+    {
+      "target": "UnrelatedSourcePod",
+      "configuration": "Debug",
+      "definitions": " DEBUG=1 COCOAPODS=1"
+    },
+    {
+      "target": "Maktabah-iOS",
+      "configuration": "Debug",
+      "definitions": " DEBUG=1 COCOAPODS=1"
+    },
+    {
+      "target": "Maktabah-iOSNativeTests",
+      "configuration": "Debug",
+      "definitions": " DEBUG=1 COCOAPODS=1"
+    },
+    {
+      "target": "ExpoModulesCore",
+      "configuration": "Debug",
+      "definitions": "COCOAPODS=1 RELEASE_NATIVE=1 PRESERVED_TARGET=1"
+    }
+  ],
+  "native_compiler_started": false,
+  "original_generator_controls_sha256": "0339e9dfb24560a475264c7f82116f00123f1d7721fd5456cd135bfb9a76f39b",
+  "xcode_settings_sha256": "ab665dfb1509908556f917483c41d855cb0d8c82262bb59b8a0622da86f82a19"
+}
