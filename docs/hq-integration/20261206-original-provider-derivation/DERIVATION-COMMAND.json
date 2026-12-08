@@ -2,25 +2,25 @@
   "argv": [
     "/opt/homebrew/opt/python@3.12/bin/python3.12",
     "-B",
-    "/Users/m1/builds/otz-release-provider-475cf768/source/Tests/HQ/study-layout/original-provider-derivation/run_original_provider_derivation.py",
+    "/Users/m1/builds/otz-release-provider-492f9042/source/Tests/HQ/study-layout/original-provider-derivation/run_original_provider_derivation.py",
     "derive",
     "--source-repo",
-    "/Users/m1/builds/otz-release-provider-475cf768/source",
+    "/Users/m1/builds/otz-release-provider-492f9042/source",
     "--source-sha",
-    "92ae5ec5da219425e263dabd96199913cd42cd6b",
+    "cfef7e0ae6cadb5de3c43064b51853945e5714ae",
     "--recovered",
     "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/recovered",
     "--recovery-receipt",
     "/Users/m1/builds/otz-study-original-provider-recovery-e4c21e0a-01/archive-extract02/RESULT.json",
     "--work-root",
-    "/Users/m1/builds/otz-study-original-provider-derivation-native01-475cf768"
+    "/Users/m1/builds/otz-study-original-provider-derivation-native01-492f9042"
   ],
-  "cwd": "/Users/m1/builds/otz-release-provider-475cf768",
+  "cwd": "/Users/m1/builds/otz-release-provider-492f9042",
   "env": {
     "PYTHONDONTWRITEBYTECODE": "1",
     "PYTHONOPTIMIZE": null
   },
   "helperSHA256": "955bd2dfb58386edac41ce5afdc089c833959cf7b7b3018b4e5634b7a5e01029",
   "runnerSHA256": "dfb56d67588909fb75861142b3cd7f13752e1d4ad0c6c388cf979de8ce99df19",
-  "source": "92ae5ec5da219425e263dabd96199913cd42cd6b"
+  "source": "cfef7e0ae6cadb5de3c43064b51853945e5714ae"
 }

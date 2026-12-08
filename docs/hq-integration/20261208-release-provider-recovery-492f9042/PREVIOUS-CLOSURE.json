@@ -1,0 +1,218 @@
+{
+  "contract": {
+    "derivationSource": "92ae5ec5da219425e263dabd96199913cd42cd6b",
+    "historicalSource": "46ff01884809489a7f046f8c2c6ee712da23431b",
+    "kind": "REVIEWED_INDEPENDENT_SOURCE_INPUT_CONTRACT",
+    "nativeUIAcceptance": false,
+    "partialSHA256": "16dd91e196e44a39420978b580c0e375ec14a51acc6966c1ced385aad4f0824d",
+    "producerFiles": {
+      "ORIGINAL-CUSTODY.json": {
+        "bytes": 1737,
+        "sha256": "f1c02ccea5b4a5fe7f37c82aff51d6f91a944d8a60508aaa3161f5498a1525f2"
+      },
+      "prepare_original_recipe_review.py": {
+        "bytes": 9407,
+        "sha256": "955bd2dfb58386edac41ce5afdc089c833959cf7b7b3018b4e5634b7a5e01029"
+      },
+      "recipes/source-inputs/extended-final-flat-46ff0188/seal_final_original_provider_pack.py": {
+        "bytes": 12485,
+        "sha256": "a080b0b244d3efb1ad40543a68245fbdfc6fd6bfd3553794805de1ee2d8f09eb"
+      },
+      "recipes/source-inputs/extended-original/derive_original_extended_oracle.py": {
+        "bytes": 17226,
+        "sha256": "d0510c18818e6f2208937b00dac7c132f337979ce1f76851b31f69acb36396e7"
+      },
+      "recipes/source-inputs/extended-original/paired-mode/derive_original_paired_mode_oracle.py": {
+        "bytes": 6539,
+        "sha256": "a21d9366731c2c4dc216a405d476b93466648cd54fc88ddb1e5dee734dcdf873"
+      },
+      "run_original_provider_derivation.py": {
+        "bytes": 14423,
+        "sha256": "dfb56d67588909fb75861142b3cd7f13752e1d4ad0c6c388cf979de8ce99df19"
+      }
+    },
+    "proofs": {
+      "DERIVATION-ADMISSION.json": {
+        "bytes": 2190,
+        "sha256": "37dffe475e5f823d3a3a30357211a8ec746dd8fbb9ad4b85188836b8a4394d1e"
+      },
+      "DERIVATION-COMMAND.json": {
+        "bytes": 1108,
+        "sha256": "3c9c94e75e652f0ffdd01af1873b873f7c6213b026f5b2a050c96499eac8b11c"
+      },
+      "DERIVATION-LEASE-CLOSED.json": {
+        "bytes": 1094,
+        "sha256": "8f9fb651fbc53b0720e47fe5254d98bc574791aed001fa65276b8dfa88b8e59f"
+      },
+      "DERIVATION-RESULT.json": {
+        "bytes": 35582,
+        "sha256": "2533d6043e5ea62dd7538e40c7abeeabb43340776506e3efe4ecb7bf0b551e53"
+      },
+      "ORIGINAL-CUSTODY-RECOVERY.json": {
+        "bytes": 35516,
+        "sha256": "5f6a760f73d0dc78b5267313c09a4af7c0248f71d5a4a839bb5faf6b5a1217c1"
+      },
+      "ORIGINAL-SEALER-AUDIT.json": {
+        "bytes": 8780,
+        "sha256": "fb7b698e301568a623361e908214b0efae279f1997d31436da162c2fd1e3602b"
+      },
+      "RAW-INPUT-APPLICABILITY.json": {
+        "bytes": 54664,
+        "sha256": "32b33c0234a87b52bd2f0e66b53dda51bb81cacbfa86c05ac9ff9624eb8b7b26"
+      },
+      "RECIPE-REVIEW.json": {
+        "bytes": 11852,
+        "sha256": "3e3ec9c2f23381364c3005fe458d27a69be63bc0c60190873546776f7f1d9e64"
+      },
+      "SOURCE-CONTRACT-AUDIT.json": {
+        "bytes": 21906,
+        "sha256": "f70b0c5bf68ea2b530c214f16d178cb30eba395807d5bd5f6b3cc7ef4dce0946"
+      },
+      "STAGE-01-CONTEXT.json": {
+        "bytes": 1673,
+        "sha256": "368fb24f09b0296625682ec63916bd62b33b0ee4e11e5e72edaab41706a88d1b"
+      },
+      "STAGE-01-STDERR.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "STAGE-01-STDOUT.json": {
+        "bytes": 472,
+        "sha256": "9a26713d5d36bcabc2ed5d8df35a99d6f0502eca7382390b283129e984736d48"
+      },
+      "STAGE-02-CONTEXT.json": {
+        "bytes": 1686,
+        "sha256": "c23cb5b366d209b2961ce1b82eccf4712f51320031168dfcb0014ad363788030"
+      },
+      "STAGE-02-STDERR.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "STAGE-02-STDOUT.json": {
+        "bytes": 706,
+        "sha256": "7ba5f74dea7670a31d3ce0eb9d27b4a02e05e54553ef00fdfe91b152d7e4a914"
+      },
+      "STAGE-03-CONTEXT.json": {
+        "bytes": 1686,
+        "sha256": "d2d77bde9169b90b433ee7f6890058fbd7ac7d2ed04bbf43d420984eef1b98da"
+      },
+      "STAGE-03-STDERR.txt": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "STAGE-03-STDOUT.json": {
+        "bytes": 2707,
+        "sha256": "7ea8bea77388936c49d72e22fb6803059131e68d68365e9f5768755473b2749b"
+      }
+    },
+    "providerObjects": {
+      "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift": "887c4868b646de768a9e9d7108161db86b3604b9",
+      "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+      "Source/LibraryBackend": "1db7ca0fe860de736624facb887f440dac5c319b",
+      "Source/Otzaria": "0ea9ec7820cf4475ab5ecaabd1d7da53b50e4203",
+      "Source/Sefaria": "787b9eacb959724a89c536551eb3872515b05db2",
+      "Source/SefariaEmbedded": "cffb76f1613b7bf5d0ed0d2bf3da979cfead7d29",
+      "Vendor/SefariaMobile/Upstream": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c"
+    },
+    "schema": 1,
+    "status": "BOUND_ORIGINAL_INPUT_DERIVATION"
+  },
+  "files": {
+    "Scripts/CI/study-original-provider-derivation.inputs.json": {
+      "bytes": 4663,
+      "gitObject": "2fdd233d048d7b3ec3990b1bf01985d1cf9a1d98",
+      "sha256": "433712213bd9167d0e13d814c348bc72ed7a71f5eef873dd62ef9b77d4f72631"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-ADMISSION.json": {
+      "bytes": 2190,
+      "gitObject": "cd1eb4a6ba5dabe5773669d4cf39ef55644f7828",
+      "sha256": "37dffe475e5f823d3a3a30357211a8ec746dd8fbb9ad4b85188836b8a4394d1e"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-COMMAND.json": {
+      "bytes": 1108,
+      "gitObject": "97079021a669e84222300f39498d900fad73c1a8",
+      "sha256": "3c9c94e75e652f0ffdd01af1873b873f7c6213b026f5b2a050c96499eac8b11c"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-LEASE-CLOSED.json": {
+      "bytes": 1094,
+      "gitObject": "30626321078c5d3c05995a2767db5d8496f39bed",
+      "sha256": "8f9fb651fbc53b0720e47fe5254d98bc574791aed001fa65276b8dfa88b8e59f"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-RESULT.json": {
+      "bytes": 35582,
+      "gitObject": "390514f00f7a6f722903402a491be95d2dc23e74",
+      "sha256": "2533d6043e5ea62dd7538e40c7abeeabb43340776506e3efe4ecb7bf0b551e53"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json": {
+      "bytes": 35516,
+      "gitObject": "4c7f6c8a64158afbdca6eb663cafa284e3e6647c",
+      "sha256": "5f6a760f73d0dc78b5267313c09a4af7c0248f71d5a4a839bb5faf6b5a1217c1"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json": {
+      "bytes": 8780,
+      "gitObject": "9cc329085d66c2385565da4d2c8522cd24b4ff8c",
+      "sha256": "fb7b698e301568a623361e908214b0efae279f1997d31436da162c2fd1e3602b"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/RAW-INPUT-APPLICABILITY.json": {
+      "bytes": 54664,
+      "gitObject": "a71eb0dfd6ba75e897d46060f89a5613e3a94e71",
+      "sha256": "32b33c0234a87b52bd2f0e66b53dda51bb81cacbfa86c05ac9ff9624eb8b7b26"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/RECIPE-REVIEW.json": {
+      "bytes": 11852,
+      "gitObject": "3862e6369c0871a36f59fd62cd3a55ae27529680",
+      "sha256": "3e3ec9c2f23381364c3005fe458d27a69be63bc0c60190873546776f7f1d9e64"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json": {
+      "bytes": 21906,
+      "gitObject": "fda8605d24581483badb81f1744da574d71f2d49",
+      "sha256": "f70b0c5bf68ea2b530c214f16d178cb30eba395807d5bd5f6b3cc7ef4dce0946"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-01-CONTEXT.json": {
+      "bytes": 1673,
+      "gitObject": "a9b5de3c7903d5f57428b665d98bd7278c96a43a",
+      "sha256": "368fb24f09b0296625682ec63916bd62b33b0ee4e11e5e72edaab41706a88d1b"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-01-STDERR.txt": {
+      "bytes": 0,
+      "gitObject": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-01-STDOUT.json": {
+      "bytes": 472,
+      "gitObject": "1f7c7400d860249d281d4fdc860c1071661634c1",
+      "sha256": "9a26713d5d36bcabc2ed5d8df35a99d6f0502eca7382390b283129e984736d48"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-02-CONTEXT.json": {
+      "bytes": 1686,
+      "gitObject": "2d7400d2258eb6ddd963c39aa669c595d080679d",
+      "sha256": "c23cb5b366d209b2961ce1b82eccf4712f51320031168dfcb0014ad363788030"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-02-STDERR.txt": {
+      "bytes": 0,
+      "gitObject": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-02-STDOUT.json": {
+      "bytes": 706,
+      "gitObject": "699b563cb263533921f711c6002bc7e42cb31ef1",
+      "sha256": "7ba5f74dea7670a31d3ce0eb9d27b4a02e05e54553ef00fdfe91b152d7e4a914"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-03-CONTEXT.json": {
+      "bytes": 1686,
+      "gitObject": "556290ef5a8624033252bf57590119706cb18f20",
+      "sha256": "d2d77bde9169b90b433ee7f6890058fbd7ac7d2ed04bbf43d420984eef1b98da"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-03-STDERR.txt": {
+      "bytes": 0,
+      "gitObject": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/hq-integration/20261206-original-provider-derivation/STAGE-03-STDOUT.json": {
+      "bytes": 2707,
+      "gitObject": "f1e842df0e9008c209120f50fd4a4880ecf74fc6",
+      "sha256": "7ea8bea77388936c49d72e22fb6803059131e68d68365e9f5768755473b2749b"
+    }
+  },
+  "source": "cfef7e0ae6cadb5de3c43064b51853945e5714ae"
+}

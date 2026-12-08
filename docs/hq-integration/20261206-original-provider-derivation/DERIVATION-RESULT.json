@@ -21,7 +21,7 @@
       "sha256": "dfb56d67588909fb75861142b3cd7f13752e1d4ad0c6c388cf979de8ce99df19"
     }
   },
-  "finishedAt": "2026-12-07T23:58:53.867041+00:00",
+  "finishedAt": "2026-12-08T18:17:29.781955+00:00",
   "generatedFiles": {
     "source-inputs/extended-final-flat-46ff0188/Ramban-on-Genesis-1-v3.json": {
       "bytes": 186770,
@@ -510,7 +510,7 @@
       "sha256": "b7bb370a71dfac4af43194d4aba35066dd47de5382008b493dd505d94d1490ce"
     }
   },
-  "runtimeRoot": "/Users/m1/builds/otz-study-original-provider-derivation-native01-475cf768/provider-oracle",
+  "runtimeRoot": "/Users/m1/builds/otz-study-original-provider-derivation-native01-492f9042/provider-oracle",
   "schema": 1,
   "sourceAfter": {
     "providerObjects": {
@@ -519,10 +519,10 @@
       "Source/LibraryBackend": "1db7ca0fe860de736624facb887f440dac5c319b",
       "Source/Otzaria": "0ea9ec7820cf4475ab5ecaabd1d7da53b50e4203",
       "Source/Sefaria": "787b9eacb959724a89c536551eb3872515b05db2",
-      "Source/SefariaEmbedded": "cffb76f1613b7bf5d0ed0d2bf3da979cfead7d29",
-      "Vendor/SefariaMobile/Upstream": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c"
+      "Source/SefariaEmbedded": "ecd6f22327a1dd22a447fef531261cc24d3de179",
+      "Vendor/SefariaMobile/Upstream": "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f"
     },
-    "sourceSHA": "92ae5ec5da219425e263dabd96199913cd42cd6b"
+    "sourceSHA": "cfef7e0ae6cadb5de3c43064b51853945e5714ae"
   },
   "sourceBefore": {
     "providerObjects": {
@@ -531,31 +531,31 @@
       "Source/LibraryBackend": "1db7ca0fe860de736624facb887f440dac5c319b",
       "Source/Otzaria": "0ea9ec7820cf4475ab5ecaabd1d7da53b50e4203",
       "Source/Sefaria": "787b9eacb959724a89c536551eb3872515b05db2",
-      "Source/SefariaEmbedded": "cffb76f1613b7bf5d0ed0d2bf3da979cfead7d29",
-      "Vendor/SefariaMobile/Upstream": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c"
+      "Source/SefariaEmbedded": "ecd6f22327a1dd22a447fef531261cc24d3de179",
+      "Vendor/SefariaMobile/Upstream": "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f"
     },
-    "sourceSHA": "92ae5ec5da219425e263dabd96199913cd42cd6b"
+    "sourceSHA": "cfef7e0ae6cadb5de3c43064b51853945e5714ae"
   },
   "stages": [
     {
       "command": [
         "/opt/homebrew/opt/python@3.12/bin/python3.12",
         "-B",
-        "/Users/m1/builds/otz-release-provider-475cf768/source/Tests/HQ/study-layout/original-provider-derivation/run_original_provider_derivation.py",
+        "/Users/m1/builds/otz-release-provider-492f9042/source/Tests/HQ/study-layout/original-provider-derivation/run_original_provider_derivation.py",
         "execute-stage",
         "--runtime-root",
-        "/Users/m1/builds/otz-study-original-provider-derivation-native01-475cf768/provider-oracle",
+        "/Users/m1/builds/otz-study-original-provider-derivation-native01-492f9042/provider-oracle",
         "--recipe",
         "source-inputs/extended-original/derive_original_extended_oracle.py",
         "--stage-context",
-        "/Users/m1/builds/otz-study-original-provider-derivation-native01-475cf768/STAGE-01-CONTEXT.json"
+        "/Users/m1/builds/otz-study-original-provider-derivation-native01-492f9042/STAGE-01-CONTEXT.json"
       ],
       "context": {
         "bytes": 1673,
-        "sha256": "368fb24f09b0296625682ec63916bd62b33b0ee4e11e5e72edaab41706a88d1b"
+        "sha256": "d2c192aac853cfb79a0a04313dcdfc847aee365090f58b30225f88c985a2c79c"
       },
       "exit": 0,
-      "finishedAt": "2026-12-07T23:58:53.188650+00:00",
+      "finishedAt": "2026-12-08T18:17:29.066571+00:00",
       "index": 1,
       "originalOutput": {
         "fixture": {
@@ -584,12 +584,12 @@
         "allOtherASTNodesEqual": true,
         "originalAssertionCount": 15,
         "originalAssertionsSHA256": "f7a75534a56f1a5bcd34dfbfb618b3e84ba08187fee522d5160920f5eeed54b8",
-        "relocatedASTSHA256": "8cb1814fb95e61a4dc7e8c23677ca5b9847363a8caec367eed70cb909a747166",
+        "relocatedASTSHA256": "a4a20ac9b3aa75f98bbde6b5fc18bdbdb8756ea68ff28c3af5f8dae6eef29de0",
         "soleASTChange": {
           "from": "/Users/m1/builds/otzaria-unified-study-release-20261129/provider-oracle",
           "line": 16,
           "name": "ROOT",
-          "to": "/Users/m1/builds/otz-study-original-provider-derivation-native01-475cf768/provider-oracle"
+          "to": "/Users/m1/builds/otz-study-original-provider-derivation-native01-492f9042/provider-oracle"
         },
         "sourceASTSHA256": "a7511d5f745d5c02eca0c9566642b64257a99707b3790c1deb2a686c7c8f30c8"
       },
@@ -597,7 +597,7 @@
         "bytes": 17226,
         "sha256": "d0510c18818e6f2208937b00dac7c132f337979ce1f76851b31f69acb36396e7"
       },
-      "startedAt": "2026-12-07T23:58:52.265712+00:00",
+      "startedAt": "2026-12-08T18:17:28.171100+00:00",
       "status": "PASS",
       "stderr": {
         "bytes": 0,
@@ -612,21 +612,21 @@
       "command": [
         "/opt/homebrew/opt/python@3.12/bin/python3.12",
         "-B",
-        "/Users/m1/builds/otz-release-provider-475cf768/source/Tests/HQ/study-layout/original-provider-derivation/run_original_provider_derivation.py",
+        "/Users/m1/builds/otz-release-provider-492f9042/source/Tests/HQ/study-layout/original-provider-derivation/run_original_provider_derivation.py",
         "execute-stage",
         "--runtime-root",
-        "/Users/m1/builds/otz-study-original-provider-derivation-native01-475cf768/provider-oracle",
+        "/Users/m1/builds/otz-study-original-provider-derivation-native01-492f9042/provider-oracle",
         "--recipe",
         "source-inputs/extended-original/paired-mode/derive_original_paired_mode_oracle.py",
         "--stage-context",
-        "/Users/m1/builds/otz-study-original-provider-derivation-native01-475cf768/STAGE-02-CONTEXT.json"
+        "/Users/m1/builds/otz-study-original-provider-derivation-native01-492f9042/STAGE-02-CONTEXT.json"
       ],
       "context": {
         "bytes": 1686,
-        "sha256": "c23cb5b366d209b2961ce1b82eccf4712f51320031168dfcb0014ad363788030"
+        "sha256": "7c0047ade87adc40e85e2aa3d9246337b54d60e5ee004622cb97179528f9c6e3"
       },
       "exit": 0,
-      "finishedAt": "2026-12-07T23:58:53.440744+00:00",
+      "finishedAt": "2026-12-08T18:17:29.344345+00:00",
       "index": 2,
       "originalOutput": {
         "fixture": {
@@ -657,12 +657,12 @@
         "allOtherASTNodesEqual": true,
         "originalAssertionCount": 11,
         "originalAssertionsSHA256": "529ab1dc641b60d105dd39e6c38e73cab63a1cd68acb06b6246c87a979627f6d",
-        "relocatedASTSHA256": "c51676a93e5266d6f7f7b812afa2279161848c5f421bdc1eaeec79b80a779f57",
+        "relocatedASTSHA256": "36d050681234740f40ab56d0b3141f44eb50a8ba7f41f4f381075495deb881ac",
         "soleASTChange": {
           "from": "/Users/m1/builds/otzaria-unified-study-release-20261129/provider-oracle",
           "line": 9,
           "name": "ROOT",
-          "to": "/Users/m1/builds/otz-study-original-provider-derivation-native01-475cf768/provider-oracle"
+          "to": "/Users/m1/builds/otz-study-original-provider-derivation-native01-492f9042/provider-oracle"
         },
         "sourceASTSHA256": "948cb28d7f543394cbf71689265b107a330e53a9633255354109bfd2694b98af"
       },
@@ -670,7 +670,7 @@
         "bytes": 6539,
         "sha256": "a21d9366731c2c4dc216a405d476b93466648cd54fc88ddb1e5dee734dcdf873"
       },
-      "startedAt": "2026-12-07T23:58:53.189340+00:00",
+      "startedAt": "2026-12-08T18:17:29.069238+00:00",
       "status": "PASS",
       "stderr": {
         "bytes": 0,
@@ -685,21 +685,21 @@
       "command": [
         "/opt/homebrew/opt/python@3.12/bin/python3.12",
         "-B",
-        "/Users/m1/builds/otz-release-provider-475cf768/source/Tests/HQ/study-layout/original-provider-derivation/run_original_provider_derivation.py",
+        "/Users/m1/builds/otz-release-provider-492f9042/source/Tests/HQ/study-layout/original-provider-derivation/run_original_provider_derivation.py",
         "execute-stage",
         "--runtime-root",
-        "/Users/m1/builds/otz-study-original-provider-derivation-native01-475cf768/provider-oracle",
+        "/Users/m1/builds/otz-study-original-provider-derivation-native01-492f9042/provider-oracle",
         "--recipe",
         "source-inputs/extended-final-flat-46ff0188/seal_final_original_provider_pack.py",
         "--stage-context",
-        "/Users/m1/builds/otz-study-original-provider-derivation-native01-475cf768/STAGE-03-CONTEXT.json"
+        "/Users/m1/builds/otz-study-original-provider-derivation-native01-492f9042/STAGE-03-CONTEXT.json"
       ],
       "context": {
         "bytes": 1686,
-        "sha256": "d2d77bde9169b90b433ee7f6890058fbd7ac7d2ed04bbf43d420984eef1b98da"
+        "sha256": "53f6c1523a272d56c0ca7a1a634e64533241e2d693d9d377be047c14844b1932"
       },
       "exit": 0,
-      "finishedAt": "2026-12-07T23:58:53.708177+00:00",
+      "finishedAt": "2026-12-08T18:17:29.604323+00:00",
       "index": 3,
       "originalOutput": {
         "audit": {
@@ -754,7 +754,7 @@
             "textMode": "both"
           }
         ],
-        "directory": "/Users/m1/builds/otz-study-original-provider-derivation-native01-475cf768/provider-oracle/source-inputs/extended-final-flat-46ff0188",
+        "directory": "/Users/m1/builds/otz-study-original-provider-derivation-native01-492f9042/provider-oracle/source-inputs/extended-final-flat-46ff0188",
         "manifest": {
           "bytes": 73525,
           "relativePath": "partial-original-provider-cases-extended-native.json",
@@ -778,12 +778,12 @@
         "allOtherASTNodesEqual": true,
         "originalAssertionCount": 52,
         "originalAssertionsSHA256": "7d9eb7147cbd80d7248f2fa3e9d414f1fce3747feb5e92778ddfbd52078bec0f",
-        "relocatedASTSHA256": "c0266e678b7eb2083b85d1189af989b8626659595062901bb5a0e3cf00b9a388",
+        "relocatedASTSHA256": "216b2cf73dff25122c6cf188892dbcc48ae5490eda3e4641419ec08ab1b328d1",
         "soleASTChange": {
           "from": "/Users/m1/builds/otzaria-unified-study-release-20261129/provider-oracle",
           "line": 14,
           "name": "ROOT",
-          "to": "/Users/m1/builds/otz-study-original-provider-derivation-native01-475cf768/provider-oracle"
+          "to": "/Users/m1/builds/otz-study-original-provider-derivation-native01-492f9042/provider-oracle"
         },
         "sourceASTSHA256": "997b35c22c43300fe9168af9da1f4522b7ab25daf650609c26b947eefdbf94cd"
       },
@@ -791,7 +791,7 @@
         "bytes": 12485,
         "sha256": "a080b0b244d3efb1ad40543a68245fbdfc6fd6bfd3553794805de1ee2d8f09eb"
       },
-      "startedAt": "2026-12-07T23:58:53.441836+00:00",
+      "startedAt": "2026-12-08T18:17:29.345346+00:00",
       "status": "PASS",
       "stderr": {
         "bytes": 0,
@@ -799,13 +799,13 @@
       },
       "stdout": {
         "bytes": 2707,
-        "sha256": "7ea8bea77388936c49d72e22fb6803059131e68d68365e9f5768755473b2749b"
+        "sha256": "0776123b487a355ced8cf03e6fd4a5039d5ae7490836775e0a7f37d450824af4"
       }
     }
   ],
-  "startedAt": "2026-12-07T23:58:52.170206+00:00",
+  "startedAt": "2026-12-08T18:17:28.083542+00:00",
   "status": "FRESH_ORIGINAL_INPUT_DERIVATION_PASS_NOT_NATIVE_UI",
-  "workspace": "/Users/m1/builds/otz-study-original-provider-derivation-native01-475cf768",
+  "workspace": "/Users/m1/builds/otz-study-original-provider-derivation-native01-492f9042",
   "workspaceInitiallyAbsent": true,
   "zstdLibrary": {
     "bytes": 635280,

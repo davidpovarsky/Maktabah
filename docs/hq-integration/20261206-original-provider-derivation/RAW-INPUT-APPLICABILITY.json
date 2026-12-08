@@ -2,7 +2,7 @@
   "SQLExecuted": false,
   "applicationProviderExecuted": false,
   "changedRows": [],
-  "createdAt": "2026-12-07T23:57:33.631512+00:00",
+  "createdAt": "2026-12-08T18:16:38.439220+00:00",
   "currentRegex": "<br[\\t\\n\\f\\r ]*/?>|</(?:p|h[1-4])[\\t\\n\\f\\r ]*>",
   "inputs": {
     "source-inputs/extended-original/otzaria-extended-selected-source-proof.json": {
@@ -1950,6 +1950,6 @@
   ],
   "schema": 1,
   "scope": "Read-only applicability inspection of exact archived raw HTML for every selected extended Otzaria row and four first/later controls. Equal match positions plus the source-audited identical remaining transformation imply no normalization delta for these inputs; this is not native provider behavior acceptance. The fresh producer must later emit the exact pinned proof and input digests before reuse.",
-  "source": "92ae5ec5da219425e263dabd96199913cd42cd6b",
+  "source": "cfef7e0ae6cadb5de3c43064b51853945e5714ae",
   "status": "ALL_RETAINED_ORACLE_RAW_TEXT_MATCHES_IDENTICAL"
 }
