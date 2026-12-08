@@ -1,0 +1,106 @@
+{
+  "archive": "RAW-NATIVE.tar.gz",
+  "bytes": 197338,
+  "members": {
+    "baseline01/SUPERVISOR.json": {
+      "bytes": 12581,
+      "sha256": "44818f713c3d6f833e55318cd312f339b96b68fc8311593a0ae602932da91f96"
+    },
+    "baseline01/actual/RESULT.json": {
+      "bytes": 18298,
+      "sha256": "9b24c4171ebd90791c3545128a678f34e1f13c544586af89f1cf6c3cd339a832"
+    },
+    "baseline01/actual/compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline01/actual/control-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "baseline01/actual/owned-fixture-c5bd0948-48d1-4b98-9e8f-a18489e1937c/OriginalSearchDeclarations.swift": {
+      "bytes": 317,
+      "sha256": "a9f287e60215b0fa2d549fbed12c981c412b525d82cb649430e963fc12c4987a"
+    },
+    "baseline01/actual/owned-fixture-c5bd0948-48d1-4b98-9e8f-a18489e1937c/RESULT.json": {
+      "bytes": 12395,
+      "sha256": "680e62776fe3f76814bb72bd29d224dca1260fafa99d672ddc2114fea4b7d182"
+    },
+    "baseline01/actual/owned-fixture-c5bd0948-48d1-4b98-9e8f-a18489e1937c/SQLiteMemoryStatusControl.o": {
+      "bytes": 632,
+      "sha256": "e6a27ff6e7c93083f73a06cf10bda1f26af9fef619f459a11fecd7507a17096c"
+    },
+    "baseline01/actual/owned-fixture-c5bd0948-48d1-4b98-9e8f-a18489e1937c/literal-near-fts5.sqlite": {
+      "bytes": 24576,
+      "sha256": "4a9657994b36d416abaedbcc8a19747d73cb7ff81da6ef62dbf455b483a00a06"
+    },
+    "baseline01/actual/owned-fixture-c5bd0948-48d1-4b98-9e8f-a18489e1937c/source-oracles.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "baseline01/actual/owned-fixture-c5bd0948-48d1-4b98-9e8f-a18489e1937c/sqlite-acceptance": {
+      "bytes": 296336,
+      "sha256": "c71df6204de4e9a60193d9ebb95cf4666528388103dc307ef36fd718b0633602"
+    },
+    "baseline01/actual/tests.log": {
+      "bytes": 12396,
+      "sha256": "32a5f46f320d7d61bb96433493c20ff34bed706a631acb372b11ddda3691bd80"
+    },
+    "baseline01/original-runner.log": {
+      "bytes": 13761,
+      "sha256": "7fcba6f50937c8f7516ec465af828cf4e46bda45cd667f2f0c6ccf914c84ed6a"
+    },
+    "candidate01/SUPERVISOR.json": {
+      "bytes": 11893,
+      "sha256": "5b85adfb9ab3ddd308758f8a9a445c9187f61749c28f344539a45cee2f46b5e7"
+    },
+    "candidate01/actual/RESULT.json": {
+      "bytes": 17740,
+      "sha256": "5fdd329733a3071d70ff745703f9d138acdcc1a98b943d107859b87447fd35c9"
+    },
+    "candidate01/actual/compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate01/actual/control-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "candidate01/actual/owned-fixture-f36a0d22-9fbf-454e-b9c7-4289ba0fa1cb/OriginalSearchDeclarations.swift": {
+      "bytes": 317,
+      "sha256": "a9f287e60215b0fa2d549fbed12c981c412b525d82cb649430e963fc12c4987a"
+    },
+    "candidate01/actual/owned-fixture-f36a0d22-9fbf-454e-b9c7-4289ba0fa1cb/RESULT.json": {
+      "bytes": 11588,
+      "sha256": "c2653a729b7a68bcd4ec625379b53eaaf7d9dcd37ba19c66ce449cada2a49c46"
+    },
+    "candidate01/actual/owned-fixture-f36a0d22-9fbf-454e-b9c7-4289ba0fa1cb/SQLiteMemoryStatusControl.o": {
+      "bytes": 632,
+      "sha256": "e6a27ff6e7c93083f73a06cf10bda1f26af9fef619f459a11fecd7507a17096c"
+    },
+    "candidate01/actual/owned-fixture-f36a0d22-9fbf-454e-b9c7-4289ba0fa1cb/literal-near-fts5.sqlite": {
+      "bytes": 24576,
+      "sha256": "4a9657994b36d416abaedbcc8a19747d73cb7ff81da6ef62dbf455b483a00a06"
+    },
+    "candidate01/actual/owned-fixture-f36a0d22-9fbf-454e-b9c7-4289ba0fa1cb/source-oracles.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "candidate01/actual/owned-fixture-f36a0d22-9fbf-454e-b9c7-4289ba0fa1cb/sqlite-acceptance": {
+      "bytes": 296352,
+      "sha256": "d6cbfa359e7ad4b6e24500d5b45b8961b5f8f38285139a60e1680ea8007363b4"
+    },
+    "candidate01/actual/tests.log": {
+      "bytes": 11589,
+      "sha256": "3bde6ff55b5e2b6f1d8bbcd11a0fc67327927b3fb66b8ac48dece6d9d5df98ff"
+    },
+    "candidate01/original-runner.log": {
+      "bytes": 12977,
+      "sha256": "d60a84b64971f30299012db06c09d139b8582461f314637a74f09c3680bff2e4"
+    }
+  },
+  "native_acceptance_scope": "Actual native component FTS5 parser execution; no app/UI/corpus acceptance",
+  "owned_test_databases_only": true,
+  "readback_verified": true,
+  "sha256": "c8b01baa8115e0464ca1e0be8cb40f3ed096df4de995416c79c6c1eb8b4f14cf"
+}

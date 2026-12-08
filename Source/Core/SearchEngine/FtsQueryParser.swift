@@ -16,7 +16,7 @@ enum FtsQueryParser {
         // Check if user manually typed explicit NEAR syntax regardless of mode
         if hasExplicitNearSyntax(trimmed) {
             if let nearQuery = parseExplicitNearSyntax(trimmed, fallbackDistance: nearDistance) {
-                return nearQuery
+                return nearQuery.query
             }
         }
 
@@ -40,10 +40,16 @@ enum FtsQueryParser {
         let trimmed = query.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !trimmed.isEmpty else { return [] }
 
-        let normalizedQuery = trimmed.decomposedStringWithCompatibilityMapping
-        // Strip explicit NEAR tokens to leave actual search words
+        let searchText: String
+        if hasExplicitNearSyntax(trimmed),
+           let explicit = parseExplicitNearSyntax(trimmed, fallbackDistance: 10) {
+            searchText = explicit.highlightText
+        } else {
+            searchText = trimmed
+        }
+        let normalizedQuery = searchText.decomposedStringWithCompatibilityMapping
+        // Only the parsed operator and distance are syntax; operand words stay literal.
         let cleanedQuery = normalizedQuery
-            .replacingOccurrences(of: #"(?i)\bNEAR(/\d+)?\b"#, with: " ", options: .regularExpression)
             .replacingOccurrences(of: #"[(),'"]"#, with: " ", options: .regularExpression)
 
         let rawTerms = cleanedQuery.components(separatedBy: CharacterSet(charactersIn: ",\n\t "))
@@ -85,7 +91,7 @@ enum FtsQueryParser {
         return text.range(of: pattern, options: .regularExpression) != nil
     }
 
-    private static func parseExplicitNearSyntax(_ text: String, fallbackDistance: Int) -> String? {
+    private static func parseExplicitNearSyntax(_ text: String, fallbackDistance: Int) -> (query: String, highlightText: String)? {
         let pattern = #"(?i)(?:NEAR\s*\(\s*([^,\)]+)(?:,\s*(\d+))?\s*\)|([^\s]+(?:\s+[^\s]+)*?)\s+NEAR(?:/(\d+))?\s+([^\s]+(?:\s+[^\s]+)*))"#
 
         guard let regex = try? NSRegularExpression(pattern: pattern, options: []) else {
@@ -99,7 +105,16 @@ enum FtsQueryParser {
         if let match = matches.first {
             let (words, distance) = extractWordsAndDistance(from: match, nsText: nsText, fallbackDistance: fallbackDistance)
             guard words.count >= 2 else { return nil }
-            return formatNearQuery(terms: words, distance: distance)
+            // Digit conversion preserves UTF-16 width; highlight the original operand spelling.
+            let originalText = text as NSString
+            let highlightText: String
+            if match.range(at: 1).location != NSNotFound {
+                highlightText = originalText.substring(with: match.range(at: 1))
+            } else {
+                highlightText = originalText.substring(with: match.range(at: 3))
+                    + " " + originalText.substring(with: match.range(at: 5))
+            }
+            return (formatNearQuery(terms: words, distance: distance), highlightText)
         }
 
         return nil
@@ -146,9 +161,8 @@ enum FtsQueryParser {
     private static func extractCleanTerms(_ text: String) -> [String] {
         let normalized = text.decomposedStringWithCompatibilityMapping
 
-        // Remove NEAR keywords, punctuation, and FTS operators
+        // Operator syntax is handled by the parser; remaining words are quoted literals.
         let sanitized = normalized
-            .replacingOccurrences(of: #"(?i)\bNEAR(/\d+)?\b"#, with: " ", options: .regularExpression)
             .replacingOccurrences(of: #"[^\w\s\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]"#, with: " ", options: .regularExpression)
 
         return sanitized.components(separatedBy: .whitespacesAndNewlines)

@@ -1,0 +1,32 @@
+{
+  "file": "Source/Core/SearchEngine/FtsQueryParser.swift",
+  "before_sha256": "d258becbeb7578a43319fa1df1dbdff927cd51882eec5c2ad656f539449774d3",
+  "after_sha256": "e6eb718586e44745bfd8778557b92c7180e6bf6822415c497ad696877e9347d1",
+  "hunks": [
+    [
+      "return nearQuery\n",
+      "return nearQuery.query\n"
+    ],
+    [
+      "        let normalizedQuery = trimmed.decomposedStringWithCompatibilityMapping\n        // Strip explicit NEAR tokens to leave actual search words\n        let cleanedQuery = normalizedQuery\n            .replacingOccurrences(of: #\"(?i)\\bNEAR(/\\d+)?\\b\"#, with: \" \", options: .regularExpression)\n            .replacingOccurrences(of: #\"[(),'\"]\"#, with: \" \", options: .regularExpression)\n",
+      "        let searchText: String\n        if hasExplicitNearSyntax(trimmed),\n           let explicit = parseExplicitNearSyntax(trimmed, fallbackDistance: 10) {\n            searchText = explicit.highlightText\n        } else {\n            searchText = trimmed\n        }\n        let normalizedQuery = searchText.decomposedStringWithCompatibilityMapping\n        // Only the parsed operator and distance are syntax; operand words stay literal.\n        let cleanedQuery = normalizedQuery\n            .replacingOccurrences(of: #\"[(),'\"]\"#, with: \" \", options: .regularExpression)\n"
+    ],
+    [
+      "private static func parseExplicitNearSyntax(_ text: String, fallbackDistance: Int) -> String? {",
+      "private static func parseExplicitNearSyntax(_ text: String, fallbackDistance: Int) -> (query: String, highlightText: String)? {"
+    ],
+    [
+      "            let (words, distance) = extractWordsAndDistance(from: match, nsText: nsText, fallbackDistance: fallbackDistance)\n            guard words.count >= 2 else { return nil }\n            return formatNearQuery(terms: words, distance: distance)\n",
+      "            let (words, distance) = extractWordsAndDistance(from: match, nsText: nsText, fallbackDistance: fallbackDistance)\n            guard words.count >= 2 else { return nil }\n            // Digit conversion preserves UTF-16 width; highlight the original operand spelling.\n            let originalText = text as NSString\n            let highlightText: String\n            if match.range(at: 1).location != NSNotFound {\n                highlightText = originalText.substring(with: match.range(at: 1))\n            } else {\n                highlightText = originalText.substring(with: match.range(at: 3))\n                    + \" \" + originalText.substring(with: match.range(at: 5))\n            }\n            return (formatNearQuery(terms: words, distance: distance), highlightText)\n"
+    ],
+    [
+      "        // Remove NEAR keywords, punctuation, and FTS operators\n        let sanitized = normalized\n            .replacingOccurrences(of: #\"(?i)\\bNEAR(/\\d+)?\\b\"#, with: \" \", options: .regularExpression)\n",
+      "        // Operator syntax is handled by the parser; remaining words are quoted literals.\n        let sanitized = normalized\n"
+    ]
+  ],
+  "exact_inverse_recovers_parent": true,
+  "unchanged_original_grammar_regexes": true,
+  "unchanged_original_word_and_distance_extraction": true,
+  "original_unicode_operand_spelling_retained": true,
+  "schema_or_index_change": false
+}

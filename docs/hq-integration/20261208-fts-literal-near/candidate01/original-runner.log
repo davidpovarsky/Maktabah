@@ -1,0 +1,628 @@
+swift-driver version: 1.168.6 {
+  "cases" : [
+    {
+      "actual_document_ids" : [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "actual_keywords" : [
+        "near"
+      ],
+      "compiled_query" : "\"near\"",
+      "distance" : 10,
+      "expected_document_ids" : [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "expected_keywords" : [
+        "near"
+      ],
+      "input" : "near",
+      "mode" : 0,
+      "name" : "literal_near_mode_0",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "actual_keywords" : [
+        "near"
+      ],
+      "compiled_query" : "\"near\"",
+      "distance" : 10,
+      "expected_document_ids" : [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "expected_keywords" : [
+        "near"
+      ],
+      "input" : "near",
+      "mode" : 1,
+      "name" : "literal_near_mode_1",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "actual_keywords" : [
+        "near"
+      ],
+      "compiled_query" : "\"near\"",
+      "distance" : 10,
+      "expected_document_ids" : [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "expected_keywords" : [
+        "near"
+      ],
+      "input" : "near",
+      "mode" : 2,
+      "name" : "literal_near_mode_2",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "actual_keywords" : [
+        "near"
+      ],
+      "compiled_query" : "\"near\"",
+      "distance" : 10,
+      "expected_document_ids" : [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "expected_keywords" : [
+        "near"
+      ],
+      "input" : "near",
+      "mode" : 3,
+      "name" : "literal_near_mode_3",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        3
+      ],
+      "actual_keywords" : [
+        "near east"
+      ],
+      "compiled_query" : "\"near east\"",
+      "distance" : 10,
+      "expected_document_ids" : [
+        3
+      ],
+      "expected_keywords" : [
+        "near east"
+      ],
+      "input" : "near east",
+      "mode" : 0,
+      "name" : "literal_phrase_near_east",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        3,
+        5,
+        7,
+        19,
+        20
+      ],
+      "actual_keywords" : [
+        "near",
+        "east"
+      ],
+      "compiled_query" : "\"near\" AND \"east\"",
+      "distance" : 10,
+      "expected_document_ids" : [
+        3,
+        5,
+        7,
+        19,
+        20
+      ],
+      "expected_keywords" : [
+        "near",
+        "east"
+      ],
+      "input" : "near east",
+      "mode" : 1,
+      "name" : "literal_all_terms_near_east",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "actual_keywords" : [
+        "near",
+        "east"
+      ],
+      "compiled_query" : "\"near\" OR \"east\"",
+      "distance" : 10,
+      "expected_document_ids" : [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "expected_keywords" : [
+        "near",
+        "east"
+      ],
+      "input" : "near east",
+      "mode" : 2,
+      "name" : "literal_any_terms_near_east",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        3,
+        5,
+        7,
+        19
+      ],
+      "actual_keywords" : [
+        "near",
+        "east"
+      ],
+      "compiled_query" : "NEAR(\"near\" \"east\", 1)",
+      "distance" : 1,
+      "expected_document_ids" : [
+        3,
+        5,
+        7,
+        19
+      ],
+      "expected_keywords" : [
+        "near",
+        "east"
+      ],
+      "input" : "near east",
+      "mode" : 3,
+      "name" : "literal_terms_in_near_mode",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        5
+      ],
+      "actual_keywords" : [
+        "east near"
+      ],
+      "compiled_query" : "\"east near\"",
+      "distance" : 10,
+      "expected_document_ids" : [
+        5
+      ],
+      "expected_keywords" : [
+        "east near"
+      ],
+      "input" : "east near",
+      "mode" : 0,
+      "name" : "literal_trailing_near",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "actual_keywords" : [
+        "NEAR"
+      ],
+      "compiled_query" : "\"NEAR\"",
+      "distance" : 10,
+      "expected_document_ids" : [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "expected_keywords" : [
+        "NEAR"
+      ],
+      "input" : "NEAR",
+      "mode" : 1,
+      "name" : "literal_uppercase_near",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "actual_keywords" : [
+        "NEAR"
+      ],
+      "compiled_query" : "\"NEAR\"",
+      "distance" : 10,
+      "expected_document_ids" : [
+        1,
+        2,
+        3,
+        5,
+        7,
+        9,
+        15,
+        16,
+        19,
+        20
+      ],
+      "expected_keywords" : [
+        "NEAR"
+      ],
+      "input" : "ＮＥＡＲ",
+      "mode" : 1,
+      "name" : "literal_compatibility_near",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        10,
+        11
+      ],
+      "actual_keywords" : [
+        "alpha",
+        "beta"
+      ],
+      "compiled_query" : "NEAR(\"alpha\" \"beta\", 1)",
+      "distance" : 10,
+      "expected_document_ids" : [
+        10,
+        11
+      ],
+      "expected_keywords" : [
+        "alpha",
+        "beta"
+      ],
+      "input" : "NEAR(alpha beta, 1)",
+      "mode" : 1,
+      "name" : "original_explicit_function",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        10,
+        11
+      ],
+      "actual_keywords" : [
+        "alpha",
+        "beta"
+      ],
+      "compiled_query" : "NEAR(\"alpha\" \"beta\", 1)",
+      "distance" : 10,
+      "expected_document_ids" : [
+        10,
+        11
+      ],
+      "expected_keywords" : [
+        "alpha",
+        "beta"
+      ],
+      "input" : "alpha NEAR\/1 beta",
+      "mode" : 1,
+      "name" : "original_explicit_infix",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        10,
+        11
+      ],
+      "actual_keywords" : [
+        "alpha",
+        "beta"
+      ],
+      "compiled_query" : "NEAR(\"alpha\" \"beta\", 1)",
+      "distance" : 10,
+      "expected_document_ids" : [
+        10,
+        11
+      ],
+      "expected_keywords" : [
+        "alpha",
+        "beta"
+      ],
+      "input" : "alpha NEAR\/١ beta",
+      "mode" : 1,
+      "name" : "original_explicit_arabic_distance",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        3,
+        5,
+        7,
+        19
+      ],
+      "actual_keywords" : [
+        "near",
+        "east"
+      ],
+      "compiled_query" : "NEAR(\"near\" \"east\", 1)",
+      "distance" : 10,
+      "expected_document_ids" : [
+        3,
+        5,
+        7,
+        19
+      ],
+      "expected_keywords" : [
+        "near",
+        "east"
+      ],
+      "input" : "NEAR(near east, 1)",
+      "mode" : 1,
+      "name" : "literal_near_inside_function",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        3,
+        5,
+        7,
+        19
+      ],
+      "actual_keywords" : [
+        "near",
+        "east"
+      ],
+      "compiled_query" : "NEAR(\"near\" \"east\", 1)",
+      "distance" : 10,
+      "expected_document_ids" : [
+        3,
+        5,
+        7,
+        19
+      ],
+      "expected_keywords" : [
+        "near",
+        "east"
+      ],
+      "input" : "near NEAR\/1 east",
+      "mode" : 1,
+      "name" : "literal_near_inside_infix",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        13
+      ],
+      "actual_keywords" : [
+        "שלום עולם"
+      ],
+      "compiled_query" : "\"שלום עולם\"",
+      "distance" : 10,
+      "expected_document_ids" : [
+        13
+      ],
+      "expected_keywords" : [
+        "שלום עולם"
+      ],
+      "input" : "שלום עולם",
+      "mode" : 0,
+      "name" : "original_hebrew_phrase",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        14
+      ],
+      "actual_keywords" : [
+        "كتاب",
+        "علم"
+      ],
+      "compiled_query" : "\"كتاب\" AND \"علم\"",
+      "distance" : 10,
+      "expected_document_ids" : [
+        14
+      ],
+      "expected_keywords" : [
+        "كتاب",
+        "علم"
+      ],
+      "input" : "كِتَاب عِلْم",
+      "mode" : 1,
+      "name" : "original_arabic_normalization",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        10,
+        11,
+        12
+      ],
+      "actual_keywords" : [
+        "alpha",
+        "beta"
+      ],
+      "compiled_query" : "\"alpha\" AND \"beta\"",
+      "distance" : 10,
+      "expected_document_ids" : [
+        10,
+        11,
+        12
+      ],
+      "expected_keywords" : [
+        "alpha",
+        "beta"
+      ],
+      "input" : "alpha beta",
+      "mode" : 1,
+      "name" : "original_plain_all_terms",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+        21
+      ],
+      "actual_keywords" : [
+        "nearly"
+      ],
+      "compiled_query" : "\"nearly\"",
+      "distance" : 10,
+      "expected_document_ids" : [
+        21
+      ],
+      "expected_keywords" : [
+        "nearly"
+      ],
+      "input" : "nearly",
+      "mode" : 1,
+      "name" : "original_near_prefix_word",
+      "status" : "PASS"
+    },
+    {
+      "actual_document_ids" : [
+
+      ],
+      "actual_keywords" : [
+
+      ],
+      "compiled_query" : "",
+      "distance" : 10,
+      "expected_document_ids" : [
+
+      ],
+      "expected_keywords" : [
+
+      ],
+      "input" : " \n\t ",
+      "mode" : 0,
+      "name" : "original_empty_query",
+      "status" : "PASS"
+    }
+  ],
+  "corpus_rows" : 21,
+  "database_path" : "\/Users\/m1\/builds\/otz-fts-literal-near-492f9042\/build\/fts-literal-near\/candidate01\/actual\/owned-fixture-f36a0d22-9fbf-454e-b9c7-4289ba0fa1cb\/literal-near-fts5.sqlite",
+  "declaration_projection" : "Exact original LibrarySearchMode and removingHarakat declarations only",
+  "failed" : 0,
+  "full_production_parser_and_stemmer" : true,
+  "native_app_ui_executed" : false,
+  "passed" : 21,
+  "production_database_opened" : false,
+  "skipped" : 0,
+  "sqlite_fts5_is_real" : true,
+  "sqlite_source_id" : "2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl",
+  "sqlite_version" : "3.54.0",
+  "status" : "PASS",
+  "suite" : "fts-literal-near"
+}
+
+{"status": "EXECUTED_PASS_ACTUAL_SQLITE", "compile_exit": 0, "owned_fixture": "/Users/m1/builds/otz-fts-literal-near-492f9042/build/fts-literal-near/candidate01/actual/owned-fixture-f36a0d22-9fbf-454e-b9c7-4289ba0fa1cb", "source_files": {"Source/Core/Database/SQLiteDatabase.swift": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2", "Tests/HQ/sqlite/UnusedZstdBoundary.swift": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6", "Tests/HQ/search/FTSLiteralNearAcceptance.swift": "97c2b0db13160c3813fe4f52850368a4ac08716f8e80135cf8fb5890dc636b22", "Source/Core/SearchEngine/FtsQueryParser.swift": "e6eb718586e44745bfd8778557b92c7180e6bf6822415c497ad696877e9347d1", "Source/Core/SearchEngine/SearchMode.swift": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e", "Source/Core/TextProcessing/String+Arabic.swift": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9", "build/fts-literal-near/candidate01/actual/owned-fixture-f36a0d22-9fbf-454e-b9c7-4289ba0fa1cb/OriginalSearchDeclarations.swift": "a9f287e60215b0fa2d549fbed12c981c412b525d82cb649430e963fc12c4987a", "Tests/HQ/sqlite/SQLiteMemoryStatusControl.c": "fa5df948773d2d387851e9fc08582e6a8af99c0b6dae69e2c8d6406eb03b1d48", "Tests/HQ/sqlite/SQLiteMemoryStatusControl.h": "450607db36e006bb03ffc3a05710b3cf3282464b4c06dda3650153605aef3b89"}}
