@@ -1,17 +1,17 @@
 {
-  "actualOutputWorkspace": "/Users/m1/builds/otz-study-original-provider-derivation-native01-475cf768",
-  "at": "2026-12-07T23:58:51.616071+00:00",
-  "authorization": "Root assigned actual original rederivation against92ae, including accepted Sefaria cancellation. Original dfb56d runner, 955bd2 helper and all three recipe assertions remain unchanged. Isolated source and fresh outputs; no consumer, app provider, hosted observer or UI execution.",
+  "actualOutputWorkspace": "/Users/m1/builds/otz-study-original-provider-derivation-native01-492f9042",
+  "at": "2026-12-08T18:17:27.573049+00:00",
+  "authorization": "Root assigned actual original rederivation against frozen cfef7e0 with the current published Sefaria-Mobile source pin. All six original producer files and all three recipe assertions remain unchanged. Isolated source and fresh outputs; no consumer, app provider, hosted observer or UI execution.",
   "compiler_before": [],
-  "free_bytes": 61103075328,
+  "free_bytes": 31038091264,
   "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
   "native_before": [],
   "own_incremental_bytes": 536870912,
   "peers": [],
-  "reclaimable_ram_bytes": 4714610688,
+  "reclaimable_ram_bytes": 7582482432,
   "required_bytes": 4831838208,
   "required_reclaimable_ram_bytes": 1073741824,
-  "sourceCommit": "92ae5ec5da219425e263dabd96199913cd42cd6b",
+  "sourceCommit": "cfef7e0ae6cadb5de3c43064b51853945e5714ae",
   "storageSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
-  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     6129.\nPages active:                                 282440.\nPages inactive:                               277685.\nPages speculative:                              3943.\nPages throttled:                                   0.\nPages wired down:                             252274.\nPages purgeable:                                1703.\n\"Translation faults\":                    52626866595.\nPages copy-on-write:                      1514920674.\nPages zero filled:                       22257216548.\nPages reactivated:                        3153782615.\nPages purged:                              179435100.\nFile-backed pages:                            344846.\nAnonymous pages:                              219222.\nPages stored in compressor:                   622571.\nPages occupied by compressor:                 192577.\nDecompressions:                           2878385660.\nCompressions:                             4196655340.\nPageins:                                  2537299946.\nPageouts:                                   10839201.\nSwapins:                                    42350564.\nSwapouts:                                   51057665.\n"
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     4246.\nPages active:                                 231383.\nPages inactive:                               450430.\nPages speculative:                              8122.\nPages throttled:                                   0.\nPages wired down:                             182467.\nPages purgeable:                                 300.\n\"Translation faults\":                    54327058343.\nPages copy-on-write:                      1737124095.\nPages zero filled:                       22737782056.\nPages reactivated:                        3163855245.\nPages purged:                              179715773.\nFile-backed pages:                            567877.\nAnonymous pages:                              122058.\nPages stored in compressor:                   543989.\nPages occupied by compressor:                 138400.\nDecompressions:                           2883215170.\nCompressions:                             4203642514.\nPageins:                                  2697139491.\nPageouts:                                   10854613.\nSwapins:                                    42407338.\nSwapouts:                                   51074441.\n"
 }

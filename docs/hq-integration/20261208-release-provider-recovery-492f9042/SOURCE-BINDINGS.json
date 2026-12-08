@@ -1,0 +1,105 @@
+{
+  "acceptedOldControls": "Original 3 reused positive controls + 28 negative controls remain historical; unchanged verifier/producer code. They were not rerun.",
+  "derivationSource": "cfef7e0ae6cadb5de3c43064b51853945e5714ae",
+  "nativeUIAcceptance": false,
+  "proofs": {
+    "DERIVATION-ADMISSION.json": {
+      "bytes": 2207,
+      "sha256": "bce257c4905bbc94852d80ceb5a5de281984c5307e81aa654fd1bf30e71bdd1a"
+    },
+    "DERIVATION-COMMAND.json": {
+      "bytes": 1108,
+      "sha256": "f3e8b37eb4b6ae95ece909ecd03a18257848f04402faebf3b8f67518622a2286"
+    },
+    "DERIVATION-LEASE-CLOSED.json": {
+      "bytes": 1095,
+      "sha256": "460de91f53177fda68c6ab65eb853d974d3c0c761a349e72f37179fc2bf2c851"
+    },
+    "DERIVATION-RESULT.json": {
+      "bytes": 35582,
+      "sha256": "b429daf8a6cca4d888ec966be7730031d0d03c7bc01372f24e3efd9ae23d8d92"
+    },
+    "ORIGINAL-CUSTODY-RECOVERY.json": {
+      "bytes": 35516,
+      "sha256": "5f6a760f73d0dc78b5267313c09a4af7c0248f71d5a4a839bb5faf6b5a1217c1"
+    },
+    "ORIGINAL-SEALER-AUDIT.json": {
+      "bytes": 8780,
+      "sha256": "fb7b698e301568a623361e908214b0efae279f1997d31436da162c2fd1e3602b"
+    },
+    "RAW-INPUT-APPLICABILITY.json": {
+      "bytes": 54664,
+      "sha256": "f8ea4b671a6d280c75526ef8082400d2cdf820e91e9f9bda9c9dd45c7e952fff"
+    },
+    "RECIPE-REVIEW.json": {
+      "bytes": 11852,
+      "sha256": "3dabc36bf81be459ac5bae423debd0869921d9a3978b748bcfd0a91b3de96d91"
+    },
+    "SOURCE-CONTRACT-AUDIT.json": {
+      "bytes": 22471,
+      "sha256": "09d578150e4b9da110414ada8b1a4dde5ed1967b6686395d6ea3500c3ab58881"
+    },
+    "STAGE-01-CONTEXT.json": {
+      "bytes": 1673,
+      "sha256": "d2c192aac853cfb79a0a04313dcdfc847aee365090f58b30225f88c985a2c79c"
+    },
+    "STAGE-01-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "STAGE-01-STDOUT.json": {
+      "bytes": 472,
+      "sha256": "9a26713d5d36bcabc2ed5d8df35a99d6f0502eca7382390b283129e984736d48"
+    },
+    "STAGE-02-CONTEXT.json": {
+      "bytes": 1686,
+      "sha256": "7c0047ade87adc40e85e2aa3d9246337b54d60e5ee004622cb97179528f9c6e3"
+    },
+    "STAGE-02-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "STAGE-02-STDOUT.json": {
+      "bytes": 706,
+      "sha256": "7ba5f74dea7670a31d3ce0eb9d27b4a02e05e54553ef00fdfe91b152d7e4a914"
+    },
+    "STAGE-03-CONTEXT.json": {
+      "bytes": 1686,
+      "sha256": "53f6c1523a272d56c0ca7a1a634e64533241e2d693d9d377be047c14844b1932"
+    },
+    "STAGE-03-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "STAGE-03-STDOUT.json": {
+      "bytes": 2707,
+      "sha256": "0776123b487a355ced8cf03e6fd4a5039d5ae7490836775e0a7f37d450824af4"
+    }
+  },
+  "providerObjects": {
+    "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift": "887c4868b646de768a9e9d7108161db86b3604b9",
+    "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+    "Source/LibraryBackend": "1db7ca0fe860de736624facb887f440dac5c319b",
+    "Source/Otzaria": "0ea9ec7820cf4475ab5ecaabd1d7da53b50e4203",
+    "Source/Sefaria": "787b9eacb959724a89c536551eb3872515b05db2",
+    "Source/SefariaEmbedded": "ecd6f22327a1dd22a447fef531261cc24d3de179",
+    "Vendor/SefariaMobile/Upstream": "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f"
+  },
+  "runtimeContract": {
+    "bytes": 4663,
+    "sha256": "028f213f6b0003e4b0c8393e7254d4925a542d8d8ed8cd023c4ba9d84312a7e8"
+  },
+  "unchangedProductObjects": {
+    "Maktabah-iOSNativeTests": "bb8420e67326bad074ed81c3b68e58322a13f976",
+    "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
+    "Maktabah.xcodeproj/project.pbxproj": "68aa86e13519d6bcca20246cf625aee30c79a77f",
+    "Source": "353f18f0fae20d77c1b507cc8e89272313d23d35",
+    "Vendor": "0d542fd5a48e8f601ea389a4c30828b060ad70af"
+  },
+  "unchangedVerifierAndProducerObjects": {
+    "Scripts/CI/study-layout-source-oracle.py": "d6768834a5ea8d230f1ad5b306ac504f762aa0b3",
+    "Scripts/CI/study_layout_original_derivation.py": "66f3eae70ad119efad16423baafcf4b7c66f8f25",
+    "Scripts/CI/study_layout_source_contract.py": "c70563e8871f5047b71ee79eab85aec245875c64",
+    "Tests/HQ/study-layout/original-provider-derivation": "a1bb74e01ebe7375e320c1ba2eec858cb7ac49ba"
+  }
+}

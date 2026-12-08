@@ -1,0 +1,9 @@
+# Current release source: genuine original provider input refresh
+
+The frozen product is cfef7e0ae6cadb5de3c43064b51853945e5714ae. The exact current delta from the previous admitted provider source consists of the Sefaria-Mobile submodule pin and its matching original surface-proof SHA literal. The complete surface-proof inverse is retained. All fifteen original independent-provider source comparisons remain unchanged and pass; all 187 real raw HTML rows retain identical normalization.
+
+All six original producer files remain byte-exact. The three actual recipes ran from 2026-12-08T18:17:28.083542+00:00 through 2026-12-08T18:17:29.781955+00:00, with the original 15, 11 and 52 assertions enabled and empty stderr. All 42 authenticated raw inputs / 36,316,250 bytes stayed identical. The original partial16dd91e1 and sealer auditfb7b698e were generated again from those raw inputs in a new owned workspace. Actual source-before and source-after both equal cfef7e0ae6cadb5de3c43064b51853945e5714ae.
+
+The original resource predicates and lock/lease lifecycle are unchanged. Actual admission and the closed successful lease are included. Prior source proof and both prior failed attempts remain preserved at their immutable original paths and in the retained raw archive; this packet authenticates the previous contract and proof Git objects without relabelling them.
+
+The existing original contract now binds the new actual execution; the original verifier, source contract, all six producer files, application Source/Vendor, Xcode project and native/UI test trees are unchanged. Existing matching verifier controls were not repeated. This is independent source-input compatibility only. It does not claim current hosted Embedded observation, a complete three-provider package, app/native/UI success, archive, signature or TestFlight delivery.
