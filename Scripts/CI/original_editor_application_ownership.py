@@ -11,6 +11,7 @@ from pathlib import Path
 
 import original_editor_current_hosted_ownership as original
 import original_editor_split_admission as split_provenance
+import original_editor_split_release_admission as release_provenance
 
 require = original.require
 digest = original.digest
@@ -32,7 +33,7 @@ original.regular(legacy_path, HERE)
 require(digest(legacy_path) == REVIEW['legacy_consumer_helper_sha256'],
         'Original ownership algorithms changed')
 application_reader_path = original.regular(HERE / 'original_editor_hanlin_application_source.py', HERE)
-CURRENT_APPLICATION_READER_SHA256 = '26948e8f277a6cc84c1ff75b15ee880f5f704ed3d3166e24e479032e17c65aea'
+CURRENT_APPLICATION_READER_SHA256 = '94ac52a14fec16939cbf14cb691a83b95d3fecbf48404da42c98e9dcbdb7fe4b'
 require(digest(application_reader_path) in {REVIEW['application_consumer_helper_sha256'],
                                          CURRENT_APPLICATION_READER_SHA256},
         'Original full Application source reader changed')
@@ -49,6 +50,18 @@ def reviewed_cohort(value):
     """Select one committed cohort; historical f34 keeps its exact old review."""
     if not split_provenance.selected(value):
         return REVIEW, REVIEW_SHA256
+    if release_provenance.is_application_owner(value):
+        review, review_sha, variant = release_provenance.application_review(value)
+        require(review['configuration']['configuration'] == 'Release'
+                and review['configuration']['control_sha'] == variant['configuration_fields']['control_sha']
+                and review['configuration']['qualification_sha256'] == variant['qualification']['sha256']
+                and review.get('legacy_consumer_helper_sha256') == REVIEW['legacy_consumer_helper_sha256']
+                and review.get('application_consumer_helper_sha256') == CURRENT_APPLICATION_READER_SHA256
+                and review.get('direct_host_link_products') == DIRECT_LINK_PRODUCTS
+                and review.get('implementation_modules') == IMPLEMENTATION_MODULES
+                and review.get('dependency_module_owners') == REVIEW['dependency_module_owners'],
+                'Release application review changes original source or ownership algorithms')
+        return review, review_sha
     name = 'Scripts/CI/local-application-sdk-ownership-review-917570b6.json'
     path = original.regular(HERE / Path(name).name, HERE, limit=65536)
     raw = path.read_bytes()
@@ -80,10 +93,20 @@ def selected(config):
             and original.FIELD not in config and 'hosted_input_schema' not in config
             and 'artifact_kind' not in config,
             'Local Application ownership requires its exact explicit source selector')
+    release = review['configuration']['configuration'] == 'Release'
     require({key: config.get(key) for key in review['configuration']} == review['configuration']
-            and type(config.get('schema')) is int and type(config.get('run_attempt')) is int
+            and ((config.get('schema') == 'otzaria.original-editor.production-input/1')
+                 if release else type(config.get('schema')) is int)
+            and type(config.get('run_attempt')) is int
             and value_digest(config) == review['admission']['canonical_sha256'],
             'Unreviewed local Application source, owner, variant or transport')
+    if release:
+        release_provenance.validate_configuration(config)
+        require(value_digest(config.get('debug_execution_control')) == review['release_debug_execution_control_sha256']
+                and value_digest(config.get('release_postbuild_execution')) == review.get('release_postbuild_execution_sha256')
+                and value_digest(config.get('release_consumer_execution')) == review.get('release_consumer_execution_sha256'),
+                'Release application original compiler/export/consumer custody changed')
+        return True
     require(value_digest(config.get('execution_control')) == review['execution_control_sha256'],
             'Local Application compiled controller changed')
     if split_provenance.selected(config):
@@ -137,35 +160,59 @@ def validate_profile(owner, identity):
     for name, row in profile['binary_identity'].items():
         require(owner['binary_identity'].get(name) == {key: row[key] for key in ('path', 'sha256')},
                 'Local Application Logging profile is detached from its symbol-scanned image')
-    control = owner.get('application_source_controller', {})
-    require(control.get('status') == 'PASS_ORIGINAL_RELEASE_CONTROL_INVERSES'
-            and control.get('new_editor_acceptance') is False,
-            'Original Application ownership controller proof is missing')
-    for name, checksum in review['original_control_sources'].items():
-        row = control.get('controls', {}).get(name, {})
-        require(row.get('current_sha256') == checksum and row.get('exact_inverse') is True,
-                'Original Application ownership controller source differs: ' + name)
+    if review['configuration']['configuration'] == 'Release':
+        # Original Release records its checked controls in QUALIFICATION, while
+        # the original Debug application producer records them in this owner.
+        require('application_source_controller' not in owner
+                and isinstance(review.get('release_reused_controls_sha256'), str),
+                'Release ownership borrowed the Debug controller receipt shape')
+    else:
+        control = owner.get('application_source_controller', {})
+        require(control.get('status') == 'PASS_ORIGINAL_RELEASE_CONTROL_INVERSES'
+                and control.get('new_editor_acceptance') is False,
+                'Original Application ownership controller proof is missing')
+        for name, checksum in review['original_control_sources'].items():
+            row = control.get('controls', {}).get(name, {})
+            require(row.get('current_sha256') == checksum and row.get('exact_inverse') is True,
+                    'Original Application ownership controller source differs: ' + name)
     return profile
 
 
 def validate_cohort(config, qualification, admitted, application):
     review, review_sha = reviewed_cohort(config)
     selected(config)
+    release = review['configuration']['configuration'] == 'Release'
     require(value_digest(qualification) == review['qualification_canonical_sha256']
-            and qualification.get('status') == 'ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS'
+            and qualification.get('status') == (review['qualification_status'] if release
+                 else 'ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS')
             and qualification.get('phase') == 'COMPLETE'
             and qualification.get('original_framework_build') == 'PASS'
             and qualification.get('external_consumer_build') == 'PASS'
-            and qualification.get('execution_control') == config['execution_control']
             and qualification.get('control_sha') == config['control_sha'],
             'Local Application does not have its exact complete original qualification')
-    if split_provenance.selected(config):
+    if release:
+        execution = qualification['execution_identity']
+        observed = execution['local_execution']
+        require(execution['local_execution_sha256'] == config['local_execution_sha256']
+                and observed['control_sha'] == config['control_sha']
+                and observed['source_tree'] == config['source_tree']
+                and value_digest({k: observed[k] for k in
+                    ('control_root', 'control_sha', 'control_tree', 'control_files')}) == review['execution_control_sha256']
+                and value_digest(qualification.get('reused_original_controls')) == review['release_reused_controls_sha256']
+                and qualification.get('debug_execution_control') == config['debug_execution_control']
+                and qualification.get('resumed_from') == config.get('release_postbuild_execution')
+                and qualification.get('consumer_continuation') == config.get('release_consumer_execution'),
+                'Release application lost its actual original checked control/owner receipts')
+    elif split_provenance.selected(config):
+        require(qualification.get('execution_control') == config['execution_control'],
+                'Debug application compiled controller changed')
         split_provenance.require_qualification(qualification)
         require(qualification.get('split_host_execution') == config['split_host_execution']
                 and qualification.get('packaging_continuation') == config['packaging_continuation'],
                 'Local Application genuine split qualification differs')
     else:
-        require(qualification.get('postbuild_execution') == config['postbuild_execution'],
+        require(qualification.get('execution_control') == config['execution_control']
+                and qualification.get('postbuild_execution') == config['postbuild_execution'],
                 'Local Application original post-build qualification differs')
     identity = original.producer_identity(config)
     profile = validate_profile(qualification.get('shared_runtime_ownership', {}), identity)
@@ -195,7 +242,12 @@ def binding(identity, profile):
             'qualification_sha256': review['configuration']['qualification_sha256'],
             'ownership_sha256': review['ownership_canonical_sha256'],
             'compiled_control_sha256': review['execution_control_sha256'],
-            **({'split_host_execution_sha256': review['split_host_execution_sha256'],
+            **({'release_reused_controls_sha256': review['release_reused_controls_sha256'],
+                'release_debug_execution_control_sha256': review['release_debug_execution_control_sha256'],
+                'release_postbuild_execution_sha256': review.get('release_postbuild_execution_sha256'),
+                'release_consumer_execution_sha256': review.get('release_consumer_execution_sha256')}
+               if review['configuration']['configuration'] == 'Release' else
+               {'split_host_execution_sha256': review['split_host_execution_sha256'],
                 'packaging_continuation_sha256': review['packaging_continuation_sha256']}
                if split_provenance.selected(identity) else
                {'postbuild_execution_sha256': review['postbuild_execution_sha256']}),
