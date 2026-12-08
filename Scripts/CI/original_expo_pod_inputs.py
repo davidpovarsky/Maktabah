@@ -32,6 +32,7 @@ LOCK_SHA256 = "aa6f5988b249f37ff94e053ee877d41ee6dd2d68fb374c5abf2c53661ebcb5cd"
 HERMES_TAR_SHA256 = "e1d6893d15d3c94782a12a694878ae703c11fc25e4d80a94ae808c56d5de0916"
 HERMESC_SHA256 = "692d632cd4093b5225ed9194de0c223a9129b1f852515a0d86907e834c57950e"
 HERMES_VERSION = "260318099.0.5"
+JSI_FACADE_SOURCE = "Scripts/Expo/original-jsi-pod-input.rb"
 
 
 def require(condition, message):
@@ -51,6 +52,18 @@ def write_json(path, value):
 def file_record(path):
     path = Path(path)
     return {"path": str(path.resolve()), "bytes": path.stat().st_size, "sha256": digest(path)}
+
+
+def original_jsi_facade_bytes(native, catalog, hanlin_root, revision):
+    # The original selected SDK is sparse. Its manufacturer helper is still
+    # authenticated by the original catalog and exact Git input reader.
+    actual, files = native["pinned_files"](hanlin_root, (JSI_FACADE_SOURCE,), revision)
+    require(actual == revision and set(files) == {JSI_FACADE_SOURCE},
+            "Original JSI facade source inventory changed")
+    raw = files[JSI_FACADE_SOURCE]
+    require(hashlib.sha256(raw).hexdigest() == catalog["inputSHA256"][JSI_FACADE_SOURCE],
+            "Original JSI facade differs from the published catalog")
+    return raw
 
 
 def tree_inventory(root):
@@ -214,10 +227,6 @@ def prepare(root, hanlin_root, catalog_path, assets, admission_paths, hermes_tar
     helper = hanlin_root / "Scripts/SDK/native_artifacts.py"
     expected_helper = subprocess.check_output(["git", "show", "HEAD:Scripts/SDK/native_artifacts.py"], cwd=hanlin_root)
     require(helper.read_bytes() == expected_helper, "Original Hanlin catalog implementation changed")
-    jsi_helper = hanlin_root / "Scripts/Expo/original-jsi-pod-input.rb"
-    require(jsi_helper.read_bytes() == subprocess.check_output(
-        ["git", "show", "HEAD:Scripts/Expo/original-jsi-pod-input.rb"], cwd=hanlin_root),
-        "Original manufacturer JSI Pod consumer changed")
     native = runpy.run_path(str(helper))
     catalog = native["load_catalog"](catalog_path)
     require(catalog["state"] == "published", "Use the original published and readback verified catalog")
@@ -233,6 +242,10 @@ def prepare(root, hanlin_root, catalog_path, assets, admission_paths, hermes_tar
     require(source["sourceCommit"] == subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=hanlin_root, text=True).strip(),
         "Original verified installed-source revision differs")
+    jsi_helper = output / "original-jsi-pod-input.rb"
+    with jsi_helper.open("xb") as stream:
+        stream.write(original_jsi_facade_bytes(
+            native, catalog, hanlin_root, source["sourceCommit"]))
     records = {r["target"]: r for r in catalog["artifacts"]}
     frameworks = {name: validate_installed_framework(records[name], assets, hanlin_root, native)
                   for name in [*FRAMEWORKS, *STATIC_FRAMEWORKS, "ReactNativeHeaders"]}
@@ -344,12 +357,15 @@ def verify(root, receipt_path):
                 "Prepared original native input changed: " + item["path"])
     hanlin_root = Path(receipt["hanlinRoot"])
     require(receipt["normalizer"]["path"] == str(hanlin_root / "Scripts/SDK/native_artifacts.py")
-            and receipt["jsiFacadeHelper"]["path"] == str(hanlin_root / "Scripts/Expo/original-jsi-pod-input.rb"),
+            and receipt["jsiFacadeHelper"]["path"] == str(receipt_path.parent / "original-jsi-pod-input.rb"),
             "Original manufacturer consumer paths changed")
     native = runpy.run_path(receipt["normalizer"]["path"])
     catalog = native["load_catalog"](Path(receipt["catalog"]["path"]))
     require(native["verify_installed_source"](catalog, hanlin_root, None, True) == receipt["catalogSource"],
             "Original native preparation source changed")
+    require(Path(receipt["jsiFacadeHelper"]["path"]).read_bytes() == original_jsi_facade_bytes(
+        native, catalog, hanlin_root, receipt["catalogSource"]["sourceCommit"]),
+        "Staged original JSI facade no longer matches its source/catalog")
     require(receipt["catalogProducerSource"] == catalog["sourceCommit"], "Original catalog producer changed")
     sdk = runpy.run_path(str(root / "Scripts/CI/hq-original-editor-distribution.py"))
     require(receipt["sdkAdmissions"], "No original SDK admission")

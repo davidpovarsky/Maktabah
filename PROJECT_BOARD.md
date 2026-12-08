@@ -25,6 +25,8 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 ## Discoveries & Tips
 
+- The selected Hanlin SDK intentionally omits some manufacturer tooling while its published native catalog still pins the original Git blobs. Host CocoaPods preparation now reads the original JSI facade through `native_artifacts.pinned_files` and stages unchanged bytes under the host `.build`, preserving the exact installed SDK inventory. See `docs/hq-integration/20261208-sparse-jsi-facade` (2026-12-08).
+
 - Original annotation Receive close must join its retained startup, admitted local operation and actual native revision durable-history task before releasing the SDK account owner. Cancellation alone is insufficient; a prepared but never invoked revision must not wait for a nonexistent callback. The 2026-11-28 repair has 20 exact-method Apple controls and an original-close RED; current full App/native account-switch acceptance remains open. See `docs/hq-integration/receive-close-drain-20261128`.
 
 - Reusing a pinned SwiftPM archive must account for read-only files in existing checkouts. The 2026-11-25 MiniApps prelude failed at TorahInspectorKit/PROJECT_BOARD.md before compilation. The restore helper now permits the original safe extraction to proceed only after verifying exact archive bytes, canonical build ancestry, file ownership and a single hard link; changed content and aliased paths fail without permission changes. Archive integrity controls passed; the original native prelude still requires a new run.
