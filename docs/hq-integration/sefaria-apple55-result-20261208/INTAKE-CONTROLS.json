@@ -1,0 +1,18 @@
+{
+  "scope": "DISPOSABLE_ADMISSION_CONTROLS_NOT_NATIVE_EVIDENCE",
+  "status": "PASS",
+  "cases": [
+    {
+      "case": "changed_pinned_archive_rejected",
+      "status": "PASS",
+      "reason": "Sealed Scaleway Apple55 archive changed"
+    },
+    {
+      "case": "changed_current_source_rejected",
+      "status": "PASS",
+      "reason": "Changed source input: Source/Sefaria/Network/SefariaDTOs.swift"
+    }
+  ],
+  "native_compiles": 0,
+  "native_test_executions": 0
+}

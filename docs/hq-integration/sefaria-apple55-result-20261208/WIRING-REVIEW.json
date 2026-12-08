@@ -1,0 +1,18 @@
+{
+  "status": "CURRENT_ARCHIVE_SELECTION_ONLY_EXACT_INVERSE_PASS",
+  "source": "f816fcd7f1b6ed2c49393f91cc458998364d886c",
+  "archive": {
+    "path": "docs/hq-integration/sefaria-apple55-result-20261208/scaleway-xcode27-apple-foundation55.zip",
+    "bytes": 58307,
+    "sha256": "c2ac6c8c5c030403aa79e08b489b9f494da0991548b40af2008ec7becb91795a",
+    "members": 56
+  },
+  "actual_result_sha256": "c47d246f8bdc2cf889ee3ff24ec41a18d36010d6b165dd594b027617cf482ae3",
+  "original_verifier_body_unchanged": true,
+  "historical_selection_unchanged": true,
+  "original_native13_inputs_unchanged": true,
+  "native_tests_repeated": 0,
+  "source_changes": [
+    "Scripts/CI/reuse-sefaria-toc-apple55.py"
+  ]
+}

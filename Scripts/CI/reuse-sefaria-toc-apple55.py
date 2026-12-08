@@ -59,10 +59,16 @@ def checked_sources(gate, expected_sha, historical):
     return records
 
 
-def admit_scaleway_result(output, expected_sha):
-    source = "6163c376182172d8308e14a20bab4b9f92514eca"
-    archive_path = ROOT / "docs/hq-integration/sefaria-apple55-result-20261126/scaleway-xcode27-apple-foundation55.zip"
-    expected_digest = "85c1853d0b46f548d77b092aefc06fc978ac97a12eafab141723f8aa393df902"
+def admit_scaleway_result(output, expected_sha, *, current=False):
+    if current:
+        # A fresh original 55-case run; the complete verifier below is unchanged.
+        source = "f816fcd7f1b6ed2c49393f91cc458998364d886c"
+        archive_path = ROOT / "docs/hq-integration/sefaria-apple55-result-20261208/scaleway-xcode27-apple-foundation55.zip"
+        expected_digest = "c2ac6c8c5c030403aa79e08b489b9f494da0991548b40af2008ec7becb91795a"
+    else:
+        source = "6163c376182172d8308e14a20bab4b9f92514eca"
+        archive_path = ROOT / "docs/hq-integration/sefaria-apple55-result-20261126/scaleway-xcode27-apple-foundation55.zip"
+        expected_digest = "85c1853d0b46f548d77b092aefc06fc978ac97a12eafab141723f8aa393df902"
     packed = archive_path.read_bytes()
     require(sha(packed) == expected_digest, "Sealed Scaleway Apple55 archive changed")
     subprocess.run(["git", "merge-base", "--is-ancestor", source, expected_sha],
@@ -144,6 +150,9 @@ def main(argv=None):
     }
     try:
         library_models = ROOT / "Source/LibraryBackend/LibraryBackendModels.swift"
+        if sha(library_models.read_bytes()) == "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5":
+            report.update(admit_scaleway_result(output, args.expected_sha, current=True))
+            return 0
         if sha(library_models.read_bytes()) == "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d":
             report.update(admit_scaleway_result(output, args.expected_sha))
             return 0
