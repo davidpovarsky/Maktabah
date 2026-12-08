@@ -1,0 +1,43 @@
+{
+  "acceptance": {
+    "actual_app_ui": "NOT_RUN",
+    "engine_pagination": "NOT_RUN",
+    "first_candidate_changed": false,
+    "original_model": {
+      "after_failed": 0,
+      "after_passed": 13,
+      "before_failed": 4,
+      "before_passed": 9
+    },
+    "physical_device": "NOT_RUN"
+  },
+  "affected_contract": "Identifiable.id now agrees with uniqueId, Hashable/equality and language/version-aware stable identity. Explicit provider IDs and encoded schema remain unchanged.",
+  "base": "df9e95c65eacbbc01dd1370103bcc0c02cad6310",
+  "baseline_result_sha256": "252327a161df9b5ae4aed13717e268d2aed6a808543221e1f918076fd0647e3c",
+  "classification": "UPSTREAM_OWNED_MODEL_WITH_EXISTING_DOWNSTREAM_IDENTITY_HOOK",
+  "downstream_alternative": "An extension cannot replace the model's existing Identifiable.id witness; reuse its existing downstream stableID without a second model or identity algorithm.",
+  "evidence": {
+    "bytes": 20196,
+    "path": "docs/hq-search/20261208-public-result-identity/raw-model-evidence.zip",
+    "sha256": "cf23c4d0177525d2fdb945ed1f52024974350060f667630e815146a7230b4a67"
+  },
+  "fixed_result_sha256": "827b9305adf7477f11c4a0bf4f32a5d0daef07e1df1549c9b3b672036ef9d927",
+  "merge_base": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+  "patch": {
+    "after_sha256": "42a9116209f7583129482b2a7cfa1f4af5b827d5495eaa4c7cb1385abfecd7b4",
+    "base": "df9e95c65eacbbc01dd1370103bcc0c02cad6310",
+    "before_sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544",
+    "exact_inverse": true,
+    "merge_base": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+    "path": "Source/Features/Search/Models/SearchResultItem.swift",
+    "schema": "otzaria.search-result-public-id-patch/1",
+    "upstream": "4203de5fd77beb119e5826e039be1a61325f7be0"
+  },
+  "path": "Source/Features/Search/Models/SearchResultItem.swift",
+  "planned_and_actual_edit": "Replace the duplicated downstream public id calculation with the existing stableID; one hunk.",
+  "schema": "otzaria.search-result-public-identity-ownership/1",
+  "source_inputs_other_than_model_identical": true,
+  "upstream_blob": "68b7d86be161a574eebf64661c14d382ffcba8f8",
+  "upstream_commit": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "upstream_repository": "https://github.com/bismillah-100/Maktabah"
+}
