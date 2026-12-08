@@ -534,7 +534,10 @@ jobs:
           github_token: ${{ github.token }}
       - name: Test corrected backend selection and Sefaria identity contracts
         run: |
+          zstd_library_dir="$(brew --prefix zstd)/lib"
+          test -f "$zstd_library_dir/libzstd.dylib"
           xcrun swiftc \
+            -L "$zstd_library_dir" -lzstd -Xlinker -rpath -Xlinker "$zstd_library_dir" \
             -DTESTING \
             -D OTZARIA_INSPECTOR_MAPPING_TESTS \
             Source/LibraryBackend/LibraryBackendModels.swift \
@@ -544,6 +547,13 @@ jobs:
             Source/LibraryBackend/LibraryPresentationPolicy+Display.swift \
             Source/LibraryBackend/BackendCoordinator.swift \
             Source/LibraryBackend/LegacyIdentityRegistry.swift \
+            Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift \
+            Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift \
+            Source/Core/Database/SQLiteDatabase.swift \
+            Source/Core/Database/ZstdDecompressor.swift \
+            Source/Core/Database/ZSTDContextWrapper.swift \
+            Source/Core/Database/ZstdShim.swift \
+            Source/Core/Configuration/AppLogger.swift \
             Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift \
             Source/Sefaria/Domain/SefariaModels.swift \
             Source/Sefaria/Domain/SefariaNavigationParser.swift \
