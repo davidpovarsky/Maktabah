@@ -167,7 +167,9 @@ class LocalProducerControls(unittest.TestCase):
                   "execution_id": str(uuid.uuid4()), "provenance": {"CONTROL_ONLY": "parent"},
                   "identity": {"CONTROL_ONLY": "current local source and host"}}
         binding = {"original_build": gate.record(self.root, "build/original-build.json")}
-        transfer = {"product_inventory": lambda root: []}
+        def wrong_scope(root):
+            raise AssertionError("Local execution cannot borrow the hosted product inventory scope")
+        transfer = {"product_inventory": wrong_scope}
 
         def modules(name):
             self.assertEqual(name, "runtime27_release_handoff.py")
@@ -175,6 +177,7 @@ class LocalProducerControls(unittest.TestCase):
 
         with patch.object(gate, "local_release_parent", return_value=parent, create=True), \
              patch.object(gate, "local_build_binding", return_value=binding, create=True), \
+             patch.object(gate, "local_product_inventory", return_value=[], create=True) as inventory, \
              patch.object(producer, "module", side_effect=modules), \
              patch.object(producer, "local_source", side_effect=ValueError("CONTROL_ONLY source rejected")), \
              patch.object(producer, "create_device", side_effect=AssertionError("no native execution")):
@@ -189,6 +192,7 @@ class LocalProducerControls(unittest.TestCase):
         self.assertNotEqual(result["local_producer"]["execution_id"], parent["execution_id"])
         self.assertEqual(result["local_producer"]["parent_execution_id"], parent["execution_id"])
         self.assertEqual(result["executions"], {})
+        inventory.assert_called_once_with(self.root)
 
     def test_local_seal_rejection_occurs_after_cleanup_and_remains_failure(self):
         self.local_seal_control(cleanup_failure=False)
@@ -220,7 +224,9 @@ class LocalProducerControls(unittest.TestCase):
 
         def modules(name):
             self.assertEqual(name, "runtime27_release_handoff.py", "Local route must not invoke rewriting SDK/hosted wrappers")
-            return {"product_inventory": lambda root: []}
+            def wrong_scope(root):
+                raise AssertionError("Local execution cannot borrow the hosted product inventory scope")
+            return {"product_inventory": wrong_scope}
 
         def fixture(device, app, label, *, local):
             self.assertTrue(local)
@@ -256,6 +262,7 @@ class LocalProducerControls(unittest.TestCase):
 
         with patch.object(gate, "local_release_parent", return_value=parent, create=True), \
              patch.object(gate, "local_build_binding", return_value=binding, create=True), \
+             patch.object(gate, "local_product_inventory", return_value=[], create=True) as inventory, \
              patch.object(gate, "local_raw_binding", side_effect=raw, create=True), \
              patch.object(gate, "verify_evidence", side_effect=reject), \
              patch.object(producer, "module", side_effect=modules), \
@@ -275,6 +282,8 @@ class LocalProducerControls(unittest.TestCase):
         self.assertNotIn("producer", result)
         self.assertEqual(len(commands), 3)
         self.assertEqual(bool(list(producer.RAW.glob("shutdown-*.json"))), cleanup_failure)
+        self.assertEqual(inventory.call_count, 2)
+        self.assertTrue(all(call.args == (self.root,) for call in inventory.call_args_list))
 
     def test_all_original_native_observer_interaction_and_source_bodies_unchanged(self):
         old = subprocess.check_output(["git", "show", BASELINE + ":Scripts/CI/study-layout-native.py"],

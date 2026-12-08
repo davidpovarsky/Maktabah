@@ -1,0 +1,32 @@
+{
+  "base_commit": "ac8ac7b3be07c660cee77756a57b63adf3adf20e",
+  "base_source_sha256": "c58f6869ad11b56a58f325c9f3406794ae81f97be1ab040455fe45e58ae9e0f7",
+  "controls": {
+    "count": 3,
+    "exit_code": 0,
+    "native_executions": 0,
+    "scope": "Affected local failure and seal/cleanup paths require local product authority before and after; hosted product inventory is forbidden.",
+    "test_doubles": "Temporary source-only controls, not native acceptance."
+  },
+  "created_at": "2026-12-08T22:45:28.041283+00:00",
+  "exact_inverse": "Remove local conditional prefix from exactly two product inventory calls; all other producer bytes equal original prior reviewed source.",
+  "hosted_authority": "Original runtime27_release_handoff.product_inventory is unchanged and remains hosted-only.",
+  "local_authority": "study_layout_gate.local_product_inventory delegates unchanged verify-runtime27-release-gate.local_inventory(products=True).",
+  "native_status": "NOT_RUN",
+  "raw_evidence": {
+    "bytes": 34389,
+    "path": "docs/hq-integration/20261208-study22-local-product-scope/source-only-product-scope-controls.zip",
+    "sha256": "4282ea6ae7e86e5c64f8c3fa09e90c4c2631b9d80ef10c2ef03f2c02d8ef1c60"
+  },
+  "reason": "Parent local product envelope includes original Debug and Release products. Hosted imported inventory has a different original scope and cannot substitute for it.",
+  "schema": "otzaria.study22-local-producer.product-scope/1",
+  "source": {
+    "path": "Scripts/CI/study-layout-native.py",
+    "sha256": "61659d0214a60acc7721c7c50cf3759b04347102b113b660c03ed863967430b2"
+  },
+  "status": "SOURCE_CONTROLS_PASS_NOT_NATIVE_ACCEPTANCE",
+  "test": {
+    "path": "Scripts/CI/test_study_layout_local_producer.py",
+    "sha256": "b6ed32f77e2a3bd36f983e975e498a62aaf0b5cd908e49a7430e0c697f94da06"
+  }
+}
