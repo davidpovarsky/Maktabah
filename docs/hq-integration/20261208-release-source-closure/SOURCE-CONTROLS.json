@@ -1,0 +1,118 @@
+{
+  "base": "df9e95c65eacbbc01dd1370103bcc0c02cad6310",
+  "checks": [
+    {
+      "after_guard_sha256": "f7d02e731c37250333814e8204ec45f2e8551924afff04de535d0ed8157255fc",
+      "before_guard_sha256": "bd3a853c5631caa44a970068f95a41e00bf9b5068a9262582d4cc395634919ae",
+      "name": "exact_13_path_guard_inverse_and_historical_predicates_unchanged",
+      "passed": true
+    },
+    {
+      "added_paths": [
+        "Scripts/CI/original_editor_split_release_admission.py",
+        "Scripts/CI/original-editor-split-release-917570b6.provenance.json",
+        "Scripts/CI/original-editor-release-device-917570b6.inputs.json",
+        "Scripts/CI/original-editor-hanlin-application-source-split-release-device-917570b6.inputs.json",
+        "Scripts/CI/original-editor-split-release-device-917570b6.inputs.json",
+        "Scripts/CI/local-application-sdk-release-device-ownership-review-917570b6.json",
+        "Scripts/CI/original-editor-split-release-simulator-917570b6.inputs.json",
+        "Scripts/CI/original-editor-hanlin-application-source-split-release-simulator-917570b6.inputs.json",
+        "Scripts/CI/local-application-sdk-release-simulator-ownership-review-917570b6.json",
+        "Scripts/CI/runtime27-original-editor-routes.inputs.json",
+        "Scripts/CI/original_expo_pod_inputs.py",
+        "Scripts/CI/original-expo-pods.rb",
+        "Scripts/CI/original-expo-pod-projection.rb"
+      ],
+      "name": "actual_profile_expression_preserves_both_original_ordered_closures",
+      "passed": true,
+      "profiles": {
+        "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
+          "previous_count": 197,
+          "projected_count": 210
+        },
+        "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
+          "previous_count": 219,
+          "projected_count": 232
+        }
+      }
+    },
+    {
+      "name": "real_committed_controller_check_accepts_current_guard_digest",
+      "passed": true,
+      "record": {
+        "derived": {
+          "bytes": 16434,
+          "sha256": "10c8e19b0226f02e57461e8a6f5650ccae028299392696ac5a763d6a1a8365e3"
+        },
+        "descriptor": {
+          "path": "Scripts/CI/current-sefaria-source-preparer.inputs.json",
+          "sha256": "fbd7aebf46ee536c212d073fd7357b95e1a6084a407a195872fa3ed6bc05cb5e"
+        },
+        "driver": {
+          "path": "Scripts/CI/prepare-current-sefaria-source.py",
+          "sha256": "fa332cb0f427d5fcf124a4b318c7c1350f70aa87a20e0d098b352a1a5ac88c4f"
+        },
+        "guard": {
+          "path": "Scripts/CI/reviewed_current_native15_vendor.py",
+          "sha256": "f7d02e731c37250333814e8204ec45f2e8551924afff04de535d0ed8157255fc"
+        },
+        "inverse": {
+          "exact": true,
+          "sha256": "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821"
+        },
+        "native_acceptance": false,
+        "original": {
+          "path": "Scripts/CI/prepare-system-phase-source.py",
+          "sha256": "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821"
+        },
+        "resource_proof": {
+          "path": "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json",
+          "sha256": "1923d11c8460f92b2c1e9c8c7c9a263fbc93f3276dff6b541787207ffe8b1786"
+        },
+        "schema": "otzaria.current-sefaria-source-preparer/1",
+        "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_WITH_ORIGINAL_PREDICATES"
+      }
+    },
+    {
+      "name": "unchanged_original_source_loader_rejects_all_uncreated_simulator_inputs",
+      "passed": true,
+      "uncreated_not_qualified_paths": [
+        "Scripts/CI/original-editor-split-release-simulator-917570b6.inputs.json",
+        "Scripts/CI/original-editor-hanlin-application-source-split-release-simulator-917570b6.inputs.json",
+        "Scripts/CI/local-application-sdk-release-simulator-ownership-review-917570b6.json"
+      ]
+    },
+    {
+      "actual_path_sha256": {
+        "Scripts/CI/local-application-sdk-release-device-ownership-review-917570b6.json": "d04edb8518adce039574463cc798381f8922612163bac62cef787963d338c57f",
+        "Scripts/CI/original-editor-hanlin-application-source-split-release-device-917570b6.inputs.json": "61d76e92eac9c95c35237f67d9f75c0c9f0cfb7c44d4d7b6043620d19e81d296",
+        "Scripts/CI/original-editor-release-device-917570b6.inputs.json": "8a2fecd040f33d603702f2dc2391df15358185851eb46f4cd36df9c3286429da",
+        "Scripts/CI/original-editor-split-release-917570b6.provenance.json": "222004cb60016dcc0f262a3a2fae8be9a9cdc04a7e4ed79e266bf25fc15cd42c",
+        "Scripts/CI/original-editor-split-release-device-917570b6.inputs.json": "aa36da5942113f847d7675580b489f5ad0fb77a6961979cb17707ee0445989f5",
+        "Scripts/CI/original-expo-pod-projection.rb": "0f87d591fc0f2580fb44151484906cd5e902e37c5bd6f8bdcf539d611961d480",
+        "Scripts/CI/original-expo-pods.rb": "23b7f1064610d4c082bdf7277fc26508f24a8ac58aabaca430968a76d558330e",
+        "Scripts/CI/original_editor_split_release_admission.py": "d3e4a0cf3259fa080a645db06f129667674e18e628556cff21dfa988a7750e3a",
+        "Scripts/CI/original_expo_pod_inputs.py": "0811d564fa6027d5d0482f14add72bb2dd9c297002b5d41cb69f020a32ac4b68",
+        "Scripts/CI/runtime27-original-editor-routes.inputs.json": "d158eb9e35a5f54ea19950eb1cbcf15af1b4fca723ae6d987e047e68f5030db5"
+      },
+      "name": "actual_published_inputs_bound_product_and_six_metadata_files_unchanged",
+      "passed": true,
+      "unchanged_product_trees": {
+        "Maktabah-iOSNativeTests": "bb8420e67326bad074ed81c3b68e58322a13f976",
+        "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
+        "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
+        "Source": "353f18f0fae20d77c1b507cc8e89272313d23d35",
+        "Vendor": "7da671708ff77986e5924bcea7f22caf08264644"
+      }
+    }
+  ],
+  "fake_simulator_receipts": 0,
+  "final_preparer_executions": 0,
+  "native_runs": 0,
+  "next": "Wait for authentic Simulator inputs and root frozen combined SHA before one final metadata preparation.",
+  "passed": 5,
+  "schema": "otzaria.release-execution-path-source-controls/1",
+  "scope": "BOUNDED_PATH_PROJECTION_CONTROLLER_CUSTODY_AND_ABSENT_INPUT_REFUSAL_ONLY",
+  "source": "71dc6ebd8f2815f9b01908e217ae349c772b6ea2",
+  "status": "PASS_SOURCE_ONLY_PENDING_GENUINE_SIMULATOR"
+}
