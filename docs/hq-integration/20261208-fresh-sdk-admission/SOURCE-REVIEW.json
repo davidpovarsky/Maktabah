@@ -1,0 +1,46 @@
+{
+  "ast_review": {
+    "original_editor_local_admission.py": {
+      "unchanged_original_functions": 15,
+      "changed_original_functions": [
+        "validate_external_debug_control",
+        "validate_postbuild_execution",
+        "validate_debug_control_binding",
+        "validate_release_debug_control_binding",
+        "validate_configuration"
+      ],
+      "new_functions": [
+        "validate_fresh_postbuild_execution",
+        "validate_fresh_postbuild_predecessor"
+      ],
+      "changed_original_constants": [],
+      "historical_postbuild_body_exact_after_new_schema_dispatch": true
+    },
+    "prepare-local-original-editor-input.py": {
+      "unchanged_original_functions": 7,
+      "changed_original_functions": [
+        "collect_postbuild_execution"
+      ],
+      "new_functions": [],
+      "changed_original_constants": []
+    }
+  },
+  "source_profile_membership": [
+    {
+      "profile": "Scripts/CI/reader-full-v32-ui-observation.inputs.json",
+      "field": "/execution_input_paths",
+      "driver_membership": {
+        "Scripts/CI/original_editor_local_admission.py": true,
+        "Scripts/CI/prepare-local-original-editor-input.py": true
+      }
+    },
+    {
+      "profile": "Scripts/CI/reader-full-v40-ui-observation.inputs.json",
+      "field": "/execution_input_paths",
+      "driver_membership": {
+        "Scripts/CI/original_editor_local_admission.py": true,
+        "Scripts/CI/prepare-local-original-editor-input.py": true
+      }
+    }
+  ]
+}

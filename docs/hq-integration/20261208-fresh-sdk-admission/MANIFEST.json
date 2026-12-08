@@ -1,0 +1,57 @@
+{
+  "schema": "otzaria.review-file-manifest/1",
+  "files": {
+    "Scripts/CI/original_editor_local_admission.py": {
+      "bytes": 92522,
+      "sha256": "c8df804526025f1416c1476aae05a105d9c6a17e50096f969177579cce7e8ee7"
+    },
+    "Scripts/CI/prepare-local-original-editor-input.py": {
+      "bytes": 28911,
+      "sha256": "7e57ab5cc058bbe86f9ccdfaf3ce4ba6a1f4bfcb47a63efffb24275dc8f8e5ad"
+    },
+    "Scripts/CI/test_original_editor_fresh_postbuild_control.py": {
+      "bytes": 21788,
+      "sha256": "0e01b8da241d2d8ede584c2a8e38bcf46ad4eded10465643e818e347b55a392f"
+    },
+    "Tests/HQ/original-editor-fresh-postbuild-provenance-7075.json.gz": {
+      "bytes": 474478,
+      "sha256": "fd757690bd71f47893afc2cbb0401fb120dff5a06bf6e2f74b40a0b79b4d86b7"
+    },
+    "Tests/HQ/original-editor-fresh-postbuild-provenance-134f.json.gz": {
+      "bytes": 943705,
+      "sha256": "ec04d245a0f303e23b38c522053dd06f61a45d4254c9d876ede96b44347a734b"
+    },
+    "docs/hq-integration/20261208-fresh-sdk-admission/README.md": {
+      "bytes": 3631,
+      "sha256": "a772f721cf323e3451c350a284a148eb68a613dc6becaf8742313f125169fae9"
+    },
+    "docs/hq-integration/20261208-fresh-sdk-admission/RESULT.json": {
+      "bytes": 3221,
+      "sha256": "badea91631733a285135e4dfa37bbc476228c33969c4ff566e7ddc6d71c2fced"
+    },
+    "docs/hq-integration/20261208-fresh-sdk-admission/SOURCE-REVIEW.json": {
+      "bytes": 1484,
+      "sha256": "c0a5d63324c630674bb52f7137bf05af1d7093204f60467675e28f7c1529c5aa"
+    },
+    "docs/hq-integration/20261208-fresh-sdk-admission/fresh-profile-tests01-stderr.log": {
+      "bytes": 15081,
+      "sha256": "34196688954709ab5ff7cf8b3246a84a9e932ff569608320a0ceff413e9fc2ce"
+    },
+    "docs/hq-integration/20261208-fresh-sdk-admission/fresh-profile-tests01-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/hq-integration/20261208-fresh-sdk-admission/fresh-profile-tests02-stderr.log": {
+      "bytes": 16859,
+      "sha256": "101258a6fedd2ec46974353e8e73f28165b6da3cc0afbb39da6c1b9b0d3c201e"
+    },
+    "docs/hq-integration/20261208-fresh-sdk-admission/fresh-profile-tests02-stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "docs/hq-integration/20261208-fresh-sdk-admission/implementation-diff.json": {
+      "bytes": 23477,
+      "sha256": "46e984fc5295d0e3d63aab505bac50d36dd31f8b751a30619da3f2d51b047301"
+    }
+  }
+}

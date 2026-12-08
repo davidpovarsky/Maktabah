@@ -262,8 +262,11 @@ sys.path[:0]=[str(control/'Tools/OriginalEditor/ApplicationRelease'),
              str(producer/'Tools/OriginalEditor'),str(producer/'Tools/OriginalEditor/SharedRuntime'),
              str(producer/'Tools/Hanlin'),str(producer/'Tools/OriginalEditor/DeviceRelease')]
 from release_contract import controller_observation
-from application_postbuild_input import verify_end
 proof=json.loads(receipt.read_bytes())
+if proof['schema']=='otzaria.original-editor.fresh-postbuild-execution/1':
+    from application_fresh_postbuild_input import verify_end
+else:
+    from application_postbuild_input import verify_end
 verify_end(SimpleNamespace(control_root=control,
     compiled_control_root=Path(proof['compiled_control']['controller']['root'])),proof)
 print(json.dumps(controller_observation(control),sort_keys=True))

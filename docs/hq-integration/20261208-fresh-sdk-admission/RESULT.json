@@ -1,0 +1,76 @@
+{
+  "schema": "otzaria.fresh-sdk-consumer-admission-review/1",
+  "status": "SOURCE_AND_METADATA_CONTROLS_PASS_NOT_SDK_QUALIFICATION",
+  "observed_at": "2026-12-08T01:52:55.883203+00:00",
+  "base": "d95ce32d90df163474f9e4c2a3fed22ef57e2242",
+  "current_app_candidate_untouched": "7476df5cdb4680bdc1f28d3840b1b7cff2256759",
+  "compiled_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507",
+  "compiled_control": "ab611fb9341e7c4f68db22b13f9b43c1b985fa27",
+  "compiled_owner": "local-aa4e2f40-6080-4afa-87f9-dbb4e3d74951",
+  "first_continuation": {
+    "control": "7075d00e470866d681927b045cd2903b51569847",
+    "execution": "local-820688e1-e2f2-42e7-ab1c-9a1d2975d3c1",
+    "descriptor_sha256": "82701faba39324d521d85facaefb90d6c56733228692991313fe66032d13886c",
+    "closed_status": "FAIL"
+  },
+  "second_continuation": {
+    "control": "134ffefae8edc7e8c14f5c06b6b5fe2f06f72aba",
+    "execution": "local-4e4f69d1-c0d2-43b8-bd3b-9d860c675817",
+    "descriptor_sha256": "880f43c1dc60c1b07c9f47ad43658145f53ef77670c6cae588434b7a83813342",
+    "full_qualification": "NOT_ASSERTED_BY_THIS_REVIEW"
+  },
+  "original_12_physical_inputs_anchor_sha256": "7cde8a907f23a5c92c9c1e6dcfd56f5ac86ca03e9bf8964d9b93c9361b0d4bde",
+  "closed_first_continuation_anchor_sha256": "89d94f8bedf1f7f4db9c12541e38d18b28cbc77e6274c3b1b70629ec8a0c38bd",
+  "current_reexport_reference": {
+    "status": "EXACT_ORIGINAL_FRESH05_EXPORT_BYTES",
+    "manifest_sha256": "5b872024820017d9fa1fbaebeb483fe5aea0dcf71aaf814252044261884cf925",
+    "files": 7949,
+    "bytes": 2117861991,
+    "new_framework_builds": 0
+  },
+  "implementation_paths": [
+    "Scripts/CI/original_editor_local_admission.py",
+    "Scripts/CI/prepare-local-original-editor-input.py"
+  ],
+  "test_paths": [
+    "Scripts/CI/test_original_editor_fresh_postbuild_control.py"
+  ],
+  "fixture_paths": [
+    "Tests/HQ/original-editor-fresh-postbuild-provenance-7075.json.gz",
+    "Tests/HQ/original-editor-fresh-postbuild-provenance-134f.json.gz"
+  ],
+  "controls": {
+    "first_pass": {
+      "test_methods": 71,
+      "duration_seconds": 4.909,
+      "exit_code": 0
+    },
+    "final_pass": {
+      "test_methods": 79,
+      "fresh_methods": 23,
+      "unchanged_historical_methods": 56,
+      "duration_seconds": 7.021,
+      "exit_code": 0
+    }
+  },
+  "acceptance_limits": {
+    "new_sdk_runtime_credit": false,
+    "new_application_runtime_credit": false,
+    "native_stageb_qualified": false,
+    "apple_archive": false,
+    "ipa": false,
+    "testflight": false
+  },
+  "metadata_next_step": {
+    "original_six_file_preparer_required_after_root_intake": true,
+    "build_input_updates": {},
+    "both_modified_drivers_already_in_v32_v40_execution_input_paths": true,
+    "provider_rederivation_required_for_this_ci_change": false
+  },
+  "remaining_original_gates": [
+    "Genuine complete Debug qualification including source, API, resources, strict signatures, shared runtime ownership, and EN/HE original consumer execution",
+    "Separate original Release simulator and device producer packets",
+    "Actual current consumer ownership/source review bound to new packet raw/canonical bytes",
+    "Root integration and original source metadata regeneration before consumer use"
+  ]
+}

@@ -320,7 +320,49 @@ ORIGINAL_APPLICATION_RUNNER = {
 }
 
 
+# Separately reviewed fresh compiler and continuation. These identities never
+# replace the historical Debug/native02 route or confer runtime acceptance.
+FRESH_DEBUG_CONTROL = {
+    'sha': 'ab611fb9341e7c4f68db22b13f9b43c1b985fa27',
+    'tree': '5d8c0de993ad4221021d0ff5902f1ff4171c8db7',
+    'files_sha256': '70caffcdee3b8497cae1454f92acbff9d0c4ba448951e9168ff0fbb1598bce89',
+}
+FRESH_POSTBUILD_SCHEMA = 'otzaria.original-editor.fresh-postbuild-execution/1'
+FRESH_POSTBUILD_COMPILED_EXECUTION = 'local-aa4e2f40-6080-4afa-87f9-dbb4e3d74951'
+FRESH_POSTBUILD_LOCAL_EXECUTION_SHA256 = 'd325960b7c5bf1288e34b261d8bbd59c89f3fdadebe98e3ca0b64cf733f61e5c'
+FRESH_POSTBUILD_COMPILED_OBSERVATION_SHA256 = '298c63479b6be142b33a3cb74b870710ad74d3b769df61596bf1eba14a3a6521'
+FRESH_POSTBUILD_CONTROL = {
+    'sha': '7075d00e470866d681927b045cd2903b51569847',
+    'tree': '34854ece9372670ef532b7b4ac8d5fa227def500',
+    'files_sha256': 'c4f86cbc68af3ccc4e016d3822c49709c28b206d387376d23eb56179a1c27fa6',
+    'anchor_sha256': '7cde8a907f23a5c92c9c1e6dcfd56f5ac86ca03e9bf8964d9b93c9361b0d4bde',
+    'anchor_body_sha256': '18b9723156a37f15959bae0f531ebf2becb8b6e5f8b4b977eb8b5af66ec402b0',
+}
+FRESH_POSTBUILD_FIRST_EXECUTION = 'local-820688e1-e2f2-42e7-ab1c-9a1d2975d3c1'
+FRESH_POSTBUILD_SECOND_EXECUTION = 'local-4e4f69d1-c0d2-43b8-bd3b-9d860c675817'
+FRESH_POSTBUILD_SECOND_CONTROL = {
+    'sha': '134ffefae8edc7e8c14f5c06b6b5fe2f06f72aba',
+    'tree': 'a27f4c5bd0fe2b4d1d626d6ed2d11f0323e85534',
+    'files_sha256': 'a55d92ae8dceff9cc5dce7c5e07c0b8d783be4ba4d81f84cbb15e40f086ea7c2',
+    'predecessor_sha256': '89d94f8bedf1f7f4db9c12541e38d18b28cbc77e6274c3b1b70629ec8a0c38bd',
+    'predecessor_body_sha256': 'c00c6b4ce97a92f896433f6f424b880b434ce4028e144cc17066c76631f31608',
+}
+FRESH_POSTBUILD_PREDECESSOR = 'Tools/OriginalEditor/ApplicationRelease/fresh05-postbuild01-closed.json'
+FRESH_POSTBUILD_RUNNER = 'Tools/OriginalEditor/ApplicationRelease/run_application_debug_fresh_postbuild.py'
+FRESH_POSTBUILD_ANCHOR = 'Tools/OriginalEditor/ApplicationRelease/fresh05-postbuild-inputs.json'
+FRESH_POSTBUILD_REEXPORT = {
+    'status': 'EXACT_ORIGINAL_FRESH05_EXPORT_BYTES',
+    'original_manifest_sha256': '5b872024820017d9fa1fbaebeb483fe5aea0dcf71aaf814252044261884cf925',
+    'files': 7949, 'bytes': 2117861991, 'new_framework_builds': 0,
+}
+
+
 def validate_external_debug_control(observation, control_sha, before):
+    fresh = control_sha == FRESH_DEBUG_CONTROL['sha']
+    control = FRESH_DEBUG_CONTROL if fresh else EXTERNAL_DEBUG_CONTROL
+    require(not fresh or before.get('execution_identity', {}).get('run_id')
+            == FRESH_POSTBUILD_COMPILED_EXECUTION,
+            'Fresh Debug controller cannot replace another compiler owner')
     keys = {'schema', 'source_sha', 'controller', 'actual_runner', 'original_source_runner',
             'original_local_descriptor_runner_is_source_guard', 'actual_runtime_assertions_removed',
             'native_abi_verifiers_changed', 'retained_cache_grants_acceptance'}
@@ -336,8 +378,8 @@ def validate_external_debug_control(observation, control_sha, before):
     require(type(controller) is dict
             and set(controller) == {'repository', 'sha', 'tree', 'root', 'files'}
             and controller['repository'] == REPOSITORY
-            and controller['sha'] == control_sha == EXTERNAL_DEBUG_CONTROL['sha']
-            and controller['tree'] == EXTERNAL_DEBUG_CONTROL['tree']
+            and controller['sha'] == control_sha == control['sha']
+            and controller['tree'] == control['tree']
             and isinstance(controller['root'], str) and Path(controller['root']).is_absolute()
             and '..' not in Path(controller['root']).parts
             and str(Path(controller['root'])) == controller['root'],
@@ -348,11 +390,14 @@ def validate_external_debug_control(observation, control_sha, before):
         require(isinstance(name, str) and name.startswith('Tools/OriginalEditor/ApplicationRelease/')
                 and str(Path(name)) == name and '..' not in Path(name).parts
                 and type(row) is dict and set(row) == {'bytes', 'sha256'}
-                and type(row['bytes']) is int and row['bytes'] > 0
+                and type(row['bytes']) is int
+                and (row['bytes'] > 0 or (fresh and name in POSTBUILD_SIGNING_EMPTY_LOGS
+                    and row['bytes'] == 0
+                    and row['sha256'] == 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'))
                 and isinstance(row['sha256'], str) and re.fullmatch(r'[a-f0-9]{64}', row['sha256']),
                 'Malformed external Debug controller source member')
     closure = hashlib.sha256(json.dumps(files, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
-    require(closure == EXTERNAL_DEBUG_CONTROL['files_sha256']
+    require(closure == control['files_sha256']
             and EXTERNAL_DEBUG_RUNNER in files
             and observation['actual_runner'] == {
                 'path': EXTERNAL_DEBUG_RUNNER, 'sha256': files[EXTERNAL_DEBUG_RUNNER]['sha256']}
@@ -516,7 +561,170 @@ def validate_postbuild_predecessor(value):
     return proof
 
 
+def validate_fresh_postbuild_predecessor(value):
+    previous = value['predecessor']
+    control = FRESH_POSTBUILD_SECOND_CONTROL
+    require(type(previous) is dict
+            and value['predecessor_anchor_sha256'] == control['predecessor_sha256']
+            and postbuild_json_digest(previous) == control['predecessor_body_sha256']
+            and value['controller']['files'][FRESH_POSTBUILD_PREDECESSOR]['sha256']
+                == control['predecessor_sha256'],
+            'Fresh successor lost the exact closed predecessor anchor')
+    require(previous['schema'] == 'otzaria.original-editor.fresh05-closed-postbuild-inputs/1'
+            and previous['execution_id'] == FRESH_POSTBUILD_FIRST_EXECUTION
+            and previous['execution_id'] != value['execution_id']
+            and previous['compiled_owner'] == value['compiled_owner']
+            and previous['compiled_control'] == value['compiled_control']
+            and previous['controller']['sha'] == FRESH_POSTBUILD_CONTROL['sha']
+            and previous['controller']['tree'] == FRESH_POSTBUILD_CONTROL['tree']
+            and postbuild_json_digest(previous['controller']['files'])
+                == FRESH_POSTBUILD_CONTROL['files_sha256']
+            and previous['source_sha'] == ARCHIVED_APPLICATION_SOURCE
+            and previous['work_root'] == value['work_root']
+            and previous['original_anchor_sha256'] == value['anchor_sha256']
+            and type(previous['new_framework_builds']) is int and previous['new_framework_builds'] == 0
+            and previous['qualification_transferred'] is False
+            and len(previous['original_files']) == 14 and len(previous['partial_export_files']) == 9475,
+            'Fresh successor changed the failed predecessor compiler, source or partial export')
+    root = postbuild_path(value['root'], 'fresh source')
+    evidence = postbuild_path(previous['evidence_root'], 'fresh predecessor evidence')
+    require(evidence.parent == root / 'build'
+            and str(evidence) not in (value['evidence_root'], value['work_root'],
+                value['original_inputs']['original_evidence'])
+            and previous['descriptor'] == str(evidence / 'postbuild-execution.json')
+            and previous['descriptor_sha256']
+                == '82701faba39324d521d85facaefb90d6c56733228692991313fe66032d13886c'
+            and previous['partial_export_manifest_path']
+                == str(evidence / 'framework-distribution-after-failed-native-Python-signing.json')
+            and previous['preserved_export']
+                == str(Path(value['work_root']) / 'distribution-fresh05-postbuild01-partial-preserved')
+            and postbuild_time(value['started_at']) >= postbuild_time(previous['observed_at']),
+            'Fresh successor borrowed or predates its retained failed predecessor')
+    return {'execution_id': previous['execution_id'],
+            'controller_sha': previous['controller']['sha'],
+            'raw_sha256': control['predecessor_sha256'],
+            'body_sha256': control['predecessor_body_sha256'],
+            'status': 'FAIL', 'original_failure_preserved': True,
+            'new_framework_builds': 0, 'native_stageb_qualified': False}
+
+
+def validate_fresh_postbuild_execution(value, before, compiled):
+    keys = {'schema', 'execution_id', 'source_sha', 'source_tree', 'compiled_owner',
+            'compiled_control', 'controller', 'anchor_sha256', 'original_inputs',
+            'root', 'evidence_root', 'work_root', 'host', 'argv', 'started_at',
+            'acceptance', 'new_framework_builds', 'original_failed_execution_preserved'}
+    require(type(value) is dict and type(value.get('controller')) is dict,
+            'Fresh post-build provenance lacks its explicit controller')
+    successor = value['controller'].get('sha') == FRESH_POSTBUILD_SECOND_CONTROL['sha']
+    if successor:
+        keys |= {'predecessor', 'predecessor_anchor_sha256'}
+    require(set(value) == keys
+            and value['schema'] == FRESH_POSTBUILD_SCHEMA
+            and value['source_sha'] == before.get('head_sha') == ARCHIVED_APPLICATION_SOURCE
+            and value['acceptance'] == 'PROVENANCE_ONLY_NOT_ACCEPTANCE'
+            and type(value['new_framework_builds']) is int and value['new_framework_builds'] == 0
+            and value['original_failed_execution_preserved'] is True,
+            'Fresh post-build provenance is incomplete or claims a new framework build')
+    identity = before.get('execution_identity', {})
+    descriptor = identity.get('local_execution', {})
+    require(value['compiled_owner'] == identity
+            and identity.get('producer_kind') == 'local-mac'
+            and identity.get('source_sha') == ARCHIVED_APPLICATION_SOURCE
+            and identity.get('run_id') == FRESH_POSTBUILD_COMPILED_EXECUTION
+            and identity.get('run_attempt') == '1'
+            and identity.get('local_execution_sha256') == FRESH_POSTBUILD_LOCAL_EXECUTION_SHA256
+            and hashlib.sha256((json.dumps(descriptor, indent=2, sort_keys=True) + '\n').encode()).hexdigest()
+                == FRESH_POSTBUILD_LOCAL_EXECUTION_SHA256
+            and value['source_tree'] == descriptor.get('source_tree')
+            and value['compiled_control'] == compiled
+            and postbuild_json_digest(compiled) == FRESH_POSTBUILD_COMPILED_OBSERVATION_SHA256,
+            'Fresh post-build execution replaced its actual compiler source, owner or controller')
+    execution = value['execution_id']
+    require(isinstance(execution, str)
+            and re.fullmatch(r'local-[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}', execution)
+            and str(uuid.UUID(execution[6:])) == execution[6:]
+            and execution == (FRESH_POSTBUILD_SECOND_EXECUTION if successor else FRESH_POSTBUILD_FIRST_EXECUTION)
+            and execution not in {identity['run_id'], POSTBUILD_COMPILED_EXECUTION,
+                POSTBUILD_SIGNING_EXECUTION, POSTBUILD_PREDECESSOR_EXECUTION, POSTBUILD_NATIVE_SEALS_EXECUTION},
+            'Fresh post-build continuation requires its own canonical execution UUID')
+    controller = value['controller']
+    control = FRESH_POSTBUILD_SECOND_CONTROL if successor else FRESH_POSTBUILD_CONTROL
+    require(type(controller) is dict and set(controller) == {'sha', 'tree', 'root', 'files'}
+            and controller['sha'] == control['sha'] and controller['tree'] == control['tree'],
+            'Unreviewed fresh post-build controller Git identity')
+    control_root = postbuild_path(controller['root'], 'fresh controller')
+    files = controller['files']
+    require(type(files) is dict and len(files) == (119 if successor else 117), 'Incomplete fresh post-build controller file map')
+    for name, row in files.items():
+        require(isinstance(name, str) and name.startswith('Tools/OriginalEditor/ApplicationRelease/')
+                and str(Path(name)) == name and '..' not in Path(name).parts
+                and type(row) is dict and set(row) == {'bytes', 'sha256'}
+                and type(row['bytes']) is int
+                and (row['bytes'] > 0 or (name in POSTBUILD_SIGNING_EMPTY_LOGS and row['bytes'] == 0
+                    and row['sha256'] == 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'))
+                and isinstance(row['sha256'], str) and re.fullmatch(r'[a-f0-9]{64}', row['sha256']),
+                'Malformed fresh post-build controller source member')
+    require(postbuild_json_digest(files) == control['files_sha256']
+            and FRESH_POSTBUILD_RUNNER in files and FRESH_POSTBUILD_ANCHOR in files
+            and files[FRESH_POSTBUILD_ANCHOR]['sha256'] == FRESH_POSTBUILD_CONTROL['anchor_sha256']
+            and (not successor or FRESH_POSTBUILD_PREDECESSOR in files),
+            'Fresh post-build controller source or anchor closure changed')
+    anchor = value['original_inputs']
+    require(type(anchor) is dict and value['anchor_sha256'] == FRESH_POSTBUILD_CONTROL['anchor_sha256']
+            and postbuild_json_digest(anchor) == FRESH_POSTBUILD_CONTROL['anchor_body_sha256']
+            and anchor['schema'] == 'otzaria.original-editor.fresh05-postbuild-inputs/1'
+            and anchor['compiled_execution_identity'] == identity
+            and anchor['compiled_control_sha'] == FRESH_DEBUG_CONTROL['sha']
+            and anchor['original_status'] == 'FAIL'
+            and type(anchor['framework_build_returncode']) is int and anchor['framework_build_returncode'] == 0
+            and anchor['compiler_inputs_recreated'] is False and anchor['qualification_transferred'] is False
+            and len(anchor['compiler_graph_inputs']) == 12,
+            'Fresh post-build original failed compiler evidence or physical input anchor changed')
+    root = postbuild_path(value['root'], 'fresh source')
+    evidence = postbuild_path(value['evidence_root'], 'fresh evidence')
+    work = postbuild_path(value['work_root'], 'fresh work')
+    origin = postbuild_path(anchor['original_evidence'], 'fresh original evidence')
+    require(str(root) == descriptor.get('root')
+            and str(work) == descriptor.get('work_root') == anchor['original_work']
+            and str(origin) == descriptor.get('evidence_root')
+            and evidence.parent == root / 'build' and evidence not in (origin, work)
+            and control_root not in (root, Path(compiled['controller']['root']))
+            and value['host'] == descriptor.get('host')
+            and value['host'].get('system') == 'Darwin'
+            and value['host'].get('architecture') == 'arm64',
+            'Fresh post-build provenance borrowed another source, host or evidence directory')
+    require(postbuild_time(value['started_at']) >= postbuild_time(anchor['observed_at']),
+            'Fresh post-build execution predates its actual compiler input anchor')
+    argv = value['argv']
+    require(type(argv) is list and len(argv) == 19 and all(isinstance(x, str) for x in argv)
+            and Path(argv[0]).is_absolute() and Path(argv[0]).name in {'Python', 'python3', 'python3.12'}
+            and argv[1:3] == ['-B', str(control_root / FRESH_POSTBUILD_RUNNER)],
+            'Fresh post-build actual interpreter or runner invocation changed')
+    names = argv[3::2]
+    require(len(names) == len(set(names)), 'Duplicate fresh post-build argument')
+    expected = {'--root': str(root), '--evidence': str(evidence), '--work': str(work),
+                '--build-evidence': str(origin), '--control-root': str(control_root),
+                '--compiled-control-root': compiled['controller']['root'],
+                '--import-abi-receipt': str(origin / 'original-native-adoption.json'),
+                '--import-abi-sha256': anchor['original_files'][str(origin / 'original-native-adoption.json')]['sha256']}
+    require(dict(zip(names, argv[4::2])) == expected,
+            'Fresh post-build invocation changed its original source, ABI or execution inputs')
+    proof = {'controller_sha': controller['sha'], 'controller_tree': controller['tree'],
+            'file_map_sha256': control['files_sha256'], 'files': len(files),
+            'execution_id': execution, 'compiled_execution_id': identity['run_id'],
+            'compiled_control_sha': FRESH_DEBUG_CONTROL['sha'],
+            'anchor_sha256': value['anchor_sha256'], 'original_failure_preserved': True,
+            'new_framework_builds': 0, 'native_stageb_qualified': False,
+            'scope': 'EXACT_FRESH_POSTBUILD_EXECUTION_PROVENANCE_ONLY'}
+
+    if successor:
+        proof['predecessor_provenance'] = validate_fresh_postbuild_predecessor(value)
+    return proof
+
+
 def validate_postbuild_execution(value, before, compiled):
+    if type(value) is dict and value.get('schema') == FRESH_POSTBUILD_SCHEMA:
+        return validate_fresh_postbuild_execution(value, before, compiled)
     keys = {'schema', 'execution_id', 'source_sha', 'source_tree', 'compiled_owner',
             'compiled_control', 'controller', 'anchor_sha256', 'original_inputs',
             'root', 'evidence_root', 'work_root', 'host', 'argv', 'started_at',
@@ -633,7 +841,8 @@ def validate_debug_control_binding(config, qualification, before):
     fields = {'control_sha', 'execution_control'}
     post = 'postbuild_execution'
     has_post = post in config or post in qualification
-    needs_post = before.get('execution_identity', {}).get('run_id') == POSTBUILD_COMPILED_EXECUTION
+    needs_post = before.get('execution_identity', {}).get('run_id') in (
+        POSTBUILD_COMPILED_EXECUTION, FRESH_POSTBUILD_COMPILED_EXECUTION)
     if not (fields & set(config) or fields & set(qualification) or has_post or needs_post) and config.get('abi_provenance') != ARCHIVED_APPLICATION_SCHEMA:
         return None
     require(fields <= set(config) and fields <= set(qualification)
@@ -653,7 +862,8 @@ def validate_debug_control_binding(config, qualification, before):
                 and qualification.get('original_framework_build_origin')
                     == config[post]['original_inputs']['original_evidence']
                 and qualification.get('original_framework_build_control') == config['execution_control']
-                and qualification.get('original_framework_reexport') == POSTBUILD_REEXPORT
+                and qualification.get('original_framework_reexport') == (
+                    FRESH_POSTBUILD_REEXPORT if config[post]['schema'] == FRESH_POSTBUILD_SCHEMA else POSTBUILD_REEXPORT)
                 and all(type(qualification['original_framework_reexport'][key]) is int
                         for key in ('files', 'bytes', 'new_framework_builds'))
                 and postbuild_time(qualification.get('finished_at')) >= postbuild_time(config[post]['started_at']),
@@ -668,7 +878,8 @@ def validate_release_debug_control_binding(config, qualification, before):
             'Direct Debug/post-build control cannot be used as the Release controller')
     name = 'debug_execution_control'
     if (name not in config and name not in qualification
-            and before.get('execution_identity', {}).get('run_id') != POSTBUILD_COMPILED_EXECUTION
+            and before.get('execution_identity', {}).get('run_id') not in (
+                POSTBUILD_COMPILED_EXECUTION, FRESH_POSTBUILD_COMPILED_EXECUTION)
             and config.get('abi_provenance') != ARCHIVED_APPLICATION_SCHEMA):
         return None
     require(name in config and name in qualification
@@ -679,7 +890,7 @@ def validate_release_debug_control_binding(config, qualification, before):
             'Release lost the original Debug controller observation')
     value, identity = config[name], before.get('execution_identity', {})
     post = 'postbuild_execution'
-    needs_post = identity.get('run_id') == POSTBUILD_COMPILED_EXECUTION
+    needs_post = identity.get('run_id') in (POSTBUILD_COMPILED_EXECUTION, FRESH_POSTBUILD_COMPILED_EXECUTION)
     expected = {'source_sha', 'run_id', 'run_attempt', 'local_execution_sha256', 'observation'}
     if type(value) is dict and (post in value or needs_post):
         expected.add(post)
@@ -692,7 +903,9 @@ def validate_release_debug_control_binding(config, qualification, before):
             and config['local_execution_sha256'] != value['local_execution_sha256'],
             'Release cannot replace the actual Debug source or execution owner')
     observation = value['observation']
-    proof = validate_external_debug_control(observation, EXTERNAL_DEBUG_CONTROL['sha'], before)
+    control = (FRESH_DEBUG_CONTROL if identity.get('run_id') == FRESH_POSTBUILD_COMPILED_EXECUTION
+               else EXTERNAL_DEBUG_CONTROL)
+    proof = validate_external_debug_control(observation, control['sha'], before)
     if post in value:
         continuation = validate_postbuild_execution(value[post], before, observation)
         owners = {value[post]['execution_id']}
@@ -754,7 +967,7 @@ def validate_configuration(config):
         require(fields <= set(config)
                 and config.get('abi_provenance') == ARCHIVED_APPLICATION_SCHEMA
                 and config.get('source_sha') == ARCHIVED_APPLICATION_SOURCE
-                and config.get('control_sha') == EXTERNAL_DEBUG_CONTROL['sha'],
+                and config.get('control_sha') in (EXTERNAL_DEBUG_CONTROL['sha'], FRESH_DEBUG_CONTROL['sha']),
                 'Incomplete or unreviewed explicit Debug controller configuration')
 
 
