@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-08T22:51:12.581455+00:00",
+  "base": "2a87bd86498001e39f2aeef2ef33f2dc7d8bbe5e",
+  "evidence": {
+    "hosted-regression.stderr": {
+      "bytes": 7193,
+      "sha256": "6701f5e142168aceb52717f71153bf30a0c4cee582d8738967da38abadaf2571"
+    },
+    "hosted-regression.stdout": {
+      "bytes": 208,
+      "sha256": "8df6106f4f64f9dc255db223552b45e0c652c87577a204f81b526b0131a87839"
+    },
+    "local-controls01.stderr": {
+      "bytes": 2277,
+      "sha256": "67f5cbdd19b4ec5dd1fe6af36f017f3489141b80691aa7e871195f54c6b399c6"
+    },
+    "local-controls01.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "local-controls02.stderr": {
+      "bytes": 2822,
+      "sha256": "a994b804a3813ada46f23bbcf5e19b8691fc5032d858504613b015038c02ec0f"
+    },
+    "local-controls02.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  "hosted_regression_tests": 55,
+  "local_focused_tests": 16,
+  "native_runs": 0,
+  "original_native_predicate_body_exact": true,
+  "original_test_product_predicates_exact": true,
+  "schema": "otzaria.study-local-gate-source-controls/1",
+  "scope": "Original complete local136 parent plus unchanged Study22 and distinct embedded observer",
+  "source_files": {
+    "Scripts/CI/study_layout_gate.py": {
+      "bytes": 72456,
+      "sha256": "800f598f9471970aa2d02ffac7ad242d7bea6213a9b8945b6a80a93b4972a62b"
+    },
+    "Scripts/CI/verify-study-layout-release-gate.py": {
+      "bytes": 16091,
+      "sha256": "75536eb54b72f3eeadde60e8a1bfb7f1021f2089cf024e593d341fef3a3e3f17"
+    },
+    "Tests/HQ/study-layout/StudyLocalReleaseGateChecks.py": {
+      "bytes": 17343,
+      "sha256": "4c02baf09623aa3314878a0c277eb6039c100337502396fc33f872e9db280f21"
+    }
+  },
+  "status": "SOURCE_CONTRACT_CONTROLS_PASS_NOT_NATIVE_ACCEPTANCE"
+}
