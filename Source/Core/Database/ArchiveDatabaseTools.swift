@@ -155,7 +155,8 @@ enum ArchiveDatabaseTools {
         let selectStmt = try prepareStatement(db: db, sql: selectSQL, errorMsg: "Error prepare SELECT for unified FTS \(sourceTable).")
         defer { sqlite3_finalize(selectStmt) }
 
-        while sqlite3_step(selectStmt) == SQLITE_ROW {
+        var status = sqlite3_step(selectStmt)
+        while status == SQLITE_ROW {
             try autoreleasepool {
                 guard let normalized = extractNormalizedText(from: selectStmt, isNassCompressed: isNassCompressed) else { return }
 
@@ -187,6 +188,10 @@ enum ArchiveDatabaseTools {
                     throw sqliteError(db, message: "Error insert unified FTS \(sourceTable).")
                 }
             }
+            status = sqlite3_step(selectStmt)
+        }
+        guard status == SQLITE_DONE else {
+            throw sqliteError(db, message: "Error read unified FTS \(sourceTable).")
         }
     }
 
@@ -198,12 +203,17 @@ enum ArchiveDatabaseTools {
         isNassCompressed: Bool
     ) throws {
         try withTransaction(db: db) {
-            while sqlite3_step(selectStmt) == SQLITE_ROW {
+            var status = sqlite3_step(selectStmt)
+            while status == SQLITE_ROW {
                 try autoreleasepool {
                     guard let normalized = extractNormalizedText(from: selectStmt, isNassCompressed: isNassCompressed) else { return }
                     let rowId = sqlite3_column_int64(selectStmt, 0)
                     try insertFtsRow(insertStmt: insertStmt, rowId: rowId, normalized: normalized, ftsTable: ftsTable, db: db)
                 }
+                status = sqlite3_step(selectStmt)
+            }
+            guard status == SQLITE_DONE else {
+                throw sqliteError(db, message: "Error read FTS \(ftsTable).")
             }
         }
     }

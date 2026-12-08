@@ -25,6 +25,8 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 ## Discoveries & Tips
 
+- Original archive FTS SELECT loops must require SQLITE_DONE before metadata publication or COMMIT. Actual Apple SQLite WAL fixtures showed partial index commits on a later read error, and IOERR automatic rollback followed by an incorrect metadata advance. The isolated 2026-12-08 repair changed only the two existing loops and passed the same 9 native component cases (baseline 4 PASS / 5 FAIL); full app/corpus recovery remains open. See docs/hq-integration/20261208-archive-fts-read-recovery.
+
 - Original annotation Receive close must join its retained startup, admitted local operation and actual native revision durable-history task before releasing the SDK account owner. Cancellation alone is insufficient; a prepared but never invoked revision must not wait for a nonexistent callback. The 2026-11-28 repair has 20 exact-method Apple controls and an original-close RED; current full App/native account-switch acceptance remains open. See `docs/hq-integration/receive-close-drain-20261128`.
 
 - Reusing a pinned SwiftPM archive must account for read-only files in existing checkouts. The 2026-11-25 MiniApps prelude failed at TorahInspectorKit/PROJECT_BOARD.md before compilation. The restore helper now permits the original safe extraction to proceed only after verifying exact archive bytes, canonical build ancestry, file ownership and a single hard link; changed content and aliased paths fail without permission changes. Archive integrity controls passed; the original native prelude still requires a new run.
