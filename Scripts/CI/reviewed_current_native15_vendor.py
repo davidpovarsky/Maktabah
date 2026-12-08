@@ -5,6 +5,7 @@ installation is checked by the original selected15 reader. Neither observation
 confers application runtime, signing, Release or TestFlight acceptance.
 """
 import os
+from functools import wraps
 from pathlib import Path
 import runpy
 import subprocess
@@ -77,6 +78,72 @@ def load_review(root, reference, gate):
     return review
 
 
+
+def original_git_environment(function):
+    """Use the original preparer's declared attribute scope, restoring the caller."""
+    @wraps(function)
+    def invoke(*args, **kwargs):
+        previous = os.environ.get("GIT_ATTR_NOSYSTEM")
+        os.environ["GIT_ATTR_NOSYSTEM"] = "1"
+        try:
+            return function(*args, **kwargs)
+        finally:
+            if previous is None:
+                os.environ.pop("GIT_ATTR_NOSYSTEM", None)
+            else:
+                os.environ["GIT_ATTR_NOSYSTEM"] = previous
+    return invoke
+
+
+def materialize_original_blobs(root, gate, composed, previous, selected, overlay):
+    """Hydrate only authenticated original blob records before offline replay."""
+    system = gate["system_vendor_module"]()
+    references = [
+        (gate["VENDOR_REVIEW_PATH"], gate["VENDOR_REVIEW_SHA256"]),
+        (gate["SEMANTIC_REVIEW_PATH"], gate["SEMANTIC_REVIEW_SHA256"]),
+        (gate["HANLIN_REVIEW_PATH"], gate["HANLIN_REVIEW_SHA256"]),
+        (gate["NOTEBOOK_REVIEW_PATH"], gate["NOTEBOOK_REVIEW_SHA256"]),
+        (system["REVIEW_PATH"], system["REVIEW_SHA256"]),
+        (composed["REVIEW_PATH"], composed["REVIEW_SHA256"]),
+        (composed["APPLICATION_REVIEW_PATH"], composed["APPLICATION_REVIEW_SHA256"]),
+        (previous["REVIEW_PATH"], previous["REVIEW_SHA256"]),
+        (selected["REVIEW_PATH"], selected["REVIEW_SHA256"]),
+        (overlay["REVIEW_PATH"], overlay["REVIEW_SHA256"]),
+    ]
+    declared = {}
+    def collect(value):
+        if isinstance(value, dict):
+            if value.get("kind") == "blob" and {"object", "bytes", "sha256"} <= value.keys():
+                identity = value["object"]
+                record = {"bytes": value["bytes"], "sha256": value["sha256"]}
+                gate["require"](identity not in declared or declared[identity] == record,
+                                "Conflicting original blob fingerprints")
+                declared[identity] = record
+            for nested in value.values():
+                collect(nested)
+        elif isinstance(value, list):
+            for nested in value:
+                collect(nested)
+    for name, digest in references:
+        raw = gate["committed_bytes"](root, name)
+        gate["require"](gate["sha"](raw) == digest,
+                        "Original replay input contract changed: " + name)
+        collect(gate["strict_json"](raw))
+    # The older selected15 helper is a separately pinned real metadata revision.
+    old_review = gate["strict_json"](gate["committed_bytes"](root, overlay["REVIEW_PATH"]))
+    helper = old_review["original_selected15_helper"]
+    raw = gate["git"](root, "show", overlay["METADATA"] + ":" + helper["path"])
+    gate["require"](gate["sha"](raw) == helper["metadata_sha256"],
+                    "Original selected15 replay helper differs")
+    for identity, record in sorted(declared.items()):
+        raw = gate["git"](root, "cat-file", "blob", identity)
+        gate["require"](len(raw) == record["bytes"] and gate["sha"](raw) == record["sha256"],
+                        "Original replay blob bytes differ: " + identity)
+    return {"contracts": len(references), "blobs": len(declared),
+            "declared_bytes": sum(row["bytes"] for row in declared.values()),
+            "inputs_sha256": gate["canonical"](declared)}
+
+
 def historical_source(root, review, gate, composed, previous, selected, overlay):
     """Execute the unchanged historical overlay against its real old Git tree."""
     require, text = gate["require"], gate["text"]
@@ -86,6 +153,7 @@ def historical_source(root, review, gate, composed, previous, selected, overlay)
             "Historical overlay identity or ancestry changed")
     old_review, old_selected, prior = overlay["load_review"](
         root, overlay["REFERENCE"], gate, composed, previous, selected)
+    materialized = materialize_original_blobs(root, gate, composed, previous, selected, overlay)
     names = list(dict.fromkeys([
         ".gitmodules", ".gitignore", *review["original_helpers"], overlay["REVIEW_PATH"],
         selected["REVIEW_PATH"], selected["VERIFIER_PATH"], selected["CONTRACT_PATH"],
@@ -125,9 +193,10 @@ def historical_source(root, review, gate, composed, previous, selected, overlay)
                 and actual["observed_head"] == BASE and actual["native_qualified"] is False
                 and actual["entries"] == gate["vendor_entries"](root, BASE),
                 "Historical overlay replay lost original identity")
-    return actual, prior
+    return actual, prior, materialized
 
 
+@original_git_environment
 def verify_source_objects(root, source, review, gate, composed, previous, selected, overlay):
     require, text = gate["require"], gate["text"]
     head = text(root, "rev-parse", "HEAD")
@@ -136,7 +205,7 @@ def verify_source_objects(root, source, review, gate, composed, previous, select
             and all(text(root, "rev-parse", revision + ":Vendor") == TREE
                     for revision in (SOURCE, source, head)),
             "Current native15 source ancestry or exact Vendor tree differs")
-    old, prior = historical_source(root, review, gate, composed, previous, selected, overlay)
+    old, prior, materialized = historical_source(root, review, gate, composed, previous, selected, overlay)
     before, after = old["entries"], gate["vendor_entries"](root, source)
     changed = sorted(name for name in before.keys() | after.keys()
                      if before.get(name) != after.get(name))
@@ -183,7 +252,8 @@ def verify_source_objects(root, source, review, gate, composed, previous, select
     return {"observed_head": head, "entries": after, "producer_scopes": scopes,
             "gitmodules_sha256": gitmodules, "historical_overlay_source": {
                 "source": BASE, "vendor_tree": review["base_vendor_tree"],
-                "review": dict(overlay["REFERENCE"]), "native_qualified": False}}
+                "review": dict(overlay["REFERENCE"]), "native_qualified": False,
+                "original_blob_materialization": materialized}}
 
 
 def original_application_observation(root, review, gate, selected):
@@ -217,6 +287,7 @@ def application_transition(root, source, reference, gate, composed, previous, se
                 "Scripts/CI/prepared_native_host_source.py"]))}
 
 
+@original_git_environment
 def verify_vendor(root, source, reference, gate, composed, system, previous, selected, overlay):
     root = Path(root).resolve(strict=True)
     review = load_review(root, reference, gate)
