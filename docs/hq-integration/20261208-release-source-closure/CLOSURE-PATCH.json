@@ -1,0 +1,31 @@
+{
+  "base": "df9e95c65eacbbc01dd1370103bcc0c02cad6310",
+  "local_intake": "8d9d1132f8e0e3ed8404a39b80c86f389f00374f",
+  "added_execution_paths": [
+    "Scripts/CI/original_editor_split_release_admission.py",
+    "Scripts/CI/original-editor-split-release-917570b6.provenance.json",
+    "Scripts/CI/original-editor-release-device-917570b6.inputs.json",
+    "Scripts/CI/original-editor-hanlin-application-source-split-release-device-917570b6.inputs.json",
+    "Scripts/CI/original-editor-split-release-device-917570b6.inputs.json",
+    "Scripts/CI/local-application-sdk-release-device-ownership-review-917570b6.json",
+    "Scripts/CI/original-editor-split-release-simulator-917570b6.inputs.json",
+    "Scripts/CI/original-editor-hanlin-application-source-split-release-simulator-917570b6.inputs.json",
+    "Scripts/CI/local-application-sdk-release-simulator-ownership-review-917570b6.json",
+    "Scripts/CI/runtime27-original-editor-routes.inputs.json",
+    "Scripts/CI/original_expo_pod_inputs.py",
+    "Scripts/CI/original-expo-pods.rb",
+    "Scripts/CI/original-expo-pod-projection.rb"
+  ],
+  "anticipated_uncreated_simulator_paths": [
+    "Scripts/CI/original-editor-split-release-simulator-917570b6.inputs.json",
+    "Scripts/CI/original-editor-hanlin-application-source-split-release-simulator-917570b6.inputs.json",
+    "Scripts/CI/local-application-sdk-release-simulator-ownership-review-917570b6.json"
+  ],
+  "before_guard_sha256": "bd3a853c5631caa44a970068f95a41e00bf9b5068a9262582d4cc395634919ae",
+  "after_guard_sha256": "f7d02e731c37250333814e8204ec45f2e8551924afff04de535d0ed8157255fc",
+  "descriptor_sha256": "fbd7aebf46ee536c212d073fd7357b95e1a6084a407a195872fa3ed6bc05cb5e",
+  "exact_guard_inverse": true,
+  "original_preparer_unchanged": true,
+  "native": "NOT_RUN",
+  "final_metadata": "NOT_RUN"
+}
