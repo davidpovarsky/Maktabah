@@ -12,7 +12,7 @@ import tempfile
 
 MODULE_PATH = "Scripts/CI/reviewed_current_native15_vendor.py"
 REVIEW_PATH = "Scripts/CI/reviewed-current-native15-vendor.inputs.json"
-REVIEW_SHA256 = "427b9af50657f447423e49e05f3e746904f681f08ebf6f2026e4157e9009eaf4"
+REVIEW_SHA256 = "3c919a8bbe465a78fd8cdd930ad9cd08d5018d8f513915ac915a222eb5025885"
 REFERENCE = {"manifest": REVIEW_PATH, "sha256": REVIEW_SHA256}
 SCHEMA = "otzaria.reviewed-current-native15-vendor-source/1"
 SCOPE = "EXACT_ORIGINAL_NATIVE15_AND_SEFARIA_COHORT_SOURCE_TRANSITION_ONLY"
@@ -204,7 +204,17 @@ def application_transition(root, source, reference, gate, composed, previous, se
             "profile_input_paths": list(dict.fromkeys([
                 *original["profile_input_paths"], MODULE_PATH, REVIEW_PATH, PROOF_PATH,
                 "Scripts/CI/reviewed_selected15_overlay.py",
-                "Scripts/CI/reviewed-selected15-overlay.inputs.json"]))}
+                "Scripts/CI/reviewed-selected15-overlay.inputs.json",
+                "Scripts/CI/original_editor_application_ownership.py",
+                "Scripts/CI/original_editor_hanlin_application_source.py",
+                "Scripts/CI/original_editor_local_admission.py",
+                "Scripts/CI/original_editor_split_admission.py",
+                "Scripts/CI/prepare-local-original-editor-input.py",
+                "Scripts/CI/local-application-sdk-ownership-review-917570b6.json",
+                "Scripts/CI/original-editor-hanlin-application-source-split-debug-917570b6.inputs.json",
+                "Scripts/CI/original-editor-split-debug-917570b6.inputs.json",
+                "Scripts/CI/original-editor-split-debug-917570b6.provenance.json",
+                "Scripts/CI/prepared_native_host_source.py"]))}
 
 
 def verify_vendor(root, source, reference, gate, composed, system, previous, selected, overlay):
