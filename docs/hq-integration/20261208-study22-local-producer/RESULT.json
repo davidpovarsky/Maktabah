@@ -1,0 +1,39 @@
+{
+  "controls": {
+    "additional_seal_failure_exit_code": 0,
+    "first9_exit_code": 0,
+    "native_executions": 0,
+    "source_controls_use_explicit_temporary_test_doubles": true,
+    "total": 10
+  },
+  "created_at": "2026-12-08T22:42:20.715200+00:00",
+  "integration_dependency": [
+    "study_layout_gate.local_release_parent",
+    "study_layout_gate.local_build_binding",
+    "study_layout_gate.local_source_binding",
+    "study_layout_gate.local_raw_binding",
+    "study_layout_gate.verify_evidence(local_parent=...)"
+  ],
+  "native_status": "NOT_RUN",
+  "original_case_counts": {
+    "distinct_original_observer": 1,
+    "ipad": 19,
+    "iphone": 3
+  },
+  "raw_evidence": {
+    "bytes": 25808,
+    "path": "docs/hq-integration/20261208-study22-local-producer/source-only-controls.zip",
+    "sha256": "ed36ca73e1d535c775eb0b2629220c2b2770c9359403cb2dca13bfbf44fd3063"
+  },
+  "schema": "otzaria.study22-local-producer.source-controls/1",
+  "source": {
+    "path": "Scripts/CI/study-layout-native.py",
+    "sha256": "586ba8f0e4ad330c141058b00db4f7cb8db5c1ea73909b5ea128bdd2758a22ad"
+  },
+  "status": "SOURCE_CONTROLS_PASS_NOT_NATIVE_ACCEPTANCE",
+  "test": {
+    "path": "Scripts/CI/test_study_layout_local_producer.py",
+    "sha256": "cddfa2ebc146f0b78ec2c2fc8a412f2094f700cf468771ec62332a580cbd05e8"
+  },
+  "unchanged_original_function_count": 18
+}
