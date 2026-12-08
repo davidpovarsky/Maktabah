@@ -165,6 +165,8 @@ def collect_fresh_receipts(producer_root, abi_path, source_before, qualification
 
 def collect_archived_application_receipts(producer_root, abi_path, source_before, qualification):
     """Reverify original retained native bytes; never regenerate or relabel the ABI."""
+    if LOCAL['split_provenance'].selected(qualification):
+        return LOCAL['split_provenance'].collect(producer_root, abi_path, source_before, qualification)
     abi = read_json(abi_path)
     if abi.get('schema') != LOCAL['ARCHIVED_APPLICATION_SCHEMA']:
         return {}, None
@@ -278,6 +280,8 @@ print(json.dumps(controller_observation(control),sort_keys=True))
 
 
 def collect_external_debug_control(producer_root, source_before, qualification, execution):
+    if LOCAL['split_provenance'].selected(qualification):
+        return LOCAL['split_provenance'].controller_fields(producer_root, source_before, qualification, execution)
     fields = {'control_sha', 'execution_control', 'postbuild_execution'}
     config = {name: qualification[name] for name in fields if name in qualification}
     config.update(source_sha=source_before['head_sha'], configuration='Debug',
@@ -342,7 +346,13 @@ def prepare(producer_root, evidence, abi_path, destination):
     owner = qualification.get('shared_runtime_ownership', {})
     require(owner.get('status') == 'PASS_OBSERVED_SINGLE_SHARED_IMPLEMENTATIONS'
             and owner.get('stageb_qualified') is False, 'Actual shared implementation qualification is incomplete')
-    source_before = read_json(evidence / 'source-before.json')
+    split = LOCAL['split_provenance'].selected(qualification)
+    paths = (LOCAL['split_provenance'].producer_paths(producer_root, evidence, execution, qualification)
+             if split else {'source_before': evidence / 'source-before.json',
+                            'source_after': evidence / 'source-after.json',
+                            'manifest': evidence / 'framework-distribution.json',
+                            'hanlin': evidence / 'original-hanlin-snapshot.json'})
+    source_before = read_json(paths['source_before'])
     contract = source_before.get('public_host_contract_sha256')
     contract = contract if contract in API['REVIEWED_PUBLIC_HOST_CONTRACTS'] else None
     API['require_compiled_host_api'](qualification, admission_schema=3,
@@ -359,22 +369,23 @@ def prepare(producer_root, evidence, abi_path, destination):
     require(source_sha == qualification['source_sha'] == identity['source_sha']
             and not subprocess.check_output(['git', '-C', str(producer_root), 'diff', '--name-only', 'HEAD']),
             'Producer source changed after SDK qualification')
-    exported = read_json(evidence / 'framework-distribution.json')
+    exported = read_json(paths['manifest'])
     expected = {**exported['files'], 'QUALIFICATION.json': {
         'bytes': qualification_path.stat().st_size, 'sha256': digest(qualification_path)}}
     require(API['inventory'](distribution) == expected, 'Actual qualified SDK differs from the exported closure')
     donor_observations = {}
     donor_paths = collect_donor_receipts(
-        producer_root, abi_path, evidence / 'source-before.json', qualification,
+        producer_root, abi_path, paths['source_before'], qualification,
         observations=donor_observations)
     fresh_paths, fresh_verification = collect_fresh_receipts(
-        producer_root, abi_path, evidence / 'source-before.json', qualification)
+        producer_root, abi_path, paths['source_before'], qualification)
     require(not (donor_paths and fresh_paths), 'Fresh ABI and historical donor routes cannot be combined')
     archived_paths, archived_verification = collect_archived_application_receipts(
-        producer_root, abi_path, evidence / 'source-before.json', qualification)
+        producer_root, abi_path, paths['source_before'], qualification)
     require(not (archived_paths and (donor_paths or fresh_paths)),
             'Archived original component cannot combine with fresh or donor ABI routes')
-    local_execution_path = local_execution_receipt(producer_root, evidence, identity, donor=bool(donor_paths))
+    local_execution_path = (paths['execution'] if split else
+        local_execution_receipt(producer_root, evidence, identity, donor=bool(donor_paths)))
     controller_fields = collect_external_debug_control(producer_root, source_before, qualification, execution)
     destination.mkdir(parents=True)
 
@@ -389,8 +400,8 @@ def prepare(producer_root, evidence, abi_path, destination):
 
     receipts = {
         'execution': copy(local_execution_path, 'local-execution.json'),
-        'source_before': copy(evidence / 'source-before.json', 'source-before.json'),
-        'source_after': copy(evidence / 'source-after.json', 'source-after.json'),
+        'source_before': copy(paths['source_before'], 'source-before.json'),
+        'source_after': copy(paths['source_after'], 'source-after.json'),
         'abi': copy(abi_path, 'qualified-import-abi.json'),
     }
     receipts.update({role: copy(path, role + '.json') for role, path in {**donor_paths, **fresh_paths, **archived_paths}.items()})
@@ -404,8 +415,8 @@ def prepare(producer_root, evidence, abi_path, destination):
         API['write'](target, observation)
         receipts[role] = {'path': target.relative_to(ROOT).as_posix(),
             'bytes': target.stat().st_size, 'sha256': digest(target)}
-    manifest = copy(evidence / 'framework-distribution.json', 'framework-distribution.json')
-    hanlin = copy(evidence / 'original-hanlin-snapshot.json', 'original-hanlin-snapshot.json')
+    manifest = copy(paths['manifest'], 'framework-distribution.json')
+    hanlin = copy(paths['hanlin'], 'original-hanlin-snapshot.json')
     archive = destination / 'framework.zip'
     with zipfile.ZipFile(archive, 'x', compression=zipfile.ZIP_DEFLATED, compresslevel=6, allowZip64=True) as zipped:
         for name in sorted(expected):

@@ -1,0 +1,31 @@
+..F......F...........
+======================================================================
+FAIL: test_collector_rejects_changed_verifier_before_executing_original (__main__.ArchivedComponentControls.test_collector_rejects_changed_verifier_before_executing_original)
+----------------------------------------------------------------------
+RuntimeError: Original donor receipt escaped its retained producer: Tools/OriginalEditor/additive_facade_source.py
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 253, in test_collector_rejects_changed_verifier_before_executing_original
+    with self.assertRaisesRegex(RuntimeError, 'verifier source differs'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "verifier source differs" does not match "Original donor receipt escaped its retained producer: Tools/OriginalEditor/additive_facade_source.py"
+
+======================================================================
+FAIL: test_packaging_unfinished_debug_cannot_reach_new_collector_or_archive (__main__.ArchivedComponentControls.test_packaging_unfinished_debug_cannot_reach_new_collector_or_archive)
+----------------------------------------------------------------------
+RuntimeError: Original distribution escaped the producer
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py", line 282, in test_packaging_unfinished_debug_cannot_reach_new_collector_or_archive
+    with self.assertRaisesRegex(RuntimeError, 'finished exact original SDK'):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: "finished exact original SDK" does not match "Original distribution escaped the producer"
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.116s
+
+FAILED (failures=2)

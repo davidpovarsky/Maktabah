@@ -1,0 +1,29 @@
+{
+  "commands": [
+    {
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py"
+      ],
+      "returncode": 1,
+      "stderr_sha256": "3965f5a70d99dabb21ee38decb5374528d5d99e1e5bb2e239bb53cf29c3fafe1",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "eError: Original donor receipt escaped its retained producer: Tools/OriginalEditor/additive_facade_source.py\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py\", line 253, in test_collector_rejects_changed_verifier_before_executing_original\n    with self.assertRaisesRegex(RuntimeError, 'verifier source differs'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"verifier source differs\" does not match \"Original donor receipt escaped its retained producer: Tools/OriginalEditor/additive_facade_source.py\"\n\n======================================================================\nFAIL: test_packaging_unfinished_debug_cannot_reach_new_collector_or_archive (__main__.ArchivedComponentControls.test_packaging_unfinished_debug_cannot_reach_new_collector_or_archive)\n----------------------------------------------------------------------\nRuntimeError: Original distribution escaped the producer\n\nDuring handling of the above exception, another exception occurred:\n\nTraceback (most recent call last):\n  File \"/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_archived_application_admission.py\", line 282, in test_packaging_unfinished_debug_cannot_reach_new_collector_or_archive\n    with self.assertRaisesRegex(RuntimeError, 'finished exact original SDK'):\n         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"finished exact original SDK\" does not match \"Original distribution escaped the producer\"\n\n----------------------------------------------------------------------\nRan 21 tests in 0.116s\n\nFAILED (failures=2)\n"
+    },
+    {
+      "command": [
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "/Users/m1/builds/otz-debug-sdk-admission-492f9042/Scripts/CI/test_original_editor_application_ownership.py"
+      ],
+      "returncode": 0,
+      "stderr_sha256": "f4e7e8740cd9540d32c91f9e96cfa0fa6f8b2a90ed0da1f17b09bdf7b36ad8c9",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "summary": "ing_explicit_mode_does_not_fall_back) ... ok\ntest_missing_implementation_or_logging_or_alias_is_rejected (__main__.LocalApplicationOwnershipControls.test_missing_implementation_or_logging_or_alias_is_rejected) ... ok\ntest_missing_or_unknown_explicit_pin_is_rejected (__main__.LocalApplicationOwnershipControls.test_missing_or_unknown_explicit_pin_is_rejected) ... ok\ntest_old_hosted_selector_still_rejects_actual_local_owner (__main__.LocalApplicationOwnershipControls.test_old_hosted_selector_still_rejects_actual_local_owner) ... ok\ntest_provider_admission_source_binding_cannot_be_replaced (__main__.LocalApplicationOwnershipControls.test_provider_admission_source_binding_cannot_be_replaced) ... ok\ntest_reuse_cannot_accept_hosted_alias_or_missing_local_proof (__main__.LocalApplicationOwnershipControls.test_reuse_cannot_accept_hosted_alias_or_missing_local_proof) ... ok\ntest_reuse_preserves_original_image_and_binding_guards (__main__.LocalApplicationOwnershipControls.test_reuse_preserves_original_image_and_binding_guards) ... ok\ntest_source_contract_owner_or_lock_mismatch_is_rejected (__main__.LocalApplicationOwnershipControls.test_source_contract_owner_or_lock_mismatch_is_rejected) ... ok\ntest_source_tree_owner_attempt_transport_and_variant_are_closed (__main__.LocalApplicationOwnershipControls.test_source_tree_owner_attempt_transport_and_variant_are_closed) ... ok\ntest_unfinished_or_other_qualification_is_rejected (__main__.LocalApplicationOwnershipControls.test_unfinished_or_other_qualification_is_rejected) ... ok\ntest_unique_provider_algorithm_is_original_and_complete (__main__.LocalApplicationOwnershipControls.test_unique_provider_algorithm_is_original_and_complete) ... ok\n\n----------------------------------------------------------------------\nRan 19 tests in 7.700s\n\nOK\n"
+    }
+  ],
+  "finished_at": "2026-12-08T19:34:39.333881+00:00",
+  "scope": "Original historic admission and original ownership algorithms unchanged; no native rebuild",
+  "status": "FAIL"
+}

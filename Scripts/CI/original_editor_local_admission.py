@@ -15,6 +15,7 @@ import uuid
 import zipfile
 
 import original_editor_saved_body_abi as saved_body_abi
+import original_editor_split_admission as split_provenance
 
 REPOSITORY = 'davidpovarsky/anytype-swift'
 QUALIFIED = 'ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS'
@@ -211,6 +212,8 @@ ARCHIVED_APPLICATION_VERIFIERS = {
 
 def validate_archived_application_abi(values, config, heart, before, *, source_before_role='source_before'):
     """Bind the immutable native producer to its actual Debug owner, also in Release."""
+    if split_provenance.selected(config):
+        return split_provenance.validate_abi(values, config, heart, before, source_before_role=source_before_role)
     rows = config['local_receipts']
     require(source_before_role in {'source_before', 'abi_source_before'}
             and config.get('abi_provenance') == ARCHIVED_APPLICATION_SCHEMA
@@ -628,6 +631,8 @@ def validate_postbuild_execution(value, before, compiled):
 
 
 def validate_debug_control_binding(config, qualification, before):
+    if split_provenance.selected(config):
+        return split_provenance.validate_control(config, qualification, before)
     require('debug_execution_control' not in config and 'debug_execution_control' not in qualification,
             'Release Debug-owner transport cannot replace the direct Debug controller binding')
     fields = {'control_sha', 'execution_control'}
@@ -741,6 +746,9 @@ def validate_configuration(config):
     if provenance == ARCHIVED_APPLICATION_SCHEMA:
         require(config.get('configuration') == 'Debug' and config.get('platform') == 'iphonesimulator',
                 'Archived application Debug route cannot admit a Release variant')
+    if split_provenance.selected(config):
+        roles |= split_provenance.EXTRA_ROLES
+        split_provenance.validate_configuration(config)
     require(set(rows) == roles, 'Local SDK source/ABI evidence closure is incomplete')
     for role, row in rows.items():
         require(set(row) == {'path', 'bytes', 'sha256'} and type(row['bytes']) is int and row['bytes'] > 0
@@ -750,7 +758,7 @@ def validate_configuration(config):
     require(rows['execution']['sha256'] == config['local_execution_sha256'],
             'Local execution descriptor aliases disagree')
     fields = {'control_sha', 'execution_control'}
-    if fields & set(config) or 'postbuild_execution' in config:
+    if (fields & set(config) or 'postbuild_execution' in config) and not split_provenance.selected(config):
         require(fields <= set(config)
                 and config.get('abi_provenance') == ARCHIVED_APPLICATION_SCHEMA
                 and config.get('source_sha') == ARCHIVED_APPLICATION_SOURCE
@@ -1011,7 +1019,7 @@ def validate_provenance(root, config, qualification, api):
     require(not donor_route or contract in (MINIAPPS_CONTRACT, FILES_MINIAPPS_CONTRACT),
             'Donor reuse requires the reviewed complete MiniApps public contract')
     if archived_route:
-        branch = ARCHIVED_APPLICATION_BRANCH
+        branch = split_provenance.BRANCH if split_provenance.selected(config) else ARCHIVED_APPLICATION_BRANCH
     elif saved_body_route:
         branch = saved_body_abi.BRANCH
     elif donor_route:

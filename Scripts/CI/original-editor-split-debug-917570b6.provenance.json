@@ -1,0 +1,135 @@
+{
+  "canonical_fields": {
+    "execution_control": "b6238b3708800b7a6531b094757dac503fbcf65abd6ea24b13f8468bdbfadfac",
+    "execution_identity": "0fae29da9770677bfae6652557071ccca2d41bbed9581fa9b0552759aadc288b",
+    "heart": "caee96d972e417428eea96a2a2585c6e3f43d901388a94a6d5cc332e46bf144f",
+    "packaging_continuation": "be8939e5030aeae7cc757162fcdf205cf68d79ac7fffda28eb5bd97995116f7d",
+    "shared_runtime_ownership": "92c6c71a0ff1c3cb07f16e5c2abf384420a29062f461b0339c1201390a5fd63b",
+    "split_host_execution": "f5056e1b4e2ded4f9bbdb673c1d50eb754ff1b4f460af19ae6de612fdbeb6c4e"
+  },
+  "compiler_evidence": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-evidence",
+  "control_root": "/Users/m1/builds/otz-sdk-successor-475cf768/control",
+  "control_sha": "3d6309af1e184636303017c0089cae33b6967b94",
+  "distribution_manifest": {
+    "bytes": 2985969,
+    "canonical_sha256": "340647cc4d8f9b17e5f6293e28797500e853358e650d30b474c979ee2c2691ac",
+    "producer_path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-evidence/framework-distribution.json",
+    "sha256": "66c2e427124c4b45d695a5d2a27bd5435d771276e5d7a60c06f169084b168975"
+  },
+  "editor_ui_acceptance_added": false,
+  "finalization_evidence": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-finalize01-evidence",
+  "hanlin_snapshot": {
+    "bytes": 4623954,
+    "canonical_sha256": "14d5a6c8eef3c9c77b40d3f12a56ebcb3f9eda43b33e8ad9761bb3a1a617fa84",
+    "producer_path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-finalize01-evidence/original-hanlin-snapshot.json",
+    "sha256": "3068d883b91cbcd3b9cd707ef0edd43798f8d66c27916f2d515c0ab0830106bd"
+  },
+  "native_acceptance_added": false,
+  "producer_root": "/Users/m1/builds/otz-sdk-successor-475cf768/source",
+  "qualification": {
+    "bytes": 7078649,
+    "canonical_sha256": "d4c5d30fe6d685961a6cd0029ae76b7f32194380b42f47cfc30244e233e8d9d5",
+    "producer_path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-work/distribution/QUALIFICATION.json",
+    "sha256": "74a8b34e2408fd607ca97ba1adc694eec8788cce178ea8019b7049bf8d234830"
+  },
+  "receipts": {
+    "abi": {
+      "bytes": 9118,
+      "canonical_sha256": "244ff5be02c7d1d444a6394ea3214e050e21a1c7d4735dd64aeb8537f781d3ce",
+      "producer_path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-evidence/original-native-adoption.json",
+      "sha256": "6a470277c2399bac8250a0b836e274e0a7fb02b3ecd1c712b954919f9cbfbcbe"
+    },
+    "abi_archived_component": {
+      "bytes": 8294,
+      "canonical_sha256": "e76ca789d6720d65a490cf4fc3d9ab924452787fabebe077b9881c96862d6e1e",
+      "producer_path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/docs/otzaria-integration/20261205-original-editor-application50b/ORIGINAL-NATIVE-COMPONENT.json",
+      "sha256": "61bbbba15e2645a261066a21633e9ecd2bd6539d9eae4559798ee87734d3d8f3"
+    },
+    "execution": {
+      "bytes": 999,
+      "canonical_sha256": "4b796fa4f7fe4c2d2bfd2b43f54642381f6894e00e0b0ae974b2a4a9ea5570ff",
+      "producer_path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-evidence/local-execution.json",
+      "sha256": "a297114ea43a3579fcc9ce8b1402aedb468875b17eb803c7230129d04ebaebd4"
+    },
+    "source_after": {
+      "bytes": 492599,
+      "canonical_sha256": "8e32d420c10422959b7c9cf038767d0c583cde7d64e9b9656f2a16f7b3017c97",
+      "producer_path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-finalize01-evidence/source-after.json",
+      "sha256": "744e49e266b9b485adba33737a432f4b1dfd11280fd19f5688c924a4bb1d5af1"
+    },
+    "source_before": {
+      "bytes": 492599,
+      "canonical_sha256": "8e32d420c10422959b7c9cf038767d0c583cde7d64e9b9656f2a16f7b3017c97",
+      "producer_path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-evidence/source-before.json",
+      "sha256": "744e49e266b9b485adba33737a432f4b1dfd11280fd19f5688c924a4bb1d5af1"
+    },
+    "split_compiler_execution": {
+      "bytes": 579164,
+      "canonical_sha256": "a072f5037d5f118128b63b33f74679c4372bd1aaf93412f64ae67a4db54d7acf",
+      "producer_path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-evidence/execution.json",
+      "sha256": "84bc79845cd16b07af849813bee19f1ab08bf70fdfdb45a94d35431ead0c7b04"
+    },
+    "split_compiler_handoff": {
+      "bytes": 6271601,
+      "canonical_sha256": "fad5f09308d4cbf20811c8168b1d1a5b1a8535e061536a5e26d775c7a1945468",
+      "producer_path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-evidence/compiler-handoff.json",
+      "sha256": "0457e4bcfcc62ada107ffdc6a76a0d709490a6c3d46414548131d5054ccec34b"
+    },
+    "split_consumer_execution": {
+      "bytes": 876870,
+      "canonical_sha256": "3d2b2d12e8dcaa271c1b46e995ce74e01900694647fbc24d572b007fe4450c10",
+      "producer_path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-work/returned-consumer/proof/execution.json",
+      "sha256": "8d7645ac9b09983e3089a52df2ecc018d3435d8cd7ba824133f6cc4390ea9473"
+    },
+    "split_consumer_result": {
+      "bytes": 686339,
+      "canonical_sha256": "fe5ba14244c1b2e56601909be2c55036b802215cfba7468786703a989a088dd1",
+      "producer_path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-work/returned-consumer/consumer-result.json",
+      "sha256": "a1e13abe2c128c2d175119d10411843ad93eaf8e84d2052c5d54d60c7527299e"
+    },
+    "split_finalization_execution": {
+      "bytes": 2139715,
+      "canonical_sha256": "936b6460340c7a5aaac3a48348355c08820f717553d0d98ebe00a5a44d31405b",
+      "producer_path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-finalize01-evidence/execution.json",
+      "sha256": "5e4ece22faecbdc930197a3b0cf6b927fb548fedbca9b6ddaa6e73eb53f56de7"
+    },
+    "split_ownership": {
+      "bytes": 4878993,
+      "canonical_sha256": "92c6c71a0ff1c3cb07f16e5c2abf384420a29062f461b0339c1201390a5fd63b",
+      "producer_path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-ownership01-evidence/shared-runtime-ownership.json",
+      "sha256": "19f0aa9e0c6a239306f69df625198001627731d1b71a0b2199d622c8ecf3e2c2"
+    }
+  },
+  "release_acceptance_added": false,
+  "schema": "otzaria.original-editor.split-debug-provenance/1",
+  "scope": "EXACT_COMPLETED_SPLIT_DEBUG_NO_RELEASE_OR_EDITOR_UI",
+  "source": {
+    "branch": "otz/original-editor-app-successor-475cf768",
+    "sha": "917570b6e00a86235f62261ea31e4f0277f0a42d",
+    "tree": "e282a59cc3e45ca257edd743e1b0209960f7b769"
+  },
+  "source_verifiers": {
+    "Tools/OriginalEditor/additive_facade_source.py": "d0ce9445e6715cb8114d38b131b64e8b75c0224473dae56ab3d5de3c2357c5a3",
+    "Tools/OriginalEditor/application_control_adaptation.py": "c33a6a607691cd9821fa5d288721b9140848b44fe434eb8db889937006b16c31",
+    "Tools/OriginalEditor/application_framework_profile.py": "a045424b8858ca066b1b214a297822e61e9d2288e5509814af5bc22024f77b95",
+    "Tools/OriginalEditor/application_local_execution.py": "b80a1daf79430be3ebed711757886c982cd384b3ebd68f99137eaa231c72856a",
+    "Tools/OriginalEditor/application_native_sdk_input.py": "1c9931d13758390ab09f6f86f297067d307c9f13dd1ca5d0e84058f5284470a6",
+    "Tools/OriginalEditor/application_source_transition.py": "8baa3a90e0c7a336193743ea92d79bb37cd2300d762d67507a89b8cf0cd7326e",
+    "Tools/OriginalEditor/assistant_dependency_source.py": "ceff0bcba9d67ce46dbfb4a7a81bdd65a11cf95849d7482ebf44acb8e9b1685d",
+    "Tools/OriginalEditor/fresh_swift_input.py": "edd9146acfb35f3b190eab88412c30b695f3befeeae5098bf8db421d8e9a1a28",
+    "Tools/OriginalEditor/generated_import_source.py": "d6dce2d12b290f37cd1819c707fe649f7e2c4ccdaa9f9e5914b8d2b434dddbb6",
+    "Tools/OriginalEditor/hosted_compiler_source.py": "a589833667bbf9fd91501a982b19a7553e37637068ec9cdd48530c8f870e19ac",
+    "Tools/OriginalEditor/hosted_framework_profile.py": "ff6f2a11a1466092cf68d859b96d61f7bcc1b6bb98f7f8b2259e4635bd130a18",
+    "Tools/OriginalEditor/hosted_import_abi_input.py": "babad33281a56af7add8fbb17146ed72e22d897013763a6655dc0d24e2c92424",
+    "Tools/OriginalEditor/hosted_native_sdk_input.py": "d0f616990ee0d5b80b154cfab383fa2b2b4da0a80796f34f652755f719a5b639",
+    "Tools/OriginalEditor/hosted_shared_torah_source.py": "6a3397fe780d6e2d10ae49bd2a98a21c21fe5be4a5997b32501c77f39d1dc79b",
+    "Tools/OriginalEditor/lifecycle_batch_source.py": "53bbd63f67e3f5ac20e91afc339c279d2a04fff0b078568d0e13ed4707408887",
+    "Tools/OriginalEditor/local_execution.py": "cdc94d827dcb5351315f824baeb5c4f376ff7262dc0421bb0173efb59049924f",
+    "Tools/OriginalEditor/miniapps_facade_source.py": "533eeaa93e9b0f41700cd21a2772f8c7e7d2ce1478fb5a63bd1c8349af54cd86",
+    "Tools/OriginalEditor/native_files_source.py": "47083ab6a53b35d83a1cbf67c3fd7598c33317e42ce65d21a4eebe5aab14566f",
+    "Tools/OriginalEditor/pbx_source.py": "113436ddb2837c9d0c65a650dbde8fe18461c0421a94f6830f60f55961332055",
+    "Tools/OriginalEditor/reused_abi_history.py": "110a0ba9adf4b8eb44fdb0dd1671ab525ec8ed8a6b1b1972746bcc6ff5944b5c",
+    "Tools/OriginalEditor/wave1_source.py": "eeeeca52f20a1bf57f019072bdad2b840c4bcd83a7b36f40324554e4b1c12f32",
+    "Tools/OriginalEditor/wave3_pasteboard_source.py": "caa31fec5e9585cc5f5702db1c236b9e26c963d461ae43666ad6846eca5b57de"
+  }
+}
