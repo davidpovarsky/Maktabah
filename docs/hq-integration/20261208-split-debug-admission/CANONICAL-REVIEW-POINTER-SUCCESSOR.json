@@ -1,0 +1,42 @@
+{
+  "canonical_review_commit": "3acd9cfc5648fd5d2e2c670ae3bbd4e6ad799f16",
+  "created_at": "2026-12-08T19:54:37.306122+00:00",
+  "exact_inverse_pass": true,
+  "files": {
+    "Scripts/CI/local-application-sdk-ownership-review-917570b6.json": {
+      "after_bytes": 9794,
+      "after_sha256": "5e8c9ef7806d18627a23dbb891de805d4dffcc3140c408d7d52ba742b8df8496",
+      "before_bytes": 9794,
+      "before_sha256": "3f7c7e7709c428c40b34baac17fd14a2f595f2523196573da7aec08b4cd533d2"
+    },
+    "Scripts/CI/original-editor-hanlin-application-source-split-debug-917570b6.inputs.json": {
+      "after_bytes": 2705,
+      "after_sha256": "9eb0809051542fa2d3e899947d94aaa7603dc27dfb276ea4ee4f3198065ed151",
+      "before_bytes": 2705,
+      "before_sha256": "b6a0cfa88a33b199a814dd6a1045de91c6dbf2313b90064ac604d66b230f6e16"
+    },
+    "Scripts/CI/original-editor-split-debug-917570b6.inputs.json": {
+      "after_bytes": 853800,
+      "after_sha256": "360b37d6e91fabba70641520fc50f0dbdf9a382a8ca56f57dc2e2f74d83da2a8",
+      "before_bytes": 853800,
+      "before_sha256": "2abf0047bc5dcb8b162e90f7fac602ea8afee87a5db331b0dc20cd89c9d8ad6d"
+    },
+    "docs/hq-integration/20261208-split-debug-admission/PACKET.json": {
+      "after_bytes": 3022,
+      "after_sha256": "662211ac50a257fcb5ae3f1dd49f95b3bc61426b113bd625b5544c60cee333cf",
+      "before_bytes": 3022,
+      "before_sha256": "3de82af17275d6ae1fa5db6320e17838bc7b20476d903b7ade8a4f1083528887"
+    }
+  },
+  "new_app_acceptance": false,
+  "new_native_acceptance": false,
+  "new_vendor_review_sha256": "3c919a8bbe465a78fd8cdd930ad9cd08d5018d8f513915ac915a222eb5025885",
+  "old_vendor_review_sha256": "427b9af50657f447423e49e05f3e746904f681f08ebf6f2026e4157e9009eaf4",
+  "original_environment": "GIT_ATTR_NOSYSTEM=1",
+  "schema": "otzaria.original-shared-source-review-pointer-successor/1",
+  "scope": "EXACT_VENDOR_REVIEW_POINTER_AND_DERIVED_DIGEST_CHAIN",
+  "sdk_payload_files_unchanged": true,
+  "sdk_rebuilds": 0,
+  "source_base": "5e24fa88089587bf301529520b52cb8564d5d142",
+  "source_helper_bytes_unchanged": true
+}
