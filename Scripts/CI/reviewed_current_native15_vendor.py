@@ -111,7 +111,7 @@ def materialize_original_blobs(root, gate, composed, previous, selected, overlay
         (overlay["REVIEW_PATH"], overlay["REVIEW_SHA256"]),
     ]
     declared = {}
-    def collect(value):
+    def collect_objects(value):
         if isinstance(value, dict):
             if value.get("kind") == "blob" and {"object", "bytes", "sha256"} <= value.keys():
                 identity = value["object"]
@@ -119,6 +119,18 @@ def materialize_original_blobs(root, gate, composed, previous, selected, overlay
                 gate["require"](identity not in declared or declared[identity] == record,
                                 "Conflicting original blob fingerprints")
                 declared[identity] = record
+            for nested in value.values():
+                collect_objects(nested)
+        elif isinstance(value, list):
+            for nested in value:
+                collect_objects(nested)
+    def collect(value):
+        if isinstance(value, dict):
+            # These are host Vendor before/after leaves. Nested Notebook/Hanlin
+            # repository resource objects retain their own original verifiers.
+            if isinstance(value.get("path"), str) and value["path"].startswith("Vendor/"):
+                for field in ("before", "after", "historical", "accepted", "component_steps"):
+                    collect_objects(value.get(field))
             for nested in value.values():
                 collect(nested)
         elif isinstance(value, list):
