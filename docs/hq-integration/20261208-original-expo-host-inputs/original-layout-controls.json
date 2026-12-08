@@ -1,0 +1,45 @@
+{
+  "status": "ORIGINAL_COCOAPODS_LOCAL_NATIVE_LAYOUTS_PASS",
+  "frameworkChecks": [
+    {
+      "framework": "React.xcframework",
+      "wholeTreeBytesPreserved": true,
+      "members": 810
+    },
+    {
+      "framework": "ReactNativeDependencies.xcframework",
+      "wholeTreeBytesPreserved": true,
+      "members": 1739
+    },
+    {
+      "framework": "hermesvm.xcframework",
+      "wholeTreeBytesPreserved": true,
+      "members": 5
+    }
+  ],
+  "actualCocoaPodsDownloader": true,
+  "actualOriginalPodspecPrepareCommands": true,
+  "reactHeaderNamespacePresent": true,
+  "dependencyHeaderNamespacePresent": true,
+  "genuineHermesCompilerVersion": "LLVM (http://llvm.org/):\n  LLVH version 8.0.0svn\n  Optimized build\n\nHermes JavaScript compiler.\n  Hermes release version: 260318099.0.5\n  HBC bytecode version: 99\n\n",
+  "nativeCompilationPerformed": false,
+  "normalizedSDKAdmitted": false,
+  "generatorSHA256": "7b2682551f89e834526a4d46967696bbfd1395dca105771e92ae1cacacaa19e7",
+  "archiveRecords": {
+    "React-Core-prebuilt": {
+      "path": "/Users/m1/builds/otz-expo-cohort-475cf768/host-pods-recovery-492f9042/original-layout-controls01/react.tar.gz",
+      "bytes": 10923748,
+      "sha256": "dbeadca33ad2ee1e95aaaf796269b6c30dbd64e01da3f6a241e7f071d9a55605"
+    },
+    "ReactNativeDependencies": {
+      "path": "/Users/m1/builds/otz-expo-cohort-475cf768/host-pods-recovery-492f9042/original-layout-controls01/dependencies.tar.gz",
+      "bytes": 3578238,
+      "sha256": "49d9abcab33df8febdb8f145536a6db0669af051ae35bfb655c3fafde423ebed"
+    },
+    "hermes-engine": {
+      "path": "/Users/m1/builds/otz-expo-cohort-475cf768/host-pods-recovery-492f9042/original-layout-controls01/hermes.tar.gz",
+      "bytes": 7114365,
+      "sha256": "73625ae0e6a84c1f78051bde9ec0d9682407c1943a84d05a0471507c9adb9f3b"
+    }
+  }
+}

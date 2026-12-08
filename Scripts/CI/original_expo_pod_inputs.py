@@ -1,0 +1,323 @@
+"""Compose the original CocoaPods inputs from the admitted, normalized SDK.
+
+No binary is compiled, thinned, signed, or rewritten here. The original Hanlin
+catalog and SDK admission remain the authorities; this only packs their exact
+bytes into the local archive layouts supported by Expo and React Native.
+"""
+from __future__ import annotations
+
+import argparse
+import contextlib
+import hashlib
+import io
+import json
+import os
+from pathlib import Path, PurePosixPath
+import plistlib
+import runpy
+import stat
+import subprocess
+import tarfile
+import zipfile
+
+SCHEMA = "otzaria.original-expo-pod-inputs/1"
+FRAMEWORKS = ["ExpoModulesCore", "ExpoModulesJSI", "ExpoModulesWorklets",
+              "ExpoBrownfield", "React", "ReactNativeDependencies", "hermesvm"]
+LOCK_SHA256 = "aa6f5988b249f37ff94e053ee877d41ee6dd2d68fb374c5abf2c53661ebcb5cd"
+HERMES_TAR_SHA256 = "e1d6893d15d3c94782a12a694878ae703c11fc25e4d80a94ae808c56d5de0916"
+HERMESC_SHA256 = "692d632cd4093b5225ed9194de0c223a9129b1f852515a0d86907e834c57950e"
+HERMES_VERSION = "260318099.0.5"
+
+
+def require(condition, message):
+    if not condition:
+        raise RuntimeError(message)
+
+
+def digest(path):
+    with Path(path).open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def write_json(path, value):
+    Path(path).write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+
+
+def file_record(path):
+    path = Path(path)
+    return {"path": str(path.resolve()), "bytes": path.stat().st_size, "sha256": digest(path)}
+
+
+def tree_inventory(root):
+    """Complete files and internal symlinks, without following directory links."""
+    root = Path(root)
+    result = {}
+    require(root.is_dir() and not root.is_symlink(), f"Missing regular framework tree: {root}")
+
+    def visit(directory):
+        for path in sorted(directory.iterdir()):
+            relative = path.relative_to(root).as_posix()
+            mode = path.lstat().st_mode
+            if stat.S_ISLNK(mode):
+                require(path.resolve().is_relative_to(root.resolve()), f"Escaping framework link: {path}")
+                result[relative] = {"symlink": os.readlink(path)}
+            elif path.is_dir():
+                visit(path)
+            else:
+                require(stat.S_ISREG(mode), f"Special framework member: {path}")
+                result[relative] = {"bytes": path.stat().st_size, "sha256": digest(path)}
+    visit(root)
+    require(result, f"Empty framework tree: {root}")
+    return result
+
+
+def zip_inventory(archive, prefix):
+    prefix = prefix.rstrip("/") + "/"
+    result = {}
+    for member in archive.infolist():
+        if member.is_dir() or not member.filename.startswith(prefix):
+            continue
+        name = member.filename[len(prefix):]
+        require(name and name not in result, "Duplicate or empty normalized archive member")
+        if stat.S_ISLNK(member.external_attr >> 16):
+            result[name] = {"symlink": archive.read(member).decode()}
+        else:
+            with archive.open(member) as stream:
+                result[name] = {"bytes": member.file_size,
+                                "sha256": hashlib.file_digest(stream, "sha256").hexdigest()}
+    return result
+
+
+def validate_installed_framework(record, assets, normalized_root, native):
+    framework = normalized_root / record["installPath"]
+    with zipfile.ZipFile(assets / record["archive"]) as archive:
+        native["archive_members"](archive, record["root"])
+        expected = zip_inventory(archive, record["root"])
+    require(tree_inventory(framework) == expected,
+            "Installed complete normalized framework differs: " + record["target"])
+    require(native["framework_libraries"](framework, record["target"]) == record["libraries"],
+            "Installed normalized native slices differ: " + record["target"])
+    return framework
+
+
+def selected_framework(xcframework, platform):
+    info = plistlib.loads((xcframework / "Info.plist").read_bytes())
+    selected = [item for item in info["AvailableLibraries"]
+                if item["SupportedPlatform"] == "ios"
+                and item.get("SupportedPlatformVariant") == ("simulator" if platform == "iphonesimulator" else None)]
+    require(len(selected) == 1, "Missing or ambiguous normalized iOS slice")
+    item = selected[0]
+    require("arm64" in item["SupportedArchitectures"], "No native arm64 slice")
+    return xcframework / item["LibraryIdentifier"] / item["LibraryPath"]
+
+
+def archive_trees(destination, roots, extra_files=()):
+    """Packing changes only archive metadata; each source member stays exact."""
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    require(not destination.exists(), "Refusing to replace a prepared native archive")
+    with tarfile.open(destination, "w:gz", format=tarfile.PAX_FORMAT, dereference=False) as archive:
+        for source, name in roots:
+            archive.add(source, arcname=name)
+        for name, raw, mode in extra_files:
+            member = tarfile.TarInfo(name)
+            member.mode, member.size = mode, len(raw)
+            archive.addfile(member, io.BytesIO(raw))
+    return file_record(destination)
+
+
+def prepare(root, hanlin_root, catalog_path, assets, admission_paths, hermes_tar, output):
+    root, hanlin_root, catalog_path, assets = map(lambda p: Path(p).resolve(strict=True),
+                                               [root, hanlin_root, catalog_path, assets])
+    output = Path(output).resolve()
+    require(output.is_relative_to(root / ".build") and not output.exists(),
+            "New native Pod staging must be owned by this application's .build")
+    output.mkdir(parents=True)
+    (output / ".storage-pin").write_text("Original normalized native CocoaPods inputs; retain with SDK evidence.\n")
+    upstream = root / "Vendor/SefariaMobile/Upstream"
+    require(digest(upstream / "package-lock.json") == LOCK_SHA256, "Original Expo58 host lock differs")
+    helper = hanlin_root / "Scripts/SDK/native_artifacts.py"
+    expected_helper = subprocess.check_output(["git", "show", "HEAD:Scripts/SDK/native_artifacts.py"], cwd=hanlin_root)
+    require(helper.read_bytes() == expected_helper, "Original Hanlin catalog implementation changed")
+    jsi_helper = hanlin_root / "Scripts/Expo/original-jsi-pod-input.rb"
+    require(jsi_helper.read_bytes() == subprocess.check_output(
+        ["git", "show", "HEAD:Scripts/Expo/original-jsi-pod-input.rb"], cwd=hanlin_root),
+        "Original manufacturer JSI Pod consumer changed")
+    native = runpy.run_path(str(helper))
+    catalog = native["load_catalog"](catalog_path)
+    require(catalog["state"] == "published", "Use the original published and readback verified catalog")
+    require({r["target"] for r in catalog["artifacts"]} == set(native["TARGETS"])
+            and {r["target"] for r in catalog["supportArtifacts"]} == set(native["SUPPORT_GROUPS"]),
+            "Complete original fifteen frameworks and five support groups are required")
+    with contextlib.redirect_stdout(io.StringIO()):
+        native["verify"](catalog, assets)
+        source = native["verify_installed_source"](catalog, hanlin_root, None, True)
+    require(source["sourceCommit"] == catalog["sourceCommit"], "Normalized catalog source differs")
+    records = {r["target"]: r for r in catalog["artifacts"]}
+    frameworks = {name: validate_installed_framework(records[name], assets, hanlin_root, native)
+                  for name in [*FRAMEWORKS, "ReactNativeHeaders"]}
+
+    sdk = runpy.run_path(str(root / "Scripts/CI/hq-original-editor-distribution.py"))
+    admissions, comparisons = [], []
+    for index, path in enumerate(admission_paths):
+        evidence = output / ("sdk-admission-" + str(index))
+        evidence.mkdir()
+        admitted = sdk["admit"](root, Path(path), evidence)
+        config = json.loads((root / admitted["admission_path"]).read_text())
+        platform = config.get("platform", "iphonesimulator")
+        require(platform in {"iphoneos", "iphonesimulator"}, "Unknown SDK platform")
+        require(admitted["hanlin_source"]["revision"] == catalog["sourceCommit"],
+                "SDK and normalized native catalog use different Hanlin sources")
+        require(all(name + ".framework" in admitted["dynamic_frameworks"] for name in FRAMEWORKS),
+                "The original SDK does not own the complete shared dynamic framework set")
+        for name in FRAMEWORKS:
+            normalized = selected_framework(frameworks[name], platform)
+            actual = root / admitted["distribution_root"] / "Frameworks" / (name + ".framework")
+            expected, observed = tree_inventory(normalized), tree_inventory(actual)
+            require(observed == expected, "Whole normalized SDK framework differs: " + name + "/" + platform)
+            comparisons.append({"framework": name, "platform": platform,
+                                "normalized": str(normalized), "sdk": str(actual), "inventory": expected})
+        admissions.append({"result": admitted, "evidence": file_record(evidence / "distribution-admission.json")})
+    require(admissions, "At least one actual original SDK platform admission is required")
+    require(len({c["platform"] for c in comparisons}) == len(admissions), "Duplicate SDK platform admission")
+
+    # React Native's original local-tar consumers keep their original prepare
+    # scripts, headers and dependencies. Only the normalized framework bytes vary.
+    archive_records = {}
+    archive_records["react"] = archive_trees(output / "react-native.tar.gz",
+        [(frameworks["React"], "React.xcframework"), (frameworks["ReactNativeHeaders"], "ReactNativeHeaders.xcframework")])
+    archive_records["dependencies"] = archive_trees(output / "react-native-dependencies.tar.gz",
+        [(frameworks["ReactNativeDependencies"], "packages/react-native/third-party/ReactNativeDependencies.xcframework")])
+    require(digest(hermes_tar) == HERMES_TAR_SHA256, "Original Hermes header archive changed")
+    headers = []
+    with tarfile.open(hermes_tar) as archive:
+        for item in archive:
+            if item.name.startswith("destroot/include/") and item.isfile():
+                require(".." not in PurePosixPath(item.name).parts, "Unsafe Hermes header path")
+                headers.append((item.name, archive.extractfile(item).read(), item.mode))
+    require({"destroot/include/hermes/hermes.h", "destroot/include/jsi/jsi.h"}
+            .issubset({name for name, _, _ in headers}), "Original Hermes public header roots are absent")
+    compiler = upstream / "node_modules/hermes-compiler/hermesc/osx-bin/hermesc"
+    package = upstream / "node_modules/hermes-compiler/package.json"
+    require(json.loads(package.read_text())["version"] == HERMES_VERSION
+            and digest(compiler) == HERMESC_SHA256, "Original locked Hermes host compiler changed")
+    version = subprocess.check_output([str(compiler), "-version"], text=True, timeout=20)
+    require("Hermes release version: " + HERMES_VERSION in version, "Hermes compiler/VM version differs")
+    archive_records["hermes"] = archive_trees(output / "hermes.tar.gz",
+        [(frameworks["hermesvm"], "hermes/destroot/Library/Frameworks/universal/hermesvm.xcframework")],
+        [("hermes/" + name, raw, mode) for name, raw, mode in headers] +
+        [("hermes/destroot/bin/hermesc", compiler.read_bytes(), stat.S_IMODE(compiler.stat().st_mode))])
+    precompiled = output / "expo-precompiled"
+    for name in ["ExpoModulesCore", "ExpoModulesWorklets"]:
+        archive_records[name] = archive_trees(precompiled / "expo-modules-core/output/release/xcframeworks" / (name + ".tar.gz"),
+                                             [(frameworks[name], name + ".xcframework")])
+    archive_records["ExpoModulesJSI"] = archive_trees(output / "ExpoModulesJSI.tar.gz",
+        [(frameworks["ExpoModulesJSI"], "Products/ExpoModulesJSI.xcframework")])
+    # JSI's original npm pod always compiles from source. A vendored facade is
+    # generated from that real podspec by the Ruby adapter, retaining metadata
+    # and every dependency while transferring native production to this SDK.
+    original_jsi_spec = upstream / "node_modules/expo-modules-jsi/apple/ExpoModulesJSI.podspec"
+    environment = {"EXPO_USE_PRECOMPILED_MODULES": "1", "EXPO_PRECOMPILED_FLAVOR": "release",
+                   "EXPO_PRECOMPILED_MODULES_PATH": str(precompiled), "RCT_USE_PREBUILT_RNCORE": "1",
+                   "RCT_USE_RN_DEP": "1", "RCT_TESTONLY_RNCORE_TARBALL_PATH": archive_records["react"]["path"],
+                   "RCT_USE_LOCAL_RN_DEP": archive_records["dependencies"]["path"],
+                   "HERMES_ENGINE_TARBALL_PATH": archive_records["hermes"]["path"]}
+    receipt = {"schema": SCHEMA, "applicationRoot": str(root), "applicationSource": subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(), "normalizer": file_record(helper),
+        "catalog": file_record(catalog_path), "hanlinRoot": str(hanlin_root),
+        "catalogSource": source, "catalogReleaseTag": catalog["releaseTag"],
+        "sdkAdmissions": admissions, "wholeFrameworkComparisons": comparisons,
+        "archives": archive_records, "environment": environment, "originalJSIPodspec": file_record(original_jsi_spec),
+        "jsiFacadeHelper": file_record(jsi_helper),
+        "jsiNormalizedInventory": tree_inventory(frameworks["ExpoModulesJSI"]),
+        "hermesOriginalHeaders": file_record(hermes_tar), "hermesCompiler": {**file_record(compiler), "versionOutput": version},
+        "generator": file_record(__file__), "nativeCompilationPerformed": False,
+        "frameworkBytesModified": False, "wholeNormalizedInventoryEqual": True,
+        "embedOwner": {"ownerTarget": "Maktabah-iOS", "frameworks": FRAMEWORKS,
+            "actualNativeConfiguration": "Release", "sdkAdmissionSHA256": admissions[0]["evidence"]["sha256"],
+            "normalizedCatalogSHA256": digest(catalog_path), "wholeNormalizedInventoryEqual": True}}
+    write_json(output / "pod-inputs.json", receipt)
+    verify(root, output / "pod-inputs.json")
+    return receipt
+
+
+def verify(root, receipt_path):
+    root, receipt_path = Path(root).resolve(), Path(receipt_path).resolve()
+    receipt = json.loads(receipt_path.read_text())
+    require(receipt["schema"] == SCHEMA and receipt["applicationRoot"] == str(root)
+            and receipt_path.is_relative_to(root / ".build"), "Native Pod receipt belongs to another application")
+    require(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
+            == receipt["applicationSource"], "Native Pod receipt belongs to another source")
+    require(receipt["generator"]["path"] == str(Path(__file__).resolve())
+            and receipt["originalJSIPodspec"]["path"] == str(root /
+                "Vendor/SefariaMobile/Upstream/node_modules/expo-modules-jsi/apple/ExpoModulesJSI.podspec"),
+            "Native input verifier or original JSI producer was substituted")
+    for item in [receipt["generator"], receipt["normalizer"], receipt["catalog"],
+                 receipt["originalJSIPodspec"], receipt["jsiFacadeHelper"], receipt["hermesCompiler"],
+                 *receipt["archives"].values()]:
+        require(file_record(item["path"]) == {k: item[k] for k in ("path", "bytes", "sha256")},
+                "Prepared original native input changed: " + item["path"])
+    hanlin_root = Path(receipt["hanlinRoot"])
+    require(receipt["normalizer"]["path"] == str(hanlin_root / "Scripts/SDK/native_artifacts.py")
+            and receipt["jsiFacadeHelper"]["path"] == str(hanlin_root / "Scripts/Expo/original-jsi-pod-input.rb"),
+            "Original manufacturer consumer paths changed")
+    native = runpy.run_path(receipt["normalizer"]["path"])
+    catalog = native["load_catalog"](Path(receipt["catalog"]["path"]))
+    require(native["verify_installed_source"](catalog, hanlin_root, None, True) == receipt["catalogSource"],
+            "Original native preparation source changed")
+    sdk = runpy.run_path(str(root / "Scripts/CI/hq-original-editor-distribution.py"))
+    require(receipt["sdkAdmissions"], "No original SDK admission")
+    expected_comparisons = {}
+    records = {record["target"]: record for record in catalog["artifacts"]}
+    for admission in receipt["sdkAdmissions"]:
+        require(file_record(admission["evidence"]["path"]) == admission["evidence"], "Original SDK receipt changed")
+        admitted = admission["result"]
+        require(json.loads(Path(admission["evidence"]["path"]).read_text()) == admitted,
+                "Original SDK admission result was substituted")
+        config_path = root / admitted["admission_path"]
+        require(config_path.read_bytes() == subprocess.check_output(
+            ["git", "show", "HEAD:" + admitted["admission_path"]], cwd=root), "Reviewed SDK input changed")
+        config = json.loads(config_path.read_text())
+        require(admitted["hanlin_source"]["revision"] == catalog["sourceCommit"], "Shared Hanlin source changed")
+        sdk["require_unchanged"](root, admitted)
+        platform = config.get("platform", "iphonesimulator")
+        require(platform in {"iphoneos", "iphonesimulator"}, "Unsupported admitted SDK platform")
+        for name in FRAMEWORKS:
+            key = (name, platform)
+            require(key not in expected_comparisons, "Duplicate shared native ownership")
+            expected_comparisons[key] = (str(selected_framework(hanlin_root / records[name]["installPath"], platform)),
+                str(root / admitted["distribution_root"] / "Frameworks" / (name + ".framework")))
+    require(len(receipt["wholeFrameworkComparisons"]) == len(expected_comparisons)
+            and {(item["framework"], item["platform"]) for item in receipt["wholeFrameworkComparisons"]}
+                == set(expected_comparisons), "Incomplete normalized framework ownership proof")
+    for comparison in receipt["wholeFrameworkComparisons"]:
+        require((comparison["normalized"], comparison["sdk"]) == expected_comparisons[
+            (comparison["framework"], comparison["platform"])], "Shared framework owner paths changed")
+        require(tree_inventory(comparison["normalized"]) == comparison["inventory"]
+                == tree_inventory(comparison["sdk"]), "Normalized shared framework ownership changed")
+    require(receipt["embedOwner"] == {"ownerTarget": "Maktabah-iOS", "frameworks": FRAMEWORKS,
+        "actualNativeConfiguration": "Release", "sdkAdmissionSHA256": receipt["sdkAdmissions"][0]["evidence"]["sha256"],
+        "normalizedCatalogSHA256": receipt["catalog"]["sha256"], "wholeNormalizedInventoryEqual": True},
+        "Original embedding delegation is not bound to its actual SDK/catalog admission")
+    return receipt
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", required=True)
+    parser.add_argument("--verify")
+    for name in ("hanlin-root", "catalog", "assets", "hermes-tar", "output"):
+        parser.add_argument("--" + name)
+    parser.add_argument("--admission", action="append")
+    args = parser.parse_args()
+    if args.verify:
+        verify(args.root, args.verify)
+        print("Original SDK, complete normalized frameworks and native Pod archives remain exact.")
+    else:
+        require(all(getattr(args, name) for name in ("hanlin_root", "catalog", "assets", "admission", "hermes_tar", "output")),
+                "Preparation requires original catalog, assets, SDK admission and Hermes header input")
+        prepare(args.root, args.hanlin_root, args.catalog, args.assets, args.admission, args.hermes_tar, args.output)
+        print(str(Path(args.output).resolve() / "pod-inputs.json"))
+
+
+if __name__ == "__main__":
+    main()
