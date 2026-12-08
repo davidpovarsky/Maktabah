@@ -130,6 +130,15 @@ def application_selection(root, config, api):
 def application_variant(config):
     """Select one complete original variant before any producer restoration."""
     if config.get('source_sha') == '917570b6e00a86235f62261ea31e4f0277f0a42d':
+        if config.get('configuration') == 'Release':
+            import original_editor_split_release_admission as release
+            release.validate_configuration(config)
+            review, _, _ = release.application_review(config)
+            require(config.get('variant', review['variant']) == review['variant'],
+                    'Current Release application variant differs from its genuine producer')
+            return {'name': review['variant'], 'schema': config['schema'],
+                    'configuration': 'Release', 'platform': config['platform'],
+                    'path': review['source_contract']['path']}
         require(type(config.get('schema')) is int and config['schema'] == 3
                 and config.get('configuration') == 'Debug' and config.get('platform') == 'iphonesimulator'
                 and config.get('variant', 'debug-simulator') == 'debug-simulator',

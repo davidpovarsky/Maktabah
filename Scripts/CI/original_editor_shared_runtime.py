@@ -93,8 +93,11 @@ def validate_provider(root, config, qualification, admitted):
     else:
         current = current_ownership.selected(config, owner)
         implementations = current_ownership.IMPLEMENTATION_MODULES if current else PRODUCTS
+    release_application = (application is not None
+                           and application_ownership.release_provenance.is_application_owner(config))
     require(shared.get('kind') == 'original-shared-implementations/1'
-            and shared.get('host_products') == (PRODUCTS if application is not None else implementations)
+            and shared.get('host_products') == (implementations if release_application else
+                                               PRODUCTS if application is not None else implementations)
             and shared.get('host_pod_versions') == {k: v[1] for k, v in PODS.items()},
             'Unreviewed exact shared implementation contract')
     identity = {'source_sha': config['source_sha'], 'run_id': str(config['run_id']),
