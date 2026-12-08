@@ -435,20 +435,25 @@ extension BookUpdateManager {
         }
         defer { sqlite3_finalize(insertStmt) }
 
-        while sqlite3_step(selectStmt) == SQLITE_ROW {
+        var selectResult = sqlite3_step(selectStmt)
+        while selectResult == SQLITE_ROW {
             sqlite3_reset(insertStmt)
             for (index, column) in columns.enumerated() {
                 let colIndex = Int32(index)
                 if column.name.lowercased() == "nass" {
                     bindCompressedNass(from: selectStmt, to: insertStmt, colIndex: colIndex)
                 } else if let selectStmt, let insertStmt {
-                    bindColumnValue(from: selectStmt, to: insertStmt, columnIndex: colIndex)
+                    try bindColumnValue(from: selectStmt, to: insertStmt, columnIndex: colIndex)
                 }
             }
 
             if sqlite3_step(insertStmt) != SQLITE_DONE {
                 throw sqliteError(db, message: "Gagal insert konversi.")
             }
+            selectResult = sqlite3_step(selectStmt)
+        }
+        guard selectResult == SQLITE_DONE else {
+            throw sqliteError(db, message: "Unable to read all rows for book conversion.")
         }
     }
 

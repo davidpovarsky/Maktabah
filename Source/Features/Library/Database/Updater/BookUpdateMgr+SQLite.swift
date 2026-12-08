@@ -87,51 +87,15 @@ extension BookUpdateManager {
         from selectStmt: OpaquePointer,
         to insertStmt: OpaquePointer,
         columnIndex: Int32
-    ) {
-        let type = sqlite3_column_type(selectStmt, columnIndex)
-        let bindIndex = columnIndex + 1
-
-        switch type {
-        case SQLITE_INTEGER:
-            sqlite3_bind_int64(insertStmt, bindIndex, sqlite3_column_int64(selectStmt, columnIndex))
-        case SQLITE_FLOAT:
-            sqlite3_bind_double(insertStmt, bindIndex, sqlite3_column_double(selectStmt, columnIndex))
-        case SQLITE_TEXT:
-            bindColumnText(from: selectStmt, to: insertStmt, columnIndex: columnIndex, bindIndex: bindIndex)
-        case SQLITE_BLOB:
-            bindColumnBlob(from: selectStmt, to: insertStmt, columnIndex: columnIndex, bindIndex: bindIndex)
-        default:
-            sqlite3_bind_null(insertStmt, bindIndex)
-        }
-    }
-
-    private func bindColumnText(
-        from selectStmt: OpaquePointer,
-        to insertStmt: OpaquePointer,
-        columnIndex: Int32,
-        bindIndex: Int32
-    ) {
-        if let text = selectStmt.columnString(columnIndex) {
-            _ = text.withCString {
-                sqlite3_bind_text(insertStmt, bindIndex, $0, -1, sqliteTransient)
-            }
-        } else {
-            sqlite3_bind_null(insertStmt, bindIndex)
-        }
-    }
-
-    private func bindColumnBlob(
-        from selectStmt: OpaquePointer,
-        to insertStmt: OpaquePointer,
-        columnIndex: Int32,
-        bindIndex: Int32
-    ) {
-        if let blob = selectStmt.columnBlob(columnIndex) {
-            _ = blob.withUnsafeBytes { ptr in
-                sqlite3_bind_blob(insertStmt, bindIndex, ptr.baseAddress, Int32(blob.count), sqliteTransient)
-            }
-        } else {
-            sqlite3_bind_null(insertStmt, bindIndex)
+    ) throws {
+        // Keep the original SQLite storage class and bytes, including NUL text and empty blobs.
+        let result = sqlite3_bind_value(
+            insertStmt,
+            columnIndex + 1,
+            sqlite3_column_value(selectStmt, columnIndex)
+        )
+        guard result == SQLITE_OK else {
+            throw sqliteError(sqlite3_db_handle(insertStmt), message: "Unable to bind book conversion value.")
         }
     }
 
