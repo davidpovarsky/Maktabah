@@ -1,0 +1,49 @@
+{
+  "controls": {
+    "count": 2,
+    "exit_code": 0,
+    "native_executions": 0,
+    "scope": [
+      "Local verifier refusal follows actual owned-cleanup handling and leaves FAIL",
+      "Retained original cleanup exception prevents raw or acceptance sealing"
+    ],
+    "source_only_test_doubles": true
+  },
+  "created_at": "2026-12-08T22:44:04.326375+00:00",
+  "exact_inverse": "Remove only the two-line local shutdown-*.json refusal; all other producer bytes equal reviewed586ba8f0.",
+  "integration_dependency": "Original study_layout_gate local parent/build/source/raw APIs and local verifier supplied on the disjoint JSI branch.",
+  "native_status": "NOT_RUN",
+  "original_fixture": {
+    "cwd_relative_outputs": [
+      "sim_udid.txt",
+      "build/artifacts/miniTest10-native-fixture-install-{13,phone}.json",
+      "build/artifacts/miniTest10-native-fixture-termination-{13,phone}.json"
+    ],
+    "native_rerun": false,
+    "path": "Scripts/CI/prepare-faithful-ipad-fixtures.py",
+    "sha256": "19c79cbcd58669ec0a2605fff33e4778367c9fe1bec1a7eea4cf888d9485072d",
+    "source_helper_resolution": "Path(__file__).resolve().parent / miniapps-simulator-containers.py"
+  },
+  "parent_source_sha256": "586ba8f0e4ad330c141058b00db4f7cb8db5c1ea73909b5ea128bdd2758a22ad",
+  "prior_controls": {
+    "initial_count": 10,
+    "native_execution": 0,
+    "path": "docs/hq-integration/20261208-study22-local-producer/RESULT.json",
+    "sha256": "4e614bccfaf862887496bb88d53d8dfa66e09cda307c67871e0d1dcdb7b1d001"
+  },
+  "raw_evidence": {
+    "bytes": 38464,
+    "path": "docs/hq-integration/20261208-study22-local-producer-cleanup/source-only-cleanup-controls.zip",
+    "sha256": "d7e22953d4599f6ae813197f7737af16e91e98168d8c2be4adfe9a9a58c3b178"
+  },
+  "schema": "otzaria.study22-local-producer.cleanup-controls/1",
+  "source": {
+    "path": "Scripts/CI/study-layout-native.py",
+    "sha256": "c58f6869ad11b56a58f325c9f3406794ae81f97be1ab040455fe45e58ae9e0f7"
+  },
+  "status": "SOURCE_CONTROLS_PASS_NOT_NATIVE_ACCEPTANCE",
+  "test": {
+    "path": "Scripts/CI/test_study_layout_local_producer.py",
+    "sha256": "174b997ea24d5ea73330d0a82247daecf1df244b8c988ed397f03cc26c60f035"
+  }
+}

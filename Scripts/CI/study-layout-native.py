@@ -49,14 +49,14 @@ def capture(command):
     return subprocess.check_output(command, cwd=ROOT, text=True, timeout=120).strip()
 
 
-def run(command, log, *, environment=None, timeout=3600):
+def run(command, log, *, environment=None, timeout=3600, cwd=None):
     # Use the one reviewed boundary, including its exact real-child controls.
     # Original gh/fixture helpers retain their authenticated parent environment.
     helper = module("hq-stage2-focused-apple.py")["xcodebuild_environment"]
     environment = helper(command, environment)
     Path(log).parent.mkdir(parents=True, exist_ok=True)
     with Path(log).open("xb") as output:
-        result = subprocess.run(command, cwd=ROOT, env=environment, stdout=output,
+        result = subprocess.run(command, cwd=ROOT if cwd is None else cwd, env=environment, stdout=output,
                                 stderr=subprocess.STDOUT, timeout=timeout)
     return result.returncode
 
@@ -383,6 +383,55 @@ def source_asset(descriptor, source):
     return package
 
 
+def local_arguments(args):
+    """Keep the explicitly local route separate from genuine hosted inputs."""
+    fields = ("local_release_provenance", "local_release_provenance_sha256", "local_output",
+              "local_source_package", "local_source_package_sha256", "local_source_oracle", "local_source_embedded")
+    local = args.local_release_provenance is not None
+    if not local:
+        gate.require(args.source_asset is not None and all(getattr(args, key) is None for key in fields),
+                     "Hosted Study execution requires its original source asset and no local input fields")
+        return False
+    gate.require(args.source_asset is None and all(getattr(args, key) is not None for key in fields),
+                 "Local Study execution requires its complete explicit parent/source/output inputs")
+    for key in ("local_release_provenance_sha256", "local_source_package_sha256"):
+        gate.require(re.fullmatch(r"[a-f0-9]{64}", getattr(args, key)) is not None, "Invalid local input SHA256")
+    for key in ("local_release_provenance", "local_source_package"):
+        value = getattr(args, key)
+        path = Path(value)
+        if path.is_absolute():
+            gate.require(path.is_relative_to(ROOT), "Local input belongs outside the actual repository")
+            value = path.relative_to(ROOT).as_posix()
+        gate.relative(value)
+        gate.require((ROOT / value).resolve() == ROOT / value, "Local input path contains a symlink")
+        setattr(args, key, value)
+    for key in ("local_source_oracle", "local_source_embedded"):
+        gate.relative(getattr(args, key))
+    name = gate.relative(args.local_output)
+    gate.require(re.fullmatch(r"build/study-layout-local[0-9]{2,}", name) is not None,
+                 "Local Study output must be a distinct owned build/study-layout-localNN directory")
+    destination = ROOT / name
+    gate.require(destination.resolve() == destination and not destination.exists() and not destination.is_symlink(),
+                 "Retain existing local Study output; no symlink/overwrite/retry-to-pass")
+    return True
+
+
+def local_source(args, parent):
+    original = ROOT / gate.relative(args.local_source_package)
+    gate.require(original.resolve(strict=True) == original and original.is_file() and not original.is_symlink()
+                 and original.stat().st_size <= gate.MAX_CORE_ARCHIVE
+                 and gate.digest(original) == args.local_source_package_sha256, "Local source package changed")
+    archive = BASE / "original-source-package.zip"
+    gate.require(not archive.exists(), "Retain the existing local source archive")
+    shutil.copyfile(original, archive)
+    gate.require(gate.digest(archive) == args.local_source_package_sha256, "Retained local source archive changed")
+    gate.extract_archive(archive, CORE / "source", flat=True)
+    proof = gate.local_source_binding(ROOT, parent, archive, args.local_source_package_sha256,
+                                     args.local_source_oracle, args.local_source_embedded, CORE / "source")
+    write(CORE / "source-local.json", proof)
+    return gate.verify_input_package(CORE / "source", parent["source"])
+
+
 def create_device(family, runtime):
     types = json.loads(capture(["xcrun", "simctl", "list", "devicetypes", "-j"]))["devicetypes"]
     choices = [x for x in types if x.get("name", "").startswith(family + " ")]
@@ -405,18 +454,22 @@ def container(udid):
     return module("miniapps-simulator-containers.py")["resolve_container"](udid, BUNDLE, "data", timeout=45)
 
 
-def provision(device, app, label):
+def provision(device, app, label, *, local=False):
     udid = device["udid"]
     subprocess.run(["xcrun", "simctl", "boot", udid], check=True, timeout=90)
     subprocess.run(["xcrun", "simctl", "bootstatus", udid, "-b"], check=True, timeout=900)
     subprocess.run(["xcrun", "simctl", "install", udid, str(app)], check=True, timeout=600)
-    (ROOT / "sim_udid.txt").write_text(udid)
     role = "ipad" if label == "13" else "iphone"
-    gate.require(run([sys.executable, "Scripts/CI/prepare-faithful-ipad-fixtures.py", "--artifact-label", label],
-                     RAW / (role + "-fixture.log"), timeout=720) == 0, "Original native fixture installation failed")
+    fixture_root = BASE / "fixture-work" / role if local else ROOT
+    if local:
+        fixture_root.mkdir(parents=True, exist_ok=False)
+    (fixture_root / "sim_udid.txt").write_text(udid)
+    script = str(ROOT / "Scripts/CI/prepare-faithful-ipad-fixtures.py") if local else "Scripts/CI/prepare-faithful-ipad-fixtures.py"
+    gate.require(run([sys.executable, script, "--artifact-label", label],
+                     RAW / (role + "-fixture.log"), timeout=720, cwd=fixture_root) == 0, "Original native fixture installation failed")
     target = CORE / role / "fixture.json"
     target.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(ROOT / ("build/artifacts/miniTest10-native-fixture-install-" + label + ".json"), target)
+    shutil.copyfile(fixture_root / ("build/artifacts/miniTest10-native-fixture-install-" + label + ".json"), target)
     return container(udid)
 
 
@@ -501,57 +554,90 @@ def collect_observer(device):
 
 
 def run_feature(args):
-    source = native_required()
+    global BASE, CORE, RAW
+    local = local_arguments(args)
+    parent = None
+    if local:
+        BASE = ROOT / args.local_output
+        CORE, RAW = BASE / "evidence", BASE / "raw"
+        parent = gate.local_release_parent(ROOT, args.local_release_provenance, args.local_release_provenance_sha256)
+        source = parent["source"]
+    else:
+        source = native_required()
     gate.require(not CORE.exists() and not RAW.exists(), "Retain existing native evidence; no overwrite/retry-to-pass")
+    if local:
+        BASE.mkdir(exist_ok=False)
     CORE.mkdir(parents=True)
     RAW.mkdir(parents=True)
     transfer = module("runtime27_release_handoff.py")
-    handoff = gate.read(ROOT, "build/runtime27-handoff/imported-build.json")
-    context = transfer["context"](ROOT)
-    transfer["validate_receipt"](handoff, context, "build")
-    before = transfer["verify_products"](ROOT, handoff)
+    if local:
+        handoff = None
+        context = parent["hosted_context"]
+        before = gate.local_build_binding(ROOT, parent)
+    else:
+        handoff = gate.read(ROOT, "build/runtime27-handoff/imported-build.json")
+        context = transfer["context"](ROOT)
+        transfer["validate_receipt"](handoff, context, "build")
+        before = transfer["verify_products"](ROOT, handoff)
     # verify_products returns its diagnostic receipt; retain the full actual
     # inventory as well so the consumer can compare every admitted product.
     actual_products = transfer["product_inventory"](ROOT)
-    gate.require(actual_products == handoff["products"], "Imported products differ")
+    gate.require(actual_products == (parent["products"] if local else handoff["products"]), "Original products differ")
     result = {"schema": gate.SCHEMA, "status": "FAIL", "source": source, "started_at": now(),
-              "producer": {"repository": gate.REPOSITORY, "workflow": gate.WORKFLOW, "run_id": context["run_id"],
-                           "run_attempt": context["run_attempt"], "checkout_sha": source["checkout_sha"]},
               "products_before": actual_products, "original_product_verification": before, "executions": {}}
+    if local:
+        result["local_producer"] = {"kind": "LOCAL_MAC_STUDY22", "execution_id": str(uuid.uuid4()),
+            "producer_pid": os.getpid(), "parent_execution_id": parent["execution_id"],
+            "parent_provenance": parent["provenance"], "identity": parent["identity"]}
+    else:
+        result["producer"] = {"repository": gate.REPOSITORY, "workflow": gate.WORKFLOW, "run_id": context["run_id"],
+                              "run_attempt": context["run_attempt"], "checkout_sha": source["checkout_sha"]}
     owned = []
     try:
-        route = module("verify-study-layout-release-gate.py")["observe_active_study_runner"](os.environ, source["checkout_sha"])
-        if route is not None:
-            result["runner_route_observation"] = route
-        for target, origin in (("original-build.json", "build/hq-stage2/result.json"),
-                               ("original-handoff.json", "build/runtime27-handoff/imported-build.json"),
-                               ("handoff-import.json", "build/artifacts/runtime27/handoff-build-import-native.json"),
-                               ("observer-build.json", OBSERVER_BUILD)):
-            path = CORE / "build" / target
-            path.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copyfile(ROOT / origin, path)
-        import_proof = gate.read(CORE, "build/handoff-import.json")
-        if import_proof.get("status") == "AUTHENTICATED_PRIVATE_SAME_RUN_HANDOFF":
-            folder = ROOT / "build/runtime27-handoff/downloads" / ("private-build-" + str(import_proof["release"]["id"])
-                + "-" + str(import_proof["index_asset"]["id"]))
-            shutil.copyfile(folder / "build.private-index.json", CORE / "build/private-index.json")
-        package = source_asset(args.source_asset, source)
+        if local:
+            write(CORE / "build/local-build-binding.json", before)
+            shutil.copyfile(ROOT / before["original_build"]["path"], CORE / "build/original-build.json")
+            package = local_source(args, parent)
+        else:
+            route = module("verify-study-layout-release-gate.py")["observe_active_study_runner"](os.environ, source["checkout_sha"])
+            if route is not None:
+                result["runner_route_observation"] = route
+            for target, origin in (("original-build.json", "build/hq-stage2/result.json"),
+                                   ("original-handoff.json", "build/runtime27-handoff/imported-build.json"),
+                                   ("handoff-import.json", "build/artifacts/runtime27/handoff-build-import-native.json"),
+                                   ("observer-build.json", OBSERVER_BUILD)):
+                path = CORE / "build" / target
+                path.parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(ROOT / origin, path)
+            import_proof = gate.read(CORE, "build/handoff-import.json")
+            if import_proof.get("status") == "AUTHENTICATED_PRIVATE_SAME_RUN_HANDOFF":
+                folder = ROOT / "build/runtime27-handoff/downloads" / ("private-build-" + str(import_proof["release"]["id"])
+                    + "-" + str(import_proof["index_asset"]["id"]))
+                shutil.copyfile(folder / "build.private-index.json", CORE / "build/private-index.json")
+            package = source_asset(args.source_asset, source)
         result["oracle"] = package["oracle"]
         products = ROOT / "build/DerivedData/Build/Products"
         runs = original_test_runs(products)
-        original_ui = transfer["original_xctestrun"](ROOT, handoff)
+        original_ui = ROOT / before["test_runs"]["ui"]["path"] if local else transfer["original_xctestrun"](ROOT, handoff)
         gate.require(original_ui == runs["ui"], "Study substituted another UI test-run file")
+        if local:
+            gate.require({key: gate.record(ROOT, path.relative_to(ROOT).as_posix()) for key, path in runs.items()}
+                         == before["test_runs"], "Study substituted another original local UI/observer test-run file")
         for key, path in runs.items():
             shutil.copyfile(path, CORE / "build" / (key + ".xctestrun"))
         app = products / "Debug-iphonesimulator/Maktabah.app"
-        sdk = module("original_editor_sdk_routes.py")
-        sdk["restore"](ROOT, sdk["load"](ROOT), BASE / "sdk-transport")
-        build = gate.read(ROOT, "build/hq-stage2/result.json")
-        sdk["verify"](ROOT, "build/hq-stage2/original-editor-routes.json", "Debug", "iphonesimulator", app,
-                      route_sha256=build["original_editor_routes"]["sha256"], after_ui=True)
+        if not local:
+            sdk = module("original_editor_sdk_routes.py")
+            sdk["restore"](ROOT, sdk["load"](ROOT), BASE / "sdk-transport")
+            build = gate.read(ROOT, "build/hq-stage2/result.json")
+            sdk["verify"](ROOT, "build/hq-stage2/original-editor-routes.json", "Debug", "iphonesimulator", app,
+                          route_sha256=build["original_editor_routes"]["sha256"], after_ui=True)
+        # The local binding authenticates the parent's exact SDK after-UI
+        # receipts and unchanged distribution. The wrapper above writes into
+        # sealed HQ evidence, so local reuse never invokes it a second time.
         ipad = create_device("iPad", context["runtime"])
         owned.append(ipad)
-        provision(ipad, app, "13")
+        provision(ipad, app, "13", local=local)
         result["executions"]["observer"] = execute("observer", ipad, runs["observer"], (gate.OBSERVER,))
         current = collect_observer(ipad)
         gate.require(current["payloads"] == package["embedded_payloads"],
@@ -560,19 +646,23 @@ def run_feature(args):
         subprocess.run(["xcrun", "simctl", "shutdown", ipad["udid"]], check=True, timeout=180)
         phone = create_device("iPhone", context["runtime"])
         owned.append(phone)
-        provision(phone, app, "phone")
+        provision(phone, app, "phone", local=local)
         result["executions"]["iphone"] = execute("iphone", phone, runs["ui"], gate.PHONE, package["oracle"])
-        transfer["verify_products"](ROOT, handoff)
+        if not local:
+            transfer["verify_products"](ROOT, handoff)
         result["products_after"] = transfer["product_inventory"](ROOT)
-        result.update(status="NATIVE_EXECUTION_PASS_PENDING_ARTIFACT", completed_at=now())
+        gate.require(result["products_after"] == actual_products, "Study changed the original complete product inventory")
+        result.update(status="NATIVE_EXECUTION_PASS_PENDING_LOCAL_SEAL" if local else "NATIVE_EXECUTION_PASS_PENDING_ARTIFACT",
+                      completed_at=now())
         result["files"] = gate.inventory(CORE)
         write(CORE / "RESULT.json", result)
         # In-process verification uses the actual started/completed producer
         # interval. It never manufactures a completed GitHub workflow result.
-        ongoing = {"id": context["run_id"], "run_attempt": context["run_attempt"],
-                   "head_sha": source["checkout_sha"], "created_at": result["started_at"], "updated_at": result["completed_at"],
-                   "event": import_proof["workflow"]["event"], "path": import_proof["workflow"]["path"]}
-        gate.verify_evidence(CORE, source, ongoing, native_pending=True)
+        if not local:
+            ongoing = {"id": context["run_id"], "run_attempt": context["run_attempt"],
+                       "head_sha": source["checkout_sha"], "created_at": result["started_at"], "updated_at": result["completed_at"],
+                       "event": import_proof["workflow"]["event"], "path": import_proof["workflow"]["path"]}
+            gate.verify_evidence(CORE, source, ongoing, native_pending=True)
     except BaseException as error:
         message = ("Original owned interaction failed; sanitized lifecycle receipt retained"
                    if getattr(error, "study_owned_interaction_failure", False) else str(error))
@@ -594,6 +684,24 @@ def run_feature(args):
             except (OSError, subprocess.SubprocessError) as cleanup_error:
                 write(RAW / ("shutdown-" + device["udid"] + ".json"),
                       {"device": device["udid"], "error": type(cleanup_error).__name__ + ": " + str(cleanup_error)})
+    if local:
+        try:
+            # Seal only after the original owned-device cleanup has finished.
+            # No GitHub upload ID or completed workflow is manufactured here.
+            gate.require(not list(RAW.glob("shutdown-*.json")),
+                         "Original owned-device cleanup failed; retained raw failure is not acceptance")
+            result["local_raw"] = gate.local_raw_binding(ROOT, RAW, supplemental_roots=(BASE / "fixture-work",))
+            result["completed_at"] = now()
+            result["files"] = gate.inventory(CORE)
+            write(CORE / "RESULT.json", result)
+            gate.verify_evidence(CORE, source, None, native_pending=True, local_parent=parent)
+            result["status"] = "LOCAL_STUDY_LAYOUT_ACCEPTANCE_PASS"
+            result["files"] = gate.inventory(CORE)
+            write(CORE / "RESULT.json", result)
+        except BaseException as error:
+            result.update(status="FAIL", completed_at=now(), error={"type": type(error).__name__, "message": str(error)})
+            write(CORE / "RESULT.json", result)
+            raise
     return 0
 
 
@@ -621,7 +729,14 @@ def main():
     package.add_argument("--embedded", required=True)
     package.add_argument("--output", required=True)
     native = sub.add_parser("run")
-    native.add_argument("--source-asset", required=True)
+    native.add_argument("--source-asset")
+    native.add_argument("--local-release-provenance")
+    native.add_argument("--local-release-provenance-sha256")
+    native.add_argument("--local-output")
+    native.add_argument("--local-source-package")
+    native.add_argument("--local-source-package-sha256")
+    native.add_argument("--local-source-oracle")
+    native.add_argument("--local-source-embedded")
     preflight = sub.add_parser("check-source-descriptor")
     preflight.add_argument("--source-asset", required=True)
     binding = sub.add_parser("seal")
