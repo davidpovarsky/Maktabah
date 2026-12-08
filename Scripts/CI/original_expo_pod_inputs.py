@@ -14,6 +14,7 @@ import json
 import os
 from pathlib import Path, PurePosixPath
 import plistlib
+import re
 import runpy
 import stat
 import subprocess
@@ -23,6 +24,10 @@ import zipfile
 SCHEMA = "otzaria.original-expo-pod-inputs/1"
 FRAMEWORKS = ["ExpoModulesCore", "ExpoModulesJSI", "ExpoModulesWorklets",
               "ExpoBrownfield", "React", "ReactNativeDependencies", "hermesvm"]
+STATIC_FRAMEWORKS = ["ExpoUI", "ExpoAsset"]
+STATIC_OWNER_FIELD = "original_expo_static_ownership"
+ASSET_PREFIXES = ("_$s9ExpoAsset", "_$S9ExpoAsset")
+ASSET_ENTRY = "_$s9ExpoAsset0B6ModuleCMa"
 LOCK_SHA256 = "aa6f5988b249f37ff94e053ee877d41ee6dd2d68fb374c5abf2c53661ebcb5cd"
 HERMES_TAR_SHA256 = "e1d6893d15d3c94782a12a694878ae703c11fc25e4d80a94ae808c56d5de0916"
 HERMESC_SHA256 = "692d632cd4093b5225ed9194de0c223a9129b1f852515a0d86907e834c57950e"
@@ -125,6 +130,77 @@ def archive_trees(destination, roots, extra_files=()):
     return file_record(destination)
 
 
+def original_asset_public_symbols(output):
+    """Keep the genuine archive's public ABI; private externs are not exports."""
+    public = set()
+    expression = re.compile(
+        r"^[0-9a-fA-F]+ \([^)]+\) (?:weak )?(private external|external)(?: \[[^\]]+\])* (\S+)$")
+    for line in output.splitlines():
+        found = expression.fullmatch(line.strip())
+        if found and found[1] == "external" and found[2].startswith(ASSET_PREFIXES):
+            public.add(found[2])
+    require(ASSET_ENTRY in public, "Genuine static AssetModule public metadata accessor is absent")
+    return sorted(public)
+
+
+def observe_static_asset_owner(root, admitted, platform):
+    """No link projection exists until the sealed real SDK exports the Asset ABI."""
+    distribution = Path(root) / admitted["distribution_root"]
+    owner = "AnytypeOriginalEditor.framework"
+    require(owner in admitted["dynamic_frameworks"]
+            and all(name + ".framework" not in admitted["dynamic_frameworks"] for name in STATIC_FRAMEWORKS),
+            "Original UI/Asset static ownership or editor dynamic owner changed")
+    archive = distribution / "Frameworks/ExpoAsset.framework/ExpoAsset"
+    binary = distribution / "Frameworks" / owner / "AnytypeOriginalEditor"
+    exported = subprocess.check_output(
+        ["xcrun", "nm", "-arch", "arm64", "-m", "-g", "-U", str(archive)], text=True, timeout=60)
+    symbols = original_asset_public_symbols(exported)
+    owner_output = subprocess.check_output(
+        ["xcrun", "nm", "-arch", "arm64", "-g", "-j", "-U", str(binary)], text=True, timeout=60)
+    owner_symbols = {line.strip() for line in owner_output.splitlines() if line.startswith("_")}
+    require(set(symbols) <= owner_symbols, "Original SDK does not export the complete genuine Asset public ABI")
+    return {"schema": "otzaria.original-expo-static-owner/1", "module": "ExpoAsset", "platform": platform,
+            "admissionPath": admitted["admission_path"], "admissionSHA256": admitted["admission_sha256"],
+            "owner": owner, "ownerBinary": file_record(binary), "staticBinary": file_record(archive),
+            "publicSymbols": symbols, "nativeBuildAcceptance": False}
+
+
+def static_ownership_for_admission(root, admitted):
+    """Current original Podfile activates this route; historical fixtures retain theirs."""
+    root = Path(root).resolve()
+    podfile = root / "Podfile"
+    if not podfile.is_file() or b"MaktabahOriginalExpoPods.configure!(__dir__)" not in podfile.read_bytes():
+        return None
+    receipt_path = Path(os.environ.get("OTZARIA_ORIGINAL_EXPO_POD_INPUTS",
+                                      str(root / ".build/ci/original-expo-pods/pod-inputs.json")))
+    if not receipt_path.is_absolute():
+        receipt_path = root / receipt_path
+    receipt = verify(root, receipt_path)
+    matches = [proof for proof in receipt["staticOwners"]
+               if proof["admissionPath"] == admitted["admission_path"]
+               and proof["admissionSHA256"] == admitted["admission_sha256"]]
+    require(len(matches) == 1, "No unique actual SDK static owner for this admission")
+    proof = matches[0]
+    require(proof == observe_static_asset_owner(root, admitted, proof["platform"]),
+            "Original static SDK ownership changed")
+    return proof
+
+
+def verify_app_static_owner(proof, symbols):
+    require(proof["schema"] == "otzaria.original-expo-static-owner/1"
+            and proof["module"] == "ExpoAsset" and proof["owner"] == "AnytypeOriginalEditor.framework",
+            "Unreviewed shared static module owner")
+    required = set(proof["publicSymbols"])
+    require(ASSET_ENTRY in required and required <= symbols.get(proof["owner"], set()),
+            "Built SDK lost genuine Asset public definitions")
+    for name, defined in symbols.items():
+        if name != proof["owner"]:
+            require(not any(symbol.startswith(ASSET_PREFIXES) for symbol in defined),
+                    "Built app has another ExpoAsset implementation: " + name)
+    return {"owner": proof["owner"], "module": "ExpoAsset", "publicSymbols": sorted(required),
+            "ownerBinarySHA256": proof["ownerBinary"]["sha256"], "duplicateDefinitions": False}
+
+
 def prepare(root, hanlin_root, catalog_path, assets, admission_paths, hermes_tar, output):
     root, hanlin_root, catalog_path, assets = map(lambda p: Path(p).resolve(strict=True),
                                                [root, hanlin_root, catalog_path, assets])
@@ -159,10 +235,10 @@ def prepare(root, hanlin_root, catalog_path, assets, admission_paths, hermes_tar
         "Original verified installed-source revision differs")
     records = {r["target"]: r for r in catalog["artifacts"]}
     frameworks = {name: validate_installed_framework(records[name], assets, hanlin_root, native)
-                  for name in [*FRAMEWORKS, "ReactNativeHeaders"]}
+                  for name in [*FRAMEWORKS, *STATIC_FRAMEWORKS, "ReactNativeHeaders"]}
 
     sdk = runpy.run_path(str(root / "Scripts/CI/hq-original-editor-distribution.py"))
-    admissions, comparisons = [], []
+    admissions, comparisons, static_owners = [], [], []
     for index, path in enumerate(admission_paths):
         evidence = output / ("sdk-admission-" + str(index))
         evidence.mkdir()
@@ -174,7 +250,7 @@ def prepare(root, hanlin_root, catalog_path, assets, admission_paths, hermes_tar
                 "SDK and normalized native catalog use different Hanlin sources")
         require(all(name + ".framework" in admitted["dynamic_frameworks"] for name in FRAMEWORKS),
                 "The original SDK does not own the complete shared dynamic framework set")
-        for name in FRAMEWORKS:
+        for name in [*FRAMEWORKS, *STATIC_FRAMEWORKS]:
             normalized = selected_framework(frameworks[name], platform)
             actual = root / admitted["distribution_root"] / "Frameworks" / (name + ".framework")
             expected, observed = tree_inventory(normalized), tree_inventory(actual)
@@ -182,6 +258,7 @@ def prepare(root, hanlin_root, catalog_path, assets, admission_paths, hermes_tar
             comparisons.append({"framework": name, "platform": platform,
                                 "normalized": str(normalized), "sdk": str(actual), "inventory": expected})
         admissions.append({"result": admitted, "evidence": file_record(evidence / "distribution-admission.json")})
+        static_owners.append(observe_static_asset_owner(root, admitted, platform))
     require(admissions, "At least one actual original SDK platform admission is required")
     require(len({c["platform"] for c in comparisons}) == len(admissions), "Duplicate SDK platform admission")
 
@@ -212,8 +289,9 @@ def prepare(root, hanlin_root, catalog_path, assets, admission_paths, hermes_tar
         [("hermes/" + name, raw, mode) for name, raw, mode in headers] +
         [("hermes/destroot/bin/hermesc", compiler.read_bytes(), stat.S_IMODE(compiler.stat().st_mode))])
     precompiled = output / "expo-precompiled"
-    for name in ["ExpoModulesCore", "ExpoModulesWorklets"]:
-        archive_records[name] = archive_trees(precompiled / "expo-modules-core/output/release/xcframeworks" / (name + ".tar.gz"),
+    for name, package in [("ExpoModulesCore", "expo-modules-core"),
+                          ("ExpoModulesWorklets", "expo-modules-core"), ("ExpoAsset", "expo-asset")]:
+        archive_records[name] = archive_trees(precompiled / package / "output/release/xcframeworks" / (name + ".tar.gz"),
                                              [(frameworks[name], name + ".xcframework")])
     archive_records["ExpoModulesJSI"] = archive_trees(output / "ExpoModulesJSI.tar.gz",
         [(frameworks["ExpoModulesJSI"], "Products/ExpoModulesJSI.xcframework")])
@@ -232,6 +310,8 @@ def prepare(root, hanlin_root, catalog_path, assets, admission_paths, hermes_tar
         "catalogSource": source, "catalogProducerSource": catalog["sourceCommit"],
         "catalogReleaseTag": catalog["releaseTag"],
         "sdkAdmissions": admissions, "wholeFrameworkComparisons": comparisons,
+        "staticOwners": static_owners, "staticSDKOnly": ["ExpoUI"],
+        "assetNormalizedInventory": tree_inventory(frameworks["ExpoAsset"]),
         "archives": archive_records, "environment": environment, "originalJSIPodspec": file_record(original_jsi_spec),
         "jsiFacadeHelper": file_record(jsi_helper),
         "jsiNormalizedInventory": tree_inventory(frameworks["ExpoModulesJSI"]),
@@ -273,7 +353,7 @@ def verify(root, receipt_path):
     require(receipt["catalogProducerSource"] == catalog["sourceCommit"], "Original catalog producer changed")
     sdk = runpy.run_path(str(root / "Scripts/CI/hq-original-editor-distribution.py"))
     require(receipt["sdkAdmissions"], "No original SDK admission")
-    expected_comparisons = {}
+    expected_comparisons, expected_static_owners = {}, []
     records = {record["target"]: record for record in catalog["artifacts"]}
     for admission in receipt["sdkAdmissions"]:
         require(file_record(admission["evidence"]["path"]) == admission["evidence"], "Original SDK receipt changed")
@@ -289,11 +369,16 @@ def verify(root, receipt_path):
         sdk["require_unchanged"](root, admitted)
         platform = config.get("platform", "iphonesimulator")
         require(platform in {"iphoneos", "iphonesimulator"}, "Unsupported admitted SDK platform")
-        for name in FRAMEWORKS:
+        for name in [*FRAMEWORKS, *STATIC_FRAMEWORKS]:
             key = (name, platform)
             require(key not in expected_comparisons, "Duplicate shared native ownership")
             expected_comparisons[key] = (str(selected_framework(hanlin_root / records[name]["installPath"], platform)),
                 str(root / admitted["distribution_root"] / "Frameworks" / (name + ".framework")))
+        expected_static_owners.append(observe_static_asset_owner(root, admitted, platform))
+    require(receipt["staticOwners"] == expected_static_owners and receipt["staticSDKOnly"] == ["ExpoUI"],
+            "Original static SDK module ownership differs")
+    require(receipt["assetNormalizedInventory"] == tree_inventory(hanlin_root / records["ExpoAsset"]["installPath"]),
+            "Original static Asset native input changed")
     require(len(receipt["wholeFrameworkComparisons"]) == len(expected_comparisons)
             and {(item["framework"], item["platform"]) for item in receipt["wholeFrameworkComparisons"]}
                 == set(expected_comparisons), "Incomplete normalized framework ownership proof")

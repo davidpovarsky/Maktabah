@@ -1,0 +1,124 @@
+
+/Users/m1/builds/otz-expo-source-native-492f9042/source/Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/ExpoAsset(ExpoAsset_vers.o):
+0000000000000028 (__TEXT,__const) external [no dead strip] _ExpoAssetVersionNumber
+0000000000000000 (__TEXT,__const) external [no dead strip] _ExpoAssetVersionString
+
+/Users/m1/builds/otz-expo-source-native-492f9042/source/Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/ExpoAsset(ExpoAsset-dummy.o):
+00000000000000d0 (__DATA,__objc_data) external _OBJC_CLASS_$_PodsDummy_ExpoAsset
+00000000000000a8 (__DATA,__objc_data) external _OBJC_METACLASS_$_PodsDummy_ExpoAsset
+
+/Users/m1/builds/otz-expo-source-native-492f9042/source/Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/ExpoAsset(AssetModule.o):
+0000000000002868 (__TEXT,__const) weak private external _$s10Foundation3URLVSgMR
+00000000000026e0 (__DATA,__data) weak private external _$s10Foundation3URLVSgMd
+0000000000001248 (__TEXT,__text) weak private external _$s10Foundation3URLVSgSo13NSURLResponseCSgs5Error_pSgIeghngg_So5NSURLCSgAGSo7NSErrorCSgIeyBhyyy_TR
+00000000000022f0 (__TEXT,__text) weak private external _$s10Foundation3URLVSgWOh
+0000000000001f8c (__TEXT,__text) weak private external _$s10Foundation4DataV15_RepresentationOWOe
+0000000000001fcc (__TEXT,__text) weak private external _$s10Foundation4DataV15_RepresentationOWOy
+0000000000002090 (__TEXT,__text) weak private external _$s10Foundation4DataV15_RepresentationOyAESWcfCTf4nd_n
+0000000000002338 (__TEXT,__text) weak private external _$s10Foundation4DataVSgWOe
+000000000000151c (__TEXT,__text) weak private external _$s10Foundation4DataVyACxcAA15ContiguousBytesRzSTRzs5UInt8V7ElementSTRtzlufcAC15_RepresentationOSWXEfU_
+0000000000000bcc (__TEXT,__text) weak private external _$s15ExpoModulesCore13AnyDefinition_pWOc
+00000000000025e0 (__DATA,__data) weak private external _$s15ExpoModulesCore23AsyncFunctionDefinitionCy10Foundation3URLV_SSSgSSAA7PromiseVtAFytGACyxq_q0_GAA03AnyF0AAWL
+0000000000002700 (__TEXT,__const) weak private external _$s15ExpoModulesCore23AsyncFunctionDefinitionCy10Foundation3URLV_SSSgSSAA7PromiseVtAFytGMR
+00000000000025d8 (__DATA,__data) weak private external _$s15ExpoModulesCore23AsyncFunctionDefinitionCy10Foundation3URLV_SSSgSSAA7PromiseVtAFytGMd
+0000000000001548 (__TEXT,__text) weak private external _$s9CryptoKit12HashFunctionPAAE6update4datayqd___t10Foundation12DataProtocolRd__lFAA8InsecureO3MD5V_AF0H0VTg5
+00000000000026b0 (__DATA,__data) weak private external _$s9CryptoKit8InsecureO3MD5VAeA12HashFunctionAAWL
+00000000000026b8 (__DATA,__data) weak private external _$s9CryptoKit8InsecureO9MD5DigestVAE10Foundation15ContiguousBytesAAWL
+0000000000000108 (__TEXT,__text) private external _$s9ExpoAsset012UnableToSavebD18DirectoryExceptionC6reasonSSvg
+0000000000001478 (__TEXT,__text) private external _$s9ExpoAsset012UnableToSavebD18DirectoryExceptionCMa
+0000000000002630 (__DATA,__data) private external _$s9ExpoAsset012UnableToSavebD18DirectoryExceptionCMm
+00000000000028dc (__TEXT,__constg_swiftt) private external _$s9ExpoAsset012UnableToSavebD18DirectoryExceptionCMn
+000000000000c8d0 (__DATA,__common) private external _$s9ExpoAsset012UnableToSavebD18DirectoryExceptionCMo
+0000000000002660 (__DATA,__data) private external [alt entry] _$s9ExpoAsset012UnableToSavebD18DirectoryExceptionCMs
+0000000000000210 (__TEXT,__text) private external _$s9ExpoAsset012UnableToSavebD18DirectoryExceptionC_4file4line8functionAC10Foundation3URLV_SSSuSStcfC
+000000000000028c (__TEXT,__text) private external _$s9ExpoAsset012UnableToSavebD18DirectoryExceptionCfD
+0000000000000000 (__TEXT,__text) private external _$s9ExpoAsset016UnableToDownloadB9ExceptionC6reasonSSvg
+0000000000001450 (__TEXT,__text) private external _$s9ExpoAsset016UnableToDownloadB9ExceptionCMa
+00000000000025f0 (__DATA,__data) private external _$s9ExpoAsset016UnableToDownloadB9ExceptionCMm
+0000000000002880 (__TEXT,__constg_swiftt) private external _$s9ExpoAsset016UnableToDownloadB9ExceptionCMn
+000000000000c8c0 (__DATA,__common) private external _$s9ExpoAsset016UnableToDownloadB9ExceptionCMo
+0000000000002620 (__DATA,__data) private external [alt entry] _$s9ExpoAsset016UnableToDownloadB9ExceptionCMs
+0000000000002350 (__TEXT,__text) private external _$s9ExpoAsset016UnableToDownloadB9ExceptionC_4file4line8functionAC10Foundation3URLV_SSSuSStcfC
+000000000000234c (__TEXT,__text) private external _$s9ExpoAsset016UnableToDownloadB9ExceptionCfD
+0000000000001bbc (__TEXT,__text) weak private external _$s9ExpoAsset0B6ModuleC08downloadB010appContext3url8localUrl7promisey0A11ModulesCore03AppF0C_10Foundation3URLVAnI7PromiseVtFTf4nnnnd_n
+0000000000002994 (__TEXT,__constg_swiftt) private external [alt entry] _$s9ExpoAsset0B6ModuleC08downloadB010appContext3url8localUrl7promisey0A11ModulesCore03AppF0C_10Foundation3URLVAnI7PromiseVtFTq
+0000000000002708 (__TEXT,__const) external [no dead strip] _$s9ExpoAsset0B6ModuleC0A11ModulesCore03AnyC0AAMc
+0000000000001428 (__TEXT,__text) weak private external _$s9ExpoAsset0B6ModuleC0A11ModulesCore03AnyC0AadEP09_decorateC06object2iny0aD3JSI16JavaScriptObjectV_AJ0kL7RuntimeCtKFTW
+00000000000013dc (__TEXT,__text) weak private external _$s9ExpoAsset0B6ModuleC0A11ModulesCore03AnyC0AadEP10appContextxAD03AppH0C_tcfCTW
+0000000000001418 (__TEXT,__text) weak private external _$s9ExpoAsset0B6ModuleC0A11ModulesCore03AnyC0AadEP10definitionAD0C10DefinitionCyFTW
+0000000000001420 (__TEXT,__text) weak private external _$s9ExpoAsset0B6ModuleC0A11ModulesCore03AnyC0AadEP11_classTypesSayAD12SharedObjectCmGvgZTW
+0000000000001440 (__TEXT,__text) weak private external _$s9ExpoAsset0B6ModuleC0A11ModulesCore03AnyC0AadEP11willDestroyyyFTW
+0000000000001448 (__TEXT,__text) weak private external _$s9ExpoAsset0B6ModuleC0A11ModulesCore03AnyC0AadEP16didStopListening5eventySS_tFTW
+0000000000001444 (__TEXT,__text) weak private external _$s9ExpoAsset0B6ModuleC0A11ModulesCore03AnyC0AadEP17didStartListening5eventySS_tFTW
+0000000000001424 (__TEXT,__text) weak private external _$s9ExpoAsset0B6ModuleC0A11ModulesCore03AnyC0AadEP22_synthesizedDefinitionSayAD0fH0_pGyFTW
+000000000000141c (__TEXT,__text) weak private external _$s9ExpoAsset0B6ModuleC0A11ModulesCore03AnyC0AadEP7_jsNameSSvgZTW
+000000000000143c (__TEXT,__text) weak private external _$s9ExpoAsset0B6ModuleC0A11ModulesCore03AnyC0AadEP9didCreateyyFTW
+0000000000002780 (__TEXT,__const) external [no dead strip] _$s9ExpoAsset0B6ModuleC0A11ModulesCore11AnyArgumentAAMc
+000000000000144c (__TEXT,__text) weak private external _$s9ExpoAsset0B6ModuleC0A11ModulesCore11AnyArgumentAadEP14getDynamicTypeAD0fiJ0_pyFZTW
+0000000000001340 (__TEXT,__text) external [no dead strip] _$s9ExpoAsset0B6ModuleC10appContextAC0A11ModulesCore03AppE0C_tcfC
+0000000000001378 (__TEXT,__text) external [no dead strip] _$s9ExpoAsset0B6ModuleC10appContextAC0A11ModulesCore03AppE0C_tcfc
+00000000000002a8 (__TEXT,__text) external [no dead strip] _$s9ExpoAsset0B6ModuleC10definition0A11ModulesCore0C10DefinitionCyF
+000000000000297c (__TEXT,__constg_swiftt) external [no dead strip] [alt entry] _$s9ExpoAsset0B6ModuleC10definition0A11ModulesCore0C10DefinitionCyFTq
+00000000000025e8 (__DATA,__data) weak private external _$s9ExpoAsset0B6ModuleCAC0A11ModulesCore11AnyArgumentAAWL
+00000000000013c8 (__TEXT,__text) external [no dead strip] _$s9ExpoAsset0B6ModuleCMa
+0000000000002670 (__DATA,__data) external [no dead strip] _$s9ExpoAsset0B6ModuleCMm
+0000000000002938 (__TEXT,__constg_swiftt) external [no dead strip] _$s9ExpoAsset0B6ModuleCMn
+000000000000c8e0 (__DATA,__common) external [no dead strip] _$s9ExpoAsset0B6ModuleCMo
+00000000000026a0 (__DATA,__data) external [no dead strip] [alt entry] _$s9ExpoAsset0B6ModuleCMs
+0000000000001380 (__TEXT,__text) external [no dead strip] _$s9ExpoAsset0B6ModuleCfD
+000000000000137c (__TEXT,__text) external [no dead strip] _$s9ExpoAsset0B6ModuleCfd
+0000000000002874 (__TEXT,__constg_swiftt) weak private external _$s9ExpoAssetMXM
+00000000000026f0 (__TEXT,__const) weak private external _$sSSSgMR
+00000000000025c0 (__DATA,__data) weak private external _$sSSSgMd
+00000000000025c8 (__DATA,__data) weak private external _$sSSSgxSg15ExpoModulesCore11AnyArgumentA2cDRzlWL
+0000000000000b10 (__TEXT,__text) weak private external _$sSSSgxSg15ExpoModulesCore11AnyArgumentA2cDRzlWl
+0000000000002850 (__TEXT,__const) weak private external _$sSaySSGMR
+00000000000026c0 (__DATA,__data) weak private external _$sSaySSGMd
+00000000000026c8 (__DATA,__data) weak private external _$sSaySSGSayxGSKsWL
+0000000000000c30 (__TEXT,__text) weak private external _$sSlsE3mapySayqd__Gqd__7ElementQzqd_0_YKXEqd_0_YKs5ErrorRd_0_r0_lF10Foundation4DataV_SSs5NeverOTg5076$s9ExpoAsset0B6ModuleC10getMD5Hash33_F7B3816AD4FEFCE5419B9227D5EDBEB3LL8fromE40SSSg10Foundation0O0VSg_tFSSs5UInt8VXEfU_Tf1cn_n
+000000000000181c (__TEXT,__text) weak private external _$ss15ContiguousArrayV16_createNewBuffer14bufferIsUnique15minimumCapacity13growForAppendySb_SiSbtFSS_Tg5
+0000000000001838 (__TEXT,__text) weak private external _$ss22_ContiguousArrayBufferV20_consumeAndCreateNew14bufferIsUnique15minimumCapacity13growForAppendAByxGSb_SiSbtFSS_Tg5
+00000000000026f8 (__TEXT,__const) weak private external _$ss23_ContiguousArrayStorageCy15ExpoModulesCore13AnyDefinition_pGMR
+00000000000025d0 (__DATA,__data) weak private external _$ss23_ContiguousArrayStorageCy15ExpoModulesCore13AnyDefinition_pGMd
+0000000000002860 (__TEXT,__const) weak private external _$ss23_ContiguousArrayStorageCySSGMR
+00000000000026d8 (__DATA,__data) weak private external _$ss23_ContiguousArrayStorageCySSGMd
+0000000000002858 (__TEXT,__const) weak private external _$ss23_ContiguousArrayStorageCys7CVarArg_pGMR
+00000000000026d0 (__DATA,__data) weak private external _$ss23_ContiguousArrayStorageCys7CVarArg_pGMd
+0000000000000c10 (__TEXT,__text) weak private external ___swift_destroy_boxed_opaque_existential_1
+0000000000000b78 (__TEXT,__text) weak private external ___swift_instantiateConcreteTypeFromMangledNameAbstractV2
+0000000000000ac0 (__TEXT,__text) weak private external ___swift_instantiateConcreteTypeFromMangledNameV2
+0000000000002870 (__TEXT,__const) weak private external [no dead strip] ___swift_reflection_version
+0000000000002410 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftAVFoundation_$_ExpoAsset
+0000000000002408 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftCoreAudio_$_ExpoAsset
+00000000000023c0 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftCoreFoundation_$_ExpoAsset
+00000000000023e0 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftCoreImage_$_ExpoAsset
+00000000000023c8 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftCoreLocation_$_ExpoAsset
+0000000000002418 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftCoreMIDI_$_ExpoAsset
+00000000000023a8 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftDispatch_$_ExpoAsset
+00000000000023b8 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftFoundation_$_ExpoAsset
+00000000000023d8 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftMetal_$_ExpoAsset
+0000000000002400 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftOSLog_$_ExpoAsset
+0000000000002390 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftObjectiveC_$_ExpoAsset
+00000000000023d0 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftQuartzCore_$_ExpoAsset
+00000000000023f8 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftSpatial_$_ExpoAsset
+00000000000023b0 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftUIKit_$_ExpoAsset
+00000000000023e8 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftUniformTypeIdentifiers_$_ExpoAsset
+00000000000023a0 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftXPC_$_ExpoAsset
+0000000000002398 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swift_Builtin_float_$_ExpoAsset
+0000000000002388 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftos_$_ExpoAsset
+00000000000023f0 (__DATA,__const) weak private external [no dead strip] __swift_FORCE_LOAD_$_swiftsimd_$_ExpoAsset
+000000000000255c (__TEXT,__swift5_typeref) weak private external _associated conformance 9ExpoAsset0B6ModuleC0A11ModulesCore03AnyC0AaD0F8Argument
+0000000000002528 (__TEXT,__swift5_typeref) weak private external _symbolic SSSg
+000000000000258a (__TEXT,__swift5_typeref) weak private external _symbolic SaySSG
+00000000000025b2 (__TEXT,__swift5_typeref) weak private external _symbolic _____ 10Foundation3URLV
+000000000000257e (__TEXT,__swift5_typeref) weak private external _symbolic _____ 15ExpoModulesCore10BaseModuleC
+00000000000025ac (__TEXT,__swift5_typeref) weak private external _symbolic _____ 15ExpoModulesCore7PromiseV
+0000000000002578 (__TEXT,__swift5_typeref) weak private external _symbolic _____ 9ExpoAsset012UnableToSavebD18DirectoryExceptionC
+0000000000002572 (__TEXT,__swift5_typeref) weak private external _symbolic _____ 9ExpoAsset016UnableToDownloadB9ExceptionC
+0000000000002584 (__TEXT,__swift5_typeref) weak private external _symbolic _____ 9ExpoAsset0B6ModuleC
+00000000000025b8 (__TEXT,__swift5_typeref) weak private external _symbolic _____Sg 10Foundation3URLV
+00000000000025a2 (__TEXT,__swift5_typeref) weak private external _symbolic _____ySSG s23_ContiguousArrayStorageC
+0000000000002564 (__TEXT,__swift5_typeref) weak private external _symbolic _____y_____G 15ExpoModulesCore16GenericExceptionCAARi_zrlE 10Foundation3URLV
+000000000000253e (__TEXT,__swift5_typeref) weak private external _symbolic _____y______SSSgSS_____tABytG 15ExpoModulesCore23AsyncFunctionDefinitionC 10Foundation3URLV AA7PromiseV
+000000000000252e (__TEXT,__swift5_typeref) weak private external _symbolic _____y______pG s23_ContiguousArrayStorageC 15ExpoModulesCore13AnyDefinitionP
+0000000000002592 (__TEXT,__swift5_typeref) weak private external _symbolic _____y______pG s23_ContiguousArrayStorageC s7CVarArgP

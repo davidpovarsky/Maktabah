@@ -1,0 +1,23 @@
+{
+  "status": "PASS_ORIGINAL_ASSET_PRECOMPILED_INPUT_ROUTE",
+  "checks": [
+    "original resolver selects genuine locally authenticated Asset archive",
+    "original Asset module identity metadata and dependencies remain exact",
+    "original precompiled source-free prepare and switch routes remain active",
+    "every genuine framework member survives original downloader and prepare",
+    "original CocoaPods classification sees the static native XCFramework",
+    "actual pre-install Asset inventory and source-free contract passes",
+    "changed native inventory is rejected"
+  ],
+  "originalPodspecSHA256": "1718cbff56334111fd5fc9eda65bd8724bfc4ec7de39b46f260e41cc8db78d7b",
+  "source": {
+    "http": "file:///Users/m1/builds/otz-expo-cohort-475cf768/host-pods-recovery-492f9042/static-asset-original01/expo-precompiled/expo-asset/output/release/xcframeworks/ExpoAsset.tar.gz",
+    "flatten": false
+  },
+  "inventoryMembers": 25,
+  "cocoapods": "1.17.0",
+  "downloader": "2.1",
+  "nativeCompilation": false,
+  "SDKAdmission": false,
+  "actualAppOwnershipObserved": false
+}

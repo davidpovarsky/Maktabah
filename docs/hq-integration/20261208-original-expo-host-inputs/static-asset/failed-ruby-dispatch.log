@@ -1,0 +1,2 @@
+Tests/HQ/original_expo/OriginalExpoPodProjectionTests.rb:8:in `fetch': index 0 outside of array bounds: 0...0 (IndexError)
+	from Tests/HQ/original_expo/OriginalExpoPodProjectionTests.rb:8:in `<main>'

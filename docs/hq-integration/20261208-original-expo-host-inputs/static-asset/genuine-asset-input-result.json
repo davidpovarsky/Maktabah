@@ -1,0 +1,92 @@
+{
+  "actualAppOwnerObserved": false,
+  "actualSDKOwnerObserved": false,
+  "dependencies": [
+    {
+      "bytes": 11834923,
+      "path": "/Users/m1/builds/otz-hanlin-provider-475cf768/build/expo-factory-work02/packages/precompile/.build/expo-modules-core/output/release/xcframeworks/ExpoModulesCore.tar.gz",
+      "sha256": "e9081a0309ee48ed72d0dfa1a37ea8cdfc5f1ca5017c07efd939f14cc8ebd10e"
+    },
+    {
+      "bytes": 179130,
+      "path": "/Users/m1/builds/otz-hanlin-provider-475cf768/build/expo-factory-work02/packages/precompile/.build/expo-modules-core/output/release/xcframeworks/ExpoModulesWorklets.tar.gz",
+      "sha256": "a6451a0f730b9b5adf0966f38cf3b71f54d24c0145064e8162e5157f590e7ef9"
+    }
+  ],
+  "exitCode": 0,
+  "genuinePublicSymbols": {
+    "iphoneos": {
+      "binary": {
+        "bytes": 108224,
+        "path": "/Users/m1/builds/otz-expo-source-native-492f9042/source/Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64/ExpoAsset.framework/ExpoAsset",
+        "sha256": "26a463c1cb5e36b4fa7358162b626aaecfb699edd599cd091552ac17647f51a3"
+      },
+      "publicCount": 13,
+      "publicSymbols": [
+        "_$s9ExpoAsset0B6ModuleC0A11ModulesCore03AnyC0AAMc",
+        "_$s9ExpoAsset0B6ModuleC0A11ModulesCore11AnyArgumentAAMc",
+        "_$s9ExpoAsset0B6ModuleC10appContextAC0A11ModulesCore03AppE0C_tcfC",
+        "_$s9ExpoAsset0B6ModuleC10appContextAC0A11ModulesCore03AppE0C_tcfc",
+        "_$s9ExpoAsset0B6ModuleC10definition0A11ModulesCore0C10DefinitionCyF",
+        "_$s9ExpoAsset0B6ModuleC10definition0A11ModulesCore0C10DefinitionCyFTq",
+        "_$s9ExpoAsset0B6ModuleCMa",
+        "_$s9ExpoAsset0B6ModuleCMm",
+        "_$s9ExpoAsset0B6ModuleCMn",
+        "_$s9ExpoAsset0B6ModuleCMo",
+        "_$s9ExpoAsset0B6ModuleCMs",
+        "_$s9ExpoAsset0B6ModuleCfD",
+        "_$s9ExpoAsset0B6ModuleCfd"
+      ]
+    },
+    "iphonesimulator": {
+      "binary": {
+        "bytes": 212376,
+        "path": "/Users/m1/builds/otz-expo-source-native-492f9042/source/Packages/HanlinExpoRuntime/Artifacts/ExpoAsset.xcframework/ios-arm64_x86_64-simulator/ExpoAsset.framework/ExpoAsset",
+        "sha256": "bfead570c0e011cce910417437f778f6baeaf803b8dc4e5b07f1f24ea7c5e9fd"
+      },
+      "publicCount": 13,
+      "publicSymbols": [
+        "_$s9ExpoAsset0B6ModuleC0A11ModulesCore03AnyC0AAMc",
+        "_$s9ExpoAsset0B6ModuleC0A11ModulesCore11AnyArgumentAAMc",
+        "_$s9ExpoAsset0B6ModuleC10appContextAC0A11ModulesCore03AppE0C_tcfC",
+        "_$s9ExpoAsset0B6ModuleC10appContextAC0A11ModulesCore03AppE0C_tcfc",
+        "_$s9ExpoAsset0B6ModuleC10definition0A11ModulesCore0C10DefinitionCyF",
+        "_$s9ExpoAsset0B6ModuleC10definition0A11ModulesCore0C10DefinitionCyFTq",
+        "_$s9ExpoAsset0B6ModuleCMa",
+        "_$s9ExpoAsset0B6ModuleCMm",
+        "_$s9ExpoAsset0B6ModuleCMn",
+        "_$s9ExpoAsset0B6ModuleCMo",
+        "_$s9ExpoAsset0B6ModuleCMs",
+        "_$s9ExpoAsset0B6ModuleCfD",
+        "_$s9ExpoAsset0B6ModuleCfd"
+      ]
+    }
+  },
+  "input": {
+    "bytes": 5805,
+    "path": "/Users/m1/builds/otz-expo-cohort-475cf768/host-pods-recovery-492f9042/static-asset-original01/INPUT.json",
+    "sha256": "63e3076e4285a03860d1d3427df092431fea7541ca690288d28b8f0ee7b36f6e"
+  },
+  "nativeBuildPerformed": false,
+  "originalAssetQualification": {
+    "bytes": 6476,
+    "path": "/Users/m1/builds/otz-expo-source-native-492f9042/qualified02/RESULT.json",
+    "sha256": "d7073e92c02e61ea748ae6155b82a75bd4855414261b7acee89814f3fc39ac8f"
+  },
+  "originalCoreQualification": {
+    "bytes": 58872,
+    "path": "/Users/m1/builds/otz-expo-cohort-native-492f9042/qualified04/RESULT.json",
+    "sha256": "d3988bcd33e87cffcffeba40c7e1c91aa2fd1aa2176611803968f703508348ba"
+  },
+  "originalInventory": {
+    "bytes": 5045,
+    "path": "/Users/m1/builds/otz-expo-source-native-492f9042/qualified02/ExpoAsset-INVENTORY.json",
+    "sha256": "de851345d6e4c37597b5c0fa7f392f71d17ad5dab6fa05e556a5aa66b9c30983"
+  },
+  "sourceFiles": {
+    "Scripts/CI/original-expo-pods.rb": "23b7f1064610d4c082bdf7277fc26508f24a8ac58aabaca430968a76d558330e",
+    "Scripts/CI/original_expo_pod_inputs.py": "89d8265d547218241a18edc220929681832b1d5a7b7c32315a8cbddb187186f5",
+    "Tests/HQ/original_expo/OriginalExpoAssetInputControls.rb": "62cc7587c14437c3295e0bdb043852b63f0f94cde7f2ddc258a068262dacce25"
+  },
+  "status": "PASS"
+}

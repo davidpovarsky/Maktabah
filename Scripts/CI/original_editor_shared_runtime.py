@@ -17,6 +17,7 @@ from original_editor_clang_imports import read_clang_imports
 from original_editor_hanlin_source_composition import read_source_review, verify_source_composition, original
 import original_editor_current_hosted_ownership as current_ownership
 import original_editor_application_ownership as application_ownership
+import original_expo_pod_inputs as expo_inputs
 
 RUNTIME = 'OriginalEditorSharedFirebase'
 EDITOR = 'AnytypeOriginalEditor'
@@ -195,7 +196,9 @@ def verify_host_sources(root, admitted, report):
     for identity, row in dependencies.items():
         require(row['revision'] == owner['root_dependency_revisions'][identity]['revision']
                 and row['files'], 'Native shared dependency provenance differs')
+    static_owner = expo_inputs.static_ownership_for_admission(root, admitted)
     return {'status': 'EXACT_COMPLETE_SHARED_HOST_SOURCE_CLOSURE', 'hanlin_files': len(host_files),
+            **({expo_inputs.STATIC_OWNER_FIELD: static_owner} if static_owner is not None else {}),
             **hanlin_identity,
             'hanlin_revision': shared['hanlin_revision'], 'swift_ai_revision': shared['swift_ai_revision'],
             'operative_lock_sha256': locks, 'podfile_lock_sha256': digest(root / 'Podfile.lock'),
@@ -312,12 +315,54 @@ def plan_pod_link_route(root, source_proof, *, configuration='Debug'):
             and all(before_tokens.count(t) == 1 for t in expected_removed),
             'Shared link projection changed another linker input')
     projected = raw.replace(before, after, 1)
+    static_owner = source_proof.get(expo_inputs.STATIC_OWNER_FIELD)
+    static_route = {}
+    if static_owner is not None:
+        require(static_owner.get('schema') == 'otzaria.original-expo-static-owner/1'
+                and static_owner.get('module') == 'ExpoAsset'
+                and static_owner.get('owner') == 'AnytypeOriginalEditor.framework'
+                and expo_inputs.ASSET_ENTRY in static_owner.get('publicSymbols', [])
+                and static_owner.get('nativeBuildAcceptance') is False,
+                'No verified original static Asset ABI owner')
+        token = ' -framework "ExpoAsset"'
+        require(after.count(token) == 1, 'Missing or duplicate genuine static Asset framework link')
+        without_asset = after.replace(token, '', 1)
+        before_args, after_args = shlex.split(after), shlex.split(without_asset)
+        index = before_args.index('ExpoAsset')
+        require(index > 0 and before_args[index - 1] == '-framework'
+                and before_args[:index - 1] + before_args[index + 1:] == after_args,
+                'Static Asset ownership changed another framework link')
+        projected = raw.replace(before, without_asset, 1)
+        swift_rows = [line for line in raw.splitlines(keepends=True)
+                      if line.startswith('OTHER_SWIFT_FLAGS = ')]
+        require(len(swift_rows) <= 1 and raw.endswith('\n'), 'Ambiguous original Swift compiler options')
+        flags = ' -Xfrontend -disable-autolink-framework -Xfrontend ExpoAsset'
+        if swift_rows:
+            old_swift = swift_rows[0]
+            require('ExpoAsset' not in shlex.split(old_swift), 'Static Asset compiler input was already projected')
+            new_swift = old_swift.rstrip('\n') + flags + '\n'
+            projected = projected.replace(old_swift, new_swift, 1)
+            start = min(raw.index(before), raw.index(old_swift))
+            end = max(raw.index(before) + len(before), raw.index(old_swift) + len(old_swift))
+        else:
+            old_swift, new_swift = None, 'OTHER_SWIFT_FLAGS = $(inherited)' + flags + '\n'
+            projected += new_swift
+            start, end = raw.index(before), len(raw)
+        # The legacy exact-substitution fields can retain a bounded multi-line
+        # span. Existing writers and inverse readers remain byte-exact.
+        before = raw[start:end]
+        after = projected[start:len(projected) - (len(raw) - end)]
+        require(raw.replace(before, after, 1) == projected,
+                'Static Asset compiler/linker projection changed unrelated settings')
+        static_route = {expo_inputs.STATIC_OWNER_FIELD: static_owner,
+                        'swift_autolink_frameworks_disabled': ['ExpoAsset'],
+                        'swift_before_line': old_swift, 'swift_after_line': new_swift}
     require(projected.replace(after, before, 1) == raw, 'Generated linker configuration inverse differs')
     return {'path': relative, 'before_sha256': hashlib.sha256(raw.encode()).hexdigest(),
             'after_sha256': hashlib.sha256(projected.encode()).hexdigest(),
             'before_line': before, 'after_line': after,
             'shared_pod_libraries': list(PODS), 'pod_source_contracts': source_proof['pod_source_contracts'],
-            'other_linker_inputs_unchanged': True}
+            'other_linker_inputs_unchanged': True, **static_route}
 
 
 def swift_import_arguments(distribution, context):
@@ -401,6 +446,7 @@ def protobuf_exported_symbols(binary, output):
 
 def verify_app_ownership(root, admitted, app, evidence, command, *, after_ui=False, host_library_files=None):
     owner = admitted['shared_runtime']['ownership']
+    static_owner = expo_inputs.static_ownership_for_admission(root, admitted)
     local_application = admitted['shared_runtime'].get('hanlin_source_mode') == 'application-v1'
     require(local_application or application_ownership.FIELD not in admitted['shared_runtime'],
             'Local Application ownership cannot fall back to a historical app route')
@@ -420,6 +466,9 @@ def verify_app_ownership(root, admitted, app, evidence, command, *, after_ui=Fal
         ownership_api.validate_app_paths(app, images)
     if after_ui:
         previous = json.loads((evidence / 'shared-app-ownership.json').read_text())
+        if static_owner is not None:
+            require(previous.get(expo_inputs.STATIC_OWNER_FIELD) == static_owner,
+                    'Original static Asset ownership changed during UI execution')
         current = {name: digest(path) for name, path in images.items()}
         require(previous['status'] == 'PASS_SINGLE_SHARED_APP_IMPLEMENTATIONS'
                 and previous['producer'] == owner['producer']
@@ -497,6 +546,9 @@ def verify_app_ownership(root, admitted, app, evidence, command, *, after_ui=Fal
             actual = sorted(name for name, values in symbols.items() if symbol in values)
             require(actual == [target], 'Built app has a duplicate or wrong shared provider: ' + symbol)
     result = {'status': 'PASS_SINGLE_SHARED_APP_IMPLEMENTATIONS',
+              **({expo_inputs.STATIC_OWNER_FIELD: static_owner,
+                  'original_expo_static_app_verification': expo_inputs.verify_app_static_owner(static_owner, symbols)}
+                 if static_owner is not None else {}),
               'producer': owner['producer'], 'host_library_proofs': library_proofs,
               **({ownership_api.FIELD: current_proof} if current_contract is not None else {}),
               'runtime_required_symbols': sorted(required_runtime),

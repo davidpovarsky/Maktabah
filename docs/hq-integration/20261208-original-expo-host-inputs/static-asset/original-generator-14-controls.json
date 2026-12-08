@@ -1,0 +1,28 @@
+{
+  "schema": "otzaria.original-expo-pod-generator-controls/1",
+  "status": "PASS",
+  "checks": [
+    "original project Debug inheritance reproduces DEBUG=1",
+    "five actual binary wrappers select Release including original static Asset",
+    "shared CocoaPods configuration mapping untouched",
+    "SDK-only Brownfield does not add an unneeded CocoaPods target",
+    "historical required original binary selection remains unchanged",
+    "application native tests and source Pod remain byte-identical Debug",
+    "reject unexpected compiled implementation",
+    "actual original Expo switch selects debug",
+    "actual original Expo switch selects release",
+    "original embed generator retains other framework and removes only SDK copy ownership",
+    "original input/output generator uses identical embedding projection",
+    "original link maps and generator target identities retained",
+    "reject incomplete seven-framework delegation",
+    "reject unverified same-byte owner assertion"
+  ],
+  "count": 14,
+  "cocoapods": "1.17.0",
+  "xcodeproj": "1.28.1",
+  "expoGeneratorSHA256": "edb946982ed409ef1e38d4459ea652ec213a93406629bc83088a245f461245bb",
+  "projectionSHA256": "0f87d591fc0f2580fb44151484906cd5e902e37c5bd6f8bdcf539d611961d480",
+  "nativeCompile": false,
+  "sdkAdmission": false,
+  "consumerChanged": false
+}
