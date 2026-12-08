@@ -1,0 +1,133 @@
+{
+  "current_source": "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f",
+  "git_observation": {
+    "pass": true,
+    "resources": [
+      {
+        "git_blob": "9818232b49c592f2e9cae6defc31fc86aef0ebd9",
+        "matches_original_contract": true,
+        "path": "ios/sources/calendar.json",
+        "sha256": "9613a13f8ce57d20bb1b5b480dc93acca4b354956e30ac0056d617c997025ca7",
+        "size": 1651059
+      },
+      {
+        "git_blob": "ff1c9eb1b84b90d90b33c607baf1a06653fbcb93",
+        "matches_original_contract": true,
+        "path": "ios/sources/hebrew_categories.json",
+        "sha256": "f3dd97c47a9a4dadb9d2b29d1cceeeb26d25b56b36dbf7518a1b40faaa008f1d",
+        "size": 16121
+      },
+      {
+        "git_blob": "8737a324007170bf0ffcc5cd8e339f3a67cafe27",
+        "matches_original_contract": true,
+        "path": "ios/sources/packages.json",
+        "sha256": "3c472a17c8716929c6e0b941f6e2916ae798493a0f29719fd6ff47e7f5ddeaba",
+        "size": 238990
+      },
+      {
+        "git_blob": "07d1b2edfbbfcf73c8cb229ebde4c46edc22ff53",
+        "matches_original_contract": true,
+        "path": "ios/sources/people.json",
+        "sha256": "b9befdeea0c67a0a519e49e8ca108f16ab46843a238c667db665bf6095c930c4",
+        "size": 52354
+      },
+      {
+        "git_blob": "7a69f54cd0820300e5bf99739895feccf66a1068",
+        "matches_original_contract": true,
+        "path": "ios/sources/search_toc.json",
+        "sha256": "6d90cc6d333333f8f6bd6aeda723a3b3fb8a2733d6b3b518baa808a86c058c05",
+        "size": 829599
+      },
+      {
+        "git_blob": "85a05523b209b15e334cf2a94f50d1dbd31e4f71",
+        "matches_original_contract": true,
+        "path": "ios/sources/toc.json",
+        "sha256": "0622b6567fd9e5d1950315007abd9d0e93f8716a9f8c92431b44116eb3a8a963",
+        "size": 4172545
+      },
+      {
+        "git_blob": "8c50c8dc30b2fb96127e881891ed3f5f47403fa7",
+        "matches_original_contract": true,
+        "path": "ios/sources/topic_toc.json",
+        "sha256": "282603e38c227de9c345c215193de2849ecf66d40c17cf874a63ac068f1a225c",
+        "size": 1810962
+      }
+    ],
+    "schema": "otzaria.current-sefaria-original-resources/1",
+    "source": "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f",
+    "source_root": "/Users/m1/builds/otz-host-current-492f9042/source/Vendor/SefariaMobile/Upstream"
+  },
+  "historical_source": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c",
+  "native_acceptance": false,
+  "original_url_observation": {
+    "at": "2026-12-08T20:22:07.785884+00:00",
+    "pass": true,
+    "resources": [
+      {
+        "http_status": 200,
+        "pass": true,
+        "path": "ios/sources/calendar.json",
+        "sha256": "9613a13f8ce57d20bb1b5b480dc93acca4b354956e30ac0056d617c997025ca7",
+        "size": 1651059,
+        "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Mobile/cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f/ios/sources/calendar.json"
+      },
+      {
+        "http_status": 200,
+        "pass": true,
+        "path": "ios/sources/hebrew_categories.json",
+        "sha256": "f3dd97c47a9a4dadb9d2b29d1cceeeb26d25b56b36dbf7518a1b40faaa008f1d",
+        "size": 16121,
+        "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Mobile/cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f/ios/sources/hebrew_categories.json"
+      },
+      {
+        "http_status": 200,
+        "pass": true,
+        "path": "ios/sources/packages.json",
+        "sha256": "3c472a17c8716929c6e0b941f6e2916ae798493a0f29719fd6ff47e7f5ddeaba",
+        "size": 238990,
+        "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Mobile/cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f/ios/sources/packages.json"
+      },
+      {
+        "http_status": 200,
+        "pass": true,
+        "path": "ios/sources/people.json",
+        "sha256": "b9befdeea0c67a0a519e49e8ca108f16ab46843a238c667db665bf6095c930c4",
+        "size": 52354,
+        "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Mobile/cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f/ios/sources/people.json"
+      },
+      {
+        "http_status": 200,
+        "pass": true,
+        "path": "ios/sources/search_toc.json",
+        "sha256": "6d90cc6d333333f8f6bd6aeda723a3b3fb8a2733d6b3b518baa808a86c058c05",
+        "size": 829599,
+        "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Mobile/cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f/ios/sources/search_toc.json"
+      },
+      {
+        "http_status": 200,
+        "pass": true,
+        "path": "ios/sources/toc.json",
+        "sha256": "0622b6567fd9e5d1950315007abd9d0e93f8716a9f8c92431b44116eb3a8a963",
+        "size": 4172545,
+        "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Mobile/cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f/ios/sources/toc.json"
+      },
+      {
+        "http_status": 200,
+        "pass": true,
+        "path": "ios/sources/topic_toc.json",
+        "sha256": "282603e38c227de9c345c215193de2849ecf66d40c17cf874a63ac068f1a225c",
+        "size": 1810962,
+        "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Mobile/cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f/ios/sources/topic_toc.json"
+      }
+    ],
+    "schema": "otzaria.current-sefaria-original-resource-urls/1",
+    "source": "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f"
+  },
+  "resource_contract_changed": false,
+  "review": {
+    "manifest": "Scripts/CI/reviewed-current-native15-vendor.inputs.json",
+    "sha256": "3c919a8bbe465a78fd8cdd930ad9cd08d5018d8f513915ac915a222eb5025885"
+  },
+  "schema": "otzaria.reviewed-current-sefaria-build-resources/1",
+  "scope": "EXACT_CURRENT_SOURCE_WITH_UNCHANGED_ORIGINAL_SEVEN_RESOURCES"
+}

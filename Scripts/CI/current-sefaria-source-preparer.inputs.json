@@ -1,0 +1,29 @@
+{
+  "derived": {
+    "bytes": 16434,
+    "sha256": "10c8e19b0226f02e57461e8a6f5650ccae028299392696ac5a763d6a1a8365e3"
+  },
+  "driver": {
+    "path": "Scripts/CI/prepare-current-sefaria-source.py",
+    "sha256": "fa332cb0f427d5fcf124a4b318c7c1350f70aa87a20e0d098b352a1a5ac88c4f"
+  },
+  "guard": {
+    "path": "Scripts/CI/reviewed_current_native15_vendor.py",
+    "sha256": "bd3a853c5631caa44a970068f95a41e00bf9b5068a9262582d4cc395634919ae"
+  },
+  "inverse": {
+    "exact": true,
+    "sha256": "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821"
+  },
+  "native_acceptance": false,
+  "original": {
+    "path": "Scripts/CI/prepare-system-phase-source.py",
+    "sha256": "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821"
+  },
+  "resource_proof": {
+    "path": "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json",
+    "sha256": "1923d11c8460f92b2c1e9c8c7c9a263fbc93f3276dff6b541787207ffe8b1786"
+  },
+  "schema": "otzaria.current-sefaria-source-preparer/1",
+  "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_WITH_ORIGINAL_PREDICATES"
+}

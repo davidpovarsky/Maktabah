@@ -37,6 +37,14 @@ TRANSITION_PATHS = [
     "Vendor/SefariaMobile/Upstream",
 ]
 
+SEFARIA_PATH = "Vendor/SefariaMobile/Upstream"
+SEFARIA_BEFORE = "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c"
+SEFARIA_AFTER = "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f"
+SEFARIA_RESOURCE_PROOF = "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
+SEFARIA_RESOURCE_PROOF_SHA256 = "1923d11c8460f92b2c1e9c8c7c9a263fbc93f3276dff6b541787207ffe8b1786"
+SEFARIA_PREPARER = "Scripts/CI/prepare-current-sefaria-source.py"
+SEFARIA_PREPARER_INPUTS = "Scripts/CI/current-sefaria-source-preparer.inputs.json"
+
 
 def required(root, source, gate):
     return gate["source_is_ancestor"](root, SOURCE, gate["text"](root, "rev-parse", "HEAD"))
@@ -277,12 +285,79 @@ def original_application_observation(root, review, gate, selected):
     return observed, marker
 
 
+def sefaria_build_transition(root, source, review, gate):
+    """Admit only the already reviewed gitlink and byte-identical resources."""
+    require = gate["require"]
+    row = next(item for item in review["transitions"] if item["path"] == SEFARIA_PATH)
+    require(row["before"] == {"kind": "commit", "mode": "160000", "object": SEFARIA_BEFORE}
+            and row["after"] == {"kind": "commit", "mode": "160000", "object": SEFARIA_AFTER}
+            and gate["source_object"](root, source, SEFARIA_PATH) == row["after"]
+            and gate["source_object"](root, "HEAD", SEFARIA_PATH) == row["after"],
+            "Current Sefaria build source differs from the exact reviewed gitlink")
+    raw = gate["committed_bytes"](root, SEFARIA_RESOURCE_PROOF)
+    require(gate["sha"](raw) == SEFARIA_RESOURCE_PROOF_SHA256,
+            "Current Sefaria resource evidence changed")
+    proof = gate["strict_json"](raw)
+    require(proof["schema"] == "otzaria.reviewed-current-sefaria-build-resources/1"
+            and proof["historical_source"] == SEFARIA_BEFORE
+            and proof["current_source"] == SEFARIA_AFTER
+            and proof["review"] == REFERENCE and proof["native_acceptance"] is False
+            and proof["resource_contract_changed"] is False,
+            "Unexpected Sefaria resource observation scope")
+    git, urls = proof["git_observation"], proof["original_url_observation"]
+    require(git["source"] == urls["source"] == SEFARIA_AFTER
+            and git["pass"] is True and urls["pass"] is True
+            and len(git["resources"]) == len(urls["resources"]) == 7,
+            "Incomplete genuine Sefaria resource observations")
+    resources = {}
+    for original, downloaded in zip(git["resources"], urls["resources"]):
+        path = original["path"]
+        require(path.startswith("ios/sources/") and path.count("/") == 2
+                and path not in resources and downloaded["path"] == path
+                and original["matches_original_contract"] is True
+                and downloaded["pass"] is True and downloaded["http_status"] == 200
+                and downloaded["size"] == original["size"]
+                and downloaded["sha256"] == original["sha256"]
+                and downloaded["url"] == "https://raw.githubusercontent.com/Sefaria/Sefaria-Mobile/"
+                    + SEFARIA_AFTER + "/" + path,
+                "Original Sefaria resource bytes or URL differ: " + path)
+        resources[path.removeprefix("ios/")] = {
+            "size": original["size"], "sha256": original["sha256"]}
+    require(len(resources) == 7, "Duplicate original resource path")
+    return {"field": "sefaria_gitlink", "before": SEFARIA_BEFORE, "after": SEFARIA_AFTER,
+            "review": dict(REFERENCE),
+            "resource_proof": {"path": SEFARIA_RESOURCE_PROOF,
+                               "sha256": SEFARIA_RESOURCE_PROOF_SHA256},
+            "resources": resources}
+
+
+def verify_sefaria_build_transition(before, after, transition, gate):
+    gate["require"](set(transition) == {
+                "field", "before", "after", "review", "resource_proof", "resources"}
+            and transition["field"] == "sefaria_gitlink"
+            and transition["before"] == before.get("sefaria_gitlink") == SEFARIA_BEFORE
+            and transition["after"] == after.get("sefaria_gitlink") == SEFARIA_AFTER
+            and transition["review"] == REFERENCE
+            and transition["resource_proof"] == {
+                "path": SEFARIA_RESOURCE_PROOF, "sha256": SEFARIA_RESOURCE_PROOF_SHA256}
+            and transition["resources"] == before.get("resources") == after.get("resources"),
+            "Unreviewed current Sefaria source or original resource contract")
+    # The unchanged original System verifier receives an explicit historical
+    # comparison view for this one independently admitted source field only.
+    historical_comparison = dict(after, sefaria_gitlink=SEFARIA_BEFORE)
+    gate["require"]({key for key in after if after[key] != historical_comparison[key]}
+                    == {"sefaria_gitlink"},
+                    "Current Sefaria transition changed another field")
+    return historical_comparison
+
+
 def application_transition(root, source, reference, gate, composed, previous, selected):
     review = load_review(root, reference, gate)
     original = selected["application_transition"](
         root, source, selected["REFERENCE"], gate, composed, previous)
     return {"reference": dict(REFERENCE), "hanlin_source": review["application"]["revision"],
             "hanlin_source_mode": "application-v1",
+            "sefaria_build_source": sefaria_build_transition(root, source, review, gate),
             "profile_input_paths": list(dict.fromkeys([
                 *original["profile_input_paths"], MODULE_PATH, REVIEW_PATH, PROOF_PATH,
                 "Scripts/CI/reviewed_selected15_overlay.py",
@@ -296,7 +371,9 @@ def application_transition(root, source, reference, gate, composed, previous, se
                 "Scripts/CI/original-editor-hanlin-application-source-split-debug-917570b6.inputs.json",
                 "Scripts/CI/original-editor-split-debug-917570b6.inputs.json",
                 "Scripts/CI/original-editor-split-debug-917570b6.provenance.json",
-                "Scripts/CI/prepared_native_host_source.py"]))}
+                "Scripts/CI/prepared_native_host_source.py",
+                "Scripts/CI/prepare-system-phase-source.py", SEFARIA_PREPARER,
+                SEFARIA_PREPARER_INPUTS, SEFARIA_RESOURCE_PROOF]))}
 
 
 @original_git_environment
@@ -321,6 +398,7 @@ def verify_vendor(root, source, reference, gate, composed, system, previous, sel
             "build_inputs": predecessor["build_inputs"], "consumer_inputs": predecessor["consumer_inputs"],
             "historical_predecessor": predecessor,
             "historical_overlay_source": identity["historical_overlay_source"],
+            "sefaria_build_source": sefaria_build_transition(root, source, review, gate),
             "original_hanlin_application": observed, "original_hanlin_marker_sha256": marker,
             "hanlin_source_mode": "application-v1", "hanlin_application_contract": SELECTION,
             "host_status": status, "compiled_producer_admission": PENDING,
@@ -387,10 +465,13 @@ def verify_build_inputs(before, after, review, gate, system, selected):
             and after.get("hanlin_gitlink") == review["original_hanlin_application"]["revision"]
             and review["original_hanlin_application"]["products"] == selected["PRODUCTS"],
             "Current original application mode or complete product selection differs")
+    comparison = verify_sefaria_build_transition(
+        before, after, review["sefaria_build_source"], gate)
     original = system["verify_system_build_inputs"](
-        before, {key: value for key, value in after.items() if key != "hanlin_source_mode"},
+        before, {key: value for key, value in comparison.items() if key != "hanlin_source_mode"},
         prior, gate)
-    return {"original_system": original, "hanlin_application": {
+    return {"original_system": original,
+            "sefaria_build_source": review["sefaria_build_source"], "hanlin_application": {
         "field": "hanlin_source_mode", "before": "ABSENT", "after": "application-v1",
         "revision": review["original_hanlin_application"]["revision"],
         "application_contract": SELECTION, "review_manifest": REVIEW_PATH,
