@@ -1,0 +1,70 @@
+{
+  "status": "OBSERVED_CANDIDATE_RESULT",
+  "startedAt": "2026-12-08T17:34:41.748920+00:00",
+  "owner": "/root/rn_expo_producer",
+  "originalSupervisorSHA256": "8f71bb440245c9e65cdeb58424ed9992665e1772aeb66701e9a1c091e2b139ad",
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "/Users/m1/builds/otz-sqlite-text-binding-492f9042/tools/hq-sqlite-acceptance.py",
+    "--suite",
+    "text-binding",
+    "--artifacts-dir",
+    "/Users/m1/builds/otz-sqlite-text-binding-492f9042/build/sqlite-text-binding/candidate01/actual"
+  ],
+  "child_pid": 16182,
+  "child_process_group": 16182,
+  "childReturnCode": 0,
+  "owned_group_termination": [],
+  "remaining_owned_child_pids": [],
+  "owned_group_hold": false,
+  "remainingOwnedChildren": [],
+  "finishedAt": "2026-12-08T17:34:43.344997+00:00",
+  "actualResultSHA256": "823bfed6c16612716a7b67f9262a2fb191a665b067f92d9f3b2c3d76abc12b42",
+  "actualCompileExit": 0,
+  "actualExecuteExit": 0,
+  "cases": [
+    {
+      "name": "embedded_nul_unicode",
+      "status": "PASS"
+    },
+    {
+      "name": "leading_nul",
+      "status": "PASS"
+    },
+    {
+      "name": "trailing_nul",
+      "status": "PASS"
+    },
+    {
+      "name": "multiple_nul",
+      "status": "PASS"
+    },
+    {
+      "name": "cached_statement_rebinding",
+      "status": "PASS"
+    },
+    {
+      "name": "exact_predicate_keeps_nul_suffix_identity",
+      "status": "PASS"
+    },
+    {
+      "name": "committed_wal_value_survives_connection_reopen",
+      "status": "PASS"
+    },
+    {
+      "name": "complete_length_limit_failure_and_cache_recovery",
+      "status": "PASS"
+    },
+    {
+      "name": "legacy_empty_and_plain_unicode",
+      "status": "PASS"
+    },
+    {
+      "name": "sql_null_remains_distinct_from_empty_text",
+      "status": "PASS"
+    }
+  ],
+  "passed": 10,
+  "failed": 0,
+  "sqliteVersion": "3.54.0"
+}

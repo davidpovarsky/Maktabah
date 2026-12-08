@@ -382,7 +382,12 @@ class SQLiteDatabase: @unchecked Sendable {
                 status = sqlite3_bind_double(stmt, bindIndex, doubleVal)
             case let stringVal as String:
                 let SQLITE_TRANSIENT = unsafeBitCast(-1, to: sqlite3_destructor_type.self)
-                status = sqlite3_bind_text(stmt, bindIndex, stringVal, -1, SQLITE_TRANSIENT)
+                // SQLite TEXT may contain NUL; bind the complete UTF-8 value.
+                let byteCount = sqlite3_uint64(stringVal.utf8.count)
+                status = stringVal.withCString { pointer in
+                    sqlite3_bind_text64(stmt, bindIndex, pointer, byteCount,
+                                        SQLITE_TRANSIENT, UInt8(SQLITE_UTF8))
+                }
             case is NSNull:
                 status = sqlite3_bind_null(stmt, bindIndex)
             default:

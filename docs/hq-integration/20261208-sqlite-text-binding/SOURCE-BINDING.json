@@ -1,0 +1,26 @@
+{
+  "schema": "otzaria.sqlite-text-binding-source/1",
+  "baseSource": "287edd997831d81e63331209c8c8e3ef686be808",
+  "executedBeforeSourceSHA256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171",
+  "executedAfterSourceSHA256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+  "unchangedNativeInputs": {
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+    "Tests/HQ/sqlite/SQLiteDatabaseTextBindingAcceptance.swift": "fb326c97ca6e5c9ee19c1213f96b6e014cc9059b5c89859a53c15a00e74d74e0",
+    "Tests/HQ/sqlite/SQLiteMemoryStatusControl.c": "fa5df948773d2d387851e9fc08582e6a8af99c0b6dae69e2c8d6406eb03b1d48",
+    "Tests/HQ/sqlite/SQLiteMemoryStatusControl.h": "450607db36e006bb03ffc3a05710b3cf3282464b4c06dda3650153605aef3b89"
+  },
+  "originalRunnerSHA256": "75d0cbff07d8690cc2d192b32da95e7d8d4684740fa0aec68d3e5b3cdb4c02dc",
+  "candidateSourceFileMatchesExecutedBytes": true,
+  "testProgramChangedBetweenRuns": false,
+  "actualSuite": "text-binding",
+  "productionFilesChanged": [
+    "Source/Core/Database/SQLiteDatabase.swift"
+  ],
+  "scope": "actual Apple SQLite component, no app/UI/physical/release acceptance",
+  "toolchain": {
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+    "host": "macOS-27.0-arm64-arm-64bit",
+    "sqliteVersion": "3.54.0",
+    "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk"
+  }
+}

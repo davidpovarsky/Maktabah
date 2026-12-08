@@ -1,0 +1,78 @@
+{
+  "status": "OBSERVED_BASELINE_RESULT",
+  "startedAt": "2026-12-08T17:34:05.826919+00:00",
+  "owner": "/root/rn_expo_producer",
+  "originalSupervisorSHA256": "8f71bb440245c9e65cdeb58424ed9992665e1772aeb66701e9a1c091e2b139ad",
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "/Users/m1/builds/otz-sqlite-text-binding-492f9042/tools/hq-sqlite-acceptance.py",
+    "--suite",
+    "text-binding",
+    "--artifacts-dir",
+    "/Users/m1/builds/otz-sqlite-text-binding-492f9042/build/sqlite-text-binding/baseline01/actual"
+  ],
+  "child_pid": 15923,
+  "child_process_group": 15923,
+  "childReturnCode": 1,
+  "owned_group_termination": [],
+  "remaining_owned_child_pids": [],
+  "owned_group_hold": false,
+  "remainingOwnedChildren": [],
+  "finishedAt": "2026-12-08T17:34:09.751178+00:00",
+  "actualResultSHA256": "9f363b67c0063ffbfe978f27f5954791862ff714708d792cc8dfd407211dc4ac",
+  "actualCompileExit": 0,
+  "actualExecuteExit": 1,
+  "cases": [
+    {
+      "error": "Stored UTF-8 bytes differ from the complete bound String",
+      "name": "embedded_nul_unicode",
+      "status": "FAIL"
+    },
+    {
+      "error": "Stored UTF-8 bytes differ from the complete bound String",
+      "name": "leading_nul",
+      "status": "FAIL"
+    },
+    {
+      "error": "Stored UTF-8 bytes differ from the complete bound String",
+      "name": "trailing_nul",
+      "status": "FAIL"
+    },
+    {
+      "error": "Stored UTF-8 bytes differ from the complete bound String",
+      "name": "multiple_nul",
+      "status": "FAIL"
+    },
+    {
+      "error": "Stored UTF-8 bytes differ from the complete bound String",
+      "name": "cached_statement_rebinding",
+      "status": "FAIL"
+    },
+    {
+      "error": "A bound exact query matched the prefix instead of the full value",
+      "name": "exact_predicate_keeps_nul_suffix_identity",
+      "status": "FAIL"
+    },
+    {
+      "error": "Stored UTF-8 bytes differ from the complete bound String",
+      "name": "committed_wal_value_survives_connection_reopen",
+      "status": "FAIL"
+    },
+    {
+      "error": "Truncation silently bypassed SQLite's complete-value length limit",
+      "name": "complete_length_limit_failure_and_cache_recovery",
+      "status": "FAIL"
+    },
+    {
+      "name": "legacy_empty_and_plain_unicode",
+      "status": "PASS"
+    },
+    {
+      "name": "sql_null_remains_distinct_from_empty_text",
+      "status": "PASS"
+    }
+  ],
+  "passed": 2,
+  "failed": 8,
+  "sqliteVersion": "3.54.0"
+}

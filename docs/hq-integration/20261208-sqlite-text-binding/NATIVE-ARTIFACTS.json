@@ -1,0 +1,144 @@
+{
+  "baseline01": {
+    "root": "/Users/m1/builds/otz-sqlite-text-binding-492f9042/build/sqlite-text-binding/baseline01/actual/owned-fixture-57888ddb-eb6a-4b93-ae6d-9d74a3a037a5",
+    "files": {
+      "RESULT.json": {
+        "bytes": 1830,
+        "sha256": "7bb04cd85235240f61828150d10b923d417eb4d9cff14026c5de3e3e188dced3"
+      },
+      "SQLiteMemoryStatusControl.o": {
+        "bytes": 632,
+        "sha256": "e6a27ff6e7c93083f73a06cf10bda1f26af9fef619f459a11fecd7507a17096c"
+      },
+      "cached.sqlite": {
+        "bytes": 8192,
+        "sha256": "0c73fa8166a30e3ba32b5bd3090f0ac554d1ade70e63f2d13f5b6ff4a64de78f"
+      },
+      "committed.sqlite": {
+        "bytes": 8192,
+        "sha256": "aa0600aae36bdd7bdded188cc50949e3206c53097493af0885980fc8c137bdb3"
+      },
+      "committed.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      "committed.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "embedded_nul_unicode.sqlite": {
+        "bytes": 8192,
+        "sha256": "1a5164ce34d20c2f4539899c57e5b28c170cad53fdbd619730b21911846dcd44"
+      },
+      "leading_nul.sqlite": {
+        "bytes": 8192,
+        "sha256": "2e1060692ded05ac392608bd80dd7356e441229b70821c4027a7d90f5eb03f41"
+      },
+      "legacy.sqlite": {
+        "bytes": 8192,
+        "sha256": "14022e7cc1daf90cd9486227ce817174279c3ce0fddc4009a6bf48fe0b491406"
+      },
+      "length-limit.sqlite": {
+        "bytes": 8192,
+        "sha256": "3e24e68bd369a86c2ceba90a642f2a6870fe7cff0cfe20560a2db200ee6b24c8"
+      },
+      "multiple_nul.sqlite": {
+        "bytes": 8192,
+        "sha256": "2e1060692ded05ac392608bd80dd7356e441229b70821c4027a7d90f5eb03f41"
+      },
+      "null.sqlite": {
+        "bytes": 8192,
+        "sha256": "f19c5e455be3305d56043d12f8d51798021310353af287f601dd3ad1bf89499f"
+      },
+      "predicate.sqlite": {
+        "bytes": 8192,
+        "sha256": "f41d41dca727468ddf4d0d0196827777bc42dd2492e7dc5f90556ce41f5f086d"
+      },
+      "source-oracles.json": {
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "sqlite-acceptance": {
+        "bytes": 213248,
+        "sha256": "115761c6e032794f08b1749d8cefd24b6930d9f82883e9db136c972e73fb75d7"
+      },
+      "trailing_nul.sqlite": {
+        "bytes": 8192,
+        "sha256": "1485c9612f17a2ed4f5b75f71439e9796aa0723a839002d82b9cde41887b1446"
+      }
+    },
+    "compileLogBytes": 0,
+    "controlCompileLogBytes": 0
+  },
+  "candidate01": {
+    "root": "/Users/m1/builds/otz-sqlite-text-binding-492f9042/build/sqlite-text-binding/candidate01/actual/owned-fixture-20d334a8-2f4a-43d6-ba87-66109d6c7707",
+    "files": {
+      "RESULT.json": {
+        "bytes": 1206,
+        "sha256": "c2a9cbef90147061648956664364bcb6d8432fa70897d17586a3bedec2824f03"
+      },
+      "SQLiteMemoryStatusControl.o": {
+        "bytes": 632,
+        "sha256": "e6a27ff6e7c93083f73a06cf10bda1f26af9fef619f459a11fecd7507a17096c"
+      },
+      "cached.sqlite": {
+        "bytes": 8192,
+        "sha256": "cb36a655d2d990ab9c627ac7b5cbdc408deec4d88f5f82e6a8100744b99cb109"
+      },
+      "committed.sqlite": {
+        "bytes": 8192,
+        "sha256": "232f6087bbaf9f1bfca48ed7d68170a35d21511c18ef798352156a856b738a15"
+      },
+      "committed.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+      },
+      "committed.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "embedded_nul_unicode.sqlite": {
+        "bytes": 8192,
+        "sha256": "4ecbe27f1e26e5631ec61d79092ba3c4c7f47f2cd13e35d8855fd12734c7608e"
+      },
+      "leading_nul.sqlite": {
+        "bytes": 8192,
+        "sha256": "5e0050d2fd7c236c9840437c0f07d5142dac8f38442b91349b390e68ece8da56"
+      },
+      "legacy.sqlite": {
+        "bytes": 8192,
+        "sha256": "14022e7cc1daf90cd9486227ce817174279c3ce0fddc4009a6bf48fe0b491406"
+      },
+      "length-limit.sqlite": {
+        "bytes": 8192,
+        "sha256": "3e24e68bd369a86c2ceba90a642f2a6870fe7cff0cfe20560a2db200ee6b24c8"
+      },
+      "multiple_nul.sqlite": {
+        "bytes": 8192,
+        "sha256": "6f5fc299b165606e8f56d1a0710453b741cec93dc7848703fa00b011a10c2e19"
+      },
+      "null.sqlite": {
+        "bytes": 8192,
+        "sha256": "f19c5e455be3305d56043d12f8d51798021310353af287f601dd3ad1bf89499f"
+      },
+      "predicate.sqlite": {
+        "bytes": 8192,
+        "sha256": "f41d41dca727468ddf4d0d0196827777bc42dd2492e7dc5f90556ce41f5f086d"
+      },
+      "source-oracles.json": {
+        "bytes": 3,
+        "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+      },
+      "sqlite-acceptance": {
+        "bytes": 213744,
+        "sha256": "502b14a0142b6807996b8cd32d5a1bfb14cc726d756150128b29e19f3c18e3c9"
+      },
+      "trailing_nul.sqlite": {
+        "bytes": 8192,
+        "sha256": "e066fe658ec79d14f1685a95a2106daf7febed4135df1ea875e6d73395a167f4"
+      }
+    },
+    "compileLogBytes": 0,
+    "controlCompileLogBytes": 0
+  }
+}
