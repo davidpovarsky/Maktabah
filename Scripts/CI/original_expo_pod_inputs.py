@@ -151,7 +151,12 @@ def prepare(root, hanlin_root, catalog_path, assets, admission_paths, hermes_tar
     with contextlib.redirect_stdout(io.StringIO()):
         native["verify"](catalog, assets)
         source = native["verify_installed_source"](catalog, hanlin_root, None, True)
-    require(source["sourceCommit"] == catalog["sourceCommit"], "Normalized catalog source differs")
+    # Original publication commits the catalog after the manufacturer commit.
+    # verify_installed_source authenticates every declared preparation input and
+    # returns the actual installed Git revision; that is the SDK gitlink owner.
+    require(source["sourceCommit"] == subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=hanlin_root, text=True).strip(),
+        "Original verified installed-source revision differs")
     records = {r["target"]: r for r in catalog["artifacts"]}
     frameworks = {name: validate_installed_framework(records[name], assets, hanlin_root, native)
                   for name in [*FRAMEWORKS, "ReactNativeHeaders"]}
@@ -165,7 +170,7 @@ def prepare(root, hanlin_root, catalog_path, assets, admission_paths, hermes_tar
         config = json.loads((root / admitted["admission_path"]).read_text())
         platform = config.get("platform", "iphonesimulator")
         require(platform in {"iphoneos", "iphonesimulator"}, "Unknown SDK platform")
-        require(admitted["hanlin_source"]["revision"] == catalog["sourceCommit"],
+        require(admitted["hanlin_source"]["revision"] == source["sourceCommit"],
                 "SDK and normalized native catalog use different Hanlin sources")
         require(all(name + ".framework" in admitted["dynamic_frameworks"] for name in FRAMEWORKS),
                 "The original SDK does not own the complete shared dynamic framework set")
@@ -224,7 +229,8 @@ def prepare(root, hanlin_root, catalog_path, assets, admission_paths, hermes_tar
     receipt = {"schema": SCHEMA, "applicationRoot": str(root), "applicationSource": subprocess.check_output(
         ["git", "rev-parse", "HEAD"], cwd=root, text=True).strip(), "normalizer": file_record(helper),
         "catalog": file_record(catalog_path), "hanlinRoot": str(hanlin_root),
-        "catalogSource": source, "catalogReleaseTag": catalog["releaseTag"],
+        "catalogSource": source, "catalogProducerSource": catalog["sourceCommit"],
+        "catalogReleaseTag": catalog["releaseTag"],
         "sdkAdmissions": admissions, "wholeFrameworkComparisons": comparisons,
         "archives": archive_records, "environment": environment, "originalJSIPodspec": file_record(original_jsi_spec),
         "jsiFacadeHelper": file_record(jsi_helper),
@@ -264,6 +270,7 @@ def verify(root, receipt_path):
     catalog = native["load_catalog"](Path(receipt["catalog"]["path"]))
     require(native["verify_installed_source"](catalog, hanlin_root, None, True) == receipt["catalogSource"],
             "Original native preparation source changed")
+    require(receipt["catalogProducerSource"] == catalog["sourceCommit"], "Original catalog producer changed")
     sdk = runpy.run_path(str(root / "Scripts/CI/hq-original-editor-distribution.py"))
     require(receipt["sdkAdmissions"], "No original SDK admission")
     expected_comparisons = {}
@@ -277,7 +284,8 @@ def verify(root, receipt_path):
         require(config_path.read_bytes() == subprocess.check_output(
             ["git", "show", "HEAD:" + admitted["admission_path"]], cwd=root), "Reviewed SDK input changed")
         config = json.loads(config_path.read_text())
-        require(admitted["hanlin_source"]["revision"] == catalog["sourceCommit"], "Shared Hanlin source changed")
+        require(admitted["hanlin_source"]["revision"] == receipt["catalogSource"]["sourceCommit"],
+                "Shared verified installed Hanlin source changed")
         sdk["require_unchanged"](root, admitted)
         platform = config.get("platform", "iphonesimulator")
         require(platform in {"iphoneos", "iphonesimulator"}, "Unsupported admitted SDK platform")

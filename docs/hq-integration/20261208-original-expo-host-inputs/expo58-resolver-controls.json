@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "originalResolverControls": {
+    "status": "ACTUAL_ORIGINAL_PRECOMPILED_PROJECT_ROOT_PASS",
+    "packages": [
+      "@expo/dom-webview",
+      "@expo/log-box",
+      "@react-native-google-signin/google-signin",
+      "expo",
+      "expo-asset",
+      "expo-constants",
+      "expo-file-system",
+      "expo-font",
+      "expo-keep-awake",
+      "expo-modules-core",
+      "expo-modules-jsi"
+    ],
+    "reactNativeProjectRoot": "/Users/m1/builds/otz-expo-cohort-475cf768/Vendor/SefariaMobile/Upstream",
+    "reactNativeDependencies": [
+      "@invertase/react-native-apple-authentication",
+      "@react-native-async-storage/async-storage",
+      "@react-native-clipboard/clipboard",
+      "@react-native-community/netinfo",
+      "@react-native-firebase/analytics",
+      "@react-native-firebase/app",
+      "@react-native-firebase/crashlytics",
+      "@react-native-firebase/remote-config",
+      "@react-native-google-signin/google-signin",
+      "expo",
+      "react-native-background-fetch",
+      "react-native-bootsplash",
+      "react-native-config",
+      "react-native-gesture-handler",
+      "react-native-haptic-feedback",
+      "react-native-inappbrowser-reborn",
+      "react-native-keychain",
+      "react-native-localization",
+      "react-native-render-html",
+      "react-native-safe-area-context",
+      "react-native-shake",
+      "react-native-sound-player",
+      "react-native-svg",
+      "react-native-version-number",
+      "react-native-webview",
+      "react-native-zip-archive"
+    ],
+    "originalWorkingDirectoryRestored": true,
+    "originalInvocationReused": true,
+    "nativeCompilation": false,
+    "SDKAdmission": false,
+    "adapterSHA256": "c3ec61907c168d90b75247ffa339957f2d987ee50ba2da971e4e40491ae9e484"
+  },
+  "reusedFocusedControls": {
+    "path": "host-pods-recovery-492f9042/provider-controls01/RESULT.json",
+    "sha256": "d3b6bd49fa2c051af2f8cd0a790ccefec6c601079495b5ee9bdc7f2405dac99f",
+    "count": 60,
+    "onlyPythonChangesAreExactASTEquivalentWhitespace": [
+      {
+        "path": "original_expo_provider_generation.py",
+        "beforeSHA256": "41cf6745bbf576d871514945431d47f905adc59661f0a3a171013aeb8290439c",
+        "afterSHA256": "7fd8458c9058be27617ed200cc93c81c14c6aa0c0b2ee5df45eea3c8b16417b0",
+        "ASTEqual": true
+      },
+      {
+        "path": "test_original_expo_provider_generation.py",
+        "beforeSHA256": "5b36e949067bc36feb32ce40d656bcf8b101d6876c9b9587e1752769ab554239",
+        "afterSHA256": "921c512606cb62b930ef050e62d1101ab2c70f768681eb25c81495b469d7bccb",
+        "ASTEqual": true
+      },
+      {
+        "path": "test-prepared-native-host-source.py",
+        "beforeSHA256": "1f9078f0e4f676b6e9f4e91c25f9d197c3758fcd7b17d7b4190fe50cf47c56a1",
+        "afterSHA256": "9f228a2e1d44c892b1567f9d65dd46ccfd097523dc9a54b5a936b737f0294b12",
+        "ASTEqual": true
+      }
+    ]
+  },
+  "actualOriginalSixTargetGeneration": "host-pods-recovery-492f9042/provider-original02/CAPTURE.json",
+  "sourceFiles": {
+    "Scripts/CI/original-expo-pods.rb": "c3ec61907c168d90b75247ffa339957f2d987ee50ba2da971e4e40491ae9e484",
+    "Scripts/CI/original_expo_provider_generation.py": "7fd8458c9058be27617ed200cc93c81c14c6aa0c0b2ee5df45eea3c8b16417b0",
+    "Scripts/CI/test_original_expo_provider_generation.py": "921c512606cb62b930ef050e62d1101ab2c70f768681eb25c81495b469d7bccb",
+    "Scripts/CI/test-prepared-native-host-source.py": "9f228a2e1d44c892b1567f9d65dd46ccfd097523dc9a54b5a936b737f0294b12"
+  },
+  "nativeCompilation": false,
+  "SDKAdmission": false
+}

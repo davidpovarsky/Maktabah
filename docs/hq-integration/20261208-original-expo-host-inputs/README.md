@@ -84,3 +84,45 @@ These checks do not constitute a full new SDK admission, app build, archive,
 runtime test, signature, or TestFlight upload. The next integration step is the
 actual admitted catalog/SDK input preparation followed by original pod install;
 the Expo provider generator must then be checked against its genuine new output.
+
+
+## Expo 58 provider source follow-up
+
+Actual original provider generation initially failed because Expo 58 looks up
+package.json from --project-root, while the original Ruby manager passed that
+option only to resolve. This brownfield Swift app keeps its original JS project
+in Vendor/SefariaMobile/Upstream. The host now forwards the already-declared
+projectRoot through the original manager base arguments; generator implementation,
+registry construction and target scripts remain original.
+
+All six original bootstrap and configure-script invocations then passed. The
+complete registry retains all eleven resolved packages, including DomWebView,
+LogBox, Core and JSI. Actual captured provider bytes differ only in the prescribed
+App Groups literal: the five product targets have their tracked groups, and the
+native test target has no invented entitlement. The verifier binds project root,
+target name, concrete iOS platform and tracked-or-absent Podfile properties.
+
+Forty-two provider controls and eighteen prepared-source controls passed,
+including six new project/target/platform/property substitution controls.
+The previous actual Expo54 fixture is retained; the new Expo58 fixture contains
+actual new generator outputs and preserves the prior observed PBX test structure.
+This source-generation capture does not claim a new dependency installation,
+SDK admission, native application build or new PBX integration. The actual SDK
+admission and full pod installation remain the next integration step.
+
+
+The original precompiled-module resolver also assumed the JS package root was
+the current Swift app directory. Its original invocation now runs temporarily
+in the declared upstream JS root and restores the app cwd. Actual original
+resolve and react-native-config calls passed with all eleven Expo packages and
+twenty-six React Native dependencies; no native cache was cleared or binary
+compiled for those controls. The sixty preceding controls were retained after
+only AST-equivalent final-newline normalization; before/after hashes are recorded.
+
+Original catalog publication uses two distinct source identities. The native
+manufacturer commit is catalog.sourceCommit; the original verify_installed_source
+returns the later installed publication revision after checking every declared
+preparation input. SDK Hanlin revision is bound to that verified installed source;
+the producer revision remains separately bound in the native input receipt.
+The complete catalog archives, installed source inputs and SDK framework bytes
+are still required and rechecked.

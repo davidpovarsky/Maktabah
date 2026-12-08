@@ -15,11 +15,12 @@ import subprocess
 
 SCHEMA = "otzaria.original-expo-target-provider-generation/1"
 # Exact observed original resolver output, not a set of optional modules.
-ORIGINAL_PACKAGES = ["@react-native-google-signin/google-signin", "expo", "expo-asset",
-                     "expo-constants", "expo-file-system", "expo-font", "expo-keep-awake"]
+ORIGINAL_PACKAGES = ["@expo/dom-webview", "@expo/log-box", "@react-native-google-signin/google-signin",
+                     "expo", "expo-asset", "expo-constants", "expo-file-system", "expo-font",
+                     "expo-keep-awake", "expo-modules-core", "expo-modules-jsi"]
 ORIGINAL_PRELUDE = "2d20a0a8a2f91e3d1cd9df15130c7bbd94397632eb3d1a53d5b1f64d1348721a"
 GENERATOR = "Vendor/SefariaMobile/Upstream/node_modules/expo-modules-autolinking/build/platforms/apple/apple.js"
-GENERATOR_SHA256 = "ad8961ad119d21b7d45a8a7ff54fc262e9cc8947c64fe7d1673750d22b95192e"
+GENERATOR_SHA256 = "569139f2b7f6f6308f2126c1c35f4d7212314dbb40455ab701e1d866af535e19"
 PREFIX = b'  public override func getAppCodeSignEntitlements() -> AppCodeSignEntitlements {\n    return AppCodeSignEntitlements.from(json: #"'
 SUFFIX = b'"#)\n  }\n'
 TARGETS = {"Maktabah-iOS", "Maktabah-iOSNativeTests", "MaktabahAction", "MaktabahShare",
@@ -101,12 +102,26 @@ def inputs(root, graph, member, source):
             "Original Expo entitlement generator implementation changed")
     argv = shlex.split(("with_node " + body.decode()).replace("\\\n", ""))
     react = str(root / "Vendor/SefariaMobile/Upstream")
+    properties_relative = "Podfile.properties.json"
+    properties_path = root / properties_relative
+    tracked_properties = subprocess.check_output(
+        ["git", "ls-tree", "-z", source, "--", properties_relative], cwd=root)
+    if tracked_properties:
+        properties = owned(root, properties_relative)
+        frozen = subprocess.check_output(["git", "show", source + ":" + properties_relative], cwd=root)
+        require(properties.read_bytes() == frozen and isinstance(json.loads(frozen), dict),
+                "Original Expo provider properties changed or are not an object")
+        properties_input = {"path": properties_relative, "sha256": digest(frozen)}
+    else:
+        require(not os.path.lexists(properties_path), "Untracked Expo provider properties are not admitted")
+        properties_input = {"path": properties_relative, "absent": True}
     command = ["with_node", "--no-warnings", "--eval", "require('expo/bin/autolinking')",
                "expo-modules-autolinking", "generate-modules-provider", react,
-               "--target", str(provider)]
+               "--project-root", react, "--target", str(provider), "--target-name", member["target"]]
     if entitlement is not None:
         command += ["--entitlement", str(root / entitlement)]
-    command += ["--app-root", react, "--platform", "apple", "--packages"]
+    command += ["--app-root", react, "--podfile-properties-file-path", str(properties_path),
+                "--platform", "apple", "--target-platform", "ios", "--packages"]
     require(argv[:len(command)] == command, "Original Expo command or target input changed")
     packages = argv[len(command):]
     require(packages == ORIGINAL_PACKAGES, "Original Expo package invocation changed")
@@ -131,6 +146,7 @@ def inputs(root, graph, member, source):
             "script_path": script_relative, "script_sha256": digest(raw), "prelude_sha256": digest(prelude),
             "argv": argv, "packages": packages,
             "generator": {"path": GENERATOR, "sha256": GENERATOR_SHA256},
+            "podfile_properties": properties_input,
             "entitlement_source": source_input,
             "prescribed_entitlements": prescribed}
 

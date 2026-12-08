@@ -7,10 +7,50 @@ require_relative 'original-expo-pod-projection'
 
 module MaktabahOriginalExpoPods
   INPUT_ENV = 'OTZARIA_ORIGINAL_EXPO_POD_INPUTS'.freeze
+
+  # Expo 58 reads package.json for provider generation as well as resolution.
+  # Its original manager passes projectRoot only to resolve. Keep the original
+  # generator and all of its arguments, adding the already-declared brownfield
+  # JS project root to both original provider commands.
+  module ProviderProjectRoot
+    def base_command_args
+      arguments = super
+      root = @options[:projectRoot]
+      return arguments if root.nil?
+      raise 'Original Expo provider already declares another project root' if arguments.include?('--project-root')
+      arguments + ['--project-root', root]
+    end
+  end
+
+  module PrecompiledProjectRoot
+    def invoke_autolinking(subcommand, platform:)
+      # The original precompiled resolver has no projectRoot parameter. Limit
+      # cwd to this unchanged original invocation and restore it afterwards.
+      Dir.chdir(MaktabahOriginalExpoPods.provider_project_root.to_s) { super }
+    end
+  end
   module_function
 
   def require!(condition, message)
     raise "Original Expo Pods: #{message}" unless condition
+  end
+
+  def provider_project_root
+    require!(@provider_project_root, 'Original Expo JS project root is not bound')
+    @provider_project_root
+  end
+
+  def install_provider_project_root!(root)
+    require!(defined?(Expo::AutolinkingManager), 'Original Expo provider manager is not loaded')
+    js_root = Pathname.new(root).realpath.join('Vendor/SefariaMobile/Upstream').realpath
+    require!(@provider_project_root.nil? || @provider_project_root == js_root,
+             'Another JS project already owns the original Expo resolver')
+    @provider_project_root = js_root
+    manager = Expo::AutolinkingManager
+    manager.prepend(ProviderProjectRoot) unless manager.ancestors.include?(ProviderProjectRoot)
+    require!(defined?(Expo::PrecompiledModules), 'Original Expo precompiled resolver is not loaded')
+    resolver = Expo::PrecompiledModules.singleton_class
+    resolver.prepend(PrecompiledProjectRoot) unless resolver.ancestors.include?(PrecompiledProjectRoot)
   end
 
   def configure!(root)
@@ -44,6 +84,7 @@ module MaktabahOriginalExpoPods
     @root, @receipt, @receipt_path = root, receipt, receipt_path
     @receipt_sha = Digest::SHA256.file(receipt_path).hexdigest
     MaktabahOriginalExpoPodProjection.install_original_generator_hooks!
+    install_provider_project_root!(root)
     receipt
   end
 
