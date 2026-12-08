@@ -1,0 +1,45 @@
+{
+  "actual_committed_identity_inputs": [
+    {
+      "configuration": "Debug",
+      "native_acceptance_in_this_test": false,
+      "path": "Scripts/CI/original-editor-split-debug-917570b6.inputs.json",
+      "platform": "iphonesimulator",
+      "sha256": "360b37d6e91fabba70641520fc50f0dbdf9a382a8ca56f57dc2e2f74d83da2a8",
+      "source": "1ca82370c75b8b94e6ea292c8a54c76c25ad3be3"
+    },
+    {
+      "configuration": "Release",
+      "native_acceptance_in_this_test": false,
+      "path": "Scripts/CI/original-editor-split-release-device-917570b6.inputs.json",
+      "platform": "iphoneos",
+      "sha256": "aa36da5942113f847d7675580b489f5ad0fb77a6961979cb17707ee0445989f5",
+      "source": "1ca82370c75b8b94e6ea292c8a54c76c25ad3be3"
+    }
+  ],
+  "base": "e7441fbebbcd67b55ee51d3ef0ca0a5a1d924d2f",
+  "base_module_sha256": "0811d564fa6027d5d0482f14add72bb2dd9c297002b5d41cb69f020a32ac4b68",
+  "candidate_module_sha256": "facd8ff4aed33bfbb70f43d3e4dc624e6b08a9d2b81a2344ef8c1523c2f9aaf3",
+  "errors": 0,
+  "failures": 0,
+  "native_executions": 0,
+  "observations": [
+    {
+      "after": "ACCEPTS_DISTINCT_CONFIGURATION_PLATFORM",
+      "before": "REJECTS_3_VARIANTS",
+      "case": "old_actual_platform_guard",
+      "release_simulator": "UNQUALIFIED_CONTROL_FIXTURE_ONLY"
+    }
+  ],
+  "previous_receipts_modified": false,
+  "python": "3.12.16 (main, Oct 25 2026, 18:24:37) [Clang 21.0.0 (clang-2100.3.34.2)]",
+  "release_simulator_input": "ABSENT_UNREGISTERED_EXPLICIT_SYNTHETIC_IDENTITY_ONLY",
+  "schema": "otzaria.original-expo-multivariant-source-controls/1",
+  "scope": "EXACT_PRODUCTION_CONTRACT_BLOCKS_ONLY_NO_NATIVE_OR_SDK_ADMISSION",
+  "sdk_admission_executions": 0,
+  "source": "e7441fbebbcd67b55ee51d3ef0ca0a5a1d924d2f",
+  "state": "PASS",
+  "test_sha256": "90a8d7505183733677d7262de69bf323bac93111ab1007910f142c3af56a3c08",
+  "tests_run": 7,
+  "whole_native_inventory_validation_executions": 0
+}

@@ -1,0 +1,12 @@
+test_duplicate_variant_is_refused_even_with_distinct_admission_hash (__main__.ContractControls.test_duplicate_variant_is_refused_even_with_distinct_admission_hash) ... ok
+test_exact_admission_identity_keeps_all_27_comparisons (__main__.ContractControls.test_exact_admission_identity_keeps_all_27_comparisons) ... ok
+test_original_admission_static_owner_and_catalog_functions_are_unchanged (__main__.ContractControls.test_original_admission_static_owner_and_catalog_functions_are_unchanged) ... ok
+test_original_framework_path_and_full_inventory_guards_are_retained (__main__.ContractControls.test_original_framework_path_and_full_inventory_guards_are_retained) ... ok
+test_original_platform_collision_and_actual_new_variant_guard (__main__.ContractControls.test_original_platform_collision_and_actual_new_variant_guard) ... ok
+test_unknown_configuration_or_unqualified_device_debug_is_refused (__main__.ContractControls.test_unknown_configuration_or_unqualified_device_debug_is_refused) ... ok
+test_wrong_admission_configuration_platform_or_framework_is_refused (__main__.ContractControls.test_wrong_admission_configuration_platform_or_framework_is_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.009s
+
+OK
