@@ -8,7 +8,7 @@ require 'pathname'
 require 'time'
 
 module MaktabahSystemNativeSources
-  MANIFEST = 'Vendor/SefariaMobile/Integration/Patches/native-extension-compatibility-v2.json'.freeze
+  MANIFEST = 'Vendor/SefariaMobile/Integration/Patches/native-extension-compatibility-expo58-host-v3.json'.freeze
   OUTPUT = 'Pods/MaktabahSystemSources'.freeze
   PHASE = '[Maktabah] Verify Original Native Sources'.freeze
 

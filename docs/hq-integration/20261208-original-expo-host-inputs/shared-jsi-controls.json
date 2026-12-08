@@ -1,0 +1,26 @@
+{
+  "schema": "hanlin.original-jsi-pod-input-controls/1",
+  "status": "PASS",
+  "checks": [
+    "original JSI metadata dependencies and platform constraints preserved",
+    "original vendored JSI consumes authenticated file archive",
+    "repeat identical input is idempotent",
+    "changed archive is refused",
+    "changed original podspec is refused",
+    "real Podfile changes only JSI external source",
+    "original staging symlink alias resolves to exact admitted producer",
+    "different existing native source tree refused",
+    "another JSI producer is refused",
+    "actual CocoaPods target consumes complete genuine three-architecture framework",
+    "original Expo stub hook now verifies genuine input without mutation",
+    "duplicate native JSI ownership refused",
+    "modified installed native metadata refused",
+    "second JSI native compiler refused"
+  ],
+  "count": 14,
+  "cocoapods": "1.17.0",
+  "helperSHA256": "79919bbb6327052e926a92dad96b3c1621d6f1327d37a7eca85575afe91649d3",
+  "sourceNativeInventorySHA256": "a417b3e40d77f9354bfee05a8b0f8b73bc35cf1854ce285d64142f46dadfc539",
+  "actualNativeCompiled": false,
+  "originalNativeProductModified": false
+}

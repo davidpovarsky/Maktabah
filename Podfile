@@ -1,5 +1,6 @@
 require_relative 'Scripts/CI/system-extension-pods'
 require_relative 'Scripts/CI/glog-textual-headers'
+require_relative 'Scripts/CI/original-expo-pods'
 
 ENV['RCT_NEW_ARCH_ENABLED'] = '1'
 
@@ -12,6 +13,9 @@ require Pod::Executable.execute_command('node', ['-p',
     "react-native/scripts/react_native_pods.rb",
     {paths: [process.argv[1]]},
   )', upstream_dir]).strip
+
+# Use the exact native cohort authenticated by the original SDK/catalog route.
+MaktabahOriginalExpoPods.configure!(__dir__)
 
 min_ios_version_supported = '18.0'
 platform :ios, min_ios_version_supported
@@ -77,6 +81,10 @@ target 'Maktabah-iOS' do
   end
 end
 
+pre_install do |installer|
+  MaktabahOriginalExpoPods.pre_install!(installer)
+end
+
 post_install do |installer|
   rn_rel_path = 'Vendor/SefariaMobile/Upstream/node_modules/react-native'
 
@@ -118,6 +126,7 @@ post_install do |installer|
       end
     end
   end
+  MaktabahOriginalExpoPods.post_install!(installer)
   MaktabahSystemNativeSources.install!(installer, __dir__)
   MaktabahSystemAuthPods.install!(installer, __dir__)
   installer.pods_project.save

@@ -1,0 +1,14 @@
+{
+  "status": "HOST_NATIVE_INPUT_ADAPTER_CONTROLS_PASS",
+  "pythonNegativeControls": 6,
+  "actualOriginalPodfileMissingSDKRefused": true,
+  "fullSDKAdmission": false,
+  "nativeCompilation": false,
+  "frameworkBytesModified": false,
+  "sourceFiles": {
+    "Scripts/CI/original_expo_pod_inputs.py": "ce1552b120ca1e45613c7cdbeb99a646caccc264b19961be775f1c8679bd8921",
+    "Scripts/CI/original-expo-pods.rb": "66e01b0fa2906dba01badb7075fff58d68a68d0711d9acd21758a5bf94c554cf",
+    "Podfile": "097f03edc6f1b722882dd5e2ef2bc781074d0a8aeae406f1b87e3f930d49a4b6",
+    "Scripts/CI/system-extension-native-sources.rb": "bc68c5b68713a2dd96f8438f7d129ba41f472505c6143784da1ceae2fa8d726b"
+  }
+}
