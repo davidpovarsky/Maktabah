@@ -1,47 +1,67 @@
 {
-  "application_source_sha": "d95ce32d90df163474f9e4c2a3fed22ef57e2242",
+  "application_source_sha": "2baa442971c582104093e3d5540dd2c94057d64f",
   "application_trees": {
     "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-    "Source": "3f9c52997c8183bebb57947249823f10a725b708",
-    "Vendor": "040e49d5e20669b7bef30f9c7508275c3141759d"
+    "Source": "353f18f0fae20d77c1b507cc8e89272313d23d35",
+    "Vendor": "7da671708ff77986e5924bcea7f22caf08264644"
   },
-  "complete_product_delta_count": 641,
-  "manifest_sha256": "b8beec69a764cd631bbb3be2e189c61f48148af6a0714ccede924d509ec49268",
+  "complete_product_delta_count": 644,
+  "manifest_sha256": "953cdc023f34defbf6a85bc5fcda9c21f44e927494b98419f71bb2b6772d0801",
   "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
   "native_ui_executed": 0,
   "phase": "R5",
   "profiles": {
     "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
-      "added_provenance_inputs": [],
-      "bytes": 42100,
-      "execution_input_count": 185,
-      "sha256": "59f67e8a6409600df948cad520c6303239085a43c8c340d9384461976db4b5a6"
+      "added_provenance_inputs": [
+        "Scripts/CI/reviewed_current_native15_vendor.py",
+        "Scripts/CI/reviewed-current-native15-vendor.inputs.json",
+        "docs/hq-integration/20261208-native15-source/INSTALL-INVENTORY.json",
+        "Scripts/CI/original_editor_split_admission.py",
+        "Scripts/CI/local-application-sdk-ownership-review-917570b6.json",
+        "Scripts/CI/original-editor-hanlin-application-source-split-debug-917570b6.inputs.json",
+        "Scripts/CI/original-editor-split-debug-917570b6.inputs.json",
+        "Scripts/CI/original-editor-split-debug-917570b6.provenance.json"
+      ],
+      "bytes": 43738,
+      "execution_input_count": 193,
+      "sha256": "6f4994490ab88944ff651963c8c15fe3f2aa37fd2662ecb97b08ec50b7aad1c1"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
-      "added_provenance_inputs": [],
-      "bytes": 46546,
-      "execution_input_count": 207,
-      "sha256": "aee6c026b80b25f2b6fc92b2f071c2e7e80a69fae2d6bd5bf3bc34158acc082e"
+      "added_provenance_inputs": [
+        "Scripts/CI/reviewed_current_native15_vendor.py",
+        "Scripts/CI/reviewed-current-native15-vendor.inputs.json",
+        "docs/hq-integration/20261208-native15-source/INSTALL-INVENTORY.json",
+        "Scripts/CI/original_editor_split_admission.py",
+        "Scripts/CI/local-application-sdk-ownership-review-917570b6.json",
+        "Scripts/CI/original-editor-hanlin-application-source-split-debug-917570b6.inputs.json",
+        "Scripts/CI/original-editor-split-debug-917570b6.inputs.json",
+        "Scripts/CI/original-editor-split-debug-917570b6.provenance.json"
+      ],
+      "bytes": 48184,
+      "execution_input_count": 215,
+      "sha256": "d65ec3ea8b986a24ba431b35c0b9d3c8c28852a8d414bbe7f70d1688871bb755"
     }
   },
   "review": {
-    "application_source_sha": "d95ce32d90df163474f9e4c2a3fed22ef57e2242",
+    "application_source_sha": "2baa442971c582104093e3d5540dd2c94057d64f",
     "application_trees": {
       "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
       "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-      "Source": "3f9c52997c8183bebb57947249823f10a725b708",
-      "Vendor": "040e49d5e20669b7bef30f9c7508275c3141759d"
+      "Source": "353f18f0fae20d77c1b507cc8e89272313d23d35",
+      "Vendor": "7da671708ff77986e5924bcea7f22caf08264644"
     },
     "build_input_updates": {},
     "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
     "new_components": {
-      "release_local_debug_source_f35fdf2e17b4": "f35fdf2e17b482a3d3a48502bbeaaa5f77d40059",
-      "release_original_namespace_49f107bfcbaa": "49f107bfcbaab2007eb7f1925fb96f658c35baaf",
-      "release_shared_sdk_binding_d95ce32d90df": "d95ce32d90df163474f9e4c2a3fed22ef57e2242"
+      "recovery_complete_utf8_sqlite": "3deca125d0bccb5feb0bb8a27c32187fa07eb40c",
+      "recovery_expo58_original_host": "b171e7da19617f706bfea6800aa7181c6fa70d3b",
+      "recovery_original_native15_284b": "290fdd755bd53ff104da1db6d6ba2b0e5177f108",
+      "recovery_original_sefaria_cb649": "6567494e91280ca8a3e397f04e325963961e039a",
+      "recovery_provider_download_cancellation": "331ca252c47d4541cb750c6f14b0eb22adb8141d"
     },
     "phase": "R5",
-    "previous_manifest_sha256": "4fa819edb1450382dd29143860ee8ce655aa1e7c9dd52d7e589c2486cc68e029",
+    "previous_manifest_sha256": "b8beec69a764cd631bbb3be2e189c61f48148af6a0714ccede924d509ec49268",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -159,137 +179,255 @@
       "docs/hq-integration/20261205-sdk15-published-intake/README.md",
       "docs/hq-integration/20261205-sdk15-published-intake/SOURCE-CONTRACT.json",
       "docs/hq-integration/20261205-sdk15-published-intake/WIDGET-SUPPORT-QUALIFICATION.json",
+      "Scripts/CI/reviewed_current_native15_vendor.py",
+      "Scripts/CI/reviewed-current-native15-vendor.inputs.json",
+      "docs/hq-integration/20261208-native15-source/INSTALL-INVENTORY.json",
       "Scripts/CI/reviewed_selected15_overlay.py",
-      "Scripts/CI/reviewed-selected15-overlay.inputs.json"
+      "Scripts/CI/reviewed-selected15-overlay.inputs.json",
+      "Scripts/CI/original_editor_split_admission.py",
+      "Scripts/CI/local-application-sdk-ownership-review-917570b6.json",
+      "Scripts/CI/original-editor-hanlin-application-source-split-debug-917570b6.inputs.json",
+      "Scripts/CI/original-editor-split-debug-917570b6.inputs.json",
+      "Scripts/CI/original-editor-split-debug-917570b6.provenance.json"
     ],
-    "project_review_scope": "Exact accepted original namespace relocation plus local Debug observer bootstrap. Four Swift files retain their complete original bytes and all PBX source-phase memberships; only six file reference paths and current source-list path literals change. Package.swift changes only three component production-source strings; the default app graph and four original SPM-only source owners remain identical. Its single new manifest digest was independently reviewed; predicates and ownership maps are unchanged. All seven provider-object pins are unchanged, so the genuine 92ae provider derivation remains applicable. Original historical receipts, SDK gates, 118 ordered source provenance inputs, native/UI test trees and complete Vendor source remain retained. The three local Debug compatibility files require genuine schema3 local provenance, complete local receipt closure and a real successful same-HEAD HQ with prepared source proof; hosted behavior remains. 38 policy controls and the actual original project ownership gate passed; single-byte and component-environment inverse refusals remain. No previous compile, component receipt, native UI or distribution acceptance is relabelled. Original preparation must bind the six metadata files once and regenerate Pods/Expo from the changed canonical project while preserving valid caches and physical DerivedData. Historical annotation packet/reconstruction limitations are preserved, not requalified. The genuine original application-source API rebind is admitted as current metadata only. Its complete prepared Hanlin proof and original producer binding remain unchanged. The source contract changes only the authenticated vendorReview manifest/digest, and Debug admission changes only that contract digest. The current ownership review updates its exact admission raw/canonical digest and source-contract digest; its helper changes only the reviewed digest literal. Producer, SDK archive, ABI, qualification, ownership, compiled controller, postbuild controller and binary identities are retained verbatim. All 19 original ownership controls passed, with exact current binding accepted and stale prior binding refused; explicit fake symbol boundaries grant no native credit. All four raw input paths already belong to both original execution profiles and must receive their true final source digests from the unchanged six-file preparer. build_input_updates remains empty; no SDK identity is encoded there. The prior ownership review is retained in evidence and Git history.",
+    "project_review_scope": "The committed Xcode project and original UI/native test trees are unchanged from d95. The original complete targets and standalone-engine-test exclusion remain intact. This phase binds current source and genuine SDK selection only; all current native acceptance remains required.",
     "reviewed_native_test_delta": [],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 1057995,
+          "bytes": 1390,
           "kind": "blob",
           "mode": "100644",
-          "object": "68aa86e13519d6bcca20246cf625aee30c79a77f",
-          "sha256": "24366d1145b29c13c86ef0559ae48058902a45d26a5acf66affa1e8e904c093d"
+          "object": "cf2341cca0532c816bc8911bf767f71ebecd6f4a",
+          "sha256": "bcfc6ed887589387cb6404a0f9bb71c0673187be5b56ef1e7a8add14bd19fe18"
         },
         "before": {
-          "bytes": 1057857,
+          "bytes": 1251,
           "kind": "blob",
           "mode": "100644",
-          "object": "e3f6d34ee6aa9f4f2a39ef54bf42a3b8fcd27723",
-          "sha256": "7ab0767a5a351e6bcbfa3e03afd0d40ca5f0e49d11e291597b0b08675159694b"
+          "object": "66ee6cb29433c766aec9e84c2e4de3aebea93ec0",
+          "sha256": "ace914a40322dd9b38dc78f24912e9b7136165023bf8494ca2de0759e11a580b"
         },
-        "component": "release_original_namespace_49f107bfcbaa",
-        "path": "Maktabah.xcodeproj/project.pbxproj",
-        "reason": "Six PBXFileReference path fields only; all 3,986 object identities and all other object fields, build IDs, phases and target memberships are unchanged."
+        "component": "recovery_original_sefaria_cb649",
+        "path": "Source/ChavrusaText/ThirdPartyNotices/NOTICE.txt",
+        "reason": "Retain the integrated original Sefaria successor cb649, exact native/JS readiness identity, original storage path binding and locked Expo58 source cohort; no runtime credit."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 324,
+          "bytes": 30263,
           "kind": "blob",
           "mode": "100644",
-          "object": "38c69e03f863999fa937609fb0c478ddb38be953",
-          "sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213"
-        },
-        "before": null,
-        "component": "release_original_namespace_49f107bfcbaa",
-        "path": "Source/ChavrusaText/SharedOriginal/Collections/Array+Chunked.swift",
-        "reason": "Byte-identical original Swift unit relocated into the permitted application namespace; exact Git bytes, PBX identifiers and all actual source-phase memberships are preserved."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 1536,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "b14e63eff8865b03d44f56e55165dbc148f572be",
-          "sha256": "d1de2b91325e373239ef74be6f61ea731e92f8d8734b9433aa4eb2da4c2b1aa9"
-        },
-        "before": null,
-        "component": "release_original_namespace_49f107bfcbaa",
-        "path": "Source/ChavrusaText/SharedOriginal/Configuration/ReusableFunc+Alerts.swift",
-        "reason": "Byte-identical original Swift unit relocated into the permitted application namespace; exact Git bytes, PBX identifiers and all actual source-phase memberships are preserved."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 1110,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "1fdac52a6cf28878c6491591d63ea4a5268c0e7d",
-          "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb"
-        },
-        "before": null,
-        "component": "release_original_namespace_49f107bfcbaa",
-        "path": "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift",
-        "reason": "Byte-identical original Swift unit relocated into the permitted application namespace; exact Git bytes, PBX identifiers and all actual source-phase memberships are preserved."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 2395,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "5c5330f4b64a55e29a8d05ad200e1945653706d6",
-          "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
-        },
-        "before": null,
-        "component": "release_original_namespace_49f107bfcbaa",
-        "path": "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
-        "reason": "Byte-identical original Swift unit relocated into the permitted application namespace; exact Git bytes, PBX identifiers and all actual source-phase memberships are preserved."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 8744,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "1c267048d0137b3f7436ef34bbcd98bf58103445",
-          "sha256": "1f026ee9f76c8917f103645e033a2d4c10b9fff28dd182f8ae1e88655b295d1e"
+          "object": "ede7b0ba1553ddf7a68791a96dad27c43c91a5cd",
+          "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
         },
         "before": {
-          "bytes": 8675,
+          "bytes": 29975,
           "kind": "blob",
           "mode": "100644",
-          "object": "b6d5885018aabbb1ad8193ea49a51883d7ab2fac",
-          "sha256": "1479d7957156dd91245320210d0002bf744243101bc59f9ba01969abd93a5754"
+          "object": "7bd1fc49843361b0da4a925b4a09463440f48501",
+          "sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171"
         },
-        "component": "release_original_namespace_49f107bfcbaa",
-        "path": "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt",
-        "reason": "Replace only moved source path literals in the original engine/target ownership contract; all source inventory and membership semantics are preserved."
+        "component": "recovery_complete_utf8_sqlite",
+        "path": "Source/Core/Database/SQLiteDatabase.swift",
+        "reason": "Adopt the reviewed original SQLite binder correction preserving complete UTF-8 values, including embedded NUL, with original prepared-statement ownership unchanged."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 27209,
+          "bytes": 8319,
           "kind": "blob",
           "mode": "100644",
-          "object": "3d48ad3eba15ddfa802476ea87c29b7194b64eca",
-          "sha256": "ce7fc0cbef2870b56c9b62a99dd73da732cbc7dd68d56f204acd26433128774b"
+          "object": "c627919fdcfaeecd4015e06683476b684cca29f3",
+          "sha256": "a95ad187acb395c991cf192ec1916b7dbec895da2a416cee653b3dd834e8b4b8"
         },
         "before": {
-          "bytes": 27140,
+          "bytes": 8147,
           "kind": "blob",
           "mode": "100644",
-          "object": "86159861394f4eaf2205c20e5aafcc49ede077a3",
-          "sha256": "0e98c691bff642e0b119cea95285bb3fa92d825275b2efc4efb80059344a5c72"
+          "object": "f7eb760f1153444216e465f61f6498b9b3d587b5",
+          "sha256": "64fe6cb31e6868efd42d86efb29c71affbe72e4442c83cabec3e66f934c8f952"
         },
-        "component": "release_original_namespace_49f107bfcbaa",
-        "path": "Source/ChavrusaText/SystemIntegration/Targets/targets.json",
-        "reason": "Replace only moved source path literals in the original engine/target ownership contract; all source inventory and membership semantics are preserved."
+        "component": "recovery_provider_download_cancellation",
+        "path": "Source/Features/Library/ViewModel/Extensions/BulkActionLibrary.swift",
+        "reason": "Adopt the reviewed original provider cancellation correction treating URLError.cancelled as cancellation without replacing the downloader or provider."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 3692,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "fad1990b33c0d7a57757c222d25ca94c8fb25cba",
+          "sha256": "76991d24b91e67398e33b85fa5fa10e17a3ac3d7b6ee0b60a8c245910867adaa"
+        },
+        "before": {
+          "bytes": 3692,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a9119e512fa74e91d6b3180e602c593594a52ec0",
+          "sha256": "bc4a74148bcaf44cea5869f147fffae5434474b95fba6a59bf2443d3462d293a"
+        },
+        "component": "recovery_original_sefaria_cb649",
+        "path": "Source/SefariaEmbedded/UI/SefariaEmbeddedSurfaceContract.swift",
+        "reason": "Retain the integrated original Sefaria successor cb649, exact native/JS readiness identity, original storage path binding and locked Expo58 source cohort; no runtime credit."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "kind": "commit",
+          "mode": "160000",
+          "object": "284b54803ab9708526cb19afcd5b89f36b72b141"
+        },
+        "before": {
+          "kind": "commit",
+          "mode": "160000",
+          "object": "50b69740252c519d46a46ec0e766b17cf25c8064"
+        },
+        "component": "recovery_original_native15_284b",
+        "path": "Vendor/HanlinSDK",
+        "reason": "Adopt the authentic complete published Hanlin native15 source284b and unchanged original qualified c5fed3 contract; actual physical source proof remains b3116d and confers no host runtime acceptance."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 6040,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "deb6f390881688b5940a3b97c94dece3205b17fa",
+          "sha256": "89887afc52b4da10c988ee52f91599a4336d4ec9f12acc6170eb994d3dc7792b"
+        },
+        "before": {
+          "bytes": 6040,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "1696c674ee90e548100eff1cb76578220a0dcecf",
+          "sha256": "820c85afc039a3847cad855ab4c630f1acf18978feecc379999bd259c8508a82"
+        },
+        "component": "recovery_original_sefaria_cb649",
+        "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js",
+        "reason": "Retain the integrated original Sefaria successor cb649, exact native/JS readiness identity, original storage path binding and locked Expo58 source cohort; no runtime credit."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 11442,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "63d0e7168248f6c1e2421d3f0700afc49dfae050",
+          "sha256": "03f1f1e08bf70c3596d8b27012d10422ecc9fdc8e05e5da69966e94966c1d6ca"
+        },
+        "before": {
+          "bytes": 11442,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "c026f8c43ecef9235ba625c493989db3d577f071",
+          "sha256": "6b8029cd72fa1c5a60ca764e8b2fef8b8e4f6370939e243bf1ce3e984080befc"
+        },
+        "component": "recovery_original_sefaria_cb649",
+        "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurfaceRegistry.js",
+        "reason": "Retain the integrated original Sefaria successor cb649, exact native/JS readiness identity, original storage path binding and locked Expo58 source cohort; no runtime credit."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 5581,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "f79d06aaf6da0706cc5db0cfefa251324eb8d851",
+          "sha256": "3b8ee1e7bcb8610acdaf271014d41ed39b33c4738c68b721be19ed1809d8c49e"
+        },
+        "before": {
+          "bytes": 5581,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "7302ff4301257252d673ccdc5c1911ada387845b",
+          "sha256": "b01de08ee3609c911729a014473a1a86acd2154074e123fef10c516fa184b650"
+        },
+        "component": "recovery_original_sefaria_cb649",
+        "path": "Vendor/SefariaMobile/Integration/Patches/native-extension-auth-v1.json",
+        "reason": "Retain the integrated original Sefaria successor cb649, exact native/JS readiness identity, original storage path binding and locked Expo58 source cohort; no runtime credit."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 8310,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "582cb02a9a3567f00db3822c81e63488ea668668",
+          "sha256": "725f0fb209ab9f5b55ab012e4a9360424d06d1d881a75553582acb1579ac696f"
+        },
+        "before": null,
+        "component": "recovery_expo58_original_host",
+        "path": "Vendor/SefariaMobile/Integration/Patches/native-extension-compatibility-expo58-host-v3.json",
+        "reason": "Retain the reviewed original Expo58 native extension overlay with exact genuine package/source fingerprints and original extension-aware provider APIs."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 2556,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "baec51d73191cf2eeff65c0857c879c4fbb61d3c",
+          "sha256": "a1555ae576dd9cd0aebc7758a1f0937c566cf5ef654d78051bd11a4a04fd9fea"
+        },
+        "before": {
+          "bytes": 2556,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "90ec5a7be63f0d2e97f6d1cda4382201a915c39a",
+          "sha256": "6bacfd778199941b0a3a72880c0b68d51ccfe1187e03ac5f1db9d6ba573ac034"
+        },
+        "component": "recovery_original_sefaria_cb649",
+        "path": "Vendor/SefariaMobile/Integration/Patches/original-storage-paths-v1.json",
+        "reason": "Retain the integrated original Sefaria successor cb649, exact native/JS readiness identity, original storage path binding and locked Expo58 source cohort; no runtime credit."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 2237,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "5e37117d4ad73df1816404f26dc43e7d263bf566",
+          "sha256": "591ea674504ea45740c0cbcf751bcfeaf3e807498b7ed64149cfaacfc7479ba5"
+        },
+        "before": {
+          "bytes": 2237,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "2af0c9122f60bfece0d147ccce6c077cb8e92ac5",
+          "sha256": "6f5a1bf84942d0bf0e226cbd27636f9dd276729832ff345e3b45e97885937471"
+        },
+        "component": "recovery_original_sefaria_cb649",
+        "path": "Vendor/SefariaMobile/Integration/Transformers/original-storage-patch.js",
+        "reason": "Retain the integrated original Sefaria successor cb649, exact native/JS readiness identity, original storage path binding and locked Expo58 source cohort; no runtime credit."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "kind": "commit",
+          "mode": "160000",
+          "object": "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f"
+        },
+        "before": {
+          "kind": "commit",
+          "mode": "160000",
+          "object": "2fd173a5a3bd32d94a9ba1222e4e32a37f6bd23c"
+        },
+        "component": "recovery_original_sefaria_cb649",
+        "path": "Vendor/SefariaMobile/Upstream",
+        "reason": "Retain the integrated original Sefaria successor cb649, exact native/JS readiness identity, original storage path binding and locked Expo58 source cohort; no runtime credit."
       }
     ],
     "reviewed_vendor_source": {
-      "manifest": "Scripts/CI/reviewed-selected15-overlay.inputs.json",
-      "sha256": "e994a58a5433f370bc7851e5f57738c90b7b4e9cf77636c5acc924ab210175d4"
+      "manifest": "Scripts/CI/reviewed-current-native15-vendor.inputs.json",
+      "sha256": "3c919a8bbe465a78fd8cdd930ad9cd08d5018d8f513915ac915a222eb5025885"
     },
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "0929e825e52423f50a32d7a16dfdcec35f0eb3eb9807c90f8a97baef2189278c",
+  "separate_review_sha256": "92dbedfa2d2e8b882f7cc2842614693886b636047c705e70dea1cc5508744b56",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
