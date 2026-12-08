@@ -581,7 +581,7 @@ def run_feature(args):
         before = transfer["verify_products"](ROOT, handoff)
     # verify_products returns its diagnostic receipt; retain the full actual
     # inventory as well so the consumer can compare every admitted product.
-    actual_products = transfer["product_inventory"](ROOT)
+    actual_products = gate.local_product_inventory(ROOT) if local else transfer["product_inventory"](ROOT)
     gate.require(actual_products == (parent["products"] if local else handoff["products"]), "Original products differ")
     result = {"schema": gate.SCHEMA, "status": "FAIL", "source": source, "started_at": now(),
               "products_before": actual_products, "original_product_verification": before, "executions": {}}
@@ -650,7 +650,7 @@ def run_feature(args):
         result["executions"]["iphone"] = execute("iphone", phone, runs["ui"], gate.PHONE, package["oracle"])
         if not local:
             transfer["verify_products"](ROOT, handoff)
-        result["products_after"] = transfer["product_inventory"](ROOT)
+        result["products_after"] = gate.local_product_inventory(ROOT) if local else transfer["product_inventory"](ROOT)
         gate.require(result["products_after"] == actual_products, "Study changed the original complete product inventory")
         result.update(status="NATIVE_EXECUTION_PASS_PENDING_LOCAL_SEAL" if local else "NATIVE_EXECUTION_PASS_PENDING_ARTIFACT",
                       completed_at=now())
