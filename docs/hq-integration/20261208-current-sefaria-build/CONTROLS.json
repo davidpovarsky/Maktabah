@@ -1,0 +1,15 @@
+{
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "/Users/m1/builds/otz-current-source-metadata-492f9042/Scripts/CI/test_current_sefaria_build_binding.py"
+  ],
+  "exit_code": 0,
+  "finished": "2026-12-08T20:26:03.474767+00:00",
+  "schema": "otzaria.current-sefaria-binding-controls/1",
+  "scope": "FOCUSED_BUILD_INPUT_FIXTURES_AND_EXACT_PREPARER_INVERSE_NOT_NATIVE_ACCEPTANCE",
+  "source": "29fe0982a1c2976b2456b0ad603d11053d63fc26",
+  "started": "2026-12-08T20:26:02.361794+00:00",
+  "stderr_sha256": "d02003392056312f8b52674ead94961253549ab128cc279f6d9d011b445a71a9",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+}

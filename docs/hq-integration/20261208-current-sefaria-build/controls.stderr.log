@@ -1,0 +1,13 @@
+test_current_pin_retains_original_build_predicates (__main__.CurrentSefariaBinding.test_current_pin_retains_original_build_predicates) ... ok
+test_current_review_and_original_helpers_preserved (__main__.CurrentSefariaBinding.test_current_review_and_original_helpers_preserved) ... ok
+test_exact_original_inverse_and_actual_controller (__main__.CurrentSefariaBinding.test_exact_original_inverse_and_actual_controller) ... ok
+test_forged_resource_proof_rejected (__main__.CurrentSefariaBinding.test_forged_resource_proof_rejected) ... ok
+test_old_pin_cannot_admit_current_source (__main__.CurrentSefariaBinding.test_old_pin_cannot_admit_current_source) ... ok
+test_other_original_artifact_contract_rejected (__main__.CurrentSefariaBinding.test_other_original_artifact_contract_rejected) ... ok
+test_resource_byte_contract_rejected (__main__.CurrentSefariaBinding.test_resource_byte_contract_rejected) ... ok
+test_unreviewed_new_pin_rejected (__main__.CurrentSefariaBinding.test_unreviewed_new_pin_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.835s
+
+OK
