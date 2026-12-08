@@ -1,0 +1,13 @@
+{
+  "after_sha256": "54d8a16435d3829b0571b860e6a794779b2d17a21ddd146e110a85aff65a61b0",
+  "assertions": 16,
+  "at": "2026-12-08T23:36:30.656628+00:00",
+  "before_sha256": "c96ad9dfb9ea4edae8d92b2101f755ba817ae4f1a2dc4b4ab3f0222559949827",
+  "errors_propagate_to_original_throwing_entry": true,
+  "inverse_preserves_every_original_statement": true,
+  "native_runs": 0,
+  "patch_sha256": "4c78bd4e420d8b244dfbd18335ceb2fdf0d9e1a8be7882607c95fe8d51934ba1",
+  "path": "Vendor/SefariaNativeTests/LegacyIdentityRegistryTests.swift",
+  "production_source_mutations": 0,
+  "status": "EXACT_THROWING_API_CANDIDATE_NOT_YET_APPLIED"
+}

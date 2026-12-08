@@ -1,0 +1,102 @@
+{
+  "archive": "/Users/m1/builds/otz-release-components-492f9042/gate02-engine-artifacts/OtzariaSearchEngine.xcframework.tar",
+  "archive_record": {
+    "bytes": 201912320,
+    "sha256": "70f6c6d17018d70549d3bcb0b2024f14a0651de273129eafa6c0245cd2739ab5"
+  },
+  "at": "2026-12-08T23:27:59.659545+00:00",
+  "bridge_inputs": [
+    {
+      "bytes": 808,
+      "path": "Scripts/CI/verify-xcframework.sh",
+      "sha256": "6cc8cc2d1a22026e0864c1ddac337460146bc0e0b5da0a2a587dd9f2a1a19782"
+    },
+    {
+      "bytes": 41,
+      "path": "Vendor/OtzariaSearchEngine/Upstream/UPSTREAM_COMMIT",
+      "sha256": "ca64ffd058af617cc5fd904f14faf7d57a2cc6783700e29a7d7512b1f708ac06"
+    },
+    {
+      "bytes": 62895,
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/Cargo.lock",
+      "sha256": "34115989b7df644333d2978ca15a1bdd612e8859e4ed62f7ee43c9c3508261eb"
+    },
+    {
+      "bytes": 807,
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/Cargo.toml",
+      "sha256": "4650975df7f3e6338d57d20a2224ac551a55989fe666fe02068b48f3248868b8"
+    },
+    {
+      "bytes": 3620,
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/build.rs",
+      "sha256": "17332fc216aafe65d96672306ee7c5f3e9089c491c80015feae45f0220fee9c2"
+    },
+    {
+      "bytes": 18161,
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/src/exact_occurrences.rs",
+      "sha256": "b409a9e5c062464e03b2115032e7482216b41dbe9b0fec1173b217eee8603282"
+    },
+    {
+      "bytes": 22838,
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/src/exact_occurrences/tests.rs",
+      "sha256": "1bd87eaef8f6ab364eaa48931574594f4481e720651c393b72eaf51365ec68d0"
+    },
+    {
+      "bytes": 61069,
+      "path": "Vendor/OtzariaSearchEngine/ios_bridge/src/lib.rs",
+      "sha256": "598d57347b3772ae2aa2fef421e65eb81e447cfc1d8418596b8c80176cdbfe80"
+    }
+  ],
+  "free_after": 24959459328,
+  "free_before": 25163182080,
+  "installed": {
+    "architectures": {
+      "ios-arm64": [
+        "arm64"
+      ],
+      "ios-arm64_x86_64-simulator": [
+        "arm64",
+        "x86_64"
+      ]
+    },
+    "framework_files": {
+      "Info.plist": {
+        "bytes": 1328,
+        "sha256": "5f6e991af75d377ca3c9319c7813de32f8ce9129b04ae51118bf2b1ab763b50d"
+      },
+      "ios-arm64/Headers/otzaria_search_engine.h": {
+        "bytes": 4474,
+        "sha256": "e18b589a0dbd616edb8908ed68c8fbcbb847b6501c8a879ecddcde0b6d2871de"
+      },
+      "ios-arm64/libotzaria_search_engine_ios.a": {
+        "bytes": 67836776,
+        "sha256": "eb0e0b0d526a3f6c1e75162ba559feb942b9f70ac3624500890b9546370c5eff"
+      },
+      "ios-arm64_x86_64-simulator/Headers/otzaria_search_engine.h": {
+        "bytes": 4474,
+        "sha256": "e18b589a0dbd616edb8908ed68c8fbcbb847b6501c8a879ecddcde0b6d2871de"
+      },
+      "ios-arm64_x86_64-simulator/libotzaria_search_engine_ios.a": {
+        "bytes": 134043992,
+        "sha256": "91d73acd91a7241b68ced797e90c08a12db6a0f4d8b3de17f48f7ab1f5a80542"
+      }
+    }
+  },
+  "native_engine_builds": 0,
+  "physical_allocations_bytes": {
+    "gate02-engine-artifacts": 201916416,
+    "gate02-rust-install01": 12333056,
+    "gate02-tools": 484753408,
+    "source/Vendor/OtzariaSearchEngine/Checkout": 5091328,
+    "source/Vendor/OtzariaSearchEngine/OtzariaSearchEngine.xcframework": 201904128
+  },
+  "review_sha256": "d9a63ce9c1be1c6a11ca88ec72eebf307cd045a95fe71331f4d117f10f409801",
+  "source_pass_sha256": "26e3b4573f352eb0b4ea6099ce9f57ebe3f80ef278e74a2c3d751bbd256c40d8",
+  "source_sha": "03ff8c3aad97960a1d30a931d78830c2232df217",
+  "status": "ORIGINAL_SOURCE_AND_NATIVE_ARTIFACT_INTAKE_PASS",
+  "toolchain_receipt_sha256": "a6c2ec0c5501d0c81b97c3f8724697f83b722f9bf0c78737c0a2911f8a2a1257",
+  "upstream_inputs": 61,
+  "upstream_inventory_sha256": "e894d599d7ab473248016eb6a9116be5f2d21f465a6ec8024719c25a775f6020",
+  "upstream_sha": "d5d59d1269bdf87fb0a6901cf31941726a0c699b",
+  "upstream_tree": "c3b420c312480437ae4194be0dd554a07d58bbb5"
+}

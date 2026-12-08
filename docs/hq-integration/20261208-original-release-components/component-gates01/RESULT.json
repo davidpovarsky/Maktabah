@@ -1,0 +1,133 @@
+{
+  "app_builds": 0,
+  "execution": {
+    "RUNNER_TEMP": "/Users/m1/builds/otz-release-components-492f9042/component-gates01/runner-temp",
+    "TMPDIR": "/Users/m1/builds/otz-release-components-492f9042/component-gates01/tmp/",
+    "agent_id": "agent-63e24a7b100e402e8c0ac7fc7254ed3e",
+    "branch": "otz/release-components-492f9042",
+    "conversation_id": "conv-492f9042dcb94bc081e99d97a1aba144",
+    "execution_id": "local-680c2c3d-912c-46a4-b37e-804475346b5a",
+    "free_bytes": 31011164160,
+    "inputs_sha256": "89d52b793950bc01fce236f8b2b0d11ecd2c155af3494d703d907979db495812",
+    "pid": 23910,
+    "source": "/Users/m1/builds/otz-release-components-492f9042/source",
+    "source_sha": "3030af3251356474e313a864dd08ed61f9ba68ba",
+    "source_tree": "121f7ca3fe0eb8766ab4481e30e6d381574526d9",
+    "started_at": "2026-12-08T23:09:59.623317+00:00",
+    "toolchain": {
+      "architecture": "arm64",
+      "developer_dir": "/Applications/Xcode_27.2.app/Contents/Developer",
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "macos": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428",
+      "python": "Python 3.9.6",
+      "python_path": "/usr/bin/python3",
+      "python_sha256": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+      "sdk_path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+      "sdk_version": "27.2",
+      "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+      "swift_path": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+      "swift_sha256": "020a521df9efc127b6817a2ed2f1560155108f0a0ead1ee1fa98147f5944eb4f",
+      "uid": 501,
+      "xcode": "Xcode 27.2\nBuild version 27B52"
+    }
+  },
+  "finished_at": "2026-12-08T23:10:09.994592+00:00",
+  "free_bytes": 30919241728,
+  "gate02": "NOT_EXECUTED",
+  "git_status": "",
+  "outputs": [
+    {
+      "bytes": 0,
+      "path": "tmp/TemporaryDirectory.PMYPFT/.keep-directory",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1799280,
+      "path": "tmp/stabilization-tests",
+      "sha256": "9655a6e33951b01b9fd397ea4b101476a896fb44ef5e5f5d65e770a2e9f99679"
+    },
+    {
+      "bytes": 690976,
+      "path": "runner-temp/otzaria-bootstrap-policy-tests",
+      "sha256": "3c923c47e9cfb81641d20009f81e847de85d8eab4a4144a40670abe982171a10"
+    }
+  ],
+  "sdk_builds": 0,
+  "source_unchanged": true,
+  "status": "FAIL",
+  "steps": [
+    {
+      "command": [
+        "/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-e",
+        "-o",
+        "pipefail",
+        "/Users/m1/builds/otz-release-components-492f9042/component-gates01/original-steps/01-project-verifier.sh"
+      ],
+      "cwd": "/Users/m1/builds/otz-release-components-492f9042/source",
+      "finished_at": "2026-12-08T23:10:00.057893+00:00",
+      "name": "01-project-verifier.sh",
+      "pid": 23926,
+      "returncode": 0,
+      "script_sha256": "f5474ac9ec1636bae996d04185b3256e183ae1729a419753a59dc6e7c9777a68",
+      "source_sha": "3030af3251356474e313a864dd08ed61f9ba68ba",
+      "started_at": "2026-12-08T23:09:59.624117+00:00",
+      "status": "PASS",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 151,
+      "stdout_sha256": "8ae988ed59ab85194f69749b8ac079f2254ea613c4f6df7624865d6379c771c8"
+    },
+    {
+      "command": [
+        "/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-e",
+        "-o",
+        "pipefail",
+        "/Users/m1/builds/otz-release-components-492f9042/component-gates01/original-steps/03-stabilization-bootstrap.sh"
+      ],
+      "cwd": "/Users/m1/builds/otz-release-components-492f9042/source",
+      "finished_at": "2026-12-08T23:10:06.377973+00:00",
+      "name": "03-stabilization-bootstrap.sh",
+      "pid": 23928,
+      "returncode": 0,
+      "script_sha256": "a973235cd5a73a63384bf4a9eb1f5aa2bb3147969a0ecece5e2b1626b7bca0e7",
+      "source_sha": "3030af3251356474e313a864dd08ed61f9ba68ba",
+      "started_at": "2026-12-08T23:10:00.059247+00:00",
+      "status": "PASS",
+      "stderr_bytes": 0,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_bytes": 1347,
+      "stdout_sha256": "96e48223f1cade660ff49950aabf43be9a87b1e40ead74adbc900ba41efa30e4"
+    },
+    {
+      "command": [
+        "/bin/bash",
+        "--noprofile",
+        "--norc",
+        "-e",
+        "-o",
+        "pipefail",
+        "/Users/m1/builds/otz-release-components-492f9042/component-gates01/original-steps/04-backend-sefaria.sh"
+      ],
+      "cwd": "/Users/m1/builds/otz-release-components-492f9042/source",
+      "finished_at": "2026-12-08T23:10:09.892754+00:00",
+      "name": "04-backend-sefaria.sh",
+      "pid": 23957,
+      "returncode": 1,
+      "script_sha256": "bdebd5067fa2c744fd92884a59c8d058041206e3ae9eeef0b7dbc26ff5adde66",
+      "source_sha": "3030af3251356474e313a864dd08ed61f9ba68ba",
+      "started_at": "2026-12-08T23:10:06.380375+00:00",
+      "status": "FAIL",
+      "stderr_bytes": 4035,
+      "stderr_sha256": "2fbc15d10ee672795b5ee8e5288ea39b6022c7bb48c902cba161c0c9220e5ae4",
+      "stdout_bytes": 0,
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "ui_runs": 0
+}

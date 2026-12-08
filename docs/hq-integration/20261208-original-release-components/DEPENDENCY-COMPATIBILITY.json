@@ -1,0 +1,92 @@
+{
+  "at": "2026-12-08T23:40:04.597156+00:00",
+  "current_source": "6327b2f9299471148e05b150fd70f8dfea523a0a",
+  "gate01_03_compatibility_sha256": "a6bd1bb23189c3d343c1b2355d7293fa124b42cba6ac305bc2aeda9838168b3b",
+  "gate01_03_exact_direct_inputs": [
+    {
+      "bytes": 1057995,
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "sha256": "24366d1145b29c13c86ef0559ae48058902a45d26a5acf66affa1e8e904c093d"
+    },
+    {
+      "bytes": 14279,
+      "path": "Package.swift",
+      "sha256": "122619661f9b59861717118e18f9109297efb3f501f88aa316d2a154fd44fcdc"
+    },
+    {
+      "bytes": 15711,
+      "path": "Scripts/CI/verify-otzaria-xcode-project.py",
+      "sha256": "3039ab68ed9ac0bba10d0d8e8f6f8f550920c94c4c5a68a2f9de33fdc4352d65"
+    },
+    {
+      "bytes": 378,
+      "path": "Scripts/run-stabilization-tests.sh",
+      "sha256": "5258f7ce215f04d12b4d6c8d36e23cb7c29abb83c47bdbd68ebab2cecc915e5e"
+    },
+    {
+      "bytes": 32908,
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    },
+    {
+      "bytes": 9146,
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "bytes": 17491,
+      "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+    },
+    {
+      "bytes": 2423,
+      "path": "Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift",
+      "sha256": "d51c4bfbd4e5ba85c0bb645cafe4eeb17cf3147cdc2dee35e39da776751e3b72"
+    },
+    {
+      "bytes": 14275,
+      "path": "Source/Otzaria/Bootstrap/OtzariaLibraryReleaseClient.swift",
+      "sha256": "7619190c383e5042fd55ea1cf5ff5c19016b55a4ad34191f8c0d7699a25b12c7"
+    },
+    {
+      "bytes": 3950,
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    {
+      "bytes": 2720,
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    {
+      "bytes": 15510,
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "bytes": 28563,
+      "path": "Source/Sefaria/Network/SefariaDTOs.swift",
+      "sha256": "56681f88a450d000adc56ed08db4a791e7d6efd898f277cd50c247e6885aa7f0"
+    },
+    {
+      "bytes": 10704,
+      "path": "Vendor/OtzariaBootstrapTests/main.swift",
+      "sha256": "95a0b8c6331f367ce2152a0f0d2275fd32af0ac06279a5ca4ccafaa6238f03c1"
+    },
+    {
+      "bytes": 31943,
+      "path": "Vendor/StabilizationTests/StabilizationTests.swift",
+      "sha256": "60975af88ba10c87873eff505b3b7e68e775bf4fa9a421f2322ccbbc274ad666"
+    },
+    {
+      "bytes": 6070,
+      "path": "docs/hq-integration/verify_source_registration.py",
+      "sha256": "eff5cf3c0935562f9e9b1bbcd296f192c4daf2922cc9185d8fa5ad0ab3246a18"
+    }
+  ],
+  "gate02_compiled_bridge_and_upstream_inputs_unchanged": true,
+  "gate02_result_sha256": "0fa14c65567d8e00b589368562d55718d9dd6c2346698027152db21a5b77f695",
+  "gate04_result_sha256": "895982f5d73d13e8c9cbeb6c3d00d0db103341de7c41b31504671871c4eacf35",
+  "repeated_passing_component_executions": 0,
+  "status": "EXACT_PASSED_COMPONENT_INPUTS_REUSED"
+}

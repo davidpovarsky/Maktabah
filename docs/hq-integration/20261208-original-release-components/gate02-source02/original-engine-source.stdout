@@ -1,0 +1,22 @@
+{
+  "app_acceptance": false,
+  "current_checkout": "03ff8c3aad97960a1d30a931d78830c2232df217",
+  "native_acceptance": false,
+  "original_engine_producer": "99f7927e4da72f2463417f5c2de2c4d20c6aa168",
+  "otzaria_exact_test_additions": 78,
+  "otzaria_preserved_entries": 43,
+  "physical_inputs_verified": 39,
+  "qualified_source": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+  "zayit_original_packaged_modulemap": {
+    "identity": {
+      "blob": "d94fa286c22015ccda383be0015364073aef61ea",
+      "bytes": 76,
+      "kind": "blob",
+      "mode": "100644",
+      "sha256": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac"
+    },
+    "path": "Vendor/ZayitSearchPort/Rust/include/module.modulemap",
+    "source": "8f52d792be1ee86bea003ccdb7e9593b7f54fb2b"
+  },
+  "zayit_preserved_entries": 18
+}

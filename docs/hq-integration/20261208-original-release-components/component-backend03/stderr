@@ -1,0 +1,15 @@
+Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift:131:64: error: cannot find type 'OtzariaAnchoredLinkedSource' in scope
+129 |     }
+130 | 
+131 |     static func studyGraph(section: LibraryTextSection, rows: [OtzariaAnchoredLinkedSource]) -> LibraryStudyGraph {
+    |                                                                `- error: cannot find type 'OtzariaAnchoredLinkedSource' in scope
+132 |         let locators = Dictionary(section.segments.map { ($0.locator.position, $0.locator) }, uniquingKeysWith: { first, _ in first })
+133 |         var groups: [String: [OtzariaAnchoredLinkedSource]] = [:]
+
+Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift:133:31: error: cannot find type 'OtzariaAnchoredLinkedSource' in scope
+131 |     static func studyGraph(section: LibraryTextSection, rows: [OtzariaAnchoredLinkedSource]) -> LibraryStudyGraph {
+132 |         let locators = Dictionary(section.segments.map { ($0.locator.position, $0.locator) }, uniquingKeysWith: { first, _ in first })
+133 |         var groups: [String: [OtzariaAnchoredLinkedSource]] = [:]
+    |                               `- error: cannot find type 'OtzariaAnchoredLinkedSource' in scope
+134 |         var order: [String] = []
+135 |         for row in rows {

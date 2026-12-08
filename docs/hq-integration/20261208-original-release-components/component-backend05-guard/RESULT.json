@@ -1,0 +1,16 @@
+{
+  "after_sha256": "4c8984beedcdc7724354dc22d98c32ba70ea38da6cad449546338f1a887e445d",
+  "at": "2026-12-08T23:30:55.831912+00:00",
+  "base": "03ff8c3aad97960a1d30a931d78830c2232df217",
+  "before_sha256": "53a9650d793f94b04e3e5d50c25a329dbbf607957107280879e084f6916c3c87",
+  "extraction_boundary_unchanged": true,
+  "native_runs": 0,
+  "original_extracted_enum_sha256": "dd470eae3e9adbb099c03cd53f099995de061d166d56254eaa93abfa86fe83a2",
+  "owner_scope_review": "/Users/m1/builds/otz-current-source-metadata-evidence-492f9042/SEARCH-IDENTITY-COMPONENT-BOUNDARY-REVIEW.json",
+  "owner_scope_review_sha256": "fb8ff578723d514ebc8ff382574132fef006703e58dd65961419aeee4d74fdde",
+  "patch_sha256": "558b399a978c0cf6b0c458e0c9c61343578d27d5eda3fdeb7b40be839d72eb11",
+  "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
+  "production_inverse_equals_original": true,
+  "selected_tests_unchanged": true,
+  "status": "ORIGINAL_METHOD_AND_ENUM_EXACT_INVERSE_PASS"
+}

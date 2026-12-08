@@ -1,0 +1,27 @@
+{
+  "existing_component_flag_references": [
+    ".github/workflows/ios-build.yml",
+    ".github/workflows/ios-testflight.yml",
+    "tools/hq-sefaria-navigation-language.py"
+  ],
+  "is_protected_path": false,
+  "native_compiles": 0,
+  "not_release_approval": true,
+  "observation": {
+    "bytes": 1980,
+    "path": "/Users/m1/builds/otz-current-source-metadata-evidence-492f9042/ANCHORED-MODEL-ORIGINAL-OWNER-SCOPE-OBSERVATION.txt",
+    "sha256": "84e74a4f1ce94bbb38c4fcbba7e64226dc2925c7bbe22a38d6110e95658a55cf"
+  },
+  "path": "Source/Otzaria/Reading/OtzariaLineSourcesService.swift",
+  "present_in_upstream": false,
+  "production_compile_flag_references": [],
+  "recorded_at": "2026-12-08T23:25:12.785825+00:00",
+  "registry_changes": 0,
+  "reviewer": "/root/product_native_backlog",
+  "schema": "otzaria.original-owner-scope-readonly/1",
+  "signature_operations": 0,
+  "status": "SOURCE_SCOPE_OBSERVED",
+  "upstream_ref": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+  "verifier_commit": "978db8b37256d4dd2d58e91a0ea8d531798221c0",
+  "verifier_sha256": "9733798a242382f59da99cb999a169e2c69c59010b336742e9a8fa151e837676"
+}

@@ -1,0 +1,38 @@
+diff --git a/.github/workflows/ios-testflight.yml b/.github/workflows/ios-testflight.yml
+index e35356bf1..9fb72dea7 100644
+--- a/.github/workflows/ios-testflight.yml
++++ b/.github/workflows/ios-testflight.yml
+@@ -571,6 +571,7 @@ jobs:
+             Source/Otzaria/Reading/OtzariaReadingUnit.swift \
+             Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift \
+             Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift \
++            Source/Otzaria/Reading/OtzariaLineSourcesService.swift \
+             Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift \
+             Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift \
+             Source/Core/SearchEngine/SearchMode.swift \
+diff --git a/Source/Otzaria/Reading/OtzariaLineSourcesService.swift b/Source/Otzaria/Reading/OtzariaLineSourcesService.swift
+index 2c7675e77..cd372b69f 100644
+--- a/Source/Otzaria/Reading/OtzariaLineSourcesService.swift
++++ b/Source/Otzaria/Reading/OtzariaLineSourcesService.swift
+@@ -1,6 +1,8 @@
+ import Foundation
+ import SQLite3
++#if !OTZARIA_INSPECTOR_MAPPING_TESTS
+ import TorahInspectorCore
++#endif
+ 
+ /// A relationship occurrence retains the precise side and source row that
+ /// matched the displayed unit. The Inspector's historical aggregate is unchanged.
+@@ -11,6 +13,7 @@ struct OtzariaAnchoredLinkedSource: Sendable {
+     let source: OtzariaLinkedSource
+ }
+ 
++#if !OTZARIA_INSPECTOR_MAPPING_TESTS
+ /// A capability snapshot belongs to one live SQLite connection with read-only main.
+ /// Values retain no database handle/lease and no mutable ZSTD decoder. Version
+ /// reads and reconstruction stay outside this short metadata-cache lock.
+@@ -729,3 +732,4 @@ public enum OtzariaLineSourcesService {
+         OtzariaMaktabahBridge.clearCategoryCache()
+     }
+ }
++#endif

@@ -1,0 +1,18 @@
+diff --git a/Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift b/Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift
+index 166c88f5b..369c20890 100644
+--- a/Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift
++++ b/Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift
+@@ -458,6 +458,7 @@ struct OtzariaGenericBackendAdapter: LibraryCatalogProviding, LibraryTextProvidi
+ /// The resolver stays owned by Otzaria; neither titles nor path syntax establish
+ /// that two records are the same work.
+ enum OtzariaSearchHitIdentity {
++    #if !OTZARIA_INSPECTOR_MAPPING_TESTS
+     static func locator(
+         bookID: Int,
+         lineIndex: Int,
+@@ -489,4 +490,5 @@ enum OtzariaSearchHitIdentity {
+         return TextLocator(backend: .otzaria, workKey: canonical.workKey,
+                            position: .legacyLine(lineIndex))
+     }
++    #endif
+ }

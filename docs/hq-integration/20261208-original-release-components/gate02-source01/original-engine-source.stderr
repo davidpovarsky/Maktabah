@@ -1,0 +1,22 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-release-components-492f9042/source/Scripts/CI/local_engine_artifacts.py", line 320, in <module>
+    main()
+  File "/Users/m1/builds/otz-release-components-492f9042/source/Scripts/CI/local_engine_artifacts.py", line 314, in main
+    value = (verify_source(root, config, load_review(root)) if args.source_only
+                                         ^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-release-components-492f9042/source/Scripts/CI/local_engine_artifacts.py", line 106, in load_review
+    raw = committed(root, path)
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-release-components-492f9042/source/Scripts/CI/local_engine_artifacts.py", line 68, in committed
+    require(regular(root / path, root).read_bytes() == raw,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-release-components-492f9042/source/Scripts/CI/local_engine_artifacts.py", line 62, in regular
+    require(stat.S_ISREG(path.lstat().st_mode), "Engine input is not a regular file: " + str(path))
+                         ^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 847, in lstat
+    return self.stat(follow_symlinks=False)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/pathlib.py", line 840, in stat
+    return os.stat(self, follow_symlinks=follow_symlinks)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-release-components-492f9042/source/docs/hq-integration/20261205-original-engine-reuse/producers/otz/ARCHIVE-MANIFEST.json'

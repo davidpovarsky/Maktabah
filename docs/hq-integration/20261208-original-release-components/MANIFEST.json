@@ -1,0 +1,489 @@
+{
+  "app_builds": 0,
+  "archive": false,
+  "branch": "otz/release-components-492f9042",
+  "failed_component_attempts_preserved": true,
+  "files": [
+    {
+      "bytes": 1759,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-gates01/EXECUTION-START.json",
+      "path": "component-gates01/EXECUTION-START.json",
+      "sha256": "70e903a8960299fbdc2a7dbd14434868e33fbcbea06aadbbb25dea1ee56bf346"
+    },
+    {
+      "bytes": 5475,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-gates01/RESULT.json",
+      "path": "component-gates01/RESULT.json",
+      "sha256": "cdce42461f4699c740fa472b2927590ad226684531aebed7381735585eaeb79e"
+    },
+    {
+      "bytes": 236065,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-gates01/SOURCE-INPUTS.json",
+      "path": "component-gates01/SOURCE-INPUTS.json",
+      "sha256": "89d52b793950bc01fce236f8b2b0d11ecd2c155af3494d703d907979db495812"
+    },
+    {
+      "bytes": 5200,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-gates01/run-original-components.py",
+      "path": "component-gates01/run-original-components.py",
+      "sha256": "5375e3e46bcb11e3309d7933e3235182cfad87c459f1a835f7e7ec3781a0459f"
+    },
+    {
+      "bytes": 4741,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-gates-reuse01/RESULT.json",
+      "path": "component-gates-reuse01/RESULT.json",
+      "sha256": "a6bd1bb23189c3d343c1b2355d7293fa124b42cba6ac305bc2aeda9838168b3b"
+    },
+    {
+      "bytes": 2426,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend02/04-backend-sefaria.sh",
+      "path": "component-backend02/04-backend-sefaria.sh",
+      "sha256": "3aef7dde403a49ca7459308f34eb80c719adea6bf2aad9a3bfda1dce0ae1d97e"
+    },
+    {
+      "bytes": 1572,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend02/EXECUTION-START.json",
+      "path": "component-backend02/EXECUTION-START.json",
+      "sha256": "6780840d6c73188c1620d048eaf9247d458641cb61243d0e8e38fc26fa9d5f89"
+    },
+    {
+      "bytes": 7980,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend02/INPUTS.json",
+      "path": "component-backend02/INPUTS.json",
+      "sha256": "ee18c85e44f12223ac8fcb5b5323b18141495b7c4600db46d5c5f7c249b1394a"
+    },
+    {
+      "bytes": 1911,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend02/RESULT.json",
+      "path": "component-backend02/RESULT.json",
+      "sha256": "6079a6899473097842b1d2111e78bea2e9b56936ae9d34f08d2ce5cdfaf07496"
+    },
+    {
+      "bytes": 1012,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend02/stderr",
+      "path": "component-backend02/stderr",
+      "sha256": "be3cfb1826556ae79b1b59195c9daf9691e690294c5760707297efc5dbc9d2a2"
+    },
+    {
+      "bytes": 0,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend02/stdout",
+      "path": "component-backend02/stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3003,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend03/04-backend-sefaria.sh",
+      "path": "component-backend03/04-backend-sefaria.sh",
+      "sha256": "aff70afbaab16a70408d80ca3ac442b9fba4bf857f6ff664565994b3f79a0d87"
+    },
+    {
+      "bytes": 1572,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend03/EXECUTION-START.json",
+      "path": "component-backend03/EXECUTION-START.json",
+      "sha256": "b43fa74785e095cd4332e0f74fa403a91783abb8ead0ea3fe43fb05948eca300"
+    },
+    {
+      "bytes": 9664,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend03/INPUTS.json",
+      "path": "component-backend03/INPUTS.json",
+      "sha256": "f96ab7172315fb94007e3daa50e9745aff70165ea597bacd6d8acfa939ba2e8f"
+    },
+    {
+      "bytes": 2103,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend03/RESULT.json",
+      "path": "component-backend03/RESULT.json",
+      "sha256": "f827ff4e80af5ba0de50d7c79fd65c774361fb6696d5cb61ab4f73a5f6fa9e67"
+    },
+    {
+      "bytes": 1274,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend03/stderr",
+      "path": "component-backend03/stderr",
+      "sha256": "5744f1a0c51f116bcb60cacba0e37045fd9841db0796fd6818cc52ecab741a16"
+    },
+    {
+      "bytes": 0,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend03/stdout",
+      "path": "component-backend03/stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3062,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend04/04-backend-sefaria.sh",
+      "path": "component-backend04/04-backend-sefaria.sh",
+      "sha256": "2d73d32fa4a176b5484cc3e8f22f353b7c8801acc821e566698b351e070923a6"
+    },
+    {
+      "bytes": 1572,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend04/EXECUTION-START.json",
+      "path": "component-backend04/EXECUTION-START.json",
+      "sha256": "8e8bc19982347fdaee940f3a7d06c10c3c523d10971157d4f4c24ccab04cbc6b"
+    },
+    {
+      "bytes": 13012,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend04/INPUTS.json",
+      "path": "component-backend04/INPUTS.json",
+      "sha256": "8b61134283d2e875b3a12b055f112ab8ce820a41429a8d3b214c8a3fb3d7deaf"
+    },
+    {
+      "bytes": 1911,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend04/RESULT.json",
+      "path": "component-backend04/RESULT.json",
+      "sha256": "55527661c54bdf72ed0bee8c8a3dc3435bb3519750fd59c69969842688772491"
+    },
+    {
+      "bytes": 1800,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend04/stderr",
+      "path": "component-backend04/stderr",
+      "sha256": "4c4f13469633678a11f94adaf9dbf14c91ef645e0760fac7505b72f0d4fffa39"
+    },
+    {
+      "bytes": 0,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend04/stdout",
+      "path": "component-backend04/stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3062,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend05/04-backend-sefaria.sh",
+      "path": "component-backend05/04-backend-sefaria.sh",
+      "sha256": "2d73d32fa4a176b5484cc3e8f22f353b7c8801acc821e566698b351e070923a6"
+    },
+    {
+      "bytes": 1572,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend05/EXECUTION-START.json",
+      "path": "component-backend05/EXECUTION-START.json",
+      "sha256": "a3cec3b720d2207d8681715934b017c4eecac5ce54aea75274b2ee85025d8842"
+    },
+    {
+      "bytes": 13234,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend05/INPUTS.json",
+      "path": "component-backend05/INPUTS.json",
+      "sha256": "cc1b9a8c4df251243a16ca093f0c05c99591ff6f3670b9562066de88f16c0227"
+    },
+    {
+      "bytes": 1911,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend05/RESULT.json",
+      "path": "component-backend05/RESULT.json",
+      "sha256": "5ebd605c9e526574d491df4608520b63f4650e1bc53251b6e273e35201ab18c1"
+    },
+    {
+      "bytes": 2326,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend05/stderr",
+      "path": "component-backend05/stderr",
+      "sha256": "758dffd53e233ba3db83dd86596ee175a3c52a323e04f64a458177fccb6df7f5"
+    },
+    {
+      "bytes": 0,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend05/stdout",
+      "path": "component-backend05/stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3062,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend06/04-backend-sefaria.sh",
+      "path": "component-backend06/04-backend-sefaria.sh",
+      "sha256": "2d73d32fa4a176b5484cc3e8f22f353b7c8801acc821e566698b351e070923a6"
+    },
+    {
+      "bytes": 1572,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend06/EXECUTION-START.json",
+      "path": "component-backend06/EXECUTION-START.json",
+      "sha256": "fb490ddc6f1c0700ed33b54034994fa888ca94dbe947a7c584a06765343bece7"
+    },
+    {
+      "bytes": 15377,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend06/INPUTS.json",
+      "path": "component-backend06/INPUTS.json",
+      "sha256": "9a86d564aa40f919cbc3e9bfdc5687dcc8c8a1047fcefec151798b1b093cd58b"
+    },
+    {
+      "bytes": 1911,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend06/RESULT.json",
+      "path": "component-backend06/RESULT.json",
+      "sha256": "895982f5d73d13e8c9cbeb6c3d00d0db103341de7c41b31504671871c4eacf35"
+    },
+    {
+      "bytes": 422,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend06/stderr",
+      "path": "component-backend06/stderr",
+      "sha256": "2264095bb76c5add5b85aa56a24657e99114e6b7062ec2a3f4457de05c5a8d62"
+    },
+    {
+      "bytes": 91,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend06/stdout",
+      "path": "component-backend06/stdout",
+      "sha256": "ad165ad8fce36667294a6c460ad2e8b2dfd0484f701eeb5559e054ddd953bf5c"
+    },
+    {
+      "bytes": 945,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend04-guard/RESULT.json",
+      "path": "component-backend04-guard/RESULT.json",
+      "sha256": "550f89857944b2eb85365c23f6452c5af90b461430beec101c7771a9ebbca2a7"
+    },
+    {
+      "bytes": 1817,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend04-guard/changes.patch",
+      "path": "component-backend04-guard/changes.patch",
+      "sha256": "1fee4383193ea4be1c5198e99ac4a763b8662d039dc098ef2d22cff37e90ec28"
+    },
+    {
+      "bytes": 208,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend05-guard/PREPARATION-FAILURE.json",
+      "path": "component-backend05-guard/PREPARATION-FAILURE.json",
+      "sha256": "a0fdedfe49794b01a83da77546efd40d2fd60b195eaab83fae8896bfaf7b562d"
+    },
+    {
+      "bytes": 979,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend05-guard/RESULT.json",
+      "path": "component-backend05-guard/RESULT.json",
+      "sha256": "f391fceecf31d91844dd5fe45f96fe78c08e0de49c3bdfa19b5f308adbde0692"
+    },
+    {
+      "bytes": 901,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend05-guard/changes.patch",
+      "path": "component-backend05-guard/changes.patch",
+      "sha256": "558b399a978c0cf6b0c458e0c9c61343578d27d5eda3fdeb7b40be839d72eb11"
+    },
+    {
+      "bytes": 624,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend06-candidate/RESULT.json",
+      "path": "component-backend06-candidate/RESULT.json",
+      "sha256": "b458e698750e38bdf2957be05bd53e70d7813113f383db3ffc26ec8232af2557"
+    },
+    {
+      "bytes": 1887,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend06-candidate/changes.patch",
+      "path": "component-backend06-candidate/changes.patch",
+      "sha256": "4c78bd4e420d8b244dfbd18335ceb2fdf0d9e1a8be7882607c95fe8d51934ba1"
+    },
+    {
+      "bytes": 1492,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/component-backend-fixtures01/RESULT.json",
+      "path": "component-backend-fixtures01/RESULT.json",
+      "sha256": "0d37b435510b526aafc2c7f06f2fc93958c319e0343905601da1d07728132373"
+    },
+    {
+      "bytes": 2888,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-rust-install01/INPUTS.json",
+      "path": "gate02-rust-install01/INPUTS.json",
+      "sha256": "2f274bfd0a2a52d58b762ceb6310ec0f573d2253238c8cd8a54ab27e9d13bd08"
+    },
+    {
+      "bytes": 3823,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-rust-install01/RESULT.json",
+      "path": "gate02-rust-install01/RESULT.json",
+      "sha256": "a6c2ec0c5501d0c81b97c3f8724697f83b722f9bf0c78737c0a2911f8a2a1257"
+    },
+    {
+      "bytes": 893976,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-rust-install01/channel-rust-stable.toml",
+      "path": "gate02-rust-install01/channel-rust-stable.toml",
+      "sha256": "5b7037aed7436905b9c8ebc5af92554df9e045408a294a8f08f216ff7687d273"
+    },
+    {
+      "bytes": 91,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-rust-install01/channel-rust-stable.toml.sha256",
+      "path": "gate02-rust-install01/channel-rust-stable.toml.sha256",
+      "sha256": "b2ca91a65033807fdf385f22cb752cfdc3535aec73fa61f5a984fca95ab728f6"
+    },
+    {
+      "bytes": 80,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-rust-install01/rustup-init.sha256",
+      "path": "gate02-rust-install01/rustup-init.sha256",
+      "sha256": "f3c8b31d37b798f20ad8eaf8db3fef00e1186f37910e67623e02dddcdcac51ad"
+    },
+    {
+      "bytes": 315,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-rust-install01/stderr",
+      "path": "gate02-rust-install01/stderr",
+      "sha256": "023091d274f3d0160a410ddd5ca06877accd6da7b930baeab18b313ed0255338"
+    },
+    {
+      "bytes": 746,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-rust-install01/stdout",
+      "path": "gate02-rust-install01/stdout",
+      "sha256": "2b4f7e8003a2f8772e708983925ef03a56a3085dbc7b3b928b8e845ce01fe5cf"
+    },
+    {
+      "bytes": 3201,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-source01/RESULT.json",
+      "path": "gate02-source01/RESULT.json",
+      "sha256": "0a7bd2e80100245e8e81719675fa2e8d9f9e63ea6ff2c973b144ad043fee9eda"
+    },
+    {
+      "bytes": 1788,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-source01/original-engine-source.stderr",
+      "path": "gate02-source01/original-engine-source.stderr",
+      "sha256": "4d02352bae9dfed54e16c6b5ca3e328ca9a31fabbe559f7b4067bb9db5861613"
+    },
+    {
+      "bytes": 0,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-source01/original-engine-source.stdout",
+      "path": "gate02-source01/original-engine-source.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4728,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-source02/RESULT.json",
+      "path": "gate02-source02/RESULT.json",
+      "sha256": "26e3b4573f352eb0b4ea6099ce9f57ebe3f80ef278e74a2c3d751bbd256c40d8"
+    },
+    {
+      "bytes": 0,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-source02/original-engine-source.stderr",
+      "path": "gate02-source02/original-engine-source.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 808,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-source02/original-engine-source.stdout",
+      "path": "gate02-source02/original-engine-source.stdout",
+      "sha256": "419e7efbdde846956a8d5fadaf07b6467cc34eca4c2f35de63e012604115a56f"
+    },
+    {
+      "bytes": 136,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-source02/original-upstream-materialization.stderr",
+      "path": "gate02-source02/original-upstream-materialization.stderr",
+      "sha256": "1e52c683511ff7aa868f95cd25c5666226e23e24e086344c49e0b23f49254c79"
+    },
+    {
+      "bytes": 93,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-source02/original-upstream-materialization.stdout",
+      "path": "gate02-source02/original-upstream-materialization.stdout",
+      "sha256": "1966b95ec206f74666762d24147bafd6d4670e9895990fa4cf4de16520d60258"
+    },
+    {
+      "bytes": 3910,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-engine-intake01/RESULT.json",
+      "path": "gate02-engine-intake01/RESULT.json",
+      "sha256": "b7a3fcf963bb3ab5f8f3c41c94fc26535c991cf311c980b78be47ac5ef417778"
+    },
+    {
+      "bytes": 9630,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-engine-intake01/UPSTREAM-INPUTS.json",
+      "path": "gate02-engine-intake01/UPSTREAM-INPUTS.json",
+      "sha256": "e894d599d7ab473248016eb6a9116be5f2d21f465a6ec8024719c25a775f6020"
+    },
+    {
+      "bytes": 227,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-semantic01/02-otzaria-framework-semantic.sh",
+      "path": "gate02-semantic01/02-otzaria-framework-semantic.sh",
+      "sha256": "8e7cc908c8e4b37e1205803ad125ad2556b43f631ce65e80d31f6b0999a4a5fd"
+    },
+    {
+      "bytes": 404,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-semantic01/CAPACITY.jsonl",
+      "path": "gate02-semantic01/CAPACITY.jsonl",
+      "sha256": "faa89245a417beef4e683bde05817f549e00daa5b2edfecb36d1aa62187d3cf3"
+    },
+    {
+      "bytes": 1548,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-semantic01/EXECUTION-START.json",
+      "path": "gate02-semantic01/EXECUTION-START.json",
+      "sha256": "6b4703cb37bf54ab62dfec96baf30147b8894e57da1384d854254d3f5a64ce94"
+    },
+    {
+      "bytes": 127,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-semantic01/PROCESS.json",
+      "path": "gate02-semantic01/PROCESS.json",
+      "sha256": "f5a1dab0af56329724af7b472835251cc17058e3ba4199a872f1b55577c63761"
+    },
+    {
+      "bytes": 2126,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-semantic01/RESULT.json",
+      "path": "gate02-semantic01/RESULT.json",
+      "sha256": "0fa14c65567d8e00b589368562d55718d9dd6c2346698027152db21a5b77f695"
+    },
+    {
+      "bytes": 15556,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-semantic01/stderr",
+      "path": "gate02-semantic01/stderr",
+      "sha256": "cb37a0ae76594c8fd877459097c953dfd639020869d200ac79f6241ea1c856ec"
+    },
+    {
+      "bytes": 304,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/gate02-semantic01/stdout",
+      "path": "gate02-semantic01/stdout",
+      "sha256": "38f21cda4a8ae9b858d97ee4012b931061ef627a60acfd2674a816b8548959df"
+    },
+    {
+      "bytes": 587,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/retained-execution-sources01/MANIFEST.json",
+      "path": "retained-execution-sources01/MANIFEST.json",
+      "sha256": "21b02326e27fb1db72bcd9211659adbf5057a7aa2c1307fb5710fc01b0c74162"
+    },
+    {
+      "bytes": 3212,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/retained-execution-sources01/backend06-stdin.py",
+      "path": "retained-execution-sources01/backend06-stdin.py",
+      "sha256": "ce992403303f472b52e9b96112a372527d7b6ff32735c5e9e869bdc4816c6ad2"
+    },
+    {
+      "bytes": 5526,
+      "original_path": "/Users/m1/builds/otz-release-components-492f9042/retained-execution-sources01/original-gate02-stdin.py",
+      "path": "retained-execution-sources01/original-gate02-stdin.py",
+      "sha256": "038520b76a2da4ea7ab19475f931428150c3d0cbb3505c9627a728ece9c5db60"
+    },
+    {
+      "bytes": 1124,
+      "original_path": "/Users/m1/builds/otz-current-source-metadata-evidence-492f9042/ANCHORED-MODEL-ORIGINAL-OWNER-SCOPE-REVIEW.json",
+      "path": "scope-review/ANCHORED-MODEL-ORIGINAL-OWNER-SCOPE-REVIEW.json",
+      "sha256": "9e66023739ae7eb6c1724639c1cddf377c4036d1b82af2131574083983f18262"
+    },
+    {
+      "bytes": 1980,
+      "original_path": "/Users/m1/builds/otz-current-source-metadata-evidence-492f9042/ANCHORED-MODEL-ORIGINAL-OWNER-SCOPE-OBSERVATION.txt",
+      "path": "scope-review/ANCHORED-MODEL-ORIGINAL-OWNER-SCOPE-OBSERVATION.txt",
+      "sha256": "84e74a4f1ce94bbb38c4fcbba7e64226dc2925c7bbe22a38d6110e95658a55cf"
+    },
+    {
+      "bytes": 2270,
+      "original_path": "/Users/m1/builds/otz-current-source-metadata-evidence-492f9042/SEARCH-IDENTITY-COMPONENT-BOUNDARY-REVIEW.json",
+      "path": "scope-review/SEARCH-IDENTITY-COMPONENT-BOUNDARY-REVIEW.json",
+      "sha256": "fb8ff578723d514ebc8ff382574132fef006703e58dd65961419aeee4d74fdde"
+    },
+    {
+      "bytes": 2271,
+      "original_path": "/Users/m1/builds/otz-current-source-metadata-evidence-492f9042/SEARCH-IDENTITY-COMPONENT-BOUNDARY-OBSERVATION.txt",
+      "path": "scope-review/SEARCH-IDENTITY-COMPONENT-BOUNDARY-OBSERVATION.txt",
+      "sha256": "eab134df5f60dd5d13ae660e54b4d8bcb63422067f494e36e3ed5626567a6e55"
+    },
+    {
+      "bytes": 2263,
+      "original_path": "/Users/m1/builds/otz-current-source-metadata-evidence-492f9042/LEGACY-IDENTITY-TEST-SCOPE-AND-VENDOR-REVIEW.json",
+      "path": "scope-review/LEGACY-IDENTITY-TEST-SCOPE-AND-VENDOR-REVIEW.json",
+      "sha256": "aefa0fc5d7d330b2489b3c2d6534523026884f73896e67aab21e76e39a058ed2"
+    }
+  ],
+  "final_workflow_sha256": "46cca088b99bc9c0c9059877855ba611b8060fd86b35e7154c4e25ba8f8bb32f",
+  "gate01": {
+    "qualified_source": "3030af3251356474e313a864dd08ed61f9ba68ba",
+    "result": "component-gates01/RESULT.json",
+    "source_compatibility": "DEPENDENCY-COMPATIBILITY.json"
+  },
+  "gate02": {
+    "engine_framework_builds": 0,
+    "result": "gate02-semantic01/RESULT.json",
+    "source_compatibility": "DEPENDENCY-COMPATIBILITY.json"
+  },
+  "gate03": {
+    "qualified_source": "3030af3251356474e313a864dd08ed61f9ba68ba",
+    "result": "component-gates01/RESULT.json",
+    "source_compatibility": "DEPENDENCY-COMPATIBILITY.json"
+  },
+  "gate04": {
+    "legacy_identity_assertions": 16,
+    "original_runtime_groups": 6,
+    "result": "component-backend06/RESULT.json",
+    "runtime_fixtures": 7,
+    "source_inputs": 48
+  },
+  "original_workflow_source": "3030af3251356474e313a864dd08ed61f9ba68ba",
+  "schema": "otzaria.original-release-component-evidence/1",
+  "sdk_builds": 0,
+  "source": "6327b2f9299471148e05b150fd70f8dfea523a0a",
+  "source_tree": "0f1343f40dc9e8df06cd67263eb557b921279ee4",
+  "status": "FOUR_ORIGINAL_COMPONENT_GATES_PASS",
+  "testflight": false,
+  "ui_runs": 0
+}

@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-08T23:25:14.009551+00:00",
+  "base": "70bf18b7f4b6f7c026bf82368898134f70560154",
+  "model_sha256": "1e094ea607f137646c1ee0508ad3018052b2dce0f76c087e77a4be7d1cc27de1",
+  "model_unchanged": true,
+  "native_runs": 0,
+  "patch_sha256": "1fee4383193ea4be1c5198e99ac4a763b8662d039dc098ef2d22cff37e90ec28",
+  "production_body_exact_inverse": true,
+  "source": "Source/Otzaria/Reading/OtzariaLineSourcesService.swift",
+  "source_after_sha256": "5002cb24234de756403e4f77af331fa5b9abc966be9ed2cb96c67297f8c4dceb",
+  "source_before_sha256": "e2a89bc65899236562cf7c9fea37b4ea0cfcbd05bf25de8cc5254b6846b1bdbd",
+  "status": "PRODUCTION_BODY_EXACT_INVERSE_PASS",
+  "test_flag": "OTZARIA_INSPECTOR_MAPPING_TESTS",
+  "workflow": ".github/workflows/ios-testflight.yml",
+  "workflow_delta": "Whole authentic source added; original flags/tests unchanged",
+  "workflow_sha256": "46cca088b99bc9c0c9059877855ba611b8060fd86b35e7154c4e25ba8f8bb32f"
+}

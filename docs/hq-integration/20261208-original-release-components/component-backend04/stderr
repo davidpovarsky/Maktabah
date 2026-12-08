@@ -1,0 +1,23 @@
+Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift:465:41: error: cannot find type 'BooksData' in scope
+463 |         lineIndex: Int,
+464 |         rawLocator: TextLocator?,
+465 |         resolveBook: (String) throws -> BooksData?
+    |                                         `- error: cannot find type 'BooksData' in scope
+466 |     ) throws -> TextLocator {
+467 |         try Task.checkCancellation()
+
+Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift:482:74: error: cannot infer contextual base in reference to member 'otzaria'
+480 |         // an expected ID to the legacy resolver can itself select its ID fallback.
+481 |         guard let book = try resolveBook(sourceKey), book.id == bookID,
+482 |               let canonical = book.backendLocator, canonical.backend == .otzaria,
+    |                                                                          `- error: cannot infer contextual base in reference to member 'otzaria'
+483 |               canonical.position == .legacyLine(0), !canonical.workKey.isEmpty,
+484 |               let roundTrip = try resolveBook(canonical.workKey),
+
+Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift:483:38: error: cannot infer contextual base in reference to member 'legacyLine'
+481 |         guard let book = try resolveBook(sourceKey), book.id == bookID,
+482 |               let canonical = book.backendLocator, canonical.backend == .otzaria,
+483 |               canonical.position == .legacyLine(0), !canonical.workKey.isEmpty,
+    |                                      `- error: cannot infer contextual base in reference to member 'legacyLine'
+484 |               let roundTrip = try resolveBook(canonical.workKey),
+485 |               roundTrip.id == bookID, roundTrip.backendLocator == canonical else {

@@ -1,0 +1,41 @@
+{
+  "existing_extractor": {
+    "expression": "provider[provider.index(\"enum OtzariaSearchHitIdentity {\"):]",
+    "path": "Tests/HQ/system-integration/spotlight-reading/verify_reading_consumers.py",
+    "required_boundary": "Any component-only conditional pair must remain inside the enum to preserve the genuine balanced source slice."
+  },
+  "is_protected_path": false,
+  "native_compiles": 0,
+  "observation": {
+    "bytes": 2271,
+    "path": "/Users/m1/builds/otz-current-source-metadata-evidence-492f9042/SEARCH-IDENTITY-COMPONENT-BOUNDARY-OBSERVATION.txt",
+    "sha256": "eab134df5f60dd5d13ae660e54b4d8bcb63422067f494e36e3ed5626567a6e55"
+  },
+  "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
+  "present_in_upstream": false,
+  "prior_flag_scope_proof_sha256": "9e66023739ae7eb6c1724639c1cddf377c4036d1b82af2131574083983f18262",
+  "real_dependency_trace": [
+    "Source/Features/Library/Models/BooksData.swift",
+    "Source/Core/TextProcessing/StringInterner.swift",
+    "Source/Core/TextProcessing/String+Arabic.swift",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
+    "Source/Core/TextProcessing/String+TextCleaning.swift",
+    "Source/Features/Reader/Models/ReaderState.swift",
+    "Source/Core/Configuration/UserDefaults.swift",
+    "Source/Core/Configuration/Typhography/ArabicFont.swift",
+    "Source/Features/Narrator/Models/TabaqaGroup.swift"
+  ],
+  "recorded_at": "2026-12-08T23:30:36.746579+00:00",
+  "registry_changes": 0,
+  "reviewer": "/root/product_native_backlog",
+  "schema": "otzaria.original-component-source-review/1",
+  "scope": "Existing standalone component macro only; all selected assertions and normal app/resolver implementation must remain unchanged. No substitute model or stub.",
+  "selected_sefaria_test_references_to_resolver": [],
+  "separate_original_acceptance": "Tests/HQ/system-integration/search-identity/OriginalRecordIdentityChecks.swift",
+  "signature_operations": 0,
+  "status": "READONLY_SOURCE_BOUNDARY_OBSERVED",
+  "test_executions": 0,
+  "upstream_ref": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+  "verifier_commit": "978db8b37256d4dd2d58e91a0ea8d531798221c0",
+  "verifier_sha256": "9733798a242382f59da99cb999a169e2c69c59010b336742e9a8fa151e837676"
+}

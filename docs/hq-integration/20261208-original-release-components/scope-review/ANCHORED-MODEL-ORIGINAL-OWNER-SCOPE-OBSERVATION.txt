@@ -1,0 +1,31 @@
+ORIGINAL_BODY is_protected_path
+def is_protected_path(path, upstream_files):
+    """
+    Determines if a relative path belongs to the protected upstream surface:
+    1. Any file present in pinned upstream.
+    2. Maktabah.xcodeproj/project.pbxproj (shared upstream project definition).
+    3. Any file within protected namespaces (Source/Core/, Source/Features/, Source/UI/, Source/Extensions/)
+       that does not belong to authorized downstream fork layers (Source/ChavrusaText/, etc.).
+    """
+    norm = path.replace("\\", "/")
+    if norm in upstream_files:
+        return True
+    if norm == "Maktabah.xcodeproj/project.pbxproj":
+        return True
+    in_prot = any(norm.startswith(ns) for ns in PROTECTED_NAMESPACES)
+    in_fork = any(norm.startswith(ns) for ns in FORK_ALLOWED_NAMESPACES)
+    if in_prot and not in_fork:
+        return True
+    return False
+ORIGINAL_BODY get_tree_files
+def get_tree_files(ref, cwd):
+    code, out, err = run_cmd(["git", "ls-tree", "-r", "--name-only", "-z", ref], cwd=cwd)
+    if code != 0:
+        raise RuntimeError(f"Failed to get ls-tree for {ref}: {err.strip()}")
+    return set(f for f in out.split("\0") if f)
+ACTUAL_ORIGINAL_SCOPE {"path": "Source/Otzaria/Reading/OtzariaLineSourcesService.swift", "verifier_sha256": "9733798a242382f59da99cb999a169e2c69c59010b336742e9a8fa151e837676", "upstream_ref": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4", "present_in_upstream": false, "is_protected_path": false, "signature_changes": 0, "native_tests": 0}
+ACTIVE_COMPILATION_SETTING_REFERENCES
+HEAD:.github/workflows/ios-build.yml:576:          xcrun swiftc -D OTZARIA_INSPECTOR_MAPPING_TESTS \
+HEAD:.github/workflows/ios-testflight.yml:542:            -D OTZARIA_INSPECTOR_MAPPING_TESTS \
+HEAD:tools/hq-sefaria-navigation-language.py:104:            if section.count("xcrun swiftc -D OTZARIA_INSPECTOR_MAPPING_TESTS") != 1:
+HEAD:tools/hq-sefaria-navigation-language.py:111:            defines = ["-D", "OTZARIA_INSPECTOR_MAPPING_TESTS"]

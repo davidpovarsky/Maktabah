@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-08T23:38:10.857985+00:00",
+  "files": [
+    {
+      "bytes": 5526,
+      "path": "original-gate02-stdin.py",
+      "sha256": "038520b76a2da4ea7ab19475f931428150c3d0cbb3505c9627a728ece9c5db60"
+    },
+    {
+      "bytes": 3212,
+      "path": "backend06-stdin.py",
+      "sha256": "ce992403303f472b52e9b96112a372527d7b6ff32735c5e9e869bdc4816c6ad2"
+    }
+  ],
+  "origin": "Exact submitted remote Python stdin text retained from active tool session; original execution command and results remain in each phase evidence",
+  "status": "EXACT_REMOTE_STDIN_SOURCES_RETAINED"
+}

@@ -1,0 +1,209 @@
+{
+  "inputs": [
+    {
+      "bytes": 32908,
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    },
+    {
+      "bytes": 9146,
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "bytes": 11604,
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    },
+    {
+      "bytes": 12633,
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0"
+    },
+    {
+      "bytes": 2067,
+      "path": "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+      "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384"
+    },
+    {
+      "bytes": 40192,
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+    },
+    {
+      "bytes": 12151,
+      "path": "Source/LibraryBackend/LegacyIdentityRegistry.swift",
+      "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025"
+    },
+    {
+      "bytes": 6619,
+      "path": "Source/LibraryBackend/MaktabahSearchSnippetFormatter.swift",
+      "sha256": "c9f784c03cb64edc528a0e89c3a6fea8ef50a5612a55c6065802c49e01828679"
+    },
+    {
+      "bytes": 15510,
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "bytes": 34785,
+      "path": "Source/Sefaria/Domain/SefariaNavigationParser.swift",
+      "sha256": "c867b7384455f87e5bddec526f0f1c5bc9af4f7ec73707260df6de6c311e8a5f"
+    },
+    {
+      "bytes": 28563,
+      "path": "Source/Sefaria/Network/SefariaDTOs.swift",
+      "sha256": "56681f88a450d000adc56ed08db4a791e7d6efd898f277cd50c247e6885aa7f0"
+    },
+    {
+      "bytes": 2368,
+      "path": "Source/Sefaria/Network/SefariaNetworkConfiguration.swift",
+      "sha256": "649ee30d66557af5ee27126306bc7700e7f6f9166aabec41d6fc2960a4e11ee3"
+    },
+    {
+      "bytes": 18702,
+      "path": "Source/Sefaria/Network/SefariaHTTPClient.swift",
+      "sha256": "7e064e33a19f032e2175c0d4658f97c23e0fd70d77bc1eabe9e535e7b3aabefd"
+    },
+    {
+      "bytes": 2149,
+      "path": "Source/Sefaria/Cache/SefariaDiskCache.swift",
+      "sha256": "11aaa12a3b50e5121f62651408518ed5c10c826cbd1bb5ed34362df81bb3ebac"
+    },
+    {
+      "bytes": 63054,
+      "path": "Source/Sefaria/Network/SefariaRemoteStore.swift",
+      "sha256": "7c39f5f65f0addb4177799df6431153b6125500d2bed94c698ef78fc97b4558e"
+    },
+    {
+      "bytes": 2628,
+      "path": "Source/Sefaria/Reading/SefariaHybridNavigationStore.swift",
+      "sha256": "4cb3827881b30d90c27bdbecb008ee1d87915cee3997a48d579113aa3238d1b6"
+    },
+    {
+      "bytes": 16634,
+      "path": "Source/Sefaria/Offline/SefariaExportModels.swift",
+      "sha256": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453"
+    },
+    {
+      "bytes": 1203,
+      "path": "Source/Sefaria/Downloads/SefariaPackagePolicy.swift",
+      "sha256": "1d601a8a035b135e6ca85ea2a86bb6f5c19d7ea32792626b494aad56b5c466fe"
+    },
+    {
+      "bytes": 5538,
+      "path": "Source/Otzaria/Core/String+OtzariaText.swift",
+      "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d"
+    },
+    {
+      "bytes": 5255,
+      "path": "Source/Otzaria/Domain/OtzariaModels.swift",
+      "sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb"
+    },
+    {
+      "bytes": 199,
+      "path": "Source/Otzaria/Reading/OtzariaLineAnchor.swift",
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6"
+    },
+    {
+      "bytes": 4821,
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnit.swift",
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a"
+    },
+    {
+      "bytes": 2146,
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift",
+      "sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02"
+    },
+    {
+      "bytes": 13357,
+      "path": "Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift",
+      "sha256": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5"
+    },
+    {
+      "bytes": 17632,
+      "path": "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift",
+      "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b"
+    },
+    {
+      "bytes": 23906,
+      "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
+      "sha256": "53a9650d793f94b04e3e5d50c25a329dbbf607957107280879e084f6916c3c87"
+    },
+    {
+      "bytes": 729,
+      "path": "Source/Core/SearchEngine/SearchMode.swift",
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    {
+      "bytes": 738,
+      "path": "Source/Otzaria/Search/OtzariaSearchMode.swift",
+      "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876"
+    },
+    {
+      "bytes": 18733,
+      "path": "Source/Otzaria/Search/OtzariaSearchModels.swift",
+      "sha256": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9"
+    },
+    {
+      "bytes": 383,
+      "path": "Source/ZayitSearch/UnifiedSearchScope.swift",
+      "sha256": "cab28b0ad32261adaa4ba0f40fdfa7f3ea54432ff820d218a3938e7c1f46eeb1"
+    },
+    {
+      "bytes": 5433,
+      "path": "Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift",
+      "sha256": "929cbb3052f7ef57b9ef3d2d8827f2ef5fbb8e43c81449d4210a001cf2808a17"
+    },
+    {
+      "bytes": 2831,
+      "path": "Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift",
+      "sha256": "8fbe763b1c4393c67c14a5b1887ac29b5531315940b5f8f6b619650647628ec2"
+    },
+    {
+      "bytes": 720,
+      "path": "Vendor/SefariaNativeTests/TestSupport.swift",
+      "sha256": "396a9e94156d50e63a09b2e3821332b2994bc6d8787161244b62781a90c5eb93"
+    },
+    {
+      "bytes": 4073,
+      "path": "Vendor/SefariaNativeTests/LocatorAndRefTests.swift",
+      "sha256": "9c2aef103d0c8cc1ddcf12f646301b243637fc0e9cbf64dbc9e5f5b62f137152"
+    },
+    {
+      "bytes": 46321,
+      "path": "Vendor/SefariaNativeTests/DecodingTests.swift",
+      "sha256": "a38ed3671488407ddb8d33e2b097466a407e1463fd33959aa1c4d21882d54575"
+    },
+    {
+      "bytes": 39413,
+      "path": "Vendor/SefariaNativeTests/NavigationAndPackageTests.swift",
+      "sha256": "24f2019fd99345f85add2cb9ddffb776fd936c524fdaa09cb96388543dd2789f"
+    },
+    {
+      "bytes": 4085,
+      "path": "Vendor/SefariaNativeTests/LegacyIdentityRegistryTests.swift",
+      "sha256": "c96ad9dfb9ea4edae8d92b2101f755ba817ae4f1a2dc4b4ab3f0222559949827"
+    },
+    {
+      "bytes": 10910,
+      "path": "Vendor/SefariaNativeTests/BackendCoordinatorTests.swift",
+      "sha256": "3c8e6efd1efc6ba94c99398f57a28eb2abc946daef780fedebefa74949aace84"
+    },
+    {
+      "bytes": 34128,
+      "path": "Vendor/SefariaNativeTests/UnifiedSearchArchitectureTests.swift",
+      "sha256": "74414e9424089a8f93db8be3f49ac5227410a1dbba4610ead1e528a678bafc27"
+    },
+    {
+      "bytes": 2089,
+      "path": "Vendor/SefariaNativeTests/SefariaNativeTestMain.swift",
+      "sha256": "a653ce179200d6cd70fcc948086710ce29759edb975f7bee36d57cb974559d1b"
+    }
+  ],
+  "only_difference": "Two original Foundation source inputs appended; all original flags, inputs and invocation bytes retained",
+  "original_38_script_sha256": "bdebd5067fa2c744fd92884a59c8d058041206e3ae9eeef0b7dbc26ff5adde66",
+  "script_sha256": "3aef7dde403a49ca7459308f34eb80c719adea6bf2aad9a3bfda1dce0ae1d97e",
+  "source_sha": "004f47c2af1d82c2f18b826127777a178ad83748",
+  "workflow_sha256": "89fc8de013cb5d25908b695fe582ed199a6a5b5584da502c4f9c14c268641d8a"
+}

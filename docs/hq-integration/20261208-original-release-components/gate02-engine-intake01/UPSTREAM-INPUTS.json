@@ -1,0 +1,307 @@
+[
+  {
+    "bytes": 52,
+    "path": "rust/.clineignore",
+    "sha256": "7e51129f45bfceb76c930ecfbed09d63131029c7e18f7bf979b37fc3a1e93e95"
+  },
+  {
+    "bytes": 21,
+    "path": "rust/.gitignore",
+    "sha256": "da67b945cf3126bcc4088119b3a6b8f39c952f540f1647b20d6faed4bed7f579"
+  },
+  {
+    "bytes": 63439,
+    "path": "rust/Cargo.lock",
+    "sha256": "d8cf629b23f9bf53028ddcca6f27ef7fdf8a0ee1e6e5807050c7f3d3eb5b04da"
+  },
+  {
+    "bytes": 4327,
+    "path": "rust/Cargo.toml",
+    "sha256": "3e9584afbfb53cd97ae08371ae17831c59652f12b6073f6ed1756d7e5e1f586d"
+  },
+  {
+    "bytes": 519,
+    "path": "rust/cargokit.yaml",
+    "sha256": "1d5af9dbb45a1bdbc5499c3aae000d79dbe62be9723b055192f725a68c05f43b"
+  },
+  {
+    "bytes": 2811,
+    "path": "rust/examples/benchmark_example.rs",
+    "sha256": "39bc6f27ffa2cf116ee5b7c0aaac773ed1e447f36f03ae5cee5e80807e04260f"
+  },
+  {
+    "bytes": 548,
+    "path": "rust/resources/hallucination_blacklist.tsv",
+    "sha256": "7d61ecef7ea5e784e1d0c41a08976d70c511d6fe4aa60c220dfbb3442e643bf5"
+  },
+  {
+    "bytes": 23439,
+    "path": "rust/src/api/benchmark.rs",
+    "sha256": "ee53c2865eaa906b7c1b0c9883e09a0b1ec396d60d061d9c2252b01665667cf8"
+  },
+  {
+    "bytes": 3673,
+    "path": "rust/src/api/diagnostic_test.rs",
+    "sha256": "958e65490ecb4e72cca3a4924caacb6730e022e84453a3e0e64bc4db6b36962a"
+  },
+  {
+    "bytes": 4074,
+    "path": "rust/src/api/focused_benchmark.rs",
+    "sha256": "d6f0895e2c40c30527bd72bf12364dc7c38aaf7a84d4df48c8829b02e87e48c3"
+  },
+  {
+    "bytes": 94,
+    "path": "rust/src/api/mod.rs",
+    "sha256": "f8d3031b077e25416e18c8521b7f4b99a7eecbf71861780a59c48477f8a19205"
+  },
+  {
+    "bytes": 579530,
+    "path": "rust/src/api/search_engine.rs",
+    "sha256": "59a6ae51a038780d8a78d19952087b735e096373394347affc02160765973f75"
+  },
+  {
+    "bytes": 10878,
+    "path": "rust/src/bin/benchmark_cli.rs",
+    "sha256": "cd2ff932fa7b2f7c68904ec573cb06c82cd86c8b5e1c612331510380558a7545"
+  },
+  {
+    "bytes": 8407,
+    "path": "rust/src/bin/build_semantic_artifact.rs",
+    "sha256": "b94261cccdc6571376cec8a079efceec2403fef2a1c0597951f44314c873092b"
+  },
+  {
+    "bytes": 2679,
+    "path": "rust/src/diagnostic_test_fixture.rs",
+    "sha256": "0b5164005fb56fccda341b27fb479726ab7490426c2314ad39b849f0c42afd05"
+  },
+  {
+    "bytes": 62449,
+    "path": "rust/src/display_highlight.rs",
+    "sha256": "d041068b88ca561b24310e9ca80c3f51659de6fda6905a708e840891c2243442"
+  },
+  {
+    "bytes": 15749,
+    "path": "rust/src/exact_occurrences.rs",
+    "sha256": "c0a1374c9b58450e73ee84fafe0f4b7555fe22e29651f25ccc43b98a7fd6a757"
+  },
+  {
+    "bytes": 17808,
+    "path": "rust/src/exact_occurrences/tests.rs",
+    "sha256": "431f127619ac594c8a09096bbdf2a03627a57148080f1b92486169da1913739e"
+  },
+  {
+    "bytes": 428505,
+    "path": "rust/src/frb_generated.rs",
+    "sha256": "fe47a4916b97877b2fc3fe81109c36a0fa9696d449dae4fb8493721947a11a54"
+  },
+  {
+    "bytes": 10089,
+    "path": "rust/src/gap_phrase.rs",
+    "sha256": "733694bb80e9fefbbd302c40a8be1b0dcc0ce2b2522685ebcdd836bf1b544876"
+  },
+  {
+    "bytes": 163574,
+    "path": "rust/src/hebrew_query.rs",
+    "sha256": "b35c99632818e9d6ff3e9ceec066d624380e399d9a8b845a27f7240ba58e068b"
+  },
+  {
+    "bytes": 40797,
+    "path": "rust/src/hebrew_tokenizer.rs",
+    "sha256": "9457d6d671bac93d2c41f5c8e1e7c5c929a4a1ce7431693cc6dd56278ad6d1d6"
+  },
+  {
+    "bytes": 19641,
+    "path": "rust/src/lexicons.rs",
+    "sha256": "e1b18dc9f01d06602b4870695cb9b6737fcc6355b10367eefc7fd9c1fb32f0a6"
+  },
+  {
+    "bytes": 1557,
+    "path": "rust/src/lib.rs",
+    "sha256": "9c462be414fe668eeb7103cd71420bcf8dcf2ccd4c8f8f3058e34997541fd1dc"
+  },
+  {
+    "bytes": 2489,
+    "path": "rust/src/magic/blacklist.rs",
+    "sha256": "dec022efe0bbfca7fff791ba152cdb5a2d77554bc1e3f7538690c0541a744290"
+  },
+  {
+    "bytes": 14584,
+    "path": "rust/src/magic/dictionary.rs",
+    "sha256": "41527c224f622b0cb9d4f4a37335d784e4735112adbb1367db968629922db1c4"
+  },
+  {
+    "bytes": 965,
+    "path": "rust/src/magic/mod.rs",
+    "sha256": "cafc984ef840e13a2d1c7643e24107ad9cbf5c5efeb30b32cd2ae723d7024fa9"
+  },
+  {
+    "bytes": 6577,
+    "path": "rust/src/magic/normalize.rs",
+    "sha256": "bc79c348b7694401aa0d2bad81bef3fadb6f926af12d13800c44b43176f9ac4d"
+  },
+  {
+    "bytes": 6561,
+    "path": "rust/src/section_scope.rs",
+    "sha256": "611456cda0604c643891cac68f7f3d01a5b3533f029f336bd31315965252f243"
+  },
+  {
+    "bytes": 60472,
+    "path": "rust/src/semantic_corpus.rs",
+    "sha256": "470eccce04b24fb22c8d3b9e284e3074c1b4a464042f2ebf3ce7f3e5a400031e"
+  },
+  {
+    "bytes": 11333,
+    "path": "rust/tests/build_semantic_artifact.rs",
+    "sha256": "908f7bad49e2cb27685e2020cf4ebfa384226fdac9f6bd6a041ff7dc4a5cd28d"
+  },
+  {
+    "bytes": 1912,
+    "path": "rust/tests/repo_hygiene.rs",
+    "sha256": "df12174f657bbbc0d675862a6bb7704c92767d6313749633c20e8a5d1de07ed4"
+  },
+  {
+    "bytes": 25438,
+    "path": "rust/tests/semantic_mock_integration.rs",
+    "sha256": "ec08a572772842985c946e0a1b4fc2a424778456c3d51129b3e3793480730adb"
+  },
+  {
+    "bytes": 126,
+    "path": "rust/vendor/tantivy-fst/COPYING",
+    "sha256": "01c266bced4a434da0051174d6bee16a4c82cf634e2679b6155d40d75012390f"
+  },
+  {
+    "bytes": 2006,
+    "path": "rust/vendor/tantivy-fst/Cargo.toml",
+    "sha256": "f3a0f5edf5a57aea79706b6c7d9d3431224eaff01d646774d377bc3d1aced165"
+  },
+  {
+    "bytes": 1113,
+    "path": "rust/vendor/tantivy-fst/LICENSE-MIT",
+    "sha256": "7297a3511ab0870ee32e2922ba73fbc8e9160c7e1c0007ddc0f509aede016653"
+  },
+  {
+    "bytes": 1447,
+    "path": "rust/vendor/tantivy-fst/README.md",
+    "sha256": "5a5e0f9589fc39a2c4f7a6cead0c0a9044ba1746259c190f3f9b3f1093ea1fe1"
+  },
+  {
+    "bytes": 1211,
+    "path": "rust/vendor/tantivy-fst/UNLICENSE",
+    "sha256": "7e12e5df4bae12cb21581ba157ced20e1986a0508dd10d0e8a4ab9a4cf94e85c"
+  },
+  {
+    "bytes": 2153,
+    "path": "rust/vendor/tantivy-fst/benches/build.rs",
+    "sha256": "3fdacfd60be447e6f66f4987825c7d0c2835c55cf1408ec9a089a922d426b7a0"
+  },
+  {
+    "bytes": 3846,
+    "path": "rust/vendor/tantivy-fst/benches/search.rs",
+    "sha256": "d2467d336831915de11f72cf253493ed339a22b76d8ec8592d23ff4d3578d49d"
+  },
+  {
+    "bytes": 10766,
+    "path": "rust/vendor/tantivy-fst/src/automaton/mod.rs",
+    "sha256": "d383c0a3b5318ba785750eafb93bc3639c763c726d50e986326e0444954fea45"
+  },
+  {
+    "bytes": 1183,
+    "path": "rust/vendor/tantivy-fst/src/error.rs",
+    "sha256": "8a958e394cc919893ba14b31714e74735fd3f0c4be60061d20049d6a19c79a7b"
+  },
+  {
+    "bytes": 1862,
+    "path": "rust/vendor/tantivy-fst/src/lib.rs",
+    "sha256": "e6180ba2708fcaa1279695b87ea91d997936a55bb20cd65f3c291da7cc38aaf9"
+  },
+  {
+    "bytes": 38767,
+    "path": "rust/vendor/tantivy-fst/src/map.rs",
+    "sha256": "50bae12194aef2ace7d1e2fd5406bf2d7dfffc7bf3c25bc059b628b7f3de9db4"
+  },
+  {
+    "bytes": 15612,
+    "path": "rust/vendor/tantivy-fst/src/raw/build.rs",
+    "sha256": "6aede558b38b6036977582d6bdf69ef177831b1d70de7cdec5781deddd8d9a8d"
+  },
+  {
+    "bytes": 6578,
+    "path": "rust/vendor/tantivy-fst/src/raw/common_inputs.rs",
+    "sha256": "63fec61869d35fd6d022bdb56e7b26d8129bb0097899e450e242150817503b93"
+  },
+  {
+    "bytes": 1301,
+    "path": "rust/vendor/tantivy-fst/src/raw/counting_writer.rs",
+    "sha256": "f1f8ffbc04ff2d62d7b10a16b1f24fe946327485711e1d6a20ebc631a7869f00"
+  },
+  {
+    "bytes": 4573,
+    "path": "rust/vendor/tantivy-fst/src/raw/error.rs",
+    "sha256": "c8b5e5d2aa7c6d99f4363f4bf48340d520b58062d4931880a65954d5b427969b"
+  },
+  {
+    "bytes": 44941,
+    "path": "rust/vendor/tantivy-fst/src/raw/mod.rs",
+    "sha256": "1202c2833e8f8b38edd6fde784ffbe8082827f43ccab13925d43831346e81417"
+  },
+  {
+    "bytes": 28793,
+    "path": "rust/vendor/tantivy-fst/src/raw/node.rs",
+    "sha256": "97ebfd69d15758f1c5649a5565a79b905eae2e7a28b53ae1ef23c23aa731a54b"
+  },
+  {
+    "bytes": 23092,
+    "path": "rust/vendor/tantivy-fst/src/raw/ops.rs",
+    "sha256": "ac66056c6dfadd70becc97886ea6e87f503f907f494b18f82f5e5b9888a2ed5e"
+  },
+  {
+    "bytes": 2056,
+    "path": "rust/vendor/tantivy-fst/src/raw/pack.rs",
+    "sha256": "de6f3f292d506aa38f369582891af663f3e5954d9399472fa491ab203f119ede"
+  },
+  {
+    "bytes": 8080,
+    "path": "rust/vendor/tantivy-fst/src/raw/registry.rs",
+    "sha256": "4b11538bebe2e672af8621bbc90381da0750e9b3585abfb0caec50ae93454008"
+  },
+  {
+    "bytes": 1428,
+    "path": "rust/vendor/tantivy-fst/src/raw/registry_minimal.rs",
+    "sha256": "044eb5080547ff4aac5e89e207a3cce860266d1a6a95097c6abf33544d34884f"
+  },
+  {
+    "bytes": 29105,
+    "path": "rust/vendor/tantivy-fst/src/raw/tests.rs",
+    "sha256": "adaf9b077ee7f61676432ebed7b7db685355442cd0d729bac44167c09730a5a3"
+  },
+  {
+    "bytes": 7298,
+    "path": "rust/vendor/tantivy-fst/src/regex/compile.rs",
+    "sha256": "72fab3347c33802645c1f13039b72de3446f8042399b51280fea25c759ebed45"
+  },
+  {
+    "bytes": 5395,
+    "path": "rust/vendor/tantivy-fst/src/regex/dfa.rs",
+    "sha256": "d8ec13f71778555a951de894c6674bcdaac61bca0e0bdfb7bd1e843ca894ba3e"
+  },
+  {
+    "bytes": 2831,
+    "path": "rust/vendor/tantivy-fst/src/regex/error.rs",
+    "sha256": "9857d3227ef9eb2a8de2f45c0e6297c0f9fc95a74a54398bb74a4fbd68d45cc5"
+  },
+  {
+    "bytes": 4564,
+    "path": "rust/vendor/tantivy-fst/src/regex/mod.rs",
+    "sha256": "2bd2bd4e4c642a5d46b492854c461e43ec8314802170ec118a6aec58f31d7e71"
+  },
+  {
+    "bytes": 774,
+    "path": "rust/vendor/tantivy-fst/src/regex/sparse.rs",
+    "sha256": "b0059c806e0298174422ee52228d0e822651c8ec5021b8d87d8558658a854ad4"
+  },
+  {
+    "bytes": 5733,
+    "path": "rust/vendor/tantivy-fst/src/stream.rs",
+    "sha256": "d8a7cf9ff48beae87cf08fb6fb5e75da98f42ae0239b041c8917c564d48d193c"
+  }
+]

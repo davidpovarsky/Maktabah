@@ -1,0 +1,84 @@
+{
+  "allocation_budget_bytes": 3221225472,
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)",
+  "cargo_home": "/Users/m1/builds/otz-release-components-492f9042/gate02-tools/cargo",
+  "command": [
+    "/Users/m1/builds/otz-release-components-492f9042/gate02-rust-install01/rustup-init",
+    "-y",
+    "--no-modify-path",
+    "--profile",
+    "minimal",
+    "--default-host",
+    "aarch64-apple-darwin",
+    "--default-toolchain",
+    "stable"
+  ],
+  "finished_at": "2026-12-08T23:20:02.034522+00:00",
+  "free_after": 23679512576,
+  "free_before": 24191950848,
+  "modify_path": false,
+  "official_files": {
+    "channel-rust-stable.toml": {
+      "bytes": 893976,
+      "sha256": "5b7037aed7436905b9c8ebc5af92554df9e045408a294a8f08f216ff7687d273",
+      "url": "https://static.rust-lang.org/dist/channel-rust-stable.toml"
+    },
+    "channel-rust-stable.toml.sha256": {
+      "bytes": 91,
+      "sha256": "b2ca91a65033807fdf385f22cb752cfdc3535aec73fa61f5a984fca95ab728f6",
+      "url": "https://static.rust-lang.org/dist/channel-rust-stable.toml.sha256"
+    },
+    "rustup-init": {
+      "bytes": 11408656,
+      "sha256": "63752a1919a3a4793173ec70f8f212621a7ce38ba6a246095984482f4de20f9f",
+      "url": "https://static.rust-lang.org/rustup/dist/aarch64-apple-darwin/rustup-init"
+    },
+    "rustup-init.sha256": {
+      "bytes": 80,
+      "sha256": "f3c8b31d37b798f20ad8eaf8db3fef00e1186f37910e67623e02dddcdcac51ad",
+      "url": "https://static.rust-lang.org/rustup/dist/aarch64-apple-darwin/rustup-init.sha256"
+    }
+  },
+  "pid": 33210,
+  "returncode": 0,
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: aarch64-apple-darwin\nrelease: 1.100.1\nLLVM version: 23.1.5",
+  "rustup": "rustup 1.29.3 (edbc831ce 2026-11-02)",
+  "rustup_home": "/Users/m1/builds/otz-release-components-492f9042/gate02-tools/rustup",
+  "source": "official rust-lang rustup minimal installation",
+  "stable": {
+    "date": "2026-11-27",
+    "host": "aarch64-apple-darwin",
+    "manifest_version": "2",
+    "packages": {
+      "cargo": {
+        "available": true,
+        "hash": "38746e6966b59952ef65d26ecf0a43739674c0f66e9864b0c326259c9ddbb4b7",
+        "url": "https://static.rust-lang.org/dist/2026-11-27/cargo-1.100.1-aarch64-apple-darwin.tar.gz",
+        "xz_hash": "cac3f5071773bce283547d7077c6503762d416f30eaf6cfdb0fca7664bd1887f",
+        "xz_url": "https://static.rust-lang.org/dist/2026-11-27/cargo-1.100.1-aarch64-apple-darwin.tar.xz"
+      },
+      "rust-std": {
+        "available": true,
+        "hash": "ef8d90d82e0b10592f1408c5626be69db3b2f84d08cd2ad972d86393eb63df99",
+        "url": "https://static.rust-lang.org/dist/2026-11-27/rust-std-1.100.1-aarch64-apple-darwin.tar.gz",
+        "xz_hash": "8095a1b29a4ea8cc9233515a47aacc7708c2ff79a5b9b914242ce4dff1627b84",
+        "xz_url": "https://static.rust-lang.org/dist/2026-11-27/rust-std-1.100.1-aarch64-apple-darwin.tar.xz"
+      },
+      "rustc": {
+        "available": true,
+        "hash": "587b18cf659f0e559485c4cf37eae773bba70b416b6cb9d5a5ce54dcd128fd20",
+        "url": "https://static.rust-lang.org/dist/2026-11-27/rustc-1.100.1-aarch64-apple-darwin.tar.gz",
+        "xz_hash": "48a4996564c1abca4cc127fb6c4a074fa3f30a5a4e28541352410507dd994201",
+        "xz_url": "https://static.rust-lang.org/dist/2026-11-27/rustc-1.100.1-aarch64-apple-darwin.tar.xz"
+      }
+    },
+    "rust_version": "1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "started_at": "2026-12-08T23:19:55.300866+00:00",
+  "status": "PASS",
+  "stderr_sha256": "023091d274f3d0160a410ddd5ca06877accd6da7b930baeab18b313ed0255338",
+  "stdout_sha256": "2b4f7e8003a2f8772e708983925ef03a56a3085dbc7b3b928b8e845ce01fe5cf",
+  "tool_bytes": 484403985,
+  "toolchain": "stable-aarch64-apple-darwin (default)",
+  "uid": 501
+}

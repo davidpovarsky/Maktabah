@@ -1,0 +1,15 @@
+Source/LibraryBackend/LegacyIdentityRegistry.swift:7:33: error: cannot find type 'LegacyIdentitySharedDatabase' in scope
+  5 |     static let shared = LegacyIdentityRegistry()
+  6 |     private let lock = NSRecursiveLock()
+  7 |     private var sharedDatabase: LegacyIdentitySharedDatabase?
+    |                                 `- error: cannot find type 'LegacyIdentitySharedDatabase' in scope
+  8 |     private let defaults: UserDefaults
+  9 |     private let mapKey = "qualifiedLocatorSurrogates.v1"
+
+Source/LibraryBackend/LegacyIdentityRegistry.swift:97:30: error: cannot find 'LegacyIdentitySharedDatabase' in scope
+ 95 |         if sharedDatabase != nil { return }
+ 96 |         if mayMigrate { flush() }
+ 97 |         sharedDatabase = try LegacyIdentitySharedDatabase(url: url, mayMigrate: mayMigrate,
+    |                              `- error: cannot find 'LegacyIdentitySharedDatabase' in scope
+ 98 |             map: map, reverse: reverse, titles: titles)
+ 99 |         persistenceScheduled = false

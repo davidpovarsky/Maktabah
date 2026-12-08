@@ -1,0 +1,12 @@
+STAGE BEGIN LocatorAndRefTests
+STAGE PASS LocatorAndRefTests
+STAGE BEGIN DecodingTests
+STAGE PASS DecodingTests
+STAGE BEGIN NavigationAndPackageTests
+STAGE PASS NavigationAndPackageTests
+STAGE BEGIN LegacyIdentityRegistryTests
+STAGE PASS LegacyIdentityRegistryTests
+STAGE BEGIN BackendCoordinatorTests
+STAGE PASS BackendCoordinatorTests
+STAGE BEGIN UnifiedSearchArchitectureTests
+STAGE PASS UnifiedSearchArchitectureTests

@@ -1,0 +1,113 @@
+{
+  "at": "2026-12-08T23:32:16.289670+00:00",
+  "changed_source_paths": [
+    {
+      "after_sha256": "4c8984beedcdc7724354dc22d98c32ba70ea38da6cad449546338f1a887e445d",
+      "before_sha256": "53a9650d793f94b04e3e5d50c25a329dbbf607957107280879e084f6916c3c87",
+      "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
+      "project_verifier_toc_declaration_match_after": false,
+      "project_verifier_toc_declaration_match_before": false
+    },
+    {
+      "after_sha256": "5002cb24234de756403e4f77af331fa5b9abc966be9ed2cb96c67297f8c4dceb",
+      "before_sha256": "e2a89bc65899236562cf7c9fea37b4ea0cfcbd05bf25de8cc5254b6846b1bdbd",
+      "path": "Source/Otzaria/Reading/OtzariaLineSourcesService.swift",
+      "project_verifier_toc_declaration_match_after": false,
+      "project_verifier_toc_declaration_match_before": false
+    }
+  ],
+  "current_source": "a59d5b74499546284a4b07db76c0fb83338272ac",
+  "exact_unchanged_inputs": [
+    {
+      "bytes": 1057995,
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "sha256": "24366d1145b29c13c86ef0559ae48058902a45d26a5acf66affa1e8e904c093d"
+    },
+    {
+      "bytes": 14279,
+      "path": "Package.swift",
+      "sha256": "122619661f9b59861717118e18f9109297efb3f501f88aa316d2a154fd44fcdc"
+    },
+    {
+      "bytes": 15711,
+      "path": "Scripts/CI/verify-otzaria-xcode-project.py",
+      "sha256": "3039ab68ed9ac0bba10d0d8e8f6f8f550920c94c4c5a68a2f9de33fdc4352d65"
+    },
+    {
+      "bytes": 378,
+      "path": "Scripts/run-stabilization-tests.sh",
+      "sha256": "5258f7ce215f04d12b4d6c8d36e23cb7c29abb83c47bdbd68ebab2cecc915e5e"
+    },
+    {
+      "bytes": 32908,
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    },
+    {
+      "bytes": 9146,
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "bytes": 17491,
+      "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+    },
+    {
+      "bytes": 2423,
+      "path": "Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift",
+      "sha256": "d51c4bfbd4e5ba85c0bb645cafe4eeb17cf3147cdc2dee35e39da776751e3b72"
+    },
+    {
+      "bytes": 14275,
+      "path": "Source/Otzaria/Bootstrap/OtzariaLibraryReleaseClient.swift",
+      "sha256": "7619190c383e5042fd55ea1cf5ff5c19016b55a4ad34191f8c0d7699a25b12c7"
+    },
+    {
+      "bytes": 3950,
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    {
+      "bytes": 2720,
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    {
+      "bytes": 15510,
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "bytes": 28563,
+      "path": "Source/Sefaria/Network/SefariaDTOs.swift",
+      "sha256": "56681f88a450d000adc56ed08db4a791e7d6efd898f277cd50c247e6885aa7f0"
+    },
+    {
+      "bytes": 10704,
+      "path": "Vendor/OtzariaBootstrapTests/main.swift",
+      "sha256": "95a0b8c6331f367ce2152a0f0d2275fd32af0ac06279a5ca4ccafaa6238f03c1"
+    },
+    {
+      "bytes": 31943,
+      "path": "Vendor/StabilizationTests/StabilizationTests.swift",
+      "sha256": "60975af88ba10c87873eff505b3b7e68e775bf4fa9a421f2322ccbbc274ad666"
+    },
+    {
+      "bytes": 6070,
+      "path": "docs/hq-integration/verify_source_registration.py",
+      "sha256": "eff5cf3c0935562f9e9b1bbcd296f192c4daf2922cc9185d8fa5ad0ab3246a18"
+    }
+  ],
+  "gate01_reexecutions": 0,
+  "gate03_reexecutions": 0,
+  "original_pass_receipt": "/Users/m1/builds/otz-release-components-492f9042/component-gates01/RESULT.json",
+  "original_pass_receipt_sha256": "cdce42461f4699c740fa472b2927590ad226684531aebed7381735585eaeb79e",
+  "original_project_verifier_source_body_use": "Reads every Swift body only for ReaderTOCStructureSelection owner regex; all other project source conditions use unchanged paths, membership and existence",
+  "physical_swift_inputs": 991,
+  "qualified_source": "3030af3251356474e313a864dd08ed61f9ba68ba",
+  "source_filename_inventory_sha256": "fc4230f9fde6b2519c89a333e92e744d3911c0c196a000f7c2b2cec66f29f889",
+  "source_filenames_unchanged": true,
+  "status": "ORIGINAL_01_03_INPUT_COMPATIBILITY_CONFIRMED_NOT_REEXECUTED",
+  "swift_toolchain_sha256": "020a521df9efc127b6817a2ed2f1560155108f0a0ead1ee1fa98147f5944eb4f"
+}

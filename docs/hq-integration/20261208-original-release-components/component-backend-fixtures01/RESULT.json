@@ -1,0 +1,42 @@
+{
+  "files": [
+    {
+      "bytes": 569,
+      "path": "Vendor/SefariaMobileReference/Fixtures/index-complex.json",
+      "sha256": "e9bdf73ab92e7b716e95f7aef845b082abd35d4aa95558edc427b41d64d8608e"
+    },
+    {
+      "bytes": 445,
+      "path": "Vendor/SefariaMobileReference/Fixtures/offline-metadata.json",
+      "sha256": "7d71bbbadde6542fc851bd1a3e05005d20067c6f670d1d6de1d2f704696a96df"
+    },
+    {
+      "bytes": 402,
+      "path": "Vendor/SefariaMobileReference/Fixtures/packages.json",
+      "sha256": "60fa10d86c15ec8b4b03535daaafdab373121d2af61f3dcc4198bf9a7d4aa2ef"
+    },
+    {
+      "bytes": 246,
+      "path": "Vendor/SefariaMobileReference/Fixtures/search.json",
+      "sha256": "8316b9f0ac63195a7f2c507992674af07e0110afb9c5e7e32bacdfe376a68eb0"
+    },
+    {
+      "bytes": 272,
+      "path": "Vendor/SefariaMobileReference/Fixtures/texts-berakhot.json",
+      "sha256": "6896077fa561d11c0ad4eee12f9c9b4d9a0ad7273dc2e919c9019f10fc6246ab"
+    },
+    {
+      "bytes": 342,
+      "path": "Vendor/SefariaMobileReference/Fixtures/texts-commentary.json",
+      "sha256": "60860766cc6aba1ff968b11c0ab2a2fb49ccd76133aa71300163022b272ed6d1"
+    },
+    {
+      "bytes": 613,
+      "path": "Vendor/SefariaMobileReference/Fixtures/texts-genesis.json",
+      "sha256": "fa4b7aa4c423e6fef2fc5e37743a3ee98a694d8330852b3504b22ae011334f2a"
+    }
+  ],
+  "native_runs": 0,
+  "source_sha": "a59d5b74499546284a4b07db76c0fb83338272ac",
+  "status": "EXACT_ORIGINAL_RUNTIME_FIXTURES_MATERIALIZED"
+}

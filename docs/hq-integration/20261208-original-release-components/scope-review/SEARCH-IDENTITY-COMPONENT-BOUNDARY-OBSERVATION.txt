@@ -1,0 +1,15 @@
+IDENTITY_CALLERS
+HEAD:Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift:405:                let canonical = try OtzariaSearchHitIdentity.locator(bookID: book.id, lineIndex: line,
+HEAD:Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift:452:                let proven = try OtzariaSearchHitIdentity.locator(bookID: bookID, lineIndex: line,
+HEAD:Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift:378:                        let locator = try OtzariaSearchHitIdentity.locator(
+HEAD:Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift:421:                let locator = try OtzariaSearchHitIdentity.locator(
+HEAD:Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift:460:enum OtzariaSearchHitIdentity {
+HEAD:Tests/HQ/system-integration/action-section-contract-20261202/ORIGINAL-PROVIDER-RETEST.json:178:    "OtzariaSearchHitIdentity": {
+HEAD:Tests/HQ/system-integration/search-identity/OriginalRecordIdentityChecks.swift:67:            try OtzariaSearchHitIdentity.locator(bookID: book, lineIndex: line,
+HEAD:Tests/HQ/system-integration/search-identity/OriginalRecordIdentityChecks.swift:87:            let normalized = try OtzariaSearchHitIdentity.locator(bookID: 1, lineIndex: 147, rawLocator: alias,
+HEAD:Tests/HQ/system-integration/search-identity/OriginalRecordIdentityChecks.swift:126:                    _ = try OtzariaSearchHitIdentity.locator(bookID: 1, lineIndex: 147, rawLocator: locator,
+HEAD:Tests/HQ/system-integration/search-identity/OriginalRecordIdentityChecks.swift:153:                    return try OtzariaSearchHitIdentity.locator(bookID: 1, lineIndex: 147, rawLocator: raw("book:1"),
+HEAD:Tests/HQ/system-integration/spotlight-reading/verify_reading_consumers.py:189:    identity = provider[provider.index("enum OtzariaSearchHitIdentity {"):]
+HEAD:Tests/HQ/system-integration/spotlight-reading/verify_reading_consumers.py:191:    report["method_slices"]["OtzariaSearchHitIdentity"] = {"original_slice_sha256": sha(identity.encode())}
+
+ORIGINAL_PROTECTED_SCOPE {"path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift", "present_in_upstream": false, "is_protected_path": false, "signature_operations": 0}

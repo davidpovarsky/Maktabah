@@ -1,0 +1,35 @@
+{
+  "command": [
+    "/bin/bash",
+    "--noprofile",
+    "--norc",
+    "-e",
+    "-o",
+    "pipefail",
+    "/Users/m1/builds/otz-release-components-492f9042/component-backend03/04-backend-sefaria.sh"
+  ],
+  "execution_id": "local-67034d14-e236-4e3e-a895-75b3e39ef5fa",
+  "input_sha256": "f96ab7172315fb94007e3daa50e9745aff70165ea597bacd6d8acfa939ba2e8f",
+  "inputs_count": 47,
+  "pid": 31505,
+  "script_sha256": "aff70afbaab16a70408d80ca3ac442b9fba4bf857f6ff664565994b3f79a0d87",
+  "source_sha": "70bf18b7f4b6f7c026bf82368898134f70560154",
+  "started_at": "2026-12-08T23:16:57.818931+00:00",
+  "toolchain": {
+    "architecture": "arm64",
+    "developer_dir": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "macos": "ProductName:\t\tmacOS\nProductVersion:\t\t27.0\nBuildVersion:\t\t26A428",
+    "python": "Python 3.9.6",
+    "python_path": "/usr/bin/python3",
+    "python_sha256": "34129c71a01a74f7f3b2443521519b2e5447553fa187f5fcafaaf8c42cc192e2",
+    "sdk_path": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "sdk_version": "27.2",
+    "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+    "swift_path": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend",
+    "swift_sha256": "020a521df9efc127b6817a2ed2f1560155108f0a0ead1ee1fa98147f5944eb4f",
+    "uid": 501,
+    "xcode": "Xcode 27.2\nBuild version 27B52"
+  },
+  "uid": 501
+}

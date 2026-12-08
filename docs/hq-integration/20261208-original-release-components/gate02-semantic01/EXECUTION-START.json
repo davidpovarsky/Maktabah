@@ -1,0 +1,33 @@
+{
+  "allocation_before": 906002432,
+  "allocation_budget": 3221225472,
+  "command": [
+    "/bin/bash",
+    "--noprofile",
+    "--norc",
+    "-e",
+    "-o",
+    "pipefail",
+    "/Users/m1/builds/otz-release-components-492f9042/gate02-semantic01/02-otzaria-framework-semantic.sh"
+  ],
+  "execution_id": "local-e2cf9660-bb87-4a5c-a794-5d63c0f1898d",
+  "framework_builds": 0,
+  "free_before": 25200812032,
+  "input_environment": {
+    "CARGO_BUILD_JOBS": "4",
+    "CARGO_HOME": "/Users/m1/builds/otz-release-components-492f9042/gate02-tools/cargo",
+    "CARGO_TARGET_DIR": "/Users/m1/builds/otz-release-components-492f9042/gate02-semantic01/target",
+    "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "RUNNER_TEMP": "/Users/m1/builds/otz-release-components-492f9042/gate02-semantic01/runner-temp",
+    "RUSTUP_HOME": "/Users/m1/builds/otz-release-components-492f9042/gate02-tools/rustup",
+    "TMPDIR": "/Users/m1/builds/otz-release-components-492f9042/gate02-semantic01/tmp/"
+  },
+  "native_input_receipt": "/Users/m1/builds/otz-release-components-492f9042/gate02-engine-intake01/RESULT.json",
+  "native_input_receipt_sha256": "b7a3fcf963bb3ab5f8f3c41c94fc26535c991cf311c980b78be47ac5ef417778",
+  "pid": 38128,
+  "rust_install_receipt_sha256": "a6c2ec0c5501d0c81b97c3f8724697f83b722f9bf0c78737c0a2911f8a2a1257",
+  "script_sha256": "8e7cc908c8e4b37e1205803ad125ad2556b43f631ce65e80d31f6b0999a4a5fd",
+  "source_sha": "03ff8c3aad97960a1d30a931d78830c2232df217",
+  "started_at": "2026-12-08T23:29:08.862678+00:00",
+  "uid": 501
+}
