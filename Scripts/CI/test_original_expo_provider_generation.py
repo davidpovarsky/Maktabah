@@ -12,7 +12,7 @@ HERE = Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("expo_generation", HERE / "original_expo_provider_generation.py")
 gate = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(gate)
-PACKET = json.loads((HERE / "fixtures/original-expo-provider-generation.json").read_bytes())
+PACKET = json.loads((HERE / "fixtures/original-expo58-provider-generation.json").read_bytes())
 
 class OriginalTargetProviderTests(unittest.TestCase):
     def setUp(self):
@@ -282,6 +282,46 @@ class OriginalTargetProviderTests(unittest.TestCase):
         phase = next(self.graph["objects"][key] for key in target["buildPhases"]
                      if self.graph["objects"][key].get("name") == "[Expo] Configure project")
         phase["shellScript"] = phase["shellScript"].replace("bash -l -c", "bash -c")
+        self.reject(self.prepare)
+        self.assertEqual(self.calls, [])
+
+    def test_wrong_original_project_root_rejected(self):
+        member = self.by_name["Maktabah-iOS"]
+        path = (self.root / member["path"]).parent / "expo-configure-project.sh"
+        expected = '"--project-root" "' + str(self.root / "Vendor/SefariaMobile/Upstream") + '"'
+        self.assertIn(expected, path.read_text())
+        path.write_text(path.read_text().replace(expected, '"--project-root" "' + str(self.root) + '"'))
+        self.reject(self.prepare)
+        self.assertEqual(self.calls, [])
+
+    def test_cross_assigned_target_name_rejected(self):
+        member = self.by_name["Maktabah-iOS"]
+        path = (self.root / member["path"]).parent / "expo-configure-project.sh"
+        path.write_text(path.read_text().replace('--target-name "Maktabah-iOS"', '--target-name "MaktabahShare"'))
+        self.reject(self.prepare)
+        self.assertEqual(self.calls, [])
+
+    def test_wrong_concrete_platform_rejected(self):
+        member = self.by_name["Maktabah-iOS"]
+        path = (self.root / member["path"]).parent / "expo-configure-project.sh"
+        path.write_text(path.read_text().replace('--target-platform "ios"', '--target-platform "tvos"'))
+        self.reject(self.prepare)
+        self.assertEqual(self.calls, [])
+
+    def test_untracked_provider_properties_rejected(self):
+        (self.root / "Podfile.properties.json").write_text('{}\n')
+        self.reject(self.prepare)
+        self.assertEqual(self.calls, [])
+
+    def test_properties_injected_after_capture_rejected(self):
+        witness = self.prepare()
+        (self.root / "Podfile.properties.json").write_text('{}\n')
+        self.reject(lambda: self.verify(witness))
+
+    def test_foreign_provider_properties_path_rejected(self):
+        member = self.by_name["Maktabah-iOS"]
+        path = (self.root / member["path"]).parent / "expo-configure-project.sh"
+        path.write_text(path.read_text().replace(str(self.root / "Podfile.properties.json"), str(self.root / "foreign.json")))
         self.reject(self.prepare)
         self.assertEqual(self.calls, [])
 

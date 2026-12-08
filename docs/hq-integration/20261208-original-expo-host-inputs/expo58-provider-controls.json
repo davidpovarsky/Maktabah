@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "source_generation_job": "job_d5f6ee85f4c8",
+  "actual_original_target_invocations": 6,
+  "original_packages": [
+    "@expo/dom-webview",
+    "@expo/log-box",
+    "@react-native-google-signin/google-signin",
+    "expo",
+    "expo-asset",
+    "expo-constants",
+    "expo-file-system",
+    "expo-font",
+    "expo-keep-awake",
+    "expo-modules-core",
+    "expo-modules-jsi"
+  ],
+  "tests": [
+    {
+      "test": "test_original_expo_provider_generation.py",
+      "exit_code": 0,
+      "count": 42
+    },
+    {
+      "test": "test-prepared-native-host-source.py",
+      "exit_code": 0,
+      "count": 18
+    }
+  ],
+  "capture_sha256": "0980e1062593019052ba0355670c51546018d8bfd490466193880e87ed5d89c6",
+  "fixture_sha256": "e9401101b08b719b1b74ba285b870c191581ff6dd3f1e84d49501fb607aef138",
+  "source_files": {
+    "Scripts/CI/original_expo_provider_generation.py": "41cf6745bbf576d871514945431d47f905adc59661f0a3a171013aeb8290439c",
+    "Scripts/CI/test_original_expo_provider_generation.py": "5b36e949067bc36feb32ce40d656bcf8b101d6876c9b9587e1752769ab554239",
+    "Scripts/CI/test-prepared-native-host-source.py": "1f9078f0e4f676b6e9f4e91c25f9d197c3758fcd7b17d7b4190fe50cf47c56a1",
+    "Scripts/CI/original-expo-pods.rb": "d11933bcc0894ab1e4b99b4060c4d79c86dcb5e9fb83fb89adf74ccf0bb20608"
+  },
+  "native_compilation": false,
+  "SDK_admission": false
+}

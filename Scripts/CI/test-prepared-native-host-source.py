@@ -24,7 +24,7 @@ HQ = runpy.run_path(str(CI / "hq-stage2-focused-apple.py"))
 SDK = runpy.run_path(str(CI / "hq-original-editor-distribution.py"))
 COMPOSED = runpy.run_path(str(CI / "reviewed_composed_notebook_vendor.py"))
 REAL_RUN = runpy.run_path
-EXPO_PACKET = json.loads((CI / "fixtures/original-expo-provider-generation.json").read_bytes())
+EXPO_PACKET = json.loads((CI / "fixtures/original-expo58-provider-generation.json").read_bytes())
 EXPO = runpy.run_path(str(CI / "original_expo_provider_generation.py"))
 
 
