@@ -1,0 +1,32 @@
+{
+  "actualAppOwnershipObserved": false,
+  "actualSDKOwnerObserved": false,
+  "evidence": {
+    "README.md": "65031bf6aad80b8490009b4dbd78b21b9e7a6820aa23dfd401dc9eb1b4d5e875",
+    "device-genuine-static-nm.txt": "9af65f60e63d385422d0dd20f9c1711b4c21cb3a0861728d2eab50d27fc6e629",
+    "failed-ruby-dispatch.log": "6d3f04cb20ad6a46cfba961868c4619783342ee7cd9b97d7c8eb12fe5d43cb58",
+    "genuine-asset-input-result.json": "abd046141b376ac977634036fac29536c2c023b3c0130c472c2d160d81a8f8f2",
+    "original-asset-tooling-result.json": "502cba8f0b18e2e8b71ec46eba9ecbd9978e3940e6f842facf6e47e3fca81cf2",
+    "original-asset-tooling.log": "fbcabb03e6ccfa1b387120f21ad7dae81d1b7200fcbc60ab69d2e66c5d4f3ca0",
+    "original-generator-14-controls.json": "7b09d53f9b2065e04fbada2fed1e98e70e36b8f55be3c3cbfb41b4fb12d7eac7",
+    "original-shared-runtime-24-tests.log": "393358bed5b3bc3ae0bdeefffacdb39714af37964f46fa858fcc9545785e8d52",
+    "partial-controls-first-dispatch.json": "86b7020940d05312912d0d95210f39680f8f22031c47b453136f2ff535d11149",
+    "selective-autolink-result.json": "62ebec113ed4405a917e25572f718f831c078cf10ec7f71dfdf631098c5e93c1",
+    "simulator-genuine-static-nm.txt": "7cd329c00b1f8e1bd3ca451a7a1f4958fe9305601a531f8cb059ffb6ed64f5b3",
+    "static-ownership-14-tests.log": "db772cea766323d0ef050747b068d790df4c323c45571e7a32ace5d1f45c4600"
+  },
+  "hostPodInstallationPerformed": false,
+  "nativeProductBuildPerformed": false,
+  "priorPythonResultsReusedOnlyAfterExactSourceHashEquality": true,
+  "sourceBase": "eb6fd34dea570de756d2ebaeabb4b00ba49ebace",
+  "sourceFiles": {
+    "Scripts/CI/original-expo-pod-projection.rb": "0f87d591fc0f2580fb44151484906cd5e902e37c5bd6f8bdcf539d611961d480",
+    "Scripts/CI/original-expo-pods.rb": "23b7f1064610d4c082bdf7277fc26508f24a8ac58aabaca430968a76d558330e",
+    "Scripts/CI/original_editor_shared_runtime.py": "a3e3342ba686041570ca601bce153967b8119665a5968adee665242a73526240",
+    "Scripts/CI/original_expo_pod_inputs.py": "89d8265d547218241a18edc220929681832b1d5a7b7c32315a8cbddb187186f5",
+    "Tests/HQ/original_expo/OriginalExpoAssetInputControls.rb": "62cc7587c14437c3295e0bdb043852b63f0f94cde7f2ddc258a068262dacce25",
+    "Tests/HQ/original_expo/OriginalExpoPodProjectionTests.rb": "93a4729ad8d2ed3be7e5cfff346924cc0c17ed581f7385f5ebad05c08d75e167",
+    "Tests/HQ/original_expo/OriginalExpoStaticOwnershipTests.py": "c994e1011686f8dc3b94cd586350a92bc3361375a7b1f3b0c5b029bbb497113a"
+  },
+  "status": "PASS_FOCUSED_ORIGINAL_ASSET_HOST_INPUT_AND_OWNERSHIP_CONTROLS"
+}

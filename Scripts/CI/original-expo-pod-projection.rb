@@ -11,7 +11,7 @@ require 'cocoapods/installer/xcode/pods_project_generator/aggregate_target_insta
 require 'cocoapods/installer/user_project_integrator/target_integrator'
 
 module MaktabahOriginalExpoPodProjection
-  EXPO_BINARY_PODS = %w[ExpoModulesCore ExpoModulesJSI ExpoModulesWorklets ExpoBrownfield].freeze
+  EXPO_BINARY_PODS = %w[ExpoModulesCore ExpoModulesJSI ExpoModulesWorklets ExpoBrownfield ExpoAsset].freeze
   REQUIRED_EXPO_BINARY_PODS = %w[ExpoModulesCore ExpoModulesJSI ExpoModulesWorklets].freeze
   SDK_DYNAMIC_FRAMEWORKS = %w[
     ExpoModulesCore ExpoModulesJSI ExpoModulesWorklets ExpoBrownfield

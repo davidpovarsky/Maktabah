@@ -73,8 +73,8 @@ check.call('original project Debug inheritance reproduces DEBUG=1') {
   m.resolved_definitions(project.native_targets.find { |t| t.name == pods.first.label }, 'Debug').include?('DEBUG=1')
 }
 records = m.install_release_flavor!(installer)
-check.call('four actual binary wrappers select Release') {
-  records.size == 4 && records.all? { |row| row.fetch('afterDefinitions').values.all? { |v|
+check.call('five actual binary wrappers select Release including original static Asset') {
+  records.size == 5 && records.all? { |row| row.fetch('afterDefinitions').values.all? { |v|
     v.include?('RELEASE_NATIVE=1') && v.include?('PRESERVED_TARGET=1') && !v.include?('DEBUG=1') } }
 }
 check.call('shared CocoaPods configuration mapping untouched') { configurations == original_mapping }
@@ -82,6 +82,12 @@ without_brownfield = Struct.new(:pod_targets, :pods_project).new(
   pods.reject { |pod| pod.pod_name == 'ExpoBrownfield' }, project)
 check.call('SDK-only Brownfield does not add an unneeded CocoaPods target') {
   m.install_release_flavor!(without_brownfield).map { |row| row.fetch('pod') }.sort ==
+    (m::REQUIRED_EXPO_BINARY_PODS + ['ExpoAsset']).sort
+}
+without_optional = Struct.new(:pod_targets, :pods_project).new(
+  pods.select { |pod| m::REQUIRED_EXPO_BINARY_PODS.include?(pod.pod_name) }, project)
+check.call('historical required original binary selection remains unchanged') {
+  m.install_release_flavor!(without_optional).map { |row| row.fetch('pod') }.sort ==
     m::REQUIRED_EXPO_BINARY_PODS.sort
 }
 

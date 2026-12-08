@@ -4,6 +4,7 @@ require 'json'
 require 'open3'
 require 'pathname'
 require_relative 'original-expo-pod-projection'
+require 'cocoapods/xcode/xcframework'
 
 module MaktabahOriginalExpoPods
   INPUT_ENV = 'OTZARIA_ORIGINAL_EXPO_POD_INPUTS'.freeze
@@ -92,9 +93,30 @@ module MaktabahOriginalExpoPods
     require!(@receipt, 'Original SDK inputs have not been admitted')
     require!(Digest::SHA256.file(@receipt_path).hexdigest == @receipt_sha, 'Native Pod admission changed')
     HanlinOriginalJSIPodInput.verify_installed!(installer)
+    verify_asset_input!(installer, @receipt.fetch('assetNormalizedInventory'))
     owners = installer.aggregate_targets.select { |target| target.label == 'Pods-Maktabah-iOS' }
     require!(owners.length == 1, 'Missing main application embedding owner')
     MaktabahOriginalExpoPodProjection.register_embed_owner!(owners.first, @receipt.fetch('embedOwner'))
+  end
+
+  def verify_asset_input!(installer, expected_inventory)
+    asset_targets = installer.pod_targets.select { |pod| pod.pod_name == 'ExpoAsset' }
+    require!(!asset_targets.empty?, 'The original host Asset module is missing')
+    asset_directory = installer.sandbox.pod_dir('ExpoAsset').join('ExpoAsset.xcframework')
+    require!(HanlinOriginalJSIPodInput.inventory(asset_directory) == expected_inventory,
+             'Original static Asset native tree differs from the admitted normalized SDK')
+    asset_targets.each do |pod|
+      sources = pod.file_accessors.flat_map(&:source_files).uniq
+        .reject { |path| %w[.h .hh .hpp .hxx .inc .inl].include?(Pathname.new(path).extname) }
+      require!(sources.empty?, 'Another original Asset source compiler was introduced')
+      frameworks = pod.file_accessors.flat_map(&:vendored_frameworks).uniq
+      require!(frameworks.any? { |path| Pathname.new(path).realpath == asset_directory.realpath },
+               'Original Asset module declarations do not use the genuine native framework')
+      static = pod.file_accessors.flat_map(&:vendored_static_xcframeworks).uniq
+      require!(static.any? { |path| Pathname.new(path).realpath == asset_directory.realpath },
+               'Original Asset native implementation is no longer static')
+    end
+    true
   end
 
   def post_install!(installer)

@@ -1,0 +1,38 @@
+{
+  "status": "FAIL",
+  "tests": [
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "-B",
+        "Tests/HQ/original_expo/OriginalExpoStaticOwnershipTests.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/python@3.12/bin/python3.12",
+        "-B",
+        "Scripts/CI/test_original_editor_shared_runtime.py"
+      ],
+      "exit_code": 0
+    },
+    {
+      "argv": [
+        "/opt/homebrew/opt/ruby@3.3/bin/ruby",
+        "Tests/HQ/original_expo/OriginalExpoPodProjectionTests.rb"
+      ],
+      "exit_code": 1
+    }
+  ],
+  "sourceFiles": {
+    "Scripts/CI/original_expo_pod_inputs.py": "89d8265d547218241a18edc220929681832b1d5a7b7c32315a8cbddb187186f5",
+    "Scripts/CI/original_editor_shared_runtime.py": "a3e3342ba686041570ca601bce153967b8119665a5968adee665242a73526240",
+    "Scripts/CI/original-expo-pod-projection.rb": "0f87d591fc0f2580fb44151484906cd5e902e37c5bd6f8bdcf539d611961d480",
+    "Scripts/CI/original-expo-pods.rb": "615ac13b37e2bef4e6b645d1a25e61c311aedc2a9836f5bbf0401e3bdb945088",
+    "Tests/HQ/original_expo/OriginalExpoStaticOwnershipTests.py": "c994e1011686f8dc3b94cd586350a92bc3361375a7b1f3b0c5b029bbb497113a"
+  },
+  "actualSDKStaticOwnerObserved": false,
+  "actualAppStaticOwnerObserved": false,
+  "nativeSDKOrAppAcceptance": false
+}
