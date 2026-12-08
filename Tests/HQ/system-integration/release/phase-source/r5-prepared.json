@@ -1,136 +1,47 @@
 {
-  "application_source_sha": "213cde7775f2142b106ab2daa3a50cc52fe159a9",
+  "application_source_sha": "d95ce32d90df163474f9e4c2a3fed22ef57e2242",
   "application_trees": {
     "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
-    "Maktabah.xcodeproj": "5c2b8aaf884b1b4baa4285e1f8bf76e5fe0ad415",
-    "Source": "7560c58b2f9cae1705f756c5fea56614cfbf3d40",
+    "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
+    "Source": "3f9c52997c8183bebb57947249823f10a725b708",
     "Vendor": "040e49d5e20669b7bef30f9c7508275c3141759d"
   },
   "complete_product_delta_count": 641,
-  "manifest_sha256": "4fa819edb1450382dd29143860ee8ce655aa1e7c9dd52d7e589c2486cc68e029",
+  "manifest_sha256": "b8beec69a764cd631bbb3be2e189c61f48148af6a0714ccede924d509ec49268",
   "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
   "native_ui_executed": 0,
   "phase": "R5",
   "profiles": {
     "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
-      "added_provenance_inputs": [
-        "Scripts/CI/prepared_compile_retry.py",
-        "Scripts/CI/original_expo_provider_generation.py",
-        "Scripts/CI/glog-textual-headers.rb",
-        "Scripts/CI/study_layout_source_contract.py",
-        "Scripts/CI/study_layout_original_derivation.py",
-        "Scripts/CI/study-original-provider-derivation.inputs.json",
-        "Tests/HQ/study-layout/original-provider-derivation/prepare_original_recipe_review.py",
-        "Tests/HQ/study-layout/original-provider-derivation/run_original_provider_derivation.py",
-        "Tests/HQ/study-layout/original-provider-derivation/ORIGINAL-CUSTODY.json",
-        "Tests/HQ/study-layout/original-provider-derivation/recipes/source-inputs/extended-original/derive_original_extended_oracle.py",
-        "Tests/HQ/study-layout/original-provider-derivation/recipes/source-inputs/extended-original/paired-mode/derive_original_paired_mode_oracle.py",
-        "Tests/HQ/study-layout/original-provider-derivation/recipes/source-inputs/extended-final-flat-46ff0188/seal_final_original_provider_pack.py",
-        "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-RESULT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-ADMISSION.json",
-        "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
-        "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-COMMAND.json",
-        "docs/hq-integration/20261206-original-provider-derivation/RECIPE-REVIEW.json",
-        "docs/hq-integration/20261206-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
-        "docs/hq-integration/20261206-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-01-CONTEXT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-01-STDOUT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-01-STDERR.txt",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-02-CONTEXT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-02-STDOUT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-02-STDERR.txt",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-03-CONTEXT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-03-STDOUT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-03-STDERR.txt",
-        "Scripts/CI/reviewed_selected15_overlay.py",
-        "Scripts/CI/reviewed-selected15-overlay.inputs.json"
-      ],
+      "added_provenance_inputs": [],
       "bytes": 42100,
       "execution_input_count": 185,
-      "sha256": "d60dbc539b386b53621f14a3608a7f57cde091a2a6cf624e2bf7d96837ce33da"
+      "sha256": "59f67e8a6409600df948cad520c6303239085a43c8c340d9384461976db4b5a6"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
-      "added_provenance_inputs": [
-        "Scripts/CI/prepared_compile_retry.py",
-        "Scripts/CI/original_expo_provider_generation.py",
-        "Scripts/CI/glog-textual-headers.rb",
-        "Scripts/CI/study_layout_source_contract.py",
-        "Scripts/CI/study_layout_original_derivation.py",
-        "Scripts/CI/study-original-provider-derivation.inputs.json",
-        "Tests/HQ/study-layout/original-provider-derivation/prepare_original_recipe_review.py",
-        "Tests/HQ/study-layout/original-provider-derivation/run_original_provider_derivation.py",
-        "Tests/HQ/study-layout/original-provider-derivation/ORIGINAL-CUSTODY.json",
-        "Tests/HQ/study-layout/original-provider-derivation/recipes/source-inputs/extended-original/derive_original_extended_oracle.py",
-        "Tests/HQ/study-layout/original-provider-derivation/recipes/source-inputs/extended-original/paired-mode/derive_original_paired_mode_oracle.py",
-        "Tests/HQ/study-layout/original-provider-derivation/recipes/source-inputs/extended-final-flat-46ff0188/seal_final_original_provider_pack.py",
-        "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-RESULT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-ADMISSION.json",
-        "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
-        "docs/hq-integration/20261206-original-provider-derivation/DERIVATION-COMMAND.json",
-        "docs/hq-integration/20261206-original-provider-derivation/RECIPE-REVIEW.json",
-        "docs/hq-integration/20261206-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
-        "docs/hq-integration/20261206-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-01-CONTEXT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-01-STDOUT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-01-STDERR.txt",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-02-CONTEXT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-02-STDOUT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-02-STDERR.txt",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-03-CONTEXT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-03-STDOUT.json",
-        "docs/hq-integration/20261206-original-provider-derivation/STAGE-03-STDERR.txt",
-        "Scripts/CI/reviewed_selected15_overlay.py",
-        "Scripts/CI/reviewed-selected15-overlay.inputs.json"
-      ],
+      "added_provenance_inputs": [],
       "bytes": 46546,
       "execution_input_count": 207,
-      "sha256": "fe480da98487d48e2f46d1f149723d78155573dbe46db0aa2931927c75e4b788"
+      "sha256": "aee6c026b80b25f2b6fc92b2f071c2e7e80a69fae2d6bd5bf3bc34158acc082e"
     }
   },
   "review": {
-    "application_source_sha": "213cde7775f2142b106ab2daa3a50cc52fe159a9",
+    "application_source_sha": "d95ce32d90df163474f9e4c2a3fed22ef57e2242",
     "application_trees": {
       "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
-      "Maktabah.xcodeproj": "5c2b8aaf884b1b4baa4285e1f8bf76e5fe0ad415",
-      "Source": "7560c58b2f9cae1705f756c5fea56614cfbf3d40",
+      "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
+      "Source": "3f9c52997c8183bebb57947249823f10a725b708",
       "Vendor": "040e49d5e20669b7bef30f9c7508275c3141759d"
     },
     "build_input_updates": {},
     "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
     "new_components": {
-      "continue_book_search_ownership_44f8714c": "44f8714c8a0916df40cc00590a319e9db8032c25",
-      "continue_column_distribution_fe5e449": "fe5e449991e8181ab4f1015364083db1e2a534da",
-      "continue_hanlin_lifetime_73bbcaeb": "73bbcaeb12f9ea81bc37ed9e1b70ce61cf629c00",
-      "continue_hanlin_replay_67a16c86": "67a16c867f6ee153219d7c4f38985568827423e4",
-      "continue_hanlin_structured_5b6cf3f9": "5b6cf3f918b503eda81e191fc22e5a76922a5671",
-      "continue_legacy_navigation_c90efecd": "c90efecd1455bde66dcbb6d236c08c8a6a1ac358",
-      "continue_notebook_original_draft_688c91d1": "688c91d1e78e16e8268746da44c07013f216d2e1",
-      "continue_original_cold_search_3816151c": "3816151cc551d4f1b2364654007a687e77eb4874",
-      "continue_reading_unit_ef952485": "ef952485b073b9d63bc5b130371be6a952d62b1b",
-      "continue_shared_reader_toc_b1f6b740": "b1f6b740a861ebe2b1e6cb860225af67776f820f",
-      "continue_visible_hydration_fffbc616": "fffbc616efb7032da896d9fe952802c6d6be0af4",
-      "release_sefaria_install_cancellation_ab0863b0": "ab0863b01dafcbd4923356688bc81a23756df458",
-      "resume_editor_close_20261206_88631018bd87": "88631018bd874af49ff352686c076c945d3a2c6a",
-      "resume_next_20261206_1ae37ee59fdc": "1ae37ee59fdc7066c547034856e599a79f2e41ad",
-      "resume_next_20261206_20ad470a24e5": "20ad470a24e50d522dc579a2a0a6f518915cefe3",
-      "resume_next_20261206_29e7b8e9db56": "29e7b8e9db56813b448cfa14fb4679d9ba58ca9a",
-      "resume_next_20261206_331346378989": "331346378989aed25a982c8a64b91199811ba7c4",
-      "resume_next_20261206_495226c18c57": "495226c18c5756d9b6a27ded3e09482b3f3ad940",
-      "resume_next_20261206_52bc1cb3217b": "52bc1cb3217b0bf8bc231be38c4237257cc6980f",
-      "resume_next_20261206_540c3fa4cf52": "540c3fa4cf52f0a4b0964032f8f1c0a3dce618b8",
-      "resume_next_20261206_6a36ed34fe66": "6a36ed34fe665b0f36287e3d60982cd9142c8fd1",
-      "resume_next_20261206_8e7f12845a38": "8e7f12845a3880c773a8245988d43c6ad681f9c8",
-      "resume_next_20261206_c40a081ccfcf": "c40a081ccfcf0790d0adf3fa6d65a7189495447e",
-      "resume_next_20261206_dc8d72b013f2": "dc8d72b013f2205c5438eaa526620f00f16eb26e",
-      "resume_next_20261206_e1154ab20c71": "e1154ab20c717fd6cc435880330c45c0fb6deb4d",
-      "resume_next_20261206_e8d2d2e4e9f3": "e8d2d2e4e9f34ba407125e6626b6d7ed7ef643e0"
+      "release_local_debug_source_f35fdf2e17b4": "f35fdf2e17b482a3d3a48502bbeaaa5f77d40059",
+      "release_original_namespace_49f107bfcbaa": "49f107bfcbaab2007eb7f1925fb96f658c35baaf",
+      "release_shared_sdk_binding_d95ce32d90df": "d95ce32d90df163474f9e4c2a3fed22ef57e2242"
     },
     "phase": "R5",
-    "previous_manifest_sha256": "77a8c7ae9302e9dfecbd48e9d3df485082ec753fc56c84b9f088ea7ae74766d3",
+    "previous_manifest_sha256": "4fa819edb1450382dd29143860ee8ce655aa1e7c9dd52d7e589c2486cc68e029",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -251,988 +162,124 @@
       "Scripts/CI/reviewed_selected15_overlay.py",
       "Scripts/CI/reviewed-selected15-overlay.inputs.json"
     ],
-    "project_review_scope": "Original R5 continuation from retained 77a8 manifest/application 2c6. Preserve the preceding 48 exact reviewed product rows and all accepted components; additionally adopt exact Sefaria cancellation leaf ab0863b0 with original 14/14 component evidence. Full product delta from previous binding is 49 rows. Canonical project, Vendor and native/UI test trees are unchanged. Fresh original three-recipe provider derivation for the current Sefaria tree was published in c32fbbb/7b0f7db and intaken into this candidate; no provider recipes or assertion controls changed. Retain the exact 118 ordered profile provenance paths emitted by the original selected15 transition. HQ12 original cold/retry bundle-order repair is committed and the retry helper checks its own committed bytes; no alternate provider, editor, SDK, catalogue, generated project, source whitelist or verifier change. This review authorizes only original source metadata regeneration for frozen 213cde. Actual original cold preparation must preserve predecessor outputs and physical DerivedData; it cannot reuse absent npm/SPM physical inputs or historical capture identities. Native app, Study22, data safety, three editors, extensions, Release, Archive, IPA and TestFlight require actual current execution.",
+    "project_review_scope": "Exact accepted original namespace relocation plus local Debug observer bootstrap. Four Swift files retain their complete original bytes and all PBX source-phase memberships; only six file reference paths and current source-list path literals change. Package.swift changes only three component production-source strings; the default app graph and four original SPM-only source owners remain identical. Its single new manifest digest was independently reviewed; predicates and ownership maps are unchanged. All seven provider-object pins are unchanged, so the genuine 92ae provider derivation remains applicable. Original historical receipts, SDK gates, 118 ordered source provenance inputs, native/UI test trees and complete Vendor source remain retained. The three local Debug compatibility files require genuine schema3 local provenance, complete local receipt closure and a real successful same-HEAD HQ with prepared source proof; hosted behavior remains. 38 policy controls and the actual original project ownership gate passed; single-byte and component-environment inverse refusals remain. No previous compile, component receipt, native UI or distribution acceptance is relabelled. Original preparation must bind the six metadata files once and regenerate Pods/Expo from the changed canonical project while preserving valid caches and physical DerivedData. Historical annotation packet/reconstruction limitations are preserved, not requalified. The genuine original application-source API rebind is admitted as current metadata only. Its complete prepared Hanlin proof and original producer binding remain unchanged. The source contract changes only the authenticated vendorReview manifest/digest, and Debug admission changes only that contract digest. The current ownership review updates its exact admission raw/canonical digest and source-contract digest; its helper changes only the reviewed digest literal. Producer, SDK archive, ABI, qualification, ownership, compiled controller, postbuild controller and binary identities are retained verbatim. All 19 original ownership controls passed, with exact current binding accepted and stale prior binding refused; explicit fake symbol boundaries grant no native credit. All four raw input paths already belong to both original execution profiles and must receive their true final source digests from the unchanged six-file preparer. build_input_updates remains empty; no SDK identity is encoded there. The prior ownership review is retained in evidence and Git history.",
     "reviewed_native_test_delta": [],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 27774,
+          "bytes": 1057995,
           "kind": "blob",
           "mode": "100644",
-          "object": "d5b12fd2bc35791a57d769d5b951dd3e1404a2cc",
-          "sha256": "3aca80c728589160eb304b755d08b72957cb048659359864fd4bb87a3ab204a2"
+          "object": "68aa86e13519d6bcca20246cf625aee30c79a77f",
+          "sha256": "24366d1145b29c13c86ef0559ae48058902a45d26a5acf66affa1e8e904c093d"
         },
         "before": {
-          "bytes": 21971,
+          "bytes": 1057857,
           "kind": "blob",
           "mode": "100644",
-          "object": "6a625c7210b56bffea5a8f3f42876394a9599c44",
-          "sha256": "41cbeeb1295afd4de03525c0dc11f30813f516aeff43b1f17f453ccf1615b1b0"
+          "object": "e3f6d34ee6aa9f4f2a39ef54bf42a3b8fcd27723",
+          "sha256": "7ab0767a5a351e6bcbfa3e03afd0d40ca5f0e49d11e291597b0b08675159694b"
         },
-        "component": "resume_next_20261206_495226c18c57",
-        "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorMount.swift",
-        "reason": "Retain original editor mount and same-intent draft save recovery ownership."
+        "component": "release_original_namespace_49f107bfcbaa",
+        "path": "Maktabah.xcodeproj/project.pbxproj",
+        "reason": "Six PBXFileReference path fields only; all 3,986 object identities and all other object fields, build IDs, phases and target memberships are unchanged."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 70671,
+          "bytes": 324,
           "kind": "blob",
           "mode": "100644",
-          "object": "8c8324b4c13a1de36c6f143ed7995302fbb05609",
-          "sha256": "e18390a7597def1243fdcca3340d9c3ed3119694f80615aa50cc1c7e77db97a3"
+          "object": "38c69e03f863999fa937609fb0c478ddb38be953",
+          "sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213"
         },
-        "before": {
-          "bytes": 61066,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a1a48da768d6cab93c117ac44b23f896f0fa8a04",
-          "sha256": "3d44dd210873b7d23f9699b4067ad9fee4ffe7adad9ce8c476dbb4b53728bf91"
-        },
-        "component": "continue_notebook_original_draft_688c91d1",
-        "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake 688c91d1e78e16e8268746da44c07013f216d2e1. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
+        "before": null,
+        "component": "release_original_namespace_49f107bfcbaa",
+        "path": "Source/ChavrusaText/SharedOriginal/Collections/Array+Chunked.swift",
+        "reason": "Byte-identical original Swift unit relocated into the permitted application namespace; exact Git bytes, PBX identifiers and all actual source-phase memberships are preserved."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 45456,
+          "bytes": 1536,
           "kind": "blob",
           "mode": "100644",
-          "object": "21beca09a47c181539175204e4981fcbb6363889",
-          "sha256": "b26448a6bfc1689a48bd488312a01b2a676bbaff8b090b180d529b44f686f939"
+          "object": "b14e63eff8865b03d44f56e55165dbc148f572be",
+          "sha256": "d1de2b91325e373239ef74be6f61ea731e92f8d8734b9433aa4eb2da4c2b1aa9"
         },
-        "before": {
-          "bytes": 45438,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "51e4e337c1b4ac9c9d5d423f8dadc0b65929e85d",
-          "sha256": "2124b7be36712da10a6b680e5013cc3ee2d9e96e7fed76a9721064d32746512e"
-        },
-        "component": "resume_next_20261206_c40a081ccfcf",
-        "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift",
-        "reason": "Preserve original editor receive/revision ownership through filesystem preparation, with exact accepted G5 source and isolated original controls."
+        "before": null,
+        "component": "release_original_namespace_49f107bfcbaa",
+        "path": "Source/ChavrusaText/SharedOriginal/Configuration/ReusableFunc+Alerts.swift",
+        "reason": "Byte-identical original Swift unit relocated into the permitted application namespace; exact Git bytes, PBX identifiers and all actual source-phase memberships are preserved."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 32750,
+          "bytes": 1110,
           "kind": "blob",
           "mode": "100644",
-          "object": "6e2125016677f9ab6fe6e066f2a21160f6e7cd47",
-          "sha256": "9edcd10731432ab1121debe4192f9897479d4a71c85f31ad25def0a4d0df8d82"
+          "object": "1fdac52a6cf28878c6491591d63ea4a5268c0e7d",
+          "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb"
         },
-        "before": {
-          "bytes": 31156,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "d7d903bda0c4447276f132b769c02df2b1b85d43",
-          "sha256": "a52c25f882af4151e4e7021101ddd2c6a7fff50a068303847ce479d1380f7a82"
-        },
-        "component": "resume_next_20261206_c40a081ccfcf",
-        "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift",
-        "reason": "Preserve original editor receive/revision ownership through filesystem preparation, with exact accepted G5 source and isolated original controls."
+        "before": null,
+        "component": "release_original_namespace_49f107bfcbaa",
+        "path": "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift",
+        "reason": "Byte-identical original Swift unit relocated into the permitted application namespace; exact Git bytes, PBX identifiers and all actual source-phase memberships are preserved."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 89167,
+          "bytes": 2395,
           "kind": "blob",
           "mode": "100644",
-          "object": "19aef5d4a62559a1767bfc4e628c292b867def1f",
-          "sha256": "17bb1f92f78ef07452634d52363ca137218972bb581f1a65df7135b838da4327"
+          "object": "5c5330f4b64a55e29a8d05ad200e1945653706d6",
+          "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
         },
-        "before": {
-          "bytes": 86369,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a9c6555820ec0ed58bf261894eab66d9c459e66e",
-          "sha256": "69cfbde0256d332bdefc563b7f675a96e66e4644c5a595f2bed0b31e5416909f"
-        },
-        "component": "resume_next_20261206_495226c18c57",
-        "path": "Source/ChavrusaText/Annotations/LocalEditor/OriginalAnnotationEditor.xcstrings",
-        "reason": "Preserve original English/Hebrew recovery labels for the original save flow."
+        "before": null,
+        "component": "release_original_namespace_49f107bfcbaa",
+        "path": "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
+        "reason": "Byte-identical original Swift unit relocated into the permitted application namespace; exact Git bytes, PBX identifiers and all actual source-phase memberships are preserved."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 2484,
+          "bytes": 8744,
           "kind": "blob",
           "mode": "100644",
-          "object": "6208285aa5c2eaac8b025e6974bb2b17e7a8c2ba",
-          "sha256": "fbd8a9699e448516ad711e3b5b420a8edce92c4966d8146c4166b848f86a0306"
+          "object": "1c267048d0137b3f7436ef34bbcd98bf58103445",
+          "sha256": "1f026ee9f76c8917f103645e033a2d4c10b9fff28dd182f8ae1e88655b295d1e"
         },
         "before": {
-          "bytes": 2116,
+          "bytes": 8675,
           "kind": "blob",
           "mode": "100644",
-          "object": "d2f8868a789263c4c726b275b8e290eb60014899",
-          "sha256": "5f616953f5fe68b8269c574648e2d3e6e0864174b45f95b1449c0dd3fd120916"
+          "object": "b6d5885018aabbb1ad8193ea49a51883d7ab2fac",
+          "sha256": "1479d7957156dd91245320210d0002bf744243101bc59f9ba01969abd93a5754"
         },
-        "component": "continue_notebook_original_draft_688c91d1",
-        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake 688c91d1e78e16e8268746da44c07013f216d2e1. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
+        "component": "release_original_namespace_49f107bfcbaa",
+        "path": "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt",
+        "reason": "Replace only moved source path literals in the original engine/target ownership contract; all source inventory and membership semantics are preserved."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 27246,
+          "bytes": 27209,
           "kind": "blob",
           "mode": "100644",
-          "object": "3fe5dbeb0f3c6388ed8032cf3342fec380c8c893",
-          "sha256": "bb979de93bc780531973902b9c01b05eedfd5f6d0a622e4d9d8ad36f696ab677"
+          "object": "3d48ad3eba15ddfa802476ea87c29b7194b64eca",
+          "sha256": "ce7fc0cbef2870b56c9b62a99dd73da732cbc7dd68d56f204acd26433128774b"
         },
         "before": {
-          "bytes": 20418,
+          "bytes": 27140,
           "kind": "blob",
           "mode": "100644",
-          "object": "56293b709b5ffe6809b89f8e745cbab4d64da7df",
-          "sha256": "f9290216942fc13af788294174d48fb9b68ebe5f2d6e484df5353a1fa3ef5270"
+          "object": "86159861394f4eaf2205c20e5aafcc49ede077a3",
+          "sha256": "0e98c691bff642e0b119cea95285bb3fa92d825275b2efc4efb80059344a5c72"
         },
-        "component": "continue_notebook_original_draft_688c91d1",
-        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake 688c91d1e78e16e8268746da44c07013f216d2e1. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 11827,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "5cfabf281f41fa282c0f792b8cd87ead8df1e961",
-          "sha256": "5f85dd103007d5fe36c2a2bc763dbeaf4a0d86848ad576164421b4fc5ed604ed"
-        },
-        "before": {
-          "bytes": 6307,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f3c7c87ece043abeb893a7fdf1668e7422bebe06",
-          "sha256": "adab32b87db20c45cff311c959c82298bf099d2a0aea4bc58249c4781bc9919b"
-        },
-        "component": "continue_notebook_original_draft_688c91d1",
-        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake 688c91d1e78e16e8268746da44c07013f216d2e1. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 20298,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "9cfc599b229dfb7c9754814fb3627c602650e59e",
-          "sha256": "a41be47476a1be76097a16c96a04fbdec84825ef4209c7b5e5640714bc464a80"
-        },
-        "before": {
-          "bytes": 15782,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2382310ef26861d754660c206f65b314d5d0e7ef",
-          "sha256": "3ff81da5cc00e8700bbc11b7ead28e5a5a8b2be372b02384cf60e6110d06b750"
-        },
-        "component": "resume_editor_close_20261206_88631018bd87",
-        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
-        "reason": "Bind accepted unavailable-editor Close behavior to the exact original presentation/selection/Notebook source. Actual required-platform component46/46 with685 assertions and distinct Observation6/6 with73 assertions remain scoped, and the whole Host typecheck is not rich editor/UI/SQLite/full app acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 26524,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a871b264f2bab446a6db1ddfb1cad0b6a6f15cbe",
-          "sha256": "1c79afc26f927b2d05256e6a860cbc5232cceecbe19bb099999892b6f494f1e4"
-        },
-        "before": {
-          "bytes": 14999,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "0de10499311e77e11eff7ccabc56bbc517081551",
-          "sha256": "ecb76cf2e851fcbb82d774fbed9b8ae2e6258c08168e64416d3ffcabd158bf44"
-        },
-        "component": "continue_notebook_original_draft_688c91d1",
-        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake 688c91d1e78e16e8268746da44c07013f216d2e1. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 111173,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "499a7c73b6b6e1b157fa13f6d1e424227adf492e",
-          "sha256": "c9cdc5a33ffe823b79e4b04fff0776e5fe79bb933b1cbc9f498525ce9a1a226c"
-        },
-        "before": {
-          "bytes": 93838,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "97fee248232e58163934d3d2c98dcce5bd3ec064",
-          "sha256": "708a6218d81606dd0236ed47685f7934f5a50f03e22411ac7ad986c6d64bd6fd"
-        },
-        "component": "continue_hanlin_replay_67a16c86",
-        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake 67a16c867f6ee153219d7c4f38985568827423e4. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 50647,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "988f32f9ccb7af28c980a85fd2828d488ac9062b",
-          "sha256": "caa413d232fafeacb61e5ca24906ff0f7603b2929b9ee680e0936fc1ed279dbb"
-        },
-        "before": {
-          "bytes": 47851,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "b5a996bf3e88ac5cbf9d750dfdb3281d0dd67441",
-          "sha256": "236389467fd10012541f794b3c93339f3078c9d7474aa9bc0886bc64a5734d18"
-        },
-        "component": "continue_hanlin_lifetime_73bbcaeb",
-        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake 73bbcaeb12f9ea81bc37ed9e1b70ce61cf629c00. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 18833,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "0b0909af5a67805477c82cc783ab5463705bf8d1",
-          "sha256": "53767a65407dcd58bf8f36199a2a13f3ae904335e643b2c3ee47e992693d3566"
-        },
-        "before": {
-          "bytes": 16702,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a4f3dea64888bc2b6007bf98a11f6f55879fef71",
-          "sha256": "212b8baced4f22c0167dcba3e0a53b6fe4a3352028ef82e19a67f0238692f52e"
-        },
-        "component": "continue_hanlin_structured_5b6cf3f9",
-        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake 5b6cf3f918b503eda81e191fc22e5a76922a5671. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 7392,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "18ff3f435d44e8d1e3a608b0896e745206ad9d91",
-          "sha256": "04ca3305a2dcc1520d17125a470167c3c48ec9dad4659e125c43e3b503d3fdfe"
-        },
-        "before": {
-          "bytes": 7166,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "62b8042d97ec36b053b5bb3dab8437ba4ec54776",
-          "sha256": "383021f39c0ca1857768331f91de17ce7a10a8379cf7805beea52decaf537d11"
-        },
-        "component": "continue_shared_reader_toc_b1f6b740",
-        "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake b1f6b740a861ebe2b1e6cb860225af67776f820f. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 22346,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "c3921d64c70e4659f74c817fbd692663dc677a0d",
-          "sha256": "cbcc2b173d467ea4b42e163c94dd8c4ea6c5d7f814e26511ac9c2ad32a9472a7"
-        },
-        "before": {
-          "bytes": 22205,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "d21406aa069fb51485e637a17b5ec21c6f172d8b",
-          "sha256": "ea53b07a7956df598d2d4968ad5b350b1565e2b20da3de08c1e53c555d8a0dbd"
-        },
-        "component": "resume_next_20261206_8e7f12845a38",
-        "path": "Source/ChavrusaText/ReaderHost/ChavrusaReaderHost.swift",
-        "reason": "Bind accepted durable TOC restoration and the original backend refusal guard to the actual accepted navigation/session owner, original tree and source identity. Preserve the original backend refusal; component restoration proof does not replace full native/UI restoration acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 7731,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "11ae34a44cd878b24468643e685c0afdcc66108e",
-          "sha256": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887"
-        },
-        "before": {
-          "bytes": 7685,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "05b22b9cc0f295ce12d4aba7e90b0a12c8a51f64",
-          "sha256": "28dffd63a56f51d83788db3ec96927d59f51f006eddca24846be0dda0dbdaa69"
-        },
-        "component": "resume_next_20261206_8e7f12845a38",
-        "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
-        "reason": "Bind accepted durable TOC restoration and the original backend refusal guard to the actual accepted navigation/session owner, original tree and source identity. Preserve the original backend refusal; component restoration proof does not replace full native/UI restoration acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 85561,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "d6db592699d24c14fdea9f98cfa82c97b530e36b",
-          "sha256": "95dba7ae71b73f30a2f54a1113a89270e78f6dac266cc3eb34fec8a3bd0af86e"
-        },
-        "before": {
-          "bytes": 85388,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "7877379d621b10ddb28a8af864cfc39f65e5b125",
-          "sha256": "3455d1357826f7c6cd46c6a29c2268c2ecddbd0fff02de6ff9251bb90877c731"
-        },
-        "component": "resume_next_20261206_8e7f12845a38",
-        "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
-        "reason": "Bind accepted durable TOC restoration and the original backend refusal guard to the actual accepted navigation/session owner, original tree and source identity. Preserve the original backend refusal; component restoration proof does not replace full native/UI restoration acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 7803,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "57177b95f9a2bf140d113cc250eaddea31b96ce9",
-          "sha256": "97e1c88b8bd8083be9d24be5c716cbcb78d7247b51fc2d83caa58d5d5adc7456"
-        },
-        "before": {
-          "bytes": 7528,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "28d9192f69ff75a9ef2219415d06066503d18f84",
-          "sha256": "e1a4bd511863093f54187fa83f78a2907ec495d208a9b4808b54ca6f77d63887"
-        },
-        "component": "resume_next_20261206_8e7f12845a38",
-        "path": "Source/Features/Reader/Models/ReaderState.swift",
-        "reason": "Bind accepted durable TOC restoration and the original backend refusal guard to the actual accepted navigation/session owner, original tree and source identity. Preserve the original backend refusal; component restoration proof does not replace full native/UI restoration acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 18138,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a91836e8203b2eee32979408cedf6489aa9edccf",
-          "sha256": "ac787bb0c178712c8ccc0d4f20c7197c7ca7e8bb1f2a6625a8ee526a3c79a18a"
-        },
-        "before": {
-          "bytes": 14471,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "93b4327a1b8cf22c65e369aac866894ec4678d33",
-          "sha256": "cd4db06eb4b27c05bdfd262650ea2210b7a510e46c102086e60793f39e744706"
-        },
-        "component": "resume_next_20261206_8e7f12845a38",
-        "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
-        "reason": "Bind accepted durable TOC restoration and the original backend refusal guard to the actual accepted navigation/session owner, original tree and source identity. Preserve the original backend refusal; component restoration proof does not replace full native/UI restoration acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 11640,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a799a1b0991bc0f4f9072c9aad39cd743696f83c",
-          "sha256": "d77f0dbfde095de2379fddeb12fa6ab201bc750c8c390809446b5d8a8d6b80ab"
-        },
-        "before": {
-          "bytes": 5456,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "9dd3f6dfb18b2f2cf6de41918cc2808ae74d462d",
-          "sha256": "9cb5c06596b751bff69fed774768700d86f6307a6e800ec0fde8f815f37ed62a"
-        },
-        "component": "resume_next_20261206_1ae37ee59fdc",
-        "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
-        "reason": "Bind actual original annotation menu source, callback, Store/connection, selection, current row and lifetime ownership. The40-case component ports UIKit geometry and does not establish real UIKit dispatch or editor acceptance; original positive native add/edit/delete and selection/key-window lifecycle gates remain required."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 23197,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "b9eead60e8290326858ba3604978aca3bba371c6",
-          "sha256": "f54e3f3ea7d3d2af2ac8527cbc285ca55fbe1dbceaaf0541dcd2220934d93891"
-        },
-        "before": {
-          "bytes": 22382,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "02200f3d9a20bfb880509dafecf8e5d83b3427c9",
-          "sha256": "2030091772d9493172fbd97b45367217b07d8be6c37d2dbd99c5f5621867549a"
-        },
-        "component": "continue_legacy_navigation_c90efecd",
-        "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake c90efecd1455bde66dcbb6d236c08c8a6a1ac358. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 8951,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "26463103a6834394a08660e53bfa5e6fac4d3674",
-          "sha256": "0d96546b5b0087a7ee0abe6a57564750ee6f5c0875dee6914a7c1c0bd2c9a364"
-        },
-        "before": {
-          "bytes": 8433,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a036a4bc9b64fab2a097b01e61d567536fc8450a",
-          "sha256": "d605ecd8bda986e1b399366c3437a61dd95db101f2f12b50620ea7c3c6d776a9"
-        },
-        "component": "continue_legacy_navigation_c90efecd",
-        "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake c90efecd1455bde66dcbb6d236c08c8a6a1ac358. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 12288,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e98dbbc6365d1458d3feffa447c12e6d3edb8af7",
-          "sha256": "2e67a42d6c24154239f95b758dd5b68fab6f48fceaaedff84c7f217f2e4aa589"
-        },
-        "before": {
-          "bytes": 11932,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a1b2e1795d70a90f7e4db1c2de0293c51271f668",
-          "sha256": "18370ba16f7a0fda9615b3c17fd17e8ddc213bbfe6173d6722287151caabfa3c"
-        },
-        "component": "resume_next_20261206_8e7f12845a38",
-        "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
-        "reason": "Bind accepted R03 original multi-window navigation/session continuation to its actual original per-window owner. Component evidence remains scoped; the original full app/window UI gates remain required."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 21798,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "be2c9e8320efd0bc39ac5e16873f15ee25367e3a",
-          "sha256": "3827ddd2457cfbc768dedc53977f9cc58fb4f042f15138e4deac39cb8baf2e12"
-        },
-        "before": {
-          "bytes": 19073,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f86231edd46cab8e210b31cf78af98559b13a572",
-          "sha256": "3dc1669b3e1c3380ab01c4c302ada16924fa58e9b3472043157d08b2ab3288ca"
-        },
-        "component": "continue_legacy_navigation_c90efecd",
-        "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake c90efecd1455bde66dcbb6d236c08c8a6a1ac358. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 33907,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a569925ccb41ef0b278fe175191705ee5eb50fd1",
-          "sha256": "12a5a03b836cada0239e197b864165824824c3b81122d55c541616613494b50d"
-        },
-        "before": {
-          "bytes": 31901,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "b28126300a341e908b81cb850db54b034a735a23",
-          "sha256": "cdd9c5740a5bb0798f5982dd0b86a3759ac1546c47e73436e7e19922cecb0803"
-        },
-        "component": "continue_notebook_original_draft_688c91d1",
-        "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake 688c91d1e78e16e8268746da44c07013f216d2e1. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 15825,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "59133cba64a2a58f72e23a642987544ae1098142",
-          "sha256": "d241dccf98a1cd210c8552fc57a5e146a79c58e47b145c5a672e7073d7f1e1d3"
-        },
-        "before": {
-          "bytes": 14628,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "7ad26d8aa4b3620bb98f9a949658a3a8a9baef81",
-          "sha256": "a7d1b977d226fcc776e5bc01d0187d3b30a69eef997841245f56d7298aa439df"
-        },
-        "component": "continue_book_search_ownership_44f8714c",
-        "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake 44f8714c8a0916df40cc00590a319e9db8032c25. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 5669,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "20e16724451a3603b14a21144c330e07c518824d",
-          "sha256": "5e404d7efbeea57e74f77e5887e9a0a84a165ed7d178c4ae2de36a5ae44e5ea1"
-        },
-        "before": {
-          "bytes": 5237,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2c4283bd58af31cb17d081e7e549cef6b8ce22e1",
-          "sha256": "5a4814d73b7620e566a24d85d1c72634b68470290fdbdfd58f01e67476083bcd"
-        },
-        "component": "continue_book_search_ownership_44f8714c",
-        "path": "Source/Features/Search/ViewModel/SearchViewModel.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake 44f8714c8a0916df40cc00590a319e9db8032c25. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 40192,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "9a9c14eb01cd68814e06d475da04fc22c8093e91",
-          "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
-        },
-        "before": {
-          "bytes": 39930,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "09b8eb95a7459acca7a71e619f0c1cf0e10e2198",
-          "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
-        },
-        "component": "resume_next_20261206_8e7f12845a38",
-        "path": "Source/LibraryBackend/BackendCoordinator.swift",
-        "reason": "Bind accepted durable TOC restoration and the original backend refusal guard to the actual accepted navigation/session owner, original tree and source identity. Preserve the original backend refusal; component restoration proof does not replace full native/UI restoration acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 32908,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3c121c137f133fbeae5ef9548e2ad369a84273ff",
-          "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
-        },
-        "before": {
-          "bytes": 32419,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821",
-          "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
-        },
-        "component": "continue_shared_reader_toc_b1f6b740",
-        "path": "Source/LibraryBackend/LibraryBackendModels.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake b1f6b740a861ebe2b1e6cb860225af67776f820f. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 16723,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "92d69dceb72dc58ff2de64b1af312202bcbd56a3",
-          "sha256": "daf836211e166d1aa9584eade9a7ff60fe2ef7b3b9a75256b6acf2e9b9f22b5a"
-        },
-        "before": {
-          "bytes": 15008,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a9cfb46a318716dd67e225cb628f683a052b13b4",
-          "sha256": "a28657a242218da814f5a1825f2c8ae60405ff088836fd4baefc380e0b095052"
-        },
-        "component": "continue_original_cold_search_3816151c",
-        "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake 3816151cc551d4f1b2364654007a687e77eb4874. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 6621,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "0084622a4fcc6770fd00881291c945d4cc523e87",
-          "sha256": "a37d9ec06b7e0b2464960ac35ff7817fe119e343e11ff3f474f27f7c8346bc19"
-        },
-        "before": {
-          "bytes": 3795,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "b7723d4c81e0f699dc5bb0c2b2dc4b69ee25d59b",
-          "sha256": "dd13870ae4fa1ef4e64db2a509878948b3fc6e582eb940a4b148cf7f58317eb8"
-        },
-        "component": "continue_column_distribution_fe5e449",
-        "path": "Source/LibraryBackend/StudyLayout/LibraryStudyColumnPlan.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake fe5e449991e8181ab4f1015364083db1e2a534da. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 5894,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2f22833d789570cc2a8daa5903aa71c4fb3f4b21",
-          "sha256": "d53dcf9df599beafc0718ef517e781bd9296113438f281b81e124832db741d0e"
-        },
-        "before": {
-          "bytes": 5140,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a22f474cf12a3ce239530c6a0a57013072a03729",
-          "sha256": "1e0d8baa80de007cbfbae9b068edb90e0f949bf0b5454c6833348bce036731bb"
-        },
-        "component": "resume_next_20261206_52bc1cb3217b",
-        "path": "Source/LibraryBackend/StudyLayout/LibraryStudyColumns.swift",
-        "reason": "Preserve original Study pane authority and source/target selection through the accepted four-file component; retain original geometry, 110pt thresholds and provider flow. Original focused447 checks remain scoped, not full native/UI acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 6408,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "53f9eec23168594a6f3a066cee4f79abe496c407",
-          "sha256": "5612428ebfb757e37382d582c48fb519a5c83de8480a3a78795bb7f1efa085d8"
-        },
-        "before": {
-          "bytes": 6232,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "fcc39fdf177a11d98fdd0cf4962ed670291a07d5",
-          "sha256": "ae078d4c989e7c474167f5a3ca343884a1c305fa92670fbf43ec271a6a03aebe"
-        },
-        "component": "resume_next_20261206_52bc1cb3217b",
-        "path": "Source/LibraryBackend/StudyLayout/LibraryStudyCommentaryPane.swift",
-        "reason": "Preserve original Study pane authority and source/target selection through the accepted four-file component; retain original geometry, 110pt thresholds and provider flow. Original focused447 checks remain scoped, not full native/UI acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 8216,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "97848ff540a8ed7945fa43786b78324f35d9f879",
-          "sha256": "872cad51b75241fd1aa2bd12c883206a772b72bf7b87bc0d7821226ef7aa1d22"
-        },
-        "before": {
-          "bytes": 5573,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "9703b3db602b98d5ccedf48fbb9a18dc6f184f7f",
-          "sha256": "4a7332a5c5a1a2c465667fd4d8a3abb0a6fa9705811885666cc53f1f0c7118f5"
-        },
-        "component": "continue_visible_hydration_fffbc616",
-        "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLinkedTexts.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake fffbc616efb7032da896d9fe952802c6d6be0af4. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 12633,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f5fdfa518dccf0edaa0ef0903067cf28076354c7",
-          "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0"
-        },
-        "before": {
-          "bytes": 11729,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "9bed146b664942d428c8f178f9e854d95b096dc4",
-          "sha256": "235520d7d9d2e9926055f1bb550e87f21a68237c2fdaf28c19cd5cc2f9487d1a"
-        },
-        "component": "resume_next_20261206_540c3fa4cf52",
-        "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
-        "reason": "Reuse original anchor-coverage decoding across the unchanged complete Study graph."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 12660,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ea5059a9f045b22d6f45981855fb2ff17b1511af",
-          "sha256": "e1e56550cdfb47ffa1e79269557f5baf4c8fdb8bf194df0f04d94f1d6a983e59"
-        },
-        "before": {
-          "bytes": 11186,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "c7558c05fbda326de55587ac983c52b4374a602a",
-          "sha256": "47b1a0d665b34363092c1f1c5bc6b73807462b77a70def45072ed6008674c500"
-        },
-        "component": "resume_next_20261206_52bc1cb3217b",
-        "path": "Source/LibraryBackend/StudyLayout/LibraryStudyReaderHost.swift",
-        "reason": "Preserve original Study pane authority and source/target selection through the accepted four-file component; retain original geometry, 110pt thresholds and provider flow. Original focused447 checks remain scoped, not full native/UI acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 8081,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "6f8387a1efc79a788b75ec099a1f8a8cfb687f76",
-          "sha256": "3dc0e8bfe2a4f18efe59ce8e22e2731156dd6e992bb3666eabe6ea3eb45a26c6"
-        },
-        "before": {
-          "bytes": 7596,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "7261a7072313e37cd4acfc071ea92dc5d22442ff",
-          "sha256": "c1ad2e2ea13b578857749fee885b45b2136ef446ae995fbde6d863f79bc2a483"
-        },
-        "component": "resume_next_20261206_52bc1cb3217b",
-        "path": "Source/LibraryBackend/StudyLayout/LibraryStudySourcePane.swift",
-        "reason": "Preserve original Study pane authority and source/target selection through the accepted four-file component; retain original geometry, 110pt thresholds and provider flow. Original focused447 checks remain scoped, not full native/UI acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 14504,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "65878825739ffe9208116a379a00f3deecc33430",
-          "sha256": "c74c2d2ab01321f0bbfcb2fefe61a07b370637ab50a7fa782c537e5648d61a41"
-        },
-        "before": {
-          "bytes": 14139,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "5440ae1ad6b239fce580b61a09e26768c0d9c599",
-          "sha256": "70dd24e1ec7c97bc2a137321805ceb2fa06235355ff4962bde8804a796e3d95a"
-        },
-        "component": "resume_next_20261206_8e7f12845a38",
-        "path": "Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
-        "reason": "Bind accepted original library/search/bootstrap cancellation to the current operation owner and refuse stale completion publication. The retained25-case component proof is not full app/UI acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 36265,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2c7675e77551e79adb3dbfaa0299b98991490ceb",
-          "sha256": "e2a89bc65899236562cf7c9fea37b4ea0cfcbd05bf25de8cc5254b6846b1bdbd"
-        },
-        "before": {
-          "bytes": 29152,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "901959a884e787e718ca7bb8d919bc8cb0a264d3",
-          "sha256": "3b28decbdc582787d6f5b5a9c313e99bb997e9854f96adbf8e005b6d73b0a361"
-        },
-        "component": "resume_next_20261206_e8d2d2e4e9f3",
-        "path": "Source/Otzaria/Reading/OtzariaLineSourcesService.swift",
-        "reason": "Cache original text-capability discovery per live read-only SQLite connection while preserving complete returned text."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 4821,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "4962daae3a863c36f5e8eb4c774f7193635d3046",
-          "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a"
-        },
-        "before": {
-          "bytes": 3559,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "7750ffc55e1b9f6c67ef9d876d2f1b96e1a53da5",
-          "sha256": "f551d74b50c1b8f2949ce3eadf0133df865c5bf9f5c1a382a75fec37c3b3d372"
-        },
-        "component": "continue_reading_unit_ef952485",
-        "path": "Source/Otzaria/Reading/OtzariaReadingUnit.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake ef952485b073b9d63bc5b130371be6a952d62b1b. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 36344,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "adadbc96b1427f0c570cd7fdb4ae751db5ed9f06",
-          "sha256": "ffa889ae7f570b58506d51633ed526fd4f26b069efda185b40a2c51b43d2f3b3"
-        },
-        "before": {
-          "bytes": 35358,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "0ec211b9ddd000e89e0d1d650aa4e7f60a2d758e",
-          "sha256": "e7f64f2be16a152e909a855cd3e4afe1d6e60446b58bb1f9361822fa3a1e0332"
-        },
-        "component": "resume_next_20261206_8e7f12845a38",
-        "path": "Source/Otzaria/Search/OtzariaTextSearchViewModel.swift",
-        "reason": "Bind accepted original library/search/bootstrap cancellation to the current operation owner and refuse stale completion publication. The retained25-case component proof is not full app/UI acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 18790,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3111fd7cc7e12e9e78def96e4a93cc79b168d27c",
-          "sha256": "dc4639eb97820030e4d3ddb6779e0c8394bd2397c8c6432105f103e8520e92f6"
-        },
-        "before": {
-          "bytes": 18271,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "21c2213a37991a13bdbcfc142ebb29ea9539cfd6",
-          "sha256": "4a38e9a674add3e9f56735cbe6d8477a801246a4fcf3faa22276ff7f0b0f74e5"
-        },
-        "component": "release_sefaria_install_cancellation_ab0863b0",
-        "path": "Source/Sefaria/Downloads/SefariaPackageManager.swift",
-        "reason": "Exact integrated original Sefaria installer cancellation ownership leaf ab0863b0 (original f6325a7); forwards caller cancellation to the existing install task and checks before atomic publication without changing the commit/persist boundary. Previously accepted native component controls: 14/14 and 114 assertions, baseline 5 pass/9 fail; no native app or full UI acceptance is claimed."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 3616,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "1ab2712f201cbdf93fd1b9257d2b0b9f9b99bd09",
-          "sha256": "eddbc975617471ca124ded9781f21a192f1e0113f1760e485b46655d8dffc883"
-        },
-        "before": {
-          "bytes": 3564,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "40dc8879807cee72d2e0665e5330112433242a1f",
-          "sha256": "def20c64e07ad28cc742c064039e2ce4f3552df70a348197272e1de28815031b"
-        },
-        "component": "continue_original_cold_search_3816151c",
-        "path": "Source/SefariaEmbedded/Adapters/SefariaEmbeddedSearchAdapter.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake 3816151cc551d4f1b2364654007a687e77eb4874. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 21573,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "037615eee21ed382bd2990be34b55c1b710a7d42",
-          "sha256": "4b3970fef94f04d6f42e99b1510017191b9f1d11ecf5eba9e33ee8898907a536"
-        },
-        "before": {
-          "bytes": 21323,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "d205d7c234fdc2cafd4a6c22f5a6fe21c05ea1a2",
-          "sha256": "e6f3ba69a6cb003d58bb40360eb73b591a5a1cdde6193d1df2107c5780cac187"
-        },
-        "component": "resume_next_20261206_8e7f12845a38",
-        "path": "Source/UI/iOS/Managers/BootstrapManager.swift",
-        "reason": "Bind accepted original library/search/bootstrap cancellation to the current operation owner and refuse stale completion publication. The retained25-case component proof is not full app/UI acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 57448,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "8c6fce7d344f8a8da081dc7547774792e583a8e4",
-          "sha256": "614a7aa7c23a4b28e3d8197910bcbc5d27afbbeb59249ec5a5f85a328d607d00"
-        },
-        "before": {
-          "bytes": 57096,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3a5be6b98b45fa8dd5c1a294a6c5b93729b2b648",
-          "sha256": "bb56d3e2b8e471e57d4951b58bccb27c82d0afc749568e84399cc25d16c83003"
-        },
-        "component": "resume_next_20261206_8e7f12845a38",
-        "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
-        "reason": "Bind accepted durable TOC restoration and the original backend refusal guard to the actual accepted navigation/session owner, original tree and source identity. Preserve the original backend refusal; component restoration proof does not replace full native/UI restoration acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 7344,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "b2f39159450f2c290249e68f21b6df16c2f927ac",
-          "sha256": "76edad50b8a384ecd0cdd3223232edebe51dddc259aa58983c3052cdd7e85482"
-        },
-        "before": {
-          "bytes": 7276,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "bbde100cf271260421a8641caf6c32b7690e92a3",
-          "sha256": "146a3238aadf26e506353be14e841cf577f25053be327395850bbdfa83c11123"
-        },
-        "component": "resume_next_20261206_8e7f12845a38",
-        "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
-        "reason": "Bind accepted durable TOC restoration and the original backend refusal guard to the actual accepted navigation/session owner, original tree and source identity. Preserve the original backend refusal; component restoration proof does not replace full native/UI restoration acceptance."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 74054,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "57770e2735417b85a3f59ad078d736706bc2dd4f",
-          "sha256": "a7c5969a9e601861f4e1cf2696eb74d553031fc9b617c307ca4c03683bf5695e"
-        },
-        "before": {
-          "bytes": 68477,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "69b164ab3e38863f8ff13b3002f1a9cf2651e1b6",
-          "sha256": "d2f51a51d04fef64bac9267905434acddcf5c47d95d55bdb436963827a065a96"
-        },
-        "component": "resume_next_20261206_1ae37ee59fdc",
-        "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
-        "reason": "Bind actual original annotation menu source, callback, Store/connection, selection, current row and lifetime ownership. The40-case component ports UIKit geometry and does not establish real UIKit dispatch or editor acceptance; original positive native add/edit/delete and selection/key-window lifecycle gates remain required."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 43361,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f6eb138818325b1d8f72797daa4ed1d4b7b78895",
-          "sha256": "5733c7392c490f68cfefd71e7e8f6409cfa412db700ea7a49bb113bec9bea0b2"
-        },
-        "before": {
-          "bytes": 40008,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2fd72ad1036d888902ac7f350940981d2f86c0e0",
-          "sha256": "410cccf80635ab1f04436d8b033c68bf98ca95c86c88cec9cff885f02620665f"
-        },
-        "component": "continue_original_cold_search_3816151c",
-        "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake 3816151cc551d4f1b2364654007a687e77eb4874. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 28391,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3fe7707b10d4620c639f6b92295332b5bcc0a7cf",
-          "sha256": "36018310f519a567790e27c6719da77fcee47e94706795f576bb0193a846a364"
-        },
-        "before": {
-          "bytes": 26201,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "7e1179521a4e7a25154e07023d7a0457b2b0a177",
-          "sha256": "b3f67da13b056e83c61263fcb9c7d288d33788e34d9583dcf5c7cf46cb83e3c0"
-        },
-        "component": "continue_original_cold_search_3816151c",
-        "path": "Vendor/SefariaMobile/Integration/JS/chavrusaRPCFacade.js",
-        "reason": "Exact independently reviewed component object adopted through provenance-preserving intake 3816151cc551d4f1b2364654007a687e77eb4874. Whole current object, including original ancestor fixes, equals the accepted component. See INTAKE-01 through05 for scoped actual acceptance and original failed evidence."
+        "component": "release_original_namespace_49f107bfcbaa",
+        "path": "Source/ChavrusaText/SystemIntegration/Targets/targets.json",
+        "reason": "Replace only moved source path literals in the original engine/target ownership contract; all source inventory and membership semantics are preserved."
       }
     ],
     "reviewed_vendor_source": {
@@ -1242,7 +289,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "088692af06fea23e1d07ec4c7dc9fb848a0fa67757a77a01cae31e60a51dd483",
+  "separate_review_sha256": "0929e825e52423f50a32d7a16dfdcec35f0eb3eb9807c90f8a97baef2189278c",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
