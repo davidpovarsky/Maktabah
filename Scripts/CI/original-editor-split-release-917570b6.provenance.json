@@ -1,0 +1,116 @@
+{
+  "debug_profile_sha256": "6dd324fb6e398dbdafe8d1c534ff1fe501d1e357d5cc76978d30725237573215",
+  "debug_qualification_sha256": "74a8b34e2408fd607ca97ba1adc694eec8788cce178ea8019b7049bf8d234830",
+  "editor_ui_acceptance_added": false,
+  "native_acceptance_added": false,
+  "original_archived_verification": {
+    "bytes": 11755,
+    "canonical_sha256": "7875846546a6cdd03e04b038c8057694cf0b15e3e869538a618906911818b1d7",
+    "sha256": "453f1243866ec34845ef2d41bb58d57fee2c1790d3ef593736182d4aed0f8e24"
+  },
+  "schema": "otzaria.original-editor.split-release-provenance/1",
+  "source_sha": "917570b6e00a86235f62261ea31e4f0277f0a42d",
+  "variants": {
+    "iphoneos": {
+      "canonical_fields": {
+        "debug_execution_control": "a338478c24c7bddee81a052a73776bd75ef506a890b8a36619fee9ac08bcb4c1",
+        "distribution_files": "eeb1995cff17a8a7b0b50556196ac120621386606f5ccd33b30fa77c36d0d6b2",
+        "shared_runtime": "f7310fba996714479d4074cbb8732a511dbe6bb59be8b54b51c844bc117fa35e",
+        "toolchain": "d6a8e13e039f0eb539185795959c552dcccd8b879ce4f958a5057365b7e7bdf2"
+      },
+      "configuration_fields": {
+        "abi_provenance": "otzaria.original-archived-native-application-input/1",
+        "architectures": [
+          "arm64"
+        ],
+        "archive_bytes": 517517642,
+        "archive_sha256": "ae8f6755fc02354ca87fcbc5c28c04499e6ada7efcc5789425865f94f55345c3",
+        "configuration": "Release",
+        "control_sha": "e259e3460db9a567aecadc557d09626c73fdc82a",
+        "distribution_manifest_sha256": "fcc524978a922d22c389f2df1d297bf3c3b55e42410db5bed4d3d8c08df265de",
+        "hanlin_source_sha256": "3068d883b91cbcd3b9cd707ef0edd43798f8d66c27916f2d515c0ab0830106bd",
+        "host_pod_versions_scope": "REVIEWED_HOST_CONTRACT_NOT_INSTALLED_HOST_OBSERVATION",
+        "local_execution_sha256": "99429923a710e9d616206e263a1786802bdd820775913bbe77f11bbe5b7a6afb",
+        "native_source_tree": "94805c1b5ac644d3ef4e12f554b9326d54286aeb",
+        "native_stageb_qualified": false,
+        "original_source_sha256": "6539ea84ad77defeddf1822fe626b5e9cc1ce6382bd51dd8c0d5f37d782cb1ab",
+        "physical_device_qualified": false,
+        "platform": "iphoneos",
+        "producer_kind": "local-mac",
+        "public_host_contract_sha256": "e32e9a46b7c7cfca96f853819b7363c51c45f52903306e344595c49480c20bf3",
+        "qualification_sha256": "a00097604c659eaac276de14202ee3e1cfade0f0817ddc9b06bf6dc82afd2264",
+        "repository": "davidpovarsky/anytype-swift",
+        "run_attempt": 1,
+        "run_id": "local-d59d4451-58a3-4e35-938f-a57359f6e47a",
+        "schema": "otzaria.original-editor.production-input/1",
+        "signing_team_id": "NA6HPWARQ2",
+        "source_sha": "917570b6e00a86235f62261ea31e4f0277f0a42d",
+        "status": "QUALIFIED_HOSTED_RELEASE_SDK_INPUT_REQUIRES_COMMITTED_ADMISSION"
+      },
+      "consumer_continuation": {
+        "canonical_sha256": "7c5f17bf9fd108a9c4f8c19e4ff5cd4d732a97ab22871feb0345ddeac200ed52",
+        "controller_sha": "2ff00bdb0cadbf629cbfb63eeeebeaa394e48504",
+        "original_inputs_sha256": "cf18225c04929d83e3361b64531e8c5ed46a9b78c4c366e1c808c0508ef889f0",
+        "original_terminal_sha256": "ab648b99baf38320f6cfd8285e71bb2c63aaf65ddd7b0d24197f0477cf499850",
+        "source": {
+          "bytes": 8149,
+          "path": "Tools/OriginalEditor/DeviceRelease/ReleaseConsumer.swift",
+          "sha256": "34b38a1804d7d8c0b70f2b4e50007182836d94591afc593897baac65f05e2df8"
+        }
+      },
+      "postbuild": {
+        "canonical_sha256": "7bc1c557dea4fa7fe2817595e2b755bf3b134d2351b9cdcfb8d4a7cc0bef8d7f",
+        "controller_sha": "a1a373af962ffe940dcb971e3d28a3a67104e9ca",
+        "original_inputs_sha256": "a35027080f7e32c8634337696ad5dd2776bfa877e3c3e7bab63175050fd5bda2",
+        "original_terminal_sha256": "4a47318b7a580be68a6dde1b31b79327a4617ceb9f8ed99d269b2b5819b83927"
+      },
+      "qualification": {
+        "bytes": 6025895,
+        "canonical_sha256": "6932c4e206ba3ddbfecf35cb36e62ea2b0e5190864aa960fa8ac39851425f5d0",
+        "sha256": "a00097604c659eaac276de14202ee3e1cfade0f0817ddc9b06bf6dc82afd2264"
+      },
+      "receipts": {
+        "abi": {
+          "bytes": 9118,
+          "canonical_sha256": "244ff5be02c7d1d444a6394ea3214e050e21a1c7d4735dd64aeb8537f781d3ce",
+          "sha256": "6a470277c2399bac8250a0b836e274e0a7fb02b3ecd1c712b954919f9cbfbcbe"
+        },
+        "abi_archived_component": {
+          "bytes": 8294,
+          "canonical_sha256": "e76ca789d6720d65a490cf4fc3d9ab924452787fabebe077b9881c96862d6e1e",
+          "sha256": "61bbbba15e2645a261066a21633e9ecd2bd6539d9eae4559798ee87734d3d8f3"
+        },
+        "abi_archived_verification": {
+          "bytes": 11755,
+          "canonical_sha256": "7875846546a6cdd03e04b038c8057694cf0b15e3e869538a618906911818b1d7",
+          "sha256": "453f1243866ec34845ef2d41bb58d57fee2c1790d3ef593736182d4aed0f8e24"
+        },
+        "abi_execution": {
+          "bytes": 999,
+          "canonical_sha256": "4b796fa4f7fe4c2d2bfd2b43f54642381f6894e00e0b0ae974b2a4a9ea5570ff",
+          "sha256": "a297114ea43a3579fcc9ce8b1402aedb468875b17eb803c7230129d04ebaebd4"
+        },
+        "abi_source_before": {
+          "bytes": 492599,
+          "canonical_sha256": "8e32d420c10422959b7c9cf038767d0c583cde7d64e9b9656f2a16f7b3017c97",
+          "sha256": "744e49e266b9b485adba33737a432f4b1dfd11280fd19f5688c924a4bb1d5af1"
+        },
+        "execution": {
+          "bytes": 41693,
+          "canonical_sha256": "a55d4f646a436920b3a95e3fe506b63c8ad8342a9a949633a617e562a85b1ecc",
+          "sha256": "99429923a710e9d616206e263a1786802bdd820775913bbe77f11bbe5b7a6afb"
+        },
+        "source_after": {
+          "bytes": 492599,
+          "canonical_sha256": "8e32d420c10422959b7c9cf038767d0c583cde7d64e9b9656f2a16f7b3017c97",
+          "sha256": "744e49e266b9b485adba33737a432f4b1dfd11280fd19f5688c924a4bb1d5af1"
+        },
+        "source_before": {
+          "bytes": 492599,
+          "canonical_sha256": "8e32d420c10422959b7c9cf038767d0c583cde7d64e9b9656f2a16f7b3017c97",
+          "sha256": "744e49e266b9b485adba33737a432f4b1dfd11280fd19f5688c924a4bb1d5af1"
+        }
+      }
+    }
+  }
+}
