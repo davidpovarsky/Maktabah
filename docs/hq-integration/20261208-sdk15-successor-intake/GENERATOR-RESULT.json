@@ -1,0 +1,50 @@
+{
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15/Scripts/SDK/generate_manifest.py",
+    "--products",
+    "HanlinAgentCore",
+    "HanlinApplication",
+    "HanlinChatCore",
+    "HanlinChatUI",
+    "HanlinExternalBridge",
+    "HanlinExternalBridgeUI",
+    "HanlinHostContracts",
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinPlatformContracts",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinScriptExtensions",
+    "HanlinScriptUI",
+    "HanlinTorahTools"
+  ],
+  "end": "2026-12-08T17:20:53.192664+00:00",
+  "exit": 0,
+  "generatedSHA256": {
+    "Package.swift": "edd64f685959e30f862a200011814cf45858c196c0e8c9ac2fe7f0146f6cb939",
+    "docs/agent-sdk/unified-package-manifest.json": "92c16f5da155183a5cae9ab2ab6ec88528763fa708d5669092427b7dbc12e0ff"
+  },
+  "products": [
+    "HanlinAgentCore",
+    "HanlinApplication",
+    "HanlinChatCore",
+    "HanlinChatUI",
+    "HanlinExternalBridge",
+    "HanlinExternalBridgeUI",
+    "HanlinHostContracts",
+    "HanlinMiniAppsBridge",
+    "HanlinMiniAppsPicker",
+    "HanlinPlatformContracts",
+    "HanlinPresentationKit",
+    "HanlinRichUI",
+    "HanlinScriptExtensions",
+    "HanlinScriptUI",
+    "HanlinTorahTools"
+  ],
+  "source": "/Users/m1/builds/otz-hanlin-normalization-492f9042/profile-sdk15",
+  "sourceRevision": "284b54803ab9708526cb19afcd5b89f36b72b141",
+  "sourceTree": "f7c708e596465c387c654a63b8a31ade3d83c01a",
+  "start": "2026-12-08T17:20:42.674436+00:00",
+  "status": "GENERATED_ORIGINAL_SELECTED15"
+}

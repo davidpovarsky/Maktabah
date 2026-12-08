@@ -1,0 +1,18 @@
+{
+  "archiveBytes": 40469,
+  "archiveSHA256": "38cb9a54ef21b4d488650072820a21a0ea8313fc7fdabcba0aa819b6573bdfa9",
+  "filesSHA256": {
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgets.bundle": "6ec4f91b442f8c387f2ea339f503b5a39082878811806cb58179236d06323aed",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/ExpoWidgetsLayoutRegistry.json": "71c9d33ca106b100af05bbb627934736fc082bfcf2bb33c412ead9eb0c5840b5",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/Info.plist": "06a9c2c6630712a6761042823033448a59a6242cf6e93ddd57edabad88ff724b",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/README.txt": "ecab392c89bea2ecf2153f046c9107dec788736ed800907c2c51ab353a5d4a06",
+    "Packages/HanlinExpoRuntime/Sources/ExpoWidgets/Resources/ExpoWidgets.bundle/original-runtime-receipt.json": "7d5519c036d4bf4e354cb7419f7f15fcece3610bd10acd1fa414201aa99c8b60"
+  },
+  "provenance": "The unchanged original publisher read back all 20 exact public URLs. Widget source payload hashes measured from its checksum-verified archive.",
+  "publishedArchiveURL": "https://github.com/davidpovarsky/hanlin-ai/releases/download/sdk-native-v1-2b55d5ee3f7ab0e024c4370281cf8d18c71b389343ff8476ae23b321db01dcf1/HanlinExpoWidgetRuntimeSupport.zip",
+  "publishedCatalogSHA256": "9f2545b307d0f22825144a90dcc68eaa1f46a8bb9c9f1f9532e600ea05dba98a",
+  "sourceRevision": "284b54803ab9708526cb19afcd5b89f36b72b141",
+  "sourceTree": "f7c708e596465c387c654a63b8a31ade3d83c01a",
+  "status": "QUALIFIED_ORIGINAL_PUBLISHED_SUPPORT",
+  "target": "HanlinExpoWidgetRuntimeSupport"
+}
