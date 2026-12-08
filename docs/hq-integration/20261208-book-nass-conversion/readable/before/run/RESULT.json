@@ -1,0 +1,485 @@
+{
+  "observed_at": "2026-12-08T18:59:43.463883+00:00",
+  "host": "macOS-27.0-arm64-arm-64bit",
+  "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "suite": "book-nass",
+  "source_sha": "ab852cc313efd786b92780c8d512f7cc0c0696df",
+  "source_files": {
+    "Source/Core/Database/SQLiteDatabase.swift": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+    "Tests/HQ/sqlite/BookUpdateCompressedNassAcceptance.swift": "1445c7b8872fc70ae9f761e480921a474b35d13bdb32313a49094586010cb57b",
+    "build/nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/OriginalBookCopy.swift": "800b9a89ed0201c305a7824a639ae2c33c79697458325aec05fe8d6634fafd5b",
+    "Source/Core/Database/ZstdDecompressor.swift": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c",
+    "Source/Core/Database/ZSTDContextWrapper.swift": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd",
+    "Source/Core/Database/ZstdShim.swift": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+    "Source/Core/Configuration/AppLogger.swift": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+    "Tests/HQ/sqlite/SQLiteMemoryStatusControl.c": "fa5df948773d2d387851e9fc08582e6a8af99c0b6dae69e2c8d6406eb03b1d48",
+    "Tests/HQ/sqlite/SQLiteMemoryStatusControl.h": "450607db36e006bb03ffc3a05710b3cf3282464b4c06dda3650153605aef3b89"
+  },
+  "command": [
+    "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "-parse-as-library",
+    "-swift-version",
+    "6",
+    "-Xfrontend",
+    "-strict-concurrency=complete",
+    "-sdk",
+    "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "-import-objc-header",
+    "/Users/m1/builds/otz-book-nass-492f9042/Tests/HQ/sqlite/SQLiteMemoryStatusControl.h",
+    "/Users/m1/builds/otz-book-nass-492f9042/Source/Core/Database/SQLiteDatabase.swift",
+    "/Users/m1/builds/otz-book-nass-492f9042/Tests/HQ/sqlite/BookUpdateCompressedNassAcceptance.swift",
+    "/Users/m1/builds/otz-book-nass-492f9042/build/nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/OriginalBookCopy.swift",
+    "/Users/m1/builds/otz-book-nass-492f9042/Source/Core/Database/ZstdDecompressor.swift",
+    "/Users/m1/builds/otz-book-nass-492f9042/Source/Core/Database/ZSTDContextWrapper.swift",
+    "/Users/m1/builds/otz-book-nass-492f9042/Source/Core/Database/ZstdShim.swift",
+    "/Users/m1/builds/otz-book-nass-492f9042/Source/Core/Configuration/AppLogger.swift",
+    "/Users/m1/builds/otz-book-nass-492f9042/build/nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/SQLiteMemoryStatusControl.o",
+    "/Users/m1/validation/otz-completion-reader-jump-source-integrity-29cba681/dependency-build01/libzstd-original-1.5.7.a",
+    "-o",
+    "/Users/m1/builds/otz-book-nass-492f9042/build/nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/sqlite-acceptance"
+  ],
+  "compile_exit": 0,
+  "owned_fixture": "/Users/m1/builds/otz-book-nass-492f9042/build/nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14",
+  "real_source_readonly_count": 0,
+  "native_ui_executed": 0,
+  "physical_device_executed": 0,
+  "sqlite_is_real": true,
+  "zstd_boundary_is_unexecuted": false,
+  "reused_original_zstd_native": {
+    "archive": "/Users/m1/validation/otz-completion-reader-jump-source-integrity-29cba681/dependency-build01/libzstd-original-1.5.7.a",
+    "archive_sha256": "3a40f92afbff0a767a4300e59cee3836e2ae891f27502f33297e90d990c7f790",
+    "archive_bytes": 3970288,
+    "pin": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "build_result_sha256": "6e17485d7587f8612d5734db577e9179b7c499944f7c9184210ef2f737a85b04",
+    "source_manifest_sha256": "8c04744f44692769db52d10e88622664e63e28f746eef2e71943ec7bab2198fe",
+    "original_source_files_verified": 74,
+    "native_dependency_rebuilt": false
+  },
+  "component_source_projection": {
+    "input_files": {
+      "Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift": "f8bd3180771a7945a8367ffb91298f82317255cb5021f034906ca970ae3a9c16",
+      "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift": "c103f2e2e819e2c8e93d03f5de29e2f5e13f5f537e117271ce28a3d4d2a43e3d",
+      "Source/Features/Library/Database/Updater/BookUpdateManager.swift": "f7576e027e5bc32a20dbcac0cf5194afc8300e9f4e26113e99fd0ef15f775e03",
+      "Source/Core/Database/ArchiveDatabaseTools.swift": "28fb6a4c4025db628c1efcffd908e52adcf45da367a98b19177662fc4ff507d7"
+    },
+    "exact_original_members": [
+      {
+        "path": "Source/Features/Library/Database/Updater/BookUpdateManager.swift",
+        "marker": "let sqliteTransient",
+        "start": 499,
+        "end": 598,
+        "sha256": "bb01917718126426ec9ac38b4fee76dba93e1dbb722bebdcf9785c78ece91d75"
+      },
+      {
+        "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift",
+        "marker": "func exec(",
+        "start": 2554,
+        "end": 2761,
+        "sha256": "df3aefe277adbea1b67d83081bf7b75d56ffed13bd8bfeb806fa4f15cbb3ce1e"
+      },
+      {
+        "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift",
+        "marker": "func bindColumnValue(",
+        "start": 2937,
+        "end": 3509,
+        "sha256": "94638d30c3f4d8ecd7617145ca87d5be3103c7d06ddc42bb872d7949a6b849f2"
+      },
+      {
+        "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift",
+        "marker": "func sqliteError(",
+        "start": 3511,
+        "end": 3937,
+        "sha256": "fb8ed543ff67aa29a44b987f71ef6d65ce060a12540548448255082176667940"
+      },
+      {
+        "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift",
+        "marker": "private func copyRowsCompressingNass(",
+        "start": 17539,
+        "end": 19510,
+        "sha256": "359aedf3ca8fe9e3c0857f90f735321e7c381d15bc1a6e2039559edac986dcae"
+      },
+      {
+        "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift",
+        "marker": "private func bindCompressedNass(",
+        "start": 19512,
+        "end": 20021,
+        "sha256": "c0c5bf20a2dd62a86dd2d9dfe70bb0ee721c733ba030603d4b966d733f738529"
+      },
+      {
+        "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+        "marker": "struct TableColumnInfo",
+        "start": 311,
+        "end": 426,
+        "sha256": "367021e7b2dfcd7a0856828193214aea847ea365492d3fdb4fed5be3a3de9f4a"
+      },
+      {
+        "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+        "marker": "SQL.beginTx",
+        "sha256": "4093af52691b78704f1deda46a3ddfe7d42a4c420bf471c74b450c8892d69551"
+      },
+      {
+        "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+        "marker": "SQL.commitTx",
+        "sha256": "b00add81e1da0761f1134f516eb6cc6888322d0e401e11d0a03f385a672dab7d"
+      },
+      {
+        "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+        "marker": "SQL.rollbackTx",
+        "sha256": "acf6757728790aa32db45c3ef27b839985c8ff8d5b697c7caebbd6d67680d286"
+      },
+      {
+        "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+        "marker": "static func withTransaction(",
+        "start": 2479,
+        "end": 3008,
+        "sha256": "4b11d15e610f7e656f502d2da04674ffc8ced52c68b430b9926e869f8ba872b0"
+      },
+      {
+        "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+        "marker": "static func makeCreateTableSQL(",
+        "start": 12374,
+        "end": 12887,
+        "sha256": "d79f20ace8fc1a570cfc0f8f7505dba25a602d76f6d222a118f0888860bd4e99"
+      },
+      {
+        "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+        "marker": "private static func prepareStatement(",
+        "start": 12889,
+        "end": 13307,
+        "sha256": "d724fc5c015fffe422774a9623a841ba552b059122a81efb13d3bb45615e5ee9"
+      },
+      {
+        "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+        "marker": "private static func exec(",
+        "start": 13309,
+        "end": 13646,
+        "sha256": "567a9c74df50bba2dc3ad41d99471961c4670bd487a06c5841efa0130b4a12b8"
+      },
+      {
+        "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+        "marker": "private static func sqliteError(",
+        "start": 13648,
+        "end": 14008,
+        "sha256": "979138aa91de96e9648810414c777ed626cfe835f958d0c05f97bfea774629b9"
+      }
+    ],
+    "generated_sha256": "800b9a89ed0201c305a7824a639ae2c33c79697458325aec05fe8d6634fafd5b",
+    "test_only_owner_and_access_boundary": true,
+    "provider_authentication_not_executed_or_bypassed": true,
+    "compression_boundary_fails_on_call": false
+  },
+  "memory_status_control": {
+    "compiler": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+    "compiler_sha256": "04988adaddb282c8c074a1a55f8221452f18f64df3ca0006135f62031710377b",
+    "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+    "sqlite_header_sha256": "08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa",
+    "sqlite_link_stub_sha256": "cc7ad13aaf71fb960a9b29c2483e79e09af99e795838cca2e21fa53da42d625e",
+    "command": [
+      "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang",
+      "-std=c11",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-isysroot",
+      "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+      "-c",
+      "/Users/m1/builds/otz-book-nass-492f9042/Tests/HQ/sqlite/SQLiteMemoryStatusControl.c",
+      "-o",
+      "/Users/m1/builds/otz-book-nass-492f9042/build/nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/SQLiteMemoryStatusControl.o"
+    ],
+    "purpose": "Test-only fixed-signature call to original sqlite3_config before initialization",
+    "compile_exit": 0,
+    "object_sha256": "e6a27ff6e7c93083f73a06cf10bda1f26af9fef619f459a11fecd7507a17096c"
+  },
+  "execute_exit": 1,
+  "actual_sqlite": {
+    "allocation_failure_injected": false,
+    "cases": [
+      {
+        "actual_id_storage_utf8hex": [
+          [
+            "1",
+            "blob",
+            "D7A9D79CD795D79D00F09F939A20D7A1D795D7A3"
+          ],
+          [
+            "2",
+            "blob",
+            ""
+          ],
+          [
+            "3",
+            "null",
+            "<SQL-NULL>"
+          ],
+          [
+            "4",
+            "blob",
+            "006669727374"
+          ],
+          [
+            "5",
+            "blob",
+            "6C61737400"
+          ]
+        ],
+        "compressed_rows_type_hex": [
+          [
+            "1",
+            "blob",
+            "28B52FFD2014A10000D7A9D79CD795D79D00F09F939A20D7A1D795D7A3"
+          ],
+          [
+            "2",
+            "blob",
+            ""
+          ],
+          [
+            "3",
+            "null",
+            ""
+          ],
+          [
+            "4",
+            "blob",
+            "28B52FFD2006310000006669727374"
+          ],
+          [
+            "5",
+            "blob",
+            "28B52FFD20052900006C61737400"
+          ]
+        ],
+        "expected_id_storage_utf8hex": [
+          [
+            "1",
+            "blob",
+            "D7A9D79CD795D79D00F09F939A20D7A1D795D7A3"
+          ],
+          [
+            "2",
+            "blob",
+            ""
+          ],
+          [
+            "3",
+            "null",
+            "<SQL-NULL>"
+          ],
+          [
+            "4",
+            "blob",
+            "006669727374"
+          ],
+          [
+            "5",
+            "blob",
+            "6C61737400"
+          ]
+        ],
+        "name": "authentic_zstd_roundtrip_preserves_nul_unicode_empty_and_sql_null",
+        "status": "PASS"
+      },
+      {
+        "audit_rows_after_failure": [
+          [
+            "1"
+          ]
+        ],
+        "copied_rows_after_failure": [
+          [
+            "1",
+            "null",
+            ""
+          ]
+        ],
+        "error": "Undecodable original non-NULL text was silently accepted",
+        "name": "invalid_utf8_first_row_aborts_without_null_replacement",
+        "source_after_type_hex": [
+          [
+            "1",
+            "text",
+            "61FF0062"
+          ]
+        ],
+        "source_before_type_hex": [
+          [
+            "1",
+            "text",
+            "61FF0062"
+          ]
+        ],
+        "status": "FAIL"
+      },
+      {
+        "audit_rows_after_failure": [
+          [
+            "1"
+          ]
+        ],
+        "copied_rows_after_failure": [
+          [
+            "1",
+            "blob",
+            "28B52FFD200E710000666972737420D7A9D79CD795D79D"
+          ],
+          [
+            "2",
+            "blob",
+            "28B52FFD20063100007365636F6E64"
+          ],
+          [
+            "3",
+            "null",
+            ""
+          ]
+        ],
+        "error": "Undecodable original non-NULL text was silently accepted",
+        "name": "invalid_utf8_later_row_rolls_back_prior_compression",
+        "source_after_type_hex": [
+          [
+            "1",
+            "text",
+            "666972737420D7A9D79CD795D79D"
+          ],
+          [
+            "2",
+            "text",
+            "7365636F6E64"
+          ],
+          [
+            "3",
+            "text",
+            "FF0061"
+          ]
+        ],
+        "source_before_type_hex": [
+          [
+            "1",
+            "text",
+            "666972737420D7A9D79CD795D79D"
+          ],
+          [
+            "2",
+            "text",
+            "7365636F6E64"
+          ],
+          [
+            "3",
+            "text",
+            "FF0061"
+          ]
+        ],
+        "status": "FAIL"
+      },
+      {
+        "actual_sqlite_error": 25,
+        "error": "The real original nass binding failure was discarded",
+        "name": "compressed_text_bind_range_is_not_discarded",
+        "status": "FAIL"
+      },
+      {
+        "actual_sqlite_error": 25,
+        "error": "The real original nass binding failure was discarded",
+        "name": "sql_null_bind_range_is_not_discarded",
+        "status": "FAIL"
+      },
+      {
+        "actual_sqlite_error": 25,
+        "error": "The real original nass binding failure was discarded",
+        "name": "empty_text_bind_range_is_not_discarded",
+        "status": "FAIL"
+      },
+      {
+        "actual_zstd_bytes": 1387,
+        "audit_rows_after_failure": [
+          [
+            "1"
+          ]
+        ],
+        "copied_rows_after_failure": [
+          [
+            "null",
+            ""
+          ]
+        ],
+        "error": "Actual SQLITE_TOOBIG was discarded by compressed binder",
+        "input_utf8_bytes": 2654,
+        "name": "actual_compressed_bind_toobig_rolls_back_original_transaction",
+        "status": "FAIL"
+      },
+      {
+        "actual_reopened_id_storage_utf8hex": [
+          [
+            "1",
+            "blob",
+            "D7A9D79CD795D79D00F09F939A20D7A1D795D7A3"
+          ],
+          [
+            "2",
+            "blob",
+            ""
+          ],
+          [
+            "3",
+            "null",
+            "<SQL-NULL>"
+          ],
+          [
+            "4",
+            "blob",
+            "006669727374"
+          ],
+          [
+            "5",
+            "blob",
+            "6C61737400"
+          ]
+        ],
+        "expected_id_storage_utf8hex": [
+          [
+            "1",
+            "blob",
+            "D7A9D79CD795D79D00F09F939A20D7A1D795D7A3"
+          ],
+          [
+            "2",
+            "blob",
+            ""
+          ],
+          [
+            "3",
+            "null",
+            "<SQL-NULL>"
+          ],
+          [
+            "4",
+            "blob",
+            "006669727374"
+          ],
+          [
+            "5",
+            "blob",
+            "6C61737400"
+          ]
+        ],
+        "name": "authentic_compressed_copy_survives_wal_close_and_readonly_reopen",
+        "status": "PASS"
+      }
+    ],
+    "failed": 6,
+    "native_app_ui_executed": false,
+    "original_copy_and_transaction_executed": true,
+    "original_pinned_native_zstd_reused": true,
+    "passed": 2,
+    "production_database_opened": false,
+    "provider_authentication_executed": false,
+    "skipped": 0,
+    "sqlite_is_real": true,
+    "sqlite_source_id": "2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl",
+    "sqlite_version": "3.54.0",
+    "suite": "original-book-update-compressed-nass",
+    "whole_original_zstd_wrappers_executed": true
+  },
+  "status": "FAILED"
+}

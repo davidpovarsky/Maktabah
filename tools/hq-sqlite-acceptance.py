@@ -3,7 +3,9 @@
 
 No production database is modified. Failure/lock/interrupt tests use fresh
 owned fixture databases. Optional source-db checks open mode=ro&immutable=1.
-The unrelated ZSTD API is a fail-on-call compiler boundary, never exercised.
+The default suites keep an unused fail-on-call ZSTD boundary. The book-nass
+suite executes the whole original compressor against an authenticated original
+pinned native archive; it never resolves or builds a replacement dependency.
 """
 from pathlib import Path
 import argparse
@@ -25,7 +27,7 @@ FROM line l JOIN book b ON b.id = l.bookId WHERE l.bookId = 1 ORDER BY l.lineInd
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
-def book_copy_sources(owned):
+def book_copy_sources(owned, compressed_nass=False):
     """Project exact original members; unrelated provider admission is never substituted."""
     root_sql = ROOT / "Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift"
     root_import = ROOT / "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift"
@@ -72,14 +74,26 @@ def book_copy_sources(owned):
         try copyRowsCompressingNass(db: db, sourceTable: sourceTable,
                                    targetTable: targetTable, columns: columns)
     }
-}
+""")
+    if compressed_nass:
+        declaration = original[root_import].split("private func bindCompressedNass(", 1)[1].split("{", 1)[0]
+        throwing = "throws" in declaration
+        body.append("""
+    // Test-only access; this invokes the complete original private binder above.
+    func hqBindNass(from source: OpaquePointer, to target: OpaquePointer, column: Int32) throws {
+        """ + ("try " if throwing else "") + """bindCompressedNass(from: source, to: target, colIndex: column)
+    }
+""")
+    body.append("}\n")
+    if not compressed_nass:
+        body.append("""
 extension ZstdDecompressor {
     static func compressData(_ value: String) -> Data? {
         fatalError("Compressed nass is outside this scalar-copy acceptance scope")
     }
 }
-enum ArchiveDatabaseTools {
 """)
+    body.append("enum ArchiveDatabaseTools {\n")
     body.append(member(root_archive, "struct TableColumnInfo"))
     body.append("    private enum SQL {\n")
     for key in ("beginTx", "commitTx", "rollbackTx"):
@@ -104,7 +118,7 @@ enum ArchiveDatabaseTools {
         "generated_sha256": digest(generated),
         "test_only_owner_and_access_boundary": True,
         "provider_authentication_not_executed_or_bypassed": True,
-        "compression_boundary_fails_on_call": True
+        "compression_boundary_fails_on_call": not compressed_nass
     }
     return generated, report
 
@@ -112,7 +126,8 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifacts-dir", type=Path, default=ROOT / "build/artifacts/sqlite-source")
     parser.add_argument("--source-db", action="append", type=Path, default=[])
-    parser.add_argument("--suite", choices=("original", "text-binding", "book-copy"), default="original")
+    parser.add_argument("--suite", choices=("original", "text-binding", "book-copy", "book-nass"), default="original")
+    parser.add_argument("--zstd-archive", type=Path)
     args = parser.parse_args()
     artifacts = args.artifacts_dir.resolve()
     artifacts.mkdir(parents=True, exist_ok=True)
@@ -125,12 +140,52 @@ def main():
             "original": "SQLiteDatabaseAcceptance.swift",
             "text-binding": "SQLiteDatabaseTextBindingAcceptance.swift",
             "book-copy": "BookUpdateSQLiteCopyAcceptance.swift",
+            "book-nass": "BookUpdateCompressedNassAcceptance.swift",
         }[args.suite],
     ]
     component_projection = None
-    if args.suite == "book-copy":
-        generated, component_projection = book_copy_sources(owned)
+    if args.suite in ("book-copy", "book-nass"):
+        generated, component_projection = book_copy_sources(owned, compressed_nass=args.suite == "book-nass")
         sources.append(generated)
+    zstd_reuse = None
+    if args.suite == "book-nass":
+        if sys.platform != "darwin" or args.zstd_archive is None:
+            raise RuntimeError("book-nass requires Apple and the authenticated original pinned Zstd archive")
+        archive = args.zstd_archive.resolve(strict=True)
+        expected_archive = "3a40f92afbff0a767a4300e59cee3836e2ae891f27502f33297e90d990c7f790"
+        expected_result = "6e17485d7587f8612d5734db577e9179b7c499944f7c9184210ef2f737a85b04"
+        expected_manifest = "8c04744f44692769db52d10e88622664e63e28f746eef2e71943ec7bab2198fe"
+        dependency_result = archive.parent / "RESULT.json"
+        dependency_manifest = archive.parent.parent / "dependency-source01/MANIFEST.json"
+        if digest(archive) != expected_archive or digest(dependency_result) != expected_result or digest(dependency_manifest) != expected_manifest:
+            raise RuntimeError("The retained original Zstd artifact or custody receipt changed")
+        manifest = json.loads(dependency_manifest.read_text())
+        lock = json.loads((ROOT / "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved").read_text())
+        pins = lock["pins"] if "pins" in lock else lock["object"]["pins"]
+        pin = "f8745da6ff1ad1e7bab384bd1f9d742439278e99"
+        if not any(row["state"].get("revision") == pin for row in pins):
+            raise RuntimeError("The application no longer pins the authenticated Zstd source")
+        if manifest["pin"] != pin or len(manifest["entries"]) != 74:
+            raise RuntimeError("Unexpected original Zstd source manifest")
+        for row in manifest["entries"]:
+            source = dependency_manifest.parent / "source" / row["path"]
+            if digest(source) != row["sha256"] or source.stat().st_size != row["bytes"]:
+                raise RuntimeError("Original Zstd source custody changed: " + row["path"])
+        result = json.loads(dependency_result.read_text())
+        if result["exit"] != 0 or not result["source_inputs_unchanged_after"] or result["archive_sha256"] != expected_archive:
+            raise RuntimeError("Original Zstd native compilation did not pass")
+        zstd_reuse = {"archive": str(archive), "archive_sha256": expected_archive,
+                      "archive_bytes": archive.stat().st_size, "pin": pin,
+                      "build_result_sha256": expected_result, "source_manifest_sha256": expected_manifest,
+                      "original_source_files_verified": len(manifest["entries"]),
+                      "native_dependency_rebuilt": False}
+        sources.remove(ROOT / "Tests/HQ/sqlite/UnusedZstdBoundary.swift")
+        sources.extend(ROOT / relative for relative in (
+            "Source/Core/Database/ZstdDecompressor.swift",
+            "Source/Core/Database/ZSTDContextWrapper.swift",
+            "Source/Core/Database/ZstdShim.swift",
+            "Source/Core/Configuration/AppLogger.swift",
+        ))
     compiler = shutil.which("swiftc")
     if compiler is None:
         raise RuntimeError("An existing Swift compiler is required; no toolchain installation is performed")
@@ -177,6 +232,8 @@ def main():
         link_inputs = [str(control_object)]
     else:
         raise RuntimeError("This focused harness currently supports installed Windows or Apple toolchains")
+    if zstd_reuse is not None:
+        link_inputs.append(zstd_reuse["archive"])
     executable = owned / ("sqlite-acceptance.exe" if os.name == "nt" else "sqlite-acceptance")
     command += [str(p) for p in sources] + link_inputs + ["-o", str(executable)]
     oracles = []
@@ -200,8 +257,10 @@ def main():
         "command": command, "compile_exit": None,
         "owned_fixture": str(owned), "real_source_readonly_count": len(oracles),
         "native_ui_executed": 0, "physical_device_executed": 0,
-        "sqlite_is_real": True, "zstd_boundary_is_unexecuted": True,
+        "sqlite_is_real": True, "zstd_boundary_is_unexecuted": args.suite != "book-nass",
     }
+    if zstd_reuse is not None:
+        report["reused_original_zstd_native"] = zstd_reuse
     if component_projection is not None:
         report["component_source_projection"] = component_projection
     if control_command is not None:

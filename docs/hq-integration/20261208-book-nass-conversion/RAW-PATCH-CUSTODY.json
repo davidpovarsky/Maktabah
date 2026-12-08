@@ -1,0 +1,8 @@
+{
+  "raw_patch_sha256": "8f1c6dc234597a3c6ea76d23d3a2a2b7617df693819b0ecfc5f12083f83ed34e",
+  "exact_staged_source_diff": true,
+  "unscoped_git_diff_check_exit": 2,
+  "unscoped_output": "docs/hq-integration/20261208-book-nass-conversion/PRODUCT.patch:17: trailing whitespace.\n+ \ndocs/hq-integration/20261208-book-nass-conversion/PRODUCT.patch:58: trailing whitespace.\n+ \ndocs/hq-integration/20261208-book-nass-conversion/PRODUCT.patch:58: new blank line at EOF.\n",
+  "authored_source_test_tool_and_docs_check_exit": 0,
+  "explanation": "The two reported whitespace lines are required empty unified-diff context lines in the exact retained PRODUCT.patch, not authored source whitespace. The raw patch is preserved byte-exact; no whitespace policy/configuration was changed."
+}
