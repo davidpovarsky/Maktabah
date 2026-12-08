@@ -1,0 +1,72 @@
+{
+  "application_component": "6327b2f9299471148e05b150fd70f8dfea523a0a",
+  "files": [
+    {
+      "bytes": 1553,
+      "path": "ACTUAL-SOURCE.json",
+      "sha256": "ac5dc36d369e36306a1110001b66992831aba780f11d4a7e3af38686e3eecc96"
+    },
+    {
+      "bytes": 1911,
+      "path": "AUTHOR-GATE04-RESULT.json",
+      "sha256": "895982f5d73d13e8c9cbeb6c3d00d0db103341de7c41b31504671871c4eacf35"
+    },
+    {
+      "bytes": 29776,
+      "path": "BEFORE.py",
+      "sha256": "12ec03c47a8e7be9752e2ec6e5bfffadcab4aa3113187e8b5652dd53e7a17fce"
+    },
+    {
+      "bytes": 8957,
+      "path": "DERIVATION.json",
+      "sha256": "0e966dac93ee9f30091843579ff970d4253fce8b1fa74b330e4c5bf834aa1c83"
+    },
+    {
+      "bytes": 18453,
+      "path": "LEGACY-IDENTITY-TEST-CURRENT-GUARD-OBSERVATION.txt",
+      "sha256": "d3d6884cad52ffa7d7712351b962f51aca0b3bf62f6117b1b33cb9f94976eb6f"
+    },
+    {
+      "bytes": 5322,
+      "path": "LEGACY-IDENTITY-TEST-ORIGINAL-SCOPE-OBSERVATION.txt",
+      "sha256": "c18d1d1f92d067954e5a542b1b65fa95151d883cd14e52e0ea6f7aa5cbc2d9a6"
+    },
+    {
+      "bytes": 2263,
+      "path": "LEGACY-IDENTITY-TEST-SCOPE-AND-VENDOR-REVIEW.json",
+      "sha256": "aefa0fc5d7d330b2489b3c2d6534523026884f73896e67aab21e76e39a058ed2"
+    },
+    {
+      "bytes": 1621,
+      "path": "RESULT.json",
+      "sha256": "65d92687e7fee8de24cd4bffedff1bf6f8ba10883ede8df273ec541dcccd0ad5"
+    },
+    {
+      "bytes": 11819,
+      "path": "candidate.diff",
+      "sha256": "94983dc4e51a9f23bcd21ec649a94c589fa31a47701c612d6b0bde69d231ecc7"
+    },
+    {
+      "bytes": 1608,
+      "path": "controls.stderr.txt",
+      "sha256": "b11f5ec456ec2de57a3714bef0f80494a60e8ac83ca275d21a3cae164976a142"
+    },
+    {
+      "bytes": 0,
+      "path": "controls.stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1121,
+      "path": "initial-original-source-object-shape-failure.json",
+      "sha256": "7fd376c5c0e27fee59300d00ecc609a9cc6b64787a7cc1b1e2e0717240438d76"
+    }
+  ],
+  "final_metadata_executed": false,
+  "full_sdk_verification_replayed": false,
+  "native_execution_by_this_agent": false,
+  "native_gate04_author_receipt_reused": true,
+  "schema": "otzaria.exact-native-test-source-transition-evidence/1",
+  "scope": "EXACT_ONE_TEST_API_ADAPTATION_WITH_IMMUTABLE_NATIVE15_REVIEW",
+  "source_component": "342b0c9c014237d99f0de384dd87f999479fae63"
+}

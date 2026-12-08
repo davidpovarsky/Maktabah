@@ -1,0 +1,50 @@
+{
+  "base": "3030af3251356474e313a864dd08ed61f9ba68ba",
+  "addition": "\nNATIVE_TEST_PATH = \"Vendor/SefariaNativeTests/LegacyIdentityRegistryTests.swift\"\nNATIVE_TEST_DONOR = \"6327b2f9299471148e05b150fd70f8dfea523a0a\"\nNATIVE_TEST_COMPONENT = \"6327b2f9299471148e05b150fd70f8dfea523a0a\"\nNATIVE_TEST_TREE = \"a77571dbbdb24b9fb2ca0856e0e8f1e3f0325888\"\nNATIVE_TEST_BEFORE = {\"kind\": \"blob\", \"mode\": \"100644\",\n                      \"object\": \"3cfb2d5297ac054381b8ad7d3e7dcb1e863ab1e3\"}\nNATIVE_TEST_AFTER = {\"kind\": \"blob\", \"mode\": \"100644\",\n                     \"object\": \"6d5df54ecd3a9bfebd974b6a61c20eef2bb37f1a\"}\nNATIVE_TEST_BEFORE_SHA256 = \"c96ad9dfb9ea4edae8d92b2101f755ba817ae4f1a2dc4b4ab3f0222559949827\"\nNATIVE_TEST_AFTER_SHA256 = \"54d8a16435d3829b0571b860e6a794779b2d17a21ddd146e110a85aff65a61b0\"\n\n\ndef native_test_review():\n    return {\n        \"scope\": \"EXACT_LEGACY_IDENTITY_TEST_THROWING_API_TRANSITION_ONLY\",\n        \"path\": NATIVE_TEST_PATH, \"original_component\": NATIVE_TEST_DONOR,\n        \"application_component\": NATIVE_TEST_COMPONENT,\n        \"before\": dict(NATIVE_TEST_BEFORE), \"after\": dict(NATIVE_TEST_AFTER),\n        \"before_sha256\": NATIVE_TEST_BEFORE_SHA256,\n        \"after_sha256\": NATIVE_TEST_AFTER_SHA256,\n        \"before_vendor_tree\": TREE, \"after_vendor_tree\": NATIVE_TEST_TREE,\n        \"assertions_preserved\": 16, \"inverse_sha256\": NATIVE_TEST_BEFORE_SHA256,\n        \"native_acceptance\": False,\n    }\n\n\ndef verify_native_test_transition(root, source, head, gate):\n    \"\"\"Admit only the reviewed test API adaptation; retain the original review.\"\"\"\n    require, text = gate[\"require\"], gate[\"text\"]\n    trees = [text(root, \"rev-parse\", revision + \":Vendor\")\n             for revision in (source, head)]\n    if trees == [TREE, TREE]:\n        return None\n    require(trees == [NATIVE_TEST_TREE, NATIVE_TEST_TREE]\n            and gate[\"source_is_ancestor\"](root, SOURCE, NATIVE_TEST_COMPONENT)\n            and all(gate[\"source_is_ancestor\"](root, NATIVE_TEST_COMPONENT, revision)\n                    for revision in (source, head))\n            and text(root, \"rev-parse\", NATIVE_TEST_COMPONENT + \"^:Vendor\") == TREE\n            and text(root, \"rev-parse\", NATIVE_TEST_COMPONENT + \":Vendor\") == NATIVE_TEST_TREE\n            and text(root, \"rev-parse\", NATIVE_TEST_DONOR + \"^:Vendor\") == TREE\n            and text(root, \"rev-parse\", NATIVE_TEST_DONOR + \":Vendor\") == NATIVE_TEST_TREE,\n            \"Unreviewed native test Vendor tree or application component ancestry\")\n    before_object = dict(NATIVE_TEST_BEFORE, bytes=4085, sha256=NATIVE_TEST_BEFORE_SHA256)\n    after_object = dict(NATIVE_TEST_AFTER, bytes=4131, sha256=NATIVE_TEST_AFTER_SHA256)\n    require(all(gate[\"source_object\"](root, revision, NATIVE_TEST_PATH) == before_object\n                for revision in (SOURCE, NATIVE_TEST_DONOR + \"^\", NATIVE_TEST_COMPONENT + \"^\"))\n            and all(gate[\"source_object\"](root, revision, NATIVE_TEST_PATH) == after_object\n                    for revision in (NATIVE_TEST_DONOR, NATIVE_TEST_COMPONENT, source, head)),\n            \"Native test transition differs from its exact original Git leaf\")\n    before = gate[\"git\"](root, \"show\", NATIVE_TEST_DONOR + \"^:\" + NATIVE_TEST_PATH)\n    after = gate[\"git\"](root, \"show\", NATIVE_TEST_DONOR + \":\" + NATIVE_TEST_PATH)\n    require(gate[\"sha\"](before) == NATIVE_TEST_BEFORE_SHA256\n            and gate[\"sha\"](after) == NATIVE_TEST_AFTER_SHA256\n            and before.count(b\"try expect(\") == after.count(b\"try expect(\") == 16,\n            \"Native test source or original assertion inventory changed\")\n    replacements = [\n        (b\"    let firstIDs = locators.map(registry.id(for:))\\n\",\n         b\"    let firstIDs = try locators.map(registry.id(for:))\\n\"),\n        (b\"    try expect(locators.map(reloaded.id(for:)) == firstIDs,\",\n         b\"    let reloadedIDs = try locators.map(reloaded.id(for:))\\n\"\n         b\"    try expect(reloadedIDs == firstIDs,\"),\n        (b\"    let tocSurrogateID = registry.id(\",\n         b\"    let tocSurrogateID = try registry.id(\"),\n    ]\n    forward, inverse = before, after\n    for old, new in replacements:\n        require(forward.count(old) == 1 and inverse.count(new) == 1,\n                \"Native test API adaptation anchor is missing or ambiguous\")\n        forward = forward.replace(old, new, 1)\n        inverse = inverse.replace(new, old, 1)\n    require(forward == after and inverse == before,\n            \"Native test changed outside its three throwing API adaptations\")\n    return native_test_review()\n\n\ndef observation_vendor_tree(observation, gate):\n    \"\"\"Authenticate the source-only transition carried to original consumers.\"\"\"\n    tree = observation.get(\"vendor_tree\")\n    transition = observation.get(\"native_test_api_transition\")\n    gate[\"require\"](\n        (tree == TREE and transition is None)\n        or (tree == NATIVE_TEST_TREE and transition == native_test_review()),\n        \"Unpinned native test source transition in the current consumer plan\")\n    return tree\n\n",
+  "replacements": [
+    [
+      "    require(gate[\"source_is_ancestor\"](root, SOURCE, source)\n            and gate[\"source_is_ancestor\"](root, source, head)\n            and all(text(root, \"rev-parse\", revision + \":Vendor\") == TREE\n                    for revision in (SOURCE, source, head)),\n            \"Current native15 source ancestry or exact Vendor tree differs\")\n",
+      "    require(gate[\"source_is_ancestor\"](root, SOURCE, source)\n            and gate[\"source_is_ancestor\"](root, source, head)\n            and text(root, \"rev-parse\", SOURCE + \":Vendor\") == TREE,\n            \"Current native15 source ancestry or exact original Vendor tree differs\")\n    native_test = verify_native_test_transition(root, source, head, gate)\n"
+    ],
+    [
+      "    changed = sorted(name for name in before.keys() | after.keys()\n                     if before.get(name) != after.get(name))\n",
+      "    comparison = dict(after)\n    if native_test is not None:\n        comparison[NATIVE_TEST_PATH] = dict(NATIVE_TEST_BEFORE)\n    changed = sorted(name for name in before.keys() | comparison.keys()\n                     if before.get(name) != comparison.get(name))\n"
+    ],
+    [
+      "            and {name: row for name, row in after.items()\n                 if name not in TRANSITION_PATHS} == kept,\n",
+      "            and {name: row for name, row in comparison.items()\n                 if name not in TRANSITION_PATHS} == kept,\n"
+    ],
+    [
+      "    return {\"observed_head\": head, \"entries\": after, \"producer_scopes\": scopes,\n",
+      "    return {\"observed_head\": head, \"entries\": after, \"producer_scopes\": scopes,\n            \"vendor_tree\": text(root, \"rev-parse\", source + \":Vendor\"),\n            \"native_test_api_transition\": native_test,\n"
+    ],
+    [
+      "            \"vendor_tree\": TREE, \"reviewed_product_source\": SOURCE,\n",
+      "            \"vendor_tree\": identity[\"vendor_tree\"], \"reviewed_product_source\": SOURCE,\n            **({\"native_test_api_transition\": identity[\"native_test_api_transition\"]}\n               if identity[\"native_test_api_transition\"] is not None else {}),\n"
+    ],
+    [
+      "    head = gate[\"text\"](root, \"rev-parse\", \"HEAD\")\n    gate[\"require\"](observation.get(\"scope\") == SCOPE\n",
+      "    head = gate[\"text\"](root, \"rev-parse\", \"HEAD\")\n    native_test = verify_native_test_transition(\n        root, observation[\"application_source_sha\"], head, gate)\n    tree = observation_vendor_tree(observation, gate)\n    gate[\"require\"](observation.get(\"scope\") == SCOPE\n"
+    ],
+    [
+      "            and observation.get(\"vendor_tree\") == TREE\n",
+      "            and observation.get(\"native_test_api_transition\") == native_test\n"
+    ],
+    [
+      "            and gate[\"text\"](root, \"rev-parse\", head + \":Vendor\") == TREE,\n",
+      "            and gate[\"text\"](root, \"rev-parse\", head + \":Vendor\") == tree,\n"
+    ],
+    [
+      "def predecessor(review, gate, system):\n    gate[\"require\"](review.get(\"manifest\") == REVIEW_PATH\n",
+      "def predecessor(review, gate, system):\n    tree = observation_vendor_tree(review, gate)\n    gate[\"require\"](review.get(\"manifest\") == REVIEW_PATH\n"
+    ],
+    [
+      "            and review.get(\"scope\") == SCOPE and review.get(\"vendor_tree\") == TREE\n",
+      "            and review.get(\"scope\") == SCOPE and review.get(\"vendor_tree\") == tree\n"
+    ]
+  ],
+  "component_status": "ACTUAL_PUBLISHED_APPLICATION_ANCESTOR",
+  "native_execution": false,
+  "actual_base": "6327b2f9299471148e05b150fd70f8dfea523a0a",
+  "application_component": "6327b2f9299471148e05b150fd70f8dfea523a0a"
+}

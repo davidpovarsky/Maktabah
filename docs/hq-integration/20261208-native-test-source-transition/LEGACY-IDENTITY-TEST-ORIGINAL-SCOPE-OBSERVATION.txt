@@ -1,0 +1,79 @@
+ACTUAL_ORIGINAL_SCOPE {"path": "Vendor/SefariaNativeTests/LegacyIdentityRegistryTests.swift", "present_in_upstream": false, "is_protected_path": false, "signature_operations": 0}
+TEST_SOURCE
+import Foundation
+
+func runLegacyIdentityRegistryTests() throws {
+    let suite = "LegacyIdentityRegistryTests.\(UUID().uuidString)"
+    let defaults = UserDefaults(suiteName: suite)!
+    defer { defaults.removePersistentDomain(forName: suite) }
+
+    let registry = LegacyIdentityRegistry(defaults: defaults, persistenceDelay: 60)
+    let locators = (0..<500).map {
+        TextLocator(backend: .sefaria, workKey: "Work \($0)", position: .canonicalRef("Work \($0) 1"))
+    }
+    let firstIDs = locators.map(registry.id(for:))
+    try expect(Set(firstIDs).count == locators.count, "legacy surrogate IDs are unique")
+    try expect(registry.persistenceBatchCount == 0, "lookups do not synchronously rewrite UserDefaults")
+    registry.flush()
+    try expect(registry.persistenceBatchCount == 1, "bulk identity creation is persisted in one batch")
+
+    let reloaded = LegacyIdentityRegistry(defaults: defaults, persistenceDelay: 60)
+    try expect(locators.map(reloaded.id(for:)) == firstIDs, "legacy surrogate IDs remain stable after reload")
+    try expect(reloaded.persistenceBatchCount == 0, "cached legacy lookups do not write UserDefaults")
+    try expect(reloaded.locator(for: firstIDs[200]) == locators[200], "reverse identity mapping survives reload")
+
+    let tocLocator = TextLocator(backend: .sefaria, workKey: "Berakhot", position: .canonicalRef("Berakhot 2a"))
+    let tocSurrogateID = registry.id(for: tocLocator, title: "ברכות")
+    try expect(registry.locator(for: tocSurrogateID) == tocLocator, "TOC locator round-trips through registry")
+    try expect(registry.title(for: tocLocator) == "ברכות", "title is retrieved by locator")
+    try expect(registry.title(for: tocSurrogateID) == "ברכות", "title is retrieved by surrogate ID")
+    try expect(registry.locator(for: 999_999_999) == nil, "unregistered surrogate ID returns nil")
+
+    let compatibility = CrossBackendBookIdentityIndex.shared
+    compatibility.prepare(otzariaBooks: [(id: 1, title: "בראשית"), (id: 28, title: "תהילים")])
+    let genesisWork = LibraryWork(
+        locator: TextLocator(backend: .sefaria, workKey: "Genesis", position: .canonicalRef("Genesis")),
+        title: "Genesis",
+        heTitle: "בְּרֵאשִׁית",
+        categories: ["Tanakh", "Torah"],
+        description: nil
+    )
+    try expect(compatibility.canonicalID(for: genesisWork) == 1,
+        "Sefaria Hebrew title maps to the stable Otzaria book ID")
+    let otzariaLocator = TextLocator(backend: .otzaria, workKey: "book:1", position: .legacyLine(7))
+    let sefariaLocator = TextLocator(backend: .sefaria, workKey: "Genesis", position: .canonicalRef("Genesis 1:1"))
+    try expect(compatibility.areEquivalent(otzariaLocator, sefariaLocator),
+        "section locators from both backends resolve to one canonical book")
+
+    let competingGenesis = LibraryWork(
+        locator: TextLocator(backend: .sefaria, workKey: "Genesis Alternate", position: .canonicalRef("Genesis Alternate")),
+        title: "Genesis Alternate",
+        heTitle: "בְּרֵאשִׁית",
+        categories: ["Tanakh", "Alternate"],
+        description: nil
+    )
+    compatibility.prepare(catalogWorks: [genesisWork, competingGenesis])
+    try expect(compatibility.canonicalID(for: genesisWork) == 1,
+        "the first stable catalog match retains its canonical Otzaria numeric ID")
+    try expect(compatibility.canonicalID(for: competingGenesis) == nil,
+        "the competing work remains source-qualified instead of overwriting the canonical mapping")
+
+    compatibility.prepare(catalogWorks: [genesisWork, genesisWork])
+    try expect(compatibility.canonicalID(for: genesisWork) == 1,
+        "duplicate catalog occurrences of the same work retain one canonical identity")
+
+    // Test HTML sanitization for annotation excerpts
+    let rawHTML = "<span class=\"hebrew\">בראשית ברא</span><br/>אלהים &amp; שמים"
+    let cleanText = rawHTML.readerPlainText
+    try expect(cleanText == "בראשית ברא\nאלהים & שמים", "readerPlainText strips tags and decodes entities properly")
+}
+Traceback (most recent call last):
+  File "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_96020e5b3b45411db545a7ef0e4a0d1a/script.py", line 10, in <module>
+    s=(r/rel).read_text();a=ast.parse(s);lines=s.splitlines();print('MODULE',rel)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1256, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1242, in open
+    return io.open(self, mode, buffering, encoding, errors, newline,
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/pathlib.py", line 1110, in _opener
+    return self._accessor.open(self, flags, mode)
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/m1/builds/otz-release-components-492f9042/source/Scripts/CI/reviewed_current_native15_vendor.py'

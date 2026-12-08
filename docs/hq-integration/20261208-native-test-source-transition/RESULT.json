@@ -1,0 +1,41 @@
+{
+  "actual_source_receipt": {
+    "path": "ACTUAL-SOURCE.json",
+    "sha256": "ac5dc36d369e36306a1110001b66992831aba780f11d4a7e3af38686e3eecc96"
+  },
+  "application_component": "6327b2f9299471148e05b150fd70f8dfea523a0a",
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "/Users/m1/builds/otz-current-vendor-test-transition-492f9042/Scripts/CI/test_current_native_test_transition.py",
+    "-v"
+  ],
+  "base_source": "6327b2f9299471148e05b150fd70f8dfea523a0a",
+  "changed_original_functions": [
+    "predecessor",
+    "verify_host_status",
+    "verify_source_objects",
+    "verify_vendor"
+  ],
+  "descriptor_sha256": "8206b79539ba3e045d5d75d4444488977e93cf030cfd64f0f87cb7eaf1d78103",
+  "ended_at": "2026-12-08T23:42:43.397553+00:00",
+  "exit_code": 0,
+  "final_metadata_executed": false,
+  "full_sdk_verification_replayed": false,
+  "guard_sha256": "873264f89ff1d1351cad755daebfcfceff0ef6d5b56f65f162f1b4f1f68a6cf2",
+  "immutable_native15_review_sha256": "3c919a8bbe465a78fd8cdd930ad9cd08d5018d8f513915ac915a222eb5025885",
+  "native_execution": false,
+  "original_guard_inverse": {
+    "exact": true,
+    "sha256": "12ec03c47a8e7be9752e2ec6e5bfffadcab4aa3113187e8b5652dd53e7a17fce"
+  },
+  "preserved_initial_failure": {
+    "path": "initial-original-source-object-shape-failure.json",
+    "sha256": "7fd376c5c0e27fee59300d00ecc609a9cc6b64787a7cc1b1e2e0717240438d76"
+  },
+  "schema": "otzaria.closed-native-test-transition-controls/1",
+  "started_at": "2026-12-08T23:42:43.196922+00:00",
+  "status": "PASS",
+  "test_sha256": "83ea684b566f8ca398c16128067d7a5f087b1290ffc54059fe827d216c9e289c",
+  "tests": 11
+}

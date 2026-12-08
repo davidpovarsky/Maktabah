@@ -1,0 +1,35 @@
+{
+  "current_vendor_entries": 219,
+  "descriptor_sha256": "8206b79539ba3e045d5d75d4444488977e93cf030cfd64f0f87cb7eaf1d78103",
+  "guard_sha256": "873264f89ff1d1351cad755daebfcfceff0ef6d5b56f65f162f1b4f1f68a6cf2",
+  "native_execution": false,
+  "normalized_entries_equal": true,
+  "original_vendor_entries": 219,
+  "proof": {
+    "after": {
+      "kind": "blob",
+      "mode": "100644",
+      "object": "6d5df54ecd3a9bfebd974b6a61c20eef2bb37f1a"
+    },
+    "after_sha256": "54d8a16435d3829b0571b860e6a794779b2d17a21ddd146e110a85aff65a61b0",
+    "after_vendor_tree": "a77571dbbdb24b9fb2ca0856e0e8f1e3f0325888",
+    "application_component": "6327b2f9299471148e05b150fd70f8dfea523a0a",
+    "assertions_preserved": 16,
+    "before": {
+      "kind": "blob",
+      "mode": "100644",
+      "object": "3cfb2d5297ac054381b8ad7d3e7dcb1e863ab1e3"
+    },
+    "before_sha256": "c96ad9dfb9ea4edae8d92b2101f755ba817ae4f1a2dc4b4ab3f0222559949827",
+    "before_vendor_tree": "7da671708ff77986e5924bcea7f22caf08264644",
+    "inverse_sha256": "c96ad9dfb9ea4edae8d92b2101f755ba817ae4f1a2dc4b4ab3f0222559949827",
+    "native_acceptance": false,
+    "original_component": "6327b2f9299471148e05b150fd70f8dfea523a0a",
+    "path": "Vendor/SefariaNativeTests/LegacyIdentityRegistryTests.swift",
+    "scope": "EXACT_LEGACY_IDENTITY_TEST_THROWING_API_TRANSITION_ONLY"
+  },
+  "scope": "ACTUAL_ORIGINAL_GIT_LEAF_ANCESTRY_INVERSE_AND_PRESERVED_VENDOR",
+  "source": "6327b2f9299471148e05b150fd70f8dfea523a0a",
+  "status": "PASS_SOURCE_ONLY",
+  "unchanged_original_transition_paths": 8
+}

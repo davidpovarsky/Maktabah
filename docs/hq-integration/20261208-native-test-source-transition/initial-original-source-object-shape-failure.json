@@ -1,0 +1,15 @@
+{
+  "ok": false,
+  "interpreter": "python3",
+  "sudo": false,
+  "cwd": null,
+  "cleanup": true,
+  "command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_5eda025956134da2a3a8ef6b3d3236b5/script.py"
+  ],
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_5eda025956134da2a3a8ef6b3d3236b5/script.py\", line 8, in <module>\n    print('ACTUAL_NEW',json.dumps(g['verify_native_test_transition'](r,head,head,original),sort_keys=True))\n  File \"/Users/m1/builds/otz-current-vendor-test-transition-492f9042/Scripts/CI/reviewed_current_native15_vendor.py\", line 91, in verify_native_test_transition\n    require(all(gate[\"source_object\"](root, revision, NATIVE_TEST_PATH) == NATIVE_TEST_BEFORE\n  File \"/Users/m1/builds/otz-current-vendor-test-transition-492f9042/Scripts/CI/final_integration_source.py\", line 37, in require\n    raise RuntimeError(message)\nRuntimeError: Native test transition differs from its exact original Git leaf",
+  "duration": 0.29,
+  "returncode": 1,
+  "hub_request_id": "hreq_b7377cefdf85413a"
+}

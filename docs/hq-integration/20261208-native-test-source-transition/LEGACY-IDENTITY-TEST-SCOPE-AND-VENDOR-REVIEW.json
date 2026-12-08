@@ -1,0 +1,40 @@
+{
+  "current_vendor_review": {
+    "path": "Scripts/CI/reviewed-current-native15-vendor.inputs.json",
+    "preserved_leaf_count": 211,
+    "sha256": "3c919a8bbe465a78fd8cdd930ad9cd08d5018d8f513915ac915a222eb5025885",
+    "transition_count": 8,
+    "vendor_tree": "7da671708ff77986e5924bcea7f22caf08264644"
+  },
+  "finding": "The faithful throwing-API test adaptation is outside the original owner-signed protected scope, but the changed Vendor leaf must be admitted by an exact source-bound successor. Original native_test_delta generation alone cannot override the existing exact Vendor tree/preserved inventory predicates.",
+  "limitation": "The initial read obtained the original owner result and test bytes, then encountered an absent sparse physical helper; the subsequent exact Git/current helper read completed the guard analysis. Both observations are retained.",
+  "native_execution": "NOT_RUN",
+  "observations": [
+    {
+      "bytes": 5322,
+      "path": "LEGACY-IDENTITY-TEST-ORIGINAL-SCOPE-OBSERVATION.txt",
+      "sha256": "c18d1d1f92d067954e5a542b1b65fa95151d883cd14e52e0ea6f7aa5cbc2d9a6"
+    },
+    {
+      "bytes": 18453,
+      "path": "LEGACY-IDENTITY-TEST-CURRENT-GUARD-OBSERVATION.txt",
+      "sha256": "d3d6884cad52ffa7d7712351b962f51aca0b3bf62f6117b1b33cb9f94976eb6f"
+    }
+  ],
+  "observed_owner_scope": {
+    "is_protected_path": false,
+    "present_in_upstream": false,
+    "signature_operations": 0
+  },
+  "original_verifier": {
+    "commit": "978db8b37256d4dd2d58e91a0ea8d531798221c0",
+    "path": "tools/verify_upstream_boundary.py",
+    "sha256": "9733798a242382f59da99cb999a169e2c69c59010b336742e9a8fa151e837676",
+    "upstream": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4"
+  },
+  "path": "Vendor/SefariaNativeTests/LegacyIdentityRegistryTests.swift",
+  "proposed_scope": "Preserve the immutable original eight-leaf native15 review and genuine SDK contract/selection. Admit only the exact one-test before/after object, original assertion-preserving inverse, source component ancestry and actual successor Vendor tree; retain every other leaf and original physical verification.",
+  "schema": "otzaria.independent-source-scope-review/1",
+  "scope": "READ_ONLY_PROTECTED_PATH_AND_CURRENT_VENDOR_GATE_IMPLICATION",
+  "source_edits": 0
+}

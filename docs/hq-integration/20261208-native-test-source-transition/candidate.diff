@@ -1,0 +1,191 @@
+diff --git a/Scripts/CI/current-sefaria-source-preparer.inputs.json b/Scripts/CI/current-sefaria-source-preparer.inputs.json
+index 95ad1b9fc..01cea1ffa 100644
+--- a/Scripts/CI/current-sefaria-source-preparer.inputs.json
++++ b/Scripts/CI/current-sefaria-source-preparer.inputs.json
+@@ -9,7 +9,7 @@
+   },
+   "guard": {
+     "path": "Scripts/CI/reviewed_current_native15_vendor.py",
+-    "sha256": "12ec03c47a8e7be9752e2ec6e5bfffadcab4aa3113187e8b5652dd53e7a17fce"
++    "sha256": "873264f89ff1d1351cad755daebfcfceff0ef6d5b56f65f162f1b4f1f68a6cf2"
+   },
+   "inverse": {
+     "exact": true,
+diff --git a/Scripts/CI/reviewed_current_native15_vendor.py b/Scripts/CI/reviewed_current_native15_vendor.py
+index 303c090f3..a5126d09a 100644
+--- a/Scripts/CI/reviewed_current_native15_vendor.py
++++ b/Scripts/CI/reviewed_current_native15_vendor.py
+@@ -46,6 +46,92 @@ SEFARIA_PREPARER = "Scripts/CI/prepare-current-sefaria-source.py"
+ SEFARIA_PREPARER_INPUTS = "Scripts/CI/current-sefaria-source-preparer.inputs.json"
+ 
+ 
++NATIVE_TEST_PATH = "Vendor/SefariaNativeTests/LegacyIdentityRegistryTests.swift"
++NATIVE_TEST_DONOR = "6327b2f9299471148e05b150fd70f8dfea523a0a"
++NATIVE_TEST_COMPONENT = "6327b2f9299471148e05b150fd70f8dfea523a0a"
++NATIVE_TEST_TREE = "a77571dbbdb24b9fb2ca0856e0e8f1e3f0325888"
++NATIVE_TEST_BEFORE = {"kind": "blob", "mode": "100644",
++                      "object": "3cfb2d5297ac054381b8ad7d3e7dcb1e863ab1e3"}
++NATIVE_TEST_AFTER = {"kind": "blob", "mode": "100644",
++                     "object": "6d5df54ecd3a9bfebd974b6a61c20eef2bb37f1a"}
++NATIVE_TEST_BEFORE_SHA256 = "c96ad9dfb9ea4edae8d92b2101f755ba817ae4f1a2dc4b4ab3f0222559949827"
++NATIVE_TEST_AFTER_SHA256 = "54d8a16435d3829b0571b860e6a794779b2d17a21ddd146e110a85aff65a61b0"
++
++
++def native_test_review():
++    return {
++        "scope": "EXACT_LEGACY_IDENTITY_TEST_THROWING_API_TRANSITION_ONLY",
++        "path": NATIVE_TEST_PATH, "original_component": NATIVE_TEST_DONOR,
++        "application_component": NATIVE_TEST_COMPONENT,
++        "before": dict(NATIVE_TEST_BEFORE), "after": dict(NATIVE_TEST_AFTER),
++        "before_sha256": NATIVE_TEST_BEFORE_SHA256,
++        "after_sha256": NATIVE_TEST_AFTER_SHA256,
++        "before_vendor_tree": TREE, "after_vendor_tree": NATIVE_TEST_TREE,
++        "assertions_preserved": 16, "inverse_sha256": NATIVE_TEST_BEFORE_SHA256,
++        "native_acceptance": False,
++    }
++
++
++def verify_native_test_transition(root, source, head, gate):
++    """Admit only the reviewed test API adaptation; retain the original review."""
++    require, text = gate["require"], gate["text"]
++    trees = [text(root, "rev-parse", revision + ":Vendor")
++             for revision in (source, head)]
++    if trees == [TREE, TREE]:
++        return None
++    require(trees == [NATIVE_TEST_TREE, NATIVE_TEST_TREE]
++            and gate["source_is_ancestor"](root, SOURCE, NATIVE_TEST_COMPONENT)
++            and all(gate["source_is_ancestor"](root, NATIVE_TEST_COMPONENT, revision)
++                    for revision in (source, head))
++            and text(root, "rev-parse", NATIVE_TEST_COMPONENT + "^:Vendor") == TREE
++            and text(root, "rev-parse", NATIVE_TEST_COMPONENT + ":Vendor") == NATIVE_TEST_TREE
++            and text(root, "rev-parse", NATIVE_TEST_DONOR + "^:Vendor") == TREE
++            and text(root, "rev-parse", NATIVE_TEST_DONOR + ":Vendor") == NATIVE_TEST_TREE,
++            "Unreviewed native test Vendor tree or application component ancestry")
++    before_object = dict(NATIVE_TEST_BEFORE, bytes=4085, sha256=NATIVE_TEST_BEFORE_SHA256)
++    after_object = dict(NATIVE_TEST_AFTER, bytes=4131, sha256=NATIVE_TEST_AFTER_SHA256)
++    require(all(gate["source_object"](root, revision, NATIVE_TEST_PATH) == before_object
++                for revision in (SOURCE, NATIVE_TEST_DONOR + "^", NATIVE_TEST_COMPONENT + "^"))
++            and all(gate["source_object"](root, revision, NATIVE_TEST_PATH) == after_object
++                    for revision in (NATIVE_TEST_DONOR, NATIVE_TEST_COMPONENT, source, head)),
++            "Native test transition differs from its exact original Git leaf")
++    before = gate["git"](root, "show", NATIVE_TEST_DONOR + "^:" + NATIVE_TEST_PATH)
++    after = gate["git"](root, "show", NATIVE_TEST_DONOR + ":" + NATIVE_TEST_PATH)
++    require(gate["sha"](before) == NATIVE_TEST_BEFORE_SHA256
++            and gate["sha"](after) == NATIVE_TEST_AFTER_SHA256
++            and before.count(b"try expect(") == after.count(b"try expect(") == 16,
++            "Native test source or original assertion inventory changed")
++    replacements = [
++        (b"    let firstIDs = locators.map(registry.id(for:))\n",
++         b"    let firstIDs = try locators.map(registry.id(for:))\n"),
++        (b"    try expect(locators.map(reloaded.id(for:)) == firstIDs,",
++         b"    let reloadedIDs = try locators.map(reloaded.id(for:))\n"
++         b"    try expect(reloadedIDs == firstIDs,"),
++        (b"    let tocSurrogateID = registry.id(",
++         b"    let tocSurrogateID = try registry.id("),
++    ]
++    forward, inverse = before, after
++    for old, new in replacements:
++        require(forward.count(old) == 1 and inverse.count(new) == 1,
++                "Native test API adaptation anchor is missing or ambiguous")
++        forward = forward.replace(old, new, 1)
++        inverse = inverse.replace(new, old, 1)
++    require(forward == after and inverse == before,
++            "Native test changed outside its three throwing API adaptations")
++    return native_test_review()
++
++
++def observation_vendor_tree(observation, gate):
++    """Authenticate the source-only transition carried to original consumers."""
++    tree = observation.get("vendor_tree")
++    transition = observation.get("native_test_api_transition")
++    gate["require"](
++        (tree == TREE and transition is None)
++        or (tree == NATIVE_TEST_TREE and transition == native_test_review()),
++        "Unpinned native test source transition in the current consumer plan")
++    return tree
++
++
+ def required(root, source, gate):
+     return gate["source_is_ancestor"](root, SOURCE, gate["text"](root, "rev-parse", "HEAD"))
+ 
+@@ -222,18 +308,21 @@ def verify_source_objects(root, source, review, gate, composed, previous, select
+     head = text(root, "rev-parse", "HEAD")
+     require(gate["source_is_ancestor"](root, SOURCE, source)
+             and gate["source_is_ancestor"](root, source, head)
+-            and all(text(root, "rev-parse", revision + ":Vendor") == TREE
+-                    for revision in (SOURCE, source, head)),
+-            "Current native15 source ancestry or exact Vendor tree differs")
++            and text(root, "rev-parse", SOURCE + ":Vendor") == TREE,
++            "Current native15 source ancestry or exact original Vendor tree differs")
++    native_test = verify_native_test_transition(root, source, head, gate)
+     old, prior, materialized = historical_source(root, review, gate, composed, previous, selected, overlay)
+     before, after = old["entries"], gate["vendor_entries"](root, source)
+-    changed = sorted(name for name in before.keys() | after.keys()
+-                     if before.get(name) != after.get(name))
++    comparison = dict(after)
++    if native_test is not None:
++        comparison[NATIVE_TEST_PATH] = dict(NATIVE_TEST_BEFORE)
++    changed = sorted(name for name in before.keys() | comparison.keys()
++                     if before.get(name) != comparison.get(name))
+     kept = {name: row for name, row in before.items() if name not in TRANSITION_PATHS}
+     require(changed == TRANSITION_PATHS
+             and review["preserved_inventory"] == {
+                 "entries": len(kept), "sha256": gate["canonical"](kept)}
+-            and {name: row for name, row in after.items()
++            and {name: row for name, row in comparison.items()
+                  if name not in TRANSITION_PATHS} == kept,
+             "Original Vendor source changed outside the exact reviewed transition")
+     for row in review["transitions"]:
+@@ -270,6 +359,8 @@ def verify_source_objects(root, source, review, gate, composed, previous, select
+     scopes = {name: gate["verify_vendor_scope"](root, source, scope)
+               for name, scope in review["producer_scopes"].items()}
+     return {"observed_head": head, "entries": after, "producer_scopes": scopes,
++            "vendor_tree": text(root, "rev-parse", source + ":Vendor"),
++            "native_test_api_transition": native_test,
+             "gitmodules_sha256": gitmodules, "historical_overlay_source": {
+                 "source": BASE, "vendor_tree": review["base_vendor_tree"],
+                 "review": dict(overlay["REFERENCE"]), "native_qualified": False,
+@@ -408,7 +499,9 @@ def verify_vendor(root, source, reference, gate, composed, system, previous, sel
+                     "Current native15 host changed during source admission")
+     return {"scope": SCOPE, "manifest": REVIEW_PATH, "manifest_sha256": REVIEW_SHA256,
+             "application_source_sha": source, "observed_head": identity["observed_head"],
+-            "vendor_tree": TREE, "reviewed_product_source": SOURCE,
++            "vendor_tree": identity["vendor_tree"], "reviewed_product_source": SOURCE,
++            **({"native_test_api_transition": identity["native_test_api_transition"]}
++               if identity["native_test_api_transition"] is not None else {}),
+             "physical_source_sha256": physical, "gitmodules_sha256": identity["gitmodules_sha256"],
+             "original_notebook_sdk": notebook, "producer_scopes": identity["producer_scopes"],
+             "build_inputs": predecessor["build_inputs"], "consumer_inputs": predecessor["consumer_inputs"],
+@@ -427,15 +520,18 @@ def verify_host_status(root, observation, gate, composed, selected):
+     review = load_review(root, {"manifest": observation.get("manifest"),
+         "sha256": observation.get("manifest_sha256")}, gate)
+     head = gate["text"](root, "rev-parse", "HEAD")
++    native_test = verify_native_test_transition(
++        root, observation["application_source_sha"], head, gate)
++    tree = observation_vendor_tree(observation, gate)
+     gate["require"](observation.get("scope") == SCOPE
+             and observation.get("native_qualified") is False
+-            and observation.get("vendor_tree") == TREE
++            and observation.get("native_test_api_transition") == native_test
+             and observation.get("hanlin_source_mode") == "application-v1"
+             and observation.get("hanlin_application_contract") == SELECTION
+             and observation.get("observed_head") == head
+             and gate["source_is_ancestor"](root, SOURCE, observation["application_source_sha"])
+             and gate["source_is_ancestor"](root, observation["application_source_sha"], head)
+-            and gate["text"](root, "rev-parse", head + ":Vendor") == TREE,
++            and gate["text"](root, "rev-parse", head + ":Vendor") == tree,
+             "Current native15 host source changed")
+     observed, marker = original_application_observation(root, review, gate, selected)
+     gate["require"](observed == observation.get("original_hanlin_application")
+@@ -450,9 +546,10 @@ def verify_host_status(root, observation, gate, composed, selected):
+ 
+ 
+ def predecessor(review, gate, system):
++    tree = observation_vendor_tree(review, gate)
+     gate["require"](review.get("manifest") == REVIEW_PATH
+             and review.get("manifest_sha256") == REVIEW_SHA256
+-            and review.get("scope") == SCOPE and review.get("vendor_tree") == TREE
++            and review.get("scope") == SCOPE and review.get("vendor_tree") == tree
+             and review.get("hanlin_source_mode") == "application-v1"
+             and review.get("hanlin_application_contract") == SELECTION
+             and review.get("native_qualified") is False
