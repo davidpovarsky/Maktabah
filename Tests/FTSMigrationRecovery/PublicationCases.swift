@@ -35,10 +35,10 @@ func readonlyPublicationMetadataCase() async -> CaseResult {
     let manager = FtsMigrationManager.shared
     let fm = FileManager.default
     do {
-        let (source, index) = try prepare(10, malformedSource: false, readonlyIndex: true)
+        let (source, index) = try prepare(10, malformedSource: false, readonlyIndex: false)
         let attributeValue = Data("retained-original-index-metadata".utf8)
         try writePublicationAttribute(index, value: attributeValue)
-        try fm.setAttributes([.creationDate: Date(timeIntervalSince1970: 1_700_000_000)], ofItemAtPath: index)
+        try fm.setAttributes([.creationDate: Date(timeIntervalSince1970: 1_700_000_000), .posixPermissions: 0o444], ofItemAtPath: index)
         let attributesBefore = try fm.attributesOfItem(atPath: index)
         before = try snapshot(index)
         let sourceBytes = try Data(contentsOf: URL(fileURLWithPath: source))
