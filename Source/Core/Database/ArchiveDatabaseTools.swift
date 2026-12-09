@@ -125,7 +125,7 @@ enum ArchiveDatabaseTools {
         defer { sqlite3_finalize(insertFtsStmt) }
 
         try withTransaction(db: db) {
-            try? exec(db, "DELETE FROM \(ftsSchema).archive_fts WHERE rowid IN (SELECT rowid FROM \(ftsSchema).archive_index WHERE book_id = \(bookId));")
+            try exec(db, "DELETE FROM \(ftsSchema).archive_fts WHERE rowid IN (SELECT rowid FROM \(ftsSchema).archive_index WHERE book_id = \(bookId));")
             try exec(db, "DELETE FROM \(ftsSchema).archive_index WHERE book_id = \(bookId);")
 
             try appendBookFast(
