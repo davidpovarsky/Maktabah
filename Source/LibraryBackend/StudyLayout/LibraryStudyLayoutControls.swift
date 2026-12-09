@@ -161,6 +161,9 @@ struct LibraryStudyLayoutOptions: View {
                     }
                 }
                 Button(text("Layout and Size for All Books", "פריסה וגודל לכל הספרים")) {
+                    let current = viewModel.studyLayoutWorkIdentity
+                    guard current?.backend == work?.backend,
+                          current?.workKey == work?.workKey else { return }
                     let saved = LibraryStudyLayoutDefaults.shared.saveGlobal(viewModel.studyLayoutPreferences)
                     savedMessage = saved ? text("General layout defaults saved.", "ברירות המחדל הכלליות של הפריסה נשמרו.")
                         : text("Layout defaults could not be saved. Existing preferences were preserved.",
@@ -170,6 +173,9 @@ struct LibraryStudyLayoutOptions: View {
             .accessibilityIdentifier("reader-study-save-defaults")
 
             Button(text("Restore Saved Defaults", "שחזור ברירות המחדל השמורות")) {
+                let current = viewModel.studyLayoutWorkIdentity
+                guard current?.backend == work?.backend,
+                      current?.workKey == work?.workKey else { return }
                 viewModel.studyLayoutPreferences = LibraryStudyLayoutDefaults.shared.resolve(
                     work: viewModel.studyLayoutWorkIdentity, categoryID: viewModel.currentBook?.catId)
                 savedMessage = nil
