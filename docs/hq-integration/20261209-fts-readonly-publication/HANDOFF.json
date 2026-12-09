@@ -1,0 +1,64 @@
+{
+  "actual_pair": {
+    "finished": "2026-12-09T19:23:15.061772+00:00",
+    "lease_job_key": "cc5d548218cd867e00fbc5af",
+    "native_app_or_ui_executions": 0,
+    "runs": [
+      {
+        "actual_exit_code": 1,
+        "assertions": 100,
+        "compiler_exit": 0,
+        "failed": 2,
+        "label": "baseline",
+        "passed": 9,
+        "result_path": "/Users/m1/builds/otz-fts-readonly-publication-05536079/pair01/baseline/RESULT.json",
+        "result_sha256": "09a3e2f7dda4bc0630a763cf05967c97f5ce999ab4f638350c5a4e5ef4de5160",
+        "runtime_exit": 1,
+        "source": "e74dfaa99067924290658bb267d8aeaf0e084c46",
+        "status": "FAIL"
+      },
+      {
+        "actual_exit_code": 0,
+        "assertions": 100,
+        "compiler_exit": 0,
+        "failed": 0,
+        "label": "candidate",
+        "passed": 11,
+        "result_path": "/Users/m1/builds/otz-fts-readonly-publication-05536079/pair01/candidate/RESULT.json",
+        "result_sha256": "35bd91d2a376fdca782b7168fe206e94824705e21f48a96362461223422100c1",
+        "runtime_exit": 0,
+        "source": "443b6d73c92bf4593fe3ca42b00cb5c9a4c948a7",
+        "status": "PASS"
+      }
+    ],
+    "status": "EXACT_ORIGINAL_MANAGER_PAIR_PASS"
+  },
+  "additional_case_count": 2,
+  "at": "2026-12-09T19:42:12.459215+00:00",
+  "baseline": "e74dfaa99067924290658bb267d8aeaf0e084c46",
+  "borrowed_donor_objects_retained": "/Users/m1/builds/otz-fts-migration-recovery-05536079/source",
+  "branch": "otz/fts-readonly-publication-05536079",
+  "component_acceptance_only": true,
+  "first_release_unchanged": "3feda96a214104d7cec345e85f2d075f73aa718b",
+  "independent_peer": {
+    "path": "INDEPENDENT-PEER.json",
+    "sha256": "eeacd074caa1f22b17ee1553e2e631853d62bd4112e3c03a740e42f9f59a1ce4"
+  },
+  "manager_sha256": "6768cc2dd51629dac8d7961c3018f81e5e26dc1ad69a08efdc05f4645b863bdf",
+  "mandatory_future_intake": [
+    "Genuine additional protected-path owner approval",
+    "Coordinated integration and original native/data release gates"
+  ],
+  "manifest_sha256": "9a5f690f696ddcf212c21d5364813e8f43d65180c046810db9da84b85b71688d",
+  "native_app_ui_executions": 0,
+  "native_evidence_root": "/Users/m1/builds/otz-fts-readonly-publication-05536079/pair01",
+  "original_9_cases_unchanged": true,
+  "packet": {
+    "bytes": 1238590,
+    "name": "raw-pair01.tar.gz",
+    "sha256": "2916ec18783a407c5f2983e7bbf05da0d3b0bd40c4e65a9b41edb5ad5f46373e"
+  },
+  "repository": "davidpovarsky/Maktabah",
+  "schema": "otz.fts-readonly-publication.handoff.v1",
+  "tested_source": "443b6d73c92bf4593fe3ca42b00cb5c9a4c948a7"
+}

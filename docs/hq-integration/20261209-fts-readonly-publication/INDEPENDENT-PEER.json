@@ -1,0 +1,410 @@
+{
+  "schema": "otz.independent-source-component-peer.v1",
+  "at": "2026-12-09T19:26:34.760875+00:00",
+  "reviewer": "agent-e7478202dac64d6baa1a736171cf07df",
+  "conversation": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "status": "ACCEPTED_SOURCE_AND_EXECUTED_WHOLE_MANAGER_COMPONENT",
+  "source": "443b6d73c92bf4593fe3ca42b00cb5c9a4c948a7",
+  "baseline": "e74dfaa99067924290658bb267d8aeaf0e084c46",
+  "managerSHA256": "6768cc2dd51629dac8d7961c3018f81e5e26dc1ad69a08efdc05f4645b863bdf",
+  "independentRead": [
+    "Complete original manager publication path and narrow candidate diff",
+    "Complete source extraction/compiler/runtime driver and supervisor",
+    "All original nine case bodies and both added publication cases",
+    "Both actual raw case streams, report objects, actual process exit records and closed lease"
+  ],
+  "verification": {
+    "at": "2026-12-09T19:26:34.760875+00:00",
+    "scope": "READ_ONLY_INDEPENDENT_RAW_BINDING_REVIEW_NO_REEXECUTION",
+    "status": "PASS",
+    "pair": {
+      "path": "/Users/m1/builds/otz-fts-readonly-publication-05536079/pair01/RESULT.json",
+      "bytes": 1131,
+      "sha256": "8e587ed2db15d2885587c9a3dc131d5f4f658990803ef6b52c22fd8cbdbb4401"
+    },
+    "lease": {
+      "path": "/Users/m1/builds/otz-fts-readonly-publication-05536079/pair01/LEASE-CLOSED.json",
+      "bytes": 1130,
+      "sha256": "f139328e9f5f19018576ac39b9c7f1059c84d2fbffdc041dcb72f864c0f31783"
+    },
+    "records": [
+      {
+        "label": "baseline",
+        "result": {
+          "path": "/Users/m1/builds/otz-fts-readonly-publication-05536079/pair01/baseline/RESULT.json",
+          "bytes": 34294,
+          "sha256": "09a3e2f7dda4bc0630a763cf05967c97f5ce999ab4f638350c5a4e5ef4de5160"
+        },
+        "inputsVerifiedAgainstGit": 13,
+        "wholeFiles": 11,
+        "completeOriginalMembers": 5,
+        "generatedUnits": 13,
+        "verifiedEvidenceMembers": 63,
+        "binary": {
+          "path": "/Users/m1/builds/otz-fts-readonly-publication-05536079/pair01/baseline/original-migration-recovery",
+          "bytes": 2551736,
+          "sha256": "de909832e176cb8ba130eed7f98aeeaad41bbd6dcba7025b58537fa006720a15"
+        },
+        "runtimeExit": 1,
+        "compilerExit": 0,
+        "cases": [
+          {
+            "name": "select_failure_writable",
+            "status": "PASS",
+            "assertions": 8,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": true,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": true,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "select_failure_readonly",
+            "status": "PASS",
+            "assertions": 9,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": true,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": true,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "task_cancellation_writable",
+            "status": "PASS",
+            "assertions": 8,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": true,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": true,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "task_cancellation_readonly",
+            "status": "PASS",
+            "assertions": 9,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": true,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": true,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "public_cancel_action_writable",
+            "status": "PASS",
+            "assertions": 8,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": true,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": true,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "public_cancel_action_readonly",
+            "status": "PASS",
+            "assertions": 9,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": true,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": true,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "successful_rebuild_writable",
+            "status": "PASS",
+            "assertions": 9,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": false,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": false,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "successful_rebuild_readonly",
+            "status": "FAIL",
+            "assertions": 9,
+            "failures": [
+              "Successful migration surfaced an error",
+              "Successful migration has wrong derived source mapping",
+              "Successful migration did not replace derived tokens",
+              "Successful migration did not record the original current version"
+            ],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": true,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": true,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "explicit_source_fixture_repair_then_original_retry",
+            "status": "PASS",
+            "assertions": 8,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": false,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": false,
+            "originalCloseCalls": 2
+          },
+          {
+            "name": "readonly_publication_preserves_original_metadata",
+            "status": "FAIL",
+            "assertions": 14,
+            "failures": [
+              "Readonly derived index did not publish successfully",
+              "Publication did not install the rebuilt derived index",
+              "Published index has wrong tokens",
+              "Published index has wrong original source mapping",
+              "Published index has wrong migration version",
+              "Publication did not replace the staged file"
+            ],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": true,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": true,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "unwritable_directory_preserves_source_and_index",
+            "status": "PASS",
+            "assertions": 9,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": true,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": true,
+            "originalCloseCalls": 1
+          }
+        ],
+        "nativeResult": {
+          "path": "/Users/m1/builds/otz-fts-readonly-publication-05536079/pair01/baseline/native-result.json",
+          "bytes": 16414,
+          "sha256": "539a06b78dc9a64f0d0f63fa2044e2e64a0cd8d66b330d0e491236689cb2fd1a"
+        },
+        "rawStdout": {
+          "path": "/Users/m1/builds/otz-fts-readonly-publication-05536079/pair01/baseline/run.stdout.log",
+          "bytes": 16415,
+          "sha256": "f5df1d45e13f065afc140a5a2c857321456c953f40c22cb9bfa6238138bde4e5"
+        },
+        "cacheGrowthKiB": 0
+      },
+      {
+        "label": "candidate",
+        "result": {
+          "path": "/Users/m1/builds/otz-fts-readonly-publication-05536079/pair01/candidate/RESULT.json",
+          "bytes": 32009,
+          "sha256": "35bd91d2a376fdca782b7168fe206e94824705e21f48a96362461223422100c1"
+        },
+        "inputsVerifiedAgainstGit": 13,
+        "wholeFiles": 11,
+        "completeOriginalMembers": 5,
+        "generatedUnits": 13,
+        "verifiedEvidenceMembers": 63,
+        "binary": {
+          "path": "/Users/m1/builds/otz-fts-readonly-publication-05536079/pair01/candidate/original-migration-recovery",
+          "bytes": 2556232,
+          "sha256": "13c1a278bac218fcbdedfd1bd4b1c5e269c5c36048c4740e4d2f780905c1ecbc"
+        },
+        "runtimeExit": 0,
+        "compilerExit": 0,
+        "cases": [
+          {
+            "name": "select_failure_writable",
+            "status": "PASS",
+            "assertions": 8,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": true,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": true,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "select_failure_readonly",
+            "status": "PASS",
+            "assertions": 9,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": true,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": true,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "task_cancellation_writable",
+            "status": "PASS",
+            "assertions": 8,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": true,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": true,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "task_cancellation_readonly",
+            "status": "PASS",
+            "assertions": 9,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": true,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": true,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "public_cancel_action_writable",
+            "status": "PASS",
+            "assertions": 8,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": true,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": true,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "public_cancel_action_readonly",
+            "status": "PASS",
+            "assertions": 9,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": true,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": true,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "successful_rebuild_writable",
+            "status": "PASS",
+            "assertions": 9,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": false,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": false,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "successful_rebuild_readonly",
+            "status": "PASS",
+            "assertions": 9,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": false,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": false,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "explicit_source_fixture_repair_then_original_retry",
+            "status": "PASS",
+            "assertions": 8,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": false,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": false,
+            "originalCloseCalls": 2
+          },
+          {
+            "name": "readonly_publication_preserves_original_metadata",
+            "status": "PASS",
+            "assertions": 14,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": false,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": false,
+            "originalCloseCalls": 1
+          },
+          {
+            "name": "unwritable_directory_preserves_source_and_index",
+            "status": "PASS",
+            "assertions": 9,
+            "failures": [],
+            "sourceBytesUnchanged": true,
+            "originalIndexBytesUnchanged": true,
+            "originalManagerRemainsIdle": true,
+            "migrationStillRequired": true,
+            "originalCloseCalls": 1
+          }
+        ],
+        "nativeResult": {
+          "path": "/Users/m1/builds/otz-fts-readonly-publication-05536079/pair01/candidate/native-result.json",
+          "bytes": 14079,
+          "sha256": "5cda4c4dbaec736d7f7ce4683c3ef45171cb2072250c8abd94fffcf147db74f4"
+        },
+        "rawStdout": {
+          "path": "/Users/m1/builds/otz-fts-readonly-publication-05536079/pair01/candidate/run.stdout.log",
+          "bytes": 14080,
+          "sha256": "0246c3ffe9d76956109add88c3a318d39578f6bf962c4783bfcf0b74387e7fa8"
+        },
+        "cacheGrowthKiB": 0
+      }
+    ],
+    "allOtherInputsByteIdentical": true,
+    "nativeAppOrUIAcceptance": false
+  },
+  "reviewedFiles": {
+    "pair01/baseline-COMMAND.json": {
+      "bytes": 771,
+      "sha256": "cc39938f97a3db59717b8b2b597cc818ea1dc455f84eb835d31b636239d2169b"
+    },
+    "pair01/candidate-COMMAND.json": {
+      "bytes": 754,
+      "sha256": "37910511414c176f3822f0899292fe518faff0740daf4203e0b1ef5959d149de"
+    },
+    "pair01/SUPERVISOR.py": {
+      "bytes": 8518,
+      "sha256": "34ca856d64bdc0434e82f70611d9c91326ef1960d7f5730c1fdd44544d26d463"
+    },
+    "source/Tests/FTSMigrationRecovery/PublicationCases.swift": {
+      "bytes": 8811,
+      "sha256": "09c116c1a05b67705bf94d9dc4e400c85c1f86755fd45a2fc3498e71de4534bf"
+    },
+    "source/Tests/FTSMigrationRecovery/main.swift": {
+      "bytes": 15450,
+      "sha256": "5d073041179df76aa5556c9f6a6a308afcc389e8348bcbc4da94ab1594aec668"
+    },
+    "source/Tests/FTSMigrationRecovery/FixtureBoundaries.swift": {
+      "bytes": 1229,
+      "sha256": "012f160ff632c0345007090cf4bf0443e2bacc56ec3bcc96d3a92bbb9597bc70"
+    },
+    "pair01/baseline/native-result.json": {
+      "bytes": 16414,
+      "sha256": "539a06b78dc9a64f0d0f63fa2044e2e64a0cd8d66b330d0e491236689cb2fd1a"
+    },
+    "pair01/candidate/native-result.json": {
+      "bytes": 14079,
+      "sha256": "5cda4c4dbaec736d7f7ce4683c3ef45171cb2072250c8abd94fffcf147db74f4"
+    },
+    "pair01/LEASE-CLOSED.json": {
+      "bytes": 1130,
+      "sha256": "f139328e9f5f19018576ac39b9c7f1059c84d2fbffdc041dcb72f864c0f31783"
+    }
+  },
+  "runner": {
+    "bytes": 9190,
+    "sha256": "0f0e9a48ef37621c0269105edcd841eca7328116441a2463b6c20506780a28cc"
+  },
+  "findings": [
+    "Candidate restores metadata only on the staged regular file after matching original UID/GID; original source permissions are never changed.",
+    "Sibling Darwin.rename provides atomic publication with kernel permission checks; genuine errno is surfaced and original failure cleanup remains.",
+    "Actual same-fixture pair exposes two readonly publication failures before the fix and passes11/11 with100 assertions afterward. Real SQLite source mapping, tokens, version, rollback/cancellation, retry, original data preservation, mode/owner/group/creation date/xattr and inode replacement checks remain.",
+    "Positive success cases reject always-refuse behavior. Failure cases require genuine errors, preserved data and recovery state; no expected-error-string self-acceptance was found."
+  ],
+  "limits": [
+    "Ordinary unwritable-directory control refuses before publication; it does not separately exercise a rename-time permission failure.",
+    "The configured directory, global connection owner and progress strings remain explicit fixture boundaries; this is whole-manager/component acceptance, not full application or UI.",
+    "No full installed corpus, crash/fault-injection durability, device data-protection, shared-authority or first-release intake acceptance is granted.",
+    "Review performed read-only; native/compiler tests were not rerun by reviewer."
+  ],
+  "firstReleaseUnchanged": "3feda96a214104d7cec345e85f2d075f73aa718b"
+}
