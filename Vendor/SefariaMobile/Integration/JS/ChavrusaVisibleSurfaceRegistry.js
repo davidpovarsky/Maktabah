@@ -6,7 +6,7 @@ import {SEMANTIC_TARGET_CONTRACT, isOriginalSemanticTarget, prepareOriginalSeman
 // The original ReaderApp owns every screen, reducer, content load and action.
 // Root readiness stays read-only. The separate finite private navigation path
 // requires its one-use native claim immediately before the original method.
-export const ORIGINAL_READER_SHA = 'cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f';
+export const ORIGINAL_READER_SHA = '1e7db4c9ce517c89fbae294c4ce299b9822f2bdc';
 export const VISIBLE_SURFACE_CONTRACT = 'chavrusa.original-rn-surface.v1';
 
 const isUUID = value => typeof value === 'string'
