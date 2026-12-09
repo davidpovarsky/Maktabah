@@ -1,0 +1,172 @@
+{
+  "JOBS.json": {
+    "bytes": 7356,
+    "mode": 420,
+    "sha256": "38e15a324892413080371aee8c5d9d302995457c9b51c281855f153d0ba5b260"
+  },
+  "aligned-host-inventory01/DIFFERENCES.json": {
+    "bytes": 2628,
+    "mode": 420,
+    "sha256": "a8c6d3661b1d9f859e8de2814c7f35c55e227dac9be33925e9479523b10439d8"
+  },
+  "aligned-host-inventory01/DONOR-CHECK.json": {
+    "bytes": 3882,
+    "mode": 420,
+    "sha256": "9621e206281127f8ba1c0f1f4aa1b3d148da4b6ec4e331265c92b022e133736a"
+  },
+  "aligned-host-inventory01/OBSERVED-PROOF.json": {
+    "bytes": 7874262,
+    "mode": 420,
+    "sha256": "cc27bfc00ac3bbfe4b16ad3e11afc6a41087774b0efe5344259a3b5e6b1c08d0"
+  },
+  "aligned-host-inventory01/RESULT.json": {
+    "bytes": 3593,
+    "mode": 420,
+    "sha256": "9c3cc2eced1a64db34384d61af861ae515e3930aad73d2cbaf4367c79ba8e0c7"
+  },
+  "aligned-host-inventory01/RETAINED-PROOF.json": {
+    "bytes": 7876418,
+    "mode": 420,
+    "sha256": "b3116d574ad6344fae391006c625f847a088c512a613b14219be8510f6020085"
+  },
+  "aligned-host-inventory01/original-inspector-diagnostic.py": {
+    "bytes": 5139,
+    "mode": 420,
+    "sha256": "02ab00a65b8a5334f224a56bae9d021fef820d58506448a3364f7054846b2dd8"
+  },
+  "aligned-host-inventory01/repair-controller.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "aligned-host-inventory01/repair-controller.stdout.log": {
+    "bytes": 2295,
+    "mode": 420,
+    "sha256": "c73e09f66c1aaaefe3772ebb56f768a4230c0cadf5c0d08296569e142f9c85eb"
+  },
+  "aligned-host-inventory01/repair01/RESULT.json": {
+    "bytes": 2619,
+    "mode": 420,
+    "sha256": "57a5d2b55a6fb96e7e12f24e3c897980e84fe3393d04ba3534fa39ea13fda81f"
+  },
+  "aligned-host-inventory01/restore-and-verify.py": {
+    "bytes": 5923,
+    "mode": 420,
+    "sha256": "23db8b73075e7f09e6219494ff6fc88465215fc40b871b5f151084c7665a61e5"
+  },
+  "mac1-readonly01/ARCHIVE-CHECKOUT-ROWS.json": {
+    "bytes": 937696,
+    "mode": 420,
+    "sha256": "bc10553785b80c45eadcb96a73582c03c5214a7513d98ec5e4307143b066e639"
+  },
+  "mac1-readonly01/KIT-PRESERVED-INVENTORY.json": {
+    "bytes": 176291,
+    "mode": 420,
+    "sha256": "a722b40409c8933ece1df73e616d99ac0e10a8e3914ccde4c2ff2beaaf810986"
+  },
+  "mac1-readonly01/LOCKED-PINS.json": {
+    "bytes": 17005,
+    "mode": 420,
+    "sha256": "a6bed6299dd85e3e6d58780a1db652af462dab5e4d1a2c65af864cb1f04b9823"
+  },
+  "mac1-readonly01/ORIGINAL-ARCHIVE-METADATA.json": {
+    "bytes": 4728,
+    "mode": 420,
+    "sha256": "06e8e1550a951b49d8c73a544ef557056ecdfab4506aa3c95327652116b70b9b"
+  },
+  "mac1-readonly01/PRESERVATION.json": {
+    "bytes": 1435,
+    "mode": 420,
+    "sha256": "31a228e2beda4447feaf63769b74ffe7dc0f63a1502fcaa186f968e56b5cada9"
+  },
+  "mac1-readonly01/RESULT.json": {
+    "bytes": 39298,
+    "mode": 420,
+    "sha256": "ccb6debac36ca2e2e4c989c37570aa5924baf224e3637187ddded311eab5eb60"
+  },
+  "mac1-readonly01/SDK-CHECK.json": {
+    "bytes": 580,
+    "mode": 420,
+    "sha256": "0678ddeb27dfe16f158046ed9d581720128779582d917ebd320dba81e193aea4"
+  },
+  "mac2-readonly01/ARCHIVE-CHECKOUT-ROWS.json": {
+    "bytes": 937693,
+    "mode": 420,
+    "sha256": "1f64633f7cb7793a3a4ab650139a4856b7cdd4eb820337288f65329bc1307989"
+  },
+  "mac2-readonly01/KIT-PRESERVED-INVENTORY.json": {
+    "bytes": 175756,
+    "mode": 420,
+    "sha256": "ad911dae4b1c4d5e0d99386497e7c4feaddb99e3ad2c8ea725a00ce772faf40c"
+  },
+  "mac2-readonly01/LOCKED-PINS.json": {
+    "bytes": 17015,
+    "mode": 420,
+    "sha256": "d2f0607e6ecbb44546b6cd6e46cf43fcdc6bde0324ddb3821889df93f4f3ead8"
+  },
+  "mac2-readonly01/ORIGINAL-ARCHIVE-METADATA.json": {
+    "bytes": 4728,
+    "mode": 420,
+    "sha256": "06e8e1550a951b49d8c73a544ef557056ecdfab4506aa3c95327652116b70b9b"
+  },
+  "mac2-readonly01/PRESERVATION.json": {
+    "bytes": 1589,
+    "mode": 420,
+    "sha256": "0a301ba4db188a66a93ba49590a33a5e3c6a696b5579fb5b078ca06ac2c4b686"
+  },
+  "mac2-readonly01/RESULT.json": {
+    "bytes": 38599,
+    "mode": 420,
+    "sha256": "f40f2dc2d9751349a86db02402423bd5a6f61f0ce7ae5d761455d108a7986745"
+  },
+  "mac2-readonly01/SDK-CHECK.json": {
+    "bytes": 580,
+    "mode": 420,
+    "sha256": "4cad0a364c3a31a557f52c41ffd5ecd3d821b6ae06573e18991195dddd4face6"
+  },
+  "observations/readonly-followup-corrected.json": {
+    "bytes": 23211,
+    "mode": 420,
+    "sha256": "74e8b42cbb2d25f45700d25345125c9e28a7a53e715179e0c09c24e71f59aecb"
+  },
+  "observations/readonly-followup-first-syntax-error.json": {
+    "bytes": 463,
+    "mode": 420,
+    "sha256": "f9bc5b7fc8c1fb2c3a50e18d3b10aba32a4c1a0f1159e8e749c9e4e3db81dc8b"
+  },
+  "observations/storage-mac1.json": {
+    "bytes": 615,
+    "mode": 420,
+    "sha256": "61c8398df7f90714d3aa00f9700025a239f7b85183a94fc601768deaaee44d99"
+  },
+  "observations/storage-mac2.json": {
+    "bytes": 615,
+    "mode": 420,
+    "sha256": "e553e5be0b68c95b416df6bb6e150f9e66d03198b8423a9debe93284e998dfc8"
+  },
+  "observations/zstd-local-object-check.json": {
+    "bytes": 4651,
+    "mode": 420,
+    "sha256": "50e8c91d780d0fa5bbb319663cb99863f0baf38da0f674c338a7eb6316b34852"
+  },
+  "scripts/archive-readonly-audit.py": {
+    "bytes": 6961,
+    "mode": 420,
+    "sha256": "34d5d68491db779323b3964684e824768a464a334166c0146c1641f3da0311c2"
+  },
+  "scripts/corrected-order-and-zstd-read.py": {
+    "bytes": 1056,
+    "mode": 420,
+    "sha256": "eae11f6575ba133efb6bf3a54fff0cda9b4d7dc0851c19004b7de7ef6e281060"
+  },
+  "scripts/original-sdk-readonly-check.py": {
+    "bytes": 2098,
+    "mode": 420,
+    "sha256": "30a29bb7734c8a47f31475ef6bba53d4b5fd0034090e3b3cb363491ffcae8849"
+  },
+  "scripts/preserve-whole-kit.py": {
+    "bytes": 4650,
+    "mode": 420,
+    "sha256": "2c92b70f73af4d3b38a9dfcbfeff9a028a99ac63c57435fb631bc750ad72d5f3"
+  }
+}
