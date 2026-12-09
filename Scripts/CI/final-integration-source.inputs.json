@@ -173,6 +173,7 @@
     "original_backend_identity_component_boundary_a59d5b74": "a59d5b74499546284a4b07db76c0fb83338272ac",
     "original_backend_throwing_identity_tests_6327b2f9": "6327b2f9299471148e05b150fd70f8dfea523a0a",
     "original_catalog_authors": "0b670d7df96b1cff82d4aa84ee8fcd64fdbf06a9",
+    "original_editor_variant_proof_projection_05536079": "83433ec654f890d9bbed6b6cd2585d86563b2e28",
     "original_explicit_save": "5010787a974b9fc825f2746ae1fa1bfbc6f3f132",
     "original_file_workshop_receipt": "f2e3fecbd3e6f36d8a8b7edd7c95e6015acb48fb",
     "original_generated_react_inputs_f5d2f21269b4": "f5d2f21269b4d53f363cc095bcf901352045d834",
@@ -261,6 +262,7 @@
     "resume_next_20261206_e1154ab20c71": "e1154ab20c717fd6cc435880330c45c0fb6deb4d",
     "resume_next_20261206_e8d2d2e4e9f3": "e8d2d2e4e9f34ba407125e6626b6d7ed7ef643e0",
     "reviewed_hanlin_consumer_bd6b7906": "bd6b7906ac718d6aed8d93d4e0cf137cfc8b80e4",
+    "reviewed_signed_core_05536079": "9753aab3a327770af9d68b4aa1c5d12c578ff702",
     "reviewed_vendor_semantics_a0e3b05d": "a0e3b05df9d914cc886b843524915c509f70a852",
     "safari_toolbar_localization": "104168712f060f0a21a78d27fcde98dc312d9527",
     "shared_original_account_exchange_ui": "7f956284abf4c07d00a2db5c91187eaca7bfdcc6",
@@ -314,11 +316,11 @@
     "wave3_retained_user_integration_29a": "29a731e273f9a757c743c49e182fece0e8047d46",
     "wave3_system_intent_localization": "9090271b6ccd132e0e3a39951c48e758e58a57cc"
   },
-  "application_source_sha": "a301b944177979261c33b1f9aaeb7745ee2dd32a",
+  "application_source_sha": "ae7fe181795c514467d026d131460c0798e7bc14",
   "application_trees": {
     "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-    "Source": "648909502e9890df385cf6f683c2e86f917e9c5c",
+    "Source": "d4ddbf61ea832b25f646e8104813ecce8069e1c2",
     "Vendor": "a77571dbbdb24b9fb2ca0856e0e8f1e3f0325888"
   },
   "hanlin_source": "284b54803ab9708526cb19afcd5b89f36b72b141",
@@ -333,18 +335,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "01283d1c38a00d01e900fe4ec3dfeb064a7942f0",
+    "application_source_sha": "a301b944177979261c33b1f9aaeb7745ee2dd32a",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 606029,
+      "bytes": 607410,
       "kind": "blob",
       "mode": "100644",
-      "object": "487724d64cee2b1ad993a459c13f2afff5d41287",
-      "sha256": "79b69a73477e4bda8d660b2941749f717b5365c0185a2b6dce5969821dc19c30"
+      "object": "1c401aff6e0c2b069a955520caf9682e0b7fc5af",
+      "sha256": "694aaf537547f56a747959420da9b831e1ac38cbc985b5ca6fe7ce6096304b66"
     },
-    "manifest_source": "a301b944177979261c33b1f9aaeb7745ee2dd32a",
+    "manifest_source": "ae7fe181795c514467d026d131460c0798e7bc14",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "79b69a73477e4bda8d660b2941749f717b5365c0185a2b6dce5969821dc19c30"
+    "sha256": "694aaf537547f56a747959420da9b831e1ac38cbc985b5ca6fe7ce6096304b66"
   },
   "product_delta": [
     {
@@ -5921,6 +5923,25 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 16500,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "32363588936f66d26c8d44eadfcfd538e1cb5270",
+        "sha256": "b9918e1821a9d59b81a556ccafa20c6de22b5650cf6a605599680fcb29d19500"
+      },
+      "before": {
+        "bytes": 15559,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a5ac1b81adb4820e298868cddbfb313bbd62572e",
+        "sha256": "28fb6a4c4025db628c1efcffd908e52adcf45da367a98b19177662fc4ff507d7"
+      },
+      "component": "reviewed_signed_core_05536079",
+      "path": "Source/Core/Database/ArchiveDatabaseTools.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 42246,
         "kind": "blob",
         "mode": "100644",
@@ -5955,6 +5976,25 @@
       },
       "component": "recovery_complete_utf8_sqlite",
       "path": "Source/Core/Database/SQLiteDatabase.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
+        "bytes": 7368,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "cf1885ae9262e67ba3c87b2a415e54634efca00f",
+        "sha256": "e6eb718586e44745bfd8778557b92c7180e6bf6822415c497ad696877e9347d1"
+      },
+      "before": {
+        "bytes": 6687,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a5ff801ccab6431800ab68d6367431c9f4556db2",
+        "sha256": "d258becbeb7578a43319fa1df1dbdff927cd51882eec5c2ad656f539449774d3"
+      },
+      "component": "reviewed_signed_core_05536079",
+      "path": "Source/Core/SearchEngine/FtsQueryParser.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -7317,6 +7357,13 @@
           "object": "e88cffe612ba294d9b818fbb09fc05d5b86a3991",
           "sha256": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d"
         },
+        "original_editor_variant_proof_projection_05536079": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
         "original_explicit_save": {
           "bytes": 6351,
           "kind": "blob",
@@ -7932,6 +7979,13 @@
           "mode": "100644",
           "object": "e88cffe612ba294d9b818fbb09fc05d5b86a3991",
           "sha256": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d"
+        },
+        "reviewed_signed_core_05536079": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
         },
         "reviewed_vendor_semantics_a0e3b05d": {
           "bytes": 6351,
@@ -9524,6 +9578,25 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 6376,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "346b64bdcf02230b2a169d33e77dc27cff93bd73",
+        "sha256": "42a9116209f7583129482b2a7cfa1f4af5b827d5495eaa4c7cb1385abfecd7b4"
+      },
+      "before": {
+        "bytes": 6608,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "2eed19f58dae86205bfd01b838db77a5ad1129ba",
+        "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544"
+      },
+      "component": "reviewed_signed_core_05536079",
+      "path": "Source/Features/Search/Models/SearchResultItem.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 15825,
         "kind": "blob",
         "mode": "100644",
@@ -11047,6 +11120,13 @@
           "object": "50b61805c18e574fa7d1339a01ee93e7d17cea40",
           "sha256": "de28cf7350e82b3766b6a5404e2f7e9271c48723a124d752e02e244f6de4e674"
         },
+        "original_editor_variant_proof_projection_05536079": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
         "original_explicit_save": {
           "bytes": 6741,
           "kind": "blob",
@@ -11662,6 +11742,13 @@
           "mode": "100644",
           "object": "c303ba82bb82c5596a2fa923ed77756551fc4203",
           "sha256": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279"
+        },
+        "reviewed_signed_core_05536079": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
         },
         "reviewed_vendor_semantics_a0e3b05d": {
           "bytes": 7198,

@@ -1,13 +1,13 @@
 {
-  "application_source_sha": "a301b944177979261c33b1f9aaeb7745ee2dd32a",
+  "application_source_sha": "ae7fe181795c514467d026d131460c0798e7bc14",
   "application_trees": {
     "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-    "Source": "648909502e9890df385cf6f683c2e86f917e9c5c",
+    "Source": "d4ddbf61ea832b25f646e8104813ecce8069e1c2",
     "Vendor": "a77571dbbdb24b9fb2ca0856e0e8f1e3f0325888"
   },
-  "complete_product_delta_count": 646,
-  "manifest_sha256": "694aaf537547f56a747959420da9b831e1ac38cbc985b5ca6fe7ce6096304b66",
+  "complete_product_delta_count": 649,
+  "manifest_sha256": "92fc958cc3221be4b4d9eec5c0ed6c1c57332590d18387671e5417976664c990",
   "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
   "native_ui_executed": 0,
   "phase": "R5",
@@ -16,28 +16,28 @@
       "added_provenance_inputs": [],
       "bytes": 47740,
       "execution_input_count": 213,
-      "sha256": "443256482f88b28841adbc79458f1be8e162f2c6e40e18ce50fdf74a6b46011f"
+      "sha256": "d9eca9527ef96467e35baf29a62cd09b0da7b0245066675b612f5896165a3766"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
       "bytes": 52186,
       "execution_input_count": 235,
-      "sha256": "8873186161c48860154e94fa9abae8b2718d5a65df389d8f5189d3c6da615399"
+      "sha256": "8f4e5e406f156351fa9032f17d599d95d43867033765bc60a6f15a04ed3fc423"
     }
   },
   "review": {
-    "application_source_sha": "a301b944177979261c33b1f9aaeb7745ee2dd32a",
+    "application_source_sha": "ae7fe181795c514467d026d131460c0798e7bc14",
     "application_trees": {
       "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
       "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-      "Source": "648909502e9890df385cf6f683c2e86f917e9c5c",
+      "Source": "d4ddbf61ea832b25f646e8104813ecce8069e1c2",
       "Vendor": "a77571dbbdb24b9fb2ca0856e0e8f1e3f0325888"
     },
     "build_input_updates": {},
     "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
     "new_components": {
-      "canonical_original_application_proof_05536079": "ce80099eb44e0663e701a8bf053cf80776b34db9",
-      "original_r5_public_source_identity_05536079": "153fd22d87f2ea6107b00c89588ac35373642f35"
+      "original_editor_variant_proof_projection_05536079": "83433ec654f890d9bbed6b6cd2585d86563b2e28",
+      "reviewed_signed_core_05536079": "9753aab3a327770af9d68b4aa1c5d12c578ff702"
     },
     "phase": "R5",
     "preparation_controller": {
@@ -73,7 +73,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "79b69a73477e4bda8d660b2941749f717b5365c0185a2b6dce5969821dc19c30",
+    "previous_manifest_sha256": "694aaf537547f56a747959420da9b831e1ac38cbc985b5ca6fe7ce6096304b66",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -222,48 +222,68 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Batch only accepted R5 public-source identity153fd22d and authentic canonical SDK proof ce80099e. Root independently accepted exact two downstream product files, same10 controls and SDK peer review. SDK correction changes three proof digest values and their transitive source/admission/review/profile/route bindings only, preserving original installed27539 inventory, three24444 compiled inventories, native producers, all predicates and full Vendor tree. Root read actual27 controls incl15negative plus50 unchanged unit methods. No future Core, Reader, Notebook or Hanlin component is merged. Original full app, all four extensions, R5, UI136+2oracles, Study22+observer and release acceptance remain required.",
+    "project_review_scope": "Batch only reviewed/signed Core9753 exact three product files and qualified original-editor per-variant proof projection 83433ec654f890d9bbed6b6cd2585d86563b2e28. Core57 prior cases have exact whole-file/reference/runner/dependency input closure; no combined rerun or Settings migration acceptance is claimed. Authentic owner121 registry is unchanged from signed cohort, with exact protected blob/full-index patch equality; root must verify original cryptographic gate on final HEAD. SDK helper authenticates each actual admission/configuration/physical binary witness while retaining invariant Pods/link/Swift/ABI comparison; exact full original generator PASS, corrected40 behavior/refusal controls PASS and deliberate no-throw harness self-check, independently reviewed 36462fbec1ebee53ca281b0ef2df124f83bf53e0b34852691c4bb70b9b96b809. Original full proof records remain in configuration receipts. No SDK/Vendor/pin or native test changes; no future BookUpdate, Reader, Notebook, Hanlin or provider changes. Original full app, all four extensions, R1-R6, UI136+2oracles, Study22+observer and release acceptance remain required.",
     "reviewed_native_test_delta": [],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 29103,
+          "bytes": 16500,
           "kind": "blob",
           "mode": "100644",
-          "object": "1fb77e6f88b2e6234a2717bf66abc5fbe46289ce",
-          "sha256": "c228e7dc8e2e16115f36602163300b43879f81807e3224821d3576a9d56c3b7e"
+          "object": "32363588936f66d26c8d44eadfcfd538e1cb5270",
+          "sha256": "b9918e1821a9d59b81a556ccafa20c6de22b5650cf6a605599680fcb29d19500"
         },
         "before": {
-          "bytes": 26723,
+          "bytes": 15559,
           "kind": "blob",
           "mode": "100644",
-          "object": "b25b2b2f8c591b3f786d72ddad50d3f98ab0a647",
-          "sha256": "99d5b908143761873048e879d5ad7f647e616605630d5ad49f5d85a48cc2f26d"
+          "object": "a5ac1b81adb4820e298868cddbfb313bbd62572e",
+          "sha256": "28fb6a4c4025db628c1efcffd908e52adcf45da367a98b19177662fc4ff507d7"
         },
-        "component": "original_r5_public_source_identity_05536079",
-        "path": "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
-        "reason": "Exact independently reviewed R5 source153fd22d: normalize public write selection through the original facade, preserve source/profile witnesses and canonical preview, and route note/favorite writes through original public identity. Root actual same10 controls changed from3FAIL7PASS to10PASS; SDK independent peer40115f18 accepted. No original engine, transaction, authority or native acceptance gate changed."
+        "component": "reviewed_signed_core_05536079",
+        "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+        "reason": "Original accepted Core cohort preserves terminal SQLite read, bind and delete failures and exact UTF-8/NUL length. Current registered Otzaria Settings exposes legacy FtsMigrationManager, so source is first-release relevant; original exact component input closure retained without asserting complete Settings/native migration acceptance."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 12453,
+          "bytes": 7368,
           "kind": "blob",
           "mode": "100644",
-          "object": "fd2e50b9b7a83b07fae03a81bbe4f3ff05ff118a",
-          "sha256": "aa7f27525521bd494718408ff7081859e0a515642eff295b77070721c347fef5"
+          "object": "cf1885ae9262e67ba3c87b2a415e54634efca00f",
+          "sha256": "e6eb718586e44745bfd8778557b92c7180e6bf6822415c497ad696877e9347d1"
         },
         "before": {
-          "bytes": 12519,
+          "bytes": 6687,
           "kind": "blob",
           "mode": "100644",
-          "object": "a3b171bf36f5b19e11538413505e64fcc7941394",
-          "sha256": "84fd0f0935babda0c1fcd07d1c5a363114233feb5854eabd0920f9c34ceaeb40"
+          "object": "a5ff801ccab6431800ab68d6367431c9f4556db2",
+          "sha256": "d258becbeb7578a43319fa1df1dbdff927cd51882eec5c2ad656f539449774d3"
         },
-        "component": "original_r5_public_source_identity_05536079",
-        "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundUserDataService.swift",
-        "reason": "Exact independently reviewed R5 source153fd22d: normalize public write selection through the original facade, preserve source/profile witnesses and canonical preview, and route note/favorite writes through original public identity. Root actual same10 controls changed from3FAIL7PASS to10PASS; SDK independent peer40115f18 accepted. No original engine, transaction, authority or native acceptance gate changed."
+        "component": "reviewed_signed_core_05536079",
+        "path": "Source/Core/SearchEngine/FtsQueryParser.swift",
+        "reason": "Exact accepted original Core parser change preserves literal NEAR operands and derives highlighting from the same parsed operator. Original exact component input closure retained without repeating accepted cases."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 6376,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "346b64bdcf02230b2a169d33e77dc27cff93bd73",
+          "sha256": "42a9116209f7583129482b2a7cfa1f4af5b827d5495eaa4c7cb1385abfecd7b4"
+        },
+        "before": {
+          "bytes": 6608,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "2eed19f58dae86205bfd01b838db77a5ad1129ba",
+          "sha256": "e02caaa7753be730298eb16c9597cf6620ac4186fb5e454d68c225087627f544"
+        },
+        "component": "reviewed_signed_core_05536079",
+        "path": "Source/Features/Search/Models/SearchResultItem.swift",
+        "reason": "Exact accepted original Core identity change uses original stableID including language for result identity. Original exact component input closure retained; composed search/native acceptance remains required."
       }
     ],
     "reviewed_vendor_source": {
@@ -273,7 +293,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "1ab2bfb635062f984bee06ba3eff1fb21bda244dac177ad6809859ce6ff7fdb3",
+  "separate_review_sha256": "168deb4fe84b3364275ced7b1660ef54819a18f5ecfe0f268e7bff1f4a8b4834",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
