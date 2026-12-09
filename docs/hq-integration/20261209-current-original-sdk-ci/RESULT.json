@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "commands": [
+    {
+      "name": "RED",
+      "command": [
+        "/Users/m1/builds/otz-normal-sdk-ci-05536079/python-controls/bin/python",
+        "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/docs/hq-integration/20261209-current-original-sdk-ci/RUN-WORKFLOW-CONTROLS.py",
+        "addc3826ea3087b3b31c01644bb746de52bb8baf",
+        "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/build/normal-sdk-ci-controls01/RED.json"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "durationSeconds": 0.827
+    },
+    {
+      "name": "GREEN",
+      "command": [
+        "/Users/m1/builds/otz-normal-sdk-ci-05536079/python-controls/bin/python",
+        "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/docs/hq-integration/20261209-current-original-sdk-ci/RUN-WORKFLOW-CONTROLS.py",
+        "working",
+        "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/build/normal-sdk-ci-controls01/GREEN.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "durationSeconds": 0.919
+    },
+    {
+      "name": "CURRENT-ORIGINAL-SOURCE",
+      "command": [
+        "/Users/m1/builds/otz-normal-sdk-ci-05536079/python-controls/bin/python",
+        "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/Scripts/CI/prepare-hanlin-sdk.py",
+        "--mode",
+        "application-v1",
+        "--application-contract",
+        "package-graph-sdk15-v1",
+        "--sha",
+        "284b54803ab9708526cb19afcd5b89f36b72b141",
+        "--source-repository",
+        "/Users/m1/builds/otz-sdk-successor-475cf768/source/Dependencies/Hanlin",
+        "--contract-only",
+        "--output",
+        "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/build/normal-sdk-ci-controls01/CURRENT-ORIGINAL-SOURCE.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "durationSeconds": 0.542
+    },
+    {
+      "name": "STALE-PIN",
+      "command": [
+        "/Users/m1/builds/otz-normal-sdk-ci-05536079/python-controls/bin/python",
+        "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/Scripts/CI/prepare-hanlin-sdk.py",
+        "--mode",
+        "application-v1",
+        "--application-contract",
+        "package-graph-sdk15-v1",
+        "--sha",
+        "e00498e33f106cc43be0476ffa2e09329c8ca300",
+        "--source-repository",
+        "/Users/m1/builds/otz-sdk-successor-475cf768/source/Dependencies/Hanlin",
+        "--contract-only",
+        "--output",
+        "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/build/normal-sdk-ci-controls01/STALE-PIN.json"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "durationSeconds": 0.061
+    }
+  ],
+  "nativeExecuted": false,
+  "sdkMaterialized": false,
+  "baseSource": "addc3826ea3087b3b31c01644bb746de52bb8baf",
+  "inputSHA256": {
+    ".github/workflows/ios-build.yml": "64becb50ee8f5c146cebd58752f29a83e65f9ac4351b235424a106454143825b",
+    "Scripts/CI/test-normal-ios-toolchain.py": "a226d13da74767ca6e12f5643f86bc3688a9a5da70064bc5ff9d4234b1d66224",
+    "Scripts/CI/prepare-hanlin-sdk.py": "e5189fe2b61b63ebcc74edf9ccafb90018571d1cf60aec4267d084c3fc71563d",
+    "Scripts/CI/hanlin_application_source.py": "b69f3515e4ef47e9e83294d9e83f571cb9e1f60b9d9f69d83298f0a05c29f0a0",
+    "Scripts/CI/hanlin-application-sdk15.inputs.json": "c5fed3fce2c0f3b5c2beda6aade8bac7eb53d0d88b99673be374d94e28834220"
+  }
+}

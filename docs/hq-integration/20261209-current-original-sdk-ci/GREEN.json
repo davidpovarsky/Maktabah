@@ -1,0 +1,22 @@
+{
+  "status": "PASS_SOURCE_CONTRACT_ONLY",
+  "source_ref": "working",
+  "test_methods_run": 8,
+  "passed_methods": [
+    "original_normal_ios_controls.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner",
+    "original_normal_ios_controls.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact",
+    "original_normal_ios_controls.WorkflowContract.test_cache_identity_reads_next_step_published_environment",
+    "original_normal_ios_controls.WorkflowContract.test_each_job_selects_actual_installed_pair",
+    "original_normal_ios_controls.WorkflowContract.test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain",
+    "original_normal_ios_controls.WorkflowContract.test_existing_files_directories_and_links_are_preserved",
+    "original_normal_ios_controls.WorkflowContract.test_only_empty_git_placeholder_is_removed",
+    "original_normal_ios_controls.WorkflowContract.test_original_workflow_inputs_permissions_and_sdk_migration_are_exact"
+  ],
+  "failures": [],
+  "errors": [],
+  "workflowSHA256": "64becb50ee8f5c146cebd58752f29a83e65f9ac4351b235424a106454143825b",
+  "testSHA256": "a226d13da74767ca6e12f5643f86bc3688a9a5da70064bc5ff9d4234b1d66224",
+  "native_executed": 0,
+  "sdk_materialized": 0,
+  "boundary": "Parsed actual workflow; executed only its small placeholder step in private temporary files. Native/source installer is not dispatched."
+}

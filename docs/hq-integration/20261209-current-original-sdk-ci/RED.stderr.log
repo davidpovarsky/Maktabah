@@ -1,0 +1,71 @@
+test_all_original_apple_jobs_use_reviewed_runner (original_normal_ios_controls.WorkflowContract.test_all_original_apple_jobs_use_reviewed_runner) ... ok
+test_all_other_original_steps_conditions_and_timeouts_are_exact (original_normal_ios_controls.WorkflowContract.test_all_other_original_steps_conditions_and_timeouts_are_exact) ... ok
+test_cache_identity_reads_next_step_published_environment (original_normal_ios_controls.WorkflowContract.test_cache_identity_reads_next_step_published_environment) ... ok
+test_each_job_selects_actual_installed_pair (original_normal_ios_controls.WorkflowContract.test_each_job_selects_actual_installed_pair) ... ok
+test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain (original_normal_ios_controls.WorkflowContract.test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain) ... 
+  test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain (original_normal_ios_controls.WorkflowContract.test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain) (job='swiftpm') ... FAIL
+  test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain (original_normal_ios_controls.WorkflowContract.test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain) (job='simulator-build') ... FAIL
+  test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain (original_normal_ios_controls.WorkflowContract.test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain) (job='device-build') ... FAIL
+test_existing_files_directories_and_links_are_preserved (original_normal_ios_controls.WorkflowContract.test_existing_files_directories_and_links_are_preserved) ... FAIL
+test_only_empty_git_placeholder_is_removed (original_normal_ios_controls.WorkflowContract.test_only_empty_git_placeholder_is_removed) ... FAIL
+test_original_workflow_inputs_permissions_and_sdk_migration_are_exact (original_normal_ios_controls.WorkflowContract.test_original_workflow_inputs_permissions_and_sdk_migration_are_exact) ... FAIL
+
+======================================================================
+FAIL: test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain (original_normal_ios_controls.WorkflowContract.test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain) (job='swiftpm')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/Scripts/CI/test-normal-ios-toolchain.py", line 276, in test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain
+    self.assertEqual(len(sources), 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain (original_normal_ios_controls.WorkflowContract.test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain) (job='simulator-build')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/Scripts/CI/test-normal-ios-toolchain.py", line 276, in test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain
+    self.assertEqual(len(sources), 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain (original_normal_ios_controls.WorkflowContract.test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain) (job='device-build')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/Scripts/CI/test-normal-ios-toolchain.py", line 276, in test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain
+    self.assertEqual(len(sources), 1)
+AssertionError: 0 != 1
+
+======================================================================
+FAIL: test_existing_files_directories_and_links_are_preserved (original_normal_ios_controls.WorkflowContract.test_existing_files_directories_and_links_are_preserved)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/Scripts/CI/test-normal-ios-toolchain.py", line 338, in test_existing_files_directories_and_links_are_preserved
+    program = self.placeholder_program(self.sdk_jobs[0])
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/Scripts/CI/test-normal-ios-toolchain.py", line 220, in placeholder_program
+    self.assertIsNotNone(match, "Fresh Git placeholder must be handled before guarded original installation")
+AssertionError: unexpectedly None : Fresh Git placeholder must be handled before guarded original installation
+
+======================================================================
+FAIL: test_only_empty_git_placeholder_is_removed (original_normal_ios_controls.WorkflowContract.test_only_empty_git_placeholder_is_removed)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/Scripts/CI/test-normal-ios-toolchain.py", line 324, in test_only_empty_git_placeholder_is_removed
+    programs = [self.placeholder_program(name) for name in self.sdk_jobs]
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/Scripts/CI/test-normal-ios-toolchain.py", line 220, in placeholder_program
+    self.assertIsNotNone(match, "Fresh Git placeholder must be handled before guarded original installation")
+AssertionError: unexpectedly None : Fresh Git placeholder must be handled before guarded original installation
+
+======================================================================
+FAIL: test_original_workflow_inputs_permissions_and_sdk_migration_are_exact (original_normal_ios_controls.WorkflowContract.test_original_workflow_inputs_permissions_and_sdk_migration_are_exact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/Scripts/CI/test-normal-ios-toolchain.py", line 261, in test_original_workflow_inputs_permissions_and_sdk_migration_are_exact
+    self.assertEqual({key: value for key, value in self.current.items() if key != "jobs"}, expected)
+AssertionError: {'nam[958 chars] 'HANLIN_SDK_SHA': 'e00498e33f106cc43be0476ffa2e09329c8ca300'}} != {'nam[958 chars] 'HANLIN_SDK_SHA': '284b54803ab9708526cb19afcd5b89f36b72b141'}}
+Diff is 4310 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.631s
+
+FAILED (failures=6)

@@ -1,0 +1,99 @@
+{
+  "files": [
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/CONTROLLER.py",
+      "bytes": 2828,
+      "sha256": "a81d07b8a37b4603bed8c6bcf8194669f37f74546f8bdd38cc11638fee09a63c"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/CURRENT-ORIGINAL-SOURCE.json",
+      "bytes": 953,
+      "sha256": "6805916308d2716946d9c85f9e608ca3c61f5ef6f0dc7ad0a60967485e80e086"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/CURRENT-ORIGINAL-SOURCE.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/CURRENT-ORIGINAL-SOURCE.stdout.log",
+      "bytes": 861,
+      "sha256": "4c819e4beef6869a2c4fd7a147b37fa88c4b22c6919579831048f8a459ea95f8"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/ENVIRONMENT-SETUP-RESULT.json",
+      "bytes": 4488,
+      "sha256": "a4bd07842b835cd29c5060278cd7dbafeec1a1fdc8874046e82ea803bf156145"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/GREEN.json",
+      "bytes": 1412,
+      "sha256": "654234b34ee70a17dacdd8d0ad8ac5561794ca0ca74caea0dfa0825a6c766e21"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/GREEN.stderr.log",
+      "bytes": 1454,
+      "sha256": "87f570463df8406af483f8b39131539f11086f1110a955352bbd3e3d291f596c"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/GREEN.stdout.log",
+      "bytes": 133,
+      "sha256": "85078959efbe9060dc8578ca4331c5f8e41bbc01d0631a07e9247e831aa49d3d"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/JOB.json",
+      "bytes": 2560,
+      "sha256": "079e78c4fc4598c9ee30e01bca07aaff470f5e3b6dc02c1edcb58f4ff523d77f"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/PYYAML-INSTALL.json",
+      "bytes": 3896,
+      "sha256": "ec0fad8dc4879eea2efae434c65b670e49f304cd48980e4e66c2db316a54b87a"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/README.md",
+      "bytes": 4218,
+      "sha256": "c724e8ce4e8a6f435ed4ab26f8d3c2cfdeedf056f91cbc28e996accc5e56b441"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/RED.json",
+      "bytes": 4713,
+      "sha256": "9d1d2de773676a061788f86f91f1f6ef6adddbcaba7ec983ed9d2047769a0f6d"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/RED.stderr.log",
+      "bytes": 6941,
+      "sha256": "b56348b68462c33ba73a5179b9fdd530ae472236a5d2bbd44bdfda4109029599"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/RED.stdout.log",
+      "bytes": 161,
+      "sha256": "9c00b7090465e42cfcd5a64235825ffd3497432188cce6e58d416189e0b82450"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/RESULT.json",
+      "bytes": 3332,
+      "sha256": "cd32205a89019a262bcbd26d636b8a0babdcc21ad94bf4d8b068e06a62ed752c"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/RUN-WORKFLOW-CONTROLS.py",
+      "bytes": 1885,
+      "sha256": "d40458eebd530d037a452451e686856fc6104e5013b5e94c68a9edc33c80d9ae"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/STALE-PIN.stderr.log",
+      "bytes": 895,
+      "sha256": "ede235ca4df10017d59846f0bceeb4c3075dce06648797b3886382863500e921"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/STALE-PIN.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261209-current-original-sdk-ci/UNCHANGED-ORIGINAL-GUARDS.json",
+      "bytes": 589,
+      "sha256": "ac573db29d6d2a9d0e463246799121ecba7c3ca18e66e82c2719ff4d9fe3843b"
+    }
+  ]
+}

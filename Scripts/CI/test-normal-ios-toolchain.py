@@ -6,6 +6,7 @@ Xcode/simctl, install a runtime, or grant Native acceptance.
 """
 import argparse
 import contextlib
+import copy
 import hashlib
 import io
 import json
@@ -13,6 +14,7 @@ import os
 from pathlib import Path
 import plistlib
 import re
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -23,6 +25,7 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = "2f74d05b1cf75597b3a38fa64d0939b45caa44c2"
+WORKFLOW_BASELINE = "addc3826ea3087b3b31c01644bb746de52bb8baf"
 SHELL = "Scripts/run-ipad-simulator-acceptance.sh"
 WORKFLOW = ".github/workflows/ios-build.yml"
 SELECTOR = "Scripts/CI/select-runtime27-toolchain.py"
@@ -199,21 +202,37 @@ class RuntimeSelectionContract(unittest.TestCase):
 
 class WorkflowContract(unittest.TestCase):
     def setUp(self):
-        self.before = yaml.load(git_text(BASELINE, WORKFLOW), Loader=yaml.BaseLoader)
+        self.before = yaml.load(git_text(WORKFLOW_BASELINE, WORKFLOW), Loader=yaml.BaseLoader)
         self.current = yaml.load(WORKFLOW_TEXT, Loader=yaml.BaseLoader)
         self.apple = ["otzaria-framework", "zayit-framework", "swiftpm",
                       "simulator-build", "device-build", "native-bootstrap-heavy"]
+        self.sdk_jobs = ["swiftpm", "simulator-build", "device-build"]
+        self.contract = json.loads((ROOT / "Scripts/CI/hanlin-application-sdk15.inputs.json").read_text())
+
+    def preparations(self, name):
+        return [row for row in self.current["jobs"][name]["steps"]
+                if "prepare-hanlin-sdk.py" in row.get("run", "")]
+
+    def placeholder_program(self, name):
+        preparations = self.preparations(name)
+        self.assertEqual(len(preparations), 1)
+        match = re.search(r"python3 - <<'PY'\n(.*?)\nPY\n", preparations[0]["run"], re.S)
+        self.assertIsNotNone(match, "Fresh Git placeholder must be handled before guarded original installation")
+        return match.group(1)
 
     def test_all_original_apple_jobs_use_reviewed_runner(self):
         for name in self.apple:
             with self.subTest(job=name):
-                self.assertEqual(self.current["jobs"][name]["runs-on"], "xcode-27")
+                self.assertEqual(self.current["jobs"][name]["runs-on"],
+                                 self.before["jobs"][name]["runs-on"])
+                self.assertEqual(self.current["jobs"][name]["runs-on"],
+                                 ["self-hosted", "macOS", "ARM64", "otzaria-final-20261124", "xcode-27"])
 
     def test_each_job_selects_actual_installed_pair(self):
         for name in self.apple:
             with self.subTest(job=name):
                 steps = self.current["jobs"][name]["steps"]
-                matches = [step for step in steps if "select-runtime27-toolchain.py" in step.get("run", "")]
+                matches = [step for step in steps if SELECTOR in step.get("run", "")]
                 self.assertEqual(len(matches), 1)
                 self.assertIn("--github-env", matches[0]["run"])
                 self.assertNotIn("select-xcode-26.sh", "\n".join(step.get("run", "") for step in steps))
@@ -223,36 +242,133 @@ class WorkflowContract(unittest.TestCase):
                                ("swiftpm", "cache-inputs")]:
             with self.subTest(job=name):
                 steps = self.current["jobs"][name]["steps"]
-                selectors = [i for i, row in enumerate(steps) if "select-runtime27-toolchain.py" in row.get("run", "")]
+                selectors = [i for i, row in enumerate(steps) if SELECTOR in row.get("run", "")]
                 identities = [i for i, row in enumerate(steps) if row.get("id") == identity]
                 self.assertEqual(len(selectors), 1)
                 self.assertEqual(len(identities), 1)
                 self.assertLess(selectors[0], identities[0])
-                code = steps[identities[0]]["run"]
                 for actual in ["xcodebuild -version", "xcrun swiftc --version",
                                "xcrun --sdk iphoneos --show-sdk-version",
                                "xcrun --sdk iphonesimulator --show-sdk-version"]:
-                    self.assertIn(actual, code)
+                    self.assertIn(actual, steps[identities[0]]["run"])
 
-    def test_original_workflow_inputs_permissions_and_sdk_are_unchanged(self):
-        self.assertEqual({k: v for k, v in self.current.items() if k != "jobs"},
-                         {k: v for k, v in self.before.items() if k != "jobs"})
-        self.assertEqual(self.current["env"]["HANLIN_SDK_SHA"], "e00498e33f106cc43be0476ffa2e09329c8ca300")
+    def test_original_workflow_inputs_permissions_and_sdk_migration_are_exact(self):
+        expected = copy.deepcopy({key: value for key, value in self.before.items() if key != "jobs"})
+        pin = self.contract["revision"]
+        self.assertEqual(subprocess.check_output(["git", "rev-parse", "HEAD:Vendor/HanlinSDK"],
+                                                cwd=ROOT, text=True).strip(), pin)
+        expected["env"]["HANLIN_SDK_SHA"] = pin
+        self.assertEqual({key: value for key, value in self.current.items() if key != "jobs"}, expected)
+
+    def test_each_sdk_preparation_has_current_contract_source_cache_and_toolchain(self):
+        self.assertEqual({name for name in self.current["jobs"] if self.preparations(name)}, set(self.sdk_jobs))
+        for name in self.sdk_jobs:
+            with self.subTest(job=name):
+                steps = self.current["jobs"][name]["steps"]
+                preparation = self.preparations(name)
+                self.assertEqual(len(preparation), 1)
+                host = [i for i, row in enumerate(steps) if row.get("uses") == "actions/checkout@v4"
+                        and not row.get("with", {}).get("repository")]
+                sources = [i for i, row in enumerate(steps)
+                           if row.get("with", {}).get("repository") == "davidpovarsky/hanlin-ai"]
+                selectors = [i for i, row in enumerate(steps) if SELECTOR in row.get("run", "")]
+                self.assertEqual(len(host), 1)
+                self.assertEqual(len(sources), 1)
+                self.assertEqual(len(selectors), 1)
+                self.assertLess(host[0], selectors[0])
+                self.assertLess(selectors[0], sources[0])
+                self.assertLess(sources[0], steps.index(preparation[0]))
+                checkout = steps[sources[0]]
+                self.assertEqual(checkout["uses"], "actions/checkout@v4")
+                self.assertEqual(checkout["with"], {
+                    "repository": "davidpovarsky/hanlin-ai", "ref": "${{ env.HANLIN_SDK_SHA }}",
+                    "path": ".build/ci/hanlin-original-source", "persist-credentials": "false"})
+                script = preparation[0]["run"]
+                self.assertTrue(script.startswith(
+                    'test "$(git rev-parse HEAD:Vendor/HanlinSDK)" = "$HANLIN_SDK_SHA"\n'))
+                self.assertIn('test "$(git -C .build/ci/hanlin-original-source rev-parse HEAD)" = "$HANLIN_SDK_SHA"', script)
+                command = script[script.index("python3 Scripts/CI/prepare-hanlin-sdk.py"):].replace("\\\n", " ")
+                arguments = shlex.split(command)
+                self.assertEqual(arguments[:2], ["python3", "Scripts/CI/prepare-hanlin-sdk.py"])
+                self.assertEqual(len(arguments[2:]) % 2, 0)
+                options = dict(zip(arguments[2::2], arguments[3::2]))
+                self.assertEqual(len(options) * 2, len(arguments[2:]))
+                self.assertEqual(options, {
+                    "--mode": "application-v1", "--application-contract": "package-graph-sdk15-v1",
+                    "--sha": "$HANLIN_SDK_SHA",
+                    "--source-repository": "$GITHUB_WORKSPACE/.build/ci/hanlin-original-source",
+                    "--source-cache": "$GITHUB_WORKSPACE/.build/ci/hanlin-original-source",
+                    "--native-cache": "$RUNNER_TEMP/hanlin-native-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT-$GITHUB_JOB",
+                    "--output": "build/logs/hanlin-sdk-source.json"})
 
     def test_all_other_original_steps_conditions_and_timeouts_are_exact(self):
         self.assertEqual(set(self.current["jobs"]), set(self.before["jobs"]))
-        def without_selection(steps):
-            return [row for row in steps if row.get("id") not in {"xcode", "cache-inputs"}
-                    and "select-xcode-26.sh" not in row.get("run", "")
-                    and "select-runtime27-toolchain.py" not in row.get("run", "")]
         for name, original in self.before["jobs"].items():
             with self.subTest(job=name):
                 current = self.current["jobs"][name]
-                self.assertEqual({k: v for k, v in current.items() if k not in {"steps", "runs-on"}},
-                                 {k: v for k, v in original.items() if k not in {"steps", "runs-on"}})
-                if name not in self.apple:
-                    self.assertEqual(current["runs-on"], original["runs-on"])
-                self.assertEqual(without_selection(current["steps"]), without_selection(original["steps"]))
+                self.assertEqual({key: value for key, value in current.items() if key != "steps"},
+                                 {key: value for key, value in original.items() if key != "steps"})
+                if name not in self.sdk_jobs:
+                    self.assertEqual(current["steps"], original["steps"])
+                    continue
+                def retained(steps):
+                    return [row for row in steps if "prepare-hanlin-sdk.py" not in row.get("run", "")
+                            and SELECTOR not in row.get("run", "")
+                            and row.get("with", {}).get("repository") != "davidpovarsky/hanlin-ai"]
+                self.assertEqual(retained(current["steps"]), retained(original["steps"]))
+                original_selection = [row for row in original["steps"] if SELECTOR in row.get("run", "")]
+                current_selection = [row for row in current["steps"] if SELECTOR in row.get("run", "")]
+                self.assertEqual(current_selection, original_selection)
+
+    def test_only_empty_git_placeholder_is_removed(self):
+        programs = [self.placeholder_program(name) for name in self.sdk_jobs]
+        self.assertTrue(all(program == programs[0] for program in programs))
+        for existing in (False, True):
+            with self.subTest(existing=existing), tempfile.TemporaryDirectory(prefix="hanlin-empty-ci-") as temporary:
+                root = Path(temporary)
+                destination = root / "Vendor/HanlinSDK"
+                if existing:
+                    destination.mkdir(parents=True)
+                command = subprocess.run([sys.executable, "-c", programs[0]], cwd=root,
+                                         capture_output=True, text=True)
+                self.assertEqual(command.returncode, 0, command.stderr)
+                self.assertFalse(os.path.lexists(destination))
+
+    def test_existing_files_directories_and_links_are_preserved(self):
+        program = self.placeholder_program(self.sdk_jobs[0])
+        for kind in ("directory", "file", "link", "dangling-link", "linked-parent"):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory(prefix="hanlin-occupied-ci-") as temporary:
+                root = Path(temporary)
+                destination = root / "Vendor/HanlinSDK"
+                outside = root / "protected"
+                outside.mkdir()
+                sentinel = outside / "keep"
+                sentinel.write_bytes(b"original external data")
+                if kind == "linked-parent":
+                    (outside / "HanlinSDK").mkdir()
+                    (root / "Vendor").symlink_to(outside, target_is_directory=True)
+                else:
+                    destination.parent.mkdir()
+                    if kind == "directory":
+                        destination.mkdir()
+                        (destination / "original").write_bytes(b"existing SDK installation")
+                    elif kind == "file":
+                        destination.write_bytes(b"existing SDK path")
+                    else:
+                        destination.symlink_to(outside if kind == "link" else root / "absent",
+                                               target_is_directory=True)
+                before = {str(p.relative_to(root)): p.read_bytes() for p in root.rglob("*")
+                          if p.is_file() and not p.is_symlink()}
+                command = subprocess.run([sys.executable, "-c", program], cwd=root,
+                                         capture_output=True, text=True)
+                self.assertNotEqual(command.returncode, 0)
+                self.assertTrue(os.path.lexists(destination) or kind == "linked-parent")
+                self.assertEqual(sentinel.read_bytes(), b"original external data")
+                after = {str(p.relative_to(root)): p.read_bytes() for p in root.rglob("*")
+                         if p.is_file() and not p.is_symlink()}
+                self.assertEqual(after, before)
+                if kind == "linked-parent":
+                    self.assertTrue((outside / "HanlinSDK").is_dir())
 
 class Result(unittest.TextTestResult):
     def __init__(self, *args, **kwargs):

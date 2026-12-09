@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/Scripts/CI/prepare-hanlin-sdk.py", line 113, in <module>
+    main()
+  File "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/Scripts/CI/prepare-hanlin-sdk.py", line 92, in main
+    proof = prepare_application(ROOT, args.sha, source=args.source_repository,
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/Scripts/CI/hanlin_application_source.py", line 940, in prepare_application
+    require(pin == contract["revision"], "Explicit SHA differs from the committed application contract")
+  File "/Users/m1/builds/otz-normal-sdk-ci-05536079/source/Scripts/CI/hanlin_application_source.py", line 108, in require
+    raise ValueError(message)
+ValueError: Explicit SHA differs from the committed application contract

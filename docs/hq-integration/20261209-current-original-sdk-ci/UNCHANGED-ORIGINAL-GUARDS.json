@@ -1,0 +1,19 @@
+{
+  "original": [
+    {
+      "path": "Scripts/CI/prepare-hanlin-sdk.py",
+      "sha256": "e5189fe2b61b63ebcc74edf9ccafb90018571d1cf60aec4267d084c3fc71563d"
+    },
+    {
+      "path": "Scripts/CI/hanlin_application_source.py",
+      "sha256": "b69f3515e4ef47e9e83294d9e83f571cb9e1f60b9d9f69d83298f0a05c29f0a0"
+    },
+    {
+      "path": "Scripts/CI/hanlin-application-sdk15.inputs.json",
+      "sha256": "c5fed3fce2c0f3b5c2beda6aade8bac7eb53d0d88b99673be374d94e28834220"
+    }
+  ],
+  "allOtherOriginalTestBodiesByteIdentical": true,
+  "nativeExecuted": false,
+  "sdkMaterialized": false
+}
