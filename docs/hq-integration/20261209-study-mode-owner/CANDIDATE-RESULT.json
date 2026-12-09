@@ -1,0 +1,296 @@
+{
+  "assertions": 140,
+  "boundary": "Reader publication and availability",
+  "cases": [
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.current",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.latest_preferences",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.same_work_new_section",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "menu.work_changed",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "menu.backend_changed",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "menu.identity_removed",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "menu.identity_appeared",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.no_work_unchanged",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.fresh_after_work_change",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.independent_reader",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "menu.unavailable_mode",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.unavailable_book",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "menu.already_selected",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "menu.stale_book_mode",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.current",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.latest_preferences",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.same_work_new_section",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "picker.work_changed",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "picker.backend_changed",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "picker.identity_removed",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "picker.identity_appeared",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.no_work_unchanged",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.fresh_after_work_change",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.independent_reader",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "picker.unavailable_mode",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.unavailable_book",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "picker.already_selected",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "picker.stale_book_mode",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    }
+  ],
+  "compile_returncode": 0,
+  "executable_sha256": "7f4f0942f2553ceccacc9101aa250df17be65ae375eee2a5bb6988be4b6e921f",
+  "failed": 0,
+  "finished_at": "2026-12-09T14:42:09.436102+00:00",
+  "full_application_acceptance": false,
+  "native_framework": "SwiftUI.Binding",
+  "passed": 28,
+  "rendered_options": "NOT_RUN",
+  "runtime_returncode": 0,
+  "source": {
+    "boundaries": [
+      "Reader publication, availability, and setter receiver"
+    ],
+    "compiler": {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "sha256": "020a521df9efc127b6817a2ed2f1560155108f0a0ead1ee1fa98147f5944eb4f"
+    },
+    "fixture_sha256": "66f521109898cd4e7f7d8eab26eb8c9612c60187db366dd2c44b26804ee2fb17",
+    "full_application_acceptance": false,
+    "generated": {
+      "CanonicalIdentity.swift": {
+        "bytes": 2945,
+        "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d"
+      },
+      "OriginalBindingControls.swift": {
+        "bytes": 7888,
+        "sha256": "074e02ae9e9d53e590f149ed6549574d0cc885cbaff39aae71d53d57af0fb186"
+      },
+      "OriginalPreferences.swift": {
+        "bytes": 11604,
+        "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+      }
+    },
+    "identity_prefix_sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d",
+    "mode_fragment_sha256": {
+      "/*__ORIGINAL_MENU_ACTION__*/": "8562122216bc56f7416ea679ca3f6e8d2ffb086b7ed74d1e43ab80d300d0c276",
+      "/*__ORIGINAL_MENU_CAPTURE__*/": "ebdde8bb9a666dbc666d1344c665bc3e0a671c2bede37b1364f8fc7d2e6d2a93",
+      "/*__ORIGINAL_MODE_BINDING__*/": "1f699cb17ab2b87dd49c24533a7bf14360f5af67a64cff706267e15e0332c1b5",
+      "/*__ORIGINAL_MODE_METHODS__*/": "366f7db3cdfd255305e28c25e52b4a6085716923c177352aefd582907423a49c",
+      "/*__ORIGINAL_OPTIONS_CAPTURE__*/": "9aec84a97f24810f835f0aaf3dc4b852c1f20e926a6b6d789ce2933ca987d25f"
+    },
+    "native_framework": "SwiftUI.Binding",
+    "original_mode_methods_and_actions_changed": false,
+    "projection_inverse_exact": true,
+    "rendered_options": "NOT_RUN",
+    "runner_sha256": "7ff61f760b13d4789d52668ab727fb891562355b1dac846e45281b51f57e0b7e",
+    "source_ref": "4dcb7342e19094bb0bfbf6675631ca2722c8f72e",
+    "sources": {
+      "Source/LibraryBackend/LibraryBackendModels.swift": {
+        "bytes": 32908,
+        "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+      },
+      "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift": {
+        "bytes": 10347,
+        "sha256": "d1638e667fbf32cb5393f57f3196424fb1e3df3334de60df6557592415da4ba8"
+      },
+      "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift": {
+        "bytes": 11604,
+        "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+      }
+    },
+    "toolchain_sha256": "012a7dcb3f342fdec32055325d849742a4b41fc5fd5edc5b007b054277794589"
+  },
+  "started_at": "2026-12-09T14:42:08.174616+00:00",
+  "status": "PASS",
+  "total": 28
+}

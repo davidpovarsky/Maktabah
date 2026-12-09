@@ -1,0 +1,336 @@
+{
+  "assertions": 140,
+  "boundary": "Reader publication and availability",
+  "cases": [
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.current",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.latest_preferences",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.same_work_new_section",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.work_changed",
+      "expected_writes": 0,
+      "failures": [
+        "Complete preferences preserve ownership and original mode policy",
+        "Stale, unavailable and redundant writes remain absent",
+        "Getter observes accepted current mode"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.backend_changed",
+      "expected_writes": 0,
+      "failures": [
+        "Complete preferences preserve ownership and original mode policy",
+        "Stale, unavailable and redundant writes remain absent",
+        "Getter observes accepted current mode"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.identity_removed",
+      "expected_writes": 0,
+      "failures": [
+        "Complete preferences preserve ownership and original mode policy",
+        "Stale, unavailable and redundant writes remain absent",
+        "Getter observes accepted current mode"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.identity_appeared",
+      "expected_writes": 0,
+      "failures": [
+        "Complete preferences preserve ownership and original mode policy",
+        "Stale, unavailable and redundant writes remain absent",
+        "Getter observes accepted current mode"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.no_work_unchanged",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.fresh_after_work_change",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.independent_reader",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "menu.unavailable_mode",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.unavailable_book",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "menu.already_selected",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "menu.stale_book_mode",
+      "expected_writes": 0,
+      "failures": [
+        "Complete preferences preserve ownership and original mode policy",
+        "Stale, unavailable and redundant writes remain absent",
+        "Getter observes accepted current mode"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.current",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.latest_preferences",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.same_work_new_section",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.work_changed",
+      "expected_writes": 0,
+      "failures": [
+        "Complete preferences preserve ownership and original mode policy",
+        "Stale, unavailable and redundant writes remain absent",
+        "Getter observes accepted current mode"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.backend_changed",
+      "expected_writes": 0,
+      "failures": [
+        "Complete preferences preserve ownership and original mode policy",
+        "Stale, unavailable and redundant writes remain absent",
+        "Getter observes accepted current mode"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.identity_removed",
+      "expected_writes": 0,
+      "failures": [
+        "Complete preferences preserve ownership and original mode policy",
+        "Stale, unavailable and redundant writes remain absent",
+        "Getter observes accepted current mode"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.identity_appeared",
+      "expected_writes": 0,
+      "failures": [
+        "Complete preferences preserve ownership and original mode policy",
+        "Stale, unavailable and redundant writes remain absent",
+        "Getter observes accepted current mode"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.no_work_unchanged",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.fresh_after_work_change",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.independent_reader",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "picker.unavailable_mode",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.unavailable_book",
+      "expected_writes": 1,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 0,
+      "assertions": 5,
+      "case": "picker.already_selected",
+      "expected_writes": 0,
+      "failures": [],
+      "status": "PASS"
+    },
+    {
+      "actual_writes": 1,
+      "assertions": 5,
+      "case": "picker.stale_book_mode",
+      "expected_writes": 0,
+      "failures": [
+        "Complete preferences preserve ownership and original mode policy",
+        "Stale, unavailable and redundant writes remain absent",
+        "Getter observes accepted current mode"
+      ],
+      "status": "FAIL"
+    }
+  ],
+  "compile_returncode": 0,
+  "executable_sha256": "85a138bcf353011fcda47cd4fdb6f9578b22501d87d22e7dd3ddf33e031d222d",
+  "failed": 10,
+  "finished_at": "2026-12-09T14:41:03.335472+00:00",
+  "full_application_acceptance": false,
+  "native_framework": "SwiftUI.Binding",
+  "passed": 18,
+  "rendered_options": "NOT_RUN",
+  "runtime_returncode": 1,
+  "source": {
+    "boundaries": [
+      "Reader publication, availability, and setter receiver"
+    ],
+    "compiler": {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "sha256": "020a521df9efc127b6817a2ed2f1560155108f0a0ead1ee1fa98147f5944eb4f"
+    },
+    "fixture_sha256": "66f521109898cd4e7f7d8eab26eb8c9612c60187db366dd2c44b26804ee2fb17",
+    "full_application_acceptance": false,
+    "generated": {
+      "CanonicalIdentity.swift": {
+        "bytes": 2945,
+        "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d"
+      },
+      "OriginalBindingControls.swift": {
+        "bytes": 7471,
+        "sha256": "149b4c66ab5473bb016c373dc6635c174d53c7065143b8a4ed1ddfc9ed6b1597"
+      },
+      "OriginalPreferences.swift": {
+        "bytes": 11604,
+        "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+      }
+    },
+    "identity_prefix_sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d",
+    "mode_fragment_sha256": {
+      "/*__ORIGINAL_MENU_ACTION__*/": "3d1763968364da09ae6db760168fadbeb96b5555c906c19ed44d47b190420fce",
+      "/*__ORIGINAL_MENU_CAPTURE__*/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/*__ORIGINAL_MODE_BINDING__*/": "fc4d4936e15fdc57b9b8270beb4513a490311518b66e443b86c50d83980f61bf",
+      "/*__ORIGINAL_MODE_METHODS__*/": "5d352e1c542b04a00b02adc40a3c67c9509a0ee184641cd6577a1b868e84f095",
+      "/*__ORIGINAL_OPTIONS_CAPTURE__*/": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native_framework": "SwiftUI.Binding",
+    "original_mode_methods_and_actions_changed": false,
+    "projection_inverse_exact": true,
+    "rendered_options": "NOT_RUN",
+    "runner_sha256": "7ff61f760b13d4789d52668ab727fb891562355b1dac846e45281b51f57e0b7e",
+    "source_ref": "4dcb7342e19094bb0bfbf6675631ca2722c8f72e",
+    "sources": {
+      "Source/LibraryBackend/LibraryBackendModels.swift": {
+        "bytes": 32908,
+        "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+      },
+      "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift": {
+        "bytes": 9930,
+        "sha256": "533a4a338b5e71a9eca64dd0eac58a89354befd455bf8d481f9ce4b21ebc893f"
+      },
+      "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift": {
+        "bytes": 11604,
+        "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+      }
+    },
+    "toolchain_sha256": "012a7dcb3f342fdec32055325d849742a4b41fc5fd5edc5b007b054277794589"
+  },
+  "started_at": "2026-12-09T14:40:27.537459+00:00",
+  "status": "FAIL",
+  "total": 28
+}
