@@ -1,0 +1,20 @@
+{
+  "agent": "agent-c3d94d7ca8294af6924a8b4cb0199d79",
+  "at": "2026-12-09T19:50:41.660420+00:00",
+  "base": "3feda96a214104d7cec345e85f2d075f73aa718b",
+  "branch": "otz/bootstrap-sidecar-recovery-05536079",
+  "http_requests": 0,
+  "mac_compilers": 0,
+  "object_custody": {
+    "alternate": "/Users/m1/builds/otz-integration-release-git-82e3b3e5/source/.git/objects",
+    "retain_until_published_independent_custody": true,
+    "shared_clone_donor": "/Users/m1/builds/otz-final-release-integration-492f9042/source"
+  },
+  "parent_conversation": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "product_files_changed": 0,
+  "run": "chat-cfa0e61fc8c14a598e98e4bec6d7f1fe",
+  "source_scope": "Original OtzariaDatabaseDownloader metadata load/retry path only; no HTTP, source release/identity, installation, index, SDK or active native roots modified.",
+  "status": "SOURCE_FIXTURE_PREPARATION_ONLY",
+  "swift_cases_executed": 0,
+  "task": "1219682272017128"
+}
