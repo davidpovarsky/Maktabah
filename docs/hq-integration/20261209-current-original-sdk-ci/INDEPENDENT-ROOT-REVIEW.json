@@ -1,0 +1,25 @@
+{
+  "at": "2026-12-09T14:08Z",
+  "conversation_id": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "decision": "ACCEPTED_SOURCE_AND_CONTRACT_SCOPE",
+  "findings": [
+    "No blocking source finding; all3 existing SDK consumers use immutable original284b pin and package-graph-sdk15-v1 with unchanged installer.",
+    "Installed Xcode/runtime selector moved before actual SDK materialization; original source checkout is exact SHA, checked against host gitlink and explicit source/cache.",
+    "Only empty regular Vendor/HanlinSDK Git placeholder may be removed; occupied paths and linked parent/destination rejected. Actual small program preserves supplied data in counterexamples.",
+    "Existing permissions/triggers/runner labels/conditions/timeouts/unrelated steps and acceptance remain exact against genuine addc source.",
+    "Original source repo davidpovarsky/hanlin-ai independently verified PUBLIC via authenticated gh read; cross-repo default token checkout therefore does not introduce private-repo scope requirement.",
+    "Evidence accurately distinguishes WorkflowContract8/8 and actual contract-only38source/26manifest/15products plus stale-pin rejection from unexecuted SDK installation/native/CI."
+  ],
+  "limitations": [
+    "No GitHub workflow dispatch, installation or full native run certified.",
+    "Original shared self-hosted runner capacity/ownership must be coordinated before future actual workflow execution.",
+    "Not part of current first-release carrier."
+  ],
+  "result_sha256": "cd32205a89019a262bcbd26d636b8a0babdcc21ad94bf4d8b068e06a62ed752c",
+  "reviewer": "/root",
+  "schema": 1,
+  "scope": "Independent exact workflow/test diff, original-control receipts and current repository visibility",
+  "source": "afde5a2e7a1d59b44cbf87ac007d19da847569ca",
+  "test_sha256": "a226d13da74767ca6e12f5643f86bc3688a9a5da70064bc5ff9d4234b1d66224",
+  "workflow_sha256": "64becb50ee8f5c146cebd58752f29a83e65f9ac4351b235424a106454143825b"
+}

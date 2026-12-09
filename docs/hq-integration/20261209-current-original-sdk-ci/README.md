@@ -35,3 +35,8 @@ These are source/workflow contracts and a real original source-only admission. N
 
 Worktree: /Users/m1/builds/otz-normal-sdk-ci-05536079/source
 Branch: otz/current-original-sdk-ci-05536079
+
+
+## Independent source review
+
+ROOT reviewed the exact source and original executed evidence and accepted only the isolated source/component scope. The immutable decision and explicit remaining native/product limitations are retained in INDEPENDENT-ROOT-REVIEW.json (SHA-256 6aeff436f90231da468588352c0c75377dfac9d791d9a7548a3b925ad8b18bc1). No implementation or test bytes changed for this evidence-only checkpoint.
