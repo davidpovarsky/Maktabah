@@ -69,7 +69,7 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory, AnnotationEdi
                     },
                     discardOriginalDraft: { try model.close(discardingDraft: true) }) {
                         NotebookAnnotationEditorView(model: model,
-                            retainsModelWhenHidden: request.mode != .fullScreen)
+                            retainsModelWhenHidden: true)
                     }
             } catch {
                 lifetime.retire()
@@ -94,7 +94,7 @@ struct NotebookAnnotationViewFactory: AnnotationEditorViewFactory, AnnotationEdi
                 },
                 discardOriginalDraft: { try model.close(discardingDraft: true) }) {
                     NotebookAnnotationEditorView(model: model,
-                        retainsModelWhenHidden: request.mode != .fullScreen)
+                        retainsModelWhenHidden: true)
                 }
         } catch {
             lifetime.retire()
@@ -211,7 +211,7 @@ private struct NotebookAnnotationPlainDraftFactory: AnnotationEditorDraftFactory
                         || opened.storage.committedWithoutDelivery != nil
                 }, discardOriginalDraft: { try opened.close(discardingDraft: true) }) {
                     NotebookAnnotationEditorView(model: opened,
-                        retainsModelWhenHidden: request.mode != .fullScreen)
+                        retainsModelWhenHidden: true)
                 }
             return NotebookAnnotationRestoredDraftSession(key: key, model: opened, presentation: presentation)
         } catch {

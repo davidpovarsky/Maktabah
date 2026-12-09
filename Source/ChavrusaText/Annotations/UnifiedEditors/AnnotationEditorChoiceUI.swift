@@ -139,7 +139,7 @@ private struct AnnotationOriginalPinkhaViewFactory: AnnotationEditorViewFactory 
                 guard model.close(discardingChanges: true) else { throw AnnotationEditorSwitchError.busy }
             }) {
                 AnnotationOriginalEditorProductionView(model: model,
-                    retainsModelWhenHidden: request.mode != .fullScreen)
+                    retainsModelWhenHidden: true)
             }
     }
 }
@@ -358,7 +358,7 @@ struct AnnotationEditorChoiceRow: View {
             let presentation = try factory.makePresentation(for: request)
             var delivered = false
             defer { if !delivered { presentation.abandonBeforePresentation() } }
-            if presentationMode != .fullScreen && presenter?.canPresent != true {
+            if presenter?.canPresent != true {
                 throw AnnotationEditorSwitchError.unavailable
             }
             // Publishing a manual preference also changes the task identity.
@@ -367,8 +367,8 @@ struct AnnotationEditorChoiceRow: View {
             if rememberForNote, let scope { try preferences.setEditor(editor, for: scope) }
             message = nil
             if presentation.mode == .fullScreen {
-                // Keep the existing full-screen sheet's lifecycle unchanged.
-                present(presentation.content)
+                guard let presenter else { throw AnnotationEditorSwitchError.unavailable }
+                try presenter.presentFullScreen(presentation, deliver: present)
             } else {
                 guard let presenter else { throw AnnotationEditorSwitchError.unavailable }
                 try presenter.present(presentation)
@@ -423,7 +423,7 @@ struct AnnotationEditorChoiceRow: View {
                     }
                     try capturedRequest.requireCurrentOwner()
                     let presentation = restored.presentation
-                    if presentation.mode != .fullScreen && presenter?.canPresent != true {
+                    if presenter?.canPresent != true {
                         throw AnnotationEditorSwitchError.unavailable
                     }
                     if rememberForNote, let capturedScope {
@@ -432,8 +432,10 @@ struct AnnotationEditorChoiceRow: View {
                     // Everything that can reject the handoff precedes native
                     // admission. There is no suspension after this point.
                     if presentation.mode == .fullScreen {
-                        guard let admitSavedPlainDraft else { throw AnnotationEditorSwitchError.unavailable }
-                        try admitSavedPlainDraft(presentation.content)
+                        guard let presenter, let admitSavedPlainDraft else {
+                            throw AnnotationEditorSwitchError.unavailable
+                        }
+                        try presenter.presentFullScreen(presentation, deliver: admitSavedPlainDraft)
                     } else {
                         guard let presenter else { throw AnnotationEditorSwitchError.unavailable }
                         try presenter.present(presentation)

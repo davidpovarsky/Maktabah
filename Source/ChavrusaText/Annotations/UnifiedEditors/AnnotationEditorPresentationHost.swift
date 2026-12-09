@@ -39,6 +39,7 @@ final class AnnotationEditorHostedPresentation: Identifiable {
     @ObservationIgnored private let discardOriginalDraft: @MainActor () throws -> Void
     @ObservationIgnored private var subscription: StudyWorkspaceMappingSubscription?
     @ObservationIgnored private var admitted = false
+    @ObservationIgnored private var openingBegan = false
     @ObservationIgnored var onOriginalClose: (@MainActor () -> Void)?
 
     init<Content: View>(editor: AnnotationEditorKind, request: AnnotationEditorViewRequest,
@@ -83,7 +84,7 @@ final class AnnotationEditorHostedPresentation: Identifiable {
     }
 
     /// Subscribe before rechecking, without an await or an ownership gap.
-    func admit() throws {
+    func admit(beginOpening: Bool = true) throws {
         guard !admitted else { throw AnnotationEditorSwitchError.unavailable }
         subscription = owner.source.subscribeInvalidation(owner: self) { presentation, _ in
             // The original storage/source lifetimes fence writes independently.
@@ -94,10 +95,28 @@ final class AnnotationEditorHostedPresentation: Identifiable {
         do { try requireCurrentOwner() }
         catch { subscription?.cancel(); subscription = nil; throw error }
         admitted = true
+        if beginOpening { beginAdmittedOpening() }
+    }
+
+    fileprivate func beginAdmittedOpening() {
+        guard admitted, !isClosed, !openingBegan else { return }
+        openingBegan = true
+        // Native delivery may synchronously publish an owner change. Keep the
+        // delivered draft in custody without opening a now-unavailable source.
+        guard mayRenderOriginalContent else { return }
         // The retained model owns this unstructured opening task. SwiftUI may
         // cancel a view's .task when an inspector/window is hidden; that must
         // not permanently strand a still-retained original editor in opening.
         beginRetainedOpening()
+    }
+
+    /// A synchronous native callback may refuse before retaining its modal.
+    /// No original opening has begun, so release only this undelivered model.
+    /// This is never used for a hidden editor or an admitted canonical save.
+    fileprivate func abandonUndeliveredAdmission() {
+        guard admitted, !openingBegan, !isClosed else { return }
+        retireUnopened()
+        originalEditorDidClose()
     }
 
     func appeared() {
@@ -164,9 +183,10 @@ final class AnnotationEditorWindowRegistry {
         presentations[id]
     }
 
-    fileprivate func retainAdmitted(_ presentation: AnnotationEditorHostedPresentation) throws {
+    fileprivate func retainAdmitted(_ presentation: AnnotationEditorHostedPresentation,
+                                    beginOpening: Bool = true) throws {
         guard presentations[presentation.id] == nil else { throw AnnotationEditorSwitchError.unavailable }
-        try presentation.admit()
+        try presentation.admit(beginOpening: beginOpening)
         // No suspension separates original-owner admission and retained custody.
         presentations[presentation.id] = presentation
     }
@@ -183,16 +203,38 @@ final class AnnotationEditorWindowRegistry {
 final class AnnotationEditorScenePresenter {
     private(set) var presentation: AnnotationEditorHostedPresentation?
     var isSidebarPresented = false
+    var isFullScreenPresented = false
     @ObservationIgnored private var sourceScene: String?
 
     var canPresent: Bool { presentation == nil }
 
     func present(_ next: AnnotationEditorHostedPresentation) throws {
-        guard canPresent, next.mode != .fullScreen else { throw AnnotationEditorSwitchError.unavailable }
+        guard next.mode != .fullScreen else { throw AnnotationEditorSwitchError.unavailable }
+        try retain(next)
+    }
+
+    /// The original quick sheet owns native delivery. Admission and custody
+    /// precede that synchronous callback; opening starts only after it accepts.
+    func presentFullScreen(_ next: AnnotationEditorHostedPresentation,
+                           deliver: @MainActor (AnyView) throws -> Void) throws {
+        guard next.mode == .fullScreen else { throw AnnotationEditorSwitchError.unavailable }
+        try retain(next, beginOpening: false)
+        do {
+            try deliver(AnyView(AnnotationRetainedEditorContent(presentation: next)))
+        } catch {
+            next.abandonUndeliveredAdmission()
+            throw error
+        }
+        next.beginAdmittedOpening()
+    }
+
+    private func retain(_ next: AnnotationEditorHostedPresentation,
+                        beginOpening: Bool = true) throws {
+        guard canPresent else { throw AnnotationEditorSwitchError.unavailable }
         if let sourceScene, !sourceScene.utf8.elementsEqual(next.sourceScene.utf8) {
             throw AnnotationEditorSwitchError.wrongIdentity
         }
-        try AnnotationEditorWindowRegistry.shared.retainAdmitted(next)
+        try AnnotationEditorWindowRegistry.shared.retainAdmitted(next, beginOpening: beginOpening)
         sourceScene = next.sourceScene
         presentation = next
         next.onOriginalClose = { [weak self, weak next] in
@@ -200,6 +242,7 @@ final class AnnotationEditorScenePresenter {
             AnnotationEditorWindowRegistry.shared.releaseClosed(next)
             guard let self, self.presentation === next else { return }
             self.isSidebarPresented = false
+            self.isFullScreenPresented = false
             self.presentation = nil
             self.sourceScene = nil
         }
@@ -212,6 +255,14 @@ final class AnnotationEditorScenePresenter {
         }
         try presentation.requireCurrentOwner()
         isSidebarPresented = true
+    }
+
+    func resumeFullScreen() throws {
+        guard let presentation, presentation.mode == .fullScreen else {
+            throw AnnotationEditorSwitchError.unavailable
+        }
+        try presentation.requireCurrentOwner()
+        isFullScreenPresented = true
     }
 }
 
@@ -284,9 +335,20 @@ private struct AnnotationUnavailableEditorCloseAction: View {
 
 @MainActor
 private struct AnnotationRetainedEditorContent: View {
+    @Environment(\.dismiss) private var dismiss
     let presentation: AnnotationEditorHostedPresentation
-    let closeContainer: @MainActor () -> Void
-    let hideContainer: @MainActor () -> Void
+    var closeContainer: (@MainActor () -> Void)? = nil
+    var hideContainer: (@MainActor () -> Void)? = nil
+
+    private func close() {
+        if let closeContainer { closeContainer() }
+        else { dismiss() }
+    }
+
+    private func hide() {
+        if let hideContainer { hideContainer() }
+        else { dismiss() }
+    }
 
     var body: some View {
         Group {
@@ -294,7 +356,7 @@ private struct AnnotationRetainedEditorContent: View {
                 presentation.content
                     .environment(\.annotationRetainedEditorClose, {
                         presentation.originalEditorDidClose()
-                        closeContainer()
+                        close()
                     })
             } else {
                 ContentUnavailableView {
@@ -306,7 +368,7 @@ private struct AnnotationRetainedEditorContent: View {
                          tableName: "UnifiedAnnotationEditors")
                 } actions: {
                     AnnotationUnavailableEditorCloseAction(presentation: presentation,
-                                                           closeContainer: closeContainer)
+                                                           closeContainer: close)
                 }
                 .accessibilityIdentifier("annotation-editor-owner-unavailable")
             }
@@ -315,7 +377,7 @@ private struct AnnotationRetainedEditorContent: View {
         // A programmatic hide still retains it in the original scene/registry.
         .interactiveDismissDisabled(true)
         .safeAreaInset(edge: .bottom, spacing: 0) {
-            Button(action: hideContainer) {
+            Button(action: hide) {
                 Label {
                     Text("Hide editor", tableName: "UnifiedAnnotationEditors")
                 } icon: { Image(systemName: "rectangle.compress.vertical") }
@@ -349,6 +411,12 @@ private struct AnnotationEditorPresentationHost: ViewModifier {
                         .accessibilityIdentifier("annotation-editor-sidebar")
                 }
             }
+            .fullScreenCover(isPresented: $presenter.isFullScreenPresented) {
+                if let presentation = presenter.presentation, presentation.mode == .fullScreen {
+                    AnnotationRetainedEditorContent(presentation: presentation)
+                        .accessibilityIdentifier("annotation-editor-full-screen")
+                }
+            }
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if let presentation = presenter.presentation, !presentation.isClosed,
                    (presentation.mode == .window || !presenter.isSidebarPresented) {
@@ -358,6 +426,8 @@ private struct AnnotationEditorPresentationHost: ViewModifier {
                                 try presentation.requireCurrentOwner()
                                 if presentation.mode == .window {
                                     openWindow(id: AnnotationEditorDetachedWindow.sceneID, value: presentation.id)
+                                } else if presentation.mode == .fullScreen {
+                                    try presenter.resumeFullScreen()
                                 } else { try presenter.resumeSidebar() }
                             } catch { resumeFailed = true }
                         } label: {
