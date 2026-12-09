@@ -1,0 +1,443 @@
+{
+  "annotation_factory": "explicit entry-observation boundary; not persistence acceptance",
+  "boundary_inputs": {
+    "Tests/HQ/system-integration/spotlight-reading/ReadingActionPublicationBoundary.swift": "697dab247a29d6a9ba869e5fb1ffaa4c8ce71f60073e185192d8bf786b45087e",
+    "Tests/HQ/system-integration/spotlight-reading/ReadingActualFacadeComposition.swift": "f5e9bcae444f6d7eafb6825b5c6eafbab2359caaf031fe395b2927bee5234ba8",
+    "Tests/HQ/system-integration/spotlight-reading/ReadingSourceBoundary.swift": "2ebe6263610c1b410f5f9fa9313726bf856f186b152df3b8ef79f55a316c4735",
+    "Tests/HQ/system-integration/writes/NoteSourceIdentityAcceptance.swift": "9d9807b4862a960cf163f5b524ea4037affd4261fb94729600c0d4c93031deba",
+    "Tests/HQ/system-integration/writes/NoteSourceIdentityBoundary.swift": "ea1ca5a20d176c4569fda7dee4306487dd8825c2dcdbbc35f21e0ddd8bf804e9"
+  },
+  "commands": [
+    {
+      "command": [
+        "xcrun",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-D",
+        "MAKTABAH_EXTENSION",
+        "-target",
+        "arm64-apple-macos15.0",
+        "-I",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Products/Debug",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/ModuleCache",
+        "-import-objc-header",
+        "/opt/homebrew/include/zstd.h",
+        "-L",
+        "/opt/homebrew/lib",
+        "-lzstd",
+        "-o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/note-source-identity",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/LibraryBackend/LibraryBackendModels.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/LibraryBackend/LibraryTextSectionWindow.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Sefaria/Domain/SefariaModels.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Sefaria/Offline/SefariaExportModels.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Sefaria/Reading/SefariaHybridCatalogStore.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Core/Database/SQLiteDatabase.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Core/TextProcessing/StringInterner.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Core/TextProcessing/String+Arabic.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Features/Library/Models/BooksData.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Features/Reader/Models/TOC.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Core/OtzariaSQLiteError.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Core/String+OtzariaText.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Data/OtzariaSchema.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Domain/OtzariaModels.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Reading/OtzariaLineAnchor.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Reading/OtzariaReadingUnit.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Reading/OtzariaReadingUnitService.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/OriginalBookTextDependency.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/OriginalProviderMethods.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/OriginalSearchIdentity.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/OriginalInspectorMapper.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/OriginalReadingUnitSideCache.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/ReadingSourceBoundary.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/PlatformBoundary.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/ActualPublicIdentityFacade.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/ReadingActualFacadeComposition.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/ReadingActionPublicationBoundary.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/OriginalNotePreparation.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahUserDataWriteError.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/NoteSourceIdentityBoundary.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/NoteSourceIdentityAcceptance.swift",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionBackendArgumentTarget.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionCommentary.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionDeadline.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionExecutionContext.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionExecutor.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionJSON.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionNativeUIFailure.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionNavigationAuthority.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionNavigationContinuation.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionNoteDraft.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionOccurrenceCount.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionOfflinePackages.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionPolicy.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionPorts.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionReferences.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionRegistry.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionRequest.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSchemaValidator.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearch.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearchArgumentMapping.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearchContinuation.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearchContinuationAuthority.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearchResults.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearchSemantics.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSemanticJourneys.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSourceTextContribution.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionUserDataMutation.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionUserDataMutationRunner.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionValidation.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionWireCodec.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/BackendSemanticProfile.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/CatalogActionResolver+SourceSections.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/CatalogActionResolver.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/EmbeddedActionResponseProof.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/resource_bundle_accessor.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/MaktabahBackgroundCore.build/Debug/MaktabahBackgroundCore-t.build/Objects-normal/arm64/BackgroundActionFailure+Localization.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/MaktabahBackgroundCore.build/Debug/MaktabahBackgroundCore-t.build/Objects-normal/arm64/BackgroundActionSession.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/MaktabahBackgroundCore.build/Debug/MaktabahBackgroundCore-t.build/Objects-normal/arm64/BackgroundEntityIdentity.o",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/MaktabahBackgroundCore.build/Debug/MaktabahBackgroundCore-t.build/Objects-normal/arm64/BackgroundSharedStorage.o"
+      ],
+      "exit_code": 0,
+      "name": "compile",
+      "seconds": 12.071,
+      "stderr_sha256": "2356de183d854669ff99c7cdf0c4fad6b3381359d74a543305d77a334b134f71",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/note-source-identity",
+        "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/source-fixture.sqlite"
+      ],
+      "exit_code": 0,
+      "name": "controls",
+      "seconds": 0.303,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "b1511d31fd9cccd7fdc232bbaaef922445b170787f738d6236a4b4ab4fbce49e"
+    }
+  ],
+  "compiled_source_sha256": {
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/ActualPublicIdentityFacade.swift": "5632d02534353de1ac81202b08964ab1fa57b50bc939274d4777d74a03baadca",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/NoteSourceIdentityAcceptance.swift": "9d9807b4862a960cf163f5b524ea4037affd4261fb94729600c0d4c93031deba",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/NoteSourceIdentityBoundary.swift": "ea1ca5a20d176c4569fda7dee4306487dd8825c2dcdbbc35f21e0ddd8bf804e9",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/OriginalBookTextDependency.swift": "756fb513bcf4421e82bc8482fd44fa44fd38d90cb8333e79affc5446c93733d4",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/OriginalInspectorMapper.swift": "66b8f2d1374db46166ed006b19e5f071f2239343c59aee664c757ce6a5b61b7c",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/OriginalNotePreparation.swift": "960de111b4dfecbac7aa51e355bac236b21ee75ac2ef8353d556c815cd4cccae",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/OriginalProviderMethods.swift": "9d8be8e90fa95f0380de3195227f762044ec8c38573e1304cc11b3bf591c2125",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/OriginalReadingUnitSideCache.swift": "ba5f2e5607476d73f54c0c1cbb05f4462d1736659106eeb4b4d84302ca146537",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/OriginalSearchIdentity.swift": "56d2e2419428567880d661b9fcef72e14cc0d9f4d6183caf350a1bae9eca7b73",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/PlatformBoundary.swift": "2f315873bb03866f07679c6aad1b4acb8396c15b812c919a8d90f7e8947f559e",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/ReadingActionPublicationBoundary.swift": "697dab247a29d6a9ba869e5fb1ffaa4c8ce71f60073e185192d8bf786b45087e",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/ReadingActualFacadeComposition.swift": "8ebdd3074c7ff601fb623cb642853e79f0ab0e93cf42967cd86de521f5b6c69d",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/ReadingSourceBoundary.swift": "63627b632b98ee6d81daa9c71006fea16260a1996f5615a050bae9778f66d621",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift": "c228e7dc8e2e16115f36602163300b43879f81807e3224821d3576a9d56c3b7e",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahUserDataWriteError.swift": "5e56d70d4ebb9c8ff766bd1f5cc9c644c5945518fb6ec75f38a899d2254680ff",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Core/Database/SQLiteDatabase.swift": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Core/TextProcessing/String+Arabic.swift": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Core/TextProcessing/StringInterner.swift": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Features/Library/Models/BooksData.swift": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Features/Reader/Models/TOC.swift": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/LibraryBackend/LibraryBackendModels.swift": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/LibraryBackend/LibraryPresentationPolicy+Display.swift": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/LibraryBackend/LibraryTextSectionWindow.swift": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Core/OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Core/OtzariaSQLiteStatement.swift": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Core/String+OtzariaText.swift": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Data/OtzariaSchema.swift": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Domain/OtzariaModels.swift": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Reading/OtzariaLineAnchor.swift": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Reading/OtzariaReadingUnit.swift": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Reading/OtzariaReadingUnitService.swift": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Sefaria/Domain/SefariaModels.swift": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Sefaria/Offline/SefariaExportModels.swift": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/candidate01/inputs/Source/Sefaria/Reading/SefariaHybridCatalogStore.swift": "b84d5813a083aa056957dde38145219dac22e724e5f72ef902d6a7d7abd8d690"
+  },
+  "exit_code": 0,
+  "finished_at": "2026-12-09T13:46:04.206995+00:00",
+  "fixture_sha256": "9a53f5acc14067be05a1061ce3e2e644d410f2b8f6075b4fc81d14ca0a42a282",
+  "method_slices": {
+    "ActionLiveBackendBridge.publicReference": {
+      "original_slice_sha256": "c288fa93a87cea4681cfa238f3ed8a04f0020168e1eadb239c772d4f0d35be8e"
+    },
+    "ActionLiveOtzariaWorkIdentity": {
+      "original_slice_sha256": "5427b064df72fc9901f62e2e8cffb673255bf2ee8a9cdfa6462d9d84e7d931e8"
+    },
+    "MaktabahBackgroundUserDataService.prepareNote": {
+      "original_slice_sha256": "86629144bb9d12c101e16567db00623a8ce1416d03c613045e477b13aba38c75"
+    },
+    "OtzariaInspectorDocumentMapper": {
+      "original_slice_sha256": "66b8f2d1374db46166ed006b19e5f071f2239343c59aee664c757ce6a5b61b7c"
+    },
+    "OtzariaReadingUnitSideCache": {
+      "original_slice_sha256": "ba5f2e5607476d73f54c0c1cbb05f4462d1736659106eeb4b4d84302ca146537"
+    },
+    "OtzariaSearchHitIdentity": {
+      "original_slice_sha256": "14ad0f05b815b858dcff606bacf9b2be126a3e2f994490e982f47bbfe343b57b"
+    },
+    "func fetchAllBooks()": {
+      "original_slice_sha256": "297e3dbf48f13ba00f7c474c143c2a8abf4bc6883c17a06a55ae2a8aca16768a"
+    },
+    "func fetchBook(byId ": {
+      "original_slice_sha256": "5885b2cbf46670bf57801aa6a6ff511c9534d70a6eb6fa69d1b7407a8d09df8a"
+    },
+    "func generationSnapshot()": {
+      "original_slice_sha256": "71b624171e2c8c72aac89441990cab109208a8fd0c2cd0e7b318cf0a7db12292"
+    },
+    "func getTOCEntries(for ": {
+      "original_slice_sha256": "2986c4eb55c72fde4cbc664e643360ab4ee32ebca30e5d28c19668eb9be0f57f"
+    },
+    "func navigationItems(for ": {
+      "original_slice_sha256": "396bd12071f34df1101e8f7540a98fb760223d129219949f9a5a37a01bc042d9"
+    },
+    "func normalizedLocator(": {
+      "original_slice_sha256": "8ad0118ddb9348ad5196ad622fe4ca2918ca9e98a602ec58c578c885062ae2e4"
+    },
+    "func removingHarakat()": {
+      "original_slice_sha256": "a87d8535f14593ce0590f5d0105c6d7e075d4f859502c13775f29bd020997523"
+    },
+    "func resolveBook(stableKey: ": {
+      "original_slice_sha256": "cd5a096e70d026c37160e66165badbd95ecc41c9be9e0acdd65db766944e9ec2"
+    },
+    "func section(at ": {
+      "original_slice_sha256": "958db0671cc632afa71a0342b09fbc2c3f02d41a29e1bf71c5c39cc66e094a03",
+      "selected_body_sha256": "f910022c978d6c7ea05f5d8fb675a3f10b2f0a390fa7e5e142d7db8e1723210e"
+    },
+    "func tableOfContents(for ": {
+      "original_slice_sha256": "6f9a0435f6cefacb852aedb3c0b9cd2ff486ea9f314a173c88b94fb24924cd92",
+      "selected_body_sha256": "cc8079b389a231638a4f999850dcea6ba59f58de2151544901c5d7a7ecc16311"
+    },
+    "func withCachedReadingUnit(": {
+      "original_slice_sha256": "f2d118d2deb739099c845897169601da27614fc85dd568a75c6d095daca64852"
+    },
+    "func withDatabase<": {
+      "original_slice_sha256": "4c8fd17369f42768b5f3224fce7ae5f02fc1cfa6dccec1705f3442e38172be82"
+    },
+    "func withReadingUnitService<": {
+      "original_slice_sha256": "b3d259d456bb32a9ce9402c4fac6e04ef0c3ae610d1db13491c19b7a5e97de66"
+    }
+  },
+  "native_extension_executed": false,
+  "original_inputs": {
+    "Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+    "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+    "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundActionFailure+Localization.swift": "6cdc5107466ad124422c73064ac5d9996491ecf90e7dc67b0a39d21842661494",
+    "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundActionSession.swift": "d7d65a4e853611eb2025fe2feff38417cf8d1633567f22e40e9c92aef31b6ad5",
+    "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundEntityIdentity.swift": "08064e4b27fe200cc1b21421b191067ad9d33598551ad488a08ef42df25e413a",
+    "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift": "27ea768b4434851f49318fc7f08dd541c73341156d7453f957131199c82637b3",
+    "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift": "c228e7dc8e2e16115f36602163300b43879f81807e3224821d3576a9d56c3b7e",
+    "Source/ChavrusaText/SystemIntegration/Background/Package.swift": "30810ec0842475583fc7271936e99dbe2ee86d07fe92a5882e1b925eeaad8438",
+    "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundUserDataService.swift": "aa7f27525521bd494718408ff7081859e0a515642eff295b77070721c347fef5",
+    "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahUserDataWriteError.swift": "5e56d70d4ebb9c8ff766bd1f5cc9c644c5945518fb6ec75f38a899d2254680ff",
+    "Source/Core/Database/SQLiteDatabase.swift": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+    "Source/Core/TextProcessing/String+Arabic.swift": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+    "Source/Core/TextProcessing/String+TextCleaning.swift": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+    "Source/Core/TextProcessing/StringInterner.swift": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+    "Source/Features/Library/Models/BooksData.swift": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+    "Source/Features/Reader/Models/TOC.swift": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+    "Source/LibraryBackend/LibraryBackendModels.swift": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+    "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+    "Source/LibraryBackend/LibraryTextSectionWindow.swift": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591",
+    "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+    "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift": "5632d02534353de1ac81202b08964ab1fa57b50bc939274d4777d74a03baadca",
+    "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift": "cce70009409b468d4bd65fa085f99d312fb87fddef3d745a02acbdd053b018ba",
+    "Source/Otzaria/Actions/Package.swift": "f3c61079df27e8b27ad08675db230b478995218f3f781993488a622390799944",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift": "f1c46980c4f39d98991629f04699d6a5ddf7cd8d4f4a1db1433d86ec02bba7b1",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift": "7134e762c385c6dbd4ad7ee21b0237f0ce5440943329911fe583cc1fd1684de6",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift": "d28f2578557eac47cb15864823d7727e2b10c80921e97326f9de24cf4fbd90e5",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift": "8a01cf3b0de87b51d81c82f549c18bb0d1ed1e7243e1ef0a6a311bc9b8ac5f2d",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift": "902863b2b4ef706176ed998e29ba550199eb6fc29c7bba7497b5f85e8a02ec40",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionCommentary.swift": "89a02ef21a689fe24afccb612ba93593443818200e3b5bda4cffd42c35247717",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift": "3ab7a8fce4297ee72b16e72ae10891333bd26b00c66e6138e6b98640acd34666",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift": "ecac5538a3fae48ef1d3f3682f31b3407785aa8867bcbac1e78b462972d31dd7",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift": "8dc4c515b8848b014e1e8c79d2ac5d6dc019591ba305b65459fb26f9fc9a557b",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift": "2ace2006d6aefddb6e277da24d88f95abbdebd86665e8f40e1dae7db965e4843",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift": "9bf5428034fe430f3367ab03a5232496b123ede009219c9d00b08c45ad08e250",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift": "912f536e17c9fdcc3d6392208678c4a931d9c94fa7c268adc2281b1d36791f01",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionUserDataMutation.swift": "bde6df4dbc5e53e857857bd980b4170096fc7586768328834ce9b8007543a402",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift": "0035a8a0f717e767330ad9fa9a98432323c521a3ef4f3ca888a0dbed74b327ab",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift": "3cbeb8013798aba9782059e29bddf88d21a98714d6e2e342d7fc5e2257ba2c49",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift": "b54733ce70e28e9326d7e5073a04c8830c47bb4ed100a73aa72565bc2dccdaaf",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift": "11267448ee64f23ccbc858a5aaf0b89ae6dda208262177a0015cca52d6ed0a03",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSourceTextContribution.swift": "119b75bab9183a652086aa53023029f8cbc7a7b7bb26928621912b342ec462c3",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionUserDataMutationRunner.swift": "8eaf3f0e1ad395fcae0b1c02f4214a063e5813530433a1d3a080abc91c9358ef",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift": "db6e08a5e436bf38db37af732755beab236e5b52bfa4b1d166501fd50536e06c",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionPolicy.swift": "bc356126c53d2022323ae1983c9e4e5a2204c4a2dd16a6721f009ab31c3807b6",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionValidation.swift": "1230c42e974b63bd26af3b60804d625ce9cea79cfe9b9186872ff50d0cb09086",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift": "d88100268e2179bedac5eecce4941d28a8d9b64b2c525ff733cdc91b0d97afdb",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift": "7b171d100dcf5e20c2cafca81dd7b19ec9d3dc264f0121c8f18c544445d9d7eb",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionPorts.swift": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift": "fadde3192ca5d03ea9537c72265e883881b0b89ecfecc42021bb81685af26903",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift": "eeddfc6f63093138bd7ad537cd1b20fe15d2d8efc6319ec9bb07452de191ac37",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift": "9e6e9c568c4927bb760b69f95d845bb095ff279baf65ab9a4197632d70eedb0d",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift": "3a81482b17d635a68525f62ef420ae59990372691a32b26e8e8b461ee80fb4ef",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-catalog.v1.json": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-request.v1.schema.json": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-result.v1.schema.json": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-acceptance-cases.v1.json": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/examples.v1.json": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1",
+    "Source/Otzaria/App/OtzariaAppContainer.swift": "e3d154fa6f62f20639b7f9cb06418212404cd0962c55c1049daecba9db171e3b",
+    "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift": "4c8984beedcdc7724354dc22d98c32ba70ea38da6cad449546338f1a887e445d",
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+    "Source/Otzaria/Core/String+OtzariaText.swift": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d",
+    "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3",
+    "Source/Otzaria/Data/OtzariaSchema.swift": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d",
+    "Source/Otzaria/Domain/OtzariaModels.swift": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb",
+    "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b",
+    "Source/Otzaria/Reading/OtzariaLineAnchor.swift": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+    "Source/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift": "97e6f7609fa766aae2654150b721c5e85e40b718d7b5ca68c279c28c52225710",
+    "Source/Otzaria/Reading/OtzariaReadingUnit.swift": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a",
+    "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+    "Source/Otzaria/Reading/OtzariaReadingUnitService.swift": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe",
+    "Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5",
+    "Source/Sefaria/Domain/SefariaModels.swift": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+    "Source/Sefaria/Offline/SefariaExportModels.swift": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453",
+    "Source/Sefaria/Reading/SefariaHybridCatalogStore.swift": "b84d5813a083aa056957dde38145219dac22e724e5f72ef902d6a7d7abd8d690",
+    "Tests/HQ/system-integration/spotlight-reading/verify_reading_consumers.py": "79ad4ed2b30bbeb4f8d80d9ca96d17157d073ee4931ec637149cb6694b072ffe",
+    "Tests/HQ/system-integration/spotlight/BackgroundCatalogProviderBoundary.swift": "89a657aea71fecea224a32a3c448a2dcf7cb44c0eb20b812bf63379d7aeeac6d"
+  },
+  "original_resource_bundle": {
+    "Contents/Info.plist": "95c1f4e80dd3995cfe256b29245c81fa9ff8473fed18b5eebd540b7d626d28b4",
+    "Contents/Resources/action-catalog.v1.json": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8",
+    "Contents/Resources/action-request.v1.schema.json": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca",
+    "Contents/Resources/action-result.v1.schema.json": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462",
+    "Contents/Resources/backend-acceptance-cases.v1.json": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
+    "Contents/Resources/backend-capability-matrix.v1.json": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
+    "Contents/Resources/examples.v1.json": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1",
+    "Contents/_CodeSignature/CodeDirectory": "100eb81739634b243fa5c0f0e75941ed5bc1e6f1363a439c2eac779a2d077524",
+    "Contents/_CodeSignature/CodeRequirements": "987920904eab650e75788c054aa0b0524e6a80bfc71aa32df8d237a61743f986",
+    "Contents/_CodeSignature/CodeResources": "496d526b1e62ac9745ff8122785cb209633778d597d99dda564fd15c8d303712",
+    "Contents/_CodeSignature/CodeSignature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "result": {
+    "annotation_persistence": false,
+    "controls": [
+      {
+        "name": "public book ID with canonical filename prepares exact later line",
+        "status": "PASS"
+      },
+      {
+        "name": "canonical filename from native selection prepares the same public note source",
+        "status": "PASS"
+      },
+      {
+        "name": "public work root uses original first reading line without guessing",
+        "status": "PASS"
+      },
+      {
+        "name": "numeric canonical no-TOC source preserves real line zero",
+        "status": "PASS"
+      },
+      {
+        "name": "unproven canonical key is rejected before annotation factory",
+        "status": "PASS"
+      },
+      {
+        "name": "same-line foreign book cannot become the requested note",
+        "status": "PASS"
+      },
+      {
+        "name": "unavailable exact line cannot silently select another passage",
+        "status": "PASS"
+      },
+      {
+        "name": "source generation replacement rejects a prepared selection",
+        "status": "PASS"
+      },
+      {
+        "name": "source profile replacement rejects a prepared selection",
+        "status": "PASS"
+      },
+      {
+        "name": "native compact preview retains canonical filename and original text",
+        "status": "PASS"
+      }
+    ],
+    "failed": 0,
+    "native_extension_or_ui": false,
+    "original_sqlite_and_source_service": true,
+    "passed": 10
+  },
+  "reused_core": {
+    "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+    "objects": {
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/MaktabahBackgroundCore.build/Debug/MaktabahBackgroundCore-t.build/Objects-normal/arm64/BackgroundActionFailure+Localization.o": "1342a9e4fec64cd4239907c33444ad40d000e9d7183f5aeb6264cf112c45574c",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/MaktabahBackgroundCore.build/Debug/MaktabahBackgroundCore-t.build/Objects-normal/arm64/BackgroundActionSession.o": "953758ac6be8e5ec488d8499f3c038b59af3bcd64b90c42db1666b3eda99b9d3",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/MaktabahBackgroundCore.build/Debug/MaktabahBackgroundCore-t.build/Objects-normal/arm64/BackgroundEntityIdentity.o": "d0290fa40653657f6fe223c71cdf35cc9a882d5bc1c122335f60f4e8c34ea6d4",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/MaktabahBackgroundCore.build/Debug/MaktabahBackgroundCore-t.build/Objects-normal/arm64/BackgroundSharedStorage.o": "c40da5e6ebde44f95347c4b1b9641875240baf202b23afaadcfcb668e806ff02",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionBackendArgumentTarget.o": "3f410935a52a4cf960cfa51e9aa08fb0bb7550baa5876852d901d091c5bb5fe9",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionCommentary.o": "6774134ae25ff640c1020340dd688937c367617a21fd2dc441b12aba73be76af",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionDeadline.o": "17c8f94be42d9d3486ebe6d3d6318b32920f9a461dd924222ad6031fb64ade44",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionExecutionContext.o": "8773f71f2d95ee9bc228741bb093f2dadd03e020ce05790ecad1c5780a97a1f8",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionExecutor.o": "6ec3df9bdc435982978dbcac9a44a556f98aa7380bac9e5d9d0471811807ca76",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionJSON.o": "84ec5b9bce09f68c90d7d04322c44fe95a080dfb4ad91273c0394030acee2376",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionNativeUIFailure.o": "3fd534f538a6985935bbe7015ddaad709f08e023071a2a17b00b401ab4b289d1",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionNavigationAuthority.o": "73df02059362e38a31b9c50322dfa13b084020f8c3cf642966c58483b6d98919",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionNavigationContinuation.o": "6dd3f6aa8d025bd3102d2cb72cadfb5989a978af5ecb9e6807015b12cebf9d27",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionNoteDraft.o": "99062013f297b962ce1029ee17b5fb64bb5f4ba60ac14d056957fc41d22843b2",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionOccurrenceCount.o": "6a5d58b700157c4fe1d1c2e9c4b8b3fb365334f26c32004bf0b61e7a832920c0",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionOfflinePackages.o": "c536543b880b53890e30c61056136e2ad565a6105aa390ea68e94ac70ea63888",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionPolicy.o": "2e2f62529abf078bb2acc6cf9ce5b3356f957c61133dd41579dfa8ebf8a800cc",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionPorts.o": "4c7d9553d27e149d1a2b0dd90e52caee47a3402546e8f814728432566437df34",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionReferences.o": "769f82e464ad2930e2c4a4f49ed1523b00785ad0ee20de2798ed1a34d46ab624",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionRegistry.o": "0c4972b0bf5c0a27f262d84c77e01ecedeaa486ef5b59e6b06215ee622416dc1",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionRequest.o": "9f29fb5abe5c18f0b5c0af9969050ba8fe3dbc391180065e04fd24b4d1bed0b3",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSchemaValidator.o": "346fa2684f7f50a5cef304a5809b4d5bdb81dee4b2aa51e8cc03c2d7446f248f",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearch.o": "c8a8baaa9825fcce3fbced20210044d28b1843188390470ce198b223e9f23f68",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearchArgumentMapping.o": "a17fe08778e833a30637f582fc8ac49ce04015768de44d34b1d33aa25fed3c77",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearchContinuation.o": "2b94b2baa33e0a12596f21509183be40b7f394b2958e720a3730ddb41ed0f550",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearchContinuationAuthority.o": "d644cd1fddc955620881c152694da5876abee618aa1fe67f63023cb8d1db7312",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearchResults.o": "dd8d79c43dc3f29a02361e710f0803ffb7fd282cdaf18fc89090532d4417aa9e",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSearchSemantics.o": "bb61413a962cbb0d2d02d93ce03bd93036bd1d81c2e5a5017f99d70eb573cedc",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSemanticJourneys.o": "9b500b781cccec7ac8bf76aad4aa825f56ae164e5f20f8a38ef56efa82ec4089",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionSourceTextContribution.o": "f939a9c9dd1c02ac41a2175cd2c1ff65fd5955c881d334525ce3c52514acf3a5",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionUserDataMutation.o": "8ae36ef7a0c9d6be0a40bbd6671d0bedb676cd5d973f981c16732f7897d08b3b",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionUserDataMutationRunner.o": "e5ed5c5d0fa036fb142f6bbe1196f99502fef3e0114d5bfed627a95c0afe4db9",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionValidation.o": "0b72ffa4eeab5e0f98599fae18c3d41594a66f6ac95c39de7d034a0b4f03248d",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/ActionWireCodec.o": "ff9d700bb9fee9fd15298c3d88f45678e09ced7402d70827de1ddfa2e059f577",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/BackendSemanticProfile.o": "597f6703be6defc30bd926bf26f0db9746f8e5ebb097237b6d8c07896ba86eba",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/CatalogActionResolver+SourceSections.o": "ab0925ad3e18b10f849a351fd59a77a4beb8b1d01cbdde638246495d38cea442",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/CatalogActionResolver.o": "3cd7d7b21b73f50c3023c580e1242a960eb84d8b9837fc906a1779902891a011",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/EmbeddedActionResponseProof.o": "111d5cd4d1508ee75ba0763730f879d420900a91319d7dfc4f8344f2bea5566b",
+      "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/build/out/Intermediates.noindex/OtzariaActionCore.build/Debug/OtzariaActionCore-t.build/Objects-normal/arm64/resource_bundle_accessor.o": "8713967fb13ed6903468e56f3acb5bf1b4f219a6338d9643679e3d3c017869a5"
+    },
+    "receipt": "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/core01/RESULT.json",
+    "sha256": "4d7cc7c4b332624e69935c234ee1545142263f0444031b0b3e775dd35bb45d2d"
+  },
+  "runner_sha256": "2124a0761ceba6bd4ed0d6841a0530ab7fe61bfaa6d55229d87a8963d6f68a00",
+  "source_database_unchanged": true,
+  "source_identity_only": true,
+  "source_ref": "addc3826ea3087b3b31c01644bb746de52bb8baf",
+  "started_at": "2026-12-09T13:45:51.693274+00:00",
+  "user_data_opened": false,
+  "whole_app_compiled": false,
+  "working_candidate": true,
+  "zstd_header_sha256": "9b4bc8245565c98ccfc61c07749928b57e7c0f6fddb0530c4f6aa1971893d88b"
+}

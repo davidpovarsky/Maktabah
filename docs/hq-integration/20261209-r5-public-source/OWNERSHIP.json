@@ -1,0 +1,24 @@
+{
+  "base": "addc3826ea3087b3b31c01644bb746de52bb8baf",
+  "upstream": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "merge_base": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+  "scope": "R5 original public source identity join for note and favorite preparation",
+  "files": [
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+      "ownership": "DOWNSTREAM_OWNED",
+      "upstream_absent_verified": true,
+      "before_sha256": "99d5b908143761873048e879d5ad7f647e616605630d5ad49f5d85a48cc2f26d",
+      "planned_change": "Reuse original facade-proven public source identity; preserve canonical native preview and original typed write authority/transactions",
+      "alternative": "Do not weaken mismatched-book guards or rewrite original provider keys"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundUserDataService.swift",
+      "ownership": "DOWNSTREAM_OWNED",
+      "upstream_absent_verified": true,
+      "before_sha256": "84fd0f0935babda0c1fcd07d1c5a363114233feb5854eabd0920f9c34ceaeb40",
+      "planned_change": "Reuse original facade-proven public source identity; preserve canonical native preview and original typed write authority/transactions",
+      "alternative": "Do not weaken mismatched-book guards or rewrite original provider keys"
+    }
+  ]
+}
