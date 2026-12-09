@@ -103,7 +103,8 @@ final class AnnotationEditorHostedPresentation: Identifiable {
         openingBegan = true
         // Native delivery may synchronously publish an owner change. Keep the
         // delivered draft in custody without opening a now-unavailable source.
-        guard mayRenderOriginalContent else { return }
+        do { try requireCurrentOwner() }
+        catch { return }
         // The retained model owns this unstructured opening task. SwiftUI may
         // cancel a view's .task when an inspector/window is hidden; that must
         // not permanently strand a still-retained original editor in opening.

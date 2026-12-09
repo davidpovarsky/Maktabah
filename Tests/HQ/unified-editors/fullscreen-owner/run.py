@@ -25,6 +25,7 @@ def main():
     ap.add_argument('--repo',type=Path,required=True);ap.add_argument('--baseline',required=True)
     ap.add_argument('--candidate',required=True);ap.add_argument('--output',type=Path,required=True)
     ap.add_argument('--cache',type=Path,required=True)
+    ap.add_argument('--candidate-only',action='store_true')
     a=ap.parse_args();assert platform.system()=="Darwin" and a.cache.is_dir()
     out=a.output.resolve();out.mkdir(parents=True,exist_ok=False)
     report={"schema":"otz-fullscreen-original-owner-pair/v1","scope":"Original chooser/admission/mapping/retained SwiftUI content and original draft coordinator. Synthetic viewport, workspace adapter, native callbacks and provider/storage ports. No application, provider, persistent-store or iPad acceptance.",
@@ -35,7 +36,8 @@ def main():
     sdk=subprocess.check_output(['xcrun','--sdk','macosx','--show-sdk-path'],text=True).strip()
     report['toolchain']={"compiler":compiler,"version":subprocess.check_output([compiler,'--version'],text=True),"SDK":sdk}
     profile='(version 1) (allow default) (deny network*) (deny file-write* (subpath "/Users/m1/Library/Group Containers")) (deny file-write* (subpath "/Users/m1/builds/otz-host-current-492f9042")) (deny file-write* (subpath "/Users/m1/builds/otz-release-archive-492f9042")) (deny file-write* (subpath "/Users/m1/builds/otz-sdk-successor-475cf768"))'
-    for label,revision in [('baseline',a.baseline),('candidate',a.candidate)]:
+    plans=[('candidate',a.candidate)] if a.candidate_only else [('baseline',a.baseline),('candidate',a.candidate)]
+    for label,revision in plans:
         commit=subprocess.check_output(['git','-C',str(a.repo),'rev-parse',revision+'^{commit}'],text=True).strip()
         root=out/label;source=root/'source';source.mkdir(parents=True)
         original=[]
@@ -82,10 +84,10 @@ def main():
         for f in packet['generated']:assert sha(inputs/f['path'])==f['sha256'],f['path']
         entry['sourceInputsUnchanged']=True;entry['endedAt']=utc();save()
     report['endedAt']=utc();report['cacheGrowthBytes']=allocated(a.cache)-before;report['fixtureAllocatedBytes']=allocated(out)
-    if len(report['runs'])==2 and all(r['status']=='COMPLETE' for r in report['runs']) and report['runs'][1]['PASS']==len(CASES):
-        report['status']='CANDIDATE_PASS_BASELINE_RETAINED'
+    if len(report['runs'])==len(plans) and all(r['status']=='COMPLETE' for r in report['runs']) and report['runs'][-1]['PASS']==len(CASES):
+        report['status']='CANDIDATE_PASS' if a.candidate_only else 'CANDIDATE_PASS_BASELINE_RETAINED'
     else:report['status']='QUALIFICATION_FAILED'
     save()
     print(json.dumps({'resultPath':str(out/'RESULT.json'),'resultSHA256':sha(out/'RESULT.json'),**{k:v for k,v in report.items() if k not in ('runs','cases')},'runs':[{k:v for k,v in r.items() if k not in ('compileArgv','cases')} for r in report['runs']]}))
-    return 0 if report['status']=='CANDIDATE_PASS_BASELINE_RETAINED' else 1
+    return 0 if report['status'] in ('CANDIDATE_PASS','CANDIDATE_PASS_BASELINE_RETAINED') else 1
 if __name__=='__main__':sys.exit(main())
