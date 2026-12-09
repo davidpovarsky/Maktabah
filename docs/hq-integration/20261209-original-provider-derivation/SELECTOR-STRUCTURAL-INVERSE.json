@@ -1,0 +1,17 @@
+{
+  "allOriginalNegativeCallASTsUnchanged": true,
+  "candidateVerifier": {
+    "bytes": 18269,
+    "sha256": "036fe7e60bf64da945b63bc3a611030c16c6df7bff3a69c09d64bd5214aa05c5"
+  },
+  "nativeUIAcceptance": false,
+  "originalNegativeCallASTs": 24,
+  "originalRefusalHarnessAndMutationBodiesUnchanged": true,
+  "originalRequireCalls": 24,
+  "originalVerifier": {
+    "bytes": 16926,
+    "sha256": "e1ec45c1bda6778c160fabf3c8b77c077422930610079850499dcd0c19466262"
+  },
+  "status": "PASS_COMPLETE_ORIGINAL_PREDICATES_AND_REFUSALS_RETAINED",
+  "wholeVerifyFunctionASTEqualAfterTwoPlumbingInverses": true
+}
