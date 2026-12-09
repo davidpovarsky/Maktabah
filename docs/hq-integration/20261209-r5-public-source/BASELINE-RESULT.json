@@ -1,0 +1,124 @@
+{
+  "source_ref": "addc3826ea3087b3b31c01644bb746de52bb8baf",
+  "scope": "Actual original source/prepareNote identity join; explicit factory entry boundary, no persistence/UI",
+  "compiled_executable_reused": true,
+  "compile_result_path": "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/RESULT.json",
+  "compile_result_sha256": "e6a5227f791b4a8f93c5f0b807830006379e3346bdcf9feefdc35d3e789698df",
+  "executable_sha256": "68b2a937cb02915b0f10da90f335efcc966547d36deb5ab8161d90c483a8ee91",
+  "compiled_source_sha256": {
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/ActualPublicIdentityFacade.swift": "5632d02534353de1ac81202b08964ab1fa57b50bc939274d4777d74a03baadca",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/NoteSourceIdentityAcceptance.swift": "9d9807b4862a960cf163f5b524ea4037affd4261fb94729600c0d4c93031deba",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/NoteSourceIdentityBoundary.swift": "ea1ca5a20d176c4569fda7dee4306487dd8825c2dcdbbc35f21e0ddd8bf804e9",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/OriginalBookTextDependency.swift": "756fb513bcf4421e82bc8482fd44fa44fd38d90cb8333e79affc5446c93733d4",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/OriginalInspectorMapper.swift": "66b8f2d1374db46166ed006b19e5f071f2239343c59aee664c757ce6a5b61b7c",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/OriginalNotePreparation.swift": "914bae22d1b877db617f553eddd0a9c65c1ca2f32cbd42312148aa469ab0a2b3",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/OriginalProviderMethods.swift": "9d8be8e90fa95f0380de3195227f762044ec8c38573e1304cc11b3bf591c2125",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/OriginalReadingUnitSideCache.swift": "ba5f2e5607476d73f54c0c1cbb05f4462d1736659106eeb4b4d84302ca146537",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/OriginalSearchIdentity.swift": "56d2e2419428567880d661b9fcef72e14cc0d9f4d6183caf350a1bae9eca7b73",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/PlatformBoundary.swift": "2f315873bb03866f07679c6aad1b4acb8396c15b812c919a8d90f7e8947f559e",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/ReadingActionPublicationBoundary.swift": "697dab247a29d6a9ba869e5fb1ffaa4c8ce71f60073e185192d8bf786b45087e",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/ReadingActualFacadeComposition.swift": "8ebdd3074c7ff601fb623cb642853e79f0ab0e93cf42967cd86de521f5b6c69d",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/ReadingSourceBoundary.swift": "63627b632b98ee6d81daa9c71006fea16260a1996f5615a050bae9778f66d621",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift": "99d5b908143761873048e879d5ad7f647e616605630d5ad49f5d85a48cc2f26d",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahUserDataWriteError.swift": "5e56d70d4ebb9c8ff766bd1f5cc9c644c5945518fb6ec75f38a899d2254680ff",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Core/Database/SQLiteDatabase.swift": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Core/TextProcessing/String+Arabic.swift": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Core/TextProcessing/StringInterner.swift": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Features/Library/Models/BooksData.swift": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Features/Reader/Models/TOC.swift": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/LibraryBackend/LibraryBackendModels.swift": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/LibraryBackend/LibraryBackendProtocols.swift": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/LibraryBackend/LibraryPresentationPolicy+Display.swift": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/LibraryBackend/LibraryTextSectionWindow.swift": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Otzaria/Core/OtzariaSQLiteError.swift": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Otzaria/Core/OtzariaSQLiteStatement.swift": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Otzaria/Core/String+OtzariaText.swift": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Otzaria/Data/OtzariaSchema.swift": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Otzaria/Domain/OtzariaModels.swift": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Otzaria/Reading/OtzariaLineAnchor.swift": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Otzaria/Reading/OtzariaReadingUnit.swift": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Otzaria/Reading/OtzariaReadingUnitService.swift": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Sefaria/Domain/SefariaModels.swift": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Sefaria/Offline/SefariaExportModels.swift": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline04/inputs/Source/Sefaria/Reading/SefariaHybridCatalogStore.swift": "b84d5813a083aa056957dde38145219dac22e724e5f72ef902d6a7d7abd8d690"
+  },
+  "original_resource_bundle": {
+    "Contents/Info.plist": "95c1f4e80dd3995cfe256b29245c81fa9ff8473fed18b5eebd540b7d626d28b4",
+    "Contents/_CodeSignature/CodeResources": "496d526b1e62ac9745ff8122785cb209633778d597d99dda564fd15c8d303712",
+    "Contents/_CodeSignature/CodeDirectory": "100eb81739634b243fa5c0f0e75941ed5bc1e6f1363a439c2eac779a2d077524",
+    "Contents/_CodeSignature/CodeSignature": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "Contents/_CodeSignature/CodeRequirements": "987920904eab650e75788c054aa0b0524e6a80bfc71aa32df8d237a61743f986",
+    "Contents/Resources/backend-acceptance-cases.v1.json": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
+    "Contents/Resources/action-result.v1.schema.json": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462",
+    "Contents/Resources/action-request.v1.schema.json": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca",
+    "Contents/Resources/backend-capability-matrix.v1.json": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
+    "Contents/Resources/action-catalog.v1.json": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8",
+    "Contents/Resources/examples.v1.json": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1"
+  },
+  "command": [
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline05/note-source-identity",
+    "/Users/m1/builds/otz-apple-r5-identity-05536079-evidence/baseline05/source-fixture.sqlite"
+  ],
+  "execute_exit_code": 1,
+  "source_database_unchanged": true,
+  "finished_at": "2026-12-09T13:41:27.863503+00:00",
+  "native_app_acceptance": false,
+  "result": {
+    "annotation_persistence": false,
+    "controls": [
+      {
+        "error": "missingSource",
+        "name": "public book ID with canonical filename prepares exact later line",
+        "status": "FAIL"
+      },
+      {
+        "error": "actionFailed(OtzariaActionCore.ActionResult(apiVersion: 1, requestId: 8094ADA4-F9EE-42F1-81CF-BD71D7D0D3FF, action: \"catalog.resolveWork\", status: OtzariaActionCore.ActionStatus.failed, data: nil, error: Optional(OtzariaActionCore.ActionFailure(code: \"invalid_arguments\", message: \"Action could not complete (invalid_arguments).\", retryable: false, field: nil, retryAfterMs: nil)), candidates: nil, backend: Optional(OtzariaActionCore.ActionBackendID.otzaria), backendGeneration: nil, effects: nil, next: nil, completedAt: nil))",
+        "name": "canonical filename from native selection prepares the same public note source",
+        "status": "FAIL"
+      },
+      {
+        "error": "missingSource",
+        "name": "public work root uses original first reading line without guessing",
+        "status": "FAIL"
+      },
+      {
+        "name": "numeric canonical no-TOC source preserves real line zero",
+        "status": "PASS"
+      },
+      {
+        "name": "unproven canonical key is rejected before annotation factory",
+        "status": "PASS"
+      },
+      {
+        "name": "same-line foreign book cannot become the requested note",
+        "status": "PASS"
+      },
+      {
+        "name": "unavailable exact line cannot silently select another passage",
+        "status": "PASS"
+      },
+      {
+        "name": "source generation replacement rejects a prepared selection",
+        "status": "PASS"
+      },
+      {
+        "name": "source profile replacement rejects a prepared selection",
+        "status": "PASS"
+      },
+      {
+        "name": "native compact preview retains canonical filename and original text",
+        "status": "PASS"
+      }
+    ],
+    "failed": 3,
+    "native_extension_or_ui": false,
+    "original_sqlite_and_source_service": true,
+    "passed": 7
+  }
+}

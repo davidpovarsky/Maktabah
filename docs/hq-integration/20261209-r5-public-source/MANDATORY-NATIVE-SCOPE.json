@@ -1,0 +1,451 @@
+{
+  "scope": "READ_ONLY_ORIGINAL_DECLARATIONS_AND_CALLERS_NOT_NATIVE_EXECUTION",
+  "source": "63ca3d4778cdd2beca8bfb29ead21b8fa1433e84",
+  "at": "2026-12-09T13:48:34.279984+00:00",
+  "sources": {
+    "Scripts/CI/runtime27-release-manifest.json": {
+      "bytes": 64260,
+      "sha256": "0a7876e35f8363c55a1ed22ad1ed04dc7981033a251a0afd72c4440873876f66"
+    },
+    "Scripts/CI/run-faithful-production-release.py": {
+      "bytes": 13755,
+      "sha256": "692c5b3ce536663835fcaf73a94cf2a2927b08d94a13bd0ed3c7dc2831108a36"
+    },
+    "Scripts/CI/verify-runtime27-release-gate.py": {
+      "bytes": 47619,
+      "sha256": "175417168fc58c4c55697274c2b4e5851422d826c257cd743fe33436a73f3ef5"
+    },
+    "Scripts/CI/study_layout_gate.py": {
+      "bytes": 72456,
+      "sha256": "800f598f9471970aa2d02ffac7ad242d7bea6213a9b8945b6a80a93b4972a62b"
+    },
+    "Tests/HQ/system-integration/runtime/selected-methods.json": {
+      "bytes": 3758,
+      "sha256": "c0a05449ef0f71aacad58b0c6ef3563e084e0b9e22d9a6d36692c911ebb9fbf6"
+    },
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": {
+      "bytes": 17729,
+      "sha256": "e92b68a429fc25d88fee4963c72c603b51656c392b3c674614e7c5b2e1808185"
+    },
+    "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift": {
+      "bytes": 70558,
+      "sha256": "0d5e0b498d87361425d14459def6cfb3c04c5d8e272b58b1df6b93186ec4b760"
+    },
+    "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift": {
+      "bytes": 13560,
+      "sha256": "e44455b0f89d7b4a3973bd4ccb85c97ba721e7d247d9891a38d5e08104b3d8d2"
+    },
+    "Tests/HQ/system-integration/writes/NativeNoteCommitAcceptance.swift": {
+      "bytes": 12017,
+      "sha256": "e931e651ede02f2532cec53ed26e3d8810bbf957af7242c0a4f02c40d79a013b"
+    },
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": {
+      "bytes": 27209,
+      "sha256": "ce7fc0cbef2870b56c9b62a99dd73da732cbc7dd68d56f204acd26433128774b"
+    }
+  },
+  "targets": [
+    "MaktabahSystemIntents",
+    "MaktabahAction",
+    "MaktabahSpotlightPreview",
+    "MaktabahShare"
+  ],
+  "current_system_phase": "R5",
+  "release_configurations": [
+    {
+      "id": "ipad11-native",
+      "ui": 82,
+      "separate_oracle": 1
+    },
+    {
+      "id": "ipad13-native",
+      "ui": 34,
+      "separate_oracle": 1
+    },
+    {
+      "id": "ipad13-largest-text",
+      "ui": 1,
+      "separate_oracle": 0
+    },
+    {
+      "id": "iphone-native",
+      "ui": 18,
+      "separate_oracle": 0
+    },
+    {
+      "id": "ipad13-production-release",
+      "ui": 1,
+      "separate_oracle": 0
+    }
+  ],
+  "system_case_count": 29,
+  "system_phase_counts": {
+    "R2": 6,
+    "R3": 3,
+    "R4": 6,
+    "R5": 14
+  },
+  "system_cases": [
+    {
+      "phase": "R2",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemIntentsFindSearchAndReadOriginalTextWithAppTerminated",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "otzaria",
+      "id": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemIntentsFindSearchAndReadOriginalTextWithAppTerminated@otzaria@he"
+    },
+    {
+      "phase": "R2",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemIntentsFindSearchAndReadOriginalTextWithAppTerminated",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "sefaria",
+      "id": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemIntentsFindSearchAndReadOriginalTextWithAppTerminated@sefaria@he"
+    },
+    {
+      "phase": "R2",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemIntentsFindSearchAndReadOriginalTextWithAppTerminated",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "sefariaEmbedded",
+      "id": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemIntentsFindSearchAndReadOriginalTextWithAppTerminated@sefariaEmbedded@he"
+    },
+    {
+      "phase": "R2",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundInvalidReadEntityFailsWithoutOriginalStoreMutation",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "otzaria",
+      "id": "SystemIntegrationIntentAcceptanceTests/testBackgroundInvalidReadEntityFailsWithoutOriginalStoreMutation@otzaria@he"
+    },
+    {
+      "phase": "R2",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundInvalidReadEntityFailsWithoutOriginalStoreMutation",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "sefaria",
+      "id": "SystemIntegrationIntentAcceptanceTests/testBackgroundInvalidReadEntityFailsWithoutOriginalStoreMutation@sefaria@he"
+    },
+    {
+      "phase": "R2",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundInvalidReadEntityFailsWithoutOriginalStoreMutation",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "sefariaEmbedded",
+      "id": "SystemIntegrationIntentAcceptanceTests/testBackgroundInvalidReadEntityFailsWithoutOriginalStoreMutation@sefariaEmbedded@he"
+    },
+    {
+      "phase": "R3",
+      "selector": "SystemIntegrationShareAcceptanceTests/testActionCopiesOriginalSourceBackToSafariWithoutOpeningApp",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "otzaria",
+      "id": "SystemIntegrationShareAcceptanceTests/testActionCopiesOriginalSourceBackToSafariWithoutOpeningApp@otzaria@he"
+    },
+    {
+      "phase": "R3",
+      "selector": "SystemIntegrationShareAcceptanceTests/testActionCopiesOriginalSourceBackToSafariWithoutOpeningApp",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "sefaria",
+      "id": "SystemIntegrationShareAcceptanceTests/testActionCopiesOriginalSourceBackToSafariWithoutOpeningApp@sefaria@he"
+    },
+    {
+      "phase": "R3",
+      "selector": "SystemIntegrationShareAcceptanceTests/testActionCopiesOriginalSourceBackToSafariWithoutOpeningApp",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "sefariaEmbedded",
+      "id": "SystemIntegrationShareAcceptanceTests/testActionCopiesOriginalSourceBackToSafariWithoutOpeningApp@sefariaEmbedded@he"
+    },
+    {
+      "phase": "R4",
+      "selector": "SystemIntegrationSpotlightAcceptanceTests/testSpotlightBookLongPressShowsOriginalPreviewThenColdOpenUsesOriginalReader",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "otzaria",
+      "id": "SystemIntegrationSpotlightAcceptanceTests/testSpotlightBookLongPressShowsOriginalPreviewThenColdOpenUsesOriginalReader@otzaria@he"
+    },
+    {
+      "phase": "R4",
+      "selector": "SystemIntegrationSpotlightAcceptanceTests/testSpotlightBookLongPressShowsOriginalPreviewThenColdOpenUsesOriginalReader",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "sefaria",
+      "id": "SystemIntegrationSpotlightAcceptanceTests/testSpotlightBookLongPressShowsOriginalPreviewThenColdOpenUsesOriginalReader@sefaria@he"
+    },
+    {
+      "phase": "R4",
+      "selector": "SystemIntegrationSpotlightAcceptanceTests/testSpotlightBookLongPressShowsOriginalPreviewThenColdOpenUsesOriginalReader",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "sefariaEmbedded",
+      "id": "SystemIntegrationSpotlightAcceptanceTests/testSpotlightBookLongPressShowsOriginalPreviewThenColdOpenUsesOriginalReader@sefariaEmbedded@he"
+    },
+    {
+      "phase": "R4",
+      "selector": "SystemIntegrationSpotlightAcceptanceTests/testSpotlightCategoryColdOpenShowsExactOriginalScopedTreeAndDescendant",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "otzaria",
+      "id": "SystemIntegrationSpotlightAcceptanceTests/testSpotlightCategoryColdOpenShowsExactOriginalScopedTreeAndDescendant@otzaria@he"
+    },
+    {
+      "phase": "R4",
+      "selector": "SystemIntegrationSpotlightAcceptanceTests/testSpotlightCategoryColdOpenShowsExactOriginalScopedTreeAndDescendant",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "sefaria",
+      "id": "SystemIntegrationSpotlightAcceptanceTests/testSpotlightCategoryColdOpenShowsExactOriginalScopedTreeAndDescendant@sefaria@he"
+    },
+    {
+      "phase": "R4",
+      "selector": "SystemIntegrationSpotlightAcceptanceTests/testSpotlightCategoryColdOpenShowsExactOriginalScopedTreeAndDescendant",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "sefariaEmbedded",
+      "id": "SystemIntegrationSpotlightAcceptanceTests/testSpotlightCategoryColdOpenShowsExactOriginalScopedTreeAndDescendant@sefariaEmbedded@he"
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationShareAcceptanceTests/testShareSavesOriginalNoteAndTagsThenOriginalAppDisplaysSameRow",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria"
+      ],
+      "backend": "otzaria",
+      "id": "SystemIntegrationShareAcceptanceTests/testShareSavesOriginalNoteAndTagsThenOriginalAppDisplaysSameRow@otzaria@he"
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationShareAcceptanceTests/testShareCancelOriginalEditorDoesNotWriteOrDismissForeignHost",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria"
+      ],
+      "backend": "otzaria",
+      "id": "SystemIntegrationShareAcceptanceTests/testShareCancelOriginalEditorDoesNotWriteOrDismissForeignHost@otzaria@he"
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationShareAcceptanceTests/testShareValidationFailureKeepsOriginalEditorAndRetrySavesOnce",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria"
+      ],
+      "backend": "otzaria",
+      "id": "SystemIntegrationShareAcceptanceTests/testShareValidationFailureKeepsOriginalEditorAndRetrySavesOnce@otzaria@he"
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationShareAcceptanceTests/testShareRepeatedBidiSelectionPersistsObservedLaterUTF16Occurrence",
+      "allowanceSeconds": 300,
+      "backends": [
+        "otzaria"
+      ],
+      "backend": "otzaria",
+      "id": "SystemIntegrationShareAcceptanceTests/testShareRepeatedBidiSelectionPersistsObservedLaterUTF16Occurrence@otzaria@he"
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationShareAcceptanceTests/testShareFavoriteUsesOriginalStoreAndOriginalHistoryCard",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria"
+      ],
+      "backend": "otzaria",
+      "id": "SystemIntegrationShareAcceptanceTests/testShareFavoriteUsesOriginalStoreAndOriginalHistoryCard@otzaria@he"
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemNoteCreatesOneOriginalDurableRowWithoutOpeningApp",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "otzaria",
+      "id": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemNoteCreatesOneOriginalDurableRowWithoutOpeningApp@otzaria@he"
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemNoteCreatesOneOriginalDurableRowWithoutOpeningApp",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "sefaria",
+      "id": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemNoteCreatesOneOriginalDurableRowWithoutOpeningApp@sefaria@he"
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemNoteCreatesOneOriginalDurableRowWithoutOpeningApp",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "sefariaEmbedded",
+      "id": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemNoteCreatesOneOriginalDurableRowWithoutOpeningApp@sefariaEmbedded@he"
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundInvalidNoteFailsWithoutOriginalStoreMutation",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "otzaria",
+      "id": "SystemIntegrationIntentAcceptanceTests/testBackgroundInvalidNoteFailsWithoutOriginalStoreMutation@otzaria@he"
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundInvalidNoteFailsWithoutOriginalStoreMutation",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "sefaria",
+      "id": "SystemIntegrationIntentAcceptanceTests/testBackgroundInvalidNoteFailsWithoutOriginalStoreMutation@sefaria@he"
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundInvalidNoteFailsWithoutOriginalStoreMutation",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "sefariaEmbedded",
+      "id": "SystemIntegrationIntentAcceptanceTests/testBackgroundInvalidNoteFailsWithoutOriginalStoreMutation@sefariaEmbedded@he"
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundFavoriteAddsAndRemovesThroughOriginalOwnerWithoutOpeningApp",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "otzaria",
+      "id": "SystemIntegrationIntentAcceptanceTests/testBackgroundFavoriteAddsAndRemovesThroughOriginalOwnerWithoutOpeningApp@otzaria@he"
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundFavoriteAddsAndRemovesThroughOriginalOwnerWithoutOpeningApp",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "sefaria",
+      "id": "SystemIntegrationIntentAcceptanceTests/testBackgroundFavoriteAddsAndRemovesThroughOriginalOwnerWithoutOpeningApp@sefaria@he"
+    },
+    {
+      "phase": "R5",
+      "selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundFavoriteAddsAndRemovesThroughOriginalOwnerWithoutOpeningApp",
+      "allowanceSeconds": 240,
+      "backends": [
+        "otzaria",
+        "sefaria",
+        "sefariaEmbedded"
+      ],
+      "backend": "sefariaEmbedded",
+      "id": "SystemIntegrationIntentAcceptanceTests/testBackgroundFavoriteAddsAndRemovesThroughOriginalOwnerWithoutOpeningApp@sefariaEmbedded@he"
+    }
+  ],
+  "hosted_provider_exports": 3,
+  "study_cases": {
+    "ipad": 19,
+    "iphone": 3,
+    "additional_embedded_observer": 1
+  },
+  "r5_fixture": {
+    "original_hosted_selector": "SystemIntegrationRuntimeInputTests/testExportOriginalBackendInputsForSystemSurfaces",
+    "otzaria_book_id": 1,
+    "work_identity": "Original bridge backendLocator selected from genuine catalog; original public export uses book:1 while original segment locator remains canonical. Actual retained v40 filename row read owned by SDK, not performed here.",
+    "write_selector": "SystemIntegrationIntentAcceptanceTests/testBackgroundSystemNoteCreatesOneOriginalDurableRowWithoutOpeningApp",
+    "write_assertions": [
+      "Real AddMaktabahNoteIntent via original Find/Search",
+      "original durable note and receipt each increase by1",
+      "returned recordID equals saved row",
+      "source selection identity checked",
+      "app remains terminated"
+    ]
+  },
+  "required_chain": "run-faithful-production-release.py invokes run_phase.py with same Debug products and full-v40 production installation before Release app upgrade; verify-runtime27-release-gate.py invokes runtime_policy.verify_result for every current phase case. Cannot infer completeness solely from136+2.",
+  "r6_scope": "Current runtime policy PHASE_TARGETS and selected methods contain R2-R5 only; historical R6 Hanlin/snippet requirements remain separate and open. Separate original Hanlin native/live workflows are not credited by the29 system cases.",
+  "component_boundary": "NativeNoteCommitAcceptance uses sefariaEmbedded Genesis and calls original commit directly; does not execute filename-backed BackgroundLibraryService.prepareNote.",
+  "native_executions": 0
+}

@@ -1,0 +1,456 @@
+{
+  "source_commit": "153fd22d87f2ea6107b00c89588ac35373642f35",
+  "source_binding_verified_at": "2026-12-09T13:53:34.166193+00:00",
+  "candidate_receipt_sha256": "b9c778464c8b00e0c433c7c03a1ad0a9cc0c4300dc088612c5eb9a67dea13c67",
+  "baseline_receipt_sha256": "d38e7100b3eb66702f357e1866d28701a60469dcb50d365de66ae65a26033ea4",
+  "peer_review_sha256": "40115f182df05886920c936998405dc518fa4261e0499e15c6ae3e58ef5711b9",
+  "all_candidate_source_and_test_inputs_equal_git": true,
+  "bindings": [
+    {
+      "path": "Source/ChavrusaText/Navigation/ReaderDestinationResolver.swift",
+      "sha256": "715d5fef2cde466eebb2767a75f5e5d4fb6fb86d56c7c81cc90a8b1f260fb4d3",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundActionFailure+Localization.swift",
+      "sha256": "6cdc5107466ad124422c73064ac5d9996491ecf90e7dc67b0a39d21842661494",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundActionSession.swift",
+      "sha256": "d7d65a4e853611eb2025fe2feff38417cf8d1633567f22e40e9c92aef31b6ad5",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundEntityIdentity.swift",
+      "sha256": "08064e4b27fe200cc1b21421b191067ad9d33598551ad488a08ef42df25e413a",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift",
+      "sha256": "27ea768b4434851f49318fc7f08dd541c73341156d7453f957131199c82637b3",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+      "sha256": "c228e7dc8e2e16115f36602163300b43879f81807e3224821d3576a9d56c3b7e",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Package.swift",
+      "sha256": "30810ec0842475583fc7271936e99dbe2ee86d07fe92a5882e1b925eeaad8438",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundUserDataService.swift",
+      "sha256": "aa7f27525521bd494718408ff7081859e0a515642eff295b77070721c347fef5",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahUserDataWriteError.swift",
+      "sha256": "5e56d70d4ebb9c8ff766bd1f5cc9c644c5945518fb6ec75f38a899d2254680ff",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+Arabic.swift",
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+      "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Core/TextProcessing/StringInterner.swift",
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Features/Library/Models/BooksData.swift",
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Features/Reader/Models/TOC.swift",
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+      "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryTextSectionWindow.swift",
+      "sha256": "91544eb636cf643eb975734aa186f2e476d9a4055aab2915aa48f7d5d46ee591",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
+      "sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift",
+      "sha256": "5632d02534353de1ac81202b08964ab1fa57b50bc939274d4777d74a03baadca",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift",
+      "sha256": "cce70009409b468d4bd65fa085f99d312fb87fddef3d745a02acbdd053b018ba",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Package.swift",
+      "sha256": "f3c61079df27e8b27ad08675db230b478995218f3f781993488a622390799944",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift",
+      "sha256": "f1c46980c4f39d98991629f04699d6a5ddf7cd8d4f4a1db1433d86ec02bba7b1",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift",
+      "sha256": "7134e762c385c6dbd4ad7ee21b0237f0ce5440943329911fe583cc1fd1684de6",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift",
+      "sha256": "d28f2578557eac47cb15864823d7727e2b10c80921e97326f9de24cf4fbd90e5",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift",
+      "sha256": "8a01cf3b0de87b51d81c82f549c18bb0d1ed1e7243e1ef0a6a311bc9b8ac5f2d",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift",
+      "sha256": "902863b2b4ef706176ed998e29ba550199eb6fc29c7bba7497b5f85e8a02ec40",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionCommentary.swift",
+      "sha256": "89a02ef21a689fe24afccb612ba93593443818200e3b5bda4cffd42c35247717",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift",
+      "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift",
+      "sha256": "3ab7a8fce4297ee72b16e72ae10891333bd26b00c66e6138e6b98640acd34666",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift",
+      "sha256": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift",
+      "sha256": "ecac5538a3fae48ef1d3f3682f31b3407785aa8867bcbac1e78b462972d31dd7",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift",
+      "sha256": "8dc4c515b8848b014e1e8c79d2ac5d6dc019591ba305b65459fb26f9fc9a557b",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift",
+      "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift",
+      "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift",
+      "sha256": "2ace2006d6aefddb6e277da24d88f95abbdebd86665e8f40e1dae7db965e4843",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift",
+      "sha256": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift",
+      "sha256": "9bf5428034fe430f3367ab03a5232496b123ede009219c9d00b08c45ad08e250",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift",
+      "sha256": "912f536e17c9fdcc3d6392208678c4a931d9c94fa7c268adc2281b1d36791f01",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionUserDataMutation.swift",
+      "sha256": "bde6df4dbc5e53e857857bd980b4170096fc7586768328834ce9b8007543a402",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift",
+      "sha256": "0035a8a0f717e767330ad9fa9a98432323c521a3ef4f3ca888a0dbed74b327ab",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift",
+      "sha256": "3cbeb8013798aba9782059e29bddf88d21a98714d6e2e342d7fc5e2257ba2c49",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+      "sha256": "b54733ce70e28e9326d7e5073a04c8830c47bb4ed100a73aa72565bc2dccdaaf",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift",
+      "sha256": "11267448ee64f23ccbc858a5aaf0b89ae6dda208262177a0015cca52d6ed0a03",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSourceTextContribution.swift",
+      "sha256": "119b75bab9183a652086aa53023029f8cbc7a7b7bb26928621912b342ec462c3",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionUserDataMutationRunner.swift",
+      "sha256": "8eaf3f0e1ad395fcae0b1c02f4214a063e5813530433a1d3a080abc91c9358ef",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift",
+      "sha256": "db6e08a5e436bf38db37af732755beab236e5b52bfa4b1d166501fd50536e06c",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionPolicy.swift",
+      "sha256": "bc356126c53d2022323ae1983c9e4e5a2204c4a2dd16a6721f009ab31c3807b6",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionValidation.swift",
+      "sha256": "1230c42e974b63bd26af3b60804d625ce9cea79cfe9b9186872ff50d0cb09086",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift",
+      "sha256": "d88100268e2179bedac5eecce4941d28a8d9b64b2c525ff733cdc91b0d97afdb",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift",
+      "sha256": "7b171d100dcf5e20c2cafca81dd7b19ec9d3dc264f0121c8f18c544445d9d7eb",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionPorts.swift",
+      "sha256": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift",
+      "sha256": "fadde3192ca5d03ea9537c72265e883881b0b89ecfecc42021bb81685af26903",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift",
+      "sha256": "eeddfc6f63093138bd7ad537cd1b20fe15d2d8efc6319ec9bb07452de191ac37",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift",
+      "sha256": "9e6e9c568c4927bb760b69f95d845bb095ff279baf65ab9a4197632d70eedb0d",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift",
+      "sha256": "3a81482b17d635a68525f62ef420ae59990372691a32b26e8e8b461ee80fb4ef",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-catalog.v1.json",
+      "sha256": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-request.v1.schema.json",
+      "sha256": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-result.v1.schema.json",
+      "sha256": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-acceptance-cases.v1.json",
+      "sha256": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json",
+      "sha256": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/examples.v1.json",
+      "sha256": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/App/OtzariaAppContainer.swift",
+      "sha256": "e3d154fa6f62f20639b7f9cb06418212404cd0962c55c1049daecba9db171e3b",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
+      "sha256": "4c8984beedcdc7724354dc22d98c32ba70ea38da6cad449546338f1a887e445d",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Core/OtzariaSQLiteError.swift",
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Core/String+OtzariaText.swift",
+      "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift",
+      "sha256": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Data/OtzariaSchema.swift",
+      "sha256": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Domain/OtzariaModels.swift",
+      "sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift",
+      "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaLineAnchor.swift",
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift",
+      "sha256": "97e6f7609fa766aae2654150b721c5e85e40b718d7b5ca68c279c28c52225710",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnit.swift",
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift",
+      "sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnitService.swift",
+      "sha256": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift",
+      "sha256": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Sefaria/Domain/SefariaModels.swift",
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Sefaria/Offline/SefariaExportModels.swift",
+      "sha256": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Source/Sefaria/Reading/SefariaHybridCatalogStore.swift",
+      "sha256": "b84d5813a083aa056957dde38145219dac22e724e5f72ef902d6a7d7abd8d690",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight-reading/verify_reading_consumers.py",
+      "sha256": "79ad4ed2b30bbeb4f8d80d9ca96d17157d073ee4931ec637149cb6694b072ffe",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight/BackgroundCatalogProviderBoundary.swift",
+      "sha256": "89a657aea71fecea224a32a3c448a2dcf7cb44c0eb20b812bf63379d7aeeac6d",
+      "group": "original_inputs"
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight-reading/ReadingActionPublicationBoundary.swift",
+      "sha256": "697dab247a29d6a9ba869e5fb1ffaa4c8ce71f60073e185192d8bf786b45087e",
+      "group": "boundary_inputs"
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight-reading/ReadingActualFacadeComposition.swift",
+      "sha256": "f5e9bcae444f6d7eafb6825b5c6eafbab2359caaf031fe395b2927bee5234ba8",
+      "group": "boundary_inputs"
+    },
+    {
+      "path": "Tests/HQ/system-integration/spotlight-reading/ReadingSourceBoundary.swift",
+      "sha256": "2ebe6263610c1b410f5f9fa9313726bf856f186b152df3b8ef79f55a316c4735",
+      "group": "boundary_inputs"
+    },
+    {
+      "path": "Tests/HQ/system-integration/writes/NoteSourceIdentityAcceptance.swift",
+      "sha256": "9d9807b4862a960cf163f5b524ea4037affd4261fb94729600c0d4c93031deba",
+      "group": "boundary_inputs"
+    },
+    {
+      "path": "Tests/HQ/system-integration/writes/NoteSourceIdentityBoundary.swift",
+      "sha256": "ea1ca5a20d176c4569fda7dee4306487dd8825c2dcdbbc35f21e0ddd8bf804e9",
+      "group": "boundary_inputs"
+    }
+  ],
+  "native_app_acceptance": false
+}

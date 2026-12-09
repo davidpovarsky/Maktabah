@@ -200,6 +200,40 @@ final class MaktabahBackgroundLibraryService {
         return .init(section: bounded, isTruncated: window.isTruncated, totalSegments: window.totalSegments)
     }
 
+    /// Projects the original bounded source through the same public identity
+    /// facade used by typed system actions. Native previews keep provider keys.
+    func publicSelection(at requested: TextLocator) async throws -> MaktabahBackgroundSourceSelection {
+        let session = try await preparedSession(for: requested.backend)
+        let invocation = try await invocation(for: session)
+        let validateSource = try sourceValidation(invocation, session: session)
+        let reference = try await session.facade.publicReference(for: requested, invocation: invocation)
+        try await validateSource()
+        let publicRequest = try ActionAppIdentityBridge.appLocator(reference)
+        let work = try await work(for: .init(backend: reference.backend, workKey: reference.workKey,
+                                             catalogRevision: reference.catalogRevision))
+        try await validateSource()
+        let preview = try await textPreview(at: requested, maximumSegments: 1)
+        try await validateSource()
+        guard preview.section.segments.count == 1, let original = preview.section.segments.first else {
+            throw MaktabahBackgroundLibraryError.itemUnavailable
+        }
+        @MainActor func project(_ locator: TextLocator) async throws -> TextLocator {
+            let proven = try await session.facade.publicReference(for: locator, invocation: invocation)
+            try await validateSource()
+            let value = try ActionAppIdentityBridge.appLocator(proven)
+            guard value.backend == publicRequest.backend, value.workKey == publicRequest.workKey else {
+                throw MaktabahBackgroundLibraryError.itemUnavailable
+            }
+            return value
+        }
+        let sectionLocator = try await project(preview.section.locator)
+        let segmentLocator = try await project(original.locator)
+        try await validateSource()
+        return .init(requested: publicRequest, work: work, sectionLocator: sectionLocator,
+                     segment: .init(locator: segmentLocator, heRef: original.heRef,
+                                    primaryText: original.primaryText, translation: original.translation))
+    }
+
     private func boundedLocator(_ locator: TextLocator, session: Session,
                                 invocation: ActionPortInvocation) async throws -> TextLocator {
         guard LibraryReadingUnitPolicy.isWorkRoot(locator) else { return locator }
@@ -487,4 +521,11 @@ enum MaktabahBackgroundLibraryError: Error, LocalizedError {
         case .unsupportedRuntime: String(localized: "This library runtime is not included in this extension.", table: "SystemIntegration")
         }
     }
+}
+
+struct MaktabahBackgroundSourceSelection: Sendable {
+    let requested: TextLocator
+    let work: LibraryWork
+    let sectionLocator: TextLocator
+    let segment: LibraryTextSegment
 }
