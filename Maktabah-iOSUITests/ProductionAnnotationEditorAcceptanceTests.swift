@@ -257,6 +257,227 @@ final class ProductionAnnotationEditorAcceptanceTests: FaithfulReaderUIBase {
     }
 
 
+    /// Actual original Notebook, native chooser and saved plain-note handoff.
+    /// Both full-screen callbacks retain the same private draft while hidden.
+    /// A real profile switch and return must never revive the former owner.
+    @MainActor
+    func testOriginalNotebookFullScreenHidesResumesAndRejectsChangedOwner() async throws {
+        XCTAssertTrue(isPad)
+        for key in ["OTZARIA_ORIGINAL_EDITOR_QUALIFICATION", "OTZARIA_ORIGINAL_EDITOR_PROCESS_RESUME"] {
+            XCTAssertNil(ProcessInfo.processInfo.environment[key])
+        }
+        XCUIDevice.shared.orientation = .landscapeLeft
+        launchReader(scenario: "readerDetail", backend: "otzaria", language: "en", recordViewport: true)
+        XCTAssertFalse(app.launchArguments.contains("-smokeBypassBootstrap"))
+        XCTAssertNil(app.launchEnvironment["OTZARIA_ORIGINAL_EDITOR_QUALIFICATION"])
+        XCTAssertNil(app.launchEnvironment["OTZARIA_ANNOTATION_ACCEPTANCE_DATABASE"])
+        assertReaderHasText()
+        try chooseOriginalQuickEditorDefaultForRetainedJourney()
+
+        // Create through the original management UI before either editor owns
+        // a source. No workspace JSON, provider, account or ownership is seeded.
+        let sidecar = try workspaceSidecarURL()
+        let initial = try FullScreenOwnerWorkspace.read(sidecar)
+        let sceneID = try XCTUnwrap(initial.lastActiveSceneID)
+        let initialProfileID = try XCTUnwrap(initial.scenes[sceneID]).profileID
+        let initialProfile = try XCTUnwrap(initial.profiles.first { $0.id == initialProfileID })
+        let otherName = "Full-screen owner " + UUID().uuidString
+        tap(app.buttons["study-profile-menu"])
+        tap(app.buttons["Manage Study Profiles"])
+        tap(app.buttons["study-profile-create"])
+        let name = app.textFields["Profile name"]
+        XCTAssertTrue(name.waitForExistence(timeout: 15))
+        tap(name)
+        name.typeText(otherName)
+        tap(app.buttons["Save"])
+        XCTAssertTrue(app.staticTexts[otherName].waitForExistence(timeout: 15))
+        let created = try FullScreenOwnerWorkspace.read(sidecar)
+        let others = created.profiles.filter { $0.name == otherName }
+        XCTAssertEqual(others.count, 1)
+        let other = try XCTUnwrap(others.first)
+        XCTAssertNotEqual(other.id, initialProfile.id)
+        XCTAssertEqual(created.scenes[sceneID]?.profileID, initialProfile.id)
+        tap(app.buttons["Done"])
+        assertReaderHasText()
+
+        let host = app.descendants(matching: .any)["annotation-notebook-editor-host"]
+        let quick = app.textViews["annotation-note-text"]
+        let resume = app.buttons["annotation-editor-resume"]
+        let unavailable = app.descendants(matching: .any)["annotation-editor-unavailable-hidden"]
+        var observedRows = Set<Int64>()
+        for dirty in [false, true] {
+            let route = dirty ? "dirty" : "clean"
+            try await openAnnotations()
+            let previous = Set(annotationRows().allElementsBoundByIndex.map(\.identifier))
+            tap(app.navigationBars["Annotations"].buttons["Close"])
+            tap(try originalStudyToolsActionInWindow())
+            tap(app.segmentedControls["torah-inspector-tools"].buttons["Notes"])
+            tap(app.buttons["torah-inspector-add-note"])
+            XCTAssertTrue(quick.waitForExistence(timeout: 15))
+            let savedText = "Full-screen original " + route + " שלום " + UUID().uuidString
+            tap(quick)
+            quick.typeText(savedText)
+            tap(app.buttons["annotation-save-toolbar"])
+            try await waitForAbsence(quick)
+            tap(app.buttons["torah-inspector-close"])
+            try await openAnnotations()
+            let row = try await newAnnotationRow(previous: previous)
+            let rowID = try XCTUnwrap(Int64(row.identifier.dropFirst("original-book-annotation-".count)))
+            XCTAssertTrue(observedRows.insert(rowID).inserted)
+            let canonical = try readCanonicalRow(rowID, expectedBodyFormat: "markdown")
+            XCTAssertEqual(canonical.preview, savedText)
+            XCTAssertEqual(canonical.revision, 0)
+            XCTAssertNil(canonical.payload)
+            XCTAssertNil(canonical.body)
+            attachFullScreenOwnerStorage(canonical, stage: "fullscreen-" + route + "-saved-plain")
+            try editAnnotation(row)
+            XCTAssertTrue(quick.waitForExistence(timeout: 15))
+            XCTAssertEqual(quick.value as? String, savedText)
+            tap(app.buttons["annotation-editor-presentation"])
+            let fullScreen = app.buttons.matching(NSPredicate(format: "label == %@", "Full screen"))
+            XCTAssertTrue(fullScreen.firstMatch.waitForExistence(timeout: 15))
+            XCTAssertEqual(fullScreen.count, 1)
+            XCTAssertTrue(fullScreen.firstMatch.isEnabled)
+            tap(fullScreen.firstMatch)
+
+            let handedOff = dirty ? savedText + "\nUnsaved original quick draft" : savedText
+            if dirty {
+                tap(quick)
+                quick.typeKey("a", modifierFlags: .command)
+                quick.typeText(handedOff)
+                XCTAssertEqual(quick.value as? String, handedOff)
+                XCTAssertEqual(try readCanonicalRow(rowID, expectedBodyFormat: "markdown"), canonical)
+            }
+            tap(app.buttons["annotation-editor-choice"])
+            let notebook = app.buttons["annotation-editor-option-notebook"]
+            try await waitForEnabled(notebook)
+            tap(notebook)
+            XCTAssertTrue(host.waitForExistence(timeout: 30))
+            XCTAssertFalse(app.descendants(matching: .any)["annotation-editor-sidebar"].exists)
+            XCTAssertFalse(app.descendants(matching: .any)["annotation-editor-window"].exists)
+            XCTAssertFalse(app.descendants(matching: .any)["annotation-expanded-editor-host"].exists)
+            let body = try await uniqueBody(handedOff, in: host)
+            XCTAssertEqual(try readCanonicalRow(rowID, expectedBodyFormat: "markdown"), canonical)
+            if dirty {
+                attachFullScreenOwnerStorage(canonical, stage: "fullscreen-dirty-native-handoff")
+            }
+            let privateDraft = handedOff + "\nPrivate retained draft " + UUID().uuidString
+            tap(body)
+            body.typeKey("a", modifierFlags: .command)
+            body.typeText(privateDraft)
+            _ = try await uniqueBody(privateDraft, in: host)
+            retainNativeEvidence("fullscreen-" + route + "-actual-draft-before-hide")
+            tap(app.buttons["annotation-editor-hide"])
+            try await waitForAbsence(host)
+            // This closes only the original annotations list, if that parent
+            // remains after its own quick-note/full-screen dismissal callback.
+            let annotationsClose = app.navigationBars["Annotations"].buttons["Close"]
+            if annotationsClose.exists && annotationsClose.isHittable { tap(annotationsClose) }
+            XCTAssertTrue(resume.waitForExistence(timeout: 20) && resume.isHittable)
+            XCTAssertFalse(unavailable.exists)
+            XCTAssertEqual(try readCanonicalRow(rowID, expectedBodyFormat: "markdown"), canonical)
+            tap(resume)
+            XCTAssertTrue(app.descendants(matching: .any)["annotation-editor-full-screen"].waitForExistence(timeout: 30))
+            XCTAssertTrue(host.waitForExistence(timeout: 30))
+            _ = try await uniqueBody(privateDraft, in: host)
+            XCTAssertEqual(try readCanonicalRow(rowID, expectedBodyFormat: "markdown"), canonical)
+            attachFullScreenOwnerStorage(canonical, stage: "fullscreen-" + route + "-same-owner-resumed")
+            retainNativeEvidence("fullscreen-" + route + "-same-private-draft-resumed")
+
+            if dirty {
+                tap(app.buttons["annotation-editor-hide"])
+                try await waitForAbsence(host)
+                try await selectFullScreenOwnerProfile(other, sceneID: sceneID, sidecar: sidecar)
+                XCTAssertTrue(unavailable.waitForExistence(timeout: 20))
+                XCTAssertFalse(resume.exists)
+                XCTAssertFalse(host.exists)
+                XCTAssertEqual(app.textViews.matching(NSPredicate(format: "value == %@", privateDraft)).count, 0)
+                XCTAssertEqual(try readCanonicalRow(rowID, expectedBodyFormat: "markdown"), canonical)
+                attachFullScreenOwnerStorage(canonical, stage: "fullscreen-dirty-owner-changed")
+                try attachWorkspaceSnapshot("fullscreen-real-other-profile")
+                retainNativeEvidence("fullscreen-original-owner-unavailable")
+                try await selectFullScreenOwnerProfile(initialProfile, sceneID: sceneID, sidecar: sidecar)
+                assertReaderHasText()
+                XCTAssertTrue(unavailable.exists)
+                XCTAssertFalse(resume.exists, "A real profile ABA cannot revive the former captured owner")
+                XCTAssertFalse(host.exists)
+                XCTAssertEqual(app.textViews.matching(NSPredicate(format: "value == %@", privateDraft)).count, 0)
+                XCTAssertEqual(try readCanonicalRow(rowID, expectedBodyFormat: "markdown"), canonical)
+                attachFullScreenOwnerStorage(canonical, stage: "fullscreen-dirty-aba-refused")
+                let discardUnavailable = app.buttons["annotation-editor-unavailable-discard"]
+                XCTAssertTrue(discardUnavailable.exists && discardUnavailable.isEnabled)
+                tap(discardUnavailable)
+            } else {
+                tap(app.buttons["annotation-notebook-editor-close"])
+            }
+            let discards = app.buttons.matching(NSPredicate(
+                format: "label == %@ AND identifier != %@", "Discard draft", "annotation-editor-unavailable-discard"))
+            XCTAssertTrue(discards.firstMatch.waitForExistence(timeout: 15))
+            XCTAssertEqual(discards.count, 1)
+            XCTAssertTrue(discards.firstMatch.isEnabled)
+            tap(discards.firstMatch)
+            try await waitForAbsence(host)
+            try await waitForAbsence(resume)
+            try await waitForAbsence(unavailable)
+            XCTAssertEqual(try readCanonicalRow(rowID, expectedBodyFormat: "markdown"), canonical)
+            attachFullScreenOwnerStorage(canonical, stage: "fullscreen-" + route + "-discarded")
+            retainNativeEvidence("fullscreen-" + route + "-explicit-original-discard")
+        }
+        XCTAssertEqual(observedRows.count, 2)
+        XCTAssertEqual(try FullScreenOwnerWorkspace.read(sidecar).scenes[sceneID]?.profileID, initialProfile.id)
+        try attachWorkspaceSnapshot("fullscreen-owner-journey-finished")
+        assertReaderHasText()
+    }
+
+    private struct FullScreenOwnerWorkspace: Decodable, Sendable {
+        struct Profile: Decodable, Sendable { let id: UUID; let name: String }
+        struct Scene: Decodable, Sendable { let profileID: UUID; let groupID: UUID }
+        let profiles: [Profile]
+        let scenes: [String: Scene]
+        let lastActiveSceneID: String?
+        static func read(_ path: URL) throws -> Self {
+            try JSONDecoder().decode(Self.self, from: Data(contentsOf: path))
+        }
+    }
+
+    @MainActor
+    private func selectFullScreenOwnerProfile(_ profile: FullScreenOwnerWorkspace.Profile,
+        sceneID: String, sidecar: URL) async throws {
+        tap(app.buttons["study-profile-menu"])
+        let action = app.buttons.matching(NSPredicate(format: "label == %@", profile.name))
+        XCTAssertTrue(action.firstMatch.waitForExistence(timeout: 15))
+        XCTAssertEqual(action.count, 1)
+        XCTAssertTrue(action.firstMatch.isEnabled)
+        tap(action.firstMatch)
+        let changed = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            guard let actual = try? FullScreenOwnerWorkspace.read(sidecar) else { return false }
+            return actual.lastActiveSceneID == sceneID && actual.scenes[sceneID]?.profileID == profile.id
+        }, object: nil)
+        let result = await XCTWaiter.fulfillment(of: [changed], timeout: 30)
+        XCTAssertEqual(result, .completed)
+        let actual = try FullScreenOwnerWorkspace.read(sidecar)
+        XCTAssertEqual(actual.lastActiveSceneID, sceneID)
+        XCTAssertEqual(actual.scenes[sceneID]?.profileID, profile.id)
+    }
+
+    private func attachFullScreenOwnerStorage(_ row: CanonicalRow, stage: String) {
+        let value: [String: Any] = [
+            "stage": stage, "annotation_id": row.id, "annotation_uuid": row.uuid.uuidString,
+            "revision": row.revision, "payload_sha256": row.payloadDigest ?? "",
+            "native_body_bytes": row.body?.count ?? 0, "native_body_sha256": row.body.map(Self.sha256) ?? "",
+            "source_sha256": row.sourceDigest ?? "", "mutation_id": row.mutationID ?? "",
+            "sqlite_open_mode": "read-only", "qualification_mode": false,
+            "preview_sha256": Self.sha256(Data(row.preview.utf8))
+        ]
+        guard let bytes = try? JSONSerialization.data(withJSONObject: value, options: [.sortedKeys]) else {
+            XCTFail("Original full-screen storage observation must serialize"); return
+        }
+        let attachment = XCTAttachment(data: bytes, uniformTypeIdentifier: "public.json")
+        attachment.name = stage; attachment.lifetime = .keepAlways; add(attachment)
+        print("FULLSCREEN_OWNER_STORAGE " + String(decoding: bytes, as: UTF8.self))
+    }
+
+
     /// New consumer journey. NotebookKit supplies the actual original editor;
     /// the only SQLite access by this test is the original read-only observer.
     @MainActor
