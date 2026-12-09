@@ -42,3 +42,10 @@ SHA256 d29f6ec3f2882aa74fdb4b26907ecb5ddbc63809c78c223944c9a42dc184c2f3.
 Every raw member was read back and verified. All committed test/source blobs
 match the actual candidate inputs. Independent source/component review is
 pending. This is an isolated next-wave fix; first release f8cde is unchanged.
+
+## Independent review
+
+Root accepted the exact source/component scope under PEER-REVIEW.json. The
+work identity fence does not establish a same-work mount-generation guarantee.
+Rendered UI, two-window, restart and composed native qualification remain
+separate gates. This documentation successor changes no product/test bytes.

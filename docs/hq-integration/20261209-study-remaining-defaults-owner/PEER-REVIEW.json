@@ -1,0 +1,57 @@
+{
+  "at": "2026-12-09T15:38:19.887904+00:00",
+  "baseline": {
+    "failed": 8,
+    "job": "job_df3d4985b4a1",
+    "passed": 15,
+    "sha256": "67039863e418bc7ac0a6b157f01e84da360b7c6a691958ec9834f5ddbafedd30",
+    "total": 23
+  },
+  "branch": "otz/study-remaining-defaults-owner-05536079",
+  "candidate": {
+    "assertions": 128,
+    "failed": 0,
+    "job": "job_861d3edec06d",
+    "passed": 23,
+    "sha256": "f9d642188bec401f3761d00199f6f03a443202cd6b494376baf1841a537ec728",
+    "total": 23
+  },
+  "conversation_id": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "decision": "ACCEPT_FOR_SEPARATE_NEXT_WAVE_NATIVE_QUALIFICATION",
+  "evidence_commit": "ee25234e8c2b5617a4af98e13a19f00ceb6224df",
+  "examined": [
+    "Complete production diff (one file, six guard lines); existing optional work captured by actual View body",
+    "Complete13123B Swift fixture and9485B Python runner",
+    "Both full named-case result summaries and source bindings",
+    "Original methods preserved except reversible shared constructor injection into an isolated UUID UserDefaults suite",
+    "Prior40 and28 exact compiler projection-equivalence receipt49e37a93; neither suite rerun",
+    "Failure/evidence/owned-suite cleanup declarations and immutable raw artifact"
+  ],
+  "findings": [
+    "No blocking source finding in the bounded identity guard",
+    "Each original callback checks captured backend/workKey before touching reader preferences or shared defaults",
+    "Same-work section/category and latest-value behavior remains original; nil-to-nil identity behavior retained",
+    "Real original Foundation preferences/store used; exact original callback bodies exported, not rewritten for the fixture",
+    "Eight reproduced stale-source failures resolved while15 existing cases remain passing",
+    "Future schema refusal remains byte-preserving and truthfully reports refusal"
+  ],
+  "first_release": "f8cde805f40c2c065d925a005a6e69416379b840",
+  "first_release_changed": false,
+  "fixture_sha256": "1fa05e940975df2ef19d006f13439810fdbd85ca30f013403660c4ad18a0de1f",
+  "limitations": [
+    "Not a rendered SwiftUI, full app, cold restart, process restart or two-window acceptance",
+    "Reader publication, Book category and localized status are explicit fixture boundaries",
+    "Work identity fence does not establish a distinct mount-generation guarantee for same-work disappearance/reappearance",
+    "No combined91-case run claimed; original40/28 reuse supported only by exact compiled input equivalence",
+    "STUDY-10 remains open pending original full native acceptance"
+  ],
+  "native_acceptance": false,
+  "new_tests_run_by_reviewer": false,
+  "production_sha256": "2438664fe87a6838162cef56e519ea5480461ac35151d4dde0850deb46c7b679",
+  "reviewer": "/root",
+  "runner_sha256": "2da451591f160e4280867369123ef5a32d769495e1f30cb82ff416c28bcdd0b5",
+  "scope": "INDEPENDENT_SOURCE_AND_EXISTING_COMPONENT_EVIDENCE_REVIEW_ONLY",
+  "source_commit": "48ec587821fd933f1bff55ce5b93991ad807a7ef",
+  "task_completed": false,
+  "worktree": "/Users/m1/builds/otz-study-options-owner-05536079"
+}
