@@ -1,101 +1,98 @@
 {
-  "application_source_sha": "184795d866655aef3189255d63c74bcbe97652c0",
+  "application_source_sha": "1e5ae9d7a2dd017e4606d8d598d36af532e03437",
   "application_trees": {
     "Maktabah-iOSUITests": "ba413b7c45504534838185c93c6d4b1333797588",
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-    "Source": "f003124341867564268c08c0a9883bbe08aa29e5",
+    "Source": "2897e6b67218eb2cfee3a94274e0a3c851cffe46",
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "complete_product_delta_count": 649,
-  "manifest_sha256": "e9335c6853f1c31094ec720987450a8c6d0a49b4da428fae9a0eeca4bfe2ea9e",
+  "manifest_sha256": "0b0139cf4a59d5d7dc549c38a3af7f082eebb135594dac5692ecbf0ec775b84c",
   "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
   "native_ui_executed": 0,
   "phase": "R5",
   "profiles": {
     "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
       "added_provenance_inputs": [
-        "Scripts/CI/reviewed_sefaria_sanitizer.py",
-        "Scripts/CI/reviewed-sefaria-sanitizer.inputs.json",
-        "Scripts/CI/reviewed-sefaria-sanitizer-resources.inputs.json",
-        "Scripts/CI/system-extension-native-lock.rb",
-        "Scripts/CI/reviewed-sefaria-native-lock-equivalence.inputs.json",
-        "Scripts/CI/fixtures/sefaria-native-lock-cb649ccd.json.gz",
-        "Scripts/CI/study-original-provider-derivation-20261209.inputs.json",
-        "docs/hq-integration/20261209-original-provider-derivation/DERIVATION-RESULT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/DERIVATION-ADMISSION.json",
-        "docs/hq-integration/20261209-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
-        "docs/hq-integration/20261209-original-provider-derivation/DERIVATION-COMMAND.json",
-        "docs/hq-integration/20261209-original-provider-derivation/RECIPE-REVIEW.json",
-        "docs/hq-integration/20261209-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
-        "docs/hq-integration/20261209-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-01-CONTEXT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-01-STDOUT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-01-STDERR.txt",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-02-CONTEXT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-02-STDOUT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-02-STDERR.txt",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-03-CONTEXT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-03-STDOUT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-03-STDERR.txt"
+        "Scripts/CI/study-original-provider-derivation-20261209-expo.inputs.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-ADMISSION.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-COMMAND.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-RESULT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/RECIPE-REVIEW.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-01-CONTEXT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-01-STDERR.txt",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-01-STDOUT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-02-CONTEXT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-02-STDERR.txt",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-02-STDOUT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-03-CONTEXT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-03-STDERR.txt",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-03-STDOUT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/RAW-ARCHIVE-MANIFEST.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-RAW.tgz",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/INTAKE-RESULT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/INTAKE-INPUTS.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/INTAKE-LEASE-CLOSED.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/EXPO-COMPILER-RESULT.json"
       ],
-      "bytes": 53490,
-      "execution_input_count": 238,
-      "sha256": "37d33fea6002c5ab499bbfd9eabf44b164fb76b0cc2f8f652734df5bec1760dc"
+      "bytes": 59824,
+      "execution_input_count": 263,
+      "sha256": "3605e5008b83005c90a49e27fd3d4fb7f40799f4c6b3157fa98e532a147fcd58"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [
-        "Scripts/CI/reviewed_sefaria_sanitizer.py",
-        "Scripts/CI/reviewed-sefaria-sanitizer.inputs.json",
-        "Scripts/CI/reviewed-sefaria-sanitizer-resources.inputs.json",
-        "Scripts/CI/system-extension-native-lock.rb",
-        "Scripts/CI/reviewed-sefaria-native-lock-equivalence.inputs.json",
-        "Scripts/CI/fixtures/sefaria-native-lock-cb649ccd.json.gz",
-        "Scripts/CI/study-original-provider-derivation-20261209.inputs.json",
-        "docs/hq-integration/20261209-original-provider-derivation/DERIVATION-RESULT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/DERIVATION-ADMISSION.json",
-        "docs/hq-integration/20261209-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
-        "docs/hq-integration/20261209-original-provider-derivation/DERIVATION-COMMAND.json",
-        "docs/hq-integration/20261209-original-provider-derivation/RECIPE-REVIEW.json",
-        "docs/hq-integration/20261209-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
-        "docs/hq-integration/20261209-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-01-CONTEXT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-01-STDOUT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-01-STDERR.txt",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-02-CONTEXT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-02-STDOUT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-02-STDERR.txt",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-03-CONTEXT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-03-STDOUT.json",
-        "docs/hq-integration/20261209-original-provider-derivation/STAGE-03-STDERR.txt"
+        "Scripts/CI/study-original-provider-derivation-20261209-expo.inputs.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-ADMISSION.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-COMMAND.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-RESULT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/RECIPE-REVIEW.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-01-CONTEXT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-01-STDERR.txt",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-01-STDOUT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-02-CONTEXT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-02-STDERR.txt",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-02-STDOUT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-03-CONTEXT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-03-STDERR.txt",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-03-STDOUT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/RAW-ARCHIVE-MANIFEST.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-RAW.tgz",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/INTAKE-RESULT.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/INTAKE-INPUTS.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/INTAKE-LEASE-CLOSED.json",
+        "docs/hq-integration/20261209-expo-original-provider-derivation/EXPO-COMPILER-RESULT.json"
       ],
-      "bytes": 57936,
-      "execution_input_count": 260,
-      "sha256": "b75a7ad408019eefca69072620beefdfa214c6498011856daed34ffd651770b6"
+      "bytes": 64270,
+      "execution_input_count": 285,
+      "sha256": "13fcd24d870434db6e1ade8eedeb41d7b4e0e3e287627d3788b09cf060550b43"
     }
   },
   "review": {
-    "application_source_sha": "184795d866655aef3189255d63c74bcbe97652c0",
+    "application_source_sha": "1e5ae9d7a2dd017e4606d8d598d36af532e03437",
     "application_trees": {
       "Maktabah-iOSUITests": "ba413b7c45504534838185c93c6d4b1333797588",
       "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-      "Source": "f003124341867564268c08c0a9883bbe08aa29e5",
+      "Source": "2897e6b67218eb2cfee3a94274e0a3c851cffe46",
       "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
     },
     "build_input_updates": {},
     "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
     "new_components": {
-      "exact_current_expo_lock_binding_05536079": "df5aa25f665f9bb4ea173679def79c600fdd01c5",
-      "exact_current_native_study_profile_closure_05536079": "184795d866655aef3189255d63c74bcbe97652c0",
-      "qualified_original_sanitizer_host_05536079": "2a5e9705428e2e1da9a9af7059a697d57e56155e",
-      "reviewed_fullscreen_owner_native_05536079": "7cfdf118ca057baafd597c0b9577e98c4e7900a2",
-      "reviewed_original_native_lock_projection_05536079": "105df0dd1374e60d247e052402360661e99e2471",
-      "reviewed_original_study_derivation_05536079": "b9ec1778f201126c8dc97aceede75144d06fede2",
-      "reviewed_react_header_modulemap_05536079": "e6353bd93b211d01940aa82354f3666b10ce4b7d",
-      "reviewed_sanitizer_source_admission_05536079": "19cabbf821af4ac74473298db904c05061f91b72"
+      "reviewed_expo_actual_evidence_66505ff9": "aa525e40036e26a4008c51b3a7ca55f1a1dce55c",
+      "reviewed_expo_intake_order_66505ff9": "46854b272de63b49f99085e9bc994063009ea676",
+      "reviewed_expo_lifecycle_compiler_66505ff9": "4926003c6e395c983d5048ffa0ef994bb0e0ca5d",
+      "reviewed_expo_profile_inputs_66505ff9": "1e5ae9d7a2dd017e4606d8d598d36af532e03437",
+      "reviewed_expo_study_derivation_66505ff9": "86613244519e5f0c81ae4cfe4f2fa3711eaae3d9"
     },
     "phase": "R5",
     "preparation_controller": {
@@ -131,7 +128,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "92fc958cc3221be4b4d9eec5c0ed6c1c57332590d18387671e5417976664c990",
+    "previous_manifest_sha256": "e9335c6853f1c31094ec720987450a8c6d0a49b4da428fae9a0eeca4bfe2ea9e",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -302,227 +299,76 @@
       "docs/hq-integration/20261209-original-provider-derivation/STAGE-03-CONTEXT.json",
       "docs/hq-integration/20261209-original-provider-derivation/STAGE-03-STDOUT.json",
       "docs/hq-integration/20261209-original-provider-derivation/STAGE-03-STDERR.txt",
+      "Scripts/CI/study-original-provider-derivation-20261209-expo.inputs.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-ADMISSION.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-COMMAND.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-RESULT.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/RECIPE-REVIEW.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-01-CONTEXT.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-01-STDERR.txt",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-01-STDOUT.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-02-CONTEXT.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-02-STDERR.txt",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-02-STDOUT.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-03-CONTEXT.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-03-STDERR.txt",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-03-STDOUT.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/RAW-ARCHIVE-MANIFEST.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-RAW.tgz",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/INTAKE-RESULT.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/INTAKE-INPUTS.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/INTAKE-LEASE-CLOSED.json",
+      "docs/hq-integration/20261209-expo-original-provider-derivation/EXPO-COMPILER-RESULT.json",
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Adopt only the independently reviewed original full-screen owner repair and additive native acceptance case, original React header-map repair, exact original Sefaria sanitizer source1e7 and identity bindings, strict native lock projection, and genuine current original Study derivation. Preserve actual2a component ancestry and all historical native15/Study proofs. Original240 native/full1737 unchanged lock rows and whole five-leaf Vendor inverse bind the narrow sanitizer update; no blanket dependency upgrade, SDK producer replacement, whole-security pass or Hermes runtime claim. Current source-helper/profile additions bind exactly25 new inputs including22 Ruby/Study additions with all earlier source predicates retained. Genuine Study three-recipe/42-input execution is reused only through exact seven-provider-object equality; no native UI acceptance is inferred. Original bounded source/full-screen/native-header/lock/Study component proofs and failed attempts remain retained. Original full app, all four extensions, R1-R6, UI136+2oracles, Study22+observer, mandatory release/security/data gates and signed Archive/IPA/ASC/VALID/internal-group availability remain required. Future Reader, migration rollback, BookUpdate, Notebook and Hanlin cohorts remain separate.",
+    "project_review_scope": "Exact two-file original Expo lifecycle compiler correction, preserved original Study contracts plus real fresh 3-stage/42-input execution and 43 controls, 25 additive profile inputs. All prior product roots and original release predicates retained. Full native acceptance, owner signature verification and TestFlight not claimed.",
     "reviewed_native_test_delta": [],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 148817,
+          "bytes": 11286,
           "kind": "blob",
           "mode": "100644",
-          "object": "57515db6cabe488da45c470b78565416bc849595",
-          "sha256": "c29a9f7ad57db0357e8e623523d0eddd5590a422e46a9d92d2f9f4ce62731113"
+          "object": "08351a43113a9410d1d93f604f0b3207c5f2b446",
+          "sha256": "4a2b02fcdbd6e57527872308960c890d62f4c96fcd627e2534a7af63aae96ae1"
         },
         "before": {
-          "bytes": 135399,
+          "bytes": 11067,
           "kind": "blob",
           "mode": "100644",
-          "object": "ea647219d415519c61f4f356787797801de697d4",
-          "sha256": "7398d9379780ab93121978461523eafc216383e40465277cd435bec6edb7a13e"
+          "object": "f4bf1d937619a638d46185886f34fce2511490d8",
+          "sha256": "2dabdb22eb8d4f1175c7e72dc1b9424e3ac4e484efb7a3be5f00bd7f74c475c6"
         },
-        "component": "reviewed_fullscreen_owner_native_05536079",
-        "path": "Maktabah-iOSUITests/ProductionAnnotationEditorAcceptanceTests.swift",
-        "reason": "Adopt exact root-reviewed original full-screen owner/source invalidation and the additive native acceptance case. Existing original cases/predicates are retained; actual mounted native/provider acceptance is still required."
+        "component": "reviewed_expo_lifecycle_compiler_66505ff9",
+        "path": "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift",
+        "reason": "Exact original compiled Expo/RN lifecycle API correction. Actual 191-source original compiler invocation and app import probe passed; original 3 Study recipes and 43 intake/refusal controls passed. No full app/runtime acceptance inferred."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 27296,
+          "bytes": 17791,
           "kind": "blob",
           "mode": "100644",
-          "object": "7954eeedd18428bc0d0cffcfc95e94298010c10f",
-          "sha256": "ae0c2a788251f9e990eeb0dca2a759acb524ea4b5e0a0ac72e259d041f349379"
+          "object": "b4b6c0848f92c1c9f9a6ac499d5769a0f6c08cff",
+          "sha256": "da3ea7fb90697415ad3539cb720534c7e5952c6d9aaf44ff72f6270ed05768c6"
         },
         "before": {
-          "bytes": 27246,
+          "bytes": 17782,
           "kind": "blob",
           "mode": "100644",
-          "object": "3fe5dbeb0f3c6388ed8032cf3342fec380c8c893",
-          "sha256": "bb979de93bc780531973902b9c01b05eedfd5f6d0a622e4d9d8ad36f696ab677"
+          "object": "111bdf70a298cc2f4b0ee264f2581a21aa4ba536",
+          "sha256": "42a725687972dcbc08ab7eba22ae6fea681b3abdd13405776d879124871220e5"
         },
-        "component": "reviewed_fullscreen_owner_native_05536079",
-        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
-        "reason": "Adopt exact root-reviewed original full-screen owner/source invalidation and the additive native acceptance case. Existing original cases/predicates are retained; actual mounted native/provider acceptance is still required."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 23384,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "8671c46ebed98a440e1849af96abd19660b4aa31",
-          "sha256": "de774c8327099d888ab4ae7414f34d66f81ff65006bb971a33fee1a49c587d77"
-        },
-        "before": {
-          "bytes": 20298,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "9cfc599b229dfb7c9754814fb3627c602650e59e",
-          "sha256": "a41be47476a1be76097a16c96a04fbdec84825ef4209c7b5e5640714bc464a80"
-        },
-        "component": "reviewed_fullscreen_owner_native_05536079",
-        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
-        "reason": "Adopt exact root-reviewed original full-screen owner/source invalidation and the additive native acceptance case. Existing original cases/predicates are retained; actual mounted native/provider acceptance is still required."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 26455,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "56329fcbb71e11f6588b4ab25ce30b8388b63f3c",
-          "sha256": "30b0e6cb41c9d5d567deab667ede56efca136b5b052245e6a10be24ac4efcf79"
-        },
-        "before": {
-          "bytes": 26524,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a871b264f2bab446a6db1ddfb1cad0b6a6f15cbe",
-          "sha256": "1c79afc26f927b2d05256e6a860cbc5232cceecbe19bb099999892b6f494f1e4"
-        },
-        "component": "reviewed_fullscreen_owner_native_05536079",
-        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
-        "reason": "Adopt exact root-reviewed original full-screen owner/source invalidation and the additive native acceptance case. Existing original cases/predicates are retained; actual mounted native/provider acceptance is still required."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 1390,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "c0b4e2bcb2727e3038b0016ce7b5bc90e869b381",
-          "sha256": "976766d35d46a16eb0a50bffafa24a41f4957026abdcd420594178faba8d1412"
-        },
-        "before": {
-          "bytes": 1390,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "cf2341cca0532c816bc8911bf767f71ebecd6f4a",
-          "sha256": "bcfc6ed887589387cb6404a0f9bb71c0673187be5b56ef1e7a8add14bd19fe18"
-        },
-        "component": "qualified_original_sanitizer_host_05536079",
-        "path": "Source/ChavrusaText/ThirdPartyNotices/NOTICE.txt",
-        "reason": "Adopt only the exact independently qualified original Sefaria1e7 sanitizer source and its single identity-pin replacements. Complete native lock closure, original resources and native15 inverse are verified; historical Study contracts remain unchanged and new native/Metro acceptance is required."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 3692,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "51e9e685e7a23808d2ef8c463c2b68d472731592",
-          "sha256": "ecda417e9bc19fe2d1fb72fc67375d70726041919ed56317cdd31ded86388d1d"
-        },
-        "before": {
-          "bytes": 3692,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "fad1990b33c0d7a57757c222d25ca94c8fb25cba",
-          "sha256": "76991d24b91e67398e33b85fa5fa10e17a3ac3d7b6ee0b60a8c245910867adaa"
-        },
-        "component": "qualified_original_sanitizer_host_05536079",
-        "path": "Source/SefariaEmbedded/UI/SefariaEmbeddedSurfaceContract.swift",
-        "reason": "Adopt only the exact independently qualified original Sefaria1e7 sanitizer source and its single identity-pin replacements. Complete native lock closure, original resources and native15 inverse are verified; historical Study contracts remain unchanged and new native/Metro acceptance is required."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 6040,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "b98d12d0c893d527d050eabcc43ce559a3ef854c",
-          "sha256": "1d99a15a56462e1beb4491e975c320d8054a2342e0d278173de1f1765d0497fc"
-        },
-        "before": {
-          "bytes": 6040,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "deb6f390881688b5940a3b97c94dece3205b17fa",
-          "sha256": "89887afc52b4da10c988ee52f91599a4336d4ec9f12acc6170eb994d3dc7792b"
-        },
-        "component": "qualified_original_sanitizer_host_05536079",
-        "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaRoot.js",
-        "reason": "Adopt only the exact independently qualified original Sefaria1e7 sanitizer source and its single identity-pin replacements. Complete native lock closure, original resources and native15 inverse are verified; historical Study contracts remain unchanged and new native/Metro acceptance is required."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 11442,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e396792d9587b9e6f0e97cddd732e7677464effa",
-          "sha256": "37648ea05e3207ba3c8e34780c9c97c9dc693f502f945e10c5168d54cb78ce37"
-        },
-        "before": {
-          "bytes": 11442,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "63d0e7168248f6c1e2421d3f0700afc49dfae050",
-          "sha256": "03f1f1e08bf70c3596d8b27012d10422ecc9fdc8e05e5da69966e94966c1d6ca"
-        },
-        "component": "qualified_original_sanitizer_host_05536079",
-        "path": "Vendor/SefariaMobile/Integration/JS/ChavrusaVisibleSurfaceRegistry.js",
-        "reason": "Adopt only the exact independently qualified original Sefaria1e7 sanitizer source and its single identity-pin replacements. Complete native lock closure, original resources and native15 inverse are verified; historical Study contracts remain unchanged and new native/Metro acceptance is required."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 2556,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "7f345b51ff5f0381c34690040cc7f995c7c55b8c",
-          "sha256": "7b95fdb64921ec6ce0fe4ddac41b4165bdd038f04f513b77dbc890ba9b1cc4ec"
-        },
-        "before": {
-          "bytes": 2556,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "baec51d73191cf2eeff65c0857c879c4fbb61d3c",
-          "sha256": "a1555ae576dd9cd0aebc7758a1f0937c566cf5ef654d78051bd11a4a04fd9fea"
-        },
-        "component": "qualified_original_sanitizer_host_05536079",
-        "path": "Vendor/SefariaMobile/Integration/Patches/original-storage-paths-v1.json",
-        "reason": "Adopt only the exact independently qualified original Sefaria1e7 sanitizer source and its single identity-pin replacements. Complete native lock closure, original resources and native15 inverse are verified; historical Study contracts remain unchanged and new native/Metro acceptance is required."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 2237,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "18c05cd367acd200c9bedc57c0acbf3aff283ad9",
-          "sha256": "ec1f62353a901a2a0f866a9ef6df4a6d1f3bbbfbf164a242cfdaa2d9442b4334"
-        },
-        "before": {
-          "bytes": 2237,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "5e37117d4ad73df1816404f26dc43e7d263bf566",
-          "sha256": "591ea674504ea45740c0cbcf751bcfeaf3e807498b7ed64149cfaacfc7479ba5"
-        },
-        "component": "qualified_original_sanitizer_host_05536079",
-        "path": "Vendor/SefariaMobile/Integration/Transformers/original-storage-patch.js",
-        "reason": "Adopt only the exact independently qualified original Sefaria1e7 sanitizer source and its single identity-pin replacements. Complete native lock closure, original resources and native15 inverse are verified; historical Study contracts remain unchanged and new native/Metro acceptance is required."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "kind": "commit",
-          "mode": "160000",
-          "object": "1e7db4c9ce517c89fbae294c4ce299b9822f2bdc"
-        },
-        "before": {
-          "kind": "commit",
-          "mode": "160000",
-          "object": "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f"
-        },
-        "component": "qualified_original_sanitizer_host_05536079",
-        "path": "Vendor/SefariaMobile/Upstream",
-        "reason": "Adopt only the exact independently qualified original Sefaria1e7 sanitizer source and its single identity-pin replacements. Complete native lock closure, original resources and native15 inverse are verified; historical Study contracts remain unchanged and new native/Metro acceptance is required."
+        "component": "reviewed_expo_lifecycle_compiler_66505ff9",
+        "path": "Source/UI/iOS/MaktabahApp.swift",
+        "reason": "Exact original compiled Expo/RN lifecycle API correction. Actual 191-source original compiler invocation and app import probe passed; original 3 Study recipes and 43 intake/refusal controls passed. No full app/runtime acceptance inferred."
       }
     ],
     "reviewed_vendor_source": {
@@ -532,7 +378,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "3c465f3fe9f37ee1aac9972a82b008e5d3ef8222dc8216564baabe763528534d",
+  "separate_review_sha256": "0373d4e4fd636d9ceeabce3af55285efac95374bfccd865b6e549f81a925a46b",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
