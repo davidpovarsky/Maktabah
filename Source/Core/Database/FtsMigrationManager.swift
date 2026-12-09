@@ -700,7 +700,7 @@ final class FtsMigrationManager {
             let tempURL = URL(fileURLWithPath: tempPath)
             let origURL = URL(fileURLWithPath: originalPath)
             if fm.fileExists(atPath: originalPath) {
-                _ = try fm.replaceItemAt(origURL, withItemAt: tempURL, options: .usingNewMetadataOnly)
+                _ = try fm.replaceItemAt(origURL, withItemAt: tempURL)
             } else {
                 try fm.moveItem(at: tempURL, to: origURL)
             }
