@@ -1,0 +1,288 @@
+{
+  "actualOriginalRecipeReplayed": false,
+  "boundary": "Actual frozen Git objects, original baseline and real derivation receipt/pack. Invalid metadata is intentionally committed only in the private fixture; no such proof is a production contract.",
+  "cases": [
+    {
+      "id": "historical_exact_source_reuse",
+      "seconds": 0.14436254207976162,
+      "status": "PASS"
+    },
+    {
+      "error": "Original provider or Study acceptance source changed; rederive its source observations",
+      "errorType": "ValueError",
+      "id": "unchanged_baseline_rejects_current_provider_source",
+      "seconds": 0.1297971662133932,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "id": "fresh_real_original_receipt_admits_exact_current_source",
+      "seconds": 0.9706041659228504,
+      "status": "PASS"
+    },
+    {
+      "error": "Original provider or Study acceptance source changed; rederive its source observations: fresh contract is UNBOUND",
+      "errorType": "ValueError",
+      "id": "unbound_contract_refused",
+      "seconds": 0.40112699987366796,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "The complete reviewed execution/provenance closure is required",
+      "errorType": "ValueError",
+      "id": "missing_proof_closure_refused",
+      "seconds": 0.4934630000498146,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Modified committed proof: docs/hq-integration/20261209-original-provider-derivation/DERIVATION-RESULT.json",
+      "errorType": "ValueError",
+      "id": "dirty_untouched_digest_cannot_authorize_proof",
+      "seconds": 0.5042514170054346,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Missing actual fresh original derivation/source preservation",
+      "errorType": "ValueError",
+      "id": "pass_string_is_not_execution",
+      "seconds": 0.7759005839470774,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Missing actual fresh original derivation/source preservation",
+      "errorType": "ValueError",
+      "id": "source_after_drift_refused",
+      "seconds": 0.7626775419339538,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Missing actual fresh original derivation/source preservation",
+      "errorType": "ValueError",
+      "id": "historical_derived_seed_refused",
+      "seconds": 0.8121159998700023,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Missing actual fresh original derivation/source preservation",
+      "errorType": "ValueError",
+      "id": "historical_relabel_refused",
+      "seconds": 0.7679613749496639,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Original assertions or the reviewed execution code changed",
+      "errorType": "ValueError",
+      "id": "optimized_asserts_refused",
+      "seconds": 0.7677028328180313,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Original raw input inventory or before/after custody differs",
+      "errorType": "ValueError",
+      "id": "raw_input_after_drift_refused",
+      "seconds": 0.7524221248459071,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "All three original stages must execute in order",
+      "errorType": "ValueError",
+      "id": "missing_original_stage_refused",
+      "seconds": 0.7648715421091765,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Original producer bytes/order/execution differ",
+      "errorType": "ValueError",
+      "id": "original_stage_order_refused",
+      "seconds": 0.7694282499141991,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Original producer bytes/order/execution differ",
+      "errorType": "ValueError",
+      "id": "failed_stage_cannot_claim_pass",
+      "seconds": 0.7791084579657763,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Actual original stage logs/context differ",
+      "errorType": "ValueError",
+      "id": "changed_child_context_refused",
+      "seconds": 0.7768721249885857,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Original producer bytes/order/execution differ",
+      "errorType": "ValueError",
+      "id": "changed_original_recipe_refused",
+      "seconds": 0.7708466248586774,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "The original paired handoff was not freshly generated",
+      "errorType": "ValueError",
+      "id": "old_paired_handoff_refused",
+      "seconds": 0.8815311249345541,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "The original fresh partial or unchanged sealer audit differs",
+      "errorType": "ValueError",
+      "id": "changed_original_sealer_output_refused",
+      "seconds": 0.8470136250834912,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Original resource admission or actual lease closure is missing",
+      "errorType": "ValueError",
+      "id": "unclosed_actual_lease_refused",
+      "seconds": 0.868315959116444,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Original resource admission or actual lease closure is missing",
+      "errorType": "ValueError",
+      "id": "insufficient_original_disk_margin_refused",
+      "seconds": 0.8527902909554541,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Original resource admission or actual lease closure is missing",
+      "errorType": "ValueError",
+      "id": "insufficient_original_ram_margin_refused",
+      "seconds": 0.8405916660558432,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Reviewed original source-contract audit is missing",
+      "errorType": "ValueError",
+      "id": "source_contract_failure_refused",
+      "seconds": 0.8579838331788778,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Actual retained input compatibility is not established",
+      "errorType": "ValueError",
+      "id": "actual_input_compatibility_delta_refused",
+      "seconds": 0.939001833088696,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Original raw witness inventory changed",
+      "errorType": "ValueError",
+      "id": "duplicate_input_witness_cannot_omit_row",
+      "seconds": 0.9345967920962721,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Fresh original derivation belongs to changed provider/test objects",
+      "errorType": "ValueError",
+      "id": "changed_provider_object_refused",
+      "seconds": 0.411484417039901,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Fresh original derivation belongs to changed provider/test objects",
+      "errorType": "ValueError",
+      "id": "changed_ui_test_object_refused",
+      "seconds": 0.4152755830436945,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Fresh original derivation belongs to changed provider/test objects",
+      "errorType": "ValueError",
+      "id": "changed_observer_object_refused",
+      "seconds": 0.3879484999924898,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Fresh original raw input changed",
+      "errorType": "ValueError",
+      "id": "fresh_pack_raw_document_change_refused",
+      "seconds": 0.9580265840049833,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Original evidence SHA256 mismatch: /Users/m1/builds/otz-study-original-provider-source-05536079/controls01/original-pack/partial-original-provider-cases-extended-native.json",
+      "errorType": "ValueError",
+      "id": "partial_canonical_digest_change_refused",
+      "seconds": 0.00012916605919599533,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Fresh derivation lost authenticated original source custody",
+      "errorType": "ValueError",
+      "id": "archive_custody_drift_refused",
+      "seconds": 0.758159042103216,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "id": "retained_historical_derivation_remains_selectable",
+      "seconds": 1.007719499990344,
+      "status": "PASS"
+    },
+    {
+      "error": "Missing, aliased or oversized committed proof",
+      "errorType": "ValueError",
+      "id": "missing_successor_descriptor_refused",
+      "seconds": 0.4056888329796493,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Successor derivation lost its immutable historical predecessor",
+      "errorType": "ValueError",
+      "id": "successor_predecessor_path_refused",
+      "seconds": 0.38930399995297194,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Successor derivation lost its immutable historical predecessor",
+      "errorType": "ValueError",
+      "id": "successor_predecessor_digest_refused",
+      "seconds": 0.40883212513290346,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Successor derivation lost its immutable historical predecessor",
+      "errorType": "ValueError",
+      "id": "successor_predecessor_proof_root_refused",
+      "seconds": 0.40972516709007323,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Reviewed proof digest differs: Scripts/CI/study-original-provider-derivation.inputs.json",
+      "errorType": "ValueError",
+      "id": "historical_manifest_relabel_refused",
+      "seconds": 0.1328295839484781,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Reviewed proof digest differs: docs/hq-integration/20261206-original-provider-derivation/DERIVATION-RESULT.json",
+      "errorType": "ValueError",
+      "id": "historical_proof_replacement_refused",
+      "seconds": 0.15226691705174744,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "error": "Modified committed proof: Scripts/CI/study-original-provider-derivation-20261209.inputs.json",
+      "errorType": "ValueError",
+      "id": "dirty_successor_descriptor_refused",
+      "seconds": 0.3915248338598758,
+      "status": "PASS_EXPECTED_REFUSAL"
+    },
+    {
+      "actualError": "deliberate_no_throw_probe unexpectedly admitted an invalid source/proof",
+      "deliberateProbeStatus": "FAIL",
+      "id": "refusal_harness_rejects_nonthrowing_control",
+      "seconds": 0,
+      "status": "PASS"
+    }
+  ],
+  "error": null,
+  "freshCases": 40,
+  "nativeUIAcceptance": false,
+  "passed": 40,
+  "reusedCases": 0,
+  "seconds": 39.00018179207109,
+  "source": "b9ec1778f201126c8dc97aceede75144d06fede2",
+  "status": "PASS_ORIGINAL_INTAKE_AND_REAL_RECEIPT_REFUSAL_CONTROLS"
+}

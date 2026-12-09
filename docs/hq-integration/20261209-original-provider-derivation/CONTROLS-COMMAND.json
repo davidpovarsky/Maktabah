@@ -1,0 +1,19 @@
+{
+  "argv": [
+    "/opt/homebrew/bin/python3.12",
+    "-B",
+    "/Users/m1/builds/otz-study-original-provider-source-05536079/source/Tests/HQ/study-layout/original-provider-derivation/test_original_provider_successor_intake.py",
+    "--repo",
+    "/Users/m1/builds/otz-study-original-provider-source-05536079/source",
+    "--output",
+    "/Users/m1/builds/otz-study-original-provider-source-05536079/controls01"
+  ],
+  "source": "b9ec1778f201126c8dc97aceede75144d06fede2",
+  "test": {
+    "bytes": 27004,
+    "sha256": "9d89148f8df818383b48690e3c4c3fc96a5f4c11f5e6d9b12ec005321c9c952b"
+  },
+  "freeBefore": 25019858944,
+  "at": "2026-12-09T18:18:29.934730+00:00",
+  "nativeUIAcceptance": false
+}

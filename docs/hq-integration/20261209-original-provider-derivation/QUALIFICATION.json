@@ -1,0 +1,23 @@
+{
+  "actualControlResult": {
+    "bytes": 10445,
+    "sha256": "21a2a0f7c77be2f9f8870203ef8c9122d2af30ebc7bf2b36d18bbfa3f32fd424"
+  },
+  "actualLaunchResult": {
+    "bytes": 445,
+    "sha256": "0b436c418c161629ad28c7095d49df06e0677ae88669e0544b76d0d4f041659d"
+  },
+  "allHistoricalInputsPreserved": true,
+  "candidateSource": "b9ec1778f201126c8dc97aceede75144d06fede2",
+  "derivationSource": "2a5e9705428e2e1da9a9af7059a697d57e56155e",
+  "originalProducerFilesPreserved": true,
+  "proofScope": "independent original source-input compatibility; native UI remains pending",
+  "test": {
+    "bytes": 27004,
+    "sha256": "9d89148f8df818383b48690e3c4c3fc96a5f4c11f5e6d9b12ec005321c9c952b"
+  },
+  "verifier": {
+    "bytes": 18269,
+    "sha256": "036fe7e60bf64da945b63bc3a611030c16c6df7bff3a69c09d64bd5214aa05c5"
+  }
+}

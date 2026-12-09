@@ -1,0 +1,15 @@
+{
+  "derivationSource": "2a5e9705428e2e1da9a9af7059a697d57e56155e",
+  "actualComposedSource": "879779d54d54ed2d41342bfd789c22cc979bf24a",
+  "providerObjects": {
+    "Source/LibraryBackend": "1db7ca0fe860de736624facb887f440dac5c319b",
+    "Source/Otzaria": "452d394cb1a88705bb631db1528a853d3f5b09f5",
+    "Source/Sefaria": "787b9eacb959724a89c536551eb3872515b05db2",
+    "Source/SefariaEmbedded": "657d25cbd35a13a33b61807976c68d0620b6c1d2",
+    "Vendor/SefariaMobile/Upstream": "1e7db4c9ce517c89fbae294c4ce299b9822f2bdc",
+    "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+    "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift": "887c4868b646de768a9e9d7108161db86b3604b9"
+  },
+  "allSevenObjectsEqual": true,
+  "nativeUIAcceptance": false
+}
