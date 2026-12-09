@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-09T14:59:45.184491+00:00",
+  "baseline_receipt_sha256": "7014bc86f32067776be1a3258d1c501dd87afd606d0cc1e42a2244f47e961903",
+  "candidate_receipt_sha256": "b8873f7b28e93a9661d8f6dfe33d824ae48ef3f3ea5b141c8fd5717f37e015ce",
+  "conversation_id": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "decision": "ACCEPTED_NEXT_WAVE_SOURCE_AND_COMPONENT_SCOPE",
+  "findings": [
+    "Actual production diff and complete original-source projection runner/Swift fixture read independently. No blocking source finding in scoped mode change.",
+    "Menu and picker capture original backend/work identity in their own view construction. Scoped overload checks identity immediately and delegates to unchanged original availability/idempotence policy. No async gap is added.",
+    "Current/latest preferences, same-work section changes, empty identity compatibility, book escape mode and independent Reader remain covered. Real SwiftUI.Binding is used; explicit Reader publication/availability boundary is not hidden.",
+    "Original same28-case fixture baseline18PASS10FAIL and candidate28PASS0FAIL/140assertions executed in two actual native component compiles. No rerun by reviewer.",
+    "Exact compiled inputs of the previously accepted generic40-case component compare unchanged under fd4abf9b22832a5a635dae06a7e3ed4d90658134ed6996e7c67f23c5f22b21ad; whole production file differs outside that projection. No combined68-suite claim."
+  ],
+  "limitations": [
+    "Actual rendered retained menu/picker on iPad/iPhone and composed native acceptance still pending.",
+    "First release f8cde remains unchanged.",
+    "Remaining saved/global-default callbacks are a separate next-wave product investigation; no claim this delta closes whole Study task."
+  ],
+  "product_sha256": "d1638e667fbf32cb5393f57f3196424fb1e3df3334de60df6557592415da4ba8",
+  "published_evidence": "e05b7c847898982da2f52603acc99d4512628000",
+  "reviewer": "/root",
+  "schema": 1,
+  "source": "342f193c1a0d58ddd456dad9f42d4d369164fd9f"
+}
