@@ -71,3 +71,8 @@ Original run root:
 ## Remaining acceptance
 
 UD-G4 task1221057624104943 and UD-G5 task1221057322526987 remain open. This delivery advances the host source/lifetime portion only. Actual coherent SDK admission, genuine shared account/workspace/document authority, a real mounting host, editor switching/draft preservation and native product acceptance remain separate required gates. First-release build ownership stays with BUILD; the source remains on its own next-wave branch.
+
+
+## Independent source review
+
+ROOT reviewed the exact source and original executed evidence and accepted only the isolated source/component scope. The immutable decision and explicit remaining native/product limitations are retained in INDEPENDENT-ROOT-REVIEW.json (SHA-256 1b620979a7ea518100fb948d1d693f87104ae7b5aa223cbf6647361d4a1678fe). No implementation or test bytes changed for this evidence-only checkpoint.

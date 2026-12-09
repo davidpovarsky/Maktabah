@@ -1,0 +1,27 @@
+{
+  "at": "2026-12-09T15:03:29.178026+00:00",
+  "baseline_receipt_sha256": "ba1b250758896c9601d4cad5cf88c83f90dedaf6b38bf9b0250d75bbc27f9d11",
+  "candidate_receipt_sha256": "f6bd33fe250e12605ce9a6cfed1bbf5b958d63e0ffb2fd280dcd6d824214402a",
+  "conversation_id": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "decision": "ACCEPTED_ISOLATED_UNMOUNTED_SOURCE_COMPONENT",
+  "evidence_head": "c397dd6766f31d2ec90ee75fb35b459ab85b995c",
+  "findings": [
+    "Read complete product diff, complete original mapping/subscription source, complete new paired component runner and original full results. No blocking source finding in this isolated lifecycle change.",
+    "Original observation is captured and subscribed before first native await; profile and native coverage checks add eligibility only, while original required owner callback and original ledger/workspace scope checks remain mandatory.",
+    "Original mapping source publishes changing/unavailable before replacement. Its invalidation subscription synchronously retires the particular review; active flag makes recursive retirement idempotent. It does not retire shared source/native workspace or acquire later epoch.",
+    "Subscription owner and private review references are weak; explicit close and isolated deinit cancel/unregister; required original callback remains checked around each original borrow. Failure paths retire construction-owned fence.",
+    "Both actual native component executions retain full original mapping/managed-workspace/lifetime and Notebook value protocols.35cases: baseline28PASS7FAIL; candidate35PASS122assertions. Existing23controls pass both; five lifecycle behavior differences and two new eligibility preconditions explicitly separated.",
+    "Original full source and generated fixture boundaries are retained. Raw147member archive verified by producer; review performed no duplicate executions."
+  ],
+  "limitations": [
+    "No mounted product call site exists at this base. No production exploit or completed shared-document activation is established.",
+    "Ledger/transport/navigation data/Notebook UI and document projection are explicit component ports, so genuine shared authority, storage, rendering and SDK artifact acceptance remain pending.",
+    "Caller still must retain/mount only current ReviewPresentation and explicitly retire on presentation close; hiding unchanged scene is not an invalidation event.",
+    "Current first-release SDK pins/source f8cde unchanged. Later activation requires coherent original provider exports, actual host selection and all original native gates."
+  ],
+  "original_mapping_sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25",
+  "product_sha256": "e043f52f9737cf7f9c73380ea1071642f86f2134605b63b646b1fdeac0898a17",
+  "reviewer": "/root",
+  "schema": 1,
+  "source": "3b34cfda06e20e205699d17b757c7bb133e34fd4"
+}
