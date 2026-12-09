@@ -1,0 +1,21 @@
+{
+  "source": "4b4d9edff89354a8b8f18862cca4b89239410890",
+  "original_baseline": "b4112e9e03bd137e6f89265bba54d327302e064b",
+  "first_release_source": "5cf3521ad13dfd80679193f0d0174aa783a06dc2",
+  "changed_whole_file": [
+    "Source/Core/Database/FtsMigrationManager.swift"
+  ],
+  "all_other_whole_files_reference_members_fixture_and_runner_equal": true,
+  "original_zstd": {
+    "path": "/Users/m1/builds/otz-archive-fts-recovery-492f9042/build/fts-recovery-preparation/libzstd-original-1.5.7.a",
+    "bytes": 3970288,
+    "sha256": "3a40f92afbff0a767a4300e59cee3836e2ae891f27502f33297e90d990c7f790"
+  },
+  "same_swift_and_sdk": true,
+  "runner_sha256": "eadb0f6fa3b7ba2bc880fb8f44c63303eab21e84840a892e2c920299d9e640f0",
+  "compiled_whole_manager": true,
+  "actual_cases": 9,
+  "all_77_assertions_preserved": true,
+  "native_ui_or_app_claim": false,
+  "production_patch_sha256": "4c1cdc265ccb6f32f10f60c292354836ee2b46c06f30df9c554216ccc008c6a9"
+}

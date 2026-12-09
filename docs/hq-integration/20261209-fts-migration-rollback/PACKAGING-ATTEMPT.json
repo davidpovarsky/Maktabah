@@ -1,0 +1,10 @@
+{
+  "original_job": "job_89b428d27a04",
+  "outcome": "FAILED_BEFORE_COMMIT",
+  "failed_command": "git diff --cached --check",
+  "returncode": 2,
+  "reason": "Exact raw Git patch contains a context-only blank line prefixed by one space; committing the patch as text triggered trailing whitespace validation.",
+  "intermediate_job": "job_772e2f343490",
+  "intermediate_failure": "git rm --cached correctly refused an index entry outside sparse-checkout without --sparse; added the supported --sparse option for the already-owned new documentation entry. No source or input changed.",
+  "repair": "Stored the byte-identical raw patch in gzip with deterministic timestamp; decompressed bytes and SHA independently compared. No source, fixture, assertion, test result or gate change."
+}

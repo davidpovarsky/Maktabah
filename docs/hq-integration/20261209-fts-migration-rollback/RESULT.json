@@ -1,0 +1,67 @@
+{
+  "schema": "otzaria.fts-migration-follow-up/1",
+  "status": "TRANSACTION_REPAIR_VERIFIED_READONLY_PUBLICATION_OPEN",
+  "source": "4b4d9edff89354a8b8f18862cca4b89239410890",
+  "product_sha256": "e5e815c851f1aaff45c1441732523705c075a096d10ae84c38398f023cfb7b5f",
+  "baseline": {
+    "source": "b4112e9e03bd137e6f89265bba54d327302e064b",
+    "passed": 5,
+    "failed": 4,
+    "result_sha256": "6e03f4fda59b34513692a1eda78ed651aa6a15b386fc0aab12d88b91c0f4cec4",
+    "job_id": "job_255e30ff3b40"
+  },
+  "failed_metadata_option": {
+    "source": "3f0f89aa34b02d25fd9040eb4fe7389e946ff747",
+    "passed": 8,
+    "failed": 1,
+    "result_sha256": "196e2de6f094cca69169222290a9ca89ddc9d85b9dd8004b78c97f5ac6a16acf",
+    "job_id": "job_9adde300f337",
+    "fully_removed_from_final_source": true
+  },
+  "final": {
+    "source": "4b4d9edff89354a8b8f18862cca4b89239410890",
+    "passed": 8,
+    "failed": 1,
+    "assertions": 77,
+    "result_sha256": "26067b201cd17cb9020a0bdbc1dd4efa2fc3a162f6c5e6858665349352c8881c",
+    "job_id": "job_7286fe5ed0df"
+  },
+  "fixed_cases": [
+    "select_failure_writable",
+    "task_cancellation_writable",
+    "public_cancel_action_writable"
+  ],
+  "remaining_open_case": "successful_rebuild_readonly: original Cocoa513/EPERM publication refusal; original/source survive and retry remains offered. No permission or replacement bypass.",
+  "source_books_preserved_in_all27_executed_cases": true,
+  "retry_scope": "Original retry succeeds after an explicitly malformed fixture source is repaired by the harness; no app corruption repair claim.",
+  "release_classification": "Root classified this as required qualified follow-up, not a current first5cf blocker on available evidence. BOOT allows truthful optional-index unavailability while source/userdata survive; no existing direct first-gate for this legacy manager was located. The path remains genuinely reachable from Settings and must not be declared globally unreachable.",
+  "requirements_tasks": [
+    "1219613714507780",
+    "1221095673623390",
+    "1219682272017128"
+  ],
+  "gate_map_limit": "Direct current source search of Maktabah-iOSNativeTests, Maktabah-iOSUITests, Tests and Scripts/CI found only the new phase-source review reference, no direct manager call in selected existing test code. Capped Asana histories remain incomplete.",
+  "owner_approval": "FtsMigrationManager is absent from current signed121 scope. Later product intake requires genuine additional protected-path approval; no existing signature extended.",
+  "native_app_ui_device_soak_or_testflight_claim": false,
+  "first_source_modified": false,
+  "fixture_boundaries": [
+    "Owned custom-folder base; original AppConfig path methods and FTSconstant copied verbatim.",
+    "App-wide connection-owner boundary, including explicit public-cancel injection at owner closure.",
+    "Progress-only localization strings; no UI acceptance."
+  ],
+  "permissions_observed": "Normal m1 uid501/gid20; original readonly fixture0444, owned parent0755, flags0/noACL; parent sibling write works; original publication refusal preserved.",
+  "archive": {
+    "file": "RAW-EVIDENCE.tar.gz",
+    "bytes": 1752943,
+    "sha256": "54be2af6b32aeaf438216fad25f3335a99586a585e8e11271c0da218ae953310",
+    "members": 178,
+    "fresh_readback_verified": true
+  },
+  "product_patch": {
+    "file": "PRODUCT.patch.gz",
+    "raw_bytes": 1010,
+    "raw_sha256": "4c1cdc265ccb6f32f10f60c292354836ee2b46c06f30df9c554216ccc008c6a9",
+    "gzip_sha256": "cab1a667be4470f84776884ad8c196a38ee4f089cc3c9e1580478c6faeeff135",
+    "fresh_readback_equal": true
+  }
+}

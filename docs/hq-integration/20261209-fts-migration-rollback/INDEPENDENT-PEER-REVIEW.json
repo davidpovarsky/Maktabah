@@ -1,0 +1,47 @@
+{
+  "schema": "otzaria.independent-fts-migration-review/1",
+  "reviewer": "root",
+  "conversation_id": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "status": "ACCEPT_TRANSACTION_ONLY_FOLLOW_UP_READONLY_PUBLICATION_OPEN",
+  "source_commit": "4b4d9edff89354a8b8f18862cca4b89239410890",
+  "evidence_commit": "a15b4014ea1e520f6f4eaca53f89a7647d7ee902",
+  "branch": "otz/fts-migration-recovery-05536079",
+  "worktree": "/Users/m1/builds/otz-fts-migration-recovery-05536079/source",
+  "product_file": "Source/Core/Database/FtsMigrationManager.swift",
+  "product_sha256": "e5e815c851f1aaff45c1441732523705c075a096d10ae84c38398f023cfb7b5f",
+  "findings": [
+    "Net change against authentic baseline is only moving the two original DROP statements after the original BEGIN, inside its existing do/catch/ROLLBACK, using checked try. No replacement permission, schema, engine, source or metadata policy change remains.",
+    "Original writable connection has no outer transaction. Prior DROP statements committed before BEGIN; the existing rollback could not restore old derived indexes. Exact current first5cf manager equals baseline7b1441e6.",
+    "Whole original manager, SQLiteDatabase, ArchiveDatabaseTools and native Zstd paths actually executed. Original public migrateArchive and cancelMigration routes are used; only configured owned folder, global connection owner and progress localization are fixture ports.",
+    "Actual baseline9 cases:5PASS4FAIL. Final9 cases:8PASS1FAIL,77assertions; runtime exit1 is accurately retained. SELECT failure, pre-cancelled Task and public cancel action now preserve old derived index/token/version. Normal writable rebuild and explicit fixture-source repair then retry pass.",
+    "Readonly successful rebuild still raises original Cocoa513/EPERM. Original index/source survive and truthful retry remains. No broader recovery, all-pass suite or actual user-data corruption claim.",
+    "Raw three-run packet retains the ineffective metadata option attempt and its removal, native outputs, real SQLite files and controller failures. The retry control explicitly repairs malformed fixture source; it does not prove application corruption repair."
+  ],
+  "verification": {
+    "raw_archive": "RAW-EVIDENCE.tar.gz",
+    "sha256": "54be2af6b32aeaf438216fad25f3335a99586a585e8e11271c0da218ae953310",
+    "bytes": 1752943,
+    "members": 178,
+    "all_member_sizes_modes_hashes_rehashed": true,
+    "three_result_hashes": [
+      "6e03f4fda59b34513692a1eda78ed651aa6a15b386fc0aab12d88b91c0f4cec4",
+      "196e2de6f094cca69169222290a9ca89ddc9d85b9dd8004b78c97f5ac6a16acf",
+      "26067b201cd17cb9020a0bdbc1dd4efa2fc3a162f6c5e6858665349352c8881c"
+    ],
+    "whole_source_bindings": 30,
+    "unchanged_production_whole_files_match_first5cf": 7,
+    "runner_sha256": "eadb0f6fa3b7ba2bc880fb8f44c63303eab21e84840a892e2c920299d9e640f0",
+    "fixture_sha256": "9d5fce62bde545bb012476ebca22f868eea8141e7fff3d115ce51a0a0e13815f",
+    "fixture_boundary_sha256": "012f160ff632c0345007090cf4bf0443e2bacc56ec3bcc96d3a92bbb9597bc70",
+    "root_reran_tests": false,
+    "independent_original_projection_checks": 6,
+    "native_stdout_result_exit_agreement_runs": 3,
+    "original_native_zstd_rehashed": true
+  },
+  "limits": [
+    "Future-only qualified transaction repair; first5cf is unchanged. Original BOOT optional-index policy permits truthful unavailable index with source/user-data preserved; no mandatory first-release direct legacy-manager gate was located. Incomplete task history remains an explicit limit.",
+    "FtsMigrationManager is absent from authentic121 protected scope; later intake requires genuine additional owner approval, no signature extension.",
+    "Readonly publication, actual application/iPad/UI/full database/upgrade/soak and broader recovery remain open. All27 fixture cases preserve source bytes at their stated pre/post boundaries, not a global data-safety proof."
+  ],
+  "reviewed_at": "2026-12-09T17:12:06.693585+00:00"
+}

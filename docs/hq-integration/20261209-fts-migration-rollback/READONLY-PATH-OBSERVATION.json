@@ -1,0 +1,49 @@
+{
+  "status": "READ_ONLY_PATH_METADATA_AND_OWNED_SIBLING_WRITE_OBSERVED",
+  "at": "2026-12-09T16:42:15.070261+00:00",
+  "effective_uid": 501,
+  "effective_gid": 20,
+  "user": "m1",
+  "paths": [
+    {
+      "path": "/Users/m1/builds/otz-fts-migration-recovery-05536079/build/baseline01/owned-fixtures",
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o755",
+      "flags": 0,
+      "bytes": 1216,
+      "write_access_as_current_user": true
+    },
+    {
+      "path": "/Users/m1/builds/otz-fts-migration-recovery-05536079/build/baseline01/owned-fixtures/8_fts.sqlite",
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o444",
+      "flags": 0,
+      "bytes": 32768,
+      "write_access_as_current_user": false
+    },
+    {
+      "path": "/Users/m1/builds/otz-fts-migration-recovery-05536079/build/baseline01/owned-fixtures/before-8-index.sqlite",
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o644",
+      "flags": 0,
+      "bytes": 32768,
+      "write_access_as_current_user": true
+    },
+    {
+      "path": "/Users/m1/builds/otz-fts-migration-recovery-05536079/build/baseline01/owned-fixtures/8.sqlite",
+      "uid": 501,
+      "gid": 20,
+      "mode": "0o644",
+      "flags": 0,
+      "bytes": 8192,
+      "write_access_as_current_user": true
+    }
+  ],
+  "sibling_create_fsync_readback_remove": true,
+  "acl_listing": "drwxr-xr-x  38 m1  staff  -  1216 Dec  9 17:42 /Users/m1/builds/otz-fts-migration-recovery-05536079/build/baseline01/owned-fixtures\n-rw-r--r--   1 m1  staff  -  8192 Dec  9 17:36 /Users/m1/builds/otz-fts-migration-recovery-05536079/build/baseline01/owned-fixtures/8.sqlite\n-r--r--r--   1 m1  staff  - 32768 Dec  9 17:36 /Users/m1/builds/otz-fts-migration-recovery-05536079/build/baseline01/owned-fixtures/8_fts.sqlite\n-rw-r--r--   1 m1  staff  - 32768 Dec  9 17:36 /Users/m1/builds/otz-fts-migration-recovery-05536079/build/baseline01/owned-fixtures/before-8-index.sqlite\n",
+  "original_runtime_replace_failure": "Recorded whole original FileManager.replaceItemAt Cocoa513/EPERM in baseline native-result.json; original index unchanged",
+  "product_permissions_changed": false
+}
