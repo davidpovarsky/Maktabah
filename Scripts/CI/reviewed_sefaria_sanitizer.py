@@ -139,7 +139,7 @@ def verify_current_vendor(root, source, head, gate):
             and text(root, "rev-parse", BASE + ":Vendor") == BASE_TREE
             and all(text(root, "rev-parse", rev + ":Vendor") == TREE
                     for rev in (COMPONENT, source, head)),
-            "The exact sanitizer component ancestry or whole Vendor tree differs")
+            "The exact sanitizer source ancestry or whole Vendor tree differs")
     for name in (MODULE_PATH, REVIEW_PATH, RESOURCE_PATH, ORIGINAL_MODULE):
         committed = gate["committed_bytes"](root, name)
         require(all(gate["git"](root, "show", rev + ":" + name) == committed
