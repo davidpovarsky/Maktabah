@@ -1,0 +1,109 @@
+{
+  "at": "2026-12-09T17:18:14.573246+00:00",
+  "baseCommit": "5cf3521ad13dfd80679193f0d0174aa783a06dc2",
+  "broadG4G5": "open",
+  "finalComponent": {
+    "assertions": 224,
+    "cases": 30,
+    "failures": 0,
+    "invalid": 0
+  },
+  "firstCandidate": "726a7431747662b90f5d2b0dcb3935941ce19df2",
+  "firstSourceIntake": "Root independent review/sole Product carrier required; no original canonical branch mutation here",
+  "independentPeer": {
+    "bytes": 5341,
+    "path": "ROOT-PEER-REVIEW.json",
+    "sha256": "24a2b779ade987cb7bfb22f8e6f867576d2c9c30b5665ce668ddafec80033100",
+    "status": "ACCEPT_FOR_COORDINATED_INTAKE_NATIVE_COMPOSITION_PENDING"
+  },
+  "rawArchive": {
+    "bytes": 2006596,
+    "sha256": "d8b5763bd4d0f8610abacb09b4f481b2994ed6900c0768a2a4e176640b24527f"
+  },
+  "rawMemberManifest": {
+    "bytes": 69127,
+    "sha256": "607935bc6730f0e94e512902a1ef6c553d269d4e2259b72d2c28f38fded25ec7"
+  },
+  "rawMemberReadback": "all member bytes, SHA256 and Unix modes matched",
+  "results": {
+    "final23": {
+      "bytes": 25127,
+      "sha256": "36e383107c752fe29f70021a4edd1cb11233709675b35462818c85b48a2623ed"
+    },
+    "finalQualification": {
+      "bytes": 20927,
+      "sha256": "05584648ffabd23f57f1f133cee575e3fe789e6672270ce0f39d640177bf5b01"
+    },
+    "initial13": {
+      "bytes": 17156,
+      "sha256": "aa6482e687573fdd9b87c05b2308b8ae9393c781fff1da35cfdb2cb4f5c84e9e"
+    },
+    "originalPair23": {
+      "bytes": 51737,
+      "sha256": "327b087042c18ed2b689b99365ffc47c3b084ad6a64228e31f45b8259073bc58"
+    }
+  },
+  "schema": "otz-fullscreen-owner-delivery/v1",
+  "sourceAndTests": [
+    {
+      "bytes": 27296,
+      "gitEntry": "100644 blob 7954eeedd18428bc0d0cffcfc95e94298010c10f\tSource/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "sha256": "ae0c2a788251f9e990eeb0dca2a759acb524ea4b5e0a0ac72e259d041f349379"
+    },
+    {
+      "bytes": 23384,
+      "gitEntry": "100644 blob 8671c46ebed98a440e1849af96abd19660b4aa31\tSource/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
+      "sha256": "de774c8327099d888ab4ae7414f34d66f81ff65006bb971a33fee1a49c587d77"
+    },
+    {
+      "bytes": 26455,
+      "gitEntry": "100644 blob 56329fcbb71e11f6588b4ab25ce30b8388b63f3c\tSource/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "sha256": "30b0e6cb41c9d5d567deab667ede56efca136b5b052245e6a10be24ac4efcf79"
+    },
+    {
+      "bytes": 18528,
+      "gitEntry": "100644 blob 9090ab855b21b4d1410789f1dce5930c5fda73cb\tTests/HQ/unified-editors/fullscreen-owner/Controls.swift",
+      "path": "Tests/HQ/unified-editors/fullscreen-owner/Controls.swift",
+      "sha256": "9f0dbe42af435340b5663b899783ac8a8b2e500fa3d7336e7938f9d1a266c099"
+    },
+    {
+      "bytes": 513,
+      "gitEntry": "100644 blob a9346fd38f85abd736b1e6075cd08248d684971f\tTests/HQ/unified-editors/fullscreen-owner/IOSPorts.swift",
+      "path": "Tests/HQ/unified-editors/fullscreen-owner/IOSPorts.swift",
+      "sha256": "5aff8d00d26d37530cdf3f783773dacf3768746903729c6800b3f043cde33e29"
+    },
+    {
+      "bytes": 8018,
+      "gitEntry": "100644 blob b5c8617256158222c766db465a5a33070a60a0e7\tTests/HQ/unified-editors/fullscreen-owner/SuccessorControls.swift",
+      "path": "Tests/HQ/unified-editors/fullscreen-owner/SuccessorControls.swift",
+      "sha256": "fc0a997c54304c337ab4f470f2c297206af03653e2812bd09a5fbc1f10bd69cb"
+    },
+    {
+      "bytes": 8721,
+      "gitEntry": "100644 blob 9e9b8db2f53c46782ee05e2efa2360a6e7b71c43\tTests/HQ/unified-editors/fullscreen-owner/finish.py",
+      "path": "Tests/HQ/unified-editors/fullscreen-owner/finish.py",
+      "sha256": "4adfa6c9ac00bcfe34cc20156d4ae77faa4084bd07a3b1b28adbdba83851183b"
+    },
+    {
+      "bytes": 4024,
+      "gitEntry": "100644 blob 59d1c2a9e86396de9c39603b8ffcf7ebd07a3a52\tTests/HQ/unified-editors/fullscreen-owner/prepare.py",
+      "path": "Tests/HQ/unified-editors/fullscreen-owner/prepare.py",
+      "sha256": "53e06b7b3090880657e6990d55885d11cf060f7755232438e026dd53ad4f9038"
+    },
+    {
+      "bytes": 8097,
+      "gitEntry": "100644 blob 595aed6ecb718c80e10939f2ef8c1fcd684085e9\tTests/HQ/unified-editors/fullscreen-owner/run.py",
+      "path": "Tests/HQ/unified-editors/fullscreen-owner/run.py",
+      "sha256": "af99150a80bfb0f73966553512a9cd7f39e296da647d1af38c53472f6a103f3c"
+    }
+  ],
+  "sourceCommit": "b3666ce2a276c222d660842926226e08a0796716",
+  "wholeIOSHostTypecheck": {
+    "deviceAcceptance": false,
+    "providerConditionalBranches": "not activated; explicit external ports",
+    "status": "PASS"
+  }
+}

@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import plistlib
+import re
 import runpy
 import sqlite3
 import subprocess
@@ -18,7 +19,9 @@ ARTIFACTS = ROOT / "build/artifacts"
 SELECTION = OUT / "selection.json"
 SELECTOR = "ProductionAnnotationEditorAcceptanceTests/testOrdinaryEditorSavesSameAnnotationDiscardsDraftAndRecoversAfterTermination"
 BACKFILL_SELECTOR = "ProductionAnnotationEditorAcceptanceTests/testOrdinaryPreparationConvertsSavedNoteOnceAndReopensNativeBodyAfterColdLaunch"
-SELECTORS = [SELECTOR, BACKFILL_SELECTOR]
+ORIGINAL_SELECTORS = [SELECTOR, BACKFILL_SELECTOR]
+FULLSCREEN_SELECTOR = "ProductionAnnotationEditorAcceptanceTests/testOriginalNotebookFullScreenHidesResumesAndRejectsChangedOwner"
+SELECTORS = ORIGINAL_SELECTORS + [FULLSCREEN_SELECTOR]
 GROUPS = [{"label": "11-reader", "size": "11", "hid_comparison": False, "case_ids": SELECTORS}]
 BUNDLE = "com.davidpovarsky.chavrusatext"
 PREFIX = "NORMAL_ANNOTATION_STORAGE "
@@ -32,6 +35,15 @@ STAGES_BY_SELECTOR = {
 STAGES = [stage for stages in STAGES_BY_SELECTOR.values() for stage in stages]
 FIELDS = {"stage", "annotation_id", "annotation_uuid", "revision", "payload_sha256", "native_body_bytes",
           "native_body_sha256", "source_sha256", "mutation_id", "sqlite_open_mode", "qualification_mode"}
+FULLSCREEN_PREFIX = "FULLSCREEN_OWNER_STORAGE "
+FULLSCREEN_FIELDS = FIELDS | {"preview_sha256"}
+FULLSCREEN_STAGES_BY_ROUTE = {
+    "clean": ["fullscreen-clean-saved-plain", "fullscreen-clean-same-owner-resumed", "fullscreen-clean-discarded"],
+    "dirty": ["fullscreen-dirty-saved-plain", "fullscreen-dirty-native-handoff",
+              "fullscreen-dirty-same-owner-resumed", "fullscreen-dirty-owner-changed",
+              "fullscreen-dirty-aba-refused", "fullscreen-dirty-discarded"],
+}
+FULLSCREEN_STAGES = [stage for stages in FULLSCREEN_STAGES_BY_ROUTE.values() for stage in stages]
 
 
 def require(condition, message):
@@ -90,6 +102,7 @@ def prepare():
     for selector, oracle in [
         (SELECTOR, "Ordinary UI, original native blocks, same saved UUID/revision and opaque SQLite body, clear/discard and actual cold process recovery"),
         (BACKFILL_SELECTOR, "Actual UI-created saved plain note, original Settings preparation and explicit confirmation/cancel, native conversion, idempotent scan and cold original body rendering"),
+        (FULLSCREEN_SELECTOR, "Actual original Notebook clean and dirty-saved full-screen callbacks, same private draft after hide/resume, real native profile switch and ABA refusal, explicit discard, unchanged original plain rows and no rich version"),
     ]:
         contract.setdefault("supplemental_cases", []).append({
             "case_id": selector, "device": "ipad11", "status": "NOT_RUN", "oracle": oracle})
@@ -98,7 +111,7 @@ def prepare():
                     execution_case_ids=SELECTORS, execution_groups=GROUPS, required_nonzero_cases=len(SELECTORS),
                     native_cases_executed=0, expected_per_device={"ipad11": len(SELECTORS), "ipad13": 0, "iphone": 0},
                     diagnostic_only=True, hid_comparison=False,
-                    scope="Separate ordinary local editor and explicit native Backfill acceptance; no qualification mode, cross-app sync or physical-device credit")
+                    scope="Separate ordinary local editor, explicit native Backfill and original full-screen owner acceptance; no qualification mode, cross-app sync or physical-device credit")
     runpy.run_path(str(ROOT / "Scripts/CI/runtime27.py"))["execution_groups"](contract)
     declarations = runpy.run_path(str(ROOT / "Scripts/CI/verify-faithful-xctest.py"))["validate_selections"](
         SELECTORS, ROOT / "Maktabah-iOSUITests")
@@ -134,13 +147,77 @@ def original_debug_database(container):
     return path
 
 
+def verify_full_screen_owner_observations(connection, observations):
+    """Observe only: the actual native test creates both notes through its UI.
+
+    This verifier never changes SQLite, the workspace, provider or saved body.
+    It is additional to the unchanged original two rich-body journey checks.
+    """
+    require(type(observations) is list and len(observations) == len(FULLSCREEN_STAGES)
+            and all(type(row) is dict and set(row) == FULLSCREEN_FIELDS for row in observations),
+            "Incomplete original full-screen owner observation schema")
+    require([row["stage"] for row in observations] == FULLSCREEN_STAGES,
+            "Full-screen owner stages are missing, repeated or reordered")
+    schema = connection.execute("""
+        SELECT name FROM sqlite_master WHERE type = 'table'
+        AND name IN ('otzaria_annotation_exchange_heads', 'otzaria_annotation_exchange_versions')
+        """).fetchall()
+    require({row[0] for row in schema} in (set(), {
+        "otzaria_annotation_exchange_heads", "otzaria_annotation_exchange_versions"}),
+        "A partial original exchange schema cannot prove a plain-row journey")
+    verified = []
+    for route, stages in FULLSCREEN_STAGES_BY_ROUTE.items():
+        journey = [row for row in observations if row["stage"] in stages]
+        before = journey[0]
+        require(type(before["annotation_id"]) is int and before["annotation_id"] > 0
+                and type(before["annotation_uuid"]) is str
+                and str(uuid.UUID(before["annotation_uuid"])).upper() == before["annotation_uuid"]
+                and type(before["revision"]) is int and before["revision"] == 0
+                and type(before["native_body_bytes"]) is int and before["native_body_bytes"] == 0
+                and type(before["preview_sha256"]) is str
+                and re.fullmatch(r"[a-f0-9]{64}", before["preview_sha256"])
+                and before["qualification_mode"] is False
+                and before["sqlite_open_mode"] == "read-only"
+                and all(before[key] == "" for key in ["payload_sha256", "native_body_sha256",
+                                                     "source_sha256", "mutation_id"]),
+                "Full-screen journey did not begin with an actual saved plain row")
+        comparable = lambda row: {key: value for key, value in row.items() if key != "stage"}
+        require(all(comparable(row) == comparable(before)
+                    and all(type(row[key]) is type(before[key]) for key in FULLSCREEN_FIELDS)
+                    for row in journey),
+                "Full-screen hide, handoff, owner change or discard changed saved storage")
+        rows = connection.execute("SELECT id, ckRecordId, COALESCE(note, '') FROM annotations WHERE id = ?",
+                                  (before["annotation_id"],)).fetchall()
+        require(len(rows) == 1, "Exactly one original full-screen plain row must remain")
+        identity, record_id, preview = rows[0]
+        require(identity == before["annotation_id"] and type(record_id) is str
+                and str(uuid.UUID(record_id)).upper() == before["annotation_uuid"]
+                and type(preview) is str
+                and hashlib.sha256(preview.encode("utf-8")).hexdigest() == before["preview_sha256"],
+                "Original full-screen row identity or plain text changed")
+        if schema:
+            for table in ["otzaria_annotation_exchange_heads", "otzaria_annotation_exchange_versions"]:
+                require(connection.execute(
+                    "SELECT count(*) FROM " + table + " WHERE namespace = ? AND lower(annotation_uuid) = lower(?)",
+                    ("otzaria.local.annotation", record_id)).fetchone() == (0,),
+                    "A no-save full-screen journey unexpectedly created an original rich version")
+        verified.append({"route": route, "annotation_id": identity,
+                         "annotation_uuid": before["annotation_uuid"], "revision": 0,
+                         "preview_sha256": before["preview_sha256"], "rich_versions": 0})
+    require(len({row["annotation_id"] for row in verified}) == 2
+            and len({row["annotation_uuid"] for row in verified}) == 2,
+            "The two native full-screen callbacks must use distinct UI-created saved notes")
+    return verified
+
+
 class OrdinaryEvidence:
     def __init__(self):
         self.udid = None
         self.database = None
         self.captured = False
         self.state = {"status": "NOT_REACHED", "qualification_mode": False, "body_injected": False,
-                      "sqlite_writes": 0, "account_repository_collected": False, "observations": []}
+                      "sqlite_writes": 0, "account_repository_collected": False, "observations": [],
+                      "full_screen_owner_observations": []}
 
     def persist(self):
         write(OUT / "ordinary-storage-observations.json", self.state)
@@ -164,6 +241,23 @@ class OrdinaryEvidence:
         return {"TEST_RUNNER_OTZARIA_ANNOTATION_ACCEPTANCE_DATABASE": str(self.database)}
 
     def redact_evidence(self, line):
+        if FULLSCREEN_PREFIX in line:
+            require(line.count(FULLSCREEN_PREFIX) == 1 and PREFIX not in line,
+                    "Ambiguous original full-screen storage observation")
+            payload = line.split(FULLSCREEN_PREFIX, 1)[1].strip()
+            require(len(payload.encode()) <= 8192, "Oversized original full-screen observation")
+            value = json.loads(payload)
+            require(type(value) is dict and set(value) == FULLSCREEN_FIELDS
+                    and value.get("stage") in FULLSCREEN_STAGES
+                    and value.get("qualification_mode") is False
+                    and value.get("sqlite_open_mode") == "read-only",
+                    "Unexpected original full-screen observation schema")
+            observed = self.state["full_screen_owner_observations"]
+            require(len(observed) < len(FULLSCREEN_STAGES)
+                    and value["stage"] not in {row["stage"] for row in observed},
+                    "Unexpected duplicate original full-screen observation")
+            observed.append(value)
+            self.persist()
         if PREFIX in line:
             require(line.count(PREFIX) == 1, "Ambiguous ordinary storage observation")
             payload = line.split(PREFIX, 1)[1].strip()
@@ -260,11 +354,18 @@ class OrdinaryEvidence:
                     verified.append({"case_id": selector, "annotation_id": identity,
                                      "annotation_uuid": saved["annotation_uuid"], "revision": revision,
                                      "payload_sha256": sha, "native_body_sha256": hashlib.sha256(body).hexdigest()})
-            require(len({row["annotation_id"] for row in verified}) == len(SELECTORS)
-                    and len({row["annotation_uuid"] for row in verified}) == len(SELECTORS),
+                full_screen = verify_full_screen_owner_observations(
+                    connection, self.state["full_screen_owner_observations"])
+            require(len({row["annotation_id"] for row in verified}) == len(ORIGINAL_SELECTORS)
+                    and len({row["annotation_uuid"] for row in verified}) == len(ORIGINAL_SELECTORS),
                     "The two actual UI-created saved notes must remain distinct")
+            require(len({row["annotation_id"] for row in verified + full_screen}) == 4
+                    and len({row["annotation_uuid"] for row in verified + full_screen}) == 4,
+                    "Original rich and full-screen plain journeys cannot reuse another saved note")
             self.state.update(status="ACTUAL_CANONICAL_SQLITE_OBSERVED", quick_check="ok",
                               final_annotations=verified,
+                              full_screen_owner_annotations=full_screen,
+                              full_screen_owner_case_id=FULLSCREEN_SELECTOR,
                               final_annotation_id=verified[0]["annotation_id"],
                               final_payload_sha256=verified[0]["payload_sha256"],
                               final_native_body_sha256=verified[0]["native_body_sha256"],
@@ -332,7 +433,7 @@ def collect():
                 and devices[0].get("ownedSimulatorCleanup") == "PASS"
                 and report.get("executed_ui_pass") == len(SELECTORS)
                 and all(report.get(key, 0) == 0 for key in ["executed_ui_fail", "executed_ui_skip", "ui_not_run"]),
-                "Both ordinary native cases must actually execute and pass without skips")
+                "All original and full-screen owner native cases must actually execute and pass without skips")
         report["status"] = "ORDINARY_LOCAL_EDITOR_UI_AND_CANONICAL_STORAGE_PASS"
         return 0
     except Exception as error:

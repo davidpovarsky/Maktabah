@@ -1,0 +1,90 @@
+{
+  "schema": "otzaria.independent-fullscreen-owner-review/1",
+  "reviewer": "root",
+  "conversation_id": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "status": "ACCEPT_FOR_COORDINATED_INTAKE_NATIVE_COMPOSITION_PENDING",
+  "source_commit": "b3666ce2a276c222d660842926226e08a0796716",
+  "intermediate_source": "726a7431747662b90f5d2b0dcb3935941ce19df2",
+  "base_source": "5cf3521ad13dfd80679193f0d0174aa783a06dc2",
+  "branch": "otz/fullscreen-owner-05536079",
+  "worktree": "/Users/m1/builds/otz-fullscreen-owner-05536079/source",
+  "product_files": [
+    {
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
+      "sha256": "de774c8327099d888ab4ae7414f34d66f81ff65006bb971a33fee1a49c587d77"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "sha256": "ae0c2a788251f9e990eeb0dca2a759acb524ea4b5e0a0ac72e259d041f349379"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "sha256": "30b0e6cb41c9d5d567deab667ede56efca136b5b052245e6a10be24ac4efcf79"
+    }
+  ],
+  "findings": [
+    "Both normal and dirty-saved full-screen chooser publication now use the same original scene presenter, registry admission and guarded retained viewport as the original sidebar/window route. One editor per reader scene remains enforced.",
+    "Original native callbacks are unchanged. Admission/subscription/custody precede synchronous native delivery, original retained opening follows successful delivery. A callback refusal retires only that undelivered candidate and releases its reservation; no canonical save begins through this deferred-opening route before acceptance.",
+    "Original mapping invalidation conceals content while retaining the original model, private draft and unresolved receipt. Original canClose/discard barriers are respected. Factories now preserve their original model when a full-screen viewport unmounts, and the original app host provides same-owner full-screen resume.",
+    "Root review identified the reentrant deferred-opening observation boundary. b366 uses original requireCurrentOwner to latch refusal. Restoring a malformed transient observation cannot revive an unstarted editor; genuine published ABA already remained unavailable. The unpublished-gap test is an explicit malformed workspace port, not a claimed original setter failure.",
+    "Original iOS and extension platform guards remain intact. No duplicate editor, body serializer, storage engine, authority service, SDK binary, source pin or permission default was introduced.",
+    "Full source context, original parent fullScreenCover/dismiss behavior and native admitOwnedPlainDraft acknowledgement ordering were read against exact5cf. Hidden real provider model behavior still requires composed native acceptance."
+  ],
+  "verification": {
+    "pair_receipt": "327b087042c18ed2b689b99365ffc47c3b084ad6a64228e31f45b8259073bc58",
+    "final_receipt": "05584648ffabd23f57f1f133cee575e3fe789e6672270ce0f39d640177bf5b01",
+    "final23_receipt": "36e383107c752fe29f70021a4edd1cb11233709675b35462818c85b48a2623ed",
+    "original_baseline23": {
+      "pass": 10,
+      "fail": 13,
+      "assertions": 178
+    },
+    "intermediate23": {
+      "pass": 23,
+      "fail": 0,
+      "assertions": 178
+    },
+    "final23": {
+      "pass": 23,
+      "fail": 0,
+      "assertions": 178
+    },
+    "extra7_intermediate": {
+      "pass": 6,
+      "fail": 1,
+      "assertions": 46
+    },
+    "extra7_final": {
+      "pass": 7,
+      "fail": 0,
+      "assertions": 46
+    },
+    "final_case_count": 30,
+    "final_assertions": 224,
+    "independent_raw_case_stdout_exit_checks": 83,
+    "original_source_git_bindings": 50,
+    "independently_reconstructed_generated_units": 35,
+    "iOS_source_bindings": 7,
+    "whole_original_iOS_host": {
+      "exit": 0,
+      "SDK": "iPhoneSimulator27.0.sdk",
+      "target": "arm64-apple-ios18.0-simulator",
+      "swift_version_mode": 6,
+      "strict_concurrency": "complete",
+      "warnings_as_errors": true,
+      "stdout_bytes": 0,
+      "stderr_bytes": 0,
+      "elapsed_seconds": 4.279132458847016
+    },
+    "root_reran_tests": false,
+    "executed_binary_hashes_rechecked": 5
+  },
+  "limits": [
+    "Runtime component uses real SwiftUI ImageRenderer but synthetic opaque viewport, workspace adapter, native sheet/window callbacks and provider/storage ports. It is not an actual app/iPad or provider test.",
+    "Original full iOS host typecheck includes actual platform guards and original supporting declarations; provider conditional branches and actual UI lifecycle/storage are not activated by the declared port.",
+    "No app Archive/IPA, TestFlight, real persistence, crash recovery, shared migration or G4/G5 completion is claimed.",
+    "Mandatory original whole-app/extension/native/UI/System/Study acceptance and original owner/provenance gates remain before release. Current121 exceptions contain none of these three native app paths; exact protected-scope equivalence is to be verified on composed successor.",
+    "First release remains frozen5cf until coordinated intake with original React map repair and qualified original sanitizer; this review performs no merge."
+  ],
+  "reviewed_at": "2026-12-09T17:18:19.456191+00:00"
+}
