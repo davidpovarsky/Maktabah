@@ -45,13 +45,7 @@ struct SearchResultItem: Codable, CopyableResult, Hashable, Sendable, Identifiab
         return "\(locator)|\(versionTitle ?? "")|\(resultLanguage ?? "")"
     }
 
-    var id: String {
-        if let backendHitID { return backendHitID }
-        if let backendLocator {
-            return "\(backendLocator.persistenceKey)_\(versionTitle ?? "")"
-        }
-        return "\(archive)_\(tableName)_\(bookId)_\(part)_\(page)"
-    }
+    var id: String { stableID }
 
     var uniqueId: String { stableID }
 
