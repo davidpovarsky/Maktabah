@@ -97,7 +97,9 @@ def selected_committed_derivation(root, current):
         tracked_bytes(root, PROOF_ROOT + name, historical["proofs"][name])
     if historical.get("providerObjects") == current:
         return historical, PROOF_ROOT
-    successor = json.loads(tracked_bytes(root, CURRENT_CONTRACT))
+    successor = json.loads(tracked_bytes(
+        root, CURRENT_CONTRACT, EXPO_PREDECESSOR if current == EXPO_PROVIDER_OBJECTS else None
+    ))
     require(successor.get("predecessor") == {
                 "contract": CONTRACT, "contractDigest": HISTORICAL_CONTRACT,
                 "proofRoot": PROOF_ROOT,
@@ -105,7 +107,6 @@ def selected_committed_derivation(root, current):
     # Select only the actual, exact seven-object Expo successor. Preserve both
     # previous derivations and their authentic receipts.
     if current == EXPO_PROVIDER_OBJECTS:
-        tracked_bytes(root, CURRENT_CONTRACT, EXPO_PREDECESSOR)
         require(set(successor.get("proofs", {})) == set(PROOF_NAMES),
                 "Previous derivation proof closure changed")
         for name in PROOF_NAMES:
