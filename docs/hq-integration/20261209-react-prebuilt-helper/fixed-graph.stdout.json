@@ -1,0 +1,40 @@
+{
+  "status": "ACTUAL_COPIED_POD_GRAPH_CONTROLS_PASS_NOT_NATIVE_ACCEPTANCE",
+  "controls": 25,
+  "checks": [
+    "Actual native compiler target remains a supported helper representation",
+    "Original install and full graph verification",
+    "Repeated install preserves one dependency and one verifier phase",
+    "Declared, effective and pre-existing paths remain in both configurations",
+    "Saved real Pods graph reopens and verifies",
+    "Both original consumers retain their declarations and both original slice proofs",
+    "Missing helper rejected",
+    "Duplicate helper rejected",
+    "Self helper rejected",
+    "Legacy helper target rejected",
+    "Missing provider rejected",
+    "Duplicate provider rejected",
+    "Wrong provider type rejected",
+    "Changed helper chain rejected",
+    "Missing original framework copy phase rejected",
+    "Changed original framework copy phase rejected",
+    "Missing consumer dependency rejected",
+    "Missing effective framework path rejected",
+    "Missing declared header path rejected",
+    "Changed slice header rejected: Pods/React-Core-prebuilt/React.xcframework/ios-arm64_x86_64-simulator/React.framework/Headers/RCTUtils.h",
+    "Changed slice header rejected: Pods/React-Core-prebuilt/React.xcframework/ios-arm64/React.framework/Headers/RCTUtils.h",
+    "Wrong provider spec identity rejected",
+    "Wrong provider spec version rejected",
+    "Changed framework copy source rejected",
+    "All restored original inputs verify after negative controls"
+  ],
+  "cocoapods": "1.17.0",
+  "xcodeproj": "1.28.1",
+  "originalConsumers": [
+    "AppAuth",
+    "GoogleSignIn"
+  ],
+  "nativeRuntimeExecuted": false,
+  "originalDependencyEdited": false,
+  "preparedRootEdited": false
+}

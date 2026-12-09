@@ -1,0 +1,95 @@
+{
+  "status": "PASS",
+  "originalSource": "addc3826ea3087b3b31c01644bb746de52bb8baf",
+  "originalInputsUnchanged": true,
+  "originalManifestSHA256": "725f0fb209ab9f5b55ab012e4a9360424d06d1d881a75553582acb1579ac696f",
+  "helperSHA256": "68467a79b22a5b36e23b8499ac2b93c1ebf595739aa6bbb2650f5bb79df68d06",
+  "testSHA256": "7d83fe58bd36628dd0e86cbac2c9b42545e148541cd16db1028c87bbca5e6033",
+  "commands": [
+    {
+      "name": "original-failure",
+      "command": [
+        "/opt/homebrew/opt/ruby@3.3/bin/ruby",
+        "/Users/m1/builds/otz-react-helper-05536079/source/Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-prebuilt-helper.rb",
+        "/Users/m1/builds/otz-react-helper-05536079/source/build/react-helper-controls04/baseline",
+        "/Users/m1/builds/otz-react-helper-05536079/source/build/react-helper-controls04/baseline-helper.rb",
+        "--baseline"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 1.196,
+      "result": {
+        "status": "ORIGINAL_FAILURE_REPRODUCED",
+        "error": "Missing original helper product: React-Core",
+        "originalNativeInputs": true,
+        "nativeRuntimeExecuted": false
+      }
+    },
+    {
+      "name": "fixed-graph",
+      "command": [
+        "/opt/homebrew/opt/ruby@3.3/bin/ruby",
+        "/Users/m1/builds/otz-react-helper-05536079/source/Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-prebuilt-helper.rb",
+        "/Users/m1/builds/otz-react-helper-05536079/source/build/react-helper-controls04/fixed"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 11.751,
+      "result": {
+        "status": "ACTUAL_COPIED_POD_GRAPH_CONTROLS_PASS_NOT_NATIVE_ACCEPTANCE",
+        "controls": 25,
+        "checks": [
+          "Actual native compiler target remains a supported helper representation",
+          "Original install and full graph verification",
+          "Repeated install preserves one dependency and one verifier phase",
+          "Declared, effective and pre-existing paths remain in both configurations",
+          "Saved real Pods graph reopens and verifies",
+          "Both original consumers retain their declarations and both original slice proofs",
+          "Missing helper rejected",
+          "Duplicate helper rejected",
+          "Self helper rejected",
+          "Legacy helper target rejected",
+          "Missing provider rejected",
+          "Duplicate provider rejected",
+          "Wrong provider type rejected",
+          "Changed helper chain rejected",
+          "Missing original framework copy phase rejected",
+          "Changed original framework copy phase rejected",
+          "Missing consumer dependency rejected",
+          "Missing effective framework path rejected",
+          "Missing declared header path rejected",
+          "Changed slice header rejected: Pods/React-Core-prebuilt/React.xcframework/ios-arm64_x86_64-simulator/React.framework/Headers/RCTUtils.h",
+          "Changed slice header rejected: Pods/React-Core-prebuilt/React.xcframework/ios-arm64/React.framework/Headers/RCTUtils.h",
+          "Wrong provider spec identity rejected",
+          "Wrong provider spec version rejected",
+          "Changed framework copy source rejected",
+          "All restored original inputs verify after negative controls"
+        ],
+        "cocoapods": "1.17.0",
+        "xcodeproj": "1.28.1",
+        "originalConsumers": [
+          "AppAuth",
+          "GoogleSignIn"
+        ],
+        "nativeRuntimeExecuted": false,
+        "originalDependencyEdited": false,
+        "preparedRootEdited": false
+      }
+    },
+    {
+      "name": "original-transform-controls",
+      "command": [
+        "/opt/homebrew/opt/ruby@3.3/bin/ruby",
+        "/Users/m1/builds/otz-react-helper-05536079/source/Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-native-sources.rb"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 0.083,
+      "result": {
+        "status": "PATCH_CONTROL_TESTS_PASS_NOT_NATIVE_ACCEPTANCE",
+        "controls": 10,
+        "nativeRuntimeExecuted": false,
+        "originalDependencyEdited": false
+      }
+    }
+  ],
+  "nativeCompilationPerformed": false,
+  "appAcceptance": false
+}

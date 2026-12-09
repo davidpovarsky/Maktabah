@@ -1,0 +1,26 @@
+[
+  {
+    "id": "job_600338f2b9b8",
+    "status": "failed",
+    "exitCode": 1,
+    "startedAt": "2026-12-09T13:22:39.375057+00:00",
+    "finishedAt": "2026-12-09T13:22:41.112813+00:00",
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/builds/otz-react-helper-05536079/source/docs/hq-integration/20261209-react-prebuilt-helper/CONTROLLER.py\", line 35, in <module>\n    assert source.is_file() and not source.is_symlink(),str(source)\nAssertionError: /Users/m1/builds/otz-release-archive-492f9042/source/Pods/Local Podspecs/AppAuth.podspec.json"
+  },
+  {
+    "id": "job_d31ab7385578",
+    "status": "failed",
+    "exitCode": 1,
+    "startedAt": "2026-12-09T13:23:43.435834+00:00",
+    "finishedAt": "2026-12-09T13:23:45.722312+00:00",
+    "output": "{\"name\": \"original-failure\", \"command\": [\"/opt/homebrew/opt/ruby@3.3/bin/ruby\", \"/Users/m1/builds/otz-react-helper-05536079/source/Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-prebuilt-helper.rb\", \"/Users/m1/builds/otz-react-helper-05536079/source/build/react-helper-controls02/baseline\", \"/Users/m1/builds/otz-react-helper-05536079/source/build/react-helper-controls02/baseline-helper.rb\", \"--baseline\"], \"exitCode\": 1, \"durationSeconds\": 0.579}\n{\"status\": \"FAILED\", \"result\": \"/Users/m1/builds/otz-react-helper-05536079/source/build/react-helper-controls02/RESULT.json\", \"resultSHA256\": \"d25813e69f63bc71b42a5533eb37fa2fdb84151552bea6031afacb12b3884e9c\"}"
+  },
+  {
+    "id": "job_02a3cebc925e",
+    "status": "failed",
+    "exitCode": 1,
+    "startedAt": "2026-12-09T13:25:04.379192+00:00",
+    "finishedAt": "2026-12-09T13:25:14.601814+00:00",
+    "output": "{\"name\": \"original-failure\", \"command\": [\"/opt/homebrew/opt/ruby@3.3/bin/ruby\", \"/Users/m1/builds/otz-react-helper-05536079/source/Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-prebuilt-helper.rb\", \"/Users/m1/builds/otz-react-helper-05536079/source/build/react-helper-controls03/baseline\", \"/Users/m1/builds/otz-react-helper-05536079/source/build/react-helper-controls03/baseline-helper.rb\", \"--baseline\"], \"exitCode\": 0, \"durationSeconds\": 1.19, \"result\": {\"status\": \"ORIGINAL_FAILURE_REPRODUCED\", \"error\": \"Missing original helper product: React-Core\", \"originalNativeInputs\": true, \"nativeRuntimeExecuted\": false}}\n{\"name\": \"fixed-graph\", \"command\": [\"/opt/homebrew/opt/ruby@3.3/bin/ruby\", \"/Users/m1/builds/otz-react-helper-05536079/source/Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-prebuilt-helper.rb\", \"/Users/m1/builds/otz-react-helper-05536079/source/build/react-helper-controls03/fixed\"], \"exitCode\": 1, \"durationSeconds\": 7.156}\n{\"status\": \"FAILED\", \"result\": \"/Users/m1/builds/otz-react-helper-05536079/source/build/react-helper-controls03/RESULT.json\", \"resultSHA256\": \"92803480e1d004e560b2bb2c086ea315ce01ea601c8d8674460cb703fafc7c24\"}"
+  }
+]

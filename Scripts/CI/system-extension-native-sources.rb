@@ -56,6 +56,92 @@ module MaktabahSystemNativeSources
     output
   end
 
+  # The original React-Core facade can be a CocoaPods aggregate when its
+  # authenticated implementation is the prebuilt React.xcframework.
+  def helper_target(project, target, name)
+    candidates = project.targets.select { |item| item.name == name }
+    require!(candidates.length == 1 && candidates.first != target &&
+             %w[PBXNativeTarget PBXAggregateTarget].include?(candidates.first.isa),
+             "Missing or ambiguous original helper target: #{name}")
+    candidates.first
+  end
+
+  def react_prebuilt_header_projection(root, manifest)
+    facade_path = root.join('Pods/Local Podspecs/React-Core.podspec.json')
+    facade_raw = bytes(facade_path)
+    facade = JSON.parse(facade_raw)
+    return nil unless facade.fetch('dependencies', {}).key?('React-Core-prebuilt')
+    provider_path = root.join('Pods/Local Podspecs/React-Core-prebuilt.podspec.json')
+    provider_raw = bytes(provider_path)
+    provider = JSON.parse(provider_raw)
+    version = manifest.fetch('packages').fetch('react-native').fetch('version')
+    require!(facade.fetch('name') == 'React-Core' && facade.fetch('version') == version &&
+             facade.fetch('dependencies') == { 'React-Core-prebuilt' => [] } &&
+             provider.fetch('name') == 'React-Core-prebuilt' && provider.fetch('version') == version &&
+             provider.fetch('vendored_frameworks') == 'React.xcframework' &&
+             provider.fetch('dependencies') == { 'ReactNativeDependencies' => [] },
+             'Original React prebuilt helper identities changed')
+    original = manifest.fetch('supportingFiles').select do |item|
+      item.fetch('package') == 'react-native' && item.fetch('path') == 'React/Base/RCTUtils.h'
+    end
+    require!(original.length == 1, 'Original React helper header is missing or ambiguous')
+    expected = original.first.fetch('sha256')
+    framework = root.join('Pods/React-Core-prebuilt/React.xcframework')
+    info_path = framework.join('Info.plist')
+    info_raw = bytes(info_path)
+    output, status = Open3.capture2e('/usr/bin/plutil', '-convert', 'json', '-o', '-', info_path.to_s)
+    require!(status.success?, 'Original React XCFramework metadata is unreadable')
+    libraries = JSON.parse(output).fetch('AvailableLibraries')
+    require!(libraries.length == 2 &&
+             libraries.map { |item| item['SupportedPlatformVariant'] }.sort_by(&:to_s) == [nil, 'simulator'] &&
+             libraries.all? { |item| item.fetch('SupportedPlatform') == 'ios' &&
+               item.fetch('LibraryPath') == 'React.framework' },
+             'Original React helper platform slices changed')
+    headers = libraries.map do |item|
+      path = framework.join(relative_path(item.fetch('LibraryIdentifier')), 'React.framework/Headers/RCTUtils.h')
+      actual = digest(bytes(path))
+      require!(actual == expected, 'Original prebuilt React helper header changed')
+      { 'path' => path.to_s, 'sha256' => actual }
+    end
+    public_header = root.join('Pods/Headers/Public/React-Core/React/RCTUtils.h')
+    if public_header.exist? || public_header.symlink?
+      require!(digest(bytes(public_header.realpath)) == expected,
+               'Original React public helper header conflicts with its prebuilt provider')
+    end
+    copy_path = root.join('Pods/Target Support Files/React-Core-prebuilt/React-Core-prebuilt-xcframeworks.sh')
+    copy_raw = bytes(copy_path)
+    invocation = 'install_xcframework "${PODS_ROOT}/React-Core-prebuilt/React.xcframework" "React-Core-prebuilt" "framework"'
+    require!(copy_raw.lines.grep(/^install_xcframework /).length == 1 &&
+             copy_raw.lines.any? { |line| line.start_with?(invocation + ' ') },
+             'Original React XCFramework copy input changed')
+    { 'helper' => 'React-Core', 'provider' => 'React-Core-prebuilt', 'version' => version,
+      'declaredHeaderSearchPath' => '$(PODS_ROOT)/Headers/Public/React-Core',
+      'frameworkSearchPath' => '$(PODS_XCFRAMEWORKS_BUILD_DIR)/React-Core-prebuilt',
+      'specifications' => [{ 'path' => facade_path.to_s, 'sha256' => digest(facade_raw) },
+                           { 'path' => provider_path.to_s, 'sha256' => digest(provider_raw) }],
+      'frameworkInfo' => { 'path' => info_path.to_s, 'sha256' => digest(info_raw) },
+      'headers' => headers, 'publicHeaderPresent' => public_header.exist?,
+      'copyScript' => { 'path' => copy_path.to_s, 'sha256' => digest(copy_raw) } }
+  end
+
+  def verify_helper_projection!(project, dependency, projection)
+    if dependency.name == 'React-Core' && dependency.isa == 'PBXAggregateTarget'
+      require!(projection, 'Original React aggregate has no verified header provider')
+    end
+    return unless projection
+    provider = helper_target(project, dependency, projection.fetch('provider'))
+    native_dependencies = helper_target(project, provider, 'ReactNativeDependencies')
+    require!(dependency.isa == 'PBXAggregateTarget' && provider.isa == 'PBXAggregateTarget' &&
+             native_dependencies.isa == 'PBXAggregateTarget' &&
+             dependency.dependencies.map(&:target) == [provider] &&
+             provider.dependencies.map(&:target) == [native_dependencies],
+             'Original React prebuilt helper chain changed')
+    phases = provider.shell_script_build_phases.select { |phase| phase.name == '[CP] Copy XCFrameworks' }
+    expected = '"${PODS_ROOT}/Target Support Files/React-Core-prebuilt/React-Core-prebuilt-xcframeworks.sh"'
+    require!(phases.length == 1 && phases.first.shell_script.strip == expected,
+             'Original React helper copy phase is missing or changed')
+  end
+
   def source_sha(root)
     output, status = Open3.capture2('git', '-C', root.to_s, 'rev-parse', 'HEAD')
     value = output.strip
@@ -120,10 +206,16 @@ module MaktabahSystemNativeSources
       source = package_roots.fetch(name).join(relative)
       output = root.join(OUTPUT, name, relative)
       raw = bytes(source)
+      dependencies = rule.fetch('buildDependencies', [])
+      headers = rule.fetch('headerSearchPaths', [])
+      projection = if dependencies.include?('React-Core') && headers.include?('$(PODS_ROOT)/Headers/Public/React-Core')
+        react_prebuilt_header_projection(root, manifest)
+      end
       { 'target' => rule.fetch('podTarget'), 'source' => source.to_s, 'output' => output.to_s,
         'inputSHA256' => digest(raw), 'outputSHA256' => rule.fetch('outputSHA256'),
-        'dependencies' => rule.fetch('buildDependencies', []),
-        'headerSearchPaths' => rule.fetch('headerSearchPaths', []), 'content' => transform(raw, rule) }
+        'dependencies' => dependencies, 'headerSearchPaths' => headers,
+        'frameworkSearchPaths' => projection ? [projection.fetch('frameworkSearchPath')] : [],
+        'helperProjection' => projection, 'content' => transform(raw, rule) }
     end
     { 'root' => root, 'manifestSHA256' => digest(manifest_raw), 'supportingFiles' => support, 'entries' => entries }
   end
@@ -194,6 +286,10 @@ module MaktabahSystemNativeSources
     bindings = records.map do |entry|
       target = project.native_targets.find { |item| item.name == entry.fetch('target') }
       require!(target, "Missing original native target: #{entry.fetch('target')}")
+      entry.fetch('dependencies').each do |name|
+        dependency = helper_target(project, target, name)
+        verify_helper_projection!(project, dependency, entry.fetch('helperProjection'))
+      end
       [target, source_build_file(target, entry), entry]
     end
     group = project.main_group.groups.find { |item| item.display_name == 'Maktabah System Native Sources' } ||
@@ -214,15 +310,14 @@ module MaktabahSystemNativeSources
       end
       build_file.file_ref = reference
       entry.fetch('dependencies').each do |name|
-        dependency = project.native_targets.find { |item| item.name == name }
-        require!(dependency && dependency != target, "Missing original helper product: #{name}")
+        dependency = helper_target(project, target, name)
         target.add_dependency(dependency) unless target.dependencies.any? { |item| item.target == dependency }
       end
-      unless entry.fetch('headerSearchPaths').empty?
+      { 'HEADER_SEARCH_PATHS' => 'headerSearchPaths', 'FRAMEWORK_SEARCH_PATHS' => 'frameworkSearchPaths' }.each do |setting, key|
+        next if entry.fetch(key).empty?
         target.build_configurations.each do |configuration|
-          previous = Array(configuration.build_settings['HEADER_SEARCH_PATHS'])
-          configuration.build_settings['HEADER_SEARCH_PATHS'] =
-            (previous + ['$(inherited)'] + entry.fetch('headerSearchPaths')).uniq
+          previous = Array(configuration.build_settings[setting])
+          configuration.build_settings[setting] = (previous + ['$(inherited)'] + entry.fetch(key)).uniq
         end
       end
       phase = target.shell_script_build_phases.find { |item| item.name == PHASE } ||
@@ -272,13 +367,16 @@ module MaktabahSystemNativeSources
       require!(target, 'Original native target disappeared')
       build_file = source_build_file(target, entry)
       entry.fetch('dependencies').each do |name|
-        require!(target.dependencies.any? { |item| item.target && item.target.name == name },
+        dependency = helper_target(installer.pods_project, target, name)
+        verify_helper_projection!(installer.pods_project, dependency, entry.fetch('helperProjection'))
+        require!(target.dependencies.any? { |item| item.target == dependency },
                  'Original helper product dependency is missing')
       end
       target.build_configurations.each do |configuration|
-        actual = Array(configuration.build_settings['HEADER_SEARCH_PATHS'])
-        require!((entry.fetch('headerSearchPaths') - actual).empty?,
-                 'Original helper public header path is missing')
+        { 'HEADER_SEARCH_PATHS' => 'headerSearchPaths', 'FRAMEWORK_SEARCH_PATHS' => 'frameworkSearchPaths' }.each do |setting, key|
+          actual = Array(configuration.build_settings[setting])
+          require!((entry.fetch(key) - actual).empty?, "Original helper #{setting} is missing")
+        end
       end
       require!(build_file.file_ref.real_path.expand_path.to_s == entry.fetch('output'),
                'Native target is not bound to the verified source overlay')

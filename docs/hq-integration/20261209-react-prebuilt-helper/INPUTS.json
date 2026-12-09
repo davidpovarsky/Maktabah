@@ -1,0 +1,161 @@
+{
+  "original": "/Users/m1/builds/otz-release-archive-492f9042/source",
+  "files": [
+    {
+      "path": "Pods/AppAuth/Sources/AppAuth/iOS/OIDExternalUserAgentIOSCustomBrowser.m",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Pods/AppAuth/Sources/AppAuth/iOS/OIDExternalUserAgentIOSCustomBrowser.m",
+      "bytes": 7120,
+      "sha256": "f563710976b6ea0241fa5c68cb98cb1d8f8e128e44b1cb7685bb6ab38bc020d2"
+    },
+    {
+      "path": "Pods/GoogleSignIn/GoogleSignIn/Sources/GIDEMMErrorHandler.m",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Pods/GoogleSignIn/GoogleSignIn/Sources/GIDEMMErrorHandler.m",
+      "bytes": 13250,
+      "sha256": "c850fe47b4a7c573821bb5b773afeb8cb0db67cebc00ec9dfea90355f50eae1b"
+    },
+    {
+      "path": "Pods/Local Podspecs/AppAuth.podspec.json",
+      "source": "/Users/m1/.cocoapods/repos/trunk/Specs/b/b/9/AppAuth/2.1.0/AppAuth.podspec.json",
+      "bytes": 2543,
+      "sha256": "97536d444e91c218069d9dd6cfa358f1fb4a9ae59860b8767c75257264e574f9"
+    },
+    {
+      "path": "Pods/Local Podspecs/GoogleSignIn.podspec.json",
+      "source": "/Users/m1/.cocoapods/repos/trunk/Specs/d/4/0/GoogleSignIn/9.2.0/GoogleSignIn.podspec.json",
+      "bytes": 2007,
+      "sha256": "2d230020d87ac7b529f1b6c8a7b4562acf8144bd7ae8841fdb740afd71fc179b"
+    },
+    {
+      "path": "Pods/Local Podspecs/React-Core-prebuilt.podspec.json",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Pods/Local Podspecs/React-Core-prebuilt.podspec.json",
+      "bytes": 2355,
+      "sha256": "23d0ddec6421fd58ff0ce2141b2475ad8222e4eeb07983ad4ed201b1b4e2d13f"
+    },
+    {
+      "path": "Pods/Local Podspecs/React-Core.podspec.json",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Pods/Local Podspecs/React-Core.podspec.json",
+      "bytes": 2227,
+      "sha256": "c7c52b43ee269dab4363196bdb6740577afb5b399cee4c215864a5bd73459300"
+    },
+    {
+      "path": "Pods/Local Podspecs/ReactNativeDependencies.podspec.json",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Pods/Local Podspecs/ReactNativeDependencies.podspec.json",
+      "bytes": 1584,
+      "sha256": "fe8baf0a9348dcaf9209bcc32593b5229ad0e54579d7d652fb88fcb161885c75"
+    },
+    {
+      "path": "Pods/Pods.xcodeproj/project.pbxproj",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Pods/Pods.xcodeproj/project.pbxproj",
+      "bytes": 3614310,
+      "sha256": "9921b5235be856480d792830f1941ce397bbd82ce447454ca3a907e7d7c1afa1"
+    },
+    {
+      "path": "Pods/React-Core-prebuilt/React.xcframework/Info.plist",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Pods/React-Core-prebuilt/React.xcframework/Info.plist",
+      "bytes": 1172,
+      "sha256": "d8688b3e0e8cb2009ff84afc4a9a78ad9b021bd6d2fd336391a9455dc76b7ae3"
+    },
+    {
+      "path": "Pods/React-Core-prebuilt/React.xcframework/ios-arm64/React.framework/Headers/RCTUtils.h",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Pods/React-Core-prebuilt/React.xcframework/ios-arm64/React.framework/Headers/RCTUtils.h",
+      "bytes": 9014,
+      "sha256": "48f4db26014b51c0912c48fcaf930aa0c49d1aa34d132eed40e8ba46eee8b7f9"
+    },
+    {
+      "path": "Pods/React-Core-prebuilt/React.xcframework/ios-arm64_x86_64-simulator/React.framework/Headers/RCTUtils.h",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Pods/React-Core-prebuilt/React.xcframework/ios-arm64_x86_64-simulator/React.framework/Headers/RCTUtils.h",
+      "bytes": 9014,
+      "sha256": "48f4db26014b51c0912c48fcaf930aa0c49d1aa34d132eed40e8ba46eee8b7f9"
+    },
+    {
+      "path": "Pods/Target Support Files/React-Core-prebuilt/React-Core-prebuilt-xcframeworks.sh",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Pods/Target Support Files/React-Core-prebuilt/React-Core-prebuilt-xcframeworks.sh",
+      "bytes": 3539,
+      "sha256": "9c1d698b32a9ad837ee9dc954abc1b3fcd5bfb2d4b379d4f5372e5775e47e4ab"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Integration/Patches/native-extension-compatibility-expo58-host-v3.json",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Vendor/SefariaMobile/Integration/Patches/native-extension-compatibility-expo58-host-v3.json",
+      "bytes": 8310,
+      "sha256": "725f0fb209ab9f5b55ab012e4a9360424d06d1d881a75553582acb1579ac696f"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Upstream/node_modules/@invertase/react-native-apple-authentication/ios/RNAppleAuthentication/RNAppleAuthASAuthorizationDelegates.m",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Vendor/SefariaMobile/Upstream/node_modules/@invertase/react-native-apple-authentication/ios/RNAppleAuthentication/RNAppleAuthASAuthorizationDelegates.m",
+      "bytes": 5190,
+      "sha256": "6723e063a21afd445f35c6a947cd415324e5bc2df28581d016f2993f44f4fef7"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Upstream/node_modules/@invertase/react-native-apple-authentication/package.json",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Vendor/SefariaMobile/Upstream/node_modules/@invertase/react-native-apple-authentication/package.json",
+      "bytes": 3441,
+      "sha256": "dfbb71afb5c3bd78d0ed854873bf8612a881a20922e7f70507154f6c06173669"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Upstream/node_modules/expo-constants/ios/EXConstantsObjC/EXConstantsService.m",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Vendor/SefariaMobile/Upstream/node_modules/expo-constants/ios/EXConstantsObjC/EXConstantsService.m",
+      "bytes": 4224,
+      "sha256": "f7e86464a15d248044a43c6a716292c6b7b13a0859bd661984ac5b3062a40ca8"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Upstream/node_modules/expo-constants/package.json",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Vendor/SefariaMobile/Upstream/node_modules/expo-constants/package.json",
+      "bytes": 2025,
+      "sha256": "d993120267b9e8b8b65b92f605d0cbc7ddb2e3bfe295df6c4a97bfe81e06247a"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Upstream/node_modules/expo-keep-awake/ios/KeepAwakeModule.swift",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Vendor/SefariaMobile/Upstream/node_modules/expo-keep-awake/ios/KeepAwakeModule.swift",
+      "bytes": 1264,
+      "sha256": "05fd9abc13bee519de4647250253d2ff8fe8d3a6745d6b11495717f0c447845e"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Upstream/node_modules/expo-keep-awake/package.json",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Vendor/SefariaMobile/Upstream/node_modules/expo-keep-awake/package.json",
+      "bytes": 1931,
+      "sha256": "2bcb7b7327c6c98d7c582a331f272afbc3938ca5c51c4b5dab9389b80e01635e"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Upstream/node_modules/expo-modules-core/package.json",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Vendor/SefariaMobile/Upstream/node_modules/expo-modules-core/package.json",
+      "bytes": 2845,
+      "sha256": "285de31be98571eea2a85f8eac1d30fce6a1474e2dc4b1772dd4465333762004"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Upstream/node_modules/react-native/React/Base/RCTUtils.h",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Vendor/SefariaMobile/Upstream/node_modules/react-native/React/Base/RCTUtils.h",
+      "bytes": 9014,
+      "sha256": "48f4db26014b51c0912c48fcaf930aa0c49d1aa34d132eed40e8ba46eee8b7f9"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Upstream/node_modules/react-native/React/Base/RCTUtils.mm",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Vendor/SefariaMobile/Upstream/node_modules/react-native/React/Base/RCTUtils.mm",
+      "bytes": 46326,
+      "sha256": "f6214442bd03413c00eeea9c527b4c0968d6ee33b932e1df040630e9a279b0ca"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Upstream/node_modules/react-native/package.json",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Vendor/SefariaMobile/Upstream/node_modules/react-native/package.json",
+      "bytes": 6286,
+      "sha256": "3f2bf69ed883e97a295b1de43f5a2d75d112ab45495153360c2fb521023c7f3f"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-inappbrowser-reborn/ios/RNInAppBrowser.m",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Vendor/SefariaMobile/Upstream/node_modules/react-native-inappbrowser-reborn/ios/RNInAppBrowser.m",
+      "bytes": 13608,
+      "sha256": "bcc2cb75bf3dff3d89408342984f096c8839a190da62601dc3cccc57d7147531"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Upstream/node_modules/react-native-inappbrowser-reborn/package.json",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Vendor/SefariaMobile/Upstream/node_modules/react-native-inappbrowser-reborn/package.json",
+      "bytes": 1505,
+      "sha256": "b6f10819765b32371573803e5ef898e57c7b07cc6f9003bb88cd3c92ffd07d35"
+    },
+    {
+      "path": "Vendor/SefariaMobile/Upstream/package-lock.json",
+      "source": "/Users/m1/builds/otz-release-archive-492f9042/source/Vendor/SefariaMobile/Upstream/package-lock.json",
+      "bytes": 853408,
+      "sha256": "aa6f5988b249f37ff94e053ee877d41ee6dd2d68fb374c5abf2c53661ebcb5cd"
+    }
+  ]
+}

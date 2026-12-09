@@ -1,0 +1,70 @@
+{
+  "files": [
+    {
+      "path": "docs/hq-integration/20261209-react-prebuilt-helper/CONTROLLER.py",
+      "bytes": 5106,
+      "sha256": "1495f99952b44189a655f9c510a0a5c8721266786eaa6ad43a1adf0216012802"
+    },
+    {
+      "path": "docs/hq-integration/20261209-react-prebuilt-helper/FAILED-ATTEMPTS.json",
+      "bytes": 3003,
+      "sha256": "e056042d1e7c3c928bd075173645c8a2bdc1f717bf449b2cd500e38f9423ae7e"
+    },
+    {
+      "path": "docs/hq-integration/20261209-react-prebuilt-helper/INPUTS.json",
+      "bytes": 9319,
+      "sha256": "54276b388a7b44bd05241d87b9defe63ecacf1de5b7c2c3348928fa65fb89b93"
+    },
+    {
+      "path": "docs/hq-integration/20261209-react-prebuilt-helper/JOB.json",
+      "bytes": 3646,
+      "sha256": "03ecca365a07b5bb142530249a203238a98cd958514e403288c75d1ed52b1a48"
+    },
+    {
+      "path": "docs/hq-integration/20261209-react-prebuilt-helper/README.md",
+      "bytes": 3947,
+      "sha256": "8b6febf2fc9f620647dfd0b13b6d034fe0828a65d80d3dd2a6378894b3efbcee"
+    },
+    {
+      "path": "docs/hq-integration/20261209-react-prebuilt-helper/RESULT.json",
+      "bytes": 4226,
+      "sha256": "bf374882909e8ce89d5c189d28bea502bc232f1c6f9d00e31f91a259245ed852"
+    },
+    {
+      "path": "docs/hq-integration/20261209-react-prebuilt-helper/copied-pod-graph-evidence.tar.gz",
+      "bytes": 1120918,
+      "sha256": "892d4c039a295b8155ec88a4f43d431cb25f06f5896abc52eb739390d6e384b6"
+    },
+    {
+      "path": "docs/hq-integration/20261209-react-prebuilt-helper/fixed-graph.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261209-react-prebuilt-helper/fixed-graph.stdout.json",
+      "bytes": 1738,
+      "sha256": "370e602f311fcadd4ea596602ed1f098dd07a9fba60fdf3e87b6f1ffd552184f"
+    },
+    {
+      "path": "docs/hq-integration/20261209-react-prebuilt-helper/original-failure.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261209-react-prebuilt-helper/original-failure.stdout.json",
+      "bytes": 170,
+      "sha256": "7d57d05ca740e5022e8a1d8fa440e78ff0fb5514c74cce4de94fec314da4ea33"
+    },
+    {
+      "path": "docs/hq-integration/20261209-react-prebuilt-helper/original-transform-controls.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "docs/hq-integration/20261209-react-prebuilt-helper/original-transform-controls.stdout.json",
+      "bytes": 154,
+      "sha256": "21c1f1669d9aa2571225cffd9d5aea3f5fbf2f39fcc789b9b3aed4ebdd6f6aef"
+    }
+  ],
+  "archiveMembers": 71
+}
