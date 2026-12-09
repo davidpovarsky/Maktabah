@@ -3,7 +3,7 @@ import SwiftUI
 
 #if !MAKTABAH_EXTENSION
 #if canImport(Expo)
-import Expo
+internal import Expo
 typealias MaktabahAppDelegateBase = ExpoAppDelegate
 #else
 typealias MaktabahAppDelegateBase = NSObject

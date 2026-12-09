@@ -24,7 +24,7 @@ import React
 #endif
 
 #if canImport(Expo)
-import Expo
+internal import Expo
 #endif
 
 #if canImport(React_RCTAppDelegate)
@@ -120,7 +120,11 @@ final class SefariaExpoLifecycleAdapter {
         // This original API creates the real React/Hermes host without a view.
         // The embedded entry point registers its RPC bridge directly; mounting
         // a surface would enter ExpoReactDelegate's UIApplication fallback.
-        factory.rootViewFactory.initializeReactHost(launchOptions: nil)
+        factory.rootViewFactory.initializeReactHost(
+            launchOptions: nil,
+            bundleConfiguration: factory.bundleConfiguration,
+            devMenuConfiguration: factory.devMenuConfiguration ?? RCTDevMenuConfiguration.default()
+        )
         isHostActive = true
         #else
         throw SefariaRPCError(code: "HEADLESS_RUNTIME_UNAVAILABLE",
@@ -304,7 +308,8 @@ private final class ChavrusaReactNativeDelegate: ExpoReactNativeFactoryDelegate 
         #endif
     }
 
-    override func extraModules(for bridge: RCTBridge!) -> [RCTBridgeModule] {
+    @objc(extraModulesForBridge:)
+    func extraModules(for bridge: RCTBridge?) -> [RCTBridgeModule] {
         return [ChavrusaSefariaBridgeModule.shared]
     }
 }
