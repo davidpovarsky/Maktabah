@@ -14,5 +14,13 @@
 	<string>$(WORKER_URL)</string>
 	<key>OtzariaDefaultDataProfile</key>
 	<string>$(OTZARIA_DEFAULT_DATA_PROFILE)</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Camera is used only when you enable video in a study call.</string>
+    <key>NSMicrophoneUsageDescription</key>
+    <string>Microphone is used only when you enable audio in a study call.</string>
+    <key>ITorahCommunicationBrokerURL</key>
+    <string>$(ITORAH_COMMUNICATION_BROKER_URL)</string>
+    <key>ITorahCommunicationSignalingURL</key>
+    <string>$(ITORAH_COMMUNICATION_SIGNALING_URL)</string>
 </dict>
 </plist>

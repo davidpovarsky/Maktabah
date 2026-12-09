@@ -27,6 +27,7 @@ struct MaktabahApp: App {
     @StateObject private var otzariaApp = OtzariaAppContainer()
     @StateObject private var otzariaNavigation = OtzariaIntegratedNavigationState()
     @StateObject private var zayitSearchSession = ZayitSearchSessionController()
+    @StateObject private var otzariaStudyCallHost = OtzariaStudyCallHost()
 
     /*
     var currentVersion: String {
@@ -89,6 +90,7 @@ struct MaktabahApp: App {
                     .environmentObject(otzariaApp)
                     .environmentObject(otzariaNavigation)
                     .environmentObject(zayitSearchSession)
+                    .environment(\.otzariaStudyCallHost, otzariaStudyCallHost)
                     .applyIpadColorScheme(isIpad: Self.isIpad, isDarkMode: isDarkMode)
                     .id(useDefaultTheme)
                     .toggleStyle(SwitchToggleStyle(tint: .green))

@@ -11,6 +11,8 @@ struct iOSReaderView: View {
     var viewModel: ReaderViewModel
     @State private var textViewState = TextViewState.shared
     @Environment(iOSNavigationManager.self) var bManager
+    @Environment(\.otzariaStudyCallHost) private var studyCallHost
+    @State private var showingStudyCall = false
 
     @State private var showingTOC = false
     @State private var showingOptions = false
@@ -152,6 +154,19 @@ struct iOSReaderView: View {
                 }
             }
 
+            if let studyCallHost, studyCallHost.configuration != nil {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        studyCallHost.activate()
+                        showingStudyCall.toggle()
+                    } label: {
+                        Image(systemName: "person.2.wave.2")
+                    }
+                    .accessibilityLabel(String(localized: "Study together"))
+                    .accessibilityIdentifier("communication.reader.toolbar")
+                }
+            }
+
             CustomToolbarSpacer(placement: .topBarTrailing)
 
             ToolbarItem(placement: .topBarTrailing) {
@@ -166,6 +181,22 @@ struct iOSReaderView: View {
 
             ToolbarItemGroup(placement: .bottomBar) {
                 iOSReaderBottomToolbarView(viewModel: viewModel)
+            }
+        }
+        .safeAreaInset(edge: .bottom, spacing: 0) {
+            if showingStudyCall, let studyCallHost {
+                OtzariaStudyCallReaderPanel(
+                    host: studyCallHost,
+                    bookKey: "maktabah:\(book.id):\(book.book)",
+                    contentID: viewModel.currentContentId,
+                    onNavigate: { id in
+                        guard viewModel.currentBook?.id == book.id,
+                              viewModel.getContent(bkId: book.id, contentId: id) != nil else { return false }
+                        viewModel.fetchContentById(id)
+                        return true
+                    },
+                    onCollapse: { showingStudyCall = false }
+                )
             }
         }
         .onChange(of: initialContentId) { _, newValue in

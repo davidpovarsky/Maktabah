@@ -7,6 +7,8 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		E91C0A110000000000000003 /* iTorahCommunicationKit in Frameworks */ = {isa = PBXBuildFile; productRef = E91C0A110000000000000002 /* iTorahCommunicationKit */; };
+		E91C0A110000000000000004 /* OtzariaStudyCallReaderPanel.swift in Sources */ = {isa = PBXBuildFile; fileRef = E91C0A110000000000000005 /* OtzariaStudyCallReaderPanel.swift */; };
 		DAF100000000000000000001 /* OtzariaDataProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAF000000000000000000001 /* OtzariaDataProfile.swift */; };
 		DAF100000000000000000002 /* OtzariaDataProfileRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAF000000000000000000002 /* OtzariaDataProfileRegistry.swift */; };
 		DAF100000000000000000003 /* OtzariaArtifactStorage.swift in Sources */ = {isa = PBXBuildFile; fileRef = DAF000000000000000000003 /* OtzariaArtifactStorage.swift */; };
@@ -730,6 +732,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		E91C0A110000000000000005 /* OtzariaStudyCallReaderPanel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OtzariaStudyCallReaderPanel.swift; sourceTree = "<group>"; };
 		DAF000000000000000000001 /* OtzariaDataProfile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataProfiles/OtzariaDataProfile.swift; sourceTree = "<group>"; };
 		DAF000000000000000000002 /* OtzariaDataProfileRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataProfiles/OtzariaDataProfileRegistry.swift; sourceTree = "<group>"; };
 		DAF000000000000000000003 /* OtzariaArtifactStorage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DataProfiles/OtzariaArtifactStorage.swift; sourceTree = "<group>"; };
@@ -1179,6 +1182,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				F30577492FA46222005732C6 /* libzstd in Frameworks */,
+				E91C0A110000000000000003 /* iTorahCommunicationKit in Frameworks */,
 				F863781C27AE47117CE50EC6 /* OtzariaSearchEngine.xcframework in Frameworks */,
 				84D12781C078EB5DB21319C0 /* MaktabahZayitSearch.xcframework in Frameworks */,
 			);
@@ -1809,6 +1813,7 @@
 				F38FF42D2FA817D9003E7B71 /* iOSBookInfoView.swift */,
 				F38FF4352FA89EEE003E7B71 /* iOSReaderTabView.swift */,
 				F30577752FA463B1005732C6 /* iOSReaderView.swift */,
+				E91C0A110000000000000005 /* OtzariaStudyCallReaderPanel.swift */,
 			);
 			path = Reader;
 			sourceTree = "<group>";
@@ -2060,6 +2065,7 @@
 			name = "Maktabah-iOS";
 			packageProductDependencies = (
 				F30576E02FA46222005732C6 /* libzstd */,
+				E91C0A110000000000000002 /* iTorahCommunicationKit */,
 			);
 			productName = maktab;
 			productReference = F305776F2FA46222005732C6 /* Maktabah.app */;
@@ -2093,6 +2099,7 @@
 			);
 			mainGroup = 4B32021F2EDAFE85003B95D1;
 			packageReferences = (
+				E91C0A110000000000000001 /* XCLocalSwiftPackageReference "Vendor/iTorahCommunicationKit" */,
 				4B88322D2F7EB3A7004C6213 /* XCRemoteSwiftPackageReference "zstd" */,
 				4B7C91302F834CF700454BE1 /* XCRemoteSwiftPackageReference "Sparkle" */,
 			);
@@ -2645,6 +2652,7 @@
 				F30577882FA463B1005732C6 /* AuthorModeView.swift in Sources */,
 				F30577892FA463B1005732C6 /* BookListViewController.swift in Sources */,
 				F305778B2FA463B1005732C6 /* iOSReaderView.swift in Sources */,
+				E91C0A110000000000000004 /* OtzariaStudyCallReaderPanel.swift in Sources */,
 				F305778C2FA463B1005732C6 /* AnnotationListView.swift in Sources */,
 				F305778D2FA463B1005732C6 /* iOSLibraryView.swift in Sources */,
 				F37F1C4F30026976002B5618 /* AnnotationChangeTypes.swift in Sources */,
@@ -3517,6 +3525,10 @@
 		};
 /* End XCConfigurationList section */
 
+/* Begin XCLocalSwiftPackageReference section */
+		E91C0A110000000000000001 /* XCLocalSwiftPackageReference "Vendor/iTorahCommunicationKit" */ = {isa = XCLocalSwiftPackageReference; relativePath = Vendor/iTorahCommunicationKit; };
+/* End XCLocalSwiftPackageReference section */
+
 /* Begin XCRemoteSwiftPackageReference section */
 		4B7C90A42F83494200454BE1 /* XCRemoteSwiftPackageReference "zstd" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -3553,6 +3565,7 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		E91C0A110000000000000002 /* iTorahCommunicationKit */ = {isa = XCSwiftPackageProductDependency; package = E91C0A110000000000000001 /* XCLocalSwiftPackageReference "Vendor/iTorahCommunicationKit" */; productName = iTorahCommunicationKit; };
 		4B7C90A32F83494200454BE1 /* libzstd */ = {
 			isa = XCSwiftPackageProductDependency;
 			package = 4B7C90A42F83494200454BE1 /* XCRemoteSwiftPackageReference "zstd" */;
