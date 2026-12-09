@@ -1,0 +1,320 @@
+{
+  "at": "2026-12-09T19:43:33.371480+00:00",
+  "conversation": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "evidence_commit": "44c82a58ba9c74c776b7583cb4182a517f260e1c",
+  "findings": [
+    "The same fixture genuinely reproduces 12 retired-callback failures on original 3feda: each of four obsolete-generation scenarios incorrectly dispatches all three actions; obsolete Open also reaches the navigation boundary.",
+    "Candidate preserves all 15 same-search/next-page/local-filter/independent-session/fresh-publication cases while all 12 obsolete-generation callbacks dispatch zero operations. Both raw runs execute 27 cases and 234 assertions.",
+    "Positive cases require exactly one correctly typed action and exact item, query, generation, continuation and navigation forwarding; an unconditional refusal cannot pass. Negative cases check actual zero dispatches without expected-exception message matching.",
+    "The complete original mount method and exact original generation getter are byte-bound to actual Git inputs and reconstructed independently into both compiled units. The same fixture and runner remain unchanged.",
+    "The one initial preflight abort launched no Swift process. The corrected own operational controller distinguishes test-without-building from actual compiler actions and records the already authorized foreign test executor. No fixture, source predicate or test oracle was changed by that correction.",
+    "Swift toolchain stderr is the preserved version diagnostic only; both actual compile and runtime stderr files are empty."
+  ],
+  "first_release_intake": false,
+  "limits": [
+    "Actual SwiftUI View construction and its accessibility modifier ran on the original Apple compiler, with explicit session publication, row receiver, engine entry and Reader navigation boundary ports.",
+    "No search engine, rendered application UI, original native provider, full app, Archive, App Store Connect or TestFlight acceptance is established.",
+    "The local-filter case retains an earlier publication; freshly filtered remount paging suppression is outside this fixture.",
+    "Same-generation view/window retirement is outside the generation fence.",
+    "Protected SearchModeView intake requires a genuine updated owner approval. This peer does not alter current121 authorization or first-release source.",
+    "No cases were rerun by this independent review; no app/compiler allocation or shared source/cache mutation occurred."
+  ],
+  "originalFailurePreserved": "evidence/PREFLIGHT-ATTEMPT01.json c50ab1194b9be8cc60ba18af5776e707800a11e10f2284eb51fcf67dad277587",
+  "original_source": "3feda96a214104d7cec345e85f2d075f73aa718b",
+  "original_source_sha256": "45f2a9968b2d9ef5aafaf04d38afa84de780ad0787f4551c3cf58ae1397417fd",
+  "packet": {
+    "bytes": 144680,
+    "membersVerified": 54,
+    "path": "/Users/m1/builds/otz-search-result-actions-05536079/source/docs/hq-integration/20261209-search-result-actions/qualification/SEARCH-RESULT-ACTIONS-RAW.tar.gz",
+    "sha256": "df18b6b1f0a95604937db0867321eccb14baf861acc3c33a147f5c81241271db"
+  },
+  "phases": {
+    "baseline": {
+      "actualJob": {
+        "exit_code": 1,
+        "finished_at": "2026-12-09T19:28:53.823100+00:00",
+        "id": "job_af7b766a893d",
+        "output_truncated": false,
+        "started_at": "2026-12-09T19:28:47.730762+00:00",
+        "status": "failed"
+      },
+      "actualResource": {
+        "active_compilers_before": [],
+        "cache_increment_bytes": 38191104,
+        "driver_returncode": 1,
+        "elapsed_seconds": 4.368132584029809,
+        "finished_at": "2026-12-09T19:28:53.745437+00:00",
+        "pid": 9960,
+        "started_at": "2026-12-09T19:28:49.376904+00:00",
+        "timed_out": false
+      },
+      "result": {
+        "assertions": 234,
+        "compile_returncode": 0,
+        "failed": 12,
+        "passed": 15,
+        "runtime_returncode": 1,
+        "sha256": "c53d54f2c1de8609c113308917e14c67155412d87a9915d529a66c85284930e5",
+        "status": "FAIL",
+        "total": 27
+      },
+      "source": {
+        "boundaries": [
+          "Session publication",
+          "result rows receiver",
+          "engine entry",
+          "Reader navigation"
+        ],
+        "compiled_source_sha256": "438f5a9f3e0cf8634a296e55b4a8886b7236ddd0d3c2d8392f2c9e46961aa2ae",
+        "compiler": {
+          "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+          "sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7"
+        },
+        "fixture_sha256": "7c867dd9bb0da289e8e15dfdc139d48b275b2bfc9b3173a9b68f3d2089c38b00",
+        "full_application_acceptance": false,
+        "generation_getter_sha256": "a810f5e59e1f98bcc03c5ab0e3cbb95b62c65749c525bea800b0ffaa98fa8b39",
+        "mount_method_sha256": "3583b1d0b369708127a32f967653af6534c33192c91c3c170c50e473706dde3a",
+        "native_framework": "SwiftUI.View construction and accessibility modifier",
+        "projection_inverse_exact": true,
+        "rendered_ui": "NOT_RUN",
+        "runner_sha256": "88ed5b74f3561481eb7b22acf2cdde833349dd204c7336089da51576cfc291a6",
+        "source_ref": "3feda96a214104d7cec345e85f2d075f73aa718b",
+        "sources": {
+          "Source/Features/Search/iOS/SearchModeView.swift": {
+            "bytes": 14055,
+            "sha256": "45f2a9968b2d9ef5aafaf04d38afa84de780ad0787f4551c3cf58ae1397417fd"
+          },
+          "Source/ZayitSearch/UnifiedSearchSessionController.swift": {
+            "bytes": 43361,
+            "sha256": "5733c7392c490f68cfefd71e7e8f6409cfa412db700ea7a49bb113bec9bea0b2"
+          }
+        }
+      }
+    },
+    "candidate": {
+      "actualJob": {
+        "exit_code": 0,
+        "finished_at": "2026-12-09T19:29:40.645808+00:00",
+        "id": "job_d63e034ab05e",
+        "output_truncated": false,
+        "started_at": "2026-12-09T19:29:37.088572+00:00",
+        "status": "succeeded"
+      },
+      "actualResource": {
+        "active_compilers_before": [],
+        "cache_increment_bytes": 0,
+        "driver_returncode": 0,
+        "elapsed_seconds": 1.5132371671497822,
+        "finished_at": "2026-12-09T19:29:40.567759+00:00",
+        "pid": 10966,
+        "started_at": "2026-12-09T19:29:39.054095+00:00",
+        "timed_out": false
+      },
+      "result": {
+        "assertions": 234,
+        "compile_returncode": 0,
+        "failed": 0,
+        "passed": 27,
+        "runtime_returncode": 0,
+        "sha256": "5b5269b5de46598cf77266f92e656937d242d7167779aa47c8d092d0c8830f19",
+        "status": "PASS",
+        "total": 27
+      },
+      "source": {
+        "boundaries": [
+          "Session publication",
+          "result rows receiver",
+          "engine entry",
+          "Reader navigation"
+        ],
+        "compiled_source_sha256": "cc2896906be8fb7f37cd60450617ca5c3e3687d51f5e8901d2aa3a05845fa01b",
+        "compiler": {
+          "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+          "sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7"
+        },
+        "fixture_sha256": "7c867dd9bb0da289e8e15dfdc139d48b275b2bfc9b3173a9b68f3d2089c38b00",
+        "full_application_acceptance": false,
+        "generation_getter_sha256": "a810f5e59e1f98bcc03c5ab0e3cbb95b62c65749c525bea800b0ffaa98fa8b39",
+        "mount_method_sha256": "22b1469ef111162e573db4db0c5f4c12035cdb9a5189761fd5f0189041a07083",
+        "native_framework": "SwiftUI.View construction and accessibility modifier",
+        "projection_inverse_exact": true,
+        "rendered_ui": "NOT_RUN",
+        "runner_sha256": "88ed5b74f3561481eb7b22acf2cdde833349dd204c7336089da51576cfc291a6",
+        "source_ref": "230408f654bbb4df1600e93986b553a953d0ba17",
+        "sources": {
+          "Source/Features/Search/iOS/SearchModeView.swift": {
+            "bytes": 14416,
+            "sha256": "8b4ca91dbf25503dcbef48b33ebf51c2b2e12983c3edcf09ede651c39b0a6884"
+          },
+          "Source/ZayitSearch/UnifiedSearchSessionController.swift": {
+            "bytes": 43361,
+            "sha256": "5733c7392c490f68cfefd71e7e8f6409cfa412db700ea7a49bb113bec9bea0b2"
+          }
+        }
+      }
+    }
+  },
+  "prior_source_review": {
+    "path": "sdk-peer-reviews/search-result-action-source-8b4ca91d.json",
+    "sha256": "9edbda5091e3dd0a8c3232db7eecb7fb54e2ff571310679771bd1940140f1311",
+    "status": "NO_BLOCKING_SOURCE_OR_FIXTURE_FINDING"
+  },
+  "rawBindings": [
+    {
+      "bytes": 483,
+      "name": "PAIR-TERMINAL.json",
+      "sha256": "b505d9418a41737d65d95e1143065c0a7c4799ebc09ac332a12e5116c6712516"
+    },
+    {
+      "bytes": 9921,
+      "name": "RAW-INVENTORY.json",
+      "sha256": "65c2bb7e0e3156311d69924d25bef785730cd6c5c62b70dd054327248d558ac9"
+    },
+    {
+      "bytes": 144680,
+      "name": "SEARCH-RESULT-ACTIONS-RAW.tar.gz",
+      "sha256": "df18b6b1f0a95604937db0867321eccb14baf861acc3c33a147f5c81241271db"
+    },
+    {
+      "bytes": 2166,
+      "name": "SOURCE-GIT-BINDINGS.json",
+      "sha256": "1ca0226d258cb245ed4247e596ca12ab9c10b14998bc2a21abfa143e871ffd42"
+    },
+    {
+      "bytes": 7894,
+      "name": "baseline-RESULT.json",
+      "sha256": "c53d54f2c1de8609c113308917e14c67155412d87a9915d529a66c85284930e5"
+    },
+    {
+      "bytes": 1405,
+      "name": "baseline-SOURCE.json",
+      "sha256": "6528f6fef7c2d622563eb709fdafebce41795d7ef57cc9a90e75a4906b64b8de"
+    },
+    {
+      "bytes": 476,
+      "name": "baseline-compile-command.json",
+      "sha256": "7fd01cf13be917d8c2ab676a8ed0d11283b55066df58b0c9ece3b4ce1268eebb"
+    },
+    {
+      "bytes": 3175,
+      "name": "baseline-resource.json",
+      "sha256": "97dec0a9b87ee88c70e1a052a7e68d4a3fb0921cfb1e0a10550824192931dffc"
+    },
+    {
+      "bytes": 4431,
+      "name": "baseline-runtime.stdout.log",
+      "sha256": "1a7f255b61cc807206523b6135f874cbc02787924b5a2b8a972d0c9275b490c7"
+    },
+    {
+      "bytes": 6721,
+      "name": "candidate-RESULT.json",
+      "sha256": "5b5269b5de46598cf77266f92e656937d242d7167779aa47c8d092d0c8830f19"
+    },
+    {
+      "bytes": 1405,
+      "name": "candidate-SOURCE.json",
+      "sha256": "04f277d09675ee74543c1d2ef958402d7e30840ecb7a51c9058e5354c9e739f6"
+    },
+    {
+      "bytes": 478,
+      "name": "candidate-compile-command.json",
+      "sha256": "49698316d280ccd076cf907d53ab60f0c66098fc7fd9f26fcdbdc73249db861d"
+    },
+    {
+      "bytes": 3171,
+      "name": "candidate-resource.json",
+      "sha256": "95cbac3620fbb3fca9a3a45eb802ca9a71ee668eb2dd248af352d884f23182d4"
+    },
+    {
+      "bytes": 3486,
+      "name": "candidate-runtime.stdout.log",
+      "sha256": "eae249794ae0e2ea96dba8621d6f611f5aa5479f063549097e2d12e1c06fddcd"
+    }
+  ],
+  "reviewed_execution_count": 54,
+  "reviewer": "agent-e7478202dac64d6baa1a736171cf07df",
+  "reviewer_replayed_cases": 0,
+  "schema": "otz.independent.source-component-execution-review.v1",
+  "source_commit": "230408f654bbb4df1600e93986b553a953d0ba17",
+  "source_git_bindings": [
+    {
+      "bytes": 14055,
+      "git": "3feda96a214104d7cec345e85f2d075f73aa718b",
+      "path": "Source/Features/Search/iOS/SearchModeView.swift",
+      "phase": "baseline",
+      "sha256": "45f2a9968b2d9ef5aafaf04d38afa84de780ad0787f4551c3cf58ae1397417fd"
+    },
+    {
+      "bytes": 43361,
+      "git": "3feda96a214104d7cec345e85f2d075f73aa718b",
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "phase": "baseline",
+      "sha256": "5733c7392c490f68cfefd71e7e8f6409cfa412db700ea7a49bb113bec9bea0b2"
+    },
+    {
+      "bytes": 10705,
+      "git": "230408f654bbb4df1600e93986b553a953d0ba17",
+      "path": "Tests/HQ/search-result-action-ownership/SearchResultActionOwnerControls.swift",
+      "phase": "baseline",
+      "sha256": "7c867dd9bb0da289e8e15dfdc139d48b275b2bfc9b3173a9b68f3d2089c38b00"
+    },
+    {
+      "bytes": 6975,
+      "git": "230408f654bbb4df1600e93986b553a953d0ba17",
+      "path": "Tests/HQ/search-result-action-ownership/search_result_action_owner_controls.py",
+      "phase": "baseline",
+      "sha256": "88ed5b74f3561481eb7b22acf2cdde833349dd204c7336089da51576cfc291a6"
+    },
+    {
+      "bytes": 14416,
+      "git": "230408f654bbb4df1600e93986b553a953d0ba17",
+      "path": "Source/Features/Search/iOS/SearchModeView.swift",
+      "phase": "candidate",
+      "sha256": "8b4ca91dbf25503dcbef48b33ebf51c2b2e12983c3edcf09ede651c39b0a6884"
+    },
+    {
+      "bytes": 43361,
+      "git": "230408f654bbb4df1600e93986b553a953d0ba17",
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "phase": "candidate",
+      "sha256": "5733c7392c490f68cfefd71e7e8f6409cfa412db700ea7a49bb113bec9bea0b2"
+    },
+    {
+      "bytes": 10705,
+      "git": "230408f654bbb4df1600e93986b553a953d0ba17",
+      "path": "Tests/HQ/search-result-action-ownership/SearchResultActionOwnerControls.swift",
+      "phase": "candidate",
+      "sha256": "7c867dd9bb0da289e8e15dfdc139d48b275b2bfc9b3173a9b68f3d2089c38b00"
+    },
+    {
+      "bytes": 6975,
+      "git": "230408f654bbb4df1600e93986b553a953d0ba17",
+      "path": "Tests/HQ/search-result-action-ownership/search_result_action_owner_controls.py",
+      "phase": "candidate",
+      "sha256": "88ed5b74f3561481eb7b22acf2cdde833349dd204c7336089da51576cfc291a6"
+    }
+  ],
+  "source_sha256": "8b4ca91dbf25503dcbef48b33ebf51c2b2e12983c3edcf09ede651c39b0a6884",
+  "status": "ACCEPTED_SOURCE_AND_BOUNDED_COMPONENT_ONLY",
+  "subject": "Original Search result callback generation capture",
+  "tasks_closed": false,
+  "verification": {
+    "actual234AssertionsPerPhase": true,
+    "actualCommandsAndOuterProcessExitAgree": true,
+    "actualCompilerBytesHashMatchesBothReceipts": true,
+    "actualProductDiffFourAdditionsOnly": true,
+    "all54ArchiveMembersSizeModeSHA256": true,
+    "all54PhysicalEvidenceFilesSizeModeSHA256": true,
+    "all8OriginalGitObjectsMatchActualCompilerInputs": true,
+    "bothExecutableHashesMatch": true,
+    "bothWholeGeneratedUnitsMatch": true,
+    "exact27UniqueCasesPerPhase": true,
+    "exactArchiveMembership": true,
+    "fixtureAndRunnerIdenticalAcrossPair": true,
+    "liveOriginalJobResultsMatchPreservedFieldsAndOutput": true,
+    "originalCompleteMountAndGetterIndependentlyReconstructed": true,
+    "preflightCorrectionReadWholeAndDiff": true,
+    "rawCompileAndRuntimeStderrEmpty": true,
+    "rawStdoutAndResultAllFieldsAgree": true
+  }
+}
