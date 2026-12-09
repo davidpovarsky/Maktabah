@@ -1,0 +1,54 @@
+{
+  "archive": {
+    "bytes": 18621,
+    "sha256": "07f387bd826a25a9fb4e4662cbafaee1c6bbbfd9482e684ee379c89e1f5a7abc"
+  },
+  "files": {
+    "ROOT-REVIEW.json": {
+      "bytes": 3701,
+      "mode": 420,
+      "sha256": "36462fbec1ebee53ca281b0ef2df124f83bf53e0b34852691c4bb70b9b96b809"
+    },
+    "TEST-CORRECTION-PUBLICATION.json": {
+      "bytes": 658,
+      "mode": 420,
+      "sha256": "8490c0e7f43c69b6c76e383048e3fec0ff503ffe3cf9423585420c01a82e8e82"
+    },
+    "behavior-controls04-result.json": {
+      "bytes": 1114,
+      "mode": 420,
+      "sha256": "e2ca26778d5e87eae44490d270817576fc4302978bf6ec4b58b09da49f825072"
+    },
+    "behavior-controls04.stderr.log": {
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "behavior-controls04.stdout.json": {
+      "bytes": 7049,
+      "mode": 420,
+      "sha256": "8e2f33cb6fd1bf14f24686fc494f89d9042dbada625718f85d0915310bef883e"
+    },
+    "prior-refusal-message-audit.json": {
+      "bytes": 387,
+      "mode": 420,
+      "sha256": "99d549989fabb14df1b6749068f43325b80fa9422e0c3b5ebd38b8fc9ffd34fd"
+    },
+    "source/hq-original-editor-app-target.rb": {
+      "bytes": 34658,
+      "mode": 420,
+      "sha256": "85e2062a729f8a1b039c68c8d11fb2aee5630ec363faa65349ab2eab88726293"
+    },
+    "source/test-original-editor-pod-projection.rb": {
+      "bytes": 14244,
+      "mode": 420,
+      "sha256": "88ffbd9d646d0bef6eba6d6e0eaf4e001d88aa5dab60943823d7d958c02931a4"
+    },
+    "superseded-test-2e47aaf3.rb": {
+      "bytes": 13266,
+      "mode": 420,
+      "sha256": "2e47aaf3d556f8bda6809bf3122f8e83c5622e7273f2760909ad886ddf8622e4"
+    }
+  },
+  "member_count": 9
+}

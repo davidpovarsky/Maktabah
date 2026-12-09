@@ -1,0 +1,87 @@
+{
+  "actual_pod_memberships": {
+    "FirebaseCore": 13,
+    "FirebaseCoreInternal": 13,
+    "FirebaseInstallations": 17,
+    "GoogleDataTransport": 36,
+    "GoogleUtilities": 23,
+    "PromisesObjC": 19,
+    "PromisesSwift": 19,
+    "nanopb": 3
+  },
+  "baseline": {
+    "command": [
+      "/opt/homebrew/Cellar/ruby@3.3/3.3.14/bin/ruby",
+      "/Users/m1/builds/otz-host-current-492f9042/source/Scripts/CI/hq-original-editor-ruby-context.rb",
+      "--launch",
+      "/Users/m1/builds/otz-host-current-492f9042/source/build/original-editor-testflight/original-editor/pod-ruby-context.json",
+      "1f8f80b896df047b16aa95fb3385c1854ae1d27fb11a10673c52bb61f11a2c59",
+      "/Users/m1/builds/otz-host-current-492f9042/source/Scripts/CI/hq-original-editor-app-target.rb",
+      "/Users/m1/builds/otz-sdk-pod-projection-05536079/evidence/generator02/source/Maktabah.xcodeproj/project.pbxproj",
+      "/Users/m1/builds/otz-sdk-pod-projection-05536079/evidence/generator02/source/build/original-editor-testflight/original-editor/app-target-plan.json",
+      "/Users/m1/builds/otz-sdk-pod-projection-05536079/evidence/generator02/baseline-configuration.json"
+    ],
+    "exit_code": 1,
+    "expected_error_reproduced": true
+  },
+  "candidate": {
+    "command": [
+      "/opt/homebrew/Cellar/ruby@3.3/3.3.14/bin/ruby",
+      "/Users/m1/builds/otz-sdk-pod-projection-05536079/evidence/generator02/candidate-context-test-launcher.rb",
+      "/Users/m1/builds/otz-host-current-492f9042/source/Scripts/CI/hq-original-editor-ruby-context.rb",
+      "/Users/m1/builds/otz-host-current-492f9042/source/build/original-editor-testflight/original-editor/pod-ruby-context.json",
+      "1f8f80b896df047b16aa95fb3385c1854ae1d27fb11a10673c52bb61f11a2c59",
+      "/Users/m1/builds/otz-sdk-pod-projection-05536079/source/Scripts/CI/hq-original-editor-app-target.rb",
+      "85e2062a729f8a1b039c68c8d11fb2aee5630ec363faa65349ab2eab88726293",
+      "/Users/m1/builds/otz-sdk-pod-projection-05536079/evidence/generator02/source/Maktabah.xcodeproj/project.pbxproj",
+      "/Users/m1/builds/otz-sdk-pod-projection-05536079/evidence/generator02/source/build/original-editor-testflight/original-editor/app-target-plan.json",
+      "/Users/m1/builds/otz-sdk-pod-projection-05536079/evidence/generator02/app-target-configuration.json"
+    ],
+    "exit_code": 0,
+    "stderr_tail": ""
+  },
+  "candidate_receipt": {
+    "bytes": 72655,
+    "path": "/Users/m1/builds/otz-sdk-pod-projection-05536079/evidence/generator02/app-target-configuration.json",
+    "sha256": "7cbe1c9218ec062e79381f7a8db974471d1936ffca83abe9dd6bfb97982dfd7b"
+  },
+  "full_original_inverse": true,
+  "full_original_ownership_proofs_retained": true,
+  "original_inputs_manifest": {
+    "bytes": 4555,
+    "path": "/Users/m1/builds/otz-sdk-pod-projection-05536079/evidence/generator02/ORIGINAL-INPUTS-BEFORE.json",
+    "sha256": "56467eb703f2a2f13db96e91c21d9df0abd863132edd5365889b83057af8fafd"
+  },
+  "original_plan": {
+    "bytes": 1305189,
+    "path": "/Users/m1/builds/otz-host-current-492f9042/source/build/original-editor-testflight/original-editor/app-target-plan.json",
+    "sha256": "2119c1ad448afe9b2ac61f49aead46d66e91b7c39d8925e4965972fb10bf84df"
+  },
+  "original_root": "/Users/m1/builds/otz-host-current-492f9042/source",
+  "original_unchanged": true,
+  "private_root": "/Users/m1/builds/otz-sdk-pod-projection-05536079/evidence/generator02/source",
+  "scope": "COMPLETE_ORIGINAL_GENERATOR_ON_PRIVATE_PROJECT_AND_XCCONFIG_COPIES_NO_NATIVE_BUILD",
+  "source_helper_sha256": "85e2062a729f8a1b039c68c8d11fb2aee5630ec363faa65349ab2eab88726293",
+  "static_owner_observations": {
+    "debug-simulator": {
+      "owner_sha256": "d21830379da4066772e450847b97f93f94bb49fdd9086380bbac85ddc8b8e3b5",
+      "platform": "iphonesimulator",
+      "static_sha256": "bfead570c0e011cce910417437f778f6baeaf803b8dc4e5b07f1f24ea7c5e9fd",
+      "symbols": 13
+    },
+    "release-device": {
+      "owner_sha256": "a931bec6b684d2488b4149708db537154e857abf988e9a237e5b422d103775fe",
+      "platform": "iphoneos",
+      "static_sha256": "26a463c1cb5e36b4fa7358162b626aaecfb699edd599cd091552ac17647f51a3",
+      "symbols": 13
+    },
+    "release-simulator": {
+      "owner_sha256": "faaff8d2e851f263bcb2ddb29f0fe55e808b48b17656830ecfc4e8a59dfdb9bf",
+      "platform": "iphonesimulator",
+      "static_sha256": "bfead570c0e011cce910417437f778f6baeaf803b8dc4e5b07f1f24ea7c5e9fd",
+      "symbols": 13
+    }
+  },
+  "status": "PASS",
+  "utc": "2026-12-09T16:02:30.162125+00:00"
+}

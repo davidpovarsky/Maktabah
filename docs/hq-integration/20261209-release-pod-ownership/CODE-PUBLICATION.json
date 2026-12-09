@@ -1,0 +1,15 @@
+{
+  "utc": "2026-12-09T16:03:35.320112+00:00",
+  "source": "/Users/m1/builds/otz-sdk-pod-projection-05536079/source",
+  "branch": "otz/release-pod-projection-05536079",
+  "commit": "087208a62c03dffbd200dbeb272e865f4ae2afe4",
+  "files": [
+    "Scripts/CI/hq-original-editor-app-target.rb",
+    "Scripts/CI/test-original-editor-pod-projection.rb"
+  ],
+  "remote_readback": "087208a62c03dffbd200dbeb272e865f4ae2afe4\trefs/heads/otz/release-pod-projection-05536079",
+  "clean": true,
+  "helper_sha256": "85e2062a729f8a1b039c68c8d11fb2aee5630ec363faa65349ab2eab88726293",
+  "test_sha256": "2e47aaf3d556f8bda6809bf3122f8e83c5622e7273f2760909ad886ddf8622e4",
+  "generator_result_sha256": "890be6e18082a14f0e08e9e21c2806be681677e5cca50df076a278d1228ce431"
+}

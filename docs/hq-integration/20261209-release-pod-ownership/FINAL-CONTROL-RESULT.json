@@ -1,0 +1,40 @@
+{
+  "scope": "SYNTHETIC_ADMISSION_AND_PHYSICAL_FILE_CONTROLS_ONLY",
+  "helper_sha256": "85e2062a729f8a1b039c68c8d11fb2aee5630ec363faa65349ab2eab88726293",
+  "passed": 40,
+  "failed": 0,
+  "refusal_harness_self_check": {
+    "status": "PASS",
+    "intentional_negative": {
+      "name": "harness_self_check_missing_required_refusal",
+      "status": "FAIL",
+      "error": "Expected refusal but operation returned normally",
+      "actual_exception": false,
+      "expected_refusal": "/intentional absent refusal/"
+    }
+  },
+  "exit_code": 0,
+  "test_sha256": "88ffbd9d646d0bef6eba6d6e0eaf4e001d88aa5dab60943823d7d958c02931a4",
+  "failures": [],
+  "stderr": "",
+  "prior_refusal_audit": [
+    {
+      "file": "behavior-controls01.stdout.json",
+      "passed": 9,
+      "failed": 29,
+      "harness_generated_refusals": []
+    },
+    {
+      "file": "behavior-controls02.stdout.json",
+      "passed": 38,
+      "failed": 0,
+      "harness_generated_refusals": []
+    },
+    {
+      "file": "behavior-controls03.stdout.json",
+      "passed": 40,
+      "failed": 0,
+      "harness_generated_refusals": []
+    }
+  ]
+}

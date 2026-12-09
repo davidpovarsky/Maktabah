@@ -1,0 +1,2452 @@
+{
+  "archive": {
+    "bytes": 22683747,
+    "sha256": "a9cb7feb705e322e503ef3b4153c5377f00482b7f2b5149a0e1ce30a8f804c35"
+  },
+  "files": {
+    "CODE-PUBLICATION.json": {
+      "bytes": 750,
+      "mode": 420,
+      "sha256": "cf37aaafb267bd6197376a7cb7b208d860802251f651fbacfaa5c6e5bbb1ff10"
+    },
+    "behavior-controls01-result.json": {
+      "bytes": 22215,
+      "mode": 420,
+      "sha256": "34c6acccf985594c2cb0fd07584c9a1ed7eb4dcbef2eed00b7448ac920bb09b1"
+    },
+    "behavior-controls01.stderr.log": {
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "behavior-controls01.stdout.json": {
+      "bytes": 23243,
+      "mode": 420,
+      "sha256": "cfc8cbec58d96dbec8b434e86f38faebcf7bde2762ee5e79162286348601a6b2"
+    },
+    "behavior-controls02-result.json": {
+      "bytes": 324,
+      "mode": 420,
+      "sha256": "4b2dd0840bc1b845d113a9e588bda94f447c88a21a3df487afcf3a140d2b56c6"
+    },
+    "behavior-controls02.stderr.log": {
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "behavior-controls02.stdout.json": {
+      "bytes": 6315,
+      "mode": 420,
+      "sha256": "be7a272bd35efa300910cc6ae6fd7e35cd2be9faac67980c2e280066f4f43c4b"
+    },
+    "behavior-controls03-result.json": {
+      "bytes": 324,
+      "mode": 420,
+      "sha256": "4da999da80058f70fde664a4c3e702eaca95926e544ce247f292f7029a8d25e6"
+    },
+    "behavior-controls03.stderr.log": {
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "behavior-controls03.stdout.json": {
+      "bytes": 6710,
+      "mode": 420,
+      "sha256": "20b43eaae031acc7f171902dc4586bca5a4e78050354aaab4c8ab85e3ee2d220"
+    },
+    "bounded-storage-observation.json": {
+      "bytes": 2980,
+      "mode": 420,
+      "sha256": "98a8f13336b90ae742bbef2c69fd7026066054bb804f77e213e506b67466d835"
+    },
+    "code-publication-job.json": {
+      "bytes": 1399,
+      "mode": 420,
+      "sha256": "be13b039c16f9d3290980258d45f527370a9cc2bf90cc80bc417d269248b196d"
+    },
+    "code-push.stderr.log": {
+      "bytes": 378,
+      "mode": 420,
+      "sha256": "32da389c55c5bf890c84d15481d88638fd5d6661a9a552f96974cf4a022d8b82"
+    },
+    "code-push.stdout.log": {
+      "bytes": 107,
+      "mode": 420,
+      "sha256": "b77a845516ea1245dc3a8e098afcf77d911bf7980b40f1b8210b0ecac881bfd7"
+    },
+    "cross-host-mac2.json": {
+      "bytes": 17320,
+      "mode": 420,
+      "sha256": "83b721fb91845211120091b63f57d32aa7f929dc729c0afd4e800d4a12bfc9a9"
+    },
+    "generator01-job.json": {
+      "bytes": 5297,
+      "mode": 420,
+      "sha256": "170f605d7f6b2cfcb96813a1341cd9437450e28a2d0254cf32bee4a2b939dad0"
+    },
+    "generator01/ORIGINAL-INPUTS-AFTER.json": {
+      "bytes": 4555,
+      "mode": 420,
+      "sha256": "56467eb703f2a2f13db96e91c21d9df0abd863132edd5365889b83057af8fafd"
+    },
+    "generator01/ORIGINAL-INPUTS-BEFORE.json": {
+      "bytes": 4555,
+      "mode": 420,
+      "sha256": "56467eb703f2a2f13db96e91c21d9df0abd863132edd5365889b83057af8fafd"
+    },
+    "generator01/ORIGINAL-STATIC-OWNER-OBSERVATION.json": {
+      "bytes": 5200,
+      "mode": 420,
+      "sha256": "fa98a9c166ddab501d2de88cc45789c74fdf9b9892ad4c060aaffe407d2c8b8d"
+    },
+    "generator01/RESULT.json": {
+      "bytes": 4808,
+      "mode": 420,
+      "sha256": "374b4f6b871742ad85be260903afe202c4bad958477c909e89b643705bc03ec6"
+    },
+    "generator01/baseline.stderr.log": {
+      "bytes": 552,
+      "mode": 420,
+      "sha256": "8ee38106e003ea5aae5cc2aee45910809a896c4667728582adfe3ab6a71d8a31"
+    },
+    "generator01/baseline.stdout.log": {
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "generator01/candidate-context-test-launcher.rb": {
+      "bytes": 2497,
+      "mode": 420,
+      "sha256": "c010e85a4715161177c129f5b4aba6874314bae3810c5804a806eec3af24c9be"
+    },
+    "generator01/candidate.stderr.log": {
+      "bytes": 856,
+      "mode": 420,
+      "sha256": "44a21635b6bc13c5dfa11276301a9c5eee6f092d3d0a27c2d81eeadd1a59b5d4"
+    },
+    "generator01/candidate.stdout.log": {
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "generator01/replay.py": {
+      "bytes": 9643,
+      "mode": 420,
+      "sha256": "19cc9e2ef39e264895e93ea10db22729d221848591b66d353c0b5dee113bd8d1"
+    },
+    "generator02-job.json": {
+      "bytes": 4948,
+      "mode": 420,
+      "sha256": "cd726dd4c0b52565060f70b6d8fab40754fe3c32ad98c24095ce653781acd4f1"
+    },
+    "generator02/ORIGINAL-INPUTS-AFTER.json": {
+      "bytes": 4555,
+      "mode": 420,
+      "sha256": "56467eb703f2a2f13db96e91c21d9df0abd863132edd5365889b83057af8fafd"
+    },
+    "generator02/ORIGINAL-INPUTS-BEFORE.json": {
+      "bytes": 4555,
+      "mode": 420,
+      "sha256": "56467eb703f2a2f13db96e91c21d9df0abd863132edd5365889b83057af8fafd"
+    },
+    "generator02/ORIGINAL-STATIC-OWNER-OBSERVATION.json": {
+      "bytes": 5200,
+      "mode": 420,
+      "sha256": "fa98a9c166ddab501d2de88cc45789c74fdf9b9892ad4c060aaffe407d2c8b8d"
+    },
+    "generator02/RESULT.json": {
+      "bytes": 4496,
+      "mode": 420,
+      "sha256": "890be6e18082a14f0e08e9e21c2806be681677e5cca50df076a278d1228ce431"
+    },
+    "generator02/app-target-configuration.json": {
+      "bytes": 72655,
+      "mode": 420,
+      "sha256": "7cbe1c9218ec062e79381f7a8db974471d1936ffca83abe9dd6bfb97982dfd7b"
+    },
+    "generator02/baseline.stderr.log": {
+      "bytes": 552,
+      "mode": 420,
+      "sha256": "8ee38106e003ea5aae5cc2aee45910809a896c4667728582adfe3ab6a71d8a31"
+    },
+    "generator02/baseline.stdout.log": {
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "generator02/candidate-context-test-launcher.rb": {
+      "bytes": 2497,
+      "mode": 420,
+      "sha256": "c010e85a4715161177c129f5b4aba6874314bae3810c5804a806eec3af24c9be"
+    },
+    "generator02/candidate.stderr.log": {
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "generator02/candidate.stdout.log": {
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "generator02/replay.py": {
+      "bytes": 9643,
+      "mode": 420,
+      "sha256": "ff421cc2670c9043cf10e0fefc60d734be0da27e2aebfd8e5e34ed8d60abaa6c"
+    },
+    "generator02/source/Maktabah.xcodeproj/project.pbxproj": {
+      "bytes": 1119931,
+      "mode": 384,
+      "sha256": "dc381e5be72458827b270a86c153f04eb1a91aad4c0f15c9cba3a5c51e385805"
+    },
+    "generator02/source/Podfile": {
+      "bytes": 4701,
+      "mode": 420,
+      "sha256": "097f03edc6f1b722882dd5e2ef2bc781074d0a8aeae406f1b87e3f930d49a4b6"
+    },
+    "generator02/source/Pods/Pods.xcodeproj/project.pbxproj": {
+      "bytes": 3806653,
+      "mode": 384,
+      "sha256": "97d04c5d1621080a7b1c1a483b2cad9da34a6d44410a4f7b331880f9de64e010"
+    },
+    "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS.debug.xcconfig": {
+      "bytes": 29023,
+      "mode": 384,
+      "sha256": "da972cef0eab345af3a5ed846b3065c27a625eba55067eddda98f6855af5f58f"
+    },
+    "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS.release.xcconfig": {
+      "bytes": 29041,
+      "mode": 384,
+      "sha256": "bf203af2df404d679a3c94eac67c2c50aedf946c70422b92af4322cdfe2ae5de"
+    },
+    "generator02/source/Scripts/CI/original-editor-split-debug-917570b6.inputs.json": {
+      "bytes": 853800,
+      "mode": 420,
+      "sha256": "ef6f20964afe88ddbcc10c3f0edfed13a298166015a8471b123b103e46c66eee"
+    },
+    "generator02/source/Scripts/CI/original-editor-split-release-device-917570b6.inputs.json": {
+      "bytes": 2183041,
+      "mode": 420,
+      "sha256": "939e8cf33a79a9f99c522a3c9cdc2fb922be8bd83bc20d5e0f55e21c20a63441"
+    },
+    "generator02/source/Scripts/CI/original-editor-split-release-simulator-917570b6.inputs.json": {
+      "bytes": 2244085,
+      "mode": 420,
+      "sha256": "7bf1d0e4ec31f2b2e28807c68e38dc67dc1a0453196915d62e3bbd3911a83eae"
+    },
+    "generator02/source/build/original-editor-testflight/original-editor-release-device/distribution-admission.json": {
+      "bytes": 29952251,
+      "mode": 420,
+      "sha256": "490a0ceffec1c49bb1c260a260cf35441b215afb34629f26421504366228c0ff"
+    },
+    "generator02/source/build/original-editor-testflight/original-editor-release-simulator/distribution-admission.json": {
+      "bytes": 29972477,
+      "mode": 420,
+      "sha256": "82b1c28fb0537b51cc29c3afa329b1a798010f45d41f6eee031c155c49db1b2e"
+    },
+    "generator02/source/build/original-editor-testflight/original-editor-routes.json": {
+      "bytes": 2090,
+      "mode": 420,
+      "sha256": "b7f8048e43ed698333dee12b8d386926b0b67b5d64bd42107a0f15cb55203e06"
+    },
+    "generator02/source/build/original-editor-testflight/original-editor/app-target-plan.json": {
+      "bytes": 1305189,
+      "mode": 420,
+      "sha256": "2119c1ad448afe9b2ac61f49aead46d66e91b7c39d8925e4965972fb10bf84df"
+    },
+    "generator02/source/build/original-editor-testflight/original-editor/distribution-admission.json": {
+      "bytes": 30080351,
+      "mode": 420,
+      "sha256": "eafbd2bdc479aa6ba4a9345e1273e4e25562e36ee87993caf0f955d7e5f16517"
+    },
+    "initial-setup-result.json": {
+      "bytes": 38629,
+      "mode": 420,
+      "sha256": "e1ea7a704d464273e09a62f7331db5b0494d37f367bb7b22aba2ac3dd8959711"
+    },
+    "original-generated-inputs/Maktabah.xcodeproj/project.pbxproj": {
+      "bytes": 1094958,
+      "mode": 384,
+      "sha256": "fbb6897cf0daf3e785cbe9d54e92165d144b03635f9b6ef32b73b0ce3df9e8db"
+    },
+    "original-generated-inputs/Pods/Pods.xcodeproj/project.pbxproj": {
+      "bytes": 3806653,
+      "mode": 384,
+      "sha256": "97d04c5d1621080a7b1c1a483b2cad9da34a6d44410a4f7b331880f9de64e010"
+    },
+    "original-generated-inputs/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS.debug.xcconfig": {
+      "bytes": 29144,
+      "mode": 420,
+      "sha256": "2aae04c3c6164f008bb481a8f5ce8f19af22e79578c2de26eec14b8ea67c6765"
+    },
+    "original-generated-inputs/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS.release.xcconfig": {
+      "bytes": 29162,
+      "mode": 420,
+      "sha256": "5d409d7943c96bc909b768c0bd22ba4171f64674fad9cd10d2be4109a056bb8a"
+    },
+    "original-generated-inputs/Scripts/CI/hq-original-editor-app-target.rb": {
+      "bytes": 28952,
+      "mode": 420,
+      "sha256": "2f691b65c9850c95c2b726c43447a57ac748852bcfa157deea66494fc8723a48"
+    },
+    "original-generated-inputs/build/original-editor-testflight/original-editor/pod-ruby-context.json": {
+      "bytes": 87376,
+      "mode": 384,
+      "sha256": "1f8f80b896df047b16aa95fb3385c1854ae1d27fb11a10673c52bb61f11a2c59"
+    },
+    "original-generated-inputs/build/original-editor-testflight/result.json": {
+      "bytes": 17292063,
+      "mode": 420,
+      "sha256": "909b442e06a335e899e1ec8f30b03c56a7f692d84509c6cf9b2302fabba27a1d"
+    },
+    "schema-diagnosis.json": {
+      "bytes": 2501,
+      "mode": 420,
+      "sha256": "8f63318b2c37615f5a08e0b6c2147d4eb9c6553ba05c6bd962b86c7b4a5c66d8"
+    }
+  },
+  "member_count": 60,
+  "read_only_external_links_not_archived": [
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/AppAuth",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/AppAuth"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/AppCheckCore",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/AppCheckCore"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/ExpoAsset",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/ExpoAsset"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/ExpoFileSystem",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/ExpoFileSystem"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/ExpoFont",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/ExpoFont"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/ExpoModulesCore",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/ExpoModulesCore"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/ExpoModulesJSI",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/ExpoModulesJSI"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/ExpoModulesWorklets",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/ExpoModulesWorklets"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Firebase",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Firebase"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/FirebaseABTesting",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseABTesting"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/FirebaseAnalytics",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseAnalytics"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/FirebaseCore",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseCore"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/FirebaseCoreExtension",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseCoreExtension"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/FirebaseCoreInternal",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseCoreInternal"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/FirebaseCrashlytics",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseCrashlytics"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/FirebaseInstallations",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseInstallations"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/FirebaseRemoteConfig",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseRemoteConfig"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/FirebaseRemoteConfigInterop",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseRemoteConfigInterop"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/FirebaseSessions",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseSessions"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/FirebaseSharedSwift",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseSharedSwift"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/GTMAppAuth",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/GTMAppAuth"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/GTMSessionFetcher",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/GTMSessionFetcher"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/GoogleAdsOnDeviceConversion",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/GoogleAdsOnDeviceConversion"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/GoogleAppMeasurement",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/GoogleAppMeasurement"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/GoogleDataTransport",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/GoogleDataTransport"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/GoogleSignIn",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/GoogleSignIn"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/GoogleUtilities",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/GoogleUtilities"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Headers",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Local Podspecs",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Local Podspecs"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/MaktabahSystemSources",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/MaktabahSystemSources"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Manifest.lock",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Manifest.lock"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/PromisesObjC",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/PromisesObjC"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/PromisesSwift",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/PromisesSwift"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/React-Core-prebuilt",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/ReactNativeDependencies",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/ReactNativeDependencies"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/RecaptchaInterop",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/RecaptchaInterop"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/SSZipArchive",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/SSZipArchive"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/AppAuth",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/AppAuth"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/AppCheckCore",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/AppCheckCore"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/DoubleConversion",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/DoubleConversion"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/EXConstants",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/EXConstants"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Expo",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Expo"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/ExpoAdapterGoogleSignIn",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoAdapterGoogleSignIn"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/ExpoAsset",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoAsset"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/ExpoDomWebView",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoDomWebView"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/ExpoFileSystem",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoFileSystem"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/ExpoFont",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoFont"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/ExpoKeepAwake",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoKeepAwake"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/ExpoLogBox",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoLogBox"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/ExpoModulesCore",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoModulesCore"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/ExpoModulesJSI",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoModulesJSI"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/ExpoModulesWorklets",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoModulesWorklets"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/FBLazyVector",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FBLazyVector"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Firebase",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Firebase"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/FirebaseABTesting",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseABTesting"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/FirebaseAnalytics",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseAnalytics"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/FirebaseCore",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseCore"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/FirebaseCoreExtension",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseCoreExtension"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/FirebaseCoreInternal",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseCoreInternal"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/FirebaseCrashlytics",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseCrashlytics"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/FirebaseInstallations",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseInstallations"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/FirebaseRemoteConfig",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseRemoteConfig"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/FirebaseRemoteConfigInterop",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseRemoteConfigInterop"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/FirebaseSessions",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseSessions"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/FirebaseSharedSwift",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseSharedSwift"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/GTMAppAuth",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/GTMAppAuth"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/GTMSessionFetcher",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/GTMSessionFetcher"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/GoogleAdsOnDeviceConversion",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/GoogleAdsOnDeviceConversion"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/GoogleAppMeasurement",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/GoogleAppMeasurement"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/GoogleDataTransport",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/GoogleDataTransport"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/GoogleSignIn",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/GoogleSignIn"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/GoogleUtilities",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/GoogleUtilities"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS/ExpoModulesProvider.swift",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/ExpoModulesProvider.swift"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-acknowledgements.markdown",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-acknowledgements.markdown"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-acknowledgements.plist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-acknowledgements.plist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-dummy.m",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-dummy.m"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks-Debug-input-files.xcfilelist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks-Debug-input-files.xcfilelist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks-Debug-output-files.xcfilelist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks-Debug-output-files.xcfilelist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks-Release-input-files.xcfilelist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks-Release-input-files.xcfilelist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks-Release-output-files.xcfilelist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks-Release-output-files.xcfilelist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks.sh",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks.sh"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources-Debug-input-files.xcfilelist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources-Debug-input-files.xcfilelist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources-Debug-output-files.xcfilelist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources-Debug-output-files.xcfilelist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources-Release-input-files.xcfilelist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources-Release-input-files.xcfilelist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources-Release-output-files.xcfilelist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources-Release-output-files.xcfilelist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources.sh",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources.sh"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-umbrella.h",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-umbrella.h"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS.modulemap",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS.modulemap"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS/expo-configure-project.sh",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/expo-configure-project.sh"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahAction",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahAction"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahShare",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahShare"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSpotlightPreview",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSpotlightPreview"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSystemIntents",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSystemIntents"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Pods-Maktabah-iOSNativeTests",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOSNativeTests"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/PromisesObjC",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/PromisesObjC"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/PromisesSwift",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/PromisesSwift"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RCT-Folly",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RCT-Folly"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RCTDeprecation",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RCTDeprecation"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RCTRequired",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RCTRequired"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RCTSwiftUI",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RCTSwiftUI"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RCTSwiftUIWrapper",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RCTSwiftUIWrapper"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RCTTypeSafety",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RCTTypeSafety"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNAppleAuthentication",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNAppleAuthentication"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNBackgroundFetch",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNBackgroundFetch"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNBootSplash",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNBootSplash"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNCAsyncStorage",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNCAsyncStorage"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNCClipboard",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNCClipboard"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNFBAnalytics",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNFBAnalytics"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNFBApp",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNFBApp"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNFBCrashlytics",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNFBCrashlytics"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNFBRemoteConfig",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNFBRemoteConfig"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNGestureHandler",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNGestureHandler"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNGoogleSignin-Application",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNGoogleSignin-Application"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNGoogleSignin-Application-SystemExtension",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNGoogleSignin-Application-SystemExtension"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNInAppBrowser",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNInAppBrowser"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNKeychain",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNKeychain"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNReactNativeHapticFeedback",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNReactNativeHapticFeedback"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNSVG",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNSVG"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNSoundPlayer",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNSoundPlayer"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RNZipArchive",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNZipArchive"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-Core",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-Core"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-Core-prebuilt",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-Core-prebuilt"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-CoreModules",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-CoreModules"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-Fabric",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-Fabric"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-FabricComponents",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-FabricComponents"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-FabricImage",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-FabricImage"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-ImageManager",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-ImageManager"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-Mapbuffer",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-Mapbuffer"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-NativeModulesApple",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-NativeModulesApple"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-RCTActionSheet",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTActionSheet"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-RCTAnimatedModuleProvider",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTAnimatedModuleProvider"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-RCTAnimation",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTAnimation"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-RCTAppDelegate",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTAppDelegate"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-RCTBlob",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTBlob"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-RCTFBReactNativeSpec",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTFBReactNativeSpec"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-RCTFabric",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTFabric"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-RCTImage",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTImage"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-RCTLinking",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTLinking"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-RCTNetwork",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTNetwork"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-RCTRuntime",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTRuntime"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-RCTSettings",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTSettings"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-RCTText",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTText"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-RCTVibration",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTVibration"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-RuntimeApple",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RuntimeApple"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-RuntimeCore",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RuntimeCore"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-RuntimeHermes",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RuntimeHermes"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-bridging",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-bridging"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-callinvoker",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-callinvoker"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-cxxreact",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-cxxreact"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-cxxstableapi",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-cxxstableapi"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-debug",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-debug"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-defaultsnativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-defaultsnativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-domnativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-domnativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-featureflags",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-featureflags"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-featureflagsnativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-featureflagsnativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-graphics",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-graphics"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-hermes",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-hermes"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-idlecallbacksnativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-idlecallbacksnativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-intersectionobservernativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-intersectionobservernativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-jserrorhandler",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jserrorhandler"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-jsi",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jsi"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-jsiexecutor",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jsiexecutor"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-jsinspector",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jsinspector"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-jsinspectorcdp",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jsinspectorcdp"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-jsinspectornetwork",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jsinspectornetwork"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-jsinspectortracing",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jsinspectortracing"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-jsitooling",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jsitooling"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-jsitracing",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jsitracing"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-logger",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-logger"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-microtasksnativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-microtasksnativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-mutationobservernativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-mutationobservernativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-networking",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-networking"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-oscompat",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-oscompat"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-perflogger",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-perflogger"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-performancecdpmetrics",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-performancecdpmetrics"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-performancetimeline",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-performancetimeline"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-rendererconsistency",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-rendererconsistency"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-renderercss",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-renderercss"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-rendererdebug",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-rendererdebug"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-resizeobservernativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-resizeobservernativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-runtimeexecutor",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-runtimeexecutor"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-runtimescheduler",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-runtimescheduler"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-timing",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-timing"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-utils",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-utils"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-viewtransitionnativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-viewtransitionnativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/React-webperformancenativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-webperformancenativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/ReactAppDependencyProvider",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ReactAppDependencyProvider"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/ReactCodegen",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ReactCodegen"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/ReactCommon",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ReactCommon"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/ReactNativeDependencies",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ReactNativeDependencies"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/ReactNativeLocalization",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ReactNativeLocalization"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/RecaptchaInterop",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RecaptchaInterop"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/SSZipArchive",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/SSZipArchive"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/SocketRocket",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/SocketRocket"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/Yoga",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Yoga"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/boost",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/boost"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/fast_float",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/fast_float"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/fmt",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/fmt"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/glog",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/glog"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/hermes-engine",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/hermes-engine"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/nanopb",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/nanopb"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/react-native-config",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/react-native-config"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/react-native-netinfo",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/react-native-netinfo"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/react-native-render-html",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/react-native-render-html"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/react-native-safe-area-context",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/react-native-safe-area-context"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/react-native-shake",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/react-native-shake"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/react-native-version-number",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/react-native-version-number"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/Target Support Files/react-native-webview",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/react-native-webview"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/hermes-engine",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/hermes-engine"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/Pods/nanopb",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/nanopb"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/build/original-editor-split-debug-917570b6/distribution",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/build/original-editor-split-debug-917570b6/distribution"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/build/split-release-device02-work/distribution",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/build/split-release-device02-work/distribution"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator01/source/build/split-release-simulator01-restored01-work/distribution",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/build/split-release-simulator01-restored01-work/distribution"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/AppAuth",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/AppAuth"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/AppCheckCore",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/AppCheckCore"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/ExpoAsset",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/ExpoAsset"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/ExpoFileSystem",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/ExpoFileSystem"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/ExpoFont",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/ExpoFont"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/ExpoModulesCore",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/ExpoModulesCore"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/ExpoModulesJSI",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/ExpoModulesJSI"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/ExpoModulesWorklets",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/ExpoModulesWorklets"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Firebase",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Firebase"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/FirebaseABTesting",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseABTesting"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/FirebaseAnalytics",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseAnalytics"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/FirebaseCore",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseCore"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/FirebaseCoreExtension",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseCoreExtension"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/FirebaseCoreInternal",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseCoreInternal"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/FirebaseCrashlytics",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseCrashlytics"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/FirebaseInstallations",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseInstallations"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/FirebaseRemoteConfig",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseRemoteConfig"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/FirebaseRemoteConfigInterop",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseRemoteConfigInterop"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/FirebaseSessions",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseSessions"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/FirebaseSharedSwift",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/FirebaseSharedSwift"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/GTMAppAuth",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/GTMAppAuth"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/GTMSessionFetcher",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/GTMSessionFetcher"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/GoogleAdsOnDeviceConversion",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/GoogleAdsOnDeviceConversion"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/GoogleAppMeasurement",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/GoogleAppMeasurement"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/GoogleDataTransport",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/GoogleDataTransport"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/GoogleSignIn",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/GoogleSignIn"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/GoogleUtilities",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/GoogleUtilities"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Headers",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Local Podspecs",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Local Podspecs"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/MaktabahSystemSources",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/MaktabahSystemSources"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Manifest.lock",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Manifest.lock"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/PromisesObjC",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/PromisesObjC"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/PromisesSwift",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/PromisesSwift"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/React-Core-prebuilt",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/ReactNativeDependencies",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/ReactNativeDependencies"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/RecaptchaInterop",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/RecaptchaInterop"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/SSZipArchive",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/SSZipArchive"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/AppAuth",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/AppAuth"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/AppCheckCore",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/AppCheckCore"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/DoubleConversion",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/DoubleConversion"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/EXConstants",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/EXConstants"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Expo",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Expo"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/ExpoAdapterGoogleSignIn",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoAdapterGoogleSignIn"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/ExpoAsset",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoAsset"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/ExpoDomWebView",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoDomWebView"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/ExpoFileSystem",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoFileSystem"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/ExpoFont",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoFont"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/ExpoKeepAwake",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoKeepAwake"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/ExpoLogBox",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoLogBox"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/ExpoModulesCore",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoModulesCore"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/ExpoModulesJSI",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoModulesJSI"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/ExpoModulesWorklets",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ExpoModulesWorklets"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/FBLazyVector",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FBLazyVector"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Firebase",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Firebase"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/FirebaseABTesting",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseABTesting"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/FirebaseAnalytics",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseAnalytics"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/FirebaseCore",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseCore"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/FirebaseCoreExtension",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseCoreExtension"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/FirebaseCoreInternal",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseCoreInternal"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/FirebaseCrashlytics",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseCrashlytics"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/FirebaseInstallations",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseInstallations"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/FirebaseRemoteConfig",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseRemoteConfig"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/FirebaseRemoteConfigInterop",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseRemoteConfigInterop"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/FirebaseSessions",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseSessions"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/FirebaseSharedSwift",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/FirebaseSharedSwift"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/GTMAppAuth",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/GTMAppAuth"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/GTMSessionFetcher",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/GTMSessionFetcher"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/GoogleAdsOnDeviceConversion",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/GoogleAdsOnDeviceConversion"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/GoogleAppMeasurement",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/GoogleAppMeasurement"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/GoogleDataTransport",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/GoogleDataTransport"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/GoogleSignIn",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/GoogleSignIn"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/GoogleUtilities",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/GoogleUtilities"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/ExpoModulesProvider.swift",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/ExpoModulesProvider.swift"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-acknowledgements.markdown",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-acknowledgements.markdown"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-acknowledgements.plist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-acknowledgements.plist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-dummy.m",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-dummy.m"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks-Debug-input-files.xcfilelist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks-Debug-input-files.xcfilelist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks-Debug-output-files.xcfilelist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks-Debug-output-files.xcfilelist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks-Release-input-files.xcfilelist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks-Release-input-files.xcfilelist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks-Release-output-files.xcfilelist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks-Release-output-files.xcfilelist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks.sh",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-frameworks.sh"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources-Debug-input-files.xcfilelist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources-Debug-input-files.xcfilelist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources-Debug-output-files.xcfilelist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources-Debug-output-files.xcfilelist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources-Release-input-files.xcfilelist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources-Release-input-files.xcfilelist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources-Release-output-files.xcfilelist",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources-Release-output-files.xcfilelist"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources.sh",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-resources.sh"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-umbrella.h",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS-umbrella.h"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS.modulemap",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS.modulemap"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS/expo-configure-project.sh",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS/expo-configure-project.sh"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahAction",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahAction"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahShare",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahShare"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSpotlightPreview",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSpotlightPreview"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSystemIntents",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOS-MaktabahSystemIntents"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Pods-Maktabah-iOSNativeTests",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Pods-Maktabah-iOSNativeTests"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/PromisesObjC",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/PromisesObjC"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/PromisesSwift",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/PromisesSwift"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RCT-Folly",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RCT-Folly"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RCTDeprecation",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RCTDeprecation"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RCTRequired",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RCTRequired"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RCTSwiftUI",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RCTSwiftUI"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RCTSwiftUIWrapper",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RCTSwiftUIWrapper"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RCTTypeSafety",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RCTTypeSafety"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNAppleAuthentication",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNAppleAuthentication"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNBackgroundFetch",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNBackgroundFetch"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNBootSplash",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNBootSplash"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNCAsyncStorage",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNCAsyncStorage"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNCClipboard",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNCClipboard"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNFBAnalytics",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNFBAnalytics"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNFBApp",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNFBApp"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNFBCrashlytics",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNFBCrashlytics"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNFBRemoteConfig",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNFBRemoteConfig"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNGestureHandler",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNGestureHandler"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNGoogleSignin-Application",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNGoogleSignin-Application"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNGoogleSignin-Application-SystemExtension",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNGoogleSignin-Application-SystemExtension"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNInAppBrowser",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNInAppBrowser"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNKeychain",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNKeychain"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNReactNativeHapticFeedback",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNReactNativeHapticFeedback"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNSVG",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNSVG"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNSoundPlayer",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNSoundPlayer"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RNZipArchive",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RNZipArchive"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-Core",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-Core"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-Core-prebuilt",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-Core-prebuilt"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-CoreModules",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-CoreModules"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-Fabric",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-Fabric"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-FabricComponents",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-FabricComponents"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-FabricImage",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-FabricImage"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-ImageManager",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-ImageManager"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-Mapbuffer",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-Mapbuffer"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-NativeModulesApple",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-NativeModulesApple"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-RCTActionSheet",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTActionSheet"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-RCTAnimatedModuleProvider",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTAnimatedModuleProvider"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-RCTAnimation",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTAnimation"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-RCTAppDelegate",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTAppDelegate"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-RCTBlob",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTBlob"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-RCTFBReactNativeSpec",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTFBReactNativeSpec"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-RCTFabric",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTFabric"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-RCTImage",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTImage"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-RCTLinking",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTLinking"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-RCTNetwork",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTNetwork"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-RCTRuntime",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTRuntime"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-RCTSettings",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTSettings"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-RCTText",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTText"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-RCTVibration",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RCTVibration"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-RuntimeApple",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RuntimeApple"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-RuntimeCore",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RuntimeCore"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-RuntimeHermes",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-RuntimeHermes"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-bridging",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-bridging"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-callinvoker",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-callinvoker"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-cxxreact",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-cxxreact"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-cxxstableapi",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-cxxstableapi"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-debug",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-debug"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-defaultsnativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-defaultsnativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-domnativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-domnativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-featureflags",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-featureflags"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-featureflagsnativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-featureflagsnativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-graphics",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-graphics"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-hermes",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-hermes"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-idlecallbacksnativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-idlecallbacksnativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-intersectionobservernativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-intersectionobservernativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-jserrorhandler",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jserrorhandler"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-jsi",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jsi"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-jsiexecutor",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jsiexecutor"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-jsinspector",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jsinspector"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-jsinspectorcdp",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jsinspectorcdp"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-jsinspectornetwork",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jsinspectornetwork"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-jsinspectortracing",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jsinspectortracing"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-jsitooling",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jsitooling"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-jsitracing",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-jsitracing"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-logger",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-logger"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-microtasksnativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-microtasksnativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-mutationobservernativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-mutationobservernativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-networking",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-networking"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-oscompat",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-oscompat"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-perflogger",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-perflogger"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-performancecdpmetrics",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-performancecdpmetrics"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-performancetimeline",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-performancetimeline"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-rendererconsistency",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-rendererconsistency"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-renderercss",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-renderercss"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-rendererdebug",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-rendererdebug"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-resizeobservernativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-resizeobservernativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-runtimeexecutor",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-runtimeexecutor"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-runtimescheduler",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-runtimescheduler"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-timing",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-timing"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-utils",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-utils"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-viewtransitionnativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-viewtransitionnativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/React-webperformancenativemodule",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/React-webperformancenativemodule"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/ReactAppDependencyProvider",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ReactAppDependencyProvider"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/ReactCodegen",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ReactCodegen"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/ReactCommon",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ReactCommon"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/ReactNativeDependencies",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ReactNativeDependencies"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/ReactNativeLocalization",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/ReactNativeLocalization"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/RecaptchaInterop",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/RecaptchaInterop"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/SSZipArchive",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/SSZipArchive"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/SocketRocket",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/SocketRocket"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/Yoga",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/Yoga"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/boost",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/boost"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/fast_float",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/fast_float"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/fmt",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/fmt"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/glog",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/glog"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/hermes-engine",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/hermes-engine"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/nanopb",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/nanopb"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/react-native-config",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/react-native-config"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/react-native-netinfo",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/react-native-netinfo"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/react-native-render-html",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/react-native-render-html"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/react-native-safe-area-context",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/react-native-safe-area-context"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/react-native-shake",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/react-native-shake"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/react-native-version-number",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/react-native-version-number"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/Target Support Files/react-native-webview",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/Target Support Files/react-native-webview"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/hermes-engine",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/hermes-engine"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/Pods/nanopb",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/Pods/nanopb"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/build/original-editor-split-debug-917570b6/distribution",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/build/original-editor-split-debug-917570b6/distribution"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/build/split-release-device02-work/distribution",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/build/split-release-device02-work/distribution"
+    },
+    {
+      "included_as_payload": false,
+      "path": "generator02/source/build/split-release-simulator01-restored01-work/distribution",
+      "target": "/Users/m1/builds/otz-host-current-492f9042/source/build/split-release-simulator01-restored01-work/distribution"
+    }
+  ],
+  "schema": "otzaria.release-pod-ownership-evidence/1"
+}

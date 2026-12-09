@@ -1,0 +1,62 @@
+{
+  "actual_controls": {
+    "failed": 0,
+    "harness_self_check": {
+      "intentional_negative": {
+        "actual_exception": false,
+        "error": "Expected refusal but operation returned normally",
+        "expected_refusal": "/intentional absent refusal/",
+        "name": "harness_self_check_missing_required_refusal",
+        "status": "FAIL"
+      },
+      "status": "PASS"
+    },
+    "observed_real_refusals": 38,
+    "passed": 40,
+    "raw_result_sha256": "8e2f33cb6fd1bf14f24686fc494f89d9042dbada625718f85d0915310bef883e"
+  },
+  "actual_pod_sources": 143,
+  "actual_pod_targets": 8,
+  "actual_public_symbols_per_variant": 13,
+  "actual_variant_proofs": 3,
+  "all_other_objects_unchanged": true,
+  "at": "2026-12-09T16:10:00.976895+00:00",
+  "behavior_result_sha256": "e2ca26778d5e87eae44490d270817576fc4302978bf6ec4b58b09da49f825072",
+  "conversation_id": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "decision": "ACCEPT_SOURCE_AND_METADATA_GENERATOR_FOR_SINGLE_CORE_SDK_SUCCESSOR",
+  "examined": [
+    "Original complete comparison context and candidate production diff",
+    "Complete original synthetic physical-file/control fixture and corrected harness diff",
+    "Actual40-control corrected result and full original generator baseline/candidate result",
+    "Candidate-only test launcher verifies original Ruby/gem closure and separately binds changed helper; original observer receipt remains untouched",
+    "Actual generated receipt original inverse and all-other-object invariants plus three complete variant proofs"
+  ],
+  "findings": [
+    "Original projection conflated legitimate platform-specific static ownership witnesses with shared source/link inputs",
+    "Correction independently validates each actual receipt/configuration/platform/source/distribution and hashes physical owner/static binaries before comparison",
+    "Exact Pod source contracts, linker/Swift projection, common ABI and legacy behavior remain checked",
+    "Current original Podfile cannot omit its required ownership proof",
+    "Full per-variant proofs remain in generated receipt; no nativeBuildAcceptance flag invented",
+    "Root found a false-positive refusal harness path in087; corrected834 classifies only actual operation exceptions and proves no-throw/refusal is FAIL",
+    "Prior wrong fixture realpath and candidate Release-schema failure retained; final helper uses exact original Debug and Release receipt schemas"
+  ],
+  "generator_receipt_sha256": "7cbe1c9218ec062e79381f7a8db974471d1936ffca83abe9dd6bfb97982dfd7b",
+  "generator_result_sha256": "890be6e18082a14f0e08e9e21c2806be681677e5cca50df076a278d1228ce431",
+  "generator_scope": "COMPLETE_ORIGINAL_GENERATOR_ON_PRIVATE_PROJECT_AND_XCCONFIG_COPIES_NO_NATIVE_BUILD",
+  "helper_sha256": "85e2062a729f8a1b039c68c8d11fb2aee5630ec363faa65349ab2eab88726293",
+  "limitations": [
+    "Synthetic refusal controls are not Mach-O/native/signing/UI acceptance",
+    "Complete generator replay was on isolated metadata copies; live prepared roots require a genuine new source/Ruby observer cycle",
+    "Existing old pod-context receipt does not admit changed helper",
+    "App compilation, original native/System/Study gates, signing, Archive/IPA and ASC remain pending"
+  ],
+  "mandatory_native_gates_skipped": false,
+  "original_inverse_exact": true,
+  "original_prepared_inputs_unchanged": true,
+  "reviewer": "/root",
+  "source_branch": "otz/release-pod-projection-05536079",
+  "source_commit": "83433ec654f890d9bbed6b6cd2585d86563b2e28",
+  "source_root": "/Users/m1/builds/otz-sdk-pod-projection-05536079/source",
+  "test_sha256": "88ffbd9d646d0bef6eba6d6e0eaf4e001d88aa5dab60943823d7d958c02931a4",
+  "tests_replayed_by_root": false
+}
