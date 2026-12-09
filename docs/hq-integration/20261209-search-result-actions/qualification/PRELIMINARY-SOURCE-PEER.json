@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-09T19:16:43.069283+00:00",
+  "conversation": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "engineExecutions": 0,
+  "executedSourceInverseChecks": 1,
+  "executedSwiftCases": 0,
+  "files": {
+    "candidateMount": {
+      "bytes": 14416,
+      "path": "/workspace/scratch/92328a4430aa/search_actions_work/candidate-3feda/Source/Features/Search/iOS/SearchModeView.swift",
+      "sha256": "8b4ca91dbf25503dcbef48b33ebf51c2b2e12983c3edcf09ede651c39b0a6884"
+    },
+    "fixture": {
+      "bytes": 10705,
+      "path": "/workspace/scratch/92328a4430aa/search_actions_work/SearchResultActionOwnerControls.swift",
+      "sha256": "7c867dd9bb0da289e8e15dfdc139d48b275b2bfc9b3173a9b68f3d2089c38b00"
+    },
+    "originalController": {
+      "bytes": 43361,
+      "path": "/workspace/scratch/92328a4430aa/search_actions_work/current-3feda/Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "sha256": "5733c7392c490f68cfefd71e7e8f6409cfa412db700ea7a49bb113bec9bea0b2"
+    },
+    "originalMount": {
+      "bytes": 14055,
+      "path": "/workspace/scratch/92328a4430aa/search_actions_work/current-3feda/Source/Features/Search/iOS/SearchModeView.swift",
+      "sha256": "45f2a9968b2d9ef5aafaf04d38afa84de780ad0787f4551c3cf58ae1397417fd"
+    },
+    "preparation": {
+      "bytes": 1821,
+      "path": "/workspace/scratch/92328a4430aa/search_actions_work/CANDIDATE-PREPARATION.json",
+      "sha256": "ee8a304897869fbf31c30cf1e6bc032f544cfd46bb72100edcba5e5ae67d8576"
+    },
+    "runner": {
+      "bytes": 6975,
+      "path": "/workspace/scratch/92328a4430aa/search_actions_work/search_result_action_owner_controls.py",
+      "sha256": "88ed5b74f3561481eb7b22acf2cdde833349dd204c7336089da51576cfc291a6"
+    }
+  },
+  "findings": [
+    "The captured generation rejects callbacks after original stopEngineWork advances the search generation. Ordinary next-page and local result-filter changes do not advance that generation, preserving same-search callback eligibility.",
+    "Current positive cases reject an always-refuse implementation; same-query replacement distinguishes a real generation fence from a query-only comparison. Exact dispatch count/action/item/query/generation/navigation predicates reject a wrong route.",
+    "Retired callbacks require zero dispatches and zero Reader-navigation calls. No expected-exception-message path can convert an absent refusal into PASS.",
+    "Projection inverse restores the original fixture exactly. The method is copied whole; session publication, rows and navigation remain explicitly controlled boundary ports."
+  ],
+  "independentChecks": [
+    "Read whole candidate SearchModeView and actual controller generation, cancellation, backend replacement, loadNextPage, filter and action bodies.",
+    "Read all 3 action x 9 scenario oracles and full projection/compile/runtime driver.",
+    "Independently reversed all four exact replacements and matched original whole-file bytes; exact source and getter digests matched canonical current-3feda."
+  ],
+  "limitations": [
+    "No compiler, SwiftUI construction, runtime or rendered UI was executed by this review.",
+    "The local-filter case checks the retained publication callback, not automatic paging suppression after a freshly filtered remount.",
+    "This review does not establish production engine, cancellation/backend execution, native provider or full-application acceptance."
+  ],
+  "nativeExecutions": 0,
+  "nextRequired": "Run the authentic paired source-bound component in the separately coordinated native lane, preserve raw results and obtain execution-scoped review; first-release source remains unchanged.",
+  "preparedCaseCount": 27,
+  "renderedUIExecutions": 0,
+  "reviewer": "agent-e7478202dac64d6baa1a736171cf07df",
+  "schema": "otz.source-peer-review.v1",
+  "scope": "PRELIMINARY_SOURCE_AND_FIXTURE_REVIEW_ONLY",
+  "source": "3feda96a214104d7cec345e85f2d075f73aa718b",
+  "status": "NO_BLOCKING_SOURCE_OR_FIXTURE_FINDING",
+  "subject": "Original search result callback generation capture"
+}
