@@ -1,0 +1,46 @@
+{
+  "schema": "otzaria.independent-fullscreen-native-test-source-review/1",
+  "reviewed_at": "2026-12-09T17:44:07.547287+00:00",
+  "source": "7cfdf118ca057baafd597c0b9577e98c4e7900a2",
+  "base_product_source": "b3666ce2a276c222d660842926226e08a0796716",
+  "decision": "ACCEPT_ADDITIVE_ORIGINAL_NATIVE_CASE_SOURCE_ACTUAL_EXECUTION_REQUIRED",
+  "source_files": {
+    "Maktabah-iOSUITests/ProductionAnnotationEditorAcceptanceTests.swift": "c29a9f7ad57db0357e8e623523d0eddd5590a422e46a9d92d2f9f4ce62731113",
+    "Scripts/CI/production-annotation-native.py": "7e89c1deaf00e1c008e15759106be742772c58377f012fb98b5bd7fb2fd5f786",
+    "Tests/HQ/unified-editors/fullscreen-owner-native/verify_native_driver.py": "5b3c49e5b4790cb6b98ba4facf2f856ec28b142124a195578b123ac2e6f50e32"
+  },
+  "independent_evidence_binding": {
+    "47_original_git_blobs_equal_all_staged_compiler_inputs": true,
+    "whole_command_equals_actual_launch": true,
+    "typecheck_receipt_sha256": "d67d9878fa8e6096db3cb16d6063e60b90d5f7c872f8bd6d802dda1ff660e008",
+    "actual_exit": 0,
+    "original_warnings_retained": 1599,
+    "raw_warning_tokens_including_caret_repeats": 3198,
+    "reviewer_observer_correction": "Initial byte-token count double-counted each caret diagnostic; source-location diagnostic records correctly total1599. No compiler rerun or warning suppression.",
+    "stderr_sha256": "6ac6551058a8da3e60a7e0bd232a067cf59e4cb0cf6621c31c79765996af8c5a",
+    "collector_result_sha256": "125a1e59ba5b151949fa00abeba263ff3159469c2f94995074cef4668656f445",
+    "collector_actual_stdout_matches": true,
+    "controls_passed": 40,
+    "actual_refusals": 35,
+    "missing_refusal_probe_reports_failure": true,
+    "original_source_sdk_container_functions_unchanged": true,
+    "whole_original_two_rich_journey_loop_unchanged": true,
+    "original_storage_log_branch_unchanged": true,
+    "three_b366_product_blobs_unchanged": true
+  },
+  "review_findings": [
+    "Only one additive case on the original dedicated production-annotation-native.py three-case phase; prior two selectors and strict storage verifiers retained",
+    "Real app UI creates independent clean and dirty saved notes and a real second study profile; no provider, workspace or saved-body fixture injection in this native case",
+    "Both original full-screen chooser callbacks must preserve actual private draft across hide/resume; genuine profile change and ABA must revoke previous captured ownership",
+    "Nine ordered original readonly SQLite observations require unchanged row UUID, plain preview and revision0; no rich heads or orphan versions; four distinct saved notes across old and new cases",
+    "Discard confirmation remains original native UI; collector component fixtures explicitly do not earn native credit",
+    "Original pinned protected-scope classifier reports no newly modified protected paths for this SDK branch relative to5cf; exact combined candidate original owner gate still required"
+  ],
+  "limitations": {
+    "native_cases_executed": 0,
+    "actual_app_acceptance": false,
+    "whole_release_acceptance": false,
+    "new_test_runs_by_reviewer": 0
+  },
+  "required_next": "BUILD sole executor runs original dedicated three-case phase against the exact admitted combined app; source typecheck and collector controls cannot substitute for that run."
+}
