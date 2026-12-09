@@ -1,0 +1,169 @@
+{
+  "canonical_proof_digest": "7e85fe5ddfb8ba9f8f5ee1f02ad1f2e5a91c103bb445f2ac9c267fb13f8928f1",
+  "checks": [
+    {
+      "case": "debug-simulator-original-committed-source-preflight-canonical-complete-proof",
+      "status": "PASS"
+    },
+    {
+      "case": "debug-simulator-original-producer-provenance-real-immutable-receipts",
+      "status": "PASS"
+    },
+    {
+      "case": "debug-simulator-original-ownership-complete24444-member-application-join",
+      "compiled_members": 24444,
+      "status": "PASS"
+    },
+    {
+      "case": "debug-simulator-original-consumer-annotation-inverse-preserves-producer",
+      "status": "PASS"
+    },
+    {
+      "case": "debug-simulator-different-source-contract-is-rejected",
+      "reason": "Local Application ownership requires its exact explicit source selector",
+      "status": "REJECTED"
+    },
+    {
+      "case": "debug-simulator-different-archive-is-rejected",
+      "reason": "Unreviewed local Application source, owner, variant or transport",
+      "status": "REJECTED"
+    },
+    {
+      "case": "debug-simulator-unfinished-original-native-consumer-is-rejected",
+      "reason": "Local Application does not have its exact complete original qualification",
+      "status": "REJECTED"
+    },
+    {
+      "case": "debug-simulator-different-compiled-owner-is-rejected",
+      "reason": "Local Application lacks the authenticated original full-source contract",
+      "status": "REJECTED"
+    },
+    {
+      "case": "debug-simulator-different-original-package-lock-is-rejected",
+      "reason": "Local Application lacks the authenticated original full-source contract",
+      "status": "REJECTED"
+    },
+    {
+      "case": "release-simulator-original-committed-source-preflight-canonical-complete-proof",
+      "status": "PASS"
+    },
+    {
+      "case": "release-simulator-original-producer-provenance-real-immutable-receipts",
+      "status": "PASS"
+    },
+    {
+      "case": "release-simulator-original-ownership-complete24444-member-application-join",
+      "compiled_members": 24444,
+      "status": "PASS"
+    },
+    {
+      "case": "release-simulator-original-consumer-annotation-inverse-preserves-producer",
+      "status": "PASS"
+    },
+    {
+      "case": "release-simulator-different-source-contract-is-rejected",
+      "reason": "Local Application ownership requires its exact explicit source selector",
+      "status": "REJECTED"
+    },
+    {
+      "case": "release-simulator-different-archive-is-rejected",
+      "reason": "Unreviewed local Application source, owner, variant or transport",
+      "status": "REJECTED"
+    },
+    {
+      "case": "release-simulator-unfinished-original-native-consumer-is-rejected",
+      "reason": "Local Application does not have its exact complete original qualification",
+      "status": "REJECTED"
+    },
+    {
+      "case": "release-simulator-different-compiled-owner-is-rejected",
+      "reason": "Local Application lacks the authenticated original full-source contract",
+      "status": "REJECTED"
+    },
+    {
+      "case": "release-simulator-different-original-package-lock-is-rejected",
+      "reason": "Local Application lacks the authenticated original full-source contract",
+      "status": "REJECTED"
+    },
+    {
+      "case": "release-device-original-committed-source-preflight-canonical-complete-proof",
+      "status": "PASS"
+    },
+    {
+      "case": "release-device-original-producer-provenance-real-immutable-receipts",
+      "status": "PASS"
+    },
+    {
+      "case": "release-device-original-ownership-complete24444-member-application-join",
+      "compiled_members": 24444,
+      "status": "PASS"
+    },
+    {
+      "case": "release-device-original-consumer-annotation-inverse-preserves-producer",
+      "status": "PASS"
+    },
+    {
+      "case": "release-device-different-source-contract-is-rejected",
+      "reason": "Local Application ownership requires its exact explicit source selector",
+      "status": "REJECTED"
+    },
+    {
+      "case": "release-device-different-archive-is-rejected",
+      "reason": "Unreviewed local Application source, owner, variant or transport",
+      "status": "REJECTED"
+    },
+    {
+      "case": "release-device-unfinished-original-native-consumer-is-rejected",
+      "reason": "Local Application does not have its exact complete original qualification",
+      "status": "REJECTED"
+    },
+    {
+      "case": "release-device-different-compiled-owner-is-rejected",
+      "reason": "Local Application lacks the authenticated original full-source contract",
+      "status": "REJECTED"
+    },
+    {
+      "case": "release-device-different-original-package-lock-is-rejected",
+      "reason": "Local Application lacks the authenticated original full-source contract",
+      "status": "REJECTED"
+    }
+  ],
+  "completed_at": "2026-12-09T14:10:19.587733+00:00",
+  "component_checks": 27,
+  "full_app_preparation_after_combined_source_freeze": "REQUIRED_NOT_RUN_BY_THIS_COMPONENT",
+  "native_builds": 0,
+  "native_or_app_acceptance_added": false,
+  "original_unit_methods": 50,
+  "qualification_source_binary_contract_profile_inputs_changed": false,
+  "raw_file_digest_is_preserved": "b3116d574ad6344fae391006c625f847a088c512a613b14219be8510f6020085",
+  "source": "ce80099eb44e0663e701a8bf053cf80776b34db9",
+  "source_scope": "12 existing files; only three proof digests, dependent digest links and one exact profile pin",
+  "status": "ORIGINAL_THREE_VARIANT_CANONICAL_BINDING_COMPONENT_PASS",
+  "suites": [
+    {
+      "log": "test_shared_editor_hanlin_application_source.py.log",
+      "log_sha256": "292e4c8afeb53b02bb2289a5d921e0ebdb42154ef6d6eaaa3f2ed8bfe53752b9",
+      "methods": 27,
+      "path": "Scripts/CI/test_shared_editor_hanlin_application_source.py",
+      "returncode": 0,
+      "sha256": "7d823409141324de9dd1a3d6172579240adcab383fad1c7aedfdfb863b73160f"
+    },
+    {
+      "log": "test_original_editor_split_application_ownership.py.log",
+      "log_sha256": "3751f2be315d2ecb2e159632acd656240042d21eb2c558d78a1920865723212f",
+      "methods": 9,
+      "path": "Scripts/CI/test_original_editor_split_application_ownership.py",
+      "returncode": 0,
+      "sha256": "3e739b86f18962dd4fa6c8a816e62ec82bfec800923319dadc7b0c93879cd7a2"
+    },
+    {
+      "log": "test_original_editor_sdk_routes.py.log",
+      "log_sha256": "964af6d8037302c8ecbd3707885441c4db873abd89c9cb7c11ea5788395ec798",
+      "methods": 14,
+      "path": "Scripts/CI/test_original_editor_sdk_routes.py",
+      "returncode": 0,
+      "sha256": "7b0fcadfa4edf68a678abe4a91344fe27f8d12e244ef546e5209ed68c7802432"
+    }
+  ],
+  "unchanged_complete_consumer_guard_sha256": "94ac52a14fec16939cbf14cb691a83b95d3fecbf48404da42c98e9dcbdb7fe4b"
+}

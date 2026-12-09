@@ -1,0 +1,47 @@
+{
+  "completed_at": "2026-12-09T14:12:00.718073+00:00",
+  "expanded_distributions": 0,
+  "free_after": 13492969472,
+  "free_before": 13493248000,
+  "native_builds": 0,
+  "packets": {
+    "debug-simulator": {
+      "admission_path": "Scripts/CI/original-editor-split-debug-917570b6.inputs.json",
+      "admission_sha256": "ef6f20964afe88ddbcc10c3f0edfed13a298166015a8471b123b103e46c66eee",
+      "all_original_member_bytes_unchanged": true,
+      "archive_sha256": "a0e73a5fc5f7b7b574e7fbe0ae5399b8ae191e3450b027cd3126ebdc7fe51306",
+      "files": 15,
+      "path": "/Users/m1/builds/otz-sdk-proof-canonical-05536079/evidence/packets/debug-simulator/PACKET.json",
+      "payload_bytes": 662911602,
+      "qualification_sha256": "74a8b34e2408fd607ca97ba1adc694eec8788cce178ea8019b7049bf8d234830",
+      "sha256": "5f09075043fe8444b105338ca6032b4b57e9b064b667ba687234b597230aa15f"
+    },
+    "release-device": {
+      "admission_path": "Scripts/CI/original-editor-split-release-device-917570b6.inputs.json",
+      "admission_sha256": "939e8cf33a79a9f99c522a3c9cdc2fb922be8bd83bc20d5e0f55e21c20a63441",
+      "all_original_member_bytes_unchanged": true,
+      "archive_sha256": "ae8f6755fc02354ca87fcbc5c28c04499e6ada7efcc5789425865f94f55345c3",
+      "files": 11,
+      "path": "/Users/m1/builds/otz-sdk-proof-canonical-05536079/evidence/packets/release-device/PACKET.json",
+      "payload_bytes": 525481350,
+      "qualification_sha256": "a00097604c659eaac276de14202ee3e1cfade0f0817ddc9b06bf6dc82afd2264",
+      "sha256": "5bc3e99b1da5f8995d189a320bf15eccb728954965f8e7b4462f5bf82183a439"
+    },
+    "release-simulator": {
+      "admission_path": "Scripts/CI/original-editor-split-release-simulator-917570b6.inputs.json",
+      "admission_sha256": "7bf1d0e4ec31f2b2e28807c68e38dc67dc1a0453196915d62e3bbd3911a83eae",
+      "all_original_member_bytes_unchanged": true,
+      "archive_sha256": "4386a801d50fa9f15320b67cb0e2690580925b69d0522553e6454d641e0a4d3a",
+      "files": 11,
+      "path": "/Users/m1/builds/otz-sdk-proof-canonical-05536079/evidence/packets/release-simulator/PACKET.json",
+      "payload_bytes": 575574011,
+      "qualification_sha256": "4e556e7878cfce859a373b5a6c2cc67c949a98594b4eed300382406a88d57eb3",
+      "sha256": "e7d0d391c5dbd7ed71f68b3ef839f2dfb53535c2220fac3673d968af323001bf"
+    }
+  },
+  "producer_receipts_modified": false,
+  "shared_cache_mutations": 0,
+  "source": "ce80099eb44e0663e701a8bf053cf80776b34db9",
+  "status": "THREE_ORIGINAL_PAYLOAD_PACKETS_READY_WITH_CORRECTED_ADMISSION_ENVELOPES",
+  "total_payload_bytes": 1763966963
+}

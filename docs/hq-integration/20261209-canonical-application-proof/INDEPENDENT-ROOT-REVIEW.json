@@ -1,0 +1,30 @@
+{
+  "authentic_original_api_receipt_sha256": "c6959d3fcc275163dce2ed81db5f794a9bf52acb360a27f429b037fbc9adee58",
+  "base": "63ca3d4778cdd2beca8bfb29ead21b8fa1433e84",
+  "conversation_id": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "decision": "ACCEPTED_EXACT_FIRST_RELEASE_SOURCE_REPAIR",
+  "digest_leaf_or_pin_changes": 27,
+  "files": 12,
+  "findings": [
+    "No blocking finding in exact generated source and qualified component scope.",
+    "Read full actual diff of12existing files; only3applicationProofSHA256 fields and dependent admission/review/provenance/route hashes plus1PROFILE_SHA256 literal changed.",
+    "Read full bounded producer02, which authenticates original installed proof and actual producer qualification/member/profile/source/lock inputs before all writes and retains exact all-field inverse.",
+    "Independently read original complete consumer predicate requiring canonical_sha256(proof), and verify unchanged original_api/consumer bytes against63ca.",
+    "All12 immutable ce800 Git blobs independently equal actual generation after_sha256 values.",
+    "Actual same original three-variant provenance, preflight and complete24444-member join passed12positive+15fail-closed negative controls;50unchanged unit methods passed. No duplicate test execution by reviewer.",
+    "Original archive/source/qualification/native payload and contract/profile remain unchanged; historicalrawdigest and failedpreparation remain evidence."
+  ],
+  "producer_sha256": "aed294d011c9746bd54d09db5a18158fe544a597dd05d31601057b6ca369b537",
+  "proof_canonical_sha256": "7e85fe5ddfb8ba9f8f5ee1f02ad1f2e5a91c103bb445f2ac9c267fb13f8928f1",
+  "proof_raw_sha256": "b3116d574ad6344fae391006c625f847a088c512a613b14219be8510f6020085",
+  "qualification_receipt_sha256": "dd80b9574255a7c97ea222f25a372cfb327c4469dc178fd62f0dae68ee6b9186",
+  "required_next": [
+    "Product sole intake with qualifiedR5 and original six metadata/source verification, publish exact successor.",
+    "Root original119owner gate on exact successor; Build original complete prepared-source guard/full app,136UI+2oracles,system29+3hosted,Study/native and Archive gates.",
+    "No new native/app acceptance or successful Archive/upload inferred from these component results."
+  ],
+  "reviewed_at": "2026-12-09T14:12:16.163894+00:00",
+  "reviewer": "/root",
+  "schema": 1,
+  "source": "ce80099eb44e0663e701a8bf053cf80776b34db9"
+}

@@ -1,0 +1,217 @@
+{
+  "authenticated_original_api_result_sha256": "c6959d3fcc275163dce2ed81db5f794a9bf52acb360a27f429b037fbc9adee58",
+  "base": "63ca3d4778cdd2beca8bfb29ead21b8fa1433e84",
+  "changes": [
+    {
+      "after_bytes": 2705,
+      "after_sha256": "5d7991fd1f028d916ac7b4845b93c5376452cf41054857b7e3929034a4a5e575",
+      "before_bytes": 2705,
+      "before_sha256": "9eb0809051542fa2d3e899947d94aaa7603dc27dfb276ea4ee4f3198065ed151",
+      "changed_fields": [
+        "applicationProofSHA256"
+      ],
+      "exact_all_field_inverse": true,
+      "path": "Scripts/CI/original-editor-hanlin-application-source-split-debug-917570b6.inputs.json"
+    },
+    {
+      "after_bytes": 853800,
+      "after_sha256": "ef6f20964afe88ddbcc10c3f0edfed13a298166015a8471b123b103e46c66eee",
+      "before_bytes": 853800,
+      "before_sha256": "360b37d6e91fabba70641520fc50f0dbdf9a382a8ca56f57dc2e2f74d83da2a8",
+      "changed_fields": [
+        "shared_runtime.host_application_source_contract.sha256"
+      ],
+      "exact_all_field_inverse": true,
+      "path": "Scripts/CI/original-editor-split-debug-917570b6.inputs.json"
+    },
+    {
+      "after_bytes": 9794,
+      "after_sha256": "7e08cf928877f8fed59a15586697037dec678211cae2f42080db85cf00120972",
+      "before_bytes": 9794,
+      "before_sha256": "ba1cdb5c873dc0fc292c82eaa488720ca3f9669f0463045def52ca2b18c5ad36",
+      "changed_fields": [
+        "admission.canonical_sha256",
+        "admission.sha256",
+        "source_contract.sha256"
+      ],
+      "exact_all_field_inverse": true,
+      "path": "Scripts/CI/local-application-sdk-ownership-review-917570b6.json"
+    },
+    {
+      "after_bytes": 2707,
+      "after_sha256": "658b9d1396ea58005c90abc4d4824b62824821494db1c0bedd1d1916b6be0f55",
+      "before_bytes": 2707,
+      "before_sha256": "efa0153692e5d268b8985fadb7d9adb90bbe174ca9c4f068aca71c65e400482c",
+      "changed_fields": [
+        "applicationProofSHA256"
+      ],
+      "exact_all_field_inverse": true,
+      "path": "Scripts/CI/original-editor-hanlin-application-source-split-release-simulator-917570b6.inputs.json"
+    },
+    {
+      "after_bytes": 2244085,
+      "after_sha256": "7bf1d0e4ec31f2b2e28807c68e38dc67dc1a0453196915d62e3bbd3911a83eae",
+      "before_bytes": 2244085,
+      "before_sha256": "3724d5bd32d69f6a441b90052bd3dca2a8c377276a43cd3795a3d68b074a983c",
+      "changed_fields": [
+        "shared_runtime.host_application_source_contract.sha256"
+      ],
+      "exact_all_field_inverse": true,
+      "path": "Scripts/CI/original-editor-split-release-simulator-917570b6.inputs.json"
+    },
+    {
+      "after_bytes": 4370,
+      "after_sha256": "cb00df896746400be39679c47825e54ce53dd6969d755a3277b1b148a385fd98",
+      "before_bytes": 4370,
+      "before_sha256": "b69c6addf7f9a2be7adf7aaadce46101c14e307c6fc149ee6a9277ee7dcead35",
+      "changed_fields": [
+        "admission.canonical_sha256",
+        "admission.sha256",
+        "source_contract.sha256"
+      ],
+      "exact_all_field_inverse": true,
+      "path": "Scripts/CI/local-application-sdk-release-simulator-ownership-review-917570b6.json"
+    },
+    {
+      "after_bytes": 2700,
+      "after_sha256": "3367621ea9412e863634456e887e577c0bd3647cf01cb4f5374a72d919f01702",
+      "before_bytes": 2700,
+      "before_sha256": "61d76e92eac9c95c35237f67d9f75c0c9f0cfb7c44d4d7b6043620d19e81d296",
+      "changed_fields": [
+        "applicationProofSHA256"
+      ],
+      "exact_all_field_inverse": true,
+      "path": "Scripts/CI/original-editor-hanlin-application-source-split-release-device-917570b6.inputs.json"
+    },
+    {
+      "after_bytes": 2183041,
+      "after_sha256": "939e8cf33a79a9f99c522a3c9cdc2fb922be8bd83bc20d5e0f55e21c20a63441",
+      "before_bytes": 2183041,
+      "before_sha256": "aa36da5942113f847d7675580b489f5ad0fb77a6961979cb17707ee0445989f5",
+      "changed_fields": [
+        "shared_runtime.host_application_source_contract.sha256"
+      ],
+      "exact_all_field_inverse": true,
+      "path": "Scripts/CI/original-editor-split-release-device-917570b6.inputs.json"
+    },
+    {
+      "after_bytes": 4459,
+      "after_sha256": "772c124ab12f76d98f2005452163199a03dbed9989f613a1de8b0fbf9dbd2aa7",
+      "before_bytes": 4459,
+      "before_sha256": "d04edb8518adce039574463cc798381f8922612163bac62cef787963d338c57f",
+      "changed_fields": [
+        "admission.canonical_sha256",
+        "admission.sha256",
+        "source_contract.sha256"
+      ],
+      "exact_all_field_inverse": true,
+      "path": "Scripts/CI/local-application-sdk-release-device-ownership-review-917570b6.json"
+    },
+    {
+      "after_bytes": 1129,
+      "after_sha256": "593e77f9c3ac598c80421792278b17a2429c684d6e57be68f36c3f1501f9683e",
+      "before_bytes": 1129,
+      "before_sha256": "73a1f1cc6abf3ef2385ab980e7f7009f20f2dd4a345602efbeb4434f5c21abf8",
+      "changed_fields": [
+        "routes.debug-simulator.admission_sha256",
+        "routes.release-device.admission_sha256",
+        "routes.release-simulator.admission_sha256"
+      ],
+      "exact_all_field_inverse": true,
+      "path": "Scripts/CI/runtime27-original-editor-routes.inputs.json"
+    },
+    {
+      "after_bytes": 21863,
+      "after_sha256": "66a1401f1c7c7271fe547c83b5ab59a2c56e0ba1bf60b31a510406ff98d2927f",
+      "before_bytes": 21863,
+      "before_sha256": "5a8f598ede88849cd2797ef3a86349434726a1e59946725cb87524cda3608720",
+      "changed_fields": [
+        "variants.iphoneos.application.admission.canonical_sha256",
+        "variants.iphoneos.application.admission.sha256",
+        "variants.iphoneos.application.review.sha256",
+        "variants.iphoneos.application.source_contract.sha256",
+        "variants.iphonesimulator.application.admission.canonical_sha256",
+        "variants.iphonesimulator.application.admission.sha256",
+        "variants.iphonesimulator.application.review.sha256",
+        "variants.iphonesimulator.application.source_contract.sha256"
+      ],
+      "exact_all_field_inverse": true,
+      "path": "Scripts/CI/original-editor-split-release-917570b6.provenance.json"
+    },
+    {
+      "after_sha256": "98df074ee830745bcab70f71e90008a52183e9ebd9dd7527ce58b932729b5fb7",
+      "before_sha256": "cc8eab588db0cc1f4ca78b01e30d1c0e6b760335fd91dd9f2e7b33ea106d73e2",
+      "changed_fields": [
+        "PROFILE_SHA256 only"
+      ],
+      "consumer_predicates_changed": false,
+      "exact_all_field_inverse": true,
+      "path": "Scripts/CI/original_editor_split_release_admission.py"
+    }
+  ],
+  "native_builds": 0,
+  "new_native_or_app_acceptance": false,
+  "original_consumer_predicates_changed": false,
+  "original_source_and_qualification_modified": false,
+  "prepared_at": "2026-12-09T14:07:35.129118+00:00",
+  "proof_canonical_sha256": "7e85fe5ddfb8ba9f8f5ee1f02ad1f2e5a91c103bb445f2ac9c267fb13f8928f1",
+  "proof_raw_sha256": "b3116d574ad6344fae391006c625f847a088c512a613b14219be8510f6020085",
+  "source_files_changed": 12,
+  "status": "ORIGINAL_CANONICAL_PROOF_BINDINGS_GENERATED_REQUIRES_COMMITTED_CONTROLS",
+  "variants": {
+    "debug-simulator": {
+      "admission": {
+        "bytes": 853800,
+        "canonical_sha256": "4cb31defca5a355ddc61dcd04585a88bc4367c5cce37c960bde92ee518947e4a",
+        "path": "Scripts/CI/original-editor-split-debug-917570b6.inputs.json",
+        "sha256": "ef6f20964afe88ddbcc10c3f0edfed13a298166015a8471b123b103e46c66eee"
+      },
+      "archive_sha256": "a0e73a5fc5f7b7b574e7fbe0ae5399b8ae191e3450b027cd3126ebdc7fe51306",
+      "compiled_members": 24444,
+      "native_builds": 0,
+      "qualification_canonical_sha256": "d4c5d30fe6d685961a6cd0029ae76b7f32194380b42f47cfc30244e233e8d9d5",
+      "qualification_sha256": "74a8b34e2408fd607ca97ba1adc694eec8788cce178ea8019b7049bf8d234830",
+      "source_contract": {
+        "path": "Scripts/CI/original-editor-hanlin-application-source-split-debug-917570b6.inputs.json",
+        "sha256": "5d7991fd1f028d916ac7b4845b93c5376452cf41054857b7e3929034a4a5e575"
+      },
+      "transport_members_unchanged": true
+    },
+    "release-device": {
+      "admission": {
+        "bytes": 2183041,
+        "canonical_sha256": "3404efcb433e96b027e4a0c56448baecee9579843426c5d0d049589ad83be72f",
+        "path": "Scripts/CI/original-editor-split-release-device-917570b6.inputs.json",
+        "sha256": "939e8cf33a79a9f99c522a3c9cdc2fb922be8bd83bc20d5e0f55e21c20a63441"
+      },
+      "archive_sha256": "ae8f6755fc02354ca87fcbc5c28c04499e6ada7efcc5789425865f94f55345c3",
+      "compiled_members": 24444,
+      "native_builds": 0,
+      "qualification_canonical_sha256": "6932c4e206ba3ddbfecf35cb36e62ea2b0e5190864aa960fa8ac39851425f5d0",
+      "qualification_sha256": "a00097604c659eaac276de14202ee3e1cfade0f0817ddc9b06bf6dc82afd2264",
+      "source_contract": {
+        "path": "Scripts/CI/original-editor-hanlin-application-source-split-release-device-917570b6.inputs.json",
+        "sha256": "3367621ea9412e863634456e887e577c0bd3647cf01cb4f5374a72d919f01702"
+      },
+      "transport_members_unchanged": true
+    },
+    "release-simulator": {
+      "admission": {
+        "bytes": 2244085,
+        "canonical_sha256": "b0b72fd5210a68552e7f29984748624caff9c27e914b782ef3036a31571d7a88",
+        "path": "Scripts/CI/original-editor-split-release-simulator-917570b6.inputs.json",
+        "sha256": "7bf1d0e4ec31f2b2e28807c68e38dc67dc1a0453196915d62e3bbd3911a83eae"
+      },
+      "archive_sha256": "4386a801d50fa9f15320b67cb0e2690580925b69d0522553e6454d641e0a4d3a",
+      "compiled_members": 24444,
+      "native_builds": 0,
+      "qualification_canonical_sha256": "56e2042a2aae334a3548efa51a4856b232b3c60979aa27daba9edc2546aa700f",
+      "qualification_sha256": "4e556e7878cfce859a373b5a6c2cc67c949a98594b4eed300382406a88d57eb3",
+      "source_contract": {
+        "path": "Scripts/CI/original-editor-hanlin-application-source-split-release-simulator-917570b6.inputs.json",
+        "sha256": "658b9d1396ea58005c90abc4d4824b62824821494db1c0bedd1d1916b6be0f55"
+      },
+      "transport_members_unchanged": true
+    }
+  }
+}
