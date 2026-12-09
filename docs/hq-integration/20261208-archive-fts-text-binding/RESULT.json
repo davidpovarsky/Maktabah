@@ -1,0 +1,70 @@
+{
+  "accepted_scope": "Full original ArchiveDatabaseTools, existing SQLite and text normalizer, Apple SQLite3.54.0, original Zstd1.5.7; actual source rows/index tokens/rollback/metadata",
+  "actual_fts5_reference_tokens_verified": true,
+  "actual_native_binding_failure": "SQLITE_TOOBIG from original binding after native ROW callback",
+  "actual_source_text_preserved": true,
+  "archive": {
+    "bytes": 82234,
+    "members": 52,
+    "path": "raw-native-evidence.zip",
+    "readback_byte_equal": true,
+    "sha256": "d4faba154a37e8542ee28e740d89190468711821ac3746afcf7181214ec797aa"
+  },
+  "base": "2b48854fe570943cd3135c0de5e9778d45a5a001",
+  "baseline": {
+    "failed": 8,
+    "job_id": "job_0d6d26012efa",
+    "native_exit": 1,
+    "passed": 1,
+    "result_sha256": "183e8d8af00d57714174b2a9aa973f4b122af885f7252b654bc7595ee00b7816"
+  },
+  "branch": "otz/archive-fts-text-492f9042",
+  "conversation_id": "conv-492f9042dcb94bc081e99d97a1aba144",
+  "existing_index_repair": "This changes future indexing/reindexing. Existing indexes must pass through the existing rebuild route; no version bump or claimed migration was made.",
+  "fixed": {
+    "failed": 0,
+    "job_id": "job_34e827db5b7a",
+    "native_exit": 0,
+    "passed": 9,
+    "result_sha256": "07fc5407bd9cfdf31a5980bd41be078f2466738087f94126810cc3995f6d7438"
+  },
+  "native_zstd": {
+    "bytes": 3970288,
+    "path": "/Users/m1/builds/otz-archive-fts-recovery-492f9042/build/fts-recovery-preparation/libzstd-original-1.5.7.a",
+    "sha256": "3a40f92afbff0a767a4300e59cee3836e2ae891f27502f33297e90d990c7f790"
+  },
+  "new_release_candidate_intake": false,
+  "not_claimed": [
+    "full application runtime",
+    "whole corpus or Zayit FFI acceptance",
+    "automatic repair of already-existing indexes",
+    "physical device",
+    "sanitizer or soak",
+    "TestFlight"
+  ],
+  "observed_at": "2026-12-08T21:33:56.117964+00:00",
+  "owner": "/root/product_native_backlog",
+  "prior_read_recovery_suite": "UNCHANGED_NOT_RERUN",
+  "product": {
+    "after_sha256": "44c3b52664c6a7caed8d0e760a2b38a3096096042d341c754e240768a5f2b3a8",
+    "before_sha256": "a3f75201033787d2a16998d3b2042cb3d1b54e3138008a02b3fa873c4289f5c3",
+    "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+    "two_hunk_inverse_exact": true
+  },
+  "retained_unique_outputs": [
+    {
+      "path": "/Users/m1/builds/otz-archive-fts-text-492f9042/build/fts-text-baseline01/fts-read-recovery-checks",
+      "sha256": "176eb071e13e303ac1dc7ec5050b8d9577b657d7d668285643e2469149eeea38"
+    },
+    {
+      "path": "/Users/m1/builds/otz-archive-fts-text-492f9042/build/fts-text-fixed01/fts-read-recovery-checks",
+      "sha256": "42d1f25126b6c33843ba330605cfbefa3dca92172cd15d6b5f30f9978d1a65f2"
+    }
+  ],
+  "runner_sha256": "f38c08b93d15b793d1e8028932764450eaee0fa383655b1bfc77da811798265e",
+  "same_inputs_except_product": true,
+  "same_test_runner_toolchain_native_dependency": true,
+  "schema": "otzaria.archive-fts-text-binding-fix/1",
+  "state": "NATIVE_COMPONENT_PASS_NEXT_WAVE_NOT_IN_RELEASE",
+  "test_sha256": "6736d641928c105ff11ab6768cdfa5c24835b4aaa6aed303b67efc104af11328"
+}

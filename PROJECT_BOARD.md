@@ -27,6 +27,8 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 - The selected Hanlin SDK intentionally omits some manufacturer tooling while its published native catalog still pins the original Git blobs. Host CocoaPods preparation now reads the original JSI facade through `native_artifacts.pinned_files` and stages unchanged bytes under the host `.build`, preserving the exact installed SDK inventory. See `docs/hq-integration/20261208-sparse-jsi-facade` (2026-12-08).
 
+- Original archive FTS SELECT loops must require SQLITE_DONE before metadata publication or COMMIT. Actual Apple SQLite WAL fixtures showed partial index commits on a later read error, and IOERR automatic rollback followed by an incorrect metadata advance. The isolated 2026-12-08 repair changed only the two existing loops and passed the same 9 native component cases (baseline 4 PASS / 5 FAIL); full app/corpus recovery remains open. See docs/hq-integration/20261208-archive-fts-read-recovery.
+
 - Original annotation Receive close must join its retained startup, admitted local operation and actual native revision durable-history task before releasing the SDK account owner. Cancellation alone is insufficient; a prepared but never invoked revision must not wait for a nonexistent callback. The 2026-11-28 repair has 20 exact-method Apple controls and an original-close RED; current full App/native account-switch acceptance remains open. See `docs/hq-integration/receive-close-drain-20261128`.
 
 - Reusing a pinned SwiftPM archive must account for read-only files in existing checkouts. The 2026-11-25 MiniApps prelude failed at TorahInspectorKit/PROJECT_BOARD.md before compilation. The restore helper now permits the original safe extraction to proceed only after verifying exact archive bytes, canonical build ancestry, file ownership and a single hard link; changed content and aliased paths fail without permission changes. Archive integrity controls passed; the original native prelude still requires a new run.
@@ -316,3 +318,13 @@ Original SYS-R3/R4/R5/R6 source is restored on current1642 without changing bund
 ## 2026-12-08 — recovered provider bulk cancellation
 
 The original bulk caller now treats typed and bridged cancelled URL errors as cancellation while retaining offline/corrupt/foreign-domain failures. Product f3b64192d adds two lines to the existing provider hook. Scoped Apple Swift caller controls: seven affected cases/98 assertions PASS; three unchanged baseline cases/42 assertions reused. Frozen release6567494 remains unchanged; source-bound next-wave intake required. See docs/hq-integration/20261208-bulk-download-cancellation-recovery/HANDOFF.md.
+
+
+## 2026-12-08 — next-wave original FTS UTF-8 binding
+
+Original ArchiveDatabaseTools unified/legacy indexing now binds the complete UTF-8 byte count and propagates native binding failures. Whole-original Apple SQLite/Zstd component baseline1/9, fixed9/9, identical nine cases: English/Hebrew NUL suffixes, genuine compressed input, ordinary text and actual SQLITE_TOOBIG rollback/metadata. Two production hunks only; original read-recovery suite was not replayed. Existing indexes need the original rebuild route; no automatic migration or app/corpus acceptance claimed. First TestFlight candidate remains unchanged. See docs/hq-integration/20261208-archive-fts-text-binding/HANDOFF.md.
+
+
+## 2026-12-09 — required next-wave FTS deletion rollback
+
+Original archive_fts deletion errors must propagate before replacing archive_index. Genuine SQLite3.54 authorizer refusal and old contentless FTS5 schema both reproduced durable orphan tokens/current metadata; original1/5, one-byte correction5/5, including WAL reopen/outer rollback/retry. Branch otz/archive-fts-delete-05536079 includes prior2b488/5cb6 fixes. First5b scope retained by coordinated decision; original legacy fallback remains and new protected-source attestation/full acceptance are required. See docs/hq-integration/20261209-archive-fts-delete-recovery/HANDOFF.md.

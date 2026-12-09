@@ -125,7 +125,7 @@ enum ArchiveDatabaseTools {
         defer { sqlite3_finalize(insertFtsStmt) }
 
         try withTransaction(db: db) {
-            try? exec(db, "DELETE FROM \(ftsSchema).archive_fts WHERE rowid IN (SELECT rowid FROM \(ftsSchema).archive_index WHERE book_id = \(bookId));")
+            try exec(db, "DELETE FROM \(ftsSchema).archive_fts WHERE rowid IN (SELECT rowid FROM \(ftsSchema).archive_index WHERE book_id = \(bookId));")
             try exec(db, "DELETE FROM \(ftsSchema).archive_index WHERE book_id = \(bookId);")
 
             try appendBookFast(
@@ -155,7 +155,8 @@ enum ArchiveDatabaseTools {
         let selectStmt = try prepareStatement(db: db, sql: selectSQL, errorMsg: "Error prepare SELECT for unified FTS \(sourceTable).")
         defer { sqlite3_finalize(selectStmt) }
 
-        while sqlite3_step(selectStmt) == SQLITE_ROW {
+        var status = sqlite3_step(selectStmt)
+        while status == SQLITE_ROW {
             try autoreleasepool {
                 guard let normalized = extractNormalizedText(from: selectStmt, isNassCompressed: isNassCompressed) else { return }
 
@@ -180,13 +181,21 @@ enum ArchiveDatabaseTools {
                 sqlite3_reset(insertFtsStmt)
                 sqlite3_clear_bindings(insertFtsStmt)
                 sqlite3_bind_int64(insertFtsStmt, 1, packedRowId)
-                _ = normalized.withCString { ptr in
-                    sqlite3_bind_text(insertFtsStmt, 2, ptr, -1, sqliteTransient)
+                let byteCount = sqlite3_uint64(normalized.utf8.count)
+                let bindStatus = normalized.withCString { ptr in
+                    sqlite3_bind_text64(insertFtsStmt, 2, ptr, byteCount, sqliteTransient, UInt8(SQLITE_UTF8))
+                }
+                guard bindStatus == SQLITE_OK else {
+                    throw sqliteError(db, message: "Error bind unified FTS \(sourceTable).")
                 }
                 if sqlite3_step(insertFtsStmt) != SQLITE_DONE {
                     throw sqliteError(db, message: "Error insert unified FTS \(sourceTable).")
                 }
             }
+            status = sqlite3_step(selectStmt)
+        }
+        guard status == SQLITE_DONE else {
+            throw sqliteError(db, message: "Error read unified FTS \(sourceTable).")
         }
     }
 
@@ -198,12 +207,17 @@ enum ArchiveDatabaseTools {
         isNassCompressed: Bool
     ) throws {
         try withTransaction(db: db) {
-            while sqlite3_step(selectStmt) == SQLITE_ROW {
+            var status = sqlite3_step(selectStmt)
+            while status == SQLITE_ROW {
                 try autoreleasepool {
                     guard let normalized = extractNormalizedText(from: selectStmt, isNassCompressed: isNassCompressed) else { return }
                     let rowId = sqlite3_column_int64(selectStmt, 0)
                     try insertFtsRow(insertStmt: insertStmt, rowId: rowId, normalized: normalized, ftsTable: ftsTable, db: db)
                 }
+                status = sqlite3_step(selectStmt)
+            }
+            guard status == SQLITE_DONE else {
+                throw sqliteError(db, message: "Error read FTS \(ftsTable).")
             }
         }
     }
@@ -228,8 +242,12 @@ enum ArchiveDatabaseTools {
         sqlite3_clear_bindings(insertStmt)
         sqlite3_bind_int64(insertStmt, 1, rowId)
 
-        _ = normalized.withCString {
-            sqlite3_bind_text(insertStmt, 2, $0, -1, sqliteTransient)
+        let byteCount = sqlite3_uint64(normalized.utf8.count)
+        let bindStatus = normalized.withCString {
+            sqlite3_bind_text64(insertStmt, 2, $0, byteCount, sqliteTransient, UInt8(SQLITE_UTF8))
+        }
+        guard bindStatus == SQLITE_OK else {
+            throw sqliteError(db, message: "Error bind FTS \(ftsTable).")
         }
 
         if sqlite3_step(insertStmt) != SQLITE_DONE {

@@ -1,0 +1,48 @@
+{
+  "schema": "otzaria.archive-fts-delete-recovery/1",
+  "state": "PAIR_QUALIFIED_COMPONENT_ONLY",
+  "baseline_source": "c89bb1edfc9fe37750e91ca406be127ba905eea7",
+  "fixed_source": "f35b67136d0e04fbb12e287e0a22a5b8dfbcf5f8",
+  "baseline": {
+    "result_sha256": "8b0b74fa6bdef2a99a33abc73c327df635cf9c7a5836a42daf0cd7dbec03b159",
+    "passed": 1,
+    "failed": 4,
+    "job": "job_66bbea11ed94",
+    "binary_sha256": "c6e6bdba978062fd7c4da1a0d7b8be33119360006269781b33ad63c7897e4096"
+  },
+  "fixed": {
+    "result_sha256": "3d0d2e07484564b3750ad7fff4b5938544dd3993759594e6df4dc46c7d64d09d",
+    "passed": 5,
+    "failed": 0,
+    "job": "job_731c7090a9dc",
+    "binary_sha256": "e1fea82e4226b494ee390ee9e39094d7136ada8e9e93a162355ac2d946eb5c36"
+  },
+  "runner_sha256": "504b4ebbf896c445828040af9d70a230b71eb5d99c436db3c6a92f12947c52a9",
+  "identical_case_roster": [
+    "native_delete_denial_preserves_wal_snapshot",
+    "original_contentless_schema_error_preserves_index",
+    "failure_reaches_original_outer_transaction",
+    "same_connection_retry_after_delete_refusal",
+    "ordinary_replacement_removes_old_tokens_and_preserves_other_book"
+  ],
+  "changed_inputs": [
+    "Source/Core/Database/ArchiveDatabaseTools.swift"
+  ],
+  "sdk": "27.2",
+  "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "sqlite_version": "3.54.0",
+  "native_dependency": {
+    "bytes": 3970288,
+    "path": "/Users/m1/builds/otz-archive-fts-recovery-492f9042/build/fts-recovery-preparation/libzstd-original-1.5.7.a",
+    "sha256": "3a40f92afbff0a767a4300e59cee3836e2ae891f27502f33297e90d990c7f790"
+  },
+  "archive": {
+    "file": "raw-native-evidence.zip",
+    "bytes": 960030,
+    "sha256": "a6bee11e8ea8bf538a6e8191bd0ce3b942b9fc348b10ef6a281f7db58b267538",
+    "readback_verified_members": 63
+  },
+  "first_release_source_unchanged": "5b4958cf0f411c6ab93b241fac67f14b637f6942",
+  "upstream_attestation": "Required new protected ArchiveDatabaseTools.swift path beyond existing119; no signature created",
+  "full_app_acceptance": false
+}
