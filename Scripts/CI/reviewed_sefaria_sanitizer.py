@@ -104,6 +104,7 @@ def verify_guard_derivation(root, gate):
 
 def load_review(root, gate):
     require = gate["require"]
+    gate["committed_bytes"](root, MODULE_PATH)
     raw = gate["committed_bytes"](root, REVIEW_PATH)
     require(gate["sha"](raw) == REVIEW_SHA256, "The exact sanitizer source review changed")
     review = gate["strict_json"](raw)
@@ -140,6 +141,11 @@ def verify_current_vendor(root, source, head, gate):
             and all(text(root, "rev-parse", rev + ":Vendor") == TREE
                     for rev in (COMPONENT, source, head)),
             "The exact sanitizer component ancestry or whole Vendor tree differs")
+    for name in (MODULE_PATH, REVIEW_PATH, RESOURCE_PATH, ORIGINAL_MODULE):
+        committed = gate["committed_bytes"](root, name)
+        require(all(gate["git"](root, "show", rev + ":" + name) == committed
+                    for rev in (source, head)),
+                "The sanitizer helper or review is not bound to the actual source: " + name)
     before = gate["vendor_entries"](root, BASE)
     after = gate["vendor_entries"](root, source)
     current = gate["vendor_entries"](root, head)
