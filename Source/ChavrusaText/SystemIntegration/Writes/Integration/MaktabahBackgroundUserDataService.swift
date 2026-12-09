@@ -16,18 +16,18 @@ final class MaktabahBackgroundUserDataService {
         let source = MaktabahBackgroundLibraryService.shared
         _ = try await source.preparedExecutor(for: locator.backend)
         try MaktabahUserDataEnvironment.activateOriginalSharedState(mayMigrate: false)
-        let work = try await source.work(for: .init(backend: ActionAppIdentityBridge.actionBackend(locator.backend),
-            workKey: locator.workKey))
-        let preview = try await source.textPreview(at: locator, maximumSegments: 1)
+        let selection = try await source.publicSelection(at: locator)
         try Task.checkCancellation()
-        guard let segment = preview.section.segments.first,
-              segment.locator.backend == locator.backend, segment.locator.workKey == locator.workKey else {
+        let requested = selection.requested
+        let segment = selection.segment
+        let work = selection.work
+        guard segment.locator.backend == requested.backend, segment.locator.workKey == requested.workKey else {
             throw MaktabahUserDataWriteError.missingSource
         }
         // Work/section roots use the original service's first reading unit.
-        // A precise segment must survive unchanged; never choose another hit.
-        guard segment.locator == locator || preview.section.locator == locator || work.locator == locator
-            || locator.position == .canonicalRef(locator.workKey) else {
+        // A precise segment must survive unchanged after the proven identity join.
+        guard segment.locator == requested || selection.sectionLocator == requested || work.locator == requested
+            || requested.position == .canonicalRef(requested.workKey) else {
             throw MaktabahUserDataWriteError.changedSource
         }
         return try MaktabahBackgroundNoteDraftFactory.make(segment: segment, work: work, requestID: requestID,
@@ -112,8 +112,9 @@ private final class MaktabahNativeMutationPort: ActionUserDataMutationPort {
             catalogRevision: request.locator.catalogRevision))
         switch request.operation {
         case .createNote:
-            let preview = try await source.textPreview(at: locator, maximumSegments: 1)
-            guard let segment = preview.section.segments.first, segment.locator == locator else {
+            let selection = try await source.publicSelection(at: locator)
+            let segment = selection.segment
+            guard selection.requested == locator, segment.locator == locator else {
                 throw MaktabahUserDataWriteError.changedSource
             }
             let fresh = try MaktabahBackgroundNoteDraftFactory.make(segment: segment, work: work,
@@ -149,8 +150,9 @@ private final class MaktabahNativeMutationPort: ActionUserDataMutationPort {
         case .setFavorite:
             guard editor == nil, request.favorite != nil else { throw MaktabahUserDataWriteError.changedSource }
             if locator != work.locator && locator.position != .canonicalRef(locator.workKey) {
-                let preview = try await source.textPreview(at: locator, maximumSegments: 1)
-                guard preview.section.locator == locator || preview.section.segments.contains(where: { $0.locator == locator }) else {
+                let selection = try await source.publicSelection(at: locator)
+                guard selection.requested == locator,
+                      selection.sectionLocator == locator || selection.segment.locator == locator else {
                     throw MaktabahUserDataWriteError.changedSource
                 }
             }
