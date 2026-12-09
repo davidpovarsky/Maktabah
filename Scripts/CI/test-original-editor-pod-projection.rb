@@ -103,19 +103,35 @@ results = []
 run_case = lambda do |name, refusal = nil, &body|
   Dir.mktmpdir('otz-pod-projection-control-') do |root|
     fixture = ProjectionFixture.new(root)
+    observed_error = nil
     begin
       body.call(fixture)
-      raise "Expected refusal matching #{refusal.inspect}" if refusal
-      results << {'name' => name, 'status' => 'PASS'}
     rescue StandardError => error
-      if refusal && error.message.match?(refusal)
-        results << {'name' => name, 'status' => 'PASS', 'observed_refusal' => error.message}
+      observed_error = error
+    end
+    # Classify outside the operation's rescue: a harness-generated missing-
+    # refusal error must never satisfy the expected production exception.
+    if refusal
+      if observed_error && observed_error.message.match?(refusal)
+        results << {'name' => name, 'status' => 'PASS', 'observed_refusal' => observed_error.message}
       else
-        results << {'name' => name, 'status' => 'FAIL', 'error' => error.message, 'backtrace' => error.backtrace.first(4)}
+        results << {'name' => name, 'status' => 'FAIL',
+                    'error' => observed_error ? observed_error.message : 'Expected refusal but operation returned normally',
+                    'actual_exception' => !observed_error.nil?, 'expected_refusal' => refusal.inspect}
       end
+    elsif observed_error
+      results << {'name' => name, 'status' => 'FAIL', 'error' => observed_error.message,
+                  'backtrace' => observed_error.backtrace.first(4)}
+    else
+      results << {'name' => name, 'status' => 'PASS'}
     end
   end
 end
+
+run_case.call('harness_self_check_missing_required_refusal', /intentional absent refusal/) { |_fixture| nil }
+harness_self_check = results.pop
+raise 'Refusal harness falsely accepted a returning operation' unless
+  harness_self_check.fetch('status') == 'FAIL' && harness_self_check.fetch('actual_exception') == false
 
 run_case.call('three_distinct_physical_variants_share_only_invariant_projection') do |f|
   before = Dir.glob(File.join(f.root, '**', '*')).select { |p| File.file?(p) }.to_h { |p| [p, Digest::SHA256.file(p).hexdigest] }
@@ -215,6 +231,7 @@ end
 
 puts JSON.pretty_generate({'scope' => 'SYNTHETIC_ADMISSION_AND_PHYSICAL_FILE_CONTROLS_ONLY',
                           'helper_sha256' => Digest::SHA256.file(helper).hexdigest,
+                          'refusal_harness_self_check' => {'status' => 'PASS', 'intentional_negative' => harness_self_check},
                           'cases' => results, 'passed' => results.count { |r| r['status'] == 'PASS' },
                           'failed' => results.count { |r| r['status'] != 'PASS' }})
 exit(results.all? { |r| r['status'] == 'PASS' } ? 0 : 1)
