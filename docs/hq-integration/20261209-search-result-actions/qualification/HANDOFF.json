@@ -1,0 +1,55 @@
+{
+  "archive": {
+    "all_members_readback_verified": true,
+    "bytes": 144680,
+    "committed_path": "docs/hq-integration/20261209-search-result-actions/qualification/SEARCH-RESULT-ACTIONS-RAW.tar.gz",
+    "members": 54,
+    "path": "/Users/m1/builds/otz-search-result-actions-05536079/SEARCH-RESULT-ACTIONS-RAW.tar.gz",
+    "sha256": "df18b6b1f0a95604937db0867321eccb14baf861acc3c33a147f5c81241271db"
+  },
+  "at": "2026-12-09T19:32:18.999586+00:00",
+  "base": "3feda96a214104d7cec345e85f2d075f73aa718b",
+  "baseline": {
+    "assertions": 234,
+    "cases": 27,
+    "failed": 12,
+    "job": "job_af7b766a893d",
+    "passed": 15,
+    "result_sha256": "c53d54f2c1de8609c113308917e14c67155412d87a9915d529a66c85284930e5"
+  },
+  "branch": "otz/search-result-actions-05536079",
+  "candidate": {
+    "assertions": 234,
+    "cases": 27,
+    "failed": 0,
+    "job": "job_d63e034ab05e",
+    "passed": 27,
+    "result_sha256": "5b5269b5de46598cf77266f92e656937d242d7167779aa47c8d092d0c8830f19"
+  },
+  "canonical_source_changed": false,
+  "compiler_slot": "RELEASED",
+  "not_covered": [
+    "Actual search-engine execution",
+    "Rendered app UI or native provider acceptance",
+    "Automatic paging suppression after freshly filtered remount",
+    "Same-generation view/window lifecycle fencing",
+    "Full application, Archive, ASC or TestFlight"
+  ],
+  "owner_protection": "Existing protected SearchModeView changed; later release intake requires authentic updated owner approval, not reuse of current121 signature.",
+  "product_diff": {
+    "added": 4,
+    "removed": 0,
+    "whole_inverse_exact": true
+  },
+  "product_path": "Source/Features/Search/iOS/SearchModeView.swift",
+  "product_sha256": "8b4ca91dbf25503dcbef48b33ebf51c2b2e12983c3edcf09ede651c39b0a6884",
+  "scope": "Exact complete original result mount and generation getter; real SwiftUI construction with explicit session/publication, result row, engine entry and Reader navigation boundaries.",
+  "source_commit": "230408f654bbb4df1600e93986b553a953d0ba17",
+  "source_git_bindings": 8,
+  "tasks": [
+    "1220546245946205",
+    "1219602829324347",
+    "1219603004720303"
+  ],
+  "tasks_closed": false
+}
