@@ -15,18 +15,18 @@
       "application": {
         "admission": {
           "bytes": 2183041,
-          "canonical_sha256": "af66ab69630f59e32ada72b132cdd335f8e0d49dc1fe90e99be67750ba8a8d86",
+          "canonical_sha256": "3404efcb433e96b027e4a0c56448baecee9579843426c5d0d049589ad83be72f",
           "path": "Scripts/CI/original-editor-split-release-device-917570b6.inputs.json",
-          "sha256": "aa36da5942113f847d7675580b489f5ad0fb77a6961979cb17707ee0445989f5"
+          "sha256": "939e8cf33a79a9f99c522a3c9cdc2fb922be8bd83bc20d5e0f55e21c20a63441"
         },
         "review": {
           "bytes": 4459,
           "path": "Scripts/CI/local-application-sdk-release-device-ownership-review-917570b6.json",
-          "sha256": "d04edb8518adce039574463cc798381f8922612163bac62cef787963d338c57f"
+          "sha256": "772c124ab12f76d98f2005452163199a03dbed9989f613a1de8b0fbf9dbd2aa7"
         },
         "source_contract": {
           "path": "Scripts/CI/original-editor-hanlin-application-source-split-release-device-917570b6.inputs.json",
-          "sha256": "61d76e92eac9c95c35237f67d9f75c0c9f0cfb7c44d4d7b6043620d19e81d296"
+          "sha256": "3367621ea9412e863634456e887e577c0bd3647cf01cb4f5374a72d919f01702"
         },
         "source_tree": "e282a59cc3e45ca257edd743e1b0209960f7b769"
       },
@@ -134,18 +134,18 @@
       "application": {
         "admission": {
           "bytes": 2244085,
-          "canonical_sha256": "730bf6a73dae4dd303fbac5b97e24f40690d21b2fab431791645111d48f2512a",
+          "canonical_sha256": "b0b72fd5210a68552e7f29984748624caff9c27e914b782ef3036a31571d7a88",
           "path": "Scripts/CI/original-editor-split-release-simulator-917570b6.inputs.json",
-          "sha256": "3724d5bd32d69f6a441b90052bd3dca2a8c377276a43cd3795a3d68b074a983c"
+          "sha256": "7bf1d0e4ec31f2b2e28807c68e38dc67dc1a0453196915d62e3bbd3911a83eae"
         },
         "review": {
           "bytes": 4370,
           "path": "Scripts/CI/local-application-sdk-release-simulator-ownership-review-917570b6.json",
-          "sha256": "b69c6addf7f9a2be7adf7aaadce46101c14e307c6fc149ee6a9277ee7dcead35"
+          "sha256": "cb00df896746400be39679c47825e54ce53dd6969d755a3277b1b148a385fd98"
         },
         "source_contract": {
           "path": "Scripts/CI/original-editor-hanlin-application-source-split-release-simulator-917570b6.inputs.json",
-          "sha256": "efa0153692e5d268b8985fadb7d9adb90bbe174ca9c4f068aca71c65e400482c"
+          "sha256": "658b9d1396ea58005c90abc4d4824b62824821494db1c0bedd1d1916b6be0f55"
         },
         "source_tree": "e282a59cc3e45ca257edd743e1b0209960f7b769"
       },

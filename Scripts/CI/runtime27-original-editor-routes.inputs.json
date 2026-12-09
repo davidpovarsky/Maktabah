@@ -3,19 +3,19 @@
   "routes": {
     "debug-simulator": {
       "admission_path": "Scripts/CI/original-editor-split-debug-917570b6.inputs.json",
-      "admission_sha256": "360b37d6e91fabba70641520fc50f0dbdf9a382a8ca56f57dc2e2f74d83da2a8",
+      "admission_sha256": "ef6f20964afe88ddbcc10c3f0edfed13a298166015a8471b123b103e46c66eee",
       "configuration": "Debug",
       "platform": "iphonesimulator"
     },
     "release-device": {
       "admission_path": "Scripts/CI/original-editor-split-release-device-917570b6.inputs.json",
-      "admission_sha256": "aa36da5942113f847d7675580b489f5ad0fb77a6961979cb17707ee0445989f5",
+      "admission_sha256": "939e8cf33a79a9f99c522a3c9cdc2fb922be8bd83bc20d5e0f55e21c20a63441",
       "configuration": "Release",
       "platform": "iphoneos"
     },
     "release-simulator": {
       "admission_path": "Scripts/CI/original-editor-split-release-simulator-917570b6.inputs.json",
-      "admission_sha256": "3724d5bd32d69f6a441b90052bd3dca2a8c377276a43cd3795a3d68b074a983c",
+      "admission_sha256": "7bf1d0e4ec31f2b2e28807c68e38dc67dc1a0453196915d62e3bbd3911a83eae",
       "configuration": "Release",
       "platform": "iphonesimulator"
     }
