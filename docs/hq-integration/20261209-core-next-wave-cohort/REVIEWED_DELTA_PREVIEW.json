@@ -1,0 +1,29 @@
+{
+  "schema": "otzaria.owner-reviewed-final-delta/1",
+  "source_sha": "3d4bcb4f36b470c507c5df3fbdfc5026bac0fc7d",
+  "manifest_sha256": "f96a5d26bef5852f8b6c2314b9e05c058d8edd6828273fe42b02d3cdbfa7bcfb",
+  "registry_sha256": "fe40faed96f3c28287d65a1618aa11056472b318e9df78a93117c6d4a813c7a8",
+  "total_patches": 121,
+  "reuse_count": 118,
+  "signed_count": 3,
+  "changed": [
+    {
+      "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+      "patch_id": "OWNER_PATCH_120",
+      "head_blob_sha": "32363588936f66d26c8d44eadfcfd538e1cb5270",
+      "patch_digest_sha256": "417c0b809aab0bb48d9ad8eb3c1b6258a6ce8b9e2aad9de484cbe3f7c1915a35"
+    },
+    {
+      "path": "Source/Core/SearchEngine/FtsQueryParser.swift",
+      "patch_id": "OWNER_PATCH_121",
+      "head_blob_sha": "cf1885ae9262e67ba3c87b2a415e54634efca00f",
+      "patch_digest_sha256": "b7b660631d58e1bf56100af9f04fc9b0f8da3096e8ffc1c4aa9d686f796f1aae"
+    },
+    {
+      "path": "Source/Features/Search/Models/SearchResultItem.swift",
+      "patch_id": "OWNER_PATCH_032",
+      "head_blob_sha": "346b64bdcf02230b2a169d33e77dc27cff93bd73",
+      "patch_digest_sha256": "fe8d243e0aa22e552d46d27e8b6190aec509326aa99ac45e22b9914a5175ee8b"
+    }
+  ]
+}

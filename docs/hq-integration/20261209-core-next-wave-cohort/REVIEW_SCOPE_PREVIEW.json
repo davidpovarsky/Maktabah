@@ -1,0 +1,38 @@
+[
+  {
+    "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+    "patch_id": "OWNER_PATCH_120",
+    "classification": "NEW_PROTECTED_PATH",
+    "previous_patch_id": null,
+    "previous_patch_digest_sha256": null,
+    "base_blob_sha": "a5ac1b81adb4820e298868cddbfb313bbd62572e",
+    "head_blob_sha": "32363588936f66d26c8d44eadfcfd538e1cb5270",
+    "patch_digest_sha256": "417c0b809aab0bb48d9ad8eb3c1b6258a6ce8b9e2aad9de484cbe3f7c1915a35",
+    "patch_file": "010-protected.patch",
+    "diff_bytes": 4207
+  },
+  {
+    "path": "Source/Core/SearchEngine/FtsQueryParser.swift",
+    "patch_id": "OWNER_PATCH_121",
+    "classification": "NEW_PROTECTED_PATH",
+    "previous_patch_id": null,
+    "previous_patch_digest_sha256": null,
+    "base_blob_sha": "a5ff801ccab6431800ab68d6367431c9f4556db2",
+    "head_blob_sha": "cf1885ae9262e67ba3c87b2a415e54634efca00f",
+    "patch_digest_sha256": "b7b660631d58e1bf56100af9f04fc9b0f8da3096e8ffc1c4aa9d686f796f1aae",
+    "patch_file": "013-protected.patch",
+    "diff_bytes": 4046
+  },
+  {
+    "path": "Source/Features/Search/Models/SearchResultItem.swift",
+    "patch_id": "OWNER_PATCH_032",
+    "classification": "CHANGED_EXISTING_APPROVED_PATH",
+    "previous_patch_id": "OWNER_PATCH_032",
+    "previous_patch_digest_sha256": "04c91eca13bfacfbecbca6c263006521d66cfb9ef728e93b62677665aeef2e3f",
+    "base_blob_sha": "2849a4c722eaa5d871b233354adc5c39ba2deea7",
+    "head_blob_sha": "346b64bdcf02230b2a169d33e77dc27cff93bd73",
+    "patch_digest_sha256": "fe8d243e0aa22e552d46d27e8b6190aec509326aa99ac45e22b9914a5175ee8b",
+    "patch_file": "093-protected.patch",
+    "diff_bytes": 3550
+  }
+]

@@ -1,0 +1,734 @@
+{
+  "schema": "otzaria.unsigned-final-owner-review-preparation/1",
+  "status": "PREVIEW_UNSIGNED_NOT_RELEASE_AUTHORIZATION",
+  "at_utc": "2026-12-09T13:09:18.100259+00:00",
+  "source_sha": "3d4bcb4f36b470c507c5df3fbdfc5026bac0fc7d",
+  "canonical_tool_sha256": {
+    "tools/generate_owner_patch_manifest.py": "dd2d52b8da6c637d123bd6024d364fad60c3d671e37fc2b6e723699c9d451f6b",
+    "tools/sign_owner_approvals.py": "07e94cbb190d28d1a0f086f77d47bd8d921cea69bc87a130bd36829cfc0d0006",
+    "tools/verify_upstream_boundary.py": "9733798a242382f59da99cb999a169e2c69c59010b336742e9a8fa151e837676"
+  },
+  "canonical_numbered_manifest_sha256": "06c4760411b748ceefea0f4692d234bbcbd9b22a8bc16956b44f4e87142b7bf6",
+  "stable_manifest_sha256": "f96a5d26bef5852f8b6c2314b9e05c058d8edd6828273fe42b02d3cdbfa7bcfb",
+  "review_delta_sha256": "f0ad65abcee591e0fbc10c331a567557124115e6fec916701b4b83847d5c82c2",
+  "original_registry_sha256": "fe40faed96f3c28287d65a1618aa11056472b318e9df78a93117c6d4a813c7a8",
+  "total_protected_paths": 121,
+  "existing_path_id_count": 119,
+  "new_path_count": 2,
+  "new_ids": {
+    "Source/Core/Database/ArchiveDatabaseTools.swift": "OWNER_PATCH_120",
+    "Source/Core/SearchEngine/FtsQueryParser.swift": "OWNER_PATCH_121"
+  },
+  "preserved_informational_entries": [
+    {
+      "patch_id": "GLOBAL_SEARCH_1220546245946205_20261115",
+      "paths": [
+        "Source/Features/Search/iOS/SearchModeView.swift",
+        "Source/Features/Search/iOS/SearchResultsListView.swift",
+        "Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+        "Source/Features/Search/ViewModel/SearchViewModel.swift",
+        "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+        "Source/UI/iOS/Views/iPadLayout.swift",
+        "Source/UI/iOS/Views/iPhoneLayout.swift"
+      ],
+      "upstream_sha": "d46af139b3a265399c16d87f5923acd8e3444024",
+      "task_base_sha": "13e40d1daa4a53799c94cd8ed5170f1343b9b1e8",
+      "status": "AUTHORIZED_SCOPED_IMPLEMENTATION_NATIVE_ACCEPTANCE_OPEN",
+      "approval_ref": "Codex-Agent-HQ/docs/otzaria/single-manager-wave-20261115/GLOBAL_SEARCH_ASSIGNMENT_1220546245946205.md",
+      "paging_decision_ref": "Codex-Agent-HQ/docs/otzaria/single-manager-wave-20261115/GLOBAL_SEARCH_PAGING_SEAM_REVIEW_20261115.md",
+      "scope_and_rollback": "docs/features/search/GLOBAL_SEARCH_OWNERSHIP_20261115.md",
+      "exact_protected_diff": "docs/features/search/selftest-20261115/PROTECTED_HUNKS.patch",
+      "verification": "42 session/presentation + 18 actual paging + 191 existing engine/model wrapper + 14 cached-readiness portable assertions; native/physical NOT_RUN",
+      "review_provenance": "Owner-approved A-G plan; manager explicitly authorized observed narrow paging-error hunks; manager reviews final candidate. No Reader/TOC/Library/Palette/lifecycle/project/workflow hunk implied."
+    },
+    {
+      "patch_id": "CONTINUATION_20261117_READER_OFFMAIN",
+      "paths": [
+        "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+        "Source/Features/Reader/ViewModel/ReaderViewModel.swift"
+      ],
+      "downstream_paths": [
+        "Source/LibraryBackend/LibraryBackendModels.swift",
+        "Source/LibraryBackend/MaktabahBackendAdapter.swift"
+      ],
+      "base_commit": "cf1c756c1b71681800095641f4798ae4a85df575",
+      "upstream_sha": "d46af139b3a265399c16d87f5923acd8e3444024",
+      "authorization_scope": "Current owner explicitly instructs completion of all three phases including Reader performance, all builds/tests, ordinary continuation push and TestFlight after real gates. Phase-wide authorization; not a claim of prior exact-hunk review.",
+      "status": "IMPLEMENTED_NATIVE_VALIDATION_PENDING",
+      "patch_digest_sha256": "831f2340406582aa8e2aa262a74b458fa80f046e8e04318621b6c685e9d1c43f",
+      "approval_ref": "docs/hq-integration/CONTINUATION_20261117.md",
+      "necessity": "The two existing original Reader call sites synchronously normalize whole sections on MainActor. Delegate them to the existing downstream adapter; pure Foundation preprocessing runs in a cancellable detached task. Preserve token/current-book and mode guards before publication.",
+      "rejected_alternatives": [
+        "No new reader or parallel render engine.",
+        "Changing only the downstream initializer cannot make a synchronous original call await its result.",
+        "Dispatching UIKit/TextKit to a background thread would violate UI isolation."
+      ],
+      "tests": {
+        "portable": "PASS on actual miniTest10 v6 data: 6081 source rows, exact all-mode text/metadata/UTF16 parity, already-cancelled request rejection; evidence reader-offmain/summary.json",
+        "apple_compilation": "NOT_RUN for these new source changes",
+        "native_runtime": "NOT_RUN for these new source changes",
+        "physical_device": "NOT_RUN"
+      },
+      "rollback": "Revert the continuation Reader-offmain commit only. No database, WAL/SHM, original worktree, original text engines, or historical branches are altered.",
+      "review": "Sole authorized developer review. No subagent or independent QA claim.",
+      "re_review": "Review these two narrow hooks against the next upstream update."
+    },
+    {
+      "patch_id": "CONTINUATION_20261117_PHONE_GLOBAL_ROUTING",
+      "paths": [
+        "Source/UI/iOS/Views/iPhoneLayout.swift"
+      ],
+      "downstream_paths": [
+        "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift"
+      ],
+      "base_commit": "4d0c865a1563e2e6d9dcf1fb9c8bef815539b231",
+      "upstream_sha": "d46af139b3a265399c16d87f5923acd8e3444024",
+      "authorization_scope": "Current explicit all-three-phase implementation instruction includes native scene routing, iOS App Intents and deep links; phase-wide authorization, not an unseen exact-hunk approval.",
+      "status": "IMPLEMENTED_NATIVE_VALIDATION_PENDING",
+      "patch_digest_sha256": "9edad8a25250ac5d50238e274022f4dc011c54529b999fe48a71bf6c716e6eff",
+      "approval_ref": "docs/hq-integration/CONTINUATION_20261117.md",
+      "necessity": "The native scene host was iPad-only although installed in the shared main view. Mount global History/Settings for the actual iPhone scene and add the same passive History surface witness used by iPad.",
+      "scope_limit": "Only already-supported global History/Settings. No reader/content/workspace-specific destination is advertised or enabled. No new URL parser, execution engine, permission system or synthetic receipt.",
+      "tests": "Three real iPhone XCTest wrappers retain all original visible History, same-PID, scene receipt and backend-refusal oracles. Native result pending.",
+      "rollback": "Revert this continuation phone-routing commit only; original phone layout and current iPad gates otherwise unchanged.",
+      "review": "Sole developer; preserve historical native evidence, no PASS transfer."
+    },
+    {
+      "patch_id": "CONTINUATION_20261118_NATIVE_READER_TEXT_WITNESS",
+      "paths": [
+        "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+        "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift"
+      ],
+      "base_commit": "f2f27e92e6c949b2dd4ef83c7438b049a1b898cf",
+      "status": "IMPLEMENTED_NATIVE_VALIDATION_PENDING",
+      "authorization_scope": "Current owner all-three-phase native Reader/ActionCore/App Intents integration instruction; phase-wide authorization, not an unseen exact-hunk approval",
+      "approval_ref": "docs/hq-integration/CONTINUATION_20261117.md",
+      "patch_digest_sha256": "c5ff6249a7449510c58f7290e34aa81362faa2737bff93a0055ee3e5b926e450",
+      "scope_and_rollback": "docs/hq-integration/native-reader-witness-20261118/REVIEW.json",
+      "review": "Sole developer, no independent reviewer claim; exact original renderer/view retained"
+    },
+    {
+      "patch_id": "CONTINUATION_20261118_NATIVE_READER_CORE_FENCE",
+      "paths": [
+        "Source/Features/Reader/ViewModel/ReaderViewModel.swift"
+      ],
+      "base_commit": "2cc6b26d72eedaf40e9329ef8b535b747aaf45c1",
+      "status": "IMPLEMENTED_NATIVE_VALIDATION_PENDING",
+      "authorization_scope": "Current owner explicitly authorizes all three phases, ordinary continuation push and real CI. Phase-wide authorization, not a previous exact-hunk review.",
+      "approval_ref": "docs/hq-integration/CONTINUATION_20261117.md",
+      "patch_digest_sha256": "a1acd93480729dd681a50099ff94fef475ac3642e3fcb9bcb05dcc9c5947505a",
+      "scope_and_rollback": "docs/hq-integration/native-reader-core-20261118/REVIEW.json",
+      "review": "Sole developer; no independent QA claim"
+    }
+  ],
+  "superseded_proposal_count_preserved": 19,
+  "verified_existing_reuse": [
+    {
+      "path": ".gitignore",
+      "patch_id": "OWNER_PATCH_001",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "CLAUDE.md",
+      "patch_id": "OWNER_PATCH_002",
+      "expires_at": "2027-11-26T00:52:17Z"
+    },
+    {
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "patch_id": "OWNER_PATCH_003",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "patch_id": "OWNER_PATCH_004",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Core/CloudKit/CloudKitCoreManager.swift",
+      "patch_id": "OWNER_PATCH_005",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Core/Configuration/AppConfig.swift",
+      "patch_id": "OWNER_PATCH_080",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Core/Configuration/NetworkMonitor.swift",
+      "patch_id": "OWNER_PATCH_056",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Core/Configuration/ReusableFunc.swift",
+      "patch_id": "OWNER_PATCH_081",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Core/Configuration/SettingsActions.swift",
+      "patch_id": "OWNER_PATCH_082",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Core/Database/CloudKitSyncManager.swift",
+      "patch_id": "OWNER_PATCH_057",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "patch_id": "OWNER_PATCH_006",
+      "expires_at": "2027-12-09T12:45:26Z"
+    },
+    {
+      "path": "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "patch_id": "OWNER_PATCH_083",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Core/TextProcessing/ReaderStateManager.swift",
+      "patch_id": "OWNER_PATCH_084",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+Arabic.swift",
+      "patch_id": "OWNER_PATCH_085",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Core/TextProcessing/TextViewState.swift",
+      "patch_id": "OWNER_PATCH_086",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "patch_id": "OWNER_PATCH_007",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "patch_id": "OWNER_PATCH_058",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "patch_id": "OWNER_PATCH_052",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.swift",
+      "patch_id": "OWNER_PATCH_087",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+      "patch_id": "OWNER_PATCH_088",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/AnnotationEvent.swift",
+      "patch_id": "OWNER_PATCH_053",
+      "expires_at": "2027-11-26T11:59:29Z"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+      "patch_id": "OWNER_PATCH_089",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Annotations/ViewModel/AnnotationTreeFilter.swift",
+      "patch_id": "OWNER_PATCH_090",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+      "patch_id": "OWNER_PATCH_059",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Annotations/iOS/AnnotationListView.swift",
+      "patch_id": "OWNER_PATCH_008",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Annotations/iOS/AnnotationViewControllerWrapper.swift",
+      "patch_id": "OWNER_PATCH_060",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/Annotations/iOS/iOSAnVC+TagFilter.swift",
+      "patch_id": "OWNER_PATCH_061",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/Annotations/iOS/iOSAnnotationViewController.swift",
+      "patch_id": "OWNER_PATCH_062",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/AnVC+Share.swift",
+      "patch_id": "OWNER_PATCH_091",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRTFExporter.swift",
+      "patch_id": "OWNER_PATCH_092",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRowHeightCalculator.swift",
+      "patch_id": "OWNER_PATCH_093",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationTagVC.swift",
+      "patch_id": "OWNER_PATCH_094",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+      "patch_id": "OWNER_PATCH_095",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Bookmarks/Database/ResultsHandler.swift",
+      "patch_id": "OWNER_PATCH_096",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Bookmarks/ViewModel/Extensions/Results+Load.swift",
+      "patch_id": "OWNER_PATCH_063",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/Bookmarks/ViewModel/ResultsViewModel.swift",
+      "patch_id": "OWNER_PATCH_064",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/Bookmarks/iOS/iOSResultWriterView.swift",
+      "patch_id": "OWNER_PATCH_097",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Bookmarks/iOS/iOSSavedResultsView.swift",
+      "patch_id": "OWNER_PATCH_065",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/Bookmarks/macOS/ResultWriter.swift",
+      "patch_id": "OWNER_PATCH_098",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/History/Database/HistoryDatabaseManager.swift",
+      "patch_id": "OWNER_PATCH_099",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/History/ViewModel/Extensions/History+Core.swift",
+      "patch_id": "OWNER_PATCH_100",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/History/ViewModel/Extensions/History+Database.swift",
+      "patch_id": "OWNER_PATCH_066",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/History/ViewModel/HistoryViewModel.swift",
+      "patch_id": "OWNER_PATCH_067",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/History/iOS/HistoryComponents.swift",
+      "patch_id": "OWNER_PATCH_068",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/History/iOS/iOSHistoryView.swift",
+      "patch_id": "OWNER_PATCH_069",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+      "patch_id": "OWNER_PATCH_101",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Library/Database/Updater/BookUpdateManager.swift",
+      "patch_id": "OWNER_PATCH_009",
+      "expires_at": "2027-11-26T00:52:17Z"
+    },
+    {
+      "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+Fetch.swift",
+      "patch_id": "OWNER_PATCH_010",
+      "expires_at": "2027-11-26T00:52:17Z"
+    },
+    {
+      "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift",
+      "patch_id": "OWNER_PATCH_011",
+      "expires_at": "2027-11-26T00:52:17Z"
+    },
+    {
+      "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift",
+      "patch_id": "OWNER_PATCH_012",
+      "expires_at": "2027-11-26T00:52:17Z"
+    },
+    {
+      "path": "Source/Features/Library/Models/CategoryData.swift",
+      "patch_id": "OWNER_PATCH_070",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Library/Updates/BookUpdateView.swift",
+      "patch_id": "OWNER_PATCH_013",
+      "expires_at": "2027-11-26T00:52:17Z"
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/BookUpdateVM.swift",
+      "patch_id": "OWNER_PATCH_014",
+      "expires_at": "2027-11-26T00:52:17Z"
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/Extensions/BulkActionLibrary.swift",
+      "patch_id": "OWNER_PATCH_119",
+      "expires_at": "2027-12-09T12:45:26Z"
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/Extensions/PaginationLibrary.swift",
+      "patch_id": "OWNER_PATCH_102",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/LibraryViewModel.swift",
+      "patch_id": "OWNER_PATCH_071",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/Library/iOS/LibraryViewControllerWrapper.swift",
+      "patch_id": "OWNER_PATCH_072",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/Library/iOS/iOSLibraryView.swift",
+      "patch_id": "OWNER_PATCH_015",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/Library/iOS/iOSLibraryViewController.swift",
+      "patch_id": "OWNER_PATCH_073",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/Reader/Cache/BookPageCache.swift",
+      "patch_id": "OWNER_PATCH_016",
+      "expires_at": "2027-11-26T00:52:17Z"
+    },
+    {
+      "path": "Source/Features/Reader/Models/OpenBookOptions.swift",
+      "patch_id": "OWNER_PATCH_103",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "patch_id": "OWNER_PATCH_074",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/BookAnnotationsViewModel.swift",
+      "patch_id": "OWNER_PATCH_104",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "patch_id": "OWNER_PATCH_017",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+      "patch_id": "OWNER_PATCH_075",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Citation.swift",
+      "patch_id": "OWNER_PATCH_105",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "patch_id": "OWNER_PATCH_018",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+      "patch_id": "OWNER_PATCH_019",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+      "patch_id": "OWNER_PATCH_020",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "patch_id": "OWNER_PATCH_106",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "patch_id": "OWNER_PATCH_021",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/ReaderTabItemView.swift",
+      "patch_id": "OWNER_PATCH_022",
+      "expires_at": "2027-11-26T00:52:17Z"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/TOCNodeRow.swift",
+      "patch_id": "OWNER_PATCH_023",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift",
+      "patch_id": "OWNER_PATCH_024",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSBookSearchView.swift",
+      "patch_id": "OWNER_PATCH_025",
+      "expires_at": "2027-11-26T00:52:17Z"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift",
+      "patch_id": "OWNER_PATCH_026",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSReaderNavigationPopoverView.swift",
+      "patch_id": "OWNER_PATCH_027",
+      "expires_at": "2027-11-26T00:52:17Z"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift",
+      "patch_id": "OWNER_PATCH_028",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/ViewOptionsView.swift",
+      "patch_id": "OWNER_PATCH_076",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+      "patch_id": "OWNER_PATCH_029",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSBookInfoAnchoredCard.swift",
+      "patch_id": "OWNER_PATCH_077",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSBookInfoView.swift",
+      "patch_id": "OWNER_PATCH_078",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSReaderTabView.swift",
+      "patch_id": "OWNER_PATCH_055",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSReaderView.swift",
+      "patch_id": "OWNER_PATCH_030",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+      "patch_id": "OWNER_PATCH_031",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "patch_id": "OWNER_PATCH_107",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/macOS/Navigation.swift",
+      "patch_id": "OWNER_PATCH_108",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Reader/macOS/SidebarVC.swift",
+      "patch_id": "OWNER_PATCH_109",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Search/Models/CopyableResult.swift",
+      "patch_id": "OWNER_PATCH_110",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Search/Models/SearchResultBuffer.swift",
+      "patch_id": "OWNER_PATCH_111",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "patch_id": "OWNER_PATCH_033",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/SearchHitResolver.swift",
+      "patch_id": "OWNER_PATCH_112",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/SearchViewModel.swift",
+      "patch_id": "OWNER_PATCH_034",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Search/iOS/SearchComponents.swift",
+      "patch_id": "OWNER_PATCH_035",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Search/iOS/SearchModeView.swift",
+      "patch_id": "OWNER_PATCH_036",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/Features/Search/iOS/SearchResultsListView.swift",
+      "patch_id": "OWNER_PATCH_037",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+      "patch_id": "OWNER_PATCH_038",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchPopover.swift",
+      "patch_id": "OWNER_PATCH_113",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchVC.swift",
+      "patch_id": "OWNER_PATCH_114",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Setting/SettingsView.swift",
+      "patch_id": "OWNER_PATCH_039",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Features/Setting/SettingsViewModel.swift",
+      "patch_id": "OWNER_PATCH_115",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/Localizable.xcstrings",
+      "patch_id": "OWNER_PATCH_040",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/UI/iOS/MaktabahApp.swift",
+      "patch_id": "OWNER_PATCH_041",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/BootstrapManager.swift",
+      "patch_id": "OWNER_PATCH_042",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/UserFontManager.swift",
+      "patch_id": "OWNER_PATCH_116",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "patch_id": "OWNER_PATCH_043",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "patch_id": "OWNER_PATCH_044",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/UI/iOS/Views/Common/BaseHierarchicalListViewController.swift",
+      "patch_id": "OWNER_PATCH_079",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/UI/iOS/Views/Common/ListContentView.swift",
+      "patch_id": "OWNER_PATCH_045",
+      "expires_at": "2027-11-26T00:52:17Z"
+    },
+    {
+      "path": "Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift",
+      "patch_id": "OWNER_PATCH_046",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/UI/iOS/Views/iOSMainView.swift",
+      "patch_id": "OWNER_PATCH_047",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/UI/iOS/Views/iPadLayout.swift",
+      "patch_id": "OWNER_PATCH_048",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/UI/iOS/Views/iPhoneLayout.swift",
+      "patch_id": "OWNER_PATCH_049",
+      "expires_at": "2027-11-29T22:05:02Z"
+    },
+    {
+      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "patch_id": "OWNER_PATCH_050",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/UI/macOS/Add-On View/SearchField/DSFSearchField.swift",
+      "patch_id": "OWNER_PATCH_117",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/UI/macOS/AppDelegate.swift",
+      "patch_id": "OWNER_PATCH_118",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/UI/macOS/TextView/IbarotTextView.swift",
+      "patch_id": "OWNER_PATCH_054",
+      "expires_at": "2027-12-08T02:41:07Z"
+    },
+    {
+      "path": "Source/iOS-Info.plist",
+      "patch_id": "OWNER_PATCH_051",
+      "expires_at": "2027-12-08T02:41:07Z"
+    }
+  ],
+  "planned_new_signature_count": 3,
+  "changed_scope_classification_counts": {
+    "CHANGED_EXISTING_APPROVED_PATH": 1,
+    "NEW_PROTECTED_PATH": 2
+  },
+  "changed_scope_inventory_sha256": "e2d470e44bd048bc9e03a4064d9004d5485677aaa23661c67ca373565072efd8",
+  "signed_count_field_scope": "Planned future signatures only; strict review schema compatibility",
+  "canonical_full_scope_generated": true,
+  "canonical_preconditions_passed": true,
+  "canonical_register_identities_passed": true,
+  "canonical_tools_modified": false,
+  "registry_modified": false,
+  "private_key_accessed": false,
+  "signer_main_executed": false,
+  "signatures_created": 0,
+  "final_source_bound": false,
+  "release_authorization_granted": false
+}

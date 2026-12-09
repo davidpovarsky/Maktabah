@@ -1,0 +1,36 @@
+{
+  "status": "ISOLATED_NEXT_WAVE_SOURCE_COHORT_PREPARED_ACCEPTANCE_OPEN",
+  "source": "3d4bcb4f36b470c507c5df3fbdfc5026bac0fc7d",
+  "base": "addc3826ea3087b3b31c01644bb746de52bb8baf",
+  "branch": "otz/core-next-wave-05536079",
+  "product_paths": [
+    "Source/Core/Database/ArchiveDatabaseTools.swift",
+    "Source/Core/SearchEngine/FtsQueryParser.swift",
+    "Source/Features/Search/Models/SearchResultItem.swift"
+  ],
+  "merge_commits": [
+    "98a864e54d",
+    "354bced6bf91e417106ba00428fb68c86daa4860"
+  ],
+  "literal_near_cherry_pick": "3d4bcb4f36b470c507c5df3fbdfc5026bac0fc7d",
+  "original_deliveries": [
+    "1a77bbeee079cd03ec8c5110357b94148344cb4d",
+    "d1bd113d87a539745d9c2431f0aa334222824d30",
+    "e09e9696e1c895dd8a336bce1384d2d057c7a5ee"
+  ],
+  "component_cases_with_identical_inputs": 57,
+  "new_native_executions_during_composition": 0,
+  "owner_preview": {
+    "protected_count": 121,
+    "verified_existing_reuse": 118,
+    "required_new_attestations": 3,
+    "signatures_created": 0,
+    "manifest_sha256": "f96a5d26bef5852f8b6c2314b9e05c058d8edd6828273fe42b02d3cdbfa7bcfb",
+    "archive_bytes": 487741,
+    "archive_sha256": "4c3110ebbd381f2304a48f6dcd9b3d0dcde20430cb9f0f9343573ced4c70ffd8",
+    "archive_members": 128
+  },
+  "full_app_acceptance": false,
+  "first_release_source_unchanged": true,
+  "source_metadata_refreeze_required_before_next_wave_app_run": true
+}
