@@ -321,3 +321,8 @@ The original bulk caller now treats typed and bridged cancelled URL errors as ca
 ## 2026-12-08 — next-wave original FTS UTF-8 binding
 
 Original ArchiveDatabaseTools unified/legacy indexing now binds the complete UTF-8 byte count and propagates native binding failures. Whole-original Apple SQLite/Zstd component baseline1/9, fixed9/9, identical nine cases: English/Hebrew NUL suffixes, genuine compressed input, ordinary text and actual SQLITE_TOOBIG rollback/metadata. Two production hunks only; original read-recovery suite was not replayed. Existing indexes need the original rebuild route; no automatic migration or app/corpus acceptance claimed. First TestFlight candidate remains unchanged. See docs/hq-integration/20261208-archive-fts-text-binding/HANDOFF.md.
+
+
+## 2026-12-09 — required next-wave FTS deletion rollback
+
+Original archive_fts deletion errors must propagate before replacing archive_index. Genuine SQLite3.54 authorizer refusal and old contentless FTS5 schema both reproduced durable orphan tokens/current metadata; original1/5, one-byte correction5/5, including WAL reopen/outer rollback/retry. Branch otz/archive-fts-delete-05536079 includes prior2b488/5cb6 fixes. First5b scope retained by coordinated decision; original legacy fallback remains and new protected-source attestation/full acceptance are required. See docs/hq-integration/20261209-archive-fts-delete-recovery/HANDOFF.md.
