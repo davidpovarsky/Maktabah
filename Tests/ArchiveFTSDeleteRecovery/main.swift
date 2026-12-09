@@ -140,11 +140,14 @@ private final class Fixture {
             [String(Self.freshRow), "7", "10", "1", "2"],
             [String(Self.otherRow), "8", "90", "900", "9"]
         ]
-        return index == exactIndex
-            && (try rows("SELECT rowid FROM archive_fts WHERE archive_fts MATCH 'retained';")).isEmpty
-            && (try rows("SELECT rowid FROM archive_fts WHERE archive_fts MATCH 'fresh';")) == [[String(Self.freshRow)]]
-            && (try rows("SELECT rowid FROM archive_fts WHERE archive_fts MATCH 'unrelated';")) == [[String(Self.otherRow)]]
-            && (try rows("SELECT value FROM metadata WHERE key='fts_version';")) == [[String(AppConfig.currentFtsVersion)]]
+        let retained = try rows("SELECT rowid FROM archive_fts WHERE archive_fts MATCH 'retained';")
+        let fresh = try rows("SELECT rowid FROM archive_fts WHERE archive_fts MATCH 'fresh';")
+        let other = try rows("SELECT rowid FROM archive_fts WHERE archive_fts MATCH 'unrelated';")
+        let metadata = try rows("SELECT value FROM metadata WHERE key='fts_version';")
+        return index == exactIndex && retained.isEmpty
+            && fresh == [[String(Self.freshRow)]]
+            && other == [[String(Self.otherRow)]]
+            && metadata == [[String(AppConfig.currentFtsVersion)]]
     }
 }
 
