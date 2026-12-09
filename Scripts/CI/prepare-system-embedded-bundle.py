@@ -22,7 +22,7 @@ import tempfile
 
 UPSTREAM = "Vendor/SefariaMobile/Upstream"
 INTEGRATION = "Vendor/SefariaMobile/Integration"
-PIN = "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f"
+PIN = "1e7db4c9ce517c89fbae294c4ce299b9822f2bdc"
 SCHEMA = "maktabah.system-embedded-bundle/1"
 SCRIPT = "Scripts/CI/prepare-system-embedded-bundle.py"
 CONTRACT_PATHS = [

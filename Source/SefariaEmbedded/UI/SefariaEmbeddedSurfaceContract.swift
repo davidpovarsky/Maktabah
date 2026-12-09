@@ -36,7 +36,7 @@ struct SefariaEmbeddedSurfaceProof: Codable, Equatable, Sendable {
 
     func matches(_ identity: SefariaEmbeddedSurfaceIdentity, nonce expectedNonce: UUID) -> Bool {
         identity.valid && contract == "chavrusa.original-rn-surface.v1" && component == "ReaderApp"
-            && upstreamSHA == "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f"
+            && upstreamSHA == "1e7db4c9ce517c89fbae294c4ce299b9822f2bdc"
             && surfaceID == identity.id && mountID == identity.mountID
             && sceneID == identity.sceneID && epoch == identity.epoch && nonce == expectedNonce
             && layout.revision > 0 && layout.width.isFinite && layout.height.isFinite
