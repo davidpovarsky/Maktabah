@@ -48,7 +48,97 @@ def comparable_pod_sources(route)
   end
 end
 
+
+def comparable_pod_projection(variant, source_root, require_static_owner)
+  route = variant.fetch('shared_pod_link_route')
+  projection = route.reject { |key, _| key == 'pod_source_contracts' }
+  field = 'original_expo_static_ownership'
+  unless route.key?(field)
+    raise 'Missing original static ownership for the active Podfile' if require_static_owner
+    return projection
+  end
+  proof = route.fetch(field)
+  expected_keys = ['schema', 'module', 'platform', 'admissionPath', 'admissionSHA256',
+                   'owner', 'ownerBinary', 'staticBinary', 'publicSymbols', 'nativeBuildAcceptance']
+  raise 'Invalid original static ownership proof' unless proof.is_a?(Hash) &&
+    proof.keys.sort == expected_keys.sort &&
+    proof.fetch('schema') == 'otzaria.original-expo-static-owner/1' &&
+    proof.fetch('module') == 'ExpoAsset' && proof.fetch('owner') == 'AnytypeOriginalEditor.framework' &&
+    proof.fetch('nativeBuildAcceptance') == false
+  symbols = proof.fetch('publicSymbols')
+  raise 'Invalid original static Asset ABI' unless symbols.is_a?(Array) &&
+    symbols.all? { |symbol| symbol.is_a?(String) && symbol.start_with?('_$s9ExpoAsset', '_$S9ExpoAsset') } &&
+    symbols == symbols.uniq.sort && symbols.include?('_$s9ExpoAsset0B6ModuleCMa')
+  ['evidence', 'distribution_root'].each do |key|
+    path = variant.fetch(key)
+    raise 'Unsafe original static ownership variant path' unless path.is_a?(String) &&
+      path.match?(%r{\Abuild/[A-Za-z0-9_./+-]+\z}) && !path.split('/').include?('..')
+  end
+  raise 'Invalid original variant receipt digest' unless
+    variant.fetch('receipt_sha256').match?(/\A[a-f0-9]{64}\z/)
+  receipt_path = File.join(source_root, variant.fetch('evidence'), 'distribution-admission.json')
+  raise 'Original variant admission receipt changed' unless
+    Digest::SHA256.file(receipt_path).hexdigest == variant.fetch('receipt_sha256')
+  admitted = JSON.parse(File.read(receipt_path))
+  expected_schema = case variant.fetch('configuration')
+                    when 'Debug' then 3
+                    when 'Release' then 'otzaria.original-editor.production-admission/1'
+                    else raise 'Unreviewed original static ownership configuration'
+                    end
+  raise 'Original static ownership is not bound to this variant receipt' unless
+    admitted.fetch('schema') == expected_schema && admitted.fetch('source_sha') == variant.fetch('source_sha') &&
+    admitted.fetch('distribution_root') == variant.fetch('distribution_root') &&
+    admitted.fetch('dynamic_frameworks') == variant.fetch('dynamic_frameworks') &&
+    admitted.fetch('shared_pod_link_route') == route &&
+    admitted.fetch('shared_host_sources').fetch(field) == proof
+  admission_path = admitted.fetch('admission_path')
+  raise 'Unsafe original variant admission source' unless
+    admission_path.match?(%r{\AScripts/CI/[A-Za-z0-9_.+-]+\.json\z})
+  admission_file = File.join(source_root, admission_path)
+  raise 'Original variant admission source changed' unless
+    Digest::SHA256.file(admission_file).hexdigest == admitted.fetch('admission_sha256')
+  input = JSON.parse(File.read(admission_file))
+  raise 'Static ownership borrowed another configuration or platform' unless
+    proof.fetch('admissionPath') == admission_path &&
+    proof.fetch('admissionSHA256') == admitted.fetch('admission_sha256') &&
+    proof.fetch('platform') == variant.fetch('platform') &&
+    input.fetch('configuration', 'Debug') == variant.fetch('configuration') &&
+    input.fetch('platform', 'iphonesimulator') == variant.fetch('platform') &&
+    input.fetch('source_sha') == variant.fetch('source_sha') &&
+    input.fetch('distribution_root') == variant.fetch('distribution_root')
+  names = variant.fetch('dynamic_frameworks')
+  raise 'Original static framework ownership changed' unless
+    names.include?('AnytypeOriginalEditor.framework') &&
+    (names & ['ExpoUI.framework', 'ExpoAsset.framework']).empty?
+  {'ownerBinary' => 'AnytypeOriginalEditor', 'staticBinary' => 'ExpoAsset'}.each do |field_name, module_name|
+    record = proof.fetch(field_name)
+    binary = File.realpath(File.join(source_root, variant.fetch('distribution_root'),
+                                    'Frameworks', module_name + '.framework', module_name))
+    raise 'Original static ownership binary witness changed' unless record.is_a?(Hash) &&
+      record.keys.sort == ['bytes', 'path', 'sha256'] && record.fetch('path') == binary &&
+      File.file?(binary) && !File.symlink?(binary) &&
+      File.size(binary) == record.fetch('bytes') && Digest::SHA256.file(binary).hexdigest == record.fetch('sha256')
+  end
+  # These witnesses are now bound to their own authenticated, physical variant.
+  # The common projection still compares every ABI and source/link/Swift field.
+  projection[field] = proof.reject do |key, _|
+    ['admissionPath', 'admissionSHA256', 'platform', 'ownerBinary', 'staticBinary'].include?(key)
+  end
+  projection
+end
+
 release_variants = plan.fetch('release_variants', {})
+variant_pod_projections = {}
+variant_static_ownership = {}
+if shared
+  podfile = File.join(source_root, 'Podfile')
+  require_static_owner = File.file?(podfile) && File.binread(podfile).include?('MaktabahOriginalExpoPods.configure!(__dir__)')
+  ({'debug-simulator' => plan}.merge(release_variants)).each do |name, variant|
+    variant_pod_projections[name] = comparable_pod_projection(variant, source_root, require_static_owner)
+    proof = variant.fetch('shared_pod_link_route')['original_expo_static_ownership']
+    variant_static_ownership[name] = proof if proof
+  end
+end
 release_config = nil
 release_pod_path = nil
 release_pod_before = nil
@@ -76,12 +166,13 @@ unless release_variants.empty?
   end
   sim_route = release_variants.fetch('release-simulator').fetch('shared_pod_link_route')
   device_route = release_variants.fetch('release-device').fetch('shared_pod_link_route')
-  sim_projection = sim_route.reject { |key, _| key == 'pod_source_contracts' }
-  device_projection = device_route.reject { |key, _| key == 'pod_source_contracts' }
+  sim_projection = variant_pod_projections.fetch('release-simulator')
+  device_projection = variant_pod_projections.fetch('release-device')
   shared_pod_sources = comparable_pod_sources(sim_route)
   raise 'Release platforms do not share exact Pod sources/link projection' unless sim_projection == device_projection &&
     shared_pod_sources == comparable_pod_sources(device_route) &&
-    shared_pod_sources == comparable_pod_sources(plan.fetch('shared_pod_link_route'))
+    shared_pod_sources == comparable_pod_sources(plan.fetch('shared_pod_link_route')) &&
+    sim_projection['original_expo_static_ownership'] == variant_pod_projections.fetch('debug-simulator')['original_expo_static_ownership']
   path = 'Pods/Target Support Files/Pods-Maktabah-iOS/Pods-Maktabah-iOS.release.xcconfig'
   raise 'Unreviewed Release Pod configuration' unless sim_route.fetch('path') == path
   release_pod_path = File.join(source_root, path)
@@ -385,6 +476,7 @@ begin
     'reused_shared_link_ids' => shared_build_file_ids,
     'preserved_shared_product_owners' => preserved_shared_product_owners,
     'actual_pod_source_membership' => pod_source_proof,
+    'original_expo_static_ownership_by_variant' => variant_static_ownership,
     'generated_debug_pod_configuration' => shared ? {
       'path' => plan.fetch('shared_pod_link_route').fetch('path'),
       'before_sha256' => Digest::SHA256.hexdigest(pod_projection_before),
