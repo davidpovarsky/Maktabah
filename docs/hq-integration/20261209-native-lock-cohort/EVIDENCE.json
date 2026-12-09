@@ -1,0 +1,423 @@
+{
+  "base": "e6353bd93b211d01940aa82354f3666b10ce4b7d",
+  "compiler_or_simulator_used": false,
+  "native_acceptance": false,
+  "prepared_root_mutated": false,
+  "receipts": {
+    "INPUTS.json": {
+      "bytes": 1131,
+      "content": {
+        "at": "2026-12-09T17:58:34.164275+00:00",
+        "base": "e6353bd93b211d01940aa82354f3666b10ce4b7d",
+        "branch": "otz/native-lock-cohort-05536079",
+        "free_bytes": 30180536320,
+        "prepared_root_modified": false,
+        "records": {
+          "new_lock": {
+            "bytes": 853748,
+            "path": "/Users/m1/builds/otz-native-lock-cohort-05536079/evidence/inputs/new-package-lock-1e7db4c9.json",
+            "sha256": "c9b941a7586191bc25a172b8033816928a3d010cec7e94ec3c0613e938b76cc4"
+          },
+          "old_gzip": {
+            "bytes": 191700,
+            "path": "/Users/m1/builds/otz-native-lock-cohort-05536079/source/Scripts/CI/fixtures/sefaria-native-lock-cb649ccd.json.gz",
+            "sha256": "a18293fc92249d46eef378a22d3bfe8eecb9b44090ce0308bd5d7cfa80d38bf7"
+          },
+          "proof": {
+            "bytes": 76945,
+            "path": "/Users/m1/builds/otz-native-lock-cohort-05536079/source/Scripts/CI/reviewed-sefaria-native-lock-equivalence.inputs.json",
+            "sha256": "d69740997fa27893192450dc48a9c916b2fd6e26876ab65eafb84096b54fd1ec"
+          }
+        },
+        "source": "/Users/m1/builds/otz-native-lock-cohort-05536079/source",
+        "status": "OWNED_SOURCE_AND_AUTHENTIC_LOCK_INPUTS_READY"
+      },
+      "path": "/Users/m1/builds/otz-native-lock-cohort-05536079/evidence/INPUTS.json",
+      "sha256": "a9d32b7247168ddec04b5403f2ee9b935b89ae254492493eeb0ad2031cc40da9"
+    },
+    "INVERSE.json": {
+      "bytes": 1843,
+      "content": {
+        "all_other_tracked_paths_unchanged_before_docs": true,
+        "at": "2026-12-09T18:18:59.008938+00:00",
+        "base": "e6353bd93b211d01940aa82354f3666b10ce4b7d",
+        "helpers": {
+          "Scripts/CI/system-extension-auth-pods.rb": {
+            "candidate_sha256": "2e434d83987458aed35d4f4d665e6dcb2fd25787abc489b6552085545469d061",
+            "inverse_entire_file_equal": true,
+            "original_sha256": "c109315ecb03b6799ba310c8698084f34dd6bd63d179c36d82f8914de84efd09"
+          },
+          "Scripts/CI/system-extension-native-sources.rb": {
+            "candidate_sha256": "3006da66d49062e52abb394bf65e7080a22b336aad5cbe0a67855456828e24ee",
+            "inverse_entire_file_equal": true,
+            "original_sha256": "68467a79b22a5b36e23b8499ac2b93c1ebf595739aa6bbb2650f5bb79df68d06"
+          }
+        },
+        "original_profile_input_paths_required": [
+          "Scripts/CI/system-extension-native-lock.rb",
+          "Scripts/CI/reviewed-sefaria-native-lock-equivalence.inputs.json",
+          "Scripts/CI/fixtures/sefaria-native-lock-cb649ccd.json.gz"
+        ],
+        "source_sha256": {
+          "Scripts/CI/fixtures/sefaria-native-lock-cb649ccd.json.gz": "a18293fc92249d46eef378a22d3bfe8eecb9b44090ce0308bd5d7cfa80d38bf7",
+          "Scripts/CI/reviewed-sefaria-native-lock-equivalence.inputs.json": "d69740997fa27893192450dc48a9c916b2fd6e26876ab65eafb84096b54fd1ec",
+          "Scripts/CI/system-extension-auth-pods.rb": "2e434d83987458aed35d4f4d665e6dcb2fd25787abc489b6552085545469d061",
+          "Scripts/CI/system-extension-native-lock.rb": "3c4bfd029fb8ea4312f1eff573f2aae1ce41da3f9ae2ea07eaa8967fad91f3fe",
+          "Scripts/CI/system-extension-native-sources.rb": "3006da66d49062e52abb394bf65e7080a22b336aad5cbe0a67855456828e24ee",
+          "Scripts/CI/test_system_extension_native_lock.rb": "a8ded44c7407489cfd570b602f4c34f3fcf95d39473aafd8e3765f05e2fc14f8"
+        },
+        "status": "ORIGINAL_HELPER_PREDICATES_INVERSE_EXACT",
+        "vendor_diff_empty": true
+      },
+      "path": "/Users/m1/builds/otz-native-lock-cohort-05536079/evidence/INVERSE.json",
+      "sha256": "9fa8b231ec999a0770a460adce5673f4c0b13b3ee423bdf07c7799a61f324f06"
+    },
+    "controls01/SETUP.json": {
+      "bytes": 1579,
+      "content": {
+        "adapter_sha256": "3c4bfd029fb8ea4312f1eff573f2aae1ce41da3f9ae2ea07eaa8967fad91f3fe",
+        "at": "2026-12-09T18:08:08.373190+00:00",
+        "fixture": "/Users/m1/builds/otz-native-lock-cohort-05536079/evidence/controls01/fixture",
+        "free_bytes": 27768381440,
+        "native_app_or_compiler_executed": false,
+        "original_old_admissions": {
+          "candidate-old": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "{\"status\":\"ORIGINAL_NATIVE_AND_AUTH_ADMISSIONS_PASS\",\"native_keys\":[\"root\",\"manifestSHA256\",\"supportingFiles\",\"entries\"],\"auth_keys\":[\"root\",\"manifestSHA256\",\"package\",\"packageRaw\",\"originalIOSFiles\",\"podspec\",\"source\",\"overlay\",\"output\"]}\n"
+          },
+          "unmodified-old": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "{\"status\":\"ORIGINAL_NATIVE_AND_AUTH_ADMISSIONS_PASS\",\"native_keys\":[\"root\",\"manifestSHA256\",\"supportingFiles\",\"entries\"],\"auth_keys\":[\"root\",\"manifestSHA256\",\"package\",\"packageRaw\",\"originalIOSFiles\",\"podspec\",\"source\",\"overlay\",\"output\"]}\n"
+          }
+        },
+        "prepared_root_modified": false,
+        "ruby": "/opt/homebrew/Cellar/ruby@3.3/3.3.14/bin/ruby",
+        "status": "GENUINE_SOURCE_FIXTURE_AND_ORIGINAL_PAIR_READY",
+        "syntax": {
+          "system-extension-auth-pods.rb": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "Syntax OK\n"
+          },
+          "system-extension-native-lock.rb": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "Syntax OK\n"
+          },
+          "system-extension-native-sources.rb": {
+            "exit": 0,
+            "stderr": "",
+            "stdout": "Syntax OK\n"
+          }
+        }
+      },
+      "path": "/Users/m1/builds/otz-native-lock-cohort-05536079/evidence/controls01/SETUP.json",
+      "sha256": "7f5ad6b2d346d95929b5ca04db763614221d7335c03ec37706e41c19911120b6"
+    },
+    "controls01/run01/EXECUTION.json": {
+      "bytes": 3630,
+      "content": {
+        "adapter_sha256": "3c4bfd029fb8ea4312f1eff573f2aae1ce41da3f9ae2ea07eaa8967fad91f3fe",
+        "exit": 0,
+        "finished": "2026-12-09T18:16:45.355529+00:00",
+        "free_bytes": 25336430592,
+        "result": {
+          "cases": [
+            {
+              "case": "unchanged actual old native admission",
+              "status": "PASS"
+            },
+            {
+              "case": "unchanged actual old auth admission",
+              "status": "PASS"
+            },
+            {
+              "case": "original unadapted consumers refuse genuine successor",
+              "status": "PASS"
+            },
+            {
+              "case": "exact original successor native admission",
+              "status": "PASS"
+            },
+            {
+              "case": "exact original successor auth admission",
+              "status": "PASS"
+            },
+            {
+              "case": "complete1737 rows and240 native entries validate",
+              "status": "PASS"
+            },
+            {
+              "case": "arbitrary alternate native manifest lock refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "unreviewed lock whitespace refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "rehashed arbitrary sanitizer closure refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "changed equivalence receipt refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "changed baseline archive refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "proof symlink refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "baseline symlink refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "lock symlink refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "old lock cannot downgrade current main gitlink",
+              "status": "PASS"
+            },
+            {
+              "case": "wrong main gitlink refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "dirty actual package json refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "unrelated dependency row refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "unreviewed root dependency field refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "whole lock metadata refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "missing unrelated row refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "missing native proof member refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "duplicated native proof member refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "altered full native entry checksum refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "same fabricated native row on both sides refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "changed whitelist refuses",
+              "status": "PASS"
+            },
+            {
+              "case": "refusal harness rejects a nonthrowing block",
+              "status": "PASS"
+            },
+            {
+              "case": "final exact native and auth admissions remain repeatable",
+              "status": "PASS"
+            }
+          ],
+          "count": 28,
+          "failed": 0,
+          "finished": "2026-12-09T18:16:45.349459Z",
+          "full_app_acceptance": false,
+          "native_compilation_performed": false,
+          "passed": 28,
+          "started": "2026-12-09T18:16:44.238570Z",
+          "status": "ORIGINAL_NATIVE_LOCK_CONTROLS_PASS"
+        },
+        "result_path": "/Users/m1/builds/otz-native-lock-cohort-05536079/evidence/controls01/run01/RESULT.json",
+        "result_sha256": "ea6ff3855ebd1977f8f5379f198349a44919b4d2a821b2df5ad45e2e6634c4d0",
+        "started": "2026-12-09T18:16:43.605715+00:00",
+        "stderr": "",
+        "stdout_tail": null,
+        "test_sha256": "a8ded44c7407489cfd570b602f4c34f3fcf95d39473aafd8e3765f05e2fc14f8"
+      },
+      "path": "/Users/m1/builds/otz-native-lock-cohort-05536079/evidence/controls01/run01/EXECUTION.json",
+      "sha256": "6cc75c6771f8cfb63addb0a9fabc3b13a365288bf3dfdc0b14a0119c8ac590d9"
+    },
+    "controls01/run01/RESULT.json": {
+      "bytes": 2821,
+      "content": {
+        "cases": [
+          {
+            "case": "unchanged actual old native admission",
+            "status": "PASS"
+          },
+          {
+            "case": "unchanged actual old auth admission",
+            "status": "PASS"
+          },
+          {
+            "case": "original unadapted consumers refuse genuine successor",
+            "status": "PASS"
+          },
+          {
+            "case": "exact original successor native admission",
+            "status": "PASS"
+          },
+          {
+            "case": "exact original successor auth admission",
+            "status": "PASS"
+          },
+          {
+            "case": "complete1737 rows and240 native entries validate",
+            "status": "PASS"
+          },
+          {
+            "case": "arbitrary alternate native manifest lock refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "unreviewed lock whitespace refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "rehashed arbitrary sanitizer closure refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "changed equivalence receipt refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "changed baseline archive refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "proof symlink refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "baseline symlink refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "lock symlink refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "old lock cannot downgrade current main gitlink",
+            "status": "PASS"
+          },
+          {
+            "case": "wrong main gitlink refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "dirty actual package json refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "unrelated dependency row refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "unreviewed root dependency field refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "whole lock metadata refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "missing unrelated row refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "missing native proof member refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "duplicated native proof member refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "altered full native entry checksum refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "same fabricated native row on both sides refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "changed whitelist refuses",
+            "status": "PASS"
+          },
+          {
+            "case": "refusal harness rejects a nonthrowing block",
+            "status": "PASS"
+          },
+          {
+            "case": "final exact native and auth admissions remain repeatable",
+            "status": "PASS"
+          }
+        ],
+        "count": 28,
+        "failed": 0,
+        "finished": "2026-12-09T18:16:45.349459Z",
+        "full_app_acceptance": false,
+        "native_compilation_performed": false,
+        "passed": 28,
+        "started": "2026-12-09T18:16:44.238570Z",
+        "status": "ORIGINAL_NATIVE_LOCK_CONTROLS_PASS"
+      },
+      "path": "/Users/m1/builds/otz-native-lock-cohort-05536079/evidence/controls01/run01/RESULT.json",
+      "sha256": "ea6ff3855ebd1977f8f5379f198349a44919b4d2a821b2df5ad45e2e6634c4d0"
+    },
+    "controls01/run01/stderr.log": {
+      "bytes": 0,
+      "path": "/Users/m1/builds/otz-native-lock-cohort-05536079/evidence/controls01/run01/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    "controls01/run01/stdout.log": {
+      "bytes": 2053,
+      "path": "/Users/m1/builds/otz-native-lock-cohort-05536079/evidence/controls01/run01/stdout.log",
+      "sha256": "0b3d856348de3554ea0b6d54cb0564367e8ee6facaa5cf55f88ba50ccb0223c4",
+      "text": "{\"status\":\"ORIGINAL_NATIVE_LOCK_CONTROLS_PASS\",\"started\":\"2026-12-09T18:16:44.238570Z\",\"finished\":\"2026-12-09T18:16:45.349459Z\",\"count\":28,\"passed\":28,\"failed\":0,\"cases\":[{\"case\":\"unchanged actual old native admission\",\"status\":\"PASS\"},{\"case\":\"unchanged actual old auth admission\",\"status\":\"PASS\"},{\"case\":\"original unadapted consumers refuse genuine successor\",\"status\":\"PASS\"},{\"case\":\"exact original successor native admission\",\"status\":\"PASS\"},{\"case\":\"exact original successor auth admission\",\"status\":\"PASS\"},{\"case\":\"complete1737 rows and240 native entries validate\",\"status\":\"PASS\"},{\"case\":\"arbitrary alternate native manifest lock refuses\",\"status\":\"PASS\"},{\"case\":\"unreviewed lock whitespace refuses\",\"status\":\"PASS\"},{\"case\":\"rehashed arbitrary sanitizer closure refuses\",\"status\":\"PASS\"},{\"case\":\"changed equivalence receipt refuses\",\"status\":\"PASS\"},{\"case\":\"changed baseline archive refuses\",\"status\":\"PASS\"},{\"case\":\"proof symlink refuses\",\"status\":\"PASS\"},{\"case\":\"baseline symlink refuses\",\"status\":\"PASS\"},{\"case\":\"lock symlink refuses\",\"status\":\"PASS\"},{\"case\":\"old lock cannot downgrade current main gitlink\",\"status\":\"PASS\"},{\"case\":\"wrong main gitlink refuses\",\"status\":\"PASS\"},{\"case\":\"dirty actual package json refuses\",\"status\":\"PASS\"},{\"case\":\"unrelated dependency row refuses\",\"status\":\"PASS\"},{\"case\":\"unreviewed root dependency field refuses\",\"status\":\"PASS\"},{\"case\":\"whole lock metadata refuses\",\"status\":\"PASS\"},{\"case\":\"missing unrelated row refuses\",\"status\":\"PASS\"},{\"case\":\"missing native proof member refuses\",\"status\":\"PASS\"},{\"case\":\"duplicated native proof member refuses\",\"status\":\"PASS\"},{\"case\":\"altered full native entry checksum refuses\",\"status\":\"PASS\"},{\"case\":\"same fabricated native row on both sides refuses\",\"status\":\"PASS\"},{\"case\":\"changed whitelist refuses\",\"status\":\"PASS\"},{\"case\":\"refusal harness rejects a nonthrowing block\",\"status\":\"PASS\"},{\"case\":\"final exact native and auth admissions remain repeatable\",\"status\":\"PASS\"}],\"full_app_acceptance\":false,\"native_compilation_performed\":false}\n"
+    },
+    "controls01/run01/unadapted-successor.stderr": {
+      "bytes": 0,
+      "path": "/Users/m1/builds/otz-native-lock-cohort-05536079/evidence/controls01/run01/unadapted-successor.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": ""
+    },
+    "controls01/run01/unadapted-successor.stdout": {
+      "bytes": 153,
+      "path": "/Users/m1/builds/otz-native-lock-cohort-05536079/evidence/controls01/run01/unadapted-successor.stdout",
+      "sha256": "e24a6f909ba17107d4cf77fd8ea44dda3bf8227b423bb95aeb5b70c9dc902f37",
+      "text": "{\"native\":{\"accepted\":false,\"error\":\"Original JavaScript dependency lock changed\"},\"auth\":{\"accepted\":false,\"error\":\"Original dependency lock changed\"}}\n"
+    }
+  },
+  "source_sha256": {
+    "Scripts/CI/fixtures/sefaria-native-lock-cb649ccd.json.gz": "a18293fc92249d46eef378a22d3bfe8eecb9b44090ce0308bd5d7cfa80d38bf7",
+    "Scripts/CI/reviewed-sefaria-native-lock-equivalence.inputs.json": "d69740997fa27893192450dc48a9c916b2fd6e26876ab65eafb84096b54fd1ec",
+    "Scripts/CI/system-extension-auth-pods.rb": "2e434d83987458aed35d4f4d665e6dcb2fd25787abc489b6552085545469d061",
+    "Scripts/CI/system-extension-native-lock.rb": "3c4bfd029fb8ea4312f1eff573f2aae1ce41da3f9ae2ea07eaa8967fad91f3fe",
+    "Scripts/CI/system-extension-native-sources.rb": "3006da66d49062e52abb394bf65e7080a22b336aad5cbe0a67855456828e24ee",
+    "Scripts/CI/test_system_extension_native_lock.rb": "a8ded44c7407489cfd570b602f4c34f3fcf95d39473aafd8e3765f05e2fc14f8"
+  },
+  "status": "COMPONENT_ADMISSIONS_QUALIFIED_NATIVE_APP_OPEN"
+}
