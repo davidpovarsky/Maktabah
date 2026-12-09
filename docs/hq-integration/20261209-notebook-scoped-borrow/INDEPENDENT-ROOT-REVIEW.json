@@ -1,0 +1,30 @@
+{
+  "at": "2026-12-09T12:50:41.782351+00:00",
+  "reviewer": "root/conv-05536079ea71494bb9862d9f36d2bbcd",
+  "source": "453ff50c2dd4ca4f16291128907d617da3cb274b",
+  "path": "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaNotebookUnifiedDocuments.swift",
+  "source_sha256": "fdae4e86f12df8e87eedbee507a6e18d88aa676b0d02b8e225a921b981d4da31",
+  "status": "SOURCE_REVIEW_ACCEPTED_FOR_NEXT_WAVE",
+  "blocking_findings": [],
+  "reviewed": [
+    "Complete application delta and source",
+    "Original scoped workspace performEditorOperation/register/revoke/drain contract",
+    "Original UI lifetime revoke-before-drain sequencing",
+    "Original NotebookEditorDocument Sendable value, capabilities and storage protocol",
+    "Actual archived RESULT23PASS88assertions with explicit boundary ports; no reexecution"
+  ],
+  "conclusions": [
+    "Original native service, journal, SDK adapter and Notebook projection storage remain within each fully awaited native operation",
+    "Read-only mode enforced in editorconfiguration, provider output and create/save pre-dispatch refusal",
+    "Source/head/receipt/logical identity guards before and after awaits; actual account and Space byte comparison retained",
+    "Synchronous native revocation removes published session and cancels only review calls; original native drain owns its operations, preventing recursive wait",
+    "Explicit retireAndWait joins review wrappers; independent reviews preserve original shared workspace"
+  ],
+  "required_remaining": [
+    "Original coherent new SDK artifact activation; current917570b6 artifact not claimed to export these newer APIs",
+    "Actual original annotation/window host must retain ReviewPresentation, mount optional session while current, and retire on owner change",
+    "Mounted Notebook native UI/storage/cross-application authority acceptance NOT_RUN",
+    "Original ledger shared authority remains fail-closed; this review does not authorize editing/migration or satisfy owner gate"
+  ],
+  "test_reuse": "Read existing actual23cases receipt only; no duplicate suite or native acceptance claim"
+}
