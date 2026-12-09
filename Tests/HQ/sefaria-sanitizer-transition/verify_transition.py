@@ -112,7 +112,7 @@ def main():
         for name, edit, expected in [
             ("refuse a different current Sefaria build pin", lambda x: x.update(after="0" * 40), "exact sanitizer source transition"),
             ("refuse changed original predecessor pin", lambda x: x["original_sefaria_build_transition"].update(after="0" * 40), "relabeled"),
-            ("refuse changed original resource proof", lambda x: x["original_sefaria_build_transition"]["resource_proof"].update(sha256="0" * 64), "relabeled"),
+            ("refuse changed original resource proof", lambda x: x["original_sefaria_build_transition"]["resource_proof"].update(sha256="0" * 64), "original resource contract"),
             ("refuse arbitrary new transition field", lambda x: x.update(waive_original=True), "exact sanitizer source transition"),
             ("refuse substituted current metadata resource", lambda x: x["resources"].update({next(iter(x["resources"])):{"size":1,"sha256":"0"*64}}), "relabeled"),
             ("refuse missing original predecessor transition", lambda x: x.pop("original_sefaria_build_transition"), "exact sanitizer source transition"),
