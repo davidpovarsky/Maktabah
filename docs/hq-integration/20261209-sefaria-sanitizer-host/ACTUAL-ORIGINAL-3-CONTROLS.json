@@ -1,0 +1,18 @@
+{
+  "at": "2026-12-09T18:01:53.051049+00:00",
+  "controller_change": "EXACT_OWNED_ROOT_LITERAL_ONLY",
+  "diagnostic_inverse_exact": true,
+  "executed_controller_sha256": "9e12d36a7ec8baa52584922a4c6951e9ad2901640aa70b5b763e73d65f819014",
+  "native_acceptance": false,
+  "original_controller_inverse_exact": true,
+  "original_external_controller_sha256": "5670fd93f84894dc3b7e74c057ff42af1e971a435618141a00235dfe57270f15",
+  "prior30_controls_sha256": "626bed9e68b130414cbea24098d23abdc579f6fa9532d20667af36e2a1f2078e",
+  "prior30_not_rerun_on_diagnostic_successor": true,
+  "returncode": 0,
+  "source": "19cabbf821af4ac74473298db904c05061f91b72",
+  "source_after_sha256": "557a895f46f1e16ee2f2ce3ea2a9e76b5a16f67cf4688d2f3a07b7e74443a248",
+  "source_before_sha256": "353f4f393b7a6eafe932d8ffe216f95caadc9d0fdb38ca47749beccc3e6665b9",
+  "source_change": "ONE_ORIGINAL_DIAGNOSTIC_STRING_ONLY_NO_PREDICATE_CHANGE",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "8ef3873ff7bb513df6c95a15de02a2ed4bd34e7b004968350b90e00473d50a1b"
+}

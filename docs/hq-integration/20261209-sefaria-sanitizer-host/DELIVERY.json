@@ -1,0 +1,35 @@
+{
+  "actual30_controls_source": "bb5476be6fa901940313202d71c4b9522b169fdd",
+  "actual30_controls_status": "PASS",
+  "actual30_refusals": 19,
+  "actual30_sha256": "626bed9e68b130414cbea24098d23abdc579f6fa9532d20667af36e2a1f2078e",
+  "archive": {
+    "bytes": 120954,
+    "path": "RAW-SOURCE-TRANSITION.tar.gz",
+    "sha256": "26ea6c892b11e74a1609bed8b5d556969db205106d03ea46a1334f472133deb1",
+    "verified_members": 42
+  },
+  "at": "2026-12-09T18:09:08.032350+00:00",
+  "component": "2a5e9705428e2e1da9a9af7059a697d57e56155e",
+  "component_parent": "5cf3521ad13dfd80679193f0d0174aa783a06dc2",
+  "current_vendor_entries": 219,
+  "exact_vendor_leaf_changes": 5,
+  "final_original3_controls_status": "PASS",
+  "historical_native15_and_study_proofs_unchanged": true,
+  "identity_only_blob_changes": 7,
+  "merge_required_for_original_component_ancestry": true,
+  "message_only_successor_inverse_exact": true,
+  "native_acceptance": false,
+  "new_app_build_required": true,
+  "new_metro_bundle_required": true,
+  "no30_rerun_on_final_diagnostic_successor": true,
+  "original_resources": 7,
+  "owner_peer_sha256": "a8399ada314cb0845ad0326cccb172c9328eb04f5f35476657995f3c0566313d",
+  "pending_separate_components": [
+    "original Ruby native lock successor adapter",
+    "current original Study recipe and selector"
+  ],
+  "scope": "SOURCE_TRANSITION_ONLY_NEW_ORIGINAL_NATIVE_ACCEPTANCE_REQUIRED",
+  "source": "19cabbf821af4ac74473298db904c05061f91b72",
+  "upstream_source": "1e7db4c9ce517c89fbae294c4ce299b9822f2bdc"
+}

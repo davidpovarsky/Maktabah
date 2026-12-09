@@ -1,0 +1,237 @@
+{
+  "actual_refusals": 19,
+  "cases": [
+    {
+      "detail": {
+        "error": null,
+        "error_type": null,
+        "observed_refusal": false,
+        "pass": false
+      },
+      "name": "refusal harness rejects a nonthrowing operation",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "name": "unchanged original native15 replay plus complete current inverse",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "name": "original current producer-scope verifier",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "name": "unchanged original build verifier receives exact historical projection",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "name": "all seven current original resources retain original contract",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "name": "current source observation carries exact retained native-test history",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "name": "original profile explicitly binds all three new source inputs",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "name": "unchanged original preparation controller records actual guard",
+      "pass": true
+    },
+    {
+      "error": "The exact sanitizer transition is absent from the current consumer plan",
+      "error_type": "RuntimeError",
+      "name": "refuse arbitrary current Vendor tree",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "error": "The exact sanitizer transition is absent from the current consumer plan",
+      "error_type": "RuntimeError",
+      "name": "refuse missing retained native-test history",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "error": "The exact sanitizer transition is absent from the current consumer plan",
+      "error_type": "RuntimeError",
+      "name": "refuse changed retained native-test assertion inventory",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "error": "The exact sanitizer transition is absent from the current consumer plan",
+      "error_type": "RuntimeError",
+      "name": "refuse relabeled sanitizer native acceptance",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "error": "The exact sanitizer transition is absent from the current consumer plan",
+      "error_type": "RuntimeError",
+      "name": "refuse unbound source transition review",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "error": "The build inputs do not carry the exact sanitizer source transition",
+      "error_type": "RuntimeError",
+      "name": "refuse a different current Sefaria build pin",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "error": "A prior original Sefaria transition or resource was relabeled",
+      "error_type": "RuntimeError",
+      "name": "refuse changed original predecessor pin",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "error": "Unreviewed current Sefaria source or original resource contract",
+      "error_type": "RuntimeError",
+      "name": "refuse changed original resource proof",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "error": "The build inputs do not carry the exact sanitizer source transition",
+      "error_type": "RuntimeError",
+      "name": "refuse arbitrary new transition field",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "error": "A prior original Sefaria transition or resource was relabeled",
+      "error_type": "RuntimeError",
+      "name": "refuse substituted current metadata resource",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "error": "The build inputs do not carry the exact sanitizer source transition",
+      "error_type": "RuntimeError",
+      "name": "refuse missing original predecessor transition",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "detail": null,
+      "name": "independent real Git fixture starts on exact accepted source",
+      "pass": true
+    },
+    {
+      "error": "Uncommitted admission input: Scripts/CI/reviewed_sefaria_sanitizer.py",
+      "error_type": "RuntimeError",
+      "name": "refuse an uncommitted new helper",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "error": "Uncommitted admission input: Scripts/CI/reviewed-sefaria-sanitizer.inputs.json",
+      "error_type": "RuntimeError",
+      "name": "refuse an uncommitted transition manifest",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "error": "Uncommitted admission input: Scripts/CI/reviewed_current_native15_vendor.py",
+      "error_type": "RuntimeError",
+      "name": "refuse an uncommitted dispatch helper",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "error": "Uncommitted admission input: Scripts/CI/reviewed-current-native15-vendor.inputs.json",
+      "error_type": "RuntimeError",
+      "name": "refuse an uncommitted historical descriptor",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "error": "A current identity pin changed beyond the single reviewed replacement: Source/SefariaEmbedded/UI/SefariaEmbeddedSurfaceContract.swift",
+      "error_type": "RuntimeError",
+      "name": "refuse a committed readiness predicate outside the identity-only inverse",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "error": "The exact sanitizer component ancestry or whole Vendor tree differs",
+      "error_type": "RuntimeError",
+      "name": "refuse an extra committed Vendor source change",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "error": "A historical native15 predicate changed outside the exact additive dispatch",
+      "error_type": "RuntimeError",
+      "name": "refuse a rewritten historical native15 predicate",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "error": "The exact sanitizer component ancestry or whole Vendor tree differs",
+      "error_type": "RuntimeError",
+      "name": "refuse source predating the real sanitizer component",
+      "observed_refusal": true,
+      "pass": true
+    },
+    {
+      "detail": null,
+      "name": "all negative controls restore the exact independent Git fixture",
+      "pass": true
+    },
+    {
+      "detail": null,
+      "name": "original source and inputs remained unchanged",
+      "pass": true
+    }
+  ],
+  "failed": 0,
+  "finished_at": "2026-12-09T18:00:03.777911+00:00",
+  "input_bindings": {
+    "Scripts/CI/current-sefaria-source-preparer.inputs.json": {
+      "bytes": 1086,
+      "sha256": "1b507dfde80a037e38ebd41d69efce2a394e35f63161491219770208ff133663"
+    },
+    "Scripts/CI/final_integration_source.py": {
+      "bytes": 78188,
+      "sha256": "e9159671d680f63c2e7ea8da03de3b8c8729271b83a04c47f8cef21930037aa1"
+    },
+    "Scripts/CI/prepare-current-sefaria-source.py": {
+      "bytes": 4557,
+      "sha256": "fa332cb0f427d5fcf124a4b318c7c1350f70aa87a20e0d098b352a1a5ac88c4f"
+    },
+    "Scripts/CI/reviewed-sefaria-sanitizer-resources.inputs.json": {
+      "bytes": 4099,
+      "sha256": "1393391e8ede32ba0c2aabcbd2a39625636b2f3c69950624a64e4111f4e14b0f"
+    },
+    "Scripts/CI/reviewed-sefaria-sanitizer.inputs.json": {
+      "bytes": 21042,
+      "sha256": "6960b650aa28ab847df520980711b7f869cec985d04720395ffc23cf3cc46ce0"
+    },
+    "Scripts/CI/reviewed_current_native15_vendor.py": {
+      "bytes": 36483,
+      "sha256": "b7b7a2ee99d717e04ae0aaa9924ed9450ca5ab685cc49408cb5993c0ef2c6e9e"
+    },
+    "Scripts/CI/reviewed_sefaria_sanitizer.py": {
+      "bytes": 19641,
+      "sha256": "353f4f393b7a6eafe932d8ffe216f95caadc9d0fdb38ca47749beccc3e6665b9"
+    }
+  },
+  "native_acceptance": false,
+  "passed": 30,
+  "scope": "ORIGINAL_SOURCE_REPLAY_AND_CLOSED_SANITIZER_REFUSAL_CONTROLS",
+  "source": "bb5476be6fa901940313202d71c4b9522b169fdd",
+  "started_at": "2026-12-09T17:59:28.073418+00:00",
+  "status": "PASS",
+  "total": 30
+}

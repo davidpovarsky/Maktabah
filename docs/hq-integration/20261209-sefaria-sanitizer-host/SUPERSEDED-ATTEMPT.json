@@ -1,0 +1,12 @@
+{
+  "corrected_component": "2a5e9705428e2e1da9a9af7059a697d57e56155e",
+  "first_release_unchanged": "5cf3521ad13dfd80679193f0d0174aa783a06dc2",
+  "new_study_evidence_owner": "sdk_completion",
+  "reason": "Study descriptor is historical executed cfef source/proof, not an active pin; exact old descriptor must remain. Parent review caught before intake. Actual original source controls01 passed only Vendor guard and confer no Study acceptance.",
+  "scope": "SUPERSEDED_ISOLATED_SOURCE_ATTEMPT_NOT_FIRST_RELEASE",
+  "sources": [
+    "6d1fe4de5676e1ec69752ae6561bf818c8b56f1b",
+    "037011d4a5571c38b776995c1f042a730171f146",
+    "64113a06ad0813120eda26e58998ac381ccd0a09"
+  ]
+}
