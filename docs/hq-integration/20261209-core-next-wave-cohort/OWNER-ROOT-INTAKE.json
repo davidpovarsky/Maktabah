@@ -1,0 +1,17 @@
+{
+  "at": "2026-12-09T14:52:10.716673+00:00",
+  "bytes": 163278,
+  "identity": "david_and_goldy\\david",
+  "last_signed": "2026-12-09T14:50:51Z",
+  "original_signing_finished_at": "2026-12-09T14:50:51.702429+00:00",
+  "original_signing_job": "job_a60322325275",
+  "path": "/Users/m1/builds/otz-full-recovery-05536079/owner-intake-core/OWNER_SIGNED_REGISTRY_CORE055.json",
+  "preparation_sha256": "68fd198f629bcd0242fb831f3f3748839d4621e0c0dbb1d88e8e9b686294c664",
+  "private_material_transferred": false,
+  "sha256": "c5dd34c82ad305e73d41c0d533b1a64c8ea73eb934a8186392bd48f61d6fe4e6",
+  "source": "3d4bcb4f36b470c507c5df3fbdfc5026bac0fc7d",
+  "status": "AUTHENTIC_PUBLIC_REGISTRY_TRANSFERRED_ORIGINAL_GATE_PENDING",
+  "verified_new_signed_count": 3,
+  "verified_reused_count": 118,
+  "wrapper_sha256": "45f27204b5b9b49f9df3e56b282326420b415c3a993963e4cba538b1c2f2eeba"
+}

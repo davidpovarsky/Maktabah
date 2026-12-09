@@ -1,0 +1,56 @@
+{
+  "scope": "NEXT_WAVE_COMPONENT_ACCEPTANCE_ONLY",
+  "base_source": "df9e95c65eacbbc01dd1370103bcc0c02cad6310",
+  "upstream_source": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "merge_base": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+  "before_result_sha256": "8384d72e4d17ef5907798db61065c90ea7c3c937f3cee94a449d471fce3ed30a",
+  "after_result_sha256": "62b30e2a1639fe3851a3d0ebccd7ba318c7a4f2b12d6f3634048608bf55c0503",
+  "baseline_job": "job_79c1ccbc6290",
+  "fixed_job": "job_8ed113ceafa1",
+  "before": {
+    "passed": 4,
+    "failed": 5
+  },
+  "after": {
+    "passed": 9,
+    "failed": 0
+  },
+  "production_changed": [
+    "Source/Core/Database/ArchiveDatabaseTools.swift"
+  ],
+  "before_production_sha256": "28fb6a4c4025db628c1efcffd908e52adcf45da367a98b19177662fc4ff507d7",
+  "after_production_sha256": "a3f75201033787d2a16998d3b2042cb3d1b54e3138008a02b3fa873c4289f5c3",
+  "unchanged_compiled_inputs": [
+    "Source/Core/Database/SQLiteDatabase.swift",
+    "Source/Core/Database/ZstdDecompressor.swift",
+    "Source/Core/Database/ZSTDContextWrapper.swift",
+    "Source/Core/Database/ZstdShim.swift",
+    "Source/Core/Configuration/AppLogger.swift",
+    "Source/Core/TextProcessing/String+Arabic.swift",
+    "Tests/ArchiveFTSReadRecovery/main.swift",
+    "Source/Core/TextProcessing/String+TextCleaning.swift",
+    "Source/Core/Configuration/AppConfig.swift"
+  ],
+  "runner_sha256": "38b56ffa88a0fea232c4a90269d93e526aa3b43c41a1f1825536c57b4cfa9c41",
+  "same_test_cases_and_toolchain": true,
+  "sqlite": "3.54.0",
+  "original_zstd": {
+    "bytes": 3970288,
+    "path": "/Users/m1/builds/otz-archive-fts-recovery-492f9042/build/fts-recovery-preparation/libzstd-original-1.5.7.a",
+    "sha256": "3a40f92afbff0a767a4300e59cee3836e2ae891f27502f33297e90d990c7f790"
+  },
+  "archive": {
+    "path": "docs/hq-integration/20261208-archive-fts-read-recovery/raw-native-evidence.zip",
+    "bytes": 89764,
+    "sha256": "70c874ce0a20f0370379615d2a79d0243b65c8a628aa6a0adf34b2d7c1ccd527"
+  },
+  "actual_compiler_invocations": 2,
+  "other_native_suites_replayed": 0,
+  "application_acceptance": "NOT_RUN",
+  "first_candidate_modified": false,
+  "retained_native_binaries": [
+    "/Users/m1/builds/otz-archive-fts-recovery-492f9042/build/fts-read-baseline01/fts-read-recovery-checks",
+    "/Users/m1/builds/otz-archive-fts-recovery-492f9042/build/fts-read-fixed01/fts-read-recovery-checks"
+  ],
+  "first_release": "Root-owned frozen candidate remains unchanged"
+}

@@ -1,0 +1,210 @@
+{
+  "baseline/RESULT.json": {
+    "bytes": 14854,
+    "sha256": "183e8d8af00d57714174b2a9aa973f4b122af885f7252b654bc7595ee00b7816"
+  },
+  "baseline/compile.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/compile.stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/fixtures/legacy_native_toobig_rolls_back.sqlite": {
+    "bytes": 53248,
+    "sha256": "c3157fec24a51fbe3bf8bc1530ec42f361d89d6c93ccc94ea6b73cf74da2f422"
+  },
+  "baseline/fixtures/legacy_original_zstd_after_nul.sqlite": {
+    "bytes": 49152,
+    "sha256": "1c4418b524a8db72420d3c6ea1553b4df5f377b8448593155b22003c0279a224"
+  },
+  "baseline/fixtures/legacy_repeated_nul_unicode.sqlite": {
+    "bytes": 49152,
+    "sha256": "e26dd005751595bfc563df48ceafd65cfa2b5d097d229050666bb4191f87bf0f"
+  },
+  "baseline/fixtures/legacy_text_after_nul.sqlite": {
+    "bytes": 49152,
+    "sha256": "b969910d5455bf73de9b0d702eaa4e5c9833a0dabfd2102918be0f95a3452236"
+  },
+  "baseline/fixtures/ordinary_text_unchanged.sqlite": {
+    "bytes": 53248,
+    "sha256": "5d1c0a738abc5b8c1a522fae2c7f0343d0e449259ccadee31617493d5b93e832"
+  },
+  "baseline/fixtures/unified_leading_nul.sqlite": {
+    "bytes": 53248,
+    "sha256": "e1560686af7cdbb3c73367a5620f4855930261cc00640e14c22349b10d8c7673"
+  },
+  "baseline/fixtures/unified_native_toobig_rolls_back.sqlite": {
+    "bytes": 57344,
+    "sha256": "a40eda4ff7381c060b63e7d5fc5ff433d3a7e4aacc33ac5c32d35000043e00ef"
+  },
+  "baseline/fixtures/unified_original_zstd_after_nul.sqlite": {
+    "bytes": 53248,
+    "sha256": "89dd5713378dfaff5cea4584839b59b821d836f2fa5ef39ad1399b240e33b94a"
+  },
+  "baseline/fixtures/unified_text_after_nul.sqlite": {
+    "bytes": 53248,
+    "sha256": "b09961e7dbfcca9dd839b8be96f49b2bf875d0476b1de2d7cc27238c6cf09efe"
+  },
+  "baseline/run.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/run.stdout.json": {
+    "bytes": 4821,
+    "sha256": "6c874ff6902932777e8291b150e0b4d6445b46e50e81a7218908809b536ab64e"
+  },
+  "baseline/sources/0-ArchiveDatabaseTools.swift": {
+    "bytes": 15992,
+    "sha256": "a3f75201033787d2a16998d3b2042cb3d1b54e3138008a02b3fa873c4289f5c3"
+  },
+  "baseline/sources/1-SQLiteDatabase.swift": {
+    "bytes": 30263,
+    "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+  },
+  "baseline/sources/2-ZstdDecompressor.swift": {
+    "bytes": 4845,
+    "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+  },
+  "baseline/sources/3-ZSTDContextWrapper.swift": {
+    "bytes": 335,
+    "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+  },
+  "baseline/sources/4-ZstdShim.swift": {
+    "bytes": 3213,
+    "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+  },
+  "baseline/sources/5-AppLogger.swift": {
+    "bytes": 1513,
+    "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+  },
+  "baseline/sources/6-String+Arabic.swift": {
+    "bytes": 12083,
+    "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+  },
+  "baseline/sources/7-main.swift": {
+    "bytes": 13298,
+    "sha256": "6736d641928c105ff11ab6768cdfa5c24835b4aaa6aed303b67efc104af11328"
+  },
+  "baseline/sources/OriginalFTSVersion.swift": {
+    "bytes": 61,
+    "sha256": "377139bf1b1249eb2823d870509685c3062303e54cedd4fcf2ce71bf2f6528ce"
+  },
+  "baseline/sources/OriginalStringCleaningMembers.swift": {
+    "bytes": 1861,
+    "sha256": "b15d7b1bbe0e031b2af1eeaf2a78d9bf963d7cd02520438750fe292f0f70b9d7"
+  },
+  "custody/FTS-TEXT-PATCH.json": {
+    "bytes": 482,
+    "sha256": "0f26bda3710da356c318be54faf073129cfded45fa9d6ff770fd8a37b4bc75b9"
+  },
+  "custody/OWNERSHIP-BEFORE.json": {
+    "bytes": 432,
+    "sha256": "5b0fb63ef26b9ded3c7d28f4dd117a050572f86191ef53a438d3e645b01b3ef0"
+  },
+  "custody/SENTINEL-JOBS.json": {
+    "bytes": 3215,
+    "sha256": "08da2246c17338b993e75c6bba7ec7329675c389ca8fa488adfefedc37ee51fd"
+  },
+  "fixed/RESULT.json": {
+    "bytes": 15349,
+    "sha256": "07fc5407bd9cfdf31a5980bd41be078f2466738087f94126810cc3995f6d7438"
+  },
+  "fixed/compile.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fixed/compile.stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fixed/fixtures/legacy_native_toobig_rolls_back.sqlite": {
+    "bytes": 45056,
+    "sha256": "6d4e128907089381c2de8acdfd273af48919f50ced4b28fae69a7562120e3604"
+  },
+  "fixed/fixtures/legacy_original_zstd_after_nul.sqlite": {
+    "bytes": 49152,
+    "sha256": "0071176a07400bf9f7823d9e43f8b76b271ef8f824f676ab5b042ad948068b19"
+  },
+  "fixed/fixtures/legacy_repeated_nul_unicode.sqlite": {
+    "bytes": 49152,
+    "sha256": "77c0c16a0a6821934250b2552b150ec18547bb83232856b9720ec051da3841fd"
+  },
+  "fixed/fixtures/legacy_text_after_nul.sqlite": {
+    "bytes": 49152,
+    "sha256": "2c6890a96444f6b673ae6d786e68d52918050387361c4dd87535ffae7e938bfc"
+  },
+  "fixed/fixtures/ordinary_text_unchanged.sqlite": {
+    "bytes": 53248,
+    "sha256": "5d1c0a738abc5b8c1a522fae2c7f0343d0e449259ccadee31617493d5b93e832"
+  },
+  "fixed/fixtures/unified_leading_nul.sqlite": {
+    "bytes": 53248,
+    "sha256": "a69f6d6f0c518afef80e4965b162939f160dccd4c7eb5e9152b9cbd64e27176e"
+  },
+  "fixed/fixtures/unified_native_toobig_rolls_back.sqlite": {
+    "bytes": 49152,
+    "sha256": "1bf63454ed4be3b249713fb6e14db4047e9aab90b0f4273ded822de3326ad901"
+  },
+  "fixed/fixtures/unified_original_zstd_after_nul.sqlite": {
+    "bytes": 53248,
+    "sha256": "bbed0db8fb136655024a211d80da0a9d2924ca8a3a05d770bd47fdae0299fa4b"
+  },
+  "fixed/fixtures/unified_text_after_nul.sqlite": {
+    "bytes": 53248,
+    "sha256": "a696e208abfef375aca2344734472ca32466ac7fbc9a10aece14339839e3aca8"
+  },
+  "fixed/run.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "fixed/run.stdout.json": {
+    "bytes": 5279,
+    "sha256": "0c6854f462284c4aabde6fdde0f416229440300a4b7f12fe7c3374236fb2dc8c"
+  },
+  "fixed/sources/0-ArchiveDatabaseTools.swift": {
+    "bytes": 16501,
+    "sha256": "44c3b52664c6a7caed8d0e760a2b38a3096096042d341c754e240768a5f2b3a8"
+  },
+  "fixed/sources/1-SQLiteDatabase.swift": {
+    "bytes": 30263,
+    "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+  },
+  "fixed/sources/2-ZstdDecompressor.swift": {
+    "bytes": 4845,
+    "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+  },
+  "fixed/sources/3-ZSTDContextWrapper.swift": {
+    "bytes": 335,
+    "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+  },
+  "fixed/sources/4-ZstdShim.swift": {
+    "bytes": 3213,
+    "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+  },
+  "fixed/sources/5-AppLogger.swift": {
+    "bytes": 1513,
+    "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+  },
+  "fixed/sources/6-String+Arabic.swift": {
+    "bytes": 12083,
+    "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+  },
+  "fixed/sources/7-main.swift": {
+    "bytes": 13298,
+    "sha256": "6736d641928c105ff11ab6768cdfa5c24835b4aaa6aed303b67efc104af11328"
+  },
+  "fixed/sources/OriginalFTSVersion.swift": {
+    "bytes": 61,
+    "sha256": "377139bf1b1249eb2823d870509685c3062303e54cedd4fcf2ce71bf2f6528ce"
+  },
+  "fixed/sources/OriginalStringCleaningMembers.swift": {
+    "bytes": 1861,
+    "sha256": "b15d7b1bbe0e031b2af1eeaf2a78d9bf963d7cd02520438750fe292f0f70b9d7"
+  },
+  "runner/run.py": {
+    "bytes": 8075,
+    "sha256": "f38c08b93d15b793d1e8028932764450eaee0fa383655b1bfc77da811798265e"
+  }
+}

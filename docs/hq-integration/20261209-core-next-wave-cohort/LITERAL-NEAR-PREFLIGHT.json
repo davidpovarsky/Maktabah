@@ -1,0 +1,31 @@
+{
+  "decision": "Use exact single original delivery commit; whole branch merge rejected before mutation because it also carries historical SQLite source/evidence ancestry",
+  "before": "354bced6bf91e417106ba00428fb68c86daa4860",
+  "delivery": "e09e9696e1c895dd8a336bce1384d2d057c7a5ee",
+  "rows": [
+    {
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "current_sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "delivery_parent_sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "equal": true
+    },
+    {
+      "path": "Tests/HQ/sqlite/SQLiteDatabaseTextBindingAcceptance.swift",
+      "current_sha256": "fb326c97ca6e5c9ee19c1213f96b6e014cc9059b5c89859a53c15a00e74d74e0",
+      "delivery_parent_sha256": "fb326c97ca6e5c9ee19c1213f96b6e014cc9059b5c89859a53c15a00e74d74e0",
+      "equal": true
+    },
+    {
+      "path": "tools/hq-sqlite-acceptance.py",
+      "current_sha256": "75d0cbff07d8690cc2d192b32da95e7d8d4684740fa0aec68d3e5b3cdb4c02dc",
+      "delivery_parent_sha256": "75d0cbff07d8690cc2d192b32da95e7d8d4684740fa0aec68d3e5b3cdb4c02dc",
+      "equal": true
+    },
+    {
+      "path": "Source/Core/SearchEngine/FtsQueryParser.swift",
+      "current_sha256": "d258becbeb7578a43319fa1df1dbdff927cd51882eec5c2ad656f539449774d3",
+      "delivery_parent_sha256": "d258becbeb7578a43319fa1df1dbdff927cd51882eec5c2ad656f539449774d3",
+      "equal": true
+    }
+  ]
+}

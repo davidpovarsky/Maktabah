@@ -1,0 +1,16 @@
+{
+  "app_or_sdk_build": false,
+  "at": "2026-12-08T17:54:27.511523+00:00",
+  "authorization": "Root assigned next reproducible original data/search correctness fix in isolated next-wave candidate.",
+  "base": "1664e991347ab81c3b468c3039eccb44581e2df7",
+  "branch": "otz/fts-literal-near-492f9042",
+  "classification": "UPSTREAM_OWNED",
+  "owner": "/root/rn_expo_producer",
+  "product": "Source/Core/SearchEngine/FtsQueryParser.swift",
+  "production_mutation_started": false,
+  "reason": "Ordinary literal NEAR is removed in shared parser and reader keywords. Real SQLite FTS5 regression first; preserve original grammar/stemmer.",
+  "source_closure": "Whole original parser, SearchMode and Arabic normalizer/stemmer; exact original LibrarySearchMode and removingHarakat declaration projection.",
+  "source_task": "1220546245946205",
+  "upstream": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "upstream_and_current_sha256": "d258becbeb7578a43319fa1df1dbdff927cd51882eec5c2ad656f539449774d3"
+}

@@ -1,0 +1,11 @@
+{
+  "status": "VERIFIED_OFFLOAD_AND_FRESH_RESTORE",
+  "source_commit": "6edf7f82c2c1696dd43e409274010aaea3f5e6d3",
+  "remote": "dev_archive_crypt:evidence/Maktabah/conv-05536079/fts-delete-recovery/raw-native-evidence.zip",
+  "bytes": 960030,
+  "sha256": "a6bee11e8ea8bf538a6e8191bd0ce3b942b9fc348b10ef6a281f7db58b267538",
+  "fresh_restore": "/Users/m1/builds/otz-archive-fts-delete-05536079/build/archive-custody02/fresh-restore.zip",
+  "local_source_retained": true,
+  "prior_quota_failure_retained": true,
+  "at": "2026-12-09T12:46:50.512948+00:00"
+}

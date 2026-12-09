@@ -1,0 +1,799 @@
+{
+  "scope": "COHERENT_NEXT_WAVE_COMPONENT_REGRESSION_ONLY",
+  "source": "6edf7f82c2c1696dd43e409274010aaea3f5e6d3",
+  "rows": [
+    {
+      "suite": "read-recovery",
+      "exit_code": 0,
+      "state": "PASS",
+      "result_sha256": "121ccc689f6774d36a549ae4603ce465f4b288c01a6c4da5d8c998ccd4010f77",
+      "native_result": {
+        "cases": [
+          {
+            "name": "complete_unified_text",
+            "passed": true,
+            "snapshot": {
+              "autocommit": 1,
+              "fresh": [
+                [
+                  "30064771073"
+                ],
+                [
+                  "30064771074"
+                ],
+                [
+                  "30064771075"
+                ],
+                [
+                  "30064771076"
+                ],
+                [
+                  "30064771077"
+                ]
+              ],
+              "index": [
+                [
+                  "30064771073",
+                  "7",
+                  "10",
+                  "1",
+                  "2"
+                ],
+                [
+                  "30064771074",
+                  "7",
+                  "20",
+                  "2",
+                  "2"
+                ],
+                [
+                  "30064771075",
+                  "7",
+                  "30",
+                  "3",
+                  "2"
+                ],
+                [
+                  "30064771076",
+                  "7",
+                  "40",
+                  "4",
+                  "2"
+                ],
+                [
+                  "30064771077",
+                  "7",
+                  "50",
+                  "5",
+                  "2"
+                ],
+                [
+                  "34359739268",
+                  "8",
+                  "90",
+                  "900",
+                  "9"
+                ]
+              ],
+              "journal": [
+                [
+                  "wal"
+                ]
+              ],
+              "metadata_tables": 1,
+              "retained": [],
+              "unrelated": [
+                [
+                  "34359739268"
+                ]
+              ]
+            },
+            "source_rows": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "version": 5
+          },
+          {
+            "name": "complete_unified_original_zstd",
+            "passed": true,
+            "snapshot": {
+              "autocommit": 1,
+              "fresh": [
+                [
+                  "30064771073"
+                ],
+                [
+                  "30064771074"
+                ],
+                [
+                  "30064771075"
+                ],
+                [
+                  "30064771076"
+                ],
+                [
+                  "30064771077"
+                ]
+              ],
+              "index": [
+                [
+                  "30064771073",
+                  "7",
+                  "10",
+                  "1",
+                  "2"
+                ],
+                [
+                  "30064771074",
+                  "7",
+                  "20",
+                  "2",
+                  "2"
+                ],
+                [
+                  "30064771075",
+                  "7",
+                  "30",
+                  "3",
+                  "2"
+                ],
+                [
+                  "30064771076",
+                  "7",
+                  "40",
+                  "4",
+                  "2"
+                ],
+                [
+                  "30064771077",
+                  "7",
+                  "50",
+                  "5",
+                  "2"
+                ],
+                [
+                  "34359739268",
+                  "8",
+                  "90",
+                  "900",
+                  "9"
+                ]
+              ],
+              "journal": [
+                [
+                  "wal"
+                ]
+              ],
+              "metadata_tables": 1,
+              "retained": [],
+              "unrelated": [
+                [
+                  "34359739268"
+                ]
+              ]
+            },
+            "source_rows": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "version": 5
+          },
+          {
+            "book_rows": 0,
+            "name": "normalized_empty_rows_finish_successfully",
+            "other_book_rows": 1,
+            "passed": true,
+            "version": 5
+          },
+          {
+            "after": {
+              "autocommit": 1,
+              "fresh": [],
+              "index": [
+                [
+                  "30064771972",
+                  "7",
+                  "90",
+                  "900",
+                  "9"
+                ],
+                [
+                  "34359739268",
+                  "8",
+                  "90",
+                  "900",
+                  "9"
+                ]
+              ],
+              "journal": [
+                [
+                  "wal"
+                ]
+              ],
+              "metadata_tables": 0,
+              "retained": [
+                [
+                  "30064771972"
+                ]
+              ],
+              "unrelated": [
+                [
+                  "34359739268"
+                ]
+              ]
+            },
+            "before": {
+              "autocommit": 1,
+              "fresh": [],
+              "index": [
+                [
+                  "30064771972",
+                  "7",
+                  "90",
+                  "900",
+                  "9"
+                ],
+                [
+                  "34359739268",
+                  "8",
+                  "90",
+                  "900",
+                  "9"
+                ]
+              ],
+              "journal": [
+                [
+                  "wal"
+                ]
+              ],
+              "metadata_tables": 0,
+              "retained": [
+                [
+                  "30064771972"
+                ]
+              ],
+              "unrelated": [
+                [
+                  "34359739268"
+                ]
+              ]
+            },
+            "caught": "Error Domain=ArchiveDatabaseTools Code=-5 \"Error read unified FTS incoming. (owned source-read fault)\" UserInfo={NSLocalizedDescription=Error read unified FTS incoming. (owned source-read fault)}",
+            "failure_source_row": 3,
+            "injected_sqlite_code": 1,
+            "name": "unified_later_error_preserves_wal_snapshot",
+            "passed": true,
+            "reopened": {
+              "autocommit": 1,
+              "fresh": [],
+              "index": [
+                [
+                  "30064771972",
+                  "7",
+                  "90",
+                  "900",
+                  "9"
+                ],
+                [
+                  "34359739268",
+                  "8",
+                  "90",
+                  "900",
+                  "9"
+                ]
+              ],
+              "journal": [
+                [
+                  "wal"
+                ]
+              ],
+              "metadata_tables": 0,
+              "retained": [
+                [
+                  "30064771972"
+                ]
+              ],
+              "unrelated": [
+                [
+                  "34359739268"
+                ]
+              ]
+            },
+            "retained_original_snapshot": true,
+            "visited_source_rows": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "after": {
+              "autocommit": 1,
+              "fresh": [],
+              "index": [
+                [
+                  "30064771972",
+                  "7",
+                  "90",
+                  "900",
+                  "9"
+                ],
+                [
+                  "34359739268",
+                  "8",
+                  "90",
+                  "900",
+                  "9"
+                ]
+              ],
+              "journal": [
+                [
+                  "wal"
+                ]
+              ],
+              "metadata_tables": 0,
+              "retained": [
+                [
+                  "30064771972"
+                ]
+              ],
+              "unrelated": [
+                [
+                  "34359739268"
+                ]
+              ]
+            },
+            "before": {
+              "autocommit": 1,
+              "fresh": [],
+              "index": [
+                [
+                  "30064771972",
+                  "7",
+                  "90",
+                  "900",
+                  "9"
+                ],
+                [
+                  "34359739268",
+                  "8",
+                  "90",
+                  "900",
+                  "9"
+                ]
+              ],
+              "journal": [
+                [
+                  "wal"
+                ]
+              ],
+              "metadata_tables": 0,
+              "retained": [
+                [
+                  "30064771972"
+                ]
+              ],
+              "unrelated": [
+                [
+                  "34359739268"
+                ]
+              ]
+            },
+            "caught": "Error Domain=ArchiveDatabaseTools Code=-5 \"Error read unified FTS incoming. (owned source-read fault)\" UserInfo={NSLocalizedDescription=Error read unified FTS incoming. (owned source-read fault)}",
+            "failure_source_row": 1,
+            "injected_sqlite_code": 1,
+            "name": "unified_first_error_preserves_wal_snapshot",
+            "passed": true,
+            "reopened": {
+              "autocommit": 1,
+              "fresh": [],
+              "index": [
+                [
+                  "30064771972",
+                  "7",
+                  "90",
+                  "900",
+                  "9"
+                ],
+                [
+                  "34359739268",
+                  "8",
+                  "90",
+                  "900",
+                  "9"
+                ]
+              ],
+              "journal": [
+                [
+                  "wal"
+                ]
+              ],
+              "metadata_tables": 0,
+              "retained": [
+                [
+                  "30064771972"
+                ]
+              ],
+              "unrelated": [
+                [
+                  "34359739268"
+                ]
+              ]
+            },
+            "retained_original_snapshot": true,
+            "visited_source_rows": [
+              1
+            ]
+          },
+          {
+            "indexed_rows": 5,
+            "name": "complete_legacy_index",
+            "passed": true,
+            "version": 5
+          },
+          {
+            "caught": "Error Domain=ArchiveDatabaseTools Code=-5 \"Error read FTS b7_fts. (owned source-read fault)\" UserInfo={NSLocalizedDescription=Error read FTS b7_fts. (owned source-read fault)}",
+            "metadata_tables": 0,
+            "name": "legacy_later_error_rolls_back_and_skips_metadata",
+            "partial_rows": 0,
+            "passed": true,
+            "reopened_rows": 0,
+            "visited_source_rows": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "after": {
+              "autocommit": 1,
+              "fresh": [],
+              "index": [
+                [
+                  "30064771972",
+                  "7",
+                  "90",
+                  "900",
+                  "9"
+                ],
+                [
+                  "34359739268",
+                  "8",
+                  "90",
+                  "900",
+                  "9"
+                ]
+              ],
+              "journal": [
+                [
+                  "wal"
+                ]
+              ],
+              "metadata_tables": 0,
+              "retained": [
+                [
+                  "30064771972"
+                ]
+              ],
+              "unrelated": [
+                [
+                  "34359739268"
+                ]
+              ]
+            },
+            "before": {
+              "autocommit": 1,
+              "fresh": [],
+              "index": [
+                [
+                  "30064771972",
+                  "7",
+                  "90",
+                  "900",
+                  "9"
+                ],
+                [
+                  "34359739268",
+                  "8",
+                  "90",
+                  "900",
+                  "9"
+                ]
+              ],
+              "journal": [
+                [
+                  "wal"
+                ]
+              ],
+              "metadata_tables": 0,
+              "retained": [
+                [
+                  "30064771972"
+                ]
+              ],
+              "unrelated": [
+                [
+                  "34359739268"
+                ]
+              ]
+            },
+            "caught": "Error Domain=ArchiveDatabaseTools Code=-5 \"Error read unified FTS incoming. (owned source-read fault)\" UserInfo={NSLocalizedDescription=Error read unified FTS incoming. (owned source-read fault)}",
+            "injected_sqlite_code": 10,
+            "metadata_advance_reached": false,
+            "name": "bulk_ioerr_propagates_to_original_outer_transaction",
+            "passed": true,
+            "visited_source_rows": [
+              1,
+              2,
+              3
+            ]
+          },
+          {
+            "autocommit": 1,
+            "book_rows": 5,
+            "first_attempt_threw": true,
+            "fresh_tokens_after_retry": 5,
+            "metadata_after_failure": 0,
+            "name": "failed_unified_attempt_can_retry_same_connection",
+            "other_book_rows": 1,
+            "passed": true
+          }
+        ],
+        "failed": 0,
+        "passed": 9,
+        "scope": "ORIGINAL_FTS_COMPONENT_REAL_APPLE_SQLITE_WAL_FIXTURES_NO_APP_ACCEPTANCE",
+        "sqlite_version": "3.54.0",
+        "total": 9
+      },
+      "compiler_stderr_bytes": 0,
+      "runtime_stderr_bytes": 0
+    },
+    {
+      "suite": "text-binding",
+      "exit_code": 0,
+      "state": "PASS",
+      "result_sha256": "f89314a5424b41f0db2c112af3bef0c5bb9ae79138be6551a72aa6eb375736c5",
+      "native_result": {
+        "cases": [
+          {
+            "actual_reference_tokenizer": {
+              "after": [
+                37
+              ],
+              "before": [
+                37
+              ]
+            },
+            "compressed_original_zstd": false,
+            "expected_rowid": 188978561061,
+            "name": "unified_text_after_nul",
+            "nul_scalars": 1,
+            "original_helper_hits": {
+              "after": [
+                188978561061
+              ],
+              "before": [
+                188978561061
+              ]
+            },
+            "passed": true,
+            "source_preserved": true,
+            "source_utf8_bytes": 12,
+            "version": [
+              5
+            ]
+          },
+          {
+            "actual_reference_tokenizer": {
+              "after": [
+                37
+              ],
+              "before": [
+                37
+              ]
+            },
+            "compressed_original_zstd": false,
+            "expected_rowid": 37,
+            "name": "legacy_text_after_nul",
+            "nul_scalars": 1,
+            "original_helper_hits": {
+              "after": [
+                37
+              ],
+              "before": [
+                37
+              ]
+            },
+            "passed": true,
+            "source_preserved": true,
+            "source_utf8_bytes": 12,
+            "version": [
+              5
+            ]
+          },
+          {
+            "actual_reference_tokenizer": {
+              "\u05d0\u05d5\u05e8": [
+                37
+              ]
+            },
+            "compressed_original_zstd": false,
+            "expected_rowid": 188978561061,
+            "name": "unified_leading_nul",
+            "nul_scalars": 1,
+            "original_helper_hits": {
+              "\u05d0\u05d5\u05e8": [
+                188978561061
+              ]
+            },
+            "passed": true,
+            "source_preserved": true,
+            "source_utf8_bytes": 7,
+            "version": [
+              5
+            ]
+          },
+          {
+            "actual_reference_tokenizer": {
+              "\u05d0\u05d7\u05e8\u05d5\u05df": [
+                37
+              ],
+              "\u05e8\u05d0\u05e9\u05d5\u05df": [
+                37
+              ]
+            },
+            "compressed_original_zstd": false,
+            "expected_rowid": 37,
+            "name": "legacy_repeated_nul_unicode",
+            "nul_scalars": 2,
+            "original_helper_hits": {
+              "\u05d0\u05d7\u05e8\u05d5\u05df": [
+                37
+              ],
+              "\u05e8\u05d0\u05e9\u05d5\u05df": [
+                37
+              ]
+            },
+            "passed": true,
+            "source_preserved": true,
+            "source_utf8_bytes": 22,
+            "version": [
+              5
+            ]
+          },
+          {
+            "actual_reference_tokenizer": {
+              "before": [
+                37
+              ],
+              "\u05d0\u05d7\u05e8\u05d9": [
+                37
+              ]
+            },
+            "compressed_original_zstd": true,
+            "expected_rowid": 188978561061,
+            "name": "unified_original_zstd_after_nul",
+            "nul_scalars": 1,
+            "original_helper_hits": {
+              "before": [
+                188978561061
+              ],
+              "\u05d0\u05d7\u05e8\u05d9": [
+                188978561061
+              ]
+            },
+            "passed": true,
+            "source_preserved": true,
+            "source_utf8_bytes": 15,
+            "version": [
+              5
+            ]
+          },
+          {
+            "actual_reference_tokenizer": {
+              "before": [
+                37
+              ],
+              "\u05d0\u05d7\u05e8\u05d9": [
+                37
+              ]
+            },
+            "compressed_original_zstd": true,
+            "expected_rowid": 37,
+            "name": "legacy_original_zstd_after_nul",
+            "nul_scalars": 1,
+            "original_helper_hits": {
+              "before": [
+                37
+              ],
+              "\u05d0\u05d7\u05e8\u05d9": [
+                37
+              ]
+            },
+            "passed": true,
+            "source_preserved": true,
+            "source_utf8_bytes": 15,
+            "version": [
+              5
+            ]
+          },
+          {
+            "actual_reference_tokenizer": {
+              "before": [
+                37
+              ],
+              "\u05d0\u05d7\u05e8\u05d9": [
+                37
+              ]
+            },
+            "compressed_original_zstd": false,
+            "expected_rowid": 188978561061,
+            "name": "ordinary_text_unchanged",
+            "nul_scalars": 0,
+            "original_helper_hits": {
+              "before": [
+                188978561061
+              ],
+              "\u05d0\u05d7\u05e8\u05d9": [
+                188978561061
+              ]
+            },
+            "passed": true,
+            "source_preserved": true,
+            "source_utf8_bytes": 15,
+            "version": [
+              5
+            ]
+          },
+          {
+            "autocommit": 1,
+            "caught": "Error Domain=ArchiveDatabaseTools Code=-5 \"Error bind unified FTS source_rows. (string or blob too big)\" UserInfo={NSLocalizedDescription=Error bind unified FTS source_rows. (string or blob too big)}",
+            "metadata_tables": [
+              0
+            ],
+            "name": "unified_native_toobig_rolls_back",
+            "native_binding_limit": 1024,
+            "observed_source_bytes": 7175,
+            "passed": true,
+            "remaining_fts_rowids": [
+              188978561924
+            ],
+            "remaining_index_rowids": [
+              188978561924
+            ],
+            "trace_triggered_after_actual_source_row": true
+          },
+          {
+            "autocommit": 1,
+            "caught": "Error Domain=ArchiveDatabaseTools Code=-5 \"Error bind FTS b44_fts. (string or blob too big)\" UserInfo={NSLocalizedDescription=Error bind FTS b44_fts. (string or blob too big)}",
+            "metadata_tables": [
+              0
+            ],
+            "name": "legacy_native_toobig_rolls_back",
+            "native_binding_limit": 1024,
+            "observed_source_bytes": 7175,
+            "passed": true,
+            "remaining_fts_rowids": [],
+            "remaining_index_rowids": [],
+            "trace_triggered_after_actual_source_row": true
+          }
+        ],
+        "failed": 0,
+        "passed": 9,
+        "scope": "WHOLE_ORIGINAL_FTS_TEXT_BINDING_REAL_APPLE_SQLITE_AND_ORIGINAL_ZSTD_NO_APP_ACCEPTANCE",
+        "sqlite_version": "3.54.0",
+        "total": 9
+      },
+      "compiler_stderr_bytes": 0,
+      "runtime_stderr_bytes": 0
+    }
+  ],
+  "native_app_acceptance": false
+}

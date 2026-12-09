@@ -1,0 +1,13 @@
+{
+  "at": "2026-12-09T13:05:36.192150+00:00",
+  "base": "addc3826ea3087b3b31c01644bb746de52bb8baf",
+  "delivery": "1a77bbeee079cd03ec8c5110357b94148344cb4d",
+  "common_base": "df9e95c65eacbbc01dd1370103bcc0c02cad6310",
+  "merge_returncode": 1,
+  "stdout": "Auto-merging PROJECT_BOARD.md\nCONFLICT (content): Merge conflict in PROJECT_BOARD.md\nAutomatic merge failed; fix conflicts and then commit the result.\n",
+  "stderr": "",
+  "status": "UU PROJECT_BOARD.md\nM  Source/Core/Database/ArchiveDatabaseTools.swift\nA  Tests/ArchiveFTSDeleteRecovery/main.swift\nA  Tests/ArchiveFTSReadRecovery/main.swift\nA  Tests/ArchiveFTSReadRecovery/run.py\nA  Tests/ArchiveFTSTextBinding/main.swift\nA  docs/hq-integration/20261208-archive-fts-read-recovery/PAIR-QUALIFICATION.json\nA  docs/hq-integration/20261208-archive-fts-read-recovery/RAW-FILE-INDEX.json\nA  docs/hq-integration/20261208-archive-fts-read-recovery/README.md\nA  docs/hq-integration/20261208-archive-fts-read-recovery/raw-native-evidence.zip\nA  docs/hq-integration/20261208-archive-fts-text-binding/HANDOFF.md\nA  docs/hq-integration/20261208-archive-fts-text-binding/RAW-INVENTORY.json\nA  docs/hq-integration/20261208-archive-fts-text-binding/RESULT.json\nA  docs/hq-integration/20261208-archive-fts-text-binding/raw-native-evidence.zip\nA  docs/hq-integration/20261209-archive-fts-delete-recovery/HANDOFF.md\nA  docs/hq-integration/20261209-archive-fts-delete-recovery/PAIR-QUALIFICATION.json\nA  docs/hq-integration/20261209-archive-fts-delete-recovery/RAW-INVENTORY.json\nA  docs/hq-integration/20261209-archive-fts-delete-recovery/archive-custody02/RECEIPT.json\nA  docs/hq-integration/20261209-archive-fts-delete-recovery/archive-custody02/get.stderr.txt\nA  docs/hq-integration/20261209-archive-fts-delete-recovery/archive-custody02/get.stdout.json\nA  docs/hq-integration/20261209-archive-fts-delete-recovery/archive-custody02/put.stderr.txt\nA  docs/hq-integration/20261209-archive-fts-delete-recovery/archive-custody02/put.stdout.json\nA  docs/hq-integration/20261209-archive-fts-delete-recovery/coherent-regression01/RAW-INVENTORY.json\nA  docs/hq-integration/20261209-archive-fts-delete-recovery/coherent-regression01/RESULT.json\nA  docs/hq-integration/20261209-archive-fts-delete-recovery/coherent-regression01/raw-regression-evidence.zip\nA  docs/hq-integration/20261209-archive-fts-delete-recovery/raw-native-evidence.zip\n",
+  "conflicts": [
+    "PROJECT_BOARD.md"
+  ]
+}

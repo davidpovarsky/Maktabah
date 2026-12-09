@@ -1,0 +1,619 @@
+{
+  "status": "121_PROTECTED_BLOBS_AND_FULL_INDEX_DIFFS_MATCH_GENUINE_CORE_PACKET",
+  "at": "2026-12-09T15:59:11.559600+00:00",
+  "source_state": "canonical_f8_plus_staged_reviewed_Core9753_before_Ruby_batch",
+  "core_manifest_head": "3d4bcb4f36b470c507c5df3fbdfc5026bac0fc7d",
+  "base_commit": "157729471b649a023a81f923be33fb7bfa6e41c9",
+  "pinned_upstream_sha": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+  "count": 121,
+  "patches": [
+    {
+      "path": ".gitignore",
+      "head_blob_sha": "19cd970ee96145a5e6edf952864e823cff7b363a",
+      "patch_digest_sha256": "3cd951d1af9939ee28680ee57d514cabcc6e3636b3bb8894537a664c813ca8ab"
+    },
+    {
+      "path": "CLAUDE.md",
+      "head_blob_sha": "b527e5f0dba1979adb32d4144b4d8c9e99163824",
+      "patch_digest_sha256": "2832622a26c4e00b6fa4ca637e939597020e964d939c2cd5c0b211fecf8a9d47"
+    },
+    {
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "head_blob_sha": "68aa86e13519d6bcca20246cf625aee30c79a77f",
+      "patch_digest_sha256": "40be3d57addaf4beb1306ddcc30d29fbd00737715418767563e5bfb901859366"
+    },
+    {
+      "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "head_blob_sha": "dcdac98959337f4d487ab1eed9298b5c637e43c7",
+      "patch_digest_sha256": "ea5a3a6e11d94371128aac69e3d5336abd9ef913850f977783a4e221e19b6327"
+    },
+    {
+      "path": "Source/Core/CloudKit/CloudKitCoreManager.swift",
+      "head_blob_sha": "9d974a33241242504c27285086c4d78b9fc00695",
+      "patch_digest_sha256": "a2cfc30f7758734c54bdd99072140bb3edb08471f4deabf92e166b543d53f150"
+    },
+    {
+      "path": "Source/Core/Configuration/AppConfig.swift",
+      "head_blob_sha": "3b2493803dc08048d06146c9505c164fba23e14a",
+      "patch_digest_sha256": "a25d62884c14139246f68caa729a76a5b46df655f180b1c5e81f7fb7236ce9df"
+    },
+    {
+      "path": "Source/Core/Configuration/NetworkMonitor.swift",
+      "head_blob_sha": "4b9a9625334bd7bbacb3cc75f37d1a2cd0d22d05",
+      "patch_digest_sha256": "6e8fed62bf82bb7f66476a178cde57751588c7d7cb78e868ffa3397ba4b8321b"
+    },
+    {
+      "path": "Source/Core/Configuration/ReusableFunc.swift",
+      "head_blob_sha": "90e00238d741449411c28b840df71b9202eea5aa",
+      "patch_digest_sha256": "63479e3f2356e1bea968b063ce4c33d225a326edc9082da7bcb4e8a6701d4844"
+    },
+    {
+      "path": "Source/Core/Configuration/SettingsActions.swift",
+      "head_blob_sha": "48b6553575af5b6761a1a06a2716a6dc4aab17fd",
+      "patch_digest_sha256": "4a253d13b646cff0d388cadc258978f4dcdb22e75178b203ecf7588e30da579e"
+    },
+    {
+      "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+      "head_blob_sha": "32363588936f66d26c8d44eadfcfd538e1cb5270",
+      "patch_digest_sha256": "417c0b809aab0bb48d9ad8eb3c1b6258a6ce8b9e2aad9de484cbe3f7c1915a35"
+    },
+    {
+      "path": "Source/Core/Database/CloudKitSyncManager.swift",
+      "head_blob_sha": "d82a88ca88915d484a3f4d8c2e5d3c3d42c627dc",
+      "patch_digest_sha256": "a1160a716218393428a26e3b5cee398b1bd0e770308216fcedee93e6e526cf82"
+    },
+    {
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "head_blob_sha": "ede7b0ba1553ddf7a68791a96dad27c43c91a5cd",
+      "patch_digest_sha256": "9239e77c28c0ea89fc134c085846977a40f1e158417d55c44c0bdcb62b4d07a4"
+    },
+    {
+      "path": "Source/Core/SearchEngine/FtsQueryParser.swift",
+      "head_blob_sha": "cf1885ae9262e67ba3c87b2a415e54634efca00f",
+      "patch_digest_sha256": "b7b660631d58e1bf56100af9f04fc9b0f8da3096e8ffc1c4aa9d686f796f1aae"
+    },
+    {
+      "path": "Source/Core/TextProcessing/ArabicTextRenderer.swift",
+      "head_blob_sha": "8f2f8cc6031666b307268ee7f41dc4506945a8f8",
+      "patch_digest_sha256": "f9515549d65fc8672a83068777bc0ac6373c685637ab1c3d692b5a8bd8557d73"
+    },
+    {
+      "path": "Source/Core/TextProcessing/ReaderStateManager.swift",
+      "head_blob_sha": "b064f6287028f95fff243ccb5d9017f5a1049bd9",
+      "patch_digest_sha256": "730a75aab213b5d2ec7f7b3ff5c2cafea49e6e3202b8b502c25ff4c71c1e3a2c"
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+Arabic.swift",
+      "head_blob_sha": "ba55408aea3d36c1b181d6de05cca449d924afc5",
+      "patch_digest_sha256": "8a9b6ed7e5358a7e804cb9086b7cc6384175f0674d8f9acaa33e06c55ff0adf8"
+    },
+    {
+      "path": "Source/Core/TextProcessing/TextViewState.swift",
+      "head_blob_sha": "96afb9c805fd4ba0d58499fc9f071ede10a16a24",
+      "patch_digest_sha256": "3a5eb126717a3d66d4313040a33e123f0789d4ce489e45a04062c469ef8c17f6"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationRepository.swift",
+      "head_blob_sha": "a3362911b39972eeb08dc317df8f9361e200eb68",
+      "patch_digest_sha256": "1ab0e9bd6aac226f63f558e4e79a7be44c4c7d25a982aa28aaffda8ba7fc5398"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationStore.swift",
+      "head_blob_sha": "8f3445c38848c85d99d86428d0a4055ad01374d1",
+      "patch_digest_sha256": "35d1aea824a310259272ab83305a419943c83bd60fed80f9215e694ef1500466"
+    },
+    {
+      "path": "Source/Features/Annotations/Database/AnnotationTreeBuilder.swift",
+      "head_blob_sha": "c7db9127d996d33afe65cb452169eb8f556e4c71",
+      "patch_digest_sha256": "48d1a8ff5d44a3fcd5b7ee029eb7570cef2ca9134ff27717f22dc0bd2436b3db"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.swift",
+      "head_blob_sha": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+      "patch_digest_sha256": "08e124031d010ee6772db0c12fa7e83af46b787cb5a2a955072e5a6eaf5c01d3"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/Annotation.xcstrings",
+      "head_blob_sha": "cd0b43c1a0264b3692c09f10ec33e2c0a5611244",
+      "patch_digest_sha256": "dd5e606d0e724e306d7486442d1cfbc2fc2b82fac2f0f6929009efe8a62f2db8"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/AnnotationEvent.swift",
+      "head_blob_sha": "6b710b32b9f10e49721ba7b7ae2e00b99288344a",
+      "patch_digest_sha256": "bcb9499e6ee4bc5423a33fbeab361ddb80f9029673b95334ec7bb9987cc27f99"
+    },
+    {
+      "path": "Source/Features/Annotations/Models/AnnotationNode.swift",
+      "head_blob_sha": "68216fa61ff01cb6aff9a0ddf7216b21c7156b23",
+      "patch_digest_sha256": "816cb9388099edc2c9adf92d84e3ad858599cc2dc706490c57bb5ad219658791"
+    },
+    {
+      "path": "Source/Features/Annotations/ViewModel/AnnotationTreeFilter.swift",
+      "head_blob_sha": "b76a76dce052ceacbd5bae30973ae38c75071df5",
+      "patch_digest_sha256": "9473ab02a97d78fe69e46e0684cdcb5af6400c265c6203edab8909be35df235a"
+    },
+    {
+      "path": "Source/Features/Annotations/ViewModel/AnnotationViewModel.swift",
+      "head_blob_sha": "d872f253289346bce87079359ed1c7dece77ff8b",
+      "patch_digest_sha256": "0198d78a6d7dac51e19c917777e8109d4b5129e3a184793e69fc76856b894ba0"
+    },
+    {
+      "path": "Source/Features/Annotations/iOS/AnnotationListView.swift",
+      "head_blob_sha": "aad927e8c62af4226ef51fd0ea5fd99a5df0cc31",
+      "patch_digest_sha256": "4ad4e9c398bf33aaed4f032e25d3957df565a0edf6527f8e5a6efaac18873f46"
+    },
+    {
+      "path": "Source/Features/Annotations/iOS/AnnotationViewControllerWrapper.swift",
+      "head_blob_sha": "a91d3eda570711e634f9c4a72eb8f44ae4d06ddd",
+      "patch_digest_sha256": "cb26cac68d155216ab2ebc256824c1d51f190fcb3ae2ee98939487c5d2d15f3c"
+    },
+    {
+      "path": "Source/Features/Annotations/iOS/iOSAnVC+TagFilter.swift",
+      "head_blob_sha": "5487934892c060bcf36b747150bb03685e1f71fa",
+      "patch_digest_sha256": "7be64003f3e7cd6a8639cf8fd2a0d8c9f99e5e9fc5f544f8ed030abe28336b69"
+    },
+    {
+      "path": "Source/Features/Annotations/iOS/iOSAnnotationViewController.swift",
+      "head_blob_sha": "dd42b8078d2f3ddb946b9c093ee059d18de90aa4",
+      "patch_digest_sha256": "78ed2f9ff73541d7fa4cf1c5995484024ab9ff9701dfdca48ec40e1f49232cd6"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/AnVC+Share.swift",
+      "head_blob_sha": "41a580b69688da7f81e489cb1a4d474c92af2850",
+      "patch_digest_sha256": "7a5f52fd23c480349a03b70cb032e5e222c5728754a273dc8a685d068f816dd0"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRTFExporter.swift",
+      "head_blob_sha": "073b5ba558af651b1929a3ffe17970284d520248",
+      "patch_digest_sha256": "84428b3f7995b8f4e45fdc91018732c6adf66d89a499c823cce2f9f6f22ce27b"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationRowHeightCalculator.swift",
+      "head_blob_sha": "b1dfb8cfb8a31f142b18dbc47aa402637c8b1a01",
+      "patch_digest_sha256": "2a5ccce21e4f471193045d013a45bab080533e9c6f54737f07cb4a033e34810e"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationTagVC.swift",
+      "head_blob_sha": "cb2cf6d5e63f7817674d8288fdbddce11608cf45",
+      "patch_digest_sha256": "6a8570ddd2e7155b04e54611093e1458cb02fb07d6c97b75f832ec568d828207"
+    },
+    {
+      "path": "Source/Features/Annotations/macOS/OutlineView/AnnotationsOutlineDelegate.swift",
+      "head_blob_sha": "654d65cf4b278faa203aba7ccda3469117f7c170",
+      "patch_digest_sha256": "cf16ad4c725d1b5318817d17d660454e44b020f9b311fe61ccd5fe21110339f1"
+    },
+    {
+      "path": "Source/Features/Bookmarks/Database/ResultsHandler.swift",
+      "head_blob_sha": "f5a26b865c6fa1f9cb9ab9636d0ec908a74b6a6c",
+      "patch_digest_sha256": "adab262e108bda65779fec033176649414b4396afffe714232718369f4a5ccf1"
+    },
+    {
+      "path": "Source/Features/Bookmarks/ViewModel/Extensions/Results+Load.swift",
+      "head_blob_sha": "6f1ec0c856fffb1455591df982aee894b5f3aeed",
+      "patch_digest_sha256": "bfbdf845d70dbb5588f3f280a7f9267d06ec0fee43c06f72234ccd6a91f6be01"
+    },
+    {
+      "path": "Source/Features/Bookmarks/ViewModel/ResultsViewModel.swift",
+      "head_blob_sha": "8f8d6587531cd7880b7e74377bc7bdd693a5aefa",
+      "patch_digest_sha256": "e071374694072c865e0b8b7ae46df69a40f90d2be64b90060166b4253610e20e"
+    },
+    {
+      "path": "Source/Features/Bookmarks/iOS/iOSResultWriterView.swift",
+      "head_blob_sha": "c8c8c1b32d2301963d87f38fffece8e3e431caaf",
+      "patch_digest_sha256": "566c25c0c6e7d303571e114637bdeab5ec3e6d8a08f31e8566e21416cbbee5ca"
+    },
+    {
+      "path": "Source/Features/Bookmarks/iOS/iOSSavedResultsView.swift",
+      "head_blob_sha": "377563d924b9e4f30f3c97c8e676fad34344f13a",
+      "patch_digest_sha256": "371430c47aa57b5a0ed529c5904c96dba0417c6fd1c89abdc9d52b93527087af"
+    },
+    {
+      "path": "Source/Features/Bookmarks/macOS/ResultWriter.swift",
+      "head_blob_sha": "2382aa695a7fb4a293979d99a3a67f47cd32e756",
+      "patch_digest_sha256": "49a58df23f3a541039e7580fec532ce501702132f556ee951d57c4a961b5a20d"
+    },
+    {
+      "path": "Source/Features/History/Database/HistoryDatabaseManager.swift",
+      "head_blob_sha": "9a81ee066a5776861bc8e8adef6279c37d638516",
+      "patch_digest_sha256": "9a50b3980e7abe35e4585cbe2d6447aac682d4a07ea2f246da603a4c01743957"
+    },
+    {
+      "path": "Source/Features/History/ViewModel/Extensions/History+Core.swift",
+      "head_blob_sha": "a617b1334cfaebab087b43178874cf49597b6509",
+      "patch_digest_sha256": "f246ef4c12df50ef7ddbfc1bcd0e4d1d4cc2f419a6a27cb4dd22e5e6cbb1504e"
+    },
+    {
+      "path": "Source/Features/History/ViewModel/Extensions/History+Database.swift",
+      "head_blob_sha": "a85c5ce333dd72a81a42ba93c7c9e54928591557",
+      "patch_digest_sha256": "95f25c62b6fd088745e4bfdfc59b06c3d21ab995a417d057942a6cd93f357bc1"
+    },
+    {
+      "path": "Source/Features/History/ViewModel/HistoryViewModel.swift",
+      "head_blob_sha": "5c0d31feaeff2f89427fcf0decddd767f693f854",
+      "patch_digest_sha256": "72e8d61d343072d4869227ec4c6a5b8fb123b5477925effb49830f0acadd4d45"
+    },
+    {
+      "path": "Source/Features/History/iOS/HistoryComponents.swift",
+      "head_blob_sha": "ae21646a1c95af7d1fe90010d2df3574d48191c9",
+      "patch_digest_sha256": "6e2a66a6cf7e37ff3a957a44c2fa2ac10c3f830095cfe84f8fc40e98f9ea9249"
+    },
+    {
+      "path": "Source/Features/History/iOS/iOSHistoryView.swift",
+      "head_blob_sha": "40ede7f1d15673a3caec5ef6668a194e86b49166",
+      "patch_digest_sha256": "fdec9a7108437ef8d43880e9c4ae5e4e742897ed4efe74e8113d5b03a7afc48a"
+    },
+    {
+      "path": "Source/Features/Library/Database/LibraryDataManager.swift",
+      "head_blob_sha": "adf0e7a123081b9158e4068f5f62b703251a60b2",
+      "patch_digest_sha256": "96d669f762b650508a4f0e88811ea89cc0ed1a443b9cb2d6539a8a9d5cdaa7e9"
+    },
+    {
+      "path": "Source/Features/Library/Database/Updater/BookUpdateManager.swift",
+      "head_blob_sha": "940a67a916f76348d11ae593ba6349948bb13582",
+      "patch_digest_sha256": "9fe638191fb2a22f80a3b3061f40d4c885b875c5699738c8717829b4de3bba72"
+    },
+    {
+      "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+Fetch.swift",
+      "head_blob_sha": "2cadfc0a6cc532b272178194ac3a8d2ee0bd1968",
+      "patch_digest_sha256": "9fe42711bf3f05f3217cf4da65d07325180ed1fba62ba06d96a0a3014be4618a"
+    },
+    {
+      "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift",
+      "head_blob_sha": "076c7b559c5ff2ea6eec88ab76b1802a26d9f5a3",
+      "patch_digest_sha256": "82717c62468e932aa8f0c6222d051c6c827febf305f20028353ba7e936aa462a"
+    },
+    {
+      "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift",
+      "head_blob_sha": "7727f5dc3248ac315f083c3dfe4c884839e650b7",
+      "patch_digest_sha256": "3f8b01644ba0aa34a5ab39a5acf75bc7959d315fdff4c8d1e99c1b50011c298d"
+    },
+    {
+      "path": "Source/Features/Library/Models/CategoryData.swift",
+      "head_blob_sha": "ccdac775144ea14ec7be1787e167de1a48515f3a",
+      "patch_digest_sha256": "b0a9d48351c644b3d287921ef14a52f97c15716afcab6a7a2e62cf489ec2c988"
+    },
+    {
+      "path": "Source/Features/Library/Updates/BookUpdateView.swift",
+      "head_blob_sha": "d8162f600dbc177362c6cb53152e99c5aa2a0153",
+      "patch_digest_sha256": "704c4bab8ee289577eec39b670b8e2441ca9ea21e36ff1043c66a4e1c8873879"
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/BookUpdateVM.swift",
+      "head_blob_sha": "9e59b5f0e6a8c160d82ca76b175a0915c1e96db0",
+      "patch_digest_sha256": "a114769093c189230b75b2118c83eb390c636602a4ea4ef01438374790697f69"
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/Extensions/BulkActionLibrary.swift",
+      "head_blob_sha": "c627919fdcfaeecd4015e06683476b684cca29f3",
+      "patch_digest_sha256": "d23a38bd043b7bee5bee24d7cd270714494f643e916796dda480529089057fea"
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/Extensions/PaginationLibrary.swift",
+      "head_blob_sha": "398cec1fcd9a39f9268ddff22b0472270e4ae262",
+      "patch_digest_sha256": "e47d955e91968db1a93e581c510c4af4098df84b5892bff67b13d995732841fa"
+    },
+    {
+      "path": "Source/Features/Library/ViewModel/LibraryViewModel.swift",
+      "head_blob_sha": "db9810c8b084f020be07fa042fb945f422e9752f",
+      "patch_digest_sha256": "d35e5bbc40cda26095615e47f0cdfd893c38cc373273a14c0e20c87adc5d3ac7"
+    },
+    {
+      "path": "Source/Features/Library/iOS/LibraryViewControllerWrapper.swift",
+      "head_blob_sha": "98325f7c01a0130bac9f116890220bc12a33a24a",
+      "patch_digest_sha256": "feef0b724f1b93ef32b842b78b8085c1b454be354de854059cfea8b6ae9db9fe"
+    },
+    {
+      "path": "Source/Features/Library/iOS/iOSLibraryView.swift",
+      "head_blob_sha": "1cd6b105253a4b15126937a8f7db07ce02fd7df7",
+      "patch_digest_sha256": "c91ed205bec28b0a584b004e00fc895c0de784ed25e75ecc1ab625837892afca"
+    },
+    {
+      "path": "Source/Features/Library/iOS/iOSLibraryViewController.swift",
+      "head_blob_sha": "d9f8e6f22b142de7caa055cdf44c09a82776b943",
+      "patch_digest_sha256": "e9269df8ce06e7c0b35d8f3f6f7c6beec2a11e4bab25714935ea8fc31600542d"
+    },
+    {
+      "path": "Source/Features/Reader/Cache/BookPageCache.swift",
+      "head_blob_sha": "c7540a5ac13671d72973acc0ee93fd1d977b9eb9",
+      "patch_digest_sha256": "a47d4d921bf65cc5f28a665f0775b1316bde343a5ed94acb1e51ad7777e63166"
+    },
+    {
+      "path": "Source/Features/Reader/Models/OpenBookOptions.swift",
+      "head_blob_sha": "e78fd9453aab6bb2777707dfbfe65bcc4714359e",
+      "patch_digest_sha256": "183b9f871dc769e36c91cb7ba0946fbe21b7a91e07b5119deb6556f2e27b0d46"
+    },
+    {
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "head_blob_sha": "57177b95f9a2bf140d113cc250eaddea31b96ce9",
+      "patch_digest_sha256": "ae3f9afb582f7b03f90e7d0230cde5ea8d40d9ecdd4134b0c305dc10342add2d"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/BookAnnotationsViewModel.swift",
+      "head_blob_sha": "d552c7b27b95966c2c80dddce63f3058924faea4",
+      "patch_digest_sha256": "e5a76a49684e70b2149534805253f52ddf64675ddfe7b0dede1008441ec92914"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/BookTOCViewModel.swift",
+      "head_blob_sha": "a91836e8203b2eee32979408cedf6489aa9edccf",
+      "patch_digest_sha256": "e2fbcada912be0164f812d4102b1c4751b7e0852502127e19a097a569f5aaaf1"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+      "head_blob_sha": "a799a1b0991bc0f4f9072c9aad39cd743696f83c",
+      "patch_digest_sha256": "5c26a6a2318a1ece850e9a0e07ccc09c1a03596468272f0c83d6b0022c851551"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Citation.swift",
+      "head_blob_sha": "97c07e4a9bbef0dc174d488b0c1ef48dbeaa29fb",
+      "patch_digest_sha256": "cfebdbd62fdaeebf719ebe1116e6884bb56f93c4f57ddfe0d250e8c0ea1012a6"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "head_blob_sha": "b9eead60e8290326858ba3604978aca3bba371c6",
+      "patch_digest_sha256": "8531231bcad0a4dfa4472152b28841d5abd9511e5782756cbac4b35fb33b398c"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Navigation.swift",
+      "head_blob_sha": "26463103a6834394a08660e53bfa5e6fac4d3674",
+      "patch_digest_sha256": "7c6f0244da3e527e59b35ae55049e4537c2c5c5767548efb748d4ba6f61f791f"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+iOS.swift",
+      "head_blob_sha": "7a31128648b069bcdc0723fb4f34bfc253f34e73",
+      "patch_digest_sha256": "9f1c7ccd14049d7774cac74e3ed90acac1e0beeb9c1dc1c378518787eda2fbf1"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+macOS.swift",
+      "head_blob_sha": "e98dbbc6365d1458d3feffa447c12e6d3edb8af7",
+      "patch_digest_sha256": "7be54c49520e090c91dd58c9b926e990821bf1e895d7369e8416d91c410a6d47"
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "head_blob_sha": "be2c9e8320efd0bc39ac5e16873f15ee25367e3a",
+      "patch_digest_sha256": "297e3362d980742e12e10fb7fec8e2a2dd08d88fdd81c872342c4fe24f57051d"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/ReaderTabItemView.swift",
+      "head_blob_sha": "612dffd9889a2eeb7f53dc03c462a150952fbfaa",
+      "patch_digest_sha256": "dd5e1d915bea2a165e3a67a27667c4e00c0bf2f93c289b5944bbfeabdaf8ad8a"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/TOCNodeRow.swift",
+      "head_blob_sha": "1d17cd321a97758bbb3ef5c2aef7f66bbf2ebec4",
+      "patch_digest_sha256": "88b8796573c90027fd888fe3dbf48cd354f7bae389d7351ea6dfb05b82f02215"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSBookAnnotationsView.swift",
+      "head_blob_sha": "3f3398c3993e02b4f72d20295cac99e786460919",
+      "patch_digest_sha256": "486fef4953fad62d5e4eaec5cfa5442c8ce707704334b76030fcea6c478ff1cd"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSBookSearchView.swift",
+      "head_blob_sha": "b1c1b4a1c0b7d5ad24cf3425142e4f76afcd1a56",
+      "patch_digest_sha256": "92bec49e909a51d8733106713eb9cd1f4313036434ddf281c77c65bfaadaab9d"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSReaderBottomToolbarView.swift",
+      "head_blob_sha": "875b36bd84ca95ec7525961eb0d12082b7902937",
+      "patch_digest_sha256": "d3b8c6ad4f188adacb43d4f183c83416e310da98ec06acd1979038e0391bf939"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSReaderNavigationPopoverView.swift",
+      "head_blob_sha": "e7fdeeada1226cf42552b3b4484234e44d478293",
+      "patch_digest_sha256": "e22a523270a3b9cefdf796a6b8b943e297f0a8dbbe71fe365842d6a652124eba"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSTOCView.swift",
+      "head_blob_sha": "dbf15ba68287a4139a945ed9365c7772b78baea1",
+      "patch_digest_sha256": "5def571d71771e289c0ccde9d322fb7e7c4f42b1aa719324054aafd0c09045d2"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/ViewOptionsView.swift",
+      "head_blob_sha": "e401991c500a1986eb50b131f51fac73a91e8231",
+      "patch_digest_sha256": "ee6fcd89df77ed2986c864f4aad9d0fe1ea04a58202c9f6c3868a0ed6b396546"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+      "head_blob_sha": "a569925ccb41ef0b278fe175191705ee5eb50fd1",
+      "patch_digest_sha256": "f2e26df1103b067bf8057c1853f3c0fe7e5405094d4954a836c467db6451bfd9"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSBookInfoAnchoredCard.swift",
+      "head_blob_sha": "90653771bc8652f3257fa0bd2a962a59aac9b740",
+      "patch_digest_sha256": "741000fd64a1c57741ff6765e418d87a1eb86a64f6ed60c8ee3035798558112c"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSBookInfoView.swift",
+      "head_blob_sha": "a6860056568b7396a877b270965873a93fa2b5b7",
+      "patch_digest_sha256": "633b91418b52e092b8401adf534af778ecc3261c0df8a8fed57b53ae3601ef80"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSReaderTabView.swift",
+      "head_blob_sha": "f5bb1c2f0e4f98927cf977d5d575aabe2a9ec9ac",
+      "patch_digest_sha256": "d6204b7565bf31e0cc5da8fdd66148fe661413cdf1a0277bd447117609efef97"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSReaderView.swift",
+      "head_blob_sha": "fceee48da97172b13e4b822df41e17cdfb83fc4a",
+      "patch_digest_sha256": "9ef2d10ec1d98b91692f1677469a66a5242ed33d4351c3cf9c93d040e6fc7ad8"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+      "head_blob_sha": "004d37ceaf9885eb7065bb14eac193ebe8aac275",
+      "patch_digest_sha256": "56c10583431ffd29644dcbd54421bd661161b346161ddbf1268dfe88062f7184"
+    },
+    {
+      "path": "Source/Features/Reader/macOS/IbarotTextVC.swift",
+      "head_blob_sha": "a04ed7c989f2696a7cd9feba4bae4ed9fc44744b",
+      "patch_digest_sha256": "8d7be1ff274c4bb5b9fc81b881113a22d67fcf83c0c9995aa9399207421f18e4"
+    },
+    {
+      "path": "Source/Features/Reader/macOS/Navigation.swift",
+      "head_blob_sha": "b98d2b6ba04626c534c5f7b24108ddf2ff8a4bc0",
+      "patch_digest_sha256": "3c84d6de8c351ef73bf396cf216cc671ca0c87a10205953b8eee53ee2cd0d3da"
+    },
+    {
+      "path": "Source/Features/Reader/macOS/SidebarVC.swift",
+      "head_blob_sha": "9763bb6c7b7803f52dd5221b469f3df32f8f3981",
+      "patch_digest_sha256": "aab8424bb7c59a8c18ee20a13cea4849698f7be549db460610a0be210bc831f5"
+    },
+    {
+      "path": "Source/Features/Search/Models/CopyableResult.swift",
+      "head_blob_sha": "e8c98af739dc2ac30c3e94af1c5c78ff527e1658",
+      "patch_digest_sha256": "f9dde3f3d18732368dafab6edd4bd50de9f41845637edd5a55a68ebed77fa32a"
+    },
+    {
+      "path": "Source/Features/Search/Models/SearchResultBuffer.swift",
+      "head_blob_sha": "0e60443c34eb743ba265a513db2752c60263b029",
+      "patch_digest_sha256": "69c54b9e1e9c2728541ba1463f4f68c69e39be23d4ed548b7e4d4c3d729e1537"
+    },
+    {
+      "path": "Source/Features/Search/Models/SearchResultItem.swift",
+      "head_blob_sha": "346b64bdcf02230b2a169d33e77dc27cff93bd73",
+      "patch_digest_sha256": "fe8d243e0aa22e552d46d27e8b6190aec509326aa99ac45e22b9914a5175ee8b"
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/Extensions/Search+Execution.swift",
+      "head_blob_sha": "59133cba64a2a58f72e23a642987544ae1098142",
+      "patch_digest_sha256": "9ceacdc3f5ed89aff17c9dc222e7a50262faf6be10de3ba421c852309f7d10bf"
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/SearchHitResolver.swift",
+      "head_blob_sha": "9cf2a6f85b9c9bfd235a6d9816b877383abacfb0",
+      "patch_digest_sha256": "2a1a63a2fe94df5af9fc082c5853b2319656fc1cca05a9b3076481a7e903bf4e"
+    },
+    {
+      "path": "Source/Features/Search/ViewModel/SearchViewModel.swift",
+      "head_blob_sha": "20e16724451a3603b14a21144c330e07c518824d",
+      "patch_digest_sha256": "1b6fa687dc0b1f14d3f0b91908b691ca2f50a5a2b57444803d8c3a41c694f990"
+    },
+    {
+      "path": "Source/Features/Search/iOS/SearchComponents.swift",
+      "head_blob_sha": "3c0da17d1b09adac827b35859940fcfbdc575b77",
+      "patch_digest_sha256": "a9765f7f6d4821d0bf6e5f0def4a6e8694ad6231ea583c48b2c1f7a3af31e205"
+    },
+    {
+      "path": "Source/Features/Search/iOS/SearchModeView.swift",
+      "head_blob_sha": "0c8653f393e249350ad4908b1626a2b20a14ae37",
+      "patch_digest_sha256": "08779a3673c6b832f9444cc34b27c51779f8db5bfbf23c33b1e8deccea2d2828"
+    },
+    {
+      "path": "Source/Features/Search/iOS/SearchResultsListView.swift",
+      "head_blob_sha": "d4fa7b1a930a02047cc6b94e9a522a863166e7dd",
+      "patch_digest_sha256": "b26e798ffa2e1fb6569865b8b3a10fd148e644204d7df9a28e6768faadf01a97"
+    },
+    {
+      "path": "Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+      "head_blob_sha": "2c50511983cfc4661f18c1575b5221e4a00f4f84",
+      "patch_digest_sha256": "4c6d589c30fcacf8689ed707549276a908f45d0b67315a52f0c156ce1c5f8749"
+    },
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchPopover.swift",
+      "head_blob_sha": "06a19ef3757254b5d779c078aa595579ee86008a",
+      "patch_digest_sha256": "dd8760e9d38349566441d0fb931393a777481754c4daed67a6024f7053410fd0"
+    },
+    {
+      "path": "Source/Features/Search/macOS/OptionSearchVC.swift",
+      "head_blob_sha": "aaf0f4561d2875f7eafcdbea888e2a944c7d74d2",
+      "patch_digest_sha256": "c4191c9c4d6a323667a35f82b8481943b6d410e3146bad149f832f0d23ccd52c"
+    },
+    {
+      "path": "Source/Features/Setting/SettingsView.swift",
+      "head_blob_sha": "46e66a4bb39aec5c3ba8b63a0680c6ec5aab6a00",
+      "patch_digest_sha256": "c7030e855314241f2287ae7a15dbec3a1278b00c948c9b8336112dbdf6109450"
+    },
+    {
+      "path": "Source/Features/Setting/SettingsViewModel.swift",
+      "head_blob_sha": "272d29869d5c64ad8a1077183b621354145d831c",
+      "patch_digest_sha256": "21b18f83358a36c1c89ef763a12096197d0983d746518b8c8db4ba31a258b70d"
+    },
+    {
+      "path": "Source/Localizable.xcstrings",
+      "head_blob_sha": "3c1da6042c181c286e80c660ccedcaab1211aaf3",
+      "patch_digest_sha256": "cc6009de57c8ea281911b079a9d797ec18d9e6ae74ee3f6317dc0a5f703bd303"
+    },
+    {
+      "path": "Source/UI/iOS/MaktabahApp.swift",
+      "head_blob_sha": "111bdf70a298cc2f4b0ee264f2581a21aa4ba536",
+      "patch_digest_sha256": "71e46debbad348256c317e2cfa54a4ae17752ca3875899f11ad5580117143ceb"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/BootstrapManager.swift",
+      "head_blob_sha": "037615eee21ed382bd2990be34b55c1b710a7d42",
+      "patch_digest_sha256": "2a07fad6ba318056623574d5cf89bf3dfea2a417ee8d34659b42fc5cfaf3605c"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/UserFontManager.swift",
+      "head_blob_sha": "33ec3fdf43edd0d0ef89c0ab3e853dd582f2f26f",
+      "patch_digest_sha256": "adcc8413b76590bb4cbb766053bf9712d04bc6eb75578a25b96bbcefff44f56f"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "head_blob_sha": "8c6fce7d344f8a8da081dc7547774792e583a8e4",
+      "patch_digest_sha256": "e4a04935b0e4460ff10124472b126bf7ca3d2e4bcbab3bfe50bdd81daa4c0f92"
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "head_blob_sha": "b2f39159450f2c290249e68f21b6df16c2f927ac",
+      "patch_digest_sha256": "71b6033b30f1c3a1a16032dca4fabcab0276ebe0522f2197329c5e376b21ff39"
+    },
+    {
+      "path": "Source/UI/iOS/Views/Common/BaseHierarchicalListViewController.swift",
+      "head_blob_sha": "8353ec080aa9352c26356da787d39f5d00108966",
+      "patch_digest_sha256": "cdb8eb0c0203abbacbe812bd29784e2ea430fc1785937ffe3c5e5969a95d2413"
+    },
+    {
+      "path": "Source/UI/iOS/Views/Common/ListContentView.swift",
+      "head_blob_sha": "df6e248cee2391caf0a9c193c2ec343ce5ab2f45",
+      "patch_digest_sha256": "2f560895adc78ca3a729581cf651a3a5f8db7c2e8f5a34f12ef7f1c69097e00c"
+    },
+    {
+      "path": "Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift",
+      "head_blob_sha": "807c719d796b5f6cbbae67bc0021e449bf539197",
+      "patch_digest_sha256": "566ea26509b385b7f3f266d1af27ea81444e46eefe8f57cc5d87b5ef8e8cae2e"
+    },
+    {
+      "path": "Source/UI/iOS/Views/iOSMainView.swift",
+      "head_blob_sha": "643e5db68386846cd3ac208f4534f98dbeffa45f",
+      "patch_digest_sha256": "c7b9229e4cb46fadd987ef4315f3c2323c5057c62e088ad4b0526ba8f785d163"
+    },
+    {
+      "path": "Source/UI/iOS/Views/iPadLayout.swift",
+      "head_blob_sha": "c8dfca5f276c595974048001876b16ec08c7657a",
+      "patch_digest_sha256": "e22a5fae1c0156672741ba01fd2cdfd0dab0800c62510c097bd7f19cde374136"
+    },
+    {
+      "path": "Source/UI/iOS/Views/iPhoneLayout.swift",
+      "head_blob_sha": "737d991d089e6663b71e2150953da7a46a0d7b4c",
+      "patch_digest_sha256": "44870ed420c564a2565bec5979414789071211cd1eb7163617b7d252269cd0ce"
+    },
+    {
+      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "head_blob_sha": "57770e2735417b85a3f59ad078d736706bc2dd4f",
+      "patch_digest_sha256": "75ed3106ebd4404194d9086e04afbc417df1117ba3d342fe98dd52b5c9857b0d"
+    },
+    {
+      "path": "Source/UI/macOS/Add-On View/SearchField/DSFSearchField.swift",
+      "head_blob_sha": "59317683e15359c5e65dad215c8fc5e238998b46",
+      "patch_digest_sha256": "7ee90b78fa02d395330d140e361ef869955d8196d56968c4b6b845a016ce93d1"
+    },
+    {
+      "path": "Source/UI/macOS/AppDelegate.swift",
+      "head_blob_sha": "09937add1fca60a0c16e3cb9f16a267a4051d06e",
+      "patch_digest_sha256": "562b2c832f3eb7866a216bed63694d58b0d85a73d84799ad3c8e0c10c5fe5625"
+    },
+    {
+      "path": "Source/UI/macOS/TextView/IbarotTextView.swift",
+      "head_blob_sha": "fd1184f06d075654c4bfb1ab0eda6bdbf71b0a1e",
+      "patch_digest_sha256": "2e477d88d2f00890eb1900c9687258653bd128f2644ef6e09b70dab929442188"
+    },
+    {
+      "path": "Source/iOS-Info.plist",
+      "head_blob_sha": "613f9583bea91a0db48dfd449b09a2d94b455d5d",
+      "patch_digest_sha256": "369c5177080bf0b9b8a5f91a134f49eaf993c7cc3791b5646c887c3bb643f980"
+    }
+  ],
+  "registry_sha256": "c5dd34c82ad305e73d41c0d533b1a64c8ea73eb934a8186392bd48f61d6fe4e6",
+  "fresh_cryptographic_verification": "PENDING_FINAL_COMMITTED_SOURCE_ORIGINAL_VERIFIER",
+  "native_tests_executed": 0
+}

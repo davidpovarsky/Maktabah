@@ -1,0 +1,24 @@
+{
+  "id": "job_41e5de117d90",
+  "type": "job_result",
+  "source": "script_run@host_a7a5c99a2800101b",
+  "severity": "warning",
+  "tool": "script_run",
+  "host": "host_a7a5c99a2800101b",
+  "status": "failed",
+  "exit_code": 1,
+  "created_at": 1796752431.5450184,
+  "started_at": "2026-12-08T17:53:51.603194+00:00",
+  "finished_at": "2026-12-08T17:53:52.421255+00:00",
+  "duration_s": 0.82,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 180,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_ab260e05cf454614beda1368acca0615/script.py\", line 78, in <module>\n    assert raw.count(old)==1\n           ^^^^^^^^^^^^^^^^^\nAssertionError"
+}

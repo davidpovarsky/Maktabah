@@ -1,0 +1,265 @@
+{
+  "status": "EXACT_COMPONENT_INPUT_EQUIVALENCE_VERIFIED",
+  "source": "3d4bcb4f36b470c507c5df3fbdfc5026bac0fc7d",
+  "at": "2026-12-09T13:09:04.024276+00:00",
+  "rows": [
+    {
+      "component": "archive-fts-read-recovery",
+      "original_execution_source": "6edf7f82c2c1696dd43e409274010aaea3f5e6d3",
+      "execution_finished": "2026-12-09T12:57:48.873440+00:00",
+      "original_result_sha256": "121ccc689f6774d36a549ae4603ce465f4b288c01a6c4da5d8c998ccd4010f77",
+      "passed": 9,
+      "failed": 0,
+      "current_whole_file_inputs_equal": [
+        {
+          "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+          "sha256": "b9918e1821a9d59b81a556ccafa20c6de22b5650cf6a605599680fcb29d19500"
+        },
+        {
+          "path": "Source/Core/Database/SQLiteDatabase.swift",
+          "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+        },
+        {
+          "path": "Source/Core/Database/ZstdDecompressor.swift",
+          "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+        },
+        {
+          "path": "Source/Core/Database/ZSTDContextWrapper.swift",
+          "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+        },
+        {
+          "path": "Source/Core/Database/ZstdShim.swift",
+          "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+        },
+        {
+          "path": "Source/Core/Configuration/AppLogger.swift",
+          "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+Arabic.swift",
+          "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+        },
+        {
+          "path": "Tests/ArchiveFTSReadRecovery/main.swift",
+          "sha256": "4057cca6a5ffdcffeda524311fef7f14d980048fca56e705487d9f68cc7c5c38"
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+          "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+        },
+        {
+          "path": "Source/Core/Configuration/AppConfig.swift",
+          "sha256": "76eb7485cab2bea3d1e9e3888db7c6d5f0d17d4f3f5330d98cfb0026b8a40204"
+        }
+      ],
+      "runner_equal": true,
+      "reexecuted_for_integration": false
+    },
+    {
+      "component": "archive-fts-text-binding",
+      "original_execution_source": "6edf7f82c2c1696dd43e409274010aaea3f5e6d3",
+      "execution_finished": "2026-12-09T12:57:51.372454+00:00",
+      "original_result_sha256": "f89314a5424b41f0db2c112af3bef0c5bb9ae79138be6551a72aa6eb375736c5",
+      "passed": 9,
+      "failed": 0,
+      "current_whole_file_inputs_equal": [
+        {
+          "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+          "sha256": "b9918e1821a9d59b81a556ccafa20c6de22b5650cf6a605599680fcb29d19500"
+        },
+        {
+          "path": "Source/Core/Database/SQLiteDatabase.swift",
+          "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+        },
+        {
+          "path": "Source/Core/Database/ZstdDecompressor.swift",
+          "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+        },
+        {
+          "path": "Source/Core/Database/ZSTDContextWrapper.swift",
+          "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+        },
+        {
+          "path": "Source/Core/Database/ZstdShim.swift",
+          "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+        },
+        {
+          "path": "Source/Core/Configuration/AppLogger.swift",
+          "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+Arabic.swift",
+          "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+        },
+        {
+          "path": "Tests/ArchiveFTSTextBinding/main.swift",
+          "sha256": "6736d641928c105ff11ab6768cdfa5c24835b4aaa6aed303b67efc104af11328"
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+          "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+        },
+        {
+          "path": "Source/Core/Configuration/AppConfig.swift",
+          "sha256": "76eb7485cab2bea3d1e9e3888db7c6d5f0d17d4f3f5330d98cfb0026b8a40204"
+        }
+      ],
+      "runner_equal": true,
+      "reexecuted_for_integration": false
+    },
+    {
+      "component": "archive-fts-delete-recovery",
+      "original_execution_source": "f35b67136d0e04fbb12e287e0a22a5b8dfbcf5f8",
+      "execution_finished": "2026-12-09T12:33:24.983762+00:00",
+      "original_result_sha256": "3d0d2e07484564b3750ad7fff4b5938544dd3993759594e6df4dc46c7d64d09d",
+      "passed": 5,
+      "failed": 0,
+      "current_whole_file_inputs_equal": [
+        {
+          "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+          "sha256": "b9918e1821a9d59b81a556ccafa20c6de22b5650cf6a605599680fcb29d19500"
+        },
+        {
+          "path": "Source/Core/Database/SQLiteDatabase.swift",
+          "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+        },
+        {
+          "path": "Source/Core/Database/ZstdDecompressor.swift",
+          "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+        },
+        {
+          "path": "Source/Core/Database/ZSTDContextWrapper.swift",
+          "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+        },
+        {
+          "path": "Source/Core/Database/ZstdShim.swift",
+          "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+        },
+        {
+          "path": "Source/Core/Configuration/AppLogger.swift",
+          "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+Arabic.swift",
+          "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+        },
+        {
+          "path": "Tests/ArchiveFTSDeleteRecovery/main.swift",
+          "sha256": "bfec2cad9153205dd585c668f827985641fcee98fb4820e5ee329f1983701920"
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+          "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+        },
+        {
+          "path": "Source/Core/Configuration/AppConfig.swift",
+          "sha256": "76eb7485cab2bea3d1e9e3888db7c6d5f0d17d4f3f5330d98cfb0026b8a40204"
+        }
+      ],
+      "runner_equal": true,
+      "reexecuted_for_integration": false
+    },
+    {
+      "component": "public-search-result-identity",
+      "original_execution_source": "df9e95c65eacbbc01dd1370103bcc0c02cad6310",
+      "execution_finished": "2026-12-08T20:45:56.757363+00:00",
+      "original_result_sha256": "827b9305adf7477f11c4a0bf4f32a5d0daef07e1df1549c9b3b672036ef9d927",
+      "passed": 13,
+      "failed": 0,
+      "current_whole_file_inputs_equal": [
+        {
+          "path": "Source/Features/Search/Models/SearchResultItem.swift",
+          "sha256": "42a9116209f7583129482b2a7cfa1f4af5b827d5495eaa4c7cb1385abfecd7b4"
+        },
+        {
+          "path": "Source/Features/Search/Models/CopyableResult.swift",
+          "sha256": "16d76f7ef7c4fea674cdd8c09d56857fbecb10a7307027c3a127fe704f059b36"
+        },
+        {
+          "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+          "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+        },
+        {
+          "path": "Source/Extensions/NSAttributedString+Archiving.swift",
+          "sha256": "4d1f877c212fe7a559460c0f5fbeb5ed1e23c88d6b79aa0c84e2e1d8174161c8"
+        },
+        {
+          "path": "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
+          "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+        },
+        {
+          "path": "Tests/SearchResultIdentity/main.swift",
+          "sha256": "ee74340da89015ba4eb3482dc5e79dc389c8c99eb6e827a32e0572faa57dea7c"
+        }
+      ],
+      "runner_equal": true,
+      "reexecuted_for_integration": false
+    },
+    {
+      "component": "literal-NEAR",
+      "original_execution_source": "1664e991347ab81c3b468c3039eccb44581e2df7",
+      "original_result_sha256": "5fdd329733a3071d70ff745703f9d138acdcc1a98b943d107859b87447fd35c9",
+      "passed": 21,
+      "failed": 0,
+      "current_whole_file_and_reference_inputs_equal": [
+        {
+          "path": "Source/Core/Database/SQLiteDatabase.swift",
+          "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+        },
+        {
+          "path": "Source/Core/SearchEngine/FtsQueryParser.swift",
+          "sha256": "e6eb718586e44745bfd8778557b92c7180e6bf6822415c497ad696877e9347d1"
+        },
+        {
+          "path": "Source/Core/SearchEngine/SearchMode.swift",
+          "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+Arabic.swift",
+          "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+        },
+        {
+          "path": "Tests/HQ/search/FTSLiteralNearAcceptance.swift",
+          "sha256": "97c2b0db13160c3813fe4f52850368a4ac08716f8e80135cf8fb5890dc636b22"
+        },
+        {
+          "path": "Tests/HQ/sqlite/SQLiteMemoryStatusControl.c",
+          "sha256": "fa5df948773d2d387851e9fc08582e6a8af99c0b6dae69e2c8d6406eb03b1d48"
+        },
+        {
+          "path": "Tests/HQ/sqlite/SQLiteMemoryStatusControl.h",
+          "sha256": "450607db36e006bb03ffc3a05710b3cf3282464b4c06dda3650153605aef3b89"
+        },
+        {
+          "path": "Tests/HQ/sqlite/UnusedZstdBoundary.swift",
+          "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+        },
+        {
+          "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+          "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d"
+        },
+        {
+          "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+          "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+        }
+      ],
+      "runner_equal": true,
+      "reexecuted_for_integration": false
+    }
+  ],
+  "existing_component_cases": 57,
+  "native_tests_executed_by_this_verification": 0,
+  "current_swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "current_sdk": "27.2",
+  "zstd_sha256": "3a40f92afbff0a767a4300e59cee3836e2ae891f27502f33297e90d990c7f790",
+  "full_app_acceptance": false,
+  "original_release_metadata_still_binds_first_candidate": true,
+  "literal_near_raw_terminal_receipt_verified": {
+    "status": "EXECUTED_PASS_ACTUAL_SQLITE",
+    "compile_exit": 0,
+    "execute_exit": 0,
+    "passed": 21,
+    "failed": 0,
+    "all21_original_cases_terminal_pass": true
+  }
+}

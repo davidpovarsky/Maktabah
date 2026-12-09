@@ -1,0 +1,154 @@
+{
+  "schema": "otzaria.core-first-release-reachability/1",
+  "observed_at": "2026-12-09T16:00:27.707883+00:00",
+  "inspected_source": "f8cde805f40c2c065d925a005a6e69416379b840",
+  "decision": "Include already accepted Core9753 cohort in the coordinated next first-release source freeze.",
+  "reason": "The current original Settings surface exposes legacy FTS migration for registered Otzaria. A saved/custom legacy archive with old FTS metadata can reach the exact helper whose terminal SELECT/bind failures were reproduced. First-release freeze is not a reason to defer an accessible data-safety correction.",
+  "actual_route": "BackendComposition usesNativeMaktabahDataPath=true → SettingsView.checkNeedsMigration → old 1...20.sqlite / *_fts files → Settings original migration action → performMigration → executeMigrationSteps → appendBookFast → version5/commit.",
+  "cancellation_limit": "Cancellation is observed around table/batch work; flags do not make discarded terminal SELECT/bind errors propagate. No new cancellation implementation or complete migration failure recovery is claimed.",
+  "fresh_corpus_scope": "Original managed full-v40 installation uses the separate OtzariaBootstrapAdapter/Service/Installer and profile storage; it does not install these legacy archive tables. This is not a claim that all upgrades or all residual legacy files are unreachable.",
+  "book_update_scope": "Current exhaustive supportsLegacyUpdates returns false for all3 BackendID cases; the original BookUpdate openDatabase invokes requireExistingWritableFile/requireCurrent before opening. Scalar13+nass8 are recovered separately and remain future-cohort only.",
+  "accepted_components": {
+    "source": "3d4bcb4f36b470c507c5df3fbdfc5026bac0fc7d",
+    "source_and_registry": "9753aab3a327770af9d68b4aa1c5d12c578ff702",
+    "existing_component_cases": 57,
+    "new_native_invocations": 0,
+    "original_registry_sha256": "c5dd34c82ad305e73d41c0d533b1a64c8ea73eb934a8186392bd48f61d6fe4e6"
+  },
+  "not_claimed": [
+    "Full actual Settings migration acceptance",
+    "Actual user database corruption observed",
+    "Full application, UI or extension acceptance",
+    "Source-only checks satisfy TestFlight release gates"
+  ],
+  "source_witnesses": [
+    {
+      "path": "Source/LibraryBackend/BackendComposition.swift",
+      "sha256": "242b3d3b48de1e358d0039f15c53980af4a91c06cb5091c1c497b1d37dd2c85b",
+      "excerpts": [
+        {
+          "start": 14,
+          "end": 34,
+          "source": "    /// Registering does not select a backend or create an application scene.\n    static func registerAll(with coordinator: BackendCoordinator) {\n        let otzaria = OtzariaGenericBackendAdapter()\n        let otzariaRelationships = OtzariaInspectorRelationshipsProvider()\n        coordinator.register(.init(\n            id: .otzaria,\n            sourceDescription: \"Use the existing local Otzaria library.\",\n            capabilities: [.catalog, .reading, .navigation, .search, .authors, .links, .workMetadata],\n            catalog: otzaria,\n            text: otzaria,\n            navigation: otzaria,\n            search: otzaria,\n            authors: otzaria,\n            metadata: nil,\n            workMetadata: otzaria,\n            relationships: otzariaRelationships,\n            offline: nil,\n            offlineWorks: nil,\n            usesNativeMaktabahDataPath: true,\n            invalidateTransientState: {}\n        ))"
+        }
+      ]
+    },
+    {
+      "path": "Source/Features/Setting/SettingsView.swift",
+      "sha256": "34083a3deb9dab9e54a4979bc2a2933627e1ff83a522170f2e97a8dd959a48bd",
+      "excerpts": [
+        {
+          "start": 23,
+          "end": 56,
+          "source": "            #else\n            iOSForm\n            #endif\n        }\n        .onAppear {\n            if backendCoordinator.usesNativeMaktabahDataPath {\n                ftsManager.checkNeedsMigration()\n            }\n        }\n    }\n\n    @ViewBuilder\n    private var searchIndexSection: some View {\n        if ftsManager.needsMigration {\n            Section {\n                VStack(alignment: .leading, spacing: 8) {\n                    Text(ftsManager.isOptimizationOnly ? .ftsOptimizationAvailable : .ftsMigrationAvailable)\n                        .font(.caption)\n                        .foregroundColor(.primary)\n\n                    if !ftsManager.isMigrating || ftsManager.isCancelled {\n                        Button {\n                            #if os(macOS)\n                            SettingsActions.showFtsMigrationModal()\n                            #else\n                            MaktabahNativeSettingsComponents.originalOverlayWillChange(nativeRoutingSession)\n                            showFtsMigrationOverlay = true\n                            #endif\n                        } label: {\n                            Text(ftsManager.isOptimizationOnly\n                                ? .ftsOptimizationNowCountBtn(ftsManager.totalArchivesToMigrate)\n                                : .ftsMigrationUpdateIndexBtn(ftsManager.totalArchivesToMigrate))\n                        }\n                    }"
+        },
+        {
+          "start": 159,
+          "end": 178,
+          "source": "            Text(.Setting.annotationsMoveFolderFileExistsDesc)\n        }\n        .overlay {\n            if showFtsMigrationOverlay {\n                Color.black.opacity(0.4)\n                    .ignoresSafeArea()\n                    .zIndex(10)\n                FtsMigrationProgressView(\n                    onCancel: {\n                        MaktabahNativeSettingsComponents.originalOverlayWillChange(nativeRoutingSession)\n                        showFtsMigrationOverlay = false\n                    },\n                    onUpdate: {\n                        try await ftsManager.performMigration()\n                        await MainActor.run {\n                            MaktabahNativeSettingsComponents.originalOverlayWillChange(nativeRoutingSession)\n                            showFtsMigrationOverlay = false\n                        }\n                    }\n                )"
+        }
+      ]
+    },
+    {
+      "path": "Source/Core/Database/FtsMigrationManager.swift",
+      "sha256": "7b1441e6b6f73b1b218cfeaf40be7b17e2aa049302401859251ce7639a0e569c",
+      "excerpts": [
+        {
+          "start": 92,
+          "end": 118,
+          "source": "    private nonisolated static func scanDatabasesForMigration() -> MigrationScanResult {\n        var outdated: [Int] = []\n        var toOptimize: [Int] = []\n\n        for i in 1 ... 20 {\n            if let path = AppConfig.archiveDatabasePath(archiveId: i),\n               let attrs = try? FileManager.default.attributesOfItem(atPath: path),\n               let size = attrs[.size] as? Int64, size > 4096\n            {\n                if let ftsPath = AppConfig.archiveFtsDatabasePath(archiveId: i) {\n                    let version = getArchiveFtsVersion(ftsPath: ftsPath)\n                    if version < AppConfig.currentFtsVersion {\n                        outdated.append(i)\n                    } else if version == AppConfig.currentFtsVersion, hasLegacyFtsTables(ftsPath: ftsPath) {\n                        toOptimize.append(i)\n                    }\n                }\n            } else if let path = AppConfig.archiveFtsDatabasePath(archiveId: i),\n                      let attrs = try? FileManager.default.attributesOfItem(atPath: path),\n                      let size = attrs[.size] as? Int64, size > 4096\n            {\n                let version = getArchiveFtsVersion(ftsPath: path)\n                if version < AppConfig.currentFtsVersion {\n                    outdated.append(i)\n                } else if version == AppConfig.currentFtsVersion, hasLegacyFtsTables(ftsPath: path) {\n                    toOptimize.append(i)\n                }"
+        },
+        {
+          "start": 175,
+          "end": 177,
+          "source": "    func cancelMigration() {\n        isCancelled = true\n        isMigrating = false"
+        },
+        {
+          "start": 226,
+          "end": 250,
+          "source": "    func performMigration() async throws {\n        guard !isMigrating else { return }\n\n        checkNeedsMigration()\n        guard needsMigration else { return }\n\n        resetMigrationState()\n\n        try await withBackgroundTask {\n            LibraryDataManager.shared.closeAllArchiveConnections()\n            let maxConcurrent = min(4, max(2, ProcessInfo.processInfo.activeProcessorCount))\n\n            do {\n                if !self.archivesToMigrate.isEmpty {\n                    try await self.processMigrationTasks(archives: self.archivesToMigrate, maxConcurrent: maxConcurrent)\n                }\n                if !self.archivesToOptimize.isEmpty {\n                    try await self.processOptimizationTasks(archives: self.archivesToOptimize, maxConcurrent: maxConcurrent)\n                }\n                self.finalizeMigration()\n            } catch {\n                self.finalizeMigration(error: error)\n                throw error\n            }\n        }"
+        },
+        {
+          "start": 334,
+          "end": 355,
+          "source": "    private nonisolated func executeMigrationSteps(db: OpaquePointer, archiveId: Int) async throws {\n        try? Self.exec(db, SQL.pragmaArchiveMmapSize)\n\n        let tables = Self.listTables(\n            db: db,\n            schemaName: \"archive_db\"\n        ).filter { $0.hasPrefix(\"b\") && Int($0.dropFirst()) != nil }\n\n        try? Self.exec(db, \"DROP TABLE IF EXISTS archive_index;\")\n        try? Self.exec(db, \"DROP TABLE IF EXISTS archive_fts;\")\n\n        try Self.exec(db, SQL.beginTx)\n        do {\n            try ArchiveDatabaseTools.createUnifiedFTS(db: db, ftsSchema: \"main\")\n            try await buildFtsForTables(tables, ftsDb: db, archiveId: archiveId)\n            Self.dropLegacyTables(db: db)\n            try? Self.exec(db, SQL.createFtsMetadata)\n            try? Self.exec(db, SQL.insertFtsVersion)\n            try Self.exec(db, SQL.commitTx)\n        } catch {\n            try? Self.exec(db, SQL.rollbackTx)\n            throw error"
+        },
+        {
+          "start": 493,
+          "end": 525,
+          "source": "    private nonisolated func buildFtsForTables(_ tables: [String], ftsDb: OpaquePointer, archiveId: Int) async throws {\n        let (indexStmt, ftsStmt) = try Self.prepareBulkInsertStatements(ftsDb: ftsDb)\n        defer {\n            sqlite3_finalize(indexStmt)\n            sqlite3_finalize(ftsStmt)\n        }\n\n        if !tables.isEmpty {\n            await updateBookProgress(\n                archiveId: archiveId,\n                statusText: .init(localized: .ftsMigrationStatusArchiveBook(archiveId, 1, tables.count))\n            )\n        }\n\n        var pendingCompletedBooks = 0\n        var lastUpdateTime = ContinuousClock.now\n\n        for (index, table) in tables.enumerated() {\n            if Task.isCancelled {\n                throw CancellationError()\n            }\n\n            guard let bookId = Int(table.dropFirst()) else { continue }\n\n            try ArchiveDatabaseTools.appendBookFast(\n                db: ftsDb,\n                sourceSchema: \"archive_db\",\n                sourceTable: table,\n                bookId: bookId,\n                insertIndexStmt: indexStmt,\n                insertFtsStmt: ftsStmt,\n                isNassCompressed: true\n            )"
+        }
+      ]
+    },
+    {
+      "path": "Source/ChavrusaText/BookUpdates/MaktabahBookUpdateSafety.swift",
+      "sha256": "02abd77e40076621ea526c22d8f5edd232d498e82a7f10eb968e758ca7033f4c",
+      "excerpts": [
+        {
+          "start": 251,
+          "end": 307,
+          "source": "    #if !HQ_UPDATES_FIXTURE\n    /// Exhaustive on purpose: adding a backend must not opt it into a foreign\n    /// catalog based on a saved raw string or usesNativeMaktabahDataPath.\n    static func supportsLegacyUpdates(_ backend: BackendID) -> Bool {\n        switch backend {\n        case .otzaria, .sefaria, .sefariaEmbedded: false\n        }\n    }\n\n    @MainActor\n    static var isMaktabahActive: Bool {\n        // Otzaria also uses the legacy data path. That flag is not update ownership.\n        // Current downstream-only BackendID cases intentionally all fail this gate.\n        supportsLegacyUpdates(BackendCoordinator.shared.activeBackendID) && !BackendCoordinator.shared.isTransitioning\n    }\n\n    static func preflight() async throws -> Context {\n        let context = try await MainActor.run {\n            guard isMaktabahActive else { throw Failure.unsupportedBackend }\n            guard let main = AppConfig.mainDatabasePath, let special = AppConfig.specialDatabasePath,\n                  let archives = AppConfig.archiveFilesPath else { throw Failure.missingFile }\n            return Context(generation: BackendCoordinator.shared.generation,\n                           main: canonical(main), special: canonical(special), archives: canonical(archives))\n        }\n        try requireCurrent(context)\n        return context\n    }\n\n    static func revalidate(_ context: Context) async throws {\n        guard try await preflight() == context else { throw Failure.changedLibrary }\n    }\n\n    /// Synchronous check used immediately before original SQL opens/mutations.\n    static func requireCurrent(_ expected: Context? = operationContext) throws {\n        let backend = UserDefaults.standard.string(forKey: BackendCoordinator.selectionDefaultsKey)\n        guard let backend, let identity = BackendID(rawValue: backend), supportsLegacyUpdates(identity) else {\n            throw Failure.unsupportedBackend\n        }\n        try validateLibrary(backend: backend, main: AppConfig.mainDatabasePath, special: AppConfig.specialDatabasePath)\n        if let expected {\n            guard AppConfig.mainDatabasePath.map(canonical) == expected.main,\n                  AppConfig.specialDatabasePath.map(canonical) == expected.special,\n                  AppConfig.archiveFilesPath.map(canonical) == expected.archives else { throw Failure.changedLibrary }\n        }\n    }\n\n    static func requireExistingWritableFile(_ path: String) throws {\n        try requireCurrent()\n        let db = try openReadOnly(path: path)\n        sqlite3_close_v2(db)\n        guard FileManager.default.isWritableFile(atPath: path) else { throw Failure.missingFile }\n    }\n\n    static func requireStagingCapacity(_ requiredBytes: Int64) throws {\n        try requireCurrent()\n        guard let main = AppConfig.mainDatabasePath, let special = AppConfig.specialDatabasePath,\n              FileManager.default.isWritableFile(atPath: main), FileManager.default.isWritableFile(atPath: special) else { throw Failure.missingFile }"
+        }
+      ]
+    },
+    {
+      "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift",
+      "sha256": "eead3a4cd92c8500160db51cfbf27871973c30ebe062ac5a6fbac2c4c02d8482",
+      "excerpts": [
+        {
+          "start": 12,
+          "end": 20,
+          "source": "extension BookUpdateManager {\n    func openDatabase(path: String, enableWAL: Bool = true) throws -> OpaquePointer {\n        try MaktabahBookUpdateSafety.requireExistingWritableFile(path)\n        var db: OpaquePointer?\n        let flags = SQLITE_OPEN_READWRITE | SQLITE_OPEN_FULLMUTEX | SQLITE_OPEN_URI\n        if sqlite3_open_v2(path, &db, flags, nil) == SQLITE_OK, let validDb = db {\n            sqlite3_busy_timeout(validDb, 30000)\n            if enableWAL {\n                _ = sqlite3_exec(validDb, \"PRAGMA journal_mode=WAL;\", nil, nil, nil)"
+        }
+      ]
+    },
+    {
+      "path": "Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+      "sha256": "423a59d047c224cb7b3c0aa1335d919bb6b5d976a660400500c82918591dc72d",
+      "excerpts": [
+        {
+          "start": 68,
+          "end": 96,
+          "source": "    static func downloadAndInstallManagedDatabase(\n        expectedRelease: OtzariaLibraryRelease? = nil,\n        mode: OtzariaCorpusInstallationMode = .databaseOnly,\n        beforePromotion: @MainActor () throws -> Void = {},\n        progress: @escaping OtzariaDatabaseBootstrapService.ProgressHandler\n    ) async throws -> OtzariaManagedDatabaseInstallResult {\n        guard !installationInProgress else {\n            throw OtzariaDatabaseBootstrapError.atomicInstallFailed(\n                String(localized: \"otzaria.update.error.running\")\n            )\n        }\n        installationInProgress = true\n        defer { installationInProgress = false }\n        let requestedSelection = OtzariaDatabaseAccessController.shared.selectionObservation()\n        if case .databaseAndZayit = mode {\n            let selectedStorage = try OtzariaDatabaseStorage()\n            guard requestedSelection.source == .managedInternal,\n                  requestedSelection.url?.standardizedFileURL == selectedStorage.finalDatabaseURL.standardizedFileURL,\n                  selectedStorage.profileID == OtzariaDataProfileRegistry.productionID else {\n                throw ITorahSharedContainerError.invalidDataset(\"Select the managed library before its paired update.\")\n            }\n        }\n        let service = OtzariaDatabaseBootstrapService.shared\n        let task = Task {\n            let storage = try OtzariaDatabaseStorage()\n            try await Task.detached(priority: .utility) {\n                try OtzariaCorpusGenerationInstaller.recover(storage: storage)\n            }.value\n            return try await service.prepareManagedDatabase(expectedRelease: expectedRelease, progress: progress)"
+        },
+        {
+          "start": 128,
+          "end": 144,
+          "source": "        // No active SQLite handle may survive replacement of the managed DB.\n        OtzariaMaktabahBridge.shared.resetConnection()\n        OtzariaTantivySearchRepository.shared.closeAllEngines()\n\n        let finalURL: URL\n        do {\n            finalURL = try await service.promote(prepared, storage: storage, progress: progress)\n        } catch {\n            // promote() already restored its own failed filesystem commit.\n            // Do not invoke rollback a second time and delete that old file.\n            _ = try OtzariaMaktabahBridge.shared.restoreDatabaseIfPossible()\n            throw error\n        }\n        do {\n            try OtzariaMaktabahBridge.shared.activateManagedDatabase(at: finalURL)\n            try await service.finishSuccessfulInstall(storage: storage)\n        } catch {"
+        }
+      ]
+    },
+    {
+      "path": "Source/Otzaria/Compatibility/OtzariaLibraryImportActions.swift",
+      "sha256": "58078099c9d0dcb4365f820fe266b0aff9e87e4c522c592d25ee6710e1c26385",
+      "excerpts": [
+        {
+          "start": 9,
+          "end": 27,
+          "source": "\n    static func handleDownloadSingleBook(\n        _ book: BooksData,\n        viewModel: LibraryViewModel,\n        navigationManager: iOSNavigationManager\n    ) {\n        if isEnabled {\n            viewModel.selectBook(book, using: navigationManager)\n        } else {\n            navigationManager.showBookIntegrationConfirmation(\n                for: book,\n                initialContentId: nil\n            )\n        }\n    }\n\n    static func handleSelectionChange(\n        viewModel: LibraryViewModel,\n        navigationManager: iOSNavigationManager"
+        },
+        {
+          "start": 70,
+          "end": 72,
+          "source": "    }\n}\n#endif"
+        }
+      ]
+    },
+    {
+      "path": "Source/Otzaria/Compatibility/OtzariaLibraryPolicy.swift",
+      "sha256": "9fdf4c9e48c186d280adb3001d73634a10cd8eaa236dde3120a77446ba2095d0",
+      "excerpts": [
+        {
+          "start": 13,
+          "end": 16,
+          "source": "        guard isEnabled else { return nil }\n        return true\n    }\n"
+        },
+        {
+          "start": 36,
+          "end": 41,
+          "source": "    ) -> Bool {\n        guard isEnabled else { return false }\n        onFinished(nil)\n        return true\n    }\n}"
+        }
+      ]
+    }
+  ]
+}
