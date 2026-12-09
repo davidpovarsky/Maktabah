@@ -1,5 +1,5 @@
 {
-  "application_source_sha": "f206dff8eb880b3347df382f03749b0e9b20136e",
+  "application_source_sha": "a775cb555d35545273d411204fc2747a780e8702",
   "application_trees": {
     "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
@@ -7,60 +7,26 @@
     "Vendor": "a77571dbbdb24b9fb2ca0856e0e8f1e3f0325888"
   },
   "complete_product_delta_count": 645,
-  "manifest_sha256": "fe8e379c8f74a0d2b6dc196524d6f4ba388a1afc3235b658aaec8ca316041032",
+  "manifest_sha256": "84ec08642b28e474795cdcbc571cc793c2b86ea6291707f039bd88dfef769321",
   "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
   "native_ui_executed": 0,
   "phase": "R5",
   "profiles": {
     "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
-      "added_provenance_inputs": [
-        "Scripts/CI/original_editor_split_release_admission.py",
-        "Scripts/CI/original-editor-split-release-917570b6.provenance.json",
-        "Scripts/CI/original-editor-release-device-917570b6.inputs.json",
-        "Scripts/CI/original-editor-hanlin-application-source-split-release-device-917570b6.inputs.json",
-        "Scripts/CI/original-editor-split-release-device-917570b6.inputs.json",
-        "Scripts/CI/local-application-sdk-release-device-ownership-review-917570b6.json",
-        "Scripts/CI/original-editor-split-release-simulator-917570b6.inputs.json",
-        "Scripts/CI/original-editor-hanlin-application-source-split-release-simulator-917570b6.inputs.json",
-        "Scripts/CI/local-application-sdk-release-simulator-ownership-review-917570b6.json",
-        "Scripts/CI/runtime27-original-editor-routes.inputs.json",
-        "Scripts/CI/study-layout-native.py",
-        "Scripts/CI/study_layout_gate.py",
-        "Scripts/CI/verify-study-layout-release-gate.py",
-        "Scripts/CI/original_expo_pod_inputs.py",
-        "Scripts/CI/original-expo-pods.rb",
-        "Scripts/CI/original-expo-pod-projection.rb"
-      ],
+      "added_provenance_inputs": [],
       "bytes": 47740,
       "execution_input_count": 213,
-      "sha256": "7bbda175da076fd1f0c1422a0b16b2747d0a40b69ff7a5a98e8b3465f66164ea"
+      "sha256": "9ae273c42901bce937b5cfc0b74f491dd6d658301faf57f4a2c62e4edecf7e86"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
-      "added_provenance_inputs": [
-        "Scripts/CI/original_editor_split_release_admission.py",
-        "Scripts/CI/original-editor-split-release-917570b6.provenance.json",
-        "Scripts/CI/original-editor-release-device-917570b6.inputs.json",
-        "Scripts/CI/original-editor-hanlin-application-source-split-release-device-917570b6.inputs.json",
-        "Scripts/CI/original-editor-split-release-device-917570b6.inputs.json",
-        "Scripts/CI/local-application-sdk-release-device-ownership-review-917570b6.json",
-        "Scripts/CI/original-editor-split-release-simulator-917570b6.inputs.json",
-        "Scripts/CI/original-editor-hanlin-application-source-split-release-simulator-917570b6.inputs.json",
-        "Scripts/CI/local-application-sdk-release-simulator-ownership-review-917570b6.json",
-        "Scripts/CI/runtime27-original-editor-routes.inputs.json",
-        "Scripts/CI/study-layout-native.py",
-        "Scripts/CI/study_layout_gate.py",
-        "Scripts/CI/verify-study-layout-release-gate.py",
-        "Scripts/CI/original_expo_pod_inputs.py",
-        "Scripts/CI/original-expo-pods.rb",
-        "Scripts/CI/original-expo-pod-projection.rb"
-      ],
+      "added_provenance_inputs": [],
       "bytes": 52186,
       "execution_input_count": 235,
-      "sha256": "6496e2147444f2e856eadb3345eb017d68aa34eac361569f5d03e29bf78dbf5c"
+      "sha256": "e66c53dccc4399cd5f5c754074cf4ff11f096cfc1442b6559005f1de829ca9b5"
     }
   },
   "review": {
-    "application_source_sha": "f206dff8eb880b3347df382f03749b0e9b20136e",
+    "application_source_sha": "a775cb555d35545273d411204fc2747a780e8702",
     "application_trees": {
       "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
       "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
@@ -70,10 +36,7 @@
     "build_input_updates": {},
     "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
     "new_components": {
-      "genuine_restored_simulator_sdk_admission_05536079": "f206dff8eb880b3347df382f03749b0e9b20136e",
-      "original_backend_anchored_model_boundary_03ff8c3a": "03ff8c3aad97960a1d30a931d78830c2232df217",
-      "original_backend_identity_component_boundary_a59d5b74": "a59d5b74499546284a4b07db76c0fb83338272ac",
-      "original_backend_throwing_identity_tests_6327b2f9": "6327b2f9299471148e05b150fd70f8dfea523a0a"
+      "genuine_f816_owner_attestations_05536079": "a775cb555d35545273d411204fc2747a780e8702"
     },
     "phase": "R5",
     "preparation_controller": {
@@ -109,7 +72,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "dc3b1eb9caac0f0bff46cab302e0f0b67c06669a9dca9528aa74565a73410762",
+    "previous_manifest_sha256": "fe8e379c8f74a0d2b6dc196524d6f4ba388a1afc3235b658aaec8ca316041032",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -258,70 +221,9 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Bind genuine completed three SDK variants and exact reviewed original component compile-boundary repairs. App project, UI/native test roots and all original acceptance assertions unchanged. Source/SDK provenance preparation only; current full app and native acceptance remain required.",
+    "project_review_scope": "Bind the genuine F816 public owner-registry intake at exact source. Only docs/architecture/UPSTREAM_EXCEPTION_REGISTER.json changed since preceding source freeze. All product roots, native tests, original preparation and acceptance scripts, three SDK qualification and 119 protected patch bytes remain unchanged. Six-metadata source provenance preparation only; complete composed app and native acceptance remain required. No next-wave product fixes included.",
     "reviewed_native_test_delta": [],
-    "reviewed_product_delta": [
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 23958,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "369c2089075417afd3c7909673466200e2e34d70",
-          "sha256": "4c8984beedcdc7724354dc22d98c32ba70ea38da6cad449546338f1a887e445d"
-        },
-        "before": {
-          "bytes": 23906,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "166c88f5b995393f2efd8fab33900ebb2baecc18",
-          "sha256": "53a9650d793f94b04e3e5d50c25a329dbbf607957107280879e084f6916c3c87"
-        },
-        "component": "original_backend_identity_component_boundary_a59d5b74",
-        "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
-        "reason": "Keep the unchanged application-only record resolver inside its balanced original enum and outside the existing inspector component-only compilation flag. The application body and separate production identity checks remain unchanged."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 36353,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "cd372b69f3c2aeda7c2668ada10f7f8303d96110",
-          "sha256": "5002cb24234de756403e4f77af331fa5b9abc966be9ed2cb96c67297f8c4dceb"
-        },
-        "before": {
-          "bytes": 36265,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "2c7675e77551e79adb3dbfaa0299b98991490ceb",
-          "sha256": "e2a89bc65899236562cf7c9fea37b4ea0cfcbd05bf25de8cc5254b6846b1bdbd"
-        },
-        "component": "original_backend_anchored_model_boundary_03ff8c3a",
-        "path": "Source/Otzaria/Reading/OtzariaLineSourcesService.swift",
-        "reason": "Expose the complete original anchored model to the existing inspector component test flag while conditionally excluding only the original app-only import and service tail. Four directives preserve the full original production body and model bytes."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 4131,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "6d5df54ecd3a9bfebd974b6a61c20eef2bb37f1a",
-          "sha256": "54d8a16435d3829b0571b860e6a794779b2d17a21ddd146e110a85aff65a61b0"
-        },
-        "before": {
-          "bytes": 4085,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3cfb2d5297ac054381b8ad7d3e7dcb1e863ab1e3",
-          "sha256": "c96ad9dfb9ea4edae8d92b2101f755ba817ae4f1a2dc4b4ab3f0222559949827"
-        },
-        "component": "original_backend_throwing_identity_tests_6327b2f9",
-        "path": "Vendor/SefariaNativeTests/LegacyIdentityRegistryTests.swift",
-        "reason": "Adapt three original test calls to the existing throwing identity API, precomputing the reload values before the nonthrowing expect autoclosure. Preserve all16 original assertions and exact values; original gate04 passed. The current Vendor guard binds only this exact Git leaf, inverse, component ancestry and successor tree."
-      }
-    ],
+    "reviewed_product_delta": [],
     "reviewed_vendor_source": {
       "manifest": "Scripts/CI/reviewed-current-native15-vendor.inputs.json",
       "sha256": "3c919a8bbe465a78fd8cdd930ad9cd08d5018d8f513915ac915a222eb5025885"
@@ -329,7 +231,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "b15e7b824c3fecc99bb3aab313eb36409ca67897647e51879d059572cb9c3f6a",
+  "separate_review_sha256": "04bc9103f753fe438527ab2d79028920edbd738d7b4a05d809195c3a30b6dabf",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
