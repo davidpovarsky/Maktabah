@@ -330,4 +330,27 @@ def verify_build_transition(before, after, transition, gate):
 
 
 def profile_input_paths(root, source, gate):
-    return [MODULE_PATH, REVIEW_PATH, RESOURCE_PATH] if active(root, source, gate) else []
+    return [MODULE_PATH, REVIEW_PATH, RESOURCE_PATH,
+            "Scripts/CI/system-extension-native-lock.rb",
+            "Scripts/CI/reviewed-sefaria-native-lock-equivalence.inputs.json",
+            "Scripts/CI/fixtures/sefaria-native-lock-cb649ccd.json.gz",
+            "Scripts/CI/study-original-provider-derivation-20261209.inputs.json",
+            "docs/hq-integration/20261209-original-provider-derivation/DERIVATION-RESULT.json",
+            "docs/hq-integration/20261209-original-provider-derivation/DERIVATION-ADMISSION.json",
+            "docs/hq-integration/20261209-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
+            "docs/hq-integration/20261209-original-provider-derivation/DERIVATION-COMMAND.json",
+            "docs/hq-integration/20261209-original-provider-derivation/RECIPE-REVIEW.json",
+            "docs/hq-integration/20261209-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
+            "docs/hq-integration/20261209-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
+            "docs/hq-integration/20261209-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
+            "docs/hq-integration/20261209-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
+            "docs/hq-integration/20261209-original-provider-derivation/STAGE-01-CONTEXT.json",
+            "docs/hq-integration/20261209-original-provider-derivation/STAGE-01-STDOUT.json",
+            "docs/hq-integration/20261209-original-provider-derivation/STAGE-01-STDERR.txt",
+            "docs/hq-integration/20261209-original-provider-derivation/STAGE-02-CONTEXT.json",
+            "docs/hq-integration/20261209-original-provider-derivation/STAGE-02-STDOUT.json",
+            "docs/hq-integration/20261209-original-provider-derivation/STAGE-02-STDERR.txt",
+            "docs/hq-integration/20261209-original-provider-derivation/STAGE-03-CONTEXT.json",
+            "docs/hq-integration/20261209-original-provider-derivation/STAGE-03-STDOUT.json",
+            "docs/hq-integration/20261209-original-provider-derivation/STAGE-03-STDERR.txt",
+            ] if active(root, source, gate) else []
