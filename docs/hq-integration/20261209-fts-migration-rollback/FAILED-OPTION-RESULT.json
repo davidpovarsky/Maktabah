@@ -1,0 +1,898 @@
+{
+  "schema": "otzaria.original-fts-migration-recovery-component/1",
+  "started": "2026-12-09T16:42:39.365911+00:00",
+  "source": "3f0f89aa34b02d25fd9040eb4fe7389e946ff747",
+  "working_tree": "",
+  "inputs": [
+    {
+      "path": "Source/Core/Database/FtsMigrationManager.swift",
+      "bytes": 26654,
+      "sha256": "c5d598d4e7eefd94cb7cdb992b83a0b51fb397bd5f6866033abd6edd4a4bb910",
+      "selection": "WHOLE_FILE"
+    },
+    {
+      "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+      "bytes": 16500,
+      "sha256": "b9918e1821a9d59b81a556ccafa20c6de22b5650cf6a605599680fcb29d19500",
+      "selection": "WHOLE_FILE"
+    },
+    {
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "selection": "WHOLE_FILE"
+    },
+    {
+      "path": "Source/Core/Database/ZstdDecompressor.swift",
+      "bytes": 4845,
+      "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c",
+      "selection": "WHOLE_FILE"
+    },
+    {
+      "path": "Source/Core/Database/ZSTDContextWrapper.swift",
+      "bytes": 335,
+      "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd",
+      "selection": "WHOLE_FILE"
+    },
+    {
+      "path": "Source/Core/Database/ZstdShim.swift",
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+      "selection": "WHOLE_FILE"
+    },
+    {
+      "path": "Source/Core/Configuration/AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+      "selection": "WHOLE_FILE"
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+Arabic.swift",
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+      "selection": "WHOLE_FILE"
+    },
+    {
+      "path": "Tests/FTSMigrationRecovery/FixtureBoundaries.swift",
+      "bytes": 1229,
+      "sha256": "012f160ff632c0345007090cf4bf0443e2bacc56ec3bcc96d3a92bbb9597bc70",
+      "selection": "WHOLE_FILE"
+    },
+    {
+      "path": "Tests/FTSMigrationRecovery/main.swift",
+      "bytes": 15327,
+      "sha256": "9d5fce62bde545bb012476ebca22f868eea8141e7fff3d115ce51a0a0e13815f",
+      "selection": "WHOLE_FILE"
+    },
+    {
+      "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+      "bytes": 21065,
+      "sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+      "selection": "COMPLETE_ORIGINAL_MEMBERS_NAMESPACE_ONLY",
+      "members": [
+        {
+          "declaration": "    func cleaningLineBreaks()",
+          "start": 1417,
+          "end": 2427,
+          "sha256": "c1b85fc27addff8eca8502cf7a8e81418a3b39b432821197aecbb429d64f3c05",
+          "bytes": 1010
+        },
+        {
+          "declaration": "    func removingHarakat()",
+          "start": 2981,
+          "end": 3087,
+          "sha256": "594bf463652a4109e367052c147c503dd87d3469eb0463409283492e4186baaa",
+          "bytes": 106
+        },
+        {
+          "declaration": "    func stripSpanTags()",
+          "start": 10756,
+          "end": 11459,
+          "sha256": "b2127b8a47c4ba7a54934b91bf25339834898be4129b1a5b98bdff43d25a9b80",
+          "bytes": 703
+        }
+      ],
+      "selected_sha256": "b15d7b1bbe0e031b2af1eeaf2a78d9bf963d7cd02520438750fe292f0f70b9d7"
+    },
+    {
+      "path": "Source/Core/Configuration/AppConfig.swift",
+      "bytes": 26215,
+      "sha256": "76eb7485cab2bea3d1e9e3888db7c6d5f0d17d4f3f5330d98cfb0026b8a40204",
+      "selection": "COMPLETE_ORIGINAL_MEMBERS_NAMESPACE_ONLY",
+      "members": [
+        {
+          "declaration": "    static func archiveDatabasePath(",
+          "start": 5516,
+          "end": 5693,
+          "sha256": "897ad570758c56f6385afefd2f2ebe86adf7c296a881d8b3d62ffae8eee7374b",
+          "bytes": 177
+        },
+        {
+          "declaration": "    static func archiveFtsDatabasePath(",
+          "start": 5695,
+          "end": 5879,
+          "sha256": "be675287a7f51b27b733aee418b6b24957582891b117ab82e0b32b9b9ad35748",
+          "bytes": 184
+        }
+      ],
+      "selected_sha256": "e6400c683a957a164526f3a5ca8a901297edc4a770d7cb41eda2882a30f108ab"
+    }
+  ],
+  "runner_sha256": "eadb0f6fa3b7ba2bc880fb8f44c63303eab21e84840a892e2c920299d9e640f0",
+  "command": [
+    "/usr/bin/nice",
+    "-n",
+    "15",
+    "/usr/bin/xcrun",
+    "swiftc",
+    "-j",
+    "1",
+    "-swift-version",
+    "6",
+    "-strict-concurrency=complete",
+    "-parse-as-library",
+    "-enable-upcoming-feature",
+    "NonisolatedNonsendingByDefault",
+    "-target",
+    "arm64-apple-macosx15.8",
+    "-module-cache-path",
+    "/Users/m1/builds/otz-study-options-owner-05536079/build/study-mode-owner/ModuleCache",
+    "/Users/m1/builds/otz-fts-migration-recovery-05536079/build/candidate01/sources/0-FtsMigrationManager.swift",
+    "/Users/m1/builds/otz-fts-migration-recovery-05536079/build/candidate01/sources/1-ArchiveDatabaseTools.swift",
+    "/Users/m1/builds/otz-fts-migration-recovery-05536079/build/candidate01/sources/2-SQLiteDatabase.swift",
+    "/Users/m1/builds/otz-fts-migration-recovery-05536079/build/candidate01/sources/3-ZstdDecompressor.swift",
+    "/Users/m1/builds/otz-fts-migration-recovery-05536079/build/candidate01/sources/4-ZSTDContextWrapper.swift",
+    "/Users/m1/builds/otz-fts-migration-recovery-05536079/build/candidate01/sources/5-ZstdShim.swift",
+    "/Users/m1/builds/otz-fts-migration-recovery-05536079/build/candidate01/sources/6-AppLogger.swift",
+    "/Users/m1/builds/otz-fts-migration-recovery-05536079/build/candidate01/sources/7-String+Arabic.swift",
+    "/Users/m1/builds/otz-fts-migration-recovery-05536079/build/candidate01/sources/8-FixtureBoundaries.swift",
+    "/Users/m1/builds/otz-fts-migration-recovery-05536079/build/candidate01/sources/9-main.swift",
+    "/Users/m1/builds/otz-fts-migration-recovery-05536079/build/candidate01/sources/OriginalStringMembers.swift",
+    "/Users/m1/builds/otz-fts-migration-recovery-05536079/build/candidate01/sources/OriginalAppConfigMembers.swift",
+    "/Users/m1/builds/otz-archive-fts-recovery-492f9042/build/fts-recovery-preparation/libzstd-original-1.5.7.a",
+    "-lsqlite3",
+    "-o",
+    "/Users/m1/builds/otz-fts-migration-recovery-05536079/build/candidate01/original-migration-recovery"
+  ],
+  "project_swift_context": "Original project Swift6, macOS15.8, approachable-concurrency nonisolated-nonsending context",
+  "native_zstd": {
+    "path": "/Users/m1/builds/otz-archive-fts-recovery-492f9042/build/fts-recovery-preparation/libzstd-original-1.5.7.a",
+    "bytes": 3970288,
+    "sha256": "3a40f92afbff0a767a4300e59cee3836e2ae891f27502f33297e90d990c7f790"
+  },
+  "existing_module_cache": "/Users/m1/builds/otz-study-options-owner-05536079/build/study-mode-owner/ModuleCache",
+  "cache_before_kib": 279648,
+  "free_before": 21291098112,
+  "swift": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0",
+  "sdk": "27.2",
+  "native_app_or_ui_executions": 0,
+  "unique_user_data_loss_claimed": false,
+  "compiler_exit": 0,
+  "binary_sha256": "c944d4f088180a3deb72d8b73a14f225ff67f29dab7de72ebb1be0582798fe63",
+  "runtime_exit": 1,
+  "native_result": {
+    "applicationUIExecuted": false,
+    "assertions": 77,
+    "cases": [
+      {
+        "after": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              9,
+              1,
+              8
+            ]
+          ],
+          "newTokenRows": [],
+          "oldTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "version": 4
+        },
+        "assertions": 8,
+        "before": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              9,
+              1,
+              8
+            ]
+          ],
+          "newTokenRows": [],
+          "oldTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "version": 4
+        },
+        "cancellationObserved": false,
+        "errorDomain": "ArchiveDatabaseTools",
+        "failures": [],
+        "migrationStillRequired": true,
+        "name": "select_failure_writable",
+        "observedError": "Error Domain=ArchiveDatabaseTools Code=-5 \"Error prepare SELECT for unified FTS b1. (no such column: nass)\" UserInfo={NSLocalizedDescription=Error prepare SELECT for unified FTS b1. (no such column: nass)}",
+        "originalCloseCalls": 1,
+        "originalIndexBytesUnchanged": true,
+        "originalManagerRemainsIdle": true,
+        "sourceBytesUnchanged": true,
+        "status": "PASS"
+      },
+      {
+        "after": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              9,
+              1,
+              8
+            ]
+          ],
+          "newTokenRows": [],
+          "oldTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "version": 4
+        },
+        "assertions": 9,
+        "before": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              9,
+              1,
+              8
+            ]
+          ],
+          "newTokenRows": [],
+          "oldTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "version": 4
+        },
+        "cancellationObserved": false,
+        "errorDomain": "ArchiveDatabaseTools",
+        "failures": [],
+        "migrationStillRequired": true,
+        "name": "select_failure_readonly",
+        "observedError": "Error Domain=ArchiveDatabaseTools Code=-5 \"Error prepare SELECT for unified FTS b1. (no such column: nass)\" UserInfo={NSLocalizedDescription=Error prepare SELECT for unified FTS b1. (no such column: nass)}",
+        "originalCloseCalls": 1,
+        "originalIndexBytesUnchanged": true,
+        "originalManagerRemainsIdle": true,
+        "sourceBytesUnchanged": true,
+        "status": "PASS"
+      },
+      {
+        "after": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              9,
+              1,
+              8
+            ]
+          ],
+          "newTokenRows": [],
+          "oldTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "version": 4
+        },
+        "assertions": 8,
+        "before": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              9,
+              1,
+              8
+            ]
+          ],
+          "newTokenRows": [],
+          "oldTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "version": 4
+        },
+        "cancellationObserved": true,
+        "errorDomain": "Swift.CancellationError",
+        "failures": [],
+        "migrationStillRequired": true,
+        "name": "task_cancellation_writable",
+        "observedError": "CancellationError()",
+        "originalCloseCalls": 1,
+        "originalIndexBytesUnchanged": true,
+        "originalManagerRemainsIdle": true,
+        "sourceBytesUnchanged": true,
+        "status": "PASS"
+      },
+      {
+        "after": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              9,
+              1,
+              8
+            ]
+          ],
+          "newTokenRows": [],
+          "oldTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "version": 4
+        },
+        "assertions": 9,
+        "before": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              9,
+              1,
+              8
+            ]
+          ],
+          "newTokenRows": [],
+          "oldTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "version": 4
+        },
+        "cancellationObserved": true,
+        "errorDomain": "Swift.CancellationError",
+        "failures": [],
+        "migrationStillRequired": true,
+        "name": "task_cancellation_readonly",
+        "observedError": "CancellationError()",
+        "originalCloseCalls": 1,
+        "originalIndexBytesUnchanged": true,
+        "originalManagerRemainsIdle": true,
+        "sourceBytesUnchanged": true,
+        "status": "PASS"
+      },
+      {
+        "after": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              9,
+              1,
+              8
+            ]
+          ],
+          "newTokenRows": [],
+          "oldTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "version": 4
+        },
+        "assertions": 8,
+        "before": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              9,
+              1,
+              8
+            ]
+          ],
+          "newTokenRows": [],
+          "oldTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "version": 4
+        },
+        "cancellationObserved": true,
+        "errorDomain": "Swift.CancellationError",
+        "failures": [],
+        "migrationStillRequired": true,
+        "name": "public_cancel_action_writable",
+        "observedError": "CancellationError()",
+        "originalCloseCalls": 1,
+        "originalIndexBytesUnchanged": true,
+        "originalManagerRemainsIdle": true,
+        "sourceBytesUnchanged": true,
+        "status": "PASS"
+      },
+      {
+        "after": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              9,
+              1,
+              8
+            ]
+          ],
+          "newTokenRows": [],
+          "oldTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "version": 4
+        },
+        "assertions": 9,
+        "before": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              9,
+              1,
+              8
+            ]
+          ],
+          "newTokenRows": [],
+          "oldTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "version": 4
+        },
+        "cancellationObserved": true,
+        "errorDomain": "Swift.CancellationError",
+        "failures": [],
+        "migrationStillRequired": true,
+        "name": "public_cancel_action_readonly",
+        "observedError": "CancellationError()",
+        "originalCloseCalls": 1,
+        "originalIndexBytesUnchanged": true,
+        "originalManagerRemainsIdle": true,
+        "sourceBytesUnchanged": true,
+        "status": "PASS"
+      },
+      {
+        "after": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              2,
+              1,
+              3
+            ]
+          ],
+          "newTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "oldTokenRows": [],
+          "version": 5
+        },
+        "assertions": 9,
+        "before": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              9,
+              1,
+              8
+            ]
+          ],
+          "newTokenRows": [],
+          "oldTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "version": 4
+        },
+        "cancellationObserved": false,
+        "failures": [],
+        "migrationStillRequired": false,
+        "name": "successful_rebuild_writable",
+        "originalCloseCalls": 1,
+        "originalIndexBytesUnchanged": false,
+        "originalManagerRemainsIdle": true,
+        "sourceBytesUnchanged": true,
+        "status": "PASS"
+      },
+      {
+        "after": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              9,
+              1,
+              8
+            ]
+          ],
+          "newTokenRows": [],
+          "oldTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "version": 4
+        },
+        "assertions": 9,
+        "before": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              9,
+              1,
+              8
+            ]
+          ],
+          "newTokenRows": [],
+          "oldTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "version": 4
+        },
+        "cancellationObserved": false,
+        "errorDomain": "NSCocoaErrorDomain",
+        "failures": [
+          "Successful migration surfaced an error",
+          "Successful migration has wrong derived source mapping",
+          "Successful migration did not replace derived tokens",
+          "Successful migration did not record the original current version"
+        ],
+        "migrationStillRequired": true,
+        "name": "successful_rebuild_readonly",
+        "observedError": "Error Domain=NSCocoaErrorDomain Code=513 \"You don’t have permission to save the file “8_fts.sqlite” in the folder “owned-fixtures”.\" UserInfo={NSFileOriginalItemLocationKey=file:///Users/m1/builds/otz-fts-migration-recovery-05536079/build/candidate01/owned-fixtures/8_fts.sqlite, NSURL=file:///Users/m1/builds/otz-fts-migration-recovery-05536079/build/candidate01/owned-fixtures/8_fts.sqlite, NSFileNewItemLocationKey=file:///Users/m1/builds/otz-fts-migration-recovery-05536079/build/candidate01/owned-fixtures/8_fts.sqlite.tmp, NSUnderlyingError=0x7a9f064060 {Error Domain=NSPOSIXErrorDomain Code=13 \"Permission denied\" UserInfo={NSURL=file:///Users/m1/builds/otz-fts-migration-recovery-05536079/build/candidate01/owned-fixtures/8_fts.sqlite}}}",
+        "originalCloseCalls": 1,
+        "originalIndexBytesUnchanged": true,
+        "originalManagerRemainsIdle": true,
+        "sourceBytesUnchanged": true,
+        "status": "FAIL"
+      },
+      {
+        "after": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              2,
+              1,
+              3
+            ]
+          ],
+          "newTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "oldTokenRows": [],
+          "version": 5
+        },
+        "assertions": 8,
+        "before": {
+          "hasFTS": true,
+          "hasIndex": true,
+          "indexRows": [
+            [
+              4294967297,
+              1,
+              9,
+              1,
+              8
+            ]
+          ],
+          "newTokenRows": [],
+          "oldTokenRows": [
+            [
+              4294967297
+            ]
+          ],
+          "version": 4
+        },
+        "cancellationObserved": false,
+        "errorDomain": "ArchiveDatabaseTools",
+        "failures": [],
+        "migrationStillRequired": false,
+        "name": "explicit_source_fixture_repair_then_original_retry",
+        "observedError": "Error Domain=ArchiveDatabaseTools Code=-5 \"Error prepare SELECT for unified FTS b1. (no such column: nass)\" UserInfo={NSLocalizedDescription=Error prepare SELECT for unified FTS b1. (no such column: nass)}",
+        "originalCloseCalls": 2,
+        "originalIndexBytesUnchanged": false,
+        "originalManagerRemainsIdle": true,
+        "sourceBytesUnchanged": true,
+        "status": "PASS"
+      }
+    ],
+    "failed": 1,
+    "passed": 8,
+    "scope": "WHOLE_ORIGINAL_MANAGER_AND_SQLITE_WITH_OWNED_FOLDER_CONNECTION_OWNER_AND_PROGRESS_STRING_BOUNDARIES",
+    "sqliteSourceID": "2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl",
+    "sqliteVersion": "3.54.0",
+    "uniqueUserDataLossClaimed": false
+  },
+  "finished": "2026-12-09T16:42:44.007449+00:00",
+  "status": "FAIL",
+  "cache_after_kib": 279648,
+  "cache_growth_kib": 0,
+  "free_after": 20977975296,
+  "all_input_bytes_stable": true,
+  "evidence": {
+    "compile.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "compile.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-result.json": {
+      "bytes": 12722,
+      "sha256": "6ef3113c65e5281b1ab423aeb391d8d1c76953e434876449aeb543be91afbf05"
+    },
+    "original-migration-recovery": {
+      "bytes": 2478392,
+      "sha256": "c944d4f088180a3deb72d8b73a14f225ff67f29dab7de72ebb1be0582798fe63"
+    },
+    "owned-fixtures/1.sqlite": {
+      "bytes": 8192,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    "owned-fixtures/1_fts.sqlite": {
+      "bytes": 32768,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    "owned-fixtures/2.sqlite": {
+      "bytes": 8192,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    "owned-fixtures/2_fts.sqlite": {
+      "bytes": 32768,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    "owned-fixtures/3.sqlite": {
+      "bytes": 8192,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    "owned-fixtures/3_fts.sqlite": {
+      "bytes": 32768,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    "owned-fixtures/4.sqlite": {
+      "bytes": 8192,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    "owned-fixtures/4_fts.sqlite": {
+      "bytes": 32768,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    "owned-fixtures/5.sqlite": {
+      "bytes": 8192,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    "owned-fixtures/5_fts.sqlite": {
+      "bytes": 32768,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    "owned-fixtures/6.sqlite": {
+      "bytes": 8192,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    "owned-fixtures/6_fts.sqlite": {
+      "bytes": 32768,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    "owned-fixtures/7.sqlite": {
+      "bytes": 8192,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    "owned-fixtures/7_fts.sqlite": {
+      "bytes": 32768,
+      "sha256": "6d8421c39822c8530e3af8667203bf66332f268afad0bce7390965b2c04c9fdc"
+    },
+    "owned-fixtures/8.sqlite": {
+      "bytes": 8192,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    "owned-fixtures/8_fts.sqlite": {
+      "bytes": 32768,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    "owned-fixtures/9.sqlite": {
+      "bytes": 8192,
+      "sha256": "e1ef67eb522ece639954207343aec230f326765a6448f407fb631c2a1088d9ad"
+    },
+    "owned-fixtures/9_fts.sqlite": {
+      "bytes": 32768,
+      "sha256": "6d8421c39822c8530e3af8667203bf66332f268afad0bce7390965b2c04c9fdc"
+    },
+    "owned-fixtures/before-1-index.sqlite": {
+      "bytes": 32768,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    "owned-fixtures/before-1-source.sqlite": {
+      "bytes": 8192,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    "owned-fixtures/before-2-index.sqlite": {
+      "bytes": 32768,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    "owned-fixtures/before-2-source.sqlite": {
+      "bytes": 8192,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    "owned-fixtures/before-3-index.sqlite": {
+      "bytes": 32768,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    "owned-fixtures/before-3-source.sqlite": {
+      "bytes": 8192,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    "owned-fixtures/before-4-index.sqlite": {
+      "bytes": 32768,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    "owned-fixtures/before-4-source.sqlite": {
+      "bytes": 8192,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    "owned-fixtures/before-5-index.sqlite": {
+      "bytes": 32768,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    "owned-fixtures/before-5-source.sqlite": {
+      "bytes": 8192,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    "owned-fixtures/before-6-index.sqlite": {
+      "bytes": 32768,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    "owned-fixtures/before-6-source.sqlite": {
+      "bytes": 8192,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    "owned-fixtures/before-7-index.sqlite": {
+      "bytes": 32768,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    "owned-fixtures/before-7-source.sqlite": {
+      "bytes": 8192,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    "owned-fixtures/before-8-index.sqlite": {
+      "bytes": 32768,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    "owned-fixtures/before-8-source.sqlite": {
+      "bytes": 8192,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    "owned-fixtures/before-9-index.sqlite": {
+      "bytes": 32768,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    "owned-fixtures/before-9-source.sqlite": {
+      "bytes": 8192,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    "run.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "run.stdout.log": {
+      "bytes": 12723,
+      "sha256": "6a4decd6081e1addea0394b6c4a903e7b03b8cd849ee9ca27e7763ffa64749fa"
+    },
+    "sources/0-FtsMigrationManager.swift": {
+      "bytes": 26654,
+      "sha256": "c5d598d4e7eefd94cb7cdb992b83a0b51fb397bd5f6866033abd6edd4a4bb910"
+    },
+    "sources/1-ArchiveDatabaseTools.swift": {
+      "bytes": 16500,
+      "sha256": "b9918e1821a9d59b81a556ccafa20c6de22b5650cf6a605599680fcb29d19500"
+    },
+    "sources/2-SQLiteDatabase.swift": {
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+    },
+    "sources/3-ZstdDecompressor.swift": {
+      "bytes": 4845,
+      "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+    },
+    "sources/4-ZSTDContextWrapper.swift": {
+      "bytes": 335,
+      "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+    },
+    "sources/5-ZstdShim.swift": {
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    "sources/6-AppLogger.swift": {
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    "sources/7-String+Arabic.swift": {
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    "sources/8-FixtureBoundaries.swift": {
+      "bytes": 1229,
+      "sha256": "012f160ff632c0345007090cf4bf0443e2bacc56ec3bcc96d3a92bbb9597bc70"
+    },
+    "sources/9-main.swift": {
+      "bytes": 15327,
+      "sha256": "9d5fce62bde545bb012476ebca22f868eea8141e7fff3d115ce51a0a0e13815f"
+    },
+    "sources/OriginalAppConfigMembers.swift": {
+      "bytes": 442,
+      "sha256": "e6400c683a957a164526f3a5ca8a901297edc4a770d7cb41eda2882a30f108ab"
+    },
+    "sources/OriginalStringMembers.swift": {
+      "bytes": 1861,
+      "sha256": "b15d7b1bbe0e031b2af1eeaf2a78d9bf963d7cd02520438750fe292f0f70b9d7"
+    }
+  }
+}

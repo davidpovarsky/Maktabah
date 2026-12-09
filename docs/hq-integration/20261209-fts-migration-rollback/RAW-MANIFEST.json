@@ -1,0 +1,1077 @@
+{
+  "schema": "otzaria.original-migration-raw-custody/1",
+  "members": [
+    {
+      "path": "build/baseline01/RESULT.json",
+      "bytes": 28487,
+      "mode": 420,
+      "sha256": "6e03f4fda59b34513692a1eda78ed651aa6a15b386fc0aab12d88b91c0f4cec4"
+    },
+    {
+      "path": "build/baseline01/compile.stderr.log",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/baseline01/compile.stdout.log",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/baseline01/native-result.json",
+      "bytes": 12511,
+      "mode": 420,
+      "sha256": "a24b44114e72e5c6c170987db7f2bbd4e73ad05c0243864760d15ebad4d05ab3"
+    },
+    {
+      "path": "build/baseline01/original-migration-recovery",
+      "bytes": 2478536,
+      "mode": 493,
+      "sha256": "8a4cb795ad73b4bcd1f52b3caee2c4cdb25613ca2c2507a6c9594786c5d9bcaf"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/1.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/1_fts.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "bfc1ebaadd0fa814d978b475546ca6d19962dcf94c628332f7dbb258b213516a"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/2.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/2_fts.sqlite",
+      "bytes": 32768,
+      "mode": 292,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/3.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/3_fts.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "bfc1ebaadd0fa814d978b475546ca6d19962dcf94c628332f7dbb258b213516a"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/4.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/4_fts.sqlite",
+      "bytes": 32768,
+      "mode": 292,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/5.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/5_fts.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "bfc1ebaadd0fa814d978b475546ca6d19962dcf94c628332f7dbb258b213516a"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/6.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/6_fts.sqlite",
+      "bytes": 32768,
+      "mode": 292,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/7.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/7_fts.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "17b134c68a27039be5a92884690a221acd2743004ffb74dc8d7c1a5322bec74f"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/8.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/8_fts.sqlite",
+      "bytes": 32768,
+      "mode": 292,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/9.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "e1ef67eb522ece639954207343aec230f326765a6448f407fb631c2a1088d9ad"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/9_fts.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "17b134c68a27039be5a92884690a221acd2743004ffb74dc8d7c1a5322bec74f"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-1-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-1-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-2-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-2-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-3-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-3-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-4-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-4-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-5-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-5-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-6-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-6-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-7-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-7-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-8-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-8-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-9-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/baseline01/owned-fixtures/before-9-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    {
+      "path": "build/baseline01/run.stderr.log",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/baseline01/run.stdout.log",
+      "bytes": 12512,
+      "mode": 420,
+      "sha256": "2a4aa1d021489a9cb963c8487643259ff5827e7ba68cd06e6d014a0057f88795"
+    },
+    {
+      "path": "build/baseline01/sources/0-FtsMigrationManager.swift",
+      "bytes": 26617,
+      "mode": 420,
+      "sha256": "7b1441e6b6f73b1b218cfeaf40be7b17e2aa049302401859251ce7639a0e569c"
+    },
+    {
+      "path": "build/baseline01/sources/1-ArchiveDatabaseTools.swift",
+      "bytes": 16500,
+      "mode": 420,
+      "sha256": "b9918e1821a9d59b81a556ccafa20c6de22b5650cf6a605599680fcb29d19500"
+    },
+    {
+      "path": "build/baseline01/sources/2-SQLiteDatabase.swift",
+      "bytes": 30263,
+      "mode": 420,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+    },
+    {
+      "path": "build/baseline01/sources/3-ZstdDecompressor.swift",
+      "bytes": 4845,
+      "mode": 420,
+      "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+    },
+    {
+      "path": "build/baseline01/sources/4-ZSTDContextWrapper.swift",
+      "bytes": 335,
+      "mode": 420,
+      "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+    },
+    {
+      "path": "build/baseline01/sources/5-ZstdShim.swift",
+      "bytes": 3213,
+      "mode": 420,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    {
+      "path": "build/baseline01/sources/6-AppLogger.swift",
+      "bytes": 1513,
+      "mode": 420,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "build/baseline01/sources/7-String+Arabic.swift",
+      "bytes": 12083,
+      "mode": 420,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "build/baseline01/sources/8-FixtureBoundaries.swift",
+      "bytes": 1229,
+      "mode": 420,
+      "sha256": "012f160ff632c0345007090cf4bf0443e2bacc56ec3bcc96d3a92bbb9597bc70"
+    },
+    {
+      "path": "build/baseline01/sources/9-main.swift",
+      "bytes": 15327,
+      "mode": 420,
+      "sha256": "9d5fce62bde545bb012476ebca22f868eea8141e7fff3d115ce51a0a0e13815f"
+    },
+    {
+      "path": "build/baseline01/sources/OriginalAppConfigMembers.swift",
+      "bytes": 442,
+      "mode": 420,
+      "sha256": "e6400c683a957a164526f3a5ca8a901297edc4a770d7cb41eda2882a30f108ab"
+    },
+    {
+      "path": "build/baseline01/sources/OriginalStringMembers.swift",
+      "bytes": 1861,
+      "mode": 420,
+      "sha256": "b15d7b1bbe0e031b2af1eeaf2a78d9bf963d7cd02520438750fe292f0f70b9d7"
+    },
+    {
+      "path": "build/candidate01/RESULT.json",
+      "bytes": 28803,
+      "mode": 420,
+      "sha256": "196e2de6f094cca69169222290a9ca89ddc9d85b9dd8004b78c97f5ac6a16acf"
+    },
+    {
+      "path": "build/candidate01/compile.stderr.log",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/candidate01/compile.stdout.log",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/candidate01/native-result.json",
+      "bytes": 12722,
+      "mode": 420,
+      "sha256": "6ef3113c65e5281b1ab423aeb391d8d1c76953e434876449aeb543be91afbf05"
+    },
+    {
+      "path": "build/candidate01/original-migration-recovery",
+      "bytes": 2478392,
+      "mode": 493,
+      "sha256": "c944d4f088180a3deb72d8b73a14f225ff67f29dab7de72ebb1be0582798fe63"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/1.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/1_fts.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/2.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/2_fts.sqlite",
+      "bytes": 32768,
+      "mode": 292,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/3.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/3_fts.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/4.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/4_fts.sqlite",
+      "bytes": 32768,
+      "mode": 292,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/5.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/5_fts.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/6.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/6_fts.sqlite",
+      "bytes": 32768,
+      "mode": 292,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/7.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/7_fts.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "6d8421c39822c8530e3af8667203bf66332f268afad0bce7390965b2c04c9fdc"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/8.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/8_fts.sqlite",
+      "bytes": 32768,
+      "mode": 292,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/9.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "e1ef67eb522ece639954207343aec230f326765a6448f407fb631c2a1088d9ad"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/9_fts.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "6d8421c39822c8530e3af8667203bf66332f268afad0bce7390965b2c04c9fdc"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-1-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-1-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-2-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-2-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-3-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-3-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-4-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-4-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-5-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-5-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-6-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-6-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-7-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-7-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-8-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-8-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-9-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate01/owned-fixtures/before-9-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    {
+      "path": "build/candidate01/run.stderr.log",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/candidate01/run.stdout.log",
+      "bytes": 12723,
+      "mode": 420,
+      "sha256": "6a4decd6081e1addea0394b6c4a903e7b03b8cd849ee9ca27e7763ffa64749fa"
+    },
+    {
+      "path": "build/candidate01/sources/0-FtsMigrationManager.swift",
+      "bytes": 26654,
+      "mode": 420,
+      "sha256": "c5d598d4e7eefd94cb7cdb992b83a0b51fb397bd5f6866033abd6edd4a4bb910"
+    },
+    {
+      "path": "build/candidate01/sources/1-ArchiveDatabaseTools.swift",
+      "bytes": 16500,
+      "mode": 420,
+      "sha256": "b9918e1821a9d59b81a556ccafa20c6de22b5650cf6a605599680fcb29d19500"
+    },
+    {
+      "path": "build/candidate01/sources/2-SQLiteDatabase.swift",
+      "bytes": 30263,
+      "mode": 420,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+    },
+    {
+      "path": "build/candidate01/sources/3-ZstdDecompressor.swift",
+      "bytes": 4845,
+      "mode": 420,
+      "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+    },
+    {
+      "path": "build/candidate01/sources/4-ZSTDContextWrapper.swift",
+      "bytes": 335,
+      "mode": 420,
+      "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+    },
+    {
+      "path": "build/candidate01/sources/5-ZstdShim.swift",
+      "bytes": 3213,
+      "mode": 420,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    {
+      "path": "build/candidate01/sources/6-AppLogger.swift",
+      "bytes": 1513,
+      "mode": 420,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "build/candidate01/sources/7-String+Arabic.swift",
+      "bytes": 12083,
+      "mode": 420,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "build/candidate01/sources/8-FixtureBoundaries.swift",
+      "bytes": 1229,
+      "mode": 420,
+      "sha256": "012f160ff632c0345007090cf4bf0443e2bacc56ec3bcc96d3a92bbb9597bc70"
+    },
+    {
+      "path": "build/candidate01/sources/9-main.swift",
+      "bytes": 15327,
+      "mode": 420,
+      "sha256": "9d5fce62bde545bb012476ebca22f868eea8141e7fff3d115ce51a0a0e13815f"
+    },
+    {
+      "path": "build/candidate01/sources/OriginalAppConfigMembers.swift",
+      "bytes": 442,
+      "mode": 420,
+      "sha256": "e6400c683a957a164526f3a5ca8a901297edc4a770d7cb41eda2882a30f108ab"
+    },
+    {
+      "path": "build/candidate01/sources/OriginalStringMembers.swift",
+      "bytes": 1861,
+      "mode": 420,
+      "sha256": "b15d7b1bbe0e031b2af1eeaf2a78d9bf963d7cd02520438750fe292f0f70b9d7"
+    },
+    {
+      "path": "build/candidate02/RESULT.json",
+      "bytes": 28803,
+      "mode": 420,
+      "sha256": "26067b201cd17cb9020a0bdbc1dd4efa2fc3a162f6c5e6858665349352c8881c"
+    },
+    {
+      "path": "build/candidate02/compile.stderr.log",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/candidate02/compile.stdout.log",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/candidate02/native-result.json",
+      "bytes": 12722,
+      "mode": 420,
+      "sha256": "1ef742708f5fdde805a1af54566758f8884c8e956b475612a9dce420031a6344"
+    },
+    {
+      "path": "build/candidate02/original-migration-recovery",
+      "bytes": 2478536,
+      "mode": 493,
+      "sha256": "bcbe88f396799464a650a053631d670e95dcc29339a23e5acd59e2062688ce9a"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/1.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/1_fts.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/2.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/2_fts.sqlite",
+      "bytes": 32768,
+      "mode": 292,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/3.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/3_fts.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/4.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/4_fts.sqlite",
+      "bytes": 32768,
+      "mode": 292,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/5.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/5_fts.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/6.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/6_fts.sqlite",
+      "bytes": 32768,
+      "mode": 292,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/7.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/7_fts.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "6d8421c39822c8530e3af8667203bf66332f268afad0bce7390965b2c04c9fdc"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/8.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/8_fts.sqlite",
+      "bytes": 32768,
+      "mode": 292,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/9.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "e1ef67eb522ece639954207343aec230f326765a6448f407fb631c2a1088d9ad"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/9_fts.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "6d8421c39822c8530e3af8667203bf66332f268afad0bce7390965b2c04c9fdc"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-1-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-1-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-2-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-2-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-3-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-3-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-4-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-4-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-5-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-5-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-6-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-6-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-7-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-7-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-8-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-8-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "bf9ef4ad4e9e37cd365d8d3f3c5663aaa344599644c2fc8a8c1321750029b58b"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-9-index.sqlite",
+      "bytes": 32768,
+      "mode": 420,
+      "sha256": "b262e07cf67e0eb6172402384f1bd2f31e34d6ca5c602c3bb5d814cb4a40b931"
+    },
+    {
+      "path": "build/candidate02/owned-fixtures/before-9-source.sqlite",
+      "bytes": 8192,
+      "mode": 420,
+      "sha256": "0ee1c88447007196d9a27e06e83ab21c534a3c58e024349583a78e37b2608552"
+    },
+    {
+      "path": "build/candidate02/run.stderr.log",
+      "bytes": 0,
+      "mode": 420,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "build/candidate02/run.stdout.log",
+      "bytes": 12723,
+      "mode": 420,
+      "sha256": "e7706f378826d816d5985efd0109959415eb4f3b3977087941e3c00b392f3714"
+    },
+    {
+      "path": "build/candidate02/sources/0-FtsMigrationManager.swift",
+      "bytes": 26622,
+      "mode": 420,
+      "sha256": "e5e815c851f1aaff45c1441732523705c075a096d10ae84c38398f023cfb7b5f"
+    },
+    {
+      "path": "build/candidate02/sources/1-ArchiveDatabaseTools.swift",
+      "bytes": 16500,
+      "mode": 420,
+      "sha256": "b9918e1821a9d59b81a556ccafa20c6de22b5650cf6a605599680fcb29d19500"
+    },
+    {
+      "path": "build/candidate02/sources/2-SQLiteDatabase.swift",
+      "bytes": 30263,
+      "mode": 420,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+    },
+    {
+      "path": "build/candidate02/sources/3-ZstdDecompressor.swift",
+      "bytes": 4845,
+      "mode": 420,
+      "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+    },
+    {
+      "path": "build/candidate02/sources/4-ZSTDContextWrapper.swift",
+      "bytes": 335,
+      "mode": 420,
+      "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+    },
+    {
+      "path": "build/candidate02/sources/5-ZstdShim.swift",
+      "bytes": 3213,
+      "mode": 420,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    {
+      "path": "build/candidate02/sources/6-AppLogger.swift",
+      "bytes": 1513,
+      "mode": 420,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "build/candidate02/sources/7-String+Arabic.swift",
+      "bytes": 12083,
+      "mode": 420,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    {
+      "path": "build/candidate02/sources/8-FixtureBoundaries.swift",
+      "bytes": 1229,
+      "mode": 420,
+      "sha256": "012f160ff632c0345007090cf4bf0443e2bacc56ec3bcc96d3a92bbb9597bc70"
+    },
+    {
+      "path": "build/candidate02/sources/9-main.swift",
+      "bytes": 15327,
+      "mode": 420,
+      "sha256": "9d5fce62bde545bb012476ebca22f868eea8141e7fff3d115ce51a0a0e13815f"
+    },
+    {
+      "path": "build/candidate02/sources/OriginalAppConfigMembers.swift",
+      "bytes": 442,
+      "mode": 420,
+      "sha256": "e6400c683a957a164526f3a5ca8a901297edc4a770d7cb41eda2882a30f108ab"
+    },
+    {
+      "path": "build/candidate02/sources/OriginalStringMembers.swift",
+      "bytes": 1861,
+      "mode": 420,
+      "sha256": "b15d7b1bbe0e031b2af1eeaf2a78d9bf963d7cd02520438750fe292f0f70b9d7"
+    },
+    {
+      "path": "baseline01-controller.json",
+      "bytes": 12875,
+      "mode": 420,
+      "sha256": "d52a2ceb7579c26c9d5416a08913465cf9f523ba51b7ec88f857e078442db13d"
+    },
+    {
+      "path": "candidate01-controller.json",
+      "bytes": 13120,
+      "mode": 420,
+      "sha256": "fd648f8fa83b86edd6a5482a8b002e7eb5a656a1e1916e20f9edf24d692cc32e"
+    },
+    {
+      "path": "candidate02-controller.json",
+      "bytes": 13120,
+      "mode": 420,
+      "sha256": "a76857490e04783b1ee78e16467f33c2a5550187f13601434df9f250111bf22a"
+    },
+    {
+      "path": "baseline01-controller.stdout.log",
+      "bytes": 224,
+      "mode": 420,
+      "sha256": "95081efa0402c51b62ad9ea4af85c9895a58cd3c2ce7d642a66dd4639ece5c6e"
+    },
+    {
+      "path": "candidate01-controller.stdout.log",
+      "bytes": 221,
+      "mode": 420,
+      "sha256": "a72a2ed4f0cb532eadb8bbb46ac5bbb771574f91866546f722ea7047e1c5d56b"
+    },
+    {
+      "path": "candidate02-controller.stdout.log",
+      "bytes": 221,
+      "mode": 420,
+      "sha256": "101e013a5ae2cc607f0bb3c068071b48aab3bfa37e96fe672083f957f6b69a95"
+    },
+    {
+      "path": "baseline01-controller.stderr.log",
+      "bytes": 30,
+      "mode": 420,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "candidate01-controller.stderr.log",
+      "bytes": 30,
+      "mode": 420,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "candidate02-controller.stderr.log",
+      "bytes": 30,
+      "mode": 420,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "PREPARATION.json",
+      "bytes": 1045,
+      "mode": 420,
+      "sha256": "8d399a4cc6239b07c41aa6dceece62610577ee72629b35ee24369e626a83f1ed"
+    },
+    {
+      "path": "CANDIDATE01.json",
+      "bytes": 785,
+      "mode": 420,
+      "sha256": "66b6721c7bff9f9aea5111403517e7ac7230ad78399962578a7b37765f79e17d"
+    },
+    {
+      "path": "TRANSACTION-ONLY-SOURCE.json",
+      "bytes": 481,
+      "mode": 420,
+      "sha256": "6126f47fc23d2e46af36e49106ddd01e22085a43adb5bd506db0ac1be7d0a55d"
+    },
+    {
+      "path": "READONLY-PATH-OBSERVATION.json",
+      "bytes": 2114,
+      "mode": 420,
+      "sha256": "97b4f2cebfd3a13cc12037cac3cf2fb55470d9640b21ada05968e01548b0de9f"
+    }
+  ],
+  "member_count": 178,
+  "archive_bytes": 1752943,
+  "archive_sha256": "54be2af6b32aeaf438216fad25f3335a99586a585e8e11271c0da218ae953310",
+  "all_readback_bytes_and_modes_equal": true
+}
