@@ -94,6 +94,7 @@ module MaktabahOriginalExpoPods
     require!(Digest::SHA256.file(@receipt_path).hexdigest == @receipt_sha, 'Native Pod admission changed')
     HanlinOriginalJSIPodInput.verify_installed!(installer)
     verify_asset_input!(installer, @receipt.fetch('assetNormalizedInventory'))
+    project_react_header_map!(installer, @receipt.fetch('reactHeaderModulemap'))
     owners = installer.aggregate_targets.select { |target| target.label == 'Pods-Maktabah-iOS' }
     require!(owners.length == 1, 'Missing main application embedding owner')
     MaktabahOriginalExpoPodProjection.register_embed_owner!(owners.first, @receipt.fetch('embedOwner'))
@@ -119,7 +120,47 @@ module MaktabahOriginalExpoPods
     true
   end
 
+  def project_react_header_map!(installer, proof, verify_only: false)
+    require!(proof.fetch('schema') == 'otzaria.original-react-native-header-map/1' &&
+             proof.fetch('qualifiedFrameworkModified') == false,
+             'Unreviewed React header module map projection')
+    staged = proof.fetch('stagedModulemap')
+    source = Pathname.new(staged.fetch('path'))
+    require!(source.file? && !source.symlink? &&
+             source.size == staged.fetch('bytes') &&
+             Digest::SHA256.file(source).hexdigest == staged.fetch('sha256'),
+             'Staged original React header module map changed')
+    require!(proof.fetch('slices').length == 2 &&
+             proof.fetch('slices').all? { |item| item.fetch('sha256') == staged.fetch('sha256') },
+             'React header map does not belong to both original slices')
+    headers = installer.sandbox.pod_dir('React-Core-prebuilt').join('Headers')
+    require!(headers.directory? && !headers.symlink? &&
+             headers.realpath.to_s.start_with?(installer.sandbox.root.realpath.to_s + '/'),
+             'Original React Pod header directory is missing or foreign')
+    expected = proof.fetch('headersInventory')
+    require!(!expected.key?('module.modulemap'), 'Original SDK header projection already owns another map')
+    projected = expected.merge('module.modulemap' => {
+      'bytes' => staged.fetch('bytes'), 'sha256' => staged.fetch('sha256')
+    })
+    observed = HanlinOriginalJSIPodInput.inventory(headers)
+    return true if observed == projected
+    require!(!verify_only && observed == expected,
+             'Original React Pod headers or module map differ from the admitted SDK')
+    # The original Pod has already flattened and removed its headers-only
+    # XCFramework. Restore only its standalone CocoaPods projection; leave
+    # every qualified SDK framework and signature untouched.
+    destination = headers.join('module.modulemap')
+    File.open(destination, File::WRONLY | File::CREAT | File::EXCL, 0o644) do |file|
+      file.write(source.binread)
+    end
+    require!(HanlinOriginalJSIPodInput.inventory(headers) == projected,
+             'Original React header module map projection did not remain exact')
+    true
+  end
+
   def post_install!(installer)
+    require!(Digest::SHA256.file(@receipt_path).hexdigest == @receipt_sha, 'Native Pod admission changed')
+    project_react_header_map!(installer, @receipt.fetch('reactHeaderModulemap'), verify_only: true)
     HanlinOriginalJSIPodInput.verify_installed!(installer)
     MaktabahOriginalExpoPodProjection.install_release_flavor!(installer)
   end

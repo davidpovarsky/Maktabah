@@ -25,6 +25,8 @@ Potential improvements, features, optimizations, or architectural ideas.
 
 ## Discoveries & Tips
 
+- The normalized ReactNativeHeaders SDK seals the original header-only module maps in `.original-header-modulemaps.json` and deliberately removes discoverable maps for SwiftPM. The downstream CocoaPods adapter must project the authenticated original map into the flattened Pod headers without editing the signed XCFramework or substituting React.framework's distinct namespace. The 2026-12-09 repair passed the exact two failed nanopb commands plus 47 focused authority/projection controls; full app acceptance remains separate. See `docs/hq-integration/20261209-react-header-modulemap`.
+
 - The selected Hanlin SDK intentionally omits some manufacturer tooling while its published native catalog still pins the original Git blobs. Host CocoaPods preparation now reads the original JSI facade through `native_artifacts.pinned_files` and stages unchanged bytes under the host `.build`, preserving the exact installed SDK inventory. See `docs/hq-integration/20261208-sparse-jsi-facade` (2026-12-08).
 
 - Original archive FTS SELECT loops must require SQLITE_DONE before metadata publication or COMMIT. Actual Apple SQLite WAL fixtures showed partial index commits on a later read error, and IOERR automatic rollback followed by an incorrect metadata advance. The isolated 2026-12-08 repair changed only the two existing loops and passed the same 9 native component cases (baseline 4 PASS / 5 FAIL); full app/corpus recovery remains open. See docs/hq-integration/20261208-archive-fts-read-recovery.
