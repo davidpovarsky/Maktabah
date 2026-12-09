@@ -1,0 +1,76 @@
+{
+  "archive": {
+    "bytes": 14650,
+    "sha256": "f2764e5fd28a6ef182aa3af9e4c5078ca94d8b47bf847a3a7d8ac5df2fd05305"
+  },
+  "entries": [
+    {
+      "bytes": 58707,
+      "mode": 420,
+      "path": "controls01/GIT-COMMANDS.json",
+      "sha256": "74968be9f27088cfa25bf6bb575cdb7109042509bc7c301ab1116e4f2be2e3ea"
+    },
+    {
+      "bytes": 9605,
+      "mode": 420,
+      "path": "controls01/INPUTS.json",
+      "sha256": "98a71961aa9ec439fc33cae4e22d0b1ece32f7b22604be8484dda3f1329d9080"
+    },
+    {
+      "bytes": 10445,
+      "mode": 420,
+      "path": "controls01/RESULT.json",
+      "sha256": "21a2a0f7c77be2f9f8870203ef8c9122d2af30ebc7bf2b36d18bbfa3f32fd424"
+    },
+    {
+      "bytes": 696,
+      "mode": 420,
+      "path": "controls01-launch/COMMAND.json",
+      "sha256": "6c19f3cb123f27dc923c15d575edfea212ea5e3bb1bbc2bb371e448c869d249a"
+    },
+    {
+      "bytes": 445,
+      "mode": 420,
+      "path": "controls01-launch/RESULT.json",
+      "sha256": "0b436c418c161629ad28c7095d49df06e0677ae88669e0544b76d0d4f041659d"
+    },
+    {
+      "bytes": 0,
+      "mode": 420,
+      "path": "controls01-launch/stderr.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 246,
+      "mode": 420,
+      "path": "controls01-launch/stdout.log",
+      "sha256": "3e8fe79a4dfa595b5292da736cbcb4a56a09c7c50a7de6ff9d24cce6c419a845"
+    },
+    {
+      "bytes": 661,
+      "mode": 420,
+      "path": "controls01-launch/SENTINEL-OUTER-TIMEOUT.json",
+      "sha256": "cce66ea304ad04d0646ca50fe6ac35377eeb2b4227ad2cd05dabb0f753e38344"
+    },
+    {
+      "bytes": 10995,
+      "mode": 420,
+      "path": "publication02/publish-successor02.py",
+      "sha256": "bf5a7c06b86afda31b982294e69359c1b656537b33d0bd3cc966199cb49d085c"
+    },
+    {
+      "bytes": 2456,
+      "mode": 420,
+      "path": "publication02/COMMITTED-SOURCE.json",
+      "sha256": "e8a7f615fe0faf197323cb99c77c570e48c0f9c901cc892c8595fc2c2a15e6cb"
+    },
+    {
+      "bytes": 4051,
+      "mode": 420,
+      "path": "publication02/STAGING-RESULT.json",
+      "sha256": "7ce7ac99486c2b983b52a8c8ee79f6350ff8cc120856a398ecd9ff92e8107b44"
+    }
+  ],
+  "nativeUIAcceptance": false,
+  "readbackEveryMemberVerified": true
+}

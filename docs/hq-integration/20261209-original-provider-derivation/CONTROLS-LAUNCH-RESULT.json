@@ -1,0 +1,17 @@
+{
+  "exit": 0,
+  "result": {
+    "bytes": 10445,
+    "sha256": "21a2a0f7c77be2f9f8870203ef8c9122d2af30ebc7bf2b36d18bbfa3f32fd424"
+  },
+  "stdout": {
+    "bytes": 246,
+    "sha256": "3e8fe79a4dfa595b5292da736cbcb4a56a09c7c50a7de6ff9d24cce6c419a845"
+  },
+  "stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "at": "2026-12-09T18:19:09.440039+00:00",
+  "nativeUIAcceptance": false
+}
