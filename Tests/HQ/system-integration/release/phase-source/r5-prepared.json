@@ -1,13 +1,13 @@
 {
-  "application_source_sha": "01283d1c38a00d01e900fe4ec3dfeb064a7942f0",
+  "application_source_sha": "a301b944177979261c33b1f9aaeb7745ee2dd32a",
   "application_trees": {
     "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-    "Source": "872216292956a58e25395f55544837f8761a045f",
+    "Source": "648909502e9890df385cf6f683c2e86f917e9c5c",
     "Vendor": "a77571dbbdb24b9fb2ca0856e0e8f1e3f0325888"
   },
   "complete_product_delta_count": 646,
-  "manifest_sha256": "79b69a73477e4bda8d660b2941749f717b5365c0185a2b6dce5969821dc19c30",
+  "manifest_sha256": "694aaf537547f56a747959420da9b831e1ac38cbc985b5ca6fe7ce6096304b66",
   "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
   "native_ui_executed": 0,
   "phase": "R5",
@@ -16,27 +16,28 @@
       "added_provenance_inputs": [],
       "bytes": 47740,
       "execution_input_count": 213,
-      "sha256": "a8870d1ff4a128db10067d11daffb16a82970cb613da36647b9622b433135df0"
+      "sha256": "443256482f88b28841adbc79458f1be8e162f2c6e40e18ce50fdf74a6b46011f"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
       "bytes": 52186,
       "execution_input_count": 235,
-      "sha256": "2bcf98b1337312ad766448beeda9bc382d5020e4123bad2c4a679e56a59d6eea"
+      "sha256": "8873186161c48860154e94fa9abae8b2718d5a65df389d8f5189d3c6da615399"
     }
   },
   "review": {
-    "application_source_sha": "01283d1c38a00d01e900fe4ec3dfeb064a7942f0",
+    "application_source_sha": "a301b944177979261c33b1f9aaeb7745ee2dd32a",
     "application_trees": {
       "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
       "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-      "Source": "872216292956a58e25395f55544837f8761a045f",
+      "Source": "648909502e9890df385cf6f683c2e86f917e9c5c",
       "Vendor": "a77571dbbdb24b9fb2ca0856e0e8f1e3f0325888"
     },
     "build_input_updates": {},
     "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
     "new_components": {
-      "original_prebuilt_react_helper_05536079": "01283d1c38a00d01e900fe4ec3dfeb064a7942f0"
+      "canonical_original_application_proof_05536079": "ce80099eb44e0663e701a8bf053cf80776b34db9",
+      "original_r5_public_source_identity_05536079": "153fd22d87f2ea6107b00c89588ac35373642f35"
     },
     "phase": "R5",
     "preparation_controller": {
@@ -72,7 +73,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "84ec08642b28e474795cdcbc571cc793c2b86ea6291707f039bd88dfef769321",
+    "previous_manifest_sha256": "79b69a73477e4bda8d660b2941749f717b5365c0185a2b6dce5969821dc19c30",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -221,22 +222,48 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Intake only the exact independently reviewed host React-Core aggregate/prebuilt helper correction, new focused verification and provenance. Root accepted helper SHA68467a79b22a5b36e23b8499ac2b93c1ebf595739aa6bbb2650f5bb79df68d06 and test SHA7d83fe58bd36628dd0e86cbac2c9b42545e148541cd16db1028c87bbca5e6033 after actual25 graph+10 original transform controls. All Vendor contracts/pins, original drivers/guards, app/native/UI tests and119 protected patch bytes unchanged. Declared header intent retained with explicit authenticated effective framework projection. Source preparation only; complete composed app/native acceptance remains mandatory. No next-wave Core, Notebook or Hanlin features.",
+    "project_review_scope": "Batch only accepted R5 public-source identity153fd22d and authentic canonical SDK proof ce80099e. Root independently accepted exact two downstream product files, same10 controls and SDK peer review. SDK correction changes three proof digest values and their transitive source/admission/review/profile/route bindings only, preserving original installed27539 inventory, three24444 compiled inventories, native producers, all predicates and full Vendor tree. Root read actual27 controls incl15negative plus50 unchanged unit methods. No future Core, Reader, Notebook or Hanlin component is merged. Original full app, all four extensions, R5, UI136+2oracles, Study22+observer and release acceptance remain required.",
     "reviewed_native_test_delta": [],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 10588,
+          "bytes": 29103,
           "kind": "blob",
           "mode": "100644",
-          "object": "0e052aa5d3307f09e23d27b2a032ce800905c516",
-          "sha256": "7d83fe58bd36628dd0e86cbac2c9b42545e148541cd16db1028c87bbca5e6033"
+          "object": "1fb77e6f88b2e6234a2717bf66abc5fbe46289ce",
+          "sha256": "c228e7dc8e2e16115f36602163300b43879f81807e3224821d3576a9d56c3b7e"
         },
-        "before": null,
-        "component": "original_prebuilt_react_helper_05536079",
-        "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-prebuilt-helper.rb",
-        "reason": "New focused verification file for the exact original React-Core aggregate/prebuilt helper, copied real Pods graph, real XCFramework copy phase and original header provenance. Root independently reviewed exact test bytes and actual25 graph/10 original transform PASS; baseline original failure retained. No original runtime test or acceptance assertion changed."
+        "before": {
+          "bytes": 26723,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "b25b2b2f8c591b3f786d72ddad50d3f98ab0a647",
+          "sha256": "99d5b908143761873048e879d5ad7f647e616605630d5ad49f5d85a48cc2f26d"
+        },
+        "component": "original_r5_public_source_identity_05536079",
+        "path": "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+        "reason": "Exact independently reviewed R5 source153fd22d: normalize public write selection through the original facade, preserve source/profile witnesses and canonical preview, and route note/favorite writes through original public identity. Root actual same10 controls changed from3FAIL7PASS to10PASS; SDK independent peer40115f18 accepted. No original engine, transaction, authority or native acceptance gate changed."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 12453,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "fd2e50b9b7a83b07fae03a81bbe4f3ff05ff118a",
+          "sha256": "aa7f27525521bd494718408ff7081859e0a515642eff295b77070721c347fef5"
+        },
+        "before": {
+          "bytes": 12519,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a3b171bf36f5b19e11538413505e64fcc7941394",
+          "sha256": "84fd0f0935babda0c1fcd07d1c5a363114233feb5854eabd0920f9c34ceaeb40"
+        },
+        "component": "original_r5_public_source_identity_05536079",
+        "path": "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundUserDataService.swift",
+        "reason": "Exact independently reviewed R5 source153fd22d: normalize public write selection through the original facade, preserve source/profile witnesses and canonical preview, and route note/favorite writes through original public identity. Root actual same10 controls changed from3FAIL7PASS to10PASS; SDK independent peer40115f18 accepted. No original engine, transaction, authority or native acceptance gate changed."
       }
     ],
     "reviewed_vendor_source": {
@@ -246,7 +273,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "74229244022924bc3eba224d97de7a8baf0192440b2fbca054e65c9eea429f19",
+  "separate_review_sha256": "1ab2bfb635062f984bee06ba3eff1fb21bda244dac177ad6809859ce6ff7fdb3",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
