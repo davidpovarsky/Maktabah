@@ -1,0 +1,72 @@
+{
+  "schema": "otzaria.original-fullscreen-native-acceptance-source/1",
+  "sourceCommit": "7cfdf118ca057baafd597c0b9577e98c4e7900a2",
+  "branch": "otz/fullscreen-owner-05536079",
+  "productSource": "b3666ce2a276c222d660842926226e08a0796716",
+  "sourceFiles": [
+    {
+      "path": "Maktabah-iOSUITests/ProductionAnnotationEditorAcceptanceTests.swift",
+      "bytes": 148817,
+      "sha256": "c29a9f7ad57db0357e8e623523d0eddd5590a422e46a9d92d2f9f4ce62731113",
+      "gitEntry": "100644 blob 57515db6cabe488da45c470b78565416bc849595\tMaktabah-iOSUITests/ProductionAnnotationEditorAcceptanceTests.swift"
+    },
+    {
+      "path": "Scripts/CI/production-annotation-native.py",
+      "bytes": 28669,
+      "sha256": "7e89c1deaf00e1c008e15759106be742772c58377f012fb98b5bd7fb2fd5f786",
+      "gitEntry": "100644 blob 9f9a1ac0d57be566a89fdee3dae0aa2dd143b419\tScripts/CI/production-annotation-native.py"
+    },
+    {
+      "path": "Tests/HQ/unified-editors/fullscreen-owner-native/verify_native_driver.py",
+      "bytes": 11276,
+      "sha256": "5b3c49e5b4790cb6b98ba4facf2f856ec28b142124a195578b123ac2e6f50e32",
+      "gitEntry": "100644 blob 7fd98ecd3aa68152f4f5d9ba807da86070ce438f\tTests/HQ/unified-editors/fullscreen-owner-native/verify_native_driver.py"
+    }
+  ],
+  "unchangedProductFiles": [
+    {
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
+      "sha256": "de774c8327099d888ab4ae7414f34d66f81ff65006bb971a33fee1a49c587d77"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "sha256": "ae0c2a788251f9e990eeb0dca2a759acb524ea4b5e0a0ac72e259d041f349379"
+    },
+    {
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "sha256": "30b0e6cb41c9d5d567deab667ede56efca136b5b052245e6a10be24ac4efcf79"
+    }
+  ],
+  "selector": "ProductionAnnotationEditorAcceptanceTests/testOriginalNotebookFullScreenHidesResumesAndRejectsChangedOwner",
+  "collectorCases": 40,
+  "actualRefusals": 35,
+  "nativeCasesExecuted": 0,
+  "actualAppAccepted": false,
+  "wholeUITypecheck": {
+    "sourceFiles": 47,
+    "exit": 0,
+    "warningCount": 1599,
+    "changedFileDiagnostics": 0,
+    "receiptSHA256": "d67d9878fa8e6096db3cb16d6063e60b90d5f7c872f8bd6d802dda1ff660e008"
+  },
+  "originalOmittedSharedInputsFailure": {
+    "exit": 1,
+    "missingSources": 3,
+    "receiptSHA256": "4bcd687a43d549d84485940da77bccef37afa9516364dae41976d26fe1b0ec33"
+  },
+  "rawArchive": {
+    "path": "native-source-qualification-raw.tar.gz",
+    "bytes": 734455,
+    "sha256": "51cf40f6915d412525784207c52d1bef388c34ede6cb2c4c4e4d5c9ac309a07c",
+    "members": 67
+  },
+  "rawManifestSHA256": "4504e3e476d284ab9fe4c8e6772572375ba80ca43a8374f7ba7544bb48dea77b",
+  "executor": "BUILD sole original app/native lane after coordinated source freeze",
+  "broaderG4G5": "OPEN",
+  "independentPeer": {
+    "path": "ROOT-PEER-REVIEW.json",
+    "bytes": 3324,
+    "sha256": "557c6a4ed26ce88011622a26e274a007b529f0696a57b4619e0809ff7bb4da02",
+    "status": "ACCEPTED_SOURCE_AND_COMPONENT_NATIVE_PENDING"
+  }
+}

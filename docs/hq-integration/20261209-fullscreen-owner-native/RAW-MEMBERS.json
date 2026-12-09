@@ -1,0 +1,471 @@
+[
+  {
+    "name": "native-acceptance01/COLLECTOR-CONTROLS.json",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/COLLECTOR-CONTROLS.json",
+    "bytes": 10999,
+    "sha256": "125a1e59ba5b151949fa00abeba263ff3159469c2f94995074cef4668656f445",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/COMMAND.json",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/COMMAND.json",
+    "bytes": 7357,
+    "sha256": "fb82f376bdef2f5a9c688c3e44258e091ccaf3ac020b90681ed49321d00c3a3f",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/INPUTS.json",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/INPUTS.json",
+    "bytes": 20817,
+    "sha256": "6bdf2cba02724c1839d386ecc6f03437e896804b67f78d05d726ce71bc582925",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/LAUNCH.json",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/LAUNCH.json",
+    "bytes": 7617,
+    "sha256": "12ea5bc4633afbda40342a2537bbda99550259051b58aaa8fdb2c815418cf55a",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/PREFLIGHT.json",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/PREFLIGHT.json",
+    "bytes": 217,
+    "sha256": "e6b36cb102d1cd0e7595c8b1d2a57d6b7983af02ef3d2bbf19c9f233b4763a49",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/RESULT.json",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/RESULT.json",
+    "bytes": 12204,
+    "sha256": "4bcd687a43d549d84485940da77bccef37afa9516364dae41976d26fe1b0ec33",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/collector.stderr",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/collector.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/collector.stdout",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/collector.stdout",
+    "bytes": 10999,
+    "sha256": "125a1e59ba5b151949fa00abeba263ff3159469c2f94995074cef4668656f445",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/original-driver.py",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/original-driver.py",
+    "bytes": 21515,
+    "sha256": "e1c20b326cbcecf0ded659baa9c53901f3bc2dbf7ea673756ef4c5e1ca57915c",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/BackendTransitionAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/BackendTransitionAcceptanceTests.swift",
+    "bytes": 5997,
+    "sha256": "d01812c706ae6753e721b64081956bb0ef0f69b95a5ad13aef9779b47458a7fd",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/BookHistoryScopeAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/BookHistoryScopeAcceptanceTests.swift",
+    "bytes": 5480,
+    "sha256": "b74b6846391df20795290da565f8b4ed76deaed187875ebd20add6a11c6a59ce",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/Build8401SevenDefectsAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/Build8401SevenDefectsAcceptanceTests.swift",
+    "bytes": 142688,
+    "sha256": "ef11b311f8c2fbc612f9c1f9e68f0242412c14196a3fd3405dc945bc4aece3e5",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/Build8601ThreeRegressionsAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/Build8601ThreeRegressionsAcceptanceTests.swift",
+    "bytes": 5521,
+    "sha256": "52bdd5ab72f3405d5da91bd9f0678a7fc0f32a4ce791ceb2c14b59327aaced18",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/DeepLinkedCommentaryAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/DeepLinkedCommentaryAcceptanceTests.swift",
+    "bytes": 67074,
+    "sha256": "f6e71bac9dfd6499585c5bb8b9a27043d3e767494ec61ebc865ff94ef51aff0b",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/FaithfulReaderUIAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/FaithfulReaderUIAcceptanceTests.swift",
+    "bytes": 371699,
+    "sha256": "0cd1b1dd35ba522adc813e1e2d06cd2ee232a38afabed2869e98a06c81b343ec",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/GlobalSearchNativeAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/GlobalSearchNativeAcceptanceTests.swift",
+    "bytes": 222322,
+    "sha256": "3d3fcba93f808176153994d5ec2a13f6d9a149b905aa329f190b8f9a1b409922",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/HanlinConsumerAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/HanlinConsumerAcceptanceTests.swift",
+    "bytes": 78002,
+    "sha256": "7c48d8b01601f7ffb821f061d407533bc392aa26b7962a7d084f3c0076dc5015",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/HighlightAnnotationAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/HighlightAnnotationAcceptanceTests.swift",
+    "bytes": 4123,
+    "sha256": "59fc8f100d87efcc3012b8b86f50b0d4e9a88ef60b9b99d7ee8ec4d4ce74f6dd",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/HistoryLocalizationAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/HistoryLocalizationAcceptanceTests.swift",
+    "bytes": 3648,
+    "sha256": "99d93b13bd0fbbd092d9320e618af55afd77647036a195637845aa95d2e3c50c",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/MaktabahUITestBase.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/MaktabahUITestBase.swift",
+    "bytes": 9357,
+    "sha256": "7d92066ce4ec3f38b0ff0042ca43a736f5eae21ce7339666e418ed8df0827424",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/MiniAppsAnnotationAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/MiniAppsAnnotationAcceptanceTests.swift",
+    "bytes": 133350,
+    "sha256": "511c8ad3bcffa7522014782117113e2a1184882cf5149d260629126b98d8b184",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/NativeAnnotationSelectionAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/NativeAnnotationSelectionAcceptanceTests.swift",
+    "bytes": 1669,
+    "sha256": "4fef5e674660d333aa43908c436b225a1404de219d6656280b89300684940968",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/NativeHiddenActivePhoneReaderTabAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/NativeHiddenActivePhoneReaderTabAcceptanceTests.swift",
+    "bytes": 1511,
+    "sha256": "df2a74beaee99eadd112613a7eca19f75eb68280660d802bb58b24e25fb1871b",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/NativeHiddenActivePhoneWorkspaceSelectionAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/NativeHiddenActivePhoneWorkspaceSelectionAcceptanceTests.swift",
+    "bytes": 1636,
+    "sha256": "0eb7a591b11f940e6c04950e7e64c088aa5b3637d81d089ba94c3fa484afa464",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/NativeHistoryRecordAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/NativeHistoryRecordAcceptanceTests.swift",
+    "bytes": 2840,
+    "sha256": "b68a56f5550c33a82414081467cc29dd95f41a7b05f4a750aaadf40c1f82b6b8",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/NativeLibraryTOCComponentAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/NativeLibraryTOCComponentAcceptanceTests.swift",
+    "bytes": 13565,
+    "sha256": "cbc2af8f7d48a74bcfb8e619d6bfb7be2efb7af811e2e3991acfc8c17ba41014",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/NativePublicSearchContinuationAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/NativePublicSearchContinuationAcceptanceTests.swift",
+    "bytes": 1937,
+    "sha256": "822da13472beeed20ac2e02a234ea74e86d9586929316b12065b0b661707d35e",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/NativeReaderTabAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/NativeReaderTabAcceptanceTests.swift",
+    "bytes": 1583,
+    "sha256": "2af6d183cdb25f2c1676dda1640f1fd92d3a06ae17b16be57d5d54f5c29decb1",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/NativeRoutingAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/NativeRoutingAcceptanceTests.swift",
+    "bytes": 425509,
+    "sha256": "38dfac8dd9967243bb30cd71acb96951f87b21cf23eb78b8a276bc5d077d8583",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/NativeSavedResultsAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/NativeSavedResultsAcceptanceTests.swift",
+    "bytes": 1549,
+    "sha256": "c026ff096c068f3f20b5758a22f6f848f2c62e59d15839b4f469ef19d853faee",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/NativeSearchContinuationAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/NativeSearchContinuationAcceptanceTests.swift",
+    "bytes": 1709,
+    "sha256": "3bac10707d8a675e55d03c612472b34070f8102417ad90082c3239c409936c55",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/NativeSearchEntryAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/NativeSearchEntryAcceptanceTests.swift",
+    "bytes": 1121,
+    "sha256": "78254ce06bce715793b9d4b2c974e6db940a80767b561af909fc97b01c322ce0",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/NativeSefariaSurfaceAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/NativeSefariaSurfaceAcceptanceTests.swift",
+    "bytes": 10779,
+    "sha256": "a3eee637b85119073a474085755123c5aed2bc706d7bcbd99666faedc60dd687",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/NativeSiriAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/NativeSiriAcceptanceTests.swift",
+    "bytes": 692,
+    "sha256": "abc3d1e80f7a0268fdb7097233ab62bac867ac30f2fbd59fb48b17cb1bed06ed",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/NativeStudySheetAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/NativeStudySheetAcceptanceTests.swift",
+    "bytes": 33147,
+    "sha256": "963e90d9810b83e50e9763db5965396ab2d7bdabec41e58fefac29fde99a7628",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/NativeWorkspaceComponentAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/NativeWorkspaceComponentAcceptanceTests.swift",
+    "bytes": 5758,
+    "sha256": "ed705060a498944f220efb23ed59e2be23819b9738a48e3b02f25f46e80fab88",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/NativeWorkspaceSelectionAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/NativeWorkspaceSelectionAcceptanceTests.swift",
+    "bytes": 2407,
+    "sha256": "e9e8b88188399e30c05471444cd75a59ca3ea4b84fa5acc37addffc2044ebc48",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/OriginalEditorAnnotationAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/OriginalEditorAnnotationAcceptanceTests.swift",
+    "bytes": 22385,
+    "sha256": "d02dec78c501096c82d4cf07b57c94e1844db612abb86d127ff86d3cc41e0994",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/ProductionAnnotationEditorAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/ProductionAnnotationEditorAcceptanceTests.swift",
+    "bytes": 148817,
+    "sha256": "c29a9f7ad57db0357e8e623523d0eddd5590a422e46a9d92d2f9f4ce62731113",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/ProductionOtzariaAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/ProductionOtzariaAcceptanceTests.swift",
+    "bytes": 72871,
+    "sha256": "03f61db1bd4720f3e68fffbdec523b3b8d5a0493f5636ae144fad6626d97c377",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/PullNavigationAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/PullNavigationAcceptanceTests.swift",
+    "bytes": 4954,
+    "sha256": "0bd7a4b833ef9d8036b077238d179053df6e6b0f1596382b7e59c2f55ceb41b5",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/R27NativeInteractionAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/R27NativeInteractionAcceptanceTests.swift",
+    "bytes": 36297,
+    "sha256": "7f1816d21f8933e675beab48df1d23a6115178fc685245417b0d19a448d7f786",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/SefariaEmbeddedAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/SefariaEmbeddedAcceptanceTests.swift",
+    "bytes": 32332,
+    "sha256": "65145c30861efa74994edd9539c93d748d8b67dd4a77beb8332a4295960acba3",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/Sidebar11201AcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/Sidebar11201AcceptanceTests.swift",
+    "bytes": 19775,
+    "sha256": "f34fcdda9abd7e8fded43d02c8105655298d201dc34a3d5bb7ce4e2007527be8",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/StudyLayoutAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/StudyLayoutAcceptanceTests.swift",
+    "bytes": 137427,
+    "sha256": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/SystemIntegrationIntentAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/SystemIntegrationIntentAcceptanceTests.swift",
+    "bytes": 13560,
+    "sha256": "e44455b0f89d7b4a3973bd4ccb85c97ba721e7d247d9891a38d5e08104b3d8d2",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/SystemIntegrationOriginalStore.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/SystemIntegrationOriginalStore.swift",
+    "bytes": 10168,
+    "sha256": "7bb865d5308c127227d7e7e2282a8d1e6ecf1e3aa39938597af993b36f6302ea",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/SystemIntegrationRuntimeSupport.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/SystemIntegrationRuntimeSupport.swift",
+    "bytes": 23752,
+    "sha256": "fe93c43871c5bc51c81039c19b56b7d0c2ce5d82f1198b6c4ca1c03e356dcb32",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/SystemIntegrationShareAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/SystemIntegrationShareAcceptanceTests.swift",
+    "bytes": 11046,
+    "sha256": "01a63b31058d74dbf8892d6963f7c083850390b4e97679e174e7e3572415bbd3",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/SystemIntegrationSpotlightAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/SystemIntegrationSpotlightAcceptanceTests.swift",
+    "bytes": 14115,
+    "sha256": "e67e480ba213f4bbddedf14ec4073e4ed826cd1e0c65da3d635e05383fd1abd0",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/SystemMenuBarAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/SystemMenuBarAcceptanceTests.swift",
+    "bytes": 28792,
+    "sha256": "d8a0e01280a416772f155912491bf289430364c3e89952954c8a829df8ae708c",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/UnifiedAnnotationEditorPreferenceAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/UnifiedAnnotationEditorPreferenceAcceptanceTests.swift",
+    "bytes": 10287,
+    "sha256": "3d7d181a14664c2620f4db3a69875cfdf00d2207af7b7cf585d7afcf07815552",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck/Sources/iPadTabBarAcceptanceTests.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck/Sources/iPadTabBarAcceptanceTests.swift",
+    "bytes": 3665,
+    "sha256": "1e3b18971be087a618d282d486c1a8826035a6f94a34fd247af0114538f6309f",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck.stderr",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck.stderr",
+    "bytes": 2498763,
+    "sha256": "a8343cb34f76709b43cc8c12c38c5aa6b6eefbae2c13b0d0bb39c47a04a54cba",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance01/typecheck.stdout",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance01/typecheck.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance02/COMMAND.json",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance02/COMMAND.json",
+    "bytes": 7706,
+    "sha256": "3e8563245110acf859cbece6a216d9a2d5ee2ef800ad49505f13c39837bab002",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance02/INPUTS.json",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance02/INPUTS.json",
+    "bytes": 22306,
+    "sha256": "9097eed0854948738367c7fff2f44fa88b465d6953703c3c3dd93a7a6be6863b",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance02/LAUNCH.json",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance02/LAUNCH.json",
+    "bytes": 7972,
+    "sha256": "a4220e66a3d43a3b0804742511e1f3a442679f1bb0b3784a8a282c37ba1937c7",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance02/ORIGINAL-TARGET.json",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance02/ORIGINAL-TARGET.json",
+    "bytes": 957,
+    "sha256": "5f716daa625b624ef2c70c6976cdfe17727f1e17212d9f64a275aec92b1b641f",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance02/PREFLIGHT.json",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance02/PREFLIGHT.json",
+    "bytes": 161,
+    "sha256": "dd4d9bff5acecd8ce07513a178aa7d8a54f136a560537166d02c7445d345cb47",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance02/RESULT.json",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance02/RESULT.json",
+    "bytes": 843,
+    "sha256": "d67d9878fa8e6096db3cb16d6063e60b90d5f7c872f8bd6d802dda1ff660e008",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance02/Sources/LibraryBackendModels.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance02/Sources/LibraryBackendModels.swift",
+    "bytes": 32908,
+    "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance02/Sources/LibraryStudyTextContext.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance02/Sources/LibraryStudyTextContext.swift",
+    "bytes": 5935,
+    "sha256": "735480077488a64d89e6bec8559e8dfc550a31a1769dccd0bb7a088418e27811",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance02/Sources/SourceTextIdentity.swift",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance02/Sources/SourceTextIdentity.swift",
+    "bytes": 1110,
+    "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance02/stderr",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance02/stderr",
+    "bytes": 2534349,
+    "sha256": "6ac6551058a8da3e60a7e0bd232a067cf59e4cb0cf6621c31c79765996af8c5a",
+    "mode": 420
+  },
+  {
+    "name": "native-acceptance02/stdout",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/native-acceptance02/stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "mode": 420
+  },
+  {
+    "name": "PUBLICATION-native-source01.json",
+    "source": "/Users/m1/builds/otz-fullscreen-owner-05536079/evidence/PUBLICATION-native-source01.json",
+    "bytes": 263,
+    "sha256": "d1f840a9c4d900d395011e40f091986a94f1fc2267d3f96543e1c5c6b20e8e5f",
+    "mode": 420
+  }
+]
