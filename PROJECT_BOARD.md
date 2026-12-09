@@ -330,3 +330,8 @@ Original ArchiveDatabaseTools unified/legacy indexing now binds the complete UTF
 ## 2026-12-09 — required next-wave FTS deletion rollback
 
 Original archive_fts deletion errors must propagate before replacing archive_index. Genuine SQLite3.54 authorizer refusal and old contentless FTS5 schema both reproduced durable orphan tokens/current metadata; original1/5, one-byte correction5/5, including WAL reopen/outer rollback/retry. Branch otz/archive-fts-delete-05536079 includes prior2b488/5cb6 fixes. First5b scope retained by coordinated decision; original legacy fallback remains and new protected-source attestation/full acceptance are required. See docs/hq-integration/20261209-archive-fts-delete-recovery/HANDOFF.md.
+
+
+## 2026-12-09 — exact sanitizer lock admission for original native Pods
+
+The original auth/native Ruby consumers now admit only the authenticated cb649/aa6 or 1e7/c9 source-lock pair. Historical native manifests and all other complete helper predicates remain byte-exact under inverse review. The successor independently binds the original 1737-row lock, exact16 sanitizer changes and240 native entries; component28/28 passed on genuine Pods/source inputs. Bind the three new adapter/proof/baseline paths through the original profile producer and regenerate live observation/preparation before native acceptance. See docs/hq-integration/20261209-native-lock-cohort/README.md. No app, UI, Archive or release credit.

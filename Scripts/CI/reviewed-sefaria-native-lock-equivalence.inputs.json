@@ -1,0 +1,1479 @@
+{
+  "at": "2026-12-09T17:26:34.393364+00:00",
+  "status": "ORIGINAL_NATIVE_COHORT_ENTRY_CLOSURE_EQUAL",
+  "base": "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f",
+  "source": "1e7db4c9ce517c89fbae294c4ce299b9822f2bdc",
+  "old_lock_sha256": "aa6f5988b249f37ff94e053ee877d41ee6dd2d68fb374c5abf2c53661ebcb5cd",
+  "new_lock_sha256": "c9b941a7586191bc25a172b8033816928a3d010cec7e94ec3c0613e938b76cc4",
+  "package_changes": [
+    {
+      "path": "dependencies.sanitize-html",
+      "before": "^1.20.1",
+      "after": "2.18.2"
+    }
+  ],
+  "overrides_engines_scripts_equal": true,
+  "changed_lock_paths": [
+    "",
+    "node_modules/dayjs",
+    "node_modules/launder",
+    "node_modules/sanitize-html",
+    "node_modules/sanitize-html/node_modules/dom-serializer",
+    "node_modules/sanitize-html/node_modules/dom-serializer/node_modules/domhandler",
+    "node_modules/sanitize-html/node_modules/dom-serializer/node_modules/entities",
+    "node_modules/sanitize-html/node_modules/domelementtype",
+    "node_modules/sanitize-html/node_modules/domhandler",
+    "node_modules/sanitize-html/node_modules/domutils",
+    "node_modules/sanitize-html/node_modules/domutils/node_modules/domhandler",
+    "node_modules/sanitize-html/node_modules/entities",
+    "node_modules/sanitize-html/node_modules/htmlparser2",
+    "node_modules/sanitize-html/node_modules/is-plain-object",
+    "node_modules/sanitize-html/node_modules/picocolors",
+    "node_modules/sanitize-html/node_modules/postcss"
+  ],
+  "all_other_full_lock_entries_identical": true,
+  "native_entry_count": 240,
+  "native_entries": [
+    {
+      "path": "node_modules/@expo/cli",
+      "version": "58.1.21",
+      "integrity": "sha512-E+27FQ1Y26fVb0p1wVHBFkbe5oQubUXLwF/au5Vy8OCqDWrmbekBQamRI4mBhY15FhZQxAkyK0e6hXcEFKVBOw==",
+      "entry_sha256": "9eec09bc1771c35af0d4e1f49d909fbc5c3c7b96a1eaabafd93cf49b211a398d"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/@expo/config-plugins",
+      "version": "58.0.14",
+      "integrity": "sha512-2R96Wy16bE3tty+LibRcYQf/0EuX1UvlmdlQfcsE1YuGiBzjAAX0pUATzys+J8+V7iSmohRITAWNOrjR/42yFQ==",
+      "entry_sha256": "bcc6e868f43720697d6a1af13f604727d6c910f49f948ce7c33b810a997d23de"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/@expo/config-types",
+      "version": "58.0.3",
+      "integrity": "sha512-wyfrwkTT/hQHzwyqkXkngKxoOa8L6ovsTP4h/UukS1mTmssee5et6HOPoN5RtawdJPnm5JO28f//C/wXlpka8Q==",
+      "entry_sha256": "c19b343c25c7cb383971f20e0cbd0d57ed2095b0df5c873aa293e685b9190e01"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/@expo/json-file",
+      "version": "11.2.1",
+      "integrity": "sha512-UPhKoFCj8BcwgLB1rKQ1CuR/REITnZLiqxHEHOeH1tPsdXcHGtUDh0P5bLbr7oU0nKVdtJ5rzyKx8jniMQdESQ==",
+      "entry_sha256": "56bc116aedc1297f4db3b6fd3b743d0ef4de4826f248d8cfa0f72403aac828e4"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/@expo/plist",
+      "version": "0.10.2",
+      "integrity": "sha512-kaCDdGLtezkt5s1w7iCaISNJ+RkNac/1yBYYE8XyXLSJu3czGHZKzJGQ8fFOrpEGm6GdlIHFpzVeiF01ZVyHyg==",
+      "entry_sha256": "a6ee9e4c9789bfb08cf18b926f52669fe6c4ff0d8caabbb0001fa050690266cd"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/ansi-regex",
+      "version": "4.1.1",
+      "integrity": "sha512-ILlv4k/3f6vfQ4OoP2AGvirOktlQ98ZEL1k9FaQjxa3L1abBgbuTDAdPOpvbGncC0BTVQrl+OM8xZGK6tWXt7g==",
+      "entry_sha256": "d5e56027ec95d25fae3376533d570de056f3274f234f09a368d7dace7b0a3fd1"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/ansi-styles",
+      "version": "3.2.1",
+      "integrity": "sha512-VT0ZI6kZRdTh8YyJw3SMbYm/u+NqfsAxEpWO0Pf9sq8/e94WxxOpPKx9FR1FlyCtOVDNOQ+8ntlqFxiRc+r5qA==",
+      "entry_sha256": "41eafe2551826d1092a474e30c6bd1ac97ff03faccb53e2891c4e31ad12aa851"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/bplist-parser",
+      "version": "0.3.1",
+      "integrity": "sha512-PyJxiNtA5T2PlLIeBot4lbp7rj4OadzjnMZD/G5zuBNt8ei/yCU7+wW0h2bag9vr8c+/WuRWmSxbqAl9hL1rBA==",
+      "entry_sha256": "ac28204e761115943cb2b13751220561ba921e55900220fdb85afee2ecbf5f89"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/color-convert",
+      "version": "1.9.3",
+      "integrity": "sha512-QfAUtd+vFdAtFQcC8CCyYt1fYWxSqAiK2cSD6zDB8N3cpsEBAvRxp9zOGg6G/SHHJYAT88/az/IuDGALsNVbGg==",
+      "entry_sha256": "a712d7e913c80b3420247f878f24997068acd3d7d93c1c70da73410acfb074ba"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/color-name",
+      "version": "1.1.3",
+      "integrity": "sha512-72fSenhMw2HZMTVHeCA9KCmpEIbzWiQsjN+BHcBbS9vr1mtt+vJjPdksIBNUmKAW8TFUDPJK5SUU3QhE9NEXDw==",
+      "entry_sha256": "007e3fb1e1781d7932b742fdcaded9639b6964a578302fef0072efd2f85f2e3b"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/escape-string-regexp",
+      "version": "1.0.5",
+      "integrity": "sha512-vbRorB5FUQWvla16U8R/qgaFIya2qGzwDrNmCZuYKrbdSUMG6I1ZCGQRefkRVhuOkIGVne7BQ35DSfo1qvJqFg==",
+      "entry_sha256": "b8525269986edd6ea937c29b97f44310f8b0b205bec66d96d77bb849c0d0516f"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/has-flag",
+      "version": "3.0.0",
+      "integrity": "sha512-sKJf1+ceQBr4SMkvQnBDNDtf4TXpVhVGateu0t918bl30FnbE2m4vNLX+VWe/dpjlb+HugGYzW7uQXH98HPEYw==",
+      "entry_sha256": "3153d9f935470d17ea51a09ba063f5d46a66e065b40b2a00b2158ad56fae4202"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/log-symbols",
+      "version": "2.2.0",
+      "integrity": "sha512-VeIAFslyIerEJLXHziedo2basKbMKtTw3vfn5IzG0XTjhAVEJyNHnL2p7vc+wBDSdQuUpNw3M2u6xb9QsAY5Eg==",
+      "entry_sha256": "28aa39ca9c999b01ec7009831a167742014fd3be514248be701c35746f88c69f"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/log-symbols/node_modules/chalk",
+      "version": "2.4.2",
+      "integrity": "sha512-Mti+f9lpJNcwF4tWV8/OrTTtF1gZi+f8FqlyAdouralcFWFQWF2+NgCHShjkCb+IFBLq9buZwE1xckQU4peSuQ==",
+      "entry_sha256": "3ccac97357640d689abeff0f9d1af15bae0323d99acad5b7c49c1c9f497d94c8"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/ora",
+      "version": "3.4.0",
+      "integrity": "sha512-eNwHudNbO1folBP3JsZ19v9azXWtQZjICdr3Q0TDPIaeBQ3mXLrh54wM+er0+hSp+dWKf+Z8KM58CYzEyIYxYg==",
+      "entry_sha256": "87dfff0764faaad8f99eae74924695a88e11693c0cc5eafdb6d4aed93ec87f9e"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/ora/node_modules/chalk",
+      "version": "2.4.2",
+      "integrity": "sha512-Mti+f9lpJNcwF4tWV8/OrTTtF1gZi+f8FqlyAdouralcFWFQWF2+NgCHShjkCb+IFBLq9buZwE1xckQU4peSuQ==",
+      "entry_sha256": "3ccac97357640d689abeff0f9d1af15bae0323d99acad5b7c49c1c9f497d94c8"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/plist",
+      "version": "3.1.1",
+      "integrity": "sha512-ZIfcLJC+7E7FBFnDxm9MPmt7D+DidyQ26lewieO75AdhA2ayMtsJSES0iWzqJQbcVRSrTufQoy0DR94xHue0oA==",
+      "entry_sha256": "6a9c2eb84f793723f5c8984f48e90013138c9fee4ed5111617c8554e4e6f06ab"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/plist/node_modules/@xmldom/xmldom",
+      "version": "0.9.12",
+      "integrity": "sha512-5AXjrcMClTryPe9LgZrygpB1lj7s0S9E0+W+AHaVKAVyHanafK86iPSvG5xHVSp/jC+VH1UXu0TAEmY279xH7A==",
+      "entry_sha256": "22c516845d9a237c6934771c7751dcb385096d24d7676c7c2e79e9feba1826ca"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/semver",
+      "version": "7.8.6",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "entry_sha256": "acc79da0afdca816338b37160d5b740ad764f0d5cbe9501aec0729fb314cd01b"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/simple-plist",
+      "version": "1.3.1",
+      "integrity": "sha512-iMSw5i0XseMnrhtIzRb7XpQEXepa9xhWxGUojHBL43SIpQuDQkh3Wpy67ZbDzZVr6EKxvwVChnVpdl8hEVLDiw==",
+      "entry_sha256": "f7747b218b3e7c8a79ffe6f34638c456fa299f5ab44acf071841324b7357ddd5"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/strip-ansi",
+      "version": "5.2.0",
+      "integrity": "sha512-DuRs1gKbBqsMKIZlrffwlug8MHkcnpjs5VPmL1PAh+mA30U0DTotfDZ0d2UUsXpPmPmMMJ6W773MaA3J+lbiWA==",
+      "entry_sha256": "02b93d5840a70a273a2d9ec91f59f4c31eb0c29b3a052c785d1a3e24a35562c8"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/supports-color",
+      "version": "5.5.0",
+      "integrity": "sha512-QjVjwdXIt408MIiAqCX4oUKsgU2EqAGzs2Ppkm4aQYbjm+ZEWEcW4SfFNTr4uMNZma0ey4f5lgLrkB0aX0QMow==",
+      "entry_sha256": "019b4db5662e72f91f02fe027c920e377adbb9c5dd4d68860dbe66e0d64770fe"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/ws",
+      "version": "8.21.0",
+      "integrity": "sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==",
+      "entry_sha256": "c861b9091fb94f45bec65868582dc7c68f7f2a0fc8c8b8d54211e9f5847a5e37"
+    },
+    {
+      "path": "node_modules/@expo/cli/node_modules/xcode",
+      "version": "4.0.0",
+      "integrity": "sha512-dDaoWzc9EP2fp9FS9PVZUkyvFxY4y1TOV9pcKaKLk++Ei/qb97XDFEVP7GnW7Osii/TzVABJ0jq2F+9/lq0TVA==",
+      "entry_sha256": "045b31912479927c37a6ab4da4b08d513c53d7ebd4955e9384c569eae1bb3f88"
+    },
+    {
+      "path": "node_modules/@expo/code-signing-certificates",
+      "version": "0.0.7",
+      "integrity": "sha512-zP0tnfqrFFRL8INtOaQ6XwEYfdIpIH9vrEo7y0bHQGQa50z4/QWXE5CI4nRUHxqFW4MVWOwXFg1hom1aAZHNkQ==",
+      "entry_sha256": "69777700fab0cec1d46fe73aae42a65306d16b6befcaa78715397ef6bae4a729"
+    },
+    {
+      "path": "node_modules/@expo/config",
+      "version": "58.0.13",
+      "integrity": "sha512-/6TFc+/VyI27/rVdZX9BLYWMUzBtbQO/9Fs8JDVNVs9QrW7wqpftsX79xtPOnPc+z3UVhy1zGlUtuqt5rkCZqQ==",
+      "entry_sha256": "cb2fd9fbef9037e91c7ff89c57154b11dd301400d3fcffff84f159bdf1915a24"
+    },
+    {
+      "path": "node_modules/@expo/config-plugins",
+      "version": "10.1.2",
+      "integrity": "sha512-IMYCxBOcnuFStuK0Ay+FzEIBKrwW8OVUMc65+v0+i7YFIIe8aL342l7T4F8lR4oCfhXn7d6M5QPgXvjtc/gAcw==",
+      "entry_sha256": "1a32093eea104047ee2824e5f0b2f9aa07994beef3a7a1d1d516916b01c1401b"
+    },
+    {
+      "path": "node_modules/@expo/config-plugins/node_modules/glob",
+      "version": "10.4.5",
+      "integrity": "sha512-7Bv8RF0k6xjo7d4A/PxYLbUCfb6c+Vpd2/mB2yRDlew7Jb5hEXiCD9ibfO7wpk8i4sevK6DFny9h7EYbM3/sHg==",
+      "entry_sha256": "1d014a2d239c115244f3d5f81296b71b3bee51e41f716502eb50d0b199814731"
+    },
+    {
+      "path": "node_modules/@expo/config-plugins/node_modules/semver",
+      "version": "7.7.2",
+      "integrity": "sha512-RF0Fw+rO5AMf9MAyaRXI4AV0Ulj5lMHqVxxdSgiVbixSCXoEmmX/jk0CuJw4+3SqroYO9VoUh+HcuJivvtJemA==",
+      "entry_sha256": "053e690fec427ce9fec6551d54d813bc07d911719b2e420b16b2867f645920fe"
+    },
+    {
+      "path": "node_modules/@expo/config-types",
+      "version": "53.0.5",
+      "integrity": "sha512-kqZ0w44E+HEGBjy+Lpyn0BVL5UANg/tmNixxaRMLS6nf37YsDrLk2VMAmeKMMk5CKG0NmOdVv3ngeUjRQMsy9g==",
+      "entry_sha256": "7f4ea226531dc24cf2fdf122d979978994b99e87a1d1ed1e65e56b554ab438fd"
+    },
+    {
+      "path": "node_modules/@expo/config/node_modules/@expo/config-plugins",
+      "version": "58.0.14",
+      "integrity": "sha512-2R96Wy16bE3tty+LibRcYQf/0EuX1UvlmdlQfcsE1YuGiBzjAAX0pUATzys+J8+V7iSmohRITAWNOrjR/42yFQ==",
+      "entry_sha256": "bcc6e868f43720697d6a1af13f604727d6c910f49f948ce7c33b810a997d23de"
+    },
+    {
+      "path": "node_modules/@expo/config/node_modules/@expo/config-types",
+      "version": "58.0.3",
+      "integrity": "sha512-wyfrwkTT/hQHzwyqkXkngKxoOa8L6ovsTP4h/UukS1mTmssee5et6HOPoN5RtawdJPnm5JO28f//C/wXlpka8Q==",
+      "entry_sha256": "c19b343c25c7cb383971f20e0cbd0d57ed2095b0df5c873aa293e685b9190e01"
+    },
+    {
+      "path": "node_modules/@expo/config/node_modules/@expo/json-file",
+      "version": "11.2.1",
+      "integrity": "sha512-UPhKoFCj8BcwgLB1rKQ1CuR/REITnZLiqxHEHOeH1tPsdXcHGtUDh0P5bLbr7oU0nKVdtJ5rzyKx8jniMQdESQ==",
+      "entry_sha256": "56bc116aedc1297f4db3b6fd3b743d0ef4de4826f248d8cfa0f72403aac828e4"
+    },
+    {
+      "path": "node_modules/@expo/config/node_modules/@expo/plist",
+      "version": "0.10.2",
+      "integrity": "sha512-kaCDdGLtezkt5s1w7iCaISNJ+RkNac/1yBYYE8XyXLSJu3czGHZKzJGQ8fFOrpEGm6GdlIHFpzVeiF01ZVyHyg==",
+      "entry_sha256": "a6ee9e4c9789bfb08cf18b926f52669fe6c4ff0d8caabbb0001fa050690266cd"
+    },
+    {
+      "path": "node_modules/@expo/config/node_modules/bplist-parser",
+      "version": "0.3.1",
+      "integrity": "sha512-PyJxiNtA5T2PlLIeBot4lbp7rj4OadzjnMZD/G5zuBNt8ei/yCU7+wW0h2bag9vr8c+/WuRWmSxbqAl9hL1rBA==",
+      "entry_sha256": "ac28204e761115943cb2b13751220561ba921e55900220fdb85afee2ecbf5f89"
+    },
+    {
+      "path": "node_modules/@expo/config/node_modules/plist",
+      "version": "3.1.1",
+      "integrity": "sha512-ZIfcLJC+7E7FBFnDxm9MPmt7D+DidyQ26lewieO75AdhA2ayMtsJSES0iWzqJQbcVRSrTufQoy0DR94xHue0oA==",
+      "entry_sha256": "6a9c2eb84f793723f5c8984f48e90013138c9fee4ed5111617c8554e4e6f06ab"
+    },
+    {
+      "path": "node_modules/@expo/config/node_modules/plist/node_modules/@xmldom/xmldom",
+      "version": "0.9.12",
+      "integrity": "sha512-5AXjrcMClTryPe9LgZrygpB1lj7s0S9E0+W+AHaVKAVyHanafK86iPSvG5xHVSp/jC+VH1UXu0TAEmY279xH7A==",
+      "entry_sha256": "22c516845d9a237c6934771c7751dcb385096d24d7676c7c2e79e9feba1826ca"
+    },
+    {
+      "path": "node_modules/@expo/config/node_modules/semver",
+      "version": "7.8.6",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "entry_sha256": "acc79da0afdca816338b37160d5b740ad764f0d5cbe9501aec0729fb314cd01b"
+    },
+    {
+      "path": "node_modules/@expo/config/node_modules/simple-plist",
+      "version": "1.3.1",
+      "integrity": "sha512-iMSw5i0XseMnrhtIzRb7XpQEXepa9xhWxGUojHBL43SIpQuDQkh3Wpy67ZbDzZVr6EKxvwVChnVpdl8hEVLDiw==",
+      "entry_sha256": "f7747b218b3e7c8a79ffe6f34638c456fa299f5ab44acf071841324b7357ddd5"
+    },
+    {
+      "path": "node_modules/@expo/config/node_modules/xcode",
+      "version": "4.0.0",
+      "integrity": "sha512-dDaoWzc9EP2fp9FS9PVZUkyvFxY4y1TOV9pcKaKLk++Ei/qb97XDFEVP7GnW7Osii/TzVABJ0jq2F+9/lq0TVA==",
+      "entry_sha256": "045b31912479927c37a6ab4da4b08d513c53d7ebd4955e9384c569eae1bb3f88"
+    },
+    {
+      "path": "node_modules/@expo/devcert",
+      "version": "1.2.2",
+      "integrity": "sha512-wz1YedXwdNbYqk/PRr34vixnuw1+l6uSwmPXUj649cot5iYNccb2zIOnK7Nonb1Pfd/dxAY6CvU6KM3uSdxC7A==",
+      "entry_sha256": "1356eab41704c8457daa1907d8cd22ce81da743314a3f953b3b1403f5e15770a"
+    },
+    {
+      "path": "node_modules/@expo/devcert/node_modules/debug",
+      "version": "3.2.7",
+      "integrity": "sha512-CFjzYYAi4ThfiQvizrFQevTTXHtnCqWfe7x1AhgEscTz6ZbLbfoLRLPugTQyBth6f8ZERVUSyWHFD/7Wu4t1XQ==",
+      "entry_sha256": "8ea28c028f027ddd574e64b5ff1b26fe8ebdce38fccaf4cb7e6f6e9ac40abebf"
+    },
+    {
+      "path": "node_modules/@expo/devtools",
+      "version": "58.0.2",
+      "integrity": "sha512-WBj/K+vv8JPSmY70ennL04YYOHkpEsGGkfuVY9lfv4XO7Qhbt5qz4q6W7maME194I5oGcimRMigUFfWNkBe90w==",
+      "entry_sha256": "63249c4bec20404ddcd994ffbc9c2743d2ca1bf1c9d523468da9b1b3a72ed8bd"
+    },
+    {
+      "path": "node_modules/@expo/dom-webview",
+      "version": "58.0.2",
+      "integrity": "sha512-bLkREoP7qL3rEuzxP60xG+TjdPoGjbnZfxkvYo5imJxGWfKMOf7x962W06Pu+WWAr4gcDRk16iA+Clg8D0zjCg==",
+      "entry_sha256": "d54e0d4b23691d22293715ae86e3631d196fcf637e89ad45e30177f219dbfd27"
+    },
+    {
+      "path": "node_modules/@expo/env",
+      "version": "2.6.0",
+      "integrity": "sha512-pSNESQU0IGhLs/A3QlNPoh/acb1vWU7N721OjaIm3JT8yzgZymIM/m4x2y73YwpEtqgwWsCl6+japtq2PtXIPw==",
+      "entry_sha256": "0bf082218c9992e67349394e17c1fb4b332f8fea0093998f6824401b095a093a"
+    },
+    {
+      "path": "node_modules/@expo/fingerprint",
+      "version": "0.21.10",
+      "integrity": "sha512-u73rWDHOYijO1wT60uKjtuoGBKsU9/MFSh7WEE63K2jJ0ML8eycUCXF9FmLf3EVzzIjYIPu6Ns04LR7FVGh6mA==",
+      "entry_sha256": "cc9fa62282269c1948912b4294be6e03e73195c01f39a5635fe957b82cddddec"
+    },
+    {
+      "path": "node_modules/@expo/fingerprint/node_modules/balanced-match",
+      "version": "4.0.4",
+      "integrity": "sha512-BLrgEcRTwX2o6gGxGOCNyMvGSp35YofuYzw9h1IMTRmKqttAZZVU67bdb9Pr2vUHA8+j3i2tJfjO6C6+4myGTA==",
+      "entry_sha256": "90ac9b4d21b014ae9dc2690c7d175b1dd70e6f4cdfd2e73e966bd9de5a9309dc"
+    },
+    {
+      "path": "node_modules/@expo/fingerprint/node_modules/brace-expansion",
+      "version": "5.1.4",
+      "integrity": "sha512-67xbBmHsLUybwUsV3GakzDq/IcaE7bdwqj3BVasf47RkxthHS8jWUTDVydoODGiIUJbsgqDlII9SAIA83YlfHQ==",
+      "entry_sha256": "9129df6af778cde790eb29357facb0676dd6cbcc289d9042fadab489a487c5c3"
+    },
+    {
+      "path": "node_modules/@expo/fingerprint/node_modules/minimatch",
+      "version": "10.2.6",
+      "integrity": "sha512-vpLQEs+VLCr1nU0BXS07maYoFwlDAH0gngQuuttxIwutDFEMHq2blX+8vpgxDdK3J1PwjCJiep77OitTZ4Ll1A==",
+      "entry_sha256": "1b6c242fd97b0e1afe62b6d5e81903248411cfbdec647a9cfb0d86d1d5cc1313"
+    },
+    {
+      "path": "node_modules/@expo/fingerprint/node_modules/semver",
+      "version": "7.8.6",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "entry_sha256": "acc79da0afdca816338b37160d5b740ad764f0d5cbe9501aec0729fb314cd01b"
+    },
+    {
+      "path": "node_modules/@expo/image-utils",
+      "version": "0.12.7",
+      "integrity": "sha512-fuiRQxvvkbj932BamtYh1UKuyRJ5tXBJ3XxpGm5pT4zzynPmygd3RtOQrzIhcsIZGcG6i1n+KvrszYRnk3evqQ==",
+      "entry_sha256": "fef5e5e1e05cdcdc4364e763ffc5105c982c2f0ad2cc7a2dd93032c15340f3c9"
+    },
+    {
+      "path": "node_modules/@expo/image-utils/node_modules/semver",
+      "version": "7.8.6",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "entry_sha256": "acc79da0afdca816338b37160d5b740ad764f0d5cbe9501aec0729fb314cd01b"
+    },
+    {
+      "path": "node_modules/@expo/inline-modules",
+      "version": "0.2.11",
+      "integrity": "sha512-H+ajCjJfEZHGBt8PeeZyk/368DeQ2ASoBNk9v8/sDAYmoFZ+2UB+xPDHQ7uQx+PYm7oBMOXLrG42HramHX7d7Q==",
+      "entry_sha256": "0684e69a2fce07fd87ed6c564be99d6687fb611dcfe045fee6615afa2f489f4e"
+    },
+    {
+      "path": "node_modules/@expo/inline-modules/node_modules/@expo/config-plugins",
+      "version": "58.0.14",
+      "integrity": "sha512-2R96Wy16bE3tty+LibRcYQf/0EuX1UvlmdlQfcsE1YuGiBzjAAX0pUATzys+J8+V7iSmohRITAWNOrjR/42yFQ==",
+      "entry_sha256": "bcc6e868f43720697d6a1af13f604727d6c910f49f948ce7c33b810a997d23de"
+    },
+    {
+      "path": "node_modules/@expo/inline-modules/node_modules/@expo/config-types",
+      "version": "58.0.3",
+      "integrity": "sha512-wyfrwkTT/hQHzwyqkXkngKxoOa8L6ovsTP4h/UukS1mTmssee5et6HOPoN5RtawdJPnm5JO28f//C/wXlpka8Q==",
+      "entry_sha256": "c19b343c25c7cb383971f20e0cbd0d57ed2095b0df5c873aa293e685b9190e01"
+    },
+    {
+      "path": "node_modules/@expo/inline-modules/node_modules/@expo/json-file",
+      "version": "11.2.1",
+      "integrity": "sha512-UPhKoFCj8BcwgLB1rKQ1CuR/REITnZLiqxHEHOeH1tPsdXcHGtUDh0P5bLbr7oU0nKVdtJ5rzyKx8jniMQdESQ==",
+      "entry_sha256": "56bc116aedc1297f4db3b6fd3b743d0ef4de4826f248d8cfa0f72403aac828e4"
+    },
+    {
+      "path": "node_modules/@expo/inline-modules/node_modules/@expo/plist",
+      "version": "0.10.2",
+      "integrity": "sha512-kaCDdGLtezkt5s1w7iCaISNJ+RkNac/1yBYYE8XyXLSJu3czGHZKzJGQ8fFOrpEGm6GdlIHFpzVeiF01ZVyHyg==",
+      "entry_sha256": "a6ee9e4c9789bfb08cf18b926f52669fe6c4ff0d8caabbb0001fa050690266cd"
+    },
+    {
+      "path": "node_modules/@expo/inline-modules/node_modules/bplist-parser",
+      "version": "0.3.1",
+      "integrity": "sha512-PyJxiNtA5T2PlLIeBot4lbp7rj4OadzjnMZD/G5zuBNt8ei/yCU7+wW0h2bag9vr8c+/WuRWmSxbqAl9hL1rBA==",
+      "entry_sha256": "ac28204e761115943cb2b13751220561ba921e55900220fdb85afee2ecbf5f89"
+    },
+    {
+      "path": "node_modules/@expo/inline-modules/node_modules/plist",
+      "version": "3.1.1",
+      "integrity": "sha512-ZIfcLJC+7E7FBFnDxm9MPmt7D+DidyQ26lewieO75AdhA2ayMtsJSES0iWzqJQbcVRSrTufQoy0DR94xHue0oA==",
+      "entry_sha256": "6a9c2eb84f793723f5c8984f48e90013138c9fee4ed5111617c8554e4e6f06ab"
+    },
+    {
+      "path": "node_modules/@expo/inline-modules/node_modules/plist/node_modules/@xmldom/xmldom",
+      "version": "0.9.12",
+      "integrity": "sha512-5AXjrcMClTryPe9LgZrygpB1lj7s0S9E0+W+AHaVKAVyHanafK86iPSvG5xHVSp/jC+VH1UXu0TAEmY279xH7A==",
+      "entry_sha256": "22c516845d9a237c6934771c7751dcb385096d24d7676c7c2e79e9feba1826ca"
+    },
+    {
+      "path": "node_modules/@expo/inline-modules/node_modules/semver",
+      "version": "7.8.6",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "entry_sha256": "acc79da0afdca816338b37160d5b740ad764f0d5cbe9501aec0729fb314cd01b"
+    },
+    {
+      "path": "node_modules/@expo/inline-modules/node_modules/simple-plist",
+      "version": "1.3.1",
+      "integrity": "sha512-iMSw5i0XseMnrhtIzRb7XpQEXepa9xhWxGUojHBL43SIpQuDQkh3Wpy67ZbDzZVr6EKxvwVChnVpdl8hEVLDiw==",
+      "entry_sha256": "f7747b218b3e7c8a79ffe6f34638c456fa299f5ab44acf071841324b7357ddd5"
+    },
+    {
+      "path": "node_modules/@expo/inline-modules/node_modules/xcode",
+      "version": "4.0.0",
+      "integrity": "sha512-dDaoWzc9EP2fp9FS9PVZUkyvFxY4y1TOV9pcKaKLk++Ei/qb97XDFEVP7GnW7Osii/TzVABJ0jq2F+9/lq0TVA==",
+      "entry_sha256": "045b31912479927c37a6ab4da4b08d513c53d7ebd4955e9384c569eae1bb3f88"
+    },
+    {
+      "path": "node_modules/@expo/json-file",
+      "version": "9.1.5",
+      "integrity": "sha512-prWBhLUlmcQtvN6Y7BpW2k9zXGd3ySa3R6rAguMJkp1z22nunLN64KYTUWfijFlprFoxm9r2VNnGkcbndAlgKA==",
+      "entry_sha256": "bcc9fa34042e1dc8b54d3670ef555abb4e76b2ac72e24cd5ba5d5ced8ece59c2"
+    },
+    {
+      "path": "node_modules/@expo/json-file/node_modules/@babel/code-frame",
+      "version": "7.10.4",
+      "integrity": "sha512-vG6SvB6oYEhvgisZNFRmRCUkLz11c7rp+tbNTynGqc6mS1d5ATd/sGyV6W0KZZnXRKMTzZDRgQT3Ou9jhpAfUg==",
+      "entry_sha256": "87590510928d0966bd6eb81c3ea7038243071ac27ea16d16981a60a048e05719"
+    },
+    {
+      "path": "node_modules/@expo/local-build-cache-provider",
+      "version": "58.0.13",
+      "integrity": "sha512-bqmBvCdc51IfXt4t3jp4p7UN/ff0PulhHSPAxGbyjqs6SfXd4getX2vXao9ghAUWMa/xmScfzUMEv9s5kTgEUQ==",
+      "entry_sha256": "d8bd4f0cf9ff03a45e6ca5602d3c3bb87707344e6123eaadd52b4ef317031a0c"
+    },
+    {
+      "path": "node_modules/@expo/log-box",
+      "version": "58.0.15",
+      "integrity": "sha512-IBpaJcTdJlSqmiEtyI9XDiNPSRUZNpeWdRbzE4ic6I4k17mpy0LxWJ4Mz2hB7B48b9BrleUKFeZ+6VseglmvGQ==",
+      "entry_sha256": "57ef3196ed370a2db04deed709ff62ce3f89e3c5170964cbb51e910ab721e7e5"
+    },
+    {
+      "path": "node_modules/@expo/log-box-utils",
+      "version": "58.0.2",
+      "integrity": "sha512-My8Lwe9FU/yDwwzqwi5LN2rzzDcJqIAZKrD9f0XHZEKz/FQnWJYdt1rsV7+RwqMGeGq2XsxTCVT1ggTCOvumxw==",
+      "entry_sha256": "4bb1a3c8e8665a47ab74f25e2b0a875d2bdbfaa828581461089ea2f8a40e4ef8"
+    },
+    {
+      "path": "node_modules/@expo/metro",
+      "version": "58.0.0",
+      "integrity": "sha512-PMD640ihB0C3Oqm0AnDVJ/8qF2cKbRUEqGuSOr4tM/OTb9ktxsQqsiSSSeaOEgdCZBq20AxRS0d6WHNhhH2P+g==",
+      "entry_sha256": "e4556238f90dfdc09d1f5198cf2970bb133326a0d29a38595e3ce74633a662e6"
+    },
+    {
+      "path": "node_modules/@expo/metro-config",
+      "version": "58.0.23",
+      "integrity": "sha512-cEFdrMxH4cddH9rHDg2FxUAl4FUC7TBs8d8GYE1r+zXOjsScoKrQhMtLOPqIc2VEj3ehUFvto3EycrEgrWck+A==",
+      "entry_sha256": "7a80c2c6e501a84f1ec2e3bf5970473df3d70c39fad2d0b82893b743a66ed86c"
+    },
+    {
+      "path": "node_modules/@expo/metro-config/node_modules/@expo/json-file",
+      "version": "11.2.1",
+      "integrity": "sha512-UPhKoFCj8BcwgLB1rKQ1CuR/REITnZLiqxHEHOeH1tPsdXcHGtUDh0P5bLbr7oU0nKVdtJ5rzyKx8jniMQdESQ==",
+      "entry_sha256": "56bc116aedc1297f4db3b6fd3b743d0ef4de4826f248d8cfa0f72403aac828e4"
+    },
+    {
+      "path": "node_modules/@expo/metro-file-map",
+      "version": "58.0.8",
+      "integrity": "sha512-HuGePajcQXTiJ3ynFvpfw/O3gQashxCO4ob/CBMmObbBN4mbYq/2OhtnFlICqLNy2ucRUgWQ1X3pumyffRkgEA==",
+      "entry_sha256": "17986776116c8e5b0796a52e336c6c60c5216638eac108724fafdcf540d0533f"
+    },
+    {
+      "path": "node_modules/@expo/modules-macros-linux-arm64",
+      "version": "0.33.0",
+      "integrity": "sha512-5F4L/IJThOBq3oRo9NB5BI4+Od8K2YDTbU+2IHgsnXsrTc5icQtOlLwHOEfExghjo0PHCXGap4zprfOKvtANxw==",
+      "entry_sha256": "d97d1d198261c37e62c086e0718eaf6039db5dc5d1a4fcefc03e094bcbbb2fc1"
+    },
+    {
+      "path": "node_modules/@expo/modules-macros-linux-x64",
+      "version": "0.33.0",
+      "integrity": "sha512-G3kxfmMpH7BDtoeBVeJA4vh5O3kQ3wmjmSfDremRBWENHKwHJXTOsyerLQqkJC39oPKCuXgXhzvp+/5qy+DyvA==",
+      "entry_sha256": "64949e2ec6f8e8f508bbdbd13ca0cf88a7939ccc1862c2684ee34d87e1b315e1"
+    },
+    {
+      "path": "node_modules/@expo/modules-macros-win32-arm64",
+      "version": "0.33.0",
+      "integrity": "sha512-sAYEhKqywo+38UcWt1KLNzJkSkpba4HYybSSZfpFsoA28/MCBupFZggkbU/E9z81fZeuiWVA2Ote1fp8ogqRAA==",
+      "entry_sha256": "da352f998a0d83efb182a6ac642eefdfcbece413b2353d9ea83ece7739d92b10"
+    },
+    {
+      "path": "node_modules/@expo/modules-macros-win32-x64",
+      "version": "0.33.0",
+      "integrity": "sha512-O7tmET8ehVpmocxpVUlXkV9yfKCNo3uKvpN7wNyWcJlEIM6xo+WZuN4RDtndExI6CE5wn8Io608US+BYtrE9+w==",
+      "entry_sha256": "54316488d5dd2e77e335a47e76dd1b1b600a9c6858ca3552e916cea79321af15"
+    },
+    {
+      "path": "node_modules/@expo/osascript",
+      "version": "2.8.1",
+      "integrity": "sha512-SCi+6q6uOkGhiAn6AIP/OPFgaIq/iKD2oYpnAOg2rShHStJ8ey7wyT127RbOaZXmlcY/62rHOX1WiiMnD8u/BA==",
+      "entry_sha256": "7975c101bfc8bad32ffbe651cbb38e625bde39892fe9a7d967b844e6bcba35e2"
+    },
+    {
+      "path": "node_modules/@expo/package-manager",
+      "version": "1.14.2",
+      "integrity": "sha512-sftl0eRVVCarI6grMdjAB3jX2pX1Mt3cdSnajlXS4QyeDkaKRM/ntBy6dcagj1VL0+cEfEqctlyvinmlZdNubg==",
+      "entry_sha256": "d407ff238fea07a434a2595f24af99c93f382325fcd50842d72f95883aad7dac"
+    },
+    {
+      "path": "node_modules/@expo/package-manager/node_modules/@expo/json-file",
+      "version": "11.2.1",
+      "integrity": "sha512-UPhKoFCj8BcwgLB1rKQ1CuR/REITnZLiqxHEHOeH1tPsdXcHGtUDh0P5bLbr7oU0nKVdtJ5rzyKx8jniMQdESQ==",
+      "entry_sha256": "56bc116aedc1297f4db3b6fd3b743d0ef4de4826f248d8cfa0f72403aac828e4"
+    },
+    {
+      "path": "node_modules/@expo/package-manager/node_modules/ansi-regex",
+      "version": "4.1.1",
+      "integrity": "sha512-ILlv4k/3f6vfQ4OoP2AGvirOktlQ98ZEL1k9FaQjxa3L1abBgbuTDAdPOpvbGncC0BTVQrl+OM8xZGK6tWXt7g==",
+      "entry_sha256": "048f39fa9236304cb33fe3dd31073a13c23de06908b7a877f335646b8fe066f4"
+    },
+    {
+      "path": "node_modules/@expo/package-manager/node_modules/ansi-styles",
+      "version": "3.2.1",
+      "integrity": "sha512-VT0ZI6kZRdTh8YyJw3SMbYm/u+NqfsAxEpWO0Pf9sq8/e94WxxOpPKx9FR1FlyCtOVDNOQ+8ntlqFxiRc+r5qA==",
+      "entry_sha256": "d1c8c8cb72d0b14480ff8388bdd4f423f088f24df4bed9b37f6a26cfcbcdee10"
+    },
+    {
+      "path": "node_modules/@expo/package-manager/node_modules/color-convert",
+      "version": "1.9.3",
+      "integrity": "sha512-QfAUtd+vFdAtFQcC8CCyYt1fYWxSqAiK2cSD6zDB8N3cpsEBAvRxp9zOGg6G/SHHJYAT88/az/IuDGALsNVbGg==",
+      "entry_sha256": "f680e47c99511d001d31224b3553c3cf3e269e826dd7b517721484b9127f2cab"
+    },
+    {
+      "path": "node_modules/@expo/package-manager/node_modules/color-name",
+      "version": "1.1.3",
+      "integrity": "sha512-72fSenhMw2HZMTVHeCA9KCmpEIbzWiQsjN+BHcBbS9vr1mtt+vJjPdksIBNUmKAW8TFUDPJK5SUU3QhE9NEXDw==",
+      "entry_sha256": "fe9322b88f4f3c6dfd5080c6b6026c150e813e15a507662e559157bc99dc23e2"
+    },
+    {
+      "path": "node_modules/@expo/package-manager/node_modules/escape-string-regexp",
+      "version": "1.0.5",
+      "integrity": "sha512-vbRorB5FUQWvla16U8R/qgaFIya2qGzwDrNmCZuYKrbdSUMG6I1ZCGQRefkRVhuOkIGVne7BQ35DSfo1qvJqFg==",
+      "entry_sha256": "39d312c3a52678cf2db17576c0f29213310b30fa6fd6b12de28e87dbcc3108f9"
+    },
+    {
+      "path": "node_modules/@expo/package-manager/node_modules/has-flag",
+      "version": "3.0.0",
+      "integrity": "sha512-sKJf1+ceQBr4SMkvQnBDNDtf4TXpVhVGateu0t918bl30FnbE2m4vNLX+VWe/dpjlb+HugGYzW7uQXH98HPEYw==",
+      "entry_sha256": "b5b4320e9c6c86b64baf80a8bb743cf36a7fda5064682a414dea2c427db9d87b"
+    },
+    {
+      "path": "node_modules/@expo/package-manager/node_modules/log-symbols",
+      "version": "2.2.0",
+      "integrity": "sha512-VeIAFslyIerEJLXHziedo2basKbMKtTw3vfn5IzG0XTjhAVEJyNHnL2p7vc+wBDSdQuUpNw3M2u6xb9QsAY5Eg==",
+      "entry_sha256": "50762d25a7dd0ba0283f3b01712c5e38e2f2943a40c1916bbe9147a023ea7718"
+    },
+    {
+      "path": "node_modules/@expo/package-manager/node_modules/log-symbols/node_modules/chalk",
+      "version": "2.4.2",
+      "integrity": "sha512-Mti+f9lpJNcwF4tWV8/OrTTtF1gZi+f8FqlyAdouralcFWFQWF2+NgCHShjkCb+IFBLq9buZwE1xckQU4peSuQ==",
+      "entry_sha256": "8436aa8e95906a4f56e9c8f95f596d43b4bd8a50118871a376070c2c9a2123c3"
+    },
+    {
+      "path": "node_modules/@expo/package-manager/node_modules/ora",
+      "version": "3.4.0",
+      "integrity": "sha512-eNwHudNbO1folBP3JsZ19v9azXWtQZjICdr3Q0TDPIaeBQ3mXLrh54wM+er0+hSp+dWKf+Z8KM58CYzEyIYxYg==",
+      "entry_sha256": "b9db83aaa5c9a08dd4661ff6dd2d6d0ae50ccdbe47d7b3c1b1f78c156c6a329e"
+    },
+    {
+      "path": "node_modules/@expo/package-manager/node_modules/ora/node_modules/chalk",
+      "version": "2.4.2",
+      "integrity": "sha512-Mti+f9lpJNcwF4tWV8/OrTTtF1gZi+f8FqlyAdouralcFWFQWF2+NgCHShjkCb+IFBLq9buZwE1xckQU4peSuQ==",
+      "entry_sha256": "8436aa8e95906a4f56e9c8f95f596d43b4bd8a50118871a376070c2c9a2123c3"
+    },
+    {
+      "path": "node_modules/@expo/package-manager/node_modules/strip-ansi",
+      "version": "5.2.0",
+      "integrity": "sha512-DuRs1gKbBqsMKIZlrffwlug8MHkcnpjs5VPmL1PAh+mA30U0DTotfDZ0d2UUsXpPmPmMMJ6W773MaA3J+lbiWA==",
+      "entry_sha256": "c586507e5e0591edec392b56bb56fbdbf3e29055913c2e7ebed735567ba865a3"
+    },
+    {
+      "path": "node_modules/@expo/package-manager/node_modules/supports-color",
+      "version": "5.5.0",
+      "integrity": "sha512-QjVjwdXIt408MIiAqCX4oUKsgU2EqAGzs2Ppkm4aQYbjm+ZEWEcW4SfFNTr4uMNZma0ey4f5lgLrkB0aX0QMow==",
+      "entry_sha256": "0a66903a428ad4b1ad97630e5dd66e16fb99dbc9bd355fc3a4f5968d38823c14"
+    },
+    {
+      "path": "node_modules/@expo/platforms",
+      "version": "58.0.1",
+      "integrity": "sha512-KtLrtAvpShq16l9lTxd2fZSjULxcGxXrJTHA31iUVqrc+Af7aTAJW4ZB3yQBgi/w+kSb6BB/CG9RXI0ohbMm6g==",
+      "entry_sha256": "50156ce954ded688fa66148100f58c2c97d87c1deaaf1f6845f529fb53ec7014"
+    },
+    {
+      "path": "node_modules/@expo/plist",
+      "version": "0.3.5",
+      "integrity": "sha512-9RYVU1iGyCJ7vWfg3e7c/NVyMFs8wbl+dMWZphtFtsqyN9zppGREU3ctlD3i8KUE0sCUTVnLjCWr+VeUIDep2g==",
+      "entry_sha256": "f0b6d00c1d54828c23680296d457868b687ef54d34fae54ba14b3f767bcbf9ef"
+    },
+    {
+      "path": "node_modules/@expo/prebuild-config",
+      "version": "58.0.21",
+      "integrity": "sha512-FFM5R2LbcIww0+eBVpT/Ba3Wh/nOEDOMgGXRJdoQZVUfkZXyPA2pWvhOzWD2Ze6mDZG1aDEEiaeyJZ92d3pRMQ==",
+      "entry_sha256": "69e11faec1beb45ea0bfe377e9d8fc2c7d562fd6bdb86eecdf5c27d9bb84c22a"
+    },
+    {
+      "path": "node_modules/@expo/prebuild-config/node_modules/@expo/config-plugins",
+      "version": "58.0.14",
+      "integrity": "sha512-2R96Wy16bE3tty+LibRcYQf/0EuX1UvlmdlQfcsE1YuGiBzjAAX0pUATzys+J8+V7iSmohRITAWNOrjR/42yFQ==",
+      "entry_sha256": "bcc6e868f43720697d6a1af13f604727d6c910f49f948ce7c33b810a997d23de"
+    },
+    {
+      "path": "node_modules/@expo/prebuild-config/node_modules/@expo/config-types",
+      "version": "58.0.3",
+      "integrity": "sha512-wyfrwkTT/hQHzwyqkXkngKxoOa8L6ovsTP4h/UukS1mTmssee5et6HOPoN5RtawdJPnm5JO28f//C/wXlpka8Q==",
+      "entry_sha256": "c19b343c25c7cb383971f20e0cbd0d57ed2095b0df5c873aa293e685b9190e01"
+    },
+    {
+      "path": "node_modules/@expo/prebuild-config/node_modules/@expo/json-file",
+      "version": "11.2.1",
+      "integrity": "sha512-UPhKoFCj8BcwgLB1rKQ1CuR/REITnZLiqxHEHOeH1tPsdXcHGtUDh0P5bLbr7oU0nKVdtJ5rzyKx8jniMQdESQ==",
+      "entry_sha256": "56bc116aedc1297f4db3b6fd3b743d0ef4de4826f248d8cfa0f72403aac828e4"
+    },
+    {
+      "path": "node_modules/@expo/prebuild-config/node_modules/@expo/plist",
+      "version": "0.10.2",
+      "integrity": "sha512-kaCDdGLtezkt5s1w7iCaISNJ+RkNac/1yBYYE8XyXLSJu3czGHZKzJGQ8fFOrpEGm6GdlIHFpzVeiF01ZVyHyg==",
+      "entry_sha256": "a6ee9e4c9789bfb08cf18b926f52669fe6c4ff0d8caabbb0001fa050690266cd"
+    },
+    {
+      "path": "node_modules/@expo/prebuild-config/node_modules/@react-native/normalize-colors",
+      "version": "0.88.1",
+      "integrity": "sha512-2SAKiLyZRf+peBLkhhJWGY5vC26w1Uj9QBgUZvjAnOxjgeEKUGBE5riPS0R7+YoqSrRL0w8ucwZB4M+vvy9HMg==",
+      "entry_sha256": "176d7fb22c4bee2c52566978a805b50d045255b356f695cd07cf31b6ab2c0987"
+    },
+    {
+      "path": "node_modules/@expo/prebuild-config/node_modules/bplist-parser",
+      "version": "0.3.1",
+      "integrity": "sha512-PyJxiNtA5T2PlLIeBot4lbp7rj4OadzjnMZD/G5zuBNt8ei/yCU7+wW0h2bag9vr8c+/WuRWmSxbqAl9hL1rBA==",
+      "entry_sha256": "ac28204e761115943cb2b13751220561ba921e55900220fdb85afee2ecbf5f89"
+    },
+    {
+      "path": "node_modules/@expo/prebuild-config/node_modules/plist",
+      "version": "3.1.1",
+      "integrity": "sha512-ZIfcLJC+7E7FBFnDxm9MPmt7D+DidyQ26lewieO75AdhA2ayMtsJSES0iWzqJQbcVRSrTufQoy0DR94xHue0oA==",
+      "entry_sha256": "6a9c2eb84f793723f5c8984f48e90013138c9fee4ed5111617c8554e4e6f06ab"
+    },
+    {
+      "path": "node_modules/@expo/prebuild-config/node_modules/plist/node_modules/@xmldom/xmldom",
+      "version": "0.9.12",
+      "integrity": "sha512-5AXjrcMClTryPe9LgZrygpB1lj7s0S9E0+W+AHaVKAVyHanafK86iPSvG5xHVSp/jC+VH1UXu0TAEmY279xH7A==",
+      "entry_sha256": "22c516845d9a237c6934771c7751dcb385096d24d7676c7c2e79e9feba1826ca"
+    },
+    {
+      "path": "node_modules/@expo/prebuild-config/node_modules/semver",
+      "version": "7.8.6",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "entry_sha256": "acc79da0afdca816338b37160d5b740ad764f0d5cbe9501aec0729fb314cd01b"
+    },
+    {
+      "path": "node_modules/@expo/prebuild-config/node_modules/simple-plist",
+      "version": "1.3.1",
+      "integrity": "sha512-iMSw5i0XseMnrhtIzRb7XpQEXepa9xhWxGUojHBL43SIpQuDQkh3Wpy67ZbDzZVr6EKxvwVChnVpdl8hEVLDiw==",
+      "entry_sha256": "f7747b218b3e7c8a79ffe6f34638c456fa299f5ab44acf071841324b7357ddd5"
+    },
+    {
+      "path": "node_modules/@expo/prebuild-config/node_modules/xcode",
+      "version": "4.0.0",
+      "integrity": "sha512-dDaoWzc9EP2fp9FS9PVZUkyvFxY4y1TOV9pcKaKLk++Ei/qb97XDFEVP7GnW7Osii/TzVABJ0jq2F+9/lq0TVA==",
+      "entry_sha256": "045b31912479927c37a6ab4da4b08d513c53d7ebd4955e9384c569eae1bb3f88"
+    },
+    {
+      "path": "node_modules/@expo/require-utils",
+      "version": "58.0.6",
+      "integrity": "sha512-k9Ce7indjY3+nRBNT6wKw7NghN7pP6WhFnYNjuDiAypwjtVgaZHpD9fo0/g3/emDUpM6ebl8Ekz/teyUGfD9og==",
+      "entry_sha256": "c5ce3a0e21c19dd4bd8a618481e96271563b6ec1a2c84ec4811f8f69ac9329bc"
+    },
+    {
+      "path": "node_modules/@expo/router-server",
+      "version": "58.0.25",
+      "integrity": "sha512-C7e79QpVsoF01mLh8rYmYnkGWKOb3nbVBVfMmBRZtKRt75Ukq2HYm6WrkR6F9/AURYdAkUimOtiU3+ZIyw49OA==",
+      "entry_sha256": "871628130c2741f7d7c659744f57a052b5fa26bd37407631d88ac040356da3f5"
+    },
+    {
+      "path": "node_modules/@expo/schema-utils",
+      "version": "58.0.3",
+      "integrity": "sha512-DwoMEpT3H+r1lU+YUEP10UcUW7sDKmfvgE7oA+zQeuGyi0XxDSDgRZUUZ5nOGp+lymmTicoIUKkoN7rByuI04g==",
+      "entry_sha256": "a2c09f81d0db17947d8d989e245e31fc439f05529bc5a7a481f187aba4a519fc"
+    },
+    {
+      "path": "node_modules/@expo/sdk-runtime-versions",
+      "version": "1.0.1",
+      "integrity": "sha512-kvisefkhxu8Fm/4M8G6DEqUaigrXfrSOm2lFw7hsk/nq0zchcp6B4wSk8rlheHY8FRi5iHxKtoVMGY/3M6h04A==",
+      "entry_sha256": "d0b4713a0c6e72452dc3779c6a088d591c176fc58ff4094a2d4f2ed26a59a039"
+    },
+    {
+      "path": "node_modules/@expo/spawn-async",
+      "version": "1.8.0",
+      "integrity": "sha512-eb9xxd/LbuEGSdua4NumCu/McVB9EM+F/JxB9pWgnERw4HQ9XyTNH1KapG6oqLWR8TuRK2LQfzJlmNi94CVobw==",
+      "entry_sha256": "a3b1b990b7cf55fe190886ddcb879f57bc90a3a0604133bf49e710135b6ab6b5"
+    },
+    {
+      "path": "node_modules/@expo/sudo-prompt",
+      "version": "9.3.2",
+      "integrity": "sha512-HHQigo3rQWKMDzYDLkubN5WQOYXJJE2eNqIQC2axC2iO3mHdwnIR7FgZVvHWtBwAdzBgAP0ECp8KqS8TiMKvgw==",
+      "entry_sha256": "1cf9377f91ef3c631c2315236f77eea9389c7bfcda7e9c9d9ef28e70de562cb9"
+    },
+    {
+      "path": "node_modules/@expo/ws-tunnel",
+      "version": "2.1.1",
+      "integrity": "sha512-Nh9AS0LvKNoO7eXbXL5SSASvDHwztosEdEwCAg40fUYBn7vD/jO1v5BCNcTCIzuvj08lMvm+VBLcvYPjmv2Z9w==",
+      "entry_sha256": "f622c530ed8fa67a81596cd2d4ac362e38fa9b9b0881dd99997eead31dab6bd0"
+    },
+    {
+      "path": "node_modules/@expo/xcpretty",
+      "version": "4.4.7",
+      "integrity": "sha512-EbxYllZ7/ozONVZd425cm4XnolfW+AmSFT5aP7Jdno6oc3WrYQcHz2CO20z/2rwWwYgztmV2PXvYH+BQ8YFjqg==",
+      "entry_sha256": "9a00e1670cb37ef9a156bed897288f1073c87307c38a3a94ed340ffc458f12b6"
+    },
+    {
+      "path": "node_modules/@expo/xcpretty/node_modules/argparse",
+      "version": "2.0.1",
+      "integrity": "sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q==",
+      "entry_sha256": "3aa3e2885558f12344f258af7a6a2849ca4dc1d9882cf72eca11c77c46495e4a"
+    },
+    {
+      "path": "node_modules/@expo/xcpretty/node_modules/js-yaml",
+      "version": "4.3.3",
+      "integrity": "sha512-Ba8qCsNXxvfnGJyExbqwstn5IFwq8XC2HkzWmJasttDy0B+wDPhZ6CfwcSpSUcgjChic8VBPQG0yumFhofT0rQ==",
+      "entry_sha256": "be70c91f6424274021f3ca51abc9408a42400db02f9ad86b11bc0106c97e72bd"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli",
+      "version": "20.2.0",
+      "integrity": "sha512-5RZKkBeUFC4hhrzySzxWmRJwXBTc2PE3L6QUgvnJk3QDxNYMY7aGuI8Gr9eZRS1DbiY10IPWqpJfqSIplzVG6A==",
+      "entry_sha256": "4272a7410823c759998d26901a4b9fcb216af7df0344fab2c08204522a46cef4"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-clean",
+      "version": "20.2.0",
+      "integrity": "sha512-krqbhFiwHN8l5wZ2XTcrNq9N+DqDWHxW8RK0bIcrK0O+fMvjYi9e/1Pnx2W0CTotOVcZpHzUbgZ4TQVF231Skw==",
+      "entry_sha256": "62dc9b63759831e964847d4f4caf962679dc5a7be32efca90dc5e18e05601b0c"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-clean/node_modules/@react-native-community/cli-tools",
+      "version": "20.2.0",
+      "integrity": "sha512-A5W2nqlTidPzGyXzS57jvHsMpQd8iOGSjePj4H318uMbhIdeIHQ5e59fNbdHahS62ISs+2p9s78sVHMbGVa1bg==",
+      "entry_sha256": "63e5b24421e9c94b7995d9a58268203450f9d5cc5115563399cc3d2095668856"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-clean/node_modules/semver",
+      "version": "7.8.6",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "entry_sha256": "bd3cdecbd90d2c335c4038244ba0bee4f88dd1975b9a5ed5a1fc7f85bba2cec5"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-config",
+      "version": "20.2.0",
+      "integrity": "sha512-GF5FxgDfOSLPi/bSiE/xvOGELwzV2GLQnDED+7ArbPi01W1Vu+hD/m+J+bwX34Pocpo767eXAVxc2h9WFUTUfQ==",
+      "entry_sha256": "7f01bb5331ebda3a3ac7181c9c79fa97977a12b80996dc0705bca3b5b5d5e76f"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-config-android",
+      "version": "18.0.0",
+      "integrity": "sha512-pgnhEO2cmOeb+bBFEBZFYjeFjDTqWoV0JTorTiugj9bb4RQRCl8cr35baVlBGhxAuaio3722CsJ9GRF1oHjP8w==",
+      "entry_sha256": "80c93d0795bdbe395095ab3f410e9f20bf9741eace7d360cb23fba684b3870ab"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-config-apple",
+      "version": "18.0.0",
+      "integrity": "sha512-6edjTt3mlNMFBuB/Xd6u0O7GEkhJiKvQgmcoBH18FsNy5cpiHDwQsG8EWM5cHeINp1gMK845qq9fFsTko6gqyQ==",
+      "entry_sha256": "183d080792b725a34d6fa870546747197df1c17aee9ce85b4276e4f23c2a12cb"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-config/node_modules/@react-native-community/cli-tools",
+      "version": "20.2.0",
+      "integrity": "sha512-A5W2nqlTidPzGyXzS57jvHsMpQd8iOGSjePj4H318uMbhIdeIHQ5e59fNbdHahS62ISs+2p9s78sVHMbGVa1bg==",
+      "entry_sha256": "63e5b24421e9c94b7995d9a58268203450f9d5cc5115563399cc3d2095668856"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-config/node_modules/semver",
+      "version": "7.8.6",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "entry_sha256": "bd3cdecbd90d2c335c4038244ba0bee4f88dd1975b9a5ed5a1fc7f85bba2cec5"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-doctor",
+      "version": "20.2.0",
+      "integrity": "sha512-eZjlwmjPoBXgyD6nV5oDDocL1VH5UW4LxZcMAqyN3rQw5vq3CeJikFpNedKTtSl3P6JizIkInyIHpfrW+9qfJA==",
+      "entry_sha256": "40a6df0a7d5b7b70af0d81e9bc782d62d9d53e2ea6e5c290651dd829a826e99e"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-doctor/node_modules/@react-native-community/cli-tools",
+      "version": "20.2.0",
+      "integrity": "sha512-A5W2nqlTidPzGyXzS57jvHsMpQd8iOGSjePj4H318uMbhIdeIHQ5e59fNbdHahS62ISs+2p9s78sVHMbGVa1bg==",
+      "entry_sha256": "63e5b24421e9c94b7995d9a58268203450f9d5cc5115563399cc3d2095668856"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-doctor/node_modules/semver",
+      "version": "7.8.6",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "entry_sha256": "bd3cdecbd90d2c335c4038244ba0bee4f88dd1975b9a5ed5a1fc7f85bba2cec5"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-platform-android",
+      "version": "20.2.0",
+      "integrity": "sha512-fRglzcf/Yq5lnIkqdA8uf1GvlG18x3Dm48Yvo+l7KiWgh/SVtfVhfvalrtX5rmx+KeJkDA534bGoPvi5+ruWjw==",
+      "entry_sha256": "c9ffcfbffb48aebcfdb6f45b833dfa5949b5f866f6791e9a63d651ed1d7832f7"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-platform-android/node_modules/@react-native-community/cli-config-android",
+      "version": "20.2.0",
+      "integrity": "sha512-lASofUNBVK0Pq3VEJ1JrCfAW94Rnk38DikauycRcoHl0hWjHIN3XhsN20dEq+CaIJoq37aCg5NSSSpmkET+ShA==",
+      "entry_sha256": "04505d1c5fdfd6cb27dcf035a6ec7f24211d9b5c909361b794a0ac77d6410621"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-platform-android/node_modules/@react-native-community/cli-tools",
+      "version": "20.2.0",
+      "integrity": "sha512-A5W2nqlTidPzGyXzS57jvHsMpQd8iOGSjePj4H318uMbhIdeIHQ5e59fNbdHahS62ISs+2p9s78sVHMbGVa1bg==",
+      "entry_sha256": "63e5b24421e9c94b7995d9a58268203450f9d5cc5115563399cc3d2095668856"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-platform-android/node_modules/fast-xml-parser",
+      "version": "5.12.1",
+      "integrity": "sha512-wR8dO/fx+z8C5exuem1e7BKOWvjsuzvjS/tvA/Xu3Z1zQqJGcXrPzXbcAiaMgp2KjreEROcTkmnnisrcmJ2hYQ==",
+      "entry_sha256": "2314b743035ea0099e1f4cb119186e4cde0ace9e22bb3a4fafa3f65de7892b4e"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-platform-android/node_modules/semver",
+      "version": "7.8.6",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "entry_sha256": "bd3cdecbd90d2c335c4038244ba0bee4f88dd1975b9a5ed5a1fc7f85bba2cec5"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-platform-android/node_modules/strnum",
+      "version": "2.5.1",
+      "integrity": "sha512-UM4nTLWzQiDBseVxUGxN0wJzIk0UU89Qi7pKXz9qISo+lhviJikTuikBsK/oFRlpvYHvSdz0TVoLyQ+sEpYwxA==",
+      "entry_sha256": "7da5797445b9db58615ad9cba3844c8c31a9448e3ce3dd6e85126ff6c08c2c04"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-platform-apple",
+      "version": "20.2.0",
+      "integrity": "sha512-jkEPLAd8C/ZRu39a3nhxwSXe0iisUiJC808GExnrnTcViLtg3sad2ciQ/HjjvbdsPCS9sT+Jr7xh3MzBsPojsQ==",
+      "entry_sha256": "946d31f7cd74f183f93ec5ec405adce76ac7b96fec1348b05bce0cb5073a5cab"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-platform-apple/node_modules/@react-native-community/cli-config-apple",
+      "version": "20.2.0",
+      "integrity": "sha512-oohr6BV2riWJ5PYjayi1u52bG3H95MwKPkJCZo9pnOlYTjifZQVkMxZ8VTuk392efh0bijVTYfxH8iJPi97SIQ==",
+      "entry_sha256": "c571348cd3ff2a369d19110b3998dabf8f5ba6575c142a7b3659b35633842d7a"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-platform-apple/node_modules/@react-native-community/cli-tools",
+      "version": "20.2.0",
+      "integrity": "sha512-A5W2nqlTidPzGyXzS57jvHsMpQd8iOGSjePj4H318uMbhIdeIHQ5e59fNbdHahS62ISs+2p9s78sVHMbGVa1bg==",
+      "entry_sha256": "63e5b24421e9c94b7995d9a58268203450f9d5cc5115563399cc3d2095668856"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-platform-apple/node_modules/fast-xml-parser",
+      "version": "5.12.1",
+      "integrity": "sha512-wR8dO/fx+z8C5exuem1e7BKOWvjsuzvjS/tvA/Xu3Z1zQqJGcXrPzXbcAiaMgp2KjreEROcTkmnnisrcmJ2hYQ==",
+      "entry_sha256": "2314b743035ea0099e1f4cb119186e4cde0ace9e22bb3a4fafa3f65de7892b4e"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-platform-apple/node_modules/semver",
+      "version": "7.8.6",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "entry_sha256": "bd3cdecbd90d2c335c4038244ba0bee4f88dd1975b9a5ed5a1fc7f85bba2cec5"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-platform-apple/node_modules/strnum",
+      "version": "2.5.1",
+      "integrity": "sha512-UM4nTLWzQiDBseVxUGxN0wJzIk0UU89Qi7pKXz9qISo+lhviJikTuikBsK/oFRlpvYHvSdz0TVoLyQ+sEpYwxA==",
+      "entry_sha256": "7da5797445b9db58615ad9cba3844c8c31a9448e3ce3dd6e85126ff6c08c2c04"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-platform-ios",
+      "version": "20.2.0",
+      "integrity": "sha512-bCKlBt2HoD7WTl/HX60+4HFhR1lKY64Y9MPWu7yWQwOCEqYRMi6MkRxLimiONj9M2/lNf0z9BPHDzdDe5HM2ag==",
+      "entry_sha256": "3ccd3252cddaf44d6b7e9204cdcc73f25b15d2acc8255675c5055422a673354d"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-server-api",
+      "version": "20.2.0",
+      "integrity": "sha512-AI1fsl+6LNuOoDcdWsnF3s9ozqminGCUlbFcrgdZIJWyOuFBeQclNydI22VO3vWaO4dHQkfVa3Zo10AncWQvwA==",
+      "entry_sha256": "ea35dbb55dbf413a3387716f6cd0e0e07098c91a41eb33b7101504b6dbebfb43"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-server-api/node_modules/@react-native-community/cli-tools",
+      "version": "20.2.0",
+      "integrity": "sha512-A5W2nqlTidPzGyXzS57jvHsMpQd8iOGSjePj4H318uMbhIdeIHQ5e59fNbdHahS62ISs+2p9s78sVHMbGVa1bg==",
+      "entry_sha256": "63e5b24421e9c94b7995d9a58268203450f9d5cc5115563399cc3d2095668856"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-server-api/node_modules/semver",
+      "version": "7.8.6",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "entry_sha256": "bd3cdecbd90d2c335c4038244ba0bee4f88dd1975b9a5ed5a1fc7f85bba2cec5"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-tools",
+      "version": "18.0.0",
+      "integrity": "sha512-oR6FcDEcSDYos79vZy4+Tj8jgAE0Xf5HEiRXMJFGISYLRx7tvslSaK8SodUOW9TZe2bCZOb5QSvj8zeMpORmxg==",
+      "entry_sha256": "dfb6cb825acf0c4ca78a3c5a6123a9432abcb356417eae61565e55ad19e54856"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-tools/node_modules/semver",
+      "version": "7.7.2",
+      "integrity": "sha512-RF0Fw+rO5AMf9MAyaRXI4AV0Ulj5lMHqVxxdSgiVbixSCXoEmmX/jk0CuJw4+3SqroYO9VoUh+HcuJivvtJemA==",
+      "entry_sha256": "053e690fec427ce9fec6551d54d813bc07d911719b2e420b16b2867f645920fe"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli-types",
+      "version": "20.2.0",
+      "integrity": "sha512-K60zY/ly8G9rGJQzZ+bFRyLEckAUzyF8Fu9a2Kw6JipCrOl7SiVRBVqjvOr/XnCRKuOpH8i9y7RVg07wkSGRBQ==",
+      "entry_sha256": "40de5775c6898098bb2f0261ec2530cf82c2943584129ba91959abb671427d53"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli/node_modules/@react-native-community/cli-tools",
+      "version": "20.2.0",
+      "integrity": "sha512-A5W2nqlTidPzGyXzS57jvHsMpQd8iOGSjePj4H318uMbhIdeIHQ5e59fNbdHahS62ISs+2p9s78sVHMbGVa1bg==",
+      "entry_sha256": "63e5b24421e9c94b7995d9a58268203450f9d5cc5115563399cc3d2095668856"
+    },
+    {
+      "path": "node_modules/@react-native-community/cli/node_modules/semver",
+      "version": "7.8.6",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "entry_sha256": "bd3cdecbd90d2c335c4038244ba0bee4f88dd1975b9a5ed5a1fc7f85bba2cec5"
+    },
+    {
+      "path": "node_modules/@react-native-community/netinfo",
+      "version": "12.0.1",
+      "integrity": "sha512-P/3caXIvfYSJG8AWJVefukg+ZGRPs+M4Lp3pNJtgcTYoJxCjWrKQGNnCkj/Cz//zWa/avGed0i/wzm0T8vV2IQ==",
+      "entry_sha256": "7f1b93fb4a05b02cb35a109408266042ef17c6470dba07a4fe1f17fcd53a8bfc"
+    },
+    {
+      "path": "node_modules/@react-native/asset-utils",
+      "version": "0.88.1",
+      "integrity": "sha512-BLb5FF7NgggGYiCsA7KKkK2qFhn0K+6iGXOI+4Ucd+G7Robzw9Gt4WsWwxLt+Od+G+/hyqfz8ASokyWFZ6VcLw==",
+      "entry_sha256": "1493f6ef8f5e4bd62b927c713901612c24919b60563d5cfc49f38c361518805c"
+    },
+    {
+      "path": "node_modules/@react-native/babel-plugin-codegen",
+      "version": "0.88.1",
+      "integrity": "sha512-2r7aeE3dXu3hawHNYHgazWQl9MJNjcnA/gxLApFK2gPMxBCLiQOHVUSaemDQz4mKPs5svulbhtDehxo6LzTzpQ==",
+      "entry_sha256": "685e25ae3ecbdc1e63bc5b809ce9a41ea9b8785fd45e313e181bc97e714270b9"
+    },
+    {
+      "path": "node_modules/@react-native/babel-preset",
+      "version": "0.88.1",
+      "integrity": "sha512-tnacL6tECmtFyBf59tI1GuadSvpm/XCcRQ1vMkL3qoQECpgMVdCfhw79A6l7iZdKM78TcZ0xKV98kZlERydwCg==",
+      "entry_sha256": "79293c76e092e326ca8c05f3b9c6137859c4ddc7de77c08fa15b93b6db682539"
+    },
+    {
+      "path": "node_modules/@react-native/babel-preset/node_modules/flow-parser",
+      "version": "0.327.0",
+      "integrity": "sha512-/MYZ5hXWf5ozpbdfUDmazMgQXviLxWEiRLH3MppEGDdW0itRVqmB5UaU7QX+SBCDNiq+gEesSVn8nlxmPDyDkw==",
+      "entry_sha256": "7c7019f9776494370f42ed077836d23f8b5aa47990e91966b5373c95c4463bc3"
+    },
+    {
+      "path": "node_modules/@react-native/codegen",
+      "version": "0.88.1",
+      "integrity": "sha512-URPgPhnsxqeQSLyTRVzhZZ8iNXtZdR1Jop6lqaQacymvl3byghXisNIRR1YyG6PbXUfzPan5Jmz/kPhUUsZ2Yw==",
+      "entry_sha256": "9574b732271a9aba582d576b9e957d39793a9c1bf0bad1f227d2de76866e7ea3"
+    },
+    {
+      "path": "node_modules/@react-native/codegen/node_modules/flow-parser",
+      "version": "0.327.0",
+      "integrity": "sha512-/MYZ5hXWf5ozpbdfUDmazMgQXviLxWEiRLH3MppEGDdW0itRVqmB5UaU7QX+SBCDNiq+gEesSVn8nlxmPDyDkw==",
+      "entry_sha256": "2daa102ae929195f15529fa2dd6f9112d95923e00d8f7bcecb39a1dfe04877c5"
+    },
+    {
+      "path": "node_modules/@react-native/community-cli-plugin",
+      "version": "0.88.1",
+      "integrity": "sha512-L2CQvzsOMz4oof6AVLSzesFL1Q92nrtXpK0uQH2VwdOmzzgkiHql8WFQSo9VLvMFGJDg8+G6enrHH573ruqqWA==",
+      "entry_sha256": "952bdbc3f89f484a19b4dfe15eddd8fc6c0ab61cf9a7f38143c5eb6be8c5b22a"
+    },
+    {
+      "path": "node_modules/@react-native/community-cli-plugin/node_modules/commander",
+      "version": "12.1.0",
+      "integrity": "sha512-Vw8qHK3bZM9y/P10u3Vib8o/DdkvA2OtPtZvD871QKjy74Wj1WSKFILMPRPSdUSx5RFK1arlJzEtA4PkFgnbuA==",
+      "entry_sha256": "67c3f08d67d008e8ec231a1342804042301e86869a94575faa1068796a8d1394"
+    },
+    {
+      "path": "node_modules/@react-native/community-cli-plugin/node_modules/semver",
+      "version": "7.8.6",
+      "integrity": "sha512-9lpSSU4Mly3mrtruwLs1eLK6+gzbzqeBFwRNjIjE+9LuDpWdYctrQlQ3ej1Ilgi7gknpsTRnPoLP8DpCHqHIJw==",
+      "entry_sha256": "acc79da0afdca816338b37160d5b740ad764f0d5cbe9501aec0729fb314cd01b"
+    },
+    {
+      "path": "node_modules/@react-native/debugger-frontend",
+      "version": "0.88.1",
+      "integrity": "sha512-4ZjH2093hZWWgsYs5ExqjzJX5uCS4R5yZa17eRHsQClUc6RjlV61kLdIk722sQReLL+NYtBn2RJtdcQtLCwiug==",
+      "entry_sha256": "035adcd0786f9cca0fca0c9b839075d62f63d65528bc43ccd9c6377a4d30085b"
+    },
+    {
+      "path": "node_modules/@react-native/debugger-shell",
+      "version": "0.88.1",
+      "integrity": "sha512-vrOLlxkp/417qcSUiS3x3gmdoQHYA/26oEKIWPB4EekJG0uJxKXsMR0tHIDiJWO0JH/2BO3M+507DjR1U74jQg==",
+      "entry_sha256": "99649f272715151756db7e034c9b381e4de1955b9a4df8f00664c75854eb84e3"
+    },
+    {
+      "path": "node_modules/@react-native/dev-middleware",
+      "version": "0.88.1",
+      "integrity": "sha512-0smOWE3NCdEYUwPiEdiwVXjTdvXcwSejviCM0YZB0Dj6HaQ+uu4hpSrvgERDevr5dvtSaqr8N4TdYZCLXiVgFw==",
+      "entry_sha256": "7ae1564921d2b1295e4e3837dc163cfbf192c481cd921359f8137cebc261724c"
+    },
+    {
+      "path": "node_modules/@react-native/dev-middleware/node_modules/open",
+      "version": "8.4.2",
+      "integrity": "sha512-7x81NCL719oNbsq/3mh+hVrAWmFuEYUqrq/Iw3kUzH8ReypT9QQ0BLoJS7/G9k6N81XjW4qHWtjWwe/9eLy1EQ==",
+      "entry_sha256": "79386ab60d26cb29e287c7b083eec7211cfabf72deb96993410eef74ae0f5de9"
+    },
+    {
+      "path": "node_modules/@react-native/dev-middleware/node_modules/ws",
+      "version": "7.5.14",
+      "integrity": "sha512-u9Oi2nQ8SZnTUAf6spLLKF5TyqoG3Nbbrd4ai6Sjo4P24bycDewhQqtNMIg4bFpnpH/TD4qk4IuAVhT0HIIqug==",
+      "entry_sha256": "0fa69b7ec2b2fa8c3c4bfff08a6bee82abd4b79f4163b2565fc92f4df62cea1c"
+    },
+    {
+      "path": "node_modules/@react-native/eslint-config",
+      "version": "0.88.1",
+      "integrity": "sha512-zZ/3URu9tNIipCDBEO5h72j8pKE/macMeDUPLeLyG0f0bjNFSxIqIpc8/bc3HL6dxcM/Bc/bBUpuYpOAcK8tGQ==",
+      "entry_sha256": "25ce42d8b3dc1486a7479f4811fcda360b11f1f589ed8f65ba025d65b57a739a"
+    },
+    {
+      "path": "node_modules/@react-native/eslint-plugin",
+      "version": "0.88.1",
+      "integrity": "sha512-v06B1CI2MJuflhxBG1DpUbYaDOwafpXoxFmMaMQOiYiDkDljFb9C1+d6khDECaJMVlyzkMMzvGSbNxfY7b5m4g==",
+      "entry_sha256": "b071f42cc143cfa0edd558454f34b2e93a2a051dc0dd02db75bcd3d1ae9ec3db"
+    },
+    {
+      "path": "node_modules/@react-native/gradle-plugin",
+      "version": "0.88.1",
+      "integrity": "sha512-zalxoJJ/m5kxLnBy9I1zYrx4jaPxPXdys8DeROvrSOa3pSQkTwVVXRZ4FkXCdGodVA9KR2WitplDo/URNjyvFA==",
+      "entry_sha256": "b25aea2b804e89ac411d4ba2feb75b37cec29d2b50a98201d7e634e9587cca6b"
+    },
+    {
+      "path": "node_modules/@react-native/js-polyfills",
+      "version": "0.88.1",
+      "integrity": "sha512-B62O6zVMYW7kK8dxIuCwpdJ5RYcIvET6ItScm0sfsTibJs+llS0krUVSAOHnEUn3lbFMfw+o+sNdWREOAc6FfQ==",
+      "entry_sha256": "ea46999bcf7567df5e512cc59e01c26aca8b87ca391ea80b041af9894d128a66"
+    },
+    {
+      "path": "node_modules/@react-native/metro-babel-transformer",
+      "version": "0.88.1",
+      "integrity": "sha512-74bvSM4lVZcv+M777/uYW2Nzs6Ga5/F0Ncn9dmeXyUPFMkJO3Ys5v9YlhI//AQ2+0nxojYYFVS/rlAjOkVjtHA==",
+      "entry_sha256": "c343a1c186227e33a1809d27fb1b72a35442ee1325f35a5a184d3aefbcd018fe"
+    },
+    {
+      "path": "node_modules/@react-native/metro-babel-transformer/node_modules/flow-parser",
+      "version": "0.327.0",
+      "integrity": "sha512-/MYZ5hXWf5ozpbdfUDmazMgQXviLxWEiRLH3MppEGDdW0itRVqmB5UaU7QX+SBCDNiq+gEesSVn8nlxmPDyDkw==",
+      "entry_sha256": "7c7019f9776494370f42ed077836d23f8b5aa47990e91966b5373c95c4463bc3"
+    },
+    {
+      "path": "node_modules/@react-native/metro-config",
+      "version": "0.88.1",
+      "integrity": "sha512-Q0rKoC55HSOIc4j55lCOHpjIt/JkGQ66u2KsorfTC99LaRIez9UYJ/mhMwhjkZqGHq5Z4iBT6PCd4eQf35zdgQ==",
+      "entry_sha256": "70c1758ed8eb7e77d428894370a058833fcb5e7baad51cf315e97179a4f8d392"
+    },
+    {
+      "path": "node_modules/@react-native/normalize-color",
+      "version": "2.1.0",
+      "integrity": "sha512-Z1jQI2NpdFJCVgpY+8Dq/Bt3d+YUi1928Q+/CZm/oh66fzM0RUl54vvuXlPJKybH4pdCZey1eDTPaLHkMPNgWA==",
+      "entry_sha256": "34698114156b58fc7ef3734cfcdc920db8a2ebc45748027feea4af96be50d0b0"
+    },
+    {
+      "path": "node_modules/@react-native/normalize-colors",
+      "version": "0.73.2",
+      "integrity": "sha512-bRBcb2T+I88aG74LMVHaKms2p/T8aQd8+BZ7LuuzXlRfog1bMWWn/C5i0HVuvW4RPtXQYgIlGiXVDy9Ir1So/w==",
+      "entry_sha256": "c8950ce4ede85a8bc8e542f07e4e335ef2776c6778eb284ccc879255e1c8b537"
+    },
+    {
+      "path": "node_modules/expo",
+      "version": "58.0.26",
+      "integrity": "sha512-6i4kqt5lbcQdxmtnkkJ3JR5sn+A3L+xO45duLhh2rndvrek/chX/GTysTYozl4oL3+txKD53pDlJd75XRYf9Ow==",
+      "entry_sha256": "2311a0a30d2391ca6eaf85325cfedfe9a1f4f1c25e712886dc72b050aa190137"
+    },
+    {
+      "path": "node_modules/expo-asset",
+      "version": "58.0.21",
+      "integrity": "sha512-qaJmuTtswggXdBQfiUdpxrVGM7l+tH8iEDHwVDMuxyCF/kAau8sUGVuWrDKYNW4yAx7Z8ncgsT8s27pXjRH5GA==",
+      "entry_sha256": "13807fce0d3274f8888feb8fb341f61465114e26b58efa4e26bfb34397eb24e6"
+    },
+    {
+      "path": "node_modules/expo-constants",
+      "version": "58.0.16",
+      "integrity": "sha512-sVETnE1ktBMclc2Ve3qNrHhOCCio75a9JdghnJYGbqblmKfrrfE+lO9K4g9kNtmslIBLTK9Dyty6PbubkXs3Yw==",
+      "entry_sha256": "464c5de0e3037591ee5cf6ef0fbdc37d191e0631b3f2a5c0a9b6dd87567b2344"
+    },
+    {
+      "path": "node_modules/expo-file-system",
+      "version": "58.0.14",
+      "integrity": "sha512-VK67RQPDmWRHGbvpmPY5MeA1Ulw1LiyKs4KIN8na/q7SlkxYuPPR8biWsyX1S1/8XAHm6y2txUnYjCKh9l93lQ==",
+      "entry_sha256": "1a10b0b39aeb958ee83d3f8945193a8e8e10ea81d8d4ec9449837a9275ac9071"
+    },
+    {
+      "path": "node_modules/expo-font",
+      "version": "58.0.12",
+      "integrity": "sha512-5m8TJrQ27DT1815P066HBtcHINgD8yuIqH4ca2ZyYwCsPa4QZ8UzOBDtrHnAMWMAlAgol+PGVj9aKeoYov70JA==",
+      "entry_sha256": "e567af9f96c0a7bcfd60da3a374c531983a2a7124fc746cc84ead099c48c1f34"
+    },
+    {
+      "path": "node_modules/expo-keep-awake",
+      "version": "58.0.4",
+      "integrity": "sha512-zXJJRBwMpWl2Q2Aj9rksMe1ncz6aphOPqYnG3rTkCFALZiM22xQCqpQqBloDcQ6g4RdGTy++lRnsDX7MWpK1qw==",
+      "entry_sha256": "1a165ebc218fffcdaada63c306b55d29ebe347ffc55868fe646f28b2f817da2d"
+    },
+    {
+      "path": "node_modules/expo-modules-autolinking",
+      "version": "58.1.0",
+      "integrity": "sha512-JAegkS+nC4LVEgKMHAnpWhUxs1BYHHaTJnncVW2EQION1bVz0y8/wEglAeGV+oq4BNS1V7s8zCMTZU0hMi28bA==",
+      "entry_sha256": "e0bf5f400f26480b1dcebc3a1e7a82db60130ed8b64c96a6867b0a7176d6f3dc"
+    },
+    {
+      "path": "node_modules/expo-modules-autolinking/node_modules/commander",
+      "version": "7.2.0",
+      "integrity": "sha512-QrWXB+ZQSVPmIWIhtEO9H+gwHaMGYiF5ChvoJ+K9ZGHG/sVsa6yiesAD1GC/x46sET00Xlwo1u49RVVVzvcSkw==",
+      "entry_sha256": "265dd4dda3511b426a5958591ad84d66e5222f3d26c3c313bdb39a81fe0113db"
+    },
+    {
+      "path": "node_modules/expo-modules-cli",
+      "version": "0.5.0",
+      "integrity": "sha512-uBNKkp5NIMo2bmJiQL36EBLNMeX+2GEIxpz10BioT0EGQTsPcgrV0ypfGy31GtPoFOObyc9ibHhklsOtpzhblw==",
+      "entry_sha256": "7e80f0042a8bfc27dd770481b6c50bd375051da4d9150a0c29dda3632a10a59f"
+    },
+    {
+      "path": "node_modules/expo-modules-core",
+      "version": "58.1.0",
+      "integrity": "sha512-eXHOPyxHkDyTxUWnKEatC+Hx4tLoPWCPd5pCynAU4WkaBvAG/l5t/wu5jXiE5eh2CRr2NU4iAQePX2zUfNEVhA==",
+      "entry_sha256": "8428d926baf251e63b8d52121dd48a817d345751bf6e74e66a7fe938e4e1d17a"
+    },
+    {
+      "path": "node_modules/expo-modules-jsi",
+      "version": "58.0.23",
+      "integrity": "sha512-ex3CnT8KLubsPjUG0RpEL5VgmpnWxf7Ouc+WXEr8jEbIwqcULEWtA2tfhGZwjg6jS3zeNwjygF1w8QSstP7JfQ==",
+      "entry_sha256": "b629138df40f7337b7f1c38c5f9748e90f45149f9e3a0fd1066c58590f7c7430"
+    },
+    {
+      "path": "node_modules/expo-modules-macros",
+      "version": "0.33.0",
+      "integrity": "sha512-ddrT2jbYPYmiHmzcYOixRemFUUK9qQEb5pOBWgoFoW0gj3sGld1CZX0GwblUXeZMyEX65S9vc1bEhIAGVDRA9w==",
+      "entry_sha256": "54071eb3bcaf3868194f3309b6223617768eb1347d68d0313c00b910ad9fed49"
+    },
+    {
+      "path": "node_modules/expo-server",
+      "version": "58.1.1",
+      "integrity": "sha512-8ide8YcjOorxVBgTDokQwtq0u3etk/a01pixnosN3SdNVNerDsx3EwoQM47WYUSEn7KEQFh8r85auyvYRkbyQQ==",
+      "entry_sha256": "ed1bb787ed1d2ab38504c284c134aa86814acf7a9d6fda7bc91cc2189a3c5eb0"
+    },
+    {
+      "path": "node_modules/hermes-compiler",
+      "version": "260318099.0.5",
+      "integrity": "sha512-4Gze+pGTGTUBRmnv6LtdOMo6ZzMMh3hEkvDiWzvuNL5LM0EO5YGhr8xh3fRjFaEqReUwEGjJGcGgEPFe9+E6Gw==",
+      "entry_sha256": "7a16cf0da909e7d84adcb966c59a19a6f659bfe603006d5d68d41c70e264a908"
+    },
+    {
+      "path": "node_modules/metro",
+      "version": "0.87.1",
+      "integrity": "sha512-1oyLU9elM7hPAsKIqKooEekwxiuWr27+MZBhUROPhzcbXhMDxK64GPF/hCXwBZVp1F89ODavCrBmJtLx9WtBoQ==",
+      "entry_sha256": "dada183fc3302a8a43b94be84f8448bd3266bcab8a7801a14b2dd90582165c5d"
+    },
+    {
+      "path": "node_modules/metro-babel-transformer",
+      "version": "0.87.1",
+      "integrity": "sha512-orvRIGpb0yK1yMbk5YP3dhVKjmoxUkRB9fdltGJxNppEqus/1tFpNuf9KnGFR3Qjg0izoUrJ4z6WgoBvdkXPrA==",
+      "entry_sha256": "ea127f266ee6262b8bf77ff010eab3e98656d2d28be6b4160d87dd8d390fb4cd"
+    },
+    {
+      "path": "node_modules/metro-babel-transformer/node_modules/flow-estree",
+      "version": "0.331.0",
+      "integrity": "sha512-FVLYkSL/ITb/QXBEQvNWPjPooRGswuUtGOwrH+puSlMDneNkxy640+FZsk/TfKL+b7Wbw/Fg9FTUv2bMQDpj2w==",
+      "entry_sha256": "202b5b4b25e4fa71dd843a8c7ca2d405a30710c48fa26f598aa56d8b6a966cf8"
+    },
+    {
+      "path": "node_modules/metro-babel-transformer/node_modules/flow-parser",
+      "version": "0.331.0",
+      "integrity": "sha512-vEZcHIlnKeN8JSVtYFczj8sWJfHIJOkz+YG00O/oul/Bete+t1ZhTi+O6JRRLFYvGW+yJkZ0YgL16iStnbkUqQ==",
+      "entry_sha256": "38e3cca3b9c2dfe608ee217eced9ca73b024d8a006a65bf10820cf49d12f9a5b"
+    },
+    {
+      "path": "node_modules/metro-cache",
+      "version": "0.87.1",
+      "integrity": "sha512-juNPaj0Xi5tkLp8imXqvbSnEIijwKG36m7OiFFVJMqEkiURwAjkMFVek3/xpix1+LVQqO7kjVp3PvuvIM61mKQ==",
+      "entry_sha256": "84d95de16b4548f8a8f8d1d666868ded4b4717d5cabb1d329ccf21c8ff763506"
+    },
+    {
+      "path": "node_modules/metro-cache-key",
+      "version": "0.87.1",
+      "integrity": "sha512-scqVVPMA2c+RVO12I3wyMDp5xCkRPLsyrcG4Qc3xfU5JR0EW/0sz2tjty+5UjMUtG09uiM1KYQ8HjWg7OQXHtw==",
+      "entry_sha256": "e88604f2049c00fe58c5472af570985c6cd007fcbbb083f50085b7f97f72a889"
+    },
+    {
+      "path": "node_modules/metro-config",
+      "version": "0.87.1",
+      "integrity": "sha512-NmkDlc/qZAdo5gTkVTuO2AKE/khemRKRH5IA+SKfqUBJigI5GqZ5TOXhmEokhlkAqzjt8dyzKhzI6FHvXoXaTQ==",
+      "entry_sha256": "ad137fef310205feb50ea52ffbe6934d1b60497b16253b722968a61aea1ad19e"
+    },
+    {
+      "path": "node_modules/metro-core",
+      "version": "0.87.1",
+      "integrity": "sha512-xizzky/4+c/Mkznege8OW05j7bSdM39VPoEps61Se4+hf32UQujmbvLvIE9+UnP6kNEPVomk0Fw8NsBK9iRQmw==",
+      "entry_sha256": "2e8f10d315823ef62a77cfcf89de016d536b934b34c5a336c6cdf48768efd4a8"
+    },
+    {
+      "path": "node_modules/metro-file-map",
+      "version": "0.87.1",
+      "integrity": "sha512-9sPuNCojC3pS4vj+ZPY7FXmHGpdJeckXuKXQrDAfJvZc60AF8owRFTkI8XdwlwrmPIB2w++KraK9FMEXvC4wJw==",
+      "entry_sha256": "129e148970fd89c39c55ba019c520331dd385fc61947c70f10b6d00fb0bb5141"
+    },
+    {
+      "path": "node_modules/metro-minify-terser",
+      "version": "0.87.1",
+      "integrity": "sha512-YK4k1oO1wV48hfE+Nbw2rJCnAgeabzrgT/xH5ha5n9gbK4p3HYFC898cERUiyTl9vRh58CNTiXRc88f7y6PfKg==",
+      "entry_sha256": "68b86a55e10bb7d263c9cbac2ef20c62ed2afc84045428186c0c56e4b729ea9b"
+    },
+    {
+      "path": "node_modules/metro-resolver",
+      "version": "0.87.1",
+      "integrity": "sha512-FXH/brY69wT6sPxaSW8BhMmDGD/6irmBr/cL4rUi+VWwqR3pbvdcfUOfyjcHucgQ7pe5IW3xJY21eHKLVKNumQ==",
+      "entry_sha256": "4d7b3cafa94bad50c5809e176f2fa0f2c860e03aec88ee8ee01bd197b4c9b8ba"
+    },
+    {
+      "path": "node_modules/metro-runtime",
+      "version": "0.87.1",
+      "integrity": "sha512-kjeuSvInsM6OzBjkCQsWxnkrKZFMKtnkCl38oXWRI9lDGs2L9hGs9Tak9sQYJ9h3gtDujneB7wZio+irgqJKDw==",
+      "entry_sha256": "03aaed770c153af077309e8f26dd4b6b8582830416e89c9a9c0f29e1ce24e36a"
+    },
+    {
+      "path": "node_modules/metro-source-map",
+      "version": "0.87.1",
+      "integrity": "sha512-Bqpm0PBGdy53pigIJb4HRF7QxD2pUOdgSmVh/4AWbP635kSCv+Y6ltVxUZgSnzS/QbSmzyCGijmRPlXMj2/qHw==",
+      "entry_sha256": "2f7504081ae4f62d38101f2d3c796fc0bcdd8386d599a9c3c6b00929802361c2"
+    },
+    {
+      "path": "node_modules/metro-source-map/node_modules/source-map",
+      "version": "0.5.7",
+      "integrity": "sha512-LbrmJOMUSdEVxIKvdcJzQC+nQhe8FUZQTXQy6+I75skNgn3OoQ0DZA8YnFa7gp8tqtL3KPf1kmo0R5DoApeSGQ==",
+      "entry_sha256": "b0644f94444276088f7e2a3ac082d317874b25d43a7a5574e56f2736aff761ee"
+    },
+    {
+      "path": "node_modules/metro-symbolicate",
+      "version": "0.87.1",
+      "integrity": "sha512-rcGvwabrg0lbXGRGRKl14PY3My3+dkno2jZYhdJEuH2DmjTtTkV5bYwgto4JtV/Lbe+sXE6GO1UGg654430uow==",
+      "entry_sha256": "db731ecb50ab2319a6ae4f543fe5e9f7f2798535dd0db50d493012ad169c4877"
+    },
+    {
+      "path": "node_modules/metro-symbolicate/node_modules/source-map",
+      "version": "0.5.7",
+      "integrity": "sha512-LbrmJOMUSdEVxIKvdcJzQC+nQhe8FUZQTXQy6+I75skNgn3OoQ0DZA8YnFa7gp8tqtL3KPf1kmo0R5DoApeSGQ==",
+      "entry_sha256": "b0644f94444276088f7e2a3ac082d317874b25d43a7a5574e56f2736aff761ee"
+    },
+    {
+      "path": "node_modules/metro-transform-plugins",
+      "version": "0.87.1",
+      "integrity": "sha512-qMiJ/x+VfqumFJJSefKS6nj8uojzC29b2/aK8vlMuFABIqGjDucICEOXd2Yt6k/XMFAgAcaJvShUOT0HLyYaPw==",
+      "entry_sha256": "63d95761b44ccc7bd6699f583689ad9c372e7b48df8d98dd794ecc1ee97e5c5d"
+    },
+    {
+      "path": "node_modules/metro-transform-worker",
+      "version": "0.87.1",
+      "integrity": "sha512-VOzs3OV405FuOLYdAhqA2wsn1F9lvueDVxMDLvCKaQ44U+yknIqphJ9eMjjsGwLDZiJq9sW3DMLhjD27JxQgqQ==",
+      "entry_sha256": "cfcef60645b97fa240010fcb2ef0314334bc76643c3ee4be36b6d2008401bdeb"
+    },
+    {
+      "path": "node_modules/react",
+      "version": "19.3.0",
+      "integrity": "sha512-E8LUcbtBWt20bbl2YoHfx4ZDBdxVTfOKtCZn9cDSJ4l6/nuoApcpIBcj47t2wZoVX8g2ZHuMHbiShgCR1T5Sog==",
+      "entry_sha256": "8727a636b12a9bbc4230cbca6d1656fe62619dc222b1756078dfb79c8c7606e5"
+    },
+    {
+      "path": "node_modules/react-native",
+      "version": "0.88.1",
+      "integrity": "sha512-wajWcLZ93GCN7k4Uwh4CS4L2Ah8ohcvkOXnvIYmh4Yvuqho5j3APZ9qozK+nQrHWSgauq4h8D3HN5DKK84SrHA==",
+      "entry_sha256": "d95f75432680468f353c5dfaf2d1f4e26660e3ca2d0c8402e7e5aad5aefffc7f"
+    },
+    {
+      "path": "node_modules/react-native-action-sheet",
+      "version": "2.2.0",
+      "integrity": "sha512-4lsuxH+Cn3/aUEs1VCwqvLhEFyXNqYTkT67CzgTwlifD9Ij4OPQAIs8D+HUD9zBvWc4NtT6cyG1lhArPVMQeVw==",
+      "entry_sha256": "c38108386e4d6d92ec3630e8b99849e509a772ca839f5ccca5b5c06c5f4dce24"
+    },
+    {
+      "path": "node_modules/react-native-background-fetch",
+      "version": "4.2.8",
+      "integrity": "sha512-vKPumvhBuxr3oI1L7cNunYIsKV8jD4Xz2A9JT/FW5yvn7GAAct184FAZ9dFef75auBxixinaCjRBlip53xGWmQ==",
+      "entry_sha256": "b0085b80853c6095e4ec3754d3b554780afc4810e3054d7204509afdab5d3103"
+    },
+    {
+      "path": "node_modules/react-native-bootsplash",
+      "version": "6.3.10",
+      "integrity": "sha512-OCbo+McficDZrwReyuqk8lDobxPuvo6qMV+SAqKF0ADdlVliX+zgOpkre6vDp+tB9L+TkG2szNPvWjX2zFEwmw==",
+      "entry_sha256": "2fdac57c97ec79395f364ba225aef4f2e3b77800d9489482b444c3bc612e0fab"
+    },
+    {
+      "path": "node_modules/react-native-bootsplash/node_modules/commander",
+      "version": "13.1.0",
+      "integrity": "sha512-/rFeCpNJQbhSZjGVwO9RFV3xPqbnERS8MmIQzCtD/zl6gpJuV/bMLuN92oG3F7d8oDEHHRrujSXNUr8fpjntKw==",
+      "entry_sha256": "ff9af23f3551055a5548798a30ab812c372b7f742d1d29f2f9f44e4257e410b5"
+    },
+    {
+      "path": "node_modules/react-native-bootsplash/node_modules/fs-extra",
+      "version": "11.3.0",
+      "integrity": "sha512-Z4XaCL6dUDHfP/jT25jJKMmtxvuwbkrD1vNSMFlo9lNLY2c5FHYSQgHPRZUjAB26TpDEoW9HCOgplrdbaPV/ew==",
+      "entry_sha256": "b6c70495c1f3898d1c931e5f7df7a2e0e766851a2fffafc8a3aee0510bfee5bb"
+    },
+    {
+      "path": "node_modules/react-native-bootsplash/node_modules/jsonfile",
+      "version": "6.1.0",
+      "integrity": "sha512-5dgndWOriYSm5cnYaJNhalLNDKOqFwyDB/rr1E9ZsGciGvKPs8R2xYGCacuf3z6K1YKDz182fd+fY3cn3pMqXQ==",
+      "entry_sha256": "41b769bceed0deea9a19c0cbd93e98febc8b1d23a0a65e3110dede461dc50bd8"
+    },
+    {
+      "path": "node_modules/react-native-bootsplash/node_modules/prettier",
+      "version": "3.6.2",
+      "integrity": "sha512-I7AIg5boAr5R0FFtJ6rCfD+LFsWHp81dolrFD8S79U9tb8Az2nGrJncnMSnys+bpQJfRUzqs9hnA81OAA3hCuQ==",
+      "entry_sha256": "2e0d86d4e4c171aacf53c648295c187bede09112bc4a493888ccb6b572734f63"
+    },
+    {
+      "path": "node_modules/react-native-bootsplash/node_modules/universalify",
+      "version": "2.0.1",
+      "integrity": "sha512-gptHNQghINnc/vTGIk0SOFGFNXw7JVrlRUtConJRlvaw6DuX0wO5Jeko9sWrMBhh+PsYAZ7oXAiOnf/UKogyiw==",
+      "entry_sha256": "091b7d2dcdaa9ef86a16b26b8b7d0625453ab206503a17f2954d9d6cf0ce4240"
+    },
+    {
+      "path": "node_modules/react-native-clean-project",
+      "version": "3.6.7",
+      "integrity": "sha512-GSJG1oNRJKtINPMzfHgRmu7HJs7phwgtwQ6GvyGARiySqQlU/bAc5zsI9rOeNPGlpgYongQtjOGdmqSpsWMJTw==",
+      "entry_sha256": "b6bede4e3f0a97b4ab7b830d42ce086a20bcbee2bc5fe1198da90e481e97b9f5"
+    },
+    {
+      "path": "node_modules/react-native-codegen",
+      "version": "0.0.13",
+      "integrity": "sha512-rCh1P+s0Q4N6vNgS97ckafbhJRztz22+0l0VZoyQC06F07J98kI5cUByH0ATypPRIdpkMbAZc59DoPdDFc01bg==",
+      "entry_sha256": "ce13699bf9e9034b76caf11d422e54000c05f7b7c6a4917e0573f7faaa04ccb1"
+    },
+    {
+      "path": "node_modules/react-native-config",
+      "version": "1.5.5",
+      "integrity": "sha512-dGdLnBU0cd5xL5bF0ROTmHYbsstZnQKOEPfglvZi1vStvAjpld14X25K6mY3KGPTMWAzx6TbjKeq5dR+ILuMMA==",
+      "entry_sha256": "beb7e693b2f44278ccedf03ff2a4c67b6e85427ef43da8f2cb075346eb6549e9"
+    },
+    {
+      "path": "node_modules/react-native-fetch-api",
+      "version": "3.0.0",
+      "integrity": "sha512-g2rtqPjdroaboDKTsJCTlcmtw54E25OjyaunUP0anOZn4Fuo2IKs8BVfe02zVggA/UysbmfSnRJIqtNkAgggNA==",
+      "entry_sha256": "0efa424553638bbb8a02afa40f8401875286a68075990cc5f0808d632be3af5e"
+    },
+    {
+      "path": "node_modules/react-native-fit-image",
+      "version": "1.5.5",
+      "integrity": "sha512-Wl3Vq2DQzxgsWKuW4USfck9zS7YzhvLNPpkwUUCF90bL32e1a0zOVQ3WsJILJOwzmPdHfzZmWasiiAUNBkhNkg==",
+      "entry_sha256": "9e2bcab447590a9cffebff96f16feee85161d4afbcab30684de6260190554f26"
+    },
+    {
+      "path": "node_modules/react-native-gesture-handler",
+      "version": "3.3.0",
+      "integrity": "sha512-ZCTlJ09nE3GPbm7J74lvwpxmx1TQ/7MDlHZNLARVYTN82k21mJUJ7BmI9eWjEi8eevHiAudI5O1Cpnt0rJfoJA==",
+      "entry_sha256": "636f53a779ef6910ee61a7e06a94b91d313fe66b18eb2011b18b427864824776"
+    },
+    {
+      "path": "node_modules/react-native-haptic-feedback",
+      "version": "1.14.0",
+      "integrity": "sha512-dSXZ6gAzl+W/L7BPjOpnT0bx0cgQiSr0sB3DjyDJbGIdVr4ISaktZC6gC9xYFTv2kMq0+KtbKi+dpd0WtxYZMw==",
+      "entry_sha256": "6a301799088f2741232ff6db353572a1130ae72ffde99ae4ed83457f376fa0f0"
+    },
+    {
+      "path": "node_modules/react-native-inappbrowser-reborn",
+      "version": "3.7.0",
+      "integrity": "sha512-Ia53jYNtFcbNaX5W3QfOmN25I7bcvuDiQmSY5zABXjy4+WI20bPc9ua09li55F8yDCjv3C99jX6vKms68mBV7g==",
+      "entry_sha256": "0bd3836c28272b6146533382ba865aa74d5dc9ff1e1bab2d806bfddedbbe2049"
+    },
+    {
+      "path": "node_modules/react-native-is-edge-to-edge",
+      "version": "1.2.1",
+      "integrity": "sha512-FLbPWl/MyYQWz+KwqOZsSyj2JmLKglHatd3xLZWskXOpRaio4LfEDEz8E/A6uD8QoTHW6Aobw1jbEwK7KMgR7Q==",
+      "entry_sha256": "ec4bea6a7eaae4f773b2e941811d811cdcdf9534c4cf7c259d5b80a837c73bad"
+    },
+    {
+      "path": "node_modules/react-native-keychain",
+      "version": "10.0.0",
+      "integrity": "sha512-YzPKSAnSzGEJ12IK6CctNLU79T1W15WDrElRQ+1/FsOazGX9ucFPTQwgYe8Dy8jiSEDJKM4wkVa3g4lD2Z+Pnw==",
+      "entry_sha256": "e379def59f841606074a655ece9c69091be79e0183dc632b3df93d7f851f6dce"
+    },
+    {
+      "path": "node_modules/react-native-localization",
+      "version": "2.3.2",
+      "integrity": "sha512-9i2wkCFwvKVXq0w6tu1eTCGUZuKBQXoCGWBWbW4HYsFJe+MEQsFCYdrhoBsn8IAr/KA9AYUiEyxxuN3hLRxF4w==",
+      "entry_sha256": "d06a709d4e970efc623ed89fa3206448280448efdb5388ab3b442da88b0279b0"
+    },
+    {
+      "path": "node_modules/react-native-localization/node_modules/react-localization",
+      "version": "1.0.19",
+      "integrity": "sha512-f4E6T8xRis19K8qMOnnhjGV2quy1YH2lrSsnAiytvgt7uOSp6WgDhrZH6XZEaEFqupTOCFSf8uagIoIAkjl4JA==",
+      "entry_sha256": "a52f6b88fd3f1bbac57445054948385cebb4039d4d7ba069de7c7155142d7ce8"
+    },
+    {
+      "path": "node_modules/react-native-markdown-display",
+      "version": "7.0.2",
+      "integrity": "sha512-Mn4wotMvMfLAwbX/huMLt202W5DsdpMO/kblk+6eUs55S57VVNni1gzZCh5qpznYLjIQELNh50VIozEfY6fvaQ==",
+      "entry_sha256": "0fda860c89ef5bef47589433653b81631152b65bcc05cf462e4e30443dabc15f"
+    },
+    {
+      "path": "node_modules/react-native-play-install-referrer",
+      "version": "1.1.9",
+      "integrity": "sha512-COKQA/eS2I9NigxZDVZuLFzGNLBXF4+o3o9EIgULx+aagjVQexlPBh4g9fdnhiSvZk1rzq/asVwIJKRPc9Cy7A==",
+      "entry_sha256": "c3063b864d7898ff31eceb2ab4817b9631dfad2672476fc2fb00299e72b8ea2c"
+    },
+    {
+      "path": "node_modules/react-native-render-html",
+      "version": "6.3.4",
+      "integrity": "sha512-H2jSMzZjidE+Wo3qCWPUMU1nm98Vs2SGCvQCz/i6xf0P3Y9uVtG/b0sDbG/cYFir2mSYBYCIlS1Dv0WC1LjYig==",
+      "entry_sha256": "030a00e1137260680f3128943cc838f627deb63a365f9d8ec935871c223bd367"
+    },
+    {
+      "path": "node_modules/react-native-root-siblings",
+      "version": "4.1.1",
+      "integrity": "sha512-sdmLElNs5PDWqmZmj4/aNH4anyxreaPm61c4ZkRiR8SO/GzLg6KjAbb0e17RmMdnBdD0AIQbS38h/l55YKN4ZA==",
+      "entry_sha256": "6f515441ccecac54cf23cce552fd4cc1c06e1bb4a037404e093871e2b605d39f"
+    },
+    {
+      "path": "node_modules/react-native-root-toast",
+      "version": "3.6.0",
+      "integrity": "sha512-HgZ2OS84ZbInJGuejGghBCPmBwoSBuJFO/bAJoR/NS6rCl9eiXSRegIG/gLEo7lH9BijeA63is1noUqR8Y1DpQ==",
+      "entry_sha256": "9e0a8ac221562349de8db2d2b295321289ea4f1a56d6263af73eb09917eac2ad"
+    },
+    {
+      "path": "node_modules/react-native-root-toast/node_modules/deprecated-react-native-prop-types",
+      "version": "2.3.0",
+      "integrity": "sha512-pWD0voFtNYxrVqvBMYf5gq3NA2GCpfodS1yNynTPc93AYA/KEMGeWDqqeUB6R2Z9ZofVhks2aeJXiuQqKNpesA==",
+      "entry_sha256": "4489cb344c6e1fe680bb3e34bc62e5efd1e3a3a9f0bb2c3e928dd267fc8afaea"
+    },
+    {
+      "path": "node_modules/react-native-safe-area-context",
+      "version": "5.11.1",
+      "integrity": "sha512-yCltXXwhwp42vMqfhAsH5BWgAysbLNgwfn3PDwNpOn/CgwfM+eMWgScZIbHbMzJYNLi5bKJEOIUEG4RwKNiECA==",
+      "entry_sha256": "d6fd22c171bcee1057105d702ed7993ca44b926a833ebc1fcae3998a73e79223"
+    },
+    {
+      "path": "node_modules/react-native-shake",
+      "version": "6.8.5",
+      "integrity": "sha512-MZiW/sUSdnd35Bk1zMMooWnaV7BE4sLwyQfBqIRRv7NzjHPkL60z5+9WPV0Eyqzlnwo7os0wqgZDnl2d70bj8g==",
+      "entry_sha256": "0dcd7078ad20d5b7806e545f6e94ec764f75cdc97267e49d99efdbb0841925fd"
+    },
+    {
+      "path": "node_modules/react-native-sound-player",
+      "version": "0.11.3",
+      "integrity": "sha512-UROQGIPkb4vk5hk3cycup1YEgVmQtnT1VA+j3RMJmohBuFXIXauVob1sGsW9+rUOfRnMVXxv2FpDJU1Yet4IlA==",
+      "entry_sha256": "7ece7b0b3f4d29487511498513597d48968bf405f47918cdc960004bdb24254f"
+    },
+    {
+      "path": "node_modules/react-native-svg",
+      "version": "15.16.0",
+      "integrity": "sha512-uh8yktufYeRU3W9Omi8+SPyLF9BVN4JmLflSgc9oOcKkSKk/S5JUmmTjKZq/L8GHfQUtCvcu/W6X4xhEfBBAjQ==",
+      "entry_sha256": "c87061fd5068d1d551282c07599028cdb8464f3d1a6e03762d533353b448776d"
+    },
+    {
+      "path": "node_modules/react-native-svg-transformer",
+      "version": "1.5.1",
+      "integrity": "sha512-dFvBNR8A9VPum9KCfh+LE49YiJEF8zUSnEFciKQroR/bEOhlPoZA0SuQ0qNk7m2iZl2w59FYjdRe0pMHWMDl0Q==",
+      "entry_sha256": "3a0c1f400449790b0085db0252c2f4d076dc5ed81fd5973b75076b3e6db8f9b7"
+    },
+    {
+      "path": "node_modules/react-native-version-number",
+      "version": "0.3.6",
+      "integrity": "sha512-TdyXiK90NiwmSbmAUlUBOV6WI1QGoqtvZZzI5zQY4fKl67B3ZrZn/h+Wy/OYIKKFMfePSiyfeIs8LtHGOZ/NgA==",
+      "entry_sha256": "f681c0ad688e72c60ad67eba2dcae0adbee807c10d48512833c204697d2b90a0"
+    },
+    {
+      "path": "node_modules/react-native-webview",
+      "version": "14.0.1",
+      "integrity": "sha512-lBUuvFk459Mo+5vUNqwzGvn+I8rDJE6zvOulG2hWWudeEOJfWTsQwOfuYnRu+27djUIXrESFfC+EQE3PGu+FWA==",
+      "entry_sha256": "bca3a050bf8ae226051d570e7e150de5438e42061aa508cdaae6bd7114ce10f5"
+    },
+    {
+      "path": "node_modules/react-native-zip-archive",
+      "version": "7.0.2",
+      "integrity": "sha512-msCRJMcwH6NVZ2/zoC+1nvA0wlpYRnMxteQywS9nt4BzXn48tZpaVtE519QEZn0xe3ygvgsWx5cdPoE9Jx3bsg==",
+      "entry_sha256": "75e98f837667c681e57b6d2ba11268a3c6b3bc211afd9dd793166be29294dc2e"
+    }
+  ],
+  "scope": "Exact complete native/runtime/tool lock-entry comparison; no native binaries rebuilt or newly accepted by this receipt. Only sanitizer package subtree plus required pure-JS launder/dayjs metadata differs."
+}

@@ -7,6 +7,8 @@ require 'open3'
 require 'pathname'
 require 'time'
 
+require_relative 'system-extension-native-lock'
+
 module MaktabahSystemNativeSources
   MANIFEST = 'Vendor/SefariaMobile/Integration/Patches/native-extension-compatibility-expo58-host-v3.json'.freeze
   OUTPUT = 'Pods/MaktabahSystemSources'.freeze
@@ -162,8 +164,7 @@ module MaktabahSystemNativeSources
     manifest = JSON.parse(manifest_raw)
     require!(manifest.fetch('schema') == 'maktabah.native-extension-overlays/2', 'Unknown native overlay schema')
     upstream = root.join('Vendor/SefariaMobile/Upstream')
-    require!(digest(bytes(upstream.join('package-lock.json'))) == manifest.fetch('packageLockSHA256'),
-             'Original JavaScript dependency lock changed')
+    MaktabahSystemNativeLock.verify!(root, manifest.fetch('packageLockSHA256'))
     lock = bytes(root.join('Pods/Manifest.lock')) if identities.nil?
     package_roots = manifest.fetch('packages').to_h do |name, item|
       relative_path(name)

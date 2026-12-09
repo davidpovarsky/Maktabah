@@ -26,8 +26,7 @@ module MaktabahSystemAuthPods
     Native.require!(manifest.fetch('schema') == 'maktabah.native-extension-auth/1',
                     'Unknown original auth ownership schema')
     upstream = root.join('Vendor/SefariaMobile/Upstream')
-    Native.require!(Native.digest(Native.bytes(upstream.join('package-lock.json'))) ==
-                    manifest.fetch('packageLockSHA256'), 'Original dependency lock changed')
+    MaktabahSystemNativeLock.verify!(root, manifest.fetch('packageLockSHA256'))
     package = upstream.join('node_modules',
       Native.relative_path(manifest.fetch('packagePath'))).realpath
     package_raw = Native.bytes(package.join('package.json'))
