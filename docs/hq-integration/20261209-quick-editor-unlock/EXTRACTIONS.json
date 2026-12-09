@@ -1,0 +1,42 @@
+[
+  {
+    "end": 1193,
+    "excerptSHA256": "50bc6175fb1a2a84c69c05cf807bcf9997f399a5718ee6fa9ded5fc18d993a14",
+    "source": "AnnotationEditorDraftSwitch.swift",
+    "sourceSHA256": "5f85dd103007d5fe36c2a2bc763dbeaf4a0d86848ad576164421b4fc5ed604ed",
+    "start": 1050,
+    "verbatim": true
+  },
+  {
+    "end": 7427,
+    "excerptSHA256": "44ea33af4bedf73ee0ab71b6f6952e74fb3a113ee0641f8bc79eb9895019305e",
+    "source": "AnnotationEditorDraftSwitch.swift",
+    "sourceSHA256": "5f85dd103007d5fe36c2a2bc763dbeaf4a0d86848ad576164421b4fc5ed604ed",
+    "start": 7283,
+    "verbatim": true
+  },
+  {
+    "end": 7813,
+    "excerptSHA256": "9e467a3b82f93ba3b8f323fd02b5056421abdb873380c867f019738805123ae9",
+    "source": "AnnotationEditorDraftSwitch.swift",
+    "sourceSHA256": "5f85dd103007d5fe36c2a2bc763dbeaf4a0d86848ad576164421b4fc5ed604ed",
+    "start": 7585,
+    "verbatim": true
+  },
+  {
+    "end": 7920,
+    "excerptSHA256": "e09011d4cdf27a279020f6b3994d94d29663c65d27c823650fe0c0a130393b09",
+    "source": "baseline/AnnotationOriginalEditorProductionUI.swift",
+    "sourceSHA256": "e18390a7597def1243fdcca3340d9c3ed3119694f80615aa50cc1c7e77db97a3",
+    "start": 4369,
+    "verbatim": true
+  },
+  {
+    "end": 8159,
+    "excerptSHA256": "949ca31865a25ddb3f5c170666d68157eb0ff7fe8775ad4ed1faf3c040981c41",
+    "source": "candidate/AnnotationOriginalEditorProductionUI.swift",
+    "sourceSHA256": "a4548773f094c1816078815c2b0903c40e46c52265b76896eef98590189d0289",
+    "start": 4369,
+    "verbatim": true
+  }
+]

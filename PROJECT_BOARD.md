@@ -316,3 +316,8 @@ Original SYS-R3/R4/R5/R6 source is restored on current1642 without changing bund
 ## 2026-12-08 — recovered provider bulk cancellation
 
 The original bulk caller now treats typed and bridged cancelled URL errors as cancellation while retaining offline/corrupt/foreign-domain failures. Product f3b64192d adds two lines to the existing provider hook. Scoped Apple Swift caller controls: seven affected cases/98 assertions PASS; three unchanged baseline cases/42 assertions reused. Frozen release6567494 remains unchanged; source-bound next-wave intake required. See docs/hq-integration/20261208-bulk-download-cancellation-recovery/HANDOFF.md.
+
+
+## Quick-editor unlock lifetime — 2026-12-09
+
+The original downstream quick-editor token release must restore native flags only for its captured view ID, mount generation and window. A late unlock otherwise overwrites the replacement owner. Isolated component result: original6/11 to candidate11/11; same-owner restoration and old-token exclusion preserved. Real UIKit remount and durable editor transition remain open. See docs/hq-integration/20261209-quick-editor-unlock.
