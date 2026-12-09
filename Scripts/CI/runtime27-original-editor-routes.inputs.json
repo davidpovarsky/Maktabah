@@ -2,26 +2,26 @@
   "native_source_tree": "94805c1b5ac644d3ef4e12f554b9326d54286aeb",
   "routes": {
     "debug-simulator": {
-      "admission_path": "Scripts/CI/original-editor-debug-saved-body-75a98ba.inputs.json",
-      "admission_sha256": "75b7d58e94c1ef77ac6c50277278a4ebaa39ffd24bb3b6199ac29b5efdcd5e98",
+      "admission_path": "Scripts/CI/original-editor-split-debug-917570b6.inputs.json",
+      "admission_sha256": "360b37d6e91fabba70641520fc50f0dbdf9a382a8ca56f57dc2e2f74d83da2a8",
       "configuration": "Debug",
       "platform": "iphonesimulator"
     },
     "release-device": {
-      "admission_path": "Scripts/CI/original-editor-release-device-saved-body-75a98ba.inputs.json",
-      "admission_sha256": "4996e3b586afa929c7a0461dcb70c4d78d9613dc3d040b23f16406e5b83ad33f",
+      "admission_path": "Scripts/CI/original-editor-split-release-device-917570b6.inputs.json",
+      "admission_sha256": "aa36da5942113f847d7675580b489f5ad0fb77a6961979cb17707ee0445989f5",
       "configuration": "Release",
       "platform": "iphoneos"
     },
     "release-simulator": {
-      "admission_path": "Scripts/CI/original-editor-release-simulator-saved-body-75a98ba.inputs.json",
-      "admission_sha256": "f86bf3312aa305e44128e34578312de71ea00d026f8e7888f9c10e37b94911a0",
+      "admission_path": "Scripts/CI/original-editor-split-release-simulator-917570b6.inputs.json",
+      "admission_sha256": "3724d5bd32d69f6a441b90052bd3dca2a8c377276a43cd3795a3d68b074a983c",
       "configuration": "Release",
       "platform": "iphonesimulator"
     }
   },
   "schema": "otzaria.original-editor.build-routes/1",
-  "sdk_source_sha": "75a98ba98d6455eefc2c98113fa744b0f3c2e7bf",
+  "sdk_source_sha": "917570b6e00a86235f62261ea31e4f0277f0a42d",
   "signing_team_id": "NA6HPWARQ2",
   "status": "QUALIFIED"
 }

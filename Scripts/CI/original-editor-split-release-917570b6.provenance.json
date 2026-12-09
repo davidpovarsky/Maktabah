@@ -129,6 +129,179 @@
           "sha256": "744e49e266b9b485adba33737a432f4b1dfd11280fd19f5688c924a4bb1d5af1"
         }
       }
+    },
+    "iphonesimulator": {
+      "application": {
+        "admission": {
+          "bytes": 2244085,
+          "canonical_sha256": "730bf6a73dae4dd303fbac5b97e24f40690d21b2fab431791645111d48f2512a",
+          "path": "Scripts/CI/original-editor-split-release-simulator-917570b6.inputs.json",
+          "sha256": "3724d5bd32d69f6a441b90052bd3dca2a8c377276a43cd3795a3d68b074a983c"
+        },
+        "review": {
+          "bytes": 4370,
+          "path": "Scripts/CI/local-application-sdk-release-simulator-ownership-review-917570b6.json",
+          "sha256": "b69c6addf7f9a2be7adf7aaadce46101c14e307c6fc149ee6a9277ee7dcead35"
+        },
+        "source_contract": {
+          "path": "Scripts/CI/original-editor-hanlin-application-source-split-release-simulator-917570b6.inputs.json",
+          "sha256": "efa0153692e5d268b8985fadb7d9adb90bbe174ca9c4f068aca71c65e400482c"
+        },
+        "source_tree": "e282a59cc3e45ca257edd743e1b0209960f7b769"
+      },
+      "canonical_fields": {
+        "debug_execution_control": "a338478c24c7bddee81a052a73776bd75ef506a890b8a36619fee9ac08bcb4c1",
+        "distribution_files": "dc1cb734105fc43c30abfa9a45cbca23092b44283dcf4938b8d22b4d68124e68",
+        "shared_runtime": "1cec5b71df7451018f966ef8bdc354e26e2cd9a9d449ddfb6a121bb64f5753aa",
+        "toolchain": "d6a8e13e039f0eb539185795959c552dcccd8b879ce4f958a5057365b7e7bdf2"
+      },
+      "configuration_fields": {
+        "abi_provenance": "otzaria.original-archived-native-application-input/1",
+        "architectures": [
+          "arm64"
+        ],
+        "archive_bytes": 567587153,
+        "archive_sha256": "4386a801d50fa9f15320b67cb0e2690580925b69d0522553e6454d641e0a4d3a",
+        "configuration": "Release",
+        "control_sha": "2ff00bdb0cadbf629cbfb63eeeebeaa394e48504",
+        "distribution_manifest_sha256": "dc35cb5005eb130b78cf56837d57e6cd1c5bc1385bb1dee771d4b0b434346164",
+        "hanlin_source_sha256": "3068d883b91cbcd3b9cd707ef0edd43798f8d66c27916f2d515c0ab0830106bd",
+        "host_pod_versions_scope": "REVIEWED_HOST_CONTRACT_NOT_INSTALLED_HOST_OBSERVATION",
+        "local_execution_sha256": "00e8186a8e73e17b6473b30414558718e45c7e42b0da30ce16d18c31197ebd9d",
+        "native_source_tree": "94805c1b5ac644d3ef4e12f554b9326d54286aeb",
+        "native_stageb_qualified": false,
+        "original_source_sha256": "6539ea84ad77defeddf1822fe626b5e9cc1ce6382bd51dd8c0d5f37d782cb1ab",
+        "physical_device_qualified": false,
+        "platform": "iphonesimulator",
+        "producer_kind": "local-mac",
+        "public_host_contract_sha256": "e32e9a46b7c7cfca96f853819b7363c51c45f52903306e344595c49480c20bf3",
+        "qualification_sha256": "4e556e7878cfce859a373b5a6c2cc67c949a98594b4eed300382406a88d57eb3",
+        "repository": "davidpovarsky/anytype-swift",
+        "run_attempt": 1,
+        "run_id": "local-3113bf2f-ff1a-48a7-a387-22d6fddb26d5",
+        "schema": "otzaria.original-editor.production-input/1",
+        "source_sha": "917570b6e00a86235f62261ea31e4f0277f0a42d",
+        "status": "QUALIFIED_HOSTED_RELEASE_SDK_INPUT_REQUIRES_COMMITTED_ADMISSION"
+      },
+      "postbuild": {
+        "canonical_sha256": "1027ca29dab89fe53663f82146bc77b8c374dae09125470421f7b5bbde0e1906",
+        "controller_sha": "ad748b8d2fa3c7d3f48fc8ea84692f5a1ab4549a",
+        "original_inputs_sha256": "e5b370fc87a82e3a8b9d9ad3d58cff59e6575774dffce2c36e2b5f11deca0e99",
+        "original_terminal_sha256": "405d848b1261ad3d7c1bb3dd4b87f0a9971a18b2d9231abceb1d48d54dad2ed6",
+        "prior_postbuild": {
+          "canonical_sha256": "c426c92bf32b23d515285d8e1f5d077573f1fc605ce65ae6465f7379523bd42b",
+          "continuation_sha256": "dff261524c498183f0009f90a481ebe282231bee1c338ce7af07baee6d4c9813",
+          "controller_sha": "9593ca1c09d0e22e81f7b0b49fd02edff76cae58",
+          "descriptor_sha256": "ea7f15d4998becc1eff3795faafdc645ecb572e09fbe00c99fd2c1a910b7bb59",
+          "execution_id": "local-9c0eb569-5622-4ffc-bab4-7812e95a99f6",
+          "failure": {
+            "current_framework_builds": 0,
+            "error": "Unreviewed universal framework signing transform",
+            "error_type": "RuntimeError",
+            "external_consumer_build": "NOT_RUN",
+            "finished_at": "2026-12-08T22:14:22.191379+00:00",
+            "original_framework_build": "PASS",
+            "owned_command_groups_drained": true,
+            "owned_simulator_cleanup": {
+              "name": "OriginalEditor-Release-local-9c0eb569-5622-4ffc-bab4-7812e95a99f6-ipad",
+              "owned_simulator_removed": true,
+              "status": "PASS",
+              "udid": "97AB04D9-94AF-43B1-9455-B048809CD6E4"
+            },
+            "phase": "CONTINUATION_ORIGINAL_RELEASE_COMPILED_OUTPUTS",
+            "status": "FAIL",
+            "verified_runtime_observations": []
+          },
+          "original_inputs_sha256": "9a7a388f9427843e5a59f455ce530b0850b686d37b1c6bab275ef2950b75684f",
+          "original_terminal_sha256": "405d848b1261ad3d7c1bb3dd4b87f0a9971a18b2d9231abceb1d48d54dad2ed6",
+          "terminal_sha256": "9610ffb88ae18970a22fcf97a05a8a7dc7aa7dfd18b9d3267c057d416deacf61"
+        },
+        "runtime": {
+          "capture_canonical_sha256": "56d4ebe29edee4b26b5ecc72ef7fe1fb60567438a1aea82144901783cdb51e3d",
+          "cleanup_canonical_sha256": "db22f9abaa2dc6f86451aea8528beb568c6ab38e381bb827f0eb33bb61d50601",
+          "execution": {
+            "canonical_sha256": "8be0c7cf96b50242cea3cae30662314fe1033fe734706bbcd44073bc8aa398af",
+            "sha256": "83dc43b4535dc509bf8e85dcf160716355f7d2d45177d953c8d03645440e82f5"
+          },
+          "original_compiler_simulator_udid": "A8026A66-AF92-47FD-ACC7-8AA64FD417F0",
+          "preflight_canonical_sha256": "7a923df9125a23bd1142c3d2a76252d5ce06910d37969f6e65fe60ac9ad195c7"
+        }
+      },
+      "qualification": {
+        "bytes": 10393500,
+        "canonical_sha256": "56e2042a2aae334a3548efa51a4856b232b3c60979aa27daba9edc2546aa700f",
+        "sha256": "4e556e7878cfce859a373b5a6c2cc67c949a98594b4eed300382406a88d57eb3"
+      },
+      "receipts": {
+        "abi": {
+          "bytes": 9118,
+          "canonical_sha256": "244ff5be02c7d1d444a6394ea3214e050e21a1c7d4735dd64aeb8537f781d3ce",
+          "sha256": "6a470277c2399bac8250a0b836e274e0a7fb02b3ecd1c712b954919f9cbfbcbe"
+        },
+        "abi_archived_component": {
+          "bytes": 8294,
+          "canonical_sha256": "e76ca789d6720d65a490cf4fc3d9ab924452787fabebe077b9881c96862d6e1e",
+          "sha256": "61bbbba15e2645a261066a21633e9ecd2bd6539d9eae4559798ee87734d3d8f3"
+        },
+        "abi_archived_verification": {
+          "bytes": 11755,
+          "canonical_sha256": "7875846546a6cdd03e04b038c8057694cf0b15e3e869538a618906911818b1d7",
+          "sha256": "453f1243866ec34845ef2d41bb58d57fee2c1790d3ef593736182d4aed0f8e24"
+        },
+        "abi_execution": {
+          "bytes": 999,
+          "canonical_sha256": "4b796fa4f7fe4c2d2bfd2b43f54642381f6894e00e0b0ae974b2a4a9ea5570ff",
+          "sha256": "a297114ea43a3579fcc9ce8b1402aedb468875b17eb803c7230129d04ebaebd4"
+        },
+        "abi_source_before": {
+          "bytes": 492599,
+          "canonical_sha256": "8e32d420c10422959b7c9cf038767d0c583cde7d64e9b9656f2a16f7b3017c97",
+          "sha256": "744e49e266b9b485adba33737a432f4b1dfd11280fd19f5688c924a4bb1d5af1"
+        },
+        "execution": {
+          "bytes": 48480,
+          "canonical_sha256": "5455a4f41233b6e0b03fefc661147b0d26b54a7753b8e87b9ab02b91815bfb19",
+          "sha256": "00e8186a8e73e17b6473b30414558718e45c7e42b0da30ce16d18c31197ebd9d"
+        },
+        "source_after": {
+          "bytes": 492599,
+          "canonical_sha256": "8e32d420c10422959b7c9cf038767d0c583cde7d64e9b9656f2a16f7b3017c97",
+          "sha256": "744e49e266b9b485adba33737a432f4b1dfd11280fd19f5688c924a4bb1d5af1"
+        },
+        "source_before": {
+          "bytes": 492599,
+          "canonical_sha256": "8e32d420c10422959b7c9cf038767d0c583cde7d64e9b9656f2a16f7b3017c97",
+          "sha256": "744e49e266b9b485adba33737a432f4b1dfd11280fd19f5688c924a4bb1d5af1"
+        }
+      },
+      "runtime_continuation": {
+        "anchor_sha256": "c9ab71a077c48be46576152562e011c9f92972215544900bcee6910a6c08a545",
+        "canonical_sha256": "3c41460886e4beb88b17f7239bd2133b59aebed93c68275cb92b8b8a21d82958",
+        "controller_sha": "22f87ff681b0e858c2c9f8dc97c53d300cbe08fa",
+        "failed_execution": {
+          "canonical_sha256": "4e78fb05353a62b180cd6edadd8517b1876e083f89bfbf3fac6bab36ffc060f8",
+          "sha256": "d807f78e440a6bf7c65f0785c55cdf98757351355d03c1c2d7c47fc00f3016ab"
+        },
+        "finalization_execution_id": "local-68cdedab-6150-4aba-89f0-816744bbb80b",
+        "finalization_execution_sha256": "94a7f5756c8777516487ebcb0301517628ed03d96a6fd604b69eae5961401d0b",
+        "handoff_sha256": "09738935470795bccec4fe2d6b01ef069e41a87de981eb02580968fba8976d4c",
+        "restored_finalization": {
+          "canonical_sha256": "9c261fb38463df7aa81d9776ecaae3303d2f2e81b4b9a901b2801f7df67f44e8",
+          "controller_canonical_sha256": "16312a82a3c5d0179811723c024c5a828f911e2ad3249b2c0e06a1268d253402",
+          "controller_sha": "ab286a5110145dd140c83ac7c354b63bc64f87bf",
+          "physical_inventory_sha256": "64c13eb82d6daaf6d4c7e01d81dabf24103786acaf42614cb6d9104854619e0f",
+          "prior_admission_results": [
+            "{\n  \"status\": \"ORIGINAL_MAC1_FINALIZATION_RUNNING\",\n  \"owner\": \"conv-492f9042dcb94bc081e99d97a1aba144\",\n  \"source\": \"917570b6e00a86235f62261ea31e4f0277f0a42d\",\n  \"control\": \"22f87ff681b0e858c2c9f8dc97c53d300cbe08fa\",\n  \"command\": [\n    \"/opt/homebrew/bin/python3.12\",\n    \"-B\",\n    \"/Users/m1/builds/otz-release-simulator-runtime-control-492f9042/Tools/OriginalEditor/ApplicationRelease/run_application_release_cross_mac_finalize.py\",\n    \"--root\",\n    \"/Users/m1/builds/otz-sdk-successor-475cf768/source\",\n    \"--evidence\",\n    \"/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-release-simulator01-runtime01-finalize-evidence\",\n    \"--control-root\",\n    \"/Users/m1/builds/otz-release-simulator-runtime-control-492f9042\",\n    \"--handoff\",\n    \"/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-release-runtime01-transport/HANDOFF.json\",\n    \"--handoff-sha256\",\n    \"09738935470795bccec4fe2d6b01ef069e41a87de981eb02580968fba8976d4c\",\n    \"--return-archive\",\n    \"/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-release-runtime01-return/runtime-return.zip\",\n    \"--return-transport\",\n    \"/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-release-runtime01-return/RUNTIME-RETURN-TRANSPORT.json\",\n    \"--return-transport-sha256\",\n    \"f3304151c9dfff0bf2992b21d456e9880a1e8070b23efc4730b2cd873b080a5a\"\n  ],\n  \"actual_mac2_runtime_sha256\": \"72dfe434022bc264deacf4bfe31973f7dc3cfb971be38b095e469056de87e586\",\n  \"actual_return_transport_sha256\": \"f3304151c9dfff0bf2992b21d456e9880a1e8070b23efc4730b2cd873b080a5a\",\n  \"started_at\": \"2026-12-08T23:28:29.030598+00:00\",\n  \"free_bytes_before\": 25253945344,\n  \"estimated_incremental_bytes\": 4074110558,\n  \"os_margin_bytes\": 2147483648,\n  \"new_framework_builds\": 0,\n  \"new_consumer_builds\": 0,\n  \"native_reexports\": 0,\n  \"supervisor_pid\": 36341,\n  \"pid\": 36352,\n  \"returncode\": 1,\n  \"finished_at\": \"2026-12-08T23:29:01.907455+00:00\",\n  \"stdout_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"stderr_sha256\": \"97918515a564a8f2bc0655b70d028ad5a9eb5173e6b4ff36609d753e2c3775ca\",\n  \"free_bytes_after\": 25200627712\n}\n",
+            "{\n  \"status\": \"FAIL\",\n  \"owner\": \"conv-492f9042dcb94bc081e99d97a1aba144\",\n  \"source\": \"917570b6e00a86235f62261ea31e4f0277f0a42d\",\n  \"control\": \"22f87ff681b0e858c2c9f8dc97c53d300cbe08fa\",\n  \"command\": [\n    \"/opt/homebrew/bin/python3.12\",\n    \"-B\",\n    \"/Users/m1/builds/otz-release-simulator-runtime-control-492f9042/Tools/OriginalEditor/ApplicationRelease/run_application_release_cross_mac_finalize.py\",\n    \"--root\",\n    \"/Users/m1/builds/otz-sdk-successor-475cf768/source\",\n    \"--evidence\",\n    \"/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-release-simulator01-runtime01-finalize02-evidence\",\n    \"--control-root\",\n    \"/Users/m1/builds/otz-release-simulator-runtime-control-492f9042\",\n    \"--handoff\",\n    \"/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-release-runtime01-transport/HANDOFF.json\",\n    \"--handoff-sha256\",\n    \"09738935470795bccec4fe2d6b01ef069e41a87de981eb02580968fba8976d4c\",\n    \"--return-archive\",\n    \"/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-release-runtime01-return/runtime-return.zip\",\n    \"--return-transport\",\n    \"/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-release-runtime01-return/RUNTIME-RETURN-TRANSPORT.json\",\n    \"--return-transport-sha256\",\n    \"f3304151c9dfff0bf2992b21d456e9880a1e8070b23efc4730b2cd873b080a5a\"\n  ],\n  \"prior_finalization_admission_sha256\": \"8be2e5001ad48e60c5afd666381def6076a517ce4fc138907e6a8636869de019\",\n  \"workspace_restoration_sha256\": \"42c2eca92515d21ac26666e9144af182a6338c09c6dea55a03590a92ec337408\",\n  \"actual_mac2_runtime_sha256\": \"72dfe434022bc264deacf4bfe31973f7dc3cfb971be38b095e469056de87e586\",\n  \"actual_return_transport_sha256\": \"f3304151c9dfff0bf2992b21d456e9880a1e8070b23efc4730b2cd873b080a5a\",\n  \"started_at\": \"2026-12-08T23:33:44.647397+00:00\",\n  \"free_bytes_before\": 24936120320,\n  \"estimated_incremental_bytes\": 4074110558,\n  \"os_margin_bytes\": 2147483648,\n  \"new_framework_builds\": 0,\n  \"new_consumer_builds\": 0,\n  \"native_reexports\": 0,\n  \"supervisor_pid\": 42727,\n  \"pid\": 42742,\n  \"returncode\": 1,\n  \"finished_at\": \"2026-12-08T23:33:45.700996+00:00\",\n  \"stdout_sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\n  \"stderr_sha256\": \"4e1796e4a38d4e7e6c05af8bcf000a5e116f8ccb2406f78a3683063ada7058eb\",\n  \"free_bytes_after\": 24805072896,\n  \"phase\": \"FINALIZATION_ADMISSION_BEFORE_QUALIFICATION\"\n}\n"
+          ],
+          "profile_sha256": "ec88048584ee8db03ce03a28fdd75581bc253acfd242833b4eada492e3067a1f"
+        },
+        "return_archive_sha256": "fb09fcea3c5ca22dc2321cbb25856eced86fb36dfca1cbbca247c1c1a1895fdd",
+        "return_transport_sha256": "f3304151c9dfff0bf2992b21d456e9880a1e8070b23efc4730b2cd873b080a5a",
+        "runtime_execution_id": "local-1295cce9-68ff-4f90-af04-bccc4ad0fa4d",
+        "runtime_execution_sha256": "f53039e0cfb045984db45e6c6523beb38a08d3d8aae80ab32294bb0b62859d2c",
+        "runtime_result_sha256": "72dfe434022bc264deacf4bfe31973f7dc3cfb971be38b095e469056de87e586"
+      }
     }
   }
 }
