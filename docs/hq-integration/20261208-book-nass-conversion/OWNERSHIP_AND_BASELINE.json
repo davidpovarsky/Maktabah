@@ -1,0 +1,41 @@
+{
+  "base": "ab852cc313efd786b92780c8d512f7cc0c0696df",
+  "upstream_live_head": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "upstream_merge_base": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+  "upstream_import_file_sha256": "96a16e29045a11f151dbd84b73478274eb41ee23293712928ec6ffdea3b22c1a",
+  "upstream_original_binder_identical_before": true,
+  "source_task": "1220539610434045",
+  "root_current_release_and_owner_packet_unchanged": true,
+  "files": [
+    {
+      "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift",
+      "ownership": "UPSTREAM_OWNED",
+      "scope": "Propagate invalid text/compression and actual bind failures from the existing private binder through its sole copy-loop caller. Preserve authentic compression, original transaction, reader and update admission.",
+      "downstream_alternative": "A second binder or importer would duplicate the original failure boundary. The private original method must throw before the original transaction can roll back. No fork-specific feature is added.",
+      "validation": "Eight fixed actual Apple SQLite + original pinned Zstd cases; before/after complete members and input hashes; no app/UI/provider acceptance."
+    },
+    {
+      "path": "Tests/HQ/sqlite/BookUpdateCompressedNassAcceptance.swift",
+      "ownership": "DOWNSTREAM_OWNED",
+      "scope": "Owned native fixtures; no production corpus or provider operation."
+    },
+    {
+      "path": "tools/hq-sqlite-acceptance.py",
+      "ownership": "DOWNSTREAM_OWNED",
+      "scope": "New explicit compressed suite in existing original-member harness; whole original compressor and authenticated existing native dependency, no fake Zstd boundary for this suite."
+    }
+  ],
+  "prior_native_reuse": {
+    "zstd_archive_sha256": "3a40f92afbff0a767a4300e59cee3836e2ae891f27502f33297e90d990c7f790",
+    "pinned_original_source": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
+    "native_dependency_rebuilt": false,
+    "ab852_scalar_cases_not_replayed": true
+  },
+  "baseline": {
+    "job": "job_e4d2008ba9b3",
+    "compiler_exit": 0,
+    "passed": 2,
+    "failed": 6,
+    "result_sha256": "79ac58e2b0182378033f4b8d1c73159bc1250f50d4962420ec99a83f793e5361"
+  }
+}

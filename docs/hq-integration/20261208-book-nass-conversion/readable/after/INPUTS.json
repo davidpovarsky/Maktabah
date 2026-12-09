@@ -1,0 +1,58 @@
+{
+  "Source/Core/Database/SQLiteDatabase.swift": {
+    "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+    "bytes": 30263
+  },
+  "Source/Core/Database/ArchiveDatabaseTools.swift": {
+    "sha256": "28fb6a4c4025db628c1efcffd908e52adcf45da367a98b19177662fc4ff507d7",
+    "bytes": 15559
+  },
+  "Source/Core/Database/ZstdDecompressor.swift": {
+    "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c",
+    "bytes": 4845
+  },
+  "Source/Core/Database/ZSTDContextWrapper.swift": {
+    "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd",
+    "bytes": 335
+  },
+  "Source/Core/Database/ZstdShim.swift": {
+    "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+    "bytes": 3213
+  },
+  "Source/Core/Configuration/AppLogger.swift": {
+    "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+    "bytes": 1513
+  },
+  "Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift": {
+    "sha256": "f8bd3180771a7945a8367ffb91298f82317255cb5021f034906ca970ae3a9c16",
+    "bytes": 5676
+  },
+  "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift": {
+    "sha256": "6c1bd51e7dda66e7a611f4fddfe49033e509941dae733eec943c105e8b1b4c1a",
+    "bytes": 26413
+  },
+  "Source/Features/Library/Database/Updater/BookUpdateManager.swift": {
+    "sha256": "f7576e027e5bc32a20dbcac0cf5194afc8300e9f4e26113e99fd0ef15f775e03",
+    "bytes": 9670
+  },
+  "Tests/HQ/sqlite/BookUpdateCompressedNassAcceptance.swift": {
+    "sha256": "1445c7b8872fc70ae9f761e480921a474b35d13bdb32313a49094586010cb57b",
+    "bytes": 14849
+  },
+  "Tests/HQ/sqlite/SQLiteMemoryStatusControl.c": {
+    "sha256": "fa5df948773d2d387851e9fc08582e6a8af99c0b6dae69e2c8d6406eb03b1d48",
+    "bytes": 177
+  },
+  "Tests/HQ/sqlite/SQLiteMemoryStatusControl.h": {
+    "sha256": "450607db36e006bb03ffc3a05710b3cf3282464b4c06dda3650153605aef3b89",
+    "bytes": 321
+  },
+  "tools/hq-sqlite-acceptance.py": {
+    "sha256": "6420c3bb63be0041ef307ba674c206dde7605c81c14cf84cd6cbc8177deb720e",
+    "bytes": 17259
+  },
+  "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved": {
+    "sha256": "4e8de5a5d0b45093904d0062cffbba6d72319caf61f37720e5bd2a235c7d2cd3",
+    "bytes": 12856
+  }
+}

@@ -435,30 +435,60 @@ extension BookUpdateManager {
         }
         defer { sqlite3_finalize(insertStmt) }
 
-        while sqlite3_step(selectStmt) == SQLITE_ROW {
+        var selectResult = sqlite3_step(selectStmt)
+        while selectResult == SQLITE_ROW {
             sqlite3_reset(insertStmt)
             for (index, column) in columns.enumerated() {
                 let colIndex = Int32(index)
                 if column.name.lowercased() == "nass" {
-                    bindCompressedNass(from: selectStmt, to: insertStmt, colIndex: colIndex)
+                    try bindCompressedNass(from: selectStmt, to: insertStmt, colIndex: colIndex)
                 } else if let selectStmt, let insertStmt {
-                    bindColumnValue(from: selectStmt, to: insertStmt, columnIndex: colIndex)
+                    try bindColumnValue(from: selectStmt, to: insertStmt, columnIndex: colIndex)
                 }
             }
 
             if sqlite3_step(insertStmt) != SQLITE_DONE {
                 throw sqliteError(db, message: "Gagal insert konversi.")
             }
+            selectResult = sqlite3_step(selectStmt)
+        }
+        guard selectResult == SQLITE_DONE else {
+            throw sqliteError(db, message: "Unable to read all rows for book conversion.")
         }
     }
 
-    private func bindCompressedNass(from selectStmt: OpaquePointer?, to insertStmt: OpaquePointer?, colIndex: Int32) {
-        if let text = selectStmt?.columnString(colIndex), let compressed = ZstdDecompressor.compressData(text) {
-            _ = compressed.withUnsafeBytes { bytes in
-                sqlite3_bind_blob(insertStmt, colIndex + 1, bytes.baseAddress, Int32(compressed.count), sqliteTransient)
-            }
+    private func bindCompressedNass(from selectStmt: OpaquePointer?, to insertStmt: OpaquePointer?, colIndex: Int32) throws {
+        guard let selectStmt, let insertStmt else {
+            throw NSError(domain: "BookUpdate", code: Int(SQLITE_MISUSE),
+                          userInfo: [NSLocalizedDescriptionKey: "Missing statement for book text conversion."])
+        }
+
+        let result: Int32
+        if sqlite3_column_type(selectStmt, colIndex) == SQLITE_NULL {
+            result = sqlite3_bind_null(insertStmt, colIndex + 1)
         } else {
-            sqlite3_bind_null(insertStmt, colIndex + 1)
+            guard let text = selectStmt.columnString(colIndex) else {
+                throw NSError(domain: "BookUpdate", code: Int(SQLITE_MISMATCH),
+                              userInfo: [NSLocalizedDescriptionKey: "Unable to decode book text for conversion."])
+            }
+            guard let compressed = ZstdDecompressor.compressData(text) else {
+                throw NSError(domain: "BookUpdate", code: Int(SQLITE_ERROR),
+                              userInfo: [NSLocalizedDescriptionKey: "Unable to compress book text for conversion."])
+            }
+            guard let count = Int32(exactly: compressed.count) else {
+                throw NSError(domain: "BookUpdate", code: Int(SQLITE_TOOBIG),
+                              userInfo: [NSLocalizedDescriptionKey: "Compressed book text exceeds the SQLite binding size."])
+            }
+            if compressed.isEmpty {
+                result = sqlite3_bind_zeroblob(insertStmt, colIndex + 1, 0)
+            } else {
+                result = compressed.withUnsafeBytes { bytes in
+                    sqlite3_bind_blob(insertStmt, colIndex + 1, bytes.baseAddress, count, sqliteTransient)
+                }
+            }
+        }
+        guard result == SQLITE_OK else {
+            throw sqliteError(sqlite3_db_handle(insertStmt), message: "Unable to bind compressed book text.")
         }
     }
 

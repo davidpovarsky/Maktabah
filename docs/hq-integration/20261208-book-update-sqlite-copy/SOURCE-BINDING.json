@@ -1,0 +1,25 @@
+{
+  "branch": "otz/book-update-copy-492f9042",
+  "created_at": "2026-12-08T18:18:25.215580+00:00",
+  "parent_sha": "cfef7e0ae6cadb5de3c43064b51853945e5714ae",
+  "production_files": {
+    "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift": {
+      "baseline_git_sha256": "d153cd9b3438710d779d81a54e77a7a6faa1b9a9d1b1764cbb321de15982056d",
+      "candidate_native_sha256": "c103f2e2e819e2c8e93d03f5de29e2f5e13f5f537e117271ce28a3d4d2a43e3d"
+    },
+    "Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift": {
+      "baseline_git_sha256": "eead3a4cd92c8500160db51cfbf27871973c30ebe062ac5a6fbac2c4c02d8482",
+      "candidate_native_sha256": "f8bd3180771a7945a8367ffb91298f82317255cb5021f034906ca970ae3a9c16"
+    }
+  },
+  "test_input_files": {
+    "Tests/HQ/sqlite/BookUpdateSQLiteCopyAcceptance.swift": "c7997d39d920ccb32271dcc325974f69ef68e2f7be1b534300295c0cedb91ce7",
+    "tools/hq-sqlite-acceptance.py": "a177f12540f57076b460c28c9cd676253939ff81507b159d491fc6481de9ca6f"
+  },
+  "unchanged_controls": {
+    "Source/ChavrusaText/BookUpdates/MaktabahBookUpdateSafety.swift": "02abd77e40076621ea526c22d8f5edd232d498e82a7f10eb968e758ca7033f4c",
+    "Source/Core/Database/ArchiveDatabaseTools.swift": "28fb6a4c4025db628c1efcffd908e52adcf45da367a98b19177662fc4ff507d7",
+    "Source/Core/Database/SQLiteDatabase.swift": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+    "Source/Features/Library/Database/Updater/BookUpdateManager.swift": "f7576e027e5bc32a20dbcac0cf5194afc8300e9f4e26113e99fd0ef15f775e03"
+  }
+}

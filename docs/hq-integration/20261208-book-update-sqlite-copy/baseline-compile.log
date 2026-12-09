@@ -1,0 +1,25 @@
+/Users/m1/builds/otz-book-update-copy-492f9042/Tests/HQ/sqlite/BookUpdateSQLiteCopyAcceptance.swift:146:17: warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+144 |             var rejected = false
+145 |             do {
+146 |                 try manager.bindColumnValue(from: select, to: insert, columnIndex: 0)
+    |                 `- warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+147 |             } catch {
+148 |                 let failure = error as NSError
+
+/Users/m1/builds/otz-book-update-copy-492f9042/Tests/HQ/sqlite/BookUpdateSQLiteCopyAcceptance.swift:147:15: warning: 'catch' block is unreachable because no errors are thrown in 'do' block
+145 |             do {
+146 |                 try manager.bindColumnValue(from: select, to: insert, columnIndex: 0)
+147 |             } catch {
+    |               `- warning: 'catch' block is unreachable because no errors are thrown in 'do' block
+148 |                 let failure = error as NSError
+149 |                 result["thrown_domain"] = failure.domain
+
+/Users/m1/builds/otz-book-update-copy-492f9042/Tests/HQ/sqlite/BookUpdateSQLiteCopyAcceptance.swift:178:21: warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+176 |                     let previous = sqlite3_limit(target.db, SQLITE_LIMIT_LENGTH, 32)
+177 |                     defer { _ = sqlite3_limit(target.db, SQLITE_LIMIT_LENGTH, previous) }
+178 |                     try manager.bindColumnValue(from: select, to: insert, columnIndex: 0)
+    |                     `- warning: no calls to throwing functions occur within 'try' expression [#UnnecessaryEffectMarker]
+179 |                     if sqlite3_step(insert) != SQLITE_DONE {
+180 |                         throw manager.sqliteError(target.db, message: "Owned limit destination did not complete.")
+
+[#UnnecessaryEffectMarker]: <https://docs.swift.org/compiler/documentation/diagnostics/unnecessary-effect-marker>
