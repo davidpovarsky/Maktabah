@@ -1,0 +1,63 @@
+{
+  "schema": "otzaria.independent-current-sefaria-source-transition-review/1",
+  "reviewer": "agent-fee71c65b09a45548183a4f9d1a5d57c",
+  "decision": "ACCEPT_EXACT_HOST_SOURCE_TRANSITION_FOR_COORDINATED_INTAKE_NATIVE_OPEN",
+  "source": "19cabbf821af4ac74473298db904c05061f91b72",
+  "component": "2a5e9705428e2e1da9a9af7059a697d57e56155e",
+  "upstream_source": "1e7db4c9ce517c89fbae294c4ce299b9822f2bdc",
+  "independent_static_binding": {
+    "status": "CORRECTED_PIN_COMPONENT_HISTORICAL_GUARD_INVERSE_ALL_VENDOR_AND_RESOURCE_BINDINGS_VERIFIED",
+    "source": "f261c12ea4ba52be4354b500c350db17eacbf6c4",
+    "component": "2a5e9705428e2e1da9a9af7059a697d57e56155e",
+    "source_module_sha256": "353f4f393b7a6eafe932d8ffe216f95caadc9d0fdb38ca47749beccc3e6665b9",
+    "exact_identity_only_paths": 7,
+    "component_delta_paths": 8,
+    "all_vendor_git_entries": 219,
+    "changed_vendor_leaves": 5,
+    "full_inverse_exact": true,
+    "original_native15_and_study_descriptors_unchanged": true,
+    "all_original_guard_bytes_preserved_outside6_dispatches_and_loader": true,
+    "preparer_descriptor_only_actual_guard_digest_changed": true,
+    "independent_seven_resources_old_new_git_bytes_equal": true,
+    "actual_http_observation_statuses_read_not_repeated": true,
+    "new_test_runs": 0,
+    "native_acceptance": false
+  },
+  "review_findings": [
+    "Authentic eight-path host pin component has direct parent5cf; seven whole identity-only source blobs invert byte-for-byte; actual component ancestry must be preserved by merge",
+    "All219 current Vendor Git entries independently read; exactlyfive qualified Sefaria leaves differ and complete inverse equals original5cf",
+    "Whole authentic native15 guard873264 preserved outside exactsix additive dispatches and one loader; original native15 descriptor and historical Study contract remain byte-identical",
+    "Actual original native15 source validator replayed on a real temporary5cf Git snapshot; original current producer-scope and original build-transition verifiers retained",
+    "Current helper/review/resource/dispatcher physical bytes are bound to committed actual source and HEAD; original profile explicitly records allthree new input paths",
+    "Seven current original HTTP resource observations bind to both old/new Git bytes independently rehashed, with unchanged original resource contracts; prior2fd\u2192cb proof composed truthfully with cb\u21921e7",
+    "Current original preparer descriptor changes only the actual guard digest; no original preparation predicate removed",
+    "Previously proposed037/6d1 Study descriptor substitution was rejected before first-carrier intake and superseded; fresh original Study derivation is a separate mandatory lane",
+    "Final19 differs from qualified353 helper only by restoring original source-ancestry diagnostic string; all predicates unchanged"
+  ],
+  "qualification": {
+    "thirty_case_source": "bb5476be6fa901940313202d71c4b9522b169fdd",
+    "thirty_case_helper_sha256": "353f4f393b7a6eafe932d8ffe216f95caadc9d0fdb38ca47749beccc3e6665b9",
+    "cases": 30,
+    "actual_refusals": 19,
+    "result_sha256": "626bed9e68b130414cbea24098d23abdc579f6fa9532d20667af36e2a1f2078e",
+    "final_helper_sha256": "557a895f46f1e16ee2f2ce3ea2a9e76b5a16f67cf4688d2f3a07b7e74443a248",
+    "final_original_three_controls_result_sha256": "c3ed7c15a3f52b91a544e1d0b36c1bfedd2fcc65016290493f11c27d13f64b90",
+    "final_original_three_stdout_sha256": "8ef3873ff7bb513df6c95a15de02a2ed4bd34e7b004968350b90e00473d50a1b",
+    "original_external_controller_sha256": "5670fd93f84894dc3b7e74c057ff42af1e971a435618141a00235dfe57270f15",
+    "original_controller_delta": "Only owned root path literal; assertion and rejection bodies unchanged",
+    "thirty_cases_not_rerun_on_message_only_successor": true
+  },
+  "limitations": {
+    "native_app_acceptance": false,
+    "original_study_rederivation_still_required": true,
+    "two_original_ruby_lock_consumers_still_required": true,
+    "combined_owner_and_metadata_gates_required": true,
+    "new_tests_by_reviewer": 0
+  },
+  "reviewed_at": "2026-12-09T18:04:38.411543+00:00",
+  "independent_raw_bindings": {
+    "actual30_case_source_inputs": 7,
+    "actual_final_original_three_stdout_and_controller_verified": true,
+    "diagnostic_only_successor_inverse_exact": true
+  }
+}

@@ -1,0 +1,254 @@
+[
+  {
+    "bytes": 2497,
+    "mode": "0o644",
+    "path": "PIN-COMPONENT-R2.json",
+    "sha256": "7cce6ae69ce049f1422d7f8d1a90e0f691ab5dd21a01119e174caed171a3e349"
+  },
+  {
+    "bytes": 514,
+    "mode": "0o644",
+    "path": "SOURCE-PUBLICATION-R2.json",
+    "sha256": "79f006af53a7eaebfd69d0c17844b324a6953efdd19a161e25fd18be31519457"
+  },
+  {
+    "bytes": 1086,
+    "mode": "0o644",
+    "path": "actual30-inputs/Scripts/CI/current-sefaria-source-preparer.inputs.json",
+    "sha256": "1b507dfde80a037e38ebd41d69efce2a394e35f63161491219770208ff133663"
+  },
+  {
+    "bytes": 78188,
+    "mode": "0o644",
+    "path": "actual30-inputs/Scripts/CI/final_integration_source.py",
+    "sha256": "e9159671d680f63c2e7ea8da03de3b8c8729271b83a04c47f8cef21930037aa1"
+  },
+  {
+    "bytes": 4557,
+    "mode": "0o644",
+    "path": "actual30-inputs/Scripts/CI/prepare-current-sefaria-source.py",
+    "sha256": "fa332cb0f427d5fcf124a4b318c7c1350f70aa87a20e0d098b352a1a5ac88c4f"
+  },
+  {
+    "bytes": 4099,
+    "mode": "0o644",
+    "path": "actual30-inputs/Scripts/CI/reviewed-sefaria-sanitizer-resources.inputs.json",
+    "sha256": "1393391e8ede32ba0c2aabcbd2a39625636b2f3c69950624a64e4111f4e14b0f"
+  },
+  {
+    "bytes": 21042,
+    "mode": "0o644",
+    "path": "actual30-inputs/Scripts/CI/reviewed-sefaria-sanitizer.inputs.json",
+    "sha256": "6960b650aa28ab847df520980711b7f869cec985d04720395ffc23cf3cc46ce0"
+  },
+  {
+    "bytes": 36483,
+    "mode": "0o644",
+    "path": "actual30-inputs/Scripts/CI/reviewed_current_native15_vendor.py",
+    "sha256": "b7b7a2ee99d717e04ae0aaa9924ed9450ca5ab685cc49408cb5993c0ef2c6e9e"
+  },
+  {
+    "bytes": 19641,
+    "mode": "0o644",
+    "path": "actual30-inputs/Scripts/CI/reviewed_sefaria_sanitizer.py",
+    "sha256": "353f4f393b7a6eafe932d8ffe216f95caadc9d0fdb38ca47749beccc3e6665b9"
+  },
+  {
+    "bytes": 13666,
+    "mode": "0o644",
+    "path": "actual30-inputs/Tests/HQ/sefaria-sanitizer-transition/verify_transition.py",
+    "sha256": "7fb13413b1f38bbbddea48a417300a3ae4529b9eba08b5e95ba816d16ec42560"
+  },
+  {
+    "bytes": 1086,
+    "mode": "0o644",
+    "path": "current-source-inputs/Scripts/CI/current-sefaria-source-preparer.inputs.json",
+    "sha256": "1b507dfde80a037e38ebd41d69efce2a394e35f63161491219770208ff133663"
+  },
+  {
+    "bytes": 78188,
+    "mode": "0o644",
+    "path": "current-source-inputs/Scripts/CI/final_integration_source.py",
+    "sha256": "e9159671d680f63c2e7ea8da03de3b8c8729271b83a04c47f8cef21930037aa1"
+  },
+  {
+    "bytes": 4557,
+    "mode": "0o644",
+    "path": "current-source-inputs/Scripts/CI/prepare-current-sefaria-source.py",
+    "sha256": "fa332cb0f427d5fcf124a4b318c7c1350f70aa87a20e0d098b352a1a5ac88c4f"
+  },
+  {
+    "bytes": 4099,
+    "mode": "0o644",
+    "path": "current-source-inputs/Scripts/CI/reviewed-sefaria-sanitizer-resources.inputs.json",
+    "sha256": "1393391e8ede32ba0c2aabcbd2a39625636b2f3c69950624a64e4111f4e14b0f"
+  },
+  {
+    "bytes": 21042,
+    "mode": "0o644",
+    "path": "current-source-inputs/Scripts/CI/reviewed-sefaria-sanitizer.inputs.json",
+    "sha256": "6960b650aa28ab847df520980711b7f869cec985d04720395ffc23cf3cc46ce0"
+  },
+  {
+    "bytes": 36483,
+    "mode": "0o644",
+    "path": "current-source-inputs/Scripts/CI/reviewed_current_native15_vendor.py",
+    "sha256": "b7b7a2ee99d717e04ae0aaa9924ed9450ca5ab685cc49408cb5993c0ef2c6e9e"
+  },
+  {
+    "bytes": 19638,
+    "mode": "0o644",
+    "path": "current-source-inputs/Scripts/CI/reviewed_sefaria_sanitizer.py",
+    "sha256": "557a895f46f1e16ee2f2ce3ea2a9e76b5a16f67cf4688d2f3a07b7e74443a248"
+  },
+  {
+    "bytes": 13666,
+    "mode": "0o644",
+    "path": "current-source-inputs/Tests/HQ/sefaria-sanitizer-transition/verify_transition.py",
+    "sha256": "7fb13413b1f38bbbddea48a417300a3ae4529b9eba08b5e95ba816d16ec42560"
+  },
+  {
+    "bytes": 316,
+    "mode": "0o644",
+    "path": "evidence/BASELINE-REFUSAL.json",
+    "sha256": "ca3a065ce900a4d920655d99b1e3397056c0155ec24486bb28224ae2bf53611c"
+  },
+  {
+    "bytes": 4099,
+    "mode": "0o644",
+    "path": "evidence/RESOURCE-OBSERVATION.json",
+    "sha256": "1393391e8ede32ba0c2aabcbd2a39625636b2f3c69950624a64e4111f4e14b0f"
+  },
+  {
+    "bytes": 677,
+    "mode": "0o644",
+    "path": "evidence/SUPERSEDED-STUDY-PIN-ATTEMPT.json",
+    "sha256": "288b4ca13a0efe8067a5ce6bb6a89faf1f4daff467be09ef1c8c3fd843e7704c"
+  },
+  {
+    "bytes": 2107,
+    "mode": "0o644",
+    "path": "evidence/original-source-controls-r2/EXECUTED.py",
+    "sha256": "9e12d36a7ec8baa52584922a4c6951e9ad2901640aa70b5b763e73d65f819014"
+  },
+  {
+    "bytes": 2098,
+    "mode": "0o644",
+    "path": "evidence/original-source-controls-r2/ORIGINAL.py",
+    "sha256": "5670fd93f84894dc3b7e74c057ff42af1e971a435618141a00235dfe57270f15"
+  },
+  {
+    "bytes": 1087,
+    "mode": "0o644",
+    "path": "evidence/original-source-controls-r2/RESULT.json",
+    "sha256": "c3ed7c15a3f52b91a544e1d0b36c1bfedd2fcc65016290493f11c27d13f64b90"
+  },
+  {
+    "bytes": 0,
+    "mode": "0o644",
+    "path": "evidence/original-source-controls-r2/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "bytes": 656,
+    "mode": "0o644",
+    "path": "evidence/original-source-controls-r2/stdout.json",
+    "sha256": "8ef3873ff7bb513df6c95a15de02a2ed4bd34e7b004968350b90e00473d50a1b"
+  },
+  {
+    "bytes": 1001,
+    "mode": "0o644",
+    "path": "evidence/source-controls-r2-01-controller/RESULT.json",
+    "sha256": "a22bf6e6fdb7fa3f09054c3647f12c4d4db34f016758077b30728f89d84a67fc"
+  },
+  {
+    "bytes": 0,
+    "mode": "0o644",
+    "path": "evidence/source-controls-r2-01-controller/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "bytes": 6664,
+    "mode": "0o644",
+    "path": "evidence/source-controls-r2-01-controller/stdout.json",
+    "sha256": "f839955623f6205e5c6b2f8af67175f4aa6dfadaf9a1d8d077140a815ade3057"
+  },
+  {
+    "bytes": 4181,
+    "mode": "0o644",
+    "path": "evidence/source-controls-r2-01/BUILD-TRANSITION.json",
+    "sha256": "65414cb7cbbcdc44d22a54eb82dc87ac19432ab3c509c5f6e3af8110bfecd2f9"
+  },
+  {
+    "bytes": 7960,
+    "mode": "0o644",
+    "path": "evidence/source-controls-r2-01/RESULT.json",
+    "sha256": "ecc6cb239a383e824682117090b8d6020a176199619c120bfb8726ec4b21ae20"
+  },
+  {
+    "bytes": 47827,
+    "mode": "0o644",
+    "path": "evidence/source-controls-r2-01/SOURCE-OBSERVATION.json",
+    "sha256": "017c5a12d1c12a1cb192fa9c7a9086a551446b8ba2c9108623e94f7fb8333d46"
+  },
+  {
+    "bytes": 1001,
+    "mode": "0o644",
+    "path": "evidence/source-controls-r2-02-controller/RESULT.json",
+    "sha256": "0a9dda8b4c87e05442b3320cf606d9096f74b2b972cad38aa179361a47b723fc"
+  },
+  {
+    "bytes": 0,
+    "mode": "0o644",
+    "path": "evidence/source-controls-r2-02-controller/stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "bytes": 6663,
+    "mode": "0o644",
+    "path": "evidence/source-controls-r2-02-controller/stdout.json",
+    "sha256": "1b190e658ce63c219b41cb8caad310a7de2f2fdc67c691befc69617764bdb308"
+  },
+  {
+    "bytes": 4181,
+    "mode": "0o644",
+    "path": "evidence/source-controls-r2-02/BUILD-TRANSITION.json",
+    "sha256": "65414cb7cbbcdc44d22a54eb82dc87ac19432ab3c509c5f6e3af8110bfecd2f9"
+  },
+  {
+    "bytes": 7959,
+    "mode": "0o644",
+    "path": "evidence/source-controls-r2-02/RESULT.json",
+    "sha256": "626bed9e68b130414cbea24098d23abdc579f6fa9532d20667af36e2a1f2078e"
+  },
+  {
+    "bytes": 47827,
+    "mode": "0o644",
+    "path": "evidence/source-controls-r2-02/SOURCE-OBSERVATION.json",
+    "sha256": "7f8f51b183905ef41dd4cee344f525f79184d71ce4afddbda3f1d32c26852860"
+  },
+  {
+    "bytes": 4181,
+    "mode": "0o644",
+    "path": "evidence/source-controls01/BUILD-TRANSITION.json",
+    "sha256": "bcf02420232ab50b64b752b68edf563f456add7ad3517eecd0edbb1e023b2ade"
+  },
+  {
+    "bytes": 4431,
+    "mode": "0o644",
+    "path": "evidence/source-controls01/RESULT.json",
+    "sha256": "0e71db97570c1b59dfbea4b92f7a457514fdac215c76e7f42640481dbd80429c"
+  },
+  {
+    "bytes": 47827,
+    "mode": "0o644",
+    "path": "evidence/source-controls01/SOURCE-OBSERVATION.json",
+    "sha256": "61284125c67d799186ed4e14569b293a820ae3a40cc3fd89fe6fc740045e0e7f"
+  },
+  {
+    "bytes": 4323,
+    "mode": "0o644",
+    "path": "owner-peer.json",
+    "sha256": "a8399ada314cb0845ad0326cccb172c9328eb04f5f35476657995f3c0566313d"
+  }
+]
