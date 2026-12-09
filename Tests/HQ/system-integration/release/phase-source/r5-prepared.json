@@ -1,13 +1,13 @@
 {
-  "application_source_sha": "a775cb555d35545273d411204fc2747a780e8702",
+  "application_source_sha": "01283d1c38a00d01e900fe4ec3dfeb064a7942f0",
   "application_trees": {
     "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-    "Source": "f40897a0d6e440f75fa5d28fe7d95e9d8bb9451e",
+    "Source": "872216292956a58e25395f55544837f8761a045f",
     "Vendor": "a77571dbbdb24b9fb2ca0856e0e8f1e3f0325888"
   },
-  "complete_product_delta_count": 645,
-  "manifest_sha256": "84ec08642b28e474795cdcbc571cc793c2b86ea6291707f039bd88dfef769321",
+  "complete_product_delta_count": 646,
+  "manifest_sha256": "79b69a73477e4bda8d660b2941749f717b5365c0185a2b6dce5969821dc19c30",
   "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
   "native_ui_executed": 0,
   "phase": "R5",
@@ -16,27 +16,27 @@
       "added_provenance_inputs": [],
       "bytes": 47740,
       "execution_input_count": 213,
-      "sha256": "9ae273c42901bce937b5cfc0b74f491dd6d658301faf57f4a2c62e4edecf7e86"
+      "sha256": "a8870d1ff4a128db10067d11daffb16a82970cb613da36647b9622b433135df0"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
       "bytes": 52186,
       "execution_input_count": 235,
-      "sha256": "e66c53dccc4399cd5f5c754074cf4ff11f096cfc1442b6559005f1de829ca9b5"
+      "sha256": "2bcf98b1337312ad766448beeda9bc382d5020e4123bad2c4a679e56a59d6eea"
     }
   },
   "review": {
-    "application_source_sha": "a775cb555d35545273d411204fc2747a780e8702",
+    "application_source_sha": "01283d1c38a00d01e900fe4ec3dfeb064a7942f0",
     "application_trees": {
       "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
       "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-      "Source": "f40897a0d6e440f75fa5d28fe7d95e9d8bb9451e",
+      "Source": "872216292956a58e25395f55544837f8761a045f",
       "Vendor": "a77571dbbdb24b9fb2ca0856e0e8f1e3f0325888"
     },
     "build_input_updates": {},
     "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
     "new_components": {
-      "genuine_f816_owner_attestations_05536079": "a775cb555d35545273d411204fc2747a780e8702"
+      "original_prebuilt_react_helper_05536079": "01283d1c38a00d01e900fe4ec3dfeb064a7942f0"
     },
     "phase": "R5",
     "preparation_controller": {
@@ -72,7 +72,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "fe8e379c8f74a0d2b6dc196524d6f4ba388a1afc3235b658aaec8ca316041032",
+    "previous_manifest_sha256": "84ec08642b28e474795cdcbc571cc793c2b86ea6291707f039bd88dfef769321",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -221,9 +221,24 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Bind the genuine F816 public owner-registry intake at exact source. Only docs/architecture/UPSTREAM_EXCEPTION_REGISTER.json changed since preceding source freeze. All product roots, native tests, original preparation and acceptance scripts, three SDK qualification and 119 protected patch bytes remain unchanged. Six-metadata source provenance preparation only; complete composed app and native acceptance remain required. No next-wave product fixes included.",
+    "project_review_scope": "Intake only the exact independently reviewed host React-Core aggregate/prebuilt helper correction, new focused verification and provenance. Root accepted helper SHA68467a79b22a5b36e23b8499ac2b93c1ebf595739aa6bbb2650f5bb79df68d06 and test SHA7d83fe58bd36628dd0e86cbac2c9b42545e148541cd16db1028c87bbca5e6033 after actual25 graph+10 original transform controls. All Vendor contracts/pins, original drivers/guards, app/native/UI tests and119 protected patch bytes unchanged. Declared header intent retained with explicit authenticated effective framework projection. Source preparation only; complete composed app/native acceptance remains mandatory. No next-wave Core, Notebook or Hanlin features.",
     "reviewed_native_test_delta": [],
-    "reviewed_product_delta": [],
+    "reviewed_product_delta": [
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 10588,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "0e052aa5d3307f09e23d27b2a032ce800905c516",
+          "sha256": "7d83fe58bd36628dd0e86cbac2c9b42545e148541cd16db1028c87bbca5e6033"
+        },
+        "before": null,
+        "component": "original_prebuilt_react_helper_05536079",
+        "path": "Source/ChavrusaText/SystemIntegration/Background/Verification/test-system-extension-prebuilt-helper.rb",
+        "reason": "New focused verification file for the exact original React-Core aggregate/prebuilt helper, copied real Pods graph, real XCFramework copy phase and original header provenance. Root independently reviewed exact test bytes and actual25 graph/10 original transform PASS; baseline original failure retained. No original runtime test or acceptance assertion changed."
+      }
+    ],
     "reviewed_vendor_source": {
       "manifest": "Scripts/CI/reviewed-current-native15-vendor.inputs.json",
       "sha256": "3c919a8bbe465a78fd8cdd930ad9cd08d5018d8f513915ac915a222eb5025885"
@@ -231,7 +246,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "04bc9103f753fe438527ab2d79028920edbd738d7b4a05d809195c3a30b6dabf",
+  "separate_review_sha256": "74229244022924bc3eba224d97de7a8baf0192440b2fbca054e65c9eea429f19",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }

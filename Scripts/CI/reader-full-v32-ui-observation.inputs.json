@@ -1,9 +1,9 @@
 {
-  "application_source_sha": "a775cb555d35545273d411204fc2747a780e8702",
+  "application_source_sha": "01283d1c38a00d01e900fe4ec3dfeb064a7942f0",
   "application_trees": {
     "Maktabah-iOSUITests": "ccc38a5eb677a17f2f945ea2e24db48acc39428e",
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-    "Source": "f40897a0d6e440f75fa5d28fe7d95e9d8bb9451e",
+    "Source": "872216292956a58e25395f55544837f8761a045f",
     "Vendor": "a77571dbbdb24b9fb2ca0856e0e8f1e3f0325888"
   },
   "catalog_compiled_sources": [
@@ -267,7 +267,7 @@
     "Scripts/CI/hanlin-application-source.inputs.json": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
     "Scripts/CI/hanlin_application_source.py": "b69f3515e4ef47e9e83294d9e83f571cb9e1f60b9d9f69d83298f0a05c29f0a0",
     "Scripts/CI/hq-original-editor-distribution.py": "18fd17f97c9e9b8a60628a2431755299a45c79441e623834b364434b879f91fe",
-    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "a3877a7546024b964a77bf518725dc1505d1c7d9b19e7d637c60624fec3ed4a8",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "f9dfb50af955b092aca3691c4de27589f0d152c27a7b843815c9e624d50b49b1",
     "Scripts/CI/hq-stage2-focused-apple.py": "96b74a71d6c11c59426b3ff2278ddcc7c44855e6c2fc51800fb4a1e6b3a2203d",
     "Scripts/CI/library-morph-focused-native.inputs.json": "2e61c9a97a7cb3862fdf1c716575541d322b3ca0d0dbe381da43f32ca4071e4d",
     "Scripts/CI/library-morph-focused-native.py": "13d9c4dbb24591b6406e6a3da5c0d619c5785c726d894182383d899ce9373fc3",
