@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-09T14:08Z",
+  "candidate_receipt_sha256": "f0b335c19bdd57132a1bb33a7a11e873ee23c43ed1cbe88a553803a277247151",
+  "conversation_id": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "decision": "ACCEPTED_SOURCE_AND_COMPONENT_SCOPE",
+  "evidence_commit": "ac6b1e2488fd0ebb927207b9c069aa8c228a2018",
+  "findings": [
+    "No blocking finding in narrow generic Binding owner guard.",
+    "Captures value TextLocator at Binding creation and guards backend/workKey immediately before mutation on MainActor; no await between validation and actual preference setter.",
+    "Same-work section change accepts latest full preferences and updates only requested field; nil-to-nil prior behavior is preserved while identity appearance/removal are fenced.",
+    "Complete options source confirms existing SaveDefaults book/category identity fences remain; no renderer, storage, native gate or SDK source edits.",
+    "Actual40-case/200-assertion fixture covers all4 affected controls, valid latest values and stale work/backend/nil transitions. Full preferences equality, setter count and original getter are checked. Explicit Reader publication boundary is disclosed."
+  ],
+  "limitations": [
+    "Exact production method is projected into real SwiftUI.Binding component harness, not whole original ReaderViewModel/app.",
+    "Rendered retained-control iPad/iPhone behavior and composed original Study/native gates remain required.",
+    "No first-release inclusion authorized by this next-wave review."
+  ],
+  "product_sha256": "533a4a338b5e71a9eca64dd0eac58a89354befd455bf8d481f9ce4b21ebc893f",
+  "reviewer": "/root",
+  "schema": 1,
+  "scope": "Independent actual product diff, original whole options file, full fixture/runner and committed evidence review; no duplicate execution",
+  "source": "0be60e3c06d32f7ac1f23ca53d5e880b1e43452a"
+}

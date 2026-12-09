@@ -1,0 +1,386 @@
+{
+  "assertions": 128,
+  "cases": [
+    {
+      "allowed": true,
+      "assertions": 6,
+      "case": "global_current",
+      "failures": [],
+      "returncode": 0,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 1049,
+      "stored_bytes_before": 1045,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyRemainingDefaultsOwner.c676b522-9d0a-43f9-96ba-0b5e964d5b63"
+    },
+    {
+      "allowed": true,
+      "assertions": 6,
+      "case": "global_latest_values",
+      "failures": [],
+      "returncode": 0,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 1051,
+      "stored_bytes_before": 1044,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyRemainingDefaultsOwner.2130043f-b39c-404a-b058-39b0fedd3f8f"
+    },
+    {
+      "allowed": true,
+      "assertions": 6,
+      "case": "global_same_work_new_section",
+      "failures": [],
+      "returncode": 0,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 1048,
+      "stored_bytes_before": 1044,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyRemainingDefaultsOwner.2682e8a9-3f2a-4122-b8e4-80c75c238642"
+    },
+    {
+      "allowed": true,
+      "assertions": 6,
+      "case": "global_same_work_new_category",
+      "failures": [],
+      "returncode": 0,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 816,
+      "stored_bytes_before": 812,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyRemainingDefaultsOwner.5ccd9dea-e5ba-45fd-bbb5-2c3b9c72af9b"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "global_work_changed",
+      "failures": [
+        "Retired global callback must preserve entire stored snapshot",
+        "Retired global callback must not publish another source's preferences",
+        "Retired callback must not publish success"
+      ],
+      "returncode": 1,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "FAIL",
+      "stored_bytes_after": 1051,
+      "stored_bytes_before": 1045,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyRemainingDefaultsOwner.934da4f9-173b-4806-acfd-a7d2121966d0"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "global_backend_changed",
+      "failures": [
+        "Retired global callback must preserve entire stored snapshot",
+        "Retired global callback must not publish another source's preferences",
+        "Retired callback must not publish success"
+      ],
+      "returncode": 1,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "FAIL",
+      "stored_bytes_after": 1051,
+      "stored_bytes_before": 1045,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyRemainingDefaultsOwner.7ad544a1-98af-4f70-b22d-461c2d13d282"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "global_identity_removed",
+      "failures": [
+        "Retired global callback must preserve entire stored snapshot",
+        "Retired global callback must not publish another source's preferences",
+        "Retired callback must not publish success"
+      ],
+      "returncode": 1,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "FAIL",
+      "stored_bytes_after": 1051,
+      "stored_bytes_before": 1045,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyRemainingDefaultsOwner.dc348b9b-5122-4441-b30a-c810e7b2ddab"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "global_identity_appeared",
+      "failures": [
+        "Retired global callback must preserve entire stored snapshot",
+        "Retired global callback must not publish another source's preferences",
+        "Retired callback must not publish success"
+      ],
+      "returncode": 1,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "FAIL",
+      "stored_bytes_after": 1051,
+      "stored_bytes_before": 1045,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyRemainingDefaultsOwner.c685d95a-0adc-488c-8a0c-b8d57da4acfb"
+    },
+    {
+      "allowed": true,
+      "assertions": 6,
+      "case": "global_no_identity_unchanged",
+      "failures": [],
+      "returncode": 0,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 1049,
+      "stored_bytes_before": 1045,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyRemainingDefaultsOwner.4ef27e53-9619-4a9e-afec-fd26730232a4"
+    },
+    {
+      "allowed": true,
+      "assertions": 6,
+      "case": "global_fresh_after_change",
+      "failures": [],
+      "returncode": 0,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 1050,
+      "stored_bytes_before": 1044,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyRemainingDefaultsOwner.bb7e944a-149a-4930-b5b8-32985af48e60"
+    },
+    {
+      "allowed": true,
+      "assertions": 6,
+      "case": "global_independent_reader",
+      "failures": [],
+      "returncode": 0,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 1049,
+      "stored_bytes_before": 1045,
+      "stored_data_unchanged": false,
+      "suite": "OTZStudyRemainingDefaultsOwner.2e09411d-97a2-44c7-811d-e7c8ffdaecfe"
+    },
+    {
+      "allowed": true,
+      "assertions": 6,
+      "case": "restore_current",
+      "failures": [],
+      "returncode": 0,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 1044,
+      "stored_bytes_before": 1044,
+      "stored_data_unchanged": true,
+      "suite": "OTZStudyRemainingDefaultsOwner.d0f37a50-c6d8-4392-ad6f-2b3c9f1da64d"
+    },
+    {
+      "allowed": true,
+      "assertions": 6,
+      "case": "restore_latest_values",
+      "failures": [],
+      "returncode": 0,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 1058,
+      "stored_bytes_before": 1058,
+      "stored_data_unchanged": true,
+      "suite": "OTZStudyRemainingDefaultsOwner.ae36c426-c8eb-4287-8175-93cca82e10d5"
+    },
+    {
+      "allowed": true,
+      "assertions": 6,
+      "case": "restore_same_work_new_section",
+      "failures": [],
+      "returncode": 0,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 1045,
+      "stored_bytes_before": 1045,
+      "stored_data_unchanged": true,
+      "suite": "OTZStudyRemainingDefaultsOwner.ee150c37-0c9e-4765-815f-586fc2a6d1ff"
+    },
+    {
+      "allowed": true,
+      "assertions": 6,
+      "case": "restore_same_work_new_category",
+      "failures": [],
+      "returncode": 0,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 813,
+      "stored_bytes_before": 813,
+      "stored_data_unchanged": true,
+      "suite": "OTZStudyRemainingDefaultsOwner.024eeb0e-2c3f-4441-b87c-771f2de0df9e"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "restore_work_changed",
+      "failures": [
+        "Retired restore must preserve new reader's complete preferences",
+        "Retired restore must preserve status"
+      ],
+      "returncode": 1,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "FAIL",
+      "stored_bytes_after": 1044,
+      "stored_bytes_before": 1044,
+      "stored_data_unchanged": true,
+      "suite": "OTZStudyRemainingDefaultsOwner.8a151252-972c-48d9-903c-1489f6c9a9b3"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "restore_backend_changed",
+      "failures": [
+        "Retired restore must preserve new reader's complete preferences",
+        "Retired restore must preserve status"
+      ],
+      "returncode": 1,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "FAIL",
+      "stored_bytes_after": 1042,
+      "stored_bytes_before": 1042,
+      "stored_data_unchanged": true,
+      "suite": "OTZStudyRemainingDefaultsOwner.5c3905ad-5a36-455a-a378-c67466ce1c10"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "restore_identity_removed",
+      "failures": [
+        "Retired restore must preserve new reader's complete preferences",
+        "Retired restore must preserve status"
+      ],
+      "returncode": 1,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "FAIL",
+      "stored_bytes_after": 1043,
+      "stored_bytes_before": 1043,
+      "stored_data_unchanged": true,
+      "suite": "OTZStudyRemainingDefaultsOwner.4a2c6a16-99e9-4f1d-bf4a-0fb000e19947"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "restore_identity_appeared",
+      "failures": [
+        "Retired restore must preserve new reader's complete preferences",
+        "Retired restore must preserve status"
+      ],
+      "returncode": 1,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "FAIL",
+      "stored_bytes_after": 1044,
+      "stored_bytes_before": 1044,
+      "stored_data_unchanged": true,
+      "suite": "OTZStudyRemainingDefaultsOwner.ab690325-9377-40d4-b11f-1b052112852d"
+    },
+    {
+      "allowed": true,
+      "assertions": 6,
+      "case": "restore_no_identity_unchanged",
+      "failures": [],
+      "returncode": 0,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 1045,
+      "stored_bytes_before": 1045,
+      "stored_data_unchanged": true,
+      "suite": "OTZStudyRemainingDefaultsOwner.4f81daf5-a723-4d16-a331-5943e71b45b7"
+    },
+    {
+      "allowed": true,
+      "assertions": 6,
+      "case": "restore_fresh_after_change",
+      "failures": [],
+      "returncode": 0,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 1045,
+      "stored_bytes_before": 1045,
+      "stored_data_unchanged": true,
+      "suite": "OTZStudyRemainingDefaultsOwner.b33f89f6-12da-4333-9be4-ba9404464a79"
+    },
+    {
+      "allowed": true,
+      "assertions": 6,
+      "case": "restore_independent_reader",
+      "failures": [],
+      "returncode": 0,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 1045,
+      "stored_bytes_before": 1045,
+      "stored_data_unchanged": true,
+      "suite": "OTZStudyRemainingDefaultsOwner.8bc0a227-6647-4727-86e0-b8edded6d0ad"
+    },
+    {
+      "allowed": true,
+      "assertions": 4,
+      "case": "global_future_version_refused",
+      "failures": [],
+      "returncode": 0,
+      "scope": "EXACT_ORIGINAL_CALLBACK_AND_FOUNDATION_STORE_EXPLICIT_READER_BOUNDARY",
+      "status": "PASS",
+      "stored_bytes_after": 49,
+      "stored_bytes_before": 49,
+      "stored_data_unchanged": true,
+      "suite": "OTZStudyRemainingDefaultsOwner.027a8d05-0471-4754-827b-f393fa1e63fc"
+    }
+  ],
+  "cold_restart": "NOT_RUN",
+  "compile_returncode": 0,
+  "failed": 8,
+  "native_app": "NOT_RUN",
+  "passed": 15,
+  "source": {
+    "boundary": [
+      "Reader publication",
+      "Book category",
+      "localized status presentation"
+    ],
+    "captured_work_in_original_body": true,
+    "cold_restart": "NOT_RUN",
+    "fixture_sha256": "1fa05e940975df2ef19d006f13439810fdbd85ca30f013403660c4ad18a0de1f",
+    "generated_sha256": {
+      "CanonicalIdentity.swift": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d",
+      "OriginalCallbackControls.swift": "2bb82afb5225bf44c12cab874cb9390566399532750815f85f97f635a32a9acb",
+      "OriginalPreferences.swift": "2586e85a4c1ccca46f6a51f5a2bf9a08c4bfacb6891a20d51c3869d38acc1d7c"
+    },
+    "identity_prefix_sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d",
+    "isolated_store_seam": {
+      "inverse_exact": true,
+      "methods_changed": 0,
+      "original": "    static let shared = LibraryStudyLayoutDefaults()",
+      "original_constructor": "init(defaults:storageKey:)",
+      "replacement": "    static let shared = LibraryStudyLayoutDefaults(defaults: TestDefaultsBoundary.defaults, storageKey: TestDefaultsBoundary.storageKey)"
+    },
+    "native_app": "NOT_RUN",
+    "original_callback_sha256": {
+      "global": "758951c2dadae6fec975e3fc92adce0980809bd2250ef2470a4256f45421c0fe",
+      "restore": "d80a8bd38b5f686f69e0ab727fff65a1d0ad801339c4f11ba419a770eeaabd07"
+    },
+    "runner_sha256": "2da451591f160e4280867369123ef5a32d769495e1f30cb82ff416c28bcdd0b5",
+    "scope": "EXACT_ORIGINAL_CALLBACKS_AND_FOUNDATION_DEFAULTS_NO_RENDERED_APP_ACCEPTANCE",
+    "source_ref": "819a75c8162498146f2c60360e70a7ee627e2f84",
+    "sources": {
+      "Source/LibraryBackend/LibraryBackendModels.swift": {
+        "bytes": 32908,
+        "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+      },
+      "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift": {
+        "bytes": 10347,
+        "sha256": "d1638e667fbf32cb5393f57f3196424fb1e3df3334de60df6557592415da4ba8"
+      },
+      "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift": {
+        "bytes": 11604,
+        "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+      }
+    },
+    "swiftui_rendering": "NOT_RUN"
+  },
+  "status": "FAIL",
+  "swiftui_rendering": "NOT_RUN",
+  "total": 23
+}

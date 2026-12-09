@@ -1,0 +1,67 @@
+{
+  "at": "2026-12-09T15:12:03.761315+00:00",
+  "combined_suite_executed": false,
+  "components": [
+    {
+      "component": "mode28",
+      "fixture_sha256": "66f521109898cd4e7f7d8eab26eb8c9612c60187db366dd2c44b26804ee2fb17",
+      "inputs": [
+        {
+          "bytes": 2945,
+          "matches_previous_actual_compiled_input": true,
+          "name": "CanonicalIdentity.swift",
+          "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d"
+        },
+        {
+          "bytes": 11604,
+          "matches_previous_actual_compiled_input": true,
+          "name": "OriginalPreferences.swift",
+          "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+        },
+        {
+          "bytes": 7888,
+          "matches_previous_actual_compiled_input": true,
+          "name": "OriginalBindingControls.swift",
+          "sha256": "074e02ae9e9d53e590f149ed6549574d0cc885cbaff39aae71d53d57af0fb186"
+        }
+      ],
+      "native_rerun": false,
+      "original_projection_runner": "Tests/HQ/study-layout/study_mode_owner_controls.py",
+      "previous_actual_receipt_sha256": "b8873f7b28e93a9661d8f6dfe33d824ae48ef3f3ea5b141c8fd5717f37e015ce",
+      "projection_block_sha256": "158cd8a1096db4a6e51f5790b1a42c202ecbd2ab123d10be1481faec033e8035",
+      "runner_sha256": "7ff61f760b13d4789d52668ab727fb891562355b1dac846e45281b51f57e0b7e"
+    },
+    {
+      "component": "generic40",
+      "fixture_sha256": "d3046842d1d737b00b2c8f287095581611a0b66e5e4e12e7da58bf658956dd56",
+      "inputs": [
+        {
+          "bytes": 2945,
+          "matches_previous_actual_compiled_input": true,
+          "name": "CanonicalIdentity.swift",
+          "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d"
+        },
+        {
+          "bytes": 11604,
+          "matches_previous_actual_compiled_input": true,
+          "name": "OriginalPreferences.swift",
+          "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+        },
+        {
+          "bytes": 7616,
+          "matches_previous_actual_compiled_input": true,
+          "name": "OriginalBindingControls.swift",
+          "sha256": "1d41f69d39c77c9e04b092405ac6f8d101998abffb63104f6c09397c01d4622d"
+        }
+      ],
+      "native_rerun": false,
+      "original_projection_runner": "Tests/HQ/study-layout/study_options_owner_controls.py",
+      "previous_actual_receipt_sha256": "f0b335c19bdd57132a1bb33a7a11e873ee23c43ed1cbe88a553803a277247151",
+      "projection_block_sha256": "11310940d999dd808a4ea80fb88ab36f44f85f946c88d0f91ea8402a31735856",
+      "runner_sha256": "1bac544a06d2f9242228c76508faabb095a191084a489941ad989200f36a0a47"
+    }
+  ],
+  "native_app_acceptance": false,
+  "status": "PRIOR_EXACT_COMPILED_INPUTS_UNCHANGED",
+  "whole_controls_file_changed_outside_prior_projections": true
+}

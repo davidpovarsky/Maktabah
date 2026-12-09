@@ -1,0 +1,26 @@
+{
+  "all_executed_candidate_inputs_match_committed_objects": true,
+  "base_commit": "63ca3d4778cdd2beca8bfb29ead21b8fa1433e84",
+  "candidate_record_source_ref_meaning": "Pre-commit HEAD63ca; working candidate source bytes are explicitly hashed in SOURCE/RESULT and now matched to this immutable commit.",
+  "fixture_sha256": "d3046842d1d737b00b2c8f287095581611a0b66e5e4e12e7da58bf658956dd56",
+  "native_app_acceptance": false,
+  "runner_sha256": "1bac544a06d2f9242228c76508faabb095a191084a489941ad989200f36a0a47",
+  "source_commit": "0be60e3c06d32f7ac1f23ca53d5e880b1e43452a",
+  "source_inputs": {
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32908,
+      "git_object": "3c121c137f133fbeae5ef9548e2ad369a84273ff",
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift": {
+      "bytes": 9930,
+      "git_object": "d6f5a1c330a88fb042924535fe4b36435e46a063",
+      "sha256": "533a4a338b5e71a9eca64dd0eac58a89354befd455bf8d481f9ce4b21ebc893f"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift": {
+      "bytes": 11604,
+      "git_object": "02390145d1c8c29b23a2dde9ff1c4cd4013b937c",
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    }
+  }
+}

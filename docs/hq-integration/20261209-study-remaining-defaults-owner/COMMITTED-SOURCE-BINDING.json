@@ -1,0 +1,38 @@
+{
+  "actual_case_pair": {
+    "baseline": {
+      "failed": 8,
+      "job": "job_df3d4985b4a1",
+      "passed": 15,
+      "sha256": "67039863e418bc7ac0a6b157f01e84da360b7c6a691958ec9834f5ddbafedd30"
+    },
+    "candidate": {
+      "failed": 0,
+      "job": "job_861d3edec06d",
+      "passed": 23,
+      "sha256": "f9d642188bec401f3761d00199f6f03a443202cd6b494376baf1841a537ec728"
+    }
+  },
+  "first_release_unchanged": true,
+  "inputs_match_committed_git": true,
+  "native_app": false,
+  "parent": "819a75c8162498146f2c60360e70a7ee627e2f84",
+  "product_files": [
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift"
+  ],
+  "source": "48ec587821fd933f1bff55ce5b93991ad807a7ef",
+  "tested_files": {
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift": {
+      "bytes": 10745,
+      "sha256": "2438664fe87a6838162cef56e519ea5480461ac35151d4dde0850deb46c7b679"
+    },
+    "Tests/HQ/study-layout/StudyRemainingDefaultsOwnerControls.swift": {
+      "bytes": 13123,
+      "sha256": "1fa05e940975df2ef19d006f13439810fdbd85ca30f013403660c4ad18a0de1f"
+    },
+    "Tests/HQ/study-layout/study_remaining_defaults_owner_controls.py": {
+      "bytes": 9485,
+      "sha256": "2da451591f160e4280867369123ef5a32d769495e1f30cb82ff416c28bcdd0b5"
+    }
+  }
+}
