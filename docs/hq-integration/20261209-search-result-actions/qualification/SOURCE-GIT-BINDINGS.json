@@ -1,0 +1,58 @@
+[
+  {
+    "bytes": 14055,
+    "git": "3feda96a214104d7cec345e85f2d075f73aa718b",
+    "path": "Source/Features/Search/iOS/SearchModeView.swift",
+    "phase": "baseline",
+    "sha256": "45f2a9968b2d9ef5aafaf04d38afa84de780ad0787f4551c3cf58ae1397417fd"
+  },
+  {
+    "bytes": 43361,
+    "git": "3feda96a214104d7cec345e85f2d075f73aa718b",
+    "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+    "phase": "baseline",
+    "sha256": "5733c7392c490f68cfefd71e7e8f6409cfa412db700ea7a49bb113bec9bea0b2"
+  },
+  {
+    "bytes": 10705,
+    "git": "230408f654bbb4df1600e93986b553a953d0ba17",
+    "path": "Tests/HQ/search-result-action-ownership/SearchResultActionOwnerControls.swift",
+    "phase": "baseline",
+    "sha256": "7c867dd9bb0da289e8e15dfdc139d48b275b2bfc9b3173a9b68f3d2089c38b00"
+  },
+  {
+    "bytes": 6975,
+    "git": "230408f654bbb4df1600e93986b553a953d0ba17",
+    "path": "Tests/HQ/search-result-action-ownership/search_result_action_owner_controls.py",
+    "phase": "baseline",
+    "sha256": "88ed5b74f3561481eb7b22acf2cdde833349dd204c7336089da51576cfc291a6"
+  },
+  {
+    "bytes": 14416,
+    "git": "230408f654bbb4df1600e93986b553a953d0ba17",
+    "path": "Source/Features/Search/iOS/SearchModeView.swift",
+    "phase": "candidate",
+    "sha256": "8b4ca91dbf25503dcbef48b33ebf51c2b2e12983c3edcf09ede651c39b0a6884"
+  },
+  {
+    "bytes": 43361,
+    "git": "230408f654bbb4df1600e93986b553a953d0ba17",
+    "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+    "phase": "candidate",
+    "sha256": "5733c7392c490f68cfefd71e7e8f6409cfa412db700ea7a49bb113bec9bea0b2"
+  },
+  {
+    "bytes": 10705,
+    "git": "230408f654bbb4df1600e93986b553a953d0ba17",
+    "path": "Tests/HQ/search-result-action-ownership/SearchResultActionOwnerControls.swift",
+    "phase": "candidate",
+    "sha256": "7c867dd9bb0da289e8e15dfdc139d48b275b2bfc9b3173a9b68f3d2089c38b00"
+  },
+  {
+    "bytes": 6975,
+    "git": "230408f654bbb4df1600e93986b553a953d0ba17",
+    "path": "Tests/HQ/search-result-action-ownership/search_result_action_owner_controls.py",
+    "phase": "candidate",
+    "sha256": "88ed5b74f3561481eb7b22acf2cdde833349dd204c7336089da51576cfc291a6"
+  }
+]

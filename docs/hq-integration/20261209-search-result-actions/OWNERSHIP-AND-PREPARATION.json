@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-09T19:06:57.997572+00:00",
+  "base": "3feda96a214104d7cec345e85f2d075f73aa718b",
+  "branch": "otz/search-result-actions-05536079",
+  "current_first_source_unchanged": true,
+  "donor": "/Users/m1/builds/otz-final-release-integration-492f9042/source",
+  "files": [
+    {
+      "alternative": "Changing downstream engine methods cannot identify which published row closure initiated a callback without a new API parameter. Use the existing composition hook and original nativeContinuationGeneration getter; no parallel identity or lifecycle engine.",
+      "before_sha256": "45f2a9968b2d9ef5aafaf04d38afa84de780ad0787f4551c3cf58ae1397417fd",
+      "ownership": "UPSTREAM_OWNED_SHARED_COMPOSITION_HOOK",
+      "path": "Source/Features/Search/iOS/SearchModeView.swift",
+      "planned_delta": "Capture original session search generation once at results publication, reject retired page/book/open callbacks before original dispatch. No engine or row implementation change.",
+      "upstream_blob": "2a556caa65b0e86802ec4c5a2d69f10f89b79b50"
+    },
+    {
+      "before_sha256": "5733c7392c490f68cfefd71e7e8f6409cfa412db700ea7a49bb113bec9bea0b2",
+      "ownership": "DOWNSTREAM_OWNED",
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "planned_delta": "NONE"
+    }
+  ],
+  "fixture_inputs": {
+    "Tests/HQ/search-result-action-ownership/SearchResultActionOwnerControls.swift": {
+      "bytes": 10705,
+      "sha256": "7c867dd9bb0da289e8e15dfdc139d48b275b2bfc9b3173a9b68f3d2089c38b00"
+    },
+    "Tests/HQ/search-result-action-ownership/search_result_action_owner_controls.py": {
+      "bytes": 6975,
+      "sha256": "88ed5b74f3561481eb7b22acf2cdde833349dd204c7336089da51576cfc291a6"
+    }
+  },
+  "git_object_retention": "/Users/m1/builds/otz-integration-release-git-82e3b3e5/source/.git/objects",
+  "source": "/Users/m1/builds/otz-search-result-actions-05536079/source",
+  "source_spec": "docs/features/search/GLOBAL_SEARCH_NATIVE_LIQUID_GLASS_IMPLEMENTATION_PLAN_2026-11-15.md",
+  "status": "SOURCE_FIXTURE_PREPARED_NO_COMPILATION",
+  "task_ids": [
+    "1220546245946205",
+    "1219602829324347",
+    "1219603004720303"
+  ],
+  "tests": {
+    "executed_cases": 0,
+    "prepared_cases": 27,
+    "scope": "Exact original results mount and generation getter; real SwiftUI construction with explicit session, row, engine and navigation ports. No rendered UI, engine, database, native application acceptance."
+  },
+  "upstream": {
+    "actual_head": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "merge_base": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+    "repository": "bismillah-100/Maktabah"
+  }
+}

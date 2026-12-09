@@ -1,0 +1,32 @@
+{
+  "boundaries": [
+    "Session publication",
+    "result rows receiver",
+    "engine entry",
+    "Reader navigation"
+  ],
+  "compiled_source_sha256": "cc2896906be8fb7f37cd60450617ca5c3e3687d51f5e8901d2aa3a05845fa01b",
+  "compiler": {
+    "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7"
+  },
+  "fixture_sha256": "7c867dd9bb0da289e8e15dfdc139d48b275b2bfc9b3173a9b68f3d2089c38b00",
+  "full_application_acceptance": false,
+  "generation_getter_sha256": "a810f5e59e1f98bcc03c5ab0e3cbb95b62c65749c525bea800b0ffaa98fa8b39",
+  "mount_method_sha256": "22b1469ef111162e573db4db0c5f4c12035cdb9a5189761fd5f0189041a07083",
+  "native_framework": "SwiftUI.View construction and accessibility modifier",
+  "projection_inverse_exact": true,
+  "rendered_ui": "NOT_RUN",
+  "runner_sha256": "88ed5b74f3561481eb7b22acf2cdde833349dd204c7336089da51576cfc291a6",
+  "source_ref": "230408f654bbb4df1600e93986b553a953d0ba17",
+  "sources": {
+    "Source/Features/Search/iOS/SearchModeView.swift": {
+      "bytes": 14416,
+      "sha256": "8b4ca91dbf25503dcbef48b33ebf51c2b2e12983c3edcf09ede651c39b0a6884"
+    },
+    "Source/ZayitSearch/UnifiedSearchSessionController.swift": {
+      "bytes": 43361,
+      "sha256": "5733c7392c490f68cfefd71e7e8f6409cfa412db700ea7a49bb113bec9bea0b2"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "actual_job": {
+    "job": {
+      "created_at": 1796844291.2887614,
+      "duration_s": 1.75,
+      "error": null,
+      "exit_code": 1,
+      "finished_at": "2026-12-09T19:24:53.142411+00:00",
+      "host": "host_d9371d7904a92eba",
+      "id": "job_896673495a27",
+      "notified": {
+        "resend": null,
+        "telegram": null
+      },
+      "notify_spec": {},
+      "output": "Traceback (most recent call last):\n  File \"/Users/m1/builds/otz-search-result-actions-05536079/evidence/run_bounded_component.py\", line 104, in <module>\n    raise SystemExit(main())\n                     ^^^^^^\n  File \"/Users/m1/builds/otz-search-result-actions-05536079/evidence/run_bounded_component.py\", line 46, in main\n    raise RuntimeError(\"Another native compiler is active; preserve the held slot\")\nRuntimeError: Another native compiler is active; preserve the held slot",
+      "output_truncated": false,
+      "read": true,
+      "severity": "warning",
+      "source": "script_run@host_d9371d7904a92eba",
+      "started_at": "2026-12-09T19:24:51.393218+00:00",
+      "status": "failed",
+      "timeout_s": 180,
+      "tool": "script_run",
+      "type": "job_result"
+    },
+    "ok": true
+  },
+  "diagnosed_process": {
+    "action": "test-without-building",
+    "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+    "pid": 88902
+  },
+  "reason": "Original own controller classified the observed test-without-building executor as compiler; no Swift process was launched. Operational classification corrected; original27 fixture/runner unchanged."
+}

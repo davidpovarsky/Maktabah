@@ -1,0 +1,17 @@
+{
+  "assertions_each": 234,
+  "at": "2026-12-09T19:30:27.997268+00:00",
+  "baseline_failed": 12,
+  "baseline_passed": 15,
+  "cache_increment_bytes": 38191104,
+  "candidate_failed": 0,
+  "candidate_passed": 27,
+  "canonical_unchanged": true,
+  "cases_each": 27,
+  "compiler_slot_released": true,
+  "evidence_bytes": 607006,
+  "full_application_acceptance": false,
+  "owned_processes": [],
+  "source": "230408f654bbb4df1600e93986b553a953d0ba17",
+  "status": "TERMINAL_COMPONENT_PAIR"
+}
