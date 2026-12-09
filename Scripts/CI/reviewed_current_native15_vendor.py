@@ -74,6 +74,9 @@ def native_test_review():
 
 def verify_native_test_transition(root, source, head, gate):
     """Admit only the reviewed test API adaptation; retain the original review."""
+    if sanitizer_source_module()["active"](root, source, gate):
+        sanitizer_source_module()["verify_current_vendor"](root, source, head, gate)
+        return native_test_review()
     require, text = gate["require"], gate["text"]
     trees = [text(root, "rev-parse", revision + ":Vendor")
              for revision in (source, head)]
@@ -123,6 +126,8 @@ def verify_native_test_transition(root, source, head, gate):
 
 def observation_vendor_tree(observation, gate):
     """Authenticate the source-only transition carried to original consumers."""
+    if "sanitizer_source_transition" in observation.get("sefaria_build_source", {}):
+        return sanitizer_source_module()["observation_vendor_tree"](observation, gate)
     tree = observation.get("vendor_tree")
     transition = observation.get("native_test_api_transition")
     gate["require"](
@@ -304,6 +309,9 @@ def historical_source(root, review, gate, composed, previous, selected, overlay)
 
 @original_git_environment
 def verify_source_objects(root, source, review, gate, composed, previous, selected, overlay):
+    if sanitizer_source_module()["active"](root, source, gate):
+        return sanitizer_source_module()["verify_source_objects"](
+            root, source, review, gate, composed, previous, selected, overlay)
     require, text = gate["require"], gate["text"]
     head = text(root, "rev-parse", "HEAD")
     require(gate["source_is_ancestor"](root, SOURCE, source)
@@ -378,6 +386,8 @@ def original_application_observation(root, review, gate, selected):
 
 def sefaria_build_transition(root, source, review, gate):
     """Admit only the already reviewed gitlink and byte-identical resources."""
+    if sanitizer_source_module()["active"](root, source, gate):
+        return sanitizer_source_module()["sefaria_build_transition"](root, source, review, gate)
     require = gate["require"]
     row = next(item for item in review["transitions"] if item["path"] == SEFARIA_PATH)
     require(row["before"] == {"kind": "commit", "mode": "160000", "object": SEFARIA_BEFORE}
@@ -423,6 +433,8 @@ def sefaria_build_transition(root, source, review, gate):
 
 
 def verify_sefaria_build_transition(before, after, transition, gate):
+    if "sanitizer_source_transition" in transition:
+        return sanitizer_source_module()["verify_build_transition"](before, after, transition, gate)
     gate["require"](set(transition) == {
                 "field", "before", "after", "review", "resource_proof", "resources"}
             and transition["field"] == "sefaria_gitlink"
@@ -480,6 +492,7 @@ def application_transition(root, source, reference, gate, composed, previous, se
                 "Scripts/CI/original-expo-pod-projection.rb",
                 "Scripts/CI/prepared_native_host_source.py",
                 "Scripts/CI/prepare-system-phase-source.py", SEFARIA_PREPARER,
+                *sanitizer_source_module()["profile_input_paths"](root, source, gate),
                 SEFARIA_PREPARER_INPUTS, SEFARIA_RESOURCE_PROOF]))}
 
 
@@ -590,3 +603,7 @@ def verify_build_inputs(before, after, review, gate, system, selected):
         "application_contract": SELECTION, "review_manifest": REVIEW_PATH,
         "review_sha256": REVIEW_SHA256, "preserved_overlay_review":
             review["historical_overlay_source"]["review"]}}
+
+
+def sanitizer_source_module():
+    return runpy.run_path(str(Path(__file__).with_name("reviewed_sefaria_sanitizer.py")))

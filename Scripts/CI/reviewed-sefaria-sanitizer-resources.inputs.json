@@ -1,0 +1,86 @@
+{
+  "after": "1e7db4c9ce517c89fbae294c4ce299b9822f2bdc",
+  "all_seven_original_bytes_preserved": true,
+  "before": "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f",
+  "native_acceptance": false,
+  "observed_at": "2026-12-09T17:46:13.937609+00:00",
+  "original_route": "https://raw.githubusercontent.com/Sefaria/Sefaria-Mobile/<gitlink>/<path>",
+  "resources": [
+    {
+      "bytes": 1651059,
+      "git_after_object": "9818232b49c592f2e9cae6defc31fc86aef0ebd9",
+      "git_before_object": "9818232b49c592f2e9cae6defc31fc86aef0ebd9",
+      "http_status": 200,
+      "path": "ios/sources/calendar.json",
+      "same_original_resource": true,
+      "sha256": "9613a13f8ce57d20bb1b5b480dc93acca4b354956e30ac0056d617c997025ca7",
+      "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Mobile/1e7db4c9ce517c89fbae294c4ce299b9822f2bdc/ios/sources/calendar.json"
+    },
+    {
+      "bytes": 16121,
+      "git_after_object": "ff1c9eb1b84b90d90b33c607baf1a06653fbcb93",
+      "git_before_object": "ff1c9eb1b84b90d90b33c607baf1a06653fbcb93",
+      "http_status": 200,
+      "path": "ios/sources/hebrew_categories.json",
+      "same_original_resource": true,
+      "sha256": "f3dd97c47a9a4dadb9d2b29d1cceeeb26d25b56b36dbf7518a1b40faaa008f1d",
+      "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Mobile/1e7db4c9ce517c89fbae294c4ce299b9822f2bdc/ios/sources/hebrew_categories.json"
+    },
+    {
+      "bytes": 238990,
+      "git_after_object": "8737a324007170bf0ffcc5cd8e339f3a67cafe27",
+      "git_before_object": "8737a324007170bf0ffcc5cd8e339f3a67cafe27",
+      "http_status": 200,
+      "path": "ios/sources/packages.json",
+      "same_original_resource": true,
+      "sha256": "3c472a17c8716929c6e0b941f6e2916ae798493a0f29719fd6ff47e7f5ddeaba",
+      "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Mobile/1e7db4c9ce517c89fbae294c4ce299b9822f2bdc/ios/sources/packages.json"
+    },
+    {
+      "bytes": 52354,
+      "git_after_object": "07d1b2edfbbfcf73c8cb229ebde4c46edc22ff53",
+      "git_before_object": "07d1b2edfbbfcf73c8cb229ebde4c46edc22ff53",
+      "http_status": 200,
+      "path": "ios/sources/people.json",
+      "same_original_resource": true,
+      "sha256": "b9befdeea0c67a0a519e49e8ca108f16ab46843a238c667db665bf6095c930c4",
+      "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Mobile/1e7db4c9ce517c89fbae294c4ce299b9822f2bdc/ios/sources/people.json"
+    },
+    {
+      "bytes": 829599,
+      "git_after_object": "7a69f54cd0820300e5bf99739895feccf66a1068",
+      "git_before_object": "7a69f54cd0820300e5bf99739895feccf66a1068",
+      "http_status": 200,
+      "path": "ios/sources/search_toc.json",
+      "same_original_resource": true,
+      "sha256": "6d90cc6d333333f8f6bd6aeda723a3b3fb8a2733d6b3b518baa808a86c058c05",
+      "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Mobile/1e7db4c9ce517c89fbae294c4ce299b9822f2bdc/ios/sources/search_toc.json"
+    },
+    {
+      "bytes": 4172545,
+      "git_after_object": "85a05523b209b15e334cf2a94f50d1dbd31e4f71",
+      "git_before_object": "85a05523b209b15e334cf2a94f50d1dbd31e4f71",
+      "http_status": 200,
+      "path": "ios/sources/toc.json",
+      "same_original_resource": true,
+      "sha256": "0622b6567fd9e5d1950315007abd9d0e93f8716a9f8c92431b44116eb3a8a963",
+      "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Mobile/1e7db4c9ce517c89fbae294c4ce299b9822f2bdc/ios/sources/toc.json"
+    },
+    {
+      "bytes": 1810962,
+      "git_after_object": "8c50c8dc30b2fb96127e881891ed3f5f47403fa7",
+      "git_before_object": "8c50c8dc30b2fb96127e881891ed3f5f47403fa7",
+      "http_status": 200,
+      "path": "ios/sources/topic_toc.json",
+      "same_original_resource": true,
+      "sha256": "282603e38c227de9c345c215193de2849ecf66d40c17cf874a63ac068f1a225c",
+      "url": "https://raw.githubusercontent.com/Sefaria/Sefaria-Mobile/1e7db4c9ce517c89fbae294c4ce299b9822f2bdc/ios/sources/topic_toc.json"
+    }
+  ],
+  "schema": "otzaria.original-sefaria-sanitizer-resources/1",
+  "source_changes": [
+    "package-lock.json",
+    "package.json",
+    "verification/sanitize-html-compat.cjs"
+  ]
+}
