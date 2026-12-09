@@ -1,9 +1,9 @@
 {
   "admission": {
     "bytes": 2183041,
-    "canonical_sha256": "af66ab69630f59e32ada72b132cdd335f8e0d49dc1fe90e99be67750ba8a8d86",
+    "canonical_sha256": "3404efcb433e96b027e4a0c56448baecee9579843426c5d0d049589ad83be72f",
     "path": "Scripts/CI/original-editor-split-release-device-917570b6.inputs.json",
-    "sha256": "aa36da5942113f847d7675580b489f5ad0fb77a6961979cb17707ee0445989f5"
+    "sha256": "939e8cf33a79a9f99c522a3c9cdc2fb922be8bd83bc20d5e0f55e21c20a63441"
   },
   "app_acceptance": false,
   "application_consumer_helper_sha256": "94ac52a14fec16939cbf14cb691a83b95d3fecbf48404da42c98e9dcbdb7fe4b",
@@ -95,7 +95,7 @@
   "scope": "EXACT_LOCAL_RELEASE_APPLICATION_COHORT_ONLY_NO_APP_ACCEPTANCE",
   "source_contract": {
     "path": "Scripts/CI/original-editor-hanlin-application-source-split-release-device-917570b6.inputs.json",
-    "sha256": "61d76e92eac9c95c35237f67d9f75c0c9f0cfb7c44d4d7b6043620d19e81d296"
+    "sha256": "3367621ea9412e863634456e887e577c0bd3647cf01cb4f5374a72d919f01702"
   },
   "variant": "release-device"
 }

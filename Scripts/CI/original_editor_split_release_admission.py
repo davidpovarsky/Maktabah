@@ -15,7 +15,7 @@ import original_editor_split_admission as split
 
 SOURCE = split.SOURCE
 PROFILE_PATH = Path(__file__).with_name('original-editor-split-release-917570b6.provenance.json')
-PROFILE_SHA256 = '5a8f598ede88849cd2797ef3a86349434726a1e59946725cb87524cda3608720'
+PROFILE_SHA256 = '66a1401f1c7c7271fe547c83b5ab59a2c56e0ba1bf60b31a510406ff98d2927f'
 SCHEMA = 'otzaria.original-editor.split-release-provenance/1'
 POSTBUILD_SCHEMA = 'otzaria.original-editor.release-device-postbuild-execution/1'
 SIMULATOR_POSTBUILD_SCHEMA = 'otzaria.original-editor.release-simulator-postbuild-execution/1'
