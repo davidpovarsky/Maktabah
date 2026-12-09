@@ -35,6 +35,43 @@ class RetryBoundaryTests(unittest.TestCase):
             "final_product_source": {"sha256": "e" * 64}, "hanlin_gitlink": "f" * 40,
             "artifacts": [{"id": 1, "sha256": "1" * 64}]}
 
+    def test_retry_recomputes_privacy_witness_instead_of_copying_old_record(self):
+        # The actual source verifier appends a fresh privacy witness after
+        # authenticating original dependency declarations. Retrying with the
+        # prior witness copied produced two byte-identical report rows.
+        with tempfile.TemporaryDirectory(prefix="otz-privacy-retry-control-") as name:
+            root = Path(name).resolve()
+            out = root / R.EVIDENCE
+            out.mkdir(parents=True)
+            preserved = root / "build/retained-evidence"
+            preserved.mkdir(parents=True)
+            baseline = b"original CocoaPods project"
+            (preserved / "generated-Maktabah-project.pbxproj").write_bytes(baseline)
+            generation = b'{"targets": []}'
+            (preserved / "generated-expo-provider-generation.json").write_bytes(generation)
+            (out / "generated-expo-provider-generation.json").write_bytes(generation)
+            project = root / "Maktabah.xcodeproj/project.pbxproj"
+            project.parent.mkdir()
+            project.write_bytes(b"prior SDK-generated project")
+            witness = {"path": "Source/PrivacyInfo.xcprivacy", "origin": "original fixture"}
+            prior = {"native_context": {"generated_project_sha256": "a" * 64},
+                     "generated_configuration": [witness],
+                     "prepared_native_host_source": {"outputs": {
+                         "Maktabah.xcodeproj/project.pbxproj": {
+                             "sha256": hashlib.sha256(baseline).hexdigest()}}},
+                     "embedded_bundle_build": {}, "checkout_sha": "b" * 40,
+                     "status": "FAILED"}
+            value = {"prior_evidence": "build/retained-evidence", "prior_build": {}}
+            report = {"checkout_sha": "c" * 40}
+            with mock.patch.object(R, "inspect", return_value=(value, prior, False)):
+                R.admit(root, "build/capture.json", "d" * 64, {}, report, out, "original-admission")
+            self.assertNotIn("generated_configuration", report)
+            self.assertEqual(prior["generated_configuration"], [witness])
+            self.assertEqual(project.read_bytes(), baseline)
+            self.assertEqual(report["native_context"]["generated_project_sha256"],
+                             hashlib.sha256(baseline).hexdigest())
+            self.assertFalse(report["prepared_compiler_retry"]["prior_app_build_accepted"])
+
     def test_accepts_only_completed_preparation_with_actual_compiler_failure(self):
         self.assertEqual(R.failed_compilation(self.prior()), self.prior()["commands"][-1])
         for field, value in (("status", "SIMULATOR_BUILD_FOR_REAL_UI_PASS"),
