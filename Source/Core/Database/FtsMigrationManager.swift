@@ -339,11 +339,10 @@ final class FtsMigrationManager {
             schemaName: "archive_db"
         ).filter { $0.hasPrefix("b") && Int($0.dropFirst()) != nil }
 
-        try? Self.exec(db, "DROP TABLE IF EXISTS archive_index;")
-        try? Self.exec(db, "DROP TABLE IF EXISTS archive_fts;")
-
         try Self.exec(db, SQL.beginTx)
         do {
+            try Self.exec(db, "DROP TABLE IF EXISTS archive_index;")
+            try Self.exec(db, "DROP TABLE IF EXISTS archive_fts;")
             try ArchiveDatabaseTools.createUnifiedFTS(db: db, ftsSchema: "main")
             try await buildFtsForTables(tables, ftsDb: db, archiveId: archiveId)
             Self.dropLegacyTables(db: db)
@@ -701,7 +700,7 @@ final class FtsMigrationManager {
             let tempURL = URL(fileURLWithPath: tempPath)
             let origURL = URL(fileURLWithPath: originalPath)
             if fm.fileExists(atPath: originalPath) {
-                _ = try fm.replaceItemAt(origURL, withItemAt: tempURL)
+                _ = try fm.replaceItemAt(origURL, withItemAt: tempURL, options: .usingNewMetadataOnly)
             } else {
                 try fm.moveItem(at: tempURL, to: origURL)
             }
