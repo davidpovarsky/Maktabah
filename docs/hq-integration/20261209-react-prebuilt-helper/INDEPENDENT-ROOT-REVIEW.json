@@ -1,0 +1,27 @@
+{
+  "schema": "otz-independent-source-review/1",
+  "reviewer": "/root",
+  "conversation_id": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "result": "ACCEPTED_FOR_FIRST_RELEASE_SOURCE_INTAKE",
+  "base": "addc3826ea3087b3b31c01644bb746de52bb8baf",
+  "helper_sha256": "68467a79b22a5b36e23b8499ac2b93c1ebf595739aa6bbb2650f5bb79df68d06",
+  "test_sha256": "7d83fe58bd36628dd0e86cbac2c9b42545e148541cd16db1028c87bbca5e6033",
+  "receipt_sha256": "bf374882909e8ce89d5c189d28bea502bc232f1c6f9d00e31f91a259245ed852",
+  "evidence_job": "job_721b86cf171f",
+  "observed": [
+    "Original unchanged helper failure reproduced on copied original Pods graph",
+    "25 actual Xcodeproj graph controls and 10 original transform controls passed",
+    "Full helper diff and full control implementation independently read; no blocking finding",
+    "Original immutable Vendor descriptor725f0fb2 retained",
+    "Declared original React-Core dependency/header intent retained; exact original aggregate/provider chain, copy phase, local specs and both original RCTUtils.h slice hashes proven before additive framework search path",
+    "Original source/provenance, failed-input rejection, receipt revalidation and extension API checks retained"
+  ],
+  "conditions": [
+    "Published immutable commit must contain exact reviewed helper/test bytes",
+    "Sole Product carrier writer regenerates existing six metadata and source validation and verifies unchanged119 protected patch bytes",
+    "Full original native UI/Study, Archive/signature/IPA and actual ASC VALID/internal group acceptance remain required"
+  ],
+  "native_app_compilation": false,
+  "native_acceptance": false,
+  "reviewed_at": "2026-12-09T13:28:31.227382+00:00"
+}
