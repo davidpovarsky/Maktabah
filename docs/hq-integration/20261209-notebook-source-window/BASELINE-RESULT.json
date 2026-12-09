@@ -1,0 +1,491 @@
+{
+  "baseline_ref": "ade5cd5b69dd2b074725a6c83d0a83f5b27b996d",
+  "commands": [
+    {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "--version"
+      ],
+      "duration_seconds": 0.11712737497873604,
+      "name": "toolchain",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/module-cache",
+        "-emit-library",
+        "-emit-module",
+        "-module-name",
+        "PinkhaAnyEngine",
+        "-emit-module-path",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules/PinkhaAnyEngine.swiftmodule",
+        "-I",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-L",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-o",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules/libPinkhaAnyEngine.dylib",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/fixture-ports/Engine.swift"
+      ],
+      "duration_seconds": 1.494368082843721,
+      "name": "PinkhaAnyEngine",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/module-cache",
+        "-emit-library",
+        "-emit-module",
+        "-module-name",
+        "PinkhaAnyHost",
+        "-emit-module-path",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules/PinkhaAnyHost.swiftmodule",
+        "-I",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-L",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-o",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules/libPinkhaAnyHost.dylib",
+        "-lPinkhaAnyEngine",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/fixture-ports/Host.swift"
+      ],
+      "duration_seconds": 0.43396249995566905,
+      "name": "PinkhaAnyHost",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/module-cache",
+        "-emit-library",
+        "-emit-module",
+        "-module-name",
+        "PinkhaAnyUI",
+        "-emit-module-path",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules/PinkhaAnyUI.swiftmodule",
+        "-I",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-L",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-o",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules/libPinkhaAnyUI.dylib",
+        "-lPinkhaAnyHost",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/docs/hq-integration/20261209-notebook-scoped-borrow/inputs/AnyUIPresentationLifetime.swift"
+      ],
+      "duration_seconds": 0.3512124998960644,
+      "name": "PinkhaAnyUI",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/module-cache",
+        "-emit-library",
+        "-emit-module",
+        "-module-name",
+        "PinkhaAnyNative",
+        "-emit-module-path",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules/PinkhaAnyNative.swiftmodule",
+        "-I",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-L",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-o",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules/libPinkhaAnyNative.dylib",
+        "-lPinkhaAnyEngine",
+        "-lPinkhaAnyHost",
+        "-lPinkhaAnyUI",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/docs/hq-integration/20261209-notebook-scoped-borrow/inputs/AnyNativeManagedWorkspace.swift",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/fixture-ports/Native.swift"
+      ],
+      "duration_seconds": 0.5926600419916213,
+      "name": "PinkhaAnyNative",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/module-cache",
+        "-emit-library",
+        "-emit-module",
+        "-module-name",
+        "UnifiedDocumentsSDK",
+        "-emit-module-path",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules/UnifiedDocumentsSDK.swiftmodule",
+        "-I",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-L",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-o",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules/libUnifiedDocumentsSDK.dylib",
+        "-lPinkhaAnyHost",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/fixture-ports/Unified.swift"
+      ],
+      "duration_seconds": 0.3765824169386178,
+      "name": "UnifiedDocumentsSDK",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/module-cache",
+        "-emit-library",
+        "-emit-module",
+        "-module-name",
+        "NotebookKit",
+        "-emit-module-path",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules/NotebookKit.swiftmodule",
+        "-I",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-L",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-o",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules/libNotebookKit.dylib",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/docs/hq-integration/20261209-notebook-scoped-borrow/inputs/NotebookEditorStorage.swift",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/fixture-ports/Notebook.swift"
+      ],
+      "duration_seconds": 0.5475155839230865,
+      "name": "NotebookKit",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/module-cache",
+        "-emit-library",
+        "-emit-module",
+        "-module-name",
+        "NotebookUnifiedDocuments",
+        "-emit-module-path",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules/NotebookUnifiedDocuments.swiftmodule",
+        "-I",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-L",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-o",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules/libNotebookUnifiedDocuments.dylib",
+        "-lNotebookKit",
+        "-lUnifiedDocumentsSDK",
+        "-lPinkhaAnyHost",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/fixture-ports/NotebookUnified.swift"
+      ],
+      "duration_seconds": 0.36420841701328754,
+      "name": "NotebookUnifiedDocuments",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "xcrun",
+        "swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/module-cache",
+        "-I",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-L",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/modules",
+        "-lPinkhaAnyEngine",
+        "-lPinkhaAnyHost",
+        "-lPinkhaAnyUI",
+        "-lPinkhaAnyNative",
+        "-lUnifiedDocumentsSDK",
+        "-lNotebookKit",
+        "-lNotebookUnifiedDocuments",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/original-source/OtzariaNotebookUnifiedDocuments.swift",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/original-source/StudyWorkspaceMappingOwnership.swift",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/fixture-ports/MappingDependencies.swift",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/fixture-ports/Ledger.swift",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/fixture-ports/Controls.swift",
+        "-o",
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/controls"
+      ],
+      "duration_seconds": 1.6250334579963237,
+      "name": "compile-controls",
+      "returncode": 0
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/baseline/controls"
+      ],
+      "duration_seconds": 1.2028077500872314,
+      "name": "run-controls",
+      "returncode": 1
+    }
+  ],
+  "finished_at": "2026-12-09T14:49:03.265810+00:00",
+  "inputs_unchanged": true,
+  "mode": "baseline",
+  "mounted_ui_acceptance": "NOT_RUN",
+  "native_app_acceptance": "NOT_RUN",
+  "observations": {
+    "assertions": 109,
+    "cases": [
+      {
+        "assertions": 8,
+        "name": "exact read-only original value and explicit scope",
+        "status": "PASS"
+      },
+      {
+        "assertions": 5,
+        "name": "each reload re-enters original journal borrow",
+        "status": "PASS"
+      },
+      {
+        "assertions": 3,
+        "name": "writes and creation denied before original dispatch",
+        "status": "PASS"
+      },
+      {
+        "assertions": 2,
+        "name": "exact document ID rejects alternate spelling",
+        "status": "PASS"
+      },
+      {
+        "assertions": 2,
+        "name": "wrong native account refused",
+        "status": "PASS"
+      },
+      {
+        "assertions": 2,
+        "name": "wrong native Space refused",
+        "status": "PASS"
+      },
+      {
+        "assertions": 2,
+        "name": "logical annotation identity checked before workspace",
+        "status": "PASS"
+      },
+      {
+        "assertions": 2,
+        "name": "missing preparation is not an admission",
+        "status": "PASS"
+      },
+      {
+        "assertions": 2,
+        "name": "retained head changes during original workspace await",
+        "status": "PASS"
+      },
+      {
+        "assertions": 2,
+        "name": "source owner changes during workspace await",
+        "status": "PASS"
+      },
+      {
+        "assertions": 4,
+        "name": "retired review cannot use retained raw session",
+        "status": "PASS"
+      },
+      {
+        "assertions": 3,
+        "name": "native revoke clears session synchronously",
+        "status": "PASS"
+      },
+      {
+        "assertions": 6,
+        "name": "caller cancellation waits original noncooperative read",
+        "status": "PASS"
+      },
+      {
+        "assertions": 6,
+        "name": "native drain joins held review without a callback cycle",
+        "status": "PASS"
+      },
+      {
+        "assertions": 7,
+        "name": "explicit close joins only its pending reload",
+        "status": "PASS"
+      },
+      {
+        "assertions": 5,
+        "name": "head race rejects late result",
+        "status": "PASS"
+      },
+      {
+        "assertions": 4,
+        "name": "preparation receipt race rejects late result",
+        "status": "PASS"
+      },
+      {
+        "assertions": 4,
+        "name": "source retirement rejects late result",
+        "status": "PASS"
+      },
+      {
+        "assertions": 4,
+        "name": "unexpected write capability never becomes a review",
+        "status": "PASS"
+      },
+      {
+        "assertions": 3,
+        "name": "foreign returned document never becomes a review",
+        "status": "PASS"
+      },
+      {
+        "assertions": 6,
+        "name": "failed read releases borrower and permits a fresh review",
+        "status": "PASS"
+      },
+      {
+        "assertions": 4,
+        "name": "independent reviews do not retire each other",
+        "status": "PASS"
+      },
+      {
+        "assertions": 2,
+        "name": "invalid original owner refuses before native selection",
+        "status": "PASS"
+      },
+      {
+        "assertions": 1,
+        "error": "old source concealed synchronously before replacement publication",
+        "name": "mapping invalidation clears published review before replacement",
+        "status": "FAIL"
+      },
+      {
+        "assertions": 1,
+        "error": "closed original window clears review",
+        "name": "window owner retirement clears published review synchronously",
+        "status": "FAIL"
+      },
+      {
+        "assertions": 3,
+        "error": "review cancellation reaches original outstanding read",
+        "name": "mapping invalidation cancels its pending original borrow",
+        "status": "FAIL"
+      },
+      {
+        "assertions": 2,
+        "name": "old source epoch cannot cross native workspace suspension",
+        "status": "PASS"
+      },
+      {
+        "assertions": 0,
+        "error": "native mapping coverage required: unexpectedly succeeded",
+        "name": "store-only mapping cannot authorize original review presentation",
+        "status": "FAIL"
+      },
+      {
+        "assertions": 0,
+        "error": "exact host profile required: unexpectedly succeeded",
+        "name": "foreign host profile cannot mount ledger document",
+        "status": "FAIL"
+      },
+      {
+        "assertions": 2,
+        "name": "already unavailable window fails before native request",
+        "status": "PASS"
+      },
+      {
+        "assertions": 4,
+        "name": "explicit review close preserves original window source",
+        "status": "PASS"
+      },
+      {
+        "assertions": 4,
+        "name": "mapping subscription does not retain released review",
+        "status": "PASS"
+      },
+      {
+        "assertions": 1,
+        "name": "unrelated window mapping cannot revoke original review",
+        "status": "PASS"
+      },
+      {
+        "assertions": 2,
+        "error": "source refusal removes published session",
+        "name": "original owner refusal clears previously published review",
+        "status": "FAIL"
+      },
+      {
+        "assertions": 1,
+        "error": "same original mapping retires both presentations",
+        "name": "source invalidation retires every review in its original window",
+        "status": "FAIL"
+      }
+    ],
+    "fail": 7,
+    "native_app_acceptance": "NOT_RUN",
+    "pass": 28,
+    "scope": "original-owner-and-host-component-with-explicit-boundary-ports",
+    "sdk_artifact_acceptance": "NOT_RUN"
+  },
+  "original_mapping_sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25",
+  "product_sha256": "fdae4e86f12df8e87eedbee507a6e18d88aa676b0d02b8e225a921b981d4da31",
+  "scope": "UNMOUNTED_SOURCE_WINDOW_COMPONENT_WITH_EXPLICIT_BOUNDARY_PORTS",
+  "sdk_artifact_acceptance": "NOT_RUN",
+  "shared_authority_acceptance": "NOT_RUN",
+  "started_at": "2026-12-09T14:48:56.158916+00:00",
+  "status": "BASELINE_REPRODUCED"
+}

@@ -1,0 +1,737 @@
+{
+  "PAIR.json": {
+    "bytes": 710,
+    "mode": 420,
+    "sha256": "7f96e3dfbc87e7cc1b19bfbf411fc35226bf0bd2039b417bb3a0644d0872f91d"
+  },
+  "PREFLIGHT.json": {
+    "bytes": 103,
+    "mode": 420,
+    "sha256": "b2c66717fbeba7bf00e2c80086aa1729eb81f6712797731b1f3702b40ca230ae"
+  },
+  "PUBLISHED.json": {
+    "bytes": 795,
+    "mode": 420,
+    "sha256": "becedb5d2cef39c1a57a14926f96b7defeb47a6f6f3feab46378ca055575770d"
+  },
+  "SOURCE-COMMIT.json": {
+    "bytes": 541,
+    "mode": 420,
+    "sha256": "66a1ea746a81080a307b2e5475367c764e0a9abde816d81e4b244cb3e269dc8f"
+  },
+  "baseline.controller.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline.controller.stdout.log": {
+    "bytes": 195,
+    "mode": 420,
+    "sha256": "e7593d1f4483f897a51ea99da0860323a26dd24ea490dad8792bdd4de141f20a"
+  },
+  "baseline/INPUTS.json": {
+    "bytes": 3600,
+    "mode": 420,
+    "sha256": "f6807385fc766f3102dff8c897581de03c9b8bab63ad45e65c53a7b181ba868b"
+  },
+  "baseline/NotebookKit.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/NotebookKit.stdout.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/NotebookUnifiedDocuments.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/NotebookUnifiedDocuments.stdout.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/PinkhaAnyEngine.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/PinkhaAnyEngine.stdout.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/PinkhaAnyHost.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/PinkhaAnyHost.stdout.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/PinkhaAnyNative.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/PinkhaAnyNative.stdout.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/PinkhaAnyUI.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/PinkhaAnyUI.stdout.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/RESULT.json": {
+    "bytes": 18474,
+    "mode": 420,
+    "sha256": "ba1b250758896c9601d4cad5cf88c83f90dedaf6b38bf9b0250d75bbc27f9d11"
+  },
+  "baseline/UnifiedDocumentsSDK.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/UnifiedDocumentsSDK.stdout.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/compile-controls.stderr.log": {
+    "bytes": 942,
+    "mode": 420,
+    "sha256": "a0474a4fdd649e55a14a44a06baaea04273ea229a6c667f29fbd54ae3f6a8a51"
+  },
+  "baseline/compile-controls.stdout.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/controls": {
+    "bytes": 753496,
+    "mode": 493,
+    "sha256": "cb5ac1fba190e2cdcd91acd2ea6e7e06803ebe26926bbfcb407680bcdc4988b9"
+  },
+  "baseline/fixture-ports/Controls.swift": {
+    "bytes": 25351,
+    "mode": 420,
+    "sha256": "e0516c9392596788c4b6522bcb019c5172212290fc3052c639444359dbb8f010"
+  },
+  "baseline/fixture-ports/Engine.swift": {
+    "bytes": 136,
+    "mode": 420,
+    "sha256": "c04e31ec7bbb2256b541b582193827675011b2e90b04deeb13fd1f690beddac7"
+  },
+  "baseline/fixture-ports/Host.swift": {
+    "bytes": 5894,
+    "mode": 420,
+    "sha256": "49bc826cfbd9dee212419204a31f63691a0227de9f1872ed3e18563a5bbfa542"
+  },
+  "baseline/fixture-ports/Ledger.swift": {
+    "bytes": 1679,
+    "mode": 420,
+    "sha256": "3affe76545426c54abbb862031036f7a0c2b86a29dac2c431847be92c38af152"
+  },
+  "baseline/fixture-ports/MappingDependencies.swift": {
+    "bytes": 1101,
+    "mode": 420,
+    "sha256": "c3151a1a66ef6bf5e5a1cb3e50d4773675ad7dd186ff04ac5434184ea5362250"
+  },
+  "baseline/fixture-ports/Native.swift": {
+    "bytes": 3203,
+    "mode": 420,
+    "sha256": "3b1c8b5f940bea5f02da87620c9ec6ee1bce80eccbee3bc095631bd82d648133"
+  },
+  "baseline/fixture-ports/Notebook.swift": {
+    "bytes": 1403,
+    "mode": 420,
+    "sha256": "ff4af41eddb258ab353348b76b719ffec0984ab82bfa910999ca66eae4dc3379"
+  },
+  "baseline/fixture-ports/NotebookUnified.swift": {
+    "bytes": 2318,
+    "mode": 420,
+    "sha256": "0ca668fbef092b13d4316117791707acc6f004236991edf83efaeaa7b9b2817c"
+  },
+  "baseline/fixture-ports/Unified.swift": {
+    "bytes": 1877,
+    "mode": 420,
+    "sha256": "96f4e9e08d9ee4f556c77ad186835d0706d8f8ee13966d3150a7ca68c24a6b80"
+  },
+  "baseline/modules/NotebookKit.abi.json": {
+    "bytes": 149,
+    "mode": 420,
+    "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+  },
+  "baseline/modules/NotebookKit.swiftdoc": {
+    "bytes": 5448,
+    "mode": 420,
+    "sha256": "2043aa9c04f39995389f3669b83458e10ff95d7276542ebc68b525a0f2dfc701"
+  },
+  "baseline/modules/NotebookKit.swiftmodule": {
+    "bytes": 84152,
+    "mode": 420,
+    "sha256": "0181a27d4457e0377b86e810603594213f887f161a212f3b00218c06d934a5a5"
+  },
+  "baseline/modules/NotebookKit.swiftsourceinfo": {
+    "bytes": 14248,
+    "mode": 420,
+    "sha256": "1e84e3e7f6bb0481b9e732725a0ddb27608f7d1c5b3fdf39a72d7a90294ef0b5"
+  },
+  "baseline/modules/NotebookUnifiedDocuments.abi.json": {
+    "bytes": 149,
+    "mode": 420,
+    "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+  },
+  "baseline/modules/NotebookUnifiedDocuments.swiftdoc": {
+    "bytes": 408,
+    "mode": 420,
+    "sha256": "ee086253bbbb85733d1a506a9a4c67122734e6d34383f0d3ea661842e161a61c"
+  },
+  "baseline/modules/NotebookUnifiedDocuments.swiftmodule": {
+    "bytes": 36388,
+    "mode": 420,
+    "sha256": "e0aef878cafe112a7d174d8249ab9d59cfe6707654598ea3cb3b8a7f029b8193"
+  },
+  "baseline/modules/NotebookUnifiedDocuments.swiftsourceinfo": {
+    "bytes": 2788,
+    "mode": 420,
+    "sha256": "c9a529978d7c93e069aeba95b213d79af81e90ff8d10bbd2033b3a63ee543514"
+  },
+  "baseline/modules/PinkhaAnyEngine.abi.json": {
+    "bytes": 149,
+    "mode": 420,
+    "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+  },
+  "baseline/modules/PinkhaAnyEngine.swiftdoc": {
+    "bytes": 400,
+    "mode": 420,
+    "sha256": "d74e6b9975cfd9424f46d1bd71a6eab40237df32a53bd822a7acaf3caa04b228"
+  },
+  "baseline/modules/PinkhaAnyEngine.swiftmodule": {
+    "bytes": 22636,
+    "mode": 420,
+    "sha256": "fce5376fda2326ce40d33d39885ba674ee5df3cb5a45c21529f2dad0073d3acd"
+  },
+  "baseline/modules/PinkhaAnyEngine.swiftsourceinfo": {
+    "bytes": 1340,
+    "mode": 420,
+    "sha256": "1a1dd937ef52a17efae173243cc3a1854b13c6a89261d2b253cd2591fc9b799d"
+  },
+  "baseline/modules/PinkhaAnyHost.abi.json": {
+    "bytes": 149,
+    "mode": 420,
+    "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+  },
+  "baseline/modules/PinkhaAnyHost.swiftdoc": {
+    "bytes": 400,
+    "mode": 420,
+    "sha256": "870ff55c3078919cacca31c9937c4b1819afcb979d2f4d4f3230c320201808dc"
+  },
+  "baseline/modules/PinkhaAnyHost.swiftmodule": {
+    "bytes": 72612,
+    "mode": 420,
+    "sha256": "6b223f1d28ca37a6a3df9642511d4896eba8619fd87f1e9fa35399d71d36199d"
+  },
+  "baseline/modules/PinkhaAnyHost.swiftsourceinfo": {
+    "bytes": 13276,
+    "mode": 420,
+    "sha256": "584fbdde74ea00f396af686c2f5d494da1a012121eed610ae6fe5ad0927e5e0b"
+  },
+  "baseline/modules/PinkhaAnyNative.abi.json": {
+    "bytes": 149,
+    "mode": 420,
+    "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+  },
+  "baseline/modules/PinkhaAnyNative.swiftdoc": {
+    "bytes": 5284,
+    "mode": 420,
+    "sha256": "52118364551c312fcc805a8d14129e823be5cbae356eb53083dbd1db143f8435"
+  },
+  "baseline/modules/PinkhaAnyNative.swiftmodule": {
+    "bytes": 47600,
+    "mode": 420,
+    "sha256": "9edb3e25c160a0f8f68dcf628ef2d23fecdc8c5dc96ce1ffcc689fa60c1455d3"
+  },
+  "baseline/modules/PinkhaAnyNative.swiftsourceinfo": {
+    "bytes": 10120,
+    "mode": 420,
+    "sha256": "f9d28f04ccb23723863100c3d8cbf6e930be5f2bf06a4d7695bfe77912ccee1c"
+  },
+  "baseline/modules/PinkhaAnyUI.abi.json": {
+    "bytes": 149,
+    "mode": 420,
+    "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+  },
+  "baseline/modules/PinkhaAnyUI.swiftdoc": {
+    "bytes": 824,
+    "mode": 420,
+    "sha256": "64071ad2c913d4c60b721b53d62a952eb40cb26649be32c3b2664d3b60388ea8"
+  },
+  "baseline/modules/PinkhaAnyUI.swiftmodule": {
+    "bytes": 25704,
+    "mode": 420,
+    "sha256": "3c6f71e3e369d8e2ccefcbc32383a653a059f2627eea0cb17116f5485a3e3622"
+  },
+  "baseline/modules/PinkhaAnyUI.swiftsourceinfo": {
+    "bytes": 2372,
+    "mode": 420,
+    "sha256": "3532f81543fefd80ca4cd9e49c57af6a38185ff21af588daae7b2908ac2d71c4"
+  },
+  "baseline/modules/UnifiedDocumentsSDK.abi.json": {
+    "bytes": 149,
+    "mode": 420,
+    "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+  },
+  "baseline/modules/UnifiedDocumentsSDK.swiftdoc": {
+    "bytes": 404,
+    "mode": 420,
+    "sha256": "b25aaaa70015bab19a072f3045ccf6c26c9942a8a0a6e3e9bc0e1965606ce8a2"
+  },
+  "baseline/modules/UnifiedDocumentsSDK.swiftmodule": {
+    "bytes": 31584,
+    "mode": 420,
+    "sha256": "caab90c84eb295dc97b009378a259b882134424e54600b71b0faf4143f455ede"
+  },
+  "baseline/modules/UnifiedDocumentsSDK.swiftsourceinfo": {
+    "bytes": 4444,
+    "mode": 420,
+    "sha256": "e69cb90886f378819a159750a14817e1c2438159ec1a028339d4165a726db543"
+  },
+  "baseline/modules/libNotebookKit.dylib": {
+    "bytes": 130696,
+    "mode": 493,
+    "sha256": "5ec1f6d0d6543dbc2b1061da15d8cf5b825dbbea527e28b4d8b9f93a5bdc62ad"
+  },
+  "baseline/modules/libNotebookUnifiedDocuments.dylib": {
+    "bytes": 91120,
+    "mode": 493,
+    "sha256": "d50eda8c2b0f4fcfefe29b46b9184f02e6cd9595f1228b4aa4c45b79e456740e"
+  },
+  "baseline/modules/libPinkhaAnyEngine.dylib": {
+    "bytes": 36792,
+    "mode": 493,
+    "sha256": "7d64fb38037f47160e552fe78454d756bb3a0620a87a6d8e22c82857e247789c"
+  },
+  "baseline/modules/libPinkhaAnyHost.dylib": {
+    "bytes": 137640,
+    "mode": 493,
+    "sha256": "818db12c9e86af0f76912634564d789df7839ce03f96765083865427010df084"
+  },
+  "baseline/modules/libPinkhaAnyNative.dylib": {
+    "bytes": 202808,
+    "mode": 493,
+    "sha256": "ae0332c0653e5b64955ec211594ef096372d5b3224bd420d6f12e096ccb0f355"
+  },
+  "baseline/modules/libPinkhaAnyUI.dylib": {
+    "bytes": 85736,
+    "mode": 493,
+    "sha256": "c6d4950fea8a926478e0c549d5e53da21a7c2f078c06ce71dab9962002bf689a"
+  },
+  "baseline/modules/libUnifiedDocumentsSDK.dylib": {
+    "bytes": 82800,
+    "mode": 493,
+    "sha256": "e9a1047c493d1454bf934248eade449c38d370b7ae85867183eaad5b79d4fa70"
+  },
+  "baseline/original-source/OtzariaNotebookUnifiedDocuments.swift": {
+    "bytes": 11500,
+    "mode": 420,
+    "sha256": "fdae4e86f12df8e87eedbee507a6e18d88aa676b0d02b8e225a921b981d4da31"
+  },
+  "baseline/original-source/StudyWorkspaceMappingOwnership.swift": {
+    "bytes": 16626,
+    "mode": 420,
+    "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25"
+  },
+  "baseline/run-controls.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "baseline/run-controls.stdout.log": {
+    "bytes": 5236,
+    "mode": 420,
+    "sha256": "7b11df5bf28051cedb08ef24fb47b16f2acf83e4396099d74d4dd5669bfcdc79"
+  },
+  "baseline/toolchain.stderr.log": {
+    "bytes": 30,
+    "mode": 420,
+    "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+  },
+  "baseline/toolchain.stdout.log": {
+    "bytes": 98,
+    "mode": 420,
+    "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+  },
+  "candidate.controller.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate.controller.stdout.log": {
+    "bytes": 199,
+    "mode": 420,
+    "sha256": "8fd836a03f344ee0fc91d100a8cc06be848a0a3561f56a3118966e5b8bb16bb9"
+  },
+  "candidate/INPUTS.json": {
+    "bytes": 3611,
+    "mode": 420,
+    "sha256": "b798f65929f08c9a6d8d385886467cdf53341d42c61af626066886db7c9e4a0a"
+  },
+  "candidate/NotebookKit.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate/NotebookKit.stdout.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate/NotebookUnifiedDocuments.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate/NotebookUnifiedDocuments.stdout.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate/PinkhaAnyEngine.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate/PinkhaAnyEngine.stdout.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate/PinkhaAnyHost.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate/PinkhaAnyHost.stdout.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate/PinkhaAnyNative.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate/PinkhaAnyNative.stdout.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate/PinkhaAnyUI.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate/PinkhaAnyUI.stdout.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate/RESULT.json": {
+    "bytes": 18040,
+    "mode": 420,
+    "sha256": "f6bd33fe250e12605ce9a6cfed1bbf5b958d63e0ffb2fd280dcd6d824214402a"
+  },
+  "candidate/UnifiedDocumentsSDK.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate/UnifiedDocumentsSDK.stdout.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate/compile-controls.stderr.log": {
+    "bytes": 943,
+    "mode": 420,
+    "sha256": "6d90421aac203fa7133bce3dd6fefe8f0129d2de1fcbd12e7643e57f2993a915"
+  },
+  "candidate/compile-controls.stdout.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate/controls": {
+    "bytes": 761848,
+    "mode": 493,
+    "sha256": "1f75f22f08da1686d324d241d36c15b42f5b549180e03848ccc6efd4828ff3ae"
+  },
+  "candidate/fixture-ports/Controls.swift": {
+    "bytes": 25394,
+    "mode": 420,
+    "sha256": "fa446cd97e998abe5146dfe3915ee75277300814e29eaae6076c47a3362b8bf9"
+  },
+  "candidate/fixture-ports/Engine.swift": {
+    "bytes": 136,
+    "mode": 420,
+    "sha256": "c04e31ec7bbb2256b541b582193827675011b2e90b04deeb13fd1f690beddac7"
+  },
+  "candidate/fixture-ports/Host.swift": {
+    "bytes": 5894,
+    "mode": 420,
+    "sha256": "49bc826cfbd9dee212419204a31f63691a0227de9f1872ed3e18563a5bbfa542"
+  },
+  "candidate/fixture-ports/Ledger.swift": {
+    "bytes": 1679,
+    "mode": 420,
+    "sha256": "3affe76545426c54abbb862031036f7a0c2b86a29dac2c431847be92c38af152"
+  },
+  "candidate/fixture-ports/MappingDependencies.swift": {
+    "bytes": 1101,
+    "mode": 420,
+    "sha256": "c3151a1a66ef6bf5e5a1cb3e50d4773675ad7dd186ff04ac5434184ea5362250"
+  },
+  "candidate/fixture-ports/Native.swift": {
+    "bytes": 3203,
+    "mode": 420,
+    "sha256": "3b1c8b5f940bea5f02da87620c9ec6ee1bce80eccbee3bc095631bd82d648133"
+  },
+  "candidate/fixture-ports/Notebook.swift": {
+    "bytes": 1403,
+    "mode": 420,
+    "sha256": "ff4af41eddb258ab353348b76b719ffec0984ab82bfa910999ca66eae4dc3379"
+  },
+  "candidate/fixture-ports/NotebookUnified.swift": {
+    "bytes": 2318,
+    "mode": 420,
+    "sha256": "0ca668fbef092b13d4316117791707acc6f004236991edf83efaeaa7b9b2817c"
+  },
+  "candidate/fixture-ports/Unified.swift": {
+    "bytes": 1877,
+    "mode": 420,
+    "sha256": "96f4e9e08d9ee4f556c77ad186835d0706d8f8ee13966d3150a7ca68c24a6b80"
+  },
+  "candidate/modules/NotebookKit.abi.json": {
+    "bytes": 149,
+    "mode": 420,
+    "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+  },
+  "candidate/modules/NotebookKit.swiftdoc": {
+    "bytes": 5448,
+    "mode": 420,
+    "sha256": "2043aa9c04f39995389f3669b83458e10ff95d7276542ebc68b525a0f2dfc701"
+  },
+  "candidate/modules/NotebookKit.swiftmodule": {
+    "bytes": 84152,
+    "mode": 420,
+    "sha256": "0181a27d4457e0377b86e810603594213f887f161a212f3b00218c06d934a5a5"
+  },
+  "candidate/modules/NotebookKit.swiftsourceinfo": {
+    "bytes": 14248,
+    "mode": 420,
+    "sha256": "e01de5df2296bf7cee77ef77479b893231579b989dc58c0bcd6e534b768b390f"
+  },
+  "candidate/modules/NotebookUnifiedDocuments.abi.json": {
+    "bytes": 149,
+    "mode": 420,
+    "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+  },
+  "candidate/modules/NotebookUnifiedDocuments.swiftdoc": {
+    "bytes": 408,
+    "mode": 420,
+    "sha256": "ee086253bbbb85733d1a506a9a4c67122734e6d34383f0d3ea661842e161a61c"
+  },
+  "candidate/modules/NotebookUnifiedDocuments.swiftmodule": {
+    "bytes": 36388,
+    "mode": 420,
+    "sha256": "e0aef878cafe112a7d174d8249ab9d59cfe6707654598ea3cb3b8a7f029b8193"
+  },
+  "candidate/modules/NotebookUnifiedDocuments.swiftsourceinfo": {
+    "bytes": 2788,
+    "mode": 420,
+    "sha256": "a033f2c367a86b4bc2f4fe19ff20e11d5ae3fd80ae2de31cadf65ae3533be3e9"
+  },
+  "candidate/modules/PinkhaAnyEngine.abi.json": {
+    "bytes": 149,
+    "mode": 420,
+    "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+  },
+  "candidate/modules/PinkhaAnyEngine.swiftdoc": {
+    "bytes": 400,
+    "mode": 420,
+    "sha256": "d74e6b9975cfd9424f46d1bd71a6eab40237df32a53bd822a7acaf3caa04b228"
+  },
+  "candidate/modules/PinkhaAnyEngine.swiftmodule": {
+    "bytes": 22636,
+    "mode": 420,
+    "sha256": "fce5376fda2326ce40d33d39885ba674ee5df3cb5a45c21529f2dad0073d3acd"
+  },
+  "candidate/modules/PinkhaAnyEngine.swiftsourceinfo": {
+    "bytes": 1340,
+    "mode": 420,
+    "sha256": "94f553900c51e2589a78021e36a6d63aaf2a6549c4a29e8954957f450bd53c0b"
+  },
+  "candidate/modules/PinkhaAnyHost.abi.json": {
+    "bytes": 149,
+    "mode": 420,
+    "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+  },
+  "candidate/modules/PinkhaAnyHost.swiftdoc": {
+    "bytes": 400,
+    "mode": 420,
+    "sha256": "870ff55c3078919cacca31c9937c4b1819afcb979d2f4d4f3230c320201808dc"
+  },
+  "candidate/modules/PinkhaAnyHost.swiftmodule": {
+    "bytes": 72612,
+    "mode": 420,
+    "sha256": "6b223f1d28ca37a6a3df9642511d4896eba8619fd87f1e9fa35399d71d36199d"
+  },
+  "candidate/modules/PinkhaAnyHost.swiftsourceinfo": {
+    "bytes": 13280,
+    "mode": 420,
+    "sha256": "08a89db7a4926ecfca75a8bacbb416592f195f1449e5ed6e974e9342ec2caaba"
+  },
+  "candidate/modules/PinkhaAnyNative.abi.json": {
+    "bytes": 149,
+    "mode": 420,
+    "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+  },
+  "candidate/modules/PinkhaAnyNative.swiftdoc": {
+    "bytes": 5284,
+    "mode": 420,
+    "sha256": "52118364551c312fcc805a8d14129e823be5cbae356eb53083dbd1db143f8435"
+  },
+  "candidate/modules/PinkhaAnyNative.swiftmodule": {
+    "bytes": 47600,
+    "mode": 420,
+    "sha256": "9edb3e25c160a0f8f68dcf628ef2d23fecdc8c5dc96ce1ffcc689fa60c1455d3"
+  },
+  "candidate/modules/PinkhaAnyNative.swiftsourceinfo": {
+    "bytes": 10120,
+    "mode": 420,
+    "sha256": "f2267db4766075a2e40c35bd42d437d6437594eb33066f380b142c64cef7570c"
+  },
+  "candidate/modules/PinkhaAnyUI.abi.json": {
+    "bytes": 149,
+    "mode": 420,
+    "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+  },
+  "candidate/modules/PinkhaAnyUI.swiftdoc": {
+    "bytes": 824,
+    "mode": 420,
+    "sha256": "64071ad2c913d4c60b721b53d62a952eb40cb26649be32c3b2664d3b60388ea8"
+  },
+  "candidate/modules/PinkhaAnyUI.swiftmodule": {
+    "bytes": 25704,
+    "mode": 420,
+    "sha256": "3c6f71e3e369d8e2ccefcbc32383a653a059f2627eea0cb17116f5485a3e3622"
+  },
+  "candidate/modules/PinkhaAnyUI.swiftsourceinfo": {
+    "bytes": 2372,
+    "mode": 420,
+    "sha256": "3532f81543fefd80ca4cd9e49c57af6a38185ff21af588daae7b2908ac2d71c4"
+  },
+  "candidate/modules/UnifiedDocumentsSDK.abi.json": {
+    "bytes": 149,
+    "mode": 420,
+    "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+  },
+  "candidate/modules/UnifiedDocumentsSDK.swiftdoc": {
+    "bytes": 404,
+    "mode": 420,
+    "sha256": "b25aaaa70015bab19a072f3045ccf6c26c9942a8a0a6e3e9bc0e1965606ce8a2"
+  },
+  "candidate/modules/UnifiedDocumentsSDK.swiftmodule": {
+    "bytes": 31584,
+    "mode": 420,
+    "sha256": "caab90c84eb295dc97b009378a259b882134424e54600b71b0faf4143f455ede"
+  },
+  "candidate/modules/UnifiedDocumentsSDK.swiftsourceinfo": {
+    "bytes": 4444,
+    "mode": 420,
+    "sha256": "4801ac229418b6cd7e5ba99f4ecb9b634b2272a7d1cfe5a0ed3daa04c20878bc"
+  },
+  "candidate/modules/libNotebookKit.dylib": {
+    "bytes": 130696,
+    "mode": 493,
+    "sha256": "fbb41e5ab070abbd73d3f0f45da1eeeb284a65e9f26ca8243550943cf4d14d5e"
+  },
+  "candidate/modules/libNotebookUnifiedDocuments.dylib": {
+    "bytes": 91120,
+    "mode": 493,
+    "sha256": "a58bfd56b3522268c112ec8ee3a0627b02521b161101d57a186c4972d4e3d116"
+  },
+  "candidate/modules/libPinkhaAnyEngine.dylib": {
+    "bytes": 36792,
+    "mode": 493,
+    "sha256": "22b66e25dafde9c9c630aa61495ed59359a48d95eadfabad9c31c940660e6376"
+  },
+  "candidate/modules/libPinkhaAnyHost.dylib": {
+    "bytes": 137640,
+    "mode": 493,
+    "sha256": "e484c6df5f462eb107315e84ea35896eee70539c1b3e48867de6a60bd2e53d0f"
+  },
+  "candidate/modules/libPinkhaAnyNative.dylib": {
+    "bytes": 202808,
+    "mode": 493,
+    "sha256": "de9edff7adc6b100f9fe66601cf8905896a476325e89f417cde47f1a369bd9c9"
+  },
+  "candidate/modules/libPinkhaAnyUI.dylib": {
+    "bytes": 85736,
+    "mode": 493,
+    "sha256": "4dbe6845f86e89ab0732750bfddca9f30d005943e8405194b0fd1da3921f6c53"
+  },
+  "candidate/modules/libUnifiedDocumentsSDK.dylib": {
+    "bytes": 82800,
+    "mode": 493,
+    "sha256": "0cbd8f6cb1fa857716fc3093866b645d156a97b68377e6a9c187111ebc8c5a28"
+  },
+  "candidate/original-source/OtzariaNotebookUnifiedDocuments.swift": {
+    "bytes": 14839,
+    "mode": 420,
+    "sha256": "e043f52f9737cf7f9c73380ea1071642f86f2134605b63b646b1fdeac0898a17"
+  },
+  "candidate/original-source/StudyWorkspaceMappingOwnership.swift": {
+    "bytes": 16626,
+    "mode": 420,
+    "sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25"
+  },
+  "candidate/run-controls.stderr.log": {
+    "bytes": 0,
+    "mode": 420,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "candidate/run-controls.stdout.log": {
+    "bytes": 4747,
+    "mode": 420,
+    "sha256": "1b4b1012e710d06e767f0ef7d0d524749425f6938605d0224e0557ff68b850e9"
+  },
+  "candidate/toolchain.stderr.log": {
+    "bytes": 30,
+    "mode": 420,
+    "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+  },
+  "candidate/toolchain.stdout.log": {
+    "bytes": 98,
+    "mode": 420,
+    "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+  },
+  "commit-message.txt": {
+    "bytes": 354,
+    "mode": 420,
+    "sha256": "a521112e2de5daf56b509f4a89ffba0d33a41dc09f507e5d315c26ef3be2b4c1"
+  }
+}

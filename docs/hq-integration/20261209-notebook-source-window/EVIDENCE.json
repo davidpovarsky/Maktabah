@@ -1,0 +1,27 @@
+{
+  "archive_bytes": 1063660,
+  "archive_members_readback_verified": true,
+  "archive_sha256": "c1a3c34087375c78930dbb5c384f571581b01a6b2daa79c3186aad331d5983fc",
+  "base": "ade5cd5b69dd2b074725a6c83d0a83f5b27b996d",
+  "baseline": {
+    "assertions": 109,
+    "fail": 7,
+    "pass": 28
+  },
+  "branch": "otz/notebook-source-window-05536079",
+  "candidate": {
+    "assertions": 122,
+    "fail": 0,
+    "pass": 35
+  },
+  "mounted_ui_acceptance": "NOT_RUN",
+  "native_app_acceptance": "NOT_RUN",
+  "original_inputs_unchanged": true,
+  "packaged_at": "2026-12-09T14:55:19.961885+00:00",
+  "raw_bytes": 4021786,
+  "raw_members": 147,
+  "sdk_artifact_acceptance": "NOT_RUN",
+  "shared_authority_acceptance": "NOT_RUN",
+  "source_commit": "3b34cfda06e20e205699d17b757c7bb133e34fd4",
+  "status": "SOURCE_COMPONENT_ONLY"
+}
