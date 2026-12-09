@@ -13,6 +13,11 @@ import subprocess
 
 CONTRACT = "Scripts/CI/study-original-provider-derivation.inputs.json"
 PROOF_ROOT = "docs/hq-integration/20261206-original-provider-derivation/"
+
+CURRENT_CONTRACT = "Scripts/CI/study-original-provider-derivation-20261209.inputs.json"
+CURRENT_PROOF_ROOT = "docs/hq-integration/20261209-original-provider-derivation/"
+HISTORICAL_CONTRACT = {"bytes": 4663, "sha256": "028f213f6b0003e4b0c8393e7254d4925a542d8d8ed8cd023c4ba9d84312a7e8"}
+
 PRODUCER_ROOT = "Tests/HQ/study-layout/original-provider-derivation/"
 ARCHIVE_SHA = "0f32327615302fa46d357205a4df246a2c2fdd344851ac9035dcf06c48ced156"
 RECIPES = (
@@ -74,12 +79,32 @@ def tracked_bytes(root, relative, expected=None):
                 and item(raw) == expected, "Reviewed proof digest differs: " + relative)
     return raw
 
+def selected_committed_derivation(root, current):
+    """Keep the historical execution intact and select only a fixed successor.
+
+    The caller supplies actual provider objects, never a manifest or proof path.
+    Both routes retain the original verification predicates below.
+    """
+    historical = json.loads(tracked_bytes(root, CONTRACT, HISTORICAL_CONTRACT))
+    require(set(historical.get("proofs", {})) == set(PROOF_NAMES),
+            "Historical derivation proof closure changed")
+    for name in PROOF_NAMES:
+        tracked_bytes(root, PROOF_ROOT + name, historical["proofs"][name])
+    if historical.get("providerObjects") == current:
+        return historical, PROOF_ROOT
+    successor = json.loads(tracked_bytes(root, CURRENT_CONTRACT))
+    require(successor.get("predecessor") == {
+                "contract": CONTRACT, "contractDigest": HISTORICAL_CONTRACT,
+                "proofRoot": PROOF_ROOT,
+            }, "Successor derivation lost its immutable historical predecessor")
+    return successor, CURRENT_PROOF_ROOT
+
 def verify_rederived_original(partial, root, current):
     from study_layout_source_contract import (
         ORIGINAL_SOURCE, ORIGINAL_PARTIAL_SHA256, PROVIDER_PATHS, provider_objects, read_json, bounded_bytes,
     )
     root = Path(root).resolve(strict=True)
-    contract = json.loads(tracked_bytes(root, CONTRACT))
+    contract, proof_root = selected_committed_derivation(root, current)
     require(contract.get("schema") == 1 and contract.get("status") == "BOUND_ORIGINAL_INPUT_DERIVATION",
             "Original provider or Study acceptance source changed; rederive its source observations: fresh contract is UNBOUND")
     require(contract.get("kind") == "REVIEWED_INDEPENDENT_SOURCE_INPUT_CONTRACT"
@@ -96,7 +121,7 @@ def verify_rederived_original(partial, root, current):
     require(set(contract.get("proofs", {})) == set(PROOF_NAMES)
             and set(contract.get("producerFiles", {})) == set(PRODUCER_NAMES),
             "The complete reviewed execution/provenance closure is required")
-    raw_proofs = {name: tracked_bytes(root, PROOF_ROOT + name, contract["proofs"][name])
+    raw_proofs = {name: tracked_bytes(root, proof_root + name, contract["proofs"][name])
                   for name in PROOF_NAMES}
     proofs = {name: json.loads(raw) for name, raw in raw_proofs.items() if name.endswith(".json")}
     producers = {name: tracked_bytes(root, PRODUCER_ROOT + name, contract["producerFiles"][name])

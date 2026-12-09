@@ -1,0 +1,570 @@
+{
+  "applicationProviderExecuted": false,
+  "auditedSource": "2a5e9705428e2e1da9a9af7059a697d57e56155e",
+  "checks": [
+    {
+      "actualCurrentFile": {
+        "bytes": 32908,
+        "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+      },
+      "authenticatedRelocatedType": {
+        "allPreexistingModelsExactlyEqual": true,
+        "currentPath": "Source/LibraryBackend/LibraryBackendModels.swift",
+        "exactMovedBytes": {
+          "bytes": 489,
+          "sha256": "6784ffdc557239f3d93918d678e8af419972b2d38e3f25f3aa0c00e87f99a11a"
+        },
+        "originalDefinitionExactlyEqual": true,
+        "originalFile": {
+          "bytes": 7881,
+          "sha256": "354b3ccbbf11db94d9ce528a062113a9f1cef4a1f5840cce26df70875749da6b"
+        },
+        "originalPath": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+        "originalSource": "8e7f12845a3880c773a8245988d43c6ad681f9c8"
+      },
+      "contract": "Every preexisting original model byte remains exact after excluding only the authenticated unchanged ReaderTOCStructureSelection block relocated from its original owner.",
+      "currentBytes": {
+        "bytes": 32419,
+        "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+      },
+      "exactBytesEqual": true,
+      "historicalBytes": {
+        "bytes": 32419,
+        "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+      },
+      "name": "original shared models outside authenticated type relocation",
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift"
+    },
+    {
+      "contract": "Original identities, normalization, presentation or provider routing remain byte-exact.",
+      "currentBytes": {
+        "bytes": 2067,
+        "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384"
+      },
+      "exactBytesEqual": true,
+      "historicalBytes": {
+        "bytes": 2067,
+        "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384"
+      },
+      "name": "unchanged whole original source",
+      "path": "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift"
+    },
+    {
+      "contract": "Original identities, normalization, presentation or provider routing remain byte-exact.",
+      "currentBytes": {
+        "bytes": 1513,
+        "sha256": "2971cd56fd3e3897d61d0c7558507bddee9d1d6aeed58ca073cc2a2047125f1b"
+      },
+      "exactBytesEqual": true,
+      "historicalBytes": {
+        "bytes": 1513,
+        "sha256": "2971cd56fd3e3897d61d0c7558507bddee9d1d6aeed58ca073cc2a2047125f1b"
+      },
+      "name": "unchanged whole original source",
+      "path": "Source/LibraryBackend/StudyLayout/LibraryStudyRepository+Backend.swift"
+    },
+    {
+      "contract": "Original identities, normalization, presentation or provider routing remain byte-exact.",
+      "currentBytes": {
+        "bytes": 4476,
+        "sha256": "8895e9035525cb8511ab0967a2a579e28c5b177559e7387bd111b77fbcb51cd5"
+      },
+      "exactBytesEqual": true,
+      "historicalBytes": {
+        "bytes": 4476,
+        "sha256": "8895e9035525cb8511ab0967a2a579e28c5b177559e7387bd111b77fbcb51cd5"
+      },
+      "name": "unchanged whole original source",
+      "path": "Source/Sefaria/Reading/SefariaHybridStore.swift"
+    },
+    {
+      "contract": "Original identities, normalization, presentation or provider routing remain byte-exact.",
+      "currentBytes": {
+        "bytes": 17632,
+        "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b"
+      },
+      "exactBytesEqual": true,
+      "historicalBytes": {
+        "bytes": 17632,
+        "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b"
+      },
+      "name": "unchanged whole original source",
+      "path": "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift"
+    },
+    {
+      "contract": "Original identities, normalization, presentation or provider routing remain byte-exact.",
+      "currentBytes": {
+        "bytes": 14486,
+        "sha256": "3ce11b05dd1b9a020bf9e2ab7411036e5d69147112f829d3ddfb4e3ae2435579"
+      },
+      "exactBytesEqual": true,
+      "historicalBytes": {
+        "bytes": 14486,
+        "sha256": "3ce11b05dd1b9a020bf9e2ab7411036e5d69147112f829d3ddfb4e3ae2435579"
+      },
+      "name": "unchanged whole original source",
+      "path": "Source/Otzaria/Reading/OtzariaLinkedSourceGrouping.swift"
+    },
+    {
+      "contract": "All original DTO declarations and mapping after the additive strict-source declarations are identical.",
+      "currentBytes": {
+        "bytes": 22284,
+        "sha256": "c176d799a556dbb357d4543c8ba76801258d100dde4546a0a7662e7d3417f990"
+      },
+      "exactBytesEqual": true,
+      "historicalBytes": {
+        "bytes": 22284,
+        "sha256": "c176d799a556dbb357d4543c8ba76801258d100dde4546a0a7662e7d3417f990"
+      },
+      "name": "ordinary Sefaria DTO and text mapping",
+      "path": "Source/Sefaria/Network/SefariaDTOs.swift"
+    },
+    {
+      "contract": "Ordinary and selected-edition section loads, redirect rules, navigation and catalog remain exact.",
+      "currentBytes": {
+        "bytes": 12810,
+        "sha256": "2815b206165a1d3acece293bb44fee7eca4f142c28235e27f1877001904d5d4a"
+      },
+      "exactBytesEqual": true,
+      "historicalBytes": {
+        "bytes": 12810,
+        "sha256": "2815b206165a1d3acece293bb44fee7eca4f142c28235e27f1877001904d5d4a"
+      },
+      "name": "original Sefaria text and catalog entry",
+      "path": "Source/Sefaria/Network/SefariaRemoteStore.swift"
+    },
+    {
+      "contract": "Version selection, source-section mapping, link specificity/filter/order, DTO mapping and cache invalidation remain exact.",
+      "currentBytes": {
+        "bytes": 8256,
+        "sha256": "b3c5e127361c88e5834f7d84e06e47c0d7f033a935655f8242566c0e1ee11dae"
+      },
+      "exactBytesEqual": true,
+      "historicalBytes": {
+        "bytes": 8256,
+        "sha256": "b3c5e127361c88e5834f7d84e06e47c0d7f033a935655f8242566c0e1ee11dae"
+      },
+      "name": "original Sefaria relationships and section mapping",
+      "path": "Source/Sefaria/Network/SefariaRemoteStore.swift"
+    },
+    {
+      "contract": "Original explicit-edition matching and query policy remain exact.",
+      "currentBytes": {
+        "bytes": 2103,
+        "sha256": "2a5a980149ca4e9684601defb682f818310b285a69cc38fd6390c8eeaac38768"
+      },
+      "exactBytesEqual": true,
+      "historicalBytes": {
+        "bytes": 2103,
+        "sha256": "2a5a980149ca4e9684601defb682f818310b285a69cc38fd6390c8eeaac38768"
+      },
+      "name": "original selected-edition request policy",
+      "path": "Source/Sefaria/Network/SefariaRemoteStore.swift"
+    },
+    {
+      "contract": "The new search identity route does not change the original reader/relationship entry contract.",
+      "currentBytes": {
+        "bytes": 15761,
+        "sha256": "278108450aedb1ba964f09561a51a28a53cf07d9160de9ca43e610a761430018"
+      },
+      "exactBytesEqual": true,
+      "historicalBytes": {
+        "bytes": 15761,
+        "sha256": "278108450aedb1ba964f09561a51a28a53cf07d9160de9ca43e610a761430018"
+      },
+      "name": "original Otzaria reader and relation adapter",
+      "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift"
+    },
+    {
+      "actualCurrentSpan": {
+        "bytes": 28786,
+        "sha256": "080ab4ff6941fcef3314129dcc9b94722955b904d056a4224f0207509ee2603e"
+      },
+      "contract": "After isolating the accepted capability-cache lookup substitution, all original SQL, filtering, source/opposite coverage, ordering, decoding and stable mapping bytes remain exact.",
+      "currentBytes": {
+        "bytes": 28765,
+        "sha256": "1e7e0a6ad524c6db3d2754a0c5d69bee6af861e25f62db086f42cbdce9a59b2e"
+      },
+      "currentComparedAfterExactTestGuardInverse": true,
+      "currentComparedAfterOneLookupSubstitution": true,
+      "exactBytesEqual": true,
+      "historicalBytes": {
+        "bytes": 28765,
+        "sha256": "1e7e0a6ad524c6db3d2754a0c5d69bee6af861e25f62db086f42cbdce9a59b2e"
+      },
+      "name": "original relationship SQL and text projection",
+      "path": "Source/Otzaria/Reading/OtzariaLineSourcesService.swift",
+      "productionBranchSpan": {
+        "bytes": 28779,
+        "sha256": "07c256587b6b2cca21b8c6600a89351f8691f9b84a4fbe11db4bd0acb3651019"
+      }
+    },
+    {
+      "actualCurrentSpan": {
+        "bytes": 584,
+        "sha256": "8b0665c697eb366e886778fb10eb71faff5757af010696a867b3899056054e34"
+      },
+      "contract": "Only the already accepted per-index leaf ancestry memoization differs; original TOC/line_toc resolution, source selection/order and canonical source-line construction remain exact.",
+      "currentBytes": {
+        "bytes": 31632,
+        "sha256": "867665cb0a4c10b51b688eb73ef880b1e32d65ccaf33a0aadd21e6114ad35902"
+      },
+      "currentComparedAfterMemoizationInverse": true,
+      "exactBytesEqual": true,
+      "historicalBytes": {
+        "bytes": 31632,
+        "sha256": "867665cb0a4c10b51b688eb73ef880b1e32d65ccaf33a0aadd21e6114ad35902"
+      },
+      "name": "original reading-unit contract outside accepted memoization",
+      "path": "Source/Otzaria/Reading/OtzariaReadingUnitService.swift"
+    },
+    {
+      "actualCurrentSpan": {
+        "bytes": 1882,
+        "sha256": "9fe52aad2b883c7d836da5a3b50c2ec01d8b4ce18dbacec93bef78f6fda4e52e"
+      },
+      "contract": "Entity replacement order, markup removal, repeated-newline folding and trim are exact; retained raw-input applicability of the widened regex is a separate required proof.",
+      "currentBytes": {
+        "bytes": 1864,
+        "sha256": "4f2dbcbafbdc19d371ea6f09fa5ac7ed07b4b847c892976bdadae886d02a5d61"
+      },
+      "currentComparedAfterRegexInverse": true,
+      "exactBytesEqual": true,
+      "historicalBytes": {
+        "bytes": 1864,
+        "sha256": "4f2dbcbafbdc19d371ea6f09fa5ac7ed07b4b847c892976bdadae886d02a5d61"
+      },
+      "name": "original plain-document transformation except reviewed HTML whitespace",
+      "path": "Source/Otzaria/Core/String+OtzariaText.swift",
+      "regexAfter": "<br[\\t\\n\\f\\r ]*/?>|</(?:p|h[1-4])[\\t\\n\\f\\r ]*>",
+      "regexBefore": "<br(?: ?/)?>|</(?:p|h[1-4])>"
+    },
+    {
+      "contract": "The existing complete source oracle schema and all original predicates remain byte-exact; current accessibility/keyboard controls are appended.",
+      "currentBytes": {
+        "bytes": 109715,
+        "sha256": "786de9137c29b9ad1ae50192df15138605d311b8cc9b445b8a55c4a3f12ee283"
+      },
+      "exactBytesEqual": true,
+      "historicalBytes": {
+        "bytes": 109715,
+        "sha256": "786de9137c29b9ad1ae50192df15138605d311b8cc9b445b8a55c4a3f12ee283"
+      },
+      "name": "all original UI predicates and oracle definitions",
+      "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift"
+    }
+  ],
+  "createdAt": "2026-12-09T18:05:55.127730+00:00",
+  "files": {
+    "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift": {
+      "current": {
+        "bytes": 15771,
+        "sha256": "2b9f53d3884490244794bd6ab8182c310ee0c7485f7b999af4d73c0d5f4e2402"
+      },
+      "currentGitObject": "887c4868b646de768a9e9d7108161db86b3604b9",
+      "historical": {
+        "bytes": 14167,
+        "sha256": "32e9eee750b7d0599fc47f8faf86395a6cd8ce9c9b7a5fe04a432200f072ae44"
+      },
+      "historicalGitObject": "5801d9f4a16f5dcb7fd9a57c85188f599ae7a153"
+    },
+    "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": {
+      "current": {
+        "bytes": 137427,
+        "sha256": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c"
+      },
+      "currentGitObject": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+      "historical": {
+        "bytes": 109715,
+        "sha256": "786de9137c29b9ad1ae50192df15138605d311b8cc9b445b8a55c4a3f12ee283"
+      },
+      "historicalGitObject": "2a295d1d63879ef60cc8c78b3b08167b7fca90f0"
+    },
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "current": {
+        "bytes": 32908,
+        "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+      },
+      "currentGitObject": "3c121c137f133fbeae5ef9548e2ad369a84273ff",
+      "historical": {
+        "bytes": 32419,
+        "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+      },
+      "historicalGitObject": "99449ab86273bbf6e9f128bf0f5e64f4bafd0821"
+    },
+    "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift": {
+      "current": {
+        "bytes": 2067,
+        "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384"
+      },
+      "currentGitObject": "59173d54ed1be62eb25e6f1100771d8b10fb7547",
+      "historical": {
+        "bytes": 2067,
+        "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384"
+      },
+      "historicalGitObject": "59173d54ed1be62eb25e6f1100771d8b10fb7547"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository+Backend.swift": {
+      "current": {
+        "bytes": 1513,
+        "sha256": "2971cd56fd3e3897d61d0c7558507bddee9d1d6aeed58ca073cc2a2047125f1b"
+      },
+      "currentGitObject": "3db612911f862c78402704dfb8151e096f40d628",
+      "historical": {
+        "bytes": 1513,
+        "sha256": "2971cd56fd3e3897d61d0c7558507bddee9d1d6aeed58ca073cc2a2047125f1b"
+      },
+      "historicalGitObject": "3db612911f862c78402704dfb8151e096f40d628"
+    },
+    "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift": {
+      "current": {
+        "bytes": 23958,
+        "sha256": "4c8984beedcdc7724354dc22d98c32ba70ea38da6cad449546338f1a887e445d"
+      },
+      "currentGitObject": "369c2089075417afd3c7909673466200e2e34d70",
+      "historical": {
+        "bytes": 20847,
+        "sha256": "5a42c4d09d55207eab25d0690c4125da0899037741ecdb12f13e27b92e8b42fc"
+      },
+      "historicalGitObject": "1d9e6a16c9a5ca556dd9e35c62acf100c370cb74"
+    },
+    "Source/Otzaria/Core/String+OtzariaText.swift": {
+      "current": {
+        "bytes": 5538,
+        "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d"
+      },
+      "currentGitObject": "1fb36e5e374d610e294869125b1fb83b49d445e5",
+      "historical": {
+        "bytes": 5243,
+        "sha256": "f751ac5b16bac42d3a937ab8b40d7fc0b6876b55182934eaae6fbf146b00fda1"
+      },
+      "historicalGitObject": "2306860208660129d6e03337d03e60910a5110ee"
+    },
+    "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift": {
+      "current": {
+        "bytes": 17632,
+        "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b"
+      },
+      "currentGitObject": "de2ec378932276e0d0ec7e08cc0bfeccb497e3fe",
+      "historical": {
+        "bytes": 17632,
+        "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b"
+      },
+      "historicalGitObject": "de2ec378932276e0d0ec7e08cc0bfeccb497e3fe"
+    },
+    "Source/Otzaria/Reading/OtzariaLineSourcesService.swift": {
+      "current": {
+        "bytes": 36353,
+        "sha256": "5002cb24234de756403e4f77af331fa5b9abc966be9ed2cb96c67297f8c4dceb"
+      },
+      "currentGitObject": "cd372b69f3c2aeda7c2668ada10f7f8303d96110",
+      "historical": {
+        "bytes": 29152,
+        "sha256": "3b28decbdc582787d6f5b5a9c313e99bb997e9854f96adbf8e005b6d73b0a361"
+      },
+      "historicalGitObject": "901959a884e787e718ca7bb8d919bc8cb0a264d3"
+    },
+    "Source/Otzaria/Reading/OtzariaLinkedSourceGrouping.swift": {
+      "current": {
+        "bytes": 14486,
+        "sha256": "3ce11b05dd1b9a020bf9e2ab7411036e5d69147112f829d3ddfb4e3ae2435579"
+      },
+      "currentGitObject": "b53c955de767ce5c2a92f048c71dd3e0bda38d65",
+      "historical": {
+        "bytes": 14486,
+        "sha256": "3ce11b05dd1b9a020bf9e2ab7411036e5d69147112f829d3ddfb4e3ae2435579"
+      },
+      "historicalGitObject": "b53c955de767ce5c2a92f048c71dd3e0bda38d65"
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnitService.swift": {
+      "current": {
+        "bytes": 32023,
+        "sha256": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe"
+      },
+      "currentGitObject": "ae4053bdb18a42d53fa7f9d42d4f6ce1f33a9adb",
+      "historical": {
+        "bytes": 31632,
+        "sha256": "867665cb0a4c10b51b688eb73ef880b1e32d65ccaf33a0aadd21e6114ad35902"
+      },
+      "historicalGitObject": "202f5d48a9f5f5dbce68657f56a827e803bbf3aa"
+    },
+    "Source/Sefaria/Network/SefariaDTOs.swift": {
+      "current": {
+        "bytes": 28563,
+        "sha256": "56681f88a450d000adc56ed08db4a791e7d6efd898f277cd50c247e6885aa7f0"
+      },
+      "currentGitObject": "9086d75178a668702711b51e346718381a83a22b",
+      "historical": {
+        "bytes": 22303,
+        "sha256": "26ead1f0adfc7d5e0acf920a5dda3937140ca8aab7f5b72a46465f2352c4be71"
+      },
+      "historicalGitObject": "b11caf953f373918d3e17e5741a8e94e343eeeb5"
+    },
+    "Source/Sefaria/Network/SefariaRemoteStore.swift": {
+      "current": {
+        "bytes": 63054,
+        "sha256": "7c39f5f65f0addb4177799df6431153b6125500d2bed94c698ef78fc97b4558e"
+      },
+      "currentGitObject": "d195c398a78b20c7faa0a4d9b5bcc9fe8999831a",
+      "historical": {
+        "bytes": 42923,
+        "sha256": "b5f574b845861c68aa80bb38befa8703217b9628be199fc4132f6a9d5d184395"
+      },
+      "historicalGitObject": "736244c3242b1f483f38b2d606408d45a19bca1f"
+    },
+    "Source/Sefaria/Reading/SefariaHybridStore.swift": {
+      "current": {
+        "bytes": 4476,
+        "sha256": "8895e9035525cb8511ab0967a2a579e28c5b177559e7387bd111b77fbcb51cd5"
+      },
+      "currentGitObject": "ada50907b254d49f5918691ee7723a2c63505df2",
+      "historical": {
+        "bytes": 4476,
+        "sha256": "8895e9035525cb8511ab0967a2a579e28c5b177559e7387bd111b77fbcb51cd5"
+      },
+      "historicalGitObject": "ada50907b254d49f5918691ee7723a2c63505df2"
+    }
+  },
+  "historicalSource": "46ff01884809489a7f046f8c2c6ee712da23431b",
+  "kind": "ORIGINAL_PROVIDER_INPUT_SOURCE_CONTRACT_AUDIT",
+  "nativeUIAcceptance": false,
+  "open": "Require retained/fresh identical raw oracle applicability for the widened Otzaria HTML whitespace regex. New cache/state/provider behavior stays within original full app/hosted/Study22 gates, not this source audit.",
+  "providerObjects": {
+    "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift": "887c4868b646de768a9e9d7108161db86b3604b9",
+    "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+    "Source/LibraryBackend": "1db7ca0fe860de736624facb887f440dac5c319b",
+    "Source/Otzaria": "452d394cb1a88705bb631db1528a853d3f5b09f5",
+    "Source/Sefaria": "787b9eacb959724a89c536551eb3872515b05db2",
+    "Source/SefariaEmbedded": "657d25cbd35a13a33b61807976c68d0620b6c1d2",
+    "Vendor/SefariaMobile/Upstream": "1e7db4c9ce517c89fbae294c4ce299b9822f2bdc"
+  },
+  "schema": 1,
+  "sourceDeltaSincePreviousDerivation": {
+    "acceptedBaseObjectsPreservedOutsidePin": true,
+    "acceptedSefariaCancellation": {
+      "actualFile": {
+        "bytes": 18790,
+        "sha256": "dc4639eb97820030e4d3ddb6779e0c8394bd2397c8c6432105f103e8520e92f6"
+      },
+      "currentSource": "2a5e9705428e2e1da9a9af7059a697d57e56155e",
+      "originalAcceptedBytesUnchanged": true,
+      "originalLeaf": "f6325a7b7e452c483a6a49324046a3a728bca1f0",
+      "path": "Source/Sefaria/Downloads/SefariaPackageManager.swift"
+    },
+    "changedPaths": [
+      "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
+      "Source/Otzaria/Reading/OtzariaLineSourcesService.swift",
+      "Source/SefariaEmbedded/UI/SefariaEmbeddedSurfaceContract.swift",
+      "Vendor/SefariaMobile/Upstream"
+    ],
+    "currentProviderObjects": {
+      "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift": "887c4868b646de768a9e9d7108161db86b3604b9",
+      "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+      "Source/LibraryBackend": "1db7ca0fe860de736624facb887f440dac5c319b",
+      "Source/Otzaria": "452d394cb1a88705bb631db1528a853d3f5b09f5",
+      "Source/Sefaria": "787b9eacb959724a89c536551eb3872515b05db2",
+      "Source/SefariaEmbedded": "657d25cbd35a13a33b61807976c68d0620b6c1d2",
+      "Vendor/SefariaMobile/Upstream": "1e7db4c9ce517c89fbae294c4ce299b9822f2bdc"
+    },
+    "diff": {
+      "bytes": 3302,
+      "sha256": "6c65b5cce95c8fab87b380b881708587e85871af50d51bded702f54043bd5447"
+    },
+    "exactSurfacePinInverse": {
+      "current": {
+        "bytes": 3692,
+        "sha256": "ecda417e9bc19fe2d1fb72fc67375d70726041919ed56317cdd31ded86388d1d"
+      },
+      "newUpstream": "1e7db4c9ce517c89fbae294c4ce299b9822f2bdc",
+      "oldUpstream": "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f",
+      "onlyOneLiteralChanged": true,
+      "path": "Source/SefariaEmbedded/UI/SefariaEmbeddedSurfaceContract.swift",
+      "previous": {
+        "bytes": 3692,
+        "sha256": "76991d24b91e67398e33b85fa5fa10e17a3ac3d7b6ee0b60a8c245910867adaa"
+      }
+    },
+    "nativeProviderAcceptance": false,
+    "nativeUIAcceptance": false,
+    "previousProviderObjects": {
+      "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift": "887c4868b646de768a9e9d7108161db86b3604b9",
+      "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+      "Source/LibraryBackend": "1db7ca0fe860de736624facb887f440dac5c319b",
+      "Source/Otzaria": "0ea9ec7820cf4475ab5ecaabd1d7da53b50e4203",
+      "Source/Sefaria": "787b9eacb959724a89c536551eb3872515b05db2",
+      "Source/SefariaEmbedded": "ecd6f22327a1dd22a447fef531261cc24d3de179",
+      "Vendor/SefariaMobile/Upstream": "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f"
+    },
+    "previousSource": "cfef7e0ae6cadb5de3c43064b51853945e5714ae",
+    "qualifiedBaseProviderObjects": {
+      "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift": "887c4868b646de768a9e9d7108161db86b3604b9",
+      "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+      "Source/LibraryBackend": "1db7ca0fe860de736624facb887f440dac5c319b",
+      "Source/Otzaria": "452d394cb1a88705bb631db1528a853d3f5b09f5",
+      "Source/Sefaria": "787b9eacb959724a89c536551eb3872515b05db2",
+      "Source/SefariaEmbedded": "ecd6f22327a1dd22a447fef531261cc24d3de179",
+      "Vendor/SefariaMobile/Upstream": "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f"
+    },
+    "qualifiedBaseSource": "5cf3521ad13dfd80679193f0d0174aa783a06dc2",
+    "retainedPreviousAudit": {
+      "allPreviousSourceBindingsReverified": true,
+      "bytes": 22471,
+      "relativePath": "docs/hq-integration/20261206-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
+      "sha256": "09d578150e4b9da110414ada8b1a4dde5ed1967b6686395d6ea3500c3ab58881"
+    },
+    "sharedTypeRelocation": {
+      "allPreexistingModelsExactlyEqual": true,
+      "currentPath": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "exactMovedBytes": {
+        "bytes": 489,
+        "sha256": "6784ffdc557239f3d93918d678e8af419972b2d38e3f25f3aa0c00e87f99a11a"
+      },
+      "originalDefinitionExactlyEqual": true,
+      "originalFile": {
+        "bytes": 7881,
+        "sha256": "354b3ccbbf11db94d9ce528a062113a9f1cef4a1f5840cce26df70875749da6b"
+      },
+      "originalPath": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "originalSource": "8e7f12845a3880c773a8245988d43c6ad681f9c8"
+    },
+    "testCompilationGuardInverses": [
+      {
+        "actualCurrent": {
+          "bytes": 23958,
+          "sha256": "4c8984beedcdc7724354dc22d98c32ba70ea38da6cad449546338f1a887e445d"
+        },
+        "completeProductionBranchEqualsPrevious": true,
+        "onlyExactTestCompilationWrappersRemoved": true,
+        "path": "Source/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift",
+        "previousOriginal": {
+          "bytes": 23906,
+          "sha256": "53a9650d793f94b04e3e5d50c25a329dbbf607957107280879e084f6916c3c87"
+        },
+        "productionBranch": {
+          "bytes": 23906,
+          "sha256": "53a9650d793f94b04e3e5d50c25a329dbbf607957107280879e084f6916c3c87"
+        },
+        "testCondition": "!OTZARIA_INSPECTOR_MAPPING_TESTS"
+      },
+      {
+        "actualCurrent": {
+          "bytes": 36353,
+          "sha256": "5002cb24234de756403e4f77af331fa5b9abc966be9ed2cb96c67297f8c4dceb"
+        },
+        "completeProductionBranchEqualsPrevious": true,
+        "onlyExactTestCompilationWrappersRemoved": true,
+        "path": "Source/Otzaria/Reading/OtzariaLineSourcesService.swift",
+        "previousOriginal": {
+          "bytes": 36265,
+          "sha256": "e2a89bc65899236562cf7c9fea37b4ea0cfcbd05bf25de8cc5254b6846b1bdbd"
+        },
+        "productionBranch": {
+          "bytes": 36265,
+          "sha256": "e2a89bc65899236562cf7c9fea37b4ea0cfcbd05bf25de8cc5254b6846b1bdbd"
+        },
+        "testCondition": "!OTZARIA_INSPECTOR_MAPPING_TESTS"
+      }
+    ]
+  },
+  "status": "SOURCE_SPANS_AUDITED_PENDING_RAW_INPUT_APPLICABILITY"
+}
