@@ -15,10 +15,15 @@ enum OtzariaNotebookUnifiedDocuments {
         ledger: AnnotationExchangeUnifiedDocumentsLedger,
         operationID: UUID,
         presentation: AnyNativePresentationSession,
+        sourceOwner: StudyWorkspaceMappingObservation,
         requireCurrentOriginalOwner: @escaping @MainActor () throws -> Void
     ) async throws -> ReviewPresentation {
         try Task.checkCancellation()
-        try requireCurrentOriginalOwner()
+        let hostOwner = try OriginalReviewSourceOwner(owner: sourceOwner,
+            profileID: ledger.scope.profileID, requireCurrentOriginalOwner: requireCurrentOriginalOwner)
+        var admitted = false
+        defer { if !admitted { hostOwner.retire() } }
+        let requireCurrentHostOwner: @MainActor () throws -> Void = { try hostOwner.requireCurrent() }
         guard let retained = try ledger.retainedOriginalIntent(operationID: operationID),
               let reference = retained.target, retained.preparationReceipt != nil,
               reference.scope == ledger.scope.documents,
@@ -26,19 +31,20 @@ enum OtzariaNotebookUnifiedDocuments {
             throw AnnotationExchangeUnifiedDocumentsError.wrongScope
         }
         try requireUnchanged(ledger: ledger, retained: retained,
-                             requireCurrentOriginalOwner: requireCurrentOriginalOwner)
+                             requireCurrentOriginalOwner: requireCurrentHostOwner)
         let workspace = try await presentation.managedEditorWorkspace(
             expectedAccountID: reference.scope.accountID,
             expectedSpaceID: reference.scope.spaceID)
         try Task.checkCancellation()
         try requireUnchanged(ledger: ledger, retained: retained,
-                             requireCurrentOriginalOwner: requireCurrentOriginalOwner)
+                             requireCurrentOriginalOwner: requireCurrentHostOwner)
 
         let storage = try OriginalReviewStorage(workspace: workspace, ledger: ledger,
-            retained: retained, requireCurrentOriginalOwner: requireCurrentOriginalOwner)
-        let review = try ReviewPresentation(workspace: workspace, storage: storage)
+            retained: retained, requireCurrentOriginalOwner: requireCurrentHostOwner)
+        let review = try ReviewPresentation(workspace: workspace, storage: storage, sourceOwner: hostOwner)
         do {
             try await review.open(documentID: NotebookUnifiedEditorStorage.documentID(for: reference.logicalID))
+            admitted = true
             return review
         } catch {
             await review.retireAndWait()
@@ -47,27 +53,37 @@ enum OtzariaNotebookUnifiedDocuments {
     }
 
     /// Retain this owner and mount its optional session only while isCurrent.
-    /// The host must retire it when its original annotation/window owner changes.
-    /// Native account/Space revocation clears the published session synchronously.
+    /// Original scene/source invalidation and native account/Space revocation
+    /// clear the published session synchronously. Explicit host close must still
+    /// retire this owner; hiding an unchanged scene does not create a new owner.
     @MainActor @Observable
     final class ReviewPresentation {
         private(set) var session: NotebookEditorSession?
-        var isCurrent: Bool { session != nil && storage.isCurrent }
+        var isCurrent: Bool { session != nil && sourceOwner.isCurrent && storage.isCurrent }
         @ObservationIgnored private let workspace: AnyNativeManagedWorkspace
         @ObservationIgnored private let storage: OriginalReviewStorage
+        @ObservationIgnored private let sourceOwner: OriginalReviewSourceOwner
         @ObservationIgnored private var registration: UUID?
 
-        fileprivate init(workspace: AnyNativeManagedWorkspace, storage: OriginalReviewStorage) throws {
+        fileprivate init(workspace: AnyNativeManagedWorkspace, storage: OriginalReviewStorage,
+                         sourceOwner: OriginalReviewSourceOwner) throws {
             self.workspace = workspace
             self.storage = storage
+            self.sourceOwner = sourceOwner
             session = NotebookEditorSession(storage: storage,
                 configuration: .init(isReadOnly: true, supportedCommands: [],
                                      toolbarCommands: [], showsWritingBar: false))
-            registration = try workspace.register(revoke: { [weak self] in self?.retire() }, drain: {
-                // Every read is already in this SAME workspace's awaited native
-                // slot. Its own drain joins it. Awaiting that slot from another
-                // native lifetime callback would create a close dependency.
-            })
+            do {
+                registration = try workspace.register(revoke: { [weak self] in self?.retire() }, drain: {
+                    // Every read is already in this SAME workspace's awaited native
+                    // slot. Its own drain joins it. Awaiting that slot from another
+                    // native lifetime callback would create a close dependency.
+                })
+                try sourceOwner.bind(self)
+            } catch {
+                retire()
+                throw error
+            }
         }
 
         fileprivate func open(documentID: String) async throws {
@@ -85,6 +101,7 @@ enum OtzariaNotebookUnifiedDocuments {
                 self.registration = nil
                 workspace.unregister(registration)
             }
+            sourceOwner.retire()
         }
 
         /// Explicit host close may join its own wrapper calls. Never invoke this
@@ -96,8 +113,68 @@ enum OtzariaNotebookUnifiedDocuments {
 
         isolated deinit {
             storage.retire()
+            sourceOwner.retire()
             if let registration { workspace.unregister(registration) }
         }
+    }
+
+    /// A presentation fence over the EXISTING source-owned mapping, never an
+    /// account/document grant. Subscribe before the first native await, retain
+    /// the exact epoch, and never adopt a replacement scene after publication.
+    @MainActor
+    fileprivate final class OriginalReviewSourceOwner {
+        private let owner: StudyWorkspaceMappingObservation
+        private let requireCurrentOriginalOwner: @MainActor () throws -> Void
+        private var subscription: StudyWorkspaceMappingSubscription?
+        private weak var review: ReviewPresentation?
+        private var active = true
+
+        var isCurrent: Bool {
+            active && owner.source.event.phase == .available
+                && owner.source.event.epoch == owner.epoch
+        }
+
+        init(owner: StudyWorkspaceMappingObservation, profileID: UUID,
+             requireCurrentOriginalOwner: @escaping @MainActor () throws -> Void) throws {
+            self.owner = owner
+            self.requireCurrentOriginalOwner = requireCurrentOriginalOwner
+            guard owner.coverage == .liveNativeSetters,
+                  owner.projection.profileID == profileID else {
+                throw AnnotationExchangeUnifiedDocumentsError.wrongOwner
+            }
+            subscription = owner.source.subscribeInvalidation(owner: self) { owner, _ in owner.retire() }
+            do { try requireCurrent() }
+            catch { retire(); throw error }
+        }
+
+        func requireCurrent() throws {
+            do {
+                guard isCurrent else { throw AnnotationExchangeUnifiedDocumentsError.wrongOwner }
+                try requireCurrentOriginalOwner()
+                guard isCurrent else { throw AnnotationExchangeUnifiedDocumentsError.wrongOwner }
+            } catch {
+                retire()
+                throw error
+            }
+        }
+
+        func bind(_ review: ReviewPresentation) throws {
+            try requireCurrent()
+            guard self.review == nil else { throw AnnotationExchangeUnifiedDocumentsError.wrongOwner }
+            self.review = review
+        }
+
+        func retire() {
+            guard active else { return }
+            active = false
+            subscription?.cancel()
+            subscription = nil
+            let retained = review
+            review = nil
+            retained?.retire()
+        }
+
+        isolated deinit { subscription?.cancel() }
     }
 
     /// Only an original workspace and immutable retained intent survive between
