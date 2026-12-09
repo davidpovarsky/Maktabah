@@ -24,6 +24,7 @@ WHOLE_FILES = [
 SUITES = {
     "read-recovery": "Tests/ArchiveFTSReadRecovery/main.swift",
     "text-binding": "Tests/ArchiveFTSTextBinding/main.swift",
+    "delete-recovery": "Tests/ArchiveFTSDeleteRecovery/main.swift",
 }
 
 def sha(raw):
