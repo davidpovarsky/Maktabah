@@ -1,0 +1,72 @@
+{
+  "directory": "/Users/m1/builds/otz-study-original-provider-derivation-66505ff9-01/provider-oracle/source-inputs/extended-final-flat-46ff0188",
+  "manifest": {
+    "relativePath": "partial-original-provider-cases-extended-native.json",
+    "bytes": 73525,
+    "sha256": "16dd91e196e44a39420978b580c0e375ec14a51acc6966c1ced385aad4f0824d"
+  },
+  "audit": {
+    "relativePath": "original-provider-pack-audit.json",
+    "bytes": 8780,
+    "sha256": "fb7b698e301568a623361e908214b0efae279f1997d31436da162c2fd1e3602b"
+  },
+  "sectionCounts": {
+    "relativePath": "otzaria-psalms-119-original-relationship-counts.json",
+    "bytes": 31467,
+    "sha256": "5fbb72974cad01e2b06b51ee1867d589ec59a2e48cfac6086708bf01ef663d8a"
+  },
+  "caseChecks": [
+    {
+      "backend": "otzaria",
+      "allRequiredProviderFieldsVerified": true,
+      "boundaryCount": 177,
+      "denseTargetCount": 6,
+      "denseTargetLocatorsInOriginalOrder": [
+        "otzaria|book:3764|line:220",
+        "otzaria|book:3764|line:230",
+        "otzaria|book:3764|line:235",
+        "otzaria|book:3764|line:781",
+        "otzaria|book:3764|line:797",
+        "otzaria|book:3764|line:799"
+      ],
+      "secondGroupID": "otzaria|book:103",
+      "longTargetLocator": "otzaria|book:3276|line:764",
+      "longDocumentUTF16": 1622,
+      "longDocumentSHA256": "74e5dae9f3df1ea0fef3f6321e18ee95877d0a80db782549806076083d8320cc",
+      "textMode": "source",
+      "representation": "wholeDocument",
+      "literalUniqueQuote": true,
+      "literalTailSuffix": true,
+      "nativeExecution": false
+    },
+    {
+      "backend": "sefaria",
+      "allRequiredProviderFieldsVerified": true,
+      "boundaryCount": 31,
+      "denseTargetCount": 5,
+      "denseTargetLocatorsInOriginalOrder": [
+        "sefaria|Rashi on Genesis|ref:Rashi on Genesis 1:11:1",
+        "sefaria|Rashi on Genesis|ref:Rashi on Genesis 1:11:2",
+        "sefaria|Rashi on Genesis|ref:Rashi on Genesis 1:11:3",
+        "sefaria|Rashi on Genesis|ref:Rashi on Genesis 1:11:4",
+        "sefaria|Rashi on Genesis|ref:Rashi on Genesis 1:11:5"
+      ],
+      "secondGroupID": "sefaria|Sforno on Genesis",
+      "longTargetLocator": "sefaria|Ramban on Genesis|ref:Ramban on Genesis 1:1:1",
+      "longDocumentUTF16": 10313,
+      "longDocumentSHA256": "54f799e8c429964d4185a90ecb8f5a95e525c2c56df7b9abcaaf51d262c745a2",
+      "textMode": "both",
+      "representation": "laterFragment",
+      "literalUniqueQuote": true,
+      "literalTailSuffix": true,
+      "nativeExecution": false
+    }
+  ],
+  "otzariaActualDistinctRelationships": 77,
+  "stressThresholdsAvailableFromThisSection": {
+    "100": false,
+    "500": false,
+    "2000": false
+  },
+  "nativeExecution": false
+}

@@ -1,0 +1,14 @@
+{
+  "nativeUIAcceptance": false,
+  "newSelector": {
+    "bytes": 19989,
+    "sha256": "478f5e372ba507c87662545e38bbebc86e659ddb5335c0ac3c9c88110a221108"
+  },
+  "oldSelector": {
+    "bytes": 18269,
+    "sha256": "036fe7e60bf64da945b63bc3a611030c16c6df7bff3a69c09d64bd5214aa05c5"
+  },
+  "originalVerifierASTUnchanged": true,
+  "status": "PASS_COMPLETE_ORIGINAL_PREDICATES_RETAINED",
+  "wholeOldFileEqualAfterExactAdditionInverse": true
+}

@@ -18,6 +18,11 @@ CURRENT_CONTRACT = "Scripts/CI/study-original-provider-derivation-20261209.input
 CURRENT_PROOF_ROOT = "docs/hq-integration/20261209-original-provider-derivation/"
 HISTORICAL_CONTRACT = {"bytes": 4663, "sha256": "028f213f6b0003e4b0c8393e7254d4925a542d8d8ed8cd023c4ba9d84312a7e8"}
 
+EXPO_CONTRACT = 'Scripts/CI/study-original-provider-derivation-20261209-expo.inputs.json'
+EXPO_PROOF_ROOT = 'docs/hq-integration/20261209-expo-original-provider-derivation/'
+EXPO_PREDECESSOR = {'bytes': 4977, 'sha256': 'c3981d1cb6a13ad67ec7da1556728d09591eca8e6a56b68d39d11af08bc79533'}
+EXPO_PROVIDER_OBJECTS = {'Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift': '887c4868b646de768a9e9d7108161db86b3604b9', 'Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift': '1f8e48c75023f40642ad087b1082aa836e6437f8', 'Source/LibraryBackend': '1db7ca0fe860de736624facb887f440dac5c319b', 'Source/Otzaria': '452d394cb1a88705bb631db1528a853d3f5b09f5', 'Source/Sefaria': '787b9eacb959724a89c536551eb3872515b05db2', 'Source/SefariaEmbedded': 'b925f53eba4267d49fcf8e3275865e16c1a2902e', 'Vendor/SefariaMobile/Upstream': '1e7db4c9ce517c89fbae294c4ce299b9822f2bdc'}
+
 PRODUCER_ROOT = "Tests/HQ/study-layout/original-provider-derivation/"
 ARCHIVE_SHA = "0f32327615302fa46d357205a4df246a2c2fdd344851ac9035dcf06c48ced156"
 RECIPES = (
@@ -97,6 +102,20 @@ def selected_committed_derivation(root, current):
                 "contract": CONTRACT, "contractDigest": HISTORICAL_CONTRACT,
                 "proofRoot": PROOF_ROOT,
             }, "Successor derivation lost its immutable historical predecessor")
+    # Select only the actual, exact seven-object Expo successor. Preserve both
+    # previous derivations and their authentic receipts.
+    if current == EXPO_PROVIDER_OBJECTS:
+        tracked_bytes(root, CURRENT_CONTRACT, EXPO_PREDECESSOR)
+        require(set(successor.get("proofs", {})) == set(PROOF_NAMES),
+                "Previous derivation proof closure changed")
+        for name in PROOF_NAMES:
+            tracked_bytes(root, CURRENT_PROOF_ROOT + name, successor["proofs"][name])
+        expo = json.loads(tracked_bytes(root, EXPO_CONTRACT))
+        require(expo.get("predecessor") == {
+                    "contract": CURRENT_CONTRACT, "contractDigest": EXPO_PREDECESSOR,
+                    "proofRoot": CURRENT_PROOF_ROOT,
+                }, "Successor derivation lost its immutable historical predecessor")
+        return expo, EXPO_PROOF_ROOT
     return successor, CURRENT_PROOF_ROOT
 
 def verify_rederived_original(partial, root, current):

@@ -1,0 +1,17 @@
+{
+  "actualOutputWorkspace": "/Users/m1/builds/otz-study-original-provider-derivation-66505ff9-01",
+  "at": "2026-12-09T21:53:06.830008+00:00",
+  "authorization": "Root assigned actual original rederivation against frozen4926003c with current accepted original Sefaria pin and exact7 provider objects. All six original producer files and all three recipe assertions remain unchanged. Isolated source and fresh outputs; no consumer, app provider, hosted observer or UI execution.",
+  "compiler_before": [],
+  "free_bytes": 12013940736,
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "native_before": [],
+  "own_incremental_bytes": 536870912,
+  "peers": [],
+  "reclaimable_ram_bytes": 5798625280,
+  "required_bytes": 4831838208,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "sourceCommit": "4926003c6e395c983d5048ffa0ef994bb0e0ca5d",
+  "storageSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    24091.\nPages active:                                 330147.\nPages inactive:                               313418.\nPages speculative:                             16411.\nPages throttled:                                   0.\nPages wired down:                             232155.\nPages purgeable:                                1641.\n\"Translation faults\":                    56349505264.\nPages copy-on-write:                      1941108241.\nPages zero filled:                       23302297089.\nPages reactivated:                        3191917417.\nPages purged:                              180069715.\nFile-backed pages:                            442684.\nAnonymous pages:                              217292.\nPages stored in compressor:                   321596.\nPages occupied by compressor:                  98826.\nDecompressions:                           2899166396.\nCompressions:                             4228245936.\nPageins:                                  3092627158.\nPageouts:                                   10915598.\nSwapins:                                    42508367.\nSwapouts:                                   51282099.\n"
+}

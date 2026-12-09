@@ -1,0 +1,36 @@
+{
+  "derivationSource": "4926003c6e395c983d5048ffa0ef994bb0e0ca5d",
+  "nativeUIAcceptance": false,
+  "paths": [
+    "Scripts/CI/study_layout_original_derivation.py",
+    "Scripts/CI/study-original-provider-derivation-20261209-expo.inputs.json",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-RESULT.json",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-ADMISSION.json",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/DERIVATION-COMMAND.json",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/RECIPE-REVIEW.json",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-01-CONTEXT.json",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-01-STDOUT.json",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-01-STDERR.txt",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-02-CONTEXT.json",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-02-STDOUT.json",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-02-STDERR.txt",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-03-CONTEXT.json",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-03-STDOUT.json",
+    "docs/hq-integration/20261209-expo-original-provider-derivation/STAGE-03-STDERR.txt"
+  ],
+  "providerObjects": {
+    "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift": "887c4868b646de768a9e9d7108161db86b3604b9",
+    "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+    "Source/LibraryBackend": "1db7ca0fe860de736624facb887f440dac5c319b",
+    "Source/Otzaria": "452d394cb1a88705bb631db1528a853d3f5b09f5",
+    "Source/Sefaria": "787b9eacb959724a89c536551eb3872515b05db2",
+    "Source/SefariaEmbedded": "b925f53eba4267d49fcf8e3275865e16c1a2902e",
+    "Vendor/SefariaMobile/Upstream": "1e7db4c9ce517c89fbae294c4ce299b9822f2bdc"
+  },
+  "retainAllHistoricalInputs": true
+}
