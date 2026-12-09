@@ -15,7 +15,7 @@ import original_editor_split_admission as split
 
 SOURCE = split.SOURCE
 PROFILE_PATH = Path(__file__).with_name('original-editor-split-release-917570b6.provenance.json')
-PROFILE_SHA256 = '222004cb60016dcc0f262a3a2fae8be9a9cdc04a7e4ed79e266bf25fc15cd42c'
+PROFILE_SHA256 = '5a8f598ede88849cd2797ef3a86349434726a1e59946725cb87524cda3608720'
 SCHEMA = 'otzaria.original-editor.split-release-provenance/1'
 POSTBUILD_SCHEMA = 'otzaria.original-editor.release-device-postbuild-execution/1'
 SIMULATOR_POSTBUILD_SCHEMA = 'otzaria.original-editor.release-simulator-postbuild-execution/1'
@@ -205,6 +205,109 @@ def validate_archived_abi(values, config, heart, before):
             'native_builds_replayed': 0, 'new_sdk_or_ui_credit': False}
 
 
+def validate_prior_simulator_postbuild(config, qualification, continuation, post, debug_owner):
+    """Retain one actual failed postbuild; it grants no runtime acceptance."""
+    names = {'prior_postbuild', 'prior_postbuild_evidence',
+             'prior_postbuild_terminal_sha256', 'prior_postbuild_descriptor_sha256',
+             'prior_postbuild_continuation_sha256'}
+    pin = post.get('prior_postbuild')
+    if pin is None:
+        require(not names & set(continuation),
+                'Unreviewed prior Simulator postbuild owner')
+        return None
+    require(config['platform'] == 'iphonesimulator' and names <= set(continuation),
+            'A prior Simulator failure requires its complete separate provenance')
+    prior = continuation['prior_postbuild']
+    runtime = prior.get('runtime_execution', {})
+    compiled = qualification['execution_identity']['local_execution']
+    control = prior.get('controller', {})
+    descriptor_sha = hashlib.sha256(
+        (json.dumps(runtime, indent=2, sort_keys=True) + '\n').encode()).hexdigest()
+    prior_sha = hashlib.sha256(
+        (json.dumps(prior, indent=2, sort_keys=True) + '\n').encode()).hexdigest()
+    require(split.canonical(prior) == pin['canonical_sha256']
+            and prior_sha == pin['continuation_sha256']
+            == continuation['prior_postbuild_continuation_sha256']
+            and descriptor_sha == pin['descriptor_sha256']
+            == continuation['prior_postbuild_descriptor_sha256']
+            == prior['runtime_execution_sha256']
+            and continuation['prior_postbuild_terminal_sha256'] == pin['terminal_sha256']
+            and prior.get('schema') == SIMULATOR_POSTBUILD_SCHEMA
+            and prior.get('source_sha') == config['source_sha']
+            and prior.get('compiled_owner') == qualification['execution_identity']
+            and prior.get('compiled_control') == continuation['compiled_control']
+            and control.get('sha') == pin['controller_sha']
+            and control['sha'] not in {config['control_sha'], post['controller_sha']}
+            and prior.get('execution_id') == pin['execution_id']
+            and prior['execution_id'] not in {
+                config['run_id'], debug_owner['run_id'], continuation['execution_id']}
+            and prior.get('original_inputs_sha256') == pin['original_inputs_sha256']
+            and prior['original_inputs_sha256'] != post['original_inputs_sha256']
+            and prior.get('original_terminal_sha256') == pin['original_terminal_sha256']
+            == continuation['original_terminal_sha256']
+            and prior.get('original_evidence') == continuation['original_evidence']
+            and prior.get('root') == continuation['root']
+            and prior.get('original_work') == prior.get('work_root') == continuation['work_root']
+            and prior.get('evidence_root') == continuation['prior_postbuild_evidence']
+            and prior['evidence_root'] not in {prior['original_evidence'], continuation['evidence_root']}
+            and prior.get('new_framework_builds') == 0
+            and prior.get('original_failed_execution_preserved') is True
+            and prior.get('original_public_api_evidence_reused') is True
+            and prior.get('acceptance') == 'PROVENANCE_ONLY_NOT_ACCEPTANCE'
+            and not names & set(prior),
+            'The actual failed prior Simulator/compiler ownership chain changed')
+    require(runtime.get('schema') == 'otzaria.original-editor.release-execution/1'
+            and runtime.get('repository') == config['repository']
+            and runtime.get('execution_id') == prior['execution_id']
+            and runtime.get('source_sha') == config['source_sha']
+            and runtime.get('source_tree') == compiled['source_tree']
+            and runtime.get('control_sha') == control['sha']
+            and runtime.get('control_root') == control['root']
+            and runtime.get('control_tree') == control['tree']
+            and runtime.get('control_files') == control['files']
+            and runtime.get('host') == compiled['host']
+            and runtime.get('root') == prior['root']
+            and runtime.get('work_root') == prior['work_root']
+            and runtime.get('evidence_root') == prior['evidence_root']
+            and prior['runtime_execution_path'] ==
+                str(Path(prior['evidence_root']) / 'release-execution.json')
+            and runtime.get('platform') == 'iphonesimulator'
+            and runtime.get('configuration') == 'Release-Anytype'
+            and runtime.get('architectures') == ['arm64']
+            and runtime.get('compiled_execution_id') == config['run_id']
+            and runtime.get('compiled_execution_sha256') == config['local_execution_sha256']
+            and runtime.get('original_inputs_sha256') == pin['original_inputs_sha256']
+            and runtime.get('started_at') == prior['started_at']
+            and runtime.get('purpose') == 'ACTUAL_ORIGINAL_RELEASE_SIMULATOR_POSTBUILD_NOT_COMPILER'
+            and runtime.get('acceptance') == 'PROVENANCE_ONLY_NOT_ACCEPTANCE',
+            'The failed prior runtime was relabelled as another compiler or continuation')
+    failure = pin['failure']
+    cleanup = failure['owned_simulator_cleanup']
+    require(failure['status'] == 'FAIL'
+            and failure['phase'] == 'CONTINUATION_ORIGINAL_RELEASE_COMPILED_OUTPUTS'
+            and failure['error_type'] == 'RuntimeError'
+            and failure['error'] == 'Unreviewed universal framework signing transform'
+            and failure['original_framework_build'] == 'PASS'
+            and failure['external_consumer_build'] == 'NOT_RUN'
+            and failure['verified_runtime_observations'] == []
+            and failure['current_framework_builds'] == 0
+            and failure['owned_command_groups_drained'] is True
+            and cleanup['status'] == 'PASS' and cleanup['owned_simulator_removed'] is True
+            and cleanup['name'] == 'OriginalEditor-Release-' + prior['execution_id'] + '-ipad'
+            and cleanup['udid'] != qualification['preflight']['selected']['ipad']['udid'],
+            'An unsuccessful prior Simulator attempt cannot grant runtime acceptance or reuse its device')
+    started = datetime.fromisoformat(prior['started_at'])
+    failed = datetime.fromisoformat(failure['finished_at'])
+    current = datetime.fromisoformat(continuation['started_at'])
+    require(all(value.tzinfo is not None for value in (started, failed, current))
+            and current >= failed >= started,
+            'The actual prior failure and current Simulator execution ordering differs')
+    return {'schema': SIMULATOR_POSTBUILD_SCHEMA,
+            'execution_id': prior['execution_id'], 'controller_sha': control['sha'],
+            'terminal_sha256': pin['terminal_sha256'],
+            'descriptor_sha256': descriptor_sha, 'new_framework_builds': 0,
+            'scope': 'EXACT_FAILED_PRIOR_POSTBUILD_NO_RUNTIME_ACCEPTANCE'}
+
 def validate_simulator_postbuild_runtime(config, qualification, continuation, post, debug_owner):
     """Bind a new actual Simulator runtime without relabelling its compiler."""
     require(config['platform'] == 'iphonesimulator'
@@ -293,13 +396,363 @@ def validate_simulator_postbuild_runtime(config, qualification, continuation, po
     require(started.tzinfo is not None and compiled_started.tzinfo is not None
             and finished.tzinfo is not None and finished >= started >= compiled_started,
             'Actual compiler and Simulator runtime execution ordering differs')
+    prior = validate_prior_simulator_postbuild(config, qualification, continuation, post, debug_owner)
     return {'schema': SIMULATOR_POSTBUILD_SCHEMA,
             'execution_id': uuid_value, 'controller_sha': post['controller_sha'],
             'execution_sha256': descriptor_sha, 'owned_simulator_udid': udid,
             'capture_canonical_sha256': pinned['capture_canonical_sha256'],
             'cleanup_canonical_sha256': pinned['cleanup_canonical_sha256'],
             'compiler_execution_id': config['run_id'],
-            'scope': 'ACTUAL_ORIGINAL_SIMULATOR_POSTBUILD_IDENTITY_ONLY'}
+            'scope': 'ACTUAL_ORIGINAL_SIMULATOR_POSTBUILD_IDENTITY_ONLY',
+            **({'prior_failed_postbuild': prior} if prior else {})}
+
+
+def validate_restored_finalization(config, qualification, current, continuation, pin, debug_owner):
+    """Admit an independent authenticated copy without restoring old physical identity."""
+    value = current['restored_finalization']
+    profile = value['profile']
+    controller = value['restoration_controller']
+    finalizer = current['finalization_execution']
+    compiled = qualification['execution_identity']['local_execution']
+    runtime_control = current['handoff']['contract']['controller']
+    wire = lambda item: (json.dumps(item, indent=2, sort_keys=True) + '\n').encode()
+    require(split.canonical(value) == pin['canonical_sha256']
+            and value['schema'] == 'otzaria.original-editor.independent-restored-finalization/1'
+            and value['profile_sha256'] == pin['profile_sha256']
+            and hashlib.sha256(wire(profile)).hexdigest() == value['profile_sha256']
+            and profile['schema'] == 'otzaria.original-editor.independent-restored-finalization-input/1'
+            and profile['source_sha'] == SOURCE
+            and profile['parent_control'] == runtime_control['sha']
+            and value['old_anchor_sha256'] == profile['anchor_sha256'] == current['anchor_sha256']
+            and value['event_cause'] == profile['physical_event_cause'] == 'UNKNOWN'
+            and value['old_same_path_custody_readmitted'] is False
+            and profile['old_same_path_custody_status'] == 'FAILED_PRESERVED_NOT_READMITTED'
+            and value['compiler_physical_identity_transferred'] is False
+            and profile['compiler_physical_identity_transferred'] is False
+            and value['old_physical_identity_survived'] is False
+            and profile['old_physical_identity_survived'] is False
+            and value['new_framework_builds'] == value['new_consumer_builds']
+                == value['native_reexports'] == value['new_runtime_runs'] == 0
+            and profile['new_framework_builds'] == profile['new_consumer_builds']
+                == profile['native_reexports'] == profile['new_runtime_runs'] == 0
+            and value['acceptance'] == profile['acceptance'] == 'PROVENANCE_ONLY_NOT_ACCEPTANCE',
+            'Independent restoration changed its exact original packets or readmitted failed physical custody')
+    require(value['original_compiler'] == qualification['execution_identity']
+            and value['original_export_consumer'] == continuation
+            and value['completed_runtime_result_sha256'] == profile['actual_runtime_sha256']
+                == current['runtime_result_sha256']
+            and {k: value['completed_runtime_controller'][k] for k in ('sha', 'tree', 'files')} == runtime_control
+            and value['completed_runtime_controller']['root'] == profile['parent_control_root']
+            and value['restoration_execution'] == finalizer
+            and controller['sha'] == pin['controller_sha']
+            and split.canonical(controller) == pin['controller_canonical_sha256']
+            and controller['sha'] not in {runtime_control['sha'], config['control_sha'], continuation['controller']['sha']}
+            and set(controller) == set(value['completed_runtime_controller']) == {'root', 'sha', 'tree', 'files'}
+            and (finalizer['control_sha'], finalizer['control_tree'], finalizer['control_root'], finalizer['control_files']) ==
+                (controller['sha'], controller['tree'], controller['root'], controller['files']),
+            'Actual restoration, original compiler and completed runtime controllers were combined')
+    prefix = 'Tools/OriginalEditor/ApplicationRelease/'
+    added = {prefix + name for name in (
+        'application_release_restored_finalize.py', 'run_application_release_restored_finalize.py',
+        'release-simulator01-restored-finalization-inputs.json', 'RELEASE_RESTORED_FINALIZATION_INVERSE.json')}
+    require(set(controller['files']) == set(runtime_control['files']) | added
+            and all(controller['files'][key] == row for key, row in runtime_control['files'].items())
+            and controller['files'][prefix + 'release-simulator01-restored-finalization-inputs.json']['sha256']
+                == value['profile_sha256'],
+            'Independent restoration altered an original runtime, source, ownership or package helper')
+    root = Path(compiled['root'])
+    work = root / profile['new_work_relative']
+    evidence = root / profile['new_evidence_relative']
+    require(profile['original_source_root'] == str(root)
+            and str(root / profile['original_work_relative']) == compiled['work_root']
+            and work.parent == evidence.parent == root / 'build'
+            and work != evidence and str(work) != compiled['work_root']
+            and str(evidence) not in {compiled['evidence_root'], continuation['evidence_root'],
+                                      continuation['prior_postbuild']['evidence_root']}
+            and value['new_work_root'] == finalizer['work_root'] == str(work)
+            and value['new_evidence_root'] == finalizer['evidence_root'] == str(evidence)
+            and finalizer['purpose'] == 'ACTUAL_INDEPENDENT_RESTORED_RELEASE_OWNERSHIP_AND_PACKAGE_ONLY'
+            and finalizer['owner'] == 'ChatGPT/OTZ-RELEASE-FIRST-RECOVERY-PRO/root'
+            and finalizer['coordination_owner'] == profile['execution_owner']
+            and profile['execution_owner']['agent_path'] == '/root'
+            and qualification['distribution'] == str(work / 'distribution')
+            and config['distribution_root'] == (work / 'distribution').relative_to(root).as_posix()
+            and config['distribution_manifest_path'] == (evidence / 'framework-distribution.json').relative_to(root).as_posix()
+            and config['archive_path'] == (evidence / 'Release-SDK.zip').relative_to(root).as_posix(),
+            'Restored copies lost their new real path/owner or relabelled the original compiler work')
+    handoff = current['handoff']
+    require(profile['handoff']['sha256'] == current['handoff_sha256']
+            and profile['forward_archive']['sha256'] == handoff['archive_sha256']
+            and profile['forward_transport']['sha256'] == handoff['transport_sha256']
+            and profile['return_archive']['sha256'] == current['return_archive_sha256']
+            and profile['return_transport']['sha256'] == current['return_transport_sha256']
+            and value['forward_restore']['status'] == value['return_restore']['status']
+                == 'EXACT_TRANSPORT_RESTORED_NOT_ACCEPTANCE'
+            and value['forward_restore']['archive_sha256'] == profile['forward_archive']['sha256']
+            and value['return_restore']['archive_sha256'] == profile['return_archive']['sha256']
+            and value['forward_restore']['host'] == value['return_restore']['host'] == compiled['host']
+            and value['forward_restore']['destination'] == str(work / 'restored-forward')
+            and value['return_restore']['destination'] == str(evidence / 'returned-runtime'),
+            'The restored inputs were not independently authenticated on the actual original Mac')
+    copies = value['owned_copies']
+    cache = copies['package_cache']
+    quarantine = copies['cache_quarantine']
+    require(copies['copy_method'] == 'ORIGINAL_NATIVE_APFS_CLONEFILE_NO_COPY_FALLBACK'
+            and copies['compiler_physical_identity_transferred'] is False
+            and copies['old_physical_identity_survived'] is False
+            and copies['distribution_source'] == str(Path(compiled['work_root']) / 'distribution')
+            and copies['distribution_copy'] == str(work / 'distribution')
+            and copies['distribution_manifest_sha256'] == profile['original_distribution_manifest_sha256']
+            and copies['distribution_files'] == profile['original_distribution_members']
+            and copies['distribution_bytes'] == profile['original_distribution_bytes']
+            and copies['consumer_copy'] == str(work / 'consumer-derived/Build/Products/Release-iphonesimulator/OriginalEditorConsumer.app')
+            and copies['consumer_inventory_sha256'] == handoff['consumer_inventory_sha256']
+            and value['physical_inventory_sha256'] == pin['physical_inventory_sha256']
+            and cache['status'] == 'QUALIFIED_PRIVATE_PACKAGE_INPUTS_ONLY'
+            and cache['source_root'] == str(root)
+            and cache['seed'] == str(Path(debug_owner['local_execution']['work_root']) / 'producer-derived-preserved')
+            and cache['private_derived'] == str(work / 'producer-derived')
+            and cache['source_donor_unchanged'] is True and cache['cloned_only_source_packages'] is True
+            and cache['copied_compiler_outputs'] == 0 and cache['clone_fallback_allowed'] is False
+            and cache['git_relocation']['status'] == 'VERIFIED_PRIVATE_GIT_ALTERNATES_RELOCATED'
+            and cache['git_relocation']['source_donor_unchanged'] is True
+            and cache['git_relocation']['grants_product_acceptance'] is False
+            and quarantine['from'] == str(work / 'producer-derived')
+            and quarantine['to'] == str(work / 'producer-derived-preserved')
+            and quarantine['copied_compiler_outputs'] == 0
+            and isinstance(quarantine['device'], int) and isinstance(quarantine['inode'], int)
+            and quarantine['device'] > 0 and quarantine['inode'] > 0
+            and controller['files'][prefix + 'application_split_release_package_cache.py']['sha256']
+                == profile['cache_helper_sha256']
+            and controller['files'][prefix + 'application-split-release-package-cache.json']['sha256']
+                == profile['cache_policy_sha256'],
+            'Restored SDK/app/source-cache copies lost the exact original no-replay ownership route')
+    prior = value['prior_failed_admissions']
+    expected = {row['path']: row for row in profile['prior_admission_files']}
+    actual = {row['path']: row for row in prior['files']}
+    require(len(expected) == len(actual) == len(prior['files']) == 5
+            and set(actual) == set(expected)
+            and all(all(actual[path][key] == item for key, item in row.items()) for path, row in expected.items())
+            and prior['physical_event_cause'] == 'UNKNOWN'
+            and prior['old_same_path_custody_status'] == 'FAILED_PRESERVED_NOT_READMITTED'
+            and prior['acceptance'] == 'NO_QUALIFICATION_GRANTED_BY_OLD_REFUSALS',
+            'Original failed physical-custody evidence was lost or converted into acceptance')
+    wanted = [row for row in prior['files'] if row['role'] == 'closed-admission-result']
+    raw_results = pin['prior_admission_results']
+    require(len(wanted) == len(raw_results) == 2, 'Both actual failed finalization admissions are required')
+    previous_hash = None
+    for row, raw in zip(wanted, raw_results):
+        body = raw.encode('utf-8')
+        require(len(body) == row['bytes'] and hashlib.sha256(body).hexdigest() == row['sha256'],
+                'Raw failed finalization record differs from its authenticated original bytes')
+        record = json.loads(raw)
+        require(record['returncode'] == 1 and record['source'] == SOURCE
+                and record['control'] == runtime_control['sha']
+                and record['finished_at'] and record['started_at']
+                and datetime.fromisoformat(record['started_at']) <= datetime.fromisoformat(record['finished_at'])
+                <= datetime.fromisoformat(finalizer['started_at']),
+                'A completed successful or later admission was substituted for an original failure')
+        if previous_hash is not None:
+            require(record['status'] == 'FAIL'
+                    and record['phase'] == 'FINALIZATION_ADMISSION_BEFORE_QUALIFICATION'
+                    and record['prior_finalization_admission_sha256'] == previous_hash,
+                    'The actual second physical-custody refusal was relabelled')
+        previous_hash = row['sha256']
+    return {'controller': {k: controller[k] for k in ('sha', 'tree', 'files')},
+            'work_root': str(work), 'purpose': finalizer['purpose'],
+            'proof': {'schema': value['schema'], 'scope': 'ACTUAL_INDEPENDENT_RESTORED_COPY_IDENTITY_ONLY',
+                      'controller_sha': controller['sha'], 'profile_sha256': value['profile_sha256'],
+                      'physical_inventory_sha256': value['physical_inventory_sha256'],
+                      'old_same_path_custody_readmitted': False, 'physical_event_cause': 'UNKNOWN',
+                      'new_framework_builds': 0, 'new_consumer_builds': 0, 'new_runtime_runs': 0}}
+
+
+def validate_cross_mac_runtime(config, qualification, continuation, post, pin, debug_owner):
+    """Bind actual remote runtime and original-owner finalization separately."""
+    current = qualification['runtime_continuation']
+    wire = lambda value: hashlib.sha256(
+        (json.dumps(value, indent=2, sort_keys=True) + '\n').encode()).hexdigest()
+    require(split.canonical(current) == pin['canonical_sha256']
+            and current['schema'] == 'otzaria.original-editor.release-cross-mac-runtime/1'
+            and current['anchor_sha256'] == pin['anchor_sha256']
+            and current['failed_mac1_execution_sha256'] == pin['failed_execution']['sha256']
+            and current['handoff_sha256'] == pin['handoff_sha256']
+            and current['return_transport_sha256'] == pin['return_transport_sha256']
+            and current['return_archive_sha256'] == pin['return_archive_sha256']
+            and current['runtime_result_sha256'] == pin['runtime_result_sha256']
+            and current['new_framework_builds'] == current['new_consumer_builds']
+                == current['native_reexports'] == 0
+            and current['acceptance'] == 'PROVENANCE_ONLY_NOT_ACCEPTANCE'
+            and qualification['current_framework_builds'] == qualification['current_consumer_builds']
+                == qualification['current_native_reexports'] == 0,
+            'Actual cross-Mac continuation changed its original source, evidence or replay scope')
+    failed = current['failed_mac1_execution']
+    compiled = qualification['execution_identity']['local_execution']
+    require(wire(failed) == pin['failed_execution']['sha256']
+            and split.canonical(failed) == pin['failed_execution']['canonical_sha256']
+            and failed['execution_identity'] == qualification['execution_identity']
+            and failed['resumed_from'] == continuation
+            and failed['status'] == 'FAIL' and failed['phase'] == 'ACTUAL_RELEASE_EXTERNAL_RESOURCE_RUNTIME'
+            and failed['error_type'] == 'TimeoutExpired'
+            and failed['error'] == str(subprocess.TimeoutExpired(
+                ['xcrun', 'simctl', 'bootstatus', failed['preflight']['selected']['ipad']['udid'], '-b'], 600))
+            and failed['original_framework_build'] == failed['external_consumer_build'] == 'PASS'
+            and failed['verified_runtime_observations'] == []
+            and failed['owned_command_groups_drained'] is True
+            and not failed.get('cleanup_error') and not failed.get('final_observation_error'),
+            'The actual failed first-Mac runtime was replaced or granted acceptance')
+    retained = validate_simulator_postbuild_runtime(
+        config, failed, continuation, post, debug_owner)
+    handoff = current['handoff']
+    contract = handoff['contract']
+    result = current['runtime_result']
+    runtime = result['runtime_execution']
+    finalizer = current['finalization_execution']
+    receiver = contract['consumer']
+    control = contract['controller']
+    schema = current['schema']
+    restored_pin = pin.get('restored_finalization')
+    require(('restored_finalization' in current) == (restored_pin is not None),
+            'Unregistered independent restored finalization')
+    restored = (validate_restored_finalization(
+        config, qualification, current, continuation, restored_pin, debug_owner)
+        if restored_pin is not None else None)
+    finalizer_control = restored['controller'] if restored else control
+    finalizer_work = restored['work_root'] if restored else compiled['work_root']
+    finalizer_purpose = (restored['purpose'] if restored else
+                         'ACTUAL_ORIGINAL_MAC1_RELEASE_OWNERSHIP_AND_PACKAGE_ONLY')
+    require(wire(handoff) == current['handoff_sha256']
+            and handoff['schema'] == schema
+            and handoff['status'] == 'SIGNED_RELEASE_CONSUMER_READY_RUNTIME_NOT_QUALIFIED'
+            and handoff['source_sha'] == SOURCE and handoff['anchor_sha256'] == current['anchor_sha256']
+            and handoff['failed_execution_sha256'] == current['failed_mac1_execution_sha256']
+            and handoff['compiled_owner'] == qualification['execution_identity']
+            and handoff['export_consumer_owner'] == continuation
+            and handoff['contract_sha256'] == split.canonical(contract)
+            and handoff['acceptance'] == contract['acceptance'] == 'PROVENANCE_ONLY_NOT_ACCEPTANCE'
+            and handoff['native_compiles'] == handoff['consumer_compiles'] == handoff['exports_replayed'] == 0
+            and handoff['original_producer_derived'] ==
+                str(Path(compiled['work_root']) / 'producer-derived')
+            and contract['schema'] == 'otzaria.original-editor.local-split-host/1'
+            and contract['repository'] == config['repository']
+            and contract['configuration'] == 'Release-Anytype' and contract['platform'] == 'iphonesimulator'
+            and contract['source']['sha'] == SOURCE and contract['source']['tree'] == compiled['source_tree']
+            and contract['compiler'] == {
+                'execution_id': config['run_id'], 'host': compiled['host'], 'root': compiled['root'],
+                'work': compiled['work_root'], 'evidence': compiled['evidence_root']}
+            and set(control) == {'sha', 'tree', 'files'}
+            and control['sha'] == pin['controller_sha']
+            and control['sha'] not in {config['control_sha'], post['controller_sha']}
+            and control['files']['Tools/OriginalEditor/ApplicationRelease/release-simulator01-runtime01-inputs.json.gz']['sha256']
+                == current['anchor_sha256'],
+            'Original packet lost its exact source, compiler, controller or no-fallback boundary')
+    identities = {config['run_id'], debug_owner['run_id'], continuation['execution_id'],
+                  continuation['prior_postbuild']['execution_id']}
+    for value in (runtime['execution_id'], finalizer['execution_id']):
+        require(value.startswith('local-') and str(uuid.UUID(value[6:])) == value[6:]
+                and value not in identities, 'Cross-Mac phase reused an actual original owner')
+        identities.add(value)
+    require(runtime['schema'] == finalizer['schema'] == 'otzaria.original-editor.release-execution/1'
+            and runtime['repository'] == finalizer['repository'] == config['repository']
+            and runtime['source_sha'] == finalizer['source_sha'] == SOURCE
+            and runtime['source_tree'] == finalizer['source_tree'] == compiled['source_tree']
+            and runtime['control_sha'] == control['sha']
+            and runtime['control_tree'] == control['tree']
+            and runtime['control_files'] == control['files']
+            and finalizer['control_sha'] == finalizer_control['sha']
+            and finalizer['control_tree'] == finalizer_control['tree']
+            and finalizer['control_files'] == finalizer_control['files']
+            and runtime['platform'] == finalizer['platform'] == 'iphonesimulator'
+            and runtime['configuration'] == finalizer['configuration'] == 'Release-Anytype'
+            and runtime['architectures'] == finalizer['architectures'] == ['arm64']
+            and runtime['acceptance'] == finalizer['acceptance'] == 'PROVENANCE_ONLY_NOT_ACCEPTANCE'
+            and runtime['execution_id'] == receiver['execution_id'] == pin['runtime_execution_id']
+            and runtime['host'] == receiver['host'] and runtime['host'] != compiled['host']
+            and runtime['host']['system'] == 'Darwin' and runtime['host']['architecture'] == 'arm64'
+            and runtime['host']['hostname']
+            and runtime['root'] == receiver['root'] and runtime['root'] != compiled['root']
+            and runtime['work_root'] == receiver['work'] and runtime['evidence_root'] == receiver['evidence']
+            and runtime['purpose'] == 'ACTUAL_CROSS_MAC_RELEASE_RESOURCE_RUNTIME_ONLY'
+            and runtime['compiled_execution_id'] == config['run_id']
+            and runtime['handoff_sha256'] == current['handoff_sha256']
+            and wire(runtime) == pin['runtime_execution_sha256']
+            and finalizer['execution_id'] == pin['finalization_execution_id']
+            and wire(finalizer) == pin['finalization_execution_sha256']
+            and finalizer['host'] == compiled['host'] and finalizer['root'] == compiled['root']
+            and finalizer['work_root'] == finalizer_work
+            and finalizer['evidence_root'] not in {
+                compiled['evidence_root'], continuation['evidence_root'],
+                continuation['prior_postbuild']['evidence_root'], receiver['evidence']}
+            and finalizer['purpose'] == finalizer_purpose,
+            'Actual receiver and original-owner finalizer identities were combined or changed')
+    require(wire(result) == current['runtime_result_sha256']
+            and result['schema'] == schema
+            and result['status'] == 'ACTUAL_CROSS_MAC_RELEASE_RESOURCE_RUNTIME_PASS'
+            and result['phase'] == 'RUNTIME_COMPLETE_FINALIZATION_REQUIRED'
+            and result['SDK_qualification'] == 'NOT_GRANTED_REQUIRES_ORIGINAL_MAC1_OWNERSHIP_AND_PACKAGE'
+            and result['source_sha'] == SOURCE and result['source_tree'] == compiled['source_tree']
+            and result['run_id'] == runtime['execution_id'] and result['run_attempt'] == '1'
+            and result['compiled_owner'] == qualification['execution_identity']
+            and result['export_consumer_owner'] == continuation
+            and result['failed_execution_sha256'] == current['failed_mac1_execution_sha256']
+            and result['handoff_sha256'] == current['handoff_sha256']
+            and result['contract_sha256'] == handoff['contract_sha256']
+            and result['archive_sha256'] == handoff['archive_sha256']
+            and result['transport_sha256'] == handoff['transport_sha256']
+            and result['consumer_inventory_sha256'] == handoff['consumer_inventory_sha256']
+            and result['framework_builds'] == result['consumer_builds'] == result['exports_replayed'] == 0
+            and result['native_editor_ui_tests'] == 0 and result['signature_verified'] is True
+            and result['owned_command_groups_drained'] is True
+            and not result.get('error') and not result.get('cleanup_error')
+            and not result.get('final_observation_error'),
+            'Actual receiving-Mac runtime failed or claimed premature SDK acceptance')
+    preflight = result['preflight']
+    capture = result['capture_identity']
+    selected = preflight['selected']['ipad']
+    cleanup = result['owned_simulator_cleanup']
+    require(preflight == qualification['preflight']
+            and preflight['status'] == 'PREFLIGHT_PASS_UI_NOT_RUN'
+            and preflight['platform'] == 'iphonesimulator'
+            and {k: preflight[k] for k in ('source_sha', 'run_id', 'run_attempt')} ==
+                {'source_sha': SOURCE, 'run_id': runtime['execution_id'], 'run_attempt': '1'}
+            and all(preflight[k] == result[k] == qualification[k] == failed[k] for k in ('xcode', 'swift', 'sdk'))
+            and str(uuid.UUID(selected['udid'])).upper() == selected['udid']
+            and selected['name'] == 'OriginalEditor-Release-' + runtime['execution_id'] + '-ipad'
+            and selected['udid'] not in {
+                failed['preflight']['selected']['ipad']['udid'],
+                post['runtime']['original_compiler_simulator_udid'],
+                post['prior_postbuild']['failure']['owned_simulator_cleanup']['udid']}
+            and cleanup == qualification['owned_simulator_cleanup'] == {
+                'status': 'PASS', 'name': selected['name'], 'udid': selected['udid'],
+                'owned_simulator_removed': True}
+            and capture == qualification['capture_identity']
+            and capture['schema'] == schema and capture['scope'] == 'actual_resource_runs_only'
+            and capture['execution_id'] == runtime['execution_id'] and capture['host'] == runtime['host']
+            and capture['release_execution_sha256'] == pin['runtime_execution_sha256']
+            and capture['original_local_reader_sha256'] ==
+                qualification['source_reader_modules']['application_local_execution']['sha256']
+            and capture['retained_compiler'] == qualification['execution_identity']
+            and capture['retained_export_consumer'] == continuation
+            and capture['acceptance'] == 'PROVENANCE_ONLY_NOT_ACCEPTANCE'
+            and result['verified_runtime_observations'] == qualification['verified_runtime_observations']
+            and len(result['verified_runtime_observations']) == 2
+            and {v['language'] for v in result['verified_runtime_observations']} == {'en', 'he'}
+            and all(v['status'] == 'ACTUAL_IMPORT_LINK_RESOURCE_RUNTIME_PASS'
+                    for v in result['verified_runtime_observations']),
+            'Actual second-Mac preflight, capture, resources or cleanup changed')
+    moments = [datetime.fromisoformat(v) for v in
+        (failed['finished_at'], runtime['started_at'], result['finished_at'],
+         finalizer['started_at'], qualification['finished_at'])]
+    require(all(v.tzinfo is not None for v in moments)
+            and moments == sorted(moments),
+            'Original failed runtime, actual receiver and finalization ordering differs')
+    return {'schema': schema, 'scope': 'ACTUAL_CROSS_MAC_RUNTIME_AND_ORIGINAL_FINALIZATION_IDENTITY_ONLY',
+            'retained_failed_runtime': retained, 'failed_execution_sha256': pin['failed_execution']['sha256'],
+            'runtime_execution_id': runtime['execution_id'], 'runtime_execution_sha256': pin['runtime_execution_sha256'],
+            'runtime_host': runtime['host'], 'owned_simulator_udid': selected['udid'],
+            'controller_sha': control['sha'], 'finalization_execution_id': finalizer['execution_id'],
+            'finalization_execution_sha256': pin['finalization_execution_sha256'],
+            'new_framework_builds': 0, 'new_consumer_builds': 0, 'native_reexports': 0}
 
 def validate_controls(config, qualification, before):
     p, debug, variant = validate_configuration(config)
@@ -326,6 +779,10 @@ def validate_controls(config, qualification, before):
               'debug_local_execution_sha256': value['local_execution_sha256'],
               'debug_qualification_sha256': debug['qualification']['sha256']}
     post = variant.get('postbuild')
+    remote = variant.get('runtime_continuation')
+    require(('runtime_continuation' in qualification) == (remote is not None)
+            and (remote is None or (config['platform'] == 'iphonesimulator' and post is not None)),
+            'Unreviewed additional cross-Mac runtime continuation')
     if post is None:
         require('resumed_from' not in qualification and 'release_postbuild_execution' not in config
                 and 'consumer_continuation' not in qualification
@@ -370,8 +827,9 @@ def validate_controls(config, qualification, before):
              'new_framework_builds': 0,
              'scope': 'ACTUAL_ORIGINAL_RELEASE_POSTBUILD_PROVENANCE_ONLY'}
     if config['platform'] == 'iphonesimulator':
-        proof['runtime_provenance'] = validate_simulator_postbuild_runtime(
-            config, qualification, continuation, post, owner)
+        proof['runtime_provenance'] = (validate_cross_mac_runtime(
+            config, qualification, continuation, post, remote, owner) if remote is not None else
+            validate_simulator_postbuild_runtime(config, qualification, continuation, post, owner))
     consumer = variant.get('consumer_continuation')
     if consumer is None:
         require('consumer_continuation' not in qualification and 'release_consumer_execution' not in config,
