@@ -4,6 +4,7 @@
 //
 
 import Foundation
+import Darwin
 import Observation
 import SQLite3
 #if canImport(UIKit)
@@ -700,7 +701,34 @@ final class FtsMigrationManager {
             let tempURL = URL(fileURLWithPath: tempPath)
             let origURL = URL(fileURLWithPath: originalPath)
             if fm.fileExists(atPath: originalPath) {
-                _ = try fm.replaceItemAt(origURL, withItemAt: tempURL)
+                let originalAttributes = try fm.attributesOfItem(atPath: originalPath)
+                let temporaryAttributes = try fm.attributesOfItem(atPath: tempPath)
+                guard originalAttributes[.type] as? FileAttributeType == .typeRegular,
+                      temporaryAttributes[.type] as? FileAttributeType == .typeRegular,
+                      let originalOwner = originalAttributes[.ownerAccountID] as? NSNumber,
+                      let originalGroup = originalAttributes[.groupOwnerAccountID] as? NSNumber,
+                      temporaryAttributes[.ownerAccountID] as? NSNumber == originalOwner,
+                      temporaryAttributes[.groupOwnerAccountID] as? NSNumber == originalGroup,
+                      let originalPermissions = originalAttributes[.posixPermissions] else {
+                    throw CocoaError(.fileWriteNoPermission, userInfo: [NSFilePathErrorKey: originalPath])
+                }
+
+                // The staged database is the original copy with a rebuilt index.
+                // Restore its metadata before publication; never change the
+                // original file's permissions to make replacement succeed.
+                var preservedAttributes: [FileAttributeKey: Any] = [.posixPermissions: originalPermissions]
+                if let creationDate = originalAttributes[.creationDate] {
+                    preservedAttributes[.creationDate] = creationDate
+                }
+                try fm.setAttributes(preservedAttributes, ofItemAtPath: tempPath)
+
+                // Both paths are siblings. rename atomically publishes the copy
+                // while the kernel still enforces directory and file protections.
+                if Darwin.rename(tempPath, originalPath) != 0 {
+                    let errorCode = errno
+                    throw NSError(domain: NSPOSIXErrorDomain, code: Int(errorCode),
+                                  userInfo: [NSFilePathErrorKey: originalPath])
+                }
             } else {
                 try fm.moveItem(at: tempURL, to: origURL)
             }
