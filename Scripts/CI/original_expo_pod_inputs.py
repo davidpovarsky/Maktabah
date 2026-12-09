@@ -129,6 +129,99 @@ def selected_framework(xcframework, platform):
     return xcframework / item["LibraryIdentifier"] / item["LibraryPath"]
 
 
+REACT_HEADER_PRODUCER = "Scripts/Expo/prepare-ios-dependencies.mjs"
+REACT_HEADER_MAP = ".original-header-modulemaps.json"
+
+
+def original_react_header_map(native, catalog, hanlin_root, revision):
+    """Recover the manufacturer's sealed map for the separate CocoaPods headers.
+
+    The SDK intentionally removes discoverable maps when composing its SwiftPM
+    projection. Its signed sidecar preserves the original bytes. Never add a
+    file to that qualified XCFramework or change its signature.
+    """
+    records = [item for item in catalog["artifacts"] if item["target"] == "ReactNativeHeaders"]
+    require(len(records) == 1, "Missing unique original ReactNativeHeaders catalog owner")
+    record = records[0]
+    framework = hanlin_root / record["installPath"]
+    require(framework.is_dir() and not framework.is_symlink()
+            and framework.resolve().is_relative_to(hanlin_root.resolve()),
+            "Original React header framework escaped its installed owner")
+    actual, files = native["pinned_files"](hanlin_root, (REACT_HEADER_PRODUCER,), revision)
+    require(actual == revision and set(files) == {REACT_HEADER_PRODUCER},
+            "Original React header map producer inventory changed")
+    producer_sha = hashlib.sha256(files[REACT_HEADER_PRODUCER]).hexdigest()
+    require(producer_sha == catalog["inputSHA256"][REACT_HEADER_PRODUCER],
+            "Original React header map producer differs from its catalog")
+    paths = [framework / name for name in
+             (REACT_HEADER_MAP, ".artifact-manifest.json", "Info.plist")]
+    require(all(path.is_file() and not path.is_symlink() for path in paths),
+            "Original React header map authority must be regular sealed files")
+    saved = json.loads(paths[0].read_text())
+    manifest = json.loads(paths[1].read_text())
+    require(saved.get("schemaVersion") == 1 and manifest.get("name") == "ReactNativeHeaders"
+            and re.fullmatch(r"[a-f0-9]{64}", saved.get("artifactSHA256", ""))
+            and saved["artifactSHA256"] == manifest.get("sha256"),
+            "Original React header map belongs to another native artifact")
+    libraries = plistlib.loads(paths[2].read_bytes())["AvailableLibraries"]
+    require(len(libraries) == 2
+            and {item.get("SupportedPlatformVariant") for item in libraries} == {None, "simulator"}
+            and all(item["SupportedPlatform"] == "ios"
+                    and "arm64" in item["SupportedArchitectures"] for item in libraries),
+            "Original React header map needs both genuine iOS slices")
+    identifiers = [item["LibraryIdentifier"] for item in libraries]
+    require(len(set(identifiers)) == 2 and set(saved["slices"]) == set(identifiers),
+            "Original React header map slice ownership changed")
+    maps, inventories, slices = [], [], []
+    for item in sorted(libraries, key=lambda row: row["LibraryIdentifier"]):
+        identifier, headers_path = item["LibraryIdentifier"], item["HeadersPath"]
+        require(all(isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_-]+", value)
+                    for value in (identifier, headers_path)),
+                "Unsafe original React header slice path")
+        headers = framework / identifier / headers_path
+        require(headers.is_dir() and not headers.is_symlink()
+                and headers.resolve().is_relative_to(framework.resolve()),
+                "Original React headers escaped their slice")
+        source = saved["slices"][identifier]
+        require(source.get("headersPath") == headers_path and isinstance(source.get("content"), str),
+                "Original React header map source path changed")
+        raw = source["content"].encode("utf-8")
+        require(hashlib.sha256(raw).hexdigest() == source.get("sha256"),
+                "Original React header map content changed")
+        modules = re.findall(r"(?m)^module ([A-Za-z0-9_]+) \{$", source["content"])
+        require(len(modules) == len(set(modules))
+                and {"yoga", "RCTDeprecation", "ReactNativeHeaders_react"} <= set(modules),
+                "Original React header map lost required namespace ownership")
+        referenced = re.findall(r'\bheader\s+"([^"]+)"', source["content"])
+        require(referenced, "Original React header map has no headers")
+        for name in referenced:
+            path = PurePosixPath(name)
+            require(not path.is_absolute() and path.as_posix() == name
+                    and not any(part in {"", ".", ".."} for part in path.parts),
+                    "Unsafe original React header reference")
+            header = headers / name
+            require(header.is_file() and header.resolve().is_relative_to(headers.resolve()),
+                    "Original React header map references a missing or foreign header: " + name)
+        inventory = tree_inventory(headers)
+        require("module.modulemap" not in inventory,
+                "Expected the manufacturer's normalized SwiftPM header projection")
+        maps.append(raw)
+        inventories.append(inventory)
+        slices.append({"identifier": identifier, "headersPath": headers_path,
+                       "sha256": source["sha256"], "bytes": len(raw), "modules": modules})
+    require(maps[0] == maps[1] and inventories[0] == inventories[1],
+            "Original CocoaPods header slices are not identical")
+    return maps[0], {
+        "schema": "otzaria.original-react-native-header-map/1",
+        "catalogArtifact": record,
+        "producer": {"path": REACT_HEADER_PRODUCER, "sourceCommit": revision, "sha256": producer_sha},
+        "sourceRecord": file_record(paths[0]), "artifactManifest": file_record(paths[1]),
+        "frameworkInfo": file_record(paths[2]), "normalizedInventory": tree_inventory(framework),
+        "headersInventory": inventories[0], "slices": slices,
+        "qualifiedFrameworkModified": False,
+    }
+
+
 def archive_trees(destination, roots, extra_files=()):
     """Packing changes only archive metadata; each source member stays exact."""
     destination.parent.mkdir(parents=True, exist_ok=True)
@@ -290,6 +383,12 @@ def prepare(root, hanlin_root, catalog_path, assets, admission_paths, hermes_tar
     require(len({(c["configuration"], c["platform"]) for c in comparisons}) == len(admissions),
             "Duplicate SDK configuration/platform admission")
 
+    react_map, react_map_proof = original_react_header_map(native, catalog, hanlin_root, source["sourceCommit"])
+    react_map_path = output / "react-native-headers.modulemap"
+    with react_map_path.open("xb") as stream:
+        stream.write(react_map)
+    react_map_proof["stagedModulemap"] = file_record(react_map_path)
+
     # React Native's original local-tar consumers keep their original prepare
     # scripts, headers and dependencies. Only the normalized framework bytes vary.
     archive_records = {}
@@ -341,7 +440,7 @@ def prepare(root, hanlin_root, catalog_path, assets, admission_paths, hermes_tar
         "staticOwners": static_owners, "staticSDKOnly": ["ExpoUI"],
         "assetNormalizedInventory": tree_inventory(frameworks["ExpoAsset"]),
         "archives": archive_records, "environment": environment, "originalJSIPodspec": file_record(original_jsi_spec),
-        "jsiFacadeHelper": file_record(jsi_helper),
+        "jsiFacadeHelper": file_record(jsi_helper), "reactHeaderModulemap": react_map_proof,
         "jsiNormalizedInventory": tree_inventory(frameworks["ExpoModulesJSI"]),
         "hermesOriginalHeaders": file_record(hermes_tar), "hermesCompiler": {**file_record(compiler), "versionOutput": version},
         "generator": file_record(__file__), "nativeCompilationPerformed": False,
@@ -367,6 +466,7 @@ def verify(root, receipt_path):
             "Native input verifier or original JSI producer was substituted")
     for item in [receipt["generator"], receipt["normalizer"], receipt["catalog"],
                  receipt["originalJSIPodspec"], receipt["jsiFacadeHelper"], receipt["hermesCompiler"],
+                 receipt["reactHeaderModulemap"]["stagedModulemap"],
                  *receipt["archives"].values()]:
         require(file_record(item["path"]) == {k: item[k] for k in ("path", "bytes", "sha256")},
                 "Prepared original native input changed: " + item["path"])
@@ -382,6 +482,15 @@ def verify(root, receipt_path):
         native, catalog, hanlin_root, receipt["catalogSource"]["sourceCommit"]),
         "Staged original JSI facade no longer matches its source/catalog")
     require(receipt["catalogProducerSource"] == catalog["sourceCommit"], "Original catalog producer changed")
+    react_map, react_map_proof = original_react_header_map(
+        native, catalog, hanlin_root, receipt["catalogSource"]["sourceCommit"])
+    react_map_path = receipt_path.parent / "react-native-headers.modulemap"
+    require(react_map_path.is_file() and not react_map_path.is_symlink()
+            and react_map_path.read_bytes() == react_map,
+            "Staged CocoaPods map differs from the original sealed React header map")
+    react_map_proof["stagedModulemap"] = file_record(react_map_path)
+    require(receipt["reactHeaderModulemap"] == react_map_proof,
+            "Original React header projection provenance changed")
     sdk = runpy.run_path(str(root / "Scripts/CI/hq-original-editor-distribution.py"))
     require(receipt["sdkAdmissions"], "No original SDK admission")
     expected_comparisons, expected_static_owners, variants = {}, [], set()

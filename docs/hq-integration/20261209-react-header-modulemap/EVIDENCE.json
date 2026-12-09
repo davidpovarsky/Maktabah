@@ -1,0 +1,86 @@
+{
+  "applicationBase": "5cf3521ad13dfd80679193f0d0174aa783a06dc2",
+  "catalog": {
+    "archiveSHA256": "c833f3bd6163f998c4cd5a14a8a0479820f1c31b7686e9a4770da585edb96a03",
+    "sha256": "9f2545b307d0f22825144a90dcc68eaa1f46a8bb9c9f1f9532e600ea05dba98a"
+  },
+  "controls": {
+    "originalCatalog": 4,
+    "originalNanopbCompiler": {
+      "baselineExitCodes": [
+        1,
+        1
+      ],
+      "candidateExitCodes": [
+        0,
+        0
+      ]
+    },
+    "python": 27,
+    "ruby": 16
+  },
+  "failedAttempt": {
+    "path": "/Users/m1/builds/otz-react-header-modulemap-05536079/evidence/ruby-controls01",
+    "reason": "Negative-control harness attempted to overwrite a read-only original leaf in its private clone. Replaced only that disposable leaf instead; unchanged production implementation."
+  },
+  "limitations": {
+    "archive": false,
+    "fullAppBuildPassed": false,
+    "ipa": false,
+    "nativeUIPassed": false,
+    "testFlight": false
+  },
+  "map": {
+    "bytes": 5629,
+    "headers": 841,
+    "modules": 14,
+    "sameSlices": 2,
+    "sha256": "fdfc08b213f4eb8979cdb02f47187e35b5f0b05118d204a6faac324b8b2197a2",
+    "source": ".original-header-modulemaps.json",
+    "sourceSHA256": "1c397d4bfa0145984dd33a104d667338a7d8c97d4479958cf85925b005db5682"
+  },
+  "next": "Integrate reviewed source, regenerate genuine per-root native input/Pod receipts, run the original full app and mandatory acceptance, then signed Archive/IPA.",
+  "originalHanlinSource": "284b54803ab9708526cb19afcd5b89f36b72b141",
+  "producer": {
+    "path": "Scripts/Expo/prepare-ios-dependencies.mjs",
+    "sha256": "c036739e3dd9b2cd7fea598e8411e5e88db3b93642d6cd958da95b3553aee851"
+  },
+  "receipts": {
+    "catalog-authority01": {
+      "path": "/Users/m1/builds/otz-react-header-modulemap-05536079/evidence/catalog-authority01/RESULT.json",
+      "sha256": "c3e868f440ac64c67b09ad4f0ba0f7172b1fd7280b655680275c44c141853a93"
+    },
+    "nanopb-native01": {
+      "bytes": 19305,
+      "path": "/Users/m1/builds/otz-react-header-modulemap-05536079/evidence/nanopb-native01/RESULT.json",
+      "sha256": "e3e59ccdc0b886cd8be19c5a2b12a511a1bfcfa3a138ec537b433b1232033cb0"
+    },
+    "original-map01": {
+      "bytes": 2470,
+      "path": "/Users/m1/builds/otz-react-header-modulemap-05536079/evidence/original-map01/RESULT.json",
+      "sha256": "91aab5861726b6b9223cb00c093a3c0bf4033dd6eac37f4e2d3d338540f160ab"
+    },
+    "ruby-controls02": {
+      "path": "/Users/m1/builds/otz-react-header-modulemap-05536079/evidence/ruby-controls02/RESULT.json",
+      "sha256": "96ee97840a112b7080e8e2a75e6dc2c2272a513a518a1205809b44c4ef2edd82"
+    },
+    "unit01": {
+      "bytes": 539,
+      "path": "/Users/m1/builds/otz-react-header-modulemap-05536079/evidence/unit01/RESULT.json",
+      "sha256": "7ddabf7a1b7646ab5df42730c1eca053d02d7a0b08cb27f0455f0809161441f8"
+    }
+  },
+  "schema": "otzaria.original-react-header-modulemap-component-handoff/1",
+  "unchanged": {
+    "compilerModuleFlags": true,
+    "nativeSDKPayloads": true,
+    "preparedAppRoots": true,
+    "qualifiedFrameworks": true
+  },
+  "validatedSource": {
+    "Scripts/CI/original-expo-pods.rb": "27ec8fe6b197ad112849c278e0d140bd338634aca2f84fd407a096cca3808ba4",
+    "Scripts/CI/original_expo_pod_inputs.py": "a9aa23271f77c67b4055f02463f82685b5fa5f0b44de5b1e03e28a19c61c860a",
+    "Scripts/CI/test_original_react_header_map.py": "9d83171c42a782fd3c7e6c5119b2b9d71d6086e6c4c541c3c39834496f67402f",
+    "Scripts/CI/test_original_react_header_map.rb": "5a12e3b08a572d6921aefe12884747ebb41bb6966d41881d74bc1c5d45de4a8a"
+  }
+}
