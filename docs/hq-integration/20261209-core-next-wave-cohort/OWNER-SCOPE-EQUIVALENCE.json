@@ -1,0 +1,23 @@
+{
+  "actual_new_signatures": 3,
+  "all_protected_git_blobs_and_binary_patch_bytes_equal": true,
+  "at": "2026-12-09T14:55:54.684105+00:00",
+  "existing_authenticated_signatures_reused": 118,
+  "first_release_unchanged": "f8cde805f40c2c065d925a005a6e69416379b840",
+  "genuine_original_signing_job": "job_a60322325275",
+  "native_application_acceptance": false,
+  "new_or_changed_patch_ids": [
+    "OWNER_PATCH_120",
+    "OWNER_PATCH_121",
+    "OWNER_PATCH_032"
+  ],
+  "original_signing_identity": "david_and_goldy\\david",
+  "preview_sha256": "f96a5d26bef5852f8b6c2314b9e05c058d8edd6828273fe42b02d3cdbfa7bcfb",
+  "previous_evidence_head": "20ad9b170ff36685e8e39a2d6ece157bad9047eb",
+  "protected_paths": 121,
+  "registry_sha256": "c5dd34c82ad305e73d41c0d533b1a64c8ea73eb934a8186392bd48f61d6fe4e6",
+  "root_independent_trusted_owner_gate": "PENDING exact successor commit",
+  "source": "3d4bcb4f36b470c507c5df3fbdfc5026bac0fc7d",
+  "source_product_tree_unchanged": true,
+  "status": "EXACT_SIGNED_PREVIEW_SOURCE_SCOPE_INTAKEN_ORIGINAL_TRUSTED_GATE_PENDING"
+}

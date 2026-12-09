@@ -1,0 +1,45 @@
+{
+  "at": "2026-12-09T14:40:34.637214+00:00",
+  "changed": [
+    {
+      "canonical_patch_file": "010-protected.patch",
+      "patch_digest_sha256": "417c0b809aab0bb48d9ad8eb3c1b6258a6ce8b9e2aad9de484cbe3f7c1915a35",
+      "patch_id": "OWNER_PATCH_120",
+      "path": "Source/Core/Database/ArchiveDatabaseTools.swift"
+    },
+    {
+      "canonical_patch_file": "013-protected.patch",
+      "patch_digest_sha256": "b7b660631d58e1bf56100af9f04fc9b0f8da3096e8ffc1c4aa9d686f796f1aae",
+      "patch_id": "OWNER_PATCH_121",
+      "path": "Source/Core/SearchEngine/FtsQueryParser.swift"
+    },
+    {
+      "canonical_patch_file": "093-protected.patch",
+      "patch_digest_sha256": "fe8d243e0aa22e552d46d27e8b6190aec509326aa99ac45e22b9914a5175ee8b",
+      "patch_id": "OWNER_PATCH_032",
+      "path": "Source/Features/Search/Models/SearchResultItem.swift"
+    }
+  ],
+  "conversation_id": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "decision": "ACCEPTED_NEXT_WAVE_SOURCE_AND_COMPONENT_SCOPE",
+  "findings": [
+    "No blocking source finding after actual combined source diff and each canonical stable-identity mapped patch read. Stable patch IDs are distinct from sorted patch filenames; exact mapping verified.",
+    "Archive FTS now propagates delete/read/bind errors into the original transaction rollback; SELECT termination must be SQLITE_DONE. UTF8 byte counts and SQLITE_TRANSIENT preserve embedded NUL while keeping original transactions/finalizers.",
+    "FTS parsing retains literal NEAR words and uses one parsed operator for query/highlight operands; explicit operator/distance and Unicode normalization behavior retained.",
+    "Search public id delegates to existing stableID, retaining authoritative backend identity and existing language/version distinction without new persistence migration in this delta.",
+    "Existing57 actual component cases are retained under exact whole-file, reference, runner and selected toolchain/dependency equivalence receiptc0b3a62e6ac5ffcceb0c33fe6efeaf14b99bd2c9559990711df32830eb0d51c3. No duplicate native execution performed by reviewer.",
+    "Original full121 preview derives from exact source3d4 and authentic119registryfe40:118 cryptographic attestations reusable,3 genuinely new signatures required. No old signature may be relabeled for changed patches."
+  ],
+  "limitations": [
+    "Only source/component scope accepted; full composed original Native/UI/data/release gates remain required.",
+    "Not part of frozen first-release f8cde. Any future carrier needs original source metadata, actual owner gate and applicable native acceptance.",
+    "Preparing normal DAVID original signing helper/checkout is not itself a new signature or release authorization."
+  ],
+  "original_registry_sha256": "fe40faed96f3c28287d65a1618aa11056472b318e9df78a93117c6d4a813c7a8",
+  "published_evidence": "20ad9b170ff36685e8e39a2d6ece157bad9047eb",
+  "reviewed_delta_sha256": "f0ad65abcee591e0fbc10c331a567557124115e6fec916701b4b83847d5c82c2",
+  "reviewed_manifest_sha256": "f96a5d26bef5852f8b6c2314b9e05c058d8edd6828273fe42b02d3cdbfa7bcfb",
+  "reviewer": "/root",
+  "schema": 1,
+  "source": "3d4bcb4f36b470c507c5df3fbdfc5026bac0fc7d"
+}
