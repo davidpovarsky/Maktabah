@@ -1,0 +1,23 @@
+{
+  "workspace": "/Users/m1/builds/otz-expo-direct-66505ff9",
+  "workspace_lock_key": "d827c7e92edfe0761b57a5fc.workspace.lock",
+  "project": "Maktabah",
+  "profile": "expo-study-intake-66505ff9-03",
+  "job_key": "21689de26ea72686bcc012e7",
+  "package_key": "52cb38c5d3218e1e8fa154cf",
+  "derived": "/Users/m1/caches/managed/derived/21689de26ea72686bcc012e7",
+  "sources": "/Users/m1/caches/managed/sources/21689de26ea72686bcc012e7",
+  "packages": "/Users/m1/caches/managed/packages/52cb38c5d3218e1e8fa154cf",
+  "state": "finished",
+  "pid": 2911,
+  "child_pid": null,
+  "started": "2026-12-09T21:58:41.245839+00:00",
+  "estimate_incremental_bytes": 0,
+  "estimate_incremental_memory_bytes": 536870912,
+  "owner": "conv-66505ff99372404aac895a68ecb356d2",
+  "scope": "fresh source receipt intake controls; no native app",
+  "before_bytes": 11865698304,
+  "finished": "2026-12-09T21:59:32.086701+00:00",
+  "exit_code": 0,
+  "after_bytes": 11811934208
+}

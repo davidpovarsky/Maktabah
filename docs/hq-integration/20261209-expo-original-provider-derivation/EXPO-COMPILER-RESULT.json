@@ -1,0 +1,63 @@
+{
+  "at": "2026-12-09T21:49:24.856237+00:00",
+  "base": "3feda96a214104d7cec345e85f2d075f73aa718b",
+  "cases": [
+    {
+      "argv_sha256": "00fefba12d4908967897986562ee7d67c7bf18a5ad5ed51120aba3dd706ad812",
+      "bridge_singleton_ir": [
+        "  %14 = call swiftcc ptr @\"$s21MaktabahSystemIntents27ChavrusaSefariaBridgeModuleC6sharedACvau\"(), !dbg !525",
+        "declare swiftcc ptr @\"$s21MaktabahSystemIntents27ChavrusaSefariaBridgeModuleC6sharedACvau\"() #0",
+        "  %7 = call swiftcc ptr @\"$s21MaktabahSystemIntents27ChavrusaSefariaBridgeModuleC6sharedACvau\"(), !dbg !856"
+      ],
+      "elapsed_seconds": 1.400693583,
+      "ended_at": "2026-12-09T21:49:24.557446+00:00",
+      "errors": [],
+      "exit_code": 0,
+      "ir_sha256": "751bb56c8613c7f90ddb0988ee08f3e5c166e8d4973c0f3aceeca355db1b7a31",
+      "phase": "candidate-adapter",
+      "pid": 97862,
+      "selector_strings": [
+        "@\"\\01L_selector_data(extraModulesForBridge:)\" = private global [23 x i8] c\"extraModulesForBridge:\\00\", section \"__TEXT,__objc_methname,cstring_literals\", align 1",
+        "@_INSTANCE_METHODS__TtC21MaktabahSystemIntentsP33_34B3F2B46F095C8730AD4297F548D52627ChavrusaReactNativeDelegate = internal constant { i32, i32, [6 x { ptr, ptr, ptr }] } { i32 24, i32 6, [6 x { ptr, ptr, ptr }] [{ ptr, ptr, ptr } { ptr @\"\\01L_selector_data(window)\", ptr @\".str.7.@16@0:8\", ptr @\"$s21MaktabahSystemIntents27ChavrusaReactNativeDelegate33_34B3F2B46F095C8730AD4297F548D526LLC6windowSo8UIWindowCSgvgTo\" }, { ptr, ptr, ptr } { ptr @\"\\01L_selector_data(setWindow:)\", ptr @\".str.10.v24@0:8@16\", ptr @\"$s21MaktabahSystemIntents27ChavrusaReactNativeDelegate33_34B3F2B46F095C8730AD4297F548D526LLC6windowSo8UIWindowCSgvsTo\" }, { ptr, ptr, ptr } { ptr @\"\\01L_selector_data(sourceURLForBridge:)\", ptr @\".str.10.@24@0:8@16\", ptr @\"$s21MaktabahSystemIntents27ChavrusaReactNativeDelegate33_34B3F2B46F095C8730AD4297F548D526LLC9sourceURL3for10Foundation0Q0VSgSo9RCTBridgeC_tFTo\" }, { ptr, ptr, ptr } { ptr @\"\\01L_selector_data(bundleURL)\", ptr @\".str.7.@16@0:8\", ptr @\"$s21MaktabahSystemIntents27ChavrusaReactNativeDelegate33_34B3F2B46F095C8730AD4297F548D526LLC9bundleURL10Foundation0Q0VSgyFTo\" }, { ptr, ptr, ptr } { ptr @\"\\01L_selector_data(extraModulesForBridge:)\", ptr @\".str.10.@24@0:8@16\", ptr @\"$s21MaktabahSystemIntents27ChavrusaReactNativeDelegate33_34B3F2B46F095C8730AD4297F548D526LLC12extraModules3forSaySo15RCTBridgeModule_pGSo0S0CSg_tFTo\" }, { ptr, ptr, ptr } { ptr @\"\\01L_selector_data(init)\", ptr @\".str.7.@16@0:8\", ptr @\"$s21MaktabahSystemIntents27ChavrusaReactNativeDelegate33_34B3F2B46F095C8730AD4297F548D526LLCADycfcTo\" }] }, section \"__DATA, __objc_data\", align 8",
+        "@llvm.compiler.used = appending global [113 x ptr] [ptr @\"OBJC_CLASS_REF_$_RCTAppDependencyProvider\", ptr @\"OBJC_CLASS_REF_$_RCTDevMenuConfiguration\", ptr @\"OBJC_CLASS_REF_$_NSBundle\", ptr @\"OBJC_CLASS_REF_$_RCTBundleURLProvider\", ptr @\"OBJC_CLASS_REF_$_NSProcessInfo\", ptr @\"$s21MaktabahSystemIntents27SefariaExpoLifecycleAdapterCACyc33_34B3F2B46F095C8730AD4297F548D526LlfCTq\", ptr @\"$s21MaktabahSystemIntents27SefariaExpoLifecycleAdapterCMf\", ptr @\"\\01L_selector_data(window)\", ptr @\"\\01L_selector_data(setWindow:)\", ptr @\"\\01L_selector_data(sourceURLForBridge:)\", ptr @\"\\01L_selector_data(bundleURL)\", ptr @\"\\01L_selector_data(extraModulesForBridge:)\", ptr @\"\\01L_selector_data(init)\", ptr @\"$s21MaktabahSystemIntents27ChavrusaReactNativeDelegate33_34B3F2B46F095C8730AD4297F548D526LLCMf\", ptr @\"$s21MaktabahSystemIntents27ChavrusaReactNativeDelegate33_34B3F2B46F095C8730AD4297F548D526LLCN\", ptr @\"\\01L_selector(init)\", ptr @\"\\01L_selector_data(dealloc)\", ptr @\"\\01L_selector(dealloc)\", ptr @OBJC_CLASS_NAME_, ptr @\"_OBJC_$_PROTOCOL_REFS_RCTBridgeModule\", ptr @OBJC_METH_VAR_NAME_, ptr @OBJC_METH_VAR_TYPE_, ptr @\"_OBJC_$_PROTOCOL_CLASS_METHODS_RCTBridgeModule\", ptr @OBJC_METH_VAR_NAME_.1, ptr @OBJC_METH_VAR_NAME_.2, ptr @OBJC_METH_VAR_NAME_.3, ptr @OBJC_METH_VAR_TYPE_.4, ptr @OBJC_METH_VAR_NAME_.5, ptr @OBJC_METH_VAR_NAME_.6, ptr @OBJC_METH_VAR_TYPE_.7, ptr @OBJC_METH_VAR_NAME_.8, ptr @OBJC_METH_VAR_NAME_.9, ptr @OBJC_METH_VAR_NAME_.10, ptr @OBJC_METH_VAR_NAME_.11, ptr @OBJC_METH_VAR_NAME_.12, ptr @OBJC_METH_VAR_NAME_.13, ptr @OBJC_METH_VAR_NAME_.14, ptr @OBJC_METH_VAR_NAME_.15, ptr @\"_OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_RCTBridgeModule\", ptr @OBJC_METH_VAR_NAME_.16, ptr @OBJC_METH_VAR_TYPE_.17, ptr @\"_OBJC_$_PROTOCOL_CLASS_METHODS_OPT_RCTBridgeModule\", ptr @OBJC_PROP_NAME_ATTR_, ptr @OBJC_PROP_NAME_ATTR_.18, ptr @OBJC_PROP_NAME_ATTR_.19, ptr @OBJC_PROP_NAME_ATTR_.20, ptr @OBJC_PROP_NAME_ATTR_.21, ptr @OBJC_PROP_NAME_ATTR_.22, ptr @OBJC_PROP_NAME_ATTR_.23, ptr @OBJC_PROP_NAME_ATTR_.24, ptr @OBJC_PROP_NAME_ATTR_.25, ptr @OBJC_PROP_NAME_ATTR_.26, ptr @OBJC_PROP_NAME_ATTR_.27, ptr @OBJC_PROP_NAME_ATTR_.28, ptr @\"_OBJC_$_PROP_LIST_RCTBridgeModule\", ptr @OBJC_METH_VAR_TYPE_.29, ptr @OBJC_METH_VAR_TYPE_.30, ptr @OBJC_METH_VAR_TYPE_.31, ptr @OBJC_METH_VAR_TYPE_.32, ptr @OBJC_METH_VAR_TYPE_.33, ptr @OBJC_METH_VAR_TYPE_.34, ptr @OBJC_METH_VAR_TYPE_.35, ptr @OBJC_METH_VAR_TYPE_.36, ptr @OBJC_METH_VAR_TYPE_.37, ptr @OBJC_METH_VAR_TYPE_.38, ptr @OBJC_METH_VAR_TYPE_.39, ptr @OBJC_METH_VAR_TYPE_.40, ptr @OBJC_METH_VAR_TYPE_.41, ptr @\"_OBJC_$_PROTOCOL_METHOD_TYPES_RCTBridgeModule\", ptr @OBJC_CLASS_NAME_.42, ptr @OBJC_METH_VAR_NAME_.43, ptr @OBJC_METH_VAR_TYPE_.44, ptr @OBJC_METH_VAR_NAME_.45, ptr @OBJC_METH_VAR_TYPE_.46, ptr @OBJC_METH_VAR_NAME_.47, ptr @OBJC_METH_VAR_NAME_.48, ptr @OBJC_METH_VAR_TYPE_.49, ptr @OBJC_METH_VAR_NAME_.50, ptr @OBJC_METH_VAR_TYPE_.51, ptr @OBJC_METH_VAR_NAME_.52, ptr @OBJC_METH_VAR_TYPE_.53, ptr @OBJC_METH_VAR_NAME_.54, ptr @OBJC_METH_VAR_NAME_.55, ptr @OBJC_METH_VAR_TYPE_.56, ptr @OBJC_METH_VAR_NAME_.57, ptr @OBJC_METH_VAR_NAME_.58, ptr @OBJC_METH_VAR_NAME_.59, ptr @OBJC_METH_VAR_TYPE_.60, ptr @OBJC_METH_VAR_NAME_.61, ptr @OBJC_METH_VAR_NAME_.62, ptr @OBJC_METH_VAR_TYPE_.63, ptr @OBJC_METH_VAR_NAME_.64, ptr @OBJC_METH_VAR_NAME_.65, ptr @OBJC_METH_VAR_TYPE_.66, ptr @OBJC_METH_VAR_NAME_.67, ptr @OBJC_METH_VAR_TYPE_.68, ptr @OBJC_METH_VAR_NAME_.69, ptr @OBJC_METH_VAR_NAME_.70, ptr @OBJC_METH_VAR_NAME_.71, ptr @\"_OBJC_$_PROTOCOL_INSTANCE_METHODS_NSObject\", ptr @OBJC_METH_VAR_NAME_.72, ptr @\"_OBJC_$_PROTOCOL_INSTANCE_METHODS_OPT_NSObject\", ptr @OBJC_PROP_NAME_ATTR_.73, ptr @OBJC_PROP_NAME_ATTR_.74, ptr @OBJC_PROP_NAME_ATTR_.75, ptr @OBJC_PROP_NAME_ATTR_.76, ptr @OBJC_PROP_NAME_ATTR_.77, ptr @OBJC_PROP_NAME_ATTR_.78, ptr @OBJC_PROP_NAME_ATTR_.79, ptr @OBJC_PROP_NAME_ATTR_.80, ptr @\"_OBJC_$_PROP_LIST_NSObject\", ptr @OBJC_METH_VAR_TYPE_.81, ptr @\"_OBJC_$_PROTOCOL_METHOD_TYPES_NSObject\"], section \"llvm.metadata\""
+      ],
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "warnings_count": 0
+    },
+    {
+      "argv_sha256": "7a6b518befd589fae3104e4fe81e0d16d6bb12a04e953010d2a286bed39c8046",
+      "elapsed_seconds": 0.13374283300000012,
+      "ended_at": "2026-12-09T21:49:24.694713+00:00",
+      "errors": [
+        "/Users/m1/builds/otz-expo-direct-66505ff9/evidence/compiler02/baseline-app-import.swift:6:8: error: ambiguous implicit access level for import of 'Expo'; it is imported as 'internal' elsewhere"
+      ],
+      "exit_code": 1,
+      "phase": "baseline-app-import",
+      "pid": 97873,
+      "stderr_sha256": "c207139ebb267121752d4d3997ee92b789847f1b225fc7148048ea8c6da9b78b",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "warnings_count": 0
+    },
+    {
+      "argv_sha256": "c874e10f5d036892181f58bc0f9ed699cdfac08d08c44a3987cd54ab0358a075",
+      "elapsed_seconds": 0.13696083300000006,
+      "ended_at": "2026-12-09T21:49:24.833787+00:00",
+      "errors": [],
+      "exit_code": 0,
+      "phase": "candidate-app-import",
+      "pid": 97874,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "timed_out": false,
+      "warnings_count": 0
+    }
+  ],
+  "native_app_executed": false,
+  "original_source_count": 191,
+  "original_sources_unchanged": true,
+  "runtime_selector_execution": false,
+  "status": "PASS"
+}
