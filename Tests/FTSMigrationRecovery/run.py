@@ -28,6 +28,7 @@ WHOLE = [
     "Source/Core/TextProcessing/String+Arabic.swift",
     "Tests/FTSMigrationRecovery/FixtureBoundaries.swift",
     "Tests/FTSMigrationRecovery/main.swift",
+    "Tests/FTSMigrationRecovery/PublicationCases.swift",
 ]
 
 def sha(raw):

@@ -262,6 +262,8 @@ struct Main {
             cases.append(await runCase(pair.0 + "_readonly", id: position * 2 + 2, readonly: true, operation: pair.1))
         }
         cases.append(await retryCase())
+        cases.append(await readonlyPublicationMetadataCase())
+        cases.append(await deniedDirectoryPublicationCase())
         let report = Report(scope: "WHOLE_ORIGINAL_MANAGER_AND_SQLITE_WITH_OWNED_FOLDER_CONNECTION_OWNER_AND_PROGRESS_STRING_BOUNDARIES",
                             sqliteVersion: String(cString: sqlite3_libversion()), sqliteSourceID: String(cString: sqlite3_sourceid()),
                             cases: cases, passed: cases.filter { $0.status == "PASS" }.count,
