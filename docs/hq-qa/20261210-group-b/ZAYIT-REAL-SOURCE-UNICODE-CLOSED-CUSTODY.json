@@ -1,0 +1,57 @@
+{
+  "closed_files": [
+    {
+      "bytes": 56768938,
+      "ctime_ns": 1796922879639386212,
+      "inode": 8244051,
+      "mtime_ns": 1796922463414238553,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/build-01/closed-binaries/libmaktabah_zayit_search.a",
+      "role": "original_normalized_library",
+      "sha256": "7c40248a2c959042cf57902d259372c5820338c56ebb4db3f1931e1db14b026f"
+    },
+    {
+      "bytes": 8613368,
+      "ctime_ns": 1796922878591277561,
+      "inode": 8244050,
+      "mtime_ns": 1796922464657367421,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/build-01/closed-binaries/zayit-query",
+      "role": "original_normalized_query",
+      "sha256": "770dedd457c96e878085cec4df9e8ee87dd698c10e43d81644dbc280d8bf8316"
+    },
+    {
+      "bytes": 10314032,
+      "ctime_ns": 1796924502955668973,
+      "inode": 8136538,
+      "mtime_ns": 1796922968768625726,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/real-source-control-01/closed-binaries/zayit-index-builder",
+      "role": "original_two_worker_builder",
+      "sha256": "ec7ca8a10f7795ec8ea9b0c9f02b845bd673f0964e9bf05c0895ac5d61d1e7b9"
+    },
+    {
+      "bytes": 21105496,
+      "ctime_ns": 1796922974055660683,
+      "inode": 8244096,
+      "mtime_ns": 1796922974055173752,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/real-source-control-01/current-zayit-ffi-consumer",
+      "role": "original_real_source_consumer",
+      "sha256": "f9c9c3c38d25ae154c4759f693966fb62739ca5ce07ba9aa90466b89d7b3b687"
+    }
+  ],
+  "new_product_queries_builds_or_sql_decodes": 0,
+  "original_job_readback": {
+    "bytes": 4540,
+    "path": "ZAYIT-REAL-SOURCE-UNICODE-JOB-READBACK.json",
+    "sha256": "c82304c265c19deb3ebb2b3b456bb922c69c3c629cd653c85ca08f9668ec97b8"
+  },
+  "original_review": {
+    "bytes": 39099,
+    "path": "ZAYIT-REAL-SOURCE-UNICODE-INDEPENDENT-REVIEW.json",
+    "sha256": "90028a486652e4ac5bac6e894e6183b12a68bb26544bd42d3afe20edcf7af353"
+  },
+  "original_review_script_note": "The exact retained executed script records then-valid mutable target paths. Future read-only reviewers must use the closed-copy locators in this supplement when a target has been rebuilt.",
+  "reviewed_at_utc": "2026-12-10T17:46:22.588469+00:00",
+  "reviewer": "/root/performance_native_qa",
+  "schema": "otz.independent.unicode-closed-copy-join/1",
+  "scope": "A later read-only join to closed copies before the owner reuses the mutable Cargo target for schema3. Original result and original independent review are retained unchanged.",
+  "status": "PASS_DISTINCT_CLOSED_BINARY_LOCATORS_FOR_RETAINED_ORIGINAL_RUN"
+}

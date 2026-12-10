@@ -1,0 +1,62 @@
+{
+  "all_original_mac_files_joined_to_git": 27,
+  "archives": [
+    {
+      "bytes": 1746273,
+      "device": 16777232,
+      "inode": 144027353,
+      "nlink": 1,
+      "path": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/backend-selection-e90a2b97-original-pair.tar.gz",
+      "role": "source",
+      "sha256": "4618d57c96e819d2236cc16c5119faa3aae852f59208c609bfc8ba2defa5c41f"
+    },
+    {
+      "bytes": 1746273,
+      "device": 16777232,
+      "inode": 144029330,
+      "nlink": 1,
+      "path": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/verified-restore02/backend-selection-e90a2b97-original-pair.tar.gz",
+      "role": "distinct_restore",
+      "sha256": "4618d57c96e819d2236cc16c5119faa3aae852f59208c609bfc8ba2defa5c41f"
+    }
+  ],
+  "frozen_custody_commit": "fcb8eee2a4805a5ad4a9c82cffdbb42846396e7a",
+  "incidental_apfs_probe": "Its copied files are hash-joined only. This custody review does not qualify corpus publication or infer storage admission from the filesystem-only probe.",
+  "initial_shared_client_403_retained": true,
+  "local_mac_readback": {
+    "bytes": 5921,
+    "path": "BACKEND-SESSION-MAC-CUSTODY-READBACK.json",
+    "sha256": "0ae757be38082756b7378db646a87c33d838481a64bad62a065183d367784ea9"
+  },
+  "mirror_manifest": {
+    "bytes": 4987,
+    "sha256": "acaabcb58e88a6748d336592e196af44cfa00845732f9f25dea09a22afc97bf5"
+  },
+  "original_attempt02_receipt": {
+    "bytes": 3067,
+    "sha256": "4c919f906625dae75c096efab74a0ab518ae0735d6e58c22580f5d2fa686d456"
+  },
+  "original_custody_receipt": {
+    "bytes": 1411,
+    "sha256": "e8b7d0a8bce670d074e86af140cd98a5723753bdf28e82d381998ba9cf706569"
+  },
+  "original_get_returncode": 0,
+  "original_job": {
+    "exit_code": 0,
+    "finished_at": "2026-12-10T17:31:55.577379+00:00",
+    "id": "job_84c38d4e3f18",
+    "started_at": "2026-12-10T17:31:42.288120+00:00",
+    "status": "succeeded"
+  },
+  "original_mac_payload_bytes": 23334,
+  "original_put_returncode": 0,
+  "product_commit": "e90a2b97053eb0c92e825f3341450148c28b5950",
+  "qa_product_or_test_executions": 0,
+  "remote": "dev_archive_crypt:evidence/Otzaria/backend-session-selection-e90a2b97-20261210/backend-selection-e90a2b97-original-pair.tar.gz",
+  "reviewed_at_utc": "2026-12-10T17:46:21.419905+00:00",
+  "reviewer": "/root/performance_native_qa",
+  "schema": "otz.independent.backend-session-encrypted-custody/1",
+  "scope": "Custody of the already executed 14-scenario/383-assertion Linux component. No new archive upload/download, native build, control replay or full-corpus/application acceptance.",
+  "source_and_test_files_unchanged_since_component_packet": true,
+  "status": "VERIFIED_ORIGINAL_ENCRYPTED_ROUNDTRIP_AND_DISTINCT_LOCAL_RESTORE"
+}
