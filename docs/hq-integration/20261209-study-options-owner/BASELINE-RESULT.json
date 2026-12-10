@@ -1,0 +1,450 @@
+{
+  "assertions": 200,
+  "boundary": "Explicit Reader publication receiver; original preferences and locator declarations",
+  "cases": [
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "columns.current",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "font.current",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "sync.current",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "width.current",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "columns.latest_preferences",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "font.latest_preferences",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "sync.latest_preferences",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "width.latest_preferences",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "columns.same_work_new_section",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "font.same_work_new_section",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "sync.same_work_new_section",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "width.same_work_new_section",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "columns.work_changed",
+      "failures": [
+        "Retained control preserves the different source's complete preferences",
+        "Only a valid same-owner setter reaches the Reader boundary",
+        "Getter observes the accepted current value"
+      ],
+      "reader_writes": 1,
+      "status": "FAIL"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "font.work_changed",
+      "failures": [
+        "Retained control preserves the different source's complete preferences",
+        "Only a valid same-owner setter reaches the Reader boundary",
+        "Getter observes the accepted current value"
+      ],
+      "reader_writes": 1,
+      "status": "FAIL"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "sync.work_changed",
+      "failures": [
+        "Retained control preserves the different source's complete preferences",
+        "Only a valid same-owner setter reaches the Reader boundary",
+        "Getter observes the accepted current value"
+      ],
+      "reader_writes": 1,
+      "status": "FAIL"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "width.work_changed",
+      "failures": [
+        "Retained control preserves the different source's complete preferences",
+        "Only a valid same-owner setter reaches the Reader boundary",
+        "Getter observes the accepted current value"
+      ],
+      "reader_writes": 1,
+      "status": "FAIL"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "columns.backend_changed",
+      "failures": [
+        "Retained control preserves the different source's complete preferences",
+        "Only a valid same-owner setter reaches the Reader boundary",
+        "Getter observes the accepted current value"
+      ],
+      "reader_writes": 1,
+      "status": "FAIL"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "font.backend_changed",
+      "failures": [
+        "Retained control preserves the different source's complete preferences",
+        "Only a valid same-owner setter reaches the Reader boundary",
+        "Getter observes the accepted current value"
+      ],
+      "reader_writes": 1,
+      "status": "FAIL"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "sync.backend_changed",
+      "failures": [
+        "Retained control preserves the different source's complete preferences",
+        "Only a valid same-owner setter reaches the Reader boundary",
+        "Getter observes the accepted current value"
+      ],
+      "reader_writes": 1,
+      "status": "FAIL"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "width.backend_changed",
+      "failures": [
+        "Retained control preserves the different source's complete preferences",
+        "Only a valid same-owner setter reaches the Reader boundary",
+        "Getter observes the accepted current value"
+      ],
+      "reader_writes": 1,
+      "status": "FAIL"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "columns.identity_removed",
+      "failures": [
+        "Retained control preserves the different source's complete preferences",
+        "Only a valid same-owner setter reaches the Reader boundary",
+        "Getter observes the accepted current value"
+      ],
+      "reader_writes": 1,
+      "status": "FAIL"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "font.identity_removed",
+      "failures": [
+        "Retained control preserves the different source's complete preferences",
+        "Only a valid same-owner setter reaches the Reader boundary",
+        "Getter observes the accepted current value"
+      ],
+      "reader_writes": 1,
+      "status": "FAIL"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "sync.identity_removed",
+      "failures": [
+        "Retained control preserves the different source's complete preferences",
+        "Only a valid same-owner setter reaches the Reader boundary",
+        "Getter observes the accepted current value"
+      ],
+      "reader_writes": 1,
+      "status": "FAIL"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "width.identity_removed",
+      "failures": [
+        "Retained control preserves the different source's complete preferences",
+        "Only a valid same-owner setter reaches the Reader boundary",
+        "Getter observes the accepted current value"
+      ],
+      "reader_writes": 1,
+      "status": "FAIL"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "columns.identity_appeared",
+      "failures": [
+        "Retained control preserves the different source's complete preferences",
+        "Only a valid same-owner setter reaches the Reader boundary",
+        "Getter observes the accepted current value"
+      ],
+      "reader_writes": 1,
+      "status": "FAIL"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "font.identity_appeared",
+      "failures": [
+        "Retained control preserves the different source's complete preferences",
+        "Only a valid same-owner setter reaches the Reader boundary",
+        "Getter observes the accepted current value"
+      ],
+      "reader_writes": 1,
+      "status": "FAIL"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "sync.identity_appeared",
+      "failures": [
+        "Retained control preserves the different source's complete preferences",
+        "Only a valid same-owner setter reaches the Reader boundary",
+        "Getter observes the accepted current value"
+      ],
+      "reader_writes": 1,
+      "status": "FAIL"
+    },
+    {
+      "allowed": false,
+      "assertions": 5,
+      "case": "width.identity_appeared",
+      "failures": [
+        "Retained control preserves the different source's complete preferences",
+        "Only a valid same-owner setter reaches the Reader boundary",
+        "Getter observes the accepted current value"
+      ],
+      "reader_writes": 1,
+      "status": "FAIL"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "columns.no_work_unchanged",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "font.no_work_unchanged",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "sync.no_work_unchanged",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "width.no_work_unchanged",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "columns.fresh_after_work_change",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "font.fresh_after_work_change",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "sync.fresh_after_work_change",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "width.fresh_after_work_change",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "columns.independent_reader",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "font.independent_reader",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "sync.independent_reader",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    },
+    {
+      "allowed": true,
+      "assertions": 5,
+      "case": "width.independent_reader",
+      "failures": [],
+      "reader_writes": 1,
+      "status": "PASS"
+    }
+  ],
+  "compile_returncode": 0,
+  "executable_sha256": "f0af70d559c367b3abb773a5f91f8ea503eab3b7f39e9ab0f47909fd7033bd16",
+  "failed": 16,
+  "finished_at": "2026-12-09T13:59:37.528032+00:00",
+  "full_application_acceptance": false,
+  "native_framework": "SwiftUI.Binding",
+  "passed": 24,
+  "rendered_options": "NOT_RUN",
+  "runtime_returncode": 1,
+  "source": {
+    "binding_method_sha256": "0cdfd4e232fb5f83a440f959b41878b3b8fbc09cb506d5bdb96cb860c685aea8",
+    "boundaries": [
+      "Reader publication state and setter receiver"
+    ],
+    "compiler": {
+      "path": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "sha256": "020a521df9efc127b6817a2ed2f1560155108f0a0ead1ee1fa98147f5944eb4f"
+    },
+    "fixture_sha256": "d3046842d1d737b00b2c8f287095581611a0b66e5e4e12e7da58bf658956dd56",
+    "full_application_acceptance": false,
+    "generated": {
+      "CanonicalIdentity.swift": {
+        "bytes": 2945,
+        "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d"
+      },
+      "OriginalBindingControls.swift": {
+        "bytes": 7375,
+        "sha256": "7725607dd17e39721b2eed0f713da44e2ba063706d2116d86937db5c8657f142"
+      },
+      "OriginalPreferences.swift": {
+        "bytes": 11604,
+        "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+      }
+    },
+    "identity_prefix_sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d",
+    "native_framework": "SwiftUI.Binding",
+    "original_binding_body_changed": false,
+    "projection_inverse_exact": true,
+    "rendered_options": "NOT_RUN",
+    "runner_sha256": "1bac544a06d2f9242228c76508faabb095a191084a489941ad989200f36a0a47",
+    "source_ref": "63ca3d4778cdd2beca8bfb29ead21b8fa1433e84",
+    "sources": {
+      "Source/LibraryBackend/LibraryBackendModels.swift": {
+        "bytes": 32908,
+        "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+      },
+      "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift": {
+        "bytes": 9689,
+        "sha256": "31e5179bc45ddfd4fd329885485b89629f16c92a52366a2fea617dc51eb5e354"
+      },
+      "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift": {
+        "bytes": 11604,
+        "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+      }
+    },
+    "toolchain_sha256": "012a7dcb3f342fdec32055325d849742a4b41fc5fd5edc5b007b054277794589"
+  },
+  "started_at": "2026-12-09T13:58:57.314711+00:00",
+  "status": "FAIL",
+  "total": 40
+}

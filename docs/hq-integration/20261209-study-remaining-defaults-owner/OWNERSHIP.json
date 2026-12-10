@@ -1,0 +1,17 @@
+{
+  "branch": "otz/study-remaining-defaults-owner-05536079",
+  "conversation_id": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "first_release": "f8cde805f40c2c065d925a005a6e69416379b840",
+  "first_release_changed": false,
+  "independent_review": "PENDING",
+  "native_rendering_and_cold_restart": "NOT_RUN",
+  "only_native_jobs": [
+    "job_df3d4985b4a1",
+    "job_861d3edec06d"
+  ],
+  "owner": "/root/product_quality",
+  "private_module_cache_reused": "/Users/m1/builds/otz-study-options-owner-05536079/build/study-mode-owner/ModuleCache",
+  "root": "/Users/m1/builds/otz-study-options-owner-05536079",
+  "shared_sdk_store_or_gates_changed": false,
+  "source": "48ec587821fd933f1bff55ce5b93991ad807a7ef"
+}

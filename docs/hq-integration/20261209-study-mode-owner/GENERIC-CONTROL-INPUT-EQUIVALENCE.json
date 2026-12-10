@@ -1,0 +1,27 @@
+{
+  "all_three_original_compiled_inputs_byte_equal": true,
+  "compiled_inputs": {
+    "CanonicalIdentity.swift": {
+      "bytes": 2945,
+      "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d"
+    },
+    "OriginalBindingControls.swift": {
+      "bytes": 7616,
+      "sha256": "1d41f69d39c77c9e04b092405ac6f8d101998abffb63104f6c09397c01d4622d"
+    },
+    "OriginalPreferences.swift": {
+      "bytes": 11604,
+      "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+    }
+  },
+  "current_source": "342f193c1a0d58ddd456dad9f42d4d369164fd9f",
+  "fresh_native_executions_for_this_equivalence": 0,
+  "full_application_acceptance": false,
+  "full_controls_file_equal": false,
+  "prior_candidate_receipt_sha256": "f0b335c19bdd57132a1bb33a7a11e873ee23c43ed1cbe88a553803a277247151",
+  "prior_evidence": "ac6b1e2488fd0ebb927207b9c069aa8c228a2018",
+  "prior_raw_archive_sha256": "d12180486c0249c7bed5bc39248260a2dc3ea52edddf4eee4c62ff1ed9b63a99",
+  "prior_source": "0be60e3c06d32f7ac1f23ca53d5e880b1e43452a",
+  "scope": "Only original generic Binding projection, complete preferences and canonical identity declarations are compiled by that40-case component; new mode methods/actions outside that projection changed. Actual40-case result retained, not rerun.",
+  "status": "EXACT_COMPILED_INPUTS_EQUAL_PRIOR_REAL_40_CASE_COMPONENT"
+}

@@ -1,0 +1,23 @@
+{
+  "acceptance": "Real SwiftUI.Binding component behavior, complete original preferences and canonical identity types. Reader publication is an explicit boundary.",
+  "at": "2026-12-09T14:02:22.237161+00:00",
+  "baseline_job": "job_68a4b42ca6c4",
+  "branch": "otz/study-options-owner-05536079",
+  "candidate_job": "job_e375c649413f",
+  "conversation_id": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "first_release_source_changed": false,
+  "host": "Mac2",
+  "master_task": "1220992695126280",
+  "open_acceptance": [
+    "Independent source and fixture review",
+    "Rendered options retained-event behavior on iPad/iPhone",
+    "Future composed source metadata and original applicable acceptance gates"
+  ],
+  "owner": "/root/product_quality",
+  "product_files": [
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift"
+  ],
+  "root": "/Users/m1/builds/otz-study-options-owner-05536079",
+  "source": "0be60e3c06d32f7ac1f23ca53d5e880b1e43452a",
+  "task": "1220992695308913"
+}
