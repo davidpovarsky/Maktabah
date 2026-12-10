@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "archive": "seforim-schema7.db.zst",
+  "size": 2362063196,
+  "sha256": "bb7d91b337237a7d52dc67ee14d83ddcf4ac16259df9a5bd21aa4591d0733115",
+  "partSizeLimit": 1992294400,
+  "githubAssetLimit": 2147483648,
+  "parts": [
+    {
+      "name": "seforim-schema7.db.zst.part-000",
+      "size": 1992294400,
+      "sha256": "7491237ec061c65cf6d070f176feaa2b6c59a5a0ef7d109fbb2b803b9bb28860"
+    },
+    {
+      "name": "seforim-schema7.db.zst.part-001",
+      "size": 369768796,
+      "sha256": "2f044e6c14ef7988c8c710056724d613351b41c5f37d3948342d96731f683535"
+    }
+  ]
+}
