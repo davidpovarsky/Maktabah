@@ -1,0 +1,45 @@
+{
+  "schema": "otz.study.v42.encrypted-custody/1",
+  "started": "2026-12-10T16:11:33.283493+00:00",
+  "source": "/Users/m1/builds/otz-core-reader-study-04cf8e1a/archive/reader-study-v42-native04-990ffdbc-20261210.tar.xz",
+  "remote": "dev_archive_crypt:evidence/Otzaria/study-v42-native04-990ffdbc-20261210/reader-study-v42-native04-990ffdbc-20261210.tar.xz",
+  "restore": "/Users/m1/builds/otz-core-reader-study-04cf8e1a/archive/fresh-restored-reader-study-v42-native04-990ffdbc-20261210.tar.xz",
+  "bytes": 2863232,
+  "sha256": "3007babc26aa9b3552732134d7e8160b5ac9aaa44d342a5cec87586fd2a4fc00",
+  "status": "PASS_ENCRYPTED_PUT_AND_DISTINCT_FRESH_RESTORE",
+  "commands": [
+    {
+      "label": "put",
+      "argv": [
+        "python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "put",
+        "--category",
+        "evidence",
+        "--subpath",
+        "Otzaria/study-v42-native04-990ffdbc-20261210",
+        "--source",
+        "/Users/m1/builds/otz-core-reader-study-04cf8e1a/archive/reader-study-v42-native04-990ffdbc-20261210.tar.xz"
+      ],
+      "exit": 0,
+      "seconds": 11.577262416
+    },
+    {
+      "label": "get",
+      "argv": [
+        "python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "get",
+        "--remote",
+        "evidence/Otzaria/study-v42-native04-990ffdbc-20261210/reader-study-v42-native04-990ffdbc-20261210.tar.xz",
+        "--sha256",
+        "3007babc26aa9b3552732134d7e8160b5ac9aaa44d342a5cec87586fd2a4fc00",
+        "--dest",
+        "/Users/m1/builds/otz-core-reader-study-04cf8e1a/archive/fresh-restored-reader-study-v42-native04-990ffdbc-20261210.tar.xz"
+      ],
+      "exit": 0,
+      "seconds": 5.030750416999998
+    }
+  ],
+  "finished": "2026-12-10T16:11:49.894335+00:00"
+}

@@ -1,0 +1,364 @@
+{
+  "schema": "otzaria.current-v42-study/1",
+  "status": "PASS_CURRENT_ORIGINAL_COMPONENT_V42",
+  "started": "2026-12-10T15:46:20.512636+00:00",
+  "appleUI": false,
+  "iOSBridge": false,
+  "physicalDevice": false,
+  "performanceAcceptance": false,
+  "commands": [
+    {
+      "label": "compile-component",
+      "argv": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-j",
+        "1",
+        "-num-threads",
+        "1",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-Xfrontend",
+        "-strict-concurrency=complete",
+        "-O",
+        "-module-cache-path",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/module-cache",
+        "-I",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs",
+        "-I",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04",
+        "-L",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04",
+        "-lTorahInspectorCore",
+        "-Xlinker",
+        "/usr/lib/x86_64-linux-gnu/libzstd.so.1",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/SQLiteDatabase.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/ZstdShim.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaSQLiteError.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaSQLiteStatement.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/String+OtzariaText.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaSchema.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaBookSchemaCompatibility.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaModels.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaReadingUnit.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaReadingUnitDescriptor.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaLineAnchor.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaReadingUnitService.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaCategoryPathResolver.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaRelationshipClassifier.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaLineSourcesService.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/UnusedZstdBoundary.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/LibraryBackendModels.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/LibraryBackendProtocols.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/LibraryStudyModels.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/SefariaModels.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaInspectorRelationshipsProvider.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/LibraryStudyRepository.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/StudyV42CurrentChecks.swift",
+        "-o",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/study-v42-current"
+      ],
+      "started": "2026-12-10T15:46:21.779778+00:00",
+      "pid": 341717,
+      "exit": 0,
+      "seconds": 138.14011018001474,
+      "finished": "2026-12-10T15:48:39.919930+00:00",
+      "remainingOwnProcessGroup": []
+    },
+    {
+      "label": "component",
+      "argv": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/study-v42-current",
+        "file:///mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/v42-20261206004418/seforim-schema7.db?mode=ro&immutable=1",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/independent-sql.json",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04"
+      ],
+      "started": "2026-12-10T15:48:39.978312+00:00",
+      "pid": 344455,
+      "exit": 0,
+      "seconds": 13.424288582988083,
+      "finished": "2026-12-10T15:48:53.402641+00:00",
+      "remainingOwnProcessGroup": []
+    }
+  ],
+  "database": {
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/v42-20261206004418/seforim-schema7.db",
+    "sha256FromVerifiedAcquisition": "a4a5806e8812049072409442e0a6d9cad97e53036659bdd5ddbbaf02fe3059e9",
+    "before": {
+      "bytes": 4623663104,
+      "inode": 7181519,
+      "device": 2049,
+      "mtimeNs": 1796915788962327114,
+      "ctimeNs": 1796915818170355049
+    },
+    "fullHashRepeated": false,
+    "after": {
+      "bytes": 4623663104,
+      "inode": 7181519,
+      "device": 2049,
+      "mtimeNs": 1796915788962327114,
+      "ctimeNs": 1796915818170355049
+    }
+  },
+  "head": "990ffdbc876e5d811296e1da946aff0b0379fa95",
+  "core": {
+    "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "sources": {
+      "Sources/TorahInspectorCore/Models.swift": {
+        "bytes": 27450,
+        "sha256": "33270744a32c2de375c4a40cd9d446fd1ba99b06e598985ac77f01cdd6ee2bae"
+      },
+      "Sources/TorahInspectorCore/ProviderProtocols.swift": {
+        "bytes": 510,
+        "sha256": "9f5f28f1d71a97831827dce5dfe2324a60460fc7760137b9527e4c3815d20273"
+      },
+      "Sources/TorahInspectorCore/TorahCorpusAccess.swift": {
+        "bytes": 7112,
+        "sha256": "5f1f4045beafe8394a5e66c16796eb1da686f464a73cf826ab91f5e383e81eb9"
+      },
+      "Sources/TorahInspectorCore/TorahCorpusFileLease.swift": {
+        "bytes": 10562,
+        "sha256": "5df4980acefdfe78a38bf71ba9fe118510ecb67f76c0ced0d74429fc6b916674"
+      },
+      "Sources/TorahInspectorCore/TorahCorpusManifestReader.swift": {
+        "bytes": 21086,
+        "sha256": "183dc0c608f0bd4e6cd74841ac3f1278437f391ab1e711ad0919c85a7cb3d6e4"
+      },
+      "Sources/TorahInspectorCore/TorahInspectorCoordinator.swift": {
+        "bytes": 461,
+        "sha256": "fccfc25ee56e165c6559aba52a1ccec39d10db6fd6a94a91c867cd38dc693116"
+      },
+      "Sources/TorahInspectorCore/TorahInspectorRepository.swift": {
+        "bytes": 21488,
+        "sha256": "7d04e086565377e9adec95ccbe1fd2bceb0f495a9bd1e128bb792a4e461746d6"
+      },
+      "Sources/TorahInspectorCore/TorahProviderRegistry.swift": {
+        "bytes": 17551,
+        "sha256": "4590436597ab1a6bfa9d76d665eaef087251236ce9d145b7378217e79d13faf8"
+      },
+      "Sources/TorahInspectorCore/TorahReaderScrollStateMachine.swift": {
+        "bytes": 3444,
+        "sha256": "90173f3198133c6a746d00c9a6af9ad8cd854f5643f924d98e9095133da5bbdc"
+      },
+      "Sources/TorahInspectorCore/TorahRelatedDocumentsAccessError.swift": {
+        "bytes": 355,
+        "sha256": "0ff22bb5a56ddff0235e7b6c5188c737b110cb2848d7e17dcaefc3ca1d6df2e6"
+      },
+      "Sources/TorahInspectorCore/TorahSearch.swift": {
+        "bytes": 6055,
+        "sha256": "dc3af9866f5421fd0c4979dbd905142aa1da66b0c9faf8572d6cc42ca70e8b3a"
+      },
+      "Sources/TorahInspectorCore/TorahSourceReference.swift": {
+        "bytes": 9015,
+        "sha256": "2eb31a395b85910005e3d3c208201a679b9f6596addf3e126e9a8d20d1803497"
+      },
+      "Sources/TorahInspectorCore/TorahSourceTransfer.swift": {
+        "bytes": 4030,
+        "sha256": "1f05f048fcdb8d0e6d81d94f8ee1fd9ab7eb22dff6781d4eb82265fd06f0df64"
+      },
+      "Sources/TorahInspectorCore/TorahToolSelectorStateMachine.swift": {
+        "bytes": 2005,
+        "sha256": "34dda44a571764ea98e43449422340ad7a00dbe4b0d43c0036d7d48ad8119729"
+      }
+    }
+  },
+  "production": {
+    "Source/Core/Database/SQLiteDatabase.swift": {
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+    },
+    "Source/Core/Database/ZstdShim.swift": {
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": {
+      "bytes": 1363,
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": {
+      "bytes": 3082,
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d"
+    },
+    "Source/Otzaria/Core/String+OtzariaText.swift": {
+      "bytes": 5538,
+      "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d"
+    },
+    "Source/Otzaria/Data/OtzariaSchema.swift": {
+      "bytes": 8815,
+      "sha256": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d"
+    },
+    "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": {
+      "bytes": 10452,
+      "sha256": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3"
+    },
+    "Source/Otzaria/Domain/OtzariaModels.swift": {
+      "bytes": 5255,
+      "sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb"
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnit.swift": {
+      "bytes": 4821,
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a"
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": {
+      "bytes": 2146,
+      "sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02"
+    },
+    "Source/Otzaria/Reading/OtzariaLineAnchor.swift": {
+      "bytes": 199,
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6"
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnitService.swift": {
+      "bytes": 32023,
+      "sha256": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe"
+    },
+    "Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift": {
+      "bytes": 1031,
+      "sha256": "1eef8a0721d48e644631db33bbc7ee524c5945e56c7e2f374d3080caaf544a9a"
+    },
+    "Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift": {
+      "bytes": 13357,
+      "sha256": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5"
+    },
+    "Source/Otzaria/Reading/OtzariaLineSourcesService.swift": {
+      "bytes": 36353,
+      "sha256": "5002cb24234de756403e4f77af331fa5b9abc966be9ed2cb96c67297f8c4dceb"
+    },
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": {
+      "bytes": 443,
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+    },
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32908,
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "bytes": 12633,
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0"
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift": {
+      "bytes": 17632,
+      "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift": {
+      "bytes": 12693,
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848"
+    }
+  },
+  "fixture": {
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/StudyV42CurrentChecks.swift",
+    "bytes": 15012,
+    "sha256": "80285000dad66aba717035d90c06439e3dd26beb0c8dfd53d708e4911c5dc0de"
+  },
+  "catalog": {
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/independent-sql.json",
+    "bytes": 462648,
+    "sha256": "15fc4443fef1989b223d3af7ee104e6711912d06a181503e776a067fc30f8671"
+  },
+  "driver": {
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/Tests/HQ/study-production-v42/run_current_component.py",
+    "bytes": 10663,
+    "sha256": "cc8a73426cba3e81f51bcc5cf661310596531b5bf6bc83001533bdb846fe9d7a"
+  },
+  "swiftVersion": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "swiftCompiler": {
+    "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+    "bytes": 34886000,
+    "sha256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e"
+  },
+  "zstd": {
+    "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5",
+    "bytes": 755864,
+    "sha256": "05321a36c964ac042689b635bb13a90d4cc550c4d4cef8d099f8f3a413333114"
+  },
+  "sqliteHeader": {
+    "path": "/usr/include/sqlite3.h",
+    "bytes": 641669,
+    "sha256": "317edf41db2e0fa06a55a35924ccb74f4826427502090e5b703a3069306bbac2"
+  },
+  "reusedCore": {
+    "priorReceipt": {
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native01/RESULT.json",
+      "bytes": 17693,
+      "sha256": "ab5d29bd684da05ac9e766b7fe3cab29739cbe9c551669efe2b309d975c80710"
+    },
+    "files": {
+      "libTorahInspectorCore.so": {
+        "bytes": 1617112,
+        "sha256": "0f00f627be20fa9fb16d47198ede5082cd6d7b02ba3bbf8e8b960514ffed8c90"
+      },
+      "TorahInspectorCore.swiftmodule": {
+        "bytes": 644568,
+        "sha256": "36c7512b86a5ad58d1fe695cff5d2b42f790f03f01462e7a0d5f77f44ac260c6"
+      },
+      "TorahInspectorCore.swiftdoc": {
+        "bytes": 15456,
+        "sha256": "2b3d11b5cd8b5de5bcd230e9a2d525d7f8b4dc38f98f6e3ed294545b6dec7522"
+      },
+      "TorahInspectorCore.swiftsourceinfo": {
+        "bytes": 107720,
+        "sha256": "b391a58af41e6026ed14fc0f1761eb9f9a543cb7b21441582d412eef3389e561"
+      }
+    }
+  },
+  "binary": {
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/study-v42-current",
+    "bytes": 2020112,
+    "sha256": "f043c0b09c31d306cf1365892589d54d3de2430f39ca8f28252a61b3b6437435"
+  },
+  "coreBinary": {
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/libTorahInspectorCore.so",
+    "bytes": 1617112,
+    "sha256": "0f00f627be20fa9fb16d47198ede5082cd6d7b02ba3bbf8e8b960514ffed8c90"
+  },
+  "observation": {
+    "appleUI": false,
+    "databaseSHA256": "a4a5806e8812049072409442e0a6d9cad97e53036659bdd5ddbbaf02fe3059e9",
+    "iOSBridge": false,
+    "performanceAcceptance": false,
+    "physicalDevice": false,
+    "scope": "Current original SQLite, reading, graph and repository composition on Linux; explicit host and resource-generation ports",
+    "status": "PASS_CURRENT_ORIGINAL_COMPONENT_V42",
+    "targets": [
+      {
+        "anchoredRows": 104,
+        "bookID": 107,
+        "completeRelationships": 100,
+        "hydrationSeconds": 0.5911576747894287,
+        "maximumActiveLoaders": 3,
+        "outputBytes": 310445,
+        "uniqueHydratedTargets": 101
+      },
+      {
+        "anchoredRows": 567,
+        "bookID": 6,
+        "completeRelationships": 503,
+        "hydrationSeconds": 3.0702755451202393,
+        "maximumActiveLoaders": 3,
+        "outputBytes": 2465400,
+        "uniqueHydratedTargets": 461
+      },
+      {
+        "anchoredRows": 2218,
+        "bookID": 1,
+        "completeRelationships": 2039,
+        "hydrationSeconds": 4.876549243927002,
+        "maximumActiveLoaders": 3,
+        "outputBytes": 5821885,
+        "uniqueHydratedTargets": 1993
+      }
+    ]
+  },
+  "finished": "2026-12-10T15:48:53.429653+00:00"
+}
