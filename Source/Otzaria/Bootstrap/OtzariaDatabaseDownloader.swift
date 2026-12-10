@@ -360,7 +360,13 @@ extension OtzariaDatabaseDownloader {
         let data = try Data(contentsOf: url)
         let decoder = JSONDecoder()
         decoder.dateDecodingStrategy = .iso8601
-        return try decoder.decode(OtzariaDownloadResumeMetadata.self, from: data)
+        do {
+            return try decoder.decode(OtzariaDownloadResumeMetadata.self, from: data)
+        } catch is DecodingError {
+            // Unusable resume metadata cannot identify retained partial bytes.
+            // The existing preparation policy resets only that download state.
+            return nil
+        }
     }
 
     static func writeMetadata(_ metadata: OtzariaDownloadResumeMetadata, to url: URL) throws {
