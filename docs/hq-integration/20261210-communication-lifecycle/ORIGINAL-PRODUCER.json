@@ -1,0 +1,21 @@
+{
+  "producer_base": "74e81d9350916b05fb13527a0f4b9a4cac8408cc",
+  "producer_commit": "90eb26c9a10595c06fba972d3c3044b5a48af474",
+  "consumer_base": "c898a700f370c2495643f57837a42dee74b7363e",
+  "pr126_invitation_source_exact": true,
+  "files": {
+    "Sources/iTorahCommunicationKit/MeetingInvitationPanel.swift": "04dd9ae60126514d063b5a2fe11d61eea6bb5b390ff78d08b4f2485cb2e32338",
+    "Sources/iTorahCommunicationKit/InvitationClient.swift": "5d21e8aa4cca2393147254522dce41652a5fe8fc2571cb075b8668ede55406ec",
+    "Sources/iTorahCommunicationKit/StudyReaderSyncControls.swift": "d1b23cd28de81341019b1b2dcc379890182db7237bb9c9365d5ef2ab253358a9",
+    "Sources/iTorahCommunicationKit/CommunicationRoomPanel.swift": "37e316a92b51575a816920ffb0f0d1f91972ade1a1d4fe68b6f9f6e35538e50a",
+    "Sources/iTorahCommunicationKit/CommunicationSession.swift": "7d7b35e22b629f3f8035b979e856d924523c7e121613841588213d4db1211675",
+    "Sources/iTorahCommunicationKit/MeetingController.swift": "7f9743f15989d1958ed80d75941fe12c75921ffdc6ae4ac5c0b5c7ce2bae2731",
+    "Sources/iTorahCommunicationKit/StudyAnchor.swift": "6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a",
+    "Tests/iTorahCommunicationKitTests/InvitationTests.swift": "f283a6ee033bbd3a8912a8a66759bdc26a0937ef95b14dfacca7e5ddbc1fa5f2",
+    "Tests/iTorahCommunicationKitTests/ConnectionLifecycleTests.swift": "192fd26eca28c323efe34eb2cdb5c643b3fdbbc0cf3f04b41244daba4909fe3f",
+    "Tests/iTorahCommunicationKitTests/CommunicationTests.swift": "d354bb190fa5be36809fe7f3006c88dcc5656c529364d6c3e9d11c6285397e76",
+    "Tests/iTorahCommunicationKitTests/NativeRoomTests.swift": "81096518f4ff377f0613c4ba0b70ce84e6b108e557c50b18b5d1204297d19064",
+    "Package.swift": "1ec93970b6d56a5c986d07685a21980e26b64a34b55889d84e2936d8048e1f69",
+    "Package.resolved": "d598c6940468feda24ab558ab3b7e6d9cca13bfb3ac0016a50e81d4c62804832"
+  }
+}

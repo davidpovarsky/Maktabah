@@ -1,0 +1,18 @@
+{
+  "source": "74e81d9350916b05fb13527a0f4b9a4cac8408cc",
+  "sha256": {
+    "Package.resolved": "d598c6940468feda24ab558ab3b7e6d9cca13bfb3ac0016a50e81d4c62804832",
+    "Package.swift": "1ec93970b6d56a5c986d07685a21980e26b64a34b55889d84e2936d8048e1f69",
+    "Sources/iTorahCommunicationKit/CommunicationRoomPanel.swift": "4cbc3a6d2f4328cff96cfebb2b02d2a0df6386bf126fb7a3b5ab444932b58da5",
+    "Sources/iTorahCommunicationKit/CommunicationSession.swift": "012325703389069124a9941617e5cea3f37a04f3899264d85288ada43ef0e701",
+    "Sources/iTorahCommunicationKit/InvitationClient.swift": "eea95e84a88e3759af05be4789994db55828797900954d462e9e41b3b74d3d46",
+    "Sources/iTorahCommunicationKit/MeetingController.swift": "eeafeaafc689171a01f6edfa1c2f18029083f530796e090dcd9ee0620d5d3cbe",
+    "Sources/iTorahCommunicationKit/MeetingInvitationPanel.swift": "cb640e80fb496f62e124f6aa7c07dc648e5e1224a702124cc2dcbf981a0f7e4d",
+    "Sources/iTorahCommunicationKit/StudyAnchor.swift": "6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a",
+    "Sources/iTorahCommunicationKit/StudyReaderSyncControls.swift": "d1b23cd28de81341019b1b2dcc379890182db7237bb9c9365d5ef2ab253358a9",
+    "Tests/iTorahCommunicationKitTests/CommunicationTests.swift": "d354bb190fa5be36809fe7f3006c88dcc5656c529364d6c3e9d11c6285397e76",
+    "Tests/iTorahCommunicationKitTests/InvitationTests.swift": "d3f7b16e9c36d60ef6ef6bf564bd7378ca490a22e02f2c974ada42b13c458b6e",
+    "Tests/iTorahCommunicationKitTests/NativeRoomTests.swift": "a6fd5a412b7fb7bea33071eba02fb9931141b5d42fbb94256d4761209f5eecf6"
+  },
+  "test_sha256": "192fd26eca28c323efe34eb2cdb5c643b3fdbbc0cf3f04b41244daba4909fe3f"
+}

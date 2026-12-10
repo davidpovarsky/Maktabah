@@ -1,0 +1,188 @@
+{
+  "old_worktree": "/mnt/development/projects/agent-workspaces/otz-communication-lifecycle-consumer-b1d56428",
+  "publish_worktree": "/mnt/development/projects/agent-workspaces/otz-communication-lifecycle-publish-b1d56428",
+  "base": "c898a700f370c2495643f57837a42dee74b7363e",
+  "all_changed_paths_and_git_blobs_exact": true,
+  "files": [
+    {
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/CommunicationRoomPanel.swift",
+      "mode": "100644",
+      "git_blob": "b7ec0dbb5ae1674c17ca5027a0bead7fbce74097"
+    },
+    {
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/CommunicationSession.swift",
+      "mode": "100644",
+      "git_blob": "e3da444b710df7a1bda3e356cc5957684074e824"
+    },
+    {
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/MeetingController.swift",
+      "mode": "100644",
+      "git_blob": "eef196672b5799515cea3800bc8dec490065d44e"
+    },
+    {
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/MeetingInvitationPanel.swift",
+      "mode": "100644",
+      "git_blob": "d866e11f918bbf32c088352a97c58c80fc35fc6a"
+    },
+    {
+      "path": "Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/ConnectionLifecycleTests.swift",
+      "mode": "100644",
+      "git_blob": "4988d57c1139c2085614cd1f68f51542a2d6991d"
+    },
+    {
+      "path": "Vendor/iTorahCommunicationKit/Tests/iTorahCommunicationKitTests/NativeRoomTests.swift",
+      "mode": "100644",
+      "git_blob": "4858423e4980ea9fc29bdd4c28e8d025e7e02acb"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/HANDOFF.md",
+      "mode": "100644",
+      "git_blob": "2e224b36596dca2ecdae024a098604c5c9eaaf41"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/ORIGINAL-PRODUCER.json",
+      "mode": "100644",
+      "git_blob": "e4de326772c4b96cc59d2a9550de7d4353e45007"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/BASELINE-BINARIES.json",
+      "mode": "100644",
+      "git_blob": "9e26dfeeb6e641a33dae4961196235bdb965b21b"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/BASELINE-RESULT.json",
+      "mode": "100644",
+      "git_blob": "e0fc2204db32495da8b007a18c0506d7714ab1a9"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/CACHE-RECOVERY.json",
+      "mode": "100644",
+      "git_blob": "59fb1a7f7943ec6b5b6182cc3620d8e96f882742"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/CANDIDATE-RESULT.json",
+      "mode": "100644",
+      "git_blob": "e2a934c4aa9fc59398ebbd96a1b23d339c051076"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/CANDIDATE-SOURCE.json",
+      "mode": "100644",
+      "git_blob": "bb75cf90b721f9f0994ebffd4fc18a24b27a23c6"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/CLOSED-MANIFEST.json",
+      "mode": "100644",
+      "git_blob": "340acc139ba7c069ac29f5af9d5432db9c38219e"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/FINAL-BINARIES.json",
+      "mode": "100644",
+      "git_blob": "2101b3b8be969188d952db148df24ee37b8da9da"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/NATIVE-CANCEL-RESULT.json",
+      "mode": "100644",
+      "git_blob": "e4bc6f14808abfb46599307621409ad5801dc0fe"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/NATIVE-DRIVER.json",
+      "mode": "100644",
+      "git_blob": "00cd68f96fb27ee22adb9cba32c7f6dd933c993c"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/NATIVE-E2E-RESULT.json",
+      "mode": "100644",
+      "git_blob": "67b5eb7d521689ad8acfcb6e1c040d1a59831154"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/SOURCE-BASELINE.json",
+      "mode": "100644",
+      "git_blob": "0ddfd6626323d7d80044404ed2ed40c9546db27a"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/baseline-command.json",
+      "mode": "100644",
+      "git_blob": "89019133ca342918da58e8b2600b60f23d5da256"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/baseline.log",
+      "mode": "100644",
+      "git_blob": "fe6711514de4b9d5de157b53b05ecd165b3dbb87"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/candidate.log",
+      "mode": "100644",
+      "git_blob": "f31b7738aef9dae4191da646f12c951cf34bf75f"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/drivers/run_native_cancel_e2e.py",
+      "mode": "100644",
+      "git_blob": "eda4482952149fe4bd46ea525cbdd30188b192f9"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/drivers/run_native_e2e.py",
+      "mode": "100644",
+      "git_blob": "7ad806b37d91e53929503017ea2a5ce7194adacd"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/native-cancel-e2e/exit-code.txt",
+      "mode": "100644",
+      "git_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/native-cancel-e2e/publisher.log",
+      "mode": "100644",
+      "git_blob": "42f3ab475db7e78e897fc2908a90094d8a164312"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/native-cancel-e2e/server.log",
+      "mode": "100644",
+      "git_blob": "98f1d77dc8221a833c350d8910c71eb97ffda19e"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/native-cancel-e2e/swift-native-test.log",
+      "mode": "100644",
+      "git_blob": "902fab3211251c30b6f7cb75df503452a7078ced"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/native-cancel-supervisor.log",
+      "mode": "100644",
+      "git_blob": "858c5f0d19817ef593ae7cc0ba6e6cba6ac3466c"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/native-e2e-supervisor.log",
+      "mode": "100644",
+      "git_blob": "042ee540d2be5ac2e449411361c7fee6398153fa"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/native-e2e/exit-code.txt",
+      "mode": "100644",
+      "git_blob": "573541ac9702dd3969c9bc859d2b91ec1f7e6e56"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/native-e2e/publisher.log",
+      "mode": "100644",
+      "git_blob": "61a2a601f298a1336fb9732e5a487145c027d714"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/native-e2e/server.log",
+      "mode": "100644",
+      "git_blob": "5bd55c1a60696ee343fae34073db0c070fbd5a3e"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/native-e2e/swift-native-test.log",
+      "mode": "100644",
+      "git_blob": "1ed248b46392b19707d72c0686e976013a319a2c"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/producer-changes.patch",
+      "mode": "100644",
+      "git_blob": "479a73031012a08e0eb1cc2360ed793a2829eba2"
+    },
+    {
+      "path": "docs/hq-integration/20261210-communication-lifecycle/proof/storage-plan.json",
+      "mode": "100644",
+      "git_blob": "593da1f01d69854c16bfa66e6be89ffee7400343"
+    }
+  ]
+}

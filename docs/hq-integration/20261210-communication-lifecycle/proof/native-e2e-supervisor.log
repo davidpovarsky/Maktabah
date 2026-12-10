@@ -1,0 +1,28 @@
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[1 / 4]
+[1 / 4] LiveKit
+[1 / 3] LiveKit
+[2 / 5] iTorahCommunicationKit
+[3 / 6] iTorahCommunicationKit
+[7 / 10] iTorahCommunicationKit
+[10 / 14] iTorahCommunicationKitTests-product
+[12 / 16] iTorahCommunicationKitTests-product
+[18 / 20] iTorahCommunicationKitTests-product
+[20 / 20] iTorahCommunicationKitTests-product
+Build complete! (8,87 secs)
+Test Suite 'Selected tests' started at 2026-12-10 16:14:25.165.
+Test Suite 'iTorahCommunicationKitTests.xctest' started at 2026-12-10 16:14:25.166.
+Test Suite 'NativeRoomTests' started at 2026-12-10 16:14:25.166.
+Test Case '-[iTorahCommunicationKitTests.NativeRoomTests testNativeRoomStudyAnchorAndMedia]' started.
+Test Case '-[iTorahCommunicationKitTests.NativeRoomTests testNativeRoomStudyAnchorAndMedia]' passed (3.626 seconds).
+Test Suite 'NativeRoomTests' passed at 2026-12-10 16:14:28.793.
+	 Executed 1 test, with 0 failures (0 unexpected) in 3.626 (3.627) seconds
+Test Suite 'iTorahCommunicationKitTests.xctest' passed at 2026-12-10 16:14:28.793.
+	 Executed 1 test, with 0 failures (0 unexpected) in 3.626 (3.627) seconds
+Test Suite 'Selected tests' passed at 2026-12-10 16:14:28.793.
+	 Executed 1 test, with 0 failures (0 unexpected) in 3.626 (3.628) seconds
+[Retry] Attempt 1 of 3, delay: 0.2
+[Retry] Attempt 1 of 3, delay: 0.2
+NATIVE_TEST_EXIT 0 PROCESSES_STOPPED True

@@ -1,0 +1,1 @@
+["/usr/bin/swift", "test", "--scratch-path", "/Users/m1/builds/itorah-communication-lifecycle-b1d56428/.build", "--skip-update", "--filter", "ConnectionLifecycleTests", "-j", "2"]

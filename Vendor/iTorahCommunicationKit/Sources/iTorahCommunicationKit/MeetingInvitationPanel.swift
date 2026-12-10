@@ -34,14 +34,16 @@ public struct MeetingInvitationPanel: View {
                     Text(t("Host", "אירוח")).tag(InvitationRole.host)
                 }
                 .pickerStyle(.segmented)
+                .disabled(controller.busy)
                 SecureField(role == .host ? t("Host code", "קוד מארח") : t("Invitation code", "קוד הזמנה"), text: $code)
                     .textFieldStyle(.roundedBorder)
                     .environment(\.layoutDirection, .leftToRight)
                     .accessibilityIdentifier("communication.invitation.code")
                 Button {
                     let submitted = code.trimmingCharacters(in: .whitespacesAndNewlines)
+                    let submittedRole = role
                     code = ""
-                    Task { await controller.redeem(submitted, role: role) }
+                    Task { await controller.redeem(submitted, role: submittedRole) }
                 } label: {
                     if controller.busy { ProgressView() }
                     else {
@@ -51,6 +53,12 @@ public struct MeetingInvitationPanel: View {
                 .buttonStyle(.borderedProminent)
                 .disabled(controller.busy || !InvitationClient.isValidCode(code.trimmingCharacters(in: .whitespacesAndNewlines)))
                 .accessibilityIdentifier("communication.invitation.submit")
+                if controller.busy {
+                    Button(t("Cancel connection", "בטל התחברות"), role: .cancel) {
+                        Task { await controller.cancelPendingJoin() }
+                    }
+                    .accessibilityIdentifier("communication.invitation.cancel")
+                }
                 if controller.failed {
                     Text(t("Unable to join. Check the invitation or request a new one.", "לא ניתן להתחבר. בדוק את ההזמנה או בקש קוד חדש."))
                         .font(.footnote).foregroundStyle(.secondary)

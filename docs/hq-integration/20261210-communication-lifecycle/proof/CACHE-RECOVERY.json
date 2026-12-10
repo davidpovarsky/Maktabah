@@ -1,0 +1,26 @@
+{
+  "at": "2026-12-10T15:21:37.521864+00:00",
+  "owner": "conv-b1d564284a25480897fa233d908265cf",
+  "reason": "Completed original SDK native acceptance; only own reproducible expanded dependency copies removed",
+  "recoverable_artifacts": [
+    {
+      "url": "https://github.com/livekit/livekit-ffi-xcframework/releases/download/0.13.4/RustLiveKitFFI.xcframework.zip",
+      "cache": "/Users/m1/Library/Caches/org.swift.swiftpm/artifacts/https___github_com_livekit_livekit_ffi_xcframework_releases_download_0_13_4_RustLiveKitFFI_xcframework_zip",
+      "sha256": "8ce8b56643a331f102ec7dc9430c88e98b02dae05ab31eb6e0e01242632ddb3b",
+      "bytes": 57411940,
+      "expanded_path": "/Users/m1/builds/itorah-communication-lifecycle-b1d56428/.build/artifacts/livekit-ffi-xcframework/RustLiveKitFFI/RustLiveKitFFI.xcframework"
+    },
+    {
+      "url": "https://github.com/livekit/webrtc-xcframework/releases/download/150.7871.10/LiveKitWebRTC.xcframework.zip",
+      "cache": "/Users/m1/Library/Caches/org.swift.swiftpm/artifacts/https___github_com_livekit_webrtc_xcframework_releases_download_150_7871_10_LiveKitWebRTC_xcframework_zip",
+      "sha256": "8a521ec9ce843b143310c92260077717d3ddb4df82c21f3d99da92c455b7dd60",
+      "bytes": 687309118,
+      "expanded_path": "/Users/m1/builds/itorah-communication-lifecycle-b1d56428/.build/artifacts/webrtc-xcframework/LiveKitWebRTC/LiveKitWebRTC.xcframework"
+    }
+  ],
+  "active_owned_builds": [],
+  "removed": "/Users/m1/builds/itorah-communication-lifecycle-b1d56428/.build/artifacts",
+  "unique_source_and_evidence_preserved": true,
+  "free_before": 4078100480,
+  "free_after": 6144573440
+}
