@@ -1,0 +1,20 @@
+{
+  "source": "284b54803ab9708526cb19afcd5b89f36b72b141",
+  "files": [
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppContracts.swift",
+      "name": "MiniAppContracts.swift",
+      "sha256": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppBridgeStore.swift",
+      "name": "MiniAppBridgeStore.swift",
+      "sha256": "a50fcd574c1716c62440ec46ed58e4576d0906c3084b9a7a0e1b3ddad97a1048"
+    },
+    {
+      "path": "Packages/HanlinMiniAppsBridge/Sources/HanlinMiniAppsBridge/MiniAppPreferences.swift",
+      "name": "MiniAppPreferences.swift",
+      "sha256": "b7a07ed5b111d9272ff5b1334dfa7b1d51562a87f49211d3b3ab4af8b7178b39"
+    }
+  ]
+}
