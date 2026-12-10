@@ -1,0 +1,18 @@
+{
+  "job_01362902be01": {
+    "exit_code": 1,
+    "finished_at": "2026-12-10T17:17:13.808804+00:00",
+    "id": "job_01362902be01",
+    "output": "{\"started_at\": 1796922999.6079628, \"available_memory_bytes\": 6792171520, \"free_disk_bytes\": 12173422592, \"command\": [\"nice\", \"-n\", \"10\", \"python3\", \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/backend-session-selection/Tests/HQ/reader-session/backend_transition_selection_controls.py\", \"--repo\", \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/backend-session-selection\", \"--output\", \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/backend-selection-controls-20261210/baseline01\", \"--swiftc\", \"/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc\"], \"source_head\": \"2e931ca25c438ec7459600383f8d00d23fcc8852\", \"scope\": \"one CPU affinity set by runner; original Linux Foundation component, no Apple or UI gate\", \"returncode\": 1, \"finished_at\": 1796923033.7918618, \"maxrss_kib\": 228792, \"output_exists\": true}",
+    "started_at": "2026-12-10T17:16:39.386729+00:00",
+    "status": "failed"
+  },
+  "job_182aeb94ae23": {
+    "exit_code": 0,
+    "finished_at": "2026-12-10T17:19:14.849926+00:00",
+    "id": "job_182aeb94ae23",
+    "output": "{\"started_at\": 1796923129.7139068, \"available_memory_bytes\": 7020638208, \"free_disk_bytes\": 12708405248, \"command\": [\"nice\", \"-n\", \"10\", \"python3\", \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/backend-session-selection/Tests/HQ/reader-session/backend_transition_selection_controls.py\", \"--repo\", \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/backend-session-selection\", \"--output\", \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/backend-selection-controls-20261210/candidate01\", \"--swiftc\", \"/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc\"], \"source_head\": \"e90a2b97053eb0c92e825f3341450148c28b5950\", \"scope\": \"one CPU affinity set by frozen runner; identical14cases383assertions to actual baseline01; no Apple/UI gate\", \"returncode\": 0, \"finished_at\": 1796923154.83688, \"maxrss_kib\": 232632, \"output_exists\": true}",
+    "started_at": "2026-12-10T17:18:49.609706+00:00",
+    "status": "succeeded"
+  }
+}
