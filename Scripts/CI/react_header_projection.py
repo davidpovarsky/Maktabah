@@ -38,6 +38,16 @@ def projection(root, receipt_path, receipt_sha256, products_include, output):
     require(receipt["applicationRoot"] == str(root)
             and receipt["applicationSource"] == source,
             "Native receipt belongs to another application source")
+    # The original React header ABI is selected by react/debug/flags.h.
+    # An admitted Release framework does not contain the Debug-only Fabric
+    # methods. Keep application Debug configuration and NDEBUG unchanged.
+    owner = receipt.get("embedOwner", {})
+    release_abi = owner.get("actualNativeConfiguration") == "Release"
+    if release_abi:
+        require(owner.get("ownerTarget") == "Maktabah-iOS"
+                and "React" in owner.get("frameworks", [])
+                and owner.get("wholeNormalizedInventoryEqual") is True,
+                "Unverified React ABI owner")
     proof = receipt["reactHeaderModulemap"]
     require(proof["schema"] == "otzaria.original-react-native-header-map/1"
             and proof["qualifiedFrameworkModified"] is False,
@@ -87,11 +97,15 @@ def projection(root, receipt_path, receipt_sha256, products_include, output):
             "Invalid xcconfig path")
     # C++ inherits C flags through the existing generated CocoaPods settings.
     xcconfig = output / "ReactHeaderProjection.xcconfig"
-    xcconfig.write_text('OTHER_CFLAGS = $(inherited) -ivfsoverlay "'+str(overlay)+'"\n'
-                        'OTHER_SWIFT_FLAGS = $(inherited) -Xcc -ivfsoverlay -Xcc "'+str(overlay)+'"\n')
+    abi = " -DREACT_NATIVE_PRODUCTION=1" if release_abi else ""
+    swift_abi = " -Xcc -DREACT_NATIVE_PRODUCTION=1" if release_abi else ""
+    xcconfig.write_text('OTHER_CFLAGS = $(inherited) -ivfsoverlay "'+str(overlay)+'"'+abi+'\n'
+                        'OTHER_CPLUSPLUSFLAGS = $(inherited) -ivfsoverlay "'+str(overlay)+'"'+abi+'\n'
+                        'OTHER_SWIFT_FLAGS = $(inherited) -Xcc -ivfsoverlay -Xcc "'+str(overlay)+'"'+swift_abi+'\n')
     result = {"source":source,"headerCount":len(rows),"receiptSHA256":receipt_sha256,
               "originalMapSHA256":staged["sha256"],"overlaySHA256":digest(overlay),
               "xcconfigSHA256":digest(xcconfig),"productsInclude":str(target),
+              "reactNativeABI":"Release" if release_abi else None,
               "qualifiedFrameworkModified":False,"compilerAcceptance":False}
     (output / "RESULT.json").write_text(json.dumps(result,indent=2)+"\n")
     return result

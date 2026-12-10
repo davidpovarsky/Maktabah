@@ -42,6 +42,27 @@ class ProjectionTests(unittest.TestCase):
     def test_exact_existing_header(self):
         self.assertEqual(self.call()["headerCount"],1)
         self.assertEqual(json.loads((self.out/"headers-overlay.json").read_text())["roots"][0]["external-contents"],str(self.header))
+    def test_release_abi_matches_verified_embedding_owner(self):
+        self.data["embedOwner"]={"ownerTarget":"Maktabah-iOS",
+          "actualNativeConfiguration":"Release","frameworks":["React"],
+          "wholeNormalizedInventoryEqual":True}
+        self.write()
+        result=self.call()
+        self.assertEqual(result["reactNativeABI"],"Release")
+        config=(self.out/"ReactHeaderProjection.xcconfig").read_text()
+        self.assertIn("-DREACT_NATIVE_PRODUCTION=1",config)
+        self.assertIn("-Xcc -DREACT_NATIVE_PRODUCTION=1",config)
+        self.assertNotIn("-DNDEBUG",config)
+    def test_release_abi_rejects_unqualified_owner(self):
+        self.data["embedOwner"]={"ownerTarget":"Maktabah-iOS",
+          "actualNativeConfiguration":"Release","frameworks":["React"],
+          "wholeNormalizedInventoryEqual":False}
+        self.write()
+        with self.assertRaisesRegex(ValueError,"Unverified React ABI"):self.call()
+    def test_no_abi_override_without_release_owner(self):
+        result=self.call()
+        self.assertIsNone(result["reactNativeABI"])
+        self.assertNotIn("REACT_NATIVE_PRODUCTION", (self.out/"ReactHeaderProjection.xcconfig").read_text())
     def test_original_changed(self):
         self.header.write_bytes(b"changed")
         with self.assertRaisesRegex(ValueError,"Canonical original"):self.call()
