@@ -1,0 +1,71 @@
+{
+  "all_observed_published_inputs_match": true,
+  "at": "2026-12-10T16:06:10.068621+00:00",
+  "closure_recommendation": "Eligible for narrow original lifetime defect resolution after root/QA decision; no full app or QL parent closure",
+  "files": [
+    {
+      "accepted_sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978",
+      "accepted_source": "f67d8f32eed70daeaa16c68c7eb60d718e10a9a4",
+      "bytes": 2549,
+      "identical": true,
+      "path": "Source/Otzaria/Core/OtzariaSQLiteConnection.swift",
+      "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978"
+    },
+    {
+      "accepted_sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+      "accepted_source": "f67d8f32eed70daeaa16c68c7eb60d718e10a9a4",
+      "bytes": 1363,
+      "identical": true,
+      "path": "Source/Otzaria/Core/OtzariaSQLiteError.swift",
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad"
+    },
+    {
+      "accepted_sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+      "accepted_source": "0ad8867cf79416d2c8fcf84a55506adc03d296e3",
+      "bytes": 3082,
+      "identical": true,
+      "path": "Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d"
+    }
+  ],
+  "new_5500_runs": 0,
+  "observed_published_source": "1706a3cd25feb0d47abe7afd8c32544b3fccff15",
+  "observed_published_source_files": [
+    {
+      "bytes": 2549,
+      "identical": true,
+      "path": "Source/Otzaria/Core/OtzariaSQLiteConnection.swift",
+      "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978"
+    },
+    {
+      "bytes": 1363,
+      "identical": true,
+      "path": "Source/Otzaria/Core/OtzariaSQLiteError.swift",
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad"
+    },
+    {
+      "bytes": 3082,
+      "identical": true,
+      "path": "Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d"
+    }
+  ],
+  "original_defect": "1221097401313307: deinit synchronous self-queue wait; original scope Linux core",
+  "remote_observation": {
+    "returncode": 0,
+    "stderr": "",
+    "stdout": "1706a3cd25feb0d47abe7afd8c32544b3fccff15\trefs/heads/otz/core-reader-study-04cf8e1a\n"
+  },
+  "root_branch": "otz/core-reader-study-04cf8e1a",
+  "root_head_published_at_observation": false,
+  "root_source": "7ae0460850744de668104ce1116e38974fd490d3",
+  "separate_open_gates": [
+    "integrated signed app",
+    "UI",
+    "full corpus concurrency/soaks",
+    "multiwindow",
+    "physical device"
+  ],
+  "source_chain": "f14bc210 reproduced SIGILL3/3 -> f67d8f32 independent Linux5500 -> original Darwin5500 at1642d47 -> current identical Connection/Error; later0ad Statement17 cases independently qualified",
+  "whole_current_tuple_identical_to_original_5500": false
+}
