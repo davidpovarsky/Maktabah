@@ -135,7 +135,7 @@ def main():
                 *map(str,corefiles),"-emit-module-path",str(out/"TorahInspectorCore.swiftmodule"),"-o",str(library)],150)
         binary=out/"study-v42-current"
         run("compile-component",flags+["-I",str(inputs),"-I",str(out),"-L",str(out),"-lTorahInspectorCore",
-            str(ZSTD),"-Xlinker","-rpath","-Xlinker",str(out),
+            "-Xlinker",str(ZSTD),"-Xlinker","-rpath","-Xlinker",str(out),
             *map(str,production),str(fixture_stage),"-o",str(binary)],180)
         record["binary"]=witness(binary);record["coreBinary"]=witness(library)
         run("component",[str(binary),db.as_uri()+"?mode=ro&immutable=1",str(catalog_stage),str(out)],300)
