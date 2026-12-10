@@ -1,0 +1,137 @@
+{
+  "archive": {
+    "bytes": 2863232,
+    "no_local_deletion": true,
+    "remote": "dev_archive_crypt:evidence/Otzaria/study-v42-native04-990ffdbc-20261210/reader-study-v42-native04-990ffdbc-20261210.tar.xz",
+    "sha256": "3007babc26aa9b3552732134d7e8160b5ac9aaa44d342a5cec87586fd2a4fc00",
+    "source_and_restore_distinct": true
+  },
+  "at": "2026-12-10T16:26:30.428496+00:00",
+  "five_original_custody_files_equal": [
+    {
+      "actual_original_path": "/Users/m1/builds/otz-core-reader-study-04cf8e1a/archive/CUSTODY.json",
+      "bytes": 1755,
+      "retained_path": "docs/hq-integration/20261210-study-v42/closed01/ENCRYPTED-CUSTODY.json",
+      "sha256": "4eac249eda3e753ecfdeb51c147bdadc1ba79fd626f25d78cfc804e53e08f2fa"
+    },
+    {
+      "actual_original_path": "/Users/m1/builds/otz-core-reader-study-04cf8e1a/archive/get.stderr.log",
+      "bytes": 263,
+      "retained_path": "docs/hq-integration/20261210-study-v42/closed01/archive-get.stderr.log",
+      "sha256": "5169a1e3f2cd97192a596977f03cb72512722f3b71347cbf62c9a8dad34057d2"
+    },
+    {
+      "actual_original_path": "/Users/m1/builds/otz-core-reader-study-04cf8e1a/archive/get.stdout.log",
+      "bytes": 509,
+      "retained_path": "docs/hq-integration/20261210-study-v42/closed01/archive-get.stdout.log",
+      "sha256": "d6951edb8c5c40ca8c5e31da6186b7c744b0881fa0b692ad64b4f61a49c66996"
+    },
+    {
+      "actual_original_path": "/Users/m1/builds/otz-core-reader-study-04cf8e1a/archive/put.stderr.log",
+      "bytes": 526,
+      "retained_path": "docs/hq-integration/20261210-study-v42/closed01/archive-put.stderr.log",
+      "sha256": "cd05f4111fe5459bba6ea5ee6c60057b3737d2f6d7aef6123b1d2964da2a89b0"
+    },
+    {
+      "actual_original_path": "/Users/m1/builds/otz-core-reader-study-04cf8e1a/archive/put.stdout.log",
+      "bytes": 513,
+      "retained_path": "docs/hq-integration/20261210-study-v42/closed01/archive-put.stdout.log",
+      "sha256": "13434f8e4879eeac12fd9b626efdd3cb7927f5062e7170ac2a9c702852b0c1e9"
+    }
+  ],
+  "helper_get_exit": 0,
+  "helper_put_exit": 0,
+  "independent_actual_readback": [
+    {
+      "bytes": 2863232,
+      "device": 16777232,
+      "inode": 143644969,
+      "mtime_ns": 1796919016558838800,
+      "path": "/Users/m1/builds/otz-core-reader-study-04cf8e1a/archive/reader-study-v42-native04-990ffdbc-20261210.tar.xz",
+      "sha256": "3007babc26aa9b3552732134d7e8160b5ac9aaa44d342a5cec87586fd2a4fc00"
+    },
+    {
+      "bytes": 2863232,
+      "device": 16777232,
+      "inode": 143662535,
+      "mtime_ns": 1796919016558000000,
+      "path": "/Users/m1/builds/otz-core-reader-study-04cf8e1a/archive/fresh-restored-reader-study-v42-native04-990ffdbc-20261210.tar.xz",
+      "sha256": "3007babc26aa9b3552732134d7e8160b5ac9aaa44d342a5cec87586fd2a4fc00"
+    }
+  ],
+  "limitations": [
+    "Custody verification only; original component/runtime and UI scope unchanged",
+    "Original helper stderr notices retained verbatim; no trust/account/configuration change",
+    "No generic archival acceptance for unrelated older QL packets inferred"
+  ],
+  "new_native_tests": 0,
+  "original_executor": {
+    "duration_s": 16.69,
+    "exit_code": 0,
+    "finished_at": "2026-12-10T16:11:49.899093+00:00",
+    "id": "job_cc52850f8160",
+    "result": {
+      "bytes": 2863232,
+      "commands": [
+        {
+          "argv": [
+            "python3",
+            "/Users/m1/.local/bin/archive-object.py",
+            "put",
+            "--category",
+            "evidence",
+            "--subpath",
+            "Otzaria/study-v42-native04-990ffdbc-20261210",
+            "--source",
+            "/Users/m1/builds/otz-core-reader-study-04cf8e1a/archive/reader-study-v42-native04-990ffdbc-20261210.tar.xz"
+          ],
+          "exit": 0,
+          "label": "put",
+          "seconds": 11.577262416
+        },
+        {
+          "argv": [
+            "python3",
+            "/Users/m1/.local/bin/archive-object.py",
+            "get",
+            "--remote",
+            "evidence/Otzaria/study-v42-native04-990ffdbc-20261210/reader-study-v42-native04-990ffdbc-20261210.tar.xz",
+            "--sha256",
+            "3007babc26aa9b3552732134d7e8160b5ac9aaa44d342a5cec87586fd2a4fc00",
+            "--dest",
+            "/Users/m1/builds/otz-core-reader-study-04cf8e1a/archive/fresh-restored-reader-study-v42-native04-990ffdbc-20261210.tar.xz"
+          ],
+          "exit": 0,
+          "label": "get",
+          "seconds": 5.030750416999998
+        }
+      ],
+      "finished": "2026-12-10T16:11:49.894335+00:00",
+      "remote": "dev_archive_crypt:evidence/Otzaria/study-v42-native04-990ffdbc-20261210/reader-study-v42-native04-990ffdbc-20261210.tar.xz",
+      "restore": "/Users/m1/builds/otz-core-reader-study-04cf8e1a/archive/fresh-restored-reader-study-v42-native04-990ffdbc-20261210.tar.xz",
+      "schema": "otz.study.v42.encrypted-custody/1",
+      "sha256": "3007babc26aa9b3552732134d7e8160b5ac9aaa44d342a5cec87586fd2a4fc00",
+      "source": "/Users/m1/builds/otz-core-reader-study-04cf8e1a/archive/reader-study-v42-native04-990ffdbc-20261210.tar.xz",
+      "started": "2026-12-10T16:11:33.283493+00:00",
+      "status": "PASS_ENCRYPTED_PUT_AND_DISTINCT_FRESH_RESTORE"
+    },
+    "started_at": "2026-12-10T16:11:33.213849+00:00",
+    "status": "succeeded"
+  },
+  "owner_receipt": {
+    "bytes": 1755,
+    "path": "docs/hq-integration/20261210-study-v42/closed01/ENCRYPTED-CUSTODY.json",
+    "sha256": "4eac249eda3e753ecfdeb51c147bdadc1ba79fd626f25d78cfc804e53e08f2fa"
+  },
+  "prior_complete_local_payload_check": {
+    "bytes": 7829,
+    "includes": "Original native01–04, sources, binaries, raw text/graph observations and independent SQL/Zstd witnesses",
+    "payloads_per_container": 204,
+    "sha256": "2673344e2ee0bc07d2369f2b18d098d6eeccb1df437bcc4ca65fc4c2d79050d0"
+  },
+  "readback_helper_reexecution_by_qa": false,
+  "readback_observed_at": "2026-12-10T16:23:10.760857+00:00",
+  "reviewed_root": "a3e6e89f7f8de386e1944ef0c8ad33ff9294ac9d",
+  "schema": 1,
+  "status": "PASS_ORIGINAL_ENCRYPTED_OFFLOAD_AND_DISTINCT_RESTORE_INDEPENDENTLY_READ_BACK"
+}
