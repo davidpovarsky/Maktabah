@@ -1,0 +1,320 @@
+{
+  "schema": "otzaria.qa.zayit-apple-artifact-route/1",
+  "reviewedAtUTC": "2026-12-10T18:06:34.069496+00:00",
+  "status": "SOURCE_ROUTE_REVIEWED_APPLE_EXECUTION_PENDING",
+  "candidateSource": "33f6f451455accd433ee4210a90254da5738fac3",
+  "productSource": "5a32b3cdbec82f2e66fea3199e9c984f3306d232",
+  "observedRootSource": "7f362fbe144773022783fa65feda1cb31768215f",
+  "upstreamCommitRecord": "c53ea7b1a034c206f6c96c86188941c64b69ad2a",
+  "upstreamScope": "Retained port ancestry record; compiled Apple route consumes checked-in Vendor/ZayitSearchPort/Rust, not an unqualified upstream binary.",
+  "sourceInventory": {
+    ".github/workflows/ios-build.yml": {
+      "bytes": 48827,
+      "sha256": "f6fec099024eaa4436ab493ddbd36ee298a20b350b75a78eba0815244560f792",
+      "gitObject": "5838b3814a6723c76593c3e3f84dbcd004278d62"
+    },
+    "Maktabah.xcodeproj/project.pbxproj": {
+      "bytes": 1057995,
+      "sha256": "24366d1145b29c13c86ef0559ae48058902a45d26a5acf66affa1e8e904c093d",
+      "gitObject": "68aa86e13519d6bcca20246cf625aee30c79a77f"
+    },
+    "Package.swift": {
+      "bytes": 14279,
+      "sha256": "122619661f9b59861717118e18f9109297efb3f501f88aa316d2a154fd44fcdc",
+      "gitObject": "8bfac3df233f1105908be83dbb1b747a547cf2b0"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": {
+      "bytes": 5359,
+      "sha256": "e4dbc4eeed0741928078ee51e03ba65dc6a0658a5de42b11dbff5afc323621df",
+      "gitObject": "0d02ec3e7cbb03668af31dafd44f3583536a5cca"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.py": {
+      "bytes": 92825,
+      "sha256": "96b74a71d6c11c59426b3ff2278ddcc7c44855e6c2fc51800fb4a1e6b3a2203d",
+      "gitObject": "d4fe3187fcee2afbfb6d7554f92acd6b2b09ce5d"
+    },
+    "Scripts/CI/local_engine_artifacts.py": {
+      "bytes": 15771,
+      "sha256": "ca2d231538b2084181491c9f18480961c34a05761d2129b7cad40ff347a1600b",
+      "gitObject": "c4cf147c0b747bfb7e2f714ac02a43d005fbe651"
+    },
+    "Scripts/CI/reviewed-local-engine-artifacts.inputs.json": {
+      "bytes": 48076,
+      "sha256": "d9a63ce9c1be1c6a11ca88ec72eebf307cd045a95fe71331f4d117f10f409801",
+      "gitObject": "3ec2ae84bb3005768766fdcbc74b29e1f7c7436c"
+    },
+    "Scripts/CI/verify-xcframework.sh": {
+      "bytes": 808,
+      "sha256": "6cc8cc2d1a22026e0864c1ddac337460146bc0e0b5da0a2a587dd9f2a1a19782",
+      "gitObject": "4a8ed429c349668520b4d80b06a7fcd08ae1fcd9"
+    },
+    "Source/Otzaria/SharedZayit/OtzariaSharedZayitRuntime.swift": {
+      "bytes": 12469,
+      "sha256": "c000ee4536fec4e0d359465bb6c25c85f5c962475d092fa2eb92e1bf70b55b24",
+      "gitObject": "61e37e4032d9a9da34a567c9740d8e0b050c304d"
+    },
+    "Source/ZayitSearch/ZayitSearchDistribution.swift": {
+      "bytes": 52653,
+      "sha256": "7f166bde31962fb9bba70e98be555dd53722db5a01c0a76af61ffe903ff371cf",
+      "gitObject": "4a3078cc2061bf25aa110e6e5f59babeca8487d4"
+    },
+    "Source/ZayitSearch/ZayitSearchSessionController.swift": {
+      "bytes": 31895,
+      "sha256": "fbadf97db872d979df9cdaf1e77519c900e4e93e916baf5a7b7945a0adc07ad3",
+      "gitObject": "bad138411b12711fb0f195f539337358c2856e39"
+    },
+    "Vendor/ZayitSearchPort/README.md": {
+      "bytes": 1871,
+      "sha256": "7ac66d81d1e9853b1e0f0d600d2cd956070a74b957caa4afd3156a0285e7a98f",
+      "gitObject": "e2cc0dd9481496ff7964307625c4cc4c7d36c43a"
+    },
+    "Vendor/ZayitSearchPort/Rust/Cargo.lock": {
+      "bytes": 38948,
+      "sha256": "efb295fc7b6cea8189c7ef35c6a51bb51d3284cc5378eb1f709334a85085a234",
+      "gitObject": "d512e4cdfa064b85ca08e79f8b37cc011d379882"
+    },
+    "Vendor/ZayitSearchPort/Rust/Cargo.toml": {
+      "bytes": 645,
+      "sha256": "f36ea6c4dffba0f8aed23afd4cba62890e858f1df2a2a3a13807be17baf8eb8b",
+      "gitObject": "757731c7804821fb86f62de7b19c012c8165eb19"
+    },
+    "Vendor/ZayitSearchPort/Rust/include/maktabah_zayit_search.h": {
+      "bytes": 423,
+      "sha256": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba",
+      "gitObject": "b4f5f8607d67f1fdda9ef0d6af0603ea0e666a2a"
+    },
+    "Vendor/ZayitSearchPort/Rust/include/module.modulemap": {
+      "bytes": 76,
+      "sha256": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac",
+      "gitObject": "d94fa286c22015ccda383be0015364073aef61ea"
+    },
+    "Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs": {
+      "bytes": 21879,
+      "sha256": "35fce38f110c72d099d49b04ae873b4a61c5c3110fd236a8e039caa8fb618213",
+      "gitObject": "1a69414c5f058cbc8090ef839561fc43f086541d"
+    },
+    "Vendor/ZayitSearchPort/Rust/src/bin/zayit_query.rs": {
+      "bytes": 1142,
+      "sha256": "a8bd76bae685a455e4b99bf7e3dbb078e2b1967ee0f6b21e0ab3dddd712c1d41",
+      "gitObject": "bc165c02b6fbd98f8c0fd84a8bf851dbde904dd5"
+    },
+    "Vendor/ZayitSearchPort/Rust/src/engine.rs": {
+      "bytes": 13937,
+      "sha256": "675c1be206cb8dd3da5fee8b887464b8a7b85b4a995bd306288381c432f6595e",
+      "gitObject": "a3546608d46a0f47cb7638bcdf2caadf29bb4b6a"
+    },
+    "Vendor/ZayitSearchPort/Rust/src/ffi.rs": {
+      "bytes": 2487,
+      "sha256": "3de2ce452c58194f4071b5e8eb02ec1736fdf42bf715dbb186ed33168cdd64b9",
+      "gitObject": "caf42e8a45887e3f5cf95a2387eaedf422669a86"
+    },
+    "Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs": {
+      "bytes": 5002,
+      "sha256": "81159f73dad199b4f6d88f3458f24b597c0fa32dbc9e84a6bb47857a9ee9e2fb",
+      "gitObject": "a3880400a550b8beea2dbdb643914175d364486c"
+    },
+    "Vendor/ZayitSearchPort/Rust/src/index_schema.rs": {
+      "bytes": 1683,
+      "sha256": "390cf66a71fda8f63433bf21cfab9dbb3f7ad484d3f987ea0a39dfdb9c9d1e8f",
+      "gitObject": "9caddbe6edcbe31274d0a87560e2260e5c0ce275"
+    },
+    "Vendor/ZayitSearchPort/Rust/src/lib.rs": {
+      "bytes": 280,
+      "sha256": "5d13b205de888ea0e90f85133d93b0c1d2c9935152760aba56411a460c82d8b6",
+      "gitObject": "664cea24161fa10e968a5e045eb2e8a6f7c1411b"
+    },
+    "Vendor/ZayitSearchPort/Rust/src/line_decoder.rs": {
+      "bytes": 5809,
+      "sha256": "250e3646ba55f75a71f4696e65961ef8c90c80a1811edc04df7d08b8928dc8e6",
+      "gitObject": "9cd078f285c899d313a58288ecbf214fd42ceea4"
+    },
+    "Vendor/ZayitSearchPort/Rust/src/magic_dictionary_index.rs": {
+      "bytes": 8401,
+      "sha256": "ef6b9f78f3cc8585e2a04a57ea84227af6a95c02973b7cf002018fa698bede54",
+      "gitObject": "114ca85882533caa524c7b1abe09f65fad442d00"
+    },
+    "Vendor/ZayitSearchPort/Rust/src/models.rs": {
+      "bytes": 1440,
+      "sha256": "ddac2129bfdac1f060cf1893bfc6d99bdc753c9acf2e692512b1ed7ff524bd2c",
+      "gitObject": "5552ac60de77909d9c696a21294ca2ec287a8cd4"
+    },
+    "Vendor/ZayitSearchPort/Rust/src/query_builder.rs": {
+      "bytes": 2354,
+      "sha256": "a313626a7c834f0b6f6d8b4bfa2cd1879bae73ce6c282060baf3fdcc0cec9e9d",
+      "gitObject": "073034d29f953a60f9a7cf8beb71adad713dfb03"
+    },
+    "Vendor/ZayitSearchPort/Rust/src/search_query_parser.rs": {
+      "bytes": 2132,
+      "sha256": "16531aa3e98c6d1ff1651e82b04f6cb7b0e81db332da8de5798a1852198c9a8b",
+      "gitObject": "b0b7075ce35f1ff0414e949ff315a2694bc5db66"
+    },
+    "Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs": {
+      "bytes": 6100,
+      "sha256": "e35de99babc49edb6f042c8e71df3c6992182e0b49b249a4df5f5f2d9fa1afd8",
+      "gitObject": "95f99797e305eafa3b8e311b7168da5c6e952207"
+    },
+    "Vendor/ZayitSearchPort/Scripts/build-ios-xcframework.sh": {
+      "bytes": 1057,
+      "sha256": "fd36b637c38582a1aa322553bc252cfa6f72f5c3f486410ac12e15d7cbacc1d0",
+      "gitObject": "a4f123b144b236fc1ec691060cf144e3e9da2cf9"
+    },
+    "Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift": {
+      "bytes": 2649,
+      "sha256": "2c0f9d7387d010ba150938cd7c129522c36fce64e7fa68e885edd8b78a075b1f",
+      "gitObject": "0e999afa7a676f4f292b73a0a38c6d18c4737591"
+    },
+    "Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift": {
+      "bytes": 3028,
+      "sha256": "47d644af4d52e28aaa51995bbe72245a3a01c9cd4711abdf0738b63261891c1f",
+      "gitObject": "65ffd6c35ea27a2a3d5eda9dd625b72cd3e57048"
+    },
+    "Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift": {
+      "bytes": 5361,
+      "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9",
+      "gitObject": "cc11b810fd26e7fdd4181bbd129beaea026dd7d6"
+    },
+    "Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift": {
+      "bytes": 2318,
+      "sha256": "3d1906a6310a6cfd6316e471df36a1cfe2a350f4e7791b3d940284741c553e0c",
+      "gitObject": "ab52c4b10fa93a3a839de7241312acc88c6bd7cf"
+    },
+    "Vendor/ZayitSearchPort/Upstream/UPSTREAM_COMMIT": {
+      "bytes": 41,
+      "sha256": "a8ebd0e292c7a1f6ff8033605b1cb1a53c449c9ed1a3cbe5ffe202e2f404bf2c",
+      "gitObject": "a0a83d5afe099aa68e8208942d5041a6c4c8621c"
+    },
+    "Vendor/ZayitSearchPort/Upstream/UPSTREAM_MANIFEST.json": {
+      "bytes": 1394,
+      "sha256": "25dfdc207d2fded441638fc07a6636239cfdbcd0ec7d87a8248e0fd2c7e14d57",
+      "gitObject": "31479321e472913ec65a27b6110667f0829c88fa"
+    }
+  },
+  "rootComparison": {
+    "Vendor/ZayitSearchPort/Rust": {
+      "candidateObject": "82b8c7016f54f3398889defbee70579e948d06e2",
+      "observedRootObject": "5a031677b37d05f6777942f9f5b4bcd8322ac047"
+    },
+    "Vendor/ZayitSearchPort/Swift": {
+      "candidateObject": "bed6666f282132734e335806929542c78abcef0b",
+      "observedRootObject": "447f0cea0d97848085b9172e0b16a40099e18f05"
+    },
+    "Vendor/ZayitSearchPort/Scripts": {
+      "candidateObject": "5143cd28fac55a139638bb86147387353b9a31b8",
+      "observedRootObject": "5143cd28fac55a139638bb86147387353b9a31b8"
+    },
+    "Source/ZayitSearch": {
+      "candidateObject": "5a6b07aaf83303531dc3d14e45946daa56c62bba",
+      "observedRootObject": "382df8332dd7bc80f6d21fd5907c06d7b39945cc"
+    },
+    "Scripts/CI/local_engine_artifacts.py": {
+      "candidateObject": "c4cf147c0b747bfb7e2f714ac02a43d005fbe651",
+      "observedRootObject": "c4cf147c0b747bfb7e2f714ac02a43d005fbe651"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.py": {
+      "candidateObject": "d4fe3187fcee2afbfb6d7554f92acd6b2b09ce5d",
+      "observedRootObject": "d4fe3187fcee2afbfb6d7554f92acd6b2b09ce5d"
+    },
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": {
+      "candidateObject": "0d02ec3e7cbb03668af31dafd44f3583536a5cca",
+      "observedRootObject": "0d02ec3e7cbb03668af31dafd44f3583536a5cca"
+    },
+    ".github/workflows/ios-build.yml": {
+      "candidateObject": "5838b3814a6723c76593c3e3f84dbcd004278d62",
+      "observedRootObject": "5838b3814a6723c76593c3e3f84dbcd004278d62"
+    },
+    "Package.swift": {
+      "candidateObject": "8bfac3df233f1105908be83dbb1b747a547cf2b0",
+      "observedRootObject": "8bfac3df233f1105908be83dbb1b747a547cf2b0"
+    },
+    "Maktabah.xcodeproj/project.pbxproj": {
+      "candidateObject": "68aa86e13519d6bcca20246cf625aee30c79a77f",
+      "observedRootObject": "68aa86e13519d6bcca20246cf625aee30c79a77f"
+    }
+  },
+  "originalAppleProducer": {
+    "script": "Vendor/ZayitSearchPort/Scripts/build-ios-xcframework.sh",
+    "targets": [
+      "aarch64-apple-ios",
+      "aarch64-apple-ios-sim",
+      "x86_64-apple-ios"
+    ],
+    "commands": "Three cargo build --lib --release commands; lipo combines simulator libraries; xcodebuild -create-xcframework packages device plus simulator with original C headers.",
+    "destination": "Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework",
+    "lockQualification": "Original build script does not pass --locked. Focused runner checks pre/post Cargo.lock digest; any new original Apple receipt must bind actual committed dependency bytes and compiler.",
+    "executionByQA": false
+  },
+  "standardCI": {
+    "workflow": ".github/workflows/ios-build.yml",
+    "cacheKeySource": "key: ${{ runner.os }}-${{ runner.arch }}-xcode-${{ steps.xcode.outputs.id }}-zayit-framework-v3-${{ steps.rustc.outputs.id }}-${{ hashFiles('Vendor/ZayitSearchPort/Rust/Cargo.toml', 'Vendor/ZayitSearchPort/Rust/Cargo.lock', 'Vendor/ZayitSearchPort/Rust/src/**', 'Vendor/ZayitSearchPort/Rust/include/**', 'Vendor/ZayitSearchPort/Scripts/build-ios-xcframework.sh') }}",
+    "restoreKeysInFrameworkStep": false,
+    "newSourceImplication": "Corrected Cargo metadata, Rust source and schema change participate in cache key; a previously source-bound matching artifact may be reused, otherwise the original script produces the framework.",
+    "artifactName": "ios-build-zayit-xcframework",
+    "artifactTar": "MaktabahZayitSearch.xcframework.tar",
+    "consumerRestoresSameRunArtifact": true,
+    "verifierBoundary": "verify-xcframework.sh checks plist presence/format, two static libraries with device/simulator architectures and original header presence. It does not alone prove new normalization or schema runtime behavior."
+  },
+  "currentRetainedArtifactRoute": {
+    "admissionModule": "Scripts/CI/local_engine_artifacts.py",
+    "review": "Scripts/CI/reviewed-local-engine-artifacts.inputs.json",
+    "qualifiedSource": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+    "baselineProducer": "99f7927e4da72f2463417f5c2de2c4d20c6aa168",
+    "expectedRustTree": "5a031677b37d05f6777942f9f5b4bcd8322ac047",
+    "candidateRustTree": "82b8c7016f54f3398889defbee70579e948d06e2",
+    "compiledChanges": [
+      "Vendor/ZayitSearchPort/Rust/Cargo.lock",
+      "Vendor/ZayitSearchPort/Rust/Cargo.toml",
+      "Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs",
+      "Vendor/ZayitSearchPort/Rust/src/engine.rs",
+      "Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs",
+      "Vendor/ZayitSearchPort/Rust/src/index_schema.rs",
+      "Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs"
+    ],
+    "retainedArtifact": {
+      "bytes": 123811840,
+      "name": "MaktabahZayitSearch.xcframework.tar",
+      "sha256": "5eaba3c468e7b14a779bc1501119da858312ca4e82264436861bec5bcc9a23b8"
+    },
+    "retainedNativeProducerSource": "b4dfff4b549cb4639b06fd820dd75c0c103da9f5",
+    "retainedStaticLibraries": {
+      "ios-arm64/libmaktabah_zayit_search.a": {
+        "bytes": 41494136,
+        "sha256": "369c58fc6fc49b484884e6fee6ae475201b5159ccd8f9605de10c87022bb64af"
+      },
+      "ios-arm64_x86_64-simulator/libmaktabah_zayit_search.a": {
+        "bytes": 82292400,
+        "sha256": "1bdee206184c7eb31fb0c6cf59901b22cafee0664d73717972307854943018ee"
+      }
+    },
+    "sourceGuard": "verify_source requires exact reviewed source tree and original declared compiled input closure; changed new Rust cannot claim this old artifact source qualification.",
+    "defaultFocusedRouteGuard": "zayit_build_plan disallows any compiled Rust change without rebuild; rebuild=true currently allows only src/magic_dictionary_index.rs. Normalizer/schema3 is outside that existing reviewed overlay.",
+    "requiredOwnerAction": "PRO01 must bind a genuinely rebuilt or independently source-qualified new Apple artifact and approve its exact source/intake route. No guard or approval rule was modified by QA.",
+    "observedRootStillOriginalRust": true
+  },
+  "applicationConsumer": {
+    "project": "Maktabah.xcodeproj/project.pbxproj",
+    "link": "PBX file reference resolves the local MaktabahZayitSearch.xcframework and the existing app Frameworks build phase links it.",
+    "swift": "Original source phase includes validator, bridge, repository and session controller; repository calls original Swift bridge, which calls mzayit_engine_create/search/destroy/string_free C ABI.",
+    "sourceVersionBoundary": "Swift schema3 checks and cache stamp do not replace or rebuild the linked native static library."
+  },
+  "sharedSDKConsumer": {
+    "ownership": "PRO03 shared SDK; read-only route audit only.",
+    "package": "Package.swift",
+    "explicitBinaryEnvironment": "OTZARIA_ORIGINAL_ZAYIT_XCFRAMEWORK",
+    "requirements": "Verified package-relative XCFramework path; Info.plist presence; binary target and original C header module only on iOS.",
+    "absentBinaryBehavior": "OtzariaSharedZayitRuntime.isNativeArtifactAvailable false; init throws nativeArtifactUnavailable.",
+    "actualRuntime": "Original managed validator, Core lease and repository validateReadOnly call actual native engine only when explicit original artifact is available.",
+    "acceptanceLimit": "Package checks of path/plist cannot confer corrected binary source identity; build owner must supply the qualified new artifact."
+  },
+  "acceptance": {
+    "sourceRouteReviewed": true,
+    "linuxSchema3PacketReviewed": "docs/hq-qa/20261210-group-b/ZAYIT-SCHEMA3-INDEPENDENT-REVIEW.json",
+    "newAppleFrameworkBuild": false,
+    "newAppleRuntime": false,
+    "newFullProductionSchema3Index": false,
+    "appOrSimulator": false,
+    "physical": false,
+    "sharedSDKNativeConsumer": false,
+    "runtimeReplayedByQA": false,
+    "guardChanged": false
+  }
+}

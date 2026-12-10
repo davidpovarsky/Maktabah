@@ -1,0 +1,40 @@
+{
+  "scope": "Reviewer preparation and bounded read-only witness failures; original product executions were not repeated.",
+  "appleSourceReportSyntax": {
+    "returncode": 1,
+    "output": "File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f8291618ba3f40b595f5ee3a17f22149/script.py\", line 29\n    rootComparison={p:{'candidateObject':g('rev-parse',REF+':'+p).decode().strip(),'observedRootObject':g('rev-parse',ROOT+':'+p).decode().strip()}for p in ['Vendor/ZayitSearchPort/Rust','Vendor/ZayitSearchPort/Swift','Vendor/ZayitSearchPort/Scripts','Source/ZayitSearch','Scripts/CI/local_engine_artifacts.py','Scripts/CI/hq-stage2-focused-apple.py','Scripts/CI/hq-stage2-focused-apple.inputs.json','.github/workflows/ios-build.yml','Package.swift','Maktabah.xcodeproj/project.pbxproj']]\n                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       ^\nSyntaxError: closing parenthesis ']' does not match opening parenthesis '{'",
+    "sourceReadOrMutation": false
+  },
+  "nativeSourceMapExpectation": {
+    "durationSeconds": 1.7174647940555587,
+    "error": "AssertionError()",
+    "status": "QA_WITNESS_ERROR",
+    "traceback": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_bf7eed4c80f14e388e9da2a02ea5f78e/script.py\", line 88, in <module>\n    assert len(foldmap)==46 and foldmap['\\ufb31']=='בּ'\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n"
+  },
+  "firstBoundedSQLDeadline": {
+    "id": "job_02975c5dbefe",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796926461.7356904,
+    "started_at": null,
+    "finished_at": "2026-12-10T18:14:32.310054+00:00",
+    "duration_s": 55.47,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 75,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_d76bfcc49cbc4e3aa5bd1809a7150989/script.py\", line 132, in <module>\n    for line_id,line_index,he_ref,content in c.execute('SELECT l.id,l.lineIndex,l.heRef,lc.content FROM line l JOIN line_content lc ON lc.id=l.id WHERE l.bookId=? AND l.lineIndex<=? ORDER BY l.lineIndex',(book,maximum)):\nsqlite3.OperationalError: interrupted"
+  },
+  "resolution": "Correctly enumerate45 original fold arms. Preserve55s deadline failure; memoize hash of immutable dictionary bytes and checkpoint per completed book. Same indexed-prefix observation completed15.251s on one CPU. No engine/test/build/index executed by reviewer.",
+  "snippetPresentationFinding": "Preserved initial report and53 raw escaped snippets. Original renderer calls htmlescape::encode_minimal / Snippet.to_html; exactly one entity decode makes all350 visible snippets exact source substrings without SQL/decoder replay."
+}
