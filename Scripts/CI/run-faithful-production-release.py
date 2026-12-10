@@ -13,6 +13,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+import time
 import uuid
 
 from runtime27_hosted_inputs import V40_RELEASE
@@ -98,22 +99,47 @@ report["simulatorSDKVersion"] = sdk_version
 types = [value for value in sim_json("list", "devicetypes")["devicetypes"] if "iPad Pro" in value["name"] and "13-inch" in value["name"]]
 types.sort(key=lambda value: ("16GB" in value["identifier"], value["identifier"]))
 udid = None
+r6_targets = root / "Source/ChavrusaText/SystemIntegration/Targets/targets.json"
+r6_declared = r6_targets.is_file() and json.loads(r6_targets.read_bytes()).get("releasePhase") == "R6"
+r6_owner_receipt = artifacts / "r6-fresh-simulator.json" if r6_declared else None
+r6_driver_sha = hashlib.sha256(Path(__file__).read_bytes()).hexdigest() if r6_declared else None
+if r6_owner_receipt is not None and r6_owner_receipt.exists():
+    raise SystemExit("Preserve earlier R6 creation evidence; use a fresh original attempt")
+r6_creation = None
 for runtime in runtimes:
     supported = {value["identifier"] for value in runtime.get("supportedDeviceTypes", [])}
     for device_type in types:
         if device_type["identifier"] not in supported:
             continue
-        result = subprocess.run(["xcrun", "simctl", "create", "Faithful Release " + uuid.uuid4().hex[:8],
-                                 device_type["identifier"], runtime["identifier"]], capture_output=True, text=True)
+        creation_command = ["xcrun", "simctl", "create", "Faithful Release " + uuid.uuid4().hex[:8],
+                            device_type["identifier"], runtime["identifier"]]
+        creation_started = time.time() if r6_declared else None
+        result = subprocess.run(creation_command, capture_output=True, text=True)
         if result.returncode == 0:
             udid = result.stdout.strip()
             report.update(runtime=runtime, deviceType=device_type, udid=udid)
+            if r6_declared:
+                r6_creation = {"command": creation_command, "exitCode": result.returncode,
+                    "stdout": result.stdout, "startedAt": creation_started, "finishedAt": time.time()}
             break
     if udid:
         break
 if not udid:
     raise SystemExit("No compatible 13-inch iPadOS 27 Simulator; Release acceptance did not execute")
 try:
+    if r6_declared:
+        # Receipt publication is within the original device cleanup boundary.
+        # A disk/write failure therefore cannot leak this newly created worker.
+        owner = {"schema": "otzaria.r6-fresh-simulator/1",
+            "status": "CREATED_BY_ORIGINAL_PRODUCTION_DRIVER", "sourceRevision": report["appSHA"],
+            "driver": "Scripts/CI/run-faithful-production-release.py", "driverSHA256": r6_driver_sha,
+            "driverPID": os.getpid(), "invocationID": str(uuid.uuid4()), "simulatorUDID": udid,
+            "runtimeIdentifier": runtime["identifier"], "deviceTypeIdentifier": device_type["identifier"],
+            "creation": r6_creation}
+        temporary_owner = r6_owner_receipt.with_suffix(".json.tmp")
+        with temporary_owner.open("x", encoding="utf-8") as stream:
+            stream.write(json.dumps(owner, ensure_ascii=False, indent=2) + "\n")
+        temporary_owner.replace(r6_owner_receipt)
     run(["xcrun", "simctl", "boot", udid], timeout=90)
     run(["xcrun", "simctl", "bootstatus", udid, "-b"], timeout=900)
     debug_app = root / "build/DerivedData/Build/Products/Debug-iphonesimulator/Maktabah.app"
@@ -135,9 +161,14 @@ try:
     if system_targets.is_file():
         system_budget = runpy.run_path(str(root / "Tests/HQ/system-integration/runtime/runtime_policy.py"))["orchestration_budget"](root)
         report["systemSurfaceOrchestrationBudget"] = system_budget
-        run([sys.executable, "Tests/HQ/system-integration/runtime/run_phase.py",
-             "--repo", str(root), "--simulator", udid, "--installation-report",
-             str(artifacts / "production-native-fixture-install.json")], timeout=system_budget["additionalSeconds"])
+        system_command = [sys.executable, "Tests/HQ/system-integration/runtime/run_phase.py",
+                          "--repo", str(root), "--simulator", udid, "--installation-report",
+                          str(artifacts / "production-native-fixture-install.json")]
+        if system_budget["phase"] == "R6":
+            if r6_owner_receipt is None:
+                raise SystemExit("R6 requires the actual original simulator creation result")
+            system_command += ["--fresh-simulator-owner", str(r6_owner_receipt)]
+        run(system_command, timeout=system_budget["additionalSeconds"])
         system_result = artifacts / "system-surfaces/RESULT.json"
         report["systemSurfaceAcceptance"] = {
             "path": str(system_result.relative_to(root / "build")),
@@ -196,6 +227,17 @@ except BaseException as error:
         report["diagnostics"] = "TIMEOUT"
     raise
 finally:
-    (artifacts / "production-release-acceptance.json").write_text(json.dumps(report, indent=2))
-    subprocess.run([sys.executable, "Scripts/CI/shutdown-faithful-simulator.py", udid], check=True, timeout=240)
-    subprocess.run(["xcrun", "simctl", "delete", udid], check=True, capture_output=True, timeout=120)
+    if r6_declared:
+        # The disposable CA belongs only to this fresh worker. Preserve errors,
+        # but do not let receipt I/O prevent its original bounded retirement.
+        try:
+            (artifacts / "production-release-acceptance.json").write_text(json.dumps(report, indent=2))
+        finally:
+            try:
+                subprocess.run([sys.executable, "Scripts/CI/shutdown-faithful-simulator.py", udid], check=True, timeout=240)
+            finally:
+                subprocess.run(["xcrun", "simctl", "delete", udid], check=True, capture_output=True, timeout=120)
+    else:
+        (artifacts / "production-release-acceptance.json").write_text(json.dumps(report, indent=2))
+        subprocess.run([sys.executable, "Scripts/CI/shutdown-faithful-simulator.py", udid], check=True, timeout=240)
+        subprocess.run(["xcrun", "simctl", "delete", udid], check=True, capture_output=True, timeout=120)

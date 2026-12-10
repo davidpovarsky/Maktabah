@@ -1,11 +1,11 @@
 {
   "derived": {
-    "bytes": 16434,
-    "sha256": "10c8e19b0226f02e57461e8a6f5650ccae028299392696ac5a763d6a1a8365e3"
+    "bytes": 16440,
+    "sha256": "7d099a444b622edce58a696db244f39930d32290ed1b617e94e7479ebacf7cea"
   },
   "driver": {
     "path": "Scripts/CI/prepare-current-sefaria-source.py",
-    "sha256": "fa332cb0f427d5fcf124a4b318c7c1350f70aa87a20e0d098b352a1a5ac88c4f"
+    "sha256": "b03ffec594d8bdb6753a66fa4dab73077bbd13439d6d93346a73e23f6358c592"
   },
   "guard": {
     "path": "Scripts/CI/reviewed_current_native15_vendor.py",
@@ -13,12 +13,12 @@
   },
   "inverse": {
     "exact": true,
-    "sha256": "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821"
+    "sha256": "8024bbea57d2af89799130fd4db1b208c0b3d50cafcfb82925b7a5f119d33864"
   },
   "native_acceptance": false,
   "original": {
     "path": "Scripts/CI/prepare-system-phase-source.py",
-    "sha256": "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821"
+    "sha256": "8024bbea57d2af89799130fd4db1b208c0b3d50cafcfb82925b7a5f119d33864"
   },
   "resource_proof": {
     "path": "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json",

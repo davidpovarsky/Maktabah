@@ -1,0 +1,16 @@
+{
+  "source": "61b65426455b8ade84598e4643d81394033b760b",
+  "donor": "a706db906e12a64791ecb7c0b7ae2dfe996819f1",
+  "nativeExecuted": false,
+  "scope": "Original policy on actual shipping source membership; not native acceptance",
+  "originalPolicySHA256": "0f67a130e661f7c0c20631c8fab79b01fbbb99da13abf8ddf38fcd9e128db964",
+  "current": {
+    "phase": "R5",
+    "invocations": 29
+  },
+  "authenticOriginal": {
+    "rejection": "Shipping Hanlin/snippets require explicit releasePhase R6",
+    "type": "ValueError"
+  },
+  "recordedAt": "2026-12-10T15:14:42.395456+00:00"
+}

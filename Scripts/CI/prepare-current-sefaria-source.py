@@ -12,7 +12,7 @@ from pathlib import Path
 import subprocess
 
 ORIGINAL = "Scripts/CI/prepare-system-phase-source.py"
-ORIGINAL_SHA256 = "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821"
+ORIGINAL_SHA256 = "8024bbea57d2af89799130fd4db1b208c0b3d50cafcfb82925b7a5f119d33864"
 DRIVER = "Scripts/CI/prepare-current-sefaria-source.py"
 DESCRIPTOR = "Scripts/CI/current-sefaria-source-preparer.inputs.json"
 GUARD = "Scripts/CI/reviewed_current_native15_vendor.py"
