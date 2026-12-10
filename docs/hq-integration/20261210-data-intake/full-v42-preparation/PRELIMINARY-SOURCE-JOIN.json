@@ -1,0 +1,352 @@
+{
+  "inputs": [
+    {
+      "bytes": 30263,
+      "imports": [
+        "import Foundation",
+        "import SQLite3",
+        "#if DEBUG",
+        "import Dispatch",
+        "#if canImport(Darwin)",
+        "import Darwin",
+        "#if DEBUG"
+      ],
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "platform_mentions": [],
+      "same_original": false,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+    },
+    {
+      "bytes": 3213,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Core/Database/ZstdShim.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    {
+      "bytes": 4845,
+      "imports": [
+        "import Foundation",
+        "import OSLog"
+      ],
+      "path": "Source/Core/Database/ZstdDecompressor.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+    },
+    {
+      "bytes": 335,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Core/Database/ZSTDContextWrapper.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+    },
+    {
+      "bytes": 1513,
+      "imports": [
+        "import Foundation",
+        "import OSLog"
+      ],
+      "path": "Source/Core/Configuration/AppLogger.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "bytes": 422,
+      "imports": [],
+      "path": "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "22bbf13b90e8caa66ab628c3cb0ffa36697b27719bd1b1d916a372eca3063130"
+    },
+    {
+      "bytes": 114324,
+      "imports": [
+        "import Foundation",
+        "#if canImport(Darwin)",
+        "import Darwin",
+        "#if canImport(SQLite3)",
+        "import SQLite3"
+      ],
+      "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+      "platform_mentions": [
+        "/// If `containerURL(forSecurityApplicationGroupIdentifier: \"group.com.davidpovarsky.itorah\")` cannot",
+        "if let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupIdentifier) {",
+        "/// Per-name thread ownership, plus checked advisory file ownership on Darwin.",
+        "let descriptor = Darwin.open(path, O_CREAT | O_RDWR | O_CLOEXEC, 0o666)",
+        "let result = Darwin.close(descriptor)"
+      ],
+      "same_original": true,
+      "sha256": "d337c4da68078dacf0ca155fd0ab89925694d9e43fdb363ff1e5e31e44be3aa7"
+    },
+    {
+      "bytes": 3950,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    {
+      "bytes": 2720,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    {
+      "bytes": 1897,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+    },
+    {
+      "bytes": 17491,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+    },
+    {
+      "bytes": 6348,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "b0ce6520b11dbf6efe7fcec0451001adafb17e52f310ca2d8544c90164ce541f"
+    },
+    {
+      "bytes": 31983,
+      "imports": [
+        "import CryptoKit",
+        "import Foundation"
+      ],
+      "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift",
+      "platform_mentions": [
+        "import CryptoKit"
+      ],
+      "same_original": false,
+      "sha256": "c1420d3e5e1085a2f9197e742b59cefc14f8012eb1be7cfc114acf8dc2076656"
+    },
+    {
+      "bytes": 2423,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "d51c4bfbd4e5ba85c0bb645cafe4eeb17cf3147cdc2dee35e39da776751e3b72"
+    },
+    {
+      "bytes": 8365,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Otzaria/Bootstrap/OtzariaZstdStreamExtractor.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "e8b560ca268a943dbbfb095130773cc53a47ef7443bbc195f01c840fb7203fa9"
+    },
+    {
+      "bytes": 17256,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "646a8a2b4927eb79b194a96c17b1dc73b9540bbe8b6491aa945b573711a5b520"
+    },
+    {
+      "bytes": 12883,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71"
+    },
+    {
+      "bytes": 17462,
+      "imports": [
+        "import Foundation",
+        "import SQLite3"
+      ],
+      "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "22e1d816a0fbbf8b54742ab699b6c13df3f5582e009f22427dcd3ed07d5a16ea"
+    },
+    {
+      "bytes": 5653,
+      "imports": [
+        "import Foundation",
+        "import MaktabahBackgroundCore"
+      ],
+      "path": "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift",
+      "platform_mentions": [
+        "let data = try url.bookmarkData(options: bookmarkCreationOptions,",
+        "relativeTo: nil, bookmarkDataIsStale: &stale)",
+        "if let group = FileManager.default.containerURL("
+      ],
+      "same_original": true,
+      "sha256": "904f5e4c3b970e50ed6d41c5ac6bba032547ac0796571193a40f6297550c9ec6"
+    },
+    {
+      "bytes": 967,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Otzaria/Core/OtzariaSecurityScopedAccess.swift",
+      "platform_mentions": [
+        "guard url.startAccessingSecurityScopedResource() else {"
+      ],
+      "same_original": true,
+      "sha256": "f350434f0a1bb357c3b3b5c87afc4bd87b381d59d782f370bd9ef7319a5b452b"
+    },
+    {
+      "bytes": 17085,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "f2f8a4b752c79a08a178ca1783247537f4561fe7e2615a9b1873fe192f252c9d"
+    },
+    {
+      "bytes": 8049,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "bd0615f1375b4d5be8b25ce35259a3d35b454638737f91c870c24e0134a48062"
+    },
+    {
+      "bytes": 18733,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Otzaria/Search/OtzariaSearchModels.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9"
+    },
+    {
+      "bytes": 5255,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Otzaria/Domain/OtzariaModels.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb"
+    },
+    {
+      "bytes": 50553,
+      "imports": [
+        "import CryptoKit",
+        "import Foundation"
+      ],
+      "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+      "platform_mentions": [
+        "import CryptoKit",
+        "final class ZayitSearchDataController: ObservableObject {",
+        "@Published private(set) var state: ZayitSearchPackageState = .notInstalled",
+        "@Published private(set) var revision: UInt64 = 0"
+      ],
+      "same_original": false,
+      "sha256": "0cc66c318da715ee78ce06ee1659d9c446e697ce61a76e99b77cc4e58c826367"
+    },
+    {
+      "bytes": 153,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/ZayitSearch/ZayitSearchExistingDatabaseProvider.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "4ddba4b745b4d6d28ec015b9806c81b64dd0052d9142eb937e3452c91f1479e0"
+    },
+    {
+      "bytes": 868,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/ZayitSearch/ZayitInstallCapacityPolicy.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "535fb599fe27b2b39520b27f26f277be42b17ccba3bc7a7ade41f5cdb321f469"
+    },
+    {
+      "bytes": 265,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+    },
+    {
+      "bytes": 738,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Otzaria/Search/OtzariaSearchMode.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876"
+    },
+    {
+      "bytes": 5538,
+      "imports": [
+        "import Foundation"
+      ],
+      "path": "Source/Otzaria/Core/String+OtzariaText.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d"
+    },
+    {
+      "bytes": 6849,
+      "imports": [
+        "import Foundation",
+        "#if canImport(Darwin)",
+        "import Darwin",
+        "#elseif canImport(Glibc)",
+        "import Glibc"
+      ],
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift",
+      "platform_mentions": [],
+      "same_original": true,
+      "sha256": "27ea768b4434851f49318fc7f08dd541c73341156d7453f957131199c82637b3"
+    }
+  ],
+  "source_head": "b36d167d21886b74acc04193365962b35b9dc7dc"
+}
