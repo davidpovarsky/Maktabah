@@ -1,4 +1,6 @@
 import ast
+import io
+import tarfile
 import hashlib
 import os
 import runpy
@@ -353,5 +355,249 @@ else:
     def test_existing_output_refused(self):
         self.out.mkdir()
         with self.assertRaisesRegex(ValueError,"Retain earlier"):self.call()
+
+
+    def prepare_native_dependency_provider(self):
+        # Portable receipt/header fixtures only; no SDK or compiler qualification.
+        ProjectionTests.prepare_simulator_receipt(self)
+        self.data["schema"]="otzaria.original-expo-pod-inputs/1"
+        self.data["embedOwner"]["frameworks"].append("ReactNativeDependencies")
+        self.dependencies=self.root/"Pods/ReactNativeDependencies/Headers"
+        self.native_members={
+            "SocketRocket/SRWebSocket.h":b"original SocketRocket fixture",
+            "boost/version.hpp":b"original boost fixture",
+            "double-conversion/double-conversion.h":b"original double-conversion fixture",
+            "fast_float/fast_float.h":b"original fast_float fixture",
+            "fmt/format.h":b"original fmt fixture",
+            "folly/dynamic.h":b"original folly dynamic fixture",
+            "folly/container/detail/F14Table.h":b"original nested folly fixture",
+            "glog/logging.h":b"original glog fixture",
+        }
+        for name,raw in self.native_members.items():
+            target=self.dependencies/name
+            target.parent.mkdir(parents=True,exist_ok=True)
+            target.write_bytes(raw)
+        self.native_archive=self.receipt.parent/"react-native-dependencies.tar.gz"
+        self.data["wholeFrameworkComparisons"]=[
+            {"framework":"ReactNativeDependencies","configuration":configuration,
+             "platform":platform,"admissionPath":"Scripts/CI/control-"+configuration+"-"+platform+".json",
+             "admissionSHA256":"1"*64,"normalized":str(self.root/"Vendor/HanlinSDK/Artifacts"/platform),
+             "sdk":str(self.root/"build"/(configuration+"-"+platform)/"ReactNativeDependencies.framework"),
+             # The real slice inventories contain binaries and no Headers.
+             "inventory":{"ReactNativeDependencies":{"bytes":7,"sha256":hashlib.sha256(b"fixture").hexdigest()}}}
+            for configuration,platform in (
+                ("Debug","iphonesimulator"),("Release","iphonesimulator"),("Release","iphoneos"))]
+        self.write_native_dependency_archive()
+
+    def write_native_dependency_archive(self, *, extra=(), include_headers=True):
+        prefix="packages/react-native/third-party/ReactNativeDependencies.xcframework/"
+        members=[(prefix+"Info.plist",b"original archive metadata fixture")]
+        if include_headers:
+            members += [(prefix+"Headers/"+name,raw) for name,raw in sorted(self.native_members.items())]
+        members += list(extra)
+        with tarfile.open(self.native_archive,"w:gz") as archive:
+            for name,raw in members:
+                info=tarfile.TarInfo(name)
+                info.mode=0o644
+                if isinstance(raw,tuple):
+                    info.type=tarfile.SYMTYPE
+                    info.linkname=raw[1]
+                    archive.addfile(info)
+                else:
+                    info.size=len(raw)
+                    archive.addfile(info,io.BytesIO(raw))
+        self.data.setdefault("archives",{})["dependencies"]={
+            "path":str(self.native_archive),"bytes":self.native_archive.stat().st_size,
+            "sha256":self.hash(self.native_archive)}
+        self.write()
+
+    def assert_native_dependency_projection(self, output, configuration, platform):
+        result=json.loads((output/"RESULT.json").read_text())
+        self.assertIn("nativeDependencyHeaders",result)
+        inventory={name:{"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+                   for name,raw in self.native_members.items()}
+        expected={"path":str(self.dependencies),"archiveSHA256":self.hash(self.native_archive),
+            "headerCount":len(self.native_members),
+            "inventorySHA256":hashlib.sha256(json.dumps(inventory,sort_keys=True,separators=(",",":")).encode()).hexdigest(),
+            "configuration":configuration,"platform":platform}
+        self.assertEqual(result["nativeDependencyHeaders"],expected)
+        config=(output/"ReactHeaderProjection.xcconfig").read_text()
+        swift=next(line.split("=",1)[1] for line in config.splitlines()
+                   if line.startswith("OTHER_SWIFT_FLAGS ="))
+        inherited='-Xcc -I"'+result["productsInclude"]+'"'
+        args=shlex.split(swift.replace("$(inherited)",inherited))
+        includes=[args[i+1][2:] for i,arg in enumerate(args[:-1])
+                  if arg=="-Xcc" and args[i+1].startswith("-I")]
+        self.assertEqual(includes,[str(self.canonical),str(self.dependencies),result["productsInclude"]])
+        for name,raw in self.native_members.items():
+            found=next((Path(directory)/name for directory in includes if (Path(directory)/name).is_file()),None)
+            self.assertEqual(found,self.dependencies/name)
+            self.assertEqual(found.read_bytes(),raw)
+        self.assertEqual(result["headerCount"],1)
+        self.assertEqual(len(json.loads((output/"headers-overlay.json").read_text())["roots"]),1)
+        self.assertEqual(result["swiftModuleDependencyMode"],"default")
+        self.assertEqual(result["reactNativeABI"],"Release")
+        self.assertFalse(result["qualifiedFrameworkModified"])
+        self.assertFalse(result["compilerAcceptance"])
+        self.assertIn("-Xcc -DREACT_NATIVE_PRODUCTION=1",config)
+        self.assertNotIn("SWIFT_ENABLE_EXPLICIT_MODULES",config)
+        self.assertNotIn("-DNDEBUG",config)
+        return result
+
+    def assert_native_dependency_refused(self, label):
+        self.out=self.root/"build"/("refused-"+label)
+        self.assertFalse(self.out.exists())
+        with self.assertRaises(ValueError):
+            self.call()
+
+    def test_declared_native_provider_preserves_original_header_identity(self):
+        self.prepare_native_dependency_provider()
+        before={name:(self.dependencies/name).read_bytes() for name in self.native_members}
+        original_receipt=self.receipt.read_bytes()
+        original_archive=self.native_archive.read_bytes()
+        result=self.call()
+        self.assertEqual(self.assert_native_dependency_projection(self.out,"Debug","iphonesimulator"),result)
+        self.assertEqual(before,{name:(self.dependencies/name).read_bytes() for name in self.native_members})
+        self.assertEqual(self.receipt.read_bytes(),original_receipt)
+        self.assertEqual(self.native_archive.read_bytes(),original_archive)
+
+    def test_native_provider_uses_original_debug_release_and_archive_paths(self):
+        self.prepare_native_dependency_provider()
+        for configuration in ("Debug","Release"):
+            with self.subTest(configuration=configuration,platform="iphonesimulator"):
+                self.out=self.root/"build"/("provider-"+configuration)
+                args,result=self.simulator_call(configuration=configuration)
+                self.assertEqual(self.assert_native_dependency_projection(self.out,configuration,"iphonesimulator"),result)
+                self.assertEqual(self.simulator_call(configuration=configuration,accepted=result),(args,result))
+        derived=self.root/"build/signed-ios/DerivedData"
+        products=derived/"Build/Intermediates.noindex/ArchiveIntermediates/Maktabah-iOS/BuildProductsPath/Release-iphoneos"
+        target=archive_products_include(self.root,derived,self.archive_settings(products))
+        self.out=self.root/"build/provider-archive"
+        result=projection(self.root,self.receipt,self.hash(self.receipt),target,self.out)
+        self.assertEqual(self.assert_native_dependency_projection(self.out,"Release","iphoneos"),result)
+        self.assertEqual(projection(self.root,self.receipt,self.hash(self.receipt),target,self.out,verify_existing=True),result)
+
+    def test_declared_native_provider_reaches_original_signed_device_preflight(self):
+        with patch.object(self,"prepare_simulator_receipt",side_effect=self.prepare_native_dependency_provider):
+            self.test_signed_device_preflight_executes_bound_original_projection()
+        self.assert_native_dependency_projection(
+            self.root/"build/signed-ios/preflight-react-header-projection","Release","iphoneos")
+
+    def test_declared_native_provider_reaches_original_production_release(self):
+        with patch.object(self,"prepare_simulator_receipt",side_effect=self.prepare_native_dependency_provider):
+            self.test_production_release_uses_bound_release_projection()
+        configs=list((self.root/"build/artifacts").rglob("ReactHeaderProjection.xcconfig"))
+        self.assertEqual(len(configs),1)
+        self.assert_native_dependency_projection(configs[0].parent,"Release","iphonesimulator")
+
+    def test_declared_native_provider_requires_its_original_archive(self):
+        self.prepare_native_dependency_provider()
+        record=self.data["archives"].pop("dependencies")
+        self.write()
+        self.assert_native_dependency_refused("missing-archive-record")
+        self.data["archives"]["dependencies"]=record
+        self.write()
+        retained=self.root/"retained-original-archive"
+        self.native_archive.rename(retained)
+        try:self.assert_native_dependency_refused("missing-archive-file")
+        finally:retained.rename(self.native_archive)
+
+    def test_native_provider_rejects_changed_archive_size_and_hash(self):
+        self.prepare_native_dependency_provider()
+        original=self.native_archive.read_bytes()
+        self.native_archive.write_bytes(original+b"x")
+        self.assert_native_dependency_refused("archive-size")
+        self.data["archives"]["dependencies"]["bytes"]=len(original)+1
+        self.write()
+        self.assert_native_dependency_refused("archive-hash")
+
+    def test_native_provider_rejects_foreign_and_aliased_archives(self):
+        self.prepare_native_dependency_provider()
+        alias=self.receipt.parent/"aliased-dependencies.tar.gz"
+        alias.symlink_to(self.native_archive)
+        self.data["archives"]["dependencies"]["path"]=str(alias)
+        self.write()
+        self.assert_native_dependency_refused("archive-alias")
+        with tempfile.TemporaryDirectory() as foreign:
+            other=Path(foreign).resolve()/"dependencies.tar.gz"
+            other.write_bytes(self.native_archive.read_bytes())
+            self.data["archives"]["dependencies"]["path"]=str(other)
+            self.write()
+            self.assert_native_dependency_refused("foreign-archive")
+
+    def test_native_provider_rejects_missing_changed_and_extra_headers(self):
+        self.prepare_native_dependency_provider()
+        target=self.dependencies/"folly/dynamic.h"
+        original=target.read_bytes()
+        target.unlink()
+        self.assert_native_dependency_refused("missing-header")
+        target.write_bytes(original+b"x")
+        self.assert_native_dependency_refused("changed-header")
+        target.write_bytes(original)
+        (self.dependencies/"unadmitted.inc").write_bytes(b"unadmitted")
+        self.assert_native_dependency_refused("extra-header")
+
+    def test_native_provider_rejects_file_and_directory_aliases(self):
+        self.prepare_native_dependency_provider()
+        target=self.dependencies/"fmt/format.h"
+        original=target.read_bytes()
+        retained=self.root/"retained-format.h"
+        retained.write_bytes(original)
+        target.unlink()
+        target.symlink_to(retained)
+        self.assert_native_dependency_refused("header-file-alias")
+        target.unlink()
+        target.write_bytes(original)
+        directory=self.dependencies/"folly/container"
+        retained_directory=self.root/"retained-folly-container"
+        directory.rename(retained_directory)
+        directory.symlink_to(retained_directory,target_is_directory=True)
+        self.assert_native_dependency_refused("header-directory-alias")
+
+    def test_native_provider_rejects_unsafe_duplicate_or_missing_archive_headers(self):
+        self.prepare_native_dependency_provider()
+        prefix="packages/react-native/third-party/ReactNativeDependencies.xcframework/Headers/"
+        cases=[
+            ("traversal",[(prefix+"../outside.h",b"untrusted")],True),
+            ("duplicate",[(prefix+"folly/dynamic.h",self.native_members["folly/dynamic.h"])],True),
+            ("archive-link",[(prefix+"alias.h",("symlink","folly/dynamic.h"))],True),
+            ("no-headers",[],False)]
+        for label,extra,include_headers in cases:
+            with self.subTest(label=label):
+                self.write_native_dependency_archive(extra=extra,include_headers=include_headers)
+                self.assert_native_dependency_refused(label)
+
+    def test_native_provider_rejects_foreign_source_and_ambiguous_platform(self):
+        self.prepare_native_dependency_provider()
+        self.data["applicationSource"]="0"*40
+        self.write()
+        self.assert_native_dependency_refused("source")
+        self.data["applicationSource"]=self.sha
+        rows=self.data["wholeFrameworkComparisons"]
+        self.data["wholeFrameworkComparisons"]=rows[1:]
+        self.write()
+        self.assert_native_dependency_refused("missing-platform")
+        self.data["wholeFrameworkComparisons"]=rows+[rows[0]]
+        self.write()
+        self.assert_native_dependency_refused("duplicate-platform")
+        self.data["wholeFrameworkComparisons"]=rows
+        self.write()
+        self.target=self.root/"build/DerivedData/Build/Products/Debug-iphoneos/include"
+        self.assert_native_dependency_refused("unsupported-platform")
+
+    def test_existing_native_provider_projection_revalidates_archive_and_headers(self):
+        self.prepare_native_dependency_provider()
+        first=self.call()
+        self.assertEqual(projection(self.root,self.receipt,self.hash(self.receipt),
+            self.target,self.out,verify_existing=True),first)
+        target=self.dependencies/"glog/logging.h"
+        original=target.read_bytes()
+        target.write_bytes(original+b" drift")
+        with self.assertRaises(ValueError):
+            projection(self.root,self.receipt,self.hash(self.receipt),self.target,self.out,verify_existing=True)
+        target.write_bytes(original)
+        self.native_archive.write_bytes(self.native_archive.read_bytes()+b" drift")
+        with self.assertRaises(ValueError):
+            projection(self.root,self.receipt,self.hash(self.receipt),self.target,self.out,verify_existing=True)
 
 if __name__=="__main__":unittest.main()
