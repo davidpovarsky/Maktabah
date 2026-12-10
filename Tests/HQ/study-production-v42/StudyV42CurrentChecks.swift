@@ -47,6 +47,15 @@ private final class Trace: @unchecked Sendable {
     func record(_ sql: String) { lock.withLock { statements[sql, default: 0] += 1 } }
     func snapshot() -> [String: Int] { lock.withLock { statements } }
 }
+// SQLite invokes this C callback on its actual query queue. Keep it outside
+// MainActor just like the original full-v40 composition trace callback.
+private let traceCallback: @convention(c) (UInt32, UnsafeMutableRawPointer?, UnsafeMutableRawPointer?, UnsafeMutableRawPointer?) -> Int32 = {
+    _, context, raw, _ in
+    if let context, let raw, let sql = sqlite3_sql(OpaquePointer(raw)) {
+        Unmanaged<Trace>.fromOpaque(context).takeUnretainedValue().record(String(cString: sql))
+    }
+    return 0
+}
 @MainActor private final class Loads {
     var graph = 0
     var text = 0
@@ -87,12 +96,8 @@ private struct Hydrated: Sendable {
         let bridge = OtzariaMaktabahBridge(database: database)
         let trace = Trace()
         let context = Unmanaged.passUnretained(trace).toOpaque()
-        try require(sqlite3_trace_v2(database.dbPointer, UInt32(SQLITE_TRACE_STMT), { _, context, raw, _ in
-            if let context, let raw, let sql = sqlite3_sql(OpaquePointer(raw)) {
-                Unmanaged<Trace>.fromOpaque(context).takeUnretainedValue().record(String(cString: sql))
-            }
-            return 0
-        }, context) == SQLITE_OK, "Native SQLite trace must be active")
+        try require(sqlite3_trace_v2(database.dbPointer, UInt32(SQLITE_TRACE_STMT), traceCallback,
+                                    context) == SQLITE_OK, "Native SQLite trace must be active")
         defer { sqlite3_trace_v2(database.dbPointer, 0, nil, nil) }
         var results: [[String: Any]] = []
         let output = URL(fileURLWithPath: CommandLine.arguments[3], isDirectory: true)
