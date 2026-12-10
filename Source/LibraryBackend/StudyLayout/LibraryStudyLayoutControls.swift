@@ -82,7 +82,11 @@ struct LibraryStudyLayoutOptions: View {
 
     private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
     private func binding<Value>(_ keyPath: WritableKeyPath<LibraryStudyLayoutPreferences, Value>) -> Binding<Value> {
-        Binding(get: { viewModel.studyLayoutPreferences[keyPath: keyPath] }, set: { value in
+        let work = viewModel.studyLayoutWorkIdentity
+        return Binding(get: { viewModel.studyLayoutPreferences[keyPath: keyPath] }, set: { value in
+            let current = viewModel.studyLayoutWorkIdentity
+            guard current?.backend == work?.backend,
+                  current?.workKey == work?.workKey else { return }
             var preferences = viewModel.studyLayoutPreferences
             preferences[keyPath: keyPath] = value
             viewModel.studyLayoutPreferences = preferences
