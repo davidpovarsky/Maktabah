@@ -1,9 +1,9 @@
 {
-  "application_source_sha": "3b740b0119417c58c28b5c757a85f72fc6aeec72",
+  "application_source_sha": "e2b166480e02ede1d380209d7462e09ddeac6c5e",
   "application_trees": {
     "Maktabah-iOSUITests": "824125e27fd4ca21c98ab00105b67331b87e27e6",
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-    "Source": "f8121cbad58bc3d1c6c182e3e67c6bf30404fa8b",
+    "Source": "6c67d46ea4ee585f3316aec1e764c8c0d0356dc5",
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "catalog_compiled_sources": [
@@ -328,7 +328,7 @@
     "Scripts/CI/hanlin-application-source.inputs.json": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
     "Scripts/CI/hanlin_application_source.py": "b69f3515e4ef47e9e83294d9e83f571cb9e1f60b9d9f69d83298f0a05c29f0a0",
     "Scripts/CI/hq-original-editor-distribution.py": "18fd17f97c9e9b8a60628a2431755299a45c79441e623834b364434b879f91fe",
-    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "3eac4868be5e1120c06e8fa4cf237b72684180774fbc321b0717c8168f150133",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "5dddfcdb36e2972a1e82bd9c66137f5a6edfcd7af4205a3df19d27c8db6044e5",
     "Scripts/CI/hq-stage2-focused-apple.py": "d0536a82db09d84ab3f4b39d6b555073cf2a1fa9d8901e8a2d545e4ce76d091f",
     "Scripts/CI/library-morph-focused-native.inputs.json": "2e61c9a97a7cb3862fdf1c716575541d322b3ca0d0dbe381da43f32ca4071e4d",
     "Scripts/CI/library-morph-focused-native.py": "13d9c4dbb24591b6406e6a3da5c0d619c5785c726d894182383d899ce9373fc3",
@@ -377,7 +377,7 @@
     "Scripts/CI/prepare_hanlin_source_composition.py": "fd0e85621c4a3f37b93dad92be6489f1af60a500e73f4882c8bba7e820fea0cb",
     "Scripts/CI/prepared_compile_retry.py": "b8da910fc60eefadaaa7be4f4ee34bba7dec114717334019afb77082905792e8",
     "Scripts/CI/prepared_native_host_source.py": "24465560770670248b6570e65b44a6a4707b812e12a3ef5ed67cddc84ce0ea88",
-    "Scripts/CI/react_header_projection.py": "5d0c6dd48e57182f6a7842abfb62d8440fe51b48b10d36eef256229c2f3bb0f5",
+    "Scripts/CI/react_header_projection.py": "57b8d5acf61ce345bad6c97c873e87e681c1636e75b1282343751286bb524a63",
     "Scripts/CI/reader-full-v32-ui-observation.py": "75e1f2a609d1807c481fd8a28110940e68d8c9e97a2eb0092750db2107765d49",
     "Scripts/CI/reader-groups100-focused-native.inputs.json": "da0298893d193c57cebcf2e798c6a45f494e72aa17c4cc8db677f0ab91989914",
     "Scripts/CI/reader-groups100-focused-native.py": "6c0402fcd55617d3250adad84290c08c22dacddab7775c7620de8e1b0c363186",
@@ -402,7 +402,7 @@
     "Scripts/CI/reviewed_selected15_vendor.py": "e27ac3d9e1bb2ebc12864f4eb65f62ef82acd20cea5deb0ca48f7c299337e9f3",
     "Scripts/CI/reviewed_system_vendor.py": "e814101c0bee93a66618bc42c7a27543f22162e4d057326153e405d84b4d0f00",
     "Scripts/CI/run-faithful-ipad-matrix.py": "c805a28de4e238466f105b4979509b037c27c2aa9b8dcddc38e6fea2bc4885e6",
-    "Scripts/CI/run-faithful-production-release.py": "711f0d009a78f76fd71894cafc6e6dfec7eaeab832f4a89916cf33c16e93f8c5",
+    "Scripts/CI/run-faithful-production-release.py": "99cb0929d6cba8455ab7331f5bcda236e396c45fdb3b9ac3254c875667180381",
     "Scripts/CI/runtime27-final-source-composition.inputs.json": "36d14ddf2b9c7cb594e0cc982acb1f0d8e69b808d3c5868876b9fe79d2c994b0",
     "Scripts/CI/runtime27-hosted-source-inputs.py": "929d80683554b3d7b2bb1f10b403356438f40b4eac75627951de89fed1c73199",
     "Scripts/CI/runtime27-original-editor-routes.inputs.json": "593e77f9c3ac598c80421792278b17a2429c684d6e57be68f36c3f1501f9683e",
@@ -425,7 +425,7 @@
     "Scripts/CI/system-extension-native-lock.rb": "3c4bfd029fb8ea4312f1eff573f2aae1ce41da3f9ae2ea07eaa8967fad91f3fe",
     "Scripts/CI/system-phase-workflow-deadline.py": "13d68e5b95c02ff4abcccaa18a9ffe6a9ce6b08c82ea0880dd823a8ad40a7e7e",
     "Scripts/CI/test-runtime27-local-release.py": "99a5575a68c6ff8248aad477d3431d07a8e6205d266298a42b7772e500315a5a",
-    "Scripts/CI/test_react_header_projection.py": "b8b6155a4027375c6acb200e1250afa1f870c857566e1ad0822912612dae1c04",
+    "Scripts/CI/test_react_header_projection.py": "16d824b316ff55ca4190905887131bbd81a55c69483c5c58262c95262fc59157",
     "Scripts/CI/verify-faithful-xctest.py": "6a955fea0df8bb0b98ec140dc09c209608497dee7a6d83a5cfacd74bfb8298b7",
     "Scripts/CI/verify-hosted-native-xctest.py": "e8c7fbc5180058fc31f5e99c6b47a015bdea6b2d102aa0392145c6a49ed14c97",
     "Scripts/CI/verify-otzaria-xcode-project.py": "3039ab68ed9ac0bba10d0d8e8f6f8f550920c94c4c5a68a2f9de33fdc4352d65",
