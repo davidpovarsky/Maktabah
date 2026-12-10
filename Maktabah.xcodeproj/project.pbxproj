@@ -3391,6 +3391,8 @@
 				DEVELOPMENT_TEAM = NA6HPWARQ2;
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = "Source/iOS-Info.plist";
+				ITORAH_COMMUNICATION_BROKER_URL = "https://api.itorah.pp.ua/meetings";
+				ITORAH_COMMUNICATION_SIGNALING_URL = "wss://api.itorah.pp.ua";
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.reference";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "Support: David Povarsky";
