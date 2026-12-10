@@ -12,7 +12,8 @@
       "passed": 8,
       "failed": 2,
       "receipt": "resolver-baseline-02/RESULT.json",
-      "sha256": "76fce8f19d79691d97b8a383265e844135c2fb8799006d5e5d21f9f3ab5b33fd"
+      "sha256": "76fce8f19d79691d97b8a383265e844135c2fb8799006d5e5d21f9f3ab5b33fd",
+      "source_capture": "Head-only immutable c47a4611b652967ad4bf706e7076e770daea32cb snapshot; no candidate working-tree edits."
     },
     "candidate": {
       "status": "PASS",
@@ -40,7 +41,8 @@
       "passed": 47,
       "failed_cases": 5,
       "raw_log_sha256": "c692ee6ed214e2fbe136e662f0dc08d00f6231be77840978230d5848ff85cdd0",
-      "scope": "Observed XCTest stdout; SwiftPM only emitted a separate empty Swift Testing XML, not XCTest JUnit"
+      "scope": "Observed XCTest stdout; SwiftPM only emitted a separate empty Swift Testing XML, not XCTest JUnit",
+      "source_capture": "Captured working tree at HEAD c47a4611, already containing the original cancellation intake and four new resolver controls before the resolver fix. Eight changed/new captured inputs are bound by the retained inventory; this is not an unmodified c47a4611 baseline."
     },
     "core-candidate-01": {
       "tests": 52,
@@ -69,5 +71,11 @@
     "uncompressed_bytes": 45243346,
     "inventory": "RAW-MANIFEST.json",
     "inventory_sha256": "d759ff54b9fe7f010d6b6bb04aca39eec93864aff29bae8bd94bad223431ec78"
+  },
+  "independent_review": {
+    "commit": "7b177e4bef0f18350350f956b8f1de85d11d5e26",
+    "receipt": "docs/hq-qa/20261210-group-b/ACTION-V42-INDEPENDENT-REVIEW.json",
+    "sha256": "8301b1ce5811bb943f065d22af2b01c9197a0d5be794498cb271011633777a74",
+    "scope": "436 raw payloads, complete candidate inventory, six original cancellation edit blocks, retained handlers, and five bounded immutable SQL joins; no test replay."
   }
 }

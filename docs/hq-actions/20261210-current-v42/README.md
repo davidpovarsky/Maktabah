@@ -9,3 +9,9 @@ On actual immutable v42, all 8,300 catalog rows are read. The exact title כלי
 The focused current Core run passes 52/52 XCTest cases, including original cancellation, package observation, wire, backend semantics and resolver controls. The retained earlier run records all four new resolver-case failures plus a missing external-fixture setup error. That setup error was corrected by preserving the original repository depth and copying the exact original fixture. The first source-proof compile also retains its initializer-order setup failure. No failed receipt was replaced.
 
 `EVIDENCE.json` states source commits and limits. `RAW-MANIFEST.json` binds every retained raw input, complete source snapshot, generated source, actual runner, executable, log and result in `raw-evidence.tar.gz`. Current full Darwin installer, app integration, rendered Apple UI and physical-device acceptance remain pending. No PRO03 SDK/AI file is changed.
+
+## Baseline source distinction and independent review
+
+The 52-case Core baseline is the captured working tree at HEAD `c47a4611`, with the cancellation intake and four new resolver controls already present, before the resolver fix. Its inventory binds those eight changed/new files; it is not an unmodified-commit baseline. The real-v42 resolver baseline is instead the immutable head-only `c47a4611` snapshot, followed by the immutable `7fa79ea9` candidate (8/10 to 10/10). All original failed setup and assertion results remain unchanged in raw custody.
+
+Independent review `7b177e4b` verified all 436 payloads, the exact candidate inputs, original cancellation edit blocks and current handlers, and five real immutable SQL joins. Review SHA256: `8301b1ce5811bb943f065d22af2b01c9197a0d5be794498cb271011633777a74`.
