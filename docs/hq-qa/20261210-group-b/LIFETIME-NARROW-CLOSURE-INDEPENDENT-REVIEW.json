@@ -1,0 +1,89 @@
+{
+  "at": "2026-12-10T16:12:48.608543+00:00",
+  "completed_task_in_this_review": false,
+  "decision_basis": "Original narrow defect Fix gate and recorded integration/native decision are satisfied at this exact lifetime source; root owns completion action after published intake",
+  "new_product_runs": 0,
+  "original_controls": {
+    "darwin": "Original separately attributed 5500 packet; all 102 payload hashes/modes verified in earlier QA audit",
+    "linux": "Original f67 five-phase 5500 actual outcomes; failed lifetime plus affected close/read only",
+    "original_failure": "Original f14 SIGILL 3/3 retained",
+    "statement": "Later original 17-case fidelity qualification remains separate"
+  },
+  "prior_independent_evidence_audit": {
+    "bytes": 58309,
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/qa/docs/hq-qa/20261210-group-b/EVIDENCE-AUDIT.json",
+    "published_qa_commit": "0e0db273f8c4b94e0b43489966d539d3738a2057",
+    "sha256": "45640f63da9bf2751c7b94a8836a8c724ea0cb722373917b2db91eb86a4a97bf"
+  },
+  "schema": 1,
+  "separate_open_gates": [
+    "QL-03 and QL-23 parents and broad acceptance",
+    "integrated signed app and UI",
+    "full current corpus concurrency and long soaks",
+    "actual OS multiwindow",
+    "visual/accessibility/performance requirements",
+    "physical device",
+    "release acceptance"
+  ],
+  "source_records": [
+    {
+      "accepted_source": "f67d8f32eed70daeaa16c68c7eb60d718e10a9a4",
+      "bytes": 2549,
+      "identical": true,
+      "path": "Source/Otzaria/Core/OtzariaSQLiteConnection.swift",
+      "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978",
+      "source": "1706a3cd25feb0d47abe7afd8c32544b3fccff15"
+    },
+    {
+      "accepted_source": "f67d8f32eed70daeaa16c68c7eb60d718e10a9a4",
+      "bytes": 1363,
+      "identical": true,
+      "path": "Source/Otzaria/Core/OtzariaSQLiteError.swift",
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+      "source": "1706a3cd25feb0d47abe7afd8c32544b3fccff15"
+    },
+    {
+      "accepted_source": "0ad8867cf79416d2c8fcf84a55506adc03d296e3",
+      "bytes": 3082,
+      "identical": true,
+      "path": "Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+      "source": "1706a3cd25feb0d47abe7afd8c32544b3fccff15"
+    },
+    {
+      "accepted_source": "f67d8f32eed70daeaa16c68c7eb60d718e10a9a4",
+      "bytes": 2549,
+      "identical": true,
+      "path": "Source/Otzaria/Core/OtzariaSQLiteConnection.swift",
+      "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978",
+      "source": "7ae0460850744de668104ce1116e38974fd490d3"
+    },
+    {
+      "accepted_source": "f67d8f32eed70daeaa16c68c7eb60d718e10a9a4",
+      "bytes": 1363,
+      "identical": true,
+      "path": "Source/Otzaria/Core/OtzariaSQLiteError.swift",
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+      "source": "7ae0460850744de668104ce1116e38974fd490d3"
+    },
+    {
+      "accepted_source": "0ad8867cf79416d2c8fcf84a55506adc03d296e3",
+      "bytes": 3082,
+      "identical": true,
+      "path": "Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+      "source": "7ae0460850744de668104ce1116e38974fd490d3"
+    }
+  ],
+  "statement_delta_review": "Only accepted later text binding/column text/BLOB fidelity; no connection queue ownership or deinit changes",
+  "status": "SUPPORT_NARROW_ORIGINAL_LIFETIME_RESOLUTION_AFTER_PUBLISHED_SOURCE_INTAKE",
+  "task": "1221097401313307",
+  "task_snapshot": {
+    "bytes": 9498,
+    "completed_at_snapshot": false,
+    "original_scope": "Linux core lifetime self-queue synchronous wait in deinit",
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-task-snapshots/1221097401313307.json",
+    "sha256": "3627f378b404da4c50938d88e2c678ab4cfd0464343abe66e7b5c29801fd6cbb"
+  },
+  "whole_current_tuple_identical_to_original_5500": false
+}

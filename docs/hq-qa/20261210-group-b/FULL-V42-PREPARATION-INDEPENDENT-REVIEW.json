@@ -1,0 +1,322 @@
+{
+  "allowed_changes": [
+    "v42 identity/hash/byte/book count constants",
+    "isolated run namespace",
+    "fixture type/output label",
+    "retain exact release API fixture digest and call complete original release parser"
+  ],
+  "at": "2026-12-10T16:12:48.472533+00:00",
+  "limitations": [
+    "No compile, corpus copy, extraction, publication, rollback or cold-open executed",
+    "No complete current Search manifest or payload admitted by this review",
+    "Future actual current integration source must be explicitly selected and hashed",
+    "Original gate same-generation full-pair rollback is not cross-version user-data migration or arbitrary power-loss acceptance",
+    "Actual Darwin process locking and coordinated original Mac storage allocation remain required",
+    "No native engine, integrated UI, physical-device or release gate credit"
+  ],
+  "new_fixture": {
+    "bytes": 20559,
+    "sha256": "0161085e38ed23008377b9ee180108cb6a08c0d826dd27ba7878a4f79b3bbf7c"
+  },
+  "original_executed_source_from_input_receipt": "5a207a7daabf9fe69b1fa9fc657f30819540d450",
+  "original_gate_evidence_commit": "81d186eb7c18049437d81f4cb8c80d8d4830a77f",
+  "preparation_commit": "0b429b086d55f106ff1348c9efd746b958af4194",
+  "preparer": {
+    "bytes": 11270,
+    "executed": false,
+    "python_ast_parses": true,
+    "reviewed_admissions": [
+      "full immutable explicit current source SHA",
+      "independent Search manifest SHA",
+      "exact production release/manifest identity",
+      "v42 database binding",
+      "nonempty package metadata",
+      "fresh isolated output only; no overwrite",
+      "record source and fixture hashes",
+      "PREPARED_NOT_COMPILED_OR_RUN; Darwin required; no COW size assumption"
+    ],
+    "sha256": "167e5fd431b52db82e049f208cb3546a0a74b7c4a4afa73e89c884a8febf3a57"
+  },
+  "retained_original_inputs": {
+    "FullV40ComponentBoundary.swift": {
+      "bytes": 1328,
+      "identical": true,
+      "original_commit": "81d186eb7c18049437d81f4cb8c80d8d4830a77f",
+      "original_path": "docs/hq-integration/20261205-library-full-v40/original-gate/FullV40ComponentBoundary.swift",
+      "retained_commit": "0b429b086d55f106ff1348c9efd746b958af4194",
+      "sha256": "0802ed3b8bd887149c4abfcfe59e755c2403b55127b8f5a3529c20d45f59d1b3"
+    },
+    "FullV40PublicationAcceptance.swift": {
+      "bytes": 21120,
+      "identical": true,
+      "original_commit": "81d186eb7c18049437d81f4cb8c80d8d4830a77f",
+      "original_path": "docs/hq-integration/20261205-library-full-v40/original-gate/FullV40PublicationAcceptance.swift",
+      "retained_commit": "0b429b086d55f106ff1348c9efd746b958af4194",
+      "sha256": "9fb92b6a9f77ee4a9a96e896fb8a32958b1212d5b8c52eb1dc594e4f75a373c7"
+    },
+    "INPUTS.json": {
+      "identical_bytes": false,
+      "identical_json_value": true,
+      "original": {
+        "bytes": 7908,
+        "sha256": "0e13d43ae3d80006cc47c104d833d9020edb9ce519440d0020a99d81f7f34432"
+      },
+      "retained": {
+        "bytes": 7908,
+        "sha256": "496c4ece0ed90bd346f0e49a75e16a71dbef1f2e37ec7eed6a2c4eff077078e7"
+      },
+      "serialization_note": "Retained copy sorts JSON keys; original immutable Git object is separately identified. Initial strict byte audit rejected this harmless serialization difference; no product test ran."
+    }
+  },
+  "runtime_work_performed_by_this_review": [],
+  "schema": 1,
+  "source_join": {
+    "added_whole_original_file": {
+      "bytes": 14275,
+      "path": "Source/Otzaria/Bootstrap/OtzariaLibraryReleaseClient.swift",
+      "sha256": "7619190c383e5042fd55ea1cf5ff5c19016b55a4ad34191f8c0d7699a25b12c7"
+    },
+    "current_source": "b36d167d21886b74acc04193365962b35b9dc7dc",
+    "prior_identical": 28,
+    "prior_input_count": 31,
+    "records": [
+      {
+        "bytes": 30263,
+        "identical": false,
+        "original_sha256": "f0b3cd80cebf6d0d8b48234732b21551e7422cb7c9c4b25046beb3a6e6f02171",
+        "path": "Source/Core/Database/SQLiteDatabase.swift",
+        "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+      },
+      {
+        "bytes": 3213,
+        "identical": true,
+        "original_sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+        "path": "Source/Core/Database/ZstdShim.swift",
+        "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+      },
+      {
+        "bytes": 4845,
+        "identical": true,
+        "original_sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c",
+        "path": "Source/Core/Database/ZstdDecompressor.swift",
+        "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+      },
+      {
+        "bytes": 335,
+        "identical": true,
+        "original_sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd",
+        "path": "Source/Core/Database/ZSTDContextWrapper.swift",
+        "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+      },
+      {
+        "bytes": 1513,
+        "identical": true,
+        "original_sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+        "path": "Source/Core/Configuration/AppLogger.swift",
+        "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+      },
+      {
+        "bytes": 422,
+        "identical": true,
+        "original_sha256": "22bbf13b90e8caa66ab628c3cb0ffa36697b27719bd1b1d916a372eca3063130",
+        "path": "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift",
+        "sha256": "22bbf13b90e8caa66ab628c3cb0ffa36697b27719bd1b1d916a372eca3063130"
+      },
+      {
+        "bytes": 114324,
+        "identical": true,
+        "original_sha256": "d337c4da68078dacf0ca155fd0ab89925694d9e43fdb363ff1e5e31e44be3aa7",
+        "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+        "sha256": "d337c4da68078dacf0ca155fd0ab89925694d9e43fdb363ff1e5e31e44be3aa7"
+      },
+      {
+        "bytes": 3950,
+        "identical": true,
+        "original_sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348",
+        "path": "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift",
+        "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+      },
+      {
+        "bytes": 2720,
+        "identical": true,
+        "original_sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d",
+        "path": "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift",
+        "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+      },
+      {
+        "bytes": 1897,
+        "identical": true,
+        "original_sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53",
+        "path": "Source/Otzaria/DataProfiles/OtzariaArtifactStorage.swift",
+        "sha256": "115fe42f62dab2da50b649307a260a0f93fd34187d8fabdc2b6531c57a22ce53"
+      },
+      {
+        "bytes": 17491,
+        "identical": true,
+        "original_sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f",
+        "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+        "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+      },
+      {
+        "bytes": 6348,
+        "identical": true,
+        "original_sha256": "b0ce6520b11dbf6efe7fcec0451001adafb17e52f310ca2d8544c90164ce541f",
+        "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift",
+        "sha256": "b0ce6520b11dbf6efe7fcec0451001adafb17e52f310ca2d8544c90164ce541f"
+      },
+      {
+        "bytes": 31983,
+        "identical": false,
+        "original_sha256": "33411f699c3131be5a027a81d4c3a2ec7c6b83d36bcd78dd3389014d5cc2aeda",
+        "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift",
+        "sha256": "c1420d3e5e1085a2f9197e742b59cefc14f8012eb1be7cfc114acf8dc2076656"
+      },
+      {
+        "bytes": 2423,
+        "identical": true,
+        "original_sha256": "d51c4bfbd4e5ba85c0bb645cafe4eeb17cf3147cdc2dee35e39da776751e3b72",
+        "path": "Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift",
+        "sha256": "d51c4bfbd4e5ba85c0bb645cafe4eeb17cf3147cdc2dee35e39da776751e3b72"
+      },
+      {
+        "bytes": 8365,
+        "identical": true,
+        "original_sha256": "e8b560ca268a943dbbfb095130773cc53a47ef7443bbc195f01c840fb7203fa9",
+        "path": "Source/Otzaria/Bootstrap/OtzariaZstdStreamExtractor.swift",
+        "sha256": "e8b560ca268a943dbbfb095130773cc53a47ef7443bbc195f01c840fb7203fa9"
+      },
+      {
+        "bytes": 17256,
+        "identical": true,
+        "original_sha256": "646a8a2b4927eb79b194a96c17b1dc73b9540bbe8b6491aa945b573711a5b520",
+        "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseInstaller.swift",
+        "sha256": "646a8a2b4927eb79b194a96c17b1dc73b9540bbe8b6491aa945b573711a5b520"
+      },
+      {
+        "bytes": 12883,
+        "identical": true,
+        "original_sha256": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71",
+        "path": "Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift",
+        "sha256": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71"
+      },
+      {
+        "bytes": 17462,
+        "identical": true,
+        "original_sha256": "22e1d816a0fbbf8b54742ab699b6c13df3f5582e009f22427dcd3ed07d5a16ea",
+        "path": "Source/Otzaria/Core/OtzariaDatabaseAccessController.swift",
+        "sha256": "22e1d816a0fbbf8b54742ab699b6c13df3f5582e009f22427dcd3ed07d5a16ea"
+      },
+      {
+        "bytes": 5653,
+        "identical": true,
+        "original_sha256": "904f5e4c3b970e50ed6d41c5ac6bba032547ac0796571193a40f6297550c9ec6",
+        "path": "Source/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift",
+        "sha256": "904f5e4c3b970e50ed6d41c5ac6bba032547ac0796571193a40f6297550c9ec6"
+      },
+      {
+        "bytes": 967,
+        "identical": true,
+        "original_sha256": "f350434f0a1bb357c3b3b5c87afc4bd87b381d59d782f370bd9ef7319a5b452b",
+        "path": "Source/Otzaria/Core/OtzariaSecurityScopedAccess.swift",
+        "sha256": "f350434f0a1bb357c3b3b5c87afc4bd87b381d59d782f370bd9ef7319a5b452b"
+      },
+      {
+        "bytes": 17085,
+        "identical": true,
+        "original_sha256": "f2f8a4b752c79a08a178ca1783247537f4561fe7e2615a9b1873fe192f252c9d",
+        "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift",
+        "sha256": "f2f8a4b752c79a08a178ca1783247537f4561fe7e2615a9b1873fe192f252c9d"
+      },
+      {
+        "bytes": 8049,
+        "identical": true,
+        "original_sha256": "bd0615f1375b4d5be8b25ce35259a3d35b454638737f91c870c24e0134a48062",
+        "path": "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift",
+        "sha256": "bd0615f1375b4d5be8b25ce35259a3d35b454638737f91c870c24e0134a48062"
+      },
+      {
+        "bytes": 18733,
+        "identical": true,
+        "original_sha256": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9",
+        "path": "Source/Otzaria/Search/OtzariaSearchModels.swift",
+        "sha256": "e75225c23668dc0470b8d350cf50c9231a999e606a25db283f4e002055b151c9"
+      },
+      {
+        "bytes": 5255,
+        "identical": true,
+        "original_sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb",
+        "path": "Source/Otzaria/Domain/OtzariaModels.swift",
+        "sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb"
+      },
+      {
+        "bytes": 50553,
+        "identical": false,
+        "original_sha256": "37c74b909d72a3f1f152535fbddfa48f8bcb3859e233b197aa8777f596f1f777",
+        "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+        "sha256": "0cc66c318da715ee78ce06ee1659d9c446e697ce61a76e99b77cc4e58c826367"
+      },
+      {
+        "bytes": 153,
+        "identical": true,
+        "original_sha256": "4ddba4b745b4d6d28ec015b9806c81b64dd0052d9142eb937e3452c91f1479e0",
+        "path": "Source/ZayitSearch/ZayitSearchExistingDatabaseProvider.swift",
+        "sha256": "4ddba4b745b4d6d28ec015b9806c81b64dd0052d9142eb937e3452c91f1479e0"
+      },
+      {
+        "bytes": 868,
+        "identical": true,
+        "original_sha256": "535fb599fe27b2b39520b27f26f277be42b17ccba3bc7a7ade41f5cdb321f469",
+        "path": "Source/ZayitSearch/ZayitInstallCapacityPolicy.swift",
+        "sha256": "535fb599fe27b2b39520b27f26f277be42b17ccba3bc7a7ade41f5cdb321f469"
+      },
+      {
+        "bytes": 265,
+        "identical": true,
+        "original_sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506",
+        "path": "Vendor/OtzariaDataProfileTests/AppConfigShim.swift",
+        "sha256": "65799df704dfec77c52ade8fd69df531750161ec7ec6bc5eb489b3c8a0d8c506"
+      },
+      {
+        "bytes": 738,
+        "identical": true,
+        "original_sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876",
+        "path": "Source/Otzaria/Search/OtzariaSearchMode.swift",
+        "sha256": "4d6b3340b0ae26b5a7367038eaab6675a40bac58b989cbe6b1e145e956ac8876"
+      },
+      {
+        "bytes": 5538,
+        "identical": true,
+        "original_sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d",
+        "path": "Source/Otzaria/Core/String+OtzariaText.swift",
+        "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d"
+      },
+      {
+        "bytes": 6849,
+        "identical": true,
+        "original_sha256": "27ea768b4434851f49318fc7f08dd541c73341156d7453f957131199c82637b3",
+        "path": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift",
+        "sha256": "27ea768b4434851f49318fc7f08dd541c73341156d7453f957131199c82637b3"
+      }
+    ],
+    "source_changes_require_actual_future_execution": true
+  },
+  "status": "PASS_SOURCE_ONLY_CONTROL_PRESERVATION_PREPARED_NOT_EXECUTED",
+  "verbatim_control_functions": {
+    "childFence": {
+      "bytes": 671,
+      "identical": true,
+      "sha256": "726107f3047e65a3f9ce9c99f7340e6655333c4bdab54eeb4ff04c44f0fb7b9a"
+    },
+    "pair": {
+      "bytes": 887,
+      "identical": true,
+      "sha256": "a8759de588c47c58f2fa8f20049f8220bf56245e225f82db2f168dfeaa917d47"
+    },
+    "verify": {
+      "bytes": 1720,
+      "identical": true,
+      "sha256": "a484990e63e943f97eb927c16a02c0d2f5db2b3ac62dafca006cbca5a5e7c2a1"
+    }
+  },
+  "whole_fixture_equals_exact_allowlisted_transform": true
+}
