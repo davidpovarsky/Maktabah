@@ -1,0 +1,160 @@
+{
+  "schema": "otz.pro02-release-intake/2",
+  "at": "2026-12-10T17:57:44.178118+00:00",
+  "releaseBase": "e1c420e48e2977500c64cbdd9055a5db0173617e",
+  "preservedFirstIntake": "32a3e325bcaff495c402454627fc2193b51509c6",
+  "coreSource": "7f362fbe144773022783fa65feda1cb31768215f",
+  "candidate": "83ce68ed36f46ffae1bf4e2486f27701625fca94",
+  "ownerReleaseBranchModified": false,
+  "files": {
+    "Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift": {
+      "releaseBlob": "36f81e79ff3712c452d702244e92b9b3e2327523",
+      "candidateBlob": "dede7bb320d63652a6699de2647fcb543b3a19ba",
+      "matchesCore": true
+    },
+    "Source/ChavrusaText/Search/UI/GlobalSearchHistoryContent.swift": {
+      "releaseBlob": "2fc7554d7bacf3df97e566f45ec32cf597a2362d",
+      "candidateBlob": "8a7271516e6121110798609e635c27342a193516",
+      "matchesCore": true
+    },
+    "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift": {
+      "releaseBlob": "076c7b559c5ff2ea6eec88ab76b1802a26d9f5a3",
+      "candidateBlob": "2771267c05ba4ee93b7384c9b9bb5488fb0a1cd4",
+      "matchesCore": true
+    },
+    "Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift": {
+      "releaseBlob": "7727f5dc3248ac315f083c3dfe4c884839e650b7",
+      "candidateBlob": "37344a0f625a95eae8bae8b8f4c35e8493b997b4",
+      "matchesCore": true
+    },
+    "Source/Features/Search/iOS/SearchModeView.swift": {
+      "releaseBlob": "0c8653f393e249350ad4908b1626a2b20a14ae37",
+      "candidateBlob": "b5d41aa50a651db454a9f380d500d7d99a1ca8c4",
+      "matchesCore": true
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift": {
+      "releaseBlob": "e86216d4dd44eb9029eb0bc6961c9ae3e284840f",
+      "candidateBlob": "c01ac6cc757766ae1cf9a8b1f2304307f17ff1c7",
+      "matchesCore": true
+    },
+    "Source/Localizable.xcstrings": {
+      "releaseBlob": "3c1da6042c181c286e80c660ccedcaab1211aaf3",
+      "candidateBlob": "7e477eec071bc059ab3a8bdf09202708af7575e5",
+      "matchesCore": true
+    },
+    "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift": {
+      "releaseBlob": "930d6ce0bdf173c5cb45f7a2dc9181b65114d9b1",
+      "candidateBlob": "f6d2ce7116721193e7f29096e0ea30dc6ac7c36a",
+      "matchesCore": true
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift": {
+      "releaseBlob": "8895c83f51c043fc59d801525647e978baff3ccb",
+      "candidateBlob": "b3f37b60ea2688c0c5d88c81a5eda0b84dfecf6a",
+      "matchesCore": true
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift": {
+      "releaseBlob": "1b76ccb211d7e5e5e01dfb1c16ccb3ffa757392d",
+      "candidateBlob": "101e68f6bda00b50355d31e245fde519f40c9fbf",
+      "matchesCore": true
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift": {
+      "releaseBlob": "5a36f730c27ee8615b58b646423c3127b9d71bab",
+      "candidateBlob": "8f2ad970d4bcc624f560e0da6feb4a6f94d36a3e",
+      "matchesCore": true
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift": {
+      "releaseBlob": "3e117dab91a96fdfffd4836797f4e291ba922092",
+      "candidateBlob": "c404735ffbdb735fd3182b9bd8ed9c8979054964",
+      "matchesCore": true
+    },
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift": {
+      "releaseBlob": "ae41a3d0ab4489ed70838f6c802918b3f034cb82",
+      "candidateBlob": "550a459c6d889e2c67e51abdafe774d5ef8995c2",
+      "matchesCore": true
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Contracts/WireSecurityTests.swift": {
+      "releaseBlob": "d7216dfd1e03b52c6b177aaa0a8fe538d8cbc536",
+      "candidateBlob": "ba46142dd4fbb92f3c3b992289577e20f4e411e3",
+      "matchesCore": true
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageCancellationTests.swift": {
+      "releaseBlob": null,
+      "candidateBlob": "9ac8cf5e759ef0621545c226ec588f4ce2d3e400",
+      "matchesCore": true
+    },
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift": {
+      "releaseBlob": "6b2d0096daa471ab3912a0b80a470fb886d14b25",
+      "candidateBlob": "3b2e521fea2d5e5a43f419acfb4d37b27fe59e79",
+      "matchesCore": true
+    },
+    "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift": {
+      "releaseBlob": "197272a5d3aecfd16e40b686443368c140f40305",
+      "candidateBlob": "725bcb41a746259f62518f415d07ae2f815b933b",
+      "matchesCore": true
+    },
+    "Source/Sefaria/Downloads/SefariaPackageManager.swift": {
+      "releaseBlob": "3111fd7cc7e12e9e78def96e4a93cc79b168d27c",
+      "candidateBlob": "0b5ede9980067b3e7c129ff1a3ef2061b96ec9fd",
+      "matchesCore": true
+    },
+    "Source/UI/iOS/Managers/iOSNavigationManager.swift": {
+      "releaseBlob": "8c6fce7d344f8a8da081dc7547774792e583a8e4",
+      "candidateBlob": "8a03e159e182392a9c4aa28c75beeb207bcd3c31",
+      "matchesCore": true
+    },
+    "Source/ZayitSearch/ZayitSearchDistribution.swift": {
+      "releaseBlob": "b91e64ba2aa419bec29a02e6aa0162b2f364de6a",
+      "candidateBlob": "c8f372e0f49c5e55a36fda510d43b5aeea41065b",
+      "matchesCore": true
+    }
+  },
+  "productFiles": 17,
+  "coreTestFiles": 3,
+  "study21ProductAndUnusedBoundaryExact": {
+    "Source/Core/Database/SQLiteDatabase.swift": true,
+    "Source/Core/Database/ZstdShim.swift": true,
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": true,
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": true,
+    "Source/Otzaria/Core/String+OtzariaText.swift": true,
+    "Source/Otzaria/Data/OtzariaSchema.swift": true,
+    "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": true,
+    "Source/Otzaria/Domain/OtzariaModels.swift": true,
+    "Source/Otzaria/Reading/OtzariaReadingUnit.swift": true,
+    "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": true,
+    "Source/Otzaria/Reading/OtzariaLineAnchor.swift": true,
+    "Source/Otzaria/Reading/OtzariaReadingUnitService.swift": true,
+    "Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift": true,
+    "Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift": true,
+    "Source/Otzaria/Reading/OtzariaLineSourcesService.swift": true,
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": true,
+    "Source/LibraryBackend/LibraryBackendModels.swift": true,
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": true,
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": true,
+    "Source/Sefaria/Domain/SefariaModels.swift": true,
+    "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift": true,
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift": true
+  },
+  "packageLockChanged": false,
+  "sourcePatch": {
+    "path": "docs/hq-integration/20261210-core-reader-study/PRO01-SOURCE-WAVE02.patch",
+    "bytes": 66604,
+    "sha256": "d617adf0e5983e4603c117bd538c07922ed1dffc937037ffaa4f596c61df6a5e"
+  },
+  "preparationAttempts": [
+    {
+      "job": "job_e5566bef809a",
+      "result": "FAILED_RECEIPT_ONLY",
+      "cause": "An added test has no release-base blob; both successful merges retained; resumed from actual heads without repeat."
+    },
+    {
+      "result": "RECEIPT_COMPLETED",
+      "newFilesRepresentedBy": "null releaseBlob"
+    }
+  ],
+  "newTestsReexecuted": 0,
+  "ownerSignatureRenewal": "PRO01_ORIGINAL_GATE_PENDING",
+  "nativeUI": "PENDING",
+  "physicalDevice": "PENDING",
+  "releaseAcceptance": false,
+  "version3SearchConsumerIncluded": false
+}

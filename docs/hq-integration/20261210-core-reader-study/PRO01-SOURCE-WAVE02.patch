@@ -1,0 +1,1112 @@
+diff --git a/Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift b/Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift
+index 36f81e79..dede7bb3 100644
+--- a/Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift
++++ b/Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift
+@@ -280,6 +280,7 @@ final class BackendNavigationAdapter: BackendSnapshotStaging, @unchecked Sendabl
+         outgoingSession: () throws -> Data?,
+         incomingBackend: BackendID,
+         incomingValidator: ((Data) throws -> [PreparedBackendTransition.StagedTabSession])? = nil,
++        incomingSelection: (() -> (activeTabId: UUID?, modeRaw: String?))? = nil,
+         token: UInt64 = 0
+     ) throws -> PreparedBackendTransition {
+         lock.lock()
+@@ -339,6 +340,8 @@ final class BackendNavigationAdapter: BackendSnapshotStaging, @unchecked Sendabl
+                     throw BackendNavigationAdapterError.corruptedSnapshot(msg)
+                 }
+             }
++            // Selection belongs to the successfully validated incoming session.
++            let selectedPresentation = incomingSelection?()
+             return PreparedBackendTransition(
+                 transitionToken: token,
+                 outgoingBackend: outgoingBackend,
+@@ -347,7 +350,8 @@ final class BackendNavigationAdapter: BackendSnapshotStaging, @unchecked Sendabl
+                 incomingSnapshotData: incomingData,
+                 isCleanDestination: false,
+                 stagedTabs: stagedTabs,
+-                targetActiveTabId: stagedTabs.first?.id
++                targetActiveTabId: selectedPresentation?.activeTabId ?? stagedTabs.first?.id,
++                targetModeRaw: selectedPresentation?.modeRaw
+             )
+         } else {
+             return PreparedBackendTransition(
+diff --git a/Source/ChavrusaText/Search/UI/GlobalSearchHistoryContent.swift b/Source/ChavrusaText/Search/UI/GlobalSearchHistoryContent.swift
+index 2fc7554d..8a727151 100644
+--- a/Source/ChavrusaText/Search/UI/GlobalSearchHistoryContent.swift
++++ b/Source/ChavrusaText/Search/UI/GlobalSearchHistoryContent.swift
+@@ -10,8 +10,8 @@ struct GlobalSearchHistoryContent: View {
+         List {
+             Section {
+                 if viewModel.searchHistory.isEmpty {
+-                    ContentUnavailableView("חיפוש בטקסט הספרים", systemImage: "magnifyingglass",
+-                                           description: Text("הקלידו מילים ולחצו על חיפוש.")
++                    ContentUnavailableView("Search Book Text", systemImage: "magnifyingglass",
++                                           description: Text("Enter words and press Search.")
+                                                .foregroundStyle(Color.primary))
+                 } else {
+                     ForEach(viewModel.searchHistory, id: \.self) { query in
+@@ -24,7 +24,7 @@ struct GlobalSearchHistoryContent: View {
+                         }
+                         .accessibilityIdentifier("global-search-history-\(query)")
+                         .swipeActions {
+-                            Button("מחק", role: .destructive) { viewModel.removeFromHistory(query) }
++                            Button("Delete", role: .destructive) { viewModel.removeFromHistory(query) }
+                         }
+                     }
+                 }
+@@ -33,7 +33,7 @@ struct GlobalSearchHistoryContent: View {
+                     NativeSearchHistoryHeading()
+                     Spacer()
+                     if !viewModel.searchHistory.isEmpty {
+-                        Button("נקה הכול") {
++                        Button("Clear All") {
+                             for query in viewModel.searchHistory { viewModel.removeFromHistory(query) }
+                         }
+                         .accessibilityIdentifier("global-search-history-clear")
+@@ -54,9 +54,17 @@ struct GlobalSearchHistoryContent: View {
+ /// List section host otherwise synthesizes a second, window-wide text element
+ /// even when its SwiftUI HStack uses `.contain` (Native run 44633736259).
+ private struct NativeSearchHistoryHeading: UIViewRepresentable {
++    @Environment(\.locale) private var locale
++
++    private var localizedTitle: String {
++        var resource: LocalizedStringResource = "Recent Searches"
++        resource.locale = locale
++        return String(localized: resource)
++    }
++
+     func makeUIView(context: Context) -> UILabel {
+         let label = UILabel()
+-        label.text = "חיפושים אחרונים"
++        label.text = localizedTitle
+         label.font = UIFont.preferredFont(forTextStyle: .headline)
+         label.adjustsFontForContentSizeCategory = true
+         label.textColor = .label
+@@ -70,7 +78,9 @@ private struct NativeSearchHistoryHeading: UIViewRepresentable {
+         return label
+     }
+ 
+-    func updateUIView(_ label: UILabel, context: Context) {}
++    func updateUIView(_ label: UILabel, context: Context) {
++        label.text = localizedTitle
++    }
+ 
+     func sizeThatFits(_ proposal: ProposedViewSize, uiView: UILabel, context: Context) -> CGSize? {
+         let width = max(0, proposal.width ?? uiView.intrinsicContentSize.width)
+diff --git a/Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift b/Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift
+index 076c7b55..2771267c 100644
+--- a/Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift
++++ b/Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift
+@@ -435,30 +435,60 @@ extension BookUpdateManager {
+         }
+         defer { sqlite3_finalize(insertStmt) }
+ 
+-        while sqlite3_step(selectStmt) == SQLITE_ROW {
++        var selectResult = sqlite3_step(selectStmt)
++        while selectResult == SQLITE_ROW {
+             sqlite3_reset(insertStmt)
+             for (index, column) in columns.enumerated() {
+                 let colIndex = Int32(index)
+                 if column.name.lowercased() == "nass" {
+-                    bindCompressedNass(from: selectStmt, to: insertStmt, colIndex: colIndex)
++                    try bindCompressedNass(from: selectStmt, to: insertStmt, colIndex: colIndex)
+                 } else if let selectStmt, let insertStmt {
+-                    bindColumnValue(from: selectStmt, to: insertStmt, columnIndex: colIndex)
++                    try bindColumnValue(from: selectStmt, to: insertStmt, columnIndex: colIndex)
+                 }
+             }
+ 
+             if sqlite3_step(insertStmt) != SQLITE_DONE {
+                 throw sqliteError(db, message: "Gagal insert konversi.")
+             }
++            selectResult = sqlite3_step(selectStmt)
++        }
++        guard selectResult == SQLITE_DONE else {
++            throw sqliteError(db, message: "Unable to read all rows for book conversion.")
+         }
+     }
+ 
+-    private func bindCompressedNass(from selectStmt: OpaquePointer?, to insertStmt: OpaquePointer?, colIndex: Int32) {
+-        if let text = selectStmt?.columnString(colIndex), let compressed = ZstdDecompressor.compressData(text) {
+-            _ = compressed.withUnsafeBytes { bytes in
+-                sqlite3_bind_blob(insertStmt, colIndex + 1, bytes.baseAddress, Int32(compressed.count), sqliteTransient)
+-            }
++    private func bindCompressedNass(from selectStmt: OpaquePointer?, to insertStmt: OpaquePointer?, colIndex: Int32) throws {
++        guard let selectStmt, let insertStmt else {
++            throw NSError(domain: "BookUpdate", code: Int(SQLITE_MISUSE),
++                          userInfo: [NSLocalizedDescriptionKey: "Missing statement for book text conversion."])
++        }
++
++        let result: Int32
++        if sqlite3_column_type(selectStmt, colIndex) == SQLITE_NULL {
++            result = sqlite3_bind_null(insertStmt, colIndex + 1)
+         } else {
+-            sqlite3_bind_null(insertStmt, colIndex + 1)
++            guard let text = selectStmt.columnString(colIndex) else {
++                throw NSError(domain: "BookUpdate", code: Int(SQLITE_MISMATCH),
++                              userInfo: [NSLocalizedDescriptionKey: "Unable to decode book text for conversion."])
++            }
++            guard let compressed = ZstdDecompressor.compressData(text) else {
++                throw NSError(domain: "BookUpdate", code: Int(SQLITE_ERROR),
++                              userInfo: [NSLocalizedDescriptionKey: "Unable to compress book text for conversion."])
++            }
++            guard let count = Int32(exactly: compressed.count) else {
++                throw NSError(domain: "BookUpdate", code: Int(SQLITE_TOOBIG),
++                              userInfo: [NSLocalizedDescriptionKey: "Compressed book text exceeds the SQLite binding size."])
++            }
++            if compressed.isEmpty {
++                result = sqlite3_bind_zeroblob(insertStmt, colIndex + 1, 0)
++            } else {
++                result = compressed.withUnsafeBytes { bytes in
++                    sqlite3_bind_blob(insertStmt, colIndex + 1, bytes.baseAddress, count, sqliteTransient)
++                }
++            }
++        }
++        guard result == SQLITE_OK else {
++            throw sqliteError(sqlite3_db_handle(insertStmt), message: "Unable to bind compressed book text.")
+         }
+     }
+ 
+diff --git a/Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift b/Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift
+index 7727f5dc..37344a0f 100644
+--- a/Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift
++++ b/Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift
+@@ -87,51 +87,15 @@ extension BookUpdateManager {
+         from selectStmt: OpaquePointer,
+         to insertStmt: OpaquePointer,
+         columnIndex: Int32
+-    ) {
+-        let type = sqlite3_column_type(selectStmt, columnIndex)
+-        let bindIndex = columnIndex + 1
+-
+-        switch type {
+-        case SQLITE_INTEGER:
+-            sqlite3_bind_int64(insertStmt, bindIndex, sqlite3_column_int64(selectStmt, columnIndex))
+-        case SQLITE_FLOAT:
+-            sqlite3_bind_double(insertStmt, bindIndex, sqlite3_column_double(selectStmt, columnIndex))
+-        case SQLITE_TEXT:
+-            bindColumnText(from: selectStmt, to: insertStmt, columnIndex: columnIndex, bindIndex: bindIndex)
+-        case SQLITE_BLOB:
+-            bindColumnBlob(from: selectStmt, to: insertStmt, columnIndex: columnIndex, bindIndex: bindIndex)
+-        default:
+-            sqlite3_bind_null(insertStmt, bindIndex)
+-        }
+-    }
+-
+-    private func bindColumnText(
+-        from selectStmt: OpaquePointer,
+-        to insertStmt: OpaquePointer,
+-        columnIndex: Int32,
+-        bindIndex: Int32
+-    ) {
+-        if let text = selectStmt.columnString(columnIndex) {
+-            _ = text.withCString {
+-                sqlite3_bind_text(insertStmt, bindIndex, $0, -1, sqliteTransient)
+-            }
+-        } else {
+-            sqlite3_bind_null(insertStmt, bindIndex)
+-        }
+-    }
+-
+-    private func bindColumnBlob(
+-        from selectStmt: OpaquePointer,
+-        to insertStmt: OpaquePointer,
+-        columnIndex: Int32,
+-        bindIndex: Int32
+-    ) {
+-        if let blob = selectStmt.columnBlob(columnIndex) {
+-            _ = blob.withUnsafeBytes { ptr in
+-                sqlite3_bind_blob(insertStmt, bindIndex, ptr.baseAddress, Int32(blob.count), sqliteTransient)
+-            }
+-        } else {
+-            sqlite3_bind_null(insertStmt, bindIndex)
++    ) throws {
++        // Keep the original SQLite storage class and bytes, including NUL text and empty blobs.
++        let result = sqlite3_bind_value(
++            insertStmt,
++            columnIndex + 1,
++            sqlite3_column_value(selectStmt, columnIndex)
++        )
++        guard result == SQLITE_OK else {
++            throw sqliteError(sqlite3_db_handle(insertStmt), message: "Unable to bind book conversion value.")
+         }
+     }
+ 
+diff --git a/Source/Features/Search/iOS/SearchModeView.swift b/Source/Features/Search/iOS/SearchModeView.swift
+index 0c8653f3..b5d41aa5 100644
+--- a/Source/Features/Search/iOS/SearchModeView.swift
++++ b/Source/Features/Search/iOS/SearchModeView.swift
+@@ -211,6 +211,7 @@ struct SearchModeView: View {
+ 
+     private func searchResultsView(session: UnifiedSearchSessionController) -> some View {
+         let filtered = session.filteredResults
++        let publishedGeneration = session.nativeContinuationGeneration
+ 
+         return SearchResultsListView(
+             results: filtered,
+@@ -219,15 +220,18 @@ struct SearchModeView: View {
+             automaticallyLoadsMore: session.allowsAutomaticPaging && session.resultKitabFilter.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+             nativeContinuation: session.nativeSearchContinuation,
+             onLoadMore: {
++                guard session.nativeContinuationGeneration == publishedGeneration else { return }
+                 session.loadNextPage()
+             },
+             onSearchInBook: { item in
++                guard session.nativeContinuationGeneration == publishedGeneration else { return }
+                 session.searchInBook(item)
+             },
+             query: session.query,
+             mode: session.searchModeForReader,
+             nearDistance: session.nearDistanceForReader
+         ) { item in
++            guard session.nativeContinuationGeneration == publishedGeneration else { return }
+             session.openResult(item, using: navigationManager)
+         }
+         .accessibilityIdentifier("global-search-results")
+diff --git a/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift b/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift
+index e86216d4..c01ac6cc 100644
+--- a/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift
++++ b/Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift
+@@ -46,6 +46,13 @@ extension ReaderViewModel {
+         // Do not navigate to a stale saved source merely by changing a mode.
+         studyLayoutPreferences = preferences
+     }
++
++    func setStudyLayoutMode(_ mode: LibraryStudyLayoutMode, for work: TextLocator?) {
++        let current = studyLayoutWorkIdentity
++        guard current?.backend == work?.backend,
++              current?.workKey == work?.workKey else { return }
++        setStudyLayoutMode(mode)
++    }
+ }
+ 
+ /// An additive native menu inside the original reader's existing More menu.
+@@ -55,10 +62,11 @@ struct LibraryStudyLayoutMenu: View {
+ 
+     var body: some View {
+         if viewModel.studyLayoutAvailable || viewModel.studyLayoutPreferences.mode != .book {
++            let work = viewModel.studyLayoutWorkIdentity
+             Menu {
+                 ForEach(LibraryStudyLayoutMode.allCases) { mode in
+                     Button {
+-                        viewModel.setStudyLayoutMode(mode)
++                        viewModel.setStudyLayoutMode(mode, for: work)
+                     } label: {
+                         Label(mode.title(locale: locale), systemImage: viewModel.studyLayoutPreferences.mode == mode ? "checkmark" : mode.symbol)
+                     }
+@@ -82,7 +90,11 @@ struct LibraryStudyLayoutOptions: View {
+ 
+     private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
+     private func binding<Value>(_ keyPath: WritableKeyPath<LibraryStudyLayoutPreferences, Value>) -> Binding<Value> {
+-        Binding(get: { viewModel.studyLayoutPreferences[keyPath: keyPath] }, set: { value in
++        let work = viewModel.studyLayoutWorkIdentity
++        return Binding(get: { viewModel.studyLayoutPreferences[keyPath: keyPath] }, set: { value in
++            let current = viewModel.studyLayoutWorkIdentity
++            guard current?.backend == work?.backend,
++                  current?.workKey == work?.workKey else { return }
+             var preferences = viewModel.studyLayoutPreferences
+             preferences[keyPath: keyPath] = value
+             viewModel.studyLayoutPreferences = preferences
+@@ -90,10 +102,11 @@ struct LibraryStudyLayoutOptions: View {
+     }
+ 
+     var body: some View {
++        let work = viewModel.studyLayoutWorkIdentity
+         ThemeSection(text("Study Layout", "פריסת הלימוד")) {
+             Picker(text("Layout", "פריסה"), selection: Binding(
+                 get: { viewModel.studyLayoutPreferences.mode },
+-                set: { viewModel.setStudyLayoutMode($0) }
++                set: { viewModel.setStudyLayoutMode($0, for: work) }
+             )) {
+                 ForEach(LibraryStudyLayoutMode.allCases) { mode in
+                     Label(mode.title(locale: locale), systemImage: mode.symbol).tag(mode)
+@@ -148,6 +161,9 @@ struct LibraryStudyLayoutOptions: View {
+                     }
+                 }
+                 Button(text("Layout and Size for All Books", "פריסה וגודל לכל הספרים")) {
++                    let current = viewModel.studyLayoutWorkIdentity
++                    guard current?.backend == work?.backend,
++                          current?.workKey == work?.workKey else { return }
+                     let saved = LibraryStudyLayoutDefaults.shared.saveGlobal(viewModel.studyLayoutPreferences)
+                     savedMessage = saved ? text("General layout defaults saved.", "ברירות המחדל הכלליות של הפריסה נשמרו.")
+                         : text("Layout defaults could not be saved. Existing preferences were preserved.",
+@@ -157,6 +173,9 @@ struct LibraryStudyLayoutOptions: View {
+             .accessibilityIdentifier("reader-study-save-defaults")
+ 
+             Button(text("Restore Saved Defaults", "שחזור ברירות המחדל השמורות")) {
++                let current = viewModel.studyLayoutWorkIdentity
++                guard current?.backend == work?.backend,
++                      current?.workKey == work?.workKey else { return }
+                 viewModel.studyLayoutPreferences = LibraryStudyLayoutDefaults.shared.resolve(
+                     work: viewModel.studyLayoutWorkIdentity, categoryID: viewModel.currentBook?.catId)
+                 savedMessage = nil
+diff --git a/Source/Localizable.xcstrings b/Source/Localizable.xcstrings
+index 3c1da604..7e477eec 100644
+--- a/Source/Localizable.xcstrings
++++ b/Source/Localizable.xcstrings
+@@ -16869,6 +16869,114 @@
+           }
+         }
+       }
++    },
++    "Recent Searches": {
++      "comment": "Heading for previously submitted queries in the original global search history.",
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Recent Searches"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "חיפושים אחרונים"
++          }
++        },
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "عمليات البحث الأخيرة"
++          }
++        },
++        "id": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Pencarian Terbaru"
++          }
++        }
++      }
++    },
++    "Enter words and press Search.": {
++      "comment": "Instruction in the empty global search history view.",
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Enter words and press Search."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "הקלידו מילים ולחצו על חיפוש."
++          }
++        },
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "أدخل كلمات واضغط على بحث."
++          }
++        },
++        "id": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Masukkan kata dan tekan Cari."
++          }
++        }
++      }
++    },
++    "Search Book Text": {
++      "comment": "Empty-state title for full-text search within book contents, distinct from catalogue book search.",
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Search Book Text"
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "חיפוש בטקסט הספרים"
++          }
++        },
++        "ar": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "البحث في نصوص الكتب"
++          }
++        },
++        "id": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "Cari Teks Kitab"
++          }
++        }
++      }
++    },
++    "This search index is out of date. Download the latest index or import an updated package.": {
++      "comment": "Shown when an installed search index must be updated before searching.",
++      "extractionState": "manual",
++      "localizations": {
++        "en": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "This search index is out of date. Download the latest index or import an updated package."
++          }
++        },
++        "he": {
++          "stringUnit": {
++            "state": "translated",
++            "value": "אינדקס החיפוש אינו מעודכן. הורידו אינדקס עדכני או ייבאו חבילה מעודכנת."
++          }
++        }
++      }
+     }
+   },
+   "version": "1.0"
+diff --git a/Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift b/Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift
+index 930d6ce0..f6d2ce71 100644
+--- a/Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift
++++ b/Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift
+@@ -21,7 +21,7 @@ private struct ActionPublicCatalogSnapshot: Sendable {
+ /// Additive facade over the real application coordinator. No automatic backend
+ /// selection, app composition, UI command, private registration or new engine.
+ @MainActor
+-final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolverDataPort, ActionSearchPort, ActionCommentaryDataPort, ActionOccurrenceCountPort, ActionSearchPreparationObservationPort, ActionTableOfContentsPort, ActionSourceTextPort, ActionVersionListPort, ActionNavigationStructurePort, ActionNavigationItemsPort, ActionCatalogAuthorsPort, ActionRelatedSourcesPort, ActionRelatedRefsPort, ActionRelatedTopicsPort, ActionOfflinePackageObservationPort {
++final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolverDataPort, ActionSearchPort, ActionCommentaryDataPort, ActionOccurrenceCountPort, ActionSearchPreparationObservationPort, ActionTableOfContentsPort, ActionSourceTextPort, ActionVersionListPort, ActionNavigationStructurePort, ActionNavigationItemsPort, ActionCatalogAuthorsPort, ActionRelatedSourcesPort, ActionRelatedRefsPort, ActionRelatedTopicsPort, ActionOfflinePackageObservationPort, ActionOfflinePackageCancellationPort {
+     typealias ReadinessProbe = @MainActor @Sendable (ActionBackendSnapshot) async throws -> ActionBackendRuntimeEvidence
+     typealias EpochProbe = @Sendable () async -> UInt64?
+     typealias EmbeddedSearch = @Sendable (ActionSearchQuery, ActionPortInvocation) async throws -> ActionSearchPage
+@@ -687,12 +687,39 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
+         try await require("packages.status", backend: backend, invocation: invocation)
+         guard let provider = coordinator.offlineProvider() else { throw ActionPortError.invalidResponse }
+         let packages = await provider.installedPackageIDs().sorted()
++        let active = await (provider as? SefariaPackageManager)?.activeInstallID()
+         try await require("packages.status", backend: backend, invocation: invocation)
+-        guard includeWorks else { return .init(installedPackageIDs: packages, installedWorkKeys: nil) }
++        guard includeWorks else {
++            return .init(installedPackageIDs: packages, installedWorkKeys: nil, activeOperationHandle: active)
++        }
+         guard let workProvider = coordinator.offlineWorkProvider() else { throw ActionPortError.invalidResponse }
+         let works = await workProvider.installedWorkKeys().sorted()
+         try await require("packages.status", backend: backend, invocation: invocation)
+-        return .init(installedPackageIDs: packages, installedWorkKeys: works)
++        return .init(installedPackageIDs: packages, installedWorkKeys: works, activeOperationHandle: active)
++    }
++
++    func offlinePackageCancellationAvailable(invocation: ActionPortInvocation) async throws -> Bool {
++        try await require("packages.cancel", backend: .sefaria, invocation: invocation)
++        guard let manager = coordinator.offlineProvider() as? SefariaPackageManager else { return false }
++        let active = await manager.activeInstallID() != nil
++        try ActionBackendInvocationGuard.check(invocation, current: await snapshot(), target: .sefaria)
++        return active
++    }
++
++    func cancelOfflinePackage(operationHandle: UUID?, sceneID: String, invocation: ActionPortInvocation,
++                              authorization: ActionNavigationPreparation) async throws -> UUID {
++        try await require("packages.cancel", backend: .sefaria, invocation: invocation)
++        guard let manager = coordinator.offlineProvider() as? SefariaPackageManager else {
++            throw ActionPortError.notSupported
++        }
++        guard let operation = await manager.installOperation(matching: operationHandle) else {
++            throw ActionPortError.notFound
++        }
++        try authorization.authorizeCommit(invocation: invocation, sceneID: sceneID)
++        // This handle only points at the captured original task. Even if the
++        // manager has moved on, cancellation cannot affect a replacement.
++        operation.task.cancel()
++        return operation.id
+     }
+ 
+     func offlinePackageUpdates(invocation: ActionPortInvocation) async throws -> ActionOfflinePackageUpdates {
+diff --git a/Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift b/Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift
+index 8895c83f..b3f37b60 100644
+--- a/Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift
++++ b/Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift
+@@ -89,7 +89,7 @@ public struct ActionBackendSemanticProfile: Sendable {
+         let registered = (capability.map { evidence.registeredCapabilities.contains($0) } ?? false)
+             && (action != "reader.openCommentary" || evidence.registeredCapabilities.contains("links"))
+         let sourceSupported = sourceSupports(action)
+-        let initial = ["catalog.listAuthors", "catalog.resolveWork", "catalog.resolveReference", "search.query", "search.openResults", "reader.getTOC", "reader.getSection", "reader.getNavigationStructures", "reader.navigationItems", "reader.listVersions", "reader.relatedSources", "reader.relatedRefs", "reader.relatedTopics", "reader.open", "reader.openCommentary", "notes.prepareDraft", "packages.list", "packages.status", "packages.checkUpdates"].contains(action)
++        let initial = ["catalog.listAuthors", "catalog.resolveWork", "catalog.resolveReference", "search.query", "search.openResults", "reader.getTOC", "reader.getSection", "reader.getNavigationStructures", "reader.navigationItems", "reader.listVersions", "reader.relatedSources", "reader.relatedRefs", "reader.relatedTopics", "reader.open", "reader.openCommentary", "notes.prepareDraft", "packages.list", "packages.status", "packages.checkUpdates", "packages.cancel"].contains(action)
+         var unsupported: String? = sourceSupported ? nil : "source_capability_not_supported"
+         if action == "search.countOccurrences" { unsupported = "exact_count_unavailable" }
+         else if !initial { unsupported = "action_not_implemented" }
+@@ -116,7 +116,7 @@ public struct ActionBackendSemanticProfile: Sendable {
+         case "catalog.resolveReference", "reader.open", "reader.openCommentary", "notes.prepareDraft": evidence.references
+         case "search.query", "search.openResults": evidence.search
+         case "packages.list": backend == .sefariaEmbedded ? evidence.embeddedPackages : evidence.network
+-        case "packages.status": evidence.catalog
++        case "packages.status", "packages.cancel": evidence.catalog
+         case "packages.checkUpdates": evidence.network
+         default: .unknown
+         }
+@@ -164,7 +164,7 @@ public struct ActionBackendSemanticProfile: Sendable {
+         if action == "reader.relatedRefs" { return sourceFeatures.versionProvider }
+         // The Embedded installed IDs adapter collapses RPC errors into
+         // empty results. Only its throwing catalogue reader is admitted.
+-        if action == "packages.status" || action == "packages.checkUpdates" { return backend == .sefaria }
++        if ["packages.status", "packages.checkUpdates", "packages.cancel"].contains(action) { return backend == .sefaria }
+         if action.hasPrefix("packages.") { return sourceFeatures.packageProvider }
+         if action == "reader.relatedTopics", backend == .otzaria { return false }
+         return true
+diff --git a/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift b/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift
+index 1b76ccb2..101e68f6 100644
+--- a/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift
++++ b/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift
+@@ -24,10 +24,12 @@ public struct ActionOfflinePackage: Codable, Sendable, Equatable {
+ public struct ActionOfflinePackageStatus: Codable, Sendable, Equatable {
+     public let installedPackageIDs: [String]
+     public let installedWorkKeys: [String]?
++    public let activeOperationHandle: UUID?
+ 
+-    public init(installedPackageIDs: [String], installedWorkKeys: [String]?) {
++    public init(installedPackageIDs: [String], installedWorkKeys: [String]?, activeOperationHandle: UUID? = nil) {
+         self.installedPackageIDs = installedPackageIDs
+         self.installedWorkKeys = installedWorkKeys
++        self.activeOperationHandle = activeOperationHandle
+     }
+ }
+ 
+@@ -46,3 +48,10 @@ public protocol ActionOfflinePackageObservationPort: Sendable {
+     func offlinePackageStatus(includeWorks: Bool, invocation: ActionPortInvocation) async throws -> ActionOfflinePackageStatus
+     func offlinePackageUpdates(invocation: ActionPortInvocation) async throws -> ActionOfflinePackageUpdates
+ }
++
++/// The original package owner resolves and cancels one specific task.
++public protocol ActionOfflinePackageCancellationPort: Sendable {
++    func offlinePackageCancellationAvailable(invocation: ActionPortInvocation) async throws -> Bool
++    func cancelOfflinePackage(operationHandle: UUID?, sceneID: String, invocation: ActionPortInvocation,
++                              authorization: ActionNavigationPreparation) async throws -> UUID
++}
+diff --git a/Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift b/Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift
+index 5a36f730..8f2ad970 100644
+--- a/Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift
++++ b/Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift
+@@ -342,6 +342,16 @@ public actor ActionExecutor {
+             let searchResultsSupported = ui is any ActionSearchResultsUICommandSink
+             let occurrenceSupported = search is any ActionOccurrenceCountPort
+             let searchResultsReady = await searchResultsAvailable(context: context)
++            let cancellationPort = state as? any ActionOfflinePackageCancellationPort
++            let packageCancellationReady: Bool
++            if let cancellationPort, snapshot.backend == .sefaria, context.allowedWorkKeys == nil,
++               let scene = ActionPolicy.foregroundScene(context),
++               (try? await prepareNavigation(sceneID: scene, invocation: invocation, context: context)) != nil {
++                packageCancellationReady = (try? await cancellationPort.offlinePackageCancellationAvailable(invocation: invocation)) == true
++                try await recheck(snapshot, deadline: deadline)
++            } else {
++                packageCancellationReady = false
++            }
+             var reports: [ActionJSON] = []
+             for target in ActionBackendID.allCases {
+                 let report: ActionBackendReport?
+@@ -368,11 +378,13 @@ public actor ActionExecutor {
+                         && (descriptor.id != "reader.navigationItems" || state is any ActionNavigationItemsPort)
+                         && (descriptor.id != "catalog.listAuthors" || state is any ActionCatalogAuthorsPort)
+                         && (!descriptor.id.hasPrefix("packages.") || state is any ActionOfflinePackageObservationPort)
++                        && (descriptor.id != "packages.cancel" || (cancellationPort != nil && navigationAuthority != nil))
+                     let supported = implemented && raw?.registered == true && raw?.supported == true
+                     var fields: ActionObject = ["registered": .bool(raw?.registered == true), "supported": .bool(supported)]
+                     if includeReadiness { fields["availableNow"] = .bool(supported && raw?.availableNow == true && target == snapshot.backend
+                         && (descriptor.id != "notes.prepareDraft" || notesReady)
+-                        && (descriptor.id != "search.openResults" || searchResultsReady)) }
++                        && (descriptor.id != "search.openResults" || searchResultsReady)
++                        && (descriptor.id != "packages.cancel" || packageCancellationReady)) }
+                     if !supported { fields["reasonCode"] = .string(implemented ? "capability_unavailable" : "action_not_implemented") }
+                     else if includeReadiness && target != snapshot.backend { fields["reasonCode"] = .string("backend_selection_required") }
+                     else if includeReadiness && descriptor.id == "notes.prepareDraft" && !notesReady {
+@@ -381,6 +393,9 @@ public actor ActionExecutor {
+                     else if includeReadiness && descriptor.id == "search.openResults" && !searchResultsReady {
+                         fields["reasonCode"] = .string("native_search_results_unavailable")
+                     }
++                    else if includeReadiness && descriptor.id == "packages.cancel" && !packageCancellationReady {
++                        fields["reasonCode"] = .string("package_cancellation_unavailable")
++                    }
+                     else if includeReadiness && raw?.availableNow != true {
+                         fields["reasonCode"] = .string(ActionPolicy.safeReason(raw?.reasonCode, fallback: "backend_unavailable"))
+                     }
+@@ -454,6 +469,25 @@ public actor ActionExecutor {
+             case .ambiguous(let candidates): result = try ambiguity(candidates, limit: 25, request: request, context: context, snapshot: snapshot)
+             case .notFound: throw ActionPortError.notFound
+             }
++        case "packages.cancel":
++            guard backend == .sefaria, let provider = state as? any ActionOfflinePackageCancellationPort else {
++                throw ActionEngineFailure(.notSupported, "package_cancellation_unavailable")
++            }
++            guard context.allowedWorkKeys == nil else { throw ActionEngineFailure(.failed, "permission_denied") }
++            guard let scene = ActionPolicy.foregroundScene(context) else {
++                throw ActionEngineFailure(.requiresForeground, "app_scene_unavailable")
++            }
++            let expectedHandle: UUID?
++            if let raw = request.arguments["operationHandle"]?.string {
++                guard let handle = UUID(uuidString: raw) else { throw ActionContractError.invalid("operationHandle") }
++                expectedHandle = handle
++            } else { expectedHandle = nil }
++            let authorization = try await prepareNavigation(sceneID: scene, invocation: invocation, context: context)
++            let handle = try await provider.cancelOfflinePackage(operationHandle: expectedHandle, sceneID: scene,
++                invocation: invocation, authorization: authorization)
++            guard expectedHandle == nil || expectedHandle == handle else { throw ActionPortError.invalidResponse }
++            navigationCompletion = authorization
++            result = completed(["operationHandle": .string(handle.uuidString), "cancellationRequested": .bool(true)])
+         case "packages.list", "packages.status", "packages.checkUpdates":
+             guard let provider = state as? any ActionOfflinePackageObservationPort else {
+                 throw ActionEngineFailure(.notSupported, "offline_packages_unavailable")
+diff --git a/Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift b/Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift
+index 3e117dab..c404735f 100644
+--- a/Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift
++++ b/Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift
+@@ -12,7 +12,7 @@ public struct ActionDescriptor: Codable, Sendable, Equatable {
+ }
+ 
+ public struct ActionRegistry: Sendable {
+-    public static let implemented: Set<String> = ["system.listBackends", "catalog.listAuthors", "catalog.resolveWork", "catalog.resolveReference", "search.query", "search.countOccurrences", "search.openResults", "reader.getTOC", "reader.getSection", "reader.getNavigationStructures", "reader.navigationItems", "reader.listVersions", "reader.relatedSources", "reader.relatedRefs", "reader.relatedTopics", "reader.open", "reader.openCommentary", "notes.prepareDraft", "packages.list", "packages.status", "packages.checkUpdates"]
++    public static let implemented: Set<String> = ["system.listBackends", "catalog.listAuthors", "catalog.resolveWork", "catalog.resolveReference", "search.query", "search.countOccurrences", "search.openResults", "reader.getTOC", "reader.getSection", "reader.getNavigationStructures", "reader.navigationItems", "reader.listVersions", "reader.relatedSources", "reader.relatedRefs", "reader.relatedTopics", "reader.open", "reader.openCommentary", "notes.prepareDraft", "packages.list", "packages.status", "packages.checkUpdates", "packages.cancel"]
+     public let descriptors: [ActionDescriptor]
+     private let byID: [String: ActionDescriptor]
+     public init() throws {
+diff --git a/Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift b/Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift
+index ae41a3d0..550a459c 100644
+--- a/Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift
++++ b/Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift
+@@ -155,12 +155,15 @@ public actor CatalogActionResolver: ActionResolverPort, ActionCommentaryResolver
+             for value in [entry.title] + entry.aliases {
+                 let name = try normalizedName(value, field: "source")
+                 let length = name.utf8.count
+-                guard length >= longestName, normalized.hasPrefix(name + " ") else { continue }
++                let entireName = normalized == name
++                guard length >= longestName, entireName || normalized.hasPrefix(name + " ") else { continue }
+                 if length > longestName {
+                     longestName = length
+                     sections.removeAll(keepingCapacity: true)
+                 }
+-                sections[entry.workRef] = String(normalized.dropFirst(name.count + 1))
++                // A whole source-owned title or alias still needs an actual
++                // canonical root TOC entry. Never manufacture a line-zero ref.
++                sections[entry.workRef] = entireName ? entry.title : String(normalized.dropFirst(name.count + 1))
+             }
+         }
+         // Do not drop editions to reach a unique result or start unbounded
+diff --git a/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Contracts/WireSecurityTests.swift b/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Contracts/WireSecurityTests.swift
+index d7216dfd..ba46142d 100644
+--- a/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Contracts/WireSecurityTests.swift
++++ b/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Contracts/WireSecurityTests.swift
+@@ -67,7 +67,7 @@ final class WireSecurityTests: XCTestCase {
+         }
+         let registry = try ActionRegistry()
+         XCTAssertEqual(registry.descriptors.count, 29)
+-        XCTAssertEqual(ActionRegistry.implemented, ["system.listBackends", "catalog.resolveWork", "catalog.resolveReference", "search.query", "search.countOccurrences", "search.openResults", "reader.getTOC", "reader.getSection", "catalog.listAuthors", "reader.getNavigationStructures", "reader.navigationItems", "reader.listVersions", "reader.relatedSources", "reader.relatedRefs", "reader.relatedTopics", "reader.open", "reader.openCommentary", "notes.prepareDraft", "packages.list", "packages.status", "packages.checkUpdates"])
++        XCTAssertEqual(ActionRegistry.implemented, ["system.listBackends", "catalog.resolveWork", "catalog.resolveReference", "search.query", "search.countOccurrences", "search.openResults", "reader.getTOC", "reader.getSection", "catalog.listAuthors", "reader.getNavigationStructures", "reader.navigationItems", "reader.listVersions", "reader.relatedSources", "reader.relatedRefs", "reader.relatedTopics", "reader.open", "reader.openCommentary", "notes.prepareDraft", "packages.list", "packages.status", "packages.checkUpdates", "packages.cancel"])
+         let examples = try JSONDecoder().decode(ActionJSON.self, from: ActionRegistry.resource("examples.v1.json"))
+         let cases = try XCTUnwrap(examples.object?["cases"]?.array)
+         XCTAssertEqual(cases.count, 11)
+diff --git a/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageCancellationTests.swift b/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageCancellationTests.swift
+new file mode 100644
+index 00000000..9ac8cf5e
+--- /dev/null
++++ b/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageCancellationTests.swift
+@@ -0,0 +1,117 @@
++import Foundation
++import XCTest
++@testable import OtzariaActionCore
++
++@MainActor
++private final class OriginalPackageCancellationFixture: ActionSynchronousBackendStatePort,
++    ActionOfflinePackageObservationPort, ActionOfflinePackageCancellationPort, ActionNavigationAuthority {
++    let snapshotValue = ActionBackendSnapshot(backend: .sefaria, generation: 1)
++    let scene = "offline-package-scene"
++    let lifetime = UUID()
++    var revision: UInt64 = 1
++    var active = true
++    var operation: UUID? = UUID()
++    var cancelRequests: [UUID] = []
++    var revokeBeforeCancellation = false
++
++    lazy var context: ActionExecutionContext = {
++        .init(subjectID: "offline-package", origin: .inApp, allowedBackends: [.sefaria],
++              contentRights: [.sefaria], scopes: [.discovery, .contentRead, .navigation], foregroundSceneID: scene)
++    }()
++
++    func snapshot() async -> ActionBackendSnapshot { snapshotValue }
++    func currentBackendSnapshot() throws -> ActionBackendSnapshot { snapshotValue }
++    func navigationState(sceneID: String) throws -> ActionNavigationState {
++        .init(context: context, sceneID: scene, lifetimeID: lifetime, authorityRevision: revision, active: active)
++    }
++    func report(for backend: ActionBackendID) async -> ActionBackendReport {
++        .init(id: backend, operations: ["packages.cancel":
++            .init(registered: true, supported: backend == .sefaria, availableNow: backend == .sefaria)])
++    }
++    func assess(action: String, arguments: ActionObject,
++                invocation: ActionPortInvocation) async -> ActionCapabilityAssessment {
++        .init(registered: true, supported: true, availableNow: true)
++    }
++    func offlinePackages(forceRefresh: Bool, invocation: ActionPortInvocation) async -> [ActionOfflinePackage] { [] }
++    func offlinePackageStatus(includeWorks: Bool, invocation: ActionPortInvocation) async -> ActionOfflinePackageStatus {
++        .init(installedPackageIDs: [], installedWorkKeys: includeWorks ? [] : nil, activeOperationHandle: operation)
++    }
++    func offlinePackageUpdates(invocation: ActionPortInvocation) async -> ActionOfflinePackageUpdates {
++        .init(changedWorkCount: 0, affectedPackageIDs: [])
++    }
++    func offlinePackageCancellationAvailable(invocation: ActionPortInvocation) async -> Bool { operation != nil }
++    func cancelOfflinePackage(operationHandle: UUID?, sceneID: String, invocation: ActionPortInvocation,
++                              authorization: ActionNavigationPreparation) async throws -> UUID {
++        guard let operation, operationHandle == nil || operationHandle == operation else {
++            throw ActionPortError.notFound
++        }
++        if revokeBeforeCancellation { revision += 1 }
++        try authorization.authorizeCommit(invocation: invocation, sceneID: sceneID)
++        cancelRequests.append(operation)
++        self.operation = nil
++        return operation
++    }
++}
++
++final class OfflinePackageCancellationTests: XCTestCase, @unchecked Sendable {
++    @MainActor
++    private func makeEngine(_ fixture: OriginalPackageCancellationFixture) throws -> ActionExecutor {
++        let original = MockPorts(backend: .sefaria)
++        return try .init(state: fixture, resolver: original, search: original, navigationAuthority: fixture)
++    }
++
++    private func cancellation(handle: String? = nil) -> ActionRequest {
++        var arguments: ActionObject = ["backend": .string("sefaria")]
++        if let handle { arguments["operationHandle"] = .string(handle) }
++        return .init(action: "packages.cancel", arguments: arguments, requestedPresentation: .foreground)
++    }
++
++    @MainActor
++    func testCancelUsesExactOperationAndReplayDoesNotTouchReplacement() async throws {
++        let fixture = OriginalPackageCancellationFixture()
++        let engine = try makeEngine(fixture)
++        let current = try XCTUnwrap(fixture.operation)
++        let request = cancellation(handle: current.uuidString)
++        let first = await engine.execute(request, context: fixture.context)
++        XCTAssertEqual(first.status, .completed)
++        XCTAssertEqual(first.data?["operationHandle"], .string(current.uuidString))
++        XCTAssertEqual(first.data?["cancellationRequested"], .bool(true))
++        let replacement = UUID()
++        fixture.operation = replacement
++        let replay = await engine.execute(request, context: fixture.context)
++        XCTAssertEqual(first, replay)
++        XCTAssertEqual(fixture.cancelRequests, [current])
++        XCTAssertEqual(fixture.operation, replacement)
++    }
++
++    @MainActor
++    func testOldHandleAndRevokedSceneCannotCancelCurrentOperation() async throws {
++        let fixture = OriginalPackageCancellationFixture()
++        let engine = try makeEngine(fixture)
++        let token = try XCTUnwrap(fixture.operation)
++        let stale = await engine.execute(cancellation(handle: UUID().uuidString), context: fixture.context)
++        XCTAssertEqual(stale.error?.code, "not_found")
++        let malformed = await engine.execute(cancellation(handle: "not-an-operation"), context: fixture.context)
++        XCTAssertEqual(malformed.error?.code, "invalid_arguments")
++        fixture.revokeBeforeCancellation = true
++        let revoked = await engine.execute(cancellation(handle: token.uuidString), context: fixture.context)
++        XCTAssertEqual(revoked.error?.code, "navigation_authority_changed")
++        XCTAssertTrue(fixture.cancelRequests.isEmpty)
++        XCTAssertEqual(fixture.operation, token)
++    }
++
++    @MainActor
++    func testDiscoveryRequiresActiveOperationAndForegroundAuthority() async throws {
++        let fixture = OriginalPackageCancellationFixture()
++        let engine = try makeEngine(fixture)
++        let ready = await engine.advertisedActions(for: .sefaria, context: fixture.context)
++        XCTAssertTrue(ready.contains { $0.id == "packages.cancel" })
++        fixture.active = false
++        let background = await engine.advertisedActions(for: .sefaria, context: fixture.context)
++        XCTAssertFalse(background.contains { $0.id == "packages.cancel" })
++        fixture.active = true
++        fixture.operation = nil
++        let idle = await engine.advertisedActions(for: .sefaria, context: fixture.context)
++        XCTAssertFalse(idle.contains { $0.id == "packages.cancel" })
++    }
++}
+diff --git a/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift b/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift
+index 6b2d0096..3b2e521f 100644
+--- a/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift
++++ b/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift
+@@ -163,6 +163,68 @@ final class CatalogActionResolverTests: XCTestCase, @unchecked Sendable {
+         await assertError(.invalidResponse) { _ = try await r.resolveReference(query, invocation: invocation) }
+     }
+ 
++
++    func testWholeOtzariaTitleAndAliasUseCanonicalSourceRoot() async throws {
++        let source = ResolverSource(.otzaria), short = work(.otzaria, 1), full = work(.otzaria, 2)
++        let root = text(full, 41), shorter = text(short, 22)
++        let title = "כלי יקר על דברים"
++        await source.setup([entry(short, title: "כלי יקר"),
++                            entry(full, title: title, aliases: ["Kli Yakar Deuteronomy"])],
++                           verified: [root, shorter])
++        await source.setNamedSections([full.workKey: [title: .unique(root)],
++                                       short.workKey: ["דברים": .unique(shorter)]])
++        let r = resolver(source), invocation = await source.invocation()
++        for input in [" כלי   יקר על דברים ", "Kli Yakar Deuteronomy"] {
++            let resolved = try await r.resolveReference(.init(backend: .otzaria, text: input), invocation: invocation)
++            XCTAssertEqual(resolved, .unique(root), "Root must come from the canonical source TOC, never an assumed line zero")
++        }
++        let queries = await source.queries.filter { $0.workRef != nil }
++        XCTAssertEqual(queries.map(\.workRef), [full, full])
++        XCTAssertEqual(queries.map(\.section), [title, title])
++    }
++
++    func testWholeOtzariaTitleWithoutSourceRootNeverFabricatesLineZero() async throws {
++        let source = ResolverSource(.otzaria), ref = work(.otzaria)
++        let title = "כלי יקר על דברים"
++        await source.setup([entry(ref, title: title)], verified: [text(ref, 0)])
++        await source.setNamedSections([ref.workKey: [:]])
++        let r = resolver(source), invocation = await source.invocation()
++        let result = try await r.resolveReference(.init(backend: .otzaria, text: title), invocation: invocation)
++        XCTAssertEqual(result, .notFound)
++        let calls = await source.calls
++        XCTAssertFalse(calls.contains("validate"), "A catalog title is not an existence proof for a root locator")
++        let queries = await source.queries
++        XCTAssertEqual(queries.last?.section, title)
++    }
++
++    func testWholeOtzariaTitlesRetainEditionAmbiguityAndRejectWrongSource() async throws {
++        let source = ResolverSource(.otzaria), first = work(.otzaria, 1), second = work(.otzaria, 2)
++        let one = text(first, 7), two = text(second, 29), title = "כלי יקר על דברים"
++        await source.setup([entry(second, title: title), entry(first, title: title)], verified: [one, two])
++        await source.setNamedSections([first.workKey: [title: .unique(one)], second.workKey: [title: .unique(two)]])
++        let r = resolver(source), invocation = await source.invocation()
++        let query = ActionResolveReferenceQuery(backend: .otzaria, text: title)
++        guard case .ambiguous(let result) = try await r.resolveReference(query, invocation: invocation) else {
++            return XCTFail("Full source titles must not select one of two editions")
++        }
++        XCTAssertEqual(result.map { $0.ref["workKey"]?.string }, [first.workKey, second.workKey])
++        await source.setNamedSections([first.workKey: [title: .unique(two)], second.workKey: [title: .unique(two)]])
++        await assertError(.invalidResponse) { _ = try await r.resolveReference(query, invocation: invocation) }
++    }
++
++    func testWholeOtzariaTitleRetainsSourceExistenceAndEditionBudget() async throws {
++        let source = ResolverSource(.otzaria), ref = work(.otzaria), root = text(work(.otzaria), 35)
++        let title = "כלי יקר על דברים"
++        await source.setup([entry(ref, title: title)])
++        await source.setNamedSections([ref.workKey: [title: .unique(root)]])
++        let r = resolver(source), invocation = await source.invocation()
++        let query = ActionResolveReferenceQuery(backend: .otzaria, text: title)
++        let missing = try await r.resolveReference(query, invocation: invocation)
++        XCTAssertEqual(missing, .notFound, "Source TOC location must still exist in the actual text")
++        await source.setup((1...9).map { entry(work(.otzaria, $0), title: title) })
++        await assertError(.unavailable) { _ = try await r.resolveReference(query, invocation: invocation) }
++    }
++
+     func testDuplicateTitlesEditionsAliasesAndLimitOne() async throws {
+         let source = ResolverSource(.otzaria), refs = (1...35).map { work(.otzaria, $0) }
+         var entries = refs.reversed().map { entry($0, aliases: ["Shared"]) }
+diff --git a/Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift b/Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift
+index 197272a5..725bcb41 100644
+--- a/Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift
++++ b/Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift
+@@ -360,7 +360,13 @@ extension OtzariaDatabaseDownloader {
+         let data = try Data(contentsOf: url)
+         let decoder = JSONDecoder()
+         decoder.dateDecodingStrategy = .iso8601
+-        return try decoder.decode(OtzariaDownloadResumeMetadata.self, from: data)
++        do {
++            return try decoder.decode(OtzariaDownloadResumeMetadata.self, from: data)
++        } catch is DecodingError {
++            // Unusable resume metadata cannot identify retained partial bytes.
++            // The existing preparation policy resets only that download state.
++            return nil
++        }
+     }
+ 
+     static func writeMetadata(_ metadata: OtzariaDownloadResumeMetadata, to url: URL) throws {
+diff --git a/Source/Sefaria/Downloads/SefariaPackageManager.swift b/Source/Sefaria/Downloads/SefariaPackageManager.swift
+index 3111fd7c..0b5ede99 100644
+--- a/Source/Sefaria/Downloads/SefariaPackageManager.swift
++++ b/Source/Sefaria/Downloads/SefariaPackageManager.swift
+@@ -7,7 +7,12 @@ actor SefariaPackageManager: OfflineLibraryProviding, OfflineWorkProviding {
+     private let paths: SefariaOfflinePaths
+     private let updates: SefariaUpdateManager
+     private let bundles: SefariaBundleDownloadService
+-    private var activeInstall: Task<Void, Error>?
++    struct InstallOperation: Sendable {
++        let id: UUID
++        let task: Task<Void, Error>
++    }
++
++    private var activeInstall: InstallOperation?
+     private var didCleanupStaging = false
+ 
+     init(
+@@ -89,7 +94,7 @@ actor SefariaPackageManager: OfflineLibraryProviding, OfflineWorkProviding {
+         cleanupStagingIfNeeded()
+         guard activeInstall == nil else { throw LibraryBackendError.invalidResponse("an install is already running") }
+         let task = Task { try await performInstall(packageIDs: packageIDs, progress: progress) }
+-        activeInstall = task
++        activeInstall = .init(id: UUID(), task: task)
+         defer { activeInstall = nil }
+         try await withTaskCancellationHandler {
+             try await task.value
+@@ -106,7 +111,7 @@ actor SefariaPackageManager: OfflineLibraryProviding, OfflineWorkProviding {
+         cleanupStagingIfNeeded()
+         guard activeInstall == nil else { throw LibraryBackendError.invalidResponse("an install is already running") }
+         let task = Task { try await performWorkInstall(workKeys: workKeys, progress: progress) }
+-        activeInstall = task
++        activeInstall = .init(id: UUID(), task: task)
+         defer { activeInstall = nil }
+         try await withTaskCancellationHandler {
+             try await task.value
+@@ -123,7 +128,7 @@ actor SefariaPackageManager: OfflineLibraryProviding, OfflineWorkProviding {
+         try Task.checkCancellation()
+         guard activeInstall == nil else { throw LibraryBackendError.invalidResponse("an install is already running") }
+         let task = Task { try await updates.update(progress: progress) }
+-        activeInstall = task
++        activeInstall = .init(id: UUID(), task: task)
+         defer { activeInstall = nil }
+         try await withTaskCancellationHandler {
+             try await task.value
+@@ -132,8 +137,16 @@ actor SefariaPackageManager: OfflineLibraryProviding, OfflineWorkProviding {
+         }
+     }
+ 
++    func activeInstallID() -> UUID? { installOperation(matching: nil)?.id }
++
++    func installOperation(matching expected: UUID?) -> InstallOperation? {
++        guard let activeInstall, !activeInstall.task.isCancelled,
++              expected == nil || expected == activeInstall.id else { return nil }
++        return activeInstall
++    }
++
+     func cancelInstall() async {
+-        activeInstall?.cancel()
++        activeInstall?.task.cancel()
+         await updates.cancel()
+     }
+ 
+diff --git a/Source/UI/iOS/Managers/iOSNavigationManager.swift b/Source/UI/iOS/Managers/iOSNavigationManager.swift
+index 8c6fce7d..8a03e159 100644
+--- a/Source/UI/iOS/Managers/iOSNavigationManager.swift
++++ b/Source/UI/iOS/Managers/iOSNavigationManager.swift
+@@ -908,6 +908,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
+ 
+     func prepareTransition(from currentBackend: BackendID, to targetBackend: BackendID, token: UInt64) throws -> PreparedBackendTransition? {
+         let resolver = DefaultTargetBackendBookResolver.shared
++        var incomingSession: iOSReaderSession?
+         let transition = try BackendNavigationAdapter.shared.prepareTransition(
+             outgoingBackend: currentBackend,
+             outgoingSession: { [weak self] in
+@@ -991,8 +992,13 @@ class iOSNavigationManager: BackendSwitchParticipant {
+                         retainedBook: resolvedBook
+                     ))
+                 }
++                incomingSession = sanitized
+                 return staged
+             },
++            incomingSelection: {
++                (activeTabId: incomingSession?.activeTabId,
++                 modeRaw: incomingSession.map { String($0.selectedTabModeRaw) })
++            },
+             token: token
+         )
+         self.stagedTransition = transition
+@@ -1018,6 +1024,9 @@ class iOSNavigationManager: BackendSwitchParticipant {
+ 
+     func publishTransition(to targetBackend: BackendID, transition: PreparedBackendTransition?) {
+         let activeTransition = transition ?? self.stagedTransition
++        let restoredMode = activeTransition?.targetModeRaw.map { raw in
++            Int(raw).flatMap(AppMode.init(rawValue:)) ?? .viewer
++        }
+ 
+         if let activeTransition, !activeTransition.isCleanDestination, !activeTransition.stagedTabs.isEmpty {
+             // Priority B1 & B2: Atomically prepare all tabs from pre-resolved retained books
+@@ -1078,6 +1087,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
+             clearPendingBookIntegration()
+             alertMessage = nil
+             unifiedSearchSession.handleBackendChanged()
++            if let restoredMode { currentMode = restoredMode }
+             lastKnownBackendID = targetBackend
+             BackendNavigationAdapter.shared.commitTransition(incomingBackend: targetBackend)
+ 
+@@ -1102,6 +1112,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
+             clearPendingBookIntegration()
+             alertMessage = nil
+             unifiedSearchSession.handleBackendChanged()
++            if let restoredMode { currentMode = restoredMode }
+             lastKnownBackendID = targetBackend
+             BackendNavigationAdapter.shared.commitTransition(incomingBackend: targetBackend)
+ 
+diff --git a/Source/ZayitSearch/ZayitSearchDistribution.swift b/Source/ZayitSearch/ZayitSearchDistribution.swift
+index b91e64ba..c8f372e0 100644
+--- a/Source/ZayitSearch/ZayitSearchDistribution.swift
++++ b/Source/ZayitSearch/ZayitSearchDistribution.swift
+@@ -465,17 +465,29 @@ actor ZayitSearchArtifactService {
+     ) async throws {
+         try checkCancellation()
+         let storage = try ZayitSearchArtifactStorage()
++        let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
++        guard selection.url?.standardizedFileURL == databaseURL.standardizedFileURL else {
++            throw ZayitSearchDistributionError.incompatible("database selection changed before installation")
++        }
++        let databaseFile = try OtzariaCorpusFileIdentity(databaseURL)
++        let lexicalFile = try OtzariaCorpusFileIdentity(lexicalDatabaseURL)
++        func validateSource() throws {
++            try checkCancellation()
++            guard storage.profileID == OtzariaDataProfileRegistry.activeProfileID,
++                  selection == OtzariaDatabaseAccessController.shared.selectionObservation(),
++                  try OtzariaCorpusFileIdentity(databaseURL) == databaseFile,
++                  try OtzariaCorpusFileIdentity(lexicalDatabaseURL) == lexicalFile else {
++                throw ZayitSearchDistributionError.incompatible("installation source changed during preparation")
++            }
++        }
+         try storage.recoverInterruptedPublication()
+         let artifact = try await resolveArtifact(matching: databaseURL)
+-        try checkCancellation()
+-        guard storage.profileID == OtzariaDataProfileRegistry.activeProfileID else {
+-            throw CancellationError()
+-        }
++        try validateSource()
+         try validateLexicalDatabase(artifact.manifest, url: lexicalDatabaseURL)
+         try await stage(artifact, storage: storage, stagingURL: storage.installingIndex, progress: progress)
+         do {
+             try checkCancellation()
+-            try promote(storage: storage, manifest: artifact.manifest)
++            try promote(storage: storage, manifest: artifact.manifest, validateSource: validateSource)
+             progress(.ready(artifact.manifest))
+         } catch let error as ITorahStorageLock.AcquisitionError {
+             throw error
+@@ -744,12 +756,29 @@ private extension ZayitSearchArtifactService {
+             }
+             installationURL = databaseURL.deletingLastPathComponent().appendingPathComponent("seforim-installation.json")
+         } else {
+-            // Preserve the original external-folder contract. A canonical
+-            // managed installation, however, must never fall through on a
+-            // missing manifest merely because its byte count happens to match.
++            // External folders have no managed release manifest. Bind their
++            // original database bytes to the package instead of accepting size
++            // alone; a same-sized replacement must not inherit another DB's IDs.
+             guard let storage = try? OtzariaDatabaseStorage(),
+                   databaseURL.standardizedFileURL == storage.finalDatabaseURL.standardizedFileURL,
+-                  FileManager.default.fileExists(atPath: storage.installationManifestURL.path) else { return }
++                  FileManager.default.fileExists(atPath: storage.installationManifestURL.path) else {
++                guard selection.source == .externalBookmark,
++                      selection.url?.standardizedFileURL == databaseURL.standardizedFileURL else {
++                    throw ZayitSearchDistributionError.incompatible("external database selection changed")
++                }
++                let observed = try OtzariaCorpusFileIdentity(databaseURL)
++                let canonical = try digest(databaseURL)
++                try checkCancellation()
++                guard try OtzariaCorpusFileIdentity(databaseURL) == observed,
++                      selection == OtzariaDatabaseAccessController.shared.selectionObservation(),
++                      OtzariaDataProfileCompatibility.matchesActiveProfile(
++                        profileID: manifest.profileID, profileVersion: manifest.profileVersion
++                      ),
++                      canonical == manifest.requiredDatabase.canonicalSHA256.lowercased() else {
++                    throw ZayitSearchDistributionError.incompatible("external database identity changed or does not match the index")
++                }
++                return
++            }
+             installationURL = storage.installationManifestURL
+         }
+         let maximum = 1_048_576
+@@ -887,8 +916,12 @@ private extension ZayitSearchArtifactService {
+         try ZayitSearchArtifactValidation.validate(url, manifest: manifest)
+     }
+ 
+-    func promote(storage: ZayitSearchArtifactStorage, manifest: ZayitSearchArtifactManifest) throws {
++    func promote(
++        storage: ZayitSearchArtifactStorage, manifest: ZayitSearchArtifactManifest,
++        validateSource: () throws -> Void
++    ) throws {
+         try ITorahStorageLock.withLock(name: "zayit-search-mutation-\(storage.profileID)") {
++            try validateSource()
+             guard storage.profileID == OtzariaDataProfileRegistry.activeProfileID else {
+                 throw CancellationError()
+             }
