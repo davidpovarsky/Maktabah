@@ -1,0 +1,19 @@
+{
+  "source_release_api_sha256": "6d23e8b86f28379afd35fc1b92da3236cd6658b67f7c67b225e87bef18b41db5",
+  "plans": [
+    {
+      "release_id": 455390662,
+      "tag": "v40-20261123094345",
+      "manifest_sha256": "ab51577bad2f457e24ab5f28082ba830597951ab5738a39652dec821e1dff2e3",
+      "plan_sha256": "a145e1e574e427ac1b98c74d3a2b65b6ee555501e0a321a7445efdbd4e5be63a",
+      "mapping": "Independent metadata-to-original-DTO control; not original client parser execution"
+    },
+    {
+      "release_id": 470805587,
+      "tag": "v42-20261206004418",
+      "manifest_sha256": "b15251eb4bd7b3a23a92748a836393bca6385072030326ca73b483f923df1caa",
+      "plan_sha256": "b301f33dec36df67547cee1b52d94ac6e5d63b788eb3a7b70ee5121aa289899d",
+      "mapping": "Independent metadata-to-original-DTO control; not original client parser execution"
+    }
+  ]
+}

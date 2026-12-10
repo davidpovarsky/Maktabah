@@ -1,0 +1,202 @@
+{
+  "source_db": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/v42-20261206004418/seforim-schema7.db",
+  "db_sha256": "a4a5806e8812049072409442e0a6d9cad97e53036659bdd5ddbbaf02fe3059e9",
+  "bytes": 4623663104,
+  "mode": "uri-mode=ro-immutable=1-query_only",
+  "sqlite": "3.45.1",
+  "started_epoch": 1796915958.9556992,
+  "status": "ERROR",
+  "checks": [
+    {
+      "name": "quick_check",
+      "sql": "PRAGMA quick_check",
+      "rows": [
+        [
+          "ok"
+        ]
+      ],
+      "seconds": 231.134
+    },
+    {
+      "name": "schema_meta",
+      "sql": "SELECT key,value FROM schema_meta ORDER BY key",
+      "rows": [
+        [
+          "db_schema_version",
+          "7"
+        ],
+        [
+          "db_version",
+          "42"
+        ],
+        [
+          "otzaria.book_split.peri_megadim_oc.v1",
+          "{\"version\":1,\"source\":\"Sefaria\",\"sourceBookId\":3875,\"sourceTitle\":\"פרי מגדים על אורח חיים\",\"sourceLineCount\":23141,\"sourceLineIdsSha256\":\"055153616ca5d98032b6fda4d2c04090f96b956e054689de642625c5ccfac30f\",\"parts\":[{\"bookId\":3875,\"title\":\"פרי מגדים משבצות זהב על אורח חיים\",\"sourceStart\":0,\"lineCount\":9031,\"lineIdsSha256\":\"aedc3a327ba01438e2ace1613ce0308ca9c505c1e0b116b33e418c3d02da02f1\"},{\"bookId\":8576,\"title\":\"פרי מגדים אשל אברהם על אורח חיים\",\"sourceStart\":9031,\"lineCount\":14110,\"lineIdsSha256\":\"a4cc23120919839459656db4e1cecb51497a289af6b2c03a8fde2478a5f0638a\"}]}"
+        ],
+        [
+          "otzaria.generation_ids.v1",
+          "{\"ids\":{\"אחרונים\":1,\"גאונים\":6,\"חז\\\"ל\":3,\"מחברי זמננו\":4,\"ראשונים\":2,\"תורה שבכתב\":5},\"version\":1}"
+        ]
+      ],
+      "seconds": 0.001
+    },
+    {
+      "name": "count_book",
+      "sql": "SELECT count(*) FROM \"book\"",
+      "rows": [
+        [
+          8300
+        ]
+      ],
+      "seconds": 0.003
+    },
+    {
+      "name": "count_line",
+      "sql": "SELECT count(*) FROM \"line\"",
+      "rows": [
+        [
+          8002738
+        ]
+      ],
+      "seconds": 0.335
+    },
+    {
+      "name": "count_line_content",
+      "sql": "SELECT count(*) FROM \"line_content\"",
+      "rows": [
+        [
+          8002738
+        ]
+      ],
+      "seconds": 5.319
+    },
+    {
+      "name": "count_link",
+      "sql": "SELECT count(*) FROM \"link\"",
+      "rows": [
+        [
+          7063260
+        ]
+      ],
+      "seconds": 0.355
+    },
+    {
+      "name": "count_tocEntry",
+      "sql": "SELECT count(*) FROM \"tocEntry\"",
+      "rows": [
+        [
+          1694077
+        ]
+      ],
+      "seconds": 0.092
+    },
+    {
+      "name": "count_book_version",
+      "sql": "SELECT count(*) FROM \"book_version\"",
+      "rows": [
+        [
+          6734
+        ]
+      ],
+      "seconds": 0.001
+    },
+    {
+      "name": "count_version_line",
+      "sql": "SELECT count(*) FROM \"version_line\"",
+      "rows": [
+        [
+          1126611
+        ]
+      ],
+      "seconds": 0.056
+    },
+    {
+      "name": "count_line_note",
+      "sql": "SELECT count(*) FROM \"line_note\"",
+      "rows": [
+        [
+          314941
+        ]
+      ],
+      "seconds": 0.17
+    },
+    {
+      "name": "count_source",
+      "sql": "SELECT count(*) FROM \"source\"",
+      "rows": [
+        [
+          16
+        ]
+      ],
+      "seconds": 0.001
+    },
+    {
+      "name": "count_default_commentator",
+      "sql": "SELECT count(*) FROM \"default_commentator\"",
+      "rows": [
+        [
+          726
+        ]
+      ],
+      "seconds": 0.001
+    },
+    {
+      "name": "count_book_base_text",
+      "sql": "SELECT count(*) FROM \"book_base_text\"",
+      "rows": [
+        [
+          5437
+        ]
+      ],
+      "seconds": 0.004
+    },
+    {
+      "name": "count_link_range",
+      "sql": "SELECT count(*) FROM \"link_range\"",
+      "rows": [
+        [
+          1798866
+        ]
+      ],
+      "seconds": 0.087
+    },
+    {
+      "name": "count_link_coverage",
+      "sql": "SELECT count(*) FROM \"link_coverage\"",
+      "rows": [
+        [
+          1035466
+        ]
+      ],
+      "seconds": 0.053
+    },
+    {
+      "name": "book_content_versions",
+      "sql": "SELECT count(*),sum(CASE WHEN contentHash=0 THEN 1 ELSE 0 END),sum(totalLines),min(id),max(id) FROM book",
+      "rows": [
+        [
+          8300,
+          0,
+          8002738,
+          1,
+          8603
+        ]
+      ],
+      "seconds": 0.012
+    },
+    {
+      "name": "line_identity_gaps",
+      "sql": "SELECT count(*) FROM line l LEFT JOIN book b ON b.id=l.bookId WHERE b.id IS NULL",
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "seconds": 0.868
+    }
+  ],
+  "error": "interrupted",
+  "ended_epoch": 1796916198.9795556,
+  "unchanged_stat": true,
+  "wal_or_shm_created": false
+}

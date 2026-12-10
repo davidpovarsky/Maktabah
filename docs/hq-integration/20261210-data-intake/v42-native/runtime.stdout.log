@@ -1,0 +1,32 @@
+{
+  "current_release" : "v42-20261206004418",
+  "database_installs" : 0,
+  "downgrade_not_admitted" : true,
+  "forward_update" : true,
+  "full_quick_check_reexecuted" : false,
+  "input_boundary" : "Official live metadata mapped to original DTO; in-memory installation manifests only",
+  "localization_boundary" : "FAIL_IF_CALLED_UNUSED_UI_INITIALIZER",
+  "manifest_roundtrip_exact" : true,
+  "old_release" : "v40-20261123094345",
+  "release_client_network_or_parser_executed" : false,
+  "same_release_not_update" : true,
+  "schema" : {
+    "alternateTOC" : true,
+    "books" : 8300,
+    "contentHash" : true,
+    "databaseVersion" : "42",
+    "diagnostics" : [
+
+    ],
+    "queryOnly" : true,
+    "ranges" : true,
+    "schemaVersion" : "7",
+    "splitContent" : true,
+    "sqliteReadOnly" : true,
+    "versions" : true
+  },
+  "scope" : "ORIGINAL_SCHEMA_PROFILE_AND_UPDATE_MODEL_ADMISSION",
+  "status" : "PASS",
+  "user_data_opened" : false,
+  "wrong_profile_rejected" : true
+}

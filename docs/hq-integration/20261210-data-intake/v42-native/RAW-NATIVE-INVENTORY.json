@@ -1,0 +1,112 @@
+{
+  "files": [
+    {
+      "path": "PLAN-SOURCE-BINDING.json",
+      "bytes": 845,
+      "sha256": "094cf97abbb255be0a81d09b02484276b4fc249fc7bb68af4666161922d0f8c5"
+    },
+    {
+      "path": "ProductionDataAdmission",
+      "bytes": 674000,
+      "sha256": "1c42739d117f3020c7a54ae83abe8683a356ae118de7160cd41f233f02e4d861"
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 7915,
+      "sha256": "7975779ffa8f08aec9383547f5df34548271bc99dbad64e96915a8ae9a6ca817"
+    },
+    {
+      "path": "SQLite3/module.modulemap",
+      "bytes": 84,
+      "sha256": "4a598a07687311d35727280b02d935cce65e86ebed1d2502f1ef0b2d5d19ddc2"
+    },
+    {
+      "path": "compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "inputs/OtzariaDataProfile.swift",
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    {
+      "path": "inputs/OtzariaDataProfileRegistry.swift",
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    {
+      "path": "inputs/OtzariaDatabaseDownloadModels.swift",
+      "bytes": 17491,
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+    },
+    {
+      "path": "inputs/OtzariaLibraryUpdatePolicy.swift",
+      "bytes": 4136,
+      "sha256": "70ae95a11fe93a1c87c1c732822e864f9b07895c3fb39873074eb6e723b8c11d"
+    },
+    {
+      "path": "inputs/OtzariaSQLiteConnection.swift",
+      "bytes": 2549,
+      "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978"
+    },
+    {
+      "path": "inputs/OtzariaSQLiteError.swift",
+      "bytes": 1363,
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad"
+    },
+    {
+      "path": "inputs/OtzariaSQLiteStatement.swift",
+      "bytes": 3082,
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d"
+    },
+    {
+      "path": "inputs/OtzariaSchema.swift",
+      "bytes": 8815,
+      "sha256": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d"
+    },
+    {
+      "path": "inputs/ProductionDataAdmission.swift",
+      "bytes": 6843,
+      "sha256": "4228cac54110386312d279befada2c3358321a4a7b0511c14700b54f8ce964fe"
+    },
+    {
+      "path": "runtime.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "runtime.stdout.log",
+      "bytes": 977,
+      "sha256": "b4e0939a4790c6494fc93997be8c04de083cdae0d70c76b9a4a2655875208079"
+    },
+    {
+      "path": "v40-20261123094345-manifest.json",
+      "bytes": 589,
+      "sha256": "ab51577bad2f457e24ab5f28082ba830597951ab5738a39652dec821e1dff2e3"
+    },
+    {
+      "path": "v40-20261123094345-plan.json",
+      "bytes": 1789,
+      "sha256": "a145e1e574e427ac1b98c74d3a2b65b6ee555501e0a321a7445efdbd4e5be63a"
+    },
+    {
+      "path": "v42-20261206004418-manifest.json",
+      "bytes": 589,
+      "sha256": "b15251eb4bd7b3a23a92748a836393bca6385072030326ca73b483f923df1caa"
+    },
+    {
+      "path": "v42-20261206004418-plan.json",
+      "bytes": 1789,
+      "sha256": "b301f33dec36df67547cee1b52d94ac6e5d63b788eb3a7b70ee5121aa289899d"
+    }
+  ],
+  "source_ref": "8bed18765232659243ca5702e4396b17653b85b6",
+  "native_job": "job_90f566002bf2",
+  "excluded": "reproducible module-cache; actual binaries and all input files preserved"
+}

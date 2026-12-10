@@ -1,0 +1,25 @@
+{
+  "baseline": "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+  "branch_before": "07905c391e3947a75cea95f88c79cfb474bdf3b9",
+  "upstream_live_head": "4203de5fd77beb119e5826e039be1a61325f7be0",
+  "upstream_merge_base": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+  "source_task": "1220539610434045",
+  "files": [
+    {
+      "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift",
+      "ownership": "UPSTREAM_OWNED_WITH_PRIOR_SAFETY_HOOKS",
+      "planned_edit": "Adopt exact original ab852 SQLite value binding and error propagation fix",
+      "alternative": "Separate importer would duplicate original private binding and transactional boundary",
+      "verification": "Original native13 cases; exact inputs joined, no replay"
+    },
+    {
+      "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift",
+      "ownership": "UPSTREAM_OWNED_WITH_PRIOR_SAFETY_HOOKS",
+      "planned_edit": "Adopt ab852 completion/caller checks plus dependent a4c3 original compressed text validation",
+      "alternative": "Existing private failure boundary must throw through original transaction",
+      "verification": "Original native13+8 separate scoped evidence, no full provider acceptance"
+    }
+  ],
+  "upstream_legacy_debt_match": "No exact BookUpdate/Updater entry; existing unrelated safety/context/WAL hooks retained",
+  "release_candidate_changed": false
+}
