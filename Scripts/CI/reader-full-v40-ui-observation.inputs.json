@@ -1,5 +1,5 @@
 {
-  "application_source_sha": "e2b166480e02ede1d380209d7462e09ddeac6c5e",
+  "application_source_sha": "29c3c7f0a2d6d5e604ffb8f2949d84f165a9ae5f",
   "application_trees": {
     "Maktabah-iOSUITests": "824125e27fd4ca21c98ab00105b67331b87e27e6",
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
@@ -372,7 +372,7 @@
     "Scripts/CI/hanlin-application-source.inputs.json": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
     "Scripts/CI/hanlin_application_source.py": "b69f3515e4ef47e9e83294d9e83f571cb9e1f60b9d9f69d83298f0a05c29f0a0",
     "Scripts/CI/hq-original-editor-distribution.py": "18fd17f97c9e9b8a60628a2431755299a45c79441e623834b364434b879f91fe",
-    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "5dddfcdb36e2972a1e82bd9c66137f5a6edfcd7af4205a3df19d27c8db6044e5",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "e4233059e3f9d93f111a79f78ea2f98ff299c38cbf9c01a3754550054d684288",
     "Scripts/CI/hq-stage2-focused-apple.py": "d0536a82db09d84ab3f4b39d6b555073cf2a1fa9d8901e8a2d545e4ce76d091f",
     "Scripts/CI/library-morph-focused-native.inputs.json": "2e61c9a97a7cb3862fdf1c716575541d322b3ca0d0dbe381da43f32ca4071e4d",
     "Scripts/CI/library-morph-focused-native.py": "13d9c4dbb24591b6406e6a3da5c0d619c5785c726d894182383d899ce9373fc3",
@@ -477,7 +477,7 @@
     "Scripts/CI/system-extension-native-lock.rb": "3c4bfd029fb8ea4312f1eff573f2aae1ce41da3f9ae2ea07eaa8967fad91f3fe",
     "Scripts/CI/system-phase-workflow-deadline.py": "13d68e5b95c02ff4abcccaa18a9ffe6a9ce6b08c82ea0880dd823a8ad40a7e7e",
     "Scripts/CI/test-runtime27-local-release.py": "99a5575a68c6ff8248aad477d3431d07a8e6205d266298a42b7772e500315a5a",
-    "Scripts/CI/test_react_header_projection.py": "16d824b316ff55ca4190905887131bbd81a55c69483c5c58262c95262fc59157",
+    "Scripts/CI/test_react_header_projection.py": "a71fba5329e732e76278194c84afd23542dc5e685fc0e62ab118600f6c0291d2",
     "Scripts/CI/verify-faithful-xctest.py": "6a955fea0df8bb0b98ec140dc09c209608497dee7a6d83a5cfacd74bfb8298b7",
     "Scripts/CI/verify-hosted-native-xctest.py": "e8c7fbc5180058fc31f5e99c6b47a015bdea6b2d102aa0392145c6a49ed14c97",
     "Scripts/CI/verify-otzaria-xcode-project.py": "3039ab68ed9ac0bba10d0d8e8f6f8f550920c94c4c5a68a2f9de33fdc4352d65",

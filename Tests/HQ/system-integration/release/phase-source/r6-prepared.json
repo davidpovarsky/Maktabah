@@ -1,5 +1,5 @@
 {
-  "application_source_sha": "e2b166480e02ede1d380209d7462e09ddeac6c5e",
+  "application_source_sha": "29c3c7f0a2d6d5e604ffb8f2949d84f165a9ae5f",
   "application_trees": {
     "Maktabah-iOSUITests": "824125e27fd4ca21c98ab00105b67331b87e27e6",
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
@@ -7,7 +7,7 @@
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "complete_product_delta_count": 652,
-  "manifest_sha256": "e9606b6ac982c9b352d9620ed2ce82b23819ce80a742066abc3c14d5350ad785",
+  "manifest_sha256": "ca266595efbb2bab106b44e57f9d4722401c1ff241f74c9d8b653dd00e26af5f",
   "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
   "native_ui_executed": 0,
   "phase": "R6",
@@ -16,17 +16,17 @@
       "added_provenance_inputs": [],
       "bytes": 61168,
       "execution_input_count": 270,
-      "sha256": "495eb3183f8b27b2faecbc284197a4e7de03d9cc21206b7ec3ce4cb63964d62b"
+      "sha256": "d9c7b9071c9f9439a57f94aca55b117eb1ed9151a0f72c04a1e829c9a1b3084f"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
       "bytes": 65614,
       "execution_input_count": 292,
-      "sha256": "e1bdaf22ece8a64145c0c5dec1d7fb98b7fbd322ca1015eb53716565c39ebf08"
+      "sha256": "a03c3e654b0c713cd68512d45c0ef36bb78686393c0423672d1a5ec16599c7f3"
     }
   },
   "review": {
-    "application_source_sha": "e2b166480e02ede1d380209d7462e09ddeac6c5e",
+    "application_source_sha": "29c3c7f0a2d6d5e604ffb8f2949d84f165a9ae5f",
     "application_trees": {
       "Maktabah-iOSUITests": "824125e27fd4ca21c98ab00105b67331b87e27e6",
       "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
@@ -36,10 +36,7 @@
     "build_input_updates": {},
     "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
     "new_components": {
-      "pro03_miniapps_retained_files_20261210": "100facf6143025b99338c944b8f0b04cd0cbe0f5",
-      "pro03_notebook_acknowledgement_20261210": "4c69c0844f827b717cc24d7426188de22f880037",
-      "pro03_quick_editor_unlock_20261210": "7f2c78912c058fa52cd60f8100d7b9eedf166f43",
-      "reviewed_release_react_projection_6cae84ff": "9cdbaa120c329b883946936ec40d21c0c7a7c3d4"
+      "reviewed_device_preflight_projection_6cae84ff": "29c3c7f0a2d6d5e604ffb8f2949d84f165a9ae5f"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -93,7 +90,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "afdf904dbecd103443f2c3c86c344f6dc83b04945d114fd08c95a21cb0d6283d",
+    "previous_manifest_sha256": "e9606b6ac982c9b352d9620ed2ce82b23819ce80a742066abc3c14d5350ad785",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -292,70 +289,9 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Root independently reviewed exact Release projection repair9cdbaa and original PRO03 PR127/128/129. Only three product files change: per-request MiniApps retained-file deduplication, Notebook saved acknowledgement retry freshness and original editor stale-window unlock fence. Full73path review retains original test defaults, SDK/project/owner/source/native selection contracts unchanged. All original component source objects preserved verbatim with merge ancestry; no native runtime, UI, signing or Apple acceptance is claimed.",
+    "project_review_scope": "Root independently reviewed the necessary original signed-device preflight projection binding at29c3. Exact original19 xcodebuild argument lines, workflow outside this preflight build block, current Archive11, all27 original control method bytes and the existing authenticated projection helper are unchanged. The same28 original controls yield baseline27PASS/1actual-wiringFAIL and corrected28PASS. No Source, Vendor, project, native tests, SDK pin, signing identity or acceptance predicates change. Actual device settings/compiler/signature acceptance remains required and is not claimed.",
     "reviewed_native_test_delta": [],
-    "reviewed_product_delta": [
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 70910,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "1dbbf1e56781df0e90833f3c22d9073d8db437ae",
-          "sha256": "a4548773f094c1816078815c2b0903c40e46c52265b76896eef98590189d0289"
-        },
-        "before": {
-          "bytes": 70671,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "8c8324b4c13a1de36c6f143ed7995302fbb05609",
-          "sha256": "e18390a7597def1243fdcca3340d9c3ed3119694f80615aa50cc1c7e77db97a3"
-        },
-        "component": "pro03_quick_editor_unlock_20261210",
-        "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
-        "reason": "Exact independently reviewed original PRO03 component; source-only proof, full original native acceptance remains required."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 28025,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "9f0a927439afc7afc6c0774a54fe4a8784fc8d9d",
-          "sha256": "9c04f43d48501ca97828f102c6c82325d0a20ad02e80b022a4960c856979889e"
-        },
-        "before": {
-          "bytes": 27011,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "b72db690f9b1c376b05e7a16c3aa4ccc22a750bf",
-          "sha256": "c44f1720b65426e48e4b4ef23c0207a0c7edd63677727fc6c3aad8d21203ce85"
-        },
-        "component": "pro03_notebook_acknowledgement_20261210",
-        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationStorage.swift",
-        "reason": "Exact independently reviewed original PRO03 component; source-only proof, full original native acceptance remains required."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 16144,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ebdf727497ec083e86b0b56e38e4a5917245b034",
-          "sha256": "e0c374842075e327c05b9c9a87aa887fd60fc9a1d93cbbede46b5739903cbc37"
-        },
-        "before": {
-          "bytes": 15764,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e6d33067017b621112aaed49ac79970bef1c6a5b",
-          "sha256": "4dfd0c6243e8ed665706fc8545d552387f2f629a8e34def99181a3399438585d"
-        },
-        "component": "pro03_miniapps_retained_files_20261210",
-        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift",
-        "reason": "Exact independently reviewed original PRO03 component; source-only proof, full original native acceptance remains required."
-      }
-    ],
+    "reviewed_product_delta": [],
     "reviewed_vendor_source": {
       "manifest": "Scripts/CI/reviewed-current-native15-vendor.inputs.json",
       "sha256": "3c919a8bbe465a78fd8cdd930ad9cd08d5018d8f513915ac915a222eb5025885"
@@ -363,7 +299,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "68deb3ba1e043c2ba63103321a63d75146aeb2a3207e5df121fff0eb170b652d",
+  "separate_review_sha256": "d6ede1597fc2c351445fb6a0a660d94517e0882320bf9fbfd4266b175eb576fc",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }

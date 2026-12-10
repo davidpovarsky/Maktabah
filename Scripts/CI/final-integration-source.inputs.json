@@ -267,6 +267,7 @@
     "resume_next_20261206_dc8d72b013f2": "dc8d72b013f2205c5438eaa526620f00f16eb26e",
     "resume_next_20261206_e1154ab20c71": "e1154ab20c717fd6cc435880330c45c0fb6deb4d",
     "resume_next_20261206_e8d2d2e4e9f3": "e8d2d2e4e9f34ba407125e6626b6d7ed7ef643e0",
+    "reviewed_device_preflight_projection_6cae84ff": "29c3c7f0a2d6d5e604ffb8f2949d84f165a9ae5f",
     "reviewed_explicit_react_pcm_6cae84ff": "ff95e75b8b339cc4a86b21af67771416b76b94cb",
     "reviewed_expo_actual_evidence_66505ff9": "aa525e40036e26a4008c51b3a7ca55f1a1dce55c",
     "reviewed_expo_intake_order_66505ff9": "46854b272de63b49f99085e9bc994063009ea676",
@@ -339,7 +340,7 @@
     "wave3_retained_user_integration_29a": "29a731e273f9a757c743c49e182fece0e8047d46",
     "wave3_system_intent_localization": "9090271b6ccd132e0e3a39951c48e758e58a57cc"
   },
-  "application_source_sha": "e2b166480e02ede1d380209d7462e09ddeac6c5e",
+  "application_source_sha": "29c3c7f0a2d6d5e604ffb8f2949d84f165a9ae5f",
   "application_trees": {
     "Maktabah-iOSUITests": "824125e27fd4ca21c98ab00105b67331b87e27e6",
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
@@ -358,18 +359,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "3b740b0119417c58c28b5c757a85f72fc6aeec72",
+    "application_source_sha": "e2b166480e02ede1d380209d7462e09ddeac6c5e",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 628070,
+      "bytes": 630765,
       "kind": "blob",
       "mode": "100644",
-      "object": "05f30705fa5d9dbaa9c251a296a14dbc2fa1d2e5",
-      "sha256": "afdf904dbecd103443f2c3c86c344f6dc83b04945d114fd08c95a21cb0d6283d"
+      "object": "031cca36b373efc0af1fe1b70e303ea78bc557e2",
+      "sha256": "e9606b6ac982c9b352d9620ed2ce82b23819ce80a742066abc3c14d5350ad785"
     },
-    "manifest_source": "e2b166480e02ede1d380209d7462e09ddeac6c5e",
+    "manifest_source": "29c3c7f0a2d6d5e604ffb8f2949d84f165a9ae5f",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "afdf904dbecd103443f2c3c86c344f6dc83b04945d114fd08c95a21cb0d6283d"
+    "sha256": "e9606b6ac982c9b352d9620ed2ce82b23819ce80a742066abc3c14d5350ad785"
   },
   "product_delta": [
     {
@@ -8077,6 +8078,13 @@
           "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
           "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
         },
+        "reviewed_device_preflight_projection_6cae84ff": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
         "reviewed_explicit_react_pcm_6cae84ff": {
           "bytes": 1580,
           "kind": "blob",
@@ -11995,6 +12003,13 @@
           "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
         },
         "resume_next_20261206_e8d2d2e4e9f3": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "reviewed_device_preflight_projection_6cae84ff": {
           "bytes": 9146,
           "kind": "blob",
           "mode": "100644",
