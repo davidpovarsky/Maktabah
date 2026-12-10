@@ -1,0 +1,1 @@
+ObjC.import("Foundation"); function run(argv) { var error = Ref(); var ok = $.NSFileManager.defaultManager.copyItemAtPathToPathError($(argv[0]), $(argv[1]), error); if (!ok) throw Error(ObjC.unwrap(error[0].localizedDescription)); return "FOUNDATION_COPY_PASS"; }

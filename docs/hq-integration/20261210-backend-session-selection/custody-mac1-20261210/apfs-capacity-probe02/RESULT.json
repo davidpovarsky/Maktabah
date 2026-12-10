@@ -1,0 +1,103 @@
+{
+  "started_at": 1796923768.9490292,
+  "scope": "Tiny owned filesystem capacity/identity probe only; not the original corpus publication gate, no build or app execution",
+  "files": {
+    "source-initial": {
+      "path": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/source.bin",
+      "bytes": 1048576,
+      "device": 16777232,
+      "inode": 144028325,
+      "nlink": 1,
+      "blocks": 2048,
+      "sha256": "631b84027d6b9e52b539c4e8373622d23032dfadc64d60af87339c9037e4f769"
+    },
+    "clone-initial": {
+      "path": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/clonefile.bin",
+      "bytes": 1048576,
+      "device": 16777232,
+      "inode": 144028326,
+      "nlink": 1,
+      "blocks": 2048,
+      "sha256": "631b84027d6b9e52b539c4e8373622d23032dfadc64d60af87339c9037e4f769"
+    },
+    "foundation-initial": {
+      "path": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/foundation-copy.bin",
+      "bytes": 1048576,
+      "device": 16777232,
+      "inode": 144028328,
+      "nlink": 1,
+      "blocks": 2048,
+      "sha256": "631b84027d6b9e52b539c4e8373622d23032dfadc64d60af87339c9037e4f769"
+    },
+    "directory-original": {
+      "path": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/index-original/nested/index.bin",
+      "bytes": 65536,
+      "device": 16777232,
+      "inode": 144028335,
+      "nlink": 1,
+      "blocks": 128,
+      "sha256": "9ce267663a0fed025ba2eb83802c945c939a7d30e2bac57437cee708196d0307"
+    },
+    "directory-copy": {
+      "path": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/index-copy/nested/index.bin",
+      "bytes": 65536,
+      "device": 16777232,
+      "inode": 144028339,
+      "nlink": 1,
+      "blocks": 128,
+      "sha256": "9ce267663a0fed025ba2eb83802c945c939a7d30e2bac57437cee708196d0307"
+    }
+  },
+  "checks": {
+    "three_distinct_inodes": true,
+    "same_apfs_device": true,
+    "not_hardlinks": true,
+    "original_bytes_equal": true,
+    "clone_write_leaves_other_files": true,
+    "foundation_write_leaves_source": true,
+    "source_write_leaves_both_copies": true,
+    "directory_distinct_inodes": true,
+    "directory_equal_bytes": true,
+    "directory_not_hardlinks": true,
+    "directory_write_isolation": true
+  },
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/osascript",
+        "-l",
+        "JavaScript",
+        "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/foundation-copy.js",
+        "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/source.bin",
+        "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/foundation-copy.bin"
+      ],
+      "rc": 0
+    },
+    {
+      "argv": [
+        "/usr/bin/osascript",
+        "-l",
+        "JavaScript",
+        "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/foundation-copy.js",
+        "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/index-original",
+        "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/index-copy"
+      ],
+      "rc": 0
+    }
+  ],
+  "filesystem": {
+    "FilesystemType": "apfs",
+    "FilesystemName": "APFS",
+    "DeviceIdentifier": "disk3s5",
+    "VolumeUUID": "982D5271-FA16-4D1E-8A26-325FA94B495E",
+    "MountPoint": "/System/Volumes/Data",
+    "APFSContainerFree": 14679162880,
+    "VolumeFreeSpace": null
+  },
+  "clonefile_returncode": 0,
+  "clonefile_errno": 0,
+  "final_free_bytes": 14677966848,
+  "owned_logical_bytes": 3282001,
+  "status": "PASS_FILESYSTEM_ONLY",
+  "finished_at": 1796923769.270263
+}

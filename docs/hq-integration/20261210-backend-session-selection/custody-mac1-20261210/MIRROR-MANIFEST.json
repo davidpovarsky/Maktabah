@@ -1,0 +1,167 @@
+{
+  "source_root": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody",
+  "files": [
+    {
+      "path": "ADMISSION.json",
+      "bytes": 767,
+      "sha256": "80f51ca7cabbfc8f31c593a5e9c1a175fb2bb0768a4df4d2c0d170aa443b1b31",
+      "mode": 420
+    },
+    {
+      "path": "PROGRESS.json",
+      "bytes": 1904,
+      "sha256": "9316672bf6cf9d67e06e3d0f19a69be8ebc74cb93660e1ed504b913af3b54433",
+      "mode": 420
+    },
+    {
+      "path": "RESULT.json",
+      "bytes": 2400,
+      "sha256": "b90c71e479bd72d6d9add1e14f9d0ce3bde4a947061b8adf334d4cb76f7f9aa2",
+      "mode": 420
+    },
+    {
+      "path": "apfs-capacity-probe/diskutil.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "apfs-capacity-probe/diskutil.stdout.plist",
+      "bytes": 398,
+      "sha256": "77a9120d2368ca166e0ba76e7de427416529abfacff0d277486cee2f1e15fc75",
+      "mode": 420
+    },
+    {
+      "path": "apfs-capacity-probe02/RESULT.json",
+      "bytes": 3709,
+      "sha256": "9b38150a93c4f654ee316d3762c88228c80b7bd8a158357142f7c2872a972154",
+      "mode": 420
+    },
+    {
+      "path": "apfs-capacity-probe02/df.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "apfs-capacity-probe02/df.stdout",
+      "bytes": 140,
+      "sha256": "f762c912ceacf04d87c590eab922f26056bc62da6c0044bed8f0ff15f29e4c11",
+      "mode": 420
+    },
+    {
+      "path": "apfs-capacity-probe02/directory-copy.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "apfs-capacity-probe02/directory-copy.stdout",
+      "bytes": 21,
+      "sha256": "edd1a413c9af28c9804162f584a0249516a72d8cc6eda46d176d21fc769a79ed",
+      "mode": 420
+    },
+    {
+      "path": "apfs-capacity-probe02/diskutil.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "apfs-capacity-probe02/diskutil.stdout.plist",
+      "bytes": 4722,
+      "sha256": "cebe2f6817aa1c89cfc61ed9250ffe941a90a43180373e6c2efd1a406840bd3b",
+      "mode": 420
+    },
+    {
+      "path": "apfs-capacity-probe02/file-copy.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "apfs-capacity-probe02/file-copy.stdout",
+      "bytes": 21,
+      "sha256": "edd1a413c9af28c9804162f584a0249516a72d8cc6eda46d176d21fc769a79ed",
+      "mode": 420
+    },
+    {
+      "path": "apfs-capacity-probe02/foundation-copy.js",
+      "bytes": 263,
+      "sha256": "0298e25bf002bb6df26f7e381eaadc955e177ba2272360ece747409147675379",
+      "mode": 420
+    },
+    {
+      "path": "apfs-capacity-probe02/index-copy/meta.json",
+      "bytes": 17,
+      "sha256": "218589323cbe80b7ed077e3ee36f1663e7cb5f8f4e4ad02c938ad8a5c2c5a6b9",
+      "mode": 420
+    },
+    {
+      "path": "apfs-capacity-probe02/index-original/meta.json",
+      "bytes": 17,
+      "sha256": "218589323cbe80b7ed077e3ee36f1663e7cb5f8f4e4ad02c938ad8a5c2c5a6b9",
+      "mode": 420
+    },
+    {
+      "path": "attempt02/PROGRESS.json",
+      "bytes": 1804,
+      "sha256": "c2e9c035d0557e637e633fdc6a0fe87c9e0b0a1cd652a2040c938a4ada173ac7",
+      "mode": 420
+    },
+    {
+      "path": "attempt02/RESULT.json",
+      "bytes": 3067,
+      "sha256": "4c919f906625dae75c096efab74a0ab518ae0735d6e58c22580f5d2fa686d456",
+      "mode": 420
+    },
+    {
+      "path": "attempt02/get.stderr",
+      "bytes": 263,
+      "sha256": "3787f7a2c1bca077edefb810b9846652bb8adf9011bc3f0c49b62c3298425415",
+      "mode": 420
+    },
+    {
+      "path": "attempt02/get.stdout",
+      "bytes": 514,
+      "sha256": "b8ac96c0a9e636ea44c280b5d2246278fa21bdfe028c1f51b2b319e6abd52ad3",
+      "mode": 420
+    },
+    {
+      "path": "attempt02/put.stderr",
+      "bytes": 526,
+      "sha256": "4b19791214d4d95b10ecb5de730ab3c96de84cfe100fed8a608542b92ca53b04",
+      "mode": 420
+    },
+    {
+      "path": "attempt02/put.stdout",
+      "bytes": 514,
+      "sha256": "5a34ed555dcc2ee45ed63ed6aa10bd3944ec87288b3adb4172d5bbabe049c10a",
+      "mode": 420
+    },
+    {
+      "path": "encrypted-put.stderr",
+      "bytes": 2267,
+      "sha256": "530b072b44b4c55dc49f66c2b1dbcdaa2122eb5ac70a59619e812cc8e2d1e8cb",
+      "mode": 420
+    },
+    {
+      "path": "encrypted-put.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "ssh-pull.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    },
+    {
+      "path": "ssh-pull.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": 420
+    }
+  ]
+}
