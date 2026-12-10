@@ -1,0 +1,13 @@
+{
+  "created_at": 1796918179.4435582,
+  "duration_s": 49.32,
+  "exit_code": 0,
+  "finished_at": "2026-12-10T15:56:23.828565+00:00",
+  "host": "host_d9371d7904a92eba",
+  "job_id": "job_20ba5a0cdf06",
+  "schema": "otz.qa.oracle-executor-terminal.v1",
+  "source": "Actual SentinelX notifications_get for owned job_20ba5a0cdf06 after completion; not reexecution",
+  "started_at": null,
+  "status": "succeeded",
+  "stdout": "{\"status\": \"PASS_INDEPENDENT_CURRENT_V42_TEXT_GRAPH_AND_MULTIPLICITY\", \"result\": {\"path\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/qa/docs/hq-qa/20261210-group-b/study-v42-oracle01/RESULT.json\", \"bytes\": 11059, \"sha256\": \"47bcf2cc5bdf1f16780075a9df0807ca152b9f8b03a2c8db40158117d299817d\"}, \"targets\": [{\"bookID\": 107, \"complete_relationships\": 100, \"anchored_occurrences\": 104, \"unique_hydrated_targets\": 101, \"normalized_target_occurrences\": 102, \"complete_source_lines\": 7, \"metadata_content_reads\": 0}, {\"bookID\": 6, \"complete_relationships\": 503, \"anchored_occurrences\": 567, \"unique_hydrated_targets\": 461, \"normalized_target_occurrences\": 505, \"complete_source_lines\": 28, \"metadata_content_reads\": 0}, {\"bookID\": 1, \"complete_relationships\": 2039, \"anchored_occurrences\": 2218, \"unique_hydrated_targets\": 1993, \"normalized_target_occurrences\": 2140, \"complete_source_lines\": 31, \"metadata_content_reads\": 0}], \"error\": null}"
+}
