@@ -465,17 +465,29 @@ actor ZayitSearchArtifactService {
     ) async throws {
         try checkCancellation()
         let storage = try ZayitSearchArtifactStorage()
+        let selection = OtzariaDatabaseAccessController.shared.selectionObservation()
+        guard selection.url?.standardizedFileURL == databaseURL.standardizedFileURL else {
+            throw ZayitSearchDistributionError.incompatible("database selection changed before installation")
+        }
+        let databaseFile = try OtzariaCorpusFileIdentity(databaseURL)
+        let lexicalFile = try OtzariaCorpusFileIdentity(lexicalDatabaseURL)
+        func validateSource() throws {
+            try checkCancellation()
+            guard storage.profileID == OtzariaDataProfileRegistry.activeProfileID,
+                  selection == OtzariaDatabaseAccessController.shared.selectionObservation(),
+                  try OtzariaCorpusFileIdentity(databaseURL) == databaseFile,
+                  try OtzariaCorpusFileIdentity(lexicalDatabaseURL) == lexicalFile else {
+                throw ZayitSearchDistributionError.incompatible("installation source changed during preparation")
+            }
+        }
         try storage.recoverInterruptedPublication()
         let artifact = try await resolveArtifact(matching: databaseURL)
-        try checkCancellation()
-        guard storage.profileID == OtzariaDataProfileRegistry.activeProfileID else {
-            throw CancellationError()
-        }
+        try validateSource()
         try validateLexicalDatabase(artifact.manifest, url: lexicalDatabaseURL)
         try await stage(artifact, storage: storage, stagingURL: storage.installingIndex, progress: progress)
         do {
             try checkCancellation()
-            try promote(storage: storage, manifest: artifact.manifest)
+            try promote(storage: storage, manifest: artifact.manifest, validateSource: validateSource)
             progress(.ready(artifact.manifest))
         } catch let error as ITorahStorageLock.AcquisitionError {
             throw error
@@ -744,12 +756,29 @@ private extension ZayitSearchArtifactService {
             }
             installationURL = databaseURL.deletingLastPathComponent().appendingPathComponent("seforim-installation.json")
         } else {
-            // Preserve the original external-folder contract. A canonical
-            // managed installation, however, must never fall through on a
-            // missing manifest merely because its byte count happens to match.
+            // External folders have no managed release manifest. Bind their
+            // original database bytes to the package instead of accepting size
+            // alone; a same-sized replacement must not inherit another DB's IDs.
             guard let storage = try? OtzariaDatabaseStorage(),
                   databaseURL.standardizedFileURL == storage.finalDatabaseURL.standardizedFileURL,
-                  FileManager.default.fileExists(atPath: storage.installationManifestURL.path) else { return }
+                  FileManager.default.fileExists(atPath: storage.installationManifestURL.path) else {
+                guard selection.source == .externalBookmark,
+                      selection.url?.standardizedFileURL == databaseURL.standardizedFileURL else {
+                    throw ZayitSearchDistributionError.incompatible("external database selection changed")
+                }
+                let observed = try OtzariaCorpusFileIdentity(databaseURL)
+                let canonical = try digest(databaseURL)
+                try checkCancellation()
+                guard try OtzariaCorpusFileIdentity(databaseURL) == observed,
+                      selection == OtzariaDatabaseAccessController.shared.selectionObservation(),
+                      OtzariaDataProfileCompatibility.matchesActiveProfile(
+                        profileID: manifest.profileID, profileVersion: manifest.profileVersion
+                      ),
+                      canonical == manifest.requiredDatabase.canonicalSHA256.lowercased() else {
+                    throw ZayitSearchDistributionError.incompatible("external database identity changed or does not match the index")
+                }
+                return
+            }
             installationURL = storage.installationManifestURL
         }
         let maximum = 1_048_576
@@ -887,8 +916,12 @@ private extension ZayitSearchArtifactService {
         try ZayitSearchArtifactValidation.validate(url, manifest: manifest)
     }
 
-    func promote(storage: ZayitSearchArtifactStorage, manifest: ZayitSearchArtifactManifest) throws {
+    func promote(
+        storage: ZayitSearchArtifactStorage, manifest: ZayitSearchArtifactManifest,
+        validateSource: () throws -> Void
+    ) throws {
         try ITorahStorageLock.withLock(name: "zayit-search-mutation-\(storage.profileID)") {
+            try validateSource()
             guard storage.profileID == OtzariaDataProfileRegistry.activeProfileID else {
                 throw CancellationError()
             }

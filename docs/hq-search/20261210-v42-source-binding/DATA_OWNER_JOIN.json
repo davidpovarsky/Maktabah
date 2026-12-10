@@ -1,0 +1,23 @@
+{
+  "scope": "Retained original Data-owner reports, not Search reruns. Initial aggregate reports ERROR after quick_check/counts passed due to deadline in remaining query; continuation retains that failure and completes only remaining checks.",
+  "reports": [
+    {
+      "source_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-readonly-20261210/RESULT.json",
+      "file": "DATA_READONLY_ORIGINAL.json",
+      "sha256": "b79109aa0912724209a581ef09f71d9bb64583ebb04fbc85eac86fbfeddc780b",
+      "bytes": 4864
+    },
+    {
+      "source_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-readonly-20261210/RESULT-followup.json",
+      "file": "DATA_READONLY_FOLLOWUP.json",
+      "sha256": "3bb76a7c696cd17ef5dff6f8310e0fc517bbc8d08c4cbf99c89908c054945c12",
+      "bytes": 1808
+    },
+    {
+      "source_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/RESULT.json",
+      "file": "DATA_NATIVE_ADMISSION.json",
+      "sha256": "7975779ffa8f08aec9383547f5df34548271bc99dbad64e96915a8ae9a6ca817",
+      "bytes": 7915
+    }
+  ]
+}

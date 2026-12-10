@@ -1,0 +1,49 @@
+{
+  "conversation_id": "conv-04cf8e1ad1bb45cc977bc57b0b50cbca",
+  "credentials_changed": false,
+  "expected_retained_files": 23,
+  "files_deleted": 0,
+  "local_searches": [
+    "QL-03/QL-23 parents and all twelve direct children, notes and comments",
+    "Quality Lab project215task listings; general acceptance/baseline/queue task comments",
+    "SentinelX keywords QL-23, Zayit, Quality, original conversation; included archived contexts",
+    "/mnt/development/ARCHIVE_INDEX.md: no original QL task/path locator",
+    "Current frozen Git docs/diagnostics24247pathnames: no QL23/accepted-24h evidence pathname",
+    "Retained QL23 REVIEW, ORIGINAL-CUSTODY and MANIFEST: exact original paths/hashes but no encrypted object locator"
+  ],
+  "missing": [
+    {
+      "bytes": 979,
+      "path": "original/compile.log",
+      "sha256": "58f88363d77c42d421f98cc334f0b8819b25a7322360649b193d86ced00c7cef"
+    },
+    {
+      "bytes": 17246,
+      "path": "original/original-junit.log",
+      "sha256": "969ecccc33f1de65d63302e19aff0bcdb665d2134adc156e3e7808d390634bdf"
+    }
+  ],
+  "native_archive_access": {
+    "failure_original_output": "{\"returncode\": 1, \"entries\": [], \"stderr_tail\": \"2026/12/10 16:21:16 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\\n2026/12/10 16:21:16 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\\n2026/12/10 16:21:16 CRITICAL: Failed to create file system for \\\"dev_archive_crypt:evidence/itorah-quality-lab\\\": failed to make remote \\\"dev_archive_drive:Development Archive\\\" to wrap: couldn't find root directory ID: googleapi: Error 403: Quota exceeded for quota metric 'Queries' and limit 'Previous quota: Requests per minute' of service 'drive.googleapis.com' for consumer 'project_number:202264815644'.\\nDetails:\\n[\\n  {\\n    \\\"@type\\\": \\\"type.googleapis.com/google.rpc.ErrorInfo\\\",\\n    \\\"domain\\\": \\\"googleapis.com\\\",\\n    \\\"metadata\\\": {\\n      \\\"consumer\\\": \\\"projects/202264815644\\\",\\n      \\\"quota_limit\\\": \\\"defaultPerMinutePerProject\\\",\\n      \\\"quota_limit_value\\\": \\\"840000\\\",\\n      \\\"quota_location\\\": \\\"global\\\",\\n      \\\"quota_metric\\\": \\\"drive.googleapis.com/default\\\",\\n      \\\"quota_unit\\\": \\\"1/min/{project}\\\",\\n      \\\"service\\\": \\\"drive.googleapis.com\\\"\\n    },\\n    \\\"reason\\\": \\\"RATE_LIMIT_EXCEEDED\\\"\\n  },\\n  {\\n    \\\"@type\\\": \\\"type.googleapis.com/google.rpc.Help\\\",\\n    \\\"links\\\": [\\n      {\\n        \\\"description\\\": \\\"Request a higher quota limit.\\\",\\n        \\\"url\\\": \\\"https://cloud.google.com/docs/quotas/help/request_increase\\\"\\n      }\\n    ]\\n  }\\n]\\n, rateLimitExceeded\\n\"}",
+    "helper": "/Users/m1/.local/bin/archive-object.py",
+    "host": "host_4b47bdb65d00e49d",
+    "host_caps_state_verified": true,
+    "initial_top_level_listing": "SUCCESS",
+    "link": "link_6b05f2866b80819186b74f8c85154eac",
+    "next_action": "One coordinated later bounded read of the two observed original namespaces, or obtain exact original object locator from original Quality Lab owner. Use existing archive-object helper for fresh verified restore to new owned path once original locator/hash are known.",
+    "next_level_listing": "FAILED_403_SHARED_CLIENT_PER_MINUTE_QUERIES_QUOTA",
+    "original_namespaces_observed": [
+      "dev_archive_crypt:evidence/iTorah-Quality-Lab/",
+      "dev_archive_crypt:evidence/itorah-quality-lab/"
+    ],
+    "rclone": "/Users/m1/.local/bin/rclone"
+  },
+  "original_evidence_recreated": false,
+  "original_run_root": "/mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d",
+  "original_run_root_present": false,
+  "retained_manifest": "/mnt/development/projects/evidence/otz-pro03-hanlin-ql23-intake-20261202-2252/MANIFEST.json",
+  "schema": "otz.qa.original-archive-discovery.v1",
+  "scope": "Original QL-23 compile/JUnit logs and historical QL-03/QL-23 24h checkpoints; read-only discovery only",
+  "tests_replayed": 0,
+  "verified_retained_files": 21
+}

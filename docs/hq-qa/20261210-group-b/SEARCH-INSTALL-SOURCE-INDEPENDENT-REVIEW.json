@@ -1,0 +1,711 @@
+{
+  "acceptance_limits": [
+    "Real source projections and files execute with explicit resolver, profile/selection, stage, lock and publication ports. Actual original network transfers, source authority, mutation locks and atomic publisher are not exercised.",
+    "The fixture schedules changes at defined await/lock boundaries; it is not a cross-process concurrency or actual multiple-OS-window qualification.",
+    "A source recheck under the existing publication lock is not by itself proof that every independent filesystem/selection writer shares that lock.",
+    "No current full corpus hash performance, CryptoKit path, original Rust/Tantivy engine, complete app/UI, full download/installation, crash/recovery, soak or physical gate is closed.",
+    "Evidence qualifies admission and orchestration boundaries at this exact source; package-generation/publication, latest v42 engine compatibility and PRO01 acceptance remain separate."
+  ],
+  "archive": {
+    "all_hash_size_and_mode_exact": true,
+    "bytes": 465356,
+    "members_verified": 163,
+    "path": "docs/hq-search/20261210-install-source-identity/original-executions.tar.gz",
+    "sha256": "45e690cf3bafe966b6495db3db22edd709158bf94c220a3b0a8861f29c0141d2"
+  },
+  "baseline": "5643f0bd93390b89beb3ea3aee50498c46265428",
+  "candidate": "c47a4611b652967ad4bf706e7076e770daea32cb",
+  "conversation_id": "conv-04cf8e1ad1bb45cc977bc57b0b50cbca",
+  "evidence_sha256": "0d00abf125731fc8760ec39abb187684d5d4fc3d464ba91aba25c8db9605cb75",
+  "independent_findings_resolved": [
+    "Initial external selected URL must equal the supplied database URL and its source must be an external bookmark before canonical hashing.",
+    "The original install actor captures selected database and both database/lexical file identities before resolution and checks them after resolver suspension.",
+    "The same request and cancellation checks run inside the existing mutation lock immediately before original package publication, covering a source change during stage or lock acquisition.",
+    "The unchanged-source control publishes once and emits readiness once; rejected controls never publish or emit readiness and remove their fixture staging."
+  ],
+  "new_native_compiles": 0,
+  "new_product_test_runs": 0,
+  "observed_at": "2026-12-10T15:40:04.941495+00:00",
+  "original14_custody_supplement": {
+    "inner_commands_explicitly_reconstructed": true,
+    "old_archive_unchanged": true,
+    "old_runner_and_fixture_equal_frozen_original": true,
+    "original_precompile_compiler_hash_not_recorded": true,
+    "outer_invocations_reported_from_original_executor": true,
+    "sha256": "5d62246fd4dfe7dce91c966a2fa33478ef49acfc7f191821d8a5135ab2e44cda"
+  },
+  "phases": [
+    {
+      "all_sources_and_complete_compiled_projection_exact": true,
+      "binary_sha256": "d101259ef5900ea20a95ac2560dbadb8bfa4da6a8be7f91f6a56ceddc50ac33f",
+      "checks": [
+        {
+          "actual_allowed": true,
+          "digest_calls": 1,
+          "expected_allowed": true,
+          "name": "external_exact_digest",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 1,
+          "expected_allowed": false,
+          "name": "external_initial_foreign_selection",
+          "status": "FAIL"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 1,
+          "expected_allowed": false,
+          "name": "external_initial_missing_selection",
+          "status": "FAIL"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 1,
+          "expected_allowed": false,
+          "name": "external_initial_unselected_source",
+          "status": "FAIL"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "incompatible(\"external database identity changed or does not match the index\")",
+          "expected_allowed": false,
+          "name": "external_wrong_same_byte_count",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 1,
+          "expected_allowed": true,
+          "name": "external_uppercase_digest",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 0,
+          "error": "incompatible(\"database size/identity mismatch\")",
+          "expected_allowed": false,
+          "name": "external_wrong_byte_count",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 1,
+          "expected_allowed": true,
+          "name": "external_storage_unavailable_exact",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "incompatible(\"external database identity changed or does not match the index\")",
+          "expected_allowed": false,
+          "name": "external_storage_unavailable_wrong",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "incompatible(\"external database identity changed or does not match the index\")",
+          "expected_allowed": false,
+          "name": "external_selection_rotated_during_digest",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "incompatible(\"external database identity changed or does not match the index\")",
+          "expected_allowed": false,
+          "name": "external_profile_rotated_during_digest",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "incompatible(\"external database identity changed or does not match the index\")",
+          "expected_allowed": false,
+          "name": "external_same_path_replaced_during_digest",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "cancelled",
+          "expected_allowed": false,
+          "name": "external_digest_cancelled",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "injected",
+          "expected_allowed": false,
+          "name": "external_digest_read_error",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 0,
+          "error": "Error Domain=NSCocoaErrorDomain Code=260 \"The file doesn’t exist.\"UserInfo={NSUnderlyingError=Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\", NSFilePath=/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external_database-followup-baseline-01/files/managed_missing_manifest_rejected/seforim-installation.json, NSURL=file:///mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external_database-followup-baseline-01/files/managed_missing_manifest_rejected/seforim-installation.json}",
+          "expected_allowed": false,
+          "name": "managed_missing_manifest_rejected",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 0,
+          "expected_allowed": true,
+          "name": "managed_valid_manifest_preserved",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 0,
+          "error": "incompatible(\"the index was built for a different DB release\")",
+          "expected_allowed": false,
+          "name": "managed_wrong_release_rejected",
+          "status": "PASS"
+        }
+      ],
+      "failed": 3,
+      "folder": "zayit-external_database-followup-baseline-01",
+      "original_runner_fixture_compiler_observation_and_argv_retained": true,
+      "passed": 14,
+      "projection_sha256": "5c1df5e33fc8cd5a2567db51e17f8fc7400f0dbffffe39e76fdf3f196b92f88d",
+      "raw_stdout_assertions_and_diagnostics_joined": true,
+      "ref": "5643f0bd93390b89beb3ea3aee50498c46265428",
+      "result_sha256": "9c69364d8acfadb4ae2ee357531d33e277f4131ba67f2602376d98e4c17ded3d",
+      "source_binding_sha256": "91ba4d8da7fbbaa3e0f1977ec0609726af4982b174c1dcc34ce62605ed0bf120"
+    },
+    {
+      "all_sources_and_complete_compiled_projection_exact": true,
+      "binary_sha256": "03b22b2e5530c7f2a0db70addf4df50fff31d09145d8ca4c335e676bab40d1d8",
+      "checks": [
+        {
+          "actual_allowed": true,
+          "digest_calls": 1,
+          "expected_allowed": true,
+          "name": "external_exact_digest",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 0,
+          "error": "incompatible(\"external database selection changed\")",
+          "expected_allowed": false,
+          "name": "external_initial_foreign_selection",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 0,
+          "error": "incompatible(\"external database selection changed\")",
+          "expected_allowed": false,
+          "name": "external_initial_missing_selection",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 0,
+          "error": "incompatible(\"external database selection changed\")",
+          "expected_allowed": false,
+          "name": "external_initial_unselected_source",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "incompatible(\"external database identity changed or does not match the index\")",
+          "expected_allowed": false,
+          "name": "external_wrong_same_byte_count",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 1,
+          "expected_allowed": true,
+          "name": "external_uppercase_digest",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 0,
+          "error": "incompatible(\"database size/identity mismatch\")",
+          "expected_allowed": false,
+          "name": "external_wrong_byte_count",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 1,
+          "expected_allowed": true,
+          "name": "external_storage_unavailable_exact",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "incompatible(\"external database identity changed or does not match the index\")",
+          "expected_allowed": false,
+          "name": "external_storage_unavailable_wrong",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "incompatible(\"external database identity changed or does not match the index\")",
+          "expected_allowed": false,
+          "name": "external_selection_rotated_during_digest",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "incompatible(\"external database identity changed or does not match the index\")",
+          "expected_allowed": false,
+          "name": "external_profile_rotated_during_digest",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "incompatible(\"external database identity changed or does not match the index\")",
+          "expected_allowed": false,
+          "name": "external_same_path_replaced_during_digest",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "cancelled",
+          "expected_allowed": false,
+          "name": "external_digest_cancelled",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "injected",
+          "expected_allowed": false,
+          "name": "external_digest_read_error",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 0,
+          "error": "Error Domain=NSCocoaErrorDomain Code=260 \"The file doesn’t exist.\"UserInfo={NSUnderlyingError=Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\", NSURL=file:///mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external_database-followup-candidate-01/files/managed_missing_manifest_rejected/seforim-installation.json, NSFilePath=/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external_database-followup-candidate-01/files/managed_missing_manifest_rejected/seforim-installation.json}",
+          "expected_allowed": false,
+          "name": "managed_missing_manifest_rejected",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 0,
+          "expected_allowed": true,
+          "name": "managed_valid_manifest_preserved",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 0,
+          "error": "incompatible(\"the index was built for a different DB release\")",
+          "expected_allowed": false,
+          "name": "managed_wrong_release_rejected",
+          "status": "PASS"
+        }
+      ],
+      "failed": 0,
+      "folder": "zayit-external_database-followup-candidate-01",
+      "original_runner_fixture_compiler_observation_and_argv_retained": true,
+      "passed": 17,
+      "projection_sha256": "666ac64cfd5057871abc2ffd3d69a981741e83bac72e6a7b90cabb7b6362928e",
+      "raw_stdout_assertions_and_diagnostics_joined": true,
+      "ref": "c47a4611b652967ad4bf706e7076e770daea32cb",
+      "result_sha256": "74315016cdc5bfd45bb9f846f8a05074f94b8b2924541f2b1cbfa775192bdee6",
+      "source_binding_sha256": "5cc46977afd06f4fb859f68e83544fd49d73c46c6c40e52f83f31d1707d57887"
+    },
+    {
+      "all_sources_and_complete_compiled_projection_exact": true,
+      "binary_sha256": "a9aaf2c60620f2122e4c8bf466ecca32a7a4cf25dfbbc0739be37452fdeffbd8",
+      "checks": [
+        {
+          "actual_success": true,
+          "expected_publish": true,
+          "name": "unchanged_source_publishes",
+          "publish_calls": 1,
+          "ready_calls": 1,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": true,
+          "status": "PASS"
+        },
+        {
+          "actual_success": true,
+          "expected_publish": false,
+          "name": "foreign_initial_selection_rejected",
+          "publish_calls": 1,
+          "ready_calls": 1,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": true,
+          "status": "FAIL"
+        },
+        {
+          "actual_success": true,
+          "expected_publish": false,
+          "name": "missing_initial_selection_rejected",
+          "publish_calls": 1,
+          "ready_calls": 1,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": true,
+          "status": "FAIL"
+        },
+        {
+          "actual_success": true,
+          "expected_publish": false,
+          "name": "selection_changed_during_resolve",
+          "publish_calls": 1,
+          "ready_calls": 1,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": true,
+          "status": "FAIL"
+        },
+        {
+          "actual_success": true,
+          "expected_publish": false,
+          "name": "database_replaced_during_resolve",
+          "publish_calls": 1,
+          "ready_calls": 1,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": true,
+          "status": "FAIL"
+        },
+        {
+          "actual_success": true,
+          "expected_publish": false,
+          "name": "lexical_replaced_during_resolve",
+          "publish_calls": 1,
+          "ready_calls": 1,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": true,
+          "status": "FAIL"
+        },
+        {
+          "actual_success": false,
+          "error": "CancellationError()",
+          "expected_publish": false,
+          "name": "profile_changed_during_resolve",
+          "publish_calls": 0,
+          "ready_calls": 0,
+          "resolve_calls": 1,
+          "stage_calls": 0,
+          "staging_present": false,
+          "status": "PASS"
+        },
+        {
+          "actual_success": true,
+          "expected_publish": false,
+          "name": "selection_changed_during_stage",
+          "publish_calls": 1,
+          "ready_calls": 1,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": true,
+          "status": "FAIL"
+        },
+        {
+          "actual_success": true,
+          "expected_publish": false,
+          "name": "database_replaced_during_stage",
+          "publish_calls": 1,
+          "ready_calls": 1,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": true,
+          "status": "FAIL"
+        },
+        {
+          "actual_success": true,
+          "expected_publish": false,
+          "name": "lexical_replaced_during_stage",
+          "publish_calls": 1,
+          "ready_calls": 1,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": true,
+          "status": "FAIL"
+        },
+        {
+          "actual_success": false,
+          "error": "CancellationError()",
+          "expected_publish": false,
+          "name": "profile_changed_during_stage",
+          "publish_calls": 0,
+          "ready_calls": 0,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": false,
+          "status": "PASS"
+        },
+        {
+          "actual_success": false,
+          "error": "cancelled",
+          "expected_publish": false,
+          "name": "cancellation_after_stage",
+          "publish_calls": 0,
+          "ready_calls": 0,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": false,
+          "status": "PASS"
+        },
+        {
+          "actual_success": true,
+          "expected_publish": false,
+          "name": "selection_changed_at_publication_lock",
+          "publish_calls": 1,
+          "ready_calls": 1,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": true,
+          "status": "FAIL"
+        },
+        {
+          "actual_success": true,
+          "expected_publish": false,
+          "name": "database_replaced_at_publication_lock",
+          "publish_calls": 1,
+          "ready_calls": 1,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": true,
+          "status": "FAIL"
+        },
+        {
+          "actual_success": true,
+          "expected_publish": false,
+          "name": "lexical_replaced_at_publication_lock",
+          "publish_calls": 1,
+          "ready_calls": 1,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": true,
+          "status": "FAIL"
+        }
+      ],
+      "failed": 11,
+      "folder": "zayit-install_source-followup-baseline-01",
+      "original_runner_fixture_compiler_observation_and_argv_retained": true,
+      "passed": 4,
+      "projection_sha256": "eb7581c8dbd5b1b710615be55f120fe01d7ec82630ea476b7097d5e68ceddf2f",
+      "raw_stdout_assertions_and_diagnostics_joined": true,
+      "ref": "5643f0bd93390b89beb3ea3aee50498c46265428",
+      "result_sha256": "4bca29f7f7aebc758ba9d63a79a4256972c74ab2efb06f415afba22024bebaa3",
+      "source_binding_sha256": "d69612244c5c9fc27d96d86453bb053da2a6bcd7a1b22b190c82cae570479e3b"
+    },
+    {
+      "all_sources_and_complete_compiled_projection_exact": true,
+      "binary_sha256": "bd7a5822cfcf24910979f8481897487f860c9c7072a2a0caedb260a793a723de",
+      "checks": [
+        {
+          "actual_success": true,
+          "expected_publish": true,
+          "name": "unchanged_source_publishes",
+          "publish_calls": 1,
+          "ready_calls": 1,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": true,
+          "status": "PASS"
+        },
+        {
+          "actual_success": false,
+          "error": "incompatible(\"database selection changed before installation\")",
+          "expected_publish": false,
+          "name": "foreign_initial_selection_rejected",
+          "publish_calls": 0,
+          "ready_calls": 0,
+          "resolve_calls": 0,
+          "stage_calls": 0,
+          "staging_present": false,
+          "status": "PASS"
+        },
+        {
+          "actual_success": false,
+          "error": "incompatible(\"database selection changed before installation\")",
+          "expected_publish": false,
+          "name": "missing_initial_selection_rejected",
+          "publish_calls": 0,
+          "ready_calls": 0,
+          "resolve_calls": 0,
+          "stage_calls": 0,
+          "staging_present": false,
+          "status": "PASS"
+        },
+        {
+          "actual_success": false,
+          "error": "incompatible(\"installation source changed during preparation\")",
+          "expected_publish": false,
+          "name": "selection_changed_during_resolve",
+          "publish_calls": 0,
+          "ready_calls": 0,
+          "resolve_calls": 1,
+          "stage_calls": 0,
+          "staging_present": false,
+          "status": "PASS"
+        },
+        {
+          "actual_success": false,
+          "error": "incompatible(\"installation source changed during preparation\")",
+          "expected_publish": false,
+          "name": "database_replaced_during_resolve",
+          "publish_calls": 0,
+          "ready_calls": 0,
+          "resolve_calls": 1,
+          "stage_calls": 0,
+          "staging_present": false,
+          "status": "PASS"
+        },
+        {
+          "actual_success": false,
+          "error": "incompatible(\"installation source changed during preparation\")",
+          "expected_publish": false,
+          "name": "lexical_replaced_during_resolve",
+          "publish_calls": 0,
+          "ready_calls": 0,
+          "resolve_calls": 1,
+          "stage_calls": 0,
+          "staging_present": false,
+          "status": "PASS"
+        },
+        {
+          "actual_success": false,
+          "error": "incompatible(\"installation source changed during preparation\")",
+          "expected_publish": false,
+          "name": "profile_changed_during_resolve",
+          "publish_calls": 0,
+          "ready_calls": 0,
+          "resolve_calls": 1,
+          "stage_calls": 0,
+          "staging_present": false,
+          "status": "PASS"
+        },
+        {
+          "actual_success": false,
+          "error": "incompatible(\"installation source changed during preparation\")",
+          "expected_publish": false,
+          "name": "selection_changed_during_stage",
+          "publish_calls": 0,
+          "ready_calls": 0,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": false,
+          "status": "PASS"
+        },
+        {
+          "actual_success": false,
+          "error": "incompatible(\"installation source changed during preparation\")",
+          "expected_publish": false,
+          "name": "database_replaced_during_stage",
+          "publish_calls": 0,
+          "ready_calls": 0,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": false,
+          "status": "PASS"
+        },
+        {
+          "actual_success": false,
+          "error": "incompatible(\"installation source changed during preparation\")",
+          "expected_publish": false,
+          "name": "lexical_replaced_during_stage",
+          "publish_calls": 0,
+          "ready_calls": 0,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": false,
+          "status": "PASS"
+        },
+        {
+          "actual_success": false,
+          "error": "incompatible(\"installation source changed during preparation\")",
+          "expected_publish": false,
+          "name": "profile_changed_during_stage",
+          "publish_calls": 0,
+          "ready_calls": 0,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": false,
+          "status": "PASS"
+        },
+        {
+          "actual_success": false,
+          "error": "cancelled",
+          "expected_publish": false,
+          "name": "cancellation_after_stage",
+          "publish_calls": 0,
+          "ready_calls": 0,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": false,
+          "status": "PASS"
+        },
+        {
+          "actual_success": false,
+          "error": "incompatible(\"installation source changed during preparation\")",
+          "expected_publish": false,
+          "name": "selection_changed_at_publication_lock",
+          "publish_calls": 0,
+          "ready_calls": 0,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": false,
+          "status": "PASS"
+        },
+        {
+          "actual_success": false,
+          "error": "incompatible(\"installation source changed during preparation\")",
+          "expected_publish": false,
+          "name": "database_replaced_at_publication_lock",
+          "publish_calls": 0,
+          "ready_calls": 0,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": false,
+          "status": "PASS"
+        },
+        {
+          "actual_success": false,
+          "error": "incompatible(\"installation source changed during preparation\")",
+          "expected_publish": false,
+          "name": "lexical_replaced_at_publication_lock",
+          "publish_calls": 0,
+          "ready_calls": 0,
+          "resolve_calls": 1,
+          "stage_calls": 1,
+          "staging_present": false,
+          "status": "PASS"
+        }
+      ],
+      "failed": 0,
+      "folder": "zayit-install_source-followup-candidate-01",
+      "original_runner_fixture_compiler_observation_and_argv_retained": true,
+      "passed": 15,
+      "projection_sha256": "d35bb5466c2f18295d861a2085d83a3c7fec10aa7ca93b48e0e605f2641c89ef",
+      "raw_stdout_assertions_and_diagnostics_joined": true,
+      "ref": "c47a4611b652967ad4bf706e7076e770daea32cb",
+      "result_sha256": "970b03869591134bd4a7f0952ff3b33a9109025c8f17890938fa572f4fa45ab0",
+      "source_binding_sha256": "8127f6c58033481e8dd4a8afc7f484c50db774c939988b44609c6d4a7f1d0934"
+    }
+  ],
+  "reviewer": "agent-c203ce69a5dc437dab70a5435352a8a2",
+  "schema": "otz.qa.independent-search-install-source.v1",
+  "status": "QUALIFIED_ORIGINAL_ADMISSION_ORCHESTRATION_COMPONENT_SCOPE",
+  "tasks_closed": false
+}

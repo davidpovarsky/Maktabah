@@ -1,0 +1,590 @@
+{
+  "candidate": "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+  "conversation_id": "conv-04cf8e1ad1bb45cc977bc57b0b50cbca",
+  "current_core_oracle_gap": {
+    "changed_groups": [
+      "Models",
+      "Repository",
+      "SourceTransfer"
+    ],
+    "current_app_pin": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "current_core_files": 14,
+    "next": "Root prepares exact current14-Core/currentv42 Linux component observation. Native original Study gates remain separate.",
+    "old_input_count": 8,
+    "old_study_pin": "23db0f84",
+    "provenance": "Root current source inspection reported2026-12-10",
+    "status": "OPEN"
+  },
+  "current_corpus_gap": {
+    "latest_reported": "v42-20261206004418",
+    "needed": "Actual latest full production corpus plus original native package/index/source compatibility and source-opening checks; oldv40evidence is not currentv42acceptance",
+    "provenance": "Parent reports live Search-owner verification on2026-12-10; exact source receipt to join when provided",
+    "release_date": "2026-12-06",
+    "retained_native_search_fixture": "v40",
+    "status": "OPEN"
+  },
+  "exact_gate_source": {
+    "release_manifest": {
+      "configurations": {
+        "ipad11-native": {
+          "configuration": "Debug",
+          "data_profile": "miniTest10",
+          "device_size": "11",
+          "oracle_cases": [
+            "SafariPrototypeReferenceTests/testOriginalCompactAndExpandedToolbarOracle"
+          ],
+          "status": "NOT_RUN_ON_CURRENT_CANDIDATE",
+          "ui_cases": [
+            "FaithfulReaderVisualBaselineTests/testOriginalInspectorReferenceRetainsEvidenceBeforeReaderAssertions",
+            "FaithfulReaderVisualBaselineTests/testOriginalGlobalSearchHistoryThroughNativeControls",
+            "FaithfulReaderVisualBaselineTests/testOriginalWindowResizePreservesReader",
+            "FaithfulReaderVisualBaselineTests/testOriginalReaderThemes",
+            "FaithfulReaderVisualBaselineTests/testOriginalReaderLibrarySearchAnnotationsAndInspectorScreenshots",
+            "FaithfulReaderUIAcceptanceTests/testSourceOverviewReplacesReaderAndRestoresViewportLandscape",
+            "FaithfulReaderUIAcceptanceTests/testSourceOverviewReplacesReaderAndRestoresViewportPortrait",
+            "FaithfulReaderUIAcceptanceTests/testOriginalLibraryMenusSelectionSettingsAndBookInfoRemainUsable",
+            "FaithfulReaderUIAcceptanceTests/testOriginalBottomTOCActionOpensContentsFromLibraryPage",
+            "FaithfulReaderUIAcceptanceTests/testNativeVoiceOverSpeaksRealOverviewAndPaletteControls",
+            "FaithfulReaderUIAcceptanceTests/testActualSidecarWriteFailureRollsBackVisibleGroupAndRecovers",
+            "FaithfulReaderUIAcceptanceTests/testFeatureOffCreatesNoSidecarAndPreservesAnExistingWorkspace",
+            "FaithfulReaderUIAcceptanceTests/testPointerHoverClickAndHardwareKeyboardDismissal",
+            "FaithfulReaderUIAcceptanceTests/testGroupCopyMoveRenameAndDeleteThroughRealMenus",
+            "FaithfulReaderUIAcceptanceTests/testSystemReduceMotionKeepsOriginalPaletteUsable",
+            "FaithfulReaderUIAcceptanceTests/testCandidateWindowResizePreservesOriginalReaderAndSearch",
+            "FaithfulReaderUIAcceptanceTests/testNewManagementScreensExposeMeaningfulAccessibilityDescriptions",
+            "FaithfulReaderUIAcceptanceTests/testCandidateReaderThemes",
+            "FaithfulReaderUIAcceptanceTests/testEnglishReaderAndOriginalPaletteInLeftToRightLayout",
+            "FaithfulReaderUIAcceptanceTests/testCandidateGlobalSearchLandscapeMatchesOriginalNavigation",
+            "FaithfulReaderUIAcceptanceTests/testCandidateGlobalSearchPortraitMatchesOriginalNavigation",
+            "FaithfulReaderUIAcceptanceTests/testCandidateAnnotationsLandscapeMatchesOriginalNavigation",
+            "FaithfulReaderUIAcceptanceTests/testCandidateAnnotationsPortraitMatchesOriginalNavigation",
+            "FaithfulReaderUIAcceptanceTests/testCandidateTrimmedOriginalInspectorLandscape",
+            "FaithfulReaderUIAcceptanceTests/testCandidateTrimmedOriginalInspectorPortrait",
+            "FaithfulReaderUIAcceptanceTests/testSidebarPreservesOriginalTextKitViewport",
+            "FaithfulReaderUIAcceptanceTests/testSourceToolbarPaletteAndOverview",
+            "FaithfulReaderUIAcceptanceTests/testReaderDocumentAndGlobalBarsCollapseAndRestoreOnManualScroll",
+            "FaithfulReaderUIAcceptanceTests/testTwentyGlobalTabRoundTripsKeepOriginalReaderAndBottomBar",
+            "FaithfulReaderUIAcceptanceTests/testNewEmptyGroupAndRelaunchPersistence",
+            "FaithfulReaderUIAcceptanceTests/testHistoryRemainsGlobalAndIsAbsentFromBookSearch",
+            "FaithfulReaderUIAcceptanceTests/testSameBookRetainsIndependentLocationsAcrossGroupsAndRelaunch",
+            "FaithfulReaderUIAcceptanceTests/testThreeProfilesWithThreeGroupsThroughNativeManagement",
+            "SefariaEmbeddedAcceptanceTests/testEmbeddedSefariaFullAcceptanceDiagnostic",
+            "SefariaEmbeddedAcceptanceTests/testEmbeddedSefariaCatalogAndAppLaunch",
+            "SefariaEmbeddedAcceptanceTests/testEmbeddedSefariaReaderPresentation",
+            "SefariaEmbeddedAcceptanceTests/testThreeBackendSwitchRegression",
+            "Build8401SevenDefectsAcceptanceTests/testA1_A2_SearchResultHighlightAndClearButton",
+            "Build8401SevenDefectsAcceptanceTests/testA1_RealSearchFlowHighlightAndClear",
+            "Build8401SevenDefectsAcceptanceTests/testA3_OrdinaryReaderHasNoClearSearchHighlightButton",
+            "Build8401SevenDefectsAcceptanceTests/testB1_B2_PagingTransitionsPreserveReaderStability",
+            "Build8401SevenDefectsAcceptanceTests/testD1_D2_TableOfContentsTrackingAndNoPrematureEmptyState",
+            "Build8401SevenDefectsAcceptanceTests/testF1_SefariaHebrewLocaleRTLAndHebrewHeaders",
+            "Build8401SevenDefectsAcceptanceTests/testF2_HebrewTOCStructureAndDafLabels",
+            "PullNavigationAcceptanceTests/testPullNavigationRetreatCancelDoesNotChangeContent",
+            "PullNavigationAcceptanceTests/testPullNavigationCommitBothDirectionsWithoutDuplicates",
+            "R27NativePadTests/testNormalBootstrapOtzariaRotationPreservesExactLocator",
+            "R27NativePadTests/testNormalBootstrapGlobalHistoryUsesActualSubmit",
+            "R27NativePadTests/testNormalBootstrapNativeWindowResizePaletteAndInspector",
+            "R27NativePadTests/testNormalBootstrapLegacyGenesisAndRotation",
+            "R27NativePadTests/testNormalBootstrapEmbeddedGenesisAndRotation",
+            "Sidebar11201AcceptanceTests/testSidebarBodyPagingRTL",
+            "Sidebar11201AcceptanceTests/testSidebarBodyPagingLTR",
+            "StudyProfileNativeAcceptanceTests/testProfileColorSaveCancelAndColdRelaunchPreserveWorkspace",
+            "NativeRoutingAcceptanceTests/testSemanticCountThenOpenResultsKeepsExactWorkScopeOnPad",
+            "NativeRoutingAcceptanceTests/testSemanticCommentaryThenDraftPreservesLocatorAndBaseOnPad",
+            "NativeRoutingAcceptanceTests/testSemanticCatalogChapterWithoutCommentaryStopsBeforeDraftOnPad",
+            "SefariaTOCLocalizationPadAcceptanceTests/testEmbeddedHebrewTalmudTOCAndCanonicalNavigation",
+            "SefariaTOCLocalizationPadAcceptanceTests/testEmbeddedEnglishTalmudTOCAndCanonicalNavigation",
+            "SefariaTOCLocalizationPadAcceptanceTests/testEmbeddedHebrewChapterAndComplexTOC",
+            "SefariaTOCLocalizationPadAcceptanceTests/testEmbeddedEnglishChapterAndComplexTOC",
+            "SefariaTOCLocalizationPadAcceptanceTests/testRemoteHebrewLoadingFailureAndOriginalRetry",
+            "SefariaTOCLocalizationPadAcceptanceTests/testRemoteEnglishLoadingFailureAndOriginalRetry",
+            "SystemMenuBarAcceptanceTests/testActualMenuBarBrowsesCatalogAndOpensNonFirstRealWork",
+            "SystemMenuBarAcceptanceTests/testActualMenuTOCRefreshesForSelectedOriginalReader",
+            "SystemMenuBarAcceptanceTests/testHebrewNativeLabelsBoundsKeyboardAndDisabledReaderState",
+            "SystemMenuBarAcceptanceTests/testTwoActualMenuWindowsKeepFocusSpecificReaderAndTabs",
+            "SystemMenuBarAcceptanceTests/testActualHistoryMenuOpensExactOriginalSavedPassage",
+            "SystemMenuBarAcceptanceTests/testActualBookmarkMenuUsesOriginalFavoriteAndExactPassage",
+            "StudyLayoutPadAcceptanceTests/testOtzariaFourModesUseActualNativeReaderAndCommentary",
+            "StudyLayoutPadAcceptanceTests/testSefariaFourModesUseActualNativeReaderAndCommentary",
+            "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaFourModesUseActualNativeReaderAndCommentary",
+            "StudyLayoutPadAcceptanceTests/testOtzariaPaneSyncBookSwitchAndColdRestore",
+            "StudyLayoutPadAcceptanceTests/testSefariaPaneSyncBookSwitchAndColdRestore",
+            "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaPaneSyncBookSwitchAndColdRestore",
+            "StudyLayoutPadAcceptanceTests/testSefariaSearchManualScrollAndBookReentryPreservePosition",
+            "StudyLayoutPadAcceptanceTests/testOtzariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+            "StudyLayoutPadAcceptanceTests/testSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+            "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+            "StudyLayoutPadAcceptanceTests/testOtzariaBoundariesDenseTailTwoPanesDividerAndLongTextAnnotation",
+            "StudyLayoutPadAcceptanceTests/testSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+            "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation"
+          ]
+        },
+        "ipad13-largest-text": {
+          "configuration": "Debug",
+          "content_size": "accessibility-extra-extra-extra-large",
+          "data_profile": "miniTest10",
+          "device_size": "13",
+          "oracle_cases": [],
+          "status": "NOT_RUN_ON_CURRENT_CANDIDATE",
+          "ui_cases": [
+            "FaithfulReaderLargeTextTests/testOriginalReaderAndPublicGroupSelectorRemainUsableAtLargeTextSize"
+          ]
+        },
+        "ipad13-native": {
+          "configuration": "Debug",
+          "data_profile": "miniTest10",
+          "device_size": "13",
+          "oracle_cases": [
+            "SafariPrototypeReferenceTests/testOriginalCompactAndExpandedToolbarOracle"
+          ],
+          "status": "NOT_RUN_ON_CURRENT_CANDIDATE",
+          "ui_cases": [
+            "FaithfulReaderVisualBaselineTests/testOriginalInspectorReferenceRetainsEvidenceBeforeReaderAssertions",
+            "FaithfulReaderVisualBaselineTests/testOriginalGlobalSearchHistoryThroughNativeControls",
+            "FaithfulReaderVisualBaselineTests/testOriginalWindowResizePreservesReader",
+            "FaithfulReaderVisualBaselineTests/testOriginalReaderThemes",
+            "FaithfulReaderVisualBaselineTests/testOriginalReaderLibrarySearchAnnotationsAndInspectorScreenshots",
+            "FaithfulReaderUIAcceptanceTests/testSourceOverviewReplacesReaderAndRestoresViewportLandscape",
+            "FaithfulReaderUIAcceptanceTests/testSourceOverviewReplacesReaderAndRestoresViewportPortrait",
+            "FaithfulReaderUIAcceptanceTests/testOriginalLibraryMenusSelectionSettingsAndBookInfoRemainUsable",
+            "FaithfulReaderUIAcceptanceTests/testOriginalBottomTOCActionOpensContentsFromLibraryPage",
+            "FaithfulReaderUIAcceptanceTests/testNativeVoiceOverSpeaksRealOverviewAndPaletteControls",
+            "FaithfulReaderUIAcceptanceTests/testActualSidecarWriteFailureRollsBackVisibleGroupAndRecovers",
+            "FaithfulReaderUIAcceptanceTests/testFeatureOffCreatesNoSidecarAndPreservesAnExistingWorkspace",
+            "FaithfulReaderUIAcceptanceTests/testPointerHoverClickAndHardwareKeyboardDismissal",
+            "FaithfulReaderUIAcceptanceTests/testGroupCopyMoveRenameAndDeleteThroughRealMenus",
+            "FaithfulReaderUIAcceptanceTests/testSystemReduceMotionKeepsOriginalPaletteUsable",
+            "FaithfulReaderUIAcceptanceTests/testCandidateWindowResizePreservesOriginalReaderAndSearch",
+            "FaithfulReaderUIAcceptanceTests/testNewManagementScreensExposeMeaningfulAccessibilityDescriptions",
+            "FaithfulReaderUIAcceptanceTests/testCandidateReaderThemes",
+            "FaithfulReaderUIAcceptanceTests/testEnglishReaderAndOriginalPaletteInLeftToRightLayout",
+            "FaithfulReaderUIAcceptanceTests/testCandidateGlobalSearchLandscapeMatchesOriginalNavigation",
+            "FaithfulReaderUIAcceptanceTests/testCandidateGlobalSearchPortraitMatchesOriginalNavigation",
+            "FaithfulReaderUIAcceptanceTests/testCandidateAnnotationsLandscapeMatchesOriginalNavigation",
+            "FaithfulReaderUIAcceptanceTests/testCandidateAnnotationsPortraitMatchesOriginalNavigation",
+            "FaithfulReaderUIAcceptanceTests/testCandidateTrimmedOriginalInspectorLandscape",
+            "FaithfulReaderUIAcceptanceTests/testCandidateTrimmedOriginalInspectorPortrait",
+            "FaithfulReaderUIAcceptanceTests/testSidebarPreservesOriginalTextKitViewport",
+            "FaithfulReaderUIAcceptanceTests/testSourceToolbarPaletteAndOverview",
+            "FaithfulReaderUIAcceptanceTests/testReaderDocumentAndGlobalBarsCollapseAndRestoreOnManualScroll",
+            "FaithfulReaderUIAcceptanceTests/testTwentyGlobalTabRoundTripsKeepOriginalReaderAndBottomBar",
+            "FaithfulReaderUIAcceptanceTests/testNewEmptyGroupAndRelaunchPersistence",
+            "FaithfulReaderUIAcceptanceTests/testHistoryRemainsGlobalAndIsAbsentFromBookSearch",
+            "FaithfulReaderUIAcceptanceTests/testSameBookRetainsIndependentLocationsAcrossGroupsAndRelaunch",
+            "FaithfulReaderUIAcceptanceTests/testThreeProfilesWithThreeGroupsThroughNativeManagement",
+            "StudyProfileNativeAcceptanceTests/testProfileColorSaveCancelAndColdRelaunchPreserveWorkspace"
+          ]
+        },
+        "ipad13-production-release": {
+          "configuration": "Release",
+          "data_profile": "production",
+          "device_size": "13",
+          "oracle_cases": [],
+          "status": "NOT_RUN_ON_CURRENT_CANDIDATE",
+          "ui_cases": [
+            "FaithfulProductionReleaseTests/testRealProductionLibraryReaderAndGroupRestore"
+          ]
+        },
+        "iphone-native": {
+          "configuration": "Debug",
+          "data_profile": "miniTest10",
+          "device_size": "phone",
+          "oracle_cases": [],
+          "status": "NOT_RUN_ON_CURRENT_CANDIDATE",
+          "ui_cases": [
+            "FaithfulReaderIPhoneTests/testSourceOverviewReplacesReaderAndRestoresViewport",
+            "FaithfulReaderIPhoneTests/testIPhoneKeepsOriginalReaderWithEitherIPadFeatureSetting",
+            "R27NativePhoneTests/testNormalBootstrapOtzariaBackgroundAndColdRestoration",
+            "R27NativePhoneTests/testNormalBootstrapGlobalHistoryUsesActualSubmit",
+            "R27NativePhoneTests/testNormalBootstrapLegacyGenesisAndRotation",
+            "R27NativePhoneTests/testNormalBootstrapEmbeddedGenesisAndRotation",
+            "NativeRoutingPhoneAcceptanceTests/testSemanticCountThenOpenResultsKeepsExactWorkScopeOnPhone",
+            "NativeRoutingPhoneAcceptanceTests/testSemanticCommentaryThenDraftPreservesLocatorAndBaseOnPhone",
+            "NativeRoutingPhoneAcceptanceTests/testSemanticCatalogChapterWithoutCommentaryStopsBeforeDraftOnPhone",
+            "SefariaTOCLocalizationPhoneAcceptanceTests/testEmbeddedHebrewTalmudTOCAndCanonicalNavigationOnPhone",
+            "SefariaTOCLocalizationPhoneAcceptanceTests/testEmbeddedEnglishTalmudTOCAndCanonicalNavigationOnPhone",
+            "SefariaTOCLocalizationPhoneAcceptanceTests/testEmbeddedHebrewChapterAndComplexTOCOnPhone",
+            "SefariaTOCLocalizationPhoneAcceptanceTests/testEmbeddedEnglishChapterAndComplexTOCOnPhone",
+            "SefariaTOCLocalizationPhoneAcceptanceTests/testRemoteHebrewLoadingFailureAndOriginalRetryOnPhone",
+            "SefariaTOCLocalizationPhoneAcceptanceTests/testRemoteEnglishLoadingFailureAndOriginalRetryOnPhone",
+            "StudyLayoutPhoneAcceptanceTests/testOtzariaCompactRotationAndDynamicType",
+            "StudyLayoutPhoneAcceptanceTests/testSefariaCompactRotationAndDynamicType",
+            "StudyLayoutPhoneAcceptanceTests/testEmbeddedSefariaCompactRotationAndDynamicType"
+          ]
+        }
+      },
+      "path": "Scripts/CI/runtime27-release-manifest.json",
+      "prepared_source_bindings": [
+        {
+          "actual": "f34fcdda9abd7e8fded43d02c8105655298d201dc34a3d5bb7ce4e2007527be8",
+          "declared": "f34fcdda9abd7e8fded43d02c8105655298d201dc34a3d5bb7ce4e2007527be8",
+          "matches": true,
+          "path": "Maktabah-iOSUITests/Sidebar11201AcceptanceTests.swift"
+        },
+        {
+          "actual": "d8a0e01280a416772f155912491bf289430364c3e89952954c8a829df8ae708c",
+          "declared": "d8a0e01280a416772f155912491bf289430364c3e89952954c8a829df8ae708c",
+          "matches": true,
+          "path": "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests.swift"
+        },
+        {
+          "actual": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c",
+          "declared": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c",
+          "matches": true,
+          "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift"
+        }
+      ],
+      "separate_oracle_execution_count": 2,
+      "sha256": "0a7876e35f8363c55a1ed22ad1ed04dc7981033a251a0afd72c4440873876f66",
+      "ui_execution_count": 136
+    },
+    "study": {
+      "additional_to_release_matrix": [
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaActualStudyVoiceOverAndHardwareKeyboardReturn",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaSameBookStudyTabsRemainIndependentAfterColdRestore",
+        "StudyLayoutPadAcceptanceTests/testOtzariaActualStudyVoiceOverAndHardwareKeyboardReturn",
+        "StudyLayoutPadAcceptanceTests/testOtzariaSameBookStudyTabsRemainIndependentAfterColdRestore",
+        "StudyLayoutPadAcceptanceTests/testSefariaActualStudyVoiceOverAndHardwareKeyboardReturn",
+        "StudyLayoutPadAcceptanceTests/testSefariaSameBookStudyTabsRemainIndependentAfterColdRestore"
+      ],
+      "device_requirement": "13-inch iPadOS27 and iPhoneOS27; original provider corpus/oracles, actual URL/HID and VoiceOver transport; full source-bound native receipts",
+      "gate_sha256": "800f598f9471970aa2d02ffac7ad242d7bea6213a9b8945b6a80a93b4972a62b",
+      "observer": "StudyLayoutEmbeddedOracleTests/testOriginalEmbeddedTextAndRelationshipsOracle",
+      "selectors": [
+        "StudyLayoutPadAcceptanceTests/testOtzariaFourModesUseActualNativeReaderAndCommentary",
+        "StudyLayoutPadAcceptanceTests/testSefariaFourModesUseActualNativeReaderAndCommentary",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaFourModesUseActualNativeReaderAndCommentary",
+        "StudyLayoutPadAcceptanceTests/testOtzariaPaneSyncBookSwitchAndColdRestore",
+        "StudyLayoutPadAcceptanceTests/testSefariaPaneSyncBookSwitchAndColdRestore",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaPaneSyncBookSwitchAndColdRestore",
+        "StudyLayoutPadAcceptanceTests/testSefariaSearchManualScrollAndBookReentryPreservePosition",
+        "StudyLayoutPadAcceptanceTests/testOtzariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+        "StudyLayoutPadAcceptanceTests/testSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+        "StudyLayoutPadAcceptanceTests/testOtzariaBoundariesDenseTailTwoPanesDividerAndLongTextAnnotation",
+        "StudyLayoutPadAcceptanceTests/testSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+        "StudyLayoutPadAcceptanceTests/testOtzariaSameBookStudyTabsRemainIndependentAfterColdRestore",
+        "StudyLayoutPadAcceptanceTests/testSefariaSameBookStudyTabsRemainIndependentAfterColdRestore",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaSameBookStudyTabsRemainIndependentAfterColdRestore",
+        "StudyLayoutPadAcceptanceTests/testOtzariaActualStudyVoiceOverAndHardwareKeyboardReturn",
+        "StudyLayoutPadAcceptanceTests/testSefariaActualStudyVoiceOverAndHardwareKeyboardReturn",
+        "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaActualStudyVoiceOverAndHardwareKeyboardReturn",
+        "StudyLayoutPhoneAcceptanceTests/testOtzariaCompactRotationAndDynamicType",
+        "StudyLayoutPhoneAcceptanceTests/testSefariaCompactRotationAndDynamicType",
+        "StudyLayoutPhoneAcceptanceTests/testEmbeddedSefariaCompactRotationAndDynamicType"
+      ]
+    }
+  },
+  "execution_policy": {
+    "linux_corpus": "Search/Data agents own current acquisition and corpus/index joins",
+    "native": "PRO-01 coordinated original app lane; no independent QA native jobs launched",
+    "physical": "PENDING; no device run claimed",
+    "qa": "Independent receipt/source review by performance_native_qa",
+    "soaks": "No new soaks launched. Historical accepted checkpoints retained at original source, fresh raw custody pending. One future current-native execution owner coordinated by PRO-01."
+  },
+  "minimum_known_original_gate": {
+    "dedicated_study_ipad_device": "13-inch",
+    "deduplication_requirement": "The 13 overlapping Pad selectors run in ipad11-native, while dedicated Study requires an actual 13-inch iPad. All 19 Pad Study cases require matching 13-inch evidence. Reuse three phone cases only with identical source/bundle/runtime/data/provider oracles. Do not claim that 136 plus 6 satisfies both.",
+    "embedded_observer_separate": 1,
+    "native_ui_executions": 136,
+    "prototype_oracles_separate": 2,
+    "release_study_ipad_device": "11-inch",
+    "runtime_manifest": "Scripts/CI/runtime27-release-manifest.json",
+    "selector_overlap_is_execution_equivalence": false,
+    "study_additional_selectors": 6,
+    "study_overlapping_runtime136": 16,
+    "study_selectors": 22,
+    "warning": "Selectors, counts and source hashes establish preparedness; no actual app execution inferred. Original Study product/provider oracles and genuine Apple UI are required."
+  },
+  "nested_dependency": {
+    "gid": "1221097401313307",
+    "owner": "data_library",
+    "parent": "1221095715507944",
+    "status": "OPEN source/evidence join tracked by Data owner; original5500reused with Statement17 scope"
+  },
+  "observed_at": "2026-12-10T15:16:55.386556+00:00",
+  "requirements": [
+    {
+      "existing": "Core source trio and original lifetime paths recovered; Native136/Study22 definitions and source pins read. Whole runtime surface inventory remains partial.",
+      "gid": "1221095599107490",
+      "lane": "QL-03-MAP",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Bind final installed app and current production corpus; reconcile each original route with observed selector.",
+      "original": [
+        "Pin exact source, lockfiles, installed binary, bundle and corpus identities.",
+        "Map each screen, subscreen, control, menu, sheet, popover, alert, gesture, setting and integration to actual runtime.",
+        "Build one deduplicated check/evidence equivalence inventory."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Original Darwin5500 archive verified 102/102 payloads. Original Linux5500 accepted receipts retained by reference. Original failing evidence preserved. New bounded peer reviews handled here.",
+      "gid": "1221095715507944",
+      "lane": "QL-03-ACCEPT",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Receive final integrated source/corpus/native receipts and seal deduplicated acceptance; no broad close.",
+      "original": [
+        "Retain original SIGILLs and repaired Linux/Darwin evidence with exact source/binary/seed.",
+        "Independent review of focused changes; explicit FAIL/BLOCKED/NOT_RUN and fresh archive readback."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Historical component/native subsets exist but complete original installed-product flow remains open.",
+      "gid": "1221095720466739",
+      "lane": "QL-03-FLOW",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Execute original UI matrix on final app/current full corpus once in PRO-01 lane.",
+      "original": [
+        "Full corpus and heavy search; source/commentaries, dozens of books, parallel reader tabs/windows.",
+        "Copy/annotations and same-corpus provider transitions; errors, empty/large/localized/RTL/accessibility outcomes."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "5500 original core lifetime outcomes and15000 sustained reads are distinct from UI monkey events. Historical24h old0fb34599 accepted with source limitations; raw restore pending.",
+      "gid": "1221095673623390",
+      "lane": "QL-03-STRESS",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "PRO-01 coordinates one current-product stress owner after source/corpus join; preserve accepted unaffected cohorts. No duplicate old soak.",
+      "original": [
+        "At least 5000 actual seeded UI events where applicable; separately count dispatched/skipped/failed events.",
+        "Hundreds of lifecycle/restart/orientation cycles; crash during save, fault/reconnect recovery and before/after checksums.",
+        "Separate terminal2h/8h/24h receipts; ASan/TSan/UBSan separately with exact supported platform/toolchain."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "2/3/4SQLite handles passed original reads; handles are not OS windows.",
+      "gid": "1221095715386985",
+      "lane": "QL-03-PARALLEL",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Run real scene scenarios in same admitted native campaign, cross-referencing existing matching receipts.",
+      "original": [
+        "Actual2/3/4 OS scenes with distinct scene IDs or independent measured geometry and per-scene state.",
+        "Resize,cancel,close during work,save/reopen,conflict resolution; relevant shared corpora/AppGroups."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Original GCP core p50/p95/RSS describes synthetic core workloads only.",
+      "gid": "1221095420633853",
+      "lane": "QL-03-PERF",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Profile original app/current full corpus; physical metrics remain independently PENDING.",
+      "original": [
+        "Cold/warm screen readiness, typing/gesture/scroll latency; CPU/GPU/RSS/allocations/leaks/hitches.",
+        "Storage/index/network/cumulative large-data usage with raw traces/TOC/exports/xcresult and contention metadata."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Original1e503013 JVM/Lucene evidence is distinct from Maktabah embedded Rust/Tantivy. v42 current production versus retainedv40 gap reported by Search.",
+      "gid": "1221095987764198",
+      "lane": "QL-23-MAP",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Search/Data owners join current native engine/package to actual v42 corpus; QA checks receipt.",
+      "original": [
+        "Identify Kotlin Zayit application, shared index and embedded native consumer separately.",
+        "Pin exact source/package/corpus/installed binaries; map original runtime routes."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "86original JUnit+5000syntheticqueries accepted for JVM component; not current embedded product. Search27 mount tests use explicit engine ports.",
+      "gid": "1221095987996458",
+      "lane": "QL-23-FLOW",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Original native/current-corpus search acceptance, stable hits,pagination>50,exact source opening with actual native engines.",
+      "original": [
+        "Large Torah index, ranking,filters,Unicode/niqqud queries,index rebuild/recovery,concurrent search/reader state.",
+        "Original Kotlin tests and embedded iOS consumer; actual outcomes rather than source presence."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Historical1e50301324h:5761updates,11522cancellations,46088pages; raw path absent. JVM component5000queries is not native consumer soak.",
+      "gid": "1221095976698929",
+      "lane": "QL-23-STRESS",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Recover original raw archive and retain historic scope; allocate only missing current-native cases through PRO-01.",
+      "original": [
+        "Seeded graduated engine load, lifecycle/recovery and2h/8h/24h terminal checkpoints.",
+        "Record actual selected/dispatched/skipped operations,source/binary/checksums and supported sanitizers."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Original4caller lanes share one JVM engine instance; not four independent processes or native windows.",
+      "gid": "1221096062949204",
+      "lane": "QL-23-PARALLEL",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Native engine/process/store and actual OS scene coverage at exact current source/corpus.",
+      "original": [
+        "Real independent clients/processes/shared-store races; actual2/3/4OSscenes for product.",
+        "Resize,cancel,close during work,save/reopen,conflict resolution with per-client identity."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Original compilation229.270s and index creation12.686s are different measurements; no current full-native benchmark.",
+      "gid": "1221095987595250",
+      "lane": "QL-23-PERF",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Profile actual original native engines over current corpus with raw trace and source/index bindings.",
+      "original": [
+        "Index/search latency,CPU/RSS/allocations/leaks,large datasets and cumulative use.",
+        "Actual Kotlin/JVM profiling and native consumer metrics where applicable; comparable environment required."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Retained custody21/23files verify; original compile.log and original-junit.log missing. Historic terminal outcomes preserved as historical reports.",
+      "gid": "1221095875884198",
+      "lane": "QL-23-ACCEPT",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Locate original archive/copy; restore exact hashes, no regenerated logs or repeat5000queries.",
+      "original": [
+        "Independent failures,focused retests,evidence equivalence and complete encrypted readback.",
+        "Preserve original logs; do not label prepared/started/skipped/partial cases complete."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Historic physical6101/8401 failures retained; newest candidate physical inaccessible/unproven.",
+      "gid": "1219613602997169",
+      "lane": "PERF-04 physical",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "PENDING_PHYSICAL_DEVICE. PRO-01 coordinates beta availability, actual device owner executes original checklist.",
+      "original": [
+        "Physical iPad and iPhone exact model/OS/build/SHA and actual latest full production seforim.db.",
+        "Berakhot cold/warm,DerashotHaRan,Tehillim start/middle/end; Line/Paragraph/Chapter,history/search,DB/backend/tab switches.",
+        "100/500/2000links,lazy scroll,20opens,annotation save during links,cancel/relaunch.",
+        "Firsttext/wholeunit/firstgroup/fulllinks,MainActor hangs,SQLwait,EXPLAIN,decodedbytes,peakRSS,p50/p95,cachehit/count/dedup; original <=100ms main synchronous slice guideline and actual baseline.",
+        "Upgrade in place preserving user data; physical device availability never inferred from simulator."
+      ],
+      "status": "PENDING_PHYSICAL_DEVICE"
+    },
+    {
+      "existing": "Original pure conversion and portable model parity receipts qualify source/component scope only; no whole-native fullcorpus/hitch pass.",
+      "gid": "1219613651433098",
+      "lane": "PERF-03 rendering",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Root Reader owner supplies source delta; PRO-01 profiles actual integrated app. Reuse old identical model cases.",
+      "original": [
+        "Full long chapter/book with original reader/TextKit; preserve complete paragraphs,range mapping,RTL,nikud,annotations,selection,searchhighlights,footnotes.",
+        "No viewport/scroll reset or hang; windowing only with complete coverage and original reader.",
+        "Profile p50/p95,CPU,RSS,longest MainActor slice on actual production corpus and device as available."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Sefaria55 and native focus component receipts remain scoped; original full-product acceptance open.",
+      "gid": "1219850124442105",
+      "lane": "BATCH-B full section and focus",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Real provider text/locator assertions plus screenshots/xcresult in original app.",
+      "original": [
+        "Rashi on Berakhot15b:segment opens complete folio with exact segment focus/highlight.",
+        "Genesis1:3 opens whole chapter+focus; online/offline; two results from same section.",
+        "Search/commentary/history/tabs preserve canonical sectionLocator and exact focusLocator; no fabricatedpage0."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Parser/source/component fixes alone do not qualify original native states.",
+      "gid": "1219850068707719",
+      "lane": "BATCH-B localized TOC",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Observe actual original TOC states and original API/embedded source in native campaign.",
+      "original": [
+        "Berakhot,Eruvin,Rashi,chapter book and altstructures in he/en.",
+        "Hebrew title/folio display while canonical refs stay exact;RTL/VoiceOver.",
+        "Distinct loading,loadedEmpty,failed/offline andRetry; no empty-state while async loading."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Original equal-countstructure sourcefixcae561e1 and69component controls retained; full native/manual scroll open.",
+      "gid": "1219849919983208",
+      "lane": "BATCH-B TOC current location",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Original iPadOS27 XCUITest with retained screenshots/source locators; physical follows availability.",
+      "original": [
+        "10page transitions by overscroll/arrows with TOC open; selecteditem visible,highlighted and accessible.",
+        "Search/history/tabs,late load/equalcountstructure change; cancel stale scroll; expandparents.",
+        "Respect manual TOC scrolling; exact source selection/reader position."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Original TextKit2range scroll fix native5+portable30 retained. Wholeapp actual gestures/highlights/history remain open.",
+      "gid": "1219873565492748",
+      "lane": "BATCH-B four reader bugs",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Same original product campaign, full source/focus assertions and actual UI screenshots/xcresult.",
+      "original": [
+        "iPad TabBar shown and iPhone unaffected; correct HebrewHistory title/RTL.",
+        "Overscroll previous/next threshold/retreat and exact canonical neighbor,firstpull midbook; distinguish bottomarrows.",
+        "UTF16selection -> SQLiteannotation create,refresh,persist,relaunch/reopen/backendswitch.",
+        "Visible attributed search highlight; Xvisible then clears only searchhighlight,retains savedannotation; no selectionlost/contentIdrace."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Historical component/transaction source receipts do not prove current installed-product data preservation.",
+      "gid": "1219848601160933",
+      "lane": "BATCH-B transactional backend",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Root/data owner stages exact bounded failureinjection on disposabletestprofile; original native acceptance checks storage/UI.",
+      "original": [
+        "Realcoordinator/adapter; late resolveBook failure,multipleparticipant failures,coldtargetcatalog,2+tabs/source,A->B->A.",
+        "Corruptsession,diskI/O,staletoken,offline; localizederror/retry.",
+        "No partialpublished/persistedsession; preserve oldtabs,selectedbook,scroll,search,annotations,UserDefaults/snapshots onfailure."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Native92/Release96+2 source-only atb07f229/f064b, no broad native/physical pass.",
+      "gid": "1220037028795002",
+      "lane": "Sidebar QA child",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Run original Sidebar native acceptance and measured manual gestures in sole PRO-01 campaign.",
+      "original": [
+        "20body+20dot sidebar transitions per language.",
+        "True tree search/path exclusion; exactTOCtitle/source/selection/scroll; singletoolbaricon.",
+        "Preserve Readerscroll/selection/inspector; he/en,RTL/LTR,actualVoiceOver,keyboard,rotation,StageManager."
+      ],
+      "provenance": "Parent root read current task and supplied requirements; not refetched here.",
+      "status": "OPEN"
+    },
+    {
+      "existing": "Dec3original7component cases retain receipt df96dbb9a6cd0b088f716ad5302a6d08ef5d344990563760ba1bf3d1ca75c046; component7 does not qualify broad gate.",
+      "gid": "1220107239748221",
+      "lane": "Profiles/groups/tabs QA child",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Original groups/tabs/fullapp realwindow acceptance; physicalPENDING.",
+      "original": [
+        "CurrentUUID/group/profilecolor/actions,coldrestore,RTL,dynamictitles,defaultrecoverability and canonical source locators.",
+        "Original DuckDuckGo7cases plus Groups100/Native116/currentfullapp,twoactualOSwindows andphysicaliPad."
+      ],
+      "provenance": "Parent root read current task and supplied requirements; not refetched here.",
+      "status": "OPEN"
+    }
+  ],
+  "reviewer": "agent-c203ce69a5dc437dab70a5435352a8a2",
+  "schema": "otz.qa.group-b-native-matrix.v1",
+  "status": "OPEN",
+  "universal_dimensions": [
+    "iPad/iPhone",
+    "Hebrew/English",
+    "RTL/LTR",
+    "Light/Dark",
+    "DynamicType including accessibilityXXXL",
+    "actualVoiceOver andhardwarekeyboard",
+    "rotation,SplitView,StageManager,multiwindow",
+    "empty/loading/error/cancel/retry/relaunch",
+    "disposabletestprofile separated from actualuser data"
+  ]
+}

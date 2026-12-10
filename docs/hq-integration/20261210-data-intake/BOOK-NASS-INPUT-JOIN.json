@@ -1,0 +1,98 @@
+{
+  "source_head": "20c6e99a4d2159f83da5366978e993fd806a0f96",
+  "original_acceptance_commit": "a4c3a8888b2d6a51f77e4772c9e318bea861a93b",
+  "native_reexecuted": false,
+  "input_joins": [
+    {
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "expected": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "actual": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "exact": true
+    },
+    {
+      "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+      "expected": "28fb6a4c4025db628c1efcffd908e52adcf45da367a98b19177662fc4ff507d7",
+      "actual": "b9918e1821a9d59b81a556ccafa20c6de22b5650cf6a605599680fcb29d19500",
+      "exact": false
+    },
+    {
+      "path": "Source/Core/Database/ZstdDecompressor.swift",
+      "expected": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c",
+      "actual": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c",
+      "exact": true
+    },
+    {
+      "path": "Source/Core/Database/ZSTDContextWrapper.swift",
+      "expected": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd",
+      "actual": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd",
+      "exact": true
+    },
+    {
+      "path": "Source/Core/Database/ZstdShim.swift",
+      "expected": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+      "actual": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+      "exact": true
+    },
+    {
+      "path": "Source/Core/Configuration/AppLogger.swift",
+      "expected": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+      "actual": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+      "exact": true
+    },
+    {
+      "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift",
+      "expected": "f8bd3180771a7945a8367ffb91298f82317255cb5021f034906ca970ae3a9c16",
+      "actual": "f8bd3180771a7945a8367ffb91298f82317255cb5021f034906ca970ae3a9c16",
+      "exact": true
+    },
+    {
+      "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift",
+      "expected": "6c1bd51e7dda66e7a611f4fddfe49033e509941dae733eec943c105e8b1b4c1a",
+      "actual": "6c1bd51e7dda66e7a611f4fddfe49033e509941dae733eec943c105e8b1b4c1a",
+      "exact": true
+    },
+    {
+      "path": "Source/Features/Library/Database/Updater/BookUpdateManager.swift",
+      "expected": "f7576e027e5bc32a20dbcac0cf5194afc8300e9f4e26113e99fd0ef15f775e03",
+      "actual": "f7576e027e5bc32a20dbcac0cf5194afc8300e9f4e26113e99fd0ef15f775e03",
+      "exact": true
+    },
+    {
+      "path": "Tests/HQ/sqlite/BookUpdateCompressedNassAcceptance.swift",
+      "expected": "1445c7b8872fc70ae9f761e480921a474b35d13bdb32313a49094586010cb57b",
+      "actual": "1445c7b8872fc70ae9f761e480921a474b35d13bdb32313a49094586010cb57b",
+      "exact": true
+    },
+    {
+      "path": "Tests/HQ/sqlite/SQLiteMemoryStatusControl.c",
+      "expected": "fa5df948773d2d387851e9fc08582e6a8af99c0b6dae69e2c8d6406eb03b1d48",
+      "actual": "fa5df948773d2d387851e9fc08582e6a8af99c0b6dae69e2c8d6406eb03b1d48",
+      "exact": true
+    },
+    {
+      "path": "Tests/HQ/sqlite/SQLiteMemoryStatusControl.h",
+      "expected": "450607db36e006bb03ffc3a05710b3cf3282464b4c06dda3650153605aef3b89",
+      "actual": "450607db36e006bb03ffc3a05710b3cf3282464b4c06dda3650153605aef3b89",
+      "exact": true
+    },
+    {
+      "path": "tools/hq-sqlite-acceptance.py",
+      "expected": "6420c3bb63be0041ef307ba674c206dde7605c81c14cf84cd6cbc8177deb720e",
+      "actual": "67d01174d3eb0a7753728ed815e22b6616347aa4d2faa9ababd2c23b4aaa7d4d",
+      "exact": false
+    },
+    {
+      "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "expected": "4e8de5a5d0b45093904d0062cffbba6d72319caf61f37720e5bd2a235c7d2cd3",
+      "actual": "4e8de5a5d0b45093904d0062cffbba6d72319caf61f37720e5bd2a235c7d2cd3",
+      "exact": true
+    }
+  ],
+  "projected_member_count": 15,
+  "member_join_exact": true,
+  "member_differences": [],
+  "generated_sha256": "17ada16816f0146ea664932e8e4698d56eacc3f7e3c9178300ea8aec3f8bd79f",
+  "original_generated_sha256": "17ada16816f0146ea664932e8e4698d56eacc3f7e3c9178300ea8aec3f8bd79f",
+  "generated_exact": true,
+  "combined_harness_syntax_valid": true
+}

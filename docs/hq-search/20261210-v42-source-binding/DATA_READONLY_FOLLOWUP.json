@@ -1,0 +1,93 @@
+{
+  "continued_after": "RESULT.json",
+  "reason": "Original quick_check completed; only unfinished content identity/source reads are continued. No broad replay.",
+  "db_sha256": "a4a5806e8812049072409442e0a6d9cad97e53036659bdd5ddbbaf02fe3059e9",
+  "mode": "mode=ro&immutable=1/query_only",
+  "status": "PASS",
+  "checks": [
+    {
+      "name": "line_content_identity_gaps",
+      "sql": "SELECT count(*) FROM line_content c LEFT JOIN line l ON l.id=c.id WHERE l.id IS NULL",
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "seconds": 9.186
+    },
+    {
+      "name": "source_identity",
+      "sql": "SELECT id,name FROM source ORDER BY id",
+      "rows": [
+        [
+          1,
+          "Sefaria"
+        ],
+        [
+          2,
+          "Unknown"
+        ],
+        [
+          3,
+          "DictaToOtzaria"
+        ],
+        [
+          4,
+          "wikisourceToOtzaria"
+        ],
+        [
+          5,
+          "pninimToOtzaria"
+        ],
+        [
+          6,
+          "ToratEmetToOtzaria"
+        ],
+        [
+          7,
+          "Ben-YehudaToOtzaria"
+        ],
+        [
+          8,
+          "wikiJewishBooksToOtzaria"
+        ],
+        [
+          9,
+          "tashmaToOtzaria"
+        ],
+        [
+          10,
+          "MoreBooks"
+        ],
+        [
+          11,
+          "OnYourWayToOtzaria"
+        ],
+        [
+          12,
+          "OraytaToOtzaria"
+        ],
+        [
+          13,
+          "National-LibraryToOtzaria"
+        ],
+        [
+          14,
+          "KSK"
+        ],
+        [
+          15,
+          "yam-HaHachmaToOtzaria"
+        ],
+        [
+          16,
+          "BeitAharonVeYisraelToOtzaria"
+        ]
+      ],
+      "seconds": 0.001
+    }
+  ],
+  "unchanged_stat": true,
+  "wal_or_shm_created": false,
+  "seconds": 9.188
+}

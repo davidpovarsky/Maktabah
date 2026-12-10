@@ -1,0 +1,112 @@
+--- original81d186/FullV40PublicationAcceptance.swift
++++ current-v42/FullProductionPublicationAcceptance.swift.in
+@@ -2,19 +2,19 @@
+ import SQLite3
+ import Darwin
+ 
+-/// Real full-v40 acceptance of the ORIGINAL extractor, grouped publication,
++/// Real full-v42 acceptance of the ORIGINAL extractor, grouped publication,
+ /// durable sidecars, admission fence, rollback and managed cold-open services.
+ /// The canonical preverified corpus is reused; no index is built and no remote
+ /// release request is made. The signed application/native engine are separate.
+ @main
+-enum FullV40PublicationAcceptance {
++enum FullProductionPublicationAcceptance {
+     enum Failure: Error { case assertion(String), injectedActivation }
+     static let fm = FileManager.default
+     static let production = "production"
+-    static let databaseHash = "8389709c1702753af6f0719ef1c98c09854450e48ebb05fe1f95486b26348b01"
+-    static let sourceHash = "ab51577bad2f457e24ab5f28082ba830597951ab5738a39652dec821e1dff2e3"
+-    static let indexManifestHash = "577176375f735af240d8a1e84f0a1ad23bf18018ae4c0f716e8acb142d8d8691"
+-    static let archiveHash = "39a2b52129323ea53ac3629835c4721e25acff010a8fc971bf076a666a3b9587"
++    static let databaseHash = "a4a5806e8812049072409442e0a6d9cad97e53036659bdd5ddbbaf02fe3059e9"
++    static let sourceHash = "b15251eb4bd7b3a23a92748a836393bca6385072030326ca73b483f923df1caa"
++    static let indexManifestHash = "__INDEX_MANIFEST_SHA256__"
++    static let archiveHash = "bb7d91b337237a7d52dc67ee14d83ddcf4ac16259df9a5bd21aa4591d0733115"
+ 
+     static func require(_ value: Bool, _ message: String) throws {
+         guard value else { throw Failure.assertion(message) }
+@@ -32,7 +32,7 @@
+     }
+ 
+     static func configure(_ root: URL) throws {
+-        try require(root.path.hasPrefix("/Users/m1/validation/otz-final01-library-"),
++        try require(root.path.hasPrefix("/Users/m1/builds/otz-core-data-04cf8e1a/full-v42-"),
+                     "Require the explicitly isolated acceptance root")
+         ITorahSharedContainer.sharedRootOverride = root
+         ITorahSharedContainer.legacyRootsOverride = []
+@@ -46,23 +46,14 @@
+         return bytes.int64Value
+     }
+ 
+-    static func release() throws -> OtzariaLibraryRelease {
+-        let tag = "v40-20261123094345"
+-        let prefix = "https://github.com/Otzaria/SeforimLibrary/releases/download/" + tag + "/"
+-        func asset(_ id: Int64, _ name: String, _ bytes: Int64, _ sha: String) -> OtzariaLibraryRelease.Asset {
+-            .init(id: id, name: name, downloadURL: URL(string: prefix + name)!,
+-                  compressedSize: bytes, digest: "sha256:" + sha, updatedAt: nil)
+-        }
+-        let manifest = asset(782942035, "seforim-schema7.db.zst.manifest.json", 589, sourceHash)
+-        let parts = [
+-            asset(782942221, "seforim-schema7.db.zst.part-000", 1_992_294_400,
+-                  "91a9985084e5217b661664c3b53c357aaf354498752bf9f7c55d93581dcc9c33"),
+-            asset(782993890, "seforim-schema7.db.zst.part-001", 137_608_236,
+-                  "a5469c776bae891d49dfcf33986474416b56ee739c4b0fba37ef7eb9ec53af1a")
+-        ]
+-        let value = OtzariaLibraryRelease(id: 455390662, tag: tag, asset: manifest,
+-            multipart: .init(manifest: manifest, archiveName: "seforim-schema7.db.zst",
+-                             compressedSize: 2_129_902_636, digest: "sha256:" + archiveHash, parts: parts))
++    static func release(source: URL) throws -> OtzariaLibraryRelease {
++        let releaseURL = source.appendingPathComponent("release.json")
++        try require(try ZayitSearchArtifactValidation.digest(releaseURL) == "__RELEASE_JSON_SHA256__",
++                    "Selected official release fixture changed")
++        let value = try OtzariaLibraryReleaseClient.parseLatestRelease(
++            data: Data(contentsOf: releaseURL), expectedReleaseID: 470805587,
++            multipartManifestData: Data(contentsOf: source.appendingPathComponent("corpus-manifest.json")))
++        try require(value.tag == "v42-20261206004418", "Wrong current production release")
+         _ = try value.validatedMultipart()
+         return value
+     }
+@@ -72,7 +63,7 @@
+         try require(sqlite3_db_readonly(connection.dbPointer, "main") == 1, "Corpus connection must be read-only")
+         let count = try connection.fetch(query: "SELECT count(*) FROM book") { $0.int64(at: 0) }
+         let first = try connection.fetch(query: "SELECT id FROM line ORDER BY id LIMIT 1") { $0.int64(at: 0) }
+-        try require(count == [8_259] && first.count == 1, "Real canonical corpus rows missing")
++        try require(count == [8_300] && first.count == 1, "Real canonical corpus rows missing")
+         return ["books": count[0], "first_line_id": first[0], "sqlite_readonly": true]
+     }
+ 
+@@ -123,10 +114,10 @@
+         let originalDB = source.appendingPathComponent("seforim.db")
+         let preparedDB = storage.uniqueStagingDatabaseURL()
+         try fm.copyItem(at: originalDB, to: preparedDB)
+-        try require(try size(preparedDB) == 4_355_063_808, "Full-v40 exact byte count")
++        try require(try size(preparedDB) == 4_623_663_104, "Full-v42 exact byte count")
+         let actualDatabaseHash = try ZayitSearchArtifactValidation.digest(preparedDB)
+-        try require(actualDatabaseHash == databaseHash, "Full-v40 canonical SHA-256")
+-        let installed = OtzariaDatabaseInstallationManifest(release: try release(), databaseFileSize: 4_355_063_808)
++        try require(actualDatabaseHash == databaseHash, "Full-v42 canonical SHA-256")
++        let installed = OtzariaDatabaseInstallationManifest(release: try release(source: source), databaseFileSize: 4_623_663_104)
+         let encoder = JSONEncoder()
+         encoder.dateEncodingStrategy = .iso8601
+         encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+@@ -259,8 +250,8 @@
+         try save(paths, to: output.appendingPathComponent("MANAGED-PATHS.json"))
+         try save([
+             "status": "ORIGINAL_SERVICE_PUBLICATION_PASS",
+-            "scope": "full-v40 original storage/extractor/publication service",
+-            "database_bytes": 4_355_063_808, "database_sha256": actualDatabaseHash,
++            "scope": "full-v42 original storage/extractor/publication service",
++            "database_bytes": 4_623_663_104, "database_sha256": actualDatabaseHash,
+             "archive_sha256": archiveHash, "source_manifest_sha256": sourceHash,
+             "index_manifest_sha256": indexManifestHash, "index_artifact_identity": indexManifest.artifactIdentity,
+             "index_parts": indexManifest.parts.count, "index_extracted_bytes": expanded,
+@@ -325,7 +316,7 @@
+                                  output: URL(fileURLWithPath: args[3], isDirectory: true))
+             } else { throw Failure.assertion("Unknown command") }
+         } catch {
+-            fputs("FullV40PublicationAcceptance failed: \(error)\n", stderr)
++            fputs("FullProductionPublicationAcceptance failed: \(error)\n", stderr)
+             exit(1)
+         }
+     }

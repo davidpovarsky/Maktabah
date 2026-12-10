@@ -1,0 +1,46 @@
+{
+  "actual_exit_code": 1,
+  "at": "2026-12-10T16:01:59.586478+00:00",
+  "command": [
+    "python3",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-library/Tests/HQ/library/full-production/prepare-full-v42.py",
+    "--repo",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-library",
+    "--source-ref",
+    "0b429b086d55f106ff1348c9efd746b958af4194",
+    "--release-api",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/live-search-metadata-20261210/Otzaria-SeforimLibrary-releases.json",
+    "--corpus-manifest",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/live-search-metadata-20261210/v42-seforim-schema7.db.zst.manifest.json",
+    "--zayit-manifest",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/live-search-metadata-20261210/v40-zayit-search-manifest.json",
+    "--expected-index-manifest-sha256",
+    "577176375f735af240d8a1e84f0a1ad23bf18018ae4c0f716e8acb142d8d8691",
+    "--output",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/full-v42-prepared-v40-rejection-01"
+  ],
+  "corpus_copies": 0,
+  "expected_rejection": true,
+  "original_control_bodies": {
+    "childFence": {
+      "byte_identical": true,
+      "candidate_sha256": "726107f3047e65a3f9ce9c99f7340e6655333c4bdab54eeb4ff04c44f0fb7b9a",
+      "original_sha256": "726107f3047e65a3f9ce9c99f7340e6655333c4bdab54eeb4ff04c44f0fb7b9a"
+    },
+    "pair": {
+      "byte_identical": true,
+      "candidate_sha256": "a8759de588c47c58f2fa8f20049f8220bf56245e225f82db2f168dfeaa917d47",
+      "original_sha256": "a8759de588c47c58f2fa8f20049f8220bf56245e225f82db2f168dfeaa917d47"
+    },
+    "verify": {
+      "byte_identical": true,
+      "candidate_sha256": "a484990e63e943f97eb927c16a02c0d2f5db2b3ac62dafca006cbca5a5e7c2a1",
+      "original_sha256": "a484990e63e943f97eb927c16a02c0d2f5db2b3ac62dafca006cbca5a5e7c2a1"
+    }
+  },
+  "original_native_runs": 0,
+  "original_swift_compilations": 0,
+  "output_directory_created": false,
+  "scope": "preparer admission and original fixture control-body audit only; no product execution",
+  "source_commit": "0b429b086d55f106ff1348c9efd746b958af4194"
+}

@@ -1,0 +1,43 @@
+{
+  "current_source": "8bed18765232659243ca5702e4396b17653b85b6",
+  "comparisons": [
+    {
+      "path": "Source/Otzaria/Core/OtzariaSQLiteConnection.swift",
+      "accepted_ref": "f67d8f32eed70daeaa16c68c7eb60d718e10a9a4",
+      "bytes": 2549,
+      "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978",
+      "exact": true
+    },
+    {
+      "path": "Source/Otzaria/Core/OtzariaSQLiteError.swift",
+      "accepted_ref": "f67d8f32eed70daeaa16c68c7eb60d718e10a9a4",
+      "bytes": 1363,
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+      "exact": true
+    },
+    {
+      "path": "Source/Otzaria/Core/OtzariaSQLiteStatement.swift",
+      "accepted_ref": "0ad8867cf79416d2c8fcf84a55506adc03d296e3",
+      "bytes": 3082,
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+      "exact": true
+    },
+    {
+      "path": "Source/Core/Database/SQLiteDatabase.swift",
+      "accepted_ref": "1664e991347ab81c3b468c3039eccb44581e2df7",
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "exact": true
+    },
+    {
+      "path": "Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+      "accepted_ref": "d6fe80677d852a59cb0801de1442b7b192987d1e",
+      "bytes": 13034,
+      "sha256": "423a59d047c224cb7b3c0aa1335d919bb6b5d976a660400500c82918591dc72d",
+      "exact": true
+    }
+  ],
+  "runtime_replayed": false,
+  "lifetime_scope": "Connection/error exact f67 lifetime; statement separately exact0ad17case evidence. Original5500 whole tuple is NOT current-byte identical; preserve this distinction.",
+  "original_darwin_5500_archive_sha256": "3ad241d8e3a47db8989f0bfea3bfa0e3879d8c0d5b2d36df2631693dc17deeee"
+}

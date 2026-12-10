@@ -1,0 +1,149 @@
+{
+  "source_ref": "8bed18765232659243ca5702e4396b17653b85b6",
+  "source_inputs": {
+    "Source/Otzaria/Core/OtzariaSQLiteConnection.swift": {
+      "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978",
+      "bytes": 2549
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": {
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+      "bytes": 3082
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": {
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+      "bytes": 1363
+    },
+    "Source/Otzaria/Data/OtzariaSchema.swift": {
+      "sha256": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d",
+      "bytes": 8815
+    },
+    "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift": {
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f",
+      "bytes": 17491
+    },
+    "Source/Otzaria/Bootstrap/OtzariaLibraryUpdatePolicy.swift": {
+      "sha256": "70ae95a11fe93a1c87c1c732822e864f9b07895c3fb39873074eb6e723b8c11d",
+      "bytes": 4136
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift": {
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348",
+      "bytes": 3950
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": {
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d",
+      "bytes": 2720
+    },
+    "Tests/HQ/library/ProductionDataAdmission.swift": {
+      "sha256": "4228cac54110386312d279befada2c3358321a4a7b0511c14700b54f8ce964fe",
+      "bytes": 6843
+    }
+  },
+  "compile_command": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "-parse-as-library",
+    "-swift-version",
+    "5",
+    "-D",
+    "OTZARIA_SHARED_CORPUS",
+    "-I",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210",
+    "-module-cache-path",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/module-cache",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaSQLiteConnection.swift",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaSQLiteStatement.swift",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaSQLiteError.swift",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaSchema.swift",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaDatabaseDownloadModels.swift",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaLibraryUpdatePolicy.swift",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaDataProfile.swift",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaDataProfileRegistry.swift",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/ProductionDataAdmission.swift",
+    "-o",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/ProductionDataAdmission"
+  ],
+  "compiler_version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu",
+  "compiler_sha256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e",
+  "sqlite_header_sha256": "317edf41db2e0fa06a55a35924ccb74f4826427502090e5b703a3069306bbac2",
+  "capacity_free_before": 28990279680,
+  "database_sha256_reused_from_acquisition": "a4a5806e8812049072409442e0a6d9cad97e53036659bdd5ddbbaf02fe3059e9",
+  "started_epoch": 1796916777.7727025,
+  "boundaries": [
+    "UI-localization initializer fails if called and is unused",
+    "Official metadata mapped independently to original DTO; original release-client parser not executed",
+    "No full quick_check replay or DB installation"
+  ],
+  "compile": {
+    "command": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "-parse-as-library",
+      "-swift-version",
+      "5",
+      "-D",
+      "OTZARIA_SHARED_CORPUS",
+      "-I",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210",
+      "-module-cache-path",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/module-cache",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaSQLiteConnection.swift",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaSQLiteStatement.swift",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaSQLiteError.swift",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaSchema.swift",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaDatabaseDownloadModels.swift",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaLibraryUpdatePolicy.swift",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaDataProfile.swift",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaDataProfileRegistry.swift",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/ProductionDataAdmission.swift",
+      "-o",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/ProductionDataAdmission"
+    ],
+    "returncode": 0,
+    "pid_pgid": 331293,
+    "owned_group_after": []
+  },
+  "runtime": {
+    "command": [
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/ProductionDataAdmission",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/v42-20261206004418/seforim-schema7.db",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/v40-20261123094345-plan.json",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/v42-20261206004418-plan.json"
+    ],
+    "returncode": 0,
+    "pid_pgid": 331495,
+    "owned_group_after": []
+  },
+  "binary_sha256": "1c42739d117f3020c7a54ae83abe8683a356ae118de7160cd41f233f02e4d861",
+  "native_result": {
+    "current_release": "v42-20261206004418",
+    "database_installs": 0,
+    "downgrade_not_admitted": true,
+    "forward_update": true,
+    "full_quick_check_reexecuted": false,
+    "input_boundary": "Official live metadata mapped to original DTO; in-memory installation manifests only",
+    "localization_boundary": "FAIL_IF_CALLED_UNUSED_UI_INITIALIZER",
+    "manifest_roundtrip_exact": true,
+    "old_release": "v40-20261123094345",
+    "release_client_network_or_parser_executed": false,
+    "same_release_not_update": true,
+    "schema": {
+      "alternateTOC": true,
+      "books": 8300,
+      "contentHash": true,
+      "databaseVersion": "42",
+      "diagnostics": [],
+      "queryOnly": true,
+      "ranges": true,
+      "schemaVersion": "7",
+      "splitContent": true,
+      "sqliteReadOnly": true,
+      "versions": true
+    },
+    "scope": "ORIGINAL_SCHEMA_PROFILE_AND_UPDATE_MODEL_ADMISSION",
+    "status": "PASS",
+    "user_data_opened": false,
+    "wrong_profile_rejected": true
+  },
+  "unchanged_db_stat": true,
+  "no_database_sidecars": true,
+  "ended_epoch": 1796916786.2307003,
+  "status": "PASS"
+}

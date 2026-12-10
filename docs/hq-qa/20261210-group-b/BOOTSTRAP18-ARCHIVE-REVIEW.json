@@ -1,0 +1,29 @@
+{
+  "conversation_id": "conv-04cf8e1ad1bb45cc977bc57b0b50cbca",
+  "custody": {
+    "bytes": 439211,
+    "get_returncode": 0,
+    "original_preserved": true,
+    "put_returncode": 0,
+    "remote": "dev_archive_crypt:evidence/Otzaria/bootstrap18-07905c39-20261210/bootstrap18-native-07905c39.tar.gz",
+    "restore": "/Users/m1/builds/otz-core-data-04cf8e1a/restore-check02/bootstrap18-native-07905c39.tar.gz",
+    "restore_equal": true,
+    "restore_sha256": "d7d26c1654f9b89489e952cb719a26d990f96ccf89164c4b25ef4977c2b883b9",
+    "sha256": "d7d26c1654f9b89489e952cb719a26d990f96ccf89164c4b25ef4977c2b883b9",
+    "source": "/Users/m1/builds/otz-core-data-04cf8e1a/bootstrap18-native-07905c39.tar.gz"
+  },
+  "custody_path": "/Users/m1/builds/otz-core-data-04cf8e1a/ARCHIVE-CUSTODY02.json",
+  "custody_sha256": "c98d0e6cb93a866b15d0641d4dc5d3b43082edff3aae728242ca5fa584977d39",
+  "matches_reviewed_original": true,
+  "new_product_runs": 0,
+  "observed_at": "2026-12-10T15:25:02.983651+00:00",
+  "original_helper_logs_observation": "ARCHIVE-GET02.stderr.log {'bytes': 263, 'sha256': 'eefacf0486948db34b7d25758658603da005d0e97d565f1ecc75cef73bb9d286', 'content': \"2026/12/10 16:20:54 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\\n\"}\nARCHIVE-GET02.stdout.log {'bytes': 454, 'sha256': 'debd11824d8aafb5216a744ef7260dac978bc34d737e1d6050db4f5a73868513', 'content': '{\"schema\": 1, \"at\": \"2026-12-10T15:20:58.313372+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_RESTORE_OK\", \"remote\": \"dev_archive_crypt:evidence/Otzaria/bootstrap18-07905c39-20261210/bootstrap18-native-07905c39.tar.gz\", \"destination\": \"/Users/m1/builds/otz-core-data-04cf8e1a/restore-check02/bootstrap18-native-07905c39.tar.gz\", \"bytes\": 439211, \"sha256\": \"d7d26c1654f9b89489e952cb719a26d990f96ccf89164c4b25ef4977c2b883b9\"}\\n'}\nARCHIVE-PUT02.stderr.log {'bytes': 526, 'sha256': 'b177814deb123e7203b034c79ddd732d68139c922946e7010ebc7133f01a1cec', 'content': \"2026/12/10 16:20:44 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\\n2026/12/10 16:20:49 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\\n\"}\nARCHIVE-PUT02.stdout.log {'bytes': 457, 'sha256': '235e91fb017c0ae624fa26a9079100d3d7a1e5949bc87d80571f2855bcf90e68', 'content': '{\"schema\": 1, \"at\": \"2026-12-10T15:20:53.468328+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"status\": \"VERIFIED_OFFLOAD_OK\", \"source\": \"/Users/m1/builds/otz-core-data-04cf8e1a/bootstrap18-native-07905c39.tar.gz\", \"remote\": \"dev_archive_crypt:evidence/Otzaria/bootstrap18-07905c39-20261210/bootstrap18-native-07905c39.tar.gz\", \"bytes\": 439211, \"sha256\": \"d7d26c1654f9b89489e952cb719a26d990f96ccf89164c4b25ef4977c2b883b9\", \"local_deleted\": false}\\n'}",
+  "restore_bytes": 439211,
+  "restore_path": "/Users/m1/builds/otz-core-data-04cf8e1a/restore-check02/bootstrap18-native-07905c39.tar.gz",
+  "restore_sha256": "d7d26c1654f9b89489e952cb719a26d990f96ccf89164c4b25ef4977c2b883b9",
+  "review_method": "Independent read-only original Mac1 custody/helper outputs and hashing of distinct restored bytes; no new upload or restore by QA",
+  "reviewer": "agent-c203ce69a5dc437dab70a5435352a8a2",
+  "schema": "otz.qa.bootstrap18-encrypted-archive-review.v1",
+  "status": "VERIFIED_ORIGINAL_PRODUCER_OFFLOAD_AND_FRESH_RESTORE",
+  "updates": "Completes the remote custody limitation in the earlier Bootstrap18 independent review; original403 failure and review chronology preserved."
+}

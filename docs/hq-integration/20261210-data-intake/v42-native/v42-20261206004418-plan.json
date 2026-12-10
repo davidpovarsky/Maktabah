@@ -1,0 +1,43 @@
+{
+  "id": 470805587,
+  "tag": "v42-20261206004418",
+  "asset": {
+    "id": 839058507,
+    "name": "seforim-schema7.db.zst.manifest.json",
+    "downloadURL": "https://github.com/Otzaria/SeforimLibrary/releases/download/v42-20261206004418/seforim-schema7.db.zst.manifest.json",
+    "compressedSize": 589,
+    "digest": "sha256:b15251eb4bd7b3a23a92748a836393bca6385072030326ca73b483f923df1caa",
+    "updatedAt": null
+  },
+  "multipart": {
+    "manifest": {
+      "id": 839058507,
+      "name": "seforim-schema7.db.zst.manifest.json",
+      "downloadURL": "https://github.com/Otzaria/SeforimLibrary/releases/download/v42-20261206004418/seforim-schema7.db.zst.manifest.json",
+      "compressedSize": 589,
+      "digest": "sha256:b15251eb4bd7b3a23a92748a836393bca6385072030326ca73b483f923df1caa",
+      "updatedAt": null
+    },
+    "archiveName": "seforim-schema7.db.zst",
+    "compressedSize": 2362063196,
+    "digest": "sha256:bb7d91b337237a7d52dc67ee14d83ddcf4ac16259df9a5bd21aa4591d0733115",
+    "parts": [
+      {
+        "id": 839058939,
+        "name": "seforim-schema7.db.zst.part-000",
+        "downloadURL": "https://github.com/Otzaria/SeforimLibrary/releases/download/v42-20261206004418/seforim-schema7.db.zst.part-000",
+        "compressedSize": 1992294400,
+        "digest": "sha256:7491237ec061c65cf6d070f176feaa2b6c59a5a0ef7d109fbb2b803b9bb28860",
+        "updatedAt": null
+      },
+      {
+        "id": 839102862,
+        "name": "seforim-schema7.db.zst.part-001",
+        "downloadURL": "https://github.com/Otzaria/SeforimLibrary/releases/download/v42-20261206004418/seforim-schema7.db.zst.part-001",
+        "compressedSize": 369768796,
+        "digest": "sha256:2f044e6c14ef7988c8c710056724d613351b41c5f37d3948342d96731f683535",
+        "updatedAt": null
+      }
+    ]
+  }
+}

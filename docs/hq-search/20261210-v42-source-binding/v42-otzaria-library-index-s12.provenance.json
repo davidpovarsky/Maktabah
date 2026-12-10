@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "libraryReleaseTag": "v42-20261206004418",
+  "seforimDbZstSha256": "bb7d91b337237a7d52dc67ee14d83ddcf4ac16259df9a5bd21aa4591d0733115",
+  "indexArchive": "otzaria-library-index-s12.tar.zst",
+  "indexArchiveSha256": "80e418ea59066fcf6f86f65516a8769194afe9d7745fd2caa158705aa70e7056",
+  "indexUncompressedBytes": 2740147770,
+  "seforimDbUncompressedBytes": 4623663104,
+  "catalogueBooks": 8338,
+  "indexSegments": 8,
+  "talmudBavliSha256": "0729aae1b9a8276e4e0e52ab11896b636c71e994d8f4498b89ca9c761d00a31e",
+  "talmudVolumesDigest": "66e6a9df19fa5ce87bf09f3909b6f63b9d1abc39bb907e4692f173c24e663f15",
+  "talmudVolumes": 38,
+  "includesPdfBooks": false,
+  "searchEngineVersion": "7.5.3",
+  "indexFormat": "otzaria-search-index",
+  "indexSchemaVersion": 12,
+  "minReadableSchemaVersion": 10,
+  "lineTextVersion": 4,
+  "semanticModels": {
+    "daas-p256-e4l8-v2": {
+      "chunkingIdentity": "5649720201833056504",
+      "familyId": "otzaria/Daas-P256-v1",
+      "releasePrefix": "vectors-daas-p256-windows-"
+    },
+    "meivin-qa491-onnx": {
+      "chunkingIdentity": "2685558872390372738",
+      "familyId": "otzaria/Meivin-Embed-QA491-native256"
+    },
+    "meivin-qa491-windows-onnx": {
+      "chunkingIdentity": "320260894818558297",
+      "familyId": "otzaria/Meivin-Embed-QA491-native256"
+    },
+    "meivin-round2-onnx": {
+      "chunkingIdentity": "2685558872390372738",
+      "familyId": "ArieLLL123/judaic-semantic-round2-onnx-zayit@1ec8dc68888bcea774ae9f735b2fe7cd9dc7f3ca"
+    },
+    "meivin-round2-windows-onnx": {
+      "chunkingIdentity": "320260894818558297",
+      "familyId": "ArieLLL123/judaic-semantic-round2-onnx-zayit@1ec8dc68888bcea774ae9f735b2fe7cd9dc7f3ca"
+    },
+    "pardesqa491-windows-onnx": {
+      "chunkingIdentity": "13334152532150206612",
+      "familyId": "otzaria/Pardes-QA491-int8-384"
+    }
+  },
+  "requiredSemanticModels": [
+    "meivin-qa491-onnx",
+    "meivin-qa491-windows-onnx",
+    "daas-p256-e4l8-v2"
+  ],
+  "channel": "candidate",
+  "otzaria": {
+    "repository": "Otzaria/otzaria",
+    "ref": "c5005cb0f1f25e8aba6c2a4483fe5cd0d9dcf2ea",
+    "sha": "c5005cb0f1f25e8aba6c2a4483fe5cd0d9dcf2ea",
+    "runId": null,
+    "appVersion": "0.9.98+99803",
+    "releaseTag": null
+  },
+  "builtBy": {
+    "repository": "Otzaria/SeforimLibrary",
+    "runId": "47719132638"
+  },
+  "builtAt": "2026-12-07T00:49:08Z"
+}

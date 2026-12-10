@@ -1,0 +1,294 @@
+{
+  "observed_at": "2026-12-08T18:59:47.425205+00:00",
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "/Users/m1/builds/otz-book-nass-492f9042/tools/hq-sqlite-acceptance.py",
+    "--suite",
+    "book-nass",
+    "--artifacts-dir",
+    "/Users/m1/builds/otz-book-nass-492f9042/build/nass-native-before02/run",
+    "--zstd-archive",
+    "/Users/m1/validation/otz-completion-reader-jump-source-integrity-29cba681/dependency-build01/libzstd-original-1.5.7.a"
+  ],
+  "exit": 1,
+  "inputs_unchanged": true,
+  "source_sha": "ab852cc313efd786b92780c8d512f7cc0c0696df",
+  "compile_exit": 0,
+  "execute_exit": 1,
+  "cases": [
+    {
+      "actual_id_storage_utf8hex": [
+        [
+          "1",
+          "blob",
+          "D7A9D79CD795D79D00F09F939A20D7A1D795D7A3"
+        ],
+        [
+          "2",
+          "blob",
+          ""
+        ],
+        [
+          "3",
+          "null",
+          "<SQL-NULL>"
+        ],
+        [
+          "4",
+          "blob",
+          "006669727374"
+        ],
+        [
+          "5",
+          "blob",
+          "6C61737400"
+        ]
+      ],
+      "compressed_rows_type_hex": [
+        [
+          "1",
+          "blob",
+          "28B52FFD2014A10000D7A9D79CD795D79D00F09F939A20D7A1D795D7A3"
+        ],
+        [
+          "2",
+          "blob",
+          ""
+        ],
+        [
+          "3",
+          "null",
+          ""
+        ],
+        [
+          "4",
+          "blob",
+          "28B52FFD2006310000006669727374"
+        ],
+        [
+          "5",
+          "blob",
+          "28B52FFD20052900006C61737400"
+        ]
+      ],
+      "expected_id_storage_utf8hex": [
+        [
+          "1",
+          "blob",
+          "D7A9D79CD795D79D00F09F939A20D7A1D795D7A3"
+        ],
+        [
+          "2",
+          "blob",
+          ""
+        ],
+        [
+          "3",
+          "null",
+          "<SQL-NULL>"
+        ],
+        [
+          "4",
+          "blob",
+          "006669727374"
+        ],
+        [
+          "5",
+          "blob",
+          "6C61737400"
+        ]
+      ],
+      "name": "authentic_zstd_roundtrip_preserves_nul_unicode_empty_and_sql_null",
+      "status": "PASS"
+    },
+    {
+      "audit_rows_after_failure": [
+        [
+          "1"
+        ]
+      ],
+      "copied_rows_after_failure": [
+        [
+          "1",
+          "null",
+          ""
+        ]
+      ],
+      "error": "Undecodable original non-NULL text was silently accepted",
+      "name": "invalid_utf8_first_row_aborts_without_null_replacement",
+      "source_after_type_hex": [
+        [
+          "1",
+          "text",
+          "61FF0062"
+        ]
+      ],
+      "source_before_type_hex": [
+        [
+          "1",
+          "text",
+          "61FF0062"
+        ]
+      ],
+      "status": "FAIL"
+    },
+    {
+      "audit_rows_after_failure": [
+        [
+          "1"
+        ]
+      ],
+      "copied_rows_after_failure": [
+        [
+          "1",
+          "blob",
+          "28B52FFD200E710000666972737420D7A9D79CD795D79D"
+        ],
+        [
+          "2",
+          "blob",
+          "28B52FFD20063100007365636F6E64"
+        ],
+        [
+          "3",
+          "null",
+          ""
+        ]
+      ],
+      "error": "Undecodable original non-NULL text was silently accepted",
+      "name": "invalid_utf8_later_row_rolls_back_prior_compression",
+      "source_after_type_hex": [
+        [
+          "1",
+          "text",
+          "666972737420D7A9D79CD795D79D"
+        ],
+        [
+          "2",
+          "text",
+          "7365636F6E64"
+        ],
+        [
+          "3",
+          "text",
+          "FF0061"
+        ]
+      ],
+      "source_before_type_hex": [
+        [
+          "1",
+          "text",
+          "666972737420D7A9D79CD795D79D"
+        ],
+        [
+          "2",
+          "text",
+          "7365636F6E64"
+        ],
+        [
+          "3",
+          "text",
+          "FF0061"
+        ]
+      ],
+      "status": "FAIL"
+    },
+    {
+      "actual_sqlite_error": 25,
+      "error": "The real original nass binding failure was discarded",
+      "name": "compressed_text_bind_range_is_not_discarded",
+      "status": "FAIL"
+    },
+    {
+      "actual_sqlite_error": 25,
+      "error": "The real original nass binding failure was discarded",
+      "name": "sql_null_bind_range_is_not_discarded",
+      "status": "FAIL"
+    },
+    {
+      "actual_sqlite_error": 25,
+      "error": "The real original nass binding failure was discarded",
+      "name": "empty_text_bind_range_is_not_discarded",
+      "status": "FAIL"
+    },
+    {
+      "actual_zstd_bytes": 1387,
+      "audit_rows_after_failure": [
+        [
+          "1"
+        ]
+      ],
+      "copied_rows_after_failure": [
+        [
+          "null",
+          ""
+        ]
+      ],
+      "error": "Actual SQLITE_TOOBIG was discarded by compressed binder",
+      "input_utf8_bytes": 2654,
+      "name": "actual_compressed_bind_toobig_rolls_back_original_transaction",
+      "status": "FAIL"
+    },
+    {
+      "actual_reopened_id_storage_utf8hex": [
+        [
+          "1",
+          "blob",
+          "D7A9D79CD795D79D00F09F939A20D7A1D795D7A3"
+        ],
+        [
+          "2",
+          "blob",
+          ""
+        ],
+        [
+          "3",
+          "null",
+          "<SQL-NULL>"
+        ],
+        [
+          "4",
+          "blob",
+          "006669727374"
+        ],
+        [
+          "5",
+          "blob",
+          "6C61737400"
+        ]
+      ],
+      "expected_id_storage_utf8hex": [
+        [
+          "1",
+          "blob",
+          "D7A9D79CD795D79D00F09F939A20D7A1D795D7A3"
+        ],
+        [
+          "2",
+          "blob",
+          ""
+        ],
+        [
+          "3",
+          "null",
+          "<SQL-NULL>"
+        ],
+        [
+          "4",
+          "blob",
+          "006669727374"
+        ],
+        [
+          "5",
+          "blob",
+          "6C61737400"
+        ]
+      ],
+      "name": "authentic_compressed_copy_survives_wal_close_and_readonly_reopen",
+      "status": "PASS"
+    }
+  ],
+  "passed": 2,
+  "failed": 6,
+  "result_sha256": "79ac58e2b0182378033f4b8d1c73159bc1250f50d4962420ec99a83f793e5361"
+}

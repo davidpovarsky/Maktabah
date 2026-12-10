@@ -1,0 +1,292 @@
+{
+  "assertions": 234,
+  "cases": [
+    {
+      "accepted": true,
+      "assertions": 10,
+      "case": "page_current",
+      "failures": [],
+      "observed_dispatches": 1,
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "assertions": 7,
+      "case": "page_replacement",
+      "failures": [
+        "Retired list callback must not enter the replacement search"
+      ],
+      "observed_dispatches": 1,
+      "status": "FAIL"
+    },
+    {
+      "accepted": false,
+      "assertions": 7,
+      "case": "page_same_query_replacement",
+      "failures": [
+        "Retired list callback must not enter the replacement search"
+      ],
+      "observed_dispatches": 1,
+      "status": "FAIL"
+    },
+    {
+      "accepted": false,
+      "assertions": 7,
+      "case": "page_reset_and_replace",
+      "failures": [
+        "Retired list callback must not enter the replacement search"
+      ],
+      "observed_dispatches": 1,
+      "status": "FAIL"
+    },
+    {
+      "accepted": false,
+      "assertions": 7,
+      "case": "page_backend_replacement",
+      "failures": [
+        "Retired list callback must not enter the replacement search"
+      ],
+      "observed_dispatches": 1,
+      "status": "FAIL"
+    },
+    {
+      "accepted": true,
+      "assertions": 10,
+      "case": "page_next_page_same_search",
+      "failures": [],
+      "observed_dispatches": 1,
+      "status": "PASS"
+    },
+    {
+      "accepted": true,
+      "assertions": 10,
+      "case": "page_local_filter",
+      "failures": [],
+      "observed_dispatches": 1,
+      "status": "PASS"
+    },
+    {
+      "accepted": true,
+      "assertions": 10,
+      "case": "page_independent_session",
+      "failures": [],
+      "observed_dispatches": 1,
+      "status": "PASS"
+    },
+    {
+      "accepted": true,
+      "assertions": 10,
+      "case": "page_fresh_after_replacement",
+      "failures": [],
+      "observed_dispatches": 1,
+      "status": "PASS"
+    },
+    {
+      "accepted": true,
+      "assertions": 10,
+      "case": "book_current",
+      "failures": [],
+      "observed_dispatches": 1,
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "assertions": 7,
+      "case": "book_replacement",
+      "failures": [
+        "Retired list callback must not enter the replacement search"
+      ],
+      "observed_dispatches": 1,
+      "status": "FAIL"
+    },
+    {
+      "accepted": false,
+      "assertions": 7,
+      "case": "book_same_query_replacement",
+      "failures": [
+        "Retired list callback must not enter the replacement search"
+      ],
+      "observed_dispatches": 1,
+      "status": "FAIL"
+    },
+    {
+      "accepted": false,
+      "assertions": 7,
+      "case": "book_reset_and_replace",
+      "failures": [
+        "Retired list callback must not enter the replacement search"
+      ],
+      "observed_dispatches": 1,
+      "status": "FAIL"
+    },
+    {
+      "accepted": false,
+      "assertions": 7,
+      "case": "book_backend_replacement",
+      "failures": [
+        "Retired list callback must not enter the replacement search"
+      ],
+      "observed_dispatches": 1,
+      "status": "FAIL"
+    },
+    {
+      "accepted": true,
+      "assertions": 10,
+      "case": "book_next_page_same_search",
+      "failures": [],
+      "observed_dispatches": 1,
+      "status": "PASS"
+    },
+    {
+      "accepted": true,
+      "assertions": 10,
+      "case": "book_local_filter",
+      "failures": [],
+      "observed_dispatches": 1,
+      "status": "PASS"
+    },
+    {
+      "accepted": true,
+      "assertions": 10,
+      "case": "book_independent_session",
+      "failures": [],
+      "observed_dispatches": 1,
+      "status": "PASS"
+    },
+    {
+      "accepted": true,
+      "assertions": 10,
+      "case": "book_fresh_after_replacement",
+      "failures": [],
+      "observed_dispatches": 1,
+      "status": "PASS"
+    },
+    {
+      "accepted": true,
+      "assertions": 10,
+      "case": "open_current",
+      "failures": [],
+      "observed_dispatches": 1,
+      "status": "PASS"
+    },
+    {
+      "accepted": false,
+      "assertions": 7,
+      "case": "open_replacement",
+      "failures": [
+        "Retired list callback must not enter the replacement search",
+        "Retired selection must not reach Reader navigation"
+      ],
+      "observed_dispatches": 1,
+      "status": "FAIL"
+    },
+    {
+      "accepted": false,
+      "assertions": 7,
+      "case": "open_same_query_replacement",
+      "failures": [
+        "Retired list callback must not enter the replacement search",
+        "Retired selection must not reach Reader navigation"
+      ],
+      "observed_dispatches": 1,
+      "status": "FAIL"
+    },
+    {
+      "accepted": false,
+      "assertions": 7,
+      "case": "open_reset_and_replace",
+      "failures": [
+        "Retired list callback must not enter the replacement search",
+        "Retired selection must not reach Reader navigation"
+      ],
+      "observed_dispatches": 1,
+      "status": "FAIL"
+    },
+    {
+      "accepted": false,
+      "assertions": 7,
+      "case": "open_backend_replacement",
+      "failures": [
+        "Retired list callback must not enter the replacement search",
+        "Retired selection must not reach Reader navigation"
+      ],
+      "observed_dispatches": 1,
+      "status": "FAIL"
+    },
+    {
+      "accepted": true,
+      "assertions": 10,
+      "case": "open_next_page_same_search",
+      "failures": [],
+      "observed_dispatches": 1,
+      "status": "PASS"
+    },
+    {
+      "accepted": true,
+      "assertions": 10,
+      "case": "open_local_filter",
+      "failures": [],
+      "observed_dispatches": 1,
+      "status": "PASS"
+    },
+    {
+      "accepted": true,
+      "assertions": 10,
+      "case": "open_independent_session",
+      "failures": [],
+      "observed_dispatches": 1,
+      "status": "PASS"
+    },
+    {
+      "accepted": true,
+      "assertions": 10,
+      "case": "open_fresh_after_replacement",
+      "failures": [],
+      "observed_dispatches": 1,
+      "status": "PASS"
+    }
+  ],
+  "compile_returncode": 0,
+  "engine_execution": false,
+  "executable_sha256": "0bc04a836a89afd539f43d41a77bc64fa3dc4c899ba2286b8ead810cd47c85fc",
+  "failed": 12,
+  "passed": 15,
+  "rendered_ui": false,
+  "runtime_returncode": 1,
+  "scope": "EXACT_RESULTS_MOUNT_AND_GENERATION_GETTER_EXPLICIT_SESSION_ROW_NAVIGATION_BOUNDARIES",
+  "source": {
+    "boundaries": [
+      "Session publication",
+      "result rows receiver",
+      "engine entry",
+      "Reader navigation"
+    ],
+    "compiled_source_sha256": "438f5a9f3e0cf8634a296e55b4a8886b7236ddd0d3c2d8392f2c9e46961aa2ae",
+    "compiler": {
+      "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7"
+    },
+    "fixture_sha256": "7c867dd9bb0da289e8e15dfdc139d48b275b2bfc9b3173a9b68f3d2089c38b00",
+    "full_application_acceptance": false,
+    "generation_getter_sha256": "a810f5e59e1f98bcc03c5ab0e3cbb95b62c65749c525bea800b0ffaa98fa8b39",
+    "mount_method_sha256": "3583b1d0b369708127a32f967653af6534c33192c91c3c170c50e473706dde3a",
+    "native_framework": "SwiftUI.View construction and accessibility modifier",
+    "projection_inverse_exact": true,
+    "rendered_ui": "NOT_RUN",
+    "runner_sha256": "88ed5b74f3561481eb7b22acf2cdde833349dd204c7336089da51576cfc291a6",
+    "source_ref": "3feda96a214104d7cec345e85f2d075f73aa718b",
+    "sources": {
+      "Source/Features/Search/iOS/SearchModeView.swift": {
+        "bytes": 14055,
+        "sha256": "45f2a9968b2d9ef5aafaf04d38afa84de780ad0787f4551c3cf58ae1397417fd"
+      },
+      "Source/ZayitSearch/UnifiedSearchSessionController.swift": {
+        "bytes": 43361,
+        "sha256": "5733c7392c490f68cfefd71e7e8f6409cfa412db700ea7a49bb113bec9bea0b2"
+      }
+    }
+  },
+  "status": "FAIL",
+  "swiftui_view_construction": true,
+  "total": 27
+}

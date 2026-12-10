@@ -1,0 +1,1326 @@
+{
+  "schema": "otz.study.v42.raw-custody/1",
+  "created": "2026-12-10T15:58:42.536661+00:00",
+  "candidateHead": "1706a3cd25feb0d47abe7afd8c32544b3fccff15",
+  "executedHead": "990ffdbc876e5d811296e1da946aff0b0379fa95",
+  "newNativeCompilesAfterQA": 0,
+  "sourceInputCount": 21,
+  "testOnlyUnusedZstdBoundaryCount": 1,
+  "currentCoreFiles": 14,
+  "candidateCompiledInputJoin": {
+    "Source/Core/Database/SQLiteDatabase.swift": {
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+    },
+    "Source/Core/Database/ZstdShim.swift": {
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": {
+      "bytes": 1363,
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": {
+      "bytes": 3082,
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d"
+    },
+    "Source/Otzaria/Core/String+OtzariaText.swift": {
+      "bytes": 5538,
+      "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d"
+    },
+    "Source/Otzaria/Data/OtzariaSchema.swift": {
+      "bytes": 8815,
+      "sha256": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d"
+    },
+    "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": {
+      "bytes": 10452,
+      "sha256": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3"
+    },
+    "Source/Otzaria/Domain/OtzariaModels.swift": {
+      "bytes": 5255,
+      "sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb"
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnit.swift": {
+      "bytes": 4821,
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a"
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": {
+      "bytes": 2146,
+      "sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02"
+    },
+    "Source/Otzaria/Reading/OtzariaLineAnchor.swift": {
+      "bytes": 199,
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6"
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnitService.swift": {
+      "bytes": 32023,
+      "sha256": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe"
+    },
+    "Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift": {
+      "bytes": 1031,
+      "sha256": "1eef8a0721d48e644631db33bbc7ee524c5945e56c7e2f374d3080caaf544a9a"
+    },
+    "Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift": {
+      "bytes": 13357,
+      "sha256": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5"
+    },
+    "Source/Otzaria/Reading/OtzariaLineSourcesService.swift": {
+      "bytes": 36353,
+      "sha256": "5002cb24234de756403e4f77af331fa5b9abc966be9ed2cb96c67297f8c4dceb"
+    },
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": {
+      "bytes": 443,
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+    },
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32908,
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "bytes": 12633,
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0"
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift": {
+      "bytes": 17632,
+      "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift": {
+      "bytes": 12693,
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848"
+    }
+  },
+  "included": [
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/independent-sql01/RESULT.json",
+      "bytes": 462648,
+      "sha256": "15fc4443fef1989b223d3af7ee104e6711912d06a181503e776a067fc30f8671"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/RESULT.json",
+      "bytes": 17693,
+      "sha256": "ab5d29bd684da05ac9e766b7fe3cab29739cbe9c551669efe2b309d975c80710"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/TorahInspectorCore.swiftdoc",
+      "bytes": 15456,
+      "sha256": "2b3d11b5cd8b5de5bcd230e9a2d525d7f8b4dc38f98f6e3ed294545b6dec7522"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/TorahInspectorCore.swiftmodule",
+      "bytes": 644568,
+      "sha256": "36c7512b86a5ad58d1fe695cff5d2b42f790f03f01462e7a0d5f77f44ac260c6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/TorahInspectorCore.swiftsourceinfo",
+      "bytes": 107720,
+      "sha256": "b391a58af41e6026ed14fc0f1761eb9f9a543cb7b21441582d412eef3389e561"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/compile-component.stderr",
+      "bytes": 1454,
+      "sha256": "d152a7ccd8667ff4bbab36c0c16f8d3681e70cbfdb509fbcc3af81f0f696145d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/compile-component.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/compile-core.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/compile-core.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/LibraryBackendModels.swift",
+      "bytes": 32908,
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/LibraryStudyModels.swift",
+      "bytes": 12633,
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/LibraryStudyRepository.swift",
+      "bytes": 12693,
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/OtzariaBookSchemaCompatibility.swift",
+      "bytes": 10452,
+      "sha256": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/OtzariaCategoryPathResolver.swift",
+      "bytes": 1031,
+      "sha256": "1eef8a0721d48e644631db33bbc7ee524c5945e56c7e2f374d3080caaf544a9a"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/OtzariaInspectorRelationshipsProvider.swift",
+      "bytes": 17632,
+      "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/OtzariaLineAnchor.swift",
+      "bytes": 199,
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/OtzariaLineSourcesService.swift",
+      "bytes": 36353,
+      "sha256": "5002cb24234de756403e4f77af331fa5b9abc966be9ed2cb96c67297f8c4dceb"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/OtzariaModels.swift",
+      "bytes": 5255,
+      "sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/OtzariaReadingUnit.swift",
+      "bytes": 4821,
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/OtzariaReadingUnitDescriptor.swift",
+      "bytes": 2146,
+      "sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/OtzariaReadingUnitService.swift",
+      "bytes": 32023,
+      "sha256": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/OtzariaRelationshipClassifier.swift",
+      "bytes": 13357,
+      "sha256": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/OtzariaSQLiteError.swift",
+      "bytes": 1363,
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/OtzariaSQLiteStatement.swift",
+      "bytes": 3082,
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/OtzariaSchema.swift",
+      "bytes": 8815,
+      "sha256": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/SQLite3/module.modulemap",
+      "bytes": 84,
+      "sha256": "4a598a07687311d35727280b02d935cce65e86ebed1d2502f1ef0b2d5d19ddc2"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/SQLiteDatabase.swift",
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/String+OtzariaText.swift",
+      "bytes": 5538,
+      "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/StudyV42CurrentChecks.swift",
+      "bytes": 14693,
+      "sha256": "1036aaad763c0aceffdf45696d551519c54fea8dc8bc933fddc2be9d4dd54862"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/TorahInspectorCore/Models.swift",
+      "bytes": 27450,
+      "sha256": "33270744a32c2de375c4a40cd9d446fd1ba99b06e598985ac77f01cdd6ee2bae"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/TorahInspectorCore/ProviderProtocols.swift",
+      "bytes": 510,
+      "sha256": "9f5f28f1d71a97831827dce5dfe2324a60460fc7760137b9527e4c3815d20273"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/TorahInspectorCore/TorahCorpusAccess.swift",
+      "bytes": 7112,
+      "sha256": "5f1f4045beafe8394a5e66c16796eb1da686f464a73cf826ab91f5e383e81eb9"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/TorahInspectorCore/TorahCorpusFileLease.swift",
+      "bytes": 10562,
+      "sha256": "5df4980acefdfe78a38bf71ba9fe118510ecb67f76c0ced0d74429fc6b916674"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/TorahInspectorCore/TorahCorpusManifestReader.swift",
+      "bytes": 21086,
+      "sha256": "183dc0c608f0bd4e6cd74841ac3f1278437f391ab1e711ad0919c85a7cb3d6e4"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/TorahInspectorCore/TorahInspectorCoordinator.swift",
+      "bytes": 461,
+      "sha256": "fccfc25ee56e165c6559aba52a1ccec39d10db6fd6a94a91c867cd38dc693116"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/TorahInspectorCore/TorahInspectorRepository.swift",
+      "bytes": 21488,
+      "sha256": "7d04e086565377e9adec95ccbe1fd2bceb0f495a9bd1e128bb792a4e461746d6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/TorahInspectorCore/TorahProviderRegistry.swift",
+      "bytes": 17551,
+      "sha256": "4590436597ab1a6bfa9d76d665eaef087251236ce9d145b7378217e79d13faf8"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/TorahInspectorCore/TorahReaderScrollStateMachine.swift",
+      "bytes": 3444,
+      "sha256": "90173f3198133c6a746d00c9a6af9ad8cd854f5643f924d98e9095133da5bbdc"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/TorahInspectorCore/TorahRelatedDocumentsAccessError.swift",
+      "bytes": 355,
+      "sha256": "0ff22bb5a56ddff0235e7b6c5188c737b110cb2848d7e17dcaefc3ca1d6df2e6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/TorahInspectorCore/TorahSearch.swift",
+      "bytes": 6055,
+      "sha256": "dc3af9866f5421fd0c4979dbd905142aa1da66b0c9faf8572d6cc42ca70e8b3a"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/TorahInspectorCore/TorahSourceReference.swift",
+      "bytes": 9015,
+      "sha256": "2eb31a395b85910005e3d3c208201a679b9f6596addf3e126e9a8d20d1803497"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/TorahInspectorCore/TorahSourceTransfer.swift",
+      "bytes": 4030,
+      "sha256": "1f05f048fcdb8d0e6d81d94f8ee1fd9ab7eb22dff6781d4eb82265fd06f0df64"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/TorahInspectorCore/TorahToolSelectorStateMachine.swift",
+      "bytes": 2005,
+      "sha256": "34dda44a571764ea98e43449422340ad7a00dbe4b0d43c0036d7d48ad8119729"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/UnusedZstdBoundary.swift",
+      "bytes": 443,
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/ZstdShim.swift",
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/inputs/independent-sql.json",
+      "bytes": 462648,
+      "sha256": "15fc4443fef1989b223d3af7ee104e6711912d06a181503e776a067fc30f8671"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native01/libTorahInspectorCore.so",
+      "bytes": 1617112,
+      "sha256": "0f00f627be20fa9fb16d47198ede5082cd6d7b02ba3bbf8e8b960514ffed8c90"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/RESULT.json",
+      "bytes": 14980,
+      "sha256": "a8b0fc402493a9525855d3216e3780d14384164f5d942921438c3221b5a1fe1e"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/TorahInspectorCore.swiftdoc",
+      "bytes": 15456,
+      "sha256": "2b3d11b5cd8b5de5bcd230e9a2d525d7f8b4dc38f98f6e3ed294545b6dec7522"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/TorahInspectorCore.swiftmodule",
+      "bytes": 644568,
+      "sha256": "36c7512b86a5ad58d1fe695cff5d2b42f790f03f01462e7a0d5f77f44ac260c6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/TorahInspectorCore.swiftsourceinfo",
+      "bytes": 107720,
+      "sha256": "b391a58af41e6026ed14fc0f1761eb9f9a543cb7b21441582d412eef3389e561"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/compile-component.stderr",
+      "bytes": 189,
+      "sha256": "6c859350f6b9ccbf977687aa1b7f9fa374088fe3f643f3dd21a8ac20b03e7b42"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/compile-component.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/LibraryBackendModels.swift",
+      "bytes": 32908,
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/LibraryStudyModels.swift",
+      "bytes": 12633,
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/LibraryStudyRepository.swift",
+      "bytes": 12693,
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/OtzariaBookSchemaCompatibility.swift",
+      "bytes": 10452,
+      "sha256": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/OtzariaCategoryPathResolver.swift",
+      "bytes": 1031,
+      "sha256": "1eef8a0721d48e644631db33bbc7ee524c5945e56c7e2f374d3080caaf544a9a"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/OtzariaInspectorRelationshipsProvider.swift",
+      "bytes": 17632,
+      "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/OtzariaLineAnchor.swift",
+      "bytes": 199,
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/OtzariaLineSourcesService.swift",
+      "bytes": 36353,
+      "sha256": "5002cb24234de756403e4f77af331fa5b9abc966be9ed2cb96c67297f8c4dceb"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/OtzariaModels.swift",
+      "bytes": 5255,
+      "sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/OtzariaReadingUnit.swift",
+      "bytes": 4821,
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/OtzariaReadingUnitDescriptor.swift",
+      "bytes": 2146,
+      "sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/OtzariaReadingUnitService.swift",
+      "bytes": 32023,
+      "sha256": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/OtzariaRelationshipClassifier.swift",
+      "bytes": 13357,
+      "sha256": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/OtzariaSQLiteError.swift",
+      "bytes": 1363,
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/OtzariaSQLiteStatement.swift",
+      "bytes": 3082,
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/OtzariaSchema.swift",
+      "bytes": 8815,
+      "sha256": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/SQLite3/module.modulemap",
+      "bytes": 84,
+      "sha256": "4a598a07687311d35727280b02d935cce65e86ebed1d2502f1ef0b2d5d19ddc2"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/SQLiteDatabase.swift",
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/String+OtzariaText.swift",
+      "bytes": 5538,
+      "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/StudyV42CurrentChecks.swift",
+      "bytes": 14708,
+      "sha256": "b6c5db408ca7d0ecdb620616901562f16478a1f30fa6bd3f89468662bbf718a7"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/TorahInspectorCore/Models.swift",
+      "bytes": 27450,
+      "sha256": "33270744a32c2de375c4a40cd9d446fd1ba99b06e598985ac77f01cdd6ee2bae"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/TorahInspectorCore/ProviderProtocols.swift",
+      "bytes": 510,
+      "sha256": "9f5f28f1d71a97831827dce5dfe2324a60460fc7760137b9527e4c3815d20273"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/TorahInspectorCore/TorahCorpusAccess.swift",
+      "bytes": 7112,
+      "sha256": "5f1f4045beafe8394a5e66c16796eb1da686f464a73cf826ab91f5e383e81eb9"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/TorahInspectorCore/TorahCorpusFileLease.swift",
+      "bytes": 10562,
+      "sha256": "5df4980acefdfe78a38bf71ba9fe118510ecb67f76c0ced0d74429fc6b916674"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/TorahInspectorCore/TorahCorpusManifestReader.swift",
+      "bytes": 21086,
+      "sha256": "183dc0c608f0bd4e6cd74841ac3f1278437f391ab1e711ad0919c85a7cb3d6e4"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/TorahInspectorCore/TorahInspectorCoordinator.swift",
+      "bytes": 461,
+      "sha256": "fccfc25ee56e165c6559aba52a1ccec39d10db6fd6a94a91c867cd38dc693116"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/TorahInspectorCore/TorahInspectorRepository.swift",
+      "bytes": 21488,
+      "sha256": "7d04e086565377e9adec95ccbe1fd2bceb0f495a9bd1e128bb792a4e461746d6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/TorahInspectorCore/TorahProviderRegistry.swift",
+      "bytes": 17551,
+      "sha256": "4590436597ab1a6bfa9d76d665eaef087251236ce9d145b7378217e79d13faf8"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/TorahInspectorCore/TorahReaderScrollStateMachine.swift",
+      "bytes": 3444,
+      "sha256": "90173f3198133c6a746d00c9a6af9ad8cd854f5643f924d98e9095133da5bbdc"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/TorahInspectorCore/TorahRelatedDocumentsAccessError.swift",
+      "bytes": 355,
+      "sha256": "0ff22bb5a56ddff0235e7b6c5188c737b110cb2848d7e17dcaefc3ca1d6df2e6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/TorahInspectorCore/TorahSearch.swift",
+      "bytes": 6055,
+      "sha256": "dc3af9866f5421fd0c4979dbd905142aa1da66b0c9faf8572d6cc42ca70e8b3a"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/TorahInspectorCore/TorahSourceReference.swift",
+      "bytes": 9015,
+      "sha256": "2eb31a395b85910005e3d3c208201a679b9f6596addf3e126e9a8d20d1803497"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/TorahInspectorCore/TorahSourceTransfer.swift",
+      "bytes": 4030,
+      "sha256": "1f05f048fcdb8d0e6d81d94f8ee1fd9ab7eb22dff6781d4eb82265fd06f0df64"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/TorahInspectorCore/TorahToolSelectorStateMachine.swift",
+      "bytes": 2005,
+      "sha256": "34dda44a571764ea98e43449422340ad7a00dbe4b0d43c0036d7d48ad8119729"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/UnusedZstdBoundary.swift",
+      "bytes": 443,
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/ZstdShim.swift",
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/inputs/independent-sql.json",
+      "bytes": 462648,
+      "sha256": "15fc4443fef1989b223d3af7ee104e6711912d06a181503e776a067fc30f8671"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native02/libTorahInspectorCore.so",
+      "bytes": 1617112,
+      "sha256": "0f00f627be20fa9fb16d47198ede5082cd6d7b02ba3bbf8e8b960514ffed8c90"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/RESULT.json",
+      "bytes": 16380,
+      "sha256": "f1cab535a205219cf5cf480840b7aace567c19441d230b01cf09c61e737aaf7d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/TorahInspectorCore.swiftdoc",
+      "bytes": 15456,
+      "sha256": "2b3d11b5cd8b5de5bcd230e9a2d525d7f8b4dc38f98f6e3ed294545b6dec7522"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/TorahInspectorCore.swiftmodule",
+      "bytes": 644568,
+      "sha256": "36c7512b86a5ad58d1fe695cff5d2b42f790f03f01462e7a0d5f77f44ac260c6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/TorahInspectorCore.swiftsourceinfo",
+      "bytes": 107720,
+      "sha256": "b391a58af41e6026ed14fc0f1761eb9f9a543cb7b21441582d412eef3389e561"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/compile-component.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/compile-component.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/component.stderr",
+      "bytes": 4437,
+      "sha256": "f787cda5029621bc7af750f2bb2acd8f1e87808a9b026ff2cbb7b18756fe818d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/component.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/LibraryBackendModels.swift",
+      "bytes": 32908,
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/LibraryStudyModels.swift",
+      "bytes": 12633,
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/LibraryStudyRepository.swift",
+      "bytes": 12693,
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/OtzariaBookSchemaCompatibility.swift",
+      "bytes": 10452,
+      "sha256": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/OtzariaCategoryPathResolver.swift",
+      "bytes": 1031,
+      "sha256": "1eef8a0721d48e644631db33bbc7ee524c5945e56c7e2f374d3080caaf544a9a"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/OtzariaInspectorRelationshipsProvider.swift",
+      "bytes": 17632,
+      "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/OtzariaLineAnchor.swift",
+      "bytes": 199,
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/OtzariaLineSourcesService.swift",
+      "bytes": 36353,
+      "sha256": "5002cb24234de756403e4f77af331fa5b9abc966be9ed2cb96c67297f8c4dceb"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/OtzariaModels.swift",
+      "bytes": 5255,
+      "sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/OtzariaReadingUnit.swift",
+      "bytes": 4821,
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/OtzariaReadingUnitDescriptor.swift",
+      "bytes": 2146,
+      "sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/OtzariaReadingUnitService.swift",
+      "bytes": 32023,
+      "sha256": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/OtzariaRelationshipClassifier.swift",
+      "bytes": 13357,
+      "sha256": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/OtzariaSQLiteError.swift",
+      "bytes": 1363,
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/OtzariaSQLiteStatement.swift",
+      "bytes": 3082,
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/OtzariaSchema.swift",
+      "bytes": 8815,
+      "sha256": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/SQLite3/module.modulemap",
+      "bytes": 84,
+      "sha256": "4a598a07687311d35727280b02d935cce65e86ebed1d2502f1ef0b2d5d19ddc2"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/SQLiteDatabase.swift",
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/String+OtzariaText.swift",
+      "bytes": 5538,
+      "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/StudyV42CurrentChecks.swift",
+      "bytes": 14708,
+      "sha256": "b6c5db408ca7d0ecdb620616901562f16478a1f30fa6bd3f89468662bbf718a7"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/TorahInspectorCore/Models.swift",
+      "bytes": 27450,
+      "sha256": "33270744a32c2de375c4a40cd9d446fd1ba99b06e598985ac77f01cdd6ee2bae"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/TorahInspectorCore/ProviderProtocols.swift",
+      "bytes": 510,
+      "sha256": "9f5f28f1d71a97831827dce5dfe2324a60460fc7760137b9527e4c3815d20273"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/TorahInspectorCore/TorahCorpusAccess.swift",
+      "bytes": 7112,
+      "sha256": "5f1f4045beafe8394a5e66c16796eb1da686f464a73cf826ab91f5e383e81eb9"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/TorahInspectorCore/TorahCorpusFileLease.swift",
+      "bytes": 10562,
+      "sha256": "5df4980acefdfe78a38bf71ba9fe118510ecb67f76c0ced0d74429fc6b916674"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/TorahInspectorCore/TorahCorpusManifestReader.swift",
+      "bytes": 21086,
+      "sha256": "183dc0c608f0bd4e6cd74841ac3f1278437f391ab1e711ad0919c85a7cb3d6e4"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/TorahInspectorCore/TorahInspectorCoordinator.swift",
+      "bytes": 461,
+      "sha256": "fccfc25ee56e165c6559aba52a1ccec39d10db6fd6a94a91c867cd38dc693116"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/TorahInspectorCore/TorahInspectorRepository.swift",
+      "bytes": 21488,
+      "sha256": "7d04e086565377e9adec95ccbe1fd2bceb0f495a9bd1e128bb792a4e461746d6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/TorahInspectorCore/TorahProviderRegistry.swift",
+      "bytes": 17551,
+      "sha256": "4590436597ab1a6bfa9d76d665eaef087251236ce9d145b7378217e79d13faf8"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/TorahInspectorCore/TorahReaderScrollStateMachine.swift",
+      "bytes": 3444,
+      "sha256": "90173f3198133c6a746d00c9a6af9ad8cd854f5643f924d98e9095133da5bbdc"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/TorahInspectorCore/TorahRelatedDocumentsAccessError.swift",
+      "bytes": 355,
+      "sha256": "0ff22bb5a56ddff0235e7b6c5188c737b110cb2848d7e17dcaefc3ca1d6df2e6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/TorahInspectorCore/TorahSearch.swift",
+      "bytes": 6055,
+      "sha256": "dc3af9866f5421fd0c4979dbd905142aa1da66b0c9faf8572d6cc42ca70e8b3a"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/TorahInspectorCore/TorahSourceReference.swift",
+      "bytes": 9015,
+      "sha256": "2eb31a395b85910005e3d3c208201a679b9f6596addf3e126e9a8d20d1803497"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/TorahInspectorCore/TorahSourceTransfer.swift",
+      "bytes": 4030,
+      "sha256": "1f05f048fcdb8d0e6d81d94f8ee1fd9ab7eb22dff6781d4eb82265fd06f0df64"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/TorahInspectorCore/TorahToolSelectorStateMachine.swift",
+      "bytes": 2005,
+      "sha256": "34dda44a571764ea98e43449422340ad7a00dbe4b0d43c0036d7d48ad8119729"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/UnusedZstdBoundary.swift",
+      "bytes": 443,
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/ZstdShim.swift",
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/inputs/independent-sql.json",
+      "bytes": 462648,
+      "sha256": "15fc4443fef1989b223d3af7ee104e6711912d06a181503e776a067fc30f8671"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/libTorahInspectorCore.so",
+      "bytes": 1617112,
+      "sha256": "0f00f627be20fa9fb16d47198ede5082cd6d7b02ba3bbf8e8b960514ffed8c90"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native03/study-v42-current",
+      "bytes": 2020136,
+      "sha256": "4d50a101dc3262db3a979c7722105ef39b42bd3021411ff7d8000d91d9e1f813"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/OBSERVATION.json",
+      "bytes": 884,
+      "sha256": "61d25db89c4c24491ded60b6ad4b9b1095fa83bb2cb318629d9666d8033dc18b"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/RESULT.json",
+      "bytes": 17690,
+      "sha256": "289dcb95adf75fcf2d265e6e64fe111fd07a7d88235a3ba72c01da5e0467f354"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/TorahInspectorCore.swiftdoc",
+      "bytes": 15456,
+      "sha256": "2b3d11b5cd8b5de5bcd230e9a2d525d7f8b4dc38f98f6e3ed294545b6dec7522"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/TorahInspectorCore.swiftmodule",
+      "bytes": 644568,
+      "sha256": "36c7512b86a5ad58d1fe695cff5d2b42f790f03f01462e7a0d5f77f44ac260c6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/TorahInspectorCore.swiftsourceinfo",
+      "bytes": 107720,
+      "sha256": "b391a58af41e6026ed14fc0f1761eb9f9a543cb7b21441582d412eef3389e561"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/book-1.json",
+      "bytes": 5821885,
+      "sha256": "42140c19362c6bad61084c686c7aa82aee2dfd0b174fe0105c955edabbea2b35"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/book-107.json",
+      "bytes": 310445,
+      "sha256": "2fd49c04da43ccbefb428e10047bf19c228c38623fea2d0519c58b5ec67a28ec"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/book-6.json",
+      "bytes": 2465400,
+      "sha256": "7eaa5792f7101eaf7360543dcd6f302a21e55dc962e306b84ad28381ee8119e4"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/compile-component.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/compile-component.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/component.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/component.stdout",
+      "bytes": 885,
+      "sha256": "7f50917b99cb5cfee3214b41e7036fbeb44b60ecdfbc8bb34a8615bd5e7fcee4"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/LibraryBackendModels.swift",
+      "bytes": 32908,
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/LibraryBackendProtocols.swift",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/LibraryStudyModels.swift",
+      "bytes": 12633,
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/LibraryStudyRepository.swift",
+      "bytes": 12693,
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaBookSchemaCompatibility.swift",
+      "bytes": 10452,
+      "sha256": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaCategoryPathResolver.swift",
+      "bytes": 1031,
+      "sha256": "1eef8a0721d48e644631db33bbc7ee524c5945e56c7e2f374d3080caaf544a9a"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaInspectorRelationshipsProvider.swift",
+      "bytes": 17632,
+      "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaLineAnchor.swift",
+      "bytes": 199,
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaLineSourcesService.swift",
+      "bytes": 36353,
+      "sha256": "5002cb24234de756403e4f77af331fa5b9abc966be9ed2cb96c67297f8c4dceb"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaModels.swift",
+      "bytes": 5255,
+      "sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaReadingUnit.swift",
+      "bytes": 4821,
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaReadingUnitDescriptor.swift",
+      "bytes": 2146,
+      "sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaReadingUnitService.swift",
+      "bytes": 32023,
+      "sha256": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaRelationshipClassifier.swift",
+      "bytes": 13357,
+      "sha256": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaSQLiteError.swift",
+      "bytes": 1363,
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaSQLiteStatement.swift",
+      "bytes": 3082,
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/OtzariaSchema.swift",
+      "bytes": 8815,
+      "sha256": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/SQLite3/module.modulemap",
+      "bytes": 84,
+      "sha256": "4a598a07687311d35727280b02d935cce65e86ebed1d2502f1ef0b2d5d19ddc2"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/SQLiteDatabase.swift",
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/SefariaModels.swift",
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/String+OtzariaText.swift",
+      "bytes": 5538,
+      "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/StudyV42CurrentChecks.swift",
+      "bytes": 15012,
+      "sha256": "80285000dad66aba717035d90c06439e3dd26beb0c8dfd53d708e4911c5dc0de"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/TorahInspectorCore/Models.swift",
+      "bytes": 27450,
+      "sha256": "33270744a32c2de375c4a40cd9d446fd1ba99b06e598985ac77f01cdd6ee2bae"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/TorahInspectorCore/ProviderProtocols.swift",
+      "bytes": 510,
+      "sha256": "9f5f28f1d71a97831827dce5dfe2324a60460fc7760137b9527e4c3815d20273"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/TorahInspectorCore/TorahCorpusAccess.swift",
+      "bytes": 7112,
+      "sha256": "5f1f4045beafe8394a5e66c16796eb1da686f464a73cf826ab91f5e383e81eb9"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/TorahInspectorCore/TorahCorpusFileLease.swift",
+      "bytes": 10562,
+      "sha256": "5df4980acefdfe78a38bf71ba9fe118510ecb67f76c0ced0d74429fc6b916674"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/TorahInspectorCore/TorahCorpusManifestReader.swift",
+      "bytes": 21086,
+      "sha256": "183dc0c608f0bd4e6cd74841ac3f1278437f391ab1e711ad0919c85a7cb3d6e4"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/TorahInspectorCore/TorahInspectorCoordinator.swift",
+      "bytes": 461,
+      "sha256": "fccfc25ee56e165c6559aba52a1ccec39d10db6fd6a94a91c867cd38dc693116"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/TorahInspectorCore/TorahInspectorRepository.swift",
+      "bytes": 21488,
+      "sha256": "7d04e086565377e9adec95ccbe1fd2bceb0f495a9bd1e128bb792a4e461746d6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/TorahInspectorCore/TorahProviderRegistry.swift",
+      "bytes": 17551,
+      "sha256": "4590436597ab1a6bfa9d76d665eaef087251236ce9d145b7378217e79d13faf8"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/TorahInspectorCore/TorahReaderScrollStateMachine.swift",
+      "bytes": 3444,
+      "sha256": "90173f3198133c6a746d00c9a6af9ad8cd854f5643f924d98e9095133da5bbdc"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/TorahInspectorCore/TorahRelatedDocumentsAccessError.swift",
+      "bytes": 355,
+      "sha256": "0ff22bb5a56ddff0235e7b6c5188c737b110cb2848d7e17dcaefc3ca1d6df2e6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/TorahInspectorCore/TorahSearch.swift",
+      "bytes": 6055,
+      "sha256": "dc3af9866f5421fd0c4979dbd905142aa1da66b0c9faf8572d6cc42ca70e8b3a"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/TorahInspectorCore/TorahSourceReference.swift",
+      "bytes": 9015,
+      "sha256": "2eb31a395b85910005e3d3c208201a679b9f6596addf3e126e9a8d20d1803497"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/TorahInspectorCore/TorahSourceTransfer.swift",
+      "bytes": 4030,
+      "sha256": "1f05f048fcdb8d0e6d81d94f8ee1fd9ab7eb22dff6781d4eb82265fd06f0df64"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/TorahInspectorCore/TorahToolSelectorStateMachine.swift",
+      "bytes": 2005,
+      "sha256": "34dda44a571764ea98e43449422340ad7a00dbe4b0d43c0036d7d48ad8119729"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/UnusedZstdBoundary.swift",
+      "bytes": 443,
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/ZstdShim.swift",
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/inputs/independent-sql.json",
+      "bytes": 462648,
+      "sha256": "15fc4443fef1989b223d3af7ee104e6711912d06a181503e776a067fc30f8671"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/libTorahInspectorCore.so",
+      "bytes": 1617112,
+      "sha256": "0f00f627be20fa9fb16d47198ede5082cd6d7b02ba3bbf8e8b960514ffed8c90"
+    },
+    {
+      "path": "reader/docs/hq-integration/20261210-study-v42/native04/study-v42-current",
+      "bytes": 2020112,
+      "sha256": "f043c0b09c31d306cf1365892589d54d3de2430f39ca8f28252a61b3b6437435"
+    },
+    {
+      "path": "reader/Tests/HQ/study-production-v42/StudyV42CurrentChecks.swift",
+      "bytes": 15012,
+      "sha256": "80285000dad66aba717035d90c06439e3dd26beb0c8dfd53d708e4911c5dc0de"
+    },
+    {
+      "path": "reader/Tests/HQ/study-production-v42/discover_original_units.py",
+      "bytes": 4274,
+      "sha256": "9263e6ae5e619e96e12eb072ee07ed863dbafa2445f6829a5bec3688a76d1a18"
+    },
+    {
+      "path": "reader/Tests/HQ/study-production-v42/run_current_component.py",
+      "bytes": 10663,
+      "sha256": "cc8a73426cba3e81f51bcc5cf661310596531b5bf6bc83001533bdb846fe9d7a"
+    },
+    {
+      "path": "qa/docs/hq-qa/20261210-group-b/study-v42-oracle01/GRAPH-WITNESSES.json",
+      "bytes": 536848,
+      "sha256": "0a1a28119e15e93642891dd340776d54d7617164d052afe9a499be205ad4af4f"
+    },
+    {
+      "path": "qa/docs/hq-qa/20261210-group-b/study-v42-oracle01/RESULT.json",
+      "bytes": 11059,
+      "sha256": "47bcf2cc5bdf1f16780075a9df0807ca152b9f8b03a2c8db40158117d299817d"
+    },
+    {
+      "path": "qa/docs/hq-qa/20261210-group-b/study-v42-oracle01/TEXT-WITNESSES.json",
+      "bytes": 1546233,
+      "sha256": "c1cf3503c4054d376fa2cf9a0e96a9bbc8aaf910e7296c36adc18347ad9de148"
+    },
+    {
+      "path": "qa/docs/hq-qa/20261210-group-b/review_v42_study_observation.py",
+      "bytes": 24720,
+      "sha256": "77008ad6b5354f1ab07f86891fb363923a707ef69efebd1aaa694c8257f826dc"
+    }
+  ],
+  "excludedRegenerableModuleCache": [
+    {
+      "path": "native01/module-cache/ME8RWDCTYSJ8/CDispatch-MV3LYZZSCA2U.pcm",
+      "bytes": 681456
+    },
+    {
+      "path": "native01/module-cache/ME8RWDCTYSJ8/Dispatch-MV3LYZZSCA2U.pcm",
+      "bytes": 21080
+    },
+    {
+      "path": "native01/module-cache/ME8RWDCTYSJ8/SQLite3-388P6ENCV38V8.pcm",
+      "bytes": 294216
+    },
+    {
+      "path": "native01/module-cache/ME8RWDCTYSJ8/SwiftGlibc-IGSGJKVMPVR1.pcm",
+      "bytes": 2699528
+    },
+    {
+      "path": "native01/module-cache/ME8RWDCTYSJ8/SwiftOverlayShims-351S9IFD6IVYC.pcm",
+      "bytes": 227016
+    },
+    {
+      "path": "native01/module-cache/ME8RWDCTYSJ8/SwiftShims-351S9IFD6IVYC.pcm",
+      "bytes": 150480
+    },
+    {
+      "path": "native01/module-cache/ME8RWDCTYSJ8/_Builtin_stddef-5OXAG9WFZUAG.pcm",
+      "bytes": 23344
+    },
+    {
+      "path": "native01/module-cache/ME8RWDCTYSJ8/_FoundationCShims-TE3Y1946V8RE.pcm",
+      "bytes": 11004848
+    },
+    {
+      "path": "native01/module-cache/ME8RWDCTYSJ8/_FoundationICU-1LVHPISAW2RNM.pcm",
+      "bytes": 2315824
+    },
+    {
+      "path": "native01/module-cache/ME8RWDCTYSJ8/_SwiftConcurrencyShims-351S9IFD6IVYC.pcm",
+      "bytes": 22488
+    },
+    {
+      "path": "native01/module-cache/ME8RWDCTYSJ8/_SynchronizationShims-351S9IFD6IVYC.pcm",
+      "bytes": 380376
+    },
+    {
+      "path": "native01/module-cache/modules.timestamp",
+      "bytes": 0
+    },
+    {
+      "path": "native02/module-cache/ME8RWDCTYSJ8/CDispatch-MV3LYZZSCA2U.pcm",
+      "bytes": 681808
+    },
+    {
+      "path": "native02/module-cache/ME8RWDCTYSJ8/Dispatch-MV3LYZZSCA2U.pcm",
+      "bytes": 21432
+    },
+    {
+      "path": "native02/module-cache/ME8RWDCTYSJ8/SQLite3-3QP7HMNIWNRIZ.pcm",
+      "bytes": 294216
+    },
+    {
+      "path": "native02/module-cache/ME8RWDCTYSJ8/SwiftGlibc-IGSGJKVMPVR1.pcm",
+      "bytes": 2699880
+    },
+    {
+      "path": "native02/module-cache/ME8RWDCTYSJ8/SwiftOverlayShims-351S9IFD6IVYC.pcm",
+      "bytes": 227368
+    },
+    {
+      "path": "native02/module-cache/ME8RWDCTYSJ8/SwiftShims-351S9IFD6IVYC.pcm",
+      "bytes": 150832
+    },
+    {
+      "path": "native02/module-cache/ME8RWDCTYSJ8/_Builtin_stddef-5OXAG9WFZUAG.pcm",
+      "bytes": 23696
+    },
+    {
+      "path": "native02/module-cache/ME8RWDCTYSJ8/_FoundationCShims-TE3Y1946V8RE.pcm",
+      "bytes": 11005200
+    },
+    {
+      "path": "native02/module-cache/ME8RWDCTYSJ8/_FoundationICU-1LVHPISAW2RNM.pcm",
+      "bytes": 2316176
+    },
+    {
+      "path": "native02/module-cache/ME8RWDCTYSJ8/_SwiftConcurrencyShims-351S9IFD6IVYC.pcm",
+      "bytes": 22840
+    },
+    {
+      "path": "native02/module-cache/ME8RWDCTYSJ8/_SynchronizationShims-351S9IFD6IVYC.pcm",
+      "bytes": 380728
+    },
+    {
+      "path": "native02/module-cache/modules.timestamp",
+      "bytes": 0
+    },
+    {
+      "path": "native03/module-cache/ME8RWDCTYSJ8/CDispatch-MV3LYZZSCA2U.pcm",
+      "bytes": 681808
+    },
+    {
+      "path": "native03/module-cache/ME8RWDCTYSJ8/Dispatch-MV3LYZZSCA2U.pcm",
+      "bytes": 21432
+    },
+    {
+      "path": "native03/module-cache/ME8RWDCTYSJ8/SQLite3-12PSO3UFE138R.pcm",
+      "bytes": 294216
+    },
+    {
+      "path": "native03/module-cache/ME8RWDCTYSJ8/SwiftGlibc-IGSGJKVMPVR1.pcm",
+      "bytes": 2699880
+    },
+    {
+      "path": "native03/module-cache/ME8RWDCTYSJ8/SwiftOverlayShims-351S9IFD6IVYC.pcm",
+      "bytes": 227368
+    },
+    {
+      "path": "native03/module-cache/ME8RWDCTYSJ8/SwiftShims-351S9IFD6IVYC.pcm",
+      "bytes": 150832
+    },
+    {
+      "path": "native03/module-cache/ME8RWDCTYSJ8/_Builtin_stddef-5OXAG9WFZUAG.pcm",
+      "bytes": 23696
+    },
+    {
+      "path": "native03/module-cache/ME8RWDCTYSJ8/_FoundationCShims-TE3Y1946V8RE.pcm",
+      "bytes": 11005200
+    },
+    {
+      "path": "native03/module-cache/ME8RWDCTYSJ8/_FoundationICU-1LVHPISAW2RNM.pcm",
+      "bytes": 2316176
+    },
+    {
+      "path": "native03/module-cache/ME8RWDCTYSJ8/_SwiftConcurrencyShims-351S9IFD6IVYC.pcm",
+      "bytes": 22840
+    },
+    {
+      "path": "native03/module-cache/ME8RWDCTYSJ8/_SynchronizationShims-351S9IFD6IVYC.pcm",
+      "bytes": 380728
+    },
+    {
+      "path": "native03/module-cache/modules.timestamp",
+      "bytes": 0
+    },
+    {
+      "path": "native04/module-cache/ME8RWDCTYSJ8/CDispatch-MV3LYZZSCA2U.pcm",
+      "bytes": 681808
+    },
+    {
+      "path": "native04/module-cache/ME8RWDCTYSJ8/Dispatch-MV3LYZZSCA2U.pcm",
+      "bytes": 21432
+    },
+    {
+      "path": "native04/module-cache/ME8RWDCTYSJ8/SQLite3-C3L2Q4F6KR9X.pcm",
+      "bytes": 294216
+    },
+    {
+      "path": "native04/module-cache/ME8RWDCTYSJ8/SwiftGlibc-IGSGJKVMPVR1.pcm",
+      "bytes": 2699880
+    },
+    {
+      "path": "native04/module-cache/ME8RWDCTYSJ8/SwiftOverlayShims-351S9IFD6IVYC.pcm",
+      "bytes": 227368
+    },
+    {
+      "path": "native04/module-cache/ME8RWDCTYSJ8/SwiftShims-351S9IFD6IVYC.pcm",
+      "bytes": 150832
+    },
+    {
+      "path": "native04/module-cache/ME8RWDCTYSJ8/_Builtin_stddef-5OXAG9WFZUAG.pcm",
+      "bytes": 23696
+    },
+    {
+      "path": "native04/module-cache/ME8RWDCTYSJ8/_FoundationCShims-TE3Y1946V8RE.pcm",
+      "bytes": 11005200
+    },
+    {
+      "path": "native04/module-cache/ME8RWDCTYSJ8/_FoundationICU-1LVHPISAW2RNM.pcm",
+      "bytes": 2316176
+    },
+    {
+      "path": "native04/module-cache/ME8RWDCTYSJ8/_SwiftConcurrencyShims-351S9IFD6IVYC.pcm",
+      "bytes": 22840
+    },
+    {
+      "path": "native04/module-cache/ME8RWDCTYSJ8/_SynchronizationShims-351S9IFD6IVYC.pcm",
+      "bytes": 380728
+    },
+    {
+      "path": "native04/module-cache/modules.timestamp",
+      "bytes": 0
+    }
+  ],
+  "originalRunsPreserved": [
+    "native01",
+    "native02",
+    "native03",
+    "native04"
+  ],
+  "limits": [
+    "Linux component and independent SQL/Zstd oracle only",
+    "No AppleUI, device, iOS singleton/generation control or performance SLA acceptance"
+  ]
+}

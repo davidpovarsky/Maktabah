@@ -1,0 +1,295 @@
+{
+  "acceptance_limits": [
+    "No Apple CryptoKit, application, Rust engine, real external-folder installation, navigation, UI or physical-device acceptance.",
+    "Tiny4-byte file fixtures do not qualify full production corpus hashing latency, memory, energy, cancellation granularity, or UI responsiveness.",
+    "Initial14 candidate is a bounded source fix; full current install handoff waits the owner's successor that addresses the two independent findings.",
+    "No full QL03/QL23, current2/8/24-hour soak, full database workflow or release gate is closed."
+  ],
+  "additional_independent_findings": [
+    {
+      "boundary": "initial selected URL",
+      "finding": "The captured selection can already disagree with databaseURL before digest. Before/after selection equality alone does not establish initial URL ownership. Actual validateCorpusReadAdmission returns without a generation record and does not close this gap.",
+      "owner": "search_actions",
+      "status": "SUCCESSOR_REQUESTED"
+    },
+    {
+      "boundary": "stage to promotion",
+      "finding": "performInstall validates before asynchronous artifact staging but does not recheck the original selected URL/profile/file immediately after transfer before promotion. The UI progress/publication guard is not a service promotion guard.",
+      "owner": "search_actions",
+      "status": "SUCCESSOR_REQUESTED"
+    }
+  ],
+  "archive": {
+    "all_hash_size_and_mode_exact": true,
+    "bytes": 215113,
+    "members_verified": 52,
+    "path": "docs/hq-search/20261210-external-database-identity/original-executions.tar.gz",
+    "sha256": "da81acdbc2282516e467b06a5f47b4b4f8c063228f50ca57fcf5f14dff89e3bf"
+  },
+  "baseline": "fd0a51372122d6f0cca06f78289330b1923a5a86",
+  "candidate": "5643f0bd93390b89beb3ea3aee50498c46265428",
+  "conversation_id": "conv-04cf8e1ad1bb45cc977bc57b0b50cbca",
+  "custody_limits": [
+    "The original52-file container preserves raw sources, projections, binaries, files, logs and results but not the runner copy or compiler invocation/version/hash.",
+    "Producer is preparing explicit original invocation and later observed toolchain provenance. Reconstructed or later observations must not be labelled original run logs.",
+    "Compiler/runtime diagnostics are empty in the preserved container; numeric original exits are not inferred from those empty files alone."
+  ],
+  "evidence_sha256": "a49785e8d5a3e9466c5aa5fb7cbaed01546eb3fec07d450fc461279664dd57d1",
+  "new_native_compiles": 0,
+  "new_product_test_runs": 0,
+  "observed_at": "2026-12-10T15:37:51.270172+00:00",
+  "phases": [
+    {
+      "binary_sha256": "e741d462493e944ef1f02ad3c95739fa512255774e267e157e896b743e4f5ab1",
+      "checks": [
+        {
+          "actual_allowed": true,
+          "digest_calls": 0,
+          "expected_allowed": true,
+          "name": "external_exact_digest",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 0,
+          "expected_allowed": false,
+          "name": "external_wrong_same_byte_count",
+          "status": "FAIL"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 0,
+          "expected_allowed": true,
+          "name": "external_uppercase_digest",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 0,
+          "error": "incompatible(\"database size/identity mismatch\")",
+          "expected_allowed": false,
+          "name": "external_wrong_byte_count",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 0,
+          "expected_allowed": true,
+          "name": "external_storage_unavailable_exact",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 0,
+          "expected_allowed": false,
+          "name": "external_storage_unavailable_wrong",
+          "status": "FAIL"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 0,
+          "expected_allowed": false,
+          "name": "external_selection_rotated_during_digest",
+          "status": "FAIL"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 0,
+          "expected_allowed": false,
+          "name": "external_profile_rotated_during_digest",
+          "status": "FAIL"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 0,
+          "expected_allowed": false,
+          "name": "external_same_path_replaced_during_digest",
+          "status": "FAIL"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 0,
+          "expected_allowed": false,
+          "name": "external_digest_cancelled",
+          "status": "FAIL"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 0,
+          "expected_allowed": false,
+          "name": "external_digest_read_error",
+          "status": "FAIL"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 0,
+          "error": "Error Domain=NSCocoaErrorDomain Code=260 \"The file doesn’t exist.\"UserInfo={NSURL=file:///mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external-identity-baseline-01/files/managed_missing_manifest_rejected/seforim-installation.json, NSFilePath=/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external-identity-baseline-01/files/managed_missing_manifest_rejected/seforim-installation.json, NSUnderlyingError=Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}",
+          "expected_allowed": false,
+          "name": "managed_missing_manifest_rejected",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 0,
+          "expected_allowed": true,
+          "name": "managed_valid_manifest_preserved",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 0,
+          "error": "incompatible(\"the index was built for a different DB release\")",
+          "expected_allowed": false,
+          "name": "managed_wrong_release_rejected",
+          "status": "PASS"
+        }
+      ],
+      "compiler_and_runtime_diagnostics_empty": true,
+      "complete_actual_projection_reconstructed_exactly": true,
+      "failed": 7,
+      "label": "baseline",
+      "passed": 7,
+      "projection_sha256": "016c02f789a8e32de6edda9da35f1a2ae0a416f5233c025062e89d7dad0093b1",
+      "raw_stdout_and_assertions_match": true,
+      "ref": "fd0a51372122d6f0cca06f78289330b1923a5a86",
+      "result_sha256": "428dda08551a7ef57256f796171982665c93d57463660a95f88687c8c5c3c2d9",
+      "source_binding_sha256": "6356f3766224cd2405944ac1973f11333346e69dda72b804854d6eef5c5347c1",
+      "whole_original_sources_and_fixture_match": true
+    },
+    {
+      "binary_sha256": "316bb46f4242271393435c0ee8b4afa68959f02150ef3e5ff4483b6fe8b2e91e",
+      "checks": [
+        {
+          "actual_allowed": true,
+          "digest_calls": 1,
+          "expected_allowed": true,
+          "name": "external_exact_digest",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "incompatible(\"external database identity changed or does not match the index\")",
+          "expected_allowed": false,
+          "name": "external_wrong_same_byte_count",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 1,
+          "expected_allowed": true,
+          "name": "external_uppercase_digest",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 0,
+          "error": "incompatible(\"database size/identity mismatch\")",
+          "expected_allowed": false,
+          "name": "external_wrong_byte_count",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 1,
+          "expected_allowed": true,
+          "name": "external_storage_unavailable_exact",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "incompatible(\"external database identity changed or does not match the index\")",
+          "expected_allowed": false,
+          "name": "external_storage_unavailable_wrong",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "incompatible(\"external database identity changed or does not match the index\")",
+          "expected_allowed": false,
+          "name": "external_selection_rotated_during_digest",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "incompatible(\"external database identity changed or does not match the index\")",
+          "expected_allowed": false,
+          "name": "external_profile_rotated_during_digest",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "incompatible(\"external database identity changed or does not match the index\")",
+          "expected_allowed": false,
+          "name": "external_same_path_replaced_during_digest",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "cancelled",
+          "expected_allowed": false,
+          "name": "external_digest_cancelled",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 1,
+          "error": "injected",
+          "expected_allowed": false,
+          "name": "external_digest_read_error",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 0,
+          "error": "Error Domain=NSCocoaErrorDomain Code=260 \"The file doesn’t exist.\"UserInfo={NSFilePath=/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external-identity-candidate-01/files/managed_missing_manifest_rejected/seforim-installation.json, NSURL=file:///mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external-identity-candidate-01/files/managed_missing_manifest_rejected/seforim-installation.json, NSUnderlyingError=Error Domain=NSPOSIXErrorDomain Code=2 \"No such file or directory\"}",
+          "expected_allowed": false,
+          "name": "managed_missing_manifest_rejected",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": true,
+          "digest_calls": 0,
+          "expected_allowed": true,
+          "name": "managed_valid_manifest_preserved",
+          "status": "PASS"
+        },
+        {
+          "actual_allowed": false,
+          "digest_calls": 0,
+          "error": "incompatible(\"the index was built for a different DB release\")",
+          "expected_allowed": false,
+          "name": "managed_wrong_release_rejected",
+          "status": "PASS"
+        }
+      ],
+      "compiler_and_runtime_diagnostics_empty": true,
+      "complete_actual_projection_reconstructed_exactly": true,
+      "failed": 0,
+      "label": "candidate",
+      "passed": 14,
+      "projection_sha256": "d3c527a1f56ffa46a4e0ce2b06e5cab81ec29ec32f6d83c6872a37ebeaff9aaa",
+      "raw_stdout_and_assertions_match": true,
+      "ref": "5643f0bd93390b89beb3ea3aee50498c46265428",
+      "result_sha256": "9b8911e769d4493e5f7587371365cdfed6a19f74533304bd6fee9b11cdbac748",
+      "source_binding_sha256": "b77aba7e79d64e77eb8cee5146659dd641823c467ae7dc5a8f475fedea6b138c",
+      "whole_original_sources_and_fixture_match": true
+    }
+  ],
+  "reviewer": "agent-c203ce69a5dc437dab70a5435352a8a2",
+  "runner_in_git_sha256": "3d095756af7d4e3a42ec146b30f772b15ffbac33401683dd3bf894850ae06fb4",
+  "schema": "otz.qa.independent-external-db-identity14.v1",
+  "source_review": [
+    "External same-size databases now require the package canonical hash, file-identity stability, captured selection stability, profile stability, and cancellation checks.",
+    "The product reuses its original streamed CryptoKit digest helper; this fixture executes real sha256sum through an explicit transport port rather than that helper.",
+    "Managed installation-manifest admission and its no-external-hash fast path are preserved.",
+    "The new14 checks do not execute actual asynchronous package stage/promote, original selected database authority, original generation admission, or full actor lifecycle."
+  ],
+  "status": "QUALIFIED_CANONICAL_HASH_COMPONENT_SCOPE_WITH_OPEN_INSTALL_ADMISSION_GAPS",
+  "tasks_closed": false
+}

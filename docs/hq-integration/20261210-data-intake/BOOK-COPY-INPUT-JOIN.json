@@ -1,0 +1,40 @@
+{
+  "original_commit": "ab852cc313efd786b92780c8d512f7cc0c0696df",
+  "native_replayed": false,
+  "records": [
+    {
+      "label": "scalar_intake",
+      "source_ref": "f4d2ed030fc41e95510ee4c7f5a193581bec287a",
+      "whole_projected_unit_exact": true,
+      "generated_sha256": "fad396ca0722663843dfe89329e5c66b4d30775206dbc0cf2a54ad3c9742e134",
+      "original_generated_sha256": "fad396ca0722663843dfe89329e5c66b4d30775206dbc0cf2a54ad3c9742e134",
+      "exact_members": 15,
+      "member_count": 15,
+      "differences": []
+    },
+    {
+      "label": "final_with_dependent_nass",
+      "source_ref": "20c6e99a4d2159f83da5366978e993fd806a0f96",
+      "whole_projected_unit_exact": false,
+      "generated_sha256": "0f92f846490909949bbbb4eb700f98645ac74f79de088f7c13e1695c88a082a5",
+      "original_generated_sha256": "fad396ca0722663843dfe89329e5c66b4d30775206dbc0cf2a54ad3c9742e134",
+      "exact_members": 13,
+      "member_count": 15,
+      "differences": [
+        {
+          "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift",
+          "marker": "private func bindCompressedNass(",
+          "before": "c0c5bf20a2dd62a86dd2d9dfe70bb0ee721c733ba030603d4b966d733f738529",
+          "current": "3a9c37ce74858d39111511144ecfb9bcba5854cfb1b9e52f5a4b29472ad161b8"
+        },
+        {
+          "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift",
+          "marker": "private func copyRowsCompressingNass(",
+          "before": "359aedf3ca8fe9e3c0857f90f735321e7c381d15bc1a6e2039559edac986dcae",
+          "current": "f8b24c582814ccb0e933ef099595d1f628cf201b4fb8da381f06f7b0150abf15"
+        }
+      ]
+    }
+  ],
+  "scope": "Scalar-only13 original acceptance is exact at f4d2ed03. Final dependent NASS8 acceptance covers changed two members; scalar binder and other13 members remain exact. No full13 rerun claimed."
+}

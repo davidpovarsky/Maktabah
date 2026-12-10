@@ -1,0 +1,145 @@
+{
+  "archive_helper_restores": 0,
+  "conversation_id": "conv-04cf8e1ad1bb45cc977bc57b0b50cbca",
+  "credentials_or_remote_configuration_changed": false,
+  "files_deleted": 0,
+  "fresh_observations": [
+    {
+      "command": [
+        "/Users/m1/.local/bin/rclone",
+        "lsf",
+        "dev_archive_crypt:evidence/iTorah-Quality-Lab/",
+        "--dirs-only",
+        "--max-depth",
+        "1",
+        "--contimeout",
+        "10s",
+        "--timeout",
+        "20s",
+        "--retries",
+        "1",
+        "--low-level-retries",
+        "1"
+      ],
+      "key": "qa_archive_retry_quality_lab",
+      "observed_at": "2026-12-10T15:43:34.914751+00:00",
+      "returncode": 0,
+      "stderr": "2026/12/10 16:43:33 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n",
+      "stdout": "conv-0d48488488a7441f8294a511fec3448d/\nconv-5ee2d430ae46417b9e9d341cd2f1bd15/\nhanlin-a674-durable-v2-preflight/\nhanlin-closed-performance-and-soak-20261202/\nhanlin-pilot-20261202/\nhanlin-pilot-20261202-resume01/\nhanlin-pilot-20261202-resume01-recovered-20261202/\nhanlin-pilot-20261202-resume02-recovered-20261202/\n"
+    },
+    {
+      "command": [
+        "/Users/m1/.local/bin/rclone",
+        "lsf",
+        "dev_archive_crypt:evidence/iTorah-Quality-Lab/conv-0d48488488a7441f8294a511fec3448d/",
+        "--max-depth",
+        "1",
+        "--format",
+        "ps",
+        "--contimeout",
+        "10s",
+        "--timeout",
+        "20s",
+        "--retries",
+        "1",
+        "--low-level-retries",
+        "1"
+      ],
+      "key": "qa_archive_original_0d_listing",
+      "observed_at": "2026-12-10T15:43:47.434147+00:00",
+      "returncode": 0,
+      "stderr": "2026/12/10 16:43:45 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n",
+      "stdout": "closed-dec3/;-1\nclosed-evidence.tar;49469440\ncomponents-24h-dec3.tar.gz;1066546\nhandoff-20261203-1714.zip;99726\nhandoff-20261203-1716.zip;101208\nhandoff-20261203-1737.zip;101574\nhandoff-20261203-1804.zip;102775\nhandoff-20261203-1841.zip;110606\nhandoff-20261203-1914.zip;264523\nhandoff-20261203-1917.zip;265205\nhandoff-20261203-2016.zip;272190\nhandoff-20261203-2032.zip;277291\nhandoff-20261203-2125.zip;285653\nhandoff-20261203-2140.zip;292537\nhandoff-20261203-2219.zip;309013\nhandoff-20261203-2255.zip;335839\nhandoff-20261203-2322.zip;645418\nhandoff-20261203-2336.zip;817974\n"
+    },
+    {
+      "command": [
+        "/Users/m1/.local/bin/rclone",
+        "lsf",
+        "dev_archive_crypt:evidence/iTorah-Quality-Lab/conv-0d48488488a7441f8294a511fec3448d/closed-dec3/",
+        "--max-depth",
+        "1",
+        "--format",
+        "ps",
+        "--contimeout",
+        "10s",
+        "--timeout",
+        "20s",
+        "--retries",
+        "1",
+        "--low-level-retries",
+        "1"
+      ],
+      "key": "qa_archive_closed_dec3_listing",
+      "observed_at": "2026-12-10T15:44:19.562407+00:00",
+      "returncode": 1,
+      "stderr": "2026/12/10 16:44:19 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/10 16:44:19 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/10 16:44:19 CRITICAL: Failed to create file system for \"dev_archive_crypt:evidence/iTorah-Quality-Lab/conv-0d48488488a7441f8294a511fec3448d/closed-dec3/\": failed to make remote \"dev_archive_drive:Development Archive\" to wrap: couldn't find root directory ID: googleapi: Error 403: Quota exceeded for quota metric 'Queries' and limit 'Previous quota: Requests per minute' of service 'drive.googleapis.com' for consumer 'project_number:202264815644'.\nDetails:\n[\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n    \"domain\": \"googleapis.com\",\n    \"metadata\": {\n      \"consumer\": \"projects/202264815644\",\n      \"quota_limit\": \"defaultPerMinutePerProject\",\n      \"quota_limit_value\": \"840000\",\n      \"quota_location\": \"global\",\n      \"quota_metric\": \"drive.googleapis.com/default\",\n      \"quota_unit\": \"1/min/{project}\",\n      \"service\": \"drive.googleapis.com\"\n    },\n    \"reason\": \"RATE_LIMIT_EXCEEDED\"\n  },\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.Help\",\n    \"links\": [\n      {\n        \"description\": \"Request a higher quota limit.\",\n        \"url\": \"https://cloud.google.com/docs/quotas/help/request_increase\"\n      }\n    ]\n  }\n]\n, rateLimitExceeded\n",
+      "stdout": ""
+    },
+    {
+      "bytes": 0,
+      "key": "qa_archive_24h_remote_hash",
+      "kind": "fresh read-only encrypted-object digest observation; not a historical archive hash",
+      "observed_at": "2026-12-10T15:46:05.291028+00:00",
+      "remote": "dev_archive_crypt:evidence/iTorah-Quality-Lab/conv-0d48488488a7441f8294a511fec3448d/components-24h-dec3.tar.gz",
+      "returncode": 1,
+      "stderr": "2026/12/10 16:46:04 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/10 16:46:05 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/10 16:46:05 CRITICAL: Failed to create file system for \"dev_archive_crypt:evidence/iTorah-Quality-Lab/conv-0d48488488a7441f8294a511fec3448d/components-24h-dec3.tar.gz\": failed to make remote \"dev_archive_drive:Development Archive\" to wrap: couldn't find root directory ID: googleapi: Error 403: Quota exceeded for quota metric 'Queries' and limit 'Previous quota: Requests per minute' of service 'drive.googleapis.com' for consumer 'project_number:202264815644'.\nDetails:\n[\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n    \"domain\": \"googleapis.com\",\n    \"metadata\": {\n      \"consumer\": \"projects/202264815644\",\n      \"quota_limit\": \"defaultPerMinutePerProject\",\n      \"quota_limit_value\": \"840000\",\n      \"quota_location\": \"global\",\n      \"quota_metric\": \"drive.googleapis.com/default\",\n      \"quota_unit\": \"1/min/{project}\",\n      \"service\": \"drive.googleapis.com\"\n    },\n    \"reason\": \"RATE_LIMIT_EXCEEDED\"\n  },\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.Help\",\n    \"links\": [\n      {\n        \"description\": \"Request a higher quota limit.\",\n        \"url\": \"https://cloud.google.com/docs/quotas/help/request_increase\"\n      }\n    ]\n  }\n]\n, rateLimitExceeded\n"
+    }
+  ],
+  "limitation": "Actual listings locate the original conversation's objects. Subsequent content reads receive shared-client Drive403 quota, so no original archive digest/restore/content acceptance is claimed. Original2/8/24h comment hashes remain independent historical evidence, not current full app qualification.",
+  "objects": [
+    {
+      "bytes": 1066546,
+      "content_verified": false,
+      "remote": "dev_archive_crypt:evidence/iTorah-Quality-Lab/conv-0d48488488a7441f8294a511fec3448d/components-24h-dec3.tar.gz",
+      "sha256": null
+    },
+    {
+      "bytes": 49469440,
+      "content_verified": false,
+      "remote": "dev_archive_crypt:evidence/iTorah-Quality-Lab/conv-0d48488488a7441f8294a511fec3448d/closed-evidence.tar",
+      "sha256": null
+    }
+  ],
+  "original_asana_checkpoints": [
+    {
+      "comment_gid": "1221125938767243",
+      "created_at": "2026-12-03T10:28:15.265Z",
+      "task_gid": "1221095673623390",
+      "text": "[רוני | QA] [SUBAGENT] · Maktabah/Otzaria · timed QA checkpoints verified\n\nSource 0fb345999ded39a2d68e91e348d449bd06b2408c. The independent raw audit on Dec 3 10:26 UTC verified both elapsed checkpoints and the original live continuation.\n\n2h PASS after 7200.472 s. 1,924 paired transitions, 15,392 queries and 43,346 exact lines. mark-7200.json SHA-256 5659e8bae06f41f146b1f8b8e0e779fda0bd712c23c8bfd06c92a8ce7bc5adb3.\n8h PASS after 28800.727 s. 7,684 paired transitions, 61,472 queries and 172,756 exact lines. mark-28800.json SHA-256 1be39d8d323ba5cde51fbcb2eb0dcde9582919c49978d2a972dafe1e55bcdfd6.\n\nFour replacement processes reopened both hashes with SQLite quick checks and zero FK violations. This is the dual-schema reader fixture. f67 fix integration/native application acceptance remain separate. Full 24h result pending, earliest Dec 3 22:39:25 UTC.\n\nQA owner /root/qa_engine. Evidence /mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/maktabah-storage-reader-0fb34599-r1/campaign-r1. Verify via python3 /mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/inspect-engine-soaks.py --preserve under the existing run owner. Continue the active campaign by its current PIDs and receipts, preserving the synthetic fixtures and evidence."
+    },
+    {
+      "comment_gid": "1221151091730425",
+      "created_at": "2026-12-03T22:41:29.428Z",
+      "task_gid": "1221095673623390",
+      "text": "PASS בבדיקת 24 שעות על 0fb345999ded39a2d68e91e348d449bd06b2408c. בדיקת SQLite עברה 24 שעות ב־0fb34599. אומתו 23,044 מעברים בין קוראים, 184,352 קבוצות שאילתות ו־517,926 שורות ב־5,761 מחזורים ללא כשל. תיקון SQLite שנבדק בענף השילוב e40b56b7 עדיין דורש אימות שילוב ב־dev ובממשק הקריאה. אומתו רציפות מול נקודות השעתיים ושמונה השעות וחתימת קובץ הסיום. ראיות בשרת הפיתוח /mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/checkpoints/engine/accepted-24h-4.json SHA256 2ded0cdebda99d49b4bfcd6288408f8334e6642a329b60c949bf00692d42c9a3"
+    },
+    {
+      "comment_gid": "1221125954508209",
+      "created_at": "2026-12-03T10:28:53.975Z",
+      "task_gid": "1221095976698929",
+      "text": "[רוני | QA] [SUBAGENT] · Zayit · timed QA checkpoints verified\n\nSource 1e503013039fe96e21b122aa7930a1a5a7d0b1f5. The independent raw audit on Dec 3 10:26 UTC verified both elapsed checkpoints and the original live continuation.\n\n2h PASS after 7214.612 s. 481 Lucene commits, 962 actual cancellations and 3,848 pages. mark-7200.json SHA-256 b1fb5b57a466bb515f98d8fd3093c48864b318714b420d9756132bfc91f35fb4.\n8h PASS after 28812.120 s. 1,921 commits, 3,842 old snapshots, 3,842 new snapshots, 3,842 actual cancellations and 15,368 pages. mark-28800.json SHA-256 2f37272eab5042a2e5c41299f65d8866626326a4a699dfff91231dca1f881858.\n\nThree new JVMs reopened matching Lucene segment digests and validated the expected generation. Full app/installer gates remain separate. Full 24h result pending, earliest Dec 3 22:45:05 UTC.\n\nQA owner /root/qa_engine. Evidence /mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/zayit-lucene-endurance-1e503013-r1/campaign-r1. Verify via python3 /mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/inspect-engine-soaks.py --preserve under the existing run owner. Continue the active campaign by its current PIDs and receipts, preserving the synthetic fixtures and evidence."
+    },
+    {
+      "comment_gid": "1221151093004994",
+      "created_at": "2026-12-03T22:46:54.065Z",
+      "task_gid": "1221095976698929",
+      "text": "PASS בבדיקת 24 שעות על 1e503013039fe96e21b122aa7930a1a5a7d0b1f5. לאחר 86 בדיקות Kotlin, ‏5,000 שאילתות חיפוש ו־10 בדיקות Rust, בדיקת האינדקס עברה 24 שעות. אומתו 5,761 עדכונים, 11,522 ביטולים ו־46,088 דפי תוצאות ללא כשל. ממשק הקריאה והיישומים המארחים עדיין פתוחים. אומתו רציפות מול נקודות השעתיים ושמונה השעות וחתימת קובץ הסיום. ראיות בשרת הפיתוח /mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/checkpoints/engine/accepted-24h-5.json SHA256 384236b71f15da697f41ced0349dfc29039b6bd0e25259b7fc37211a11a825b2"
+    },
+    {
+      "comment_gid": "1221150846274718",
+      "created_at": "2026-12-03T22:41:32.126Z",
+      "task_gid": "1221095503518781",
+      "text": "PASS בבדיקת 24 שעות על 0fb345999ded39a2d68e91e348d449bd06b2408c. בדיקת SQLite עברה 24 שעות ב־0fb34599. אומתו 23,044 מעברים בין קוראים, 184,352 קבוצות שאילתות ו־517,926 שורות ב־5,761 מחזורים ללא כשל. תיקון SQLite שנבדק בענף השילוב e40b56b7 עדיין דורש אימות שילוב ב־dev ובממשק הקריאה. אומתו רציפות מול נקודות השעתיים ושמונה השעות וחתימת קובץ הסיום. ראיות בשרת הפיתוח /mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/checkpoints/engine/accepted-24h-4.json SHA256 2ded0cdebda99d49b4bfcd6288408f8334e6642a329b60c949bf00692d42c9a3"
+    },
+    {
+      "comment_gid": "1221151093013975",
+      "created_at": "2026-12-03T22:46:58.338Z",
+      "task_gid": "1221095598383535",
+      "text": "PASS בבדיקת 24 שעות על 1e503013039fe96e21b122aa7930a1a5a7d0b1f5. לאחר 86 בדיקות Kotlin, ‏5,000 שאילתות חיפוש ו־10 בדיקות Rust, בדיקת האינדקס עברה 24 שעות. אומתו 5,761 עדכונים, 11,522 ביטולים ו־46,088 דפי תוצאות ללא כשל. ממשק הקריאה והיישומים המארחים עדיין פתוחים. אומתו רציפות מול נקודות השעתיים ושמונה השעות וחתימת קובץ הסיום. ראיות בשרת הפיתוח /mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/checkpoints/engine/accepted-24h-5.json SHA256 384236b71f15da697f41ced0349dfc29039b6bd0e25259b7fc37211a11a825b2"
+    }
+  ],
+  "original_conversation": "conv-0d48488488a7441f8294a511fec3448d",
+  "product_test_runs": 0,
+  "schema": "otz.qa.original-quality-lab-archive-discovery-continuation.v1",
+  "status": "EXACT_ORIGINAL_OBJECTS_LOCATED_CONTENT_READ_QUOTA_BLOCKED"
+}

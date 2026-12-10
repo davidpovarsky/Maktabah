@@ -1,0 +1,175 @@
+# Group B — independent QA intake and native acceptance map
+
+**Product acceptance remains open.** This packet records actual independent evidence inspection and source review at the current recovery candidate. It does not close QL-03, QL-23, the five BATCH-B tasks, rendering performance or physical acceptance.
+
+The base is `fb8e280c7dc06e341b3e81e180441bb2bfef84c1`. The reviewer is `agent-c203ce69a5dc437dab70a5435352a8a2`, conversation `conv-04cf8e1ad1bb45cc977bc57b0b50cbca`. The QA branch owns only this documentation directory. No product files, release gates, shared SDK files or manifests were changed. No product suite, native build, simulator job or soak was launched by this reviewer.
+
+## Actual independent conclusions
+
+| Subject | Actual observation | Scope and decision |
+| --- | --- | --- |
+| Original SQLite Darwin lifetime evidence | Original archive hash matches; all 102 payload sizes and hashes match; five terminal phases record 5,500 outcomes. | Reuse original evidence at its original source and lifetime scope. Do not replay the 5,500 operations. |
+| Original QL-23 JVM evidence custody | 21 of 23 retained manifest payloads are present and exact. Two original log files are missing. | Preserve the historical component result. Fresh complete custody and remote restore remain open. It is not embedded native Rust/Tantivy acceptance. |
+| Search retired callbacks | Full four-file current/original/actual-input join; 54 raw archive members checked for hash, size and mode; both compiled units reconstructed exactly from original inputs. | Qualified component evidence reuse for `fd0a51372122d6f0cca06f78289330b1923a5a86`. Original baseline 15 pass / 12 fail, candidate 27 pass / 0 fail, 234 assertions. Zero reruns. |
+| Bootstrap corrupt sidecar recovery | Original Mac1 sources, 101 payloads and 102 archive files verified; raw stdout, binary digests, reports and terminal supervisors agree. | Qualified focused native component at `07905c391e3947a75cea95f88c79cfb474bdf3b9`. Actual baseline 9 pass / 9 fail, candidate 18 pass / 0 fail, 68 assertions. Zero QA reruns. |
+| Original UI/Study definitions | Current manifest has 136 UI executions and two separate prototype oracles; dedicated Study gate has 22 selectors plus the embedded oracle observer. Three prepared source hashes match the current Git bytes. | Prepared source is verified. Actual current installed-product acceptance remains open. |
+| Physical devices | No current physical execution is supplied by this lane. | PENDING. A simulator or successful component compile is not physical evidence. |
+
+Details and reproducible read-only inspections are in [EVIDENCE-AUDIT.json](EVIDENCE-AUDIT.json), [SEARCH-INDEPENDENT-REVIEW.json](SEARCH-INDEPENDENT-REVIEW.json) and [BOOTSTRAP18-INDEPENDENT-REVIEW.json](BOOTSTRAP18-INDEPENDENT-REVIEW.json). The scripts inspect stored bytes and Git objects; they do not rerun the product.
+
+### Search source review
+
+The only production delta is four added lines in the original `SearchModeView.swift`. The original result mount captures its existing generation before publishing callbacks. Load-more, search-in-book and open-result callbacks refuse dispatch once that generation is replaced. Current-generation callbacks retain their original controller and Reader routes. No search engine, SQL, result identity scheme or Reader was replaced.
+
+The accepted original tests actually construct SwiftUI views, but session publication, the row receiver, engine entry and Reader navigation are explicit fixture boundaries. The positive controls make an unconditional refusal fail. The original 12 failing stale-publication cases become passing while the other 15 remain passing. The fixture does not qualify rendered UI, actual engine execution, same-generation window destruction or automatic paging after a newly filtered remount. Both original compiled projections, raw runtime JSON and binary hashes were independently checked. Immutable original toolchain log whitespace is preserved.
+
+### Bootstrap source review
+
+The patch catches only `DecodingError` from the JSON decoder and treats it as absent resume identity. The real `Data(contentsOf:)` read stays outside that catch. The existing preparation policy retires only unidentifiable temporary download state and writes metadata for the selected release; I/O errors still propagate. The complete original DTO and download policy files are unchanged.
+
+The same recovered original fixture executes real Foundation filesystem operations. It tests valid partial preservation, missing identity, stale progress, a changed release, six damaged JSON variants, recovery without a partial, repeat-retry idempotence, valid/corrupt offline inspection, real read/write failures and valid multipart identity inspection. Both compiled units were independently reconstructed from the exact Git inputs. The unused installation-manifest profile initializer is an explicit compile boundary.
+
+There were no HTTP requests, real database downloads, extraction, installed-library activation, migrations or rendered UI. Actual multipart transfer and crash recovery remain product gates. Local archive integrity is verified. The producer's first encrypted upload hit Google Drive quota and remains preserved. A later bounded producer attempt actually completed offload and a separate fresh restore. QA independently read the original helper outputs and rehashed the distinct 439,211-byte restore: it equals the reviewed original archive. [BOOTSTRAP18-ARCHIVE-REVIEW.json](BOOTSTRAP18-ARCHIVE-REVIEW.json) records the completed custody without rewriting the earlier failure.
+
+## Original evidence and relevance
+
+The retained original Darwin container is:
+
+`/mnt/development/projects/evidence/otz-final01-storage-20261203/sqlite-darwin-original-5500-20261203.tar.gz`
+
+It is 1,509,113 bytes with SHA-256 `3ad241d8e3a47db8989f0bfea3bfa0e3879d8c0d5b2d36df2631693dc17deeee`. The manifest covers 102 payloads; the archive has 103 members including the manifest. The five real phases cover two lifetime cases of 2,000 outcomes each and three close/read cases of 500 outcomes each. They total 4,009 exact rows, 1,491 expected closed refusals and nine closes.
+
+The original Linux fixed source was `f67d8f32eed70daeaa16c68c7eb60d718e10a9a4`. Original failed SIGILL evidence remains part of the record. The data owner reports that the current Connection and Error files equal the original fixed files, while Statement equals the later fidelity fix `0ad8867` with separate 17-case evidence. Consequently the entire current three-file tuple is not identical to the original 5,500-operation tuple. The data owner's exact source-equivalence receipt and the separate Statement evidence govern that join; no current full-app acceptance is inferred.
+
+Original Linux closed evidence remains identified by:
+
+`dev_archive_crypt:evidence/Maktabah/conv-5ee2d430ae46417b9e9d341cd2f1bd15/sqlite-f67d8f32-r2/maktabah-sqlite-f67d8f32-r2-evidence.tar.gz`
+
+Its historical verified size is 2,289,279 bytes and SHA-256 `98d5184b5ed5489884ae8aeaa7f43bbc22b1f0c2505216e3648ace1c966f200d`. This lane freshly checked the retained Darwin container, not a new remote restoration of that Linux archive.
+
+### Historical long runs
+
+| Campaign | Original source | Historically accepted terminal result | Present relevance |
+| --- | --- | --- | --- |
+| QL-03 SQLite | `0fb345999ded39a2d68e91e348d449bd06b2408c` | 24 hours; 5,761 cycles, 23,044 reader transitions, 184,352 query groups, 517,926 rows; continuity with 2h and 8h recorded. | This older dev source lacked the later lifetime repair. It is not current native/full-corpus soak acceptance. |
+| QL-23 JVM/Lucene | `1e503013039fe96e21b122aa7930a1a5a7d0b1f5` | 24 hours; 5,761 updates, 11,522 cancellations, 46,088 pages; 2h/8h continuity recorded. | This is standalone SeforimLibrary JVM evidence, not the embedded Maktabah engine. |
+
+The original `accepted-24h-4.json` and `accepted-24h-5.json` paths are not present at the old GCP run root. Their original hashes remain in the task records and [EVIDENCE-AUDIT.json](EVIDENCE-AUDIT.json). These are historical accepted results awaiting fresh raw custody, not newly running jobs and not newly observed passes. No duplicate long run was started.
+
+The QL-23 retained manifest is at `/mnt/development/projects/evidence/otz-pro03-hanlin-ql23-intake-20261202-2252/MANIFEST.json`. Its two missing files are:
+
+| Original retained path | Bytes | Required original SHA-256 |
+| --- | ---: | --- |
+| `original/compile.log` | 979 | `58f88363d77c42d421f98cc334f0b8819b25a7322360649b193d86ced00c7cef` |
+| `original/original-junit.log` | 17,246 | `969ecccc33f1de65d63302e19aff0bcdb665d2134adc156e3e7808d390634bdf` |
+
+The remaining raw terminal, environment, status files, 5,000 query records, original runner and receipt still verify. The accepted 86 JUnit and 5,000 synthetic-query cohort used four caller lanes sharing one engine instance. It does not demonstrate four processes or four native OS scenes. Original compilation time 229.270 seconds and index creation time 12.686 seconds are distinct measurements.
+
+A fresh Mac1 encrypted-archive top-level read located `dev_archive_crypt:evidence/iTorah-Quality-Lab/` and `dev_archive_crypt:evidence/itorah-quality-lab/`. A next-level read hit an actual shared-client Google Drive 403 per-minute query quota. The raw failure and bounded discovery scope are preserved in [ARCHIVE-DISCOVERY.json](ARCHIVE-DISCOVERY.json). No replacement log was generated, no old evidence was deleted and no archive authentication was changed.
+
+## Native acceptance and correct deduplication
+
+The original current release configurations are:
+
+| Configuration | UI executions | Device/data profile |
+| --- | ---: | --- |
+| `ipad11-native` | 82 | 11-inch iPad, miniTest10 |
+| `ipad13-native` | 34 | 13-inch iPad, miniTest10 |
+| `ipad13-largest-text` | 1 | 13-inch iPad, accessibility extra-extra-extra-large, miniTest10 |
+| `iphone-native` | 18 | iPhone, miniTest10 |
+| `ipad13-production-release` | 1 | 13-inch iPad, production corpus, Release |
+| **Total** | **136** | Two separate prototype oracles are additional. |
+
+The dedicated Study gate requires 19 iPad and three iPhone selectors, real original provider/corpus oracles, canonical source/full-text agreement, actual URL/HID/VoiceOver transport and the separate embedded-text-and-relationships observer.
+
+**The 16 overlapping selector names do not establish 16 reusable executions.** The release matrix puts its 13 overlapping iPad Study selectors on the **11-inch iPad**, while the dedicated Study gate explicitly requires an actual **13-inch iPad**. The three phone selectors may be reused only if source, app bundle, runtime, data and provider-oracle requirements all match. Do not declare that “136 plus six” completes both gates. The six name-only additions are each provider's same-book independent-tabs cold-restore case and actual VoiceOver/hardware-keyboard case.
+
+No prepared-source pin repair is needed at the base: Sidebar11201, SystemMenuBar and StudyLayout test-file hashes all match the current manifest. The three-case debug Study inputs file is preparation for three four-mode cases; it does not replace the 22-case gate.
+
+The Search/Data owners identified a material corpus gap: the latest production release is reported as `v42-20261206004418` from December 6, while retained native-search fixture evidence uses v40. The current-source receipt from those owners must join the exact real database, original package/index format and source locators before current production acceptance. No older corpus is promoted merely because it already has passing evidence. The root also identified a changed original TorahInspectorKit Core: current app pin fc4b0aca347e6ad9f9172231b3f06d0fba184fea has 14 Core files, while the old full-v40 Study oracle used 23db0f84 and eight inputs. Models, Repository and SourceTransfer differ. That source change needs an explicit fresh current-Core/v42 observation and cannot inherit the older eight-input receipt.
+
+## Recovered task requirements
+
+[TASK-INVENTORY.json](TASK-INVENTORY.json) preserves the read task identifiers, timestamps, comments observed and direct-child inventory. [NATIVE-ACCEPTANCE-MATRIX.json](NATIVE-ACCEPTANCE-MATRIX.json) maps all twelve QL children, both performance tasks, all five BATCH-B tasks and the two native UX QA children. The nested lifetime defect `1221097401313307` is joined through its data owner, avoiding a duplicate owner or retest.
+
+| Original task | Missing acceptance / next accountable action |
+| --- | --- |
+| QL-03 MAP `1221095599107490` | Bind the final installed source/bundle/current corpus and map actual visible runtime surfaces. |
+| QL-03 ACCEPT `1221095715507944` | Integrate focused peer reviews and valid original cohorts with current native receipts and verified archive custody. |
+| QL-03 FLOW `1221095720466739` | Full corpus, many books, sources/commentaries, copy/annotations, provider changes and actual user-visible outcomes. |
+| QL-03 STRESS `1221095673623390` | Seeded actual UI events, lifecycle/crash recovery, missing current 2h/8h/24h product receipts and separately qualified sanitizers. |
+| QL-03 PARALLEL `1221095715386985` | Actual 2/3/4 OS scenes, distinct identity/geometry, resize, cancel, close during work, save/reopen and conflict behavior. |
+| QL-03 PERF `1221095420633853` | Screen readiness, gesture/typing/scroll latency, CPU/GPU/RSS/leaks, hitches and original raw profiles. |
+| QL-23 MAP `1221095987764198` | Separate Kotlin application, shared index and embedded native consumer; exact current package/corpus join. |
+| QL-23 FLOW `1221095987996458` | Actual native current-corpus ranking, filters, Unicode/niqqud, pagination, rebuild/recovery and exact Reader opening. |
+| QL-23 STRESS `1221095976698929` | Recover historic raw custody; allocate only missing current-native cases, with one execution owner. |
+| QL-23 PARALLEL `1221096062949204` | Genuine independent clients/processes/shared-store races and real native scene coverage. |
+| QL-23 PERF `1221095987595250` | Current index/search latency and resource observations with comparable environment and raw original traces. |
+| QL-23 ACCEPT `1221095875884198` | Restore the two exact original logs and missing historical terminal checkpoint containers. |
+| PERF-03 `1219613651433098` | Full long chapters in the original TextKit reader; complete text/range/RTL/selection/annotation/highlight parity, scroll preservation and actual p50/p95/hitch metrics. |
+| PERF-04 `1219613602997169` | PENDING physical iPad/iPhone. Real full production corpus, 20 opens, 100/500/2,000 links, cold/warm, relaunch and raw Instruments traces. |
+| BATCH-B `1219850124442105` | Rashi on Berakhot 15b segment opens the whole folio with exact focus; Genesis 1:3 opens the whole chapter; online/offline, same-section results and original search/history/tab routes. |
+| BATCH-B `1219850068707719` | Hebrew/English Berakhot/Eruvin/Rashi/chapter/alt-structure TOCs; exact canonical refs, loading/empty/error/offline/retry, RTL and VoiceOver. |
+| BATCH-B `1219849919983208` | Ten page transitions with the open TOC; correct selection and visible row, equal-count structure changes, late load, manual-scroll respect and stale-scroll cancellation. |
+| BATCH-B `1219873565492748` | iPad TabBar, real pull threshold/retreat/canonical neighbor, UTF-16 persisted annotations, visible search highlights and clear-X behavior, Hebrew History and iPhone parity. |
+| BATCH-B `1219848601160933` | Real coordinator/adapter late-resolution and participant failures; cold catalog, 2+ tabs, A→B→A, corrupted session, I/O/offline/stale token; no partial persisted session or lost old state. |
+| Sidebar QA `1220037028795002` | 20 body + 20 dot transitions per language; true tree/path filtering, exact TOC state, one toolbar icon and preserved Reader state; keyboard, VoiceOver, rotation and Stage Manager. |
+| Profiles/tabs QA `1220107239748221` | UUID/group/profile color/actions, cold restore, RTL/dynamic titles/recoverability, original source locators and two genuine OS windows. Original seven DuckDuckGo component cases remain separately attributed. |
+
+The sidebar and tabs QA requirements were provided from the parent agent's current task read. Their previous Native92/Release96+2 or seven component cases are not converted into whole-product acceptance. The original DuckDuckGo receipt is `diagnostics/otz-final02-chrome-native-20261203-convbd7fa161/RESULT.json`, SHA-256 `df96dbb9a6cd0b088f716ad5302a6d08ef5d344990563760ba1bf3d1ca75c046`.
+
+The complete native product uses Hebrew/English, RTL/LTR, Light/Dark, Dynamic Type, iPad/iPhone, rotation, Split View, Stage Manager and multiple-window dimensions. Physical and simulator outcomes remain separate. Corruption/crash injections use disposable test profiles; actual user data stays outside the test fixture.
+
+## Ownership and continuation
+
+PRO-01 coordinates the sole original full-app/native/release execution lane, admission and Apple resource allocation. This QA lane reviews actual source and evidence independently. Data/Library owns database/bootstrap changes and current corpus acquisition; Search owns native engines, package joins and result-action intake; the root owns Reader, Study and original native UX changes. PRO-03 owns shared SDK/Hanlin integration. This packet does not modify their files or allocate another native worker.
+
+The immediate continuation is to deliver the two independently reviewed focused changes, bind the current v42 production corpus/package, recover original archive objects when the shared quota permits, then consume original full-app/native evidence from the coordinated lane. A historical terminal run is reused where relevant; a changed or missing case gets one named owner. Current physical acceptance remains PENDING until an actual accessible device is used.
+
+## Follow-up review: Books Updates and search installation source ownership
+
+The independent reviewer inspected the frozen Books Updates intake at `20c6e99a4d2159f83da5366978e993fd806a0f96` and its scalar stage `f4d2ed030fc41e95510ee4c7f5a193581bec287a`. All 54 scalar-copy and 83 NASS-conversion raw archive files match their retained hashes and sizes. The original nested native results and stdout agree. The complete generated scalar unit at the scalar stage equals the original 13/13 Apple execution; the final generated NASS unit and all 15 original projected members equal the original 8/8 Apple execution. Twelve of 14 whole NASS input files are identical; the two differing files contain the independently identified FTS and runner-union changes. The later throwing NASS binder and caller intentionally change two members in the final scalar closure, so the final 13-case closure is not called identical and no replay is claimed. See `BOOKS-INDEPENDENT-REVIEW.json` and its read-only inspection script.
+
+The first external-database hash fix at `5643f0bd93390b89beb3ea3aee50498c46265428` has a separately retained review. All 52 raw files and both actual compiled projections were checked, with original 7 PASS / 7 FAIL and candidate 14 PASS / 0 FAIL. That review found two additional source-ownership gaps in the actual callers: an already stale initial database URL and source changes after asynchronous package staging. The source owner then implemented the successor at `c47a4611b652967ad4bf706e7076e770daea32cb` and ran justified controls for these newly changed boundaries.
+
+The independent follow-up review verifies every hash, size and mode in the successor's 163-file raw archive, and reconstructs all four complete Swift projections exactly from frozen production inputs. Original source, driver, fixture, compiler observation and command bindings match the retained artifacts. External-source admission changes from 14 PASS / 3 FAIL to 17 PASS / 0 FAIL; original actor installation orchestration changes from 4 PASS / 11 FAIL to 15 PASS / 0 FAIL. Exact initial bookmark/URL ownership is required, and selected database plus database/lexical file identities are captured before resolution and rechecked after resolution and inside the existing publication lock before the original publisher. Rejected fixture cases publish no package, emit no readiness, and clean the fixture staging directory. See `SEARCH-INSTALL-SOURCE-INDEPENDENT-REVIEW.json`.
+
+The initial 14-case raw packet remains unchanged. Its later custody supplement preserves the original runner and fixture, labels inner command reconstruction, and explicitly records that the compiler hash was not captured before those first executions. New successor controls retain the compiler/runner/argument provenance before compilation. The earlier independent review is preserved as chronology; its two source findings are resolved by the separately reviewed successor, not retroactively erased.
+
+These are component and source-custody findings. The search fixtures have explicit source/profile, resolver, stage, lock and publisher boundaries, and do not qualify the actual original network, atomic publisher, cross-process writers or multiple OS windows. Books results do not qualify a full installed-library update or bypass provider admission. The QA reviewer ran no native compiler, product suite or accepted Quality Lab suite during these reviews. Current full-corpus workflow, engine-package version joins, native product acceptance, performance and physical-device requirements remain tracked separately.
+
+## Current v42 component and independent corpus oracle
+
+The current data component at source `8bed18765232659243ca5702e4396b17653b85b6` has a separate independent review in `V42-DATA-ADMISSION-INDEPENDENT-REVIEW.json`. All 21 payloads plus the embedded index match the retained native packet. Eight whole production files and the new driver equal the actual compiled inputs; numeric compile/runtime exits, empty owned process groups, binary and stdout joins were verified. Both original DTO plans match the retained official release API and two-part manifests field by field. This is Linux execution in Swift5 language mode with in-memory installation manifests; it does not execute the original release client, install a database, or qualify the app. The initial SQL aggregate error and successful bounded continuation remain separate. A later independent Mac read verified the actual distinct source and restored archive files against the original helper put/get logs; see `V42-DATA-ARCHIVE-INDEPENDENT-REVIEW.json`.
+
+The current Reader/Study component uses source `990ffdbc876e5d811296e1da946aff0b0379fa95`, the current app-declared TorahInspectorCore `fc4b0aca347e6ad9f9172231b3f06d0fba184fea` (all 14 files), 21 complete production input files, the retained explicit unused SQLite convenience decompressor boundary, and the new component driver. Independent review identified three remaining oracle weaknesses: source text was only required to be nonempty, final graph mapping was not directly joined to the independent relationship membership, and anchored occurrence sets could mask duplicate rows. The metadata trace check also needed to distinguish schema introspection from content reads.
+
+One independently owned immutable SQL/Zstd observation closed those gaps against the already completed component output, with no native compile or component replay. It used the raw-dictionary Zstd API separately from the product's prepared-dictionary decoder, strict UTF8, and the declared plain-text transformation order. Every source and target byte comparison, graph ID/matched side, source anchor, target coverage span, group identity and anchored-row multiplicity passed:
+
+| Natural book ID | Complete relationships | Exact anchored occurrences | Unique hydrated targets | Verified mapped text occurrences | Complete source lines |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 107 | 100 | 104 | 101 | 102 | 7 |
+| 6 | 503 | 567 | 461 | 505 | 28 |
+| 1 | 2,039 | 2,218 | 1,993 | 2,140 | 31 |
+
+Across these units, the independent oracle checked 2,616 unique source/target compressed lines. The metadata trace has one original window query per complete unit and zero commentary-content reads; its references to `line_content` are schema introspection only. Source/corpus identities and the absence of new database sidecars remained unchanged. Original setup failures in native01/native02/native03 are preserved, their product/Core inputs are unchanged, and the successful Core compilation from native01 is reused byte-for-byte in native04.
+
+The terminal independent oracle is `study-v42-oracle01/RESULT.json` with SHA256 `47bcf2cc5bdf1f16780075a9df0807ca152b9f8b03a2c8db40158117d299817d`. Its complete text witnesses contain locators, byte counts, compression dictionary identities and hashes; graph witnesses contain exact locator membership. They contain no corpus plaintext. `study-v42-oracle01/EXECUTOR-TERMINAL.json` preserves the actual owned job's exit0 and result output. The source, generation, provider, cache, UI and performance boundaries remain explicit: this qualifies these complete current corpus components, not the iOS singleton/lease, generation transitions, four rendered layouts, VoiceOver, actual multiple windows, physical devices or an Apple performance SLA.
+
+## Original Quality Lab archive continuation
+
+Fresh encrypted-directory listings located the exact original conversation objects `components-24h-dec3.tar.gz` (1,066,546 bytes) and `closed-evidence.tar` (49,469,440 bytes) under `evidence/iTorah-Quality-Lab/conv-0d48488488a7441f8294a511fec3448d/`. Subsequent content reads were rejected by the shared Drive client's query quota. No archive-level checksum or restore is claimed from a listing. `ARCHIVE-DISCOVERY-CONTINUATION.json` preserves the exact observed locators, original 2/8/24-hour Asana checkpoint hashes, successful listings and later quota errors, without reexecuting any Quality Lab campaign.
+
+## Closed Study packet and subsequent independent source reviews
+
+The closed Study gzip and xz containers independently match all 204 payload files plus the original inventory, including actual native01–03 failed fixture attempts, native04 success, original source/binary/trace/text inputs, and the independent full-unit SQL/Zstd witnesses. The two containers preserve identical payload hashes, lengths and modes. `STUDY-CLOSED-ARCHIVE-INDEPENDENT-REVIEW.json` records this local custody check. Encrypted offload and distinct restore remain separately attributed to the owner and are not inferred from a local archive check.
+
+`FULL-V42-PREPARATION-INDEPENDENT-REVIEW.json` verifies source preparation only: the complete new fixture is the original full-v40 gate with an explicit allowlist of v42 metadata, namespace, type-label and original release-parser adaptations. The pair, process fence and cold-open verification functions are unchanged. The retained gate and boundary files are byte-exact; the retained INPUTS JSON sorts keys and is value-identical, with both original and retained hashes reported. No preparer, corpus copy, compile, publication or rollback was run by this review. Current complete Search input, exact final source, coordinated Darwin execution and storage admission remain required.
+
+`LIFETIME-NARROW-CLOSURE-INDEPENDENT-REVIEW.json` supports resolving only the original deinit self-queue lifetime defect after published source intake. It joins the original task DoD and actual historical failed-lifetime/close-read fix receipts to exact current Connection/Error source, while separately identifying the accepted later Statement fidelity change. The whole current source tuple is explicitly not identical to the original 5,500-operation tuple. No repeat run or broad QL, app, UI, multiwindow, full-corpus, performance or physical-device closure is implied.
+
+## Original cancellation-owner component retained
+
+`CANCELLATION25-INDEPENDENT-REVIEW.json` joins five complete current caller/adapter/model/policy source files and four original declarations at root `7ae0460850744de668104ce1116e38974fd490d3` to the actually compiled original packet. All 21 input files, 344 raw payload hashes/lengths/modes, both binary identities, all 50 case stdout/result pairs and 203 assertions per variant were independently checked. The historical qualified baseline remains 12 PASS / 13 FAIL and candidate 25 PASS / 0 FAIL; no product test was replayed.
+
+The initial original Swift compilation failure remains 50 NOT_RUN. The later baseline explicitly captured the same original Task owner; its separate source identity is retained. Actual component execution used Swift tasks and macOS SwiftUI/Observation with explicit network, storage, engine and app-host boundaries. It does not establish iOS navigation, real installation, complete current corpus, full application, multiwindow or physical-device acceptance.

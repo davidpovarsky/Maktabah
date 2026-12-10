@@ -1,0 +1,199 @@
+{
+  "archive_records": [
+    {
+      "all_payload_hashes_and_sizes_exact": true,
+      "archive_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/closed-evidence/reader-study-v42-native04-990ffdbc-20261210.tar.gz",
+      "bytes": 6965500,
+      "embedded_inventory_sha256": "f6698b7ecf11c394a75d5b112917965106a1508ab801f47bfc5f084d6b6f8555",
+      "payloads_verified": 204,
+      "receipt": "LOCAL-ARCHIVE.json",
+      "remote_custody_in_frozen_receipt": "PENDING_TRANSFER_AND_ENCRYPTED_ROUNDTRIP",
+      "sha256": "7ef16b54fcf311a03bf247428707ebe25e2cfb603bd644a9e10027e87417ccd5",
+      "total_members": 205
+    },
+    {
+      "all_payload_hashes_and_sizes_exact": true,
+      "archive_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/closed-evidence/reader-study-v42-native04-990ffdbc-20261210.tar.xz",
+      "bytes": 2863232,
+      "embedded_inventory_sha256": "f6698b7ecf11c394a75d5b112917965106a1508ab801f47bfc5f084d6b6f8555",
+      "payloads_verified": 204,
+      "receipt": "TRANSPORT-ARCHIVE.json",
+      "remote_custody_in_frozen_receipt": "PENDING_TRANSFER_AND_ENCRYPTED_ROUNDTRIP",
+      "sha256": "3007babc26aa9b3552732134d7e8160b5ac9aaa44d342a5cec87586fd2a4fc00",
+      "total_members": 205
+    }
+  ],
+  "both_container_payloads_and_tar_metadata_equal": true,
+  "candidate": "1706a3cd25feb0d47abe7afd8c32544b3fccff15",
+  "conversation_id": "conv-04cf8e1ad1bb45cc977bc57b0b50cbca",
+  "current_Core_files": 14,
+  "current_candidate_all21_product_inputs_and_explicit_boundary_match_execution": true,
+  "executed": "990ffdbc876e5d811296e1da946aff0b0379fa95",
+  "independent_qa_oracle_and_witnesses_included": true,
+  "limits": [
+    "Linux component and independent SQL/Zstd oracle only",
+    "No AppleUI, device, iOS singleton/generation control or performance SLA acceptance"
+  ],
+  "new_native_or_product_executions": 0,
+  "observed_at": "2026-12-10T16:04:32.226564+00:00",
+  "original_failed_and_successful_runs": {
+    "native01": {
+      "commands": [
+        {
+          "exit": 0,
+          "label": "compile-core",
+          "remainingOwnProcessGroup": []
+        },
+        {
+          "exit": 1,
+          "label": "compile-component",
+          "remainingOwnProcessGroup": []
+        }
+      ],
+      "head": "841917c5ee15fd43675fa07159bae9e16fc4fe6f",
+      "sha256": "ab5d29bd684da05ac9e766b7fe3cab29739cbe9c551669efe2b309d975c80710",
+      "status": "FAIL"
+    },
+    "native02": {
+      "commands": [
+        {
+          "exit": 1,
+          "label": "compile-component",
+          "remainingOwnProcessGroup": []
+        }
+      ],
+      "head": "ce4df2105b491a8adbe09244f6c2365aa15659f4",
+      "sha256": "a8b0fc402493a9525855d3216e3780d14384164f5d942921438c3221b5a1fe1e",
+      "status": "FAIL"
+    },
+    "native03": {
+      "commands": [
+        {
+          "exit": 0,
+          "label": "compile-component",
+          "remainingOwnProcessGroup": []
+        },
+        {
+          "exit": -4,
+          "label": "component",
+          "remainingOwnProcessGroup": []
+        }
+      ],
+      "head": "6e437eae6047a586974b1a44afa904f4eb4966d5",
+      "sha256": "f1cab535a205219cf5cf480840b7aace567c19441d230b01cf09c61e737aaf7d",
+      "status": "FAIL"
+    },
+    "native04": {
+      "commands": [
+        {
+          "exit": 0,
+          "label": "compile-component",
+          "remainingOwnProcessGroup": []
+        },
+        {
+          "exit": 0,
+          "label": "component",
+          "remainingOwnProcessGroup": []
+        }
+      ],
+      "head": "990ffdbc876e5d811296e1da946aff0b0379fa95",
+      "sha256": "289dcb95adf75fcf2d265e6e64fe111fd07a7d88235a3ba72c01da5e0467f354",
+      "status": "PASS_CURRENT_ORIGINAL_COMPONENT_V42"
+    }
+  },
+  "remote_archive_status": "Separate original-host verified encrypted roundtrip receipt still required at this observation",
+  "reviewer": "agent-c203ce69a5dc437dab70a5435352a8a2",
+  "schema": "otz.qa.closed-current-study-custody.v1",
+  "source_input_join": {
+    "Source/Core/Database/SQLiteDatabase.swift": {
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+    },
+    "Source/Core/Database/ZstdShim.swift": {
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32908,
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "bytes": 12633,
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0"
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift": {
+      "bytes": 12693,
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": {
+      "bytes": 1363,
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": {
+      "bytes": 3082,
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d"
+    },
+    "Source/Otzaria/Core/String+OtzariaText.swift": {
+      "bytes": 5538,
+      "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d"
+    },
+    "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": {
+      "bytes": 10452,
+      "sha256": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3"
+    },
+    "Source/Otzaria/Data/OtzariaSchema.swift": {
+      "bytes": 8815,
+      "sha256": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d"
+    },
+    "Source/Otzaria/Domain/OtzariaModels.swift": {
+      "bytes": 5255,
+      "sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb"
+    },
+    "Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift": {
+      "bytes": 1031,
+      "sha256": "1eef8a0721d48e644631db33bbc7ee524c5945e56c7e2f374d3080caaf544a9a"
+    },
+    "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift": {
+      "bytes": 17632,
+      "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b"
+    },
+    "Source/Otzaria/Reading/OtzariaLineAnchor.swift": {
+      "bytes": 199,
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6"
+    },
+    "Source/Otzaria/Reading/OtzariaLineSourcesService.swift": {
+      "bytes": 36353,
+      "sha256": "5002cb24234de756403e4f77af331fa5b9abc966be9ed2cb96c67297f8c4dceb"
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnit.swift": {
+      "bytes": 4821,
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a"
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": {
+      "bytes": 2146,
+      "sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02"
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnitService.swift": {
+      "bytes": 32023,
+      "sha256": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe"
+    },
+    "Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift": {
+      "bytes": 13357,
+      "sha256": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5"
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+    },
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": {
+      "bytes": 443,
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+    }
+  },
+  "status": "PASS_LOCAL_CLOSED_NATIVE_AND_INDEPENDENT_ORACLE_CONTAINERS",
+  "tasks_closed": false
+}

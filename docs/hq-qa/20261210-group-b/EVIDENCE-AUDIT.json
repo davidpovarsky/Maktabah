@@ -1,0 +1,1241 @@
+{
+  "schema": "otzaria.group-b.qa-recovery/1",
+  "observed_at": "2026-12-10T15:08:32.969127+00:00",
+  "conversation_id": "conv-04cf8e1ad1bb45cc977bc57b0b50cbca",
+  "agent_id": "agent-c203ce69a5dc437dab70a5435352a8a2",
+  "candidate": "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+  "repo": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/Maktabah-current.git",
+  "new_native_runs": 0,
+  "new_soak_runs": 0,
+  "product_files_changed": 0,
+  "broad_acceptance": "OPEN",
+  "release_manifest": {
+    "path": "Scripts/CI/runtime27-release-manifest.json",
+    "sha256": "0a7876e35f8363c55a1ed22ad1ed04dc7981033a251a0afd72c4440873876f66",
+    "configurations": {
+      "ipad11-native": {
+        "device_size": "11",
+        "data_profile": "miniTest10",
+        "configuration": "Debug",
+        "ui_cases": [
+          "FaithfulReaderVisualBaselineTests/testOriginalInspectorReferenceRetainsEvidenceBeforeReaderAssertions",
+          "FaithfulReaderVisualBaselineTests/testOriginalGlobalSearchHistoryThroughNativeControls",
+          "FaithfulReaderVisualBaselineTests/testOriginalWindowResizePreservesReader",
+          "FaithfulReaderVisualBaselineTests/testOriginalReaderThemes",
+          "FaithfulReaderVisualBaselineTests/testOriginalReaderLibrarySearchAnnotationsAndInspectorScreenshots",
+          "FaithfulReaderUIAcceptanceTests/testSourceOverviewReplacesReaderAndRestoresViewportLandscape",
+          "FaithfulReaderUIAcceptanceTests/testSourceOverviewReplacesReaderAndRestoresViewportPortrait",
+          "FaithfulReaderUIAcceptanceTests/testOriginalLibraryMenusSelectionSettingsAndBookInfoRemainUsable",
+          "FaithfulReaderUIAcceptanceTests/testOriginalBottomTOCActionOpensContentsFromLibraryPage",
+          "FaithfulReaderUIAcceptanceTests/testNativeVoiceOverSpeaksRealOverviewAndPaletteControls",
+          "FaithfulReaderUIAcceptanceTests/testActualSidecarWriteFailureRollsBackVisibleGroupAndRecovers",
+          "FaithfulReaderUIAcceptanceTests/testFeatureOffCreatesNoSidecarAndPreservesAnExistingWorkspace",
+          "FaithfulReaderUIAcceptanceTests/testPointerHoverClickAndHardwareKeyboardDismissal",
+          "FaithfulReaderUIAcceptanceTests/testGroupCopyMoveRenameAndDeleteThroughRealMenus",
+          "FaithfulReaderUIAcceptanceTests/testSystemReduceMotionKeepsOriginalPaletteUsable",
+          "FaithfulReaderUIAcceptanceTests/testCandidateWindowResizePreservesOriginalReaderAndSearch",
+          "FaithfulReaderUIAcceptanceTests/testNewManagementScreensExposeMeaningfulAccessibilityDescriptions",
+          "FaithfulReaderUIAcceptanceTests/testCandidateReaderThemes",
+          "FaithfulReaderUIAcceptanceTests/testEnglishReaderAndOriginalPaletteInLeftToRightLayout",
+          "FaithfulReaderUIAcceptanceTests/testCandidateGlobalSearchLandscapeMatchesOriginalNavigation",
+          "FaithfulReaderUIAcceptanceTests/testCandidateGlobalSearchPortraitMatchesOriginalNavigation",
+          "FaithfulReaderUIAcceptanceTests/testCandidateAnnotationsLandscapeMatchesOriginalNavigation",
+          "FaithfulReaderUIAcceptanceTests/testCandidateAnnotationsPortraitMatchesOriginalNavigation",
+          "FaithfulReaderUIAcceptanceTests/testCandidateTrimmedOriginalInspectorLandscape",
+          "FaithfulReaderUIAcceptanceTests/testCandidateTrimmedOriginalInspectorPortrait",
+          "FaithfulReaderUIAcceptanceTests/testSidebarPreservesOriginalTextKitViewport",
+          "FaithfulReaderUIAcceptanceTests/testSourceToolbarPaletteAndOverview",
+          "FaithfulReaderUIAcceptanceTests/testReaderDocumentAndGlobalBarsCollapseAndRestoreOnManualScroll",
+          "FaithfulReaderUIAcceptanceTests/testTwentyGlobalTabRoundTripsKeepOriginalReaderAndBottomBar",
+          "FaithfulReaderUIAcceptanceTests/testNewEmptyGroupAndRelaunchPersistence",
+          "FaithfulReaderUIAcceptanceTests/testHistoryRemainsGlobalAndIsAbsentFromBookSearch",
+          "FaithfulReaderUIAcceptanceTests/testSameBookRetainsIndependentLocationsAcrossGroupsAndRelaunch",
+          "FaithfulReaderUIAcceptanceTests/testThreeProfilesWithThreeGroupsThroughNativeManagement",
+          "SefariaEmbeddedAcceptanceTests/testEmbeddedSefariaFullAcceptanceDiagnostic",
+          "SefariaEmbeddedAcceptanceTests/testEmbeddedSefariaCatalogAndAppLaunch",
+          "SefariaEmbeddedAcceptanceTests/testEmbeddedSefariaReaderPresentation",
+          "SefariaEmbeddedAcceptanceTests/testThreeBackendSwitchRegression",
+          "Build8401SevenDefectsAcceptanceTests/testA1_A2_SearchResultHighlightAndClearButton",
+          "Build8401SevenDefectsAcceptanceTests/testA1_RealSearchFlowHighlightAndClear",
+          "Build8401SevenDefectsAcceptanceTests/testA3_OrdinaryReaderHasNoClearSearchHighlightButton",
+          "Build8401SevenDefectsAcceptanceTests/testB1_B2_PagingTransitionsPreserveReaderStability",
+          "Build8401SevenDefectsAcceptanceTests/testD1_D2_TableOfContentsTrackingAndNoPrematureEmptyState",
+          "Build8401SevenDefectsAcceptanceTests/testF1_SefariaHebrewLocaleRTLAndHebrewHeaders",
+          "Build8401SevenDefectsAcceptanceTests/testF2_HebrewTOCStructureAndDafLabels",
+          "PullNavigationAcceptanceTests/testPullNavigationRetreatCancelDoesNotChangeContent",
+          "PullNavigationAcceptanceTests/testPullNavigationCommitBothDirectionsWithoutDuplicates",
+          "R27NativePadTests/testNormalBootstrapOtzariaRotationPreservesExactLocator",
+          "R27NativePadTests/testNormalBootstrapGlobalHistoryUsesActualSubmit",
+          "R27NativePadTests/testNormalBootstrapNativeWindowResizePaletteAndInspector",
+          "R27NativePadTests/testNormalBootstrapLegacyGenesisAndRotation",
+          "R27NativePadTests/testNormalBootstrapEmbeddedGenesisAndRotation",
+          "Sidebar11201AcceptanceTests/testSidebarBodyPagingRTL",
+          "Sidebar11201AcceptanceTests/testSidebarBodyPagingLTR",
+          "StudyProfileNativeAcceptanceTests/testProfileColorSaveCancelAndColdRelaunchPreserveWorkspace",
+          "NativeRoutingAcceptanceTests/testSemanticCountThenOpenResultsKeepsExactWorkScopeOnPad",
+          "NativeRoutingAcceptanceTests/testSemanticCommentaryThenDraftPreservesLocatorAndBaseOnPad",
+          "NativeRoutingAcceptanceTests/testSemanticCatalogChapterWithoutCommentaryStopsBeforeDraftOnPad",
+          "SefariaTOCLocalizationPadAcceptanceTests/testEmbeddedHebrewTalmudTOCAndCanonicalNavigation",
+          "SefariaTOCLocalizationPadAcceptanceTests/testEmbeddedEnglishTalmudTOCAndCanonicalNavigation",
+          "SefariaTOCLocalizationPadAcceptanceTests/testEmbeddedHebrewChapterAndComplexTOC",
+          "SefariaTOCLocalizationPadAcceptanceTests/testEmbeddedEnglishChapterAndComplexTOC",
+          "SefariaTOCLocalizationPadAcceptanceTests/testRemoteHebrewLoadingFailureAndOriginalRetry",
+          "SefariaTOCLocalizationPadAcceptanceTests/testRemoteEnglishLoadingFailureAndOriginalRetry",
+          "SystemMenuBarAcceptanceTests/testActualMenuBarBrowsesCatalogAndOpensNonFirstRealWork",
+          "SystemMenuBarAcceptanceTests/testActualMenuTOCRefreshesForSelectedOriginalReader",
+          "SystemMenuBarAcceptanceTests/testHebrewNativeLabelsBoundsKeyboardAndDisabledReaderState",
+          "SystemMenuBarAcceptanceTests/testTwoActualMenuWindowsKeepFocusSpecificReaderAndTabs",
+          "SystemMenuBarAcceptanceTests/testActualHistoryMenuOpensExactOriginalSavedPassage",
+          "SystemMenuBarAcceptanceTests/testActualBookmarkMenuUsesOriginalFavoriteAndExactPassage",
+          "StudyLayoutPadAcceptanceTests/testOtzariaFourModesUseActualNativeReaderAndCommentary",
+          "StudyLayoutPadAcceptanceTests/testSefariaFourModesUseActualNativeReaderAndCommentary",
+          "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaFourModesUseActualNativeReaderAndCommentary",
+          "StudyLayoutPadAcceptanceTests/testOtzariaPaneSyncBookSwitchAndColdRestore",
+          "StudyLayoutPadAcceptanceTests/testSefariaPaneSyncBookSwitchAndColdRestore",
+          "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaPaneSyncBookSwitchAndColdRestore",
+          "StudyLayoutPadAcceptanceTests/testSefariaSearchManualScrollAndBookReentryPreservePosition",
+          "StudyLayoutPadAcceptanceTests/testOtzariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+          "StudyLayoutPadAcceptanceTests/testSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+          "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+          "StudyLayoutPadAcceptanceTests/testOtzariaBoundariesDenseTailTwoPanesDividerAndLongTextAnnotation",
+          "StudyLayoutPadAcceptanceTests/testSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+          "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation"
+        ],
+        "oracle_cases": [
+          "SafariPrototypeReferenceTests/testOriginalCompactAndExpandedToolbarOracle"
+        ],
+        "status": "NOT_RUN_ON_CURRENT_CANDIDATE"
+      },
+      "ipad13-native": {
+        "device_size": "13",
+        "data_profile": "miniTest10",
+        "configuration": "Debug",
+        "ui_cases": [
+          "FaithfulReaderVisualBaselineTests/testOriginalInspectorReferenceRetainsEvidenceBeforeReaderAssertions",
+          "FaithfulReaderVisualBaselineTests/testOriginalGlobalSearchHistoryThroughNativeControls",
+          "FaithfulReaderVisualBaselineTests/testOriginalWindowResizePreservesReader",
+          "FaithfulReaderVisualBaselineTests/testOriginalReaderThemes",
+          "FaithfulReaderVisualBaselineTests/testOriginalReaderLibrarySearchAnnotationsAndInspectorScreenshots",
+          "FaithfulReaderUIAcceptanceTests/testSourceOverviewReplacesReaderAndRestoresViewportLandscape",
+          "FaithfulReaderUIAcceptanceTests/testSourceOverviewReplacesReaderAndRestoresViewportPortrait",
+          "FaithfulReaderUIAcceptanceTests/testOriginalLibraryMenusSelectionSettingsAndBookInfoRemainUsable",
+          "FaithfulReaderUIAcceptanceTests/testOriginalBottomTOCActionOpensContentsFromLibraryPage",
+          "FaithfulReaderUIAcceptanceTests/testNativeVoiceOverSpeaksRealOverviewAndPaletteControls",
+          "FaithfulReaderUIAcceptanceTests/testActualSidecarWriteFailureRollsBackVisibleGroupAndRecovers",
+          "FaithfulReaderUIAcceptanceTests/testFeatureOffCreatesNoSidecarAndPreservesAnExistingWorkspace",
+          "FaithfulReaderUIAcceptanceTests/testPointerHoverClickAndHardwareKeyboardDismissal",
+          "FaithfulReaderUIAcceptanceTests/testGroupCopyMoveRenameAndDeleteThroughRealMenus",
+          "FaithfulReaderUIAcceptanceTests/testSystemReduceMotionKeepsOriginalPaletteUsable",
+          "FaithfulReaderUIAcceptanceTests/testCandidateWindowResizePreservesOriginalReaderAndSearch",
+          "FaithfulReaderUIAcceptanceTests/testNewManagementScreensExposeMeaningfulAccessibilityDescriptions",
+          "FaithfulReaderUIAcceptanceTests/testCandidateReaderThemes",
+          "FaithfulReaderUIAcceptanceTests/testEnglishReaderAndOriginalPaletteInLeftToRightLayout",
+          "FaithfulReaderUIAcceptanceTests/testCandidateGlobalSearchLandscapeMatchesOriginalNavigation",
+          "FaithfulReaderUIAcceptanceTests/testCandidateGlobalSearchPortraitMatchesOriginalNavigation",
+          "FaithfulReaderUIAcceptanceTests/testCandidateAnnotationsLandscapeMatchesOriginalNavigation",
+          "FaithfulReaderUIAcceptanceTests/testCandidateAnnotationsPortraitMatchesOriginalNavigation",
+          "FaithfulReaderUIAcceptanceTests/testCandidateTrimmedOriginalInspectorLandscape",
+          "FaithfulReaderUIAcceptanceTests/testCandidateTrimmedOriginalInspectorPortrait",
+          "FaithfulReaderUIAcceptanceTests/testSidebarPreservesOriginalTextKitViewport",
+          "FaithfulReaderUIAcceptanceTests/testSourceToolbarPaletteAndOverview",
+          "FaithfulReaderUIAcceptanceTests/testReaderDocumentAndGlobalBarsCollapseAndRestoreOnManualScroll",
+          "FaithfulReaderUIAcceptanceTests/testTwentyGlobalTabRoundTripsKeepOriginalReaderAndBottomBar",
+          "FaithfulReaderUIAcceptanceTests/testNewEmptyGroupAndRelaunchPersistence",
+          "FaithfulReaderUIAcceptanceTests/testHistoryRemainsGlobalAndIsAbsentFromBookSearch",
+          "FaithfulReaderUIAcceptanceTests/testSameBookRetainsIndependentLocationsAcrossGroupsAndRelaunch",
+          "FaithfulReaderUIAcceptanceTests/testThreeProfilesWithThreeGroupsThroughNativeManagement",
+          "StudyProfileNativeAcceptanceTests/testProfileColorSaveCancelAndColdRelaunchPreserveWorkspace"
+        ],
+        "oracle_cases": [
+          "SafariPrototypeReferenceTests/testOriginalCompactAndExpandedToolbarOracle"
+        ],
+        "status": "NOT_RUN_ON_CURRENT_CANDIDATE"
+      },
+      "ipad13-largest-text": {
+        "device_size": "13",
+        "data_profile": "miniTest10",
+        "configuration": "Debug",
+        "ui_cases": [
+          "FaithfulReaderLargeTextTests/testOriginalReaderAndPublicGroupSelectorRemainUsableAtLargeTextSize"
+        ],
+        "oracle_cases": [],
+        "status": "NOT_RUN_ON_CURRENT_CANDIDATE",
+        "content_size": "accessibility-extra-extra-extra-large"
+      },
+      "iphone-native": {
+        "device_size": "phone",
+        "data_profile": "miniTest10",
+        "configuration": "Debug",
+        "ui_cases": [
+          "FaithfulReaderIPhoneTests/testSourceOverviewReplacesReaderAndRestoresViewport",
+          "FaithfulReaderIPhoneTests/testIPhoneKeepsOriginalReaderWithEitherIPadFeatureSetting",
+          "R27NativePhoneTests/testNormalBootstrapOtzariaBackgroundAndColdRestoration",
+          "R27NativePhoneTests/testNormalBootstrapGlobalHistoryUsesActualSubmit",
+          "R27NativePhoneTests/testNormalBootstrapLegacyGenesisAndRotation",
+          "R27NativePhoneTests/testNormalBootstrapEmbeddedGenesisAndRotation",
+          "NativeRoutingPhoneAcceptanceTests/testSemanticCountThenOpenResultsKeepsExactWorkScopeOnPhone",
+          "NativeRoutingPhoneAcceptanceTests/testSemanticCommentaryThenDraftPreservesLocatorAndBaseOnPhone",
+          "NativeRoutingPhoneAcceptanceTests/testSemanticCatalogChapterWithoutCommentaryStopsBeforeDraftOnPhone",
+          "SefariaTOCLocalizationPhoneAcceptanceTests/testEmbeddedHebrewTalmudTOCAndCanonicalNavigationOnPhone",
+          "SefariaTOCLocalizationPhoneAcceptanceTests/testEmbeddedEnglishTalmudTOCAndCanonicalNavigationOnPhone",
+          "SefariaTOCLocalizationPhoneAcceptanceTests/testEmbeddedHebrewChapterAndComplexTOCOnPhone",
+          "SefariaTOCLocalizationPhoneAcceptanceTests/testEmbeddedEnglishChapterAndComplexTOCOnPhone",
+          "SefariaTOCLocalizationPhoneAcceptanceTests/testRemoteHebrewLoadingFailureAndOriginalRetryOnPhone",
+          "SefariaTOCLocalizationPhoneAcceptanceTests/testRemoteEnglishLoadingFailureAndOriginalRetryOnPhone",
+          "StudyLayoutPhoneAcceptanceTests/testOtzariaCompactRotationAndDynamicType",
+          "StudyLayoutPhoneAcceptanceTests/testSefariaCompactRotationAndDynamicType",
+          "StudyLayoutPhoneAcceptanceTests/testEmbeddedSefariaCompactRotationAndDynamicType"
+        ],
+        "oracle_cases": [],
+        "status": "NOT_RUN_ON_CURRENT_CANDIDATE"
+      },
+      "ipad13-production-release": {
+        "device_size": "13",
+        "data_profile": "production",
+        "configuration": "Release",
+        "ui_cases": [
+          "FaithfulProductionReleaseTests/testRealProductionLibraryReaderAndGroupRestore"
+        ],
+        "oracle_cases": [],
+        "status": "NOT_RUN_ON_CURRENT_CANDIDATE"
+      }
+    },
+    "ui_execution_count": 136,
+    "separate_oracle_execution_count": 2,
+    "prepared_source_bindings": [
+      {
+        "path": "Maktabah-iOSUITests/Sidebar11201AcceptanceTests.swift",
+        "declared": "f34fcdda9abd7e8fded43d02c8105655298d201dc34a3d5bb7ce4e2007527be8",
+        "actual": "f34fcdda9abd7e8fded43d02c8105655298d201dc34a3d5bb7ce4e2007527be8",
+        "matches": true
+      },
+      {
+        "path": "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests.swift",
+        "declared": "d8a0e01280a416772f155912491bf289430364c3e89952954c8a829df8ae708c",
+        "actual": "d8a0e01280a416772f155912491bf289430364c3e89952954c8a829df8ae708c",
+        "matches": true
+      },
+      {
+        "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+        "declared": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c",
+        "actual": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c",
+        "matches": true
+      }
+    ]
+  },
+  "study": {
+    "gate_sha256": "800f598f9471970aa2d02ffac7ad242d7bea6213a9b8945b6a80a93b4972a62b",
+    "selectors": [
+      "StudyLayoutPadAcceptanceTests/testOtzariaFourModesUseActualNativeReaderAndCommentary",
+      "StudyLayoutPadAcceptanceTests/testSefariaFourModesUseActualNativeReaderAndCommentary",
+      "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaFourModesUseActualNativeReaderAndCommentary",
+      "StudyLayoutPadAcceptanceTests/testOtzariaPaneSyncBookSwitchAndColdRestore",
+      "StudyLayoutPadAcceptanceTests/testSefariaPaneSyncBookSwitchAndColdRestore",
+      "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaPaneSyncBookSwitchAndColdRestore",
+      "StudyLayoutPadAcceptanceTests/testSefariaSearchManualScrollAndBookReentryPreservePosition",
+      "StudyLayoutPadAcceptanceTests/testOtzariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+      "StudyLayoutPadAcceptanceTests/testSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+      "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaSourceAndCommentaryAnnotationsUseOriginalEditor",
+      "StudyLayoutPadAcceptanceTests/testOtzariaBoundariesDenseTailTwoPanesDividerAndLongTextAnnotation",
+      "StudyLayoutPadAcceptanceTests/testSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+      "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaBoundariesDenseTailTwoPanesDividerAndLaterFragmentAnnotation",
+      "StudyLayoutPadAcceptanceTests/testOtzariaSameBookStudyTabsRemainIndependentAfterColdRestore",
+      "StudyLayoutPadAcceptanceTests/testSefariaSameBookStudyTabsRemainIndependentAfterColdRestore",
+      "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaSameBookStudyTabsRemainIndependentAfterColdRestore",
+      "StudyLayoutPadAcceptanceTests/testOtzariaActualStudyVoiceOverAndHardwareKeyboardReturn",
+      "StudyLayoutPadAcceptanceTests/testSefariaActualStudyVoiceOverAndHardwareKeyboardReturn",
+      "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaActualStudyVoiceOverAndHardwareKeyboardReturn",
+      "StudyLayoutPhoneAcceptanceTests/testOtzariaCompactRotationAndDynamicType",
+      "StudyLayoutPhoneAcceptanceTests/testSefariaCompactRotationAndDynamicType",
+      "StudyLayoutPhoneAcceptanceTests/testEmbeddedSefariaCompactRotationAndDynamicType"
+    ],
+    "additional_to_release_matrix": [
+      "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaActualStudyVoiceOverAndHardwareKeyboardReturn",
+      "StudyLayoutPadAcceptanceTests/testEmbeddedSefariaSameBookStudyTabsRemainIndependentAfterColdRestore",
+      "StudyLayoutPadAcceptanceTests/testOtzariaActualStudyVoiceOverAndHardwareKeyboardReturn",
+      "StudyLayoutPadAcceptanceTests/testOtzariaSameBookStudyTabsRemainIndependentAfterColdRestore",
+      "StudyLayoutPadAcceptanceTests/testSefariaActualStudyVoiceOverAndHardwareKeyboardReturn",
+      "StudyLayoutPadAcceptanceTests/testSefariaSameBookStudyTabsRemainIndependentAfterColdRestore"
+    ],
+    "observer": "StudyLayoutEmbeddedOracleTests/testOriginalEmbeddedTextAndRelationshipsOracle",
+    "device_requirement": "13-inch iPadOS27 and iPhoneOS27; original provider corpus/oracles, actual URL/HID and VoiceOver transport; full source-bound native receipts"
+  },
+  "darwin5500": {
+    "archive": "/mnt/development/projects/evidence/otz-final01-storage-20261203/sqlite-darwin-original-5500-20261203.tar.gz",
+    "bytes": 1509113,
+    "sha256": "3ad241d8e3a47db8989f0bfea3bfa0e3879d8c0d5b2d36df2631693dc17deeee",
+    "expected_sha256": "3ad241d8e3a47db8989f0bfea3bfa0e3879d8c0d5b2d36df2631693dc17deeee",
+    "archive_matches": true,
+    "payloads": [
+      {
+        "path": "otz-final01-sqlite-20261203-r1/FAILURE.json",
+        "bytes": 98,
+        "sha256": "a7c6c289b1c09cded767741651063ccb9325c78039bbe3a7f5ba9a11673976f7",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/RUN.py",
+        "bytes": 5762,
+        "sha256": "4538ab2832ee9c66addb1d2997b7281599896767c20d5247582123e885e75da7",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/SQLite3/module.modulemap",
+        "bytes": 190,
+        "sha256": "ece72f37762e69388f0933ca5fb4d0980662f81c288b10b314a2e7347293805f",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/SQLiteHarness.swift",
+        "bytes": 9471,
+        "sha256": "694b03478af1534fedf7c6cabe841e8fa3e84d33f9bea6344479e77c6bcc3dc0",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/STAGING.json",
+        "bytes": 1387,
+        "sha256": "a8bc97f5e7ef543e28399e685218966b6c77423098cc5a1a8ad5dfcf1bd0abfe",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/build/compile.json",
+        "bytes": 1950,
+        "sha256": "9d10c0f2a5643bc6112447f77104666e9e3620c2be5d5c12ff6edbc2052b9d21",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/build/compiler.stderr",
+        "bytes": 2132,
+        "sha256": "e7fc4d4f961ea5f96e07e05d9be33551ae61396aa75db6c0e771ef511395dd34",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/build/compiler.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/build/outer-dispatch.json",
+        "bytes": 1207,
+        "sha256": "55203a7c623db8872fba3255839c5a03ef05c282360871fdcd7818d287ef7c55",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/build/resource-dispatch.json",
+        "bytes": 1194,
+        "sha256": "2f5663bb7ec820eedad08f033baa57900cd4ab606fd9478282c876a887eabaac",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/build/resource.json",
+        "bytes": 491,
+        "sha256": "958c4d568f1286d5ee1caa221704e8a6af4e4fd4531ee39136f94f3114eac187",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/dispatch.json",
+        "bytes": 113,
+        "sha256": "3806610148149d436ac2df554d427c204db0cfce5d935de618d5cfdf91fd2569",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/fixture.sqlite",
+        "bytes": 679936,
+        "sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/original/OtzariaSQLiteConnection.swift",
+        "bytes": 2549,
+        "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/original/OtzariaSQLiteError.swift",
+        "bytes": 1363,
+        "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/original/OtzariaSQLiteStatement.swift",
+        "bytes": 2487,
+        "sha256": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/original_oracles.py",
+        "bytes": 3368,
+        "sha256": "e7b78078da69e709e621583f2af755dddf82c2958c4d5fd4818b0357baebc295",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/qa-original/SQLite3/module.modulemap",
+        "bytes": 90,
+        "sha256": "949863cc68eef6fd9580e3fc9350e1e41c4773ed5e097a6c4d814d760c261abf",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/qa-original/SQLiteHarness.swift",
+        "bytes": 9422,
+        "sha256": "01d7f76fddb694490dbd705fa6b30576f5d4480dc3ac79109e97e27631ec7c13",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/qa-original/fixture-identity.json",
+        "bytes": 179,
+        "sha256": "771c12868caa83b32c47621bda80bb7b4bcbfc15e13f8628086206505a79a34c",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/qa-original/fixture.sqlite",
+        "bytes": 679936,
+        "sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/qa-original/qa-original-sqlite-darwin.py",
+        "bytes": 45552,
+        "sha256": "4cd156ad6b628d7f6e086d457e8880fd3f5ec33a90113133cedc75142fcac17f",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/qa-original/resource_wrapper.py",
+        "bytes": 1510,
+        "sha256": "c7f1de4f7988c34842c377af40cf2748542b5ebc2803c1ea4c49e4119a1e2a54",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/qa-original/run_campaign.py",
+        "bytes": 12105,
+        "sha256": "60a7f8d1de03f3d907c5fd7ef5cffb24c199a4e3ec585b3d34c066eeac5e3254",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/qa-original/source-manifest.json",
+        "bytes": 1197,
+        "sha256": "fbfeea3ecba1d93f8622975755aa4a5e52aec198d9d2e899ef7ebef456cae7f5",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r1/resource_wrapper.py",
+        "bytes": 1546,
+        "sha256": "f993e4c004ab011a52a54dbd65a645989b07e859e031e620362ae777e1e39d9c",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r2/SQLiteHarness.swift",
+        "bytes": 9471,
+        "sha256": "694b03478af1534fedf7c6cabe841e8fa3e84d33f9bea6344479e77c6bcc3dc0",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r2/STAGING.json",
+        "bytes": 1387,
+        "sha256": "a8bc97f5e7ef543e28399e685218966b6c77423098cc5a1a8ad5dfcf1bd0abfe",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r2/fixture.sqlite",
+        "bytes": 679936,
+        "sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r2/original/OtzariaSQLiteConnection.swift",
+        "bytes": 2549,
+        "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r2/original/OtzariaSQLiteError.swift",
+        "bytes": 1363,
+        "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r2/original/OtzariaSQLiteStatement.swift",
+        "bytes": 2487,
+        "sha256": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r2/original_oracles.py",
+        "bytes": 3368,
+        "sha256": "e7b78078da69e709e621583f2af755dddf82c2958c4d5fd4818b0357baebc295",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r2/qa-original/SQLite3/module.modulemap",
+        "bytes": 90,
+        "sha256": "949863cc68eef6fd9580e3fc9350e1e41c4773ed5e097a6c4d814d760c261abf",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r2/qa-original/SQLiteHarness.swift",
+        "bytes": 9422,
+        "sha256": "01d7f76fddb694490dbd705fa6b30576f5d4480dc3ac79109e97e27631ec7c13",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r2/qa-original/fixture-identity.json",
+        "bytes": 179,
+        "sha256": "771c12868caa83b32c47621bda80bb7b4bcbfc15e13f8628086206505a79a34c",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r2/qa-original/fixture.sqlite",
+        "bytes": 679936,
+        "sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r2/qa-original/qa-original-sqlite-darwin.py",
+        "bytes": 45552,
+        "sha256": "4cd156ad6b628d7f6e086d457e8880fd3f5ec33a90113133cedc75142fcac17f",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r2/qa-original/resource_wrapper.py",
+        "bytes": 1510,
+        "sha256": "c7f1de4f7988c34842c377af40cf2748542b5ebc2803c1ea4c49e4119a1e2a54",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r2/qa-original/run_campaign.py",
+        "bytes": 12105,
+        "sha256": "60a7f8d1de03f3d907c5fd7ef5cffb24c199a4e3ec585b3d34c066eeac5e3254",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r2/qa-original/source-manifest.json",
+        "bytes": 1197,
+        "sha256": "fbfeea3ecba1d93f8622975755aa4a5e52aec198d9d2e899ef7ebef456cae7f5",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r2/resource_wrapper.py",
+        "bytes": 1546,
+        "sha256": "f993e4c004ab011a52a54dbd65a645989b07e859e031e620362ae777e1e39d9c",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/RUN.py",
+        "bytes": 5737,
+        "sha256": "0216f78b495ba590a05f4133d0f1978e3abd39672916acad5d6e4333a5e794c1",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/SETUP-CORRECTION.json",
+        "bytes": 560,
+        "sha256": "53ea32fafd23aee5e5a2e50c905ff388c5a23916723fabbb8804da37b204d8b0",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/SQLiteHarness.swift",
+        "bytes": 9471,
+        "sha256": "694b03478af1534fedf7c6cabe841e8fa3e84d33f9bea6344479e77c6bcc3dc0",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/STAGING.json",
+        "bytes": 1387,
+        "sha256": "a8bc97f5e7ef543e28399e685218966b6c77423098cc5a1a8ad5dfcf1bd0abfe",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/build/compile.json",
+        "bytes": 1940,
+        "sha256": "ce47364d19d99c5f6091ebd3b33f07ae89f750f47ceea883962be170b7ff5127",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/build/compiler.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/build/compiler.stdout",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/build/outer-dispatch.json",
+        "bytes": 1130,
+        "sha256": "06c1517c7a4e6cc909df724654e47a0ce72e79e0283cb4acfb9b3f889c2d40e3",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/build/resource-dispatch.json",
+        "bytes": 1117,
+        "sha256": "3b9e977520c6385020a8fbe108e41529c9ba7d4b7b21bdb8d15877837bcfc8ff",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/build/resource.json",
+        "bytes": 490,
+        "sha256": "b5187f24bb3064000e6566cca0adee1db6a586f0033bf34cdf2e4060aff876fe",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/build/sqlite-stress",
+        "bytes": 186560,
+        "sha256": "e7c88e6586ed91c41844c9110c38a22b4b729e4b7e9164146de3ad58a8c10b82",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/build/sqlite-stress.dSYM/Contents/Info.plist",
+        "bytes": 642,
+        "sha256": "36c276294f5205360dfa051a1feff64d3e67bc4f4b07f19d12da4fd13545a27e",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/build/sqlite-stress.dSYM/Contents/Resources/DWARF/sqlite-stress",
+        "bytes": 1755368,
+        "sha256": "0a916d9ddc8f18e010231cbd5809f2c51ac7f1ec724a8cdbfab961f4d6c13f9b",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/build/sqlite-stress.dSYM/Contents/Resources/Relocations/aarch64/sqlite-stress.yml",
+        "bytes": 157,
+        "sha256": "6287558cdff2291556f5c9ccffb547409dca81316e1500ae7edbc0b898e7e1bf",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/dispatch.json",
+        "bytes": 113,
+        "sha256": "93e259d7ceb007a7f007b061368b58492130ec7a92ff89215471efb8293a0c3f",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/fixture.sqlite",
+        "bytes": 679936,
+        "sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/original/OtzariaSQLiteConnection.swift",
+        "bytes": 2549,
+        "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/original/OtzariaSQLiteError.swift",
+        "bytes": 1363,
+        "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/original/OtzariaSQLiteStatement.swift",
+        "bytes": 2487,
+        "sha256": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/original_oracles.py",
+        "bytes": 3368,
+        "sha256": "e7b78078da69e709e621583f2af755dddf82c2958c4d5fd4818b0357baebc295",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-2/events.ndjson",
+        "bytes": 82628,
+        "sha256": "9d2b74a86722a8dce8271f4930f995990632246efce708a0ac2ddc8efc018af9",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-2/outer-dispatch.json",
+        "bytes": 359,
+        "sha256": "14040729f7507712284d889f16d1bfc6b16bb7687b4f990281b61a7fa572d8e2",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-2/receipt.json",
+        "bytes": 2887,
+        "sha256": "6d931524295383b74839daf69c389f1e485f48c7a9ea89ef6b594eacf23e7868",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-2/resource-dispatch.json",
+        "bytes": 346,
+        "sha256": "b1015672963bdf4a6397eaa079ea0f450b8fb5d1d570bb4c08047798b17bc63d",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-2/resource.json",
+        "bytes": 482,
+        "sha256": "8cd1a5d8b07001bfb7d6b36b65825dd74989b621490ab93e3dbbcb19ea7789f9",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-2/stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-3/events.ndjson",
+        "bytes": 82415,
+        "sha256": "4dc7a45e3e58b024b2f4e807d43113cc5332a92928140a0c8bb5a85a11f7c604",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-3/outer-dispatch.json",
+        "bytes": 359,
+        "sha256": "4a8c2946395ca21bc48162bf712751481f7446de73a7ee28dace7204136bf56d",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-3/receipt.json",
+        "bytes": 2856,
+        "sha256": "f96c03051c117fd655415a5683dff0f827a42184b86e8b1bf217b73a41c003b8",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-3/resource-dispatch.json",
+        "bytes": 346,
+        "sha256": "f4b7c13596cf63b634d39431a0c535d5f44f37256b1ef39686ad657e5b7f6aae",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-3/resource.json",
+        "bytes": 467,
+        "sha256": "474c6595066ba87dcea17cc084c78ab21cb89f9885c059e9e017ea78007b8719",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-3/stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-4/events.ndjson",
+        "bytes": 82323,
+        "sha256": "122265341661bfa73fc51b18700f521fa46856dbba3d17feabb6cc5d9cff534c",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-4/outer-dispatch.json",
+        "bytes": 359,
+        "sha256": "66b6eeee882e0ecc8ec0fa9a88f464bd85ca001dbeacfb2bbd710c938ccf077c",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-4/receipt.json",
+        "bytes": 2863,
+        "sha256": "db8e2117569a9f2de5e85d14ff8cc101bbf043e9cb7d12c1ea9cb06bc911e836",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-4/resource-dispatch.json",
+        "bytes": 346,
+        "sha256": "07d106da1c43b8f734c0ea64b1ae569fe7a8d07d31de4a8637bb88a5d7f6b872",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-4/resource.json",
+        "bytes": 470,
+        "sha256": "48328e3d8afea24f15cbbf4761ea4205b21848d79a37b4b7a7ddc721d5b95e04",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-close-race-4/stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-lifetime-1/events.ndjson",
+        "bytes": 459719,
+        "sha256": "6fc089a3a3d62be5639a9ab9cbe8f82265e218d325f8c94319266210e948b369",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-lifetime-1/outer-dispatch.json",
+        "bytes": 358,
+        "sha256": "808d7a2092eea4e3f7d378511083ac96f593eb63189b6673432e3f9853e508b9",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-lifetime-1/receipt.json",
+        "bytes": 2885,
+        "sha256": "7135ed07b33308febf0be9c191a2c254a1b36f9d198468db1accdb9768d82b27",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-lifetime-1/resource-dispatch.json",
+        "bytes": 345,
+        "sha256": "1e77db24a1b74173b7975c07a393f9a3f9eaa3d300e03ea416778c24a0e37bc4",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-lifetime-1/resource.json",
+        "bytes": 482,
+        "sha256": "92fcdaad8b463bcd849c82b25092067bc3d62ea9a5d6587d89126b85db910a38",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-lifetime-1/stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-lifetime-4/events.ndjson",
+        "bytes": 458636,
+        "sha256": "d6812081a8629f34fc8ff8c9c77ce3d23c6a493744c4363586ede0d75d5ba616",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-lifetime-4/outer-dispatch.json",
+        "bytes": 358,
+        "sha256": "0bcb20f5f89db92ba53573bd67b30dacf98df372e83cd519011a4838feefcb7a",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-lifetime-4/receipt.json",
+        "bytes": 2928,
+        "sha256": "979707de331a4a975ffd785078534114c69c6953e0678bba68f328d3cf9f48fa",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-lifetime-4/resource-dispatch.json",
+        "bytes": 345,
+        "sha256": "bf09bb40a87640a2d37ef1fd8d534e5af1535ecd143b74a0e01a65b152528382",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-lifetime-4/resource.json",
+        "bytes": 502,
+        "sha256": "cbcb644f135917c26d1ee5b3fb230a371e1b94e3680f2fc008b9e57a5c50b927",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/phases/r2-lifetime-4/stderr.txt",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/qa-original/SQLite3/module.modulemap",
+        "bytes": 90,
+        "sha256": "949863cc68eef6fd9580e3fc9350e1e41c4773ed5e097a6c4d814d760c261abf",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/qa-original/SQLiteHarness.swift",
+        "bytes": 9422,
+        "sha256": "01d7f76fddb694490dbd705fa6b30576f5d4480dc3ac79109e97e27631ec7c13",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/qa-original/fixture-identity.json",
+        "bytes": 179,
+        "sha256": "771c12868caa83b32c47621bda80bb7b4bcbfc15e13f8628086206505a79a34c",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/qa-original/fixture.sqlite",
+        "bytes": 679936,
+        "sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/qa-original/qa-original-sqlite-darwin.py",
+        "bytes": 45552,
+        "sha256": "4cd156ad6b628d7f6e086d457e8880fd3f5ec33a90113133cedc75142fcac17f",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/qa-original/resource_wrapper.py",
+        "bytes": 1510,
+        "sha256": "c7f1de4f7988c34842c377af40cf2748542b5ebc2803c1ea4c49e4119a1e2a54",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/qa-original/run_campaign.py",
+        "bytes": 12105,
+        "sha256": "60a7f8d1de03f3d907c5fd7ef5cffb24c199a4e3ec585b3d34c066eeac5e3254",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/qa-original/source-manifest.json",
+        "bytes": 1197,
+        "sha256": "fbfeea3ecba1d93f8622975755aa4a5e52aec198d9d2e899ef7ebef456cae7f5",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/resource_wrapper.py",
+        "bytes": 1546,
+        "sha256": "f993e4c004ab011a52a54dbd65a645989b07e859e031e620362ae777e1e39d9c",
+        "matches": true
+      },
+      {
+        "path": "otz-final01-sqlite-20261203-r3/summary.json",
+        "bytes": 19494,
+        "sha256": "d5cd06979467d52038c7624b3ed0dcfa836cd4e8baeefe5790cd6affeb5f4790",
+        "matches": true
+      }
+    ],
+    "phases": [
+      {
+        "identity": {
+          "source_commit": "f67d8f32eed70daeaa16c68c7eb60d718e10a9a4",
+          "binary_sha256": "e7c88e6586ed91c41844c9110c38a22b4b729e4b7e9164146de3ad58a8c10b82",
+          "fixture_sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+          "mode": "close-race",
+          "handles": 2,
+          "operations_requested": 500,
+          "seed": 202612020602
+        },
+        "status": "PASS",
+        "returncode": 0,
+        "timed_out": false,
+        "completed_read_actions": 500,
+        "successful_rows": 2,
+        "expected_closed_refusals": 498,
+        "close_actions": 2
+      },
+      {
+        "identity": {
+          "source_commit": "f67d8f32eed70daeaa16c68c7eb60d718e10a9a4",
+          "binary_sha256": "e7c88e6586ed91c41844c9110c38a22b4b729e4b7e9164146de3ad58a8c10b82",
+          "fixture_sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+          "mode": "close-race",
+          "handles": 3,
+          "operations_requested": 500,
+          "seed": 202612020603
+        },
+        "status": "PASS",
+        "returncode": 0,
+        "timed_out": false,
+        "completed_read_actions": 500,
+        "successful_rows": 3,
+        "expected_closed_refusals": 497,
+        "close_actions": 3
+      },
+      {
+        "identity": {
+          "source_commit": "f67d8f32eed70daeaa16c68c7eb60d718e10a9a4",
+          "binary_sha256": "e7c88e6586ed91c41844c9110c38a22b4b729e4b7e9164146de3ad58a8c10b82",
+          "fixture_sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+          "mode": "close-race",
+          "handles": 4,
+          "operations_requested": 500,
+          "seed": 202612020604
+        },
+        "status": "PASS",
+        "returncode": 0,
+        "timed_out": false,
+        "completed_read_actions": 500,
+        "successful_rows": 4,
+        "expected_closed_refusals": 496,
+        "close_actions": 4
+      },
+      {
+        "identity": {
+          "source_commit": "f67d8f32eed70daeaa16c68c7eb60d718e10a9a4",
+          "binary_sha256": "e7c88e6586ed91c41844c9110c38a22b4b729e4b7e9164146de3ad58a8c10b82",
+          "fixture_sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+          "mode": "lifetime",
+          "handles": 4,
+          "operations_requested": 2000,
+          "seed": 202612020904
+        },
+        "status": "PASS",
+        "returncode": 0,
+        "timed_out": false,
+        "completed_read_actions": 2000,
+        "successful_rows": 2000,
+        "expected_closed_refusals": 0,
+        "close_actions": 0
+      },
+      {
+        "identity": {
+          "source_commit": "f67d8f32eed70daeaa16c68c7eb60d718e10a9a4",
+          "binary_sha256": "e7c88e6586ed91c41844c9110c38a22b4b729e4b7e9164146de3ad58a8c10b82",
+          "fixture_sha256": "0c39493183842cecad532f82c884ebc3cc5c655f2e2b23f50ed4dd54e969e863",
+          "mode": "lifetime",
+          "handles": 1,
+          "operations_requested": 2000,
+          "seed": 202612020901
+        },
+        "status": "PASS",
+        "returncode": 0,
+        "timed_out": false,
+        "completed_read_actions": 2000,
+        "successful_rows": 2000,
+        "expected_closed_refusals": 0,
+        "close_actions": 0
+      }
+    ],
+    "completed": 5500,
+    "successful_rows": 4009,
+    "expected_refusals": 1491,
+    "close_actions": 9,
+    "product_file_identity": {
+      "OtzariaSQLiteConnection.swift": {
+        "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978",
+        "bytes": 2549
+      },
+      "OtzariaSQLiteError.swift": {
+        "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+        "bytes": 1363
+      },
+      "OtzariaSQLiteStatement.swift": {
+        "sha256": "c7f9baa8540c0940e93cafc3e487b0427ea9740bd738d350c4e1590e0b455307",
+        "bytes": 2487
+      }
+    },
+    "summary_matches_loose_copy": true,
+    "qualification": "ORIGINAL_DARWIN_CORE_COMPONENT_EVIDENCE_VERIFIED",
+    "current_candidate_limit": "Connection/Error intake is owned by Data. Current Statement differs from original5500 tuple and has separate17-case fidelity evidence. No whole-app, full-corpus, physical or current-tuple runtime PASS is asserted."
+  },
+  "ql23": {
+    "root": "/mnt/development/projects/evidence/otz-pro03-hanlin-ql23-intake-20261202-2252",
+    "members": [
+      {
+        "path": "ASANA-TASK.json",
+        "exists": true,
+        "expected_bytes": 9799,
+        "expected_sha256": "0c433c8a24508370b2991a1967aef5efdae8239edea86b45023d711ea02c1ca4",
+        "actual_sha256": "0c433c8a24508370b2991a1967aef5efdae8239edea86b45023d711ea02c1ca4",
+        "matches": true
+      },
+      {
+        "path": "DECISION.json",
+        "exists": true,
+        "expected_bytes": 649,
+        "expected_sha256": "0776464afdc9789254e5f2cab692083ac6ff30eb6f4fab68c448547f731da039",
+        "actual_sha256": "0776464afdc9789254e5f2cab692083ac6ff30eb6f4fab68c448547f731da039",
+        "matches": true
+      },
+      {
+        "path": "MAKTABAH-CONSUMER-JOIN.json",
+        "exists": true,
+        "expected_bytes": 30905,
+        "expected_sha256": "5f2f506d2597836613b8e1f4536beffb396e32376a388bed3bf6b03c0845c118",
+        "actual_sha256": "5f2f506d2597836613b8e1f4536beffb396e32376a388bed3bf6b03c0845c118",
+        "matches": true
+      },
+      {
+        "path": "MAKTABAH-SOURCE-READ.json",
+        "exists": true,
+        "expected_bytes": 91497,
+        "expected_sha256": "3e26df2560001c1d48a113947cea36b3057b091d0cd2cec73ff4acb9e8c81220",
+        "actual_sha256": "3e26df2560001c1d48a113947cea36b3057b091d0cd2cec73ff4acb9e8c81220",
+        "matches": true
+      },
+      {
+        "path": "ORIGINAL-CUSTODY.json",
+        "exists": true,
+        "expected_bytes": 3447,
+        "expected_sha256": "32818fee5360a13939c4417ff7863a9eb260f2250543b3a9f1010a223fbab690",
+        "actual_sha256": "32818fee5360a13939c4417ff7863a9eb260f2250543b3a9f1010a223fbab690",
+        "matches": true
+      },
+      {
+        "path": "ORIGINAL-GATE-MAP.json",
+        "exists": true,
+        "expected_bytes": 8384,
+        "expected_sha256": "ec79cbf5419cd2bb99ed14b909c111fe8377af1e68f1cc21655c64e4bf0f96fe",
+        "actual_sha256": "ec79cbf5419cd2bb99ed14b909c111fe8377af1e68f1cc21655c64e4bf0f96fe",
+        "matches": true
+      },
+      {
+        "path": "ORIGINAL-SOURCE-JOIN.json",
+        "exists": true,
+        "expected_bytes": 30480,
+        "expected_sha256": "ab03a973f2928ea6f22b8bbe02e37a30f534051cf3d9bf7ea3796396793e814a",
+        "actual_sha256": "ab03a973f2928ea6f22b8bbe02e37a30f534051cf3d9bf7ea3796396793e814a",
+        "matches": true
+      },
+      {
+        "path": "RAW-SYNTHETIC-LOG-SUMMARY.json",
+        "exists": true,
+        "expected_bytes": 591,
+        "expected_sha256": "0b002dd410a5b98c0a6207c0bc2bc72c06f570f7a049d07c5662c7dac9b39bf9",
+        "actual_sha256": "0b002dd410a5b98c0a6207c0bc2bc72c06f570f7a049d07c5662c7dac9b39bf9",
+        "matches": true
+      },
+      {
+        "path": "READ-HISTORY.json",
+        "exists": true,
+        "expected_bytes": 1368,
+        "expected_sha256": "65afdc48a5cbdd9b4c9ea913a1a060c7d7e79c45e24907cec92b18b8039b2e05",
+        "actual_sha256": "65afdc48a5cbdd9b4c9ea913a1a060c7d7e79c45e24907cec92b18b8039b2e05",
+        "matches": true
+      },
+      {
+        "path": "REVIEW.md",
+        "exists": true,
+        "expected_bytes": 8933,
+        "expected_sha256": "f0dba4a1f5cc4099386366fab24b2afe7508f7acfe54b5962bd13cbf4bac43fc",
+        "actual_sha256": "f0dba4a1f5cc4099386366fab24b2afe7508f7acfe54b5962bd13cbf4bac43fc",
+        "matches": true
+      },
+      {
+        "path": "SEAL-SETUP-FAILURE.json",
+        "exists": true,
+        "expected_bytes": 463,
+        "expected_sha256": "7df6774ce255872bf7291a0242a0357dbe1203bf7aa225953c2a77b6234ebdba",
+        "actual_sha256": "7df6774ce255872bf7291a0242a0357dbe1203bf7aa225953c2a77b6234ebdba",
+        "matches": true
+      },
+      {
+        "path": "UPSTREAM-OBJECT-ABSENCE.json",
+        "exists": true,
+        "expected_bytes": 301,
+        "expected_sha256": "43593a0bfca965cde23ed88b8e2f53385fd262b79a4f34648f7834d1acee4196",
+        "actual_sha256": "43593a0bfca965cde23ed88b8e2f53385fd262b79a4f34648f7834d1acee4196",
+        "matches": true
+      },
+      {
+        "path": "original/Zayit-QA-Receipt-20261202.md",
+        "exists": true,
+        "expected_bytes": 3953,
+        "expected_sha256": "8ae6482ce8d0ee92eb16e97f15b34dd8b42804e41bd3bef470bdfcd58988dbc5",
+        "actual_sha256": "8ae6482ce8d0ee92eb16e97f15b34dd8b42804e41bd3bef470bdfcd58988dbc5",
+        "matches": true
+      },
+      {
+        "path": "original/ZayitSearchLoad.kt",
+        "exists": true,
+        "expected_bytes": 9650,
+        "expected_sha256": "7e114d51509a1029a7ebc0e72d186237c5ad3d6bd322c660a6c1bcde3a15c5f9",
+        "actual_sha256": "7e114d51509a1029a7ebc0e72d186237c5ad3d6bd322c660a6c1bcde3a15c5f9",
+        "matches": true
+      },
+      {
+        "path": "original/compile-status.json",
+        "exists": true,
+        "expected_bytes": 113,
+        "expected_sha256": "671036b9fdd527766efd24b7c216dd138917cc5f59c3510ae58e75f6645109a8",
+        "actual_sha256": "671036b9fdd527766efd24b7c216dd138917cc5f59c3510ae58e75f6645109a8",
+        "matches": true
+      },
+      {
+        "path": "original/compile.log",
+        "exists": false,
+        "expected_bytes": 979,
+        "expected_sha256": "58f88363d77c42d421f98cc334f0b8819b25a7322360649b193d86ced00c7cef",
+        "actual_sha256": null,
+        "matches": false
+      },
+      {
+        "path": "original/environment.json",
+        "exists": true,
+        "expected_bytes": 11263,
+        "expected_sha256": "47bccb4dc19002493399a5f60d7442dfa3b3ee72f98ecd2bc33283b1530fb581",
+        "actual_sha256": "47bccb4dc19002493399a5f60d7442dfa3b3ee72f98ecd2bc33283b1530fb581",
+        "matches": true
+      },
+      {
+        "path": "original/original-junit-status.json",
+        "exists": true,
+        "expected_bytes": 112,
+        "expected_sha256": "922f0a145fc2af47b27bd461da6bcc223ae4652e26e88b83cff43d66abc61804",
+        "actual_sha256": "922f0a145fc2af47b27bd461da6bcc223ae4652e26e88b83cff43d66abc61804",
+        "matches": true
+      },
+      {
+        "path": "original/original-junit.log",
+        "exists": false,
+        "expected_bytes": 17246,
+        "expected_sha256": "969ecccc33f1de65d63302e19aff0bcdb665d2134adc156e3e7808d390634bdf",
+        "actual_sha256": null,
+        "matches": false
+      },
+      {
+        "path": "original/queries.tsv",
+        "exists": true,
+        "expected_bytes": 169970,
+        "expected_sha256": "1d3f9b7db59516f22054ec9cb484a0d7c98927fded5cfcc2606be14543bc59af",
+        "actual_sha256": "1d3f9b7db59516f22054ec9cb484a0d7c98927fded5cfcc2606be14543bc59af",
+        "matches": true
+      },
+      {
+        "path": "original/run-zayit-kotlin.py",
+        "exists": true,
+        "expected_bytes": 4743,
+        "expected_sha256": "f6da8660281852fb3c2935b37c7e96523983597ee7ba49601bd9497781aeea35",
+        "actual_sha256": "f6da8660281852fb3c2935b37c7e96523983597ee7ba49601bd9497781aeea35",
+        "matches": true
+      },
+      {
+        "path": "original/synthetic-load-status.json",
+        "exists": true,
+        "expected_bytes": 111,
+        "expected_sha256": "f91ef72bf5f127f7dc672c8c72251ad53a1080921f09eb7e3e3405c52aadbfc0",
+        "actual_sha256": "f91ef72bf5f127f7dc672c8c72251ad53a1080921f09eb7e3e3405c52aadbfc0",
+        "matches": true
+      },
+      {
+        "path": "original/terminal.json",
+        "exists": true,
+        "expected_bytes": 8490,
+        "expected_sha256": "a7bf39645b8ad0dcb6d656786a75796bde2426135f5719ad50fb12f0c0d164df",
+        "actual_sha256": "a7bf39645b8ad0dcb6d656786a75796bde2426135f5719ad50fb12f0c0d164df",
+        "matches": true
+      }
+    ],
+    "original_decision": {
+      "at": "2026-12-02T22:59:56.084323+00:00",
+      "decision": "ACCEPTED_QL23_COMPONENT_EVIDENCE_ONLY",
+      "maktabah_source": "bc35c30d58ef8c6582d481ac52d0efdc062991f4",
+      "qualified_seforim": "1e503013039fe96e21b122aa7930a1a5a7d0b1f5",
+      "declared_maktabah_upstream": "c53ea7b1a034c206f6c96c86188941c64b69ad2a",
+      "original_junit_pass": 86,
+      "query_pass": 5000,
+      "query_fail": 0,
+      "source_inputs_joined": 11,
+      "compiled_class_hashes_joined": 51,
+      "concurrent_caller_lanes": 4,
+      "shared_lucene_engine_instances_in_load": 1,
+      "new_test_runs": 0,
+      "new_compiler_runs": 0,
+      "new_native_acceptance": 0,
+      "source_changes": 0,
+      "asana_writes": 0
+    },
+    "status": "RETAINED_ORIGINAL_COMPONENT_RECORDS_PARTIALLY_AVAILABLE",
+    "limit": "Original JVM/Lucene SeforimLibrary campaign cannot establish embedded Maktabah Rust/Tantivy or native UI acceptance. Missing original payloads remain missing; no fresh run was substituted."
+  },
+  "historical_soaks": [
+    {
+      "task": "1221095503518781",
+      "source": "0fb345999ded39a2d68e91e348d449bd06b2408c",
+      "path": "/mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/checkpoints/engine/accepted-24h-4.json",
+      "sha256": "2ded0cdebda99d49b4bfcd6288408f8334e6642a329b60c949bf00692d42c9a3",
+      "historical_report": "24h complete:23044 reader transitions,184352 query groups,517926 rows,5761 cycles",
+      "limitation": "Historical dev lacked the lifetime fix; not current candidate/App proof.",
+      "currently_available_at_original_path": false,
+      "status": "HISTORICALLY_REPORTED_PASS_FRESH_RAW_RESTORE_PENDING"
+    },
+    {
+      "task": "1221095598383535",
+      "source": "1e503013039fe96e21b122aa7930a1a5a7d0b1f5",
+      "path": "/mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/checkpoints/engine/accepted-24h-5.json",
+      "sha256": "384236b71f15da697f41ced0349dfc29039b6bd0e25259b7fc37211a11a825b2",
+      "historical_report": "24h complete:5761 updates,11522 cancellations,46088 pages",
+      "limitation": "JVM/Lucene component source, not embedded native consumer.",
+      "currently_available_at_original_path": false,
+      "status": "HISTORICALLY_REPORTED_PASS_FRESH_RAW_RESTORE_PENDING"
+    }
+  ],
+  "physical_device_status": "PENDING_PHYSICAL_DEVICE_ACCESS",
+  "gates_still_open": [
+    "Native136 and2 prototype oracles",
+    "AdditionalStudy22+embeddedObserver",
+    "Native116 current fullApp",
+    "full-current-corpus installation/recovery/search",
+    "actual2/3/4OSwindows",
+    "current-app2h/8h/24h scope and raw receipt reconciliation",
+    "Instruments CPU/memory/hitches/sanitizer gates",
+    "physicaliPad/iPhone"
+  ],
+  "review_scope": "Authentic original evidence integrity and current source input inventory only; no assertion that static inventory is product acceptance."
+}

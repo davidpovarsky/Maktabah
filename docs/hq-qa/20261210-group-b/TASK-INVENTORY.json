@@ -1,0 +1,587 @@
+[
+  {
+    "gid": "1221095503518781",
+    "name": "QL-03 — אוצריא / Maktabah: performance, stress & stability",
+    "completed": false,
+    "modified_at": "2026-12-04T00:28:50.282Z",
+    "parent": null,
+    "subtasks": [
+      {
+        "gid": "1221095599107490",
+        "name": "QL-03-MAP — אוצריא / Maktabah: Source, runtime surfaces & existing evidence",
+        "resource_type": "task",
+        "resource_subtype": "default_task"
+      },
+      {
+        "gid": "1221095715507944",
+        "name": "QL-03-ACCEPT — אוצריא / Maktabah: Defects, focused retests & acceptance archive",
+        "resource_type": "task",
+        "resource_subtype": "default_task"
+      },
+      {
+        "gid": "1221095720466739",
+        "name": "QL-03-FLOW — אוצריא / Maktabah: Complete functional & integration scenarios",
+        "resource_type": "task",
+        "resource_subtype": "default_task"
+      },
+      {
+        "gid": "1221095673623390",
+        "name": "QL-03-STRESS — אוצריא / Maktabah: Seeded load, recovery & 2h/8h/24h soaks",
+        "resource_type": "task",
+        "resource_subtype": "default_task"
+      },
+      {
+        "gid": "1221095715386985",
+        "name": "QL-03-PARALLEL — אוצריא / Maktabah: Real 2/3/4 windows, processes & cross-app state",
+        "resource_type": "task",
+        "resource_subtype": "default_task"
+      },
+      {
+        "gid": "1221095420633853",
+        "name": "QL-03-PERF — אוצריא / Maktabah: Raw performance baseline & profiles",
+        "resource_type": "task",
+        "resource_subtype": "default_task"
+      }
+    ],
+    "comments_observed": [
+      {
+        "gid": "1221150846274718",
+        "created_at": "2026-12-03T22:41:32.126Z"
+      },
+      {
+        "gid": "1221152049934904",
+        "created_at": "2026-12-03T23:35:16.143Z"
+      },
+      {
+        "gid": "1221152981773180",
+        "created_at": "2026-12-04T00:28:50.281Z"
+      }
+    ],
+    "url": "https://app.asana.com/0/0/1221095503518781/f"
+  },
+  {
+    "gid": "1221095598383535",
+    "name": "QL-23 — Zayit: performance, stress & stability",
+    "completed": false,
+    "modified_at": "2026-12-03T22:46:58.339Z",
+    "parent": null,
+    "subtasks": [
+      {
+        "gid": "1221095976698929",
+        "name": "QL-23-STRESS — Zayit: Seeded load, recovery & 2h/8h/24h soaks",
+        "resource_type": "task",
+        "resource_subtype": "default_task"
+      },
+      {
+        "gid": "1221096062949204",
+        "name": "QL-23-PARALLEL — Zayit: Concurrent clients, workers & shared storage",
+        "resource_type": "task",
+        "resource_subtype": "default_task"
+      },
+      {
+        "gid": "1221095875884198",
+        "name": "QL-23-ACCEPT — Zayit: Defects, focused retests & acceptance archive",
+        "resource_type": "task",
+        "resource_subtype": "default_task"
+      },
+      {
+        "gid": "1221095987764198",
+        "name": "QL-23-MAP — Zayit: Source, runtime surfaces & existing evidence",
+        "resource_type": "task",
+        "resource_subtype": "default_task"
+      },
+      {
+        "gid": "1221095987996458",
+        "name": "QL-23-FLOW — Zayit: Complete functional & integration scenarios",
+        "resource_type": "task",
+        "resource_subtype": "default_task"
+      },
+      {
+        "gid": "1221095987595250",
+        "name": "QL-23-PERF — Zayit: Raw performance baseline & profiles",
+        "resource_type": "task",
+        "resource_subtype": "default_task"
+      }
+    ],
+    "comments_observed": [
+      {
+        "gid": "1221113209083211",
+        "created_at": "2026-12-02T22:00:33.214Z"
+      },
+      {
+        "gid": "1221114556749462",
+        "created_at": "2026-12-02T23:06:05.429Z"
+      },
+      {
+        "gid": "1221151093013975",
+        "created_at": "2026-12-03T22:46:58.338Z"
+      }
+    ],
+    "url": "https://app.asana.com/0/0/1221095598383535/f"
+  },
+  {
+    "gid": "1219613602997169",
+    "name": "[P1][PERF-04][רוני | QA] מדידות פיזיות על iPad ומסד אוצריא המלא",
+    "completed": false,
+    "modified_at": "2026-11-26T22:47:27.880Z",
+    "parent": null,
+    "subtasks": [],
+    "comments_observed": [
+      {
+        "gid": "1219668781834341",
+        "created_at": "2026-10-19T21:56:47.875Z"
+      },
+      {
+        "gid": "1220553731955581",
+        "created_at": "2026-11-16T06:06:26.258Z"
+      },
+      {
+        "gid": "1220655981359529",
+        "created_at": "2026-11-17T23:02:14.474Z"
+      },
+      {
+        "gid": "1220708857550067",
+        "created_at": "2026-11-19T14:49:21.622Z"
+      },
+      {
+        "gid": "1220763868998580",
+        "created_at": "2026-11-21T19:38:48.841Z"
+      },
+      {
+        "gid": "1220765860403941",
+        "created_at": "2026-11-22T02:52:00.189Z"
+      },
+      {
+        "gid": "1220868892308545",
+        "created_at": "2026-11-24T15:36:01.059Z"
+      },
+      {
+        "gid": "1220917237133917",
+        "created_at": "2026-11-26T00:20:07.651Z"
+      }
+    ],
+    "url": "https://app.asana.com/0/0/1219613602997169/f"
+  },
+  {
+    "gid": "1219613651433098",
+    "name": "[P0][PERF-03][נועם/מיה] רינדור פרקים גדולים ב־Reader המקורי בלי hitches",
+    "completed": false,
+    "modified_at": "2026-11-27T09:10:11.876Z",
+    "parent": null,
+    "subtasks": [],
+    "comments_observed": [
+      {
+        "gid": "1219614704721879",
+        "created_at": "2026-10-19T00:38:32.620Z"
+      },
+      {
+        "gid": "1219682272367699",
+        "created_at": "2026-10-19T21:56:45.482Z"
+      },
+      {
+        "gid": "1220553587153806",
+        "created_at": "2026-11-16T06:06:24.005Z"
+      },
+      {
+        "gid": "1220646549363680",
+        "created_at": "2026-11-17T22:27:26.029Z"
+      },
+      {
+        "gid": "1220646569222780",
+        "created_at": "2026-11-17T23:41:04.587Z"
+      },
+      {
+        "gid": "1220685295978029",
+        "created_at": "2026-11-18T20:46:38.155Z"
+      },
+      {
+        "gid": "1220708984914471",
+        "created_at": "2026-11-19T14:49:03.304Z"
+      },
+      {
+        "gid": "1220775065817013",
+        "created_at": "2026-11-23T04:25:52.277Z"
+      },
+      {
+        "gid": "1220775548308091",
+        "created_at": "2026-11-23T05:02:14.021Z"
+      },
+      {
+        "gid": "1220776069566316",
+        "created_at": "2026-11-23T05:42:18.980Z"
+      },
+      {
+        "gid": "1220916863333392",
+        "created_at": "2026-11-25T23:57:44.910Z"
+      },
+      {
+        "gid": "1220917534555227",
+        "created_at": "2026-11-26T00:33:28.225Z"
+      },
+      {
+        "gid": "1220918630859955",
+        "created_at": "2026-11-26T02:08:58.224Z"
+      },
+      {
+        "gid": "1220948290318551",
+        "created_at": "2026-11-27T09:10:11.875Z"
+      }
+    ],
+    "url": "https://app.asana.com/0/0/1219613651433098/f"
+  },
+  {
+    "gid": "1219850124442105",
+    "name": "[BUILD 8401][P0][SEFARIA] תוצאת חיפוש/רש״י — פתיחת דף או פרק מלא עם מיקוד הקטע",
+    "completed": false,
+    "modified_at": "2026-10-25T12:00:21.839Z",
+    "parent": {
+      "gid": "1219848733895424",
+      "name": "[P0][BATCH-B][IN_PROGRESS] Reader/Upstream — iPadOS 27 QA + TestFlight production",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_observed": [],
+    "url": "https://app.asana.com/0/0/1219850124442105/f"
+  },
+  {
+    "gid": "1219850068707719",
+    "name": "[BUILD 8401][P1][SEFARIA L10N] עברית בתוכן העניינים וטעינה/ריק אמיתיים",
+    "completed": false,
+    "modified_at": "2026-12-08T19:24:02.944Z",
+    "parent": {
+      "gid": "1219848733895424",
+      "name": "[P0][BATCH-B][IN_PROGRESS] Reader/Upstream — iPadOS 27 QA + TestFlight production",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_observed": [
+      {
+        "gid": "1220736806704960",
+        "created_at": "2026-11-20T10:55:08.445Z"
+      },
+      {
+        "gid": "1220736808940819",
+        "created_at": "2026-11-20T11:03:12.041Z"
+      },
+      {
+        "gid": "1220738628328274",
+        "created_at": "2026-11-20T12:39:56.914Z"
+      },
+      {
+        "gid": "1220739775668750",
+        "created_at": "2026-11-20T13:20:22.036Z"
+      },
+      {
+        "gid": "1220743251158529",
+        "created_at": "2026-11-20T14:55:29.361Z"
+      },
+      {
+        "gid": "1221164643326084",
+        "created_at": "2026-12-04T11:41:42.279Z"
+      },
+      {
+        "gid": "1221164949282269",
+        "created_at": "2026-12-04T12:01:12.330Z"
+      },
+      {
+        "gid": "1221165788015169",
+        "created_at": "2026-12-04T12:27:54.349Z"
+      },
+      {
+        "gid": "1221298001420784",
+        "created_at": "2026-12-08T19:24:02.943Z"
+      }
+    ],
+    "url": "https://app.asana.com/0/0/1219850068707719/f"
+  },
+  {
+    "gid": "1219849919983208",
+    "name": "[BUILD 8401][P0][TOC] מעקב חי אחרי הדף הנוכחי — הדגשה וגלילה בתוכן העניינים",
+    "completed": false,
+    "modified_at": "2026-12-04T08:32:57.195Z",
+    "parent": {
+      "gid": "1219848733895424",
+      "name": "[P0][BATCH-B][IN_PROGRESS] Reader/Upstream — iPadOS 27 QA + TestFlight production",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_observed": [
+      {
+        "gid": "1221159750660968",
+        "created_at": "2026-12-04T07:59:35.706Z"
+      },
+      {
+        "gid": "1221160324076906",
+        "created_at": "2026-12-04T08:32:57.194Z"
+      }
+    ],
+    "url": "https://app.asana.com/0/0/1219849919983208/f"
+  },
+  {
+    "gid": "1219873565492748",
+    "name": "[BATCH-B][P0][READER] בדיקות 4 הבאגים ב־iPad: TabBar, pull, highlights, History",
+    "completed": false,
+    "modified_at": "2026-12-03T22:11:07.529Z",
+    "parent": {
+      "gid": "1219848733895424",
+      "name": "[P0][BATCH-B][IN_PROGRESS] Reader/Upstream — iPadOS 27 QA + TestFlight production",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_observed": [
+      {
+        "gid": "1221148346711659",
+        "created_at": "2026-12-03T20:53:41.887Z"
+      },
+      {
+        "gid": "1221150157820547",
+        "created_at": "2026-12-03T22:00:25.252Z"
+      },
+      {
+        "gid": "1221150567795961",
+        "created_at": "2026-12-03T22:11:07.529Z"
+      }
+    ],
+    "url": "https://app.asana.com/0/0/1219873565492748/f"
+  },
+  {
+    "gid": "1219848601160933",
+    "name": "[BATCH-B][P0][BACKEND] ביטול שחזור חלקי וטיפול ב־late resolveBook failures",
+    "completed": false,
+    "modified_at": "2026-10-25T12:02:06.614Z",
+    "parent": {
+      "gid": "1219848733895424",
+      "name": "[P0][BATCH-B][IN_PROGRESS] Reader/Upstream — iPadOS 27 QA + TestFlight production",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_observed": [],
+    "url": "https://app.asana.com/0/0/1219848601160933/f"
+  },
+  {
+    "gid": "1221095599107490",
+    "name": "QL-03-MAP — אוצריא / Maktabah: Source, runtime surfaces & existing evidence",
+    "completed": false,
+    "modified_at": "2026-12-02T15:09:18.194Z",
+    "parent": {
+      "gid": "1221095503518781",
+      "name": "QL-03 — אוצריא / Maktabah: performance, stress & stability",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_observed": [],
+    "url": "https://app.asana.com/0/0/1221095599107490/f"
+  },
+  {
+    "gid": "1221095715507944",
+    "name": "QL-03-ACCEPT — אוצריא / Maktabah: Defects, focused retests & acceptance archive",
+    "completed": false,
+    "modified_at": "2026-12-02T16:32:06.437Z",
+    "parent": {
+      "gid": "1221095503518781",
+      "name": "QL-03 — אוצריא / Maktabah: performance, stress & stability",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [
+      {
+        "gid": "1221097401313307",
+        "name": "QA-P1 — Maktabah SQLite lifetime: deinit synchronously waits on own queue (3/3 Linux reproductions)",
+        "resource_type": "task",
+        "resource_subtype": "default_task"
+      }
+    ],
+    "comments_observed": [],
+    "url": "https://app.asana.com/0/0/1221095715507944/f"
+  },
+  {
+    "gid": "1221095720466739",
+    "name": "QL-03-FLOW — אוצריא / Maktabah: Complete functional & integration scenarios",
+    "completed": false,
+    "modified_at": "2026-12-02T14:27:54.154Z",
+    "parent": {
+      "gid": "1221095503518781",
+      "name": "QL-03 — אוצריא / Maktabah: performance, stress & stability",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_observed": [],
+    "url": "https://app.asana.com/0/0/1221095720466739/f"
+  },
+  {
+    "gid": "1221095673623390",
+    "name": "QL-03-STRESS — אוצריא / Maktabah: Seeded load, recovery & 2h/8h/24h soaks",
+    "completed": false,
+    "modified_at": "2026-12-09T14:19:54.850Z",
+    "parent": {
+      "gid": "1221095503518781",
+      "name": "QL-03 — אוצריא / Maktabah: performance, stress & stability",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_observed": [
+      {
+        "gid": "1221113957531170",
+        "created_at": "2026-12-02T22:40:29.206Z"
+      },
+      {
+        "gid": "1221125938767243",
+        "created_at": "2026-12-03T10:28:15.265Z"
+      },
+      {
+        "gid": "1221151091730425",
+        "created_at": "2026-12-03T22:41:29.428Z"
+      },
+      {
+        "gid": "1221301101395514",
+        "created_at": "2026-12-08T21:02:00.355Z"
+      },
+      {
+        "gid": "1221301953219252",
+        "created_at": "2026-12-08T21:34:52.634Z"
+      }
+    ],
+    "url": "https://app.asana.com/0/0/1221095673623390/f"
+  },
+  {
+    "gid": "1221095715386985",
+    "name": "QL-03-PARALLEL — אוצריא / Maktabah: Real 2/3/4 windows, processes & cross-app state",
+    "completed": false,
+    "modified_at": "2026-12-02T16:22:25.792Z",
+    "parent": {
+      "gid": "1221095503518781",
+      "name": "QL-03 — אוצריא / Maktabah: performance, stress & stability",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_observed": [],
+    "url": "https://app.asana.com/0/0/1221095715386985/f"
+  },
+  {
+    "gid": "1221095420633853",
+    "name": "QL-03-PERF — אוצריא / Maktabah: Raw performance baseline & profiles",
+    "completed": false,
+    "modified_at": "2026-12-02T15:09:18.233Z",
+    "parent": {
+      "gid": "1221095503518781",
+      "name": "QL-03 — אוצריא / Maktabah: performance, stress & stability",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_observed": [],
+    "url": "https://app.asana.com/0/0/1221095420633853/f"
+  },
+  {
+    "gid": "1221095976698929",
+    "name": "QL-23-STRESS — Zayit: Seeded load, recovery & 2h/8h/24h soaks",
+    "completed": false,
+    "modified_at": "2026-12-03T22:46:54.065Z",
+    "parent": {
+      "gid": "1221095598383535",
+      "name": "QL-23 — Zayit: performance, stress & stability",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_observed": [
+      {
+        "gid": "1221115275383190",
+        "created_at": "2026-12-02T23:41:48.097Z"
+      },
+      {
+        "gid": "1221125954508209",
+        "created_at": "2026-12-03T10:28:53.975Z"
+      },
+      {
+        "gid": "1221151093004994",
+        "created_at": "2026-12-03T22:46:54.065Z"
+      }
+    ],
+    "url": "https://app.asana.com/0/0/1221095976698929/f"
+  },
+  {
+    "gid": "1221096062949204",
+    "name": "QL-23-PARALLEL — Zayit: Concurrent clients, workers & shared storage",
+    "completed": false,
+    "modified_at": "2026-12-02T14:34:03.213Z",
+    "parent": {
+      "gid": "1221095598383535",
+      "name": "QL-23 — Zayit: performance, stress & stability",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_observed": [],
+    "url": "https://app.asana.com/0/0/1221096062949204/f"
+  },
+  {
+    "gid": "1221095875884198",
+    "name": "QL-23-ACCEPT — Zayit: Defects, focused retests & acceptance archive",
+    "completed": false,
+    "modified_at": "2026-12-02T14:34:03.385Z",
+    "parent": {
+      "gid": "1221095598383535",
+      "name": "QL-23 — Zayit: performance, stress & stability",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_observed": [],
+    "url": "https://app.asana.com/0/0/1221095875884198/f"
+  },
+  {
+    "gid": "1221095987764198",
+    "name": "QL-23-MAP — Zayit: Source, runtime surfaces & existing evidence",
+    "completed": false,
+    "modified_at": "2026-12-02T14:34:03.280Z",
+    "parent": {
+      "gid": "1221095598383535",
+      "name": "QL-23 — Zayit: performance, stress & stability",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_observed": [],
+    "url": "https://app.asana.com/0/0/1221095987764198/f"
+  },
+  {
+    "gid": "1221095987996458",
+    "name": "QL-23-FLOW — Zayit: Complete functional & integration scenarios",
+    "completed": false,
+    "modified_at": "2026-12-02T14:34:03.264Z",
+    "parent": {
+      "gid": "1221095598383535",
+      "name": "QL-23 — Zayit: performance, stress & stability",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_observed": [],
+    "url": "https://app.asana.com/0/0/1221095987996458/f"
+  },
+  {
+    "gid": "1221095987595250",
+    "name": "QL-23-PERF — Zayit: Raw performance baseline & profiles",
+    "completed": false,
+    "modified_at": "2026-12-02T14:34:03.269Z",
+    "parent": {
+      "gid": "1221095598383535",
+      "name": "QL-23 — Zayit: performance, stress & stability",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_observed": [],
+    "url": "https://app.asana.com/0/0/1221095987595250/f"
+  }
+]

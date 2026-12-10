@@ -1,0 +1,77 @@
+[
+  {
+    "bytes": 12049,
+    "path": "OriginalResultActionControls.swift",
+    "sha256": "cc2896906be8fb7f37cd60450617ca5c3e3687d51f5e8901d2aa3a05845fa01b"
+  },
+  {
+    "bytes": 6721,
+    "path": "RESULT.json",
+    "sha256": "5b5269b5de46598cf77266f92e656937d242d7167779aa47c8d092d0c8830f19"
+  },
+  {
+    "bytes": 1405,
+    "path": "SOURCE.json",
+    "sha256": "04f277d09675ee74543c1d2ef958402d7e30840ecb7a51c9058e5354c9e739f6"
+  },
+  {
+    "bytes": 156752,
+    "path": "SearchResultActionOwnerChecks",
+    "sha256": "9b0093be3158064d4870fec5717b9b98e85debadbc7f6b96c33284fdf23bd136"
+  },
+  {
+    "bytes": 478,
+    "path": "compile-command.json",
+    "sha256": "49698316d280ccd076cf907d53ab60f0c66098fc7fd9f26fcdbdc73249db861d"
+  },
+  {
+    "bytes": 0,
+    "path": "compile.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "bytes": 0,
+    "path": "compile.stdout.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "bytes": 14416,
+    "path": "inputs/SearchModeView.swift",
+    "sha256": "8b4ca91dbf25503dcbef48b33ebf51c2b2e12983c3edcf09ede651c39b0a6884"
+  },
+  {
+    "bytes": 10705,
+    "path": "inputs/SearchResultActionOwnerControls.swift",
+    "sha256": "7c867dd9bb0da289e8e15dfdc139d48b275b2bfc9b3173a9b68f3d2089c38b00"
+  },
+  {
+    "bytes": 43361,
+    "path": "inputs/UnifiedSearchSessionController.swift",
+    "sha256": "5733c7392c490f68cfefd71e7e8f6409cfa412db700ea7a49bb113bec9bea0b2"
+  },
+  {
+    "bytes": 6975,
+    "path": "inputs/search_result_action_owner_controls.py",
+    "sha256": "88ed5b74f3561481eb7b22acf2cdde833349dd204c7336089da51576cfc291a6"
+  },
+  {
+    "bytes": 0,
+    "path": "runtime.stderr.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "bytes": 3486,
+    "path": "runtime.stdout.log",
+    "sha256": "eae249794ae0e2ea96dba8621d6f611f5aa5479f063549097e2d12e1c06fddcd"
+  },
+  {
+    "bytes": 30,
+    "path": "toolchain.stderr.log",
+    "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+  },
+  {
+    "bytes": 98,
+    "path": "toolchain.stdout.log",
+    "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+  }
+]

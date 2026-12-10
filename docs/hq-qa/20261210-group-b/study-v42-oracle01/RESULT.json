@@ -1,0 +1,274 @@
+{
+  "Core_compile_reused_exactly": true,
+  "catalog": {
+    "bytes": 462648,
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/inputs/independent-sql.json",
+    "sha256": "15fc4443fef1989b223d3af7ee104e6711912d06a181503e776a067fc30f8671"
+  },
+  "complete_graph_witnesses": {
+    "bytes": 536848,
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/qa/docs/hq-qa/20261210-group-b/study-v42-oracle01/GRAPH-WITNESSES.json",
+    "sha256": "0a1a28119e15e93642891dd340776d54d7617164d052afe9a499be205ad4af4f"
+  },
+  "complete_text_witnesses": {
+    "bytes": 1546233,
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/qa/docs/hq-qa/20261210-group-b/study-v42-oracle01/TEXT-WITNESSES.json",
+    "sha256": "c1cf3503c4054d376fa2cf9a0e96a9bbc8aaf910e7296c36adc18347ad9de148"
+  },
+  "conversation_id": "conv-04cf8e1ad1bb45cc977bc57b0b50cbca",
+  "database": {
+    "after": {
+      "bytes": 4623663104,
+      "ctimeNs": 1796915818170355049,
+      "device": 2049,
+      "inode": 7181519,
+      "mtimeNs": 1796915788962327114
+    },
+    "before": {
+      "bytes": 4623663104,
+      "ctimeNs": 1796915818170355049,
+      "device": 2049,
+      "inode": 7181519,
+      "mtimeNs": 1796915788962327114
+    },
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/v42-20261206004418/seforim-schema7.db",
+    "sha256_reused_from_original_acquisition": "a4a5806e8812049072409442e0a6d9cad97e53036659bdd5ddbbaf02fe3059e9",
+    "sidecars_created": false,
+    "unchanged": true
+  },
+  "finished": "2026-12-10T15:56:23.456956+00:00",
+  "full_database_rehashes": 0,
+  "independent_decoder": {
+    "actual_decode_counts": {
+      "dictionaryCompressedBlob": 2616
+    },
+    "api": "ZSTD_decompress_usingDict (raw dictionaries; production uses prepared DDict)",
+    "dictionaries": [
+      {
+        "bytes": 2097152,
+        "dictionaryID": 32768,
+        "sha256": "7b08b7c3534c9f9cd0e8f18414b4326aeeb64cfd574cc0f12d83b6f92bd6a396"
+      }
+    ],
+    "dictionary_total_bytes": 2097152,
+    "library": {
+      "bytes": 755864,
+      "path": "/usr/lib/x86_64-linux-gnu/libzstd.so.1.5.5",
+      "sha256": "05321a36c964ac042689b635bb13a90d4cc550c4d4cef8d099f8f3a413333114"
+    },
+    "maximum_frame_bytes": 16777216,
+    "strict_utf8": true
+  },
+  "independent_text_selects": 527,
+  "limits": [
+    "Actual retained Linux component plus independent immutable-corpus text/relationship oracle; no product component replay or native compile.",
+    "Generation remains explicit constant1; original iOS singleton/lease and provider cancellation/transition paths are outside this component.",
+    "Only the three complete current natural units are qualified; no whole-corpus rendered text or all four visual layouts claim.",
+    "Warm cache controls cover the measured selected completed value and invalidation, not universal retention of every target.",
+    "Timing is an observation, not an Apple/device performance SLA; full UI, VoiceOver, selection, multiple OS windows and physical acceptance remain open.",
+    "Raw dicts and linked byte identities are independently verified; metadata labels not emitted by the fixture, such as per-link heRef/type/license, are not inferred."
+  ],
+  "native_observation": {
+    "bytes": 884,
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/OBSERVATION.json",
+    "sha256": "61d25db89c4c24491ded60b6ad4b9b1095fa83bb2cb318629d9666d8033dc18b"
+  },
+  "native_result": {
+    "bytes": 17690,
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/RESULT.json",
+    "sha256": "289dcb95adf75fcf2d265e6e64fe111fd07a7d88235a3ba72c01da5e0467f354"
+  },
+  "new_native_compiles": 0,
+  "new_product_component_runs": 0,
+  "new_readonly_oracle_runs": 1,
+  "oracle_script": {
+    "bytes": 24720,
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/qa/docs/hq-qa/20261210-group-b/review_v42_study_observation.py",
+    "sha256": "77008ad6b5354f1ab07f86891fb363923a707ef69efebd1aaa694c8257f826dc"
+  },
+  "prior_fixture_failures_preserved": [
+    {
+      "attempt": "native01",
+      "commands": [
+        {
+          "exit": 0,
+          "label": "compile-core",
+          "remainingOwnProcessGroup": [],
+          "seconds": 39.723991042003036
+        },
+        {
+          "exit": 1,
+          "label": "compile-component",
+          "remainingOwnProcessGroup": [],
+          "seconds": 62.253510888898745
+        }
+      ],
+      "error": {
+        "message": "compile-component failed; original logs retained",
+        "type": "ValueError"
+      },
+      "head": "841917c5ee15fd43675fa07159bae9e16fc4fe6f",
+      "receipt": {
+        "bytes": 17693,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native01/RESULT.json",
+        "sha256": "ab5d29bd684da05ac9e766b7fe3cab29739cbe9c551669efe2b309d975c80710"
+      }
+    },
+    {
+      "attempt": "native02",
+      "commands": [
+        {
+          "exit": 1,
+          "label": "compile-component",
+          "remainingOwnProcessGroup": [],
+          "seconds": 128.588336697896
+        }
+      ],
+      "error": {
+        "message": "compile-component failed; original logs retained",
+        "type": "ValueError"
+      },
+      "head": "ce4df2105b491a8adbe09244f6c2365aa15659f4",
+      "receipt": {
+        "bytes": 14980,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native02/RESULT.json",
+        "sha256": "a8b0fc402493a9525855d3216e3780d14384164f5d942921438c3221b5a1fe1e"
+      }
+    },
+    {
+      "attempt": "native03",
+      "commands": [
+        {
+          "exit": 0,
+          "label": "compile-component",
+          "remainingOwnProcessGroup": [],
+          "seconds": 98.26922069606371
+        },
+        {
+          "exit": -4,
+          "label": "component",
+          "remainingOwnProcessGroup": [],
+          "seconds": 0.4687496869591996
+        }
+      ],
+      "error": {
+        "message": "component failed; original logs retained",
+        "type": "ValueError"
+      },
+      "head": "6e437eae6047a586974b1a44afa904f4eb4966d5",
+      "receipt": {
+        "bytes": 16380,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native03/RESULT.json",
+        "sha256": "f1cab535a205219cf5cf480840b7aace567c19441d230b01cf09c61e737aaf7d"
+      }
+    }
+  ],
+  "reviewer": "agent-c203ce69a5dc437dab70a5435352a8a2",
+  "schema": "otz.qa.independent-v42-study-oracle.v1",
+  "source_join": {
+    "all_staged_sources_and_driver_exact": true,
+    "complete_product_files": 21,
+    "core": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "current_Core_complete_files": 14,
+    "explicit_unused_compile_boundary": "Tests/HQ/sqlite/UnusedZstdBoundary.swift",
+    "source": "990ffdbc876e5d811296e1da946aff0b0379fa95"
+  },
+  "started": "2026-12-10T15:55:34.730282+00:00",
+  "status": "PASS_INDEPENDENT_CURRENT_V42_TEXT_GRAPH_AND_MULTIPLICITY",
+  "targets": [
+    {
+      "all_graph_IDs_sources_targets_and_group_membership_exact": true,
+      "all_normalized_target_UTF8_exact": true,
+      "anchored_occurrences": 104,
+      "bookID": 107,
+      "complete_raw_hydration_UTF8_equals_independent_SQL_Zstd": true,
+      "complete_relationships": 100,
+      "complete_source_UTF8_exact": true,
+      "complete_source_lines": 7,
+      "exact_anchored_multiplicity": true,
+      "line_content_schema_only_mentions": [
+        {
+          "classification": "schema introspection only",
+          "count": 1,
+          "sql": "PRAGMA table_xinfo('line_content')"
+        }
+      ],
+      "maximum_active_loaders_observed": 3,
+      "metadata_content_reads": 0,
+      "metadata_window_queries": 1,
+      "normalized_target_occurrences": 102,
+      "observation": {
+        "bytes": 310445,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/book-107.json",
+        "sha256": "2fd49c04da43ccbefb428e10047bf19c228c38623fea2d0519c58b5ec67a28ec"
+      },
+      "source_plain_bytes": 2211,
+      "source_plain_sha256": "579272cbb382cadc62116fe4fc6f130795077366aa3fbf3153ad8003b7a385aa",
+      "unique_hydrated_targets": 101,
+      "unitID": "toc:2448"
+    },
+    {
+      "all_graph_IDs_sources_targets_and_group_membership_exact": true,
+      "all_normalized_target_UTF8_exact": true,
+      "anchored_occurrences": 567,
+      "bookID": 6,
+      "complete_raw_hydration_UTF8_equals_independent_SQL_Zstd": true,
+      "complete_relationships": 503,
+      "complete_source_UTF8_exact": true,
+      "complete_source_lines": 28,
+      "exact_anchored_multiplicity": true,
+      "line_content_schema_only_mentions": [
+        {
+          "classification": "schema introspection only",
+          "count": 1,
+          "sql": "PRAGMA table_xinfo('line_content')"
+        }
+      ],
+      "maximum_active_loaders_observed": 3,
+      "metadata_content_reads": 0,
+      "metadata_window_queries": 1,
+      "normalized_target_occurrences": 505,
+      "observation": {
+        "bytes": 2465400,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/book-6.json",
+        "sha256": "7eaa5792f7101eaf7360543dcd6f302a21e55dc962e306b84ad28381ee8119e4"
+      },
+      "source_plain_bytes": 8804,
+      "source_plain_sha256": "ecde52ca8dc8f4512027ed8d1d68c53ad18b9ca0d01757b26974747d2002438a",
+      "unique_hydrated_targets": 461,
+      "unitID": "toc:199"
+    },
+    {
+      "all_graph_IDs_sources_targets_and_group_membership_exact": true,
+      "all_normalized_target_UTF8_exact": true,
+      "anchored_occurrences": 2218,
+      "bookID": 1,
+      "complete_raw_hydration_UTF8_equals_independent_SQL_Zstd": true,
+      "complete_relationships": 2039,
+      "complete_source_UTF8_exact": true,
+      "complete_source_lines": 31,
+      "exact_anchored_multiplicity": true,
+      "line_content_schema_only_mentions": [
+        {
+          "classification": "schema introspection only",
+          "count": 1,
+          "sql": "PRAGMA table_xinfo('line_content')"
+        }
+      ],
+      "maximum_active_loaders_observed": 3,
+      "metadata_content_reads": 0,
+      "metadata_window_queries": 1,
+      "normalized_target_occurrences": 2140,
+      "observation": {
+        "bytes": 5821885,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/reader/docs/hq-integration/20261210-study-v42/native04/book-1.json",
+        "sha256": "42140c19362c6bad61084c686c7aa82aee2dfd0b174fe0105c955edabbea2b35"
+      },
+      "source_plain_bytes": 7113,
+      "source_plain_sha256": "a5611d6fb77079c2b027df31bf407bc00aa1299ef4e2c274b86ea60889e0998e",
+      "unique_hydrated_targets": 1993,
+      "unitID": "toc:39"
+    }
+  ],
+  "unique_source_and_target_lines_checked": 2616
+}

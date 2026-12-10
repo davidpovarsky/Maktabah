@@ -1,0 +1,824 @@
+[
+  [
+    "index",
+    "idx_alt_toc_entry_line",
+    "alt_toc_entry",
+    "CREATE INDEX idx_alt_toc_entry_line ON alt_toc_entry(lineId)"
+  ],
+  [
+    "index",
+    "idx_alt_toc_entry_parent",
+    "alt_toc_entry",
+    "CREATE INDEX idx_alt_toc_entry_parent ON alt_toc_entry(parentId)"
+  ],
+  [
+    "index",
+    "idx_alt_toc_entry_structure",
+    "alt_toc_entry",
+    "CREATE INDEX idx_alt_toc_entry_structure ON alt_toc_entry(structureId)"
+  ],
+  [
+    "index",
+    "idx_alt_toc_entry_text",
+    "alt_toc_entry",
+    "CREATE INDEX idx_alt_toc_entry_text ON alt_toc_entry(textId)"
+  ],
+  [
+    "index",
+    "idx_alt_toc_structure_book",
+    "alt_toc_structure",
+    "CREATE INDEX idx_alt_toc_structure_book ON alt_toc_structure(bookId)"
+  ],
+  [
+    "index",
+    "idx_alt_toc_structure_key",
+    "alt_toc_structure",
+    "CREATE INDEX idx_alt_toc_structure_key ON alt_toc_structure(key)"
+  ],
+  [
+    "index",
+    "idx_author_name",
+    "author",
+    "CREATE INDEX idx_author_name ON author(name)"
+  ],
+  [
+    "index",
+    "idx_book_acronym_term",
+    "book_acronym",
+    "CREATE INDEX idx_book_acronym_term ON book_acronym(term)"
+  ],
+  [
+    "index",
+    "idx_book_author_author",
+    "book_author",
+    "CREATE INDEX idx_book_author_author ON book_author(authorId)"
+  ],
+  [
+    "index",
+    "idx_book_author_book",
+    "book_author",
+    "CREATE INDEX idx_book_author_book ON book_author(bookId)"
+  ],
+  [
+    "index",
+    "idx_book_base_text_base",
+    "book_base_text",
+    "CREATE INDEX idx_book_base_text_base ON book_base_text(baseBookId)"
+  ],
+  [
+    "index",
+    "idx_book_category",
+    "book",
+    "CREATE INDEX idx_book_category ON book(categoryId)"
+  ],
+  [
+    "index",
+    "idx_book_generation_generation",
+    "book_generation",
+    "CREATE INDEX idx_book_generation_generation ON book_generation(generationId)"
+  ],
+  [
+    "index",
+    "idx_book_has_source_links",
+    "book_has_links",
+    "CREATE INDEX idx_book_has_source_links ON book_has_links(hasSourceLinks)"
+  ],
+  [
+    "index",
+    "idx_book_has_target_links",
+    "book_has_links",
+    "CREATE INDEX idx_book_has_target_links ON book_has_links(hasTargetLinks)"
+  ],
+  [
+    "index",
+    "idx_book_heref",
+    "book",
+    "CREATE INDEX idx_book_heref ON book(heRef)"
+  ],
+  [
+    "index",
+    "idx_book_order",
+    "book",
+    "CREATE INDEX idx_book_order ON book(orderIndex)"
+  ],
+  [
+    "index",
+    "idx_book_pub_date_book",
+    "book_pub_date",
+    "CREATE INDEX idx_book_pub_date_book ON book_pub_date(bookId)"
+  ],
+  [
+    "index",
+    "idx_book_pub_date_date",
+    "book_pub_date",
+    "CREATE INDEX idx_book_pub_date_date ON book_pub_date(pubDateId)"
+  ],
+  [
+    "index",
+    "idx_book_pub_place_book",
+    "book_pub_place",
+    "CREATE INDEX idx_book_pub_place_book ON book_pub_place(bookId)"
+  ],
+  [
+    "index",
+    "idx_book_pub_place_place",
+    "book_pub_place",
+    "CREATE INDEX idx_book_pub_place_place ON book_pub_place(pubPlaceId)"
+  ],
+  [
+    "index",
+    "idx_book_source",
+    "book",
+    "CREATE INDEX idx_book_source ON book(sourceId)"
+  ],
+  [
+    "index",
+    "idx_book_title",
+    "book",
+    "CREATE INDEX idx_book_title ON book(title)"
+  ],
+  [
+    "index",
+    "idx_book_topic_book",
+    "book_topic",
+    "CREATE INDEX idx_book_topic_book ON book_topic(bookId)"
+  ],
+  [
+    "index",
+    "idx_book_topic_topic",
+    "book_topic",
+    "CREATE INDEX idx_book_topic_topic ON book_topic(topicId)"
+  ],
+  [
+    "index",
+    "idx_book_version_book",
+    "book_version",
+    "CREATE INDEX idx_book_version_book ON book_version(bookId)"
+  ],
+  [
+    "index",
+    "idx_category_closure_ancestor",
+    "category_closure",
+    "CREATE INDEX idx_category_closure_ancestor ON category_closure(ancestorId)"
+  ],
+  [
+    "index",
+    "idx_category_closure_descendant",
+    "category_closure",
+    "CREATE INDEX idx_category_closure_descendant ON category_closure(descendantId)"
+  ],
+  [
+    "index",
+    "idx_category_order",
+    "category",
+    "CREATE INDEX idx_category_order ON category(orderIndex)"
+  ],
+  [
+    "index",
+    "idx_category_parent",
+    "category",
+    "CREATE INDEX idx_category_parent ON category(parentId)"
+  ],
+  [
+    "index",
+    "idx_connection_type_name",
+    "connection_type",
+    "CREATE INDEX idx_connection_type_name ON connection_type(name)"
+  ],
+  [
+    "index",
+    "idx_default_commentator_book",
+    "default_commentator",
+    "CREATE INDEX idx_default_commentator_book ON default_commentator(bookId)"
+  ],
+  [
+    "index",
+    "idx_default_commentator_commentator",
+    "default_commentator",
+    "CREATE INDEX idx_default_commentator_commentator ON default_commentator(commentatorBookId)"
+  ],
+  [
+    "index",
+    "idx_default_targum_book",
+    "default_targum",
+    "CREATE INDEX idx_default_targum_book ON default_targum(bookId)"
+  ],
+  [
+    "index",
+    "idx_default_targum_target",
+    "default_targum",
+    "CREATE INDEX idx_default_targum_target ON default_targum(targumBookId)"
+  ],
+  [
+    "index",
+    "idx_line_alt_toc_entry",
+    "line_alt_toc",
+    "CREATE INDEX idx_line_alt_toc_entry ON line_alt_toc(altTocEntryId)"
+  ],
+  [
+    "index",
+    "idx_line_alt_toc_structure",
+    "line_alt_toc",
+    "CREATE INDEX idx_line_alt_toc_structure ON line_alt_toc(structureId)"
+  ],
+  [
+    "index",
+    "idx_line_book_index",
+    "line",
+    "CREATE INDEX idx_line_book_index ON line(bookId, lineIndex)"
+  ],
+  [
+    "index",
+    "idx_line_toc",
+    "line",
+    "CREATE INDEX idx_line_toc ON line(tocEntryId)"
+  ],
+  [
+    "index",
+    "idx_linetoc_toc",
+    "line_toc",
+    "CREATE INDEX idx_linetoc_toc ON line_toc(tocEntryId)"
+  ],
+  [
+    "index",
+    "idx_link_coverage_link",
+    "link_coverage",
+    "CREATE INDEX idx_link_coverage_link ON link_coverage(linkId)"
+  ],
+  [
+    "index",
+    "idx_link_range_end_line",
+    "link_range",
+    "CREATE INDEX idx_link_range_end_line ON link_range(endLineId)"
+  ],
+  [
+    "index",
+    "idx_link_source_book",
+    "link",
+    "CREATE INDEX idx_link_source_book ON link(sourceBookId)"
+  ],
+  [
+    "index",
+    "idx_link_source_targetorder",
+    "link",
+    "CREATE INDEX idx_link_source_targetorder ON link(sourceLineId, targetBookOrderIndex, targetLineIndex)"
+  ],
+  [
+    "index",
+    "idx_link_target_book",
+    "link",
+    "CREATE INDEX idx_link_target_book ON link(targetBookId)"
+  ],
+  [
+    "index",
+    "idx_link_target_line",
+    "link",
+    "CREATE INDEX idx_link_target_line ON link(targetLineId)"
+  ],
+  [
+    "index",
+    "idx_link_type_source_line",
+    "link",
+    "CREATE INDEX idx_link_type_source_line ON link(connectionTypeId, sourceLineId)"
+  ],
+  [
+    "index",
+    "idx_link_type_target_line",
+    "link",
+    "CREATE INDEX idx_link_type_target_line ON link(connectionTypeId, targetLineId)"
+  ],
+  [
+    "index",
+    "idx_pub_date_date",
+    "pub_date",
+    "CREATE INDEX idx_pub_date_date ON pub_date(date)"
+  ],
+  [
+    "index",
+    "idx_pub_place_name",
+    "pub_place",
+    "CREATE INDEX idx_pub_place_name ON pub_place(name)"
+  ],
+  [
+    "index",
+    "idx_source_name",
+    "source",
+    "CREATE INDEX idx_source_name ON source(name)"
+  ],
+  [
+    "index",
+    "idx_toc_book",
+    "tocEntry",
+    "CREATE INDEX idx_toc_book ON tocEntry(bookId)"
+  ],
+  [
+    "index",
+    "idx_toc_line",
+    "tocEntry",
+    "CREATE INDEX idx_toc_line ON tocEntry(lineId)"
+  ],
+  [
+    "index",
+    "idx_toc_parent",
+    "tocEntry",
+    "CREATE INDEX idx_toc_parent ON tocEntry(parentId)"
+  ],
+  [
+    "index",
+    "idx_toc_text",
+    "tocText",
+    "CREATE INDEX idx_toc_text ON tocText(text)"
+  ],
+  [
+    "index",
+    "idx_toc_text_id",
+    "tocEntry",
+    "CREATE INDEX idx_toc_text_id ON tocEntry(textId)"
+  ],
+  [
+    "index",
+    "idx_tocentry_level_book",
+    "tocEntry",
+    "CREATE INDEX idx_tocentry_level_book ON tocEntry(level, bookId)"
+  ],
+  [
+    "index",
+    "idx_tocentry_text_level",
+    "tocEntry",
+    "CREATE INDEX idx_tocentry_text_level ON tocEntry(textId, level)"
+  ],
+  [
+    "index",
+    "idx_toctext_text_length",
+    "tocText",
+    "CREATE INDEX idx_toctext_text_length ON tocText(text, length(text))"
+  ],
+  [
+    "index",
+    "idx_topic_name",
+    "topic",
+    "CREATE INDEX idx_topic_name ON topic(name)"
+  ],
+  [
+    "index",
+    "idx_version_line_line",
+    "version_line",
+    "CREATE INDEX idx_version_line_line ON version_line(lineId)"
+  ],
+  [
+    "index",
+    "sqlite_autoindex_alt_toc_structure_1",
+    "alt_toc_structure",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_author_1",
+    "author",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_book_acronym_1",
+    "book_acronym",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_book_author_1",
+    "book_author",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_book_base_text_1",
+    "book_base_text",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_book_generation_1",
+    "book_generation",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_book_pub_date_1",
+    "book_pub_date",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_book_pub_place_1",
+    "book_pub_place",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_book_topic_1",
+    "book_topic",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_book_version_1",
+    "book_version",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_category_closure_1",
+    "category_closure",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_connection_type_1",
+    "connection_type",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_default_commentator_1",
+    "default_commentator",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_default_targum_1",
+    "default_targum",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_generation_1",
+    "generation",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_line_alt_toc_1",
+    "line_alt_toc",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_link_anchor_1",
+    "link_anchor",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_link_coverage_1",
+    "link_coverage",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_link_range_1",
+    "link_range",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_link_suppressed_side_1",
+    "link_suppressed_side",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_pub_date_1",
+    "pub_date",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_pub_place_1",
+    "pub_place",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_schema_meta_1",
+    "schema_meta",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_source_1",
+    "source",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_tocText_1",
+    "tocText",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_topic_1",
+    "topic",
+    null
+  ],
+  [
+    "index",
+    "sqlite_autoindex_version_line_1",
+    "version_line",
+    null
+  ],
+  [
+    "table",
+    "alt_toc_entry",
+    "alt_toc_entry",
+    "CREATE TABLE alt_toc_entry (\n    id INTEGER PRIMARY KEY NOT NULL,\n    structureId INTEGER NOT NULL,\n    parentId INTEGER,\n    textId INTEGER NOT NULL,\n    level INTEGER NOT NULL,\n    lineId INTEGER,\n    isLastChild INTEGER NOT NULL DEFAULT 0,\n    hasChildren INTEGER NOT NULL DEFAULT 0,\n    FOREIGN KEY (structureId) REFERENCES alt_toc_structure(id) ON DELETE CASCADE,\n    FOREIGN KEY (parentId) REFERENCES alt_toc_entry(id) ON DELETE CASCADE,\n    FOREIGN KEY (textId) REFERENCES tocText(id) ON DELETE CASCADE,\n    FOREIGN KEY (lineId) REFERENCES line(id) ON DELETE SET NULL\n)"
+  ],
+  [
+    "table",
+    "alt_toc_entry_number",
+    "alt_toc_entry_number",
+    "CREATE TABLE alt_toc_entry_number (\n    altTocEntryId INTEGER PRIMARY KEY NOT NULL,\n    number INTEGER NOT NULL\n)"
+  ],
+  [
+    "table",
+    "alt_toc_structure",
+    "alt_toc_structure",
+    "CREATE TABLE alt_toc_structure (\n    id INTEGER PRIMARY KEY NOT NULL,\n    bookId INTEGER NOT NULL,\n    -- Stable key for the structure (e.g., \"Parasha\")\n    key TEXT NOT NULL,\n    title TEXT,\n    heTitle TEXT,\n    UNIQUE (bookId, key),\n    FOREIGN KEY (bookId) REFERENCES book(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "author",
+    "author",
+    "CREATE TABLE author (\n    id INTEGER PRIMARY KEY NOT NULL,\n    name TEXT NOT NULL UNIQUE\n)"
+  ],
+  [
+    "table",
+    "banner",
+    "banner",
+    "CREATE TABLE banner (\n    id INTEGER PRIMARY KEY NOT NULL,\n    text TEXT NOT NULL\n)"
+  ],
+  [
+    "table",
+    "book",
+    "book",
+    "CREATE TABLE book (\n    id INTEGER PRIMARY KEY NOT NULL,\n    categoryId INTEGER NOT NULL,\n    sourceId INTEGER NOT NULL,\n    title TEXT NOT NULL,\n    heRef TEXT,\n    heShortDesc TEXT,\n    -- Full (long) description in Hebrew. heShortDesc holds the one-line summary.\n    heDesc TEXT,\n    -- Legacy, no longer populated: 'הערות על <title>' files are standalone linked books\n    notesContent TEXT,\n    orderIndex INTEGER NOT NULL DEFAULT 999,\n    totalLines INTEGER NOT NULL DEFAULT 0,\n    isBaseBook INTEGER NOT NULL DEFAULT 0,\n    hasTargumConnection INTEGER NOT NULL DEFAULT 0,\n    hasReferenceConnection INTEGER NOT NULL DEFAULT 0,\n    hasSourceConnection INTEGER NOT NULL DEFAULT 0,\n    hasCommentaryConnection INTEGER NOT NULL DEFAULT 0,\n    hasOtherConnection INTEGER NOT NULL DEFAULT 0,\n    hasAltStructures INTEGER NOT NULL DEFAULT 0,\n    hasTeamim INTEGER NOT NULL DEFAULT 0,\n    hasNekudot INTEGER NOT NULL DEFAULT 0,\n    -- Raw case-normalized dependence from schema: 'Commentary'|'Targum'|'Midrash'|'Guides';\n    -- unknown future value kept verbatim (trim only). isDependant derived = NOT NULL.\n    dependenceType TEXT DEFAULT NULL,\n    -- schema collective_title.he (explicit grouping only; NULL when absent)\n    collectiveTitleHe TEXT DEFAULT NULL,\n    -- schema collective_title.en\n    collectiveTitleEn TEXT DEFAULT NULL,\n    -- Schema 7. Opaque 64-bit fingerprint of the book's line text and line_note rows,\n    -- written by stampSchemaVersion (BookContentHash.kt). 0 = unknown.\n    contentHash INTEGER NOT NULL DEFAULT 0,\n    FOREIGN KEY (categoryId) REFERENCES category(id) ON DELETE CASCADE,\n    FOREIGN KEY (sourceId) REFERENCES source(id) ON DELETE RESTRICT\n)"
+  ],
+  [
+    "table",
+    "book_acronym",
+    "book_acronym",
+    "CREATE TABLE book_acronym (\n    bookId INTEGER NOT NULL,\n    term TEXT NOT NULL,\n    PRIMARY KEY (bookId, term),\n    FOREIGN KEY (bookId) REFERENCES book(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "book_alias_rule",
+    "book_alias_rule",
+    "CREATE TABLE book_alias_rule (\n    id INTEGER PRIMARY KEY NOT NULL,\n    kind TEXT NOT NULL,\n    pattern TEXT NOT NULL,\n    replacement TEXT NOT NULL DEFAULT ''\n)"
+  ],
+  [
+    "table",
+    "book_author",
+    "book_author",
+    "CREATE TABLE book_author (\n    bookId INTEGER NOT NULL,\n    authorId INTEGER NOT NULL,\n    PRIMARY KEY (bookId, authorId),\n    FOREIGN KEY (bookId) REFERENCES book(id) ON DELETE CASCADE,\n    FOREIGN KEY (authorId) REFERENCES author(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "book_banner",
+    "book_banner",
+    "CREATE TABLE book_banner (\n    bookId INTEGER PRIMARY KEY NOT NULL REFERENCES book(id) ON DELETE CASCADE,\n    bannerId INTEGER NOT NULL REFERENCES banner(id)\n)"
+  ],
+  [
+    "table",
+    "book_base_text",
+    "book_base_text",
+    "CREATE TABLE book_base_text (\n    bookId INTEGER NOT NULL REFERENCES book(id) ON DELETE CASCADE,\n    baseBookId INTEGER NOT NULL REFERENCES book(id) ON DELETE CASCADE,\n    PRIMARY KEY (bookId, baseBookId)\n)"
+  ],
+  [
+    "table",
+    "book_generation",
+    "book_generation",
+    "CREATE TABLE book_generation (\n    bookId INTEGER NOT NULL,\n    generationId INTEGER NOT NULL,\n    PRIMARY KEY (bookId, generationId),\n    FOREIGN KEY (bookId) REFERENCES book(id) ON DELETE CASCADE,\n    FOREIGN KEY (generationId) REFERENCES generation(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "book_has_links",
+    "book_has_links",
+    "CREATE TABLE book_has_links (\n    bookId INTEGER PRIMARY KEY,\n    hasSourceLinks INTEGER NOT NULL DEFAULT 0, -- 0 = false, 1 = true\n    hasTargetLinks INTEGER NOT NULL DEFAULT 0, -- 0 = false, 1 = true\n    FOREIGN KEY (bookId) REFERENCES book(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "book_protection",
+    "book_protection",
+    "CREATE TABLE book_protection (\n    bookId INTEGER PRIMARY KEY NOT NULL REFERENCES book(id) ON DELETE CASCADE,\n    level INTEGER NOT NULL CHECK (level >= 1)\n)"
+  ],
+  [
+    "table",
+    "book_pub_date",
+    "book_pub_date",
+    "CREATE TABLE book_pub_date (\n    bookId INTEGER NOT NULL,\n    pubDateId INTEGER NOT NULL,\n    PRIMARY KEY (bookId, pubDateId),\n    FOREIGN KEY (bookId) REFERENCES book(id) ON DELETE CASCADE,\n    FOREIGN KEY (pubDateId) REFERENCES pub_date(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "book_pub_place",
+    "book_pub_place",
+    "CREATE TABLE book_pub_place (\n    bookId INTEGER NOT NULL,\n    pubPlaceId INTEGER NOT NULL,\n    PRIMARY KEY (bookId, pubPlaceId),\n    FOREIGN KEY (bookId) REFERENCES book(id) ON DELETE CASCADE,\n    FOREIGN KEY (pubPlaceId) REFERENCES pub_place(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "book_topic",
+    "book_topic",
+    "CREATE TABLE book_topic (\n    bookId INTEGER NOT NULL,\n    topicId INTEGER NOT NULL,\n    PRIMARY KEY (bookId, topicId),\n    FOREIGN KEY (bookId) REFERENCES book(id) ON DELETE CASCADE,\n    FOREIGN KEY (topicId) REFERENCES topic(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "book_version",
+    "book_version",
+    "CREATE TABLE book_version (\n    id INTEGER PRIMARY KEY NOT NULL,\n    bookId INTEGER NOT NULL,\n    versionTitle TEXT NOT NULL,\n    heVersionTitle TEXT,\n    versionSource TEXT,\n    priority REAL,\n    license TEXT,\n    versionNotes TEXT,\n    heVersionNotes TEXT,\n    hasContent INTEGER NOT NULL DEFAULT 0,\n    UNIQUE (bookId, versionTitle),\n    FOREIGN KEY (bookId) REFERENCES book(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "category",
+    "category",
+    "CREATE TABLE category (\n    id INTEGER PRIMARY KEY NOT NULL,\n    parentId INTEGER,\n    title TEXT NOT NULL,\n    level INTEGER NOT NULL DEFAULT 0,\n    orderIndex INTEGER NOT NULL DEFAULT 999,\n    heShortDesc TEXT DEFAULT NULL,\n    heDesc TEXT DEFAULT NULL,\n    FOREIGN KEY (parentId) REFERENCES category(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "category_closure",
+    "category_closure",
+    "CREATE TABLE category_closure (\n    ancestorId INTEGER NOT NULL,\n    descendantId INTEGER NOT NULL,\n    PRIMARY KEY (ancestorId, descendantId),\n    FOREIGN KEY (ancestorId) REFERENCES category(id) ON DELETE CASCADE,\n    FOREIGN KEY (descendantId) REFERENCES category(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "connection_type",
+    "connection_type",
+    "CREATE TABLE connection_type (\n    id INTEGER PRIMARY KEY NOT NULL,\n    name TEXT NOT NULL UNIQUE\n)"
+  ],
+  [
+    "table",
+    "default_commentator",
+    "default_commentator",
+    "CREATE TABLE default_commentator (\n    bookId INTEGER NOT NULL,\n    commentatorBookId INTEGER NOT NULL,\n    position INTEGER NOT NULL,\n    PRIMARY KEY (bookId, commentatorBookId),\n    FOREIGN KEY (bookId) REFERENCES book(id) ON DELETE CASCADE,\n    FOREIGN KEY (commentatorBookId) REFERENCES book(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "default_targum",
+    "default_targum",
+    "CREATE TABLE default_targum (\n    bookId INTEGER NOT NULL,\n    targumBookId INTEGER NOT NULL,\n    position INTEGER NOT NULL,\n    PRIMARY KEY (bookId, targumBookId),\n    FOREIGN KEY (bookId) REFERENCES book(id) ON DELETE CASCADE,\n    FOREIGN KEY (targumBookId) REFERENCES book(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "generation",
+    "generation",
+    "CREATE TABLE generation (\n    id INTEGER PRIMARY KEY NOT NULL,\n    name TEXT NOT NULL UNIQUE\n)"
+  ],
+  [
+    "table",
+    "line",
+    "line",
+    "CREATE TABLE line (\n    id INTEGER PRIMARY KEY NOT NULL,\n    bookId INTEGER NOT NULL,\n    lineIndex INTEGER NOT NULL,\n    heRef TEXT,\n    tocEntryId INTEGER,\n    -- Visible character count of this line (HTML stripped). Used to compute scrollbar\n    -- thumb size from the currently visible lines.\n    charCount INTEGER NOT NULL DEFAULT 0,\n    FOREIGN KEY (bookId) REFERENCES book(id) ON DELETE CASCADE,\n    FOREIGN KEY (tocEntryId) REFERENCES tocEntry(id) ON DELETE SET NULL\n)"
+  ],
+  [
+    "table",
+    "line_alt_toc",
+    "line_alt_toc",
+    "CREATE TABLE line_alt_toc (\n    lineId INTEGER NOT NULL,\n    structureId INTEGER NOT NULL,\n    altTocEntryId INTEGER NOT NULL,\n    PRIMARY KEY (lineId, structureId),\n    FOREIGN KEY (lineId) REFERENCES line(id) ON DELETE CASCADE,\n    FOREIGN KEY (structureId) REFERENCES alt_toc_structure(id) ON DELETE CASCADE,\n    FOREIGN KEY (altTocEntryId) REFERENCES alt_toc_entry(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "line_content",
+    "line_content",
+    "CREATE TABLE line_content (\n    id INTEGER PRIMARY KEY NOT NULL,\n    content TEXT NOT NULL,\n    FOREIGN KEY (id) REFERENCES line(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "line_dh",
+    "line_dh",
+    "CREATE TABLE line_dh (\n    bookId INTEGER NOT NULL,\n    dhText TEXT NOT NULL,\n    lineIndex INTEGER NOT NULL,\n    dhDisplay TEXT NOT NULL,\n    PRIMARY KEY (bookId, dhText, lineIndex)\n) WITHOUT ROWID"
+  ],
+  [
+    "table",
+    "line_divine_name",
+    "line_divine_name",
+    "CREATE TABLE line_divine_name (\n    lineId INTEGER NOT NULL REFERENCES line(id) ON DELETE CASCADE,\n    charStart INTEGER NOT NULL,\n    span INTEGER NOT NULL,\n    PRIMARY KEY (lineId, charStart)\n) WITHOUT ROWID"
+  ],
+  [
+    "table",
+    "line_note",
+    "line_note",
+    "CREATE TABLE line_note (\n    lineId INTEGER NOT NULL REFERENCES line(id) ON DELETE CASCADE,\n    noteIndex INTEGER NOT NULL,\n    charPos INTEGER NOT NULL,\n    hasMarker INTEGER NOT NULL,\n    body TEXT NOT NULL,\n    PRIMARY KEY (lineId, noteIndex)\n) WITHOUT ROWID"
+  ],
+  [
+    "table",
+    "line_note_divine_name",
+    "line_note_divine_name",
+    "CREATE TABLE line_note_divine_name (\n    lineId INTEGER NOT NULL,\n    noteIndex INTEGER NOT NULL,\n    charStart INTEGER NOT NULL,\n    span INTEGER NOT NULL,\n    PRIMARY KEY (lineId, noteIndex, charStart),\n    FOREIGN KEY (lineId, noteIndex) REFERENCES line_note(lineId, noteIndex) ON DELETE CASCADE\n) WITHOUT ROWID"
+  ],
+  [
+    "table",
+    "line_ref",
+    "line_ref",
+    "CREATE TABLE line_ref (\n    bookId INTEGER NOT NULL,\n    refKeyHash INTEGER NOT NULL,\n    lineIndex INTEGER NOT NULL,\n    PRIMARY KEY (bookId, refKeyHash, lineIndex)\n) WITHOUT ROWID"
+  ],
+  [
+    "table",
+    "line_toc",
+    "line_toc",
+    "CREATE TABLE line_toc (\n    lineId INTEGER PRIMARY KEY,\n    tocEntryId INTEGER NOT NULL,\n    FOREIGN KEY (lineId) REFERENCES line(id) ON DELETE CASCADE,\n    FOREIGN KEY (tocEntryId) REFERENCES tocEntry(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "link",
+    "link",
+    "CREATE TABLE link (\n    id INTEGER PRIMARY KEY NOT NULL,\n    sourceBookId INTEGER NOT NULL,\n    targetBookId INTEGER NOT NULL,\n    sourceLineId INTEGER NOT NULL,\n    targetLineId INTEGER NOT NULL,\n    targetLineIndex INTEGER NOT NULL,\n    targetBookOrderIndex INTEGER NOT NULL,\n    connectionTypeId INTEGER NOT NULL,\n    -- Orientation provenance: 0=NONE, 1=INFERRED_TITLE (\"X on Y\" parse),\n    -- 2=SEFARIA_DECLARED (`base_text_titles`). Boosts declared > inferred >\n    -- lateral citations in the SOURCE virtual view's ORDER BY clause.\n    baseProvenance INTEGER NOT NULL DEFAULT 0,\n    FOREIGN KEY (sourceBookId) REFERENCES book(id) ON DELETE CASCADE,\n    FOREIGN KEY (targetBookId) REFERENCES book(id) ON DELETE CASCADE,\n    FOREIGN KEY (sourceLineId) REFERENCES line(id) ON DELETE CASCADE,\n    FOREIGN KEY (targetLineId) REFERENCES line(id) ON DELETE CASCADE,\n    FOREIGN KEY (connectionTypeId) REFERENCES connection_type(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "link_anchor",
+    "link_anchor",
+    "CREATE TABLE link_anchor (\n    linkId INTEGER NOT NULL,\n    side INTEGER NOT NULL DEFAULT 0,\n    charStart INTEGER NOT NULL,\n    charEnd INTEGER,\n    label TEXT,\n    PRIMARY KEY (linkId, side, charStart),\n    FOREIGN KEY (linkId) REFERENCES link(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "link_coverage",
+    "link_coverage",
+    "CREATE TABLE link_coverage (\n    lineId INTEGER NOT NULL,\n    linkId INTEGER NOT NULL,\n    side INTEGER NOT NULL,\n    PRIMARY KEY (lineId, linkId, side),\n    FOREIGN KEY (lineId) REFERENCES line(id) ON DELETE CASCADE,\n    FOREIGN KEY (linkId) REFERENCES link(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "link_range",
+    "link_range",
+    "CREATE TABLE link_range (\n    linkId INTEGER NOT NULL,\n    side INTEGER NOT NULL,\n    endLineId INTEGER NOT NULL,\n    -- Denormalized line.lineIndex of endLineId, for display/ordering without a JOIN.\n    endLineIndex INTEGER NOT NULL,\n    PRIMARY KEY (linkId, side),\n    FOREIGN KEY (linkId) REFERENCES link(id) ON DELETE CASCADE,\n    FOREIGN KEY (endLineId) REFERENCES line(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "link_suppressed_side",
+    "link_suppressed_side",
+    "CREATE TABLE link_suppressed_side (\n    linkId INTEGER NOT NULL,\n    side INTEGER NOT NULL CHECK(side IN (0, 1)),\n    reasonMask INTEGER NOT NULL CHECK(reasonMask > 0 AND (reasonMask & -16) = 0),\n    PRIMARY KEY (linkId, side),\n    FOREIGN KEY (linkId) REFERENCES link(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "pub_date",
+    "pub_date",
+    "CREATE TABLE pub_date (\n    id INTEGER PRIMARY KEY NOT NULL,\n    date TEXT NOT NULL UNIQUE\n)"
+  ],
+  [
+    "table",
+    "pub_place",
+    "pub_place",
+    "CREATE TABLE pub_place (\n    id INTEGER PRIMARY KEY NOT NULL,\n    name TEXT NOT NULL UNIQUE\n)"
+  ],
+  [
+    "table",
+    "schema_meta",
+    "schema_meta",
+    "CREATE TABLE schema_meta (\n    key   TEXT PRIMARY KEY NOT NULL,\n    value TEXT NOT NULL\n)"
+  ],
+  [
+    "table",
+    "source",
+    "source",
+    "CREATE TABLE source (\n    id INTEGER PRIMARY KEY NOT NULL,\n    name TEXT NOT NULL UNIQUE\n)"
+  ],
+  [
+    "table",
+    "sqlite_stat1",
+    "sqlite_stat1",
+    "CREATE TABLE sqlite_stat1(tbl,idx,stat)"
+  ],
+  [
+    "table",
+    "sqlite_stat4",
+    "sqlite_stat4",
+    "CREATE TABLE sqlite_stat4(tbl,idx,neq,nlt,ndlt,sample)"
+  ],
+  [
+    "table",
+    "tocEntry",
+    "tocEntry",
+    "CREATE TABLE tocEntry (\n    id INTEGER PRIMARY KEY NOT NULL,\n    bookId INTEGER NOT NULL,\n    parentId INTEGER,\n    textId INTEGER NOT NULL,\n    level INTEGER NOT NULL,\n    lineId INTEGER,\n    isLastChild INTEGER NOT NULL DEFAULT 0,\n    hasChildren INTEGER NOT NULL DEFAULT 0,\n    FOREIGN KEY (bookId) REFERENCES book(id) ON DELETE CASCADE,\n    FOREIGN KEY (parentId) REFERENCES tocEntry(id) ON DELETE CASCADE,\n    FOREIGN KEY (textId) REFERENCES tocText(id) ON DELETE CASCADE,\n    FOREIGN KEY (lineId) REFERENCES line(id) ON DELETE SET NULL\n)"
+  ],
+  [
+    "table",
+    "tocText",
+    "tocText",
+    "CREATE TABLE tocText (\n    id INTEGER PRIMARY KEY NOT NULL,\n    text TEXT NOT NULL UNIQUE\n)"
+  ],
+  [
+    "table",
+    "topic",
+    "topic",
+    "CREATE TABLE topic (\n    id INTEGER PRIMARY KEY NOT NULL,\n    name TEXT NOT NULL UNIQUE\n)"
+  ],
+  [
+    "table",
+    "version_line",
+    "version_line",
+    "CREATE TABLE version_line (\n    versionId INTEGER NOT NULL,\n    lineId INTEGER NOT NULL,\n    content TEXT,\n    charCount INTEGER NOT NULL DEFAULT 0,\n    PRIMARY KEY (versionId, lineId),\n    FOREIGN KEY (versionId) REFERENCES book_version(id) ON DELETE CASCADE,\n    FOREIGN KEY (lineId) REFERENCES line(id) ON DELETE CASCADE\n)"
+  ],
+  [
+    "table",
+    "zstd_dict",
+    "zstd_dict",
+    "CREATE TABLE zstd_dict (id INTEGER PRIMARY KEY NOT NULL, dict BLOB NOT NULL)"
+  ]
+]

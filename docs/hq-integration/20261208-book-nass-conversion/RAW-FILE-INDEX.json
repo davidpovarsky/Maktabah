@@ -1,0 +1,421 @@
+{
+  "files": [
+    {
+      "path": "nass-native-before01/ADMISSION.json",
+      "bytes": 312,
+      "sha256": "cf94983c90a561e844beb2be6e78a460951bfceb0cebb472cf49ec5b1a928d00"
+    },
+    {
+      "path": "nass-native-before01/SENTINEL-TERMINAL.json",
+      "bytes": 913,
+      "sha256": "7014bc45b923e361baf42387fa2decf8a95f83a89227c5dbc536bd4ed9191a88"
+    },
+    {
+      "path": "nass-native-before01/launch.py",
+      "bytes": 3740,
+      "sha256": "ec0f27526c595fd0adfc4927a2a547457bee1cb81904e8d37886cfa76e05e8e8"
+    },
+    {
+      "path": "nass-native-before02/ADMISSION.json",
+      "bytes": 588,
+      "sha256": "eb9c8e96bbfa96e719c3949c616522f7cf0c0d5e429d6f8fa3075d9e07b12b8a"
+    },
+    {
+      "path": "nass-native-before02/INPUTS.json",
+      "bytes": 2285,
+      "sha256": "2748956da974aae51076ddc22804b8bc23f581e283eb1409dc20663efa14f141"
+    },
+    {
+      "path": "nass-native-before02/TERMINAL.json",
+      "bytes": 6114,
+      "sha256": "1b75d03a3b9ea3bea87130a77b95c5b1fae16357a70a3e579e9331f5a7fa119e"
+    },
+    {
+      "path": "nass-native-before02/inputs/Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "bytes": 12856,
+      "sha256": "4e8de5a5d0b45093904d0062cffbba6d72319caf61f37720e5bd2a235c7d2cd3"
+    },
+    {
+      "path": "nass-native-before02/inputs/Source/Core/Configuration/AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "nass-native-before02/inputs/Source/Core/Database/ArchiveDatabaseTools.swift",
+      "bytes": 15559,
+      "sha256": "28fb6a4c4025db628c1efcffd908e52adcf45da367a98b19177662fc4ff507d7"
+    },
+    {
+      "path": "nass-native-before02/inputs/Source/Core/Database/SQLiteDatabase.swift",
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+    },
+    {
+      "path": "nass-native-before02/inputs/Source/Core/Database/ZSTDContextWrapper.swift",
+      "bytes": 335,
+      "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+    },
+    {
+      "path": "nass-native-before02/inputs/Source/Core/Database/ZstdDecompressor.swift",
+      "bytes": 4845,
+      "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+    },
+    {
+      "path": "nass-native-before02/inputs/Source/Core/Database/ZstdShim.swift",
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    {
+      "path": "nass-native-before02/inputs/Source/Features/Library/Database/Updater/BookUpdateManager.swift",
+      "bytes": 9670,
+      "sha256": "f7576e027e5bc32a20dbcac0cf5194afc8300e9f4e26113e99fd0ef15f775e03"
+    },
+    {
+      "path": "nass-native-before02/inputs/Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift",
+      "bytes": 25001,
+      "sha256": "c103f2e2e819e2c8e93d03f5de29e2f5e13f5f537e117271ce28a3d4d2a43e3d"
+    },
+    {
+      "path": "nass-native-before02/inputs/Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift",
+      "bytes": 5676,
+      "sha256": "f8bd3180771a7945a8367ffb91298f82317255cb5021f034906ca970ae3a9c16"
+    },
+    {
+      "path": "nass-native-before02/inputs/Tests/HQ/sqlite/BookUpdateCompressedNassAcceptance.swift",
+      "bytes": 14849,
+      "sha256": "1445c7b8872fc70ae9f761e480921a474b35d13bdb32313a49094586010cb57b"
+    },
+    {
+      "path": "nass-native-before02/inputs/Tests/HQ/sqlite/SQLiteMemoryStatusControl.c",
+      "bytes": 177,
+      "sha256": "fa5df948773d2d387851e9fc08582e6a8af99c0b6dae69e2c8d6406eb03b1d48"
+    },
+    {
+      "path": "nass-native-before02/inputs/Tests/HQ/sqlite/SQLiteMemoryStatusControl.h",
+      "bytes": 321,
+      "sha256": "450607db36e006bb03ffc3a05710b3cf3282464b4c06dda3650153605aef3b89"
+    },
+    {
+      "path": "nass-native-before02/inputs/tools/hq-sqlite-acceptance.py",
+      "bytes": 17259,
+      "sha256": "6420c3bb63be0041ef307ba674c206dde7605c81c14cf84cd6cbc8177deb720e"
+    },
+    {
+      "path": "nass-native-before02/launch.py",
+      "bytes": 4463,
+      "sha256": "d1a1c4a29ede04e2095af015c1a0906fc6d7c23a2ab95aaa6f7cc13b24afbb95"
+    },
+    {
+      "path": "nass-native-before02/run/RESULT.json",
+      "bytes": 16732,
+      "sha256": "79ac58e2b0182378033f4b8d1c73159bc1250f50d4962420ec99a83f793e5361"
+    },
+    {
+      "path": "nass-native-before02/run/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nass-native-before02/run/control-compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/OriginalBookCopy.swift",
+      "bytes": 7057,
+      "sha256": "800b9a89ed0201c305a7824a639ae2c33c79697458325aec05fe8d6634fafd5b"
+    },
+    {
+      "path": "nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/RESULT.json",
+      "bytes": 5982,
+      "sha256": "8ee5e355537b4430e51d77fe3b81ec2c1381116841729eaa2a8abd0221d7b6c9"
+    },
+    {
+      "path": "nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/SQLiteMemoryStatusControl.o",
+      "bytes": 632,
+      "sha256": "e6a27ff6e7c93083f73a06cf10bda1f26af9fef619f459a11fecd7507a17096c"
+    },
+    {
+      "path": "nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/compressed_text_bind_range_is_not_discarded.sqlite",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/empty_text_bind_range_is_not_discarded.sqlite",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/invalid_utf8_first_row_aborts_without_null_replacement.sqlite",
+      "bytes": 16384,
+      "sha256": "4e0f603502c65ff89a14832088cf2603101ba28b81a73109833602e402b3a1eb"
+    },
+    {
+      "path": "nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/invalid_utf8_later_row_rolls_back_prior_compression.sqlite",
+      "bytes": 16384,
+      "sha256": "25c680707bc4f1555eff19ced224682c9cc8424a3432441ac06c2c8e64bdb751"
+    },
+    {
+      "path": "nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/limit-source.sqlite",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/limit-target.sqlite",
+      "bytes": 12288,
+      "sha256": "ab2af67ad10df65a8c52d8bdabe024ddb066c5cd4582b6d5f49246c297a426b3"
+    },
+    {
+      "path": "nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/source-oracles.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/sql_null_bind_range_is_not_discarded.sqlite",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/sqlite-acceptance",
+      "bytes": 2150800,
+      "sha256": "f56762e29006795aec4af7b9c3c79c0bf63e498e4acd4194103d598d3461926b"
+    },
+    {
+      "path": "nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/valid.sqlite",
+      "bytes": 16384,
+      "sha256": "fbedc542182d882ee913690c16382ff9e231fb61ef3907132a42912590c35c21"
+    },
+    {
+      "path": "nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/wal-reopen.sqlite",
+      "bytes": 16384,
+      "sha256": "15e5973bb95a1c3805bce67276f5b7c4bc356d1dfc55e13014a08960208c9d6a"
+    },
+    {
+      "path": "nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/wal-reopen.sqlite-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "nass-native-before02/run/owned-fixture-8cb3e0e8-fca6-4ebd-b714-f3fa97fa7b14/wal-reopen.sqlite-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nass-native-before02/run/tests.log",
+      "bytes": 5983,
+      "sha256": "2ff17b3a6a6ab3010d4dcf7075930d12dadff06d78948e8024f9f23cc5b19832"
+    },
+    {
+      "path": "nass-native-before02/stderr.log",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "nass-native-before02/stdout.log",
+      "bytes": 7283,
+      "sha256": "32a23ddd718e8a231a2258412d1cdb714a4af861fe5f1287cdf3b63f5e0444e2"
+    },
+    {
+      "path": "nass-native-after01/ADMISSION.json",
+      "bytes": 482,
+      "sha256": "a3e177053c4f36436565784cd5a90353989df6bcb13372a7aed4adea1ef0e23a"
+    },
+    {
+      "path": "nass-native-after01/INPUTS.json",
+      "bytes": 2285,
+      "sha256": "6572d2882a0e36920ae17fde00c6f9a5c1bc59c5b755adc1230b7a55da42a3ed"
+    },
+    {
+      "path": "nass-native-after01/TERMINAL.json",
+      "bytes": 5511,
+      "sha256": "0e13d705dfc78d533cf1c2732b2c40203af11ee6b25f2a5096ccfc0a80126e6f"
+    },
+    {
+      "path": "nass-native-after01/inputs/Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "bytes": 12856,
+      "sha256": "4e8de5a5d0b45093904d0062cffbba6d72319caf61f37720e5bd2a235c7d2cd3"
+    },
+    {
+      "path": "nass-native-after01/inputs/Source/Core/Configuration/AppLogger.swift",
+      "bytes": 1513,
+      "sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436"
+    },
+    {
+      "path": "nass-native-after01/inputs/Source/Core/Database/ArchiveDatabaseTools.swift",
+      "bytes": 15559,
+      "sha256": "28fb6a4c4025db628c1efcffd908e52adcf45da367a98b19177662fc4ff507d7"
+    },
+    {
+      "path": "nass-native-after01/inputs/Source/Core/Database/SQLiteDatabase.swift",
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+    },
+    {
+      "path": "nass-native-after01/inputs/Source/Core/Database/ZSTDContextWrapper.swift",
+      "bytes": 335,
+      "sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd"
+    },
+    {
+      "path": "nass-native-after01/inputs/Source/Core/Database/ZstdDecompressor.swift",
+      "bytes": 4845,
+      "sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c"
+    },
+    {
+      "path": "nass-native-after01/inputs/Source/Core/Database/ZstdShim.swift",
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999"
+    },
+    {
+      "path": "nass-native-after01/inputs/Source/Features/Library/Database/Updater/BookUpdateManager.swift",
+      "bytes": 9670,
+      "sha256": "f7576e027e5bc32a20dbcac0cf5194afc8300e9f4e26113e99fd0ef15f775e03"
+    },
+    {
+      "path": "nass-native-after01/inputs/Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift",
+      "bytes": 26413,
+      "sha256": "6c1bd51e7dda66e7a611f4fddfe49033e509941dae733eec943c105e8b1b4c1a"
+    },
+    {
+      "path": "nass-native-after01/inputs/Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift",
+      "bytes": 5676,
+      "sha256": "f8bd3180771a7945a8367ffb91298f82317255cb5021f034906ca970ae3a9c16"
+    },
+    {
+      "path": "nass-native-after01/inputs/Tests/HQ/sqlite/BookUpdateCompressedNassAcceptance.swift",
+      "bytes": 14849,
+      "sha256": "1445c7b8872fc70ae9f761e480921a474b35d13bdb32313a49094586010cb57b"
+    },
+    {
+      "path": "nass-native-after01/inputs/Tests/HQ/sqlite/SQLiteMemoryStatusControl.c",
+      "bytes": 177,
+      "sha256": "fa5df948773d2d387851e9fc08582e6a8af99c0b6dae69e2c8d6406eb03b1d48"
+    },
+    {
+      "path": "nass-native-after01/inputs/Tests/HQ/sqlite/SQLiteMemoryStatusControl.h",
+      "bytes": 321,
+      "sha256": "450607db36e006bb03ffc3a05710b3cf3282464b4c06dda3650153605aef3b89"
+    },
+    {
+      "path": "nass-native-after01/inputs/tools/hq-sqlite-acceptance.py",
+      "bytes": 17259,
+      "sha256": "6420c3bb63be0041ef307ba674c206dde7605c81c14cf84cd6cbc8177deb720e"
+    },
+    {
+      "path": "nass-native-after01/launch.py",
+      "bytes": 4462,
+      "sha256": "b2cdeb862c88c09c5af1e0054e89bd6315788198d0b334ea43f782a0a7d46d01"
+    },
+    {
+      "path": "nass-native-after01/run/RESULT.json",
+      "bytes": 16079,
+      "sha256": "401d5bae8adf1acb82f7ffa94a075859266a04e4c6f6bd27c7b1983300539cf0"
+    },
+    {
+      "path": "nass-native-after01/run/compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nass-native-after01/run/control-compile.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nass-native-after01/run/owned-fixture-ef9129a2-8f20-43a8-afdd-227f8f7871d5/OriginalBookCopy.swift",
+      "bytes": 8473,
+      "sha256": "17ada16816f0146ea664932e8e4698d56eacc3f7e3c9178300ea8aec3f8bd79f"
+    },
+    {
+      "path": "nass-native-after01/run/owned-fixture-ef9129a2-8f20-43a8-afdd-227f8f7871d5/RESULT.json",
+      "bytes": 5434,
+      "sha256": "617a3925f2b31c581b2bf75a03728e76185e16664d0c8d0036521b52b0bfbdae"
+    },
+    {
+      "path": "nass-native-after01/run/owned-fixture-ef9129a2-8f20-43a8-afdd-227f8f7871d5/SQLiteMemoryStatusControl.o",
+      "bytes": 632,
+      "sha256": "e6a27ff6e7c93083f73a06cf10bda1f26af9fef619f459a11fecd7507a17096c"
+    },
+    {
+      "path": "nass-native-after01/run/owned-fixture-ef9129a2-8f20-43a8-afdd-227f8f7871d5/compressed_text_bind_range_is_not_discarded.sqlite",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nass-native-after01/run/owned-fixture-ef9129a2-8f20-43a8-afdd-227f8f7871d5/empty_text_bind_range_is_not_discarded.sqlite",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nass-native-after01/run/owned-fixture-ef9129a2-8f20-43a8-afdd-227f8f7871d5/invalid_utf8_first_row_aborts_without_null_replacement.sqlite",
+      "bytes": 16384,
+      "sha256": "946b656ac55ca2ef2248a436ed0885a352a86b15c20f50e4169b7147ef51bad9"
+    },
+    {
+      "path": "nass-native-after01/run/owned-fixture-ef9129a2-8f20-43a8-afdd-227f8f7871d5/invalid_utf8_later_row_rolls_back_prior_compression.sqlite",
+      "bytes": 16384,
+      "sha256": "8667baacf95180a08dd40194bc6fa49f9d89f62257c45df2919f975d4dceeb47"
+    },
+    {
+      "path": "nass-native-after01/run/owned-fixture-ef9129a2-8f20-43a8-afdd-227f8f7871d5/limit-source.sqlite",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nass-native-after01/run/owned-fixture-ef9129a2-8f20-43a8-afdd-227f8f7871d5/limit-target.sqlite",
+      "bytes": 12288,
+      "sha256": "bd42d2e9f0cffeab5c980e5736bcce36c72d8acb8d4d7186bbc30d7623b63426"
+    },
+    {
+      "path": "nass-native-after01/run/owned-fixture-ef9129a2-8f20-43a8-afdd-227f8f7871d5/source-oracles.json",
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    {
+      "path": "nass-native-after01/run/owned-fixture-ef9129a2-8f20-43a8-afdd-227f8f7871d5/sql_null_bind_range_is_not_discarded.sqlite",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nass-native-after01/run/owned-fixture-ef9129a2-8f20-43a8-afdd-227f8f7871d5/sqlite-acceptance",
+      "bytes": 2150912,
+      "sha256": "d4db10f38491fcb095793e164fda83da56c59bb380bbefed59003681ff00370d"
+    },
+    {
+      "path": "nass-native-after01/run/owned-fixture-ef9129a2-8f20-43a8-afdd-227f8f7871d5/valid.sqlite",
+      "bytes": 16384,
+      "sha256": "fbedc542182d882ee913690c16382ff9e231fb61ef3907132a42912590c35c21"
+    },
+    {
+      "path": "nass-native-after01/run/owned-fixture-ef9129a2-8f20-43a8-afdd-227f8f7871d5/wal-reopen.sqlite",
+      "bytes": 16384,
+      "sha256": "15e5973bb95a1c3805bce67276f5b7c4bc356d1dfc55e13014a08960208c9d6a"
+    },
+    {
+      "path": "nass-native-after01/run/owned-fixture-ef9129a2-8f20-43a8-afdd-227f8f7871d5/wal-reopen.sqlite-shm",
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    {
+      "path": "nass-native-after01/run/owned-fixture-ef9129a2-8f20-43a8-afdd-227f8f7871d5/wal-reopen.sqlite-wal",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "nass-native-after01/run/tests.log",
+      "bytes": 5435,
+      "sha256": "d94dd5eeb8cb1376ce6283e5f75b5171ee049561d6fc49141a03c558f002d0bc"
+    },
+    {
+      "path": "nass-native-after01/stderr.log",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "nass-native-after01/stdout.log",
+      "bytes": 6754,
+      "sha256": "4b52a5837b54202da30ca8b88928016bca2f540af148e02840278c9edec1a0d6"
+    }
+  ],
+  "members": 83,
+  "preserved_raw_binary_and_owned_databases": true
+}
