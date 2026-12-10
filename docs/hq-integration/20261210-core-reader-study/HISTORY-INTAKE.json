@@ -1,0 +1,29 @@
+{
+  "at": "2026-12-10T17:01:36.626441+00:00",
+  "base": "2d8fedac04e14fe67a3dafe890700ef6b5af6e84",
+  "merged": [
+    {
+      "input": "a8d0356a80740fa32da39cf9185c01a5c2e5e443",
+      "head": "93f8764341319307ac8daf3cbf0375f5a1a28118",
+      "summary": "Merge made by the 'ort' strategy.\n docs/hq-qa/20261210-group-b/README.md              |   8 +\n .../ROOT-TASK-MATRIX-INDEPENDENT-REVIEW.json       | 459 +++++++++++++++++++++\n ...STUDY-ENCRYPTED-CUSTODY-INDEPENDENT-REVIEW.json | 137 ++++++\n .../STUDY-MAC-CUSTODY-READBACK.json                | 109 +++"
+    },
+    {
+      "input": "052ec4f0579d797683879c6026f6680e3f142662",
+      "head": "22ff45c7a33f917cc1ea9b17e81e658c91bc8157",
+      "summary": "Merge made by the 'ort' strategy.\n .../ui-source-intake/ACCEPTED-CLOSURE-DELTAS.json  |  56 +++++\n .../ORIGINAL-COMPONENT-INPUT-JOINS.json            | 230 +++++++++++++++++\n .../ORIGINAL-DECLARATION-JOINS.json                |  44 ++++\n .../ui-source-intake/README.md                     |  34 +++\n "
+    },
+    {
+      "input": "3ef8ec51f2bdd2770b5c3f27b2ad570401354f8d",
+      "head": "10db84a5e9aeb6da57055a0d918db76ca74c6112",
+      "summary": "Merge made by the 'ort' strategy.\n .../Search/UI/GlobalSearchHistoryContent.swift     |  22 +++-\n Source/Localizable.xcstrings                       |  90 ++++++++++++++\n .../20261210-history-localization/OWNERSHIP.json   | 135 +++++++++++++++++++++\n .../PRODUCT-DIFF.json                            "
+    }
+  ],
+  "catalogPriorEntriesPreserved": 819,
+  "catalogAddedKeys": [
+    "Enter words and press Search.",
+    "Recent Searches",
+    "Search Book Text"
+  ],
+  "nativeHistoryAcceptance": false,
+  "status": "MERGED_SOURCE_AND_INDEPENDENT_DOCUMENTATION"
+}

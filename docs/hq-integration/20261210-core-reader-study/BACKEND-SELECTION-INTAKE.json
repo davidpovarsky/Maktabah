@@ -1,0 +1,41 @@
+{
+  "schema": "otz.backend-session-selection-intake/1",
+  "at": "2026-12-10T17:39:18.363029+00:00",
+  "base": "befbd9c5e391357d25392f15ff647c1bf90b885f",
+  "merges": [
+    {
+      "input": "31b6954473c747d81b93d2d53db7d7338e78b8ec",
+      "head": "c183785a7a50581f65e3d602f6ca4bfda3ada888"
+    },
+    {
+      "input": "5300f3b4339c710cc5711de52ecfd7dffad48d2f",
+      "head": "0c6db68f746df2f225f82f1a2edb473703a3e078"
+    }
+  ],
+  "productCommit": "e90a2b97053eb0c92e825f3341450148c28b5950",
+  "productFiles": {
+    "Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift": "267e98586b917eba6f07c771e912abf3b54fd21006b2a3300bedf2b45a456738",
+    "Source/UI/iOS/Managers/iOSNavigationManager.swift": "573323315d28cced2d0eca5efeff402fb485c45ea4040911297355e289f5ae4e"
+  },
+  "independentReport": {
+    "path": "docs/hq-qa/20261210-group-b/BACKEND-SESSION-SELECTION-INDEPENDENT-REVIEW.json",
+    "sha256": "edb01d736726ab38aa5adcadefa9269ca8e972513b0febe84d8ed507c17b73c5"
+  },
+  "actualScenarios": 14,
+  "sameAssertions": 383,
+  "baseline": {
+    "pass": 342,
+    "fail": 41
+  },
+  "candidate": {
+    "pass": 383,
+    "fail": 0
+  },
+  "rawPayloadsVerified": 228,
+  "originalSourceInputsVerified": 16,
+  "nativeTestsReexecutedByRoot": 0,
+  "fullUIKitPropertyPublication": "PENDING",
+  "realProviderPublication": "PENDING",
+  "physicalDevice": "PENDING",
+  "noBroadTaskClosure": true
+}

@@ -1,0 +1,41 @@
+{
+  "byte_exact_inverse_preserves_all_prior_data": true,
+  "caller": {
+    "actual_lookup": "NSLocalizedString",
+    "bytes": 2649,
+    "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift",
+    "sha256": "2c0f9d7387d010ba150938cd7c129522c36fce64e7fa68e885edd8b78a075b1f",
+    "source": "5a32b3cdbec82f2e66fea3199e9c984f3306d232"
+  },
+  "existing_entries_unchanged": 822,
+  "hebrew": "אינדקס החיפוש אינו מעודכן. הורידו אינדקס עדכני או ייבאו חבילה מעודכנת.",
+  "initial_verification_only_failure_retained": {
+    "bytes": 1072,
+    "sha256": "1d4da7f2878a58bb209599bccf9b34afe09cff2802845b0e4b608612711cff57"
+  },
+  "insertion": {
+    "bytes": 729,
+    "sha256": "45248d84a36147f78465941f11fbe2955fda3ee7cd65483b129ecb4cc27c5e7d"
+  },
+  "key": "This search index is out of date. Download the latest index or import an updated package.",
+  "new_entries": 1,
+  "new_test_or_native_build_executions": 0,
+  "original": {
+    "bytes": 432218,
+    "sha256": "64d5197f4ff0f67b52d70c9ae61c4fd82c0700b32e68c5d88abb2ff86d09ad81"
+  },
+  "parent": "f2d19c93442d5f5eceae1a8c015d5d9524265ed3",
+  "product_path": "Source/Localizable.xcstrings",
+  "reviewed_at_utc": "2026-12-10T17:46:22.678506+00:00",
+  "reviewer": "/root/performance_native_qa",
+  "schema": "otz.independent.search-index-localization/1",
+  "scope": "Catalog bytes and exact existing error caller only; schema3 guard runtime, Apple localization resources, native error rendering and live locale changes remain separate gates.",
+  "source": "58e23b0bcc3ae0d9031fd7ad6b6f48325097c5d9",
+  "source_language": "en",
+  "status": "PASS_SOURCE_AND_CATALOG_JOIN_ONLY",
+  "total_entries": 823,
+  "updated": {
+    "bytes": 432947,
+    "sha256": "4e3b7b95a1578251b385b65bcc73a31eaf280cbab3bf5391b0bd85e717b73e4d"
+  }
+}

@@ -1,0 +1,19 @@
+,
+    "This search index is out of date. Download the latest index or import an updated package.": {
+      "comment": "Shown when an installed search index must be updated before searching.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This search index is out of date. Download the latest index or import an updated package."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אינדקס החיפוש אינו מעודכן. הורידו אינדקס עדכני או ייבאו חבילה מעודכנת."
+          }
+        }
+      }
+    }

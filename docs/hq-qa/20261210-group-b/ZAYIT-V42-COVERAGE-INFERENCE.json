@@ -1,0 +1,141 @@
+{
+  "at": "2026-12-10T17:08:11.354735+00:00",
+  "independent_schema_observation": {
+    "database_after": {
+      "ctime_ns": 1796915818170355049,
+      "device": 2049,
+      "inode": 7181519,
+      "mtime_ns": 1796915788962327114,
+      "size": 4623663104
+    },
+    "database_before": {
+      "ctime_ns": 1796915818170355049,
+      "device": 2049,
+      "inode": 7181519,
+      "mtime_ns": 1796915788962327114,
+      "size": 4623663104
+    },
+    "full_table_scans": 0,
+    "source_mutated": false,
+    "sqlite_master_rows": [
+      [
+        "line",
+        "CREATE TABLE line (\n    id INTEGER PRIMARY KEY NOT NULL,\n    bookId INTEGER NOT NULL,\n    lineIndex INTEGER NOT NULL,\n    heRef TEXT,\n    tocEntryId INTEGER,\n    -- Visible character count of this line (HTML stripped). Used to compute scrollbar\n    -- thumb size from the currently visible lines.\n    charCount INTEGER NOT NULL DEFAULT 0,\n    FOREIGN KEY (bookId) REFERENCES book(id) ON DELETE CASCADE,\n    FOREIGN KEY (tocEntryId) REFERENCES tocEntry(id) ON DELETE SET NULL\n)"
+      ],
+      [
+        "line_content",
+        "CREATE TABLE line_content (\n    id INTEGER PRIMARY KEY NOT NULL,\n    content TEXT NOT NULL,\n    FOREIGN KEY (id) REFERENCES line(id) ON DELETE CASCADE\n)"
+      ]
+    ]
+  },
+  "inference": {
+    "cleaned_empty_lines": 5795,
+    "indexed_lines": 7996943,
+    "qualification": "This is a control-flow inference joined to original actual counts and source bytes. It does not enumerate which5795 rows, prove intended cleaning semantics for every row, count presentation-form source tokens or replace owner bounded coverage-counter results.",
+    "reasoning": [
+      "Actual book table count and original successful producer book count are both8300; load_books uses every original row with errors propagated.",
+      "Actual line IDs and content IDs are unique primary keys; equal table counts plus zero content-to-line orphans establish a one-to-one content join. Zero line-to-book orphans means every line belongs to one processed book.",
+      "The exact original source loop propagates row, decoder and writer errors. Only the empty-chunk branch omits incrementing lines_indexed. Successful terminal output excludes an earlier unreported decode/row/write abort.",
+      "Original split_plain_text_chunks returns an empty vector exactly for an empty cleaned string. Therefore the count difference5795 follows as cleaned-empty source rows."
+    ],
+    "source_lines": 8002738
+  },
+  "metadata_semantics_question": {
+    "actual_compressed_archive_sha256": "bb7d91b337237a7d52dc67ee14d83ddcf4ac16259df9a5bd21aa4591d0733115",
+    "actual_database_sha256": "a4a5806e8812049072409442e0a6d9cad97e53036659bdd5ddbbaf02fe3059e9",
+    "field": "database_compressed_asset_sha256",
+    "manifest_bytes_sha256": "b15251eb4bd7b3a23a92748a836393bca6385072030326ca73b483f923df1caa",
+    "recorded_value": "b15251eb4bd7b3a23a92748a836393bca6385072030326ca73b483f923df1caa",
+    "scope": "The recorded field equals the manifest bytes digest, whereas the manifest archive sha256 differs. Consumer contract meaning must be resolved by owner before packaging; this observation does not rewrite original metadata or require content-index replay.",
+    "status": "REFERRED_TO_SEARCH_OWNER_BEFORE_PACKAGE_FREEZE"
+  },
+  "new_decode_counter_runs": 0,
+  "new_index_builds": 0,
+  "new_product_runs": 0,
+  "original_data_receipts": [
+    {
+      "bytes": 4864,
+      "path": "docs/hq-search/20261210-v42-source-binding/DATA_READONLY_ORIGINAL.json",
+      "sha256": "b79109aa0912724209a581ef09f71d9bb64583ebb04fbc85eac86fbfeddc780b"
+    },
+    {
+      "bytes": 1808,
+      "path": "docs/hq-search/20261210-v42-source-binding/DATA_READONLY_FOLLOWUP.json",
+      "sha256": "3bb76a7c696cd17ef5dff6f8310e0fc517bbc8d08c4cbf99c89908c054945c12"
+    }
+  ],
+  "original_relevant_completed_checks": [
+    {
+      "name": "count_book",
+      "rows": [
+        [
+          8300
+        ]
+      ],
+      "seconds": 0.003,
+      "sql": "SELECT count(*) FROM \"book\""
+    },
+    {
+      "name": "count_line",
+      "rows": [
+        [
+          8002738
+        ]
+      ],
+      "seconds": 0.335,
+      "sql": "SELECT count(*) FROM \"line\""
+    },
+    {
+      "name": "count_line_content",
+      "rows": [
+        [
+          8002738
+        ]
+      ],
+      "seconds": 5.319,
+      "sql": "SELECT count(*) FROM \"line_content\""
+    },
+    {
+      "name": "line_identity_gaps",
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "seconds": 0.868,
+      "sql": "SELECT count(*) FROM line l LEFT JOIN book b ON b.id=l.bookId WHERE b.id IS NULL"
+    },
+    {
+      "name": "line_content_identity_gaps",
+      "rows": [
+        [
+          0
+        ]
+      ],
+      "seconds": 9.186,
+      "sql": "SELECT count(*) FROM line_content c LEFT JOIN line l ON l.id=c.id WHERE l.id IS NULL"
+    }
+  ],
+  "producer_receipt": {
+    "bytes": 14601,
+    "sha256": "916fda78760a1869b0d89c17e7fd05bf7a6d5479a13adf10954b54304dd027e4"
+  },
+  "retained_followup_status": "PASS",
+  "retained_original_status": "ERROR",
+  "reviewer": "independent QA /root/performance_native_qa",
+  "schema": 1,
+  "source": "fd612841a44b792b2a6b6c94429143d9c8f1f181",
+  "source_files": [
+    {
+      "bytes": 21445,
+      "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs",
+      "sha256": "2e27346fad31b6920a258c6228b798e5bd7a4ae78fdf303115bb764a070a010c"
+    },
+    {
+      "bytes": 5809,
+      "path": "Vendor/ZayitSearchPort/Rust/src/line_decoder.rs",
+      "sha256": "250e3646ba55f75a71f4696e65961ef8c90c80a1811edc04df7d08b8928dc8e6"
+    }
+  ],
+  "status": "SUPPORTED_COUNT_INFERENCE_NOT_ROW_IDENTITY_ENUMERATION"
+}

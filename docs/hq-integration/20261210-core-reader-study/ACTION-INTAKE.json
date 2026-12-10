@@ -1,0 +1,46 @@
+{
+  "schema": "otz.current-action-clean-publication-intake/1",
+  "at": "2026-12-10T17:18:40.530209+00:00",
+  "lastPublished": "e74e734f08ef5f8bb83acbf69c2c8afafbfe4035",
+  "retainedUnpublishedIntake": "261d1e16ea77a5a113e7d879ec8cea1b05d95ea2",
+  "retainedLocalRef": "refs/agent-inputs/core-actions-original-intake-261d1e16",
+  "originalActionObserved": "08cbc8a8e31c04308b8497c384ca08d587b96a14",
+  "identicalTreeCounterpart": "e979b96b1e245c77591c74414e1c0a2f055852d3",
+  "sourceTree": "fc4893a0cceb5daa5f49d43f36b26ec78afcdad3",
+  "publicationWithQADocs": "c6ab8d8838273c6238d79c71a8909a2b46a781ad",
+  "productAndTestFilesUnchangedFromObservedSource": true,
+  "merges": [
+    {
+      "input": "7b177e4bef0f18350350f956b8f1de85d11d5e26",
+      "head": "8d2e39e3066048e0b633ef02d6c2880513905c19"
+    },
+    {
+      "input": "c6ab8d8838273c6238d79c71a8909a2b46a781ad",
+      "head": "70960366a0ecd9b2a12382ad7218ff3aeab63b47"
+    }
+  ],
+  "independentReview": {
+    "path": "docs/hq-qa/20261210-group-b/ACTION-V42-INDEPENDENT-REVIEW.json",
+    "sha256": "8301b1ce5811bb943f065d22af2b01c9197a0d5be794498cb271011633777a74",
+    "status": "PASS_WITH_EXPLICIT_COMPONENT_AND_SOURCE_SCOPE"
+  },
+  "originalResultCounts": {
+    "resolverBaselinePass": 8,
+    "resolverBaselineFail": 2,
+    "resolverCandidatePass": 10,
+    "resolverCandidateFail": 0,
+    "selectedCorePass": 52,
+    "rawMembers": 436
+  },
+  "nativeTestsReexecutedByRoot": 0,
+  "fullDarwinInstaller": "NOT_RUN",
+  "fullNativeUI": "NOT_RUN",
+  "currentOccurrenceAdmission": "OPEN",
+  "preparationFailureRetained": {
+    "job": "job_61841784b003",
+    "phase": "Receipt generation after both successful merges",
+    "cause": "QA document excluded from sparse working tree; read original committed blob instead.",
+    "mergeReplayed": false
+  },
+  "reason": "Same product and original observed test source, ordinary publication messages. Original observations and original commit objects retained."
+}

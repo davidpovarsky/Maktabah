@@ -1,0 +1,22 @@
+{
+  "further_automatic_retries": false,
+  "independence": "Current Study encrypted custody success does not verify this older Quality Lab object",
+  "new_container_digest_observed": false,
+  "new_soak_runs": 0,
+  "observation": {
+    "bytes": 0,
+    "kind": "fresh immutable-object digest observation; not a historical archive hash",
+    "observed_at": "2026-12-10T16:30:29.897575+00:00",
+    "receipt_path": "/Users/m1/builds/otz-core-reader-study-04cf8e1a/qa-historical-archive-observation-1630/OBSERVATION.json",
+    "remote": "dev_archive_crypt:evidence/iTorah-Quality-Lab/conv-0d48488488a7441f8294a511fec3448d/components-24h-dec3.tar.gz",
+    "retry_reason": "Original current Study encrypted put/get subsequently succeeded at16:11UTC; one bounded same-account historical-object read",
+    "returncode": 1,
+    "started": "2026-12-10T16:30:29.171260+00:00",
+    "stderr": "2026/12/10 17:30:29 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/10 17:30:29 NOTICE: dev_archive_drive: This remote uses rclone's shared Google Drive client_id, which is being retired and will stop working during 2026. Create your own client_id to avoid interruption: https://rclone.org/drive/#making-your-own-client-id\n2026/12/10 17:30:29 CRITICAL: Failed to create file system for \"dev_archive_crypt:evidence/iTorah-Quality-Lab/conv-0d48488488a7441f8294a511fec3448d/components-24h-dec3.tar.gz\": failed to make remote \"dev_archive_drive:Development Archive\" to wrap: couldn't find root directory ID: googleapi: Error 403: Quota exceeded for quota metric 'Queries' and limit 'Previous quota: Requests per minute' of service 'drive.googleapis.com' for consumer 'project_number:202264815644'.\nDetails:\n[\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.ErrorInfo\",\n    \"domain\": \"googleapis.com\",\n    \"metadata\": {\n      \"consumer\": \"projects/202264815644\",\n      \"quota_limit\": \"defaultPerMinutePerProject\",\n      \"quota_limit_value\": \"840000\",\n      \"quota_location\": \"global\",\n      \"quota_metric\": \"drive.googleapis.com/default\",\n      \"quota_unit\": \"1/min/{project}\",\n      \"service\": \"drive.googleapis.com\"\n    },\n    \"reason\": \"RATE_LIMIT_EXCEEDED\"\n  },\n  {\n    \"@type\": \"type.googleapis.com/google.rpc.Help\",\n    \"links\": [\n      {\n        \"description\": \"Request a higher quota limit.\",\n        \"url\": \"https://cloud.google.com/docs/quotas/help/request_increase\"\n      }\n    ]\n  }\n]\n, rateLimitExceeded\n"
+  },
+  "original_accepted_evidence_preserved": true,
+  "restored_packet_verified": false,
+  "schema": 1,
+  "scope": "One bounded same-account object read after separately successful current Study archival roundtrip; no credential/trust/account/configuration change",
+  "status": "BLOCKED_HISTORICAL_OBJECT_READ_BY_EXISTING_SHARED_CLIENT_QUOTA"
+}

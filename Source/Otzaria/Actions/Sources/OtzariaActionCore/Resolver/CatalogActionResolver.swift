@@ -155,12 +155,15 @@ public actor CatalogActionResolver: ActionResolverPort, ActionCommentaryResolver
             for value in [entry.title] + entry.aliases {
                 let name = try normalizedName(value, field: "source")
                 let length = name.utf8.count
-                guard length >= longestName, normalized.hasPrefix(name + " ") else { continue }
+                let entireName = normalized == name
+                guard length >= longestName, entireName || normalized.hasPrefix(name + " ") else { continue }
                 if length > longestName {
                     longestName = length
                     sections.removeAll(keepingCapacity: true)
                 }
-                sections[entry.workRef] = String(normalized.dropFirst(name.count + 1))
+                // A whole source-owned title or alias still needs an actual
+                // canonical root TOC entry. Never manufacture a line-zero ref.
+                sections[entry.workRef] = entireName ? entry.title : String(normalized.dropFirst(name.count + 1))
             }
         }
         // Do not drop editions to reach a unique result or start unbounded

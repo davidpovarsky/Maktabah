@@ -1,0 +1,710 @@
+{
+  "at": "2026-12-10T17:28:30.316787+00:00",
+  "combined_91_case_suite_executed": false,
+  "components": [
+    {
+      "all_payload_hashes_and_sizes_match": true,
+      "archive": {
+        "bytes": 229277,
+        "sha256": "d12180486c0249c7bed5bc39248260a2dc3ea52edddf4eee4c62ff1ed9b63a99"
+      },
+      "component": "options40",
+      "current_generated_inputs": {
+        "CanonicalIdentity.swift": {
+          "bytes": 2945,
+          "exact_original_executed_candidate": true,
+          "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d"
+        },
+        "OriginalBindingControls.swift": {
+          "bytes": 7616,
+          "exact_original_executed_candidate": true,
+          "sha256": "1d41f69d39c77c9e04b092405ac6f8d101998abffb63104f6c09397c01d4622d"
+        },
+        "OriginalPreferences.swift": {
+          "bytes": 11604,
+          "exact_original_executed_candidate": true,
+          "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+        }
+      },
+      "exact_original_projection_block": {
+        "bytes": 1468,
+        "sha256": "b91a2487aadfca3c1224392b1bf5821fa36aae2140041111087157e8fa40ffc4"
+      },
+      "fixture": {
+        "bytes": 7005,
+        "sha256": "d3046842d1d737b00b2c8f287095581611a0b66e5e4e12e7da58bf658956dd56"
+      },
+      "manifest": {
+        "bytes": 6488,
+        "sha256": "7ca32dad6ab30fb655fb77bec6c0efd67e8b3d0420fa7055127d8c189851b39f"
+      },
+      "original_evidence": "ac6b1e2488fd0ebb927207b9c069aa8c228a2018",
+      "original_evidence_files_byte_equal": 7,
+      "original_pair": [
+        {
+          "assertions": 200,
+          "binary": {
+            "bytes": 356472,
+            "sha256": "f0af70d559c367b3abb773a5f91f8ea503eab3b7f39e9ab0f47909fd7033bd16"
+          },
+          "case_names": [
+            "columns.current",
+            "font.current",
+            "sync.current",
+            "width.current",
+            "columns.latest_preferences",
+            "font.latest_preferences",
+            "sync.latest_preferences",
+            "width.latest_preferences",
+            "columns.same_work_new_section",
+            "font.same_work_new_section",
+            "sync.same_work_new_section",
+            "width.same_work_new_section",
+            "columns.work_changed",
+            "font.work_changed",
+            "sync.work_changed",
+            "width.work_changed",
+            "columns.backend_changed",
+            "font.backend_changed",
+            "sync.backend_changed",
+            "width.backend_changed",
+            "columns.identity_removed",
+            "font.identity_removed",
+            "sync.identity_removed",
+            "width.identity_removed",
+            "columns.identity_appeared",
+            "font.identity_appeared",
+            "sync.identity_appeared",
+            "width.identity_appeared",
+            "columns.no_work_unchanged",
+            "font.no_work_unchanged",
+            "sync.no_work_unchanged",
+            "width.no_work_unchanged",
+            "columns.fresh_after_work_change",
+            "font.fresh_after_work_change",
+            "sync.fresh_after_work_change",
+            "width.fresh_after_work_change",
+            "columns.independent_reader",
+            "font.independent_reader",
+            "sync.independent_reader",
+            "width.independent_reader"
+          ],
+          "cases": 40,
+          "compile_command": [
+            "xcrun",
+            "swiftc",
+            "-parse-as-library",
+            "-swift-version",
+            "6",
+            "-strict-concurrency=complete",
+            "-warnings-as-errors",
+            "-module-cache-path",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-options-owner/ModuleCache",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-options-owner/baseline01/CanonicalIdentity.swift",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-options-owner/baseline01/OriginalPreferences.swift",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-options-owner/baseline01/OriginalBindingControls.swift",
+            "-o",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-options-owner/baseline01/StudyOptionsOwnerChecks"
+          ],
+          "failed": 16,
+          "generated_inputs": {
+            "CanonicalIdentity.swift": {
+              "bytes": 2945,
+              "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d"
+            },
+            "OriginalBindingControls.swift": {
+              "bytes": 7375,
+              "sha256": "7725607dd17e39721b2eed0f713da44e2ba063706d2116d86937db5c8657f142"
+            },
+            "OriginalPreferences.swift": {
+              "bytes": 11604,
+              "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+            }
+          },
+          "observed_binary_mode": "0o755",
+          "passed": 24,
+          "receipt": {
+            "bytes": 12934,
+            "sha256": "60e0ddeeeea939a21514f63670fd69a88b9687442e3254ae6f928e5d0a2e0269"
+          },
+          "run": "baseline01",
+          "source_receipt": {
+            "bytes": 2030,
+            "sha256": "a8d35937c015142e54a6011dc427468dab227581ca94a74ab4d21e48f2735625"
+          }
+        },
+        {
+          "assertions": 200,
+          "binary": {
+            "bytes": 372984,
+            "sha256": "7111451bd9d98165ee3c144560cfb0814369929c1ccb34c491e3fd37aa28e9ae"
+          },
+          "case_names": [
+            "columns.current",
+            "font.current",
+            "sync.current",
+            "width.current",
+            "columns.latest_preferences",
+            "font.latest_preferences",
+            "sync.latest_preferences",
+            "width.latest_preferences",
+            "columns.same_work_new_section",
+            "font.same_work_new_section",
+            "sync.same_work_new_section",
+            "width.same_work_new_section",
+            "columns.work_changed",
+            "font.work_changed",
+            "sync.work_changed",
+            "width.work_changed",
+            "columns.backend_changed",
+            "font.backend_changed",
+            "sync.backend_changed",
+            "width.backend_changed",
+            "columns.identity_removed",
+            "font.identity_removed",
+            "sync.identity_removed",
+            "width.identity_removed",
+            "columns.identity_appeared",
+            "font.identity_appeared",
+            "sync.identity_appeared",
+            "width.identity_appeared",
+            "columns.no_work_unchanged",
+            "font.no_work_unchanged",
+            "sync.no_work_unchanged",
+            "width.no_work_unchanged",
+            "columns.fresh_after_work_change",
+            "font.fresh_after_work_change",
+            "sync.fresh_after_work_change",
+            "width.fresh_after_work_change",
+            "columns.independent_reader",
+            "font.independent_reader",
+            "sync.independent_reader",
+            "width.independent_reader"
+          ],
+          "cases": 40,
+          "compile_command": [
+            "xcrun",
+            "swiftc",
+            "-parse-as-library",
+            "-swift-version",
+            "6",
+            "-strict-concurrency=complete",
+            "-warnings-as-errors",
+            "-module-cache-path",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-options-owner/ModuleCache",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-options-owner/candidate01/CanonicalIdentity.swift",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-options-owner/candidate01/OriginalPreferences.swift",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-options-owner/candidate01/OriginalBindingControls.swift",
+            "-o",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-options-owner/candidate01/StudyOptionsOwnerChecks"
+          ],
+          "failed": 0,
+          "generated_inputs": {
+            "CanonicalIdentity.swift": {
+              "bytes": 2945,
+              "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d"
+            },
+            "OriginalBindingControls.swift": {
+              "bytes": 7616,
+              "sha256": "1d41f69d39c77c9e04b092405ac6f8d101998abffb63104f6c09397c01d4622d"
+            },
+            "OriginalPreferences.swift": {
+              "bytes": 11604,
+              "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+            }
+          },
+          "observed_binary_mode": "0o755",
+          "passed": 40,
+          "receipt": {
+            "bytes": 9541,
+            "sha256": "f0b335c19bdd57132a1bb33a7a11e873ee23c43ed1cbe88a553803a277247151"
+          },
+          "run": "candidate01",
+          "source_receipt": {
+            "bytes": 2030,
+            "sha256": "798579ae94a94afbc5917db36128e7c46f337ade2987691208f6fbb2de606856"
+          }
+        }
+      ],
+      "original_setup_artifacts": [
+        "SETUP-MAC2.json"
+      ],
+      "original_source": "0be60e3c06d32f7ac1f23ca53d5e880b1e43452a",
+      "payload_files_verified": 39,
+      "projection_only_no_native_execution": true,
+      "runner": {
+        "bytes": 7134,
+        "sha256": "1bac544a06d2f9242228c76508faabb095a191084a489941ad989200f36a0a47"
+      }
+    },
+    {
+      "all_payload_hashes_and_sizes_match": true,
+      "archive": {
+        "bytes": 239455,
+        "sha256": "75b5701edc04862fca4153992185d1f8aea7eb0045649aae14892dfdef4cb68a"
+      },
+      "component": "mode28",
+      "current_generated_inputs": {
+        "CanonicalIdentity.swift": {
+          "bytes": 2945,
+          "exact_original_executed_candidate": true,
+          "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d"
+        },
+        "OriginalBindingControls.swift": {
+          "bytes": 7888,
+          "exact_original_executed_candidate": true,
+          "sha256": "074e02ae9e9d53e590f149ed6549574d0cc885cbaff39aae71d53d57af0fb186"
+        },
+        "OriginalPreferences.swift": {
+          "bytes": 11604,
+          "exact_original_executed_candidate": true,
+          "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+        }
+      },
+      "exact_original_projection_block": {
+        "bytes": 3104,
+        "sha256": "0e020fe7f9b0246e4f5224e33b3e3ad43597683810af0754890db0bf5f8969e7"
+      },
+      "fixture": {
+        "bytes": 6940,
+        "sha256": "66f521109898cd4e7f7d8eab26eb8c9612c60187db366dd2c44b26804ee2fb17"
+      },
+      "manifest": {
+        "bytes": 7600,
+        "sha256": "fb5ad7aa2ec6d41a0efe846c7367367c7dcb06599d838594fe8451febbcc0f9e"
+      },
+      "original_evidence": "e05b7c847898982da2f52603acc99d4512628000",
+      "original_evidence_files_byte_equal": 8,
+      "original_pair": [
+        {
+          "assertions": 140,
+          "binary": {
+            "bytes": 370184,
+            "sha256": "85a138bcf353011fcda47cd4fdb6f9578b22501d87d22e7dd3ddf33e031d222d"
+          },
+          "case_names": [
+            "menu.current",
+            "menu.latest_preferences",
+            "menu.same_work_new_section",
+            "menu.work_changed",
+            "menu.backend_changed",
+            "menu.identity_removed",
+            "menu.identity_appeared",
+            "menu.no_work_unchanged",
+            "menu.fresh_after_work_change",
+            "menu.independent_reader",
+            "menu.unavailable_mode",
+            "menu.unavailable_book",
+            "menu.already_selected",
+            "menu.stale_book_mode",
+            "picker.current",
+            "picker.latest_preferences",
+            "picker.same_work_new_section",
+            "picker.work_changed",
+            "picker.backend_changed",
+            "picker.identity_removed",
+            "picker.identity_appeared",
+            "picker.no_work_unchanged",
+            "picker.fresh_after_work_change",
+            "picker.independent_reader",
+            "picker.unavailable_mode",
+            "picker.unavailable_book",
+            "picker.already_selected",
+            "picker.stale_book_mode"
+          ],
+          "cases": 28,
+          "compile_command": [
+            "xcrun",
+            "swiftc",
+            "-parse-as-library",
+            "-swift-version",
+            "6",
+            "-strict-concurrency=complete",
+            "-warnings-as-errors",
+            "-module-cache-path",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-mode-owner/ModuleCache",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-mode-owner/baseline01/CanonicalIdentity.swift",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-mode-owner/baseline01/OriginalPreferences.swift",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-mode-owner/baseline01/OriginalBindingControls.swift",
+            "-o",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-mode-owner/baseline01/StudyModeOwnerChecks"
+          ],
+          "failed": 10,
+          "generated_inputs": {
+            "CanonicalIdentity.swift": {
+              "bytes": 2945,
+              "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d"
+            },
+            "OriginalBindingControls.swift": {
+              "bytes": 7471,
+              "sha256": "149b4c66ab5473bb016c373dc6635c174d53c7065143b8a4ed1ddfc9ed6b1597"
+            },
+            "OriginalPreferences.swift": {
+              "bytes": 11604,
+              "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+            }
+          },
+          "observed_binary_mode": "0o755",
+          "passed": 18,
+          "receipt": {
+            "bytes": 10025,
+            "sha256": "7014bc86f32067776be1a3258d1c501dd87afd606d0cc1e42a2244f47e961903"
+          },
+          "run": "baseline01",
+          "source_receipt": {
+            "bytes": 2515,
+            "sha256": "68c0cce1970198ebb7ff6d1a34a211aae5b69d7b3c20125c2133f10f6fce57ac"
+          }
+        },
+        {
+          "assertions": 140,
+          "binary": {
+            "bytes": 370312,
+            "sha256": "7f4f0942f2553ceccacc9101aa250df17be65ae375eee2a5bb6988be4b6e921f"
+          },
+          "case_names": [
+            "menu.current",
+            "menu.latest_preferences",
+            "menu.same_work_new_section",
+            "menu.work_changed",
+            "menu.backend_changed",
+            "menu.identity_removed",
+            "menu.identity_appeared",
+            "menu.no_work_unchanged",
+            "menu.fresh_after_work_change",
+            "menu.independent_reader",
+            "menu.unavailable_mode",
+            "menu.unavailable_book",
+            "menu.already_selected",
+            "menu.stale_book_mode",
+            "picker.current",
+            "picker.latest_preferences",
+            "picker.same_work_new_section",
+            "picker.work_changed",
+            "picker.backend_changed",
+            "picker.identity_removed",
+            "picker.identity_appeared",
+            "picker.no_work_unchanged",
+            "picker.fresh_after_work_change",
+            "picker.independent_reader",
+            "picker.unavailable_mode",
+            "picker.unavailable_book",
+            "picker.already_selected",
+            "picker.stale_book_mode"
+          ],
+          "cases": 28,
+          "compile_command": [
+            "xcrun",
+            "swiftc",
+            "-parse-as-library",
+            "-swift-version",
+            "6",
+            "-strict-concurrency=complete",
+            "-warnings-as-errors",
+            "-module-cache-path",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-mode-owner/ModuleCache",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-mode-owner/candidate01/CanonicalIdentity.swift",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-mode-owner/candidate01/OriginalPreferences.swift",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-mode-owner/candidate01/OriginalBindingControls.swift",
+            "-o",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-mode-owner/candidate01/StudyModeOwnerChecks"
+          ],
+          "failed": 0,
+          "generated_inputs": {
+            "CanonicalIdentity.swift": {
+              "bytes": 2945,
+              "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d"
+            },
+            "OriginalBindingControls.swift": {
+              "bytes": 7888,
+              "sha256": "074e02ae9e9d53e590f149ed6549574d0cc885cbaff39aae71d53d57af0fb186"
+            },
+            "OriginalPreferences.swift": {
+              "bytes": 11604,
+              "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+            }
+          },
+          "observed_binary_mode": "0o755",
+          "passed": 28,
+          "receipt": {
+            "bytes": 8065,
+            "sha256": "b8873f7b28e93a9661d8f6dfe33d824ae48ef3f3ea5b141c8fd5717f37e015ce"
+          },
+          "run": "candidate01",
+          "source_receipt": {
+            "bytes": 2516,
+            "sha256": "da15cd2618907a4ca038fb545812880b53d87cf1bbb2357e3f8855330441a602"
+          }
+        }
+      ],
+      "original_setup_artifacts": [
+        "ORCHESTRATION-ATTEMPTS.json",
+        "SETUP-MAC1.json",
+        "orchestration-parse-failure.stderr.log",
+        "setup-preserved-generic-fixtures/StudyOptionsOwnerControls.swift",
+        "setup-preserved-generic-fixtures/study_options_owner_controls.py"
+      ],
+      "original_source": "342f193c1a0d58ddd456dad9f42d4d369164fd9f",
+      "payload_files_verified": 46,
+      "projection_only_no_native_execution": true,
+      "runner": {
+        "bytes": 8940,
+        "sha256": "7ff61f760b13d4789d52668ab727fb891562355b1dac846e45281b51f57e0b7e"
+      }
+    },
+    {
+      "all_payload_hashes_and_sizes_match": true,
+      "archive": {
+        "bytes": 295059,
+        "sha256": "d29f6ec3f2882aa74fdb4b26907ecb5ddbc63809c78c223944c9a42dc184c2f3"
+      },
+      "component": "defaults23",
+      "current_generated_inputs": {
+        "CanonicalIdentity.swift": {
+          "bytes": 2945,
+          "exact_original_executed_candidate": true,
+          "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d"
+        },
+        "OriginalCallbackControls.swift": {
+          "bytes": 14243,
+          "exact_original_executed_candidate": true,
+          "sha256": "bdc9dea7f1e3059c8b8e2bb3bc646cc81b4d3f4c6ceaf833e527a7dd7f594798"
+        },
+        "OriginalPreferences.swift": {
+          "bytes": 11688,
+          "exact_original_executed_candidate": true,
+          "sha256": "2586e85a4c1ccca46f6a51f5a2bf9a08c4bfacb6891a20d51c3869d38acc1d7c"
+        }
+      },
+      "exact_original_projection_block": {
+        "bytes": 1846,
+        "sha256": "36fab609965465d7a53088845748895a4def061b222f9c479ebba87e697c39d6"
+      },
+      "fixture": {
+        "bytes": 13123,
+        "sha256": "1fa05e940975df2ef19d006f13439810fdbd85ca30f013403660c4ad18a0de1f"
+      },
+      "manifest": {
+        "bytes": 46256,
+        "sha256": "8243392eb0b1c65b9b8c75ca4604cb80c8bb474d7dfdf8708b56d48a09e1b63f"
+      },
+      "original_evidence": "ee25234e8c2b5617a4af98e13a19f00ceb6224df",
+      "original_evidence_files_byte_equal": 9,
+      "original_pair": [
+        {
+          "assertions": 128,
+          "binary": {
+            "bytes": 406048,
+            "sha256": "3e1ea2c4dc07c7cd1c43493f15ead1dc8af61ebdde6b2b6d4c43aefd720619e7"
+          },
+          "case_names": [
+            "global_current",
+            "global_latest_values",
+            "global_same_work_new_section",
+            "global_same_work_new_category",
+            "global_work_changed",
+            "global_backend_changed",
+            "global_identity_removed",
+            "global_identity_appeared",
+            "global_no_identity_unchanged",
+            "global_fresh_after_change",
+            "global_independent_reader",
+            "restore_current",
+            "restore_latest_values",
+            "restore_same_work_new_section",
+            "restore_same_work_new_category",
+            "restore_work_changed",
+            "restore_backend_changed",
+            "restore_identity_removed",
+            "restore_identity_appeared",
+            "restore_no_identity_unchanged",
+            "restore_fresh_after_change",
+            "restore_independent_reader",
+            "global_future_version_refused"
+          ],
+          "cases": 23,
+          "compile_command": [
+            "xcrun",
+            "swiftc",
+            "-parse-as-library",
+            "-swift-version",
+            "6",
+            "-strict-concurrency=complete",
+            "-warnings-as-errors",
+            "-module-cache-path",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-mode-owner/ModuleCache",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-remaining-defaults-owner/baseline01/CanonicalIdentity.swift",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-remaining-defaults-owner/baseline01/OriginalPreferences.swift",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-remaining-defaults-owner/baseline01/OriginalCallbackControls.swift",
+            "-o",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-remaining-defaults-owner/baseline01/StudyRemainingDefaultsOwnerChecks"
+          ],
+          "failed": 8,
+          "generated_inputs": {
+            "CanonicalIdentity.swift": {
+              "bytes": 2945,
+              "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d"
+            },
+            "OriginalCallbackControls.swift": {
+              "bytes": 13845,
+              "sha256": "2bb82afb5225bf44c12cab874cb9390566399532750815f85f97f635a32a9acb"
+            },
+            "OriginalPreferences.swift": {
+              "bytes": 11688,
+              "sha256": "2586e85a4c1ccca46f6a51f5a2bf9a08c4bfacb6891a20d51c3869d38acc1d7c"
+            }
+          },
+          "observed_binary_mode": "0o755",
+          "passed": 15,
+          "receipt": {
+            "bytes": 14167,
+            "sha256": "67039863e418bc7ac0a6b157f01e84da360b7c6a691958ec9834f5ddbafedd30"
+          },
+          "run": "baseline01",
+          "source_receipt": {
+            "bytes": 2136,
+            "sha256": "23181b6eeb3bdbf465f7353bf42616f78977cc631401fa78944df3356960cdbc"
+          }
+        },
+        {
+          "assertions": 128,
+          "binary": {
+            "bytes": 406144,
+            "sha256": "db5d4dfeb427b69df2dbc224a9af8574acb93990ba8358dd037765370c70b3f4"
+          },
+          "case_names": [
+            "global_current",
+            "global_latest_values",
+            "global_same_work_new_section",
+            "global_same_work_new_category",
+            "global_work_changed",
+            "global_backend_changed",
+            "global_identity_removed",
+            "global_identity_appeared",
+            "global_no_identity_unchanged",
+            "global_fresh_after_change",
+            "global_independent_reader",
+            "restore_current",
+            "restore_latest_values",
+            "restore_same_work_new_section",
+            "restore_same_work_new_category",
+            "restore_work_changed",
+            "restore_backend_changed",
+            "restore_identity_removed",
+            "restore_identity_appeared",
+            "restore_no_identity_unchanged",
+            "restore_fresh_after_change",
+            "restore_independent_reader",
+            "global_future_version_refused"
+          ],
+          "cases": 23,
+          "compile_command": [
+            "xcrun",
+            "swiftc",
+            "-parse-as-library",
+            "-swift-version",
+            "6",
+            "-strict-concurrency=complete",
+            "-warnings-as-errors",
+            "-module-cache-path",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-mode-owner/ModuleCache",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-remaining-defaults-owner/candidate01/CanonicalIdentity.swift",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-remaining-defaults-owner/candidate01/OriginalPreferences.swift",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-remaining-defaults-owner/candidate01/OriginalCallbackControls.swift",
+            "-o",
+            "/Users/m1/builds/otz-study-options-owner-05536079/build/study-remaining-defaults-owner/candidate01/StudyRemainingDefaultsOwnerChecks"
+          ],
+          "failed": 0,
+          "generated_inputs": {
+            "CanonicalIdentity.swift": {
+              "bytes": 2945,
+              "sha256": "1ca4d899f307e59d46b3aad96b723038630155d5c4beb5ba632f281a1e73680d"
+            },
+            "OriginalCallbackControls.swift": {
+              "bytes": 14243,
+              "sha256": "bdc9dea7f1e3059c8b8e2bb3bc646cc81b4d3f4c6ceaf833e527a7dd7f594798"
+            },
+            "OriginalPreferences.swift": {
+              "bytes": 11688,
+              "sha256": "2586e85a4c1ccca46f6a51f5a2bf9a08c4bfacb6891a20d51c3869d38acc1d7c"
+            }
+          },
+          "observed_binary_mode": "0o755",
+          "passed": 23,
+          "receipt": {
+            "bytes": 12799,
+            "sha256": "f9d642188bec401f3761d00199f6f03a443202cd6b494376baf1841a537ec728"
+          },
+          "run": "candidate01",
+          "source_receipt": {
+            "bytes": 2136,
+            "sha256": "7d9c5c73c429f5ba452aed72e90d37e5fafc3b718eb6254f443c92fcb41ec6f7"
+          }
+        }
+      ],
+      "original_setup_artifacts": [
+        "BASELINE-ORCHESTRATION.py",
+        "CANDIDATE-ORCHESTRATION.py"
+      ],
+      "original_source": "48ec587821fd933f1bff55ce5b93991ad807a7ef",
+      "payload_files_verified": 232,
+      "projection_only_no_native_execution": true,
+      "runner": {
+        "bytes": 9485,
+        "sha256": "2da451591f160e4280867369123ef5a32d769495e1f30cb82ff416c28bcdd0b5"
+      }
+    }
+  ],
+  "final_controls": {
+    "bytes": 10745,
+    "sha256": "2438664fe87a6838162cef56e519ea5480461ac35151d4dde0850deb46c7b679"
+  },
+  "final_file_equals_original48ec": true,
+  "frozen_intake": "7cd72fdfddbb31c7364bd157dc1f40a53c9f96b5",
+  "limits": [
+    "Options40 and Mode28 executed actual original Apple SwiftUI.Binding with explicit Reader publication/availability/setter receivers. The whole options view was not rendered.",
+    "Defaults23 executed original Foundation store and exact callbacks with one reversible shared-UserDefaults constructor seam into fresh case-owned suites. Reader publication, category and status presentation are explicit boundaries. Cold restart was not run.",
+    "Current compiler input reconstruction evaluates only the exact original projection block with an immutable byte reader. No original main, compiler, fixture binary or native test was executed.",
+    "40,28 and23 remain separate retained observations. Exact current compiler-input equivalence does not create a combined91-case application run.",
+    "The earlier book/category save callback guards remain exact. This review does not claim a new or requalified15-case runtime.",
+    "Actual iPad/iPhone rendering, multiwindow, persistence lifecycle, cold restart, Dynamic Type, VoiceOver and original full Study acceptance remain pending.",
+    "Original raw packets, binaries and failures are preserved. No new encrypted archival roundtrip is claimed."
+  ],
+  "models": {
+    "bytes": 32908,
+    "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+  },
+  "new_mac_jobs": 0,
+  "new_native_runs": 0,
+  "new_original_5500_runs": 0,
+  "preferences": {
+    "bytes": 11604,
+    "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+  },
+  "preserved_prior_book_category_callbacks": [
+    {
+      "anchor": "Button(text(\"For This Book\", \"לספר הזה\")) {",
+      "callback": {
+        "bytes": 752,
+        "sha256": "388a66b66b944eb1cd9d53cf1fd2664d5410bcd709e1de21e9fd405d9fe6ec67"
+      },
+      "verbatim_preserved": true
+    },
+    {
+      "anchor": "Button(text(\"Layout and Size for This Category\", \"פריסה וגודל לקטגוריה הזאת\")) {",
+      "callback": {
+        "bytes": 968,
+        "sha256": "b58f8953e76f612fac2a83231d68829f280d3226cfe801ff1ea7bb63ad2ce6db"
+      },
+      "verbatim_preserved": true
+    }
+  ],
+  "review_script": {
+    "bytes": 11541,
+    "sha256": "16442f0b8108b2eb55e1a05a29b36cfd3f284f7dec865ab3b67f14ea156f62c6"
+  },
+  "reviewer": "independent QA /root/performance_native_qa",
+  "schema": 1,
+  "status": "PASS_EXACT_ORIGINAL_INTAKE_AND_SEPARATE_COMPONENT_INPUT_EQUIVALENCE",
+  "total_raw_payload_files_verified": 317
+}

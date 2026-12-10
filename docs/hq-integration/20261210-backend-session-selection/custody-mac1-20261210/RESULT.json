@@ -1,0 +1,52 @@
+{
+  "started_at": 1796923538.452329,
+  "owned_root": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody",
+  "source_host": "development-server",
+  "source_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/backend-selection-controls-20261210/backend-selection-e90a2b97-original-pair.tar.gz",
+  "expected_sha256": "4618d57c96e819d2236cc16c5119faa3aae852f59208c609bfc8ba2defa5c41f",
+  "expected_bytes": 1746273,
+  "reserved_bytes": 10485760,
+  "initial_free_bytes": 12392148992,
+  "helper_sha256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "commands": [
+    {
+      "label": "ssh-pull",
+      "argv": [
+        "scp",
+        "-q",
+        "-o",
+        "BatchMode=yes",
+        "-o",
+        "StrictHostKeyChecking=yes",
+        "development-server:/mnt/development/projects/otz-core-reader-study-04cf8e1a/backend-selection-controls-20261210/backend-selection-e90a2b97-original-pair.tar.gz",
+        "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/backend-selection-e90a2b97-original-pair.tar.gz"
+      ],
+      "returncode": 0,
+      "started_at": 1796923538.4527318,
+      "finished_at": 1796923575.227703
+    },
+    {
+      "label": "encrypted-put",
+      "argv": [
+        "python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "put",
+        "--category",
+        "evidence",
+        "--subpath",
+        "Otzaria/backend-session-selection-e90a2b97-20261210/backend-selection-e90a2b97-original-pair.tar.gz",
+        "--source",
+        "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/backend-selection-e90a2b97-original-pair.tar.gz"
+      ],
+      "returncode": 2,
+      "started_at": 1796923575.230009,
+      "finished_at": 1796923578.3934872
+    }
+  ],
+  "remote": "dev_archive_crypt:evidence/Otzaria/backend-session-selection-e90a2b97-20261210/backend-selection-e90a2b97-original-pair.tar.gz",
+  "native_builds": 0,
+  "status": "INCOMPLETE",
+  "error": "CalledProcessError: Command '['python3', '/Users/m1/.local/bin/archive-object.py', 'put', '--category', 'evidence', '--subpath', 'Otzaria/backend-session-selection-e90a2b97-20261210/backend-selection-e90a2b97-original-pair.tar.gz', '--source', '/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/backend-selection-e90a2b97-original-pair.tar.gz']' returned non-zero exit status 2.",
+  "finished_at": 1796923578.394006,
+  "final_free_bytes": 12398796800
+}

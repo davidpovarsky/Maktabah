@@ -1,0 +1,70 @@
+{
+  "started_at": 1796923902.3755,
+  "source": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/backend-selection-e90a2b97-original-pair.tar.gz",
+  "bytes": 1746273,
+  "sha256": "4618d57c96e819d2236cc16c5119faa3aae852f59208c609bfc8ba2defa5c41f",
+  "remote": "dev_archive_crypt:evidence/Otzaria/backend-session-selection-e90a2b97-20261210/backend-selection-e90a2b97-original-pair.tar.gz",
+  "restore": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/verified-restore02/backend-selection-e90a2b97-original-pair.tar.gz",
+  "previous_attempt": "../RESULT.json",
+  "corrected_subpath": "directory only; helper appends source basename",
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "put",
+        "--category",
+        "evidence",
+        "--subpath",
+        "Otzaria/backend-session-selection-e90a2b97-20261210",
+        "--source",
+        "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/backend-selection-e90a2b97-original-pair.tar.gz"
+      ],
+      "returncode": 0,
+      "started_at": 1796923902.375508,
+      "finished_at": 1796923911.6318421
+    },
+    {
+      "argv": [
+        "python3",
+        "/Users/m1/.local/bin/archive-object.py",
+        "get",
+        "--remote",
+        "dev_archive_crypt:evidence/Otzaria/backend-session-selection-e90a2b97-20261210/backend-selection-e90a2b97-original-pair.tar.gz",
+        "--sha256",
+        "4618d57c96e819d2236cc16c5119faa3aae852f59208c609bfc8ba2defa5c41f",
+        "--dest",
+        "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/verified-restore02/backend-selection-e90a2b97-original-pair.tar.gz"
+      ],
+      "returncode": 0,
+      "started_at": 1796923911.6323469,
+      "finished_at": 1796923915.567509
+    }
+  ],
+  "native_builds": 0,
+  "status": "VERIFIED_ENCRYPTED_ROUNDTRIP",
+  "put": {
+    "schema": 1,
+    "at": "2026-12-10T17:31:51.615786+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_OFFLOAD_OK",
+    "source": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/backend-selection-e90a2b97-original-pair.tar.gz",
+    "remote": "dev_archive_crypt:evidence/Otzaria/backend-session-selection-e90a2b97-20261210/backend-selection-e90a2b97-original-pair.tar.gz",
+    "bytes": 1746273,
+    "sha256": "4618d57c96e819d2236cc16c5119faa3aae852f59208c609bfc8ba2defa5c41f",
+    "local_deleted": false
+  },
+  "get": {
+    "schema": 1,
+    "at": "2026-12-10T17:31:55.552557+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "status": "VERIFIED_RESTORE_OK",
+    "remote": "dev_archive_crypt:evidence/Otzaria/backend-session-selection-e90a2b97-20261210/backend-selection-e90a2b97-original-pair.tar.gz",
+    "destination": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/verified-restore02/backend-selection-e90a2b97-original-pair.tar.gz",
+    "bytes": 1746273,
+    "sha256": "4618d57c96e819d2236cc16c5119faa3aae852f59208c609bfc8ba2defa5c41f"
+  },
+  "source_inode": 144027353,
+  "restore_inode": 144029330,
+  "finished_at": 1796923915.569741
+}

@@ -1,0 +1,459 @@
+{
+  "all_listed_descendants_reachable": true,
+  "at": "2026-12-10T16:26:30.287523+00:00",
+  "authoritative_native_matrix": {
+    "bytes": 39142,
+    "sha256": "70c916654341859350d9df1e7ef3dfb2fbdbdb1ac10919ffb1dc94d066670350"
+  },
+  "counts": {
+    "closedThisRun": 1,
+    "completedBeforeRun": 4,
+    "directGroupB": 37,
+    "open": 68,
+    "unique": 73,
+    "userBatchB": 5
+  },
+  "explicit_user_task_ids_verified": [
+    "1219602829298459",
+    "1219602829324283",
+    "1219602829324347",
+    "1219602987688812",
+    "1219602987688876",
+    "1219603004720303",
+    "1219613602997169",
+    "1219613651433098",
+    "1219613714504405",
+    "1219613714507780",
+    "1219614268854015",
+    "1219614315863536",
+    "1219614472017979",
+    "1219674938327411",
+    "1219682272017128",
+    "1219702107643331",
+    "1219848601160933",
+    "1219849919983208",
+    "1219850068707719",
+    "1219850124442105",
+    "1219873565492748",
+    "1220036734107652",
+    "1220036884173010",
+    "1220103384037482",
+    "1220120627071765",
+    "1220120889353811",
+    "1220539465608963",
+    "1220539610434045",
+    "1220539630830553",
+    "1220539645638524",
+    "1220546245946205",
+    "1220976317117303",
+    "1220992695126280",
+    "1220992695303228",
+    "1220992695308913",
+    "1220992695308985",
+    "1220996275793778",
+    "1220996275816768",
+    "1220996275816832",
+    "1220997612372794",
+    "1220997612376235",
+    "1220997612378852",
+    "1221095503518781",
+    "1221095598383535",
+    "1221097401313307"
+  ],
+  "handoff": {
+    "bytes": 9789,
+    "path": "docs/hq-integration/20261210-core-reader-study/HANDOFF.md",
+    "sha256": "2de29a29b2147a2d0aa88fc744be8a80b4d63588dbbdabb3abec8253e6abdbb0"
+  },
+  "independent_original_qa_snapshot": {
+    "bytes": 18327,
+    "records": [
+      {
+        "current_completed": false,
+        "gid": "1221095503518781",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1221095598383535",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1219613602997169",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1219613651433098",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1219850124442105",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1219850068707719",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1219849919983208",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1219873565492748",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1219848601160933",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1221095599107490",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1221095715507944",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1221095720466739",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1221095673623390",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1221095715386985",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1221095420633853",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1221095976698929",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1221096062949204",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1221095875884198",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1221095987764198",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1221095987996458",
+        "name_parent_children_match": true,
+        "original_completed": false
+      },
+      {
+        "current_completed": false,
+        "gid": "1221095987595250",
+        "name_parent_children_match": true,
+        "original_completed": false
+      }
+    ],
+    "sha256": "9c7c219c8793ffdd5535f8639a77175e2521533e7069614c031d4efd92838749"
+  },
+  "initial_matrix": {
+    "bytes": 45275,
+    "path": "docs/hq-integration/20261210-core-reader-study/TASK-MATRIX.json",
+    "sha256": "0940b3d6a176b217563a5f65e62d96a9262d3e680df7c8fb04f6757834da57c1"
+  },
+  "initial_reviewed_root": "71c31f4b49de07cadbafe2d5bec2723be4a9fb13",
+  "limits": [
+    "Frozen original task metadata; no full live Asana re-fetch and no claim all 73 records were independently refetched",
+    "All 45 explicit user task IDs and transitive listed descendants covered; independent original metadata joined for 21 assigned QA records",
+    "68 open records remain open; current component evidence does not qualify UI/device/performance/full-app acceptance",
+    "Original 136 UI, 2 release prototype oracles, dedicated Study22 and separate embedded observer remain required",
+    "13 overlapping Pad selector names require their original 13-inch route; no automatic 136+6 equivalence",
+    "Physical devices, actual multiple OS windows, long soaks, accessibility and performance remain separately open"
+  ],
+  "listed_parent_child_edges": [
+    [
+      "1219602987688876",
+      "1220992695126280"
+    ],
+    [
+      "1220036734107652",
+      "1220036734132868"
+    ],
+    [
+      "1220036734107652",
+      "1220037028795002"
+    ],
+    [
+      "1220036734107652",
+      "1220036777923344"
+    ],
+    [
+      "1220036734107652",
+      "1220036883843537"
+    ],
+    [
+      "1220103384037482",
+      "1220103384074498"
+    ],
+    [
+      "1220103384037482",
+      "1220103384074402"
+    ],
+    [
+      "1220103384037482",
+      "1220103384074338"
+    ],
+    [
+      "1220103384037482",
+      "1220103384074274"
+    ],
+    [
+      "1220103384037482",
+      "1220084480574492"
+    ],
+    [
+      "1220103384037482",
+      "1220107239748221"
+    ],
+    [
+      "1220103384037482",
+      "1220084480575114"
+    ],
+    [
+      "1220103384037482",
+      "1220084529541947"
+    ],
+    [
+      "1220539630830553",
+      "1220539610434045"
+    ],
+    [
+      "1220539630830553",
+      "1220539465608963"
+    ],
+    [
+      "1220539630830553",
+      "1220539645638524"
+    ],
+    [
+      "1221095503518781",
+      "1221095599107490"
+    ],
+    [
+      "1221095503518781",
+      "1221095715507944"
+    ],
+    [
+      "1221095503518781",
+      "1221095720466739"
+    ],
+    [
+      "1221095503518781",
+      "1221095673623390"
+    ],
+    [
+      "1221095503518781",
+      "1221095715386985"
+    ],
+    [
+      "1221095503518781",
+      "1221095420633853"
+    ],
+    [
+      "1221095598383535",
+      "1221095976698929"
+    ],
+    [
+      "1221095598383535",
+      "1221096062949204"
+    ],
+    [
+      "1221095598383535",
+      "1221095875884198"
+    ],
+    [
+      "1221095598383535",
+      "1221095987764198"
+    ],
+    [
+      "1221095598383535",
+      "1221095987996458"
+    ],
+    [
+      "1221095598383535",
+      "1221095987595250"
+    ],
+    [
+      "1220992695126280",
+      "1220976317117367"
+    ],
+    [
+      "1220992695126280",
+      "1220996275816832"
+    ],
+    [
+      "1220992695126280",
+      "1221000454108441"
+    ],
+    [
+      "1220992695126280",
+      "1220976317117303"
+    ],
+    [
+      "1220992695126280",
+      "1220997612372794"
+    ],
+    [
+      "1220992695126280",
+      "1220994933148545"
+    ],
+    [
+      "1220992695126280",
+      "1220992695308913"
+    ],
+    [
+      "1220992695126280",
+      "1220992695303228"
+    ],
+    [
+      "1220992695126280",
+      "1220992695308985"
+    ],
+    [
+      "1220992695126280",
+      "1220976317117239"
+    ],
+    [
+      "1220992695126280",
+      "1220996275816768"
+    ],
+    [
+      "1220992695126280",
+      "1220996275793778"
+    ],
+    [
+      "1220992695126280",
+      "1220997612378852"
+    ],
+    [
+      "1220992695126280",
+      "1220997612376235"
+    ],
+    [
+      "1221095715507944",
+      "1221097401313307"
+    ]
+  ],
+  "matrix": {
+    "bytes": 54239,
+    "path": "docs/hq-integration/20261210-core-reader-study/TASK-MATRIX.json",
+    "sha256": "2cc7bac1398a12a41a48fe77c89a96ef9d6e10f293c2079541a41be00b9f55bd"
+  },
+  "native_prepared_source_joins": [
+    {
+      "bytes": 19775,
+      "path": "Maktabah-iOSUITests/Sidebar11201AcceptanceTests.swift",
+      "sha256": "f34fcdda9abd7e8fded43d02c8105655298d201dc34a3d5bb7ce4e2007527be8"
+    },
+    {
+      "bytes": 28792,
+      "path": "Maktabah-iOSUITests/SystemMenuBarAcceptanceTests.swift",
+      "sha256": "d8a0e01280a416772f155912491bf289430364c3e89952954c8a829df8ae708c"
+    },
+    {
+      "bytes": 137427,
+      "path": "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift",
+      "sha256": "e817e5064f9d63962a195d717f14dca81ba1c07d73515f15d0dbf3c94933814c"
+    }
+  ],
+  "native_requirement_summary": {
+    "additionalOriginalOracles": 2,
+    "fullOriginalRequirementMatrix": "docs/hq-qa/20261210-group-b/NATIVE-ACCEPTANCE-MATRIX.json",
+    "nameOverlapsNotAutomaticReuse": 16,
+    "noFullApplicationPassClaim": true,
+    "originalManifestCount": 136,
+    "originalStudySelectors": 22,
+    "overlappingIPadStudySelectorsPreviouslyOn11Inch": 13,
+    "physicalDevice": "PENDING_ACTUAL_ACCESS_AND_QUALIFIED_BETA",
+    "requiredStudyIPadRoute": "Original13inch",
+    "separateStudyEmbeddedObserver": "StudyLayoutEmbeddedOracleTests/testOriginalEmbeddedTextAndRelationshipsOracle",
+    "userVisualAxes": [
+      "iPad and iPhone",
+      "Hebrew and English",
+      "RTL and LTR",
+      "Light and Dark",
+      "Dynamic Type",
+      "Multiple windows",
+      "Split View"
+    ],
+    "voiceOverAndHID": "Preserve original VoiceOver/accessibility, actual HID acknowledgement, selector/device/provider/oracle requirements from the linked full matrix; no component substitute"
+  },
+  "native_ui_source_changes_since_recovered_base": [],
+  "new_closure_scope": "Original deinit lifetime defect; root original completion observation retained, no new Asana read in this audit",
+  "new_product_runs": 0,
+  "only_new_task_closure": "1221097401313307",
+  "previous_completions_retained": [
+    "1220036734132868",
+    "1220103384074402",
+    "1220976317117367",
+    "1221000454108441"
+  ],
+  "reviewed_root": "a3e6e89f7f8de386e1944ef0c8ad33ff9294ac9d",
+  "root_precision_findings_resolved": [
+    {
+      "finding": "Separate Study embedded observer omitted from summary count",
+      "resolution": "Explicit observer and authoritative native matrix link, VoiceOver/HID retained"
+    },
+    {
+      "finding": "Blanket no Mac allocation wording",
+      "resolution": "Original approved Bootstrap18 micro-slot acknowledged; full-app/simulator/release remain unallocated"
+    },
+    {
+      "finding": "BATCH-B and render product owner conflated with independent QA",
+      "resolution": "Product implementation and independent evidence reviewer now explicit"
+    }
+  ],
+  "schema": 1,
+  "status": "PASS_FROZEN_INVENTORY_AND_ACCEPTANCE_SCOPE_NO_PRODUCT_GATE_CLOSURE"
+}

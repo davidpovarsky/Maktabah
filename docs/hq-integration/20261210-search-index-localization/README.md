@@ -1,0 +1,5 @@
+# Search index update guidance localization
+
+One English/Hebrew entry supplies the action text used by the existing Zayit validator error path in `5a32b3cdbec82f2e66fea3199e9c984f3306d232`. It tells the reader to download the latest index or import an updated package. The 822 existing catalogue entries are unchanged, including their original bytes; removing the exact recorded insertion restores the original file byte-for-byte. Only this shared catalogue entry is changed in product source.
+
+`VALIDATION.json` retains the exact source hashes, source-language and two translations, and caller-key join. `INSERTION.txt` preserves the bounded insertion. The first verification attempt used a character offset to slice UTF-8 bytes and is preserved separately; the corrected byte-offset check inspected the same unchanged product bytes. No extra tests or native build were run for this copy-only edit; native error presentation and live language switching remain part of the original application acceptance.

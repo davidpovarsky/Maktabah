@@ -1,0 +1,167 @@
+import Foundation
+
+// Only deterministic UI/provider/session-output receivers below are fixtures.
+// The adapter, coordinator, snapshots, session DTO, book model and codecs are original.
+enum FixtureEnvironment {
+    static let root = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true)
+    static let backendSnapshots = root.appendingPathComponent("BackendSessions", isDirectory: true)
+    @MainActor static let defaults: UserDefaults = {
+        let name = "otz.backend-selection." + root.lastPathComponent
+        let value = UserDefaults(suiteName: name)!
+        value.removePersistentDomain(forName: name)
+        return value
+    }()
+    @MainActor static func clearDefaults() {
+        defaults.removePersistentDomain(forName: "otz.backend-selection." + root.lastPathComponent)
+    }
+}
+
+struct FixtureLogger {
+    func warning(_ message: String) { print("ORIGINAL_WARNING " + message) }
+    func error(_ message: String) { print("ORIGINAL_ERROR " + message) }
+}
+enum Logger { static let app = FixtureLogger() }
+struct AlertMessage { let title: String; let message: String }
+
+// Search-mode/UI state receivers; no renderer, selected range application or text loading.
+enum SearchMode: Int { case fixtureDefault = 0 }
+struct FixtureReaderState {
+    var currentID: Int?
+    var currentLocator: TextLocator?
+    var currentPage: Int?
+    var currentPart: Int?
+    var scrollPosition: CGPoint?
+    var selectedRange: NSRange?
+    var expandedNodeIDs: [Int] = []
+    var sidebarScrollPosition: CGPoint?
+    var isSidebarCollapsed = false
+    var studyLayout: LibraryStudyLayoutPreferences?
+}
+@MainActor final class ReaderViewModel {
+    let currentBook: BooksData
+    var readerState = FixtureReaderState()
+    var recordHistory = true
+    var needsScrollRestore = false
+    var searchText = ""
+    var searchMode: SearchMode?
+    var nearDistance = 5
+    var highlightTerms: [String] = []
+    var selectedTextVersion: LibraryTextVersionSelection?
+    var selectedTOCStructure: ReaderTOCStructureSelection?
+    var currentID: Int?
+    var currentContentId = 0
+    var currentLocator: TextLocator?
+    var currentDestination: LibraryReaderDestination?
+    var currentPage: Int?
+    var currentPart: Int?
+    var fetchScrollPosition: (() -> CGPoint?)?
+    var fetchSelectedRange: (() -> NSRange?)?
+    private(set) var saveCalls = 0
+    private(set) var closeCalls = 0
+    private(set) var clearHighlightCalls = 0
+    private(set) var loadCalls = 0
+    private(set) var tocCalls = 0
+    init(book: BooksData) { currentBook = book }
+    func applyTextVersion(_ intent: LibraryTextVersionIntent) {
+        selectedTextVersion = intent.resolved(preserving: selectedTextVersion)
+    }
+    func restoreTOCStructureSelection(_ selection: ReaderTOCStructureSelection?) {
+        selectedTOCStructure = selection
+    }
+    func saveCurrentState() { saveCalls += 1 }
+    func closeReaderInspector() { closeCalls += 1 }
+    func clearSearchHighlight() { clearHighlightCalls += 1 }
+    func loadBackendContent(_ locator: TextLocator) { currentLocator = locator; loadCalls += 1 }
+    func loadInitialContent(initialContentId: Int?) {
+        currentID = initialContentId
+        currentContentId = initialContentId ?? 0
+        loadCalls += 1
+    }
+    func loadTOC(book: BooksData) {
+        precondition(book === currentBook)
+        tocCalls += 1
+    }
+}
+@MainActor final class FixtureSearchSession {
+    private(set) var backendChangeCalls = 0
+    func handleBackendChanged() { backendChangeCalls += 1 }
+}
+@MainActor final class iOSReaderSessionManager {
+    static let shared = iOSReaderSessionManager()
+    private(set) var published: [iOSReaderSession] = []
+    func saveSessionImmediately(_ session: iOSReaderSession) { published.append(session) }
+    func scheduleSaveSession(_ session: iOSReaderSession) {
+        preconditionFailure("Unexpected debounced session output")
+    }
+}
+// Actual provider transport/catalog resolution is outside this component.
+// It supplies real original BooksData values and fails on the requested late book.
+@MainActor final class DefaultTargetBackendBookResolver {
+    static let shared = DefaultTargetBackendBookResolver()
+    var books: [BackendID: [Int: BooksData]] = [:]
+    var failBookID: Int?
+    private(set) var requestedIDs: [Int] = []
+    func resolveBook(id: Int, backendLocator: String?, title: String?, in backend: BackendID) throws -> BooksData {
+        requestedIDs.append(id)
+        guard id != failBookID, let book = books[backend]?[id],
+              book.backendLocator?.backend == backend,
+              book.backendLocator?.workKey == backendLocator else {
+            throw BackendTransitionError.unresolvableBook(bookId: id, title: title ?? "", locator: backendLocator)
+        }
+        return book
+    }
+}
+enum MaktabahBackendAdapter {
+    @MainActor static func loadLibraryIfNeeded() async throws -> Int { 0 }
+}
+
+@MainActor final class iOSNavigationManager: BackendSwitchParticipant {
+__READER_TAB__
+    var openTabs: [ReaderTab] = []
+    var activeTabId: UUID?
+__ACTIVE_TAB__
+    var currentMode: AppMode = .viewer
+    var selectedBook: BooksData?
+    var selectedContentId: Int?
+    var showingTabsList = false
+    var alertMessage: AlertMessage?
+    var isRestoringSession = false
+    private var isSwitchingBackend = false
+    private var stagedTransition: PreparedBackendTransition?
+    private var lastKnownBackendID = BackendCoordinator.shared.activeBackendID
+    let unifiedSearchSession = FixtureSearchSession()
+    private(set) var clearedPendingCalls = 0
+    init() { BackendCoordinator.shared.addSwitchParticipant(self) }
+    func clearPendingBookIntegration() { clearedPendingCalls += 1 }
+    var observedTabs: [iOSReaderTabSession] { createTabSessions(from: openTabs) }
+    var observedSwitching: Bool { isSwitchingBackend }
+    var observedStaged: PreparedBackendTransition? { stagedTransition }
+__METHODS__
+}
+
+enum FixtureFailure: Error { case requested }
+@MainActor final class FixtureParticipant: BackendSwitchParticipant {
+    enum Action { case succeed, fail, cancel }
+    let action: Action
+    private(set) var prepareCalls = 0
+    private(set) var abortCalls = 0
+    private(set) var publishCalls = 0
+    init(_ action: Action) { self.action = action }
+    func prepareTransitionAsync(from currentBackend: BackendID, to targetBackend: BackendID,
+                                token: UInt64) async throws -> PreparedBackendTransition? {
+        prepareCalls += 1
+        switch action {
+        case .succeed: return nil
+        case .fail: throw FixtureFailure.requested
+        case .cancel:
+            withUnsafeCurrentTask { $0?.cancel() }
+            return nil
+        }
+    }
+    func publishTransition(to targetBackend: BackendID, transition: PreparedBackendTransition?) {
+        publishCalls += 1
+    }
+    func abortTransition(from currentBackend: BackendID, to targetBackend: BackendID, error: Error) {
+        abortCalls += 1
+    }
+}

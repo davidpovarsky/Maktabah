@@ -1,0 +1,36 @@
+{
+  "schema": "otz.study-source-restoration-intake/1",
+  "at": "2026-12-10T17:35:18.645559+00:00",
+  "base": "f2d19c93442d5f5eceae1a8c015d5d9524265ed3",
+  "merges": [
+    {
+      "input": "d158f493042dd2145d7d5efbd0a7c5fc4ca310bd",
+      "head": "6f9954033528129f9987adf6670430d387a32193"
+    },
+    {
+      "input": "7cd72fdfddbb31c7364bd157dc1f40a53c9f96b5",
+      "head": "c7966a2204be3550be1feb04bc4c27c7e1a437ac"
+    }
+  ],
+  "productFile": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift",
+  "productSHA256": "2438664fe87a6838162cef56e519ea5480461ac35151d4dde0850deb46c7b679",
+  "originalProductCommits": [
+    "0be60e3c06d32f7ac1f23ca53d5e880b1e43452a",
+    "342f193c1a0d58ddd456dad9f42d4d369164fd9f",
+    "48ec587821fd933f1bff55ce5b93991ad807a7ef"
+  ],
+  "independentReportSHA256": "2c4d89420b62125efd6bbe027548497c66914257cd230d55ed78dc1ba9eaf9e3",
+  "originalPayloadsVerified": 317,
+  "originalGeneratedCompilerInputsExact": 9,
+  "qualifiedOriginalComponentCases": [
+    40,
+    28,
+    23
+  ],
+  "newNativeRuns": 0,
+  "combined91Run": false,
+  "fullViewRendering": false,
+  "fullNativeAcceptance": false,
+  "physicalDevice": false,
+  "priorBookCategorySaveGuards": "PRESERVED_EXACTLY"
+}

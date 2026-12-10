@@ -908,6 +908,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
 
     func prepareTransition(from currentBackend: BackendID, to targetBackend: BackendID, token: UInt64) throws -> PreparedBackendTransition? {
         let resolver = DefaultTargetBackendBookResolver.shared
+        var incomingSession: iOSReaderSession?
         let transition = try BackendNavigationAdapter.shared.prepareTransition(
             outgoingBackend: currentBackend,
             outgoingSession: { [weak self] in
@@ -991,7 +992,12 @@ class iOSNavigationManager: BackendSwitchParticipant {
                         retainedBook: resolvedBook
                     ))
                 }
+                incomingSession = sanitized
                 return staged
+            },
+            incomingSelection: {
+                (activeTabId: incomingSession?.activeTabId,
+                 modeRaw: incomingSession.map { String($0.selectedTabModeRaw) })
             },
             token: token
         )
@@ -1018,6 +1024,9 @@ class iOSNavigationManager: BackendSwitchParticipant {
 
     func publishTransition(to targetBackend: BackendID, transition: PreparedBackendTransition?) {
         let activeTransition = transition ?? self.stagedTransition
+        let restoredMode = activeTransition?.targetModeRaw.map { raw in
+            Int(raw).flatMap(AppMode.init(rawValue:)) ?? .viewer
+        }
 
         if let activeTransition, !activeTransition.isCleanDestination, !activeTransition.stagedTabs.isEmpty {
             // Priority B1 & B2: Atomically prepare all tabs from pre-resolved retained books
@@ -1078,6 +1087,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
             clearPendingBookIntegration()
             alertMessage = nil
             unifiedSearchSession.handleBackendChanged()
+            if let restoredMode { currentMode = restoredMode }
             lastKnownBackendID = targetBackend
             BackendNavigationAdapter.shared.commitTransition(incomingBackend: targetBackend)
 
@@ -1102,6 +1112,7 @@ class iOSNavigationManager: BackendSwitchParticipant {
             clearPendingBookIntegration()
             alertMessage = nil
             unifiedSearchSession.handleBackendChanged()
+            if let restoredMode { currentMode = restoredMode }
             lastKnownBackendID = targetBackend
             BackendNavigationAdapter.shared.commitTransition(incomingBackend: targetBackend)
 

@@ -1,0 +1,274 @@
+[
+  {
+    "gid": "1220036734107652",
+    "name": "[PLANNED][P1][UX][iPad Reader] איחוד עץ הספרים ותוכן העניינים לסיידבאר דו־מסכי (Craft-style)",
+    "completed": false,
+    "parent": null,
+    "subtasks": [
+      {
+        "gid": "1220036734132868",
+        "name": "[איתן | ARCH][MAIN_SESSION] ownership וחיבור Sidebar חדש בשכבת ChavrusaText"
+      },
+      {
+        "gid": "1220037028795002",
+        "name": "[רוני | QA][MAIN_SESSION] XCTest/XCUITest + אימות פיזי למעבר סיידבאר דו־מסכי"
+      },
+      {
+        "gid": "1220036777923344",
+        "name": "[נועם | DEV][MAIN_SESSION] לחבר פעולות TOC/Reader/Inspector ולשמר state"
+      },
+      {
+        "gid": "1220036883843537",
+        "name": "[מיה | UX][נועם | DEV][MAIN_SESSION] סיידבאר אחד עם Library/TOC, swipe ושתי נקודות"
+      }
+    ],
+    "comments_returned": 2,
+    "modified_at": "2026-11-26T17:35:09.058Z"
+  },
+  {
+    "gid": "1220036884173010",
+    "name": "[PLANNED][P1][UX] אוצריא — Safari Toolbar וחיפוש ספרייה מתרחב עם CommandPalette + Gelatin Motion-Only",
+    "completed": false,
+    "parent": null,
+    "subtasks": [],
+    "comments_returned": 35,
+    "modified_at": "2026-12-04T13:27:28.924Z"
+  },
+  {
+    "gid": "1220103384037482",
+    "name": "[PLANNED][P1][UX][MAIN_SESSION] אוצריא — פרופילי לימוד, קבוצות כרטיסיות ו־DuckDuckGo Tab Strip",
+    "completed": false,
+    "parent": null,
+    "subtasks": [
+      {
+        "gid": "1220103384074498",
+        "name": "[נועם | DEV][MAIN_SESSION] DuckDuckGo Browser TabsBar — רכיב ספרים פתוחים מתואם לאוצריא"
+      },
+      {
+        "gid": "1220103384074402",
+        "name": "[איתן | ARCH][MAIN_SESSION] מודל פרופיל/קבוצה/טאב, Session migration ו-ownership"
+      },
+      {
+        "gid": "1220103384074338",
+        "name": "[דנה | SEC][תומר | INT][MAIN_SESSION] רישיונות, APIs ציבוריים, provenance ו-feature flag"
+      },
+      {
+        "gid": "1220103384074274",
+        "name": "[נועם | DEV][MAIN_SESSION] StudyGroupsOverview: Grid כל הטאבים + בורר קבוצות ScrollableTabBar"
+      },
+      {
+        "gid": "1220084480574492",
+        "name": "[מיה | UX][נועם | DEV][MAIN_SESSION] תפריטי קבוצות ופרופילים, יצירה/שינוי שם/העברה/מחיקה"
+      },
+      {
+        "gid": "1220107239748221",
+        "name": "[רוני | QA][MAIN_SESSION] XCTest/XCUITest + iPad פיזי — פרופילים/קבוצות/טאבים"
+      },
+      {
+        "gid": "1220084480575114",
+        "name": "[מיה | UX][MAIN_SESSION] אפיון מדויק של ארבעת המסכים ו-Toolbar iPad לפי Safari"
+      },
+      {
+        "gid": "1220084529541947",
+        "name": "[נועם | DEV][MAIN_SESSION] חיבור Reader, TOC/Sidebar, CommandPalette, Backends ו-per-window state"
+      }
+    ],
+    "comments_returned": 22,
+    "modified_at": "2026-12-04T05:17:10.979Z"
+  },
+  {
+    "gid": "1220120627071765",
+    "name": "[P1][OTZARIA-READER] סליידר ניווט לא יציג רמת פסקה ללא בחירה מפורשת",
+    "completed": false,
+    "parent": null,
+    "subtasks": [],
+    "comments_returned": 0,
+    "modified_at": "2026-11-15T00:35:45.183Z"
+  },
+  {
+    "gid": "1220120889353811",
+    "name": "[P1][READER-SEARCH] היסטוריית חיפוש רק בטאב החיפוש הראשי, לא בחיפוש מתוך ספר",
+    "completed": false,
+    "parent": null,
+    "subtasks": [],
+    "comments_returned": 0,
+    "modified_at": "2026-11-20T06:03:33.025Z"
+  },
+  {
+    "gid": "1219702107643331",
+    "name": "[P1][READER-HEADER][נועם/מיה] לוודא שם ספר קנוני במקום מספר ניווט בקורא — בדיקת iPad",
+    "completed": false,
+    "parent": null,
+    "subtasks": [],
+    "comments_returned": 0,
+    "modified_at": "2026-10-25T06:38:28.006Z"
+  },
+  {
+    "gid": "1220036734132868",
+    "name": "[איתן | ARCH][MAIN_SESSION] ownership וחיבור Sidebar חדש בשכבת ChavrusaText",
+    "completed": true,
+    "parent": {
+      "gid": "1220036734107652",
+      "name": "[PLANNED][P1][UX][iPad Reader] איחוד עץ הספרים ותוכן העניינים לסיידבאר דו־מסכי (Craft-style)",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_returned": 0,
+    "modified_at": "2026-11-20T10:13:59.892Z"
+  },
+  {
+    "gid": "1220037028795002",
+    "name": "[רוני | QA][MAIN_SESSION] XCTest/XCUITest + אימות פיזי למעבר סיידבאר דו־מסכי",
+    "completed": false,
+    "parent": {
+      "gid": "1220036734107652",
+      "name": "[PLANNED][P1][UX][iPad Reader] איחוד עץ הספרים ותוכן העניינים לסיידבאר דו־מסכי (Craft-style)",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_returned": 0,
+    "modified_at": "2026-11-20T06:03:33.047Z"
+  },
+  {
+    "gid": "1220036777923344",
+    "name": "[נועם | DEV][MAIN_SESSION] לחבר פעולות TOC/Reader/Inspector ולשמר state",
+    "completed": false,
+    "parent": {
+      "gid": "1220036734107652",
+      "name": "[PLANNED][P1][UX][iPad Reader] איחוד עץ הספרים ותוכן העניינים לסיידבאר דו־מסכי (Craft-style)",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_returned": 6,
+    "modified_at": "2026-11-20T06:05:39.831Z"
+  },
+  {
+    "gid": "1220036883843537",
+    "name": "[מיה | UX][נועם | DEV][MAIN_SESSION] סיידבאר אחד עם Library/TOC, swipe ושתי נקודות",
+    "completed": false,
+    "parent": {
+      "gid": "1220036734107652",
+      "name": "[PLANNED][P1][UX][iPad Reader] איחוד עץ הספרים ותוכן העניינים לסיידבאר דו־מסכי (Craft-style)",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_returned": 0,
+    "modified_at": "2026-11-15T13:04:18.199Z"
+  },
+  {
+    "gid": "1220103384074498",
+    "name": "[נועם | DEV][MAIN_SESSION] DuckDuckGo Browser TabsBar — רכיב ספרים פתוחים מתואם לאוצריא",
+    "completed": false,
+    "parent": {
+      "gid": "1220103384037482",
+      "name": "[PLANNED][P1][UX][MAIN_SESSION] אוצריא — פרופילי לימוד, קבוצות כרטיסיות ו־DuckDuckGo Tab Strip",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_returned": 1,
+    "modified_at": "2026-12-03T20:56:10.458Z"
+  },
+  {
+    "gid": "1220103384074402",
+    "name": "[איתן | ARCH][MAIN_SESSION] מודל פרופיל/קבוצה/טאב, Session migration ו-ownership",
+    "completed": true,
+    "parent": {
+      "gid": "1220103384037482",
+      "name": "[PLANNED][P1][UX][MAIN_SESSION] אוצריא — פרופילי לימוד, קבוצות כרטיסיות ו־DuckDuckGo Tab Strip",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_returned": 0,
+    "modified_at": "2026-11-20T10:13:59.826Z"
+  },
+  {
+    "gid": "1220103384074338",
+    "name": "[דנה | SEC][תומר | INT][MAIN_SESSION] רישיונות, APIs ציבוריים, provenance ו-feature flag",
+    "completed": false,
+    "parent": {
+      "gid": "1220103384037482",
+      "name": "[PLANNED][P1][UX][MAIN_SESSION] אוצריא — פרופילי לימוד, קבוצות כרטיסיות ו־DuckDuckGo Tab Strip",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_returned": 1,
+    "modified_at": "2026-11-20T09:37:06.875Z"
+  },
+  {
+    "gid": "1220103384074274",
+    "name": "[נועם | DEV][MAIN_SESSION] StudyGroupsOverview: Grid כל הטאבים + בורר קבוצות ScrollableTabBar",
+    "completed": false,
+    "parent": {
+      "gid": "1220103384037482",
+      "name": "[PLANNED][P1][UX][MAIN_SESSION] אוצריא — פרופילי לימוד, קבוצות כרטיסיות ו־DuckDuckGo Tab Strip",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_returned": 1,
+    "modified_at": "2026-11-20T08:42:51.231Z"
+  },
+  {
+    "gid": "1220084480574492",
+    "name": "[מיה | UX][נועם | DEV][MAIN_SESSION] תפריטי קבוצות ופרופילים, יצירה/שינוי שם/העברה/מחיקה",
+    "completed": false,
+    "parent": {
+      "gid": "1220103384037482",
+      "name": "[PLANNED][P1][UX][MAIN_SESSION] אוצריא — פרופילי לימוד, קבוצות כרטיסיות ו־DuckDuckGo Tab Strip",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_returned": 0,
+    "modified_at": "2026-11-20T00:23:45.191Z"
+  },
+  {
+    "gid": "1220107239748221",
+    "name": "[רוני | QA][MAIN_SESSION] XCTest/XCUITest + iPad פיזי — פרופילים/קבוצות/טאבים",
+    "completed": false,
+    "parent": {
+      "gid": "1220103384037482",
+      "name": "[PLANNED][P1][UX][MAIN_SESSION] אוצריא — פרופילי לימוד, קבוצות כרטיסיות ו־DuckDuckGo Tab Strip",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_returned": 22,
+    "modified_at": "2026-12-03T20:56:50.894Z"
+  },
+  {
+    "gid": "1220084480575114",
+    "name": "[מיה | UX][MAIN_SESSION] אפיון מדויק של ארבעת המסכים ו-Toolbar iPad לפי Safari",
+    "completed": false,
+    "parent": {
+      "gid": "1220103384037482",
+      "name": "[PLANNED][P1][UX][MAIN_SESSION] אוצריא — פרופילי לימוד, קבוצות כרטיסיות ו־DuckDuckGo Tab Strip",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_returned": 0,
+    "modified_at": "2026-11-02T10:47:21.494Z"
+  },
+  {
+    "gid": "1220084529541947",
+    "name": "[נועם | DEV][MAIN_SESSION] חיבור Reader, TOC/Sidebar, CommandPalette, Backends ו-per-window state",
+    "completed": false,
+    "parent": {
+      "gid": "1220103384037482",
+      "name": "[PLANNED][P1][UX][MAIN_SESSION] אוצריא — פרופילי לימוד, קבוצות כרטיסיות ו־DuckDuckGo Tab Strip",
+      "resource_type": "task",
+      "resource_subtype": "default_task"
+    },
+    "subtasks": [],
+    "comments_returned": 2,
+    "modified_at": "2026-11-20T12:33:11.295Z"
+  }
+]

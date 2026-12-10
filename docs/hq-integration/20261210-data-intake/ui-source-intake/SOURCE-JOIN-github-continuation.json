@@ -1,0 +1,72 @@
+[
+  {
+    "path": "Source/ChavrusaText/StudyWorkspace/UI/DocumentTabsHost.swift",
+    "accepted_ref": "949ad5addedcffbe8f559be71644dc9ad77524d5",
+    "accepted_blob": "7d91adab3b80f803b913c36c2548c622ef1cb849",
+    "bytes": 4675,
+    "accepted_sha256": "2443688dd883496e8103e63aad1e12aea0f8a2c51ed84078a173d48e5d9eec3b",
+    "whole_file_exact": true
+  },
+  {
+    "path": "Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabsBarViewController.swift",
+    "accepted_ref": "949ad5addedcffbe8f559be71644dc9ad77524d5",
+    "accepted_blob": "06c3a660c4d74caa3e1a43060eda5f81fa6df769",
+    "bytes": 35521,
+    "accepted_sha256": "7eed999ac28819b586d06e13b143d7192bc596fbe803217c04fdd75e50d136c6",
+    "whole_file_exact": true
+  },
+  {
+    "path": "Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabsBarCell.swift",
+    "accepted_ref": "949ad5addedcffbe8f559be71644dc9ad77524d5",
+    "accepted_blob": "3b456b29b0b25c3a1637b6974dd3ec0cb46bc337",
+    "bytes": 20411,
+    "accepted_sha256": "40e8dd084ac1ad52dac99f1a3b702354d695336073b2ff2281d3245caa0799b6",
+    "whole_file_exact": true
+  },
+  {
+    "path": "Source/Features/Search/iOS/SearchComponents.swift",
+    "accepted_ref": "3086d10ddfd24edad470535495fc101284a0b38c",
+    "accepted_blob": "8e18d27ce9395acd700da328574f6a70cc842d80",
+    "bytes": 37290,
+    "accepted_sha256": "5794722c91e6b3b11dd1f803f89526b70a886682da99d1f0e3fe1643b8b8b41b",
+    "whole_file_exact": false,
+    "diff_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-ui-intake-audit-20261210/diffs/3086d10ddfd24edad470535495fc101284a0b38c-SearchComponents.swift.diff",
+    "diff": "--- accepted\n+++ current\n@@ -158,6 +158,7 @@\n \n             if viewModel.searchMode == .near {\n                 TextField(\"10\", value: $viewModel.nearDistance, format: .number)\n+                    .accessibilityIdentifier(\"book-search-near-distance\")\n                     .focused($isDistanceFocused)\n                     .keyboardType(.numberPad)\n                     .multilineTextAlignment(.center)\n@@ -630,7 +631,7 @@\n                     }\n                 }\n \n-                if !viewModel.results.isEmpty && canSaveResults {\n+                if !viewModel.results.isEmpty && canSaveResults && onSaveResults != nil {\n                     Button(action: { onSaveResults?() }) {\n                         Label(\"Save Results\", systemImage: \"pencil.line\")\n                     }\n"
+  },
+  {
+    "path": "Source/Features/Reader/iOS/Toolbar/iOSBookSearchView.swift",
+    "accepted_ref": "3086d10ddfd24edad470535495fc101284a0b38c",
+    "accepted_blob": "e934ec3df44fe008d9d4eee42ce8474b88208c60",
+    "bytes": 5580,
+    "accepted_sha256": "e0824c0aaa4ab90272b2fa23ab43afc840ca597376645a3b80a31832e501d839",
+    "whole_file_exact": false,
+    "diff_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-ui-intake-audit-20261210/diffs/3086d10ddfd24edad470535495fc101284a0b38c-iOSBookSearchView.swift.diff",
+    "diff": "--- accepted\n+++ current\n@@ -60,17 +60,22 @@\n                 ftsMigrationBanner()\n             }\n             .safeAreaInset(edge: .bottom, spacing: 0) {\n-                SearchProgressView(\n-                    viewModel: viewModel,\n-                    showIntegrationState: false\n-                )\n-            }\n-            .overlay(alignment: .bottom) {\n-                SearchHistoryOverlay(\n-                    viewModel: viewModel,\n-                    showsGlobalHistory: false,\n-                    isVisible: .constant(nil)\n-                )\n+                VStack(spacing: 0) {\n+                    SearchProgressView(\n+                        viewModel: viewModel,\n+                        showIntegrationState: false\n+                    )\n+                    // These are the original book-search controls. Their\n+                    // lifetime belongs to this presented search view, not the\n+                    // search field's focus: tapping Near can resign that field\n+                    // before its distance editor becomes first responder.\n+                    // An inset also reserves space in the original result list.\n+                    SearchHistoryOverlay(\n+                        viewModel: viewModel,\n+                        showsGlobalHistory: false,\n+                        isVisible: .constant(true)\n+                    )\n+                }\n             }\n         }\n         .searchable(\n"
+  },
+  {
+    "path": "Source/UI/iOS/Views/iPadLayout.swift",
+    "accepted_ref": "455e5afa4d221c810bb0a4e1fde1a208f3a16b7d",
+    "accepted_blob": "a962cb7c9ec3ac0a55bde7185086cc997e539c49",
+    "bytes": 15606,
+    "accepted_sha256": "a1ac28d4ef5a08a2e6d9a7acb6f99a9f69e70d58aa05540532f0739b24c43fb4",
+    "whole_file_exact": false
+  },
+  {
+    "path": "Source/UI/iOS/Views/iPadLayout.swift",
+    "accepted_ref": "7ae0460850744de668104ce1116e38974fd490d3",
+    "accepted_blob": "c8dfca5f276c595974048001876b16ec08c7657a",
+    "bytes": 24340,
+    "accepted_sha256": "e22b6668a3a8c2c821405634b20c53d4359039f9bbc8f519a34937cdc913844b",
+    "whole_file_exact": true
+  },
+  {
+    "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift",
+    "accepted_ref": "3612f66ea008ad3d501f3a5b4e528492b99a9913",
+    "accepted_blob": "2a7d8ccf2a67b46d12c903129ef3fc0398521432",
+    "bytes": 21660,
+    "accepted_sha256": "ea50b43a349cc44e5f69331677a42ccc5cbd2361dc0061b8b0fe36e80b79a665",
+    "whole_file_exact": false,
+    "diff_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-ui-intake-audit-20261210/diffs/3612f66ea008ad3d501f3a5b4e528492b99a9913-CommandPaletteView.swift.diff",
+    "diff": "--- accepted\n+++ current\n@@ -113,6 +113,9 @@\n         .onChange(of: commands) { _, _ in\n             selection.update(rows: makeRows(), keepingSelection: true)\n         }\n+        .onChange(of: recents.ids) { _, _ in\n+            selection.update(rows: makeRows(), keepingSelection: true)\n+        }\n         #if os(macOS)\n         .onExitCommand { if isActive { onDismiss() } }\n         #endif\n"
+  }
+]
