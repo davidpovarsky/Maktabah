@@ -1,0 +1,87 @@
+{
+  "originalJobs": [
+    {
+      "duration_s": 0.58,
+      "exit_code": 1,
+      "finished_at": "2026-12-10T18:17:02.150191+00:00",
+      "jobId": "job_349a320a6924",
+      "returnedOutputBytes": 2077,
+      "returnedOutputSHA256": "658cfa13d149a24dfb6ab142505fee0ddc0a83a8ede0bc477d31c647ebd1416b",
+      "started_at": "2026-12-10T18:17:01.574360+00:00",
+      "status": "failed"
+    },
+    {
+      "duration_s": 60.23,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T18:33:09.410878+00:00",
+      "jobId": "job_72b0de8fc52b",
+      "returnedOutputBytes": 4067,
+      "returnedOutputSHA256": "6f74093944cdd06108225d453b275a4c90ddbb577346ebdc6e7691ea20a4b075",
+      "started_at": "2026-12-10T18:32:09.185404+00:00",
+      "status": "succeeded"
+    },
+    {
+      "duration_s": 0.37,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T18:36:46.393529+00:00",
+      "jobId": "job_d043af9f9cb3",
+      "returnedOutputBytes": 2228,
+      "returnedOutputSHA256": "77480b720277616ee21da4c3d2e9b7cd1a503d3c5142576564288a34c882c044",
+      "started_at": "2026-12-10T18:36:46.028314+00:00",
+      "status": "succeeded"
+    },
+    {
+      "duration_s": 20.05,
+      "exit_code": 1,
+      "finished_at": "2026-12-10T18:38:41.122716+00:00",
+      "jobId": "job_a71bf65ea1ce",
+      "returnedOutputBytes": 978,
+      "returnedOutputSHA256": "f857352841348a48a64814a6cfb110f2db208d20b4d74d942e0beb753c5f3d24",
+      "started_at": "2026-12-10T18:38:21.071677+00:00",
+      "status": "failed"
+    },
+    {
+      "duration_s": 19.36,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T18:47:25.849154+00:00",
+      "jobId": "job_b8b96595b636",
+      "returnedOutputBytes": 5246,
+      "returnedOutputSHA256": "151d5415af4927649fdc73b0d13322c2d6b1db14328fd256da10f8885c2d09ae",
+      "started_at": "2026-12-10T18:47:06.484986+00:00",
+      "status": "succeeded"
+    },
+    {
+      "duration_s": 22.22,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T18:53:40.329854+00:00",
+      "jobId": "job_d9227ffba6d0",
+      "returnedOutputBytes": 5052,
+      "returnedOutputSHA256": "51ae9c7756cf1564ec0be9c9e239e5a57150d6261928262dedd51944b5a626a7",
+      "started_at": "2026-12-10T18:53:18.112907+00:00",
+      "status": "succeeded"
+    },
+    {
+      "duration_s": 0.56,
+      "exit_code": 1,
+      "finished_at": "2026-12-10T18:52:17.689055+00:00",
+      "jobId": "job_b1b5d2fbf010",
+      "returnedOutputBytes": 380,
+      "returnedOutputSHA256": "4626362edeab23f7c949f925057051e4dc7ee0d9699851dc77a698bac82536d7",
+      "started_at": "2026-12-10T18:52:17.127452+00:00",
+      "status": "failed"
+    },
+    {
+      "duration_s": 0.66,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T18:54:04.723358+00:00",
+      "jobId": "job_22fbecc56494",
+      "returnedOutputBytes": 4138,
+      "returnedOutputSHA256": "d7837787fcb77a87a553c3196c6046ea02c22cf4c0e163c2e24715efc243fa82",
+      "started_at": "2026-12-10T18:54:04.064944+00:00",
+      "status": "succeeded"
+    }
+  ],
+  "readOnly": true,
+  "transientReadErrors": "The first notification reads for the two live-source jobs returned internal error; one bounded read retry succeeded for each. No task rerun.",
+  "utc": "2026-12-10T19:07:16.806966+00:00"
+}

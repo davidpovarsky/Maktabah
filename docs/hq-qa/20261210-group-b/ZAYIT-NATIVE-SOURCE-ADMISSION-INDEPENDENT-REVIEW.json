@@ -1,0 +1,1571 @@
+{
+  "cancellation": [
+    {
+      "commands": [
+        {
+          "argv": [
+            "cc",
+            "-O2",
+            "-std=c11",
+            "-c",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/inputs/ZayitNativeCreateObserver.c",
+            "-o",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/observer.o"
+          ],
+          "exit": 0,
+          "label": "compile-observation-boundary",
+          "seconds": 0.11531538201961666,
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+            "-parse-as-library",
+            "-O",
+            "-swift-version",
+            "6",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/inputs/ZayitSearchModels.swift",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/inputs/ZayitSearchEngineBridge.swift",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/inputs/ZayitSearchRepository.swift",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/inputs/ZayitNativeCancellationAcceptance.swift",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/observer.o",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/libmaktabah_zayit_search.a",
+            "-Xlinker",
+            "--wrap=mzayit_engine_create",
+            "-Xlinker",
+            "--wrap=mzayit_engine_destroy",
+            "-Xlinker",
+            "-lpthread",
+            "-Xlinker",
+            "-ldl",
+            "-Xlinker",
+            "-lm",
+            "-o",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/original-native-cancellation"
+          ],
+          "exit": 0,
+          "label": "compile-whole-original-swift",
+          "seconds": 7.491921728011221,
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "taskset",
+            "-c",
+            "2",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/original-native-cancellation",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/PATHS.json",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/RUNTIME.json"
+          ],
+          "exit": -4,
+          "label": "original-native-cancellation",
+          "seconds": 5.184395384043455,
+          "stderrSHA256": "29ad49fa6c6565c0ac53a68a6e36f5aaf6899846ccd6163a7f6f59612822f566",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "derived": {},
+      "inputs": {
+        "bytes": 2391,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/INPUTS.json",
+        "sha256": "0d43d20226eeb9049f573cd9e79ab57051f675ff5e2f670e792b67592eabd186"
+      },
+      "isolatedFixture": {
+        "bytes": 2700,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/ISOLATED-FIXTURE.json",
+        "sha256": "caf820836aeccf13c90dfa9cf3fb632b097b4e04392cf3ce8123569d11fc54fe"
+      },
+      "isolatedFixtureDescription": {
+        "adaptation": "Only sparse zero trailer added for a measurable real native hash interval; SQLite quick_check=ok and the same2 original real text rows. Index source hash and size reflect these actual test bytes. No production database opened or changed.",
+        "allocatedBytes": 2580480,
+        "base": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/actual-v42-two-rows.db",
+        "baseSHA256": "9f017e5784c47abcd703cf6e97a795146724fe1a19191252b00f6accf6995c28",
+        "databaseSHA256": "66a4ca7c29942644fcc4abd04588627c7edd40403ab0aee0123b531adad57133",
+        "logicalBytes": 536870912,
+        "metadataAfter": {
+          "books_indexed": 2,
+          "builder_commit": "33f6f451455accd433ee4210a90254da5738fac3",
+          "builder_version": "0.2.0",
+          "chunks_created": 2,
+          "created_unix_seconds": 1796925002,
+          "database_compressed_asset_sha256": "9f017e5784c47abcd703cf6e97a795146724fe1a19191252b00f6accf6995c28",
+          "database_release_tag": "isolated-two-real-v42-source-rows",
+          "database_sha256": "66a4ca7c29942644fcc4abd04588627c7edd40403ab0aee0123b531adad57133",
+          "format": "maktabah-zayit-search-tantivy",
+          "index_bytes": 10018,
+          "index_documents": 4,
+          "lines_indexed": 2,
+          "manifest_schema_version": 1,
+          "oversized_lines_split": 0,
+          "schema_version": 3,
+          "source_db_modified_unix_seconds": 0,
+          "source_db_size": 536870912,
+          "stable_book_identity": "book.filePath",
+          "stable_book_identity_fallback": "book:<numeric-id> (only when filePath is absent/empty)",
+          "tantivy_version": "0.22",
+          "title_documents": 2,
+          "zayit_upstream_commit": "c53ea7b1a034c206f6c96c86188941c64b69ad2a"
+        },
+        "metadataBefore": {
+          "books_indexed": 2,
+          "builder_commit": "33f6f451455accd433ee4210a90254da5738fac3",
+          "builder_version": "0.2.0",
+          "chunks_created": 2,
+          "created_unix_seconds": 1796925002,
+          "database_compressed_asset_sha256": "9f017e5784c47abcd703cf6e97a795146724fe1a19191252b00f6accf6995c28",
+          "database_release_tag": "isolated-two-real-v42-source-rows",
+          "database_sha256": "9f017e5784c47abcd703cf6e97a795146724fe1a19191252b00f6accf6995c28",
+          "format": "maktabah-zayit-search-tantivy",
+          "index_bytes": 10018,
+          "index_documents": 4,
+          "lines_indexed": 2,
+          "manifest_schema_version": 1,
+          "oversized_lines_split": 0,
+          "schema_version": 3,
+          "source_db_modified_unix_seconds": 0,
+          "source_db_size": 2580480,
+          "stable_book_identity": "book.filePath",
+          "stable_book_identity_fallback": "book:<numeric-id> (only when filePath is absent/empty)",
+          "tantivy_version": "0.22",
+          "title_documents": 2,
+          "zayit_upstream_commit": "c53ea7b1a034c206f6c96c86188941c64b69ad2a"
+        }
+      },
+      "name": "cancellation-01",
+      "result": {
+        "bytes": 4394,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/RESULT.json",
+        "sha256": "aa95fbd48808ec34fef9b79a21ab09ffd6d47d8be0e6db3f4b21f26ce2e4f936"
+      },
+      "runtime": {
+        "bytes": 1990,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/RUNTIME.json",
+        "sha256": "e1d7ea48e8caed93cda2ee1d52108eb4984d1aea6b58a142c0af6eb2009565a9"
+      },
+      "runtimeValue": {
+        "cancelAfterNS": 867406440168441,
+        "cancelBeforeNS": 867406440167922,
+        "checks": [
+          {
+            "name": "pre-cancelled original actor returns cancellation",
+            "passed": true
+          },
+          {
+            "name": "pre-cancellation never enters original native factory",
+            "passed": true
+          },
+          {
+            "name": "pre-cancellation leaves repository unconfigured",
+            "passed": true
+          },
+          {
+            "name": "MainActor advances while original native factory is running",
+            "passed": false
+          },
+          {
+            "name": "cancellation occurs inside the observed original native call",
+            "passed": false
+          },
+          {
+            "name": "original actor discards cancelled configuration",
+            "passed": false
+          },
+          {
+            "name": "cancelled native handle is destroyed",
+            "passed": false
+          },
+          {
+            "name": "cancelled configuration is not published",
+            "passed": false
+          },
+          {
+            "name": "next uncancelled original configuration succeeds",
+            "passed": true
+          },
+          {
+            "name": "original native search still retrieves both real source rows",
+            "passed": true
+          },
+          {
+            "name": "pre-cancelled replacement reports cancellation",
+            "passed": true
+          },
+          {
+            "name": "pre-cancelled replacement preserves usable original handle",
+            "passed": true
+          },
+          {
+            "name": "all created original handles are closed",
+            "passed": true
+          }
+        ],
+        "failed": 5,
+        "firstNativeDurationNS": 3858842205,
+        "nativeCreates": 2,
+        "nativeDestroys": 2,
+        "nativeEndNS": 867406439753470,
+        "nativeStartNS": 867402580911265,
+        "observationBoundary": "Linker wrappers forward every original native call unchanged; timestamps and counts only.",
+        "passed": 8,
+        "scope": "Whole original Swift actor/bridge/DTO plus actual corrected Rust native library. Isolated sparse-padded two-real-row source; no production database or Apple UI.",
+        "status": "FAIL",
+        "warmNativeDurationNS": 8494454
+      },
+      "sourceJoins": [
+        {
+          "bytes": 5361,
+          "copy": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/inputs/ZayitSearchModels.swift",
+          "originalGitInputAndClosedCopyEqual": true,
+          "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9",
+          "source": "Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift"
+        },
+        {
+          "bytes": 3028,
+          "copy": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/inputs/ZayitSearchEngineBridge.swift",
+          "originalGitInputAndClosedCopyEqual": true,
+          "sha256": "47d644af4d52e28aaa51995bbe72245a3a01c9cd4711abdf0738b63261891c1f",
+          "source": "Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift"
+        },
+        {
+          "bytes": 2318,
+          "copy": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/inputs/ZayitSearchRepository.swift",
+          "originalGitInputAndClosedCopyEqual": true,
+          "sha256": "3d1906a6310a6cfd6316e471df36a1cfe2a350f4e7791b3d940284741c553e0c",
+          "source": "Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift"
+        },
+        {
+          "bytes": 5897,
+          "copy": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/inputs/ZayitNativeCancellationAcceptance.swift",
+          "originalGitInputAndClosedCopyEqual": true,
+          "sha256": "268ea309adbbb80f61cd6e6941ddb98de1406dccf5d812b8a952dcc75084f0ca",
+          "source": "Tests/HQ/search/ZayitNativeCancellationAcceptance.swift"
+        },
+        {
+          "bytes": 1570,
+          "copy": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-01/inputs/ZayitNativeCreateObserver.c",
+          "originalGitInputAndClosedCopyEqual": true,
+          "sha256": "e979f9800fe105b850866cab7c5a268670ff0d0664eb18dfc920b57d12f61158",
+          "source": "Tests/HQ/search/ZayitNativeCreateObserver.c"
+        }
+      ]
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "cc",
+            "-O2",
+            "-std=c11",
+            "-c",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/inputs/ZayitNativeCreateObserver.c",
+            "-o",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/observer.o"
+          ],
+          "exit": 0,
+          "label": "compile-observation-boundary",
+          "seconds": 0.2155525980051607,
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+            "-parse-as-library",
+            "-O",
+            "-swift-version",
+            "6",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/inputs/ZayitSearchModels.swift",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/inputs/ZayitSearchEngineBridge.swift",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/inputs/ZayitSearchRepository.swift",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/inputs/ZayitNativeCancellationAcceptance.swift",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/observer.o",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/libmaktabah_zayit_search.a",
+            "-Xlinker",
+            "--wrap=mzayit_engine_create",
+            "-Xlinker",
+            "--wrap=mzayit_engine_destroy",
+            "-Xlinker",
+            "-lpthread",
+            "-Xlinker",
+            "-ldl",
+            "-Xlinker",
+            "-lm",
+            "-o",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/original-native-cancellation"
+          ],
+          "exit": 0,
+          "label": "compile-whole-original-swift",
+          "seconds": 7.141302909003571,
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "taskset",
+            "-c",
+            "1,2",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/original-native-cancellation",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/PATHS.json",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/RUNTIME.json"
+          ],
+          "exit": 0,
+          "label": "original-native-cancellation",
+          "seconds": 3.9284028200199828,
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "5346689553d8dca66ca13602264fb561732bae78af61e093ae147cca46a5c016"
+        }
+      ],
+      "derived": {},
+      "inputs": {
+        "bytes": 2391,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/INPUTS.json",
+        "sha256": "0b06efd2c482f34871427ce6c950c930ff7ac74199a164a57dad3cc45fa35b86"
+      },
+      "isolatedFixture": {
+        "bytes": 2700,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/ISOLATED-FIXTURE.json",
+        "sha256": "caf820836aeccf13c90dfa9cf3fb632b097b4e04392cf3ce8123569d11fc54fe"
+      },
+      "isolatedFixtureDescription": {
+        "adaptation": "Only sparse zero trailer added for a measurable real native hash interval; SQLite quick_check=ok and the same2 original real text rows. Index source hash and size reflect these actual test bytes. No production database opened or changed.",
+        "allocatedBytes": 2580480,
+        "base": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/actual-v42-two-rows.db",
+        "baseSHA256": "9f017e5784c47abcd703cf6e97a795146724fe1a19191252b00f6accf6995c28",
+        "databaseSHA256": "66a4ca7c29942644fcc4abd04588627c7edd40403ab0aee0123b531adad57133",
+        "logicalBytes": 536870912,
+        "metadataAfter": {
+          "books_indexed": 2,
+          "builder_commit": "33f6f451455accd433ee4210a90254da5738fac3",
+          "builder_version": "0.2.0",
+          "chunks_created": 2,
+          "created_unix_seconds": 1796925002,
+          "database_compressed_asset_sha256": "9f017e5784c47abcd703cf6e97a795146724fe1a19191252b00f6accf6995c28",
+          "database_release_tag": "isolated-two-real-v42-source-rows",
+          "database_sha256": "66a4ca7c29942644fcc4abd04588627c7edd40403ab0aee0123b531adad57133",
+          "format": "maktabah-zayit-search-tantivy",
+          "index_bytes": 10018,
+          "index_documents": 4,
+          "lines_indexed": 2,
+          "manifest_schema_version": 1,
+          "oversized_lines_split": 0,
+          "schema_version": 3,
+          "source_db_modified_unix_seconds": 0,
+          "source_db_size": 536870912,
+          "stable_book_identity": "book.filePath",
+          "stable_book_identity_fallback": "book:<numeric-id> (only when filePath is absent/empty)",
+          "tantivy_version": "0.22",
+          "title_documents": 2,
+          "zayit_upstream_commit": "c53ea7b1a034c206f6c96c86188941c64b69ad2a"
+        },
+        "metadataBefore": {
+          "books_indexed": 2,
+          "builder_commit": "33f6f451455accd433ee4210a90254da5738fac3",
+          "builder_version": "0.2.0",
+          "chunks_created": 2,
+          "created_unix_seconds": 1796925002,
+          "database_compressed_asset_sha256": "9f017e5784c47abcd703cf6e97a795146724fe1a19191252b00f6accf6995c28",
+          "database_release_tag": "isolated-two-real-v42-source-rows",
+          "database_sha256": "9f017e5784c47abcd703cf6e97a795146724fe1a19191252b00f6accf6995c28",
+          "format": "maktabah-zayit-search-tantivy",
+          "index_bytes": 10018,
+          "index_documents": 4,
+          "lines_indexed": 2,
+          "manifest_schema_version": 1,
+          "oversized_lines_split": 0,
+          "schema_version": 3,
+          "source_db_modified_unix_seconds": 0,
+          "source_db_size": 2580480,
+          "stable_book_identity": "book.filePath",
+          "stable_book_identity_fallback": "book:<numeric-id> (only when filePath is absent/empty)",
+          "tantivy_version": "0.22",
+          "title_documents": 2,
+          "zayit_upstream_commit": "c53ea7b1a034c206f6c96c86188941c64b69ad2a"
+        }
+      },
+      "name": "cancellation-02",
+      "result": {
+        "bytes": 5247,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/RESULT.json",
+        "sha256": "4490ec7370dcf32c90a861be37a0b5e0760e47f5bf0c23c2cc7fa26b6fd5e1f2"
+      },
+      "runtime": {
+        "bytes": 2190,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/RUNTIME.json",
+        "sha256": "a97af7e8d96ed8990ebb7c24720182386869eac55a6eaae6549f117c69676d2c"
+      },
+      "runtimeValue": {
+        "cancelAfterNS": 867928594507954,
+        "cancelBeforeNS": 867928594506988,
+        "checks": [
+          {
+            "name": "pre-cancelled original actor returns cancellation",
+            "passed": true
+          },
+          {
+            "name": "pre-cancellation never enters original native factory",
+            "passed": true
+          },
+          {
+            "name": "pre-cancellation leaves repository unconfigured",
+            "passed": true
+          },
+          {
+            "name": "MainActor advances while original native factory is running",
+            "passed": true
+          },
+          {
+            "name": "native work and active MainActor controller use distinct threads",
+            "passed": true
+          },
+          {
+            "name": "cancellation occurs inside the observed original native call",
+            "passed": true
+          },
+          {
+            "name": "original actor discards cancelled configuration",
+            "passed": true
+          },
+          {
+            "name": "cancelled native handle is destroyed",
+            "passed": true
+          },
+          {
+            "name": "cancelled configuration is not published",
+            "passed": true
+          },
+          {
+            "name": "next uncancelled original configuration succeeds",
+            "passed": true
+          },
+          {
+            "name": "original native search still retrieves both real source rows",
+            "passed": true
+          },
+          {
+            "name": "pre-cancelled replacement reports cancellation",
+            "passed": true
+          },
+          {
+            "name": "pre-cancelled replacement preserves usable original handle",
+            "passed": true
+          },
+          {
+            "name": "all created original handles are closed",
+            "passed": true
+          }
+        ],
+        "controllerThreadDuringCall": 124864937584320,
+        "failed": 0,
+        "firstNativeDurationNS": 3780622474,
+        "nativeCreates": 2,
+        "nativeDestroys": 2,
+        "nativeEndNS": 867932372430711,
+        "nativeStartNS": 867928591808237,
+        "nativeThread": 124864920798912,
+        "observationBoundary": "Linker wrappers forward every original native call unchanged; timestamps and counts only.",
+        "passed": 14,
+        "scope": "Whole original Swift actor/bridge/DTO plus actual corrected Rust native library. Isolated sparse-padded two-real-row source; no production database or Apple UI.",
+        "status": "PASS",
+        "warmNativeDurationNS": 8084010
+      },
+      "sourceJoins": [
+        {
+          "bytes": 5361,
+          "copy": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/inputs/ZayitSearchModels.swift",
+          "originalGitInputAndClosedCopyEqual": true,
+          "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9",
+          "source": "Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift"
+        },
+        {
+          "bytes": 3028,
+          "copy": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/inputs/ZayitSearchEngineBridge.swift",
+          "originalGitInputAndClosedCopyEqual": true,
+          "sha256": "47d644af4d52e28aaa51995bbe72245a3a01c9cd4711abdf0738b63261891c1f",
+          "source": "Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift"
+        },
+        {
+          "bytes": 2318,
+          "copy": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/inputs/ZayitSearchRepository.swift",
+          "originalGitInputAndClosedCopyEqual": true,
+          "sha256": "3d1906a6310a6cfd6316e471df36a1cfe2a350f4e7791b3d940284741c553e0c",
+          "source": "Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift"
+        },
+        {
+          "bytes": 6464,
+          "copy": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/inputs/ZayitNativeCancellationAcceptance.swift",
+          "originalGitInputAndClosedCopyEqual": true,
+          "sha256": "9c5a5bebc2003f5fe57e233ad445efbc0ec6a473c3970bd21a3c3cf172b66ff0",
+          "source": "Tests/HQ/search/ZayitNativeCancellationAcceptance.swift"
+        },
+        {
+          "bytes": 1887,
+          "copy": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-02/inputs/ZayitNativeCreateObserver.c",
+          "originalGitInputAndClosedCopyEqual": true,
+          "sha256": "750ab0e675ac90eb66468f7348137a5cdac7b341509a431974a49ff278c0713a",
+          "source": "Tests/HQ/search/ZayitNativeCreateObserver.c"
+        }
+      ]
+    },
+    {
+      "commands": [
+        {
+          "argv": [
+            "cc",
+            "-O2",
+            "-std=c11",
+            "-c",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/inputs/ZayitNativeCreateObserver.c",
+            "-o",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/observer.o"
+          ],
+          "exit": 0,
+          "label": "compile-observation-boundary",
+          "seconds": 0.47188277798704803,
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+            "-parse-as-library",
+            "-O",
+            "-swift-version",
+            "6",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/inputs/ZayitSearchModels.swift",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/inputs/ZayitSearchEngineBridge.swift",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/inputs/ZayitSearchRepository.swift",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/inputs/ZayitNativeIndependentCancellationAcceptance.swift",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/observer.o",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/libmaktabah_zayit_search.a",
+            "-Xlinker",
+            "--wrap=mzayit_engine_create",
+            "-Xlinker",
+            "--wrap=mzayit_engine_destroy",
+            "-Xlinker",
+            "-lpthread",
+            "-Xlinker",
+            "-ldl",
+            "-Xlinker",
+            "-lm",
+            "-o",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/original-native-cancellation"
+          ],
+          "exit": 0,
+          "label": "compile-whole-original-swift",
+          "seconds": 9.69824298901949,
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "taskset",
+            "-c",
+            "2",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/original-native-cancellation",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/PATHS.json",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/RUNTIME.json"
+          ],
+          "exit": 0,
+          "label": "original-native-cancellation",
+          "seconds": 4.338499665027484,
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "c760864688284a6e45898d3f4978d62833468aa716f1bf1d62db2ffa2367a4ed"
+        }
+      ],
+      "derived": {
+        "cachedFactoryIntervalNS": 10768571,
+        "cancelOffsetNS": 367297,
+        "mainActorQueueOffsetNS": 431480,
+        "wholeNativeFactoryIntervalNS": 4158987989
+      },
+      "inputs": {
+        "bytes": 2473,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/INPUTS.json",
+        "sha256": "19d99d8f9e84d87d191b759be74332510933e8455b9bddbef78c53a3e053d8ec"
+      },
+      "isolatedFixture": {
+        "bytes": 2700,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/ISOLATED-FIXTURE.json",
+        "sha256": "caf820836aeccf13c90dfa9cf3fb632b097b4e04392cf3ce8123569d11fc54fe"
+      },
+      "isolatedFixtureDescription": {
+        "adaptation": "Only sparse zero trailer added for a measurable real native hash interval; SQLite quick_check=ok and the same2 original real text rows. Index source hash and size reflect these actual test bytes. No production database opened or changed.",
+        "allocatedBytes": 2580480,
+        "base": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/actual-v42-two-rows.db",
+        "baseSHA256": "9f017e5784c47abcd703cf6e97a795146724fe1a19191252b00f6accf6995c28",
+        "databaseSHA256": "66a4ca7c29942644fcc4abd04588627c7edd40403ab0aee0123b531adad57133",
+        "logicalBytes": 536870912,
+        "metadataAfter": {
+          "books_indexed": 2,
+          "builder_commit": "33f6f451455accd433ee4210a90254da5738fac3",
+          "builder_version": "0.2.0",
+          "chunks_created": 2,
+          "created_unix_seconds": 1796925002,
+          "database_compressed_asset_sha256": "9f017e5784c47abcd703cf6e97a795146724fe1a19191252b00f6accf6995c28",
+          "database_release_tag": "isolated-two-real-v42-source-rows",
+          "database_sha256": "66a4ca7c29942644fcc4abd04588627c7edd40403ab0aee0123b531adad57133",
+          "format": "maktabah-zayit-search-tantivy",
+          "index_bytes": 10018,
+          "index_documents": 4,
+          "lines_indexed": 2,
+          "manifest_schema_version": 1,
+          "oversized_lines_split": 0,
+          "schema_version": 3,
+          "source_db_modified_unix_seconds": 0,
+          "source_db_size": 536870912,
+          "stable_book_identity": "book.filePath",
+          "stable_book_identity_fallback": "book:<numeric-id> (only when filePath is absent/empty)",
+          "tantivy_version": "0.22",
+          "title_documents": 2,
+          "zayit_upstream_commit": "c53ea7b1a034c206f6c96c86188941c64b69ad2a"
+        },
+        "metadataBefore": {
+          "books_indexed": 2,
+          "builder_commit": "33f6f451455accd433ee4210a90254da5738fac3",
+          "builder_version": "0.2.0",
+          "chunks_created": 2,
+          "created_unix_seconds": 1796925002,
+          "database_compressed_asset_sha256": "9f017e5784c47abcd703cf6e97a795146724fe1a19191252b00f6accf6995c28",
+          "database_release_tag": "isolated-two-real-v42-source-rows",
+          "database_sha256": "9f017e5784c47abcd703cf6e97a795146724fe1a19191252b00f6accf6995c28",
+          "format": "maktabah-zayit-search-tantivy",
+          "index_bytes": 10018,
+          "index_documents": 4,
+          "lines_indexed": 2,
+          "manifest_schema_version": 1,
+          "oversized_lines_split": 0,
+          "schema_version": 3,
+          "source_db_modified_unix_seconds": 0,
+          "source_db_size": 2580480,
+          "stable_book_identity": "book.filePath",
+          "stable_book_identity_fallback": "book:<numeric-id> (only when filePath is absent/empty)",
+          "tantivy_version": "0.22",
+          "title_documents": 2,
+          "zayit_upstream_commit": "c53ea7b1a034c206f6c96c86188941c64b69ad2a"
+        }
+      },
+      "name": "cancellation-independent-01",
+      "result": {
+        "bytes": 5053,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/RESULT.json",
+        "sha256": "a0fd76efd825f7d60e979e68c6ef3d563b95677ffcfec83eaf216e51a19cae6d"
+      },
+      "runtime": {
+        "bytes": 2256,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/RUNTIME.json",
+        "sha256": "ba4713b66cd7a150fb5e3f775fb6562bc6bfa7c20383a6c975e34e917e1e57f3"
+      },
+      "runtimeValue": {
+        "cancelAfterNS": 868302685795938,
+        "cancelBeforeNS": 868302685793441,
+        "cancellationBoundary": "The original native SHA call is synchronous and is not interrupted. Cancellation is delivered during it; the original actor checks cancellation after return, closes the created handle and publishes no configuration.",
+        "checks": [
+          {
+            "name": "independent dispatch controller observes active original native factory",
+            "passed": true
+          },
+          {
+            "name": "independent controller and native factory use distinct threads",
+            "passed": true
+          },
+          {
+            "name": "cancellation occurs inside actual original native call",
+            "passed": true
+          },
+          {
+            "name": "actual MainActor dispatch queue advances within native call",
+            "passed": true
+          },
+          {
+            "name": "actual MainActor queue and native factory use distinct threads",
+            "passed": true
+          },
+          {
+            "name": "original actor discards cancelled configuration",
+            "passed": true
+          },
+          {
+            "name": "cancelled original native handle is destroyed",
+            "passed": true
+          },
+          {
+            "name": "cancelled configuration is never published",
+            "passed": true
+          },
+          {
+            "name": "verified source reopens and returns both original real rows",
+            "passed": true
+          },
+          {
+            "name": "all actual native handles are closed",
+            "passed": true
+          }
+        ],
+        "controllerThread": 126021051348672,
+        "failed": 0,
+        "firstNativeDurationNS": 4158987989,
+        "mainActorThread": 126021051348672,
+        "mainActorTimeNS": 868302685857624,
+        "nativeCreates": 2,
+        "nativeDestroys": 2,
+        "nativeEndNS": 868306844414133,
+        "nativeStartNS": 868302685426144,
+        "nativeThread": 126021034563264,
+        "observationBoundary": "Whole original Swift actor/bridge/DTO. Linker wrappers only observe and forward original C calls. Separate dispatch controller and MainActor queue witness run with one CPU affinity.",
+        "passed": 10,
+        "scope": "Isolated sparse-padded two-real-row source and actual native library. Linux executor and cleanup proof only; no production database, Apple runtime, UI latency SLA or cooperative-pool responsiveness claim.",
+        "status": "PASS",
+        "warmNativeDurationNS": 10768571
+      },
+      "sourceJoins": [
+        {
+          "bytes": 5361,
+          "copy": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/inputs/ZayitSearchModels.swift",
+          "originalGitInputAndClosedCopyEqual": true,
+          "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9",
+          "source": "Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift"
+        },
+        {
+          "bytes": 3028,
+          "copy": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/inputs/ZayitSearchEngineBridge.swift",
+          "originalGitInputAndClosedCopyEqual": true,
+          "sha256": "47d644af4d52e28aaa51995bbe72245a3a01c9cd4711abdf0738b63261891c1f",
+          "source": "Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift"
+        },
+        {
+          "bytes": 2318,
+          "copy": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/inputs/ZayitSearchRepository.swift",
+          "originalGitInputAndClosedCopyEqual": true,
+          "sha256": "3d1906a6310a6cfd6316e471df36a1cfe2a350f4e7791b3d940284741c553e0c",
+          "source": "Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift"
+        },
+        {
+          "bytes": 7331,
+          "copy": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/inputs/ZayitNativeIndependentCancellationAcceptance.swift",
+          "originalGitInputAndClosedCopyEqual": true,
+          "sha256": "a6172e779802f82cf7ef5c187d1ee0e68f0214a982d460cbc4a5d1bcb71ceb1a",
+          "source": "Tests/HQ/search/ZayitNativeIndependentCancellationAcceptance.swift"
+        },
+        {
+          "bytes": 1887,
+          "copy": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/cancellation-independent-01/inputs/ZayitNativeCreateObserver.c",
+          "originalGitInputAndClosedCopyEqual": true,
+          "sha256": "750ab0e675ac90eb66468f7348137a5cdac7b341509a431974a49ff278c0713a",
+          "source": "Tests/HQ/search/ZayitNativeCreateObserver.c"
+        }
+      ]
+    }
+  ],
+  "firstReviewReceiptBeforeTerminalJoin": {
+    "scope": "Same independent source/binary/raw checks; this later field joins eight original terminal notification readbacks without rerunning anything.",
+    "sha256": "35b42d07cf11bb02e7fb0606de6ebd9641ead6c6528af45e299825a2317a1e1e"
+  },
+  "focusedRustControls": {
+    "names": [
+      "database_identity::tests::bounded_cache_rechecks_evicted_verified_sources",
+      "database_identity::tests::invalid_or_missing_declared_identity_is_rejected",
+      "database_identity::tests::nonempty_journals_invalidate_even_a_previously_verified_source",
+      "database_identity::tests::replacing_same_path_with_another_inode_invalidates_live_source_and_cache",
+      "database_identity::tests::repointed_alias_cannot_change_the_source_of_a_live_engine",
+      "database_identity::tests::same_inode_same_size_write_invalidates_admission_even_with_restored_mtime",
+      "database_identity::tests::same_size_wrong_source_is_rejected_and_never_admitted",
+      "database_identity::tests::unchanged_verified_source_hits_cache_without_another_hash",
+      "database_identity::tests::write_between_actual_hash_and_publication_is_rejected_without_cache_entry"
+    ],
+    "onlyIdentityTestsExecuted": true,
+    "stdout": {
+      "bytes": 1006,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/identity-controls.stdout",
+      "sha256": "a155b9219d0e681b9d69032bb728c826b6af6fb037633c75d39f280d2e5b0b19"
+    }
+  },
+  "method": "Independent read-only Git/source/hash/retained-output review. No product execution, SQL writes, index rebuild, source corpus hashing, or producer invocation.",
+  "originalJobReadbacks": {
+    "bytes": 3214,
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/qa/docs/hq-qa/20261210-group-b/ZAYIT-NATIVE-IDENTITY-ORIGINAL-JOB-READBACKS.json",
+    "sha256": "b4fb5b7db9c9cf5a2a566f7c87d7fa214abc0b37f8b6f1e1a013a574108c3c1c"
+  },
+  "persistentSourceControls": {
+    "cases": [
+      {
+        "case": {
+          "after": {
+            "bytes": 2580480,
+            "ctimeNs": 1796928844511740221,
+            "inode": 8399828,
+            "mtimeNs": 1796928844449733793
+          },
+          "argv": [
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/current-zayit-ffi-consumer",
+            "{\"seforim_db\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/live-source-02/same_inode_same_size_restored_mtime/database.db\", \"lexical_db\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/lexical-v0.4.1/lexical.db\", \"index_dir\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/candidate-index\"}"
+          ],
+          "before": {
+            "bytes": 2580480,
+            "ctimeNs": 1796928844449733793,
+            "inode": 8399828,
+            "mtimeNs": 1796928844449733793
+          },
+          "exit": 0,
+          "initialPositiveRepeatedExactly": true,
+          "mutationProvedSameInodeSizeMtimeDifferentChangeTime": true,
+          "name": "same_inode_same_size_restored_mtime",
+          "passed": true,
+          "rejection": {
+            "error": {
+              "message": "Library database changed after validation"
+            },
+            "ok": false
+          },
+          "sameSize": true,
+          "sourceFixtureUnchanged": true
+        },
+        "frames": {
+          "bytes": 3023,
+          "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/live-source-02/same_inode_same_size_restored_mtime/FRAMES.json",
+          "sha256": "eb559ff3d9c1b239f3b88dc98f56ef2c7f81b685cd0aadc39d81cebc041a9ef3"
+        },
+        "independentFrameChecks": true
+      },
+      {
+        "case": {
+          "after": {
+            "bytes": 2580480,
+            "ctimeNs": 1796928844596749033,
+            "inode": 8402244,
+            "mtimeNs": 1796928844586747996
+          },
+          "argv": [
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/current-zayit-ffi-consumer",
+            "{\"seforim_db\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/live-source-02/atomic_replacement/database.db\", \"lexical_db\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/lexical-v0.4.1/lexical.db\", \"index_dir\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/candidate-index\"}"
+          ],
+          "before": {
+            "bytes": 2580480,
+            "ctimeNs": 1796928844530742190,
+            "inode": 8402168,
+            "mtimeNs": 1796928844530742190
+          },
+          "exit": 0,
+          "initialPositiveRepeatedExactly": true,
+          "name": "atomic_replacement",
+          "passed": true,
+          "rejection": {
+            "error": {
+              "message": "Library database changed after validation"
+            },
+            "ok": false
+          },
+          "sameSize": true,
+          "sourceFixtureUnchanged": true
+        },
+        "frames": {
+          "bytes": 3023,
+          "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/live-source-02/atomic_replacement/FRAMES.json",
+          "sha256": "eb559ff3d9c1b239f3b88dc98f56ef2c7f81b685cd0aadc39d81cebc041a9ef3"
+        },
+        "independentFrameChecks": true
+      },
+      {
+        "case": {
+          "after": {
+            "bytes": 2580480,
+            "ctimeNs": 1796928844678757535,
+            "inode": 8402457,
+            "mtimeNs": 1796928844678757535
+          },
+          "argv": [
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/current-zayit-ffi-consumer",
+            "{\"seforim_db\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/live-source-02/repointed_alias/selected.db\", \"lexical_db\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/lexical-v0.4.1/lexical.db\", \"index_dir\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/candidate-index\"}"
+          ],
+          "before": {
+            "bytes": 2580480,
+            "ctimeNs": 1796928844620751522,
+            "inode": 8402381,
+            "mtimeNs": 1796928844620751522
+          },
+          "exit": 0,
+          "initialPositiveRepeatedExactly": true,
+          "name": "repointed_alias",
+          "passed": true,
+          "rejection": {
+            "error": {
+              "message": "Library database selection changed after validation"
+            },
+            "ok": false
+          },
+          "sameSize": true,
+          "sourceFixtureUnchanged": true
+        },
+        "frames": {
+          "bytes": 3033,
+          "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/live-source-02/repointed_alias/FRAMES.json",
+          "sha256": "9a62aa6f6bc9cd3db3c0a7c518837cad8d6d48271299ef79077bb712be9db808"
+        },
+        "independentFrameChecks": true
+      }
+    ],
+    "failedFirstAttempt": {
+      "bytes": 516,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/live-source-01/RESULT.json",
+      "sha256": "74b14e0c2300a92fd50f5258097fc9dcaa40ba5daa3e158472619c00133c044a"
+    },
+    "firstAttemptInitialFramesRetained": false,
+    "firstAttemptScope": "Original host filters:{} source mismatch; assertion occurred before FRAMES write and mutations. No raw response invented. Corrected runner supplies full original DTO and persists each frame immediately.",
+    "inputs": {
+      "bytes": 592,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/live-source-02/INPUTS.json",
+      "sha256": "6119af242ff69538aeced22f7b01e930d930fdf98382ecde1d11818a3222e94f"
+    },
+    "result": {
+      "bytes": 4139,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/live-source-02/RESULT.json",
+      "sha256": "b80a3ae4f644cfa7359295046bf75fc722e36a9b974b7158ee9780cad2f3ea1d"
+    }
+  },
+  "preparedFullProducer": {
+    "boundSeconds": 3300,
+    "builder": {
+      "bytes": 10318288,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/zayit-index-builder",
+      "sha256": "e94b14a6aca9be6281bf9b74547266e1aa6ac37a2701cf097aa270b9d6bfde61"
+    },
+    "compiledSource": "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+    "cpuAffinity": [
+      1,
+      2
+    ],
+    "equalPublicationSource": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+    "freshAdmissionStillOwnerResponsibility": true,
+    "hostSource": "09104eb57a717503d54896ee044c4b7a9dc412e5",
+    "minimumFreeBytes": 12583919474,
+    "observedFreeBytes": 15481470976,
+    "outputDidNotExistAtReview": true,
+    "priorMeasuredPeakBytes": 4530855794,
+    "qaDidNotExecuteHost": true,
+    "reserveBytes": 7516192768,
+    "rootAllowanceBytes": 536870912,
+    "runnerPath": "Tests/HQ/search/run_current_zayit_schema3_full.py",
+    "runnerSHA256": "047999356f7e2aa85d5fc5a0f70789b899630eaf0de2875861459e558edda9e9",
+    "schema3OutputQueryAndPackageAcceptance": "PENDING_ACTUAL_CURRENT_FULL_OUTPUT",
+    "sourceFiles": 25,
+    "status": "SOURCE_AND_RETAINED_EVIDENCE_CLEAR_FOR_SINGLE_COORDINATED_EXECUTION_AFTER_FRESH_ADMISSION"
+  },
+  "scope": {
+    "cancellation": "Synchronous native SHA is non-interruptible. Receipt proves delivered cancellation is handled after factory returns, handle destruction/no publication; independent MainActor dispatch queue witness progresses on one CPU.",
+    "compilerCustody": "Original commands, versions, sources, logs and binary hashes retained. Compiler binary hashes were not captured by these runners; no earlier hash invented.",
+    "failurePreservation": [
+      "baseline wrong-source admission 1/2",
+      "cancellation-01 8/13, runtime -4 after failed fixture checks",
+      "live-source-01 setup assertion with missing original raw initial frames"
+    ],
+    "notClaimed": [
+      "Apple rebuilt framework",
+      "Apple UI MainActor responsiveness",
+      "Full-v42 admission latency or SHA benchmark",
+      "Full native coroutine/cooperative-pool responsiveness",
+      "2/8/24-hour soak",
+      "Current corrected full-index results before execution",
+      "End-to-end install, app, or release acceptance"
+    ],
+    "platform": "Linux x86_64; original Swift actor and native Rust via unchanged bridge",
+    "sourceSafety": "Actual bytes SHA256, size, requested-path resolution, Unix inode/ctime/mtime observation, WAL/journal refusal, bounded eight-entry successful verification cache, pre/post hydration checks."
+  },
+  "source": {
+    "build": {
+      "binaries": [
+        {
+          "bytes": 56953278,
+          "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/libmaktabah_zayit_search.a",
+          "sha256": "fa0bb4bd6abdb271767f68d08865dcc454ff58d6034a376cfb535236b1a447e0"
+        },
+        {
+          "bytes": 10318288,
+          "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/zayit-index-builder",
+          "sha256": "e94b14a6aca9be6281bf9b74547266e1aa6ac37a2701cf097aa270b9d6bfde61"
+        },
+        {
+          "bytes": 8694600,
+          "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/zayit-query",
+          "sha256": "0a31ec9f5bb56b7133d6f01a19a4e20a1117b4103d4c2ec6e1541a5f91bb838e"
+        },
+        {
+          "bytes": 21198344,
+          "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/current-zayit-ffi-consumer",
+          "sha256": "1d632308e1c6b2a501dec2aacf6d6a931bc04eb839d32412a957f276d5756554"
+        }
+      ],
+      "commands": [
+        {
+          "argv": [
+            "taskset",
+            "-c",
+            "2",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/toolchain/rust-1.100.1-x86_64/bin/cargo",
+            "--color",
+            "never",
+            "test",
+            "--locked",
+            "--release",
+            "--manifest-path",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-zayit-source/Vendor/ZayitSearchPort/Rust/Cargo.toml",
+            "-j",
+            "1",
+            "--lib",
+            "database_identity::tests",
+            "--",
+            "--test-threads=1"
+          ],
+          "exit": 0,
+          "label": "identity-controls",
+          "seconds": 28.55029873608146,
+          "stderrSHA256": "a31a087cee2bf440f5cc87ab90b1ee55c80d31b6e84a141ed8eb2fb01d52769d",
+          "stdoutSHA256": "a155b9219d0e681b9d69032bb728c826b6af6fb037633c75d39f280d2e5b0b19"
+        },
+        {
+          "argv": [
+            "taskset",
+            "-c",
+            "2",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/toolchain/rust-1.100.1-x86_64/bin/cargo",
+            "--color",
+            "never",
+            "build",
+            "--locked",
+            "--release",
+            "--manifest-path",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-zayit-source/Vendor/ZayitSearchPort/Rust/Cargo.toml",
+            "-j",
+            "1",
+            "--lib",
+            "--bin",
+            "zayit-index-builder",
+            "--bin",
+            "zayit-query"
+          ],
+          "exit": 0,
+          "label": "original-updated-binaries",
+          "seconds": 28.43300384702161,
+          "stderrSHA256": "657d5465aa3bec3e111096576c34de3cd08fe166a43c5e44da990602d1a1a220",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "argv": [
+            "cc",
+            "-O2",
+            "-Wall",
+            "-Wextra",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-zayit-source/Tests/HQ/search/CurrentZayitFFIQueryConsumer.c",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/libmaktabah_zayit_search.a",
+            "-lpthread",
+            "-ldl",
+            "-lm",
+            "-o",
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/current-zayit-ffi-consumer"
+          ],
+          "exit": 0,
+          "label": "original-c-consumer",
+          "seconds": 1.8710538509767503,
+          "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "compilerBinaryHashOriginallyRecorded": false,
+      "compilerVersions": {
+        "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+        "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+      },
+      "inputs": {
+        "bytes": 5293,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/INPUTS.json",
+        "sha256": "fc24660436ee936ce11bd9bef793639df20ba901cd112c645ebf127edf38124a"
+      },
+      "joins": [
+        {
+          "bytes": 1649,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Tests/HQ/search/CurrentZayitFFIQueryConsumer.c",
+          "sha256": "af8e19f26b8a1381b5e686bd4fbec37620deda41438c6fe8942d8fb8409034da"
+        },
+        {
+          "bytes": 38948,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/Cargo.lock",
+          "sha256": "efb295fc7b6cea8189c7ef35c6a51bb51d3284cc5378eb1f709334a85085a234"
+        },
+        {
+          "bytes": 645,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/Cargo.toml",
+          "sha256": "f36ea6c4dffba0f8aed23afd4cba62890e858f1df2a2a3a13807be17baf8eb8b"
+        },
+        {
+          "bytes": 423,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/include/maktabah_zayit_search.h",
+          "sha256": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba"
+        },
+        {
+          "bytes": 76,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/include/module.modulemap",
+          "sha256": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac"
+        },
+        {
+          "bytes": 21879,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs",
+          "sha256": "35fce38f110c72d099d49b04ae873b4a61c5c3110fd236a8e039caa8fb618213"
+        },
+        {
+          "bytes": 1142,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_query.rs",
+          "sha256": "a8bd76bae685a455e4b99bf7e3dbb078e2b1967ee0f6b21e0ab3dddd712c1d41"
+        },
+        {
+          "bytes": 5769,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/src/database_identity.rs",
+          "sha256": "ca82d4c822e23d5b78008a6ee4c4247d75b962cdac84005c747fdd36c7f6dc67"
+        },
+        {
+          "bytes": 5724,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/src/database_identity/tests.rs",
+          "sha256": "559745b819faeec074d83a8782682d3f131524f06f131b4bf4b12726997b095c"
+        },
+        {
+          "bytes": 14705,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/src/engine.rs",
+          "sha256": "c8a029eb3f7fb7e20415e3c91e18db3e455885d898815a59a703251afc86132e"
+        },
+        {
+          "bytes": 2487,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/src/ffi.rs",
+          "sha256": "3de2ce452c58194f4071b5e8eb02ec1736fdf42bf715dbb186ed33168cdd64b9"
+        },
+        {
+          "bytes": 5002,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs",
+          "sha256": "81159f73dad199b4f6d88f3458f24b597c0fa32dbc9e84a6bb47857a9ee9e2fb"
+        },
+        {
+          "bytes": 1683,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/src/index_schema.rs",
+          "sha256": "390cf66a71fda8f63433bf21cfab9dbb3f7ad484d3f987ea0a39dfdb9c9d1e8f"
+        },
+        {
+          "bytes": 303,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/src/lib.rs",
+          "sha256": "a8997e04d15320fc053aefb0199587927a149b210223b1d9f1c88d0d83195411"
+        },
+        {
+          "bytes": 5809,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/src/line_decoder.rs",
+          "sha256": "250e3646ba55f75a71f4696e65961ef8c90c80a1811edc04df7d08b8928dc8e6"
+        },
+        {
+          "bytes": 8401,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/src/magic_dictionary_index.rs",
+          "sha256": "ef6b9f78f3cc8585e2a04a57ea84227af6a95c02973b7cf002018fa698bede54"
+        },
+        {
+          "bytes": 1440,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/src/models.rs",
+          "sha256": "ddac2129bfdac1f060cf1893bfc6d99bdc753c9acf2e692512b1ed7ff524bd2c"
+        },
+        {
+          "bytes": 2354,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/src/query_builder.rs",
+          "sha256": "a313626a7c834f0b6f6d8b4bfa2cd1879bae73ce6c282060baf3fdcc0cec9e9d"
+        },
+        {
+          "bytes": 2132,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/src/search_query_parser.rs",
+          "sha256": "16531aa3e98c6d1ff1651e82b04f6cb7b0e81db332da8de5798a1852198c9a8b"
+        },
+        {
+          "bytes": 6100,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs",
+          "sha256": "e35de99babc49edb6f042c8e71df3c6992182e0b49b249a4df5f5f2d9fa1afd8"
+        },
+        {
+          "bytes": 20090,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/tests/fixture_index_search.rs",
+          "sha256": "eccd28a2b1795578258813d2e745d31648047a556576de8cae845adaf365d851"
+        },
+        {
+          "bytes": 4898,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Rust/tests/line_decoder_tests.rs",
+          "sha256": "982b2a35b89b04261467bd8d187acd48ae201f037a3a9861d7399bad65fdb06c"
+        },
+        {
+          "bytes": 3028,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift",
+          "sha256": "47d644af4d52e28aaa51995bbe72245a3a01c9cd4711abdf0738b63261891c1f"
+        },
+        {
+          "bytes": 5361,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift",
+          "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9"
+        },
+        {
+          "bytes": 2318,
+          "gitAndClosedCopyAndPublicationEqual": true,
+          "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift",
+          "sha256": "3d1906a6310a6cfd6316e471df36a1cfe2a350f4e7791b3d940284741c553e0c"
+        }
+      ],
+      "result": {
+        "bytes": 4068,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/RESULT.json",
+        "sha256": "93ad2057d5ef3b4fc83a2715328bf1c7540d1920062459530da7b249a01e1d27"
+      },
+      "sourceHead": "8b2437c413e204b1bc4251bac9e2299c84102ef8"
+    },
+    "priorSchema3Join": {
+      "addedIdentityFiles": [
+        "Vendor/ZayitSearchPort/Rust/src/database_identity.rs",
+        "Vendor/ZayitSearchPort/Rust/src/database_identity/tests.rs"
+      ],
+      "existingInputDifferences": [
+        "Vendor/ZayitSearchPort/Rust/src/engine.rs",
+        "Vendor/ZayitSearchPort/Rust/src/lib.rs"
+      ],
+      "result": {
+        "bytes": 10841,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/RESULT.json",
+        "sha256": "a4b117bc21526395fc5d855904768e17c471a7262c1b7d3d4537076df5231e57"
+      },
+      "schema3ControlsNotReplayed": true,
+      "unchangedExistingInputs": 16
+    },
+    "publication": {
+      "compiledEquivalent": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "compiledTree": "74aaa017a9f653e3ba09467340e29cb3ea9498e4",
+      "ledger": {
+        "bytes": 9055,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/SOURCE-PUBLICATION-MESSAGE-ONLY.json",
+        "sha256": "88b7c80ef9ede5428a1f6515bc967f7e4f9f4267d8a310939763d463aad7a588"
+      },
+      "originalRefsRetained": true,
+      "rows": [
+        {
+          "messageChanged": true,
+          "original": "b1e7b9571b2c343203a8c0d6584649cc58c9e00a",
+          "originalMessageSHA256": "42e25d569e6118a387d63e4c37f5db227eda351dc951e37528e5cc7af87c5bfe",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "3dec3b3528f3fb013161266ce1e224a2a119c52c",
+          "publicationMessageSHA256": "a3360bc707f7def96768eb5566c97f4472dad4d092d9b8977b9aef5d651fc15f",
+          "tree": "d1d7d10f59b9c324321245c515502ad2f8bf9527",
+          "treeIdentical": true
+        },
+        {
+          "messageChanged": false,
+          "original": "68a3c3763f8000e173db839459aafec73489d929",
+          "originalMessageSHA256": "56feb082a38a690107e80756e808fa34138e3e329df8c59e64d702ecc928c20f",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "88c42f6fd7a2296e02c3cfb95e7fc058318229be",
+          "publicationMessageSHA256": "56feb082a38a690107e80756e808fa34138e3e329df8c59e64d702ecc928c20f",
+          "tree": "c60340b7d474f77981dfc0db168eadf9ce105845",
+          "treeIdentical": true
+        },
+        {
+          "messageChanged": false,
+          "original": "9c6d45983233944f44ab6a85ed58e24898cd1deb",
+          "originalMessageSHA256": "f2ba8a385a6734ad5ae1f21c471e8146248905187180c5cd68af28fb0b42963d",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "5dc78019978b51a4e25e24823e43eed05c992c7a",
+          "publicationMessageSHA256": "f2ba8a385a6734ad5ae1f21c471e8146248905187180c5cd68af28fb0b42963d",
+          "tree": "c5e553da72b298370284b3f173151c56c1fd3d33",
+          "treeIdentical": true
+        },
+        {
+          "messageChanged": false,
+          "original": "6421db1a0a64dae4b7d148805cb9f649748b688f",
+          "originalMessageSHA256": "3cc5809882c1faf2c5eb44a8328877fedba1df3e8e14993d0bdcf250c8bff801",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "c3efb33c947bdfb088fac2783010054df9e32e9d",
+          "publicationMessageSHA256": "3cc5809882c1faf2c5eb44a8328877fedba1df3e8e14993d0bdcf250c8bff801",
+          "tree": "0cc7f0897d690acd8d0e34002832c290b4c34440",
+          "treeIdentical": true
+        },
+        {
+          "messageChanged": false,
+          "original": "adae383176cde15c72425a9fd9e025b839f374cf",
+          "originalMessageSHA256": "25ce45709a2af5861ce025d9b48e24dda72ad8327fdaa2fab14e04beea620065",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "880bee780db7737fa5976f1ac28e0a42b8517374",
+          "publicationMessageSHA256": "25ce45709a2af5861ce025d9b48e24dda72ad8327fdaa2fab14e04beea620065",
+          "tree": "9b207f5d01224bd737388e73570a70934d98b4cd",
+          "treeIdentical": true
+        },
+        {
+          "messageChanged": false,
+          "original": "c406ebd57cbfa90a4fb9e5f381eb6548b756c198",
+          "originalMessageSHA256": "3c27d53750798568626f4b159eda655404652aecb9f999b15c1e618b758ff26d",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "80f2d51c24a58dcbfcede68bf6af94a882ffcf15",
+          "publicationMessageSHA256": "3c27d53750798568626f4b159eda655404652aecb9f999b15c1e618b758ff26d",
+          "tree": "ba906d6edab0358a77af7fadfb2715d77b05a5c3",
+          "treeIdentical": true
+        },
+        {
+          "messageChanged": false,
+          "original": "5a32b3cdbec82f2e66fea3199e9c984f3306d232",
+          "originalMessageSHA256": "0716634bb543ff3c3a469597c5cca559f307d379af670c4351c4fda60e612417",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "19539ff6ae5959df153513da47d5dc50c4a40a63",
+          "publicationMessageSHA256": "0716634bb543ff3c3a469597c5cca559f307d379af670c4351c4fda60e612417",
+          "tree": "ed206d011a6e78e9f247ff118e8f5d943a1a803f",
+          "treeIdentical": true
+        },
+        {
+          "messageChanged": false,
+          "original": "33f6f451455accd433ee4210a90254da5738fac3",
+          "originalMessageSHA256": "b0e4a15f45d8388723d2061c2b508c0a2383733459efbceba31fa691239e38eb",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "bbd8cd0310cb4dac0c7856d9e241b36c5415bc7d",
+          "publicationMessageSHA256": "b0e4a15f45d8388723d2061c2b508c0a2383733459efbceba31fa691239e38eb",
+          "tree": "927a1ea1ad2eb660d0a7beadc681ce38c2757a7d",
+          "treeIdentical": true
+        },
+        {
+          "messageChanged": false,
+          "original": "25e60f70a8891f3f7376b0f56f3aebfcdeece86e",
+          "originalMessageSHA256": "fb7d85314cccc47af5061ed52a54acff60274fca7b08f6b6b9fe9b8ec4b06f84",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "5633dc12282585e7dcc746b2b596eeee7e897485",
+          "publicationMessageSHA256": "fb7d85314cccc47af5061ed52a54acff60274fca7b08f6b6b9fe9b8ec4b06f84",
+          "tree": "2b59c41b46be4def6ef729fb017037d9adfe79e5",
+          "treeIdentical": true
+        },
+        {
+          "messageChanged": false,
+          "original": "473de69cedbd80f9d124d6158f60ed372c0fba20",
+          "originalMessageSHA256": "76ae818327889568151a455ec984699dc8147948e044f266a36be745311dc6ad",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "089c7eb004318de1bf25e89c82a17102ef4d2eeb",
+          "publicationMessageSHA256": "76ae818327889568151a455ec984699dc8147948e044f266a36be745311dc6ad",
+          "tree": "200d096cfb736b26d84f552ece979846cfe9d9e6",
+          "treeIdentical": true
+        },
+        {
+          "messageChanged": false,
+          "original": "b002770c99bf077380b9ee817a3f3180f49d4ae7",
+          "originalMessageSHA256": "51940430c83c7a0a2596f65acd8fa2204f7bba2438f84b707bf83ee486d7cf21",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "1fa3b52063b792f1abef021ce5cd60a20ffc493f",
+          "publicationMessageSHA256": "51940430c83c7a0a2596f65acd8fa2204f7bba2438f84b707bf83ee486d7cf21",
+          "tree": "f5930ef27a0edc57f99cabfe1803d9d082b4e57c",
+          "treeIdentical": true
+        },
+        {
+          "messageChanged": false,
+          "original": "91a866b5df33a7f5d4a308b37a95757802e018a7",
+          "originalMessageSHA256": "59516b35bc7df84f09fc29a0ce5f1be3f9c9a886cc6e8575cad0589afb5d051f",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "7a36ab32088fcac12402c1931c33aec9250d7d9d",
+          "publicationMessageSHA256": "59516b35bc7df84f09fc29a0ce5f1be3f9c9a886cc6e8575cad0589afb5d051f",
+          "tree": "9d598cacf012f180e4556c1de807969ae8250b5c",
+          "treeIdentical": true
+        },
+        {
+          "messageChanged": false,
+          "original": "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+          "originalMessageSHA256": "2415660641d971a5244047e55cabc21ba91cdc9640ebbd8421e14949f2397a34",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+          "publicationMessageSHA256": "2415660641d971a5244047e55cabc21ba91cdc9640ebbd8421e14949f2397a34",
+          "tree": "74aaa017a9f653e3ba09467340e29cb3ea9498e4",
+          "treeIdentical": true
+        },
+        {
+          "messageChanged": false,
+          "original": "dd47517f19092bd203ae663261a3247d87f0672b",
+          "originalMessageSHA256": "719c0a42ed093674eaa2ee367144827895b6dd0f83a29466532d6a072f3f9ae3",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "ea1f2a9a4d3e4c06030e6f40ba3f5f09d186c517",
+          "publicationMessageSHA256": "719c0a42ed093674eaa2ee367144827895b6dd0f83a29466532d6a072f3f9ae3",
+          "tree": "d6bf799152e5bc7fd7e1e78abfcb21059140e232",
+          "treeIdentical": true
+        },
+        {
+          "messageChanged": false,
+          "original": "615844ee7fa0c1180bee91c52817d96ecd243b09",
+          "originalMessageSHA256": "e4a962a1bd7261b4625cbe4aa914646392873622e65a6e25f612d867e3a7927c",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "12c0c833505b98c943131f6be7deb2fb0a3b5fa1",
+          "publicationMessageSHA256": "e4a962a1bd7261b4625cbe4aa914646392873622e65a6e25f612d867e3a7927c",
+          "tree": "6e03afa38fccd4c1c481ed647b702d293b5ee255",
+          "treeIdentical": true
+        },
+        {
+          "messageChanged": false,
+          "original": "c70ad41734b973e9b2446e169ea0397da2f0ce0a",
+          "originalMessageSHA256": "561aa7c04355f2784f517382dc38a9e25d6c5fdbb06e896512b2ca82108cb1a9",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "0c70baf6f466635d9787cc3c8345905637a46c26",
+          "publicationMessageSHA256": "561aa7c04355f2784f517382dc38a9e25d6c5fdbb06e896512b2ca82108cb1a9",
+          "tree": "edf29dee52e44b135b98a79c08012eaf88dcfc89",
+          "treeIdentical": true
+        },
+        {
+          "messageChanged": false,
+          "original": "0b1c7960ed75c8271c48aac28495570a7d03bea0",
+          "originalMessageSHA256": "6420fa26fcddd619a8523c72a468eff2dcf0e0c2f2446acb709d37663aee6133",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "fc8cad828a4a801b38fe5fb5a6590f3310f7d295",
+          "publicationMessageSHA256": "6420fa26fcddd619a8523c72a468eff2dcf0e0c2f2446acb709d37663aee6133",
+          "tree": "4e2fcc378661aafe113f8d452df78bb10b69aeee",
+          "treeIdentical": true
+        },
+        {
+          "messageChanged": false,
+          "original": "466f576baddf181fc562e0ac980337e560c55898",
+          "originalMessageSHA256": "2e30a167b1d845fd57c1d94eab2dc5696010611067444e00ae69a0c9020ba091",
+          "parentsAuthorCommitterAndMessagesIndependentlyVerified": true,
+          "publication": "1219f5a6c439cb470deef2fbc6c1b6336ae4ac47",
+          "publicationMessageSHA256": "2e30a167b1d845fd57c1d94eab2dc5696010611067444e00ae69a0c9020ba091",
+          "tree": "f6b1d6db0be29641bb07dacb5f9dacd94d1f080b",
+          "treeIdentical": true
+        }
+      ]
+    }
+  },
+  "utc": "2026-12-10T19:06:38.370641+00:00",
+  "wrongSourceRegression": [
+    {
+      "checks": [
+        {
+          "argv": [
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/closed-binaries/current-zayit-ffi-consumer",
+            "{\"seforim_db\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/actual-v42-two-rows.db\", \"lexical_db\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/lexical-v0.4.1/lexical.db\", \"index_dir\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/candidate-index\"}"
+          ],
+          "exit": 0,
+          "expectedAllowed": true,
+          "frames": [
+            {
+              "engine_id": 1,
+              "ok": true
+            }
+          ],
+          "label": "matching_source",
+          "observedAllowed": true,
+          "passed": true,
+          "properStructuredRejection": false
+        },
+        {
+          "argv": [
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/closed-binaries/current-zayit-ffi-consumer",
+            "{\"seforim_db\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/baseline-01/different-source-same-size.db\", \"lexical_db\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/lexical-v0.4.1/lexical.db\", \"index_dir\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/candidate-index\"}"
+          ],
+          "exit": 0,
+          "expectedAllowed": false,
+          "frames": [
+            {
+              "engine_id": 1,
+              "ok": true
+            }
+          ],
+          "label": "different_same_size_source",
+          "observedAllowed": true,
+          "passed": false,
+          "properStructuredRejection": false
+        }
+      ],
+      "failed": 1,
+      "inputs": {
+        "bytes": 2215,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/baseline-01/INPUTS.json",
+        "sha256": "fae2e89efbdad2314ab30c32c3f238aba1d284494ec61860ae58c67e260ff4b5"
+      },
+      "passed": 1,
+      "result": {
+        "bytes": 2078,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/baseline-01/RESULT.json",
+        "sha256": "791933070c7063dae34345a5bf7f930995196f48d745da3d368dbaf4d846a575"
+      },
+      "runner": {
+        "bytes": 3850,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/baseline-01/ACTUAL_RUNNER.py",
+        "sha256": "6a3b26a400923ef91ff43c9ca5e2b3ff429a6f824f1681fb5f20dc82ad3d7e1c"
+      }
+    },
+    {
+      "checks": [
+        {
+          "argv": [
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/current-zayit-ffi-consumer",
+            "{\"seforim_db\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/actual-v42-two-rows.db\", \"lexical_db\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/lexical-v0.4.1/lexical.db\", \"index_dir\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/candidate-index\"}"
+          ],
+          "exit": 0,
+          "expectedAllowed": true,
+          "frames": [
+            {
+              "engine_id": 1,
+              "ok": true
+            }
+          ],
+          "label": "matching_source",
+          "observedAllowed": true,
+          "passed": true,
+          "properStructuredRejection": false
+        },
+        {
+          "argv": [
+            "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/current-zayit-ffi-consumer",
+            "{\"seforim_db\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/candidate-01/different-source-same-size.db\", \"lexical_db\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/lexical-v0.4.1/lexical.db\", \"index_dir\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/candidate-index\"}"
+          ],
+          "exit": 3,
+          "expectedAllowed": false,
+          "frames": [
+            {
+              "error": {
+                "message": "invalid Zayit data folder: missing=[], errors=[\"Search index does not match this library database; select a matching database or index\"]"
+              },
+              "ok": false
+            }
+          ],
+          "label": "different_same_size_source",
+          "observedAllowed": false,
+          "passed": true,
+          "properStructuredRejection": true
+        }
+      ],
+      "failed": 0,
+      "inputs": {
+        "bytes": 2213,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/candidate-01/INPUTS.json",
+        "sha256": "6ec916ad52d9e42d051897398fb3bd11f8463e117bd3fcd6b63743a9fbf91107"
+      },
+      "passed": 2,
+      "result": {
+        "bytes": 2229,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/candidate-01/RESULT.json",
+        "sha256": "524e259d997fe933494e9e452c333c8e2b1aca9f8b169ddc1801d1ab08ebabbc"
+      },
+      "runner": {
+        "bytes": 3850,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/candidate-01/ACTUAL_RUNNER.py",
+        "sha256": "6a3b26a400923ef91ff43c9ca5e2b3ff429a6f824f1681fb5f20dc82ad3d7e1c"
+      }
+    }
+  ]
+}
