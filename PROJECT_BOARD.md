@@ -335,3 +335,8 @@ Original archive_fts deletion errors must propagate before replacing archive_ind
 ## 2026-12-09 — exact sanitizer lock admission for original native Pods
 
 The original auth/native Ruby consumers now admit only the authenticated cb649/aa6 or 1e7/c9 source-lock pair. Historical native manifests and all other complete helper predicates remain byte-exact under inverse review. The successor independently binds the original 1737-row lock, exact16 sanitizer changes and240 native entries; component28/28 passed on genuine Pods/source inputs. Bind the three new adapter/proof/baseline paths through the original profile producer and regenerate live observation/preparation before native acceptance. See docs/hq-integration/20261209-native-lock-cohort/README.md. No app, UI, Archive or release credit.
+
+
+## 2026-12-10 — OTZ release source and original Apple gate restoration
+
+Release owner: conv-6cae84ff6ff94bfd8beb300f7ea36486. Reviewed Expo correction ff95e75 uses authenticated canonical React header precedence while preserving explicit modules; real importer RED/GREEN and22controls retained. Original local-release control repair4ceb443 passes32 with production predicates unchanged. Restored authentic shipping R6 acceptance655624:52 required system invocations,46 policy/TLS and11 source-preparer controls; immutable native15 helper custody preserved. Root independently verified24 source files,18 exact donor originals, unchanged shipping target memberships and SDK pins. Original complete native/runtime/Study/Archive/TestFlight acceptance is pending on the combined frozen source; no component pass is claimed as product acceptance. Existing11301 VALID/internal חברותא was reverified through Apple GETs.

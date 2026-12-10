@@ -345,7 +345,12 @@
     "docs/hq-integration/20261209-expo-original-provider-derivation/INTAKE-LEASE-CLOSED.json",
     "docs/hq-integration/20261209-expo-original-provider-derivation/EXPO-COMPILER-RESULT.json",
     "Scripts/CI/react_header_projection.py",
-    "Scripts/CI/test_react_header_projection.py"
+    "Scripts/CI/test_react_header_projection.py",
+    "Tests/HQ/system-integration/runtime/hanlin_https_fixture.py",
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py",
+    "Maktabah-iOSUITests/SystemIntegrationHanlinAcceptanceTests.swift",
+    "Maktabah-iOSUITests/SystemIntegrationHanlinSupport.swift",
+    "Maktabah-iOSUITests/SystemIntegrationHanlinShortcuts.swift"
   ],
   "input_sha256": {
     ".github/workflows/otzaria-reader-groups-full-v32.yml": "5a2725cdd632a182669719cd0410a8d120a4fd9168882a73041e5a7d8312723c",
