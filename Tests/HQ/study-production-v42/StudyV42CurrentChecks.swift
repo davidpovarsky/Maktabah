@@ -85,7 +85,6 @@ private struct Hydrated: Sendable {
         let database = try SQLiteDatabase(path: uri, flags: SQLITE_OPEN_READONLY | SQLITE_OPEN_URI | SQLITE_OPEN_FULLMUTEX, queryOnly: true)
         try require(sqlite3_db_readonly(database.dbPointer, "main") == 1, "Actual SQLite connection must be read-only")
         let bridge = OtzariaMaktabahBridge(database: database)
-        let reader = OtzariaReadingUnitService(database: database)
         let trace = Trace()
         let context = Unmanaged.passUnretained(trace).toOpaque()
         try require(sqlite3_trace_v2(database.dbPointer, UInt32(SQLITE_TRACE_STMT), { _, context, raw, _ in
@@ -100,7 +99,8 @@ private struct Hydrated: Sendable {
         for target in input.targets {
             let started = Date()
             guard let unit = try await Task.detached(operation: {
-                try reader.readingUnit(bookId: target.bookID, containingLineIndex: target.sourceLineIndices[0], mode: .chapter)
+                let reader = OtzariaReadingUnitService(database: database)
+                return try reader.readingUnit(bookId: target.bookID, containingLineIndex: target.sourceLineIndices[0], mode: .chapter)
             }).value else { throw CheckFailure(description: "No original reading unit") }
             try require(unit.id == target.unitID && unit.sourceLineIndices == target.sourceLineIndices
                         && !unit.plainText.isEmpty, "Current original whole reading unit disagrees with independent SQL")

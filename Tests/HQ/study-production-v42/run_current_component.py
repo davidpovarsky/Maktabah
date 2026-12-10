@@ -35,6 +35,7 @@ def main():
     ap.add_argument("--database",type=Path,required=True)
     ap.add_argument("--catalog",type=Path,required=True)
     ap.add_argument("--output",type=Path,required=True)
+    ap.add_argument("--reuse-core-from",type=Path)
     a=ap.parse_args()
     db=a.database.resolve(strict=True);catalog=a.catalog.resolve(strict=True);out=a.output.resolve()
     require(not out.exists(),"Preserve every previous attempt")
@@ -114,8 +115,24 @@ def main():
             require(not entry["remainingOwnProcessGroup"],"Own process group did not terminate")
             require(code==0 and not entry.get("timedOut"),label+" failed; original logs retained")
         library=out/"libTorahInspectorCore.so"
-        run("compile-core",flags+["-emit-module","-emit-library","-module-name","TorahInspectorCore",
-            *map(str,corefiles),"-emit-module-path",str(out/"TorahInspectorCore.swiftmodule"),"-o",str(library)],150)
+        if a.reuse_core_from:
+            prior=a.reuse_core_from.resolve(strict=True)
+            receipt=json.loads((prior/"RESULT.json").read_text())
+            require(receipt["core"]==record["core"] and receipt["swiftCompiler"]["sha256"]==record["swiftCompiler"]["sha256"],
+                    "Reuse only exact current Core source and actual compiler")
+            require(any(c["label"]=="compile-core" and c["exit"]==0 and not c["remainingOwnProcessGroup"] for c in receipt["commands"]),
+                    "Prior Core compilation must have actually succeeded and terminated")
+            record["reusedCore"]={"priorReceipt":witness(prior/"RESULT.json"),"files":{}}
+            for name in ["libTorahInspectorCore.so","TorahInspectorCore.swiftmodule","TorahInspectorCore.swiftdoc","TorahInspectorCore.swiftsourceinfo"]:
+                file=prior/name
+                if not file.exists():
+                    require(name.endswith("swiftsourceinfo"),"Missing actual Core compile output")
+                    continue
+                data=file.read_bytes();write(out/name,data)
+                record["reusedCore"]["files"][name]={"bytes":len(data),"sha256":digest(data)}
+        else:
+            run("compile-core",flags+["-emit-module","-emit-library","-module-name","TorahInspectorCore",
+                *map(str,corefiles),"-emit-module-path",str(out/"TorahInspectorCore.swiftmodule"),"-o",str(library)],150)
         binary=out/"study-v42-current"
         run("compile-component",flags+["-I",str(inputs),"-I",str(out),"-L",str(out),"-lTorahInspectorCore",
             str(ZSTD),"-Xlinker","-rpath","-Xlinker",str(out),
