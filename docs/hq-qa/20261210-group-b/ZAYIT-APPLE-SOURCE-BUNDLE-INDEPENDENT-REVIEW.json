@@ -1,0 +1,446 @@
+{
+  "closure": {
+    "bytes": 18061,
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-apple-source-37de5a19/PRODUCER-CLOSURE.json",
+    "sha256": "2eda5426bb7dd6be27484faf446d0581831312a2ec2e3faba6f9ae452a7eaa17"
+  },
+  "execution": {
+    "macAllocationGrantedByThisReview": false,
+    "oldArtifactReuseAccepted": false,
+    "qaBuildOrConsumerRun": false,
+    "vendorPush": false
+  },
+  "guardScope": {
+    "changedPaths": [
+      "Vendor/ZayitSearchPort/Rust/Cargo.lock",
+      "Vendor/ZayitSearchPort/Rust/Cargo.toml",
+      "Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs",
+      "Vendor/ZayitSearchPort/Rust/src/database_identity.rs",
+      "Vendor/ZayitSearchPort/Rust/src/database_identity/tests.rs",
+      "Vendor/ZayitSearchPort/Rust/src/engine.rs",
+      "Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs",
+      "Vendor/ZayitSearchPort/Rust/src/index_schema.rs",
+      "Vendor/ZayitSearchPort/Rust/src/lib.rs",
+      "Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs"
+    ],
+    "changedPathsBase": "95c4e64ebbeefd2bf30fc6f3eb607d48cfb35f38",
+    "earlierProducerAdditionalPath": "Vendor/ZayitSearchPort/Rust/include/module.modulemap",
+    "earlierProducerRef": "99f7927e4da72f2463417f5c2de2c4d20c6aa168",
+    "existingGuardNotChanged": true,
+    "newSourceArtifactBindingRequired": true,
+    "oldFocusedOverlayCannotQualifyCurrentTree": true
+  },
+  "historicalReceiptJoins": [
+    {
+      "bytes": 15601,
+      "gitExact": true,
+      "originalGitPath": "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/artifact-manifest.json",
+      "readFromGitSource": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "sha256": "b1d4ee93d3d908993f0c61f43a469a0baa9a5f0bea1d5fc2b942970cee0e7387"
+    },
+    {
+      "bytes": 11966,
+      "gitExact": true,
+      "originalGitPath": "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/original-ios-xcframework-r3.log",
+      "readFromGitSource": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "sha256": "923aacca4d2014f0218ead0f230c4d825f565948cb96bfdba5b0a86fbf81c22f"
+    },
+    {
+      "bytes": 398,
+      "gitExact": true,
+      "originalGitPath": "docs/hq-integration/20261205-original-engine-reuse/producers/zayit/verify-xcframework-r3.log",
+      "readFromGitSource": "37de5a19ca0b036e7fcaf6daf1843f719d71875d",
+      "sha256": "1b95a6045df1a0ef8f0b81a66d1a61b21b6d51b0591155488e2c3ef9584b5976"
+    }
+  ],
+  "historicalScope": {
+    "actualOldBuildSeconds": 94.808,
+    "currentRustTree": "a41ec40b529c29bda8354350a9cf33c32672b71e",
+    "currentSourceAcceptance": false,
+    "oldArchiveBytes": 123811840,
+    "oldArchiveSHA256": "5eaba3c468e7b14a779bc1501119da858312ca4e82264436861bec5bcc9a23b8",
+    "oldOriginalSwiftFixtureNotCurrentConsumerAcceptance": true,
+    "oldPeakRAMOrTargetWorkspaceRecorded": false,
+    "rustTree": "5a031677b37d05f6777942f9f5b4bcd8322ac047",
+    "source": "b4dfff4b549cb4639b06fd820dd75c0c103da9f5"
+  },
+  "originalProducerContract": {
+    "actualToolchainMustBeRecorded": "Original standard workflow selects stable at execution; historical pinned1.100.1 is not a claim about a future actual build.",
+    "doNotRedirectCargoTargetDirectory": true,
+    "freshIsolatedOutputRequired": true,
+    "integrationTestRuntimeFromTheseAppleCommands": false,
+    "libraryOnlyBuilds": 3,
+    "originalBuildOmitsLocked": true,
+    "requireExactPrePostCargoLock": true,
+    "scriptSHA256": "fd36b637c38582a1aa322553bc252cfa6f72f5c3f486410ac12e15d7cbacc1d0",
+    "sourceInputInventoryIncludesIntegrationTestFiles": true,
+    "targets": [
+      "aarch64-apple-ios",
+      "aarch64-apple-ios-sim",
+      "x86_64-apple-ios"
+    ],
+    "transportModes": "All23 source payloads deliberately0444 in source/ and tar; original Git modes are separate provenance. Both original scripts are invoked by bash. No original-mode preservation or test execution claimed.",
+    "verifierSHA256": "6cc8cc2d1a22026e0864c1ddac337460146bc0e0b5da0a2a587dd9f2a1a19782",
+    "workflowCacheIsExactSourceToolchainKeyWithoutPrefixRestore": true
+  },
+  "priorIndependentReviewSHA256": "e926dbd60d2c699d7cde7ead6f5aa4e187ed4aaa517b6703e0875235e6766f49",
+  "producerTransportSupplement": {
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-apple-source-37de5a19/TRANSPORT-MODE-SUPPLEMENT.json",
+    "scope": "After-execution documentation of the original packing rule; supports the independently observed 0444 transport modes, not an Apple build.",
+    "sha256": "9220dc068d30508f2908a9c07b588758548ed246780e43f2833b78a4db37f33e",
+    "value": {
+      "archive": "zayit-apple-current-source-37de5a19.tar.gz",
+      "archiveModified": false,
+      "archiveSHA256": "616268ce72263c96c652b75a78c98802c783bd62e71ab098c117403d735f2dd0",
+      "invocations": [
+        [
+          "bash",
+          "Vendor/ZayitSearchPort/Scripts/build-ios-xcframework.sh"
+        ],
+        [
+          "bash",
+          "Scripts/CI/verify-xcframework.sh",
+          "Vendor/ZayitSearchPort/build/MaktabahZayitSearch.xcframework",
+          "maktabah_zayit_search.h"
+        ]
+      ],
+      "newAppleBuildExecuted": false,
+      "originalGitModes": "Recorded separately in SOURCE-CLOSURE.json; no Git-mode preservation claimed. All23 source payloads deliberately transported read-only.",
+      "originalRule": [
+        "Read exact37de Git blob",
+        "Write source/<repository-relative-path> with identical bytes",
+        "os.chmod(dest,0o444)",
+        "tarfile.add(p,arcname=relative_path,recursive=False)"
+      ],
+      "recordedUTC": "2026-12-10T19:20:21.316962+00:00",
+      "status": "AFTER_EXECUTION_DOCUMENTATION_OF_ORIGINAL_PACKING_RULE",
+      "testInputs": "Both Rust integration tests and cfg(test) database_identity/tests.rs are provenance only, not executed by --lib release Apple builds."
+    }
+  },
+  "qaFormattingCorrection": "Saved original attempt03 NameError after all assertions; corrected only QA report path constants, no product execution.",
+  "qaInspectionBasisCorrection": {
+    "firstAttempt": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/qa-apple-source-review-20261210/attempt02",
+    "reason": "Declared changedPaths is relative to qualified95c tree5a031, not earlier99f producer tree13cb3a06; all10 declared changed paths independently match qualified source. Earlier producer additionally lacks module.modulemap. No source or guard changed."
+  },
+  "qaInspectionLimit": "An initial read-only workflow substring locator guessed build-zayit and raised StopIteration after printing the two original scripts; corrected lookup found actual zayit-framework. No product execution or source change occurred.",
+  "qaInspectionModeCorrection": {
+    "firstAttempt": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/qa-apple-source-review-20261210/attempt01",
+    "initialSHA256": "c6852a202f96132a4f066c478f0531bb58db7e6b084b0a1bca847873308b9d02",
+    "reason": "Incorrect original-Git-mode equality assertion replaced by explicit verified immutable transport0444, preserving original mode records and failure. No source bundle changed."
+  },
+  "requiredActualFollowup": [
+    "PRO01 coordinates one fresh Apple resource slot and isolated source/output ownership.",
+    "Retain actual source/blob/lock/compiler/SDK/command bindings and every new framework file hash.",
+    "Run the original corrected native Apple consumer with current schema3 normalization/source-identity controls; shape verification alone is insufficient.",
+    "Current full corpus/app/device/release and original timed soak gates remain independent."
+  ],
+  "routeInputs": [
+    {
+      "bytes": 48827,
+      "gitBlob": "5838b3814a6723c76593c3e3f84dbcd004278d62",
+      "gitExact": true,
+      "path": ".github/workflows/ios-build.yml",
+      "sha256": "f6fec099024eaa4436ab493ddbd36ee298a20b350b75a78eba0815244560f792"
+    },
+    {
+      "bytes": 92825,
+      "gitBlob": "d4fe3187fcee2afbfb6d7554f92acd6b2b09ce5d",
+      "gitExact": true,
+      "path": "Scripts/CI/hq-stage2-focused-apple.py",
+      "sha256": "96b74a71d6c11c59426b3ff2278ddcc7c44855e6c2fc51800fb4a1e6b3a2203d"
+    },
+    {
+      "bytes": 5359,
+      "gitBlob": "0d02ec3e7cbb03668af31dafd44f3583536a5cca",
+      "gitExact": true,
+      "path": "Scripts/CI/hq-stage2-focused-apple.inputs.json",
+      "sha256": "e4dbc4eeed0741928078ee51e03ba65dc6a0658a5de42b11dbff5afc323621df"
+    },
+    {
+      "bytes": 15771,
+      "gitBlob": "c4cf147c0b747bfb7e2f714ac02a43d005fbe651",
+      "gitExact": true,
+      "path": "Scripts/CI/local_engine_artifacts.py",
+      "sha256": "ca2d231538b2084181491c9f18480961c34a05761d2129b7cad40ff347a1600b"
+    },
+    {
+      "bytes": 48076,
+      "gitBlob": "3ec2ae84bb3005768766fdcbc74b29e1f7c7436c",
+      "gitExact": true,
+      "path": "Scripts/CI/reviewed-local-engine-artifacts.inputs.json",
+      "sha256": "d9a63ce9c1be1c6a11ca88ec72eebf307cd045a95fe71331f4d117f10f409801"
+    }
+  ],
+  "sourceBundle": {
+    "bytes": 49170,
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-apple-source-37de5a19/zayit-apple-current-source-37de5a19.tar.gz",
+    "sha256": "616268ce72263c96c652b75a78c98802c783bd62e71ab098c117403d735f2dd0"
+  },
+  "sourceInputs": [
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 38948,
+      "compiledLibraryInput": true,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "d512e4cdfa064b85ca08e79f8b37cc011d379882",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/Cargo.lock",
+      "sha256": "efb295fc7b6cea8189c7ef35c6a51bb51d3284cc5378eb1f709334a85085a234"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 645,
+      "compiledLibraryInput": true,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "757731c7804821fb86f62de7b19c012c8165eb19",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/Cargo.toml",
+      "sha256": "f36ea6c4dffba0f8aed23afd4cba62890e858f1df2a2a3a13807be17baf8eb8b"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 423,
+      "compiledLibraryInput": true,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "b4f5f8607d67f1fdda9ef0d6af0603ea0e666a2a",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/include/maktabah_zayit_search.h",
+      "sha256": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 76,
+      "compiledLibraryInput": true,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "d94fa286c22015ccda383be0015364073aef61ea",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/include/module.modulemap",
+      "sha256": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 21879,
+      "compiledLibraryInput": false,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "1a69414c5f058cbc8090ef839561fc43f086541d",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs",
+      "sha256": "35fce38f110c72d099d49b04ae873b4a61c5c3110fd236a8e039caa8fb618213"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 1142,
+      "compiledLibraryInput": false,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "bc165c02b6fbd98f8c0fd84a8bf851dbde904dd5",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_query.rs",
+      "sha256": "a8bd76bae685a455e4b99bf7e3dbb078e2b1967ee0f6b21e0ab3dddd712c1d41"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 5769,
+      "compiledLibraryInput": true,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "f3ce5feb2dee4840c3d8ea761847d578306e1974",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/src/database_identity.rs",
+      "sha256": "ca82d4c822e23d5b78008a6ee4c4247d75b962cdac84005c747fdd36c7f6dc67"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 5724,
+      "compiledLibraryInput": false,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "de96354971791cfe577308b97cd39e91676bcf4c",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/src/database_identity/tests.rs",
+      "sha256": "559745b819faeec074d83a8782682d3f131524f06f131b4bf4b12726997b095c"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 14705,
+      "compiledLibraryInput": true,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "22735908baff0836ed2f4589d0c88986b784bd35",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/src/engine.rs",
+      "sha256": "c8a029eb3f7fb7e20415e3c91e18db3e455885d898815a59a703251afc86132e"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 2487,
+      "compiledLibraryInput": true,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "caf42e8a45887e3f5cf95a2387eaedf422669a86",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/src/ffi.rs",
+      "sha256": "3de2ce452c58194f4071b5e8eb02ec1736fdf42bf715dbb186ed33168cdd64b9"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 5002,
+      "compiledLibraryInput": true,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "a3880400a550b8beea2dbdb643914175d364486c",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs",
+      "sha256": "81159f73dad199b4f6d88f3458f24b597c0fa32dbc9e84a6bb47857a9ee9e2fb"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 1683,
+      "compiledLibraryInput": true,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "9caddbe6edcbe31274d0a87560e2260e5c0ce275",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/src/index_schema.rs",
+      "sha256": "390cf66a71fda8f63433bf21cfab9dbb3f7ad484d3f987ea0a39dfdb9c9d1e8f"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 303,
+      "compiledLibraryInput": true,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "58050e13c0a2286ed567ab03fcf019a854cc41cb",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/src/lib.rs",
+      "sha256": "a8997e04d15320fc053aefb0199587927a149b210223b1d9f1c88d0d83195411"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 5809,
+      "compiledLibraryInput": true,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "9cd078f285c899d313a58288ecbf214fd42ceea4",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/src/line_decoder.rs",
+      "sha256": "250e3646ba55f75a71f4696e65961ef8c90c80a1811edc04df7d08b8928dc8e6"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 8401,
+      "compiledLibraryInput": true,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "114ca85882533caa524c7b1abe09f65fad442d00",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/src/magic_dictionary_index.rs",
+      "sha256": "ef6b9f78f3cc8585e2a04a57ea84227af6a95c02973b7cf002018fa698bede54"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 1440,
+      "compiledLibraryInput": true,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "5552ac60de77909d9c696a21294ca2ec287a8cd4",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/src/models.rs",
+      "sha256": "ddac2129bfdac1f060cf1893bfc6d99bdc753c9acf2e692512b1ed7ff524bd2c"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 2354,
+      "compiledLibraryInput": true,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "073034d29f953a60f9a7cf8beb71adad713dfb03",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/src/query_builder.rs",
+      "sha256": "a313626a7c834f0b6f6d8b4bfa2cd1879bae73ce6c282060baf3fdcc0cec9e9d"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 2132,
+      "compiledLibraryInput": true,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "b0b7075ce35f1ff0414e949ff315a2694bc5db66",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/src/search_query_parser.rs",
+      "sha256": "16531aa3e98c6d1ff1651e82b04f6cb7b0e81db332da8de5798a1852198c9a8b"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 6100,
+      "compiledLibraryInput": true,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "95f99797e305eafa3b8e311b7168da5c6e952207",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs",
+      "sha256": "e35de99babc49edb6f042c8e71df3c6992182e0b49b249a4df5f5f2d9fa1afd8"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 20090,
+      "compiledLibraryInput": false,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "4d096cee66e183dc658195d7463c12c24f8ca9b9",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/tests/fixture_index_search.rs",
+      "sha256": "eccd28a2b1795578258813d2e745d31648047a556576de8cae845adaf365d851"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 4898,
+      "compiledLibraryInput": false,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "4c07d51c46cf2806ba55ef84a1eb445d68bff0e7",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Rust/tests/line_decoder_tests.rs",
+      "sha256": "982b2a35b89b04261467bd8d187acd48ae201f037a3a9861d7399bad65fdb06c"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 1057,
+      "compiledLibraryInput": false,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "a4f123b144b236fc1ec691060cf144e3e9da2cf9",
+      "gitMode": "100644",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Vendor/ZayitSearchPort/Scripts/build-ios-xcframework.sh",
+      "sha256": "fd36b637c38582a1aa322553bc252cfa6f72f5c3f486410ac12e15d7cbacc1d0"
+    },
+    {
+      "archiveTransportMode": "0o444",
+      "bytes": 808,
+      "compiledLibraryInput": false,
+      "frozenTransportCopyByteExact": true,
+      "gitBlob": "4a8ed429c349668520b4d80b06a7fcd08ae1fcd9",
+      "gitMode": "100755",
+      "gitPublicationAndOriginalCompiledTreeAndBundleEqual": true,
+      "path": "Scripts/CI/verify-xcframework.sh",
+      "sha256": "6cc8cc2d1a22026e0864c1ddac337460146bc0e0b5da0a2a587dd9f2a1a19782"
+    }
+  ],
+  "sourcePublicationLedger": {
+    "bundleMember": "SOURCE-PUBLICATION-MESSAGE-ONLY.json",
+    "originalIndependent18TreeReview": {
+      "bytes": 78250,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/qa/docs/hq-qa/20261210-group-b/ZAYIT-NATIVE-SOURCE-ADMISSION-INDEPENDENT-REVIEW.json",
+      "sha256": "8a9de0a2acdf370dac2745d7f3d64480f19a6eb9aab366b75d21e7b6af23ba73"
+    },
+    "sameWholeCompiledAndPublicationTree": "74aaa017a9f653e3ba09467340e29cb3ea9498e4",
+    "sha256": "88b7c80ef9ede5428a1f6515bc967f7e4f9f4267d8a310939763d463aad7a588"
+  },
+  "status": "CLEAR_PREPARED_SOURCE_BUNDLE_AND_OLD_RECEIPT_SCOPE_ONLY",
+  "utc": "2026-12-10T19:21:30.892346+00:00"
+}

@@ -1,0 +1,1883 @@
+{
+  "aliasPathCount": 100,
+  "archive": {
+    "all56MemberHashSizeJoins": true,
+    "bytes": 3181660160,
+    "freshRestoredContainerMetadata": {
+      "bytes": 3181660160,
+      "ctimeNs": 1796927641986328535,
+      "device": 16777232,
+      "inode": 144088581,
+      "isSymlink": false,
+      "label": "restored",
+      "mode": "0o100644",
+      "mtimeNs": 1796926271244000000,
+      "originalBytes": 3181660160,
+      "originalInode": 144088581,
+      "path": "/Users/m1/builds/otz-zayit-v42-baseline-custody-04cf8e1a/attempt01/retry01/restore01/zayit-v42-schema2-baseline-package-20261210.tar"
+    },
+    "originalCompleteRoundtripJob": "job_6540155e67f7",
+    "originalRetryJob": "job_c7eb9c82cb04",
+    "originalRetryReceiptSHA256": "b126ff6152007e8eabacaaa3cf14c361f44f66d43bb3aeb0c34b29f382c506ce",
+    "remote": "dev_archive_crypt:evidence/Otzaria/zayit-v42-schema2-baseline-04cf8e1a-20261210/zayit-v42-schema2-baseline-package-20261210.tar",
+    "restoreRecipe": "Use the original archive helper get to a fresh destination; verify the whole tar SHA, safe member paths/types and accepted inventory. Restore the exact bundle/zayit-index-*.zst members into a new isolated directory. Each of the44 original successful partial-run aliases can be recreated from its identical archived member if needed. Do not overwrite live paths. Original inode numbers cannot be recreated; require fresh runtime admission for restored payloads.",
+    "restoredMetadataUnchangedSincePriorIndependentReview": true,
+    "sha256": "1627b8e614fc980a4e517285f5b7042ee97f9c7930f7cfa9836660c3b28aafec"
+  },
+  "authorization": "Independent QA clearance is limited to evidence/reconstructability. Root must separately authorize this exact 100-path list; executing owner must stop on any changed preimage, unknown holder, permission gap or unexpected hardlink count.",
+  "consumerUsage": {
+    "currentCorrectedProducer": {
+      "command": [
+        "taskset",
+        "-c",
+        "1,2",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/zayit-index-builder",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/v42-20261206004418/seforim-schema7.db",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-schema3-v42/index"
+      ],
+      "dependsOnOldCompressedPayloads": false,
+      "inputPath": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-schema3-v42/INPUTS.json",
+      "inputSHA256": "b2adf4c2367e604704d0b7af21e650628a014e4d2436f980ca164000de301c14",
+      "job": "job_5c6e2638c25b"
+    },
+    "dataOwnerAcknowledgment": "Data Library confirmed no local schema2 parts are needed. Full Darwin pair remains prepared/NOT_RUN and will consume only corrected closed schema3 after root admission. Exact encrypted archive locator supplied.",
+    "originalSchema2ProducerPackageQueries": "Closed original component receipts; baseline known Unicode defect retained. No pending schema2 product acceptance.",
+    "qaOwnerAcknowledgment": "Performance QA confirmed closed schema2 reviews can consume exact verified encrypted archive/restored members and no future native/schema3 check requires these local aliases. This acknowledgment is not deletion clearance.",
+    "releaseOwner": "Root requested this exact proposal and will coordinate its own/PRO01 consumer disposition; independent review and root execution authorization are still pending."
+  },
+  "exactFilesOnly": [
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0000.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0000.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0001.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0001.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0002.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0002.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0003.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0003.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0004.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0004.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0005.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0005.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0006.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0006.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0007.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0007.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0008.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0008.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0009.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0009.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0010.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0010.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0011.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0011.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0012.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0012.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0013.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0013.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0014.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0014.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0015.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0015.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0016.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0016.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0017.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0017.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0018.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0018.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0019.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0019.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0020.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0020.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0021.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0021.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0022.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0022.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0023.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0023.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0024.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0024.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0025.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0025.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0026.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0026.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0027.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0027.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0028.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0028.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0029.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0029.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0030.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0030.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0031.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0031.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0032.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0032.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0033.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0033.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0034.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0034.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0035.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0035.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0036.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0036.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0037.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0037.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0038.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0038.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0039.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0039.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0040.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0040.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0041.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0041.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0042.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0042.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0043.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0043.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0044.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0045.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0046.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0047.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0048.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0049.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0050.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0051.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0052.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0053.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0054.zst",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0055.zst"
+  ],
+  "explicitlyPreserved": [
+    "Unique original failed63,201,280B part0044",
+    "Invalid128B control",
+    "All manifests, build metrics, source files, producer binaries, original failed/success receipts and original logs",
+    "Both verified Mac containers and encrypted remote object",
+    "Current schema3 producer/index, full immutable DB and all unrelated work",
+    "All metadata directories; no recursive directory deletion proposed"
+  ],
+  "files": [
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0000.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0000.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0000.zst",
+      "name": "zayit-index-0000.zst",
+      "observation": {
+        "allocatedBytes": 2932736,
+        "bytes": 2924966,
+        "ctimeNs": 1796923906682855544,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7170354,
+        "mode": "0o664",
+        "mtimeNs": 1796920443899884810,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "789e39f0911596abe810496b113cc8da17f448712c37919a6a48cae8833012b0"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0001.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0001.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0001.zst",
+      "name": "zayit-index-0001.zst",
+      "observation": {
+        "allocatedBytes": 1880064,
+        "bytes": 1872327,
+        "ctimeNs": 1796923906786866327,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7170482,
+        "mode": "0o664",
+        "mtimeNs": 1796920447468254725,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "0ae70bb9a070a85296c36198e0b12821302e532efe61fd8db75a5cb5f0d252e6"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0002.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0002.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0002.zst",
+      "name": "zayit-index-0002.zst",
+      "observation": {
+        "allocatedBytes": 219090944,
+        "bytes": 219078943,
+        "ctimeNs": 1796923910792281554,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7171172,
+        "mode": "0o664",
+        "mtimeNs": 1796920834866172986,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "d46eff532246e52448afd9e20d01a13135883d6218710639c67c8b895b38e898"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0003.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0003.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0003.zst",
+      "name": "zayit-index-0003.zst",
+      "observation": {
+        "allocatedBytes": 278249472,
+        "bytes": 278223941,
+        "ctimeNs": 1796923916534876868,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7177437,
+        "mode": "0o664",
+        "mtimeNs": 1796921191413375939,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "20f0bba9965042fe77c2b3edfee28301007bfc32bd1aa071ab8929fd9ccec7c5"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0004.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0004.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0004.zst",
+      "name": "zayit-index-0004.zst",
+      "observation": {
+        "allocatedBytes": 2277376,
+        "bytes": 2271175,
+        "ctimeNs": 1796923917927021187,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7179904,
+        "mode": "0o664",
+        "mtimeNs": 1796921216614988489,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "079c1c20d45b4b247817a3637dfbd43a0301c00a122b003f2607384e0cd69c83"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0005.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0005.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0005.zst",
+      "name": "zayit-index-0005.zst",
+      "observation": {
+        "allocatedBytes": 6471680,
+        "bytes": 6465665,
+        "ctimeNs": 1796923918093038397,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7179925,
+        "mode": "0o664",
+        "mtimeNs": 1796921231266507354,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "fe536d57c1f00ef6a26ed0601e43f9c8e6fc5a1bedc57d4011c5646aebcd47d7"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0006.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0006.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0006.zst",
+      "name": "zayit-index-0006.zst",
+      "observation": {
+        "allocatedBytes": 12288,
+        "bytes": 12142,
+        "ctimeNs": 1796923918129042129,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7179949,
+        "mode": "0o664",
+        "mtimeNs": 1796921231458527260,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "01dcce58f7b728d71b348ebfe2a4a300ef69def9696e7f9692c2759bcd79d680"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0007.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0007.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0007.zst",
+      "name": "zayit-index-0007.zst",
+      "observation": {
+        "allocatedBytes": 8192,
+        "bytes": 7570,
+        "ctimeNs": 1796923918135042751,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7179957,
+        "mode": "0o664",
+        "mtimeNs": 1796921231627544781,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "8d5d2aa093327f05a04a14f732174646867e7b488856448ee286ee6d673230d9"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0008.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0008.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0008.zst",
+      "name": "zayit-index-0008.zst",
+      "observation": {
+        "allocatedBytes": 405504,
+        "bytes": 403474,
+        "ctimeNs": 1796923918154044721,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7179962,
+        "mode": "0o664",
+        "mtimeNs": 1796921232465631662,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "15e48c80a6be642ffcf21a8610cc604526d27f5001b564f510acb44525581764"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0009.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0009.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0009.zst",
+      "name": "zayit-index-0009.zst",
+      "observation": {
+        "allocatedBytes": 401408,
+        "bytes": 393342,
+        "ctimeNs": 1796923918173046691,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7180056,
+        "mode": "0o664",
+        "mtimeNs": 1796921233042691483,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "74f5fe1ff4f2716a1383549168c2a08ec6ed948123b0cc96347153e39ba6e456"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0010.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0010.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0010.zst",
+      "name": "zayit-index-0010.zst",
+      "observation": {
+        "allocatedBytes": 12288,
+        "bytes": 11005,
+        "ctimeNs": 1796923918182047624,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7180092,
+        "mode": "0o664",
+        "mtimeNs": 1796921233261714189,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "605cbc156d18c6241a1dbd0cc6953a4a1a801052afd804f327391010e0f3b042"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0011.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0011.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0011.zst",
+      "name": "zayit-index-0011.zst",
+      "observation": {
+        "allocatedBytes": 262144,
+        "bytes": 260336,
+        "ctimeNs": 1796923918196049076,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7180124,
+        "mode": "0o664",
+        "mtimeNs": 1796921233759765820,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "2e343fcce6b4a305653c82c1336ada65b7e954e9fd3f8dafe4a497c5a5b5d3b7"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0012.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0012.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0012.zst",
+      "name": "zayit-index-0012.zst",
+      "observation": {
+        "allocatedBytes": 4685824,
+        "bytes": 4678127,
+        "ctimeNs": 1796923918320061932,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7180128,
+        "mode": "0o664",
+        "mtimeNs": 1796921240096422715,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "1f32df16b874c6696ac1c26771c7c5b7c78ebcea749211302ea474a9dc5957f1"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0013.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0013.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0013.zst",
+      "name": "zayit-index-0013.zst",
+      "observation": {
+        "allocatedBytes": 1773568,
+        "bytes": 1769352,
+        "ctimeNs": 1796923918436073958,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7180129,
+        "mode": "0o664",
+        "mtimeNs": 1796921243901817206,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "e1ad1dad75af0d0daf45319db082c9c0d87755490f7249742ff4f4fb56835bc9"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0014.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0014.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0014.zst",
+      "name": "zayit-index-0014.zst",
+      "observation": {
+        "allocatedBytes": 157966336,
+        "bytes": 157956918,
+        "ctimeNs": 1796923921615403548,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7180142,
+        "mode": "0o664",
+        "mtimeNs": 1796921586928377397,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "cb74b36e83026a68fb24b282b78c64e43e94fb8db7bbe7f65dcb16a7a655cbf4"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0015.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0015.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0015.zst",
+      "name": "zayit-index-0015.zst",
+      "observation": {
+        "allocatedBytes": 168415232,
+        "bytes": 168383461,
+        "ctimeNs": 1796923925869844590,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7180354,
+        "mode": "0o664",
+        "mtimeNs": 1796921752902583278,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "a32ebf4469176aebf324384018a22606b4a08abc6158390fdeb505098fe459b7"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0016.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0016.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0016.zst",
+      "name": "zayit-index-0016.zst",
+      "observation": {
+        "allocatedBytes": 3248128,
+        "bytes": 3241911,
+        "ctimeNs": 1796923926887950134,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7182545,
+        "mode": "0o664",
+        "mtimeNs": 1796921771476508763,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "9cf637a7686a7bb7521165be96b1b9db3aea51571cdc94915666c9a05e4ee627"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0017.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0017.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0017.zst",
+      "name": "zayit-index-0017.zst",
+      "observation": {
+        "allocatedBytes": 5902336,
+        "bytes": 5896292,
+        "ctimeNs": 1796923927076969729,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7182547,
+        "mode": "0o664",
+        "mtimeNs": 1796921782291629923,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "bfd7817a5f96adb3ab20504b754959d062a0ded4f87a847757731dd910e506ca"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0018.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0018.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0018.zst",
+      "name": "zayit-index-0018.zst",
+      "observation": {
+        "allocatedBytes": 561152,
+        "bytes": 553170,
+        "ctimeNs": 1796923927123974602,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7182549,
+        "mode": "0o664",
+        "mtimeNs": 1796921783140717945,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "c1f7906be2c7d6585020ad58806710f9b9911fdb7d2a1022ab1b5c4308586138"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0019.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0019.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0019.zst",
+      "name": "zayit-index-0019.zst",
+      "observation": {
+        "allocatedBytes": 237568,
+        "bytes": 233927,
+        "ctimeNs": 1796923927143976675,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7182551,
+        "mode": "0o664",
+        "mtimeNs": 1796921783505755787,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "dab377347ef5adf3fe2ade5fdd27badeac2ea6879712750004a825f8965c5168"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0020.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0020.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0020.zst",
+      "name": "zayit-index-0020.zst",
+      "observation": {
+        "allocatedBytes": 19218432,
+        "bytes": 19214168,
+        "ctimeNs": 1796923927583022189,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7182552,
+        "mode": "0o664",
+        "mtimeNs": 1796921822553803742,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "eca4aff8254830bde571463086c9d314504a8bb0afdefa22d18d4b853a56d375"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0021.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0021.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0021.zst",
+      "name": "zayit-index-0021.zst",
+      "observation": {
+        "allocatedBytes": 21192704,
+        "bytes": 21185808,
+        "ctimeNs": 1796923928074073095,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7182556,
+        "mode": "0o664",
+        "mtimeNs": 1796921847602400429,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "00088d61f0e847fbc176e14b780d1db966620bfb73afdd4f8fda7fb5448f6871"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0022.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0022.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0022.zst",
+      "name": "zayit-index-0022.zst",
+      "observation": {
+        "allocatedBytes": 409600,
+        "bytes": 406988,
+        "ctimeNs": 1796923928198085951,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7167379,
+        "mode": "0o664",
+        "mtimeNs": 1796921850486699433,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "abdef7f86cb1ebeee4e337c1df0e518a2131320fb08b749e6fd83c83ec3d30db"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0023.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0023.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0023.zst",
+      "name": "zayit-index-0023.zst",
+      "observation": {
+        "allocatedBytes": 1982464,
+        "bytes": 1976318,
+        "ctimeNs": 1796923928251091446,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7167380,
+        "mode": "0o664",
+        "mtimeNs": 1796921853474009116,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "0b813900267710a035eed181b6611bfe67d224e927f0705c9f0684a39e95c3c4"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0024.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0024.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0024.zst",
+      "name": "zayit-index-0024.zst",
+      "observation": {
+        "allocatedBytes": 413696,
+        "bytes": 407876,
+        "ctimeNs": 1796923928279094349,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7167381,
+        "mode": "0o664",
+        "mtimeNs": 1796921853974060954,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "a1f9257ce3b93b8126c1ec8aa953d92a01a3673208b57238254439f99d0a8296"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0025.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0025.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0025.zst",
+      "name": "zayit-index-0025.zst",
+      "observation": {
+        "allocatedBytes": 196608,
+        "bytes": 196395,
+        "ctimeNs": 1796923928299096422,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7167382,
+        "mode": "0o664",
+        "mtimeNs": 1796921854339098796,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "ae812f1e4d2291b1c69c9b5778d818729b02dd49b0503d19b95878f75aea2303"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0026.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0026.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0026.zst",
+      "name": "zayit-index-0026.zst",
+      "observation": {
+        "allocatedBytes": 28119040,
+        "bytes": 28111988,
+        "ctimeNs": 1796923929013170448,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7182559,
+        "mode": "0o664",
+        "mtimeNs": 1796921913903273576,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "b4016ee1f61581e39456ea16e0e3ed73fc51063f03bd5a7f5a3a24c0331b5e9d"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0027.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0027.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0027.zst",
+      "name": "zayit-index-0027.zst",
+      "observation": {
+        "allocatedBytes": 37195776,
+        "bytes": 37189069,
+        "ctimeNs": 1796923930185291957,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7182564,
+        "mode": "0o664",
+        "mtimeNs": 1796921955308565897,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "164d12bfb2c5d74871bf1d466b63b89b9c2bdb28e242e1b23353aee60a885792"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0028.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0028.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0028.zst",
+      "name": "zayit-index-0028.zst",
+      "observation": {
+        "allocatedBytes": 163840,
+        "bytes": 160414,
+        "ctimeNs": 1796923930419316218,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7182641,
+        "mode": "0o664",
+        "mtimeNs": 1796921957237765889,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "5036a68de38e4f78b151a398d5bafa4a518906cfc8ac0b8542a8bf33f4e2a729"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0029.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0029.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0029.zst",
+      "name": "zayit-index-0029.zst",
+      "observation": {
+        "allocatedBytes": 2113536,
+        "bytes": 2107339,
+        "ctimeNs": 1796923930475322024,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7185914,
+        "mode": "0o664",
+        "mtimeNs": 1796921959589009633,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "acede7533a5d874a8d08f46620121558e28271496c0c6e89dc86ac37bf1767f4"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0030.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0030.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0030.zst",
+      "name": "zayit-index-0030.zst",
+      "observation": {
+        "allocatedBytes": 2281472,
+        "bytes": 2274017,
+        "ctimeNs": 1796923930615336538,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7185915,
+        "mode": "0o664",
+        "mtimeNs": 1796921961962255658,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "c735d2150df00988ea506dfa125ec55b5350ec0cea73f2576947205746ca4ad4"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0031.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0031.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0031.zst",
+      "name": "zayit-index-0031.zst",
+      "observation": {
+        "allocatedBytes": 1720320,
+        "bytes": 1718638,
+        "ctimeNs": 1796923930875363495,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7185920,
+        "mode": "0o664",
+        "mtimeNs": 1796921967733853977,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "243b281d39fb62d7896acbb628a8256ceda02ce2e15c2586df2ca95efbfe31e6"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0032.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0032.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0032.zst",
+      "name": "zayit-index-0032.zst",
+      "observation": {
+        "allocatedBytes": 245108736,
+        "bytes": 245103431,
+        "ctimeNs": 1796923938581162327,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7185921,
+        "mode": "0o664",
+        "mtimeNs": 1796922416748400975,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "9b764e89406753d00cb532bf05a5f9692ad9c5efee86963caf4deea1781fec2b"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0033.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0033.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0033.zst",
+      "name": "zayit-index-0033.zst",
+      "observation": {
+        "allocatedBytes": 320897024,
+        "bytes": 320879870,
+        "ctimeNs": 1796923947105045967,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7185923,
+        "mode": "0o664",
+        "mtimeNs": 1796922674318101740,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "70a97cdab5f857b5deb395a286dcf03b1c5d14a6c4146a65dd9231c57133309d"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0034.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0034.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0034.zst",
+      "name": "zayit-index-0034.zst",
+      "observation": {
+        "allocatedBytes": 2093056,
+        "bytes": 2090629,
+        "ctimeNs": 1796923949904336159,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7196983,
+        "mode": "0o664",
+        "mtimeNs": 1796922686863402238,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "9f3d1e127e313a011e0849b403d2547d216ada85e55134eddb8f863ea3324a78"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0035.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0035.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0035.zst",
+      "name": "zayit-index-0035.zst",
+      "observation": {
+        "allocatedBytes": 7229440,
+        "bytes": 7223478,
+        "ctimeNs": 1796923950104356895,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7196984,
+        "mode": "0o664",
+        "mtimeNs": 1796922694915236926,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "a69387b7778d001c71ac971ff8653be7a7cd879f10eca87177e4047f5dd9a3d2"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0036.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0036.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0036.zst",
+      "name": "zayit-index-0036.zst",
+      "observation": {
+        "allocatedBytes": 3076096,
+        "bytes": 3067957,
+        "ctimeNs": 1796923950226369544,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7196985,
+        "mode": "0o664",
+        "mtimeNs": 1796922697653520788,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "9faa380221fdf4d98987bf03d15de30c88aace97800dc59a5dfcf64d32870338"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0037.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0037.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0037.zst",
+      "name": "zayit-index-0037.zst",
+      "observation": {
+        "allocatedBytes": 1806336,
+        "bytes": 1800014,
+        "ctimeNs": 1796923950326379911,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7196986,
+        "mode": "0o664",
+        "mtimeNs": 1796922699010661475,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "c308d835b763643fc5f2ff9aa593cdba286d0f53a11185789ac82577761daa8f"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0038.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0038.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0038.zst",
+      "name": "zayit-index-0038.zst",
+      "observation": {
+        "allocatedBytes": 301387776,
+        "bytes": 301356635,
+        "ctimeNs": 1796923957787153343,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7196987,
+        "mode": "0o664",
+        "mtimeNs": 1796923203505959730,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "5f841300773f059fe074b969837e2ecb099ddf6603c5985eeb38147545c1c1c7"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0039.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0039.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0039.zst",
+      "name": "zayit-index-0039.zst",
+      "observation": {
+        "allocatedBytes": 463663104,
+        "bytes": 463593954,
+        "ctimeNs": 1796923971899616331,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7115753,
+        "mode": "0o664",
+        "mtimeNs": 1796923596206669597,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "e951cccf8ba41d8e43b87b3f4e8bee9b6553c1aac5c729a0e5e200b61466e56c"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0040.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0040.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0040.zst",
+      "name": "zayit-index-0040.zst",
+      "observation": {
+        "allocatedBytes": 2015232,
+        "bytes": 2008053,
+        "ctimeNs": 1796923976961141041,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7120233,
+        "mode": "0o664",
+        "mtimeNs": 1796923613460458235,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "5a5f3543489ed1006911e9adae4ae7f2857f7c9f44adf8da6c71b2ab1572d74d"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0041.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0041.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0041.zst",
+      "name": "zayit-index-0041.zst",
+      "observation": {
+        "allocatedBytes": 7163904,
+        "bytes": 7159093,
+        "ctimeNs": 1796923977366183030,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7120586,
+        "mode": "0o664",
+        "mtimeNs": 1796923622293373912,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "38ddbc02f55b90d7476bf72cb537b82f00b1b127c6ca8de6d43f11bb1fc947ce"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0042.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0042.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0042.zst",
+      "name": "zayit-index-0042.zst",
+      "observation": {
+        "allocatedBytes": 4714496,
+        "bytes": 4708646,
+        "ctimeNs": 1796923977761223983,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7120651,
+        "mode": "0o664",
+        "mtimeNs": 1796923628437010801,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "32a1a439996488f5faf93a3d74e04cdb667d1581837a9b2887b9b59d5fc5a96d"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0043.zst",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0043.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0043.zst",
+      "name": "zayit-index-0043.zst",
+      "observation": {
+        "allocatedBytes": 1810432,
+        "bytes": 1805373,
+        "ctimeNs": 1796923978001248865,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7120653,
+        "mode": "0o664",
+        "mtimeNs": 1796923630879263980,
+        "nlink": 2,
+        "uid": 999
+      },
+      "sha256": "43f7baba9988b55a5845328c68b78739742dbfb691b531c2c99e4920d747b741"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0044.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0044.zst",
+      "name": "zayit-index-0044.zst",
+      "observation": {
+        "allocatedBytes": 181272576,
+        "bytes": 181266947,
+        "ctimeNs": 1796924351853004715,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7711989,
+        "mode": "0o664",
+        "mtimeNs": 1796924351853004715,
+        "nlink": 1,
+        "uid": 999
+      },
+      "sha256": "263144dfe20bf9025ab673daac0cec379d0ba1f735918ef6a10bd38959e932c6"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0045.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0045.zst",
+      "name": "zayit-index-0045.zst",
+      "observation": {
+        "allocatedBytes": 225480704,
+        "bytes": 225474702,
+        "ctimeNs": 1796924577145359945,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7620148,
+        "mode": "0o664",
+        "mtimeNs": 1796924577145359945,
+        "nlink": 1,
+        "uid": 999
+      },
+      "sha256": "81be12ed042148169b478fb1debc4f226cb78eff560e8af52ff20ff732d3472c"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0046.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0046.zst",
+      "name": "zayit-index-0046.zst",
+      "observation": {
+        "allocatedBytes": 3952640,
+        "bytes": 3949665,
+        "ctimeNs": 1796924592725975130,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7602209,
+        "mode": "0o664",
+        "mtimeNs": 1796924592725975130,
+        "nlink": 1,
+        "uid": 999
+      },
+      "sha256": "da2b65f3ec2c285c6aab9872ef97e2153ac020c1666bb0a9ce7671efc0c0335c"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0047.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0047.zst",
+      "name": "zayit-index-0047.zst",
+      "observation": {
+        "allocatedBytes": 5885952,
+        "bytes": 5879527,
+        "ctimeNs": 1796924601859922012,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7602244,
+        "mode": "0o664",
+        "mtimeNs": 1796924601859922012,
+        "nlink": 1,
+        "uid": 999
+      },
+      "sha256": "70dcdc1d57820f3c2f293bf0d1024185541330e2c2c7804d57d175e53c1664b1"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0048.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0048.zst",
+      "name": "zayit-index-0048.zst",
+      "observation": {
+        "allocatedBytes": 1994752,
+        "bytes": 1994069,
+        "ctimeNs": 1796924604073151450,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7602245,
+        "mode": "0o664",
+        "mtimeNs": 1796924604073151450,
+        "nlink": 1,
+        "uid": 999
+      },
+      "sha256": "190a0a633c43c4e24357fff4c2765d6166243bf59b7e8fac0ba2846fa855eeb1"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0049.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0049.zst",
+      "name": "zayit-index-0049.zst",
+      "observation": {
+        "allocatedBytes": 1888256,
+        "bytes": 1880675,
+        "ctimeNs": 1796924606241376222,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7602251,
+        "mode": "0o664",
+        "mtimeNs": 1796924606241376222,
+        "nlink": 1,
+        "uid": 999
+      },
+      "sha256": "2f9be839b59ae6fbaa01ce533805994da929c68dea96869e0b6a11b21b8e8fc1"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0050.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0050.zst",
+      "name": "zayit-index-0050.zst",
+      "observation": {
+        "allocatedBytes": 193183744,
+        "bytes": 193178966,
+        "ctimeNs": 1796924939388912400,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7603720,
+        "mode": "0o664",
+        "mtimeNs": 1796924939388912400,
+        "nlink": 1,
+        "uid": 999
+      },
+      "sha256": "70f6097e0fcb18bc5fab64a1d4d42a0c9795f4e5f92494e7f2034b81ef9835d8"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0051.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0051.zst",
+      "name": "zayit-index-0051.zst",
+      "observation": {
+        "allocatedBytes": 229822464,
+        "bytes": 229813067,
+        "ctimeNs": 1796925157033474811,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7602472,
+        "mode": "0o664",
+        "mtimeNs": 1796925157033474811,
+        "nlink": 1,
+        "uid": 999
+      },
+      "sha256": "71efe4aa517036b098801ad6b2d8091e016898988651d0f3b8fe9f882d69a3c8"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0052.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0052.zst",
+      "name": "zayit-index-0052.zst",
+      "observation": {
+        "allocatedBytes": 1482752,
+        "bytes": 1481120,
+        "ctimeNs": 1796925167567566842,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7602630,
+        "mode": "0o664",
+        "mtimeNs": 1796925167567566842,
+        "nlink": 1,
+        "uid": 999
+      },
+      "sha256": "03463f3e8afb223e7c94fd7ccaf2bd444e99eba8499e94c5fb817b2605ef6d81"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0053.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0053.zst",
+      "name": "zayit-index-0053.zst",
+      "observation": {
+        "allocatedBytes": 6086656,
+        "bytes": 6083927,
+        "ctimeNs": 1796925173771209951,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7602633,
+        "mode": "0o664",
+        "mtimeNs": 1796925173771209951,
+        "nlink": 1,
+        "uid": 999
+      },
+      "sha256": "3296083cc82ff1bd3132e20677cac62311697c342e4c9ca5b539fe9a0bdf8d5c"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0054.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0054.zst",
+      "name": "zayit-index-0054.zst",
+      "observation": {
+        "allocatedBytes": 4096,
+        "bytes": 681,
+        "ctimeNs": 1796925173893222599,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7602635,
+        "mode": "0o664",
+        "mtimeNs": 1796925173893222599,
+        "nlink": 1,
+        "uid": 999
+      },
+      "sha256": "2b015b713a8258943db80214a41ea3449d7e9596823d790357467a1985c9e683"
+    },
+    {
+      "aliases": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-index-0055.zst"
+      ],
+      "archiveMember": "bundle/zayit-index-0055.zst",
+      "name": "zayit-index-0055.zst",
+      "observation": {
+        "allocatedBytes": 4096,
+        "bytes": 561,
+        "ctimeNs": 1796925173971230686,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7602636,
+        "mode": "0o664",
+        "mtimeNs": 1796925173971230686,
+        "nlink": 1,
+        "uid": 999
+      },
+      "sha256": "05e8d597abc9da54536ae3d79bf0f20c6081ff3e952a178621516f4e933c3e5a"
+    }
+  ],
+  "foregroundExecutionProvenance": {
+    "capture": {
+      "actualExecutedReviewSHA256": "3b058f2ea78ec49d4f58c92fb1e4336d1e472dfe8ce1a2d7dec46addfe727915",
+      "captureScope": "After-execution transcription of the observed original foreground tool response; no background job_id was returned. This is not a new execution or pre-execution tool receipt.",
+      "capturedUTC": "2026-12-10T19:27:45.618745+00:00",
+      "cleanup": true,
+      "command": [
+        "sudo",
+        "python3",
+        "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f6accc38b9d84991878cf5615b39b10d/script.py"
+      ],
+      "cwd": null,
+      "duration": 1.08,
+      "interpreter": "python3",
+      "observedOutput": {
+        "aliasPathCount": 100,
+        "deletionsPerformed": 0,
+        "freeBytesNow": 14303236096,
+        "gaps": 0,
+        "holders": 0,
+        "mappings": 0,
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/compressed-retirement-review-01/RESULT.json",
+        "processesObserved": 216,
+        "retainedFiles": 24,
+        "sha256": "d11eb4df7d0557a2ae247a08d936b4e0c1206f0532d08a3ecab7bdea9d7468ef",
+        "status": "READY_FOR_ROOT_AND_QA_REVIEW",
+        "uniqueAllocatedBytes": 3181826048,
+        "uniqueLogicalBytes": 3181388102
+      },
+      "ok": true,
+      "originalToolRequestCaptureSHA256": "2ef840ab7097d6d81a6883857949d8e4e4aaf765c20803a8c6e6be22d7d5a052",
+      "returncode": 0,
+      "sudo": true
+    },
+    "capturePath": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/compressed-retirement-review-01/FOREGROUND-RECEIPT-CAPTURE.json",
+    "captureSHA256": "45c398faf159cccc97efa7ddda9f96304f155ed0085a5db4d41f9a0e40973e36",
+    "literalEmbeddedReviewEqualsExecutedFile": true,
+    "originalRequestPath": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/compressed-retirement-review-01/ORIGINAL-TOOL-REQUEST-CAPTURE.py",
+    "originalRequestSHA256": "2ef840ab7097d6d81a6883857949d8e4e4aaf765c20803a8c6e6be22d7d5a052",
+    "persistThenExecuteOrderVerifiedFromRetainedRequest": true,
+    "scope": "The review script was persisted before its actual execution. The retained tool request/response transcription is explicitly after-execution custody, not a new observation or an invented pre-execution receipt."
+  },
+  "holderObservation": {
+    "mappedFiles": [],
+    "openFiles": [],
+    "permissionGaps": [],
+    "privileged": true,
+    "processesObserved": 216,
+    "scope": "Current point-in-time census only; normal process/descriptor exit is tolerated. Executing owner must repeat privileged complete census and exact preimage immediately before any future removal."
+  },
+  "holderScope": "Original privileged foreground census, 216 processes with zero descriptor/mapping holders and zero permission gaps. This report does not relabel it as an execution-time census. Owner must repeat it immediately before any removal.",
+  "limits": [
+    "No directory removal or broad glob deletion.",
+    "The failed original 63,201,280-byte part0044 and invalid128-byte control are excluded.",
+    "Original inode numbers are historical identity evidence and cannot be recreated by restoration.",
+    "Schema2 remains obsolete baseline evidence with known Unicode limitations; none of this is current schema3 product acceptance.",
+    "Apple/full-app/physical/native timed soak gates remain unchanged."
+  ],
+  "metadataMethod": "All current aliases independently stat-joined to the exact proposal and original closed custody; nanosecond integers parsed directly in Python. Original complete SHA values and verified Mac member hashes reused. No large file rehash.",
+  "mutations": "Only this QA script, input capture and report were written. Zero candidate or retained artifact mutations.",
+  "observedUtc": "2026-12-10T19:29:13.295160+00:00",
+  "preservedFiles": [
+    {
+      "currentSHA256": "ed5df8e0224d5847837b080c6911113b95298f5bb2f7f07105c49ae18319a18d",
+      "observation": {
+        "allocatedBytes": 8192,
+        "bytes": 5638,
+        "ctimeNs": 1796920436661574254,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7169135,
+        "mode": "0o664",
+        "mtimeNs": 1796920436661574254,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/ACTUAL_RUNNER.py"
+    },
+    {
+      "currentSHA256": "4d60bf10048b2b6229975475d7f5518b6e66b15690f8fe2ea39f91cb22aa60cb",
+      "observation": {
+        "allocatedBytes": 16384,
+        "bytes": 14398,
+        "ctimeNs": 1796920436661134405,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7169133,
+        "mode": "0o664",
+        "mtimeNs": 1796920436661134405,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/INPUTS.json"
+    },
+    {
+      "currentSHA256": "b42e5509b38e17f2c0971fe10161f509eb65dc55a79299100b4edbf32bfa771d",
+      "observation": {
+        "allocatedBytes": 4096,
+        "bytes": 192,
+        "ctimeNs": 1796923737558452037,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7169139,
+        "mode": "0o664",
+        "mtimeNs": 1796923737558452037,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/PROGRESS.json"
+    },
+    {
+      "currentSHA256": "7c6312a1a7098508a742969ac9bb86f0b8088fccb8b8168a18e0603b7457bb09",
+      "observation": {
+        "allocatedBytes": 4096,
+        "bytes": 239,
+        "ctimeNs": 1796923737566323843,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7149243,
+        "mode": "0o664",
+        "mtimeNs": 1796923737566323843,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/RESULT.json"
+    },
+    {
+      "currentSHA256": "dbcf297d163725de290057e351b9db186587d339a086ed3d0bd56a24a5ece40b",
+      "hashScope": "First explicit unique failed-part custody in this proposal; complete archived payload hashes are reused.",
+      "observation": {
+        "allocatedBytes": 63209472,
+        "bytes": 63201280,
+        "ctimeNs": 1796923736941259045,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7120901,
+        "mode": "0o664",
+        "mtimeNs": 1796923736941259045,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/bundle/zayit-index-0044.zst"
+    },
+    {
+      "currentSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observation": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "ctimeNs": 1796920436661574254,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7169136,
+        "mode": "0o664",
+        "mtimeNs": 1796920436661574254,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/package.log"
+    },
+    {
+      "currentSHA256": "f05a56e28afe2b0803c788b604b0d18885eb2a1d4b53b6cf1f1a50347bd2d58a",
+      "observation": {
+        "allocatedBytes": 12288,
+        "bytes": 8561,
+        "ctimeNs": 1796923906570655585,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7718820,
+        "mode": "0o664",
+        "mtimeNs": 1796923906570655585,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/ACTUAL_PACKAGE_SCRIPT.py"
+    },
+    {
+      "currentSHA256": "ada867c300569b9e35f9fc298c4dc0d92c082c160ef0b140eebd20eff32eba90",
+      "observation": {
+        "allocatedBytes": 12288,
+        "bytes": 8542,
+        "ctimeNs": 1796923906570369718,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7718819,
+        "mode": "0o664",
+        "mtimeNs": 1796923906570369718,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/ACTUAL_RUNNER.py"
+    },
+    {
+      "currentSHA256": "e2aaa0b3ea862080900e216f8ea36a259e0c25efee7e67b3bac5b7a881371887",
+      "observation": {
+        "allocatedBytes": 4096,
+        "bytes": 2009,
+        "ctimeNs": 1796925478807651697,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7603711,
+        "mode": "0o664",
+        "mtimeNs": 1796925478807651697,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/ARCHIVE-FILES.txt"
+    },
+    {
+      "currentSHA256": "96e6599da24bd8ab4c00e4ecdc4256e2cb2b3875b00618f1e9285c952a0a1ae8",
+      "observation": {
+        "allocatedBytes": 20480,
+        "bytes": 16595,
+        "ctimeNs": 1796925478808415310,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7603715,
+        "mode": "0o664",
+        "mtimeNs": 1796925478808415310,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/ARCHIVE-INVENTORY.json"
+    },
+    {
+      "currentSHA256": "027ba49f7c8491efd298f22dff6a7fbdabecf935000b92e2c83093767d2f9009",
+      "observation": {
+        "allocatedBytes": 32768,
+        "bytes": 31869,
+        "ctimeNs": 1796925429870526135,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7603433,
+        "mode": "0o664",
+        "mtimeNs": 1796925429870526135,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/CLOSED-CUSTODY.json"
+    },
+    {
+      "currentSHA256": "dd2b34d1ddc0fdb953846e4bedd7cb2356a44dc5f6972add2761075f3b857c47",
+      "observation": {
+        "allocatedBytes": 16384,
+        "bytes": 14488,
+        "ctimeNs": 1796923906570078370,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7718818,
+        "mode": "0o664",
+        "mtimeNs": 1796923906570078370,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/INPUTS.json"
+    },
+    {
+      "currentSHA256": "1ab7a611efdd82982e07d8fc20a5281b7165f41c19aa675ea2bde76c5a9b348c",
+      "observation": {
+        "allocatedBytes": 24576,
+        "bytes": 22186,
+        "ctimeNs": 1796923983469709543,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7718828,
+        "mode": "0o664",
+        "mtimeNs": 1796923983469709543,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/PART-REUSE.json"
+    },
+    {
+      "currentSHA256": "9b374d11e507575dc67c960f44488d999cd704368cf202754a0babba25c66a9c",
+      "observation": {
+        "allocatedBytes": 4096,
+        "bytes": 193,
+        "ctimeNs": 1796925173766564307,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7718830,
+        "mode": "0o664",
+        "mtimeNs": 1796925173766564307,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/PROGRESS.json"
+    },
+    {
+      "currentSHA256": "fa8274808730fbfa1f5984f563033e1522122aed206e8c8738be06bca431ac8b",
+      "observation": {
+        "allocatedBytes": 12288,
+        "bytes": 10817,
+        "ctimeNs": 1796925241314826351,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7603112,
+        "mode": "0o664",
+        "mtimeNs": 1796925241314826351,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/RESULT.json"
+    },
+    {
+      "currentSHA256": "88585ff2fc5acfb53dbce4d8529283500677e64ddca0308436a27d4055ae64c4",
+      "observation": {
+        "allocatedBytes": 4096,
+        "bytes": 307,
+        "ctimeNs": 1796925173988617444,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7602640,
+        "mode": "0o664",
+        "mtimeNs": 1796925173988617444,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-search-build-metrics.json"
+    },
+    {
+      "currentSHA256": "3ece82d811afd99ce6178bd1b2d909fccc660fe65dbebb27444e3253f7efb073",
+      "observation": {
+        "allocatedBytes": 20480,
+        "bytes": 19818,
+        "ctimeNs": 1796925173988280286,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7602638,
+        "mode": "0o664",
+        "mtimeNs": 1796925173988280286,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-search-manifest.json"
+    },
+    {
+      "currentSHA256": "490beade80ffd0d2a4df8e10b61086a2dc0d32024c4b793536faeee7293579bc",
+      "observation": {
+        "allocatedBytes": 4096,
+        "bytes": 128,
+        "ctimeNs": 1796923982837551465,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7718825,
+        "mode": "0o664",
+        "mtimeNs": 1796923982837551465,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/invalid-existing-control/zayit-index-0000.zst"
+    },
+    {
+      "currentSHA256": "ce396212d8313c67fd82df010f3fcff8e384af6e33705673810a7704d555dbd9",
+      "observation": {
+        "allocatedBytes": 4096,
+        "bytes": 507,
+        "ctimeNs": 1796923983466815461,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7718827,
+        "mode": "0o664",
+        "mtimeNs": 1796923983466815461,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/negative-existing.stderr"
+    },
+    {
+      "currentSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observation": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "ctimeNs": 1796923983465815357,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7718826,
+        "mode": "0o664",
+        "mtimeNs": 1796923983465815357,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/negative-existing.stdout"
+    },
+    {
+      "currentSHA256": "d546981ce198c1cb17fad9b2072a3860dff1e66e4e70939e2c6c4d5dec00efae",
+      "observation": {
+        "allocatedBytes": 4096,
+        "bytes": 2210,
+        "ctimeNs": 1796925429866758130,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7603243,
+        "mode": "0o664",
+        "mtimeNs": 1796925429866758130,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/original-index-excluded-files/.managed.json"
+    },
+    {
+      "currentSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observation": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "ctimeNs": 1796925429866758130,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7603413,
+        "mode": "0o664",
+        "mtimeNs": 1796925429866758130,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/original-index-excluded-files/.tantivy-meta.lock"
+    },
+    {
+      "currentSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "observation": {
+        "allocatedBytes": 0,
+        "bytes": 0,
+        "ctimeNs": 1796925429866758130,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7603429,
+        "mode": "0o664",
+        "mtimeNs": 1796925429866758130,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/original-index-excluded-files/.tantivy-writer.lock"
+    },
+    {
+      "currentSHA256": "00e31eb7f4dba8ffe3ec8b351ac0a315b566c3439c10b652e774be6bf8a30cfb",
+      "observation": {
+        "allocatedBytes": 4096,
+        "bytes": 1892,
+        "ctimeNs": 1796924042558941329,
+        "device": 2049,
+        "gid": 1003,
+        "inode": 7718829,
+        "mode": "0o664",
+        "mtimeNs": 1796924042558941329,
+        "nlink": 1,
+        "uid": 999
+      },
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/package.log"
+    }
+  ],
+  "priorIndependentReviewSHA256": "4e815b346b18222ba79e220b02302ab219de5283e6b8b010bc3c78db0c9ac11e",
+  "proposal": {
+    "observedUtc": "2026-12-10T19:21:52.069538+00:00",
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/compressed-retirement-review-01/RESULT.json",
+    "runner": {
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/compressed-retirement-review-01/ACTUAL_REVIEW.py",
+      "sha256": "3b058f2ea78ec49d4f58c92fb1e4336d1e472dfe8ce1a2d7dec46addfe727915"
+    },
+    "sha256": "d11eb4df7d0557a2ae247a08d936b4e0c1206f0532d08a3ecab7bdea9d7468ef"
+  },
+  "qaCurrentMacObservation": {
+    "observations": [
+      {
+        "bytes": 3181660160,
+        "ctimeNs": 1796929358989005367,
+        "device": 16777232,
+        "inode": 144097824,
+        "isSymlink": false,
+        "label": "source",
+        "mode": "0o100644",
+        "mtimeNs": 1796926271244259357,
+        "originalBytes": 3181660160,
+        "originalInode": 144070222,
+        "path": "/Users/m1/builds/otz-zayit-v42-baseline-custody-04cf8e1a/attempt01/zayit-v42-schema2-baseline-package-20261210.tar"
+      },
+      {
+        "bytes": 3181660160,
+        "ctimeNs": 1796927641986328535,
+        "device": 16777232,
+        "inode": 144088581,
+        "isSymlink": false,
+        "label": "restored",
+        "mode": "0o100644",
+        "mtimeNs": 1796926271244000000,
+        "originalBytes": 3181660160,
+        "originalInode": 144088581,
+        "path": "/Users/m1/builds/otz-zayit-v42-baseline-custody-04cf8e1a/attempt01/retry01/restore01/zayit-v42-schema2-baseline-package-20261210.tar"
+      }
+    ],
+    "observedUtc": "2026-12-10T19:27:29.885567+00:00",
+    "receiptSHA256": "b126ff6152007e8eabacaaa3cf14c361f44f66d43bb3aeb0c34b29f382c506ce"
+  },
+  "qaInspectionFailure": {
+    "description": "First fresh Mac stat inspection expected both historical inodes unchanged and failed when source alias differed. The next read retained actual metadata and confirmed only the restored container remains unchanged; no content failure or successful clone is inferred.",
+    "followup": "qa_compressed_mac_metadata_mismatch",
+    "privateOriginalToolRecord": "qa_compressed_mac_current_metadata"
+  },
+  "requiredExecutionConditions": [
+    "Independent QA review of exact list and restore join",
+    "Root confirms every downstream consumer has archive locator or corrected package plan",
+    "Root explicitly authorizes only these100 files",
+    "Fresh zero unexpected FD/mmap holders and no permission gaps",
+    "Fresh full inode/device/size/mode/uid/gid/mtime/ctime/nlink preimage equality",
+    "Per-alias unlink with journal and expected changing nlink; abort on any mismatch",
+    "Preserved partial/metadata observations rechecked and actual before/after free space recorded"
+  ],
+  "retainedNoncandidateCount": 24,
+  "schema": "otz.qa.zayit-compressed-retirement/1",
+  "scope": "Independent source/metadata/archive-member review only. No compressed payload rehash, engine query, producer replay, download, extraction, process signal or deletion.",
+  "sourceAliasChanged": {
+    "cause": "Not established. Root reports no corresponding write/rename/clone/unlink operation and is checking scoped ownership separately.",
+    "effect": "Changed source alias is not used as a current byte-equivalence or backup proof. Qualification relies on unchanged independently restored container plus original encrypted put/get and full member verification. Preserve changed source alias and its metadata for investigation.",
+    "observation": {
+      "bytes": 3181660160,
+      "ctimeNs": 1796929358989005367,
+      "device": 16777232,
+      "inode": 144097824,
+      "isSymlink": false,
+      "label": "source",
+      "mode": "0o100644",
+      "mtimeNs": 1796926271244259357,
+      "originalBytes": 3181660160,
+      "originalInode": 144070222,
+      "path": "/Users/m1/builds/otz-zayit-v42-baseline-custody-04cf8e1a/attempt01/zayit-v42-schema2-baseline-package-20261210.tar"
+    },
+    "priorObservation": {
+      "bytes": 3181660160,
+      "ctimeNs": 1796926271318781294,
+      "device": 16777232,
+      "inode": 144070222,
+      "mode": "0o644",
+      "mtimeNs": 1796926271244259304,
+      "nlink": 1,
+      "path": "/Users/m1/builds/otz-zayit-v42-baseline-custody-04cf8e1a/attempt01/zayit-v42-schema2-baseline-package-20261210.tar",
+      "regular": true
+    }
+  },
+  "sourceReceipts": {
+    "archiveInventory": {
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/ARCHIVE-INVENTORY.json",
+      "sha256": "96e6599da24bd8ab4c00e4ecdc4256e2cb2b3875b00618f1e9285c952a0a1ae8"
+    },
+    "closedCustody": {
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/CLOSED-CUSTODY.json",
+      "sha256": "027ba49f7c8491efd298f22dff6a7fbdabecf935000b92e2c83093767d2f9009"
+    },
+    "independentEncryptedRestoreReview": {
+      "originalRetryJob": "job_c7eb9c82cb04",
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/qa/docs/hq-qa/20261210-group-b/ZAYIT-EXPANDED-RETIREMENT-INDEPENDENT-REVIEW.json",
+      "sha256": "d63a4d79a4dfe8402d9e1077a049f6eee7a93a81e9f1f0d905f7e92ae122d1dc"
+    },
+    "originalCompleteRoundtrip": {
+      "job": "job_6540155e67f7",
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/RESULT.json",
+      "sha256": "fa8274808730fbfa1f5984f563033e1522122aed206e8c8738be06bca431ac8b"
+    }
+  },
+  "status": "CLEAR_FOR_EXACT_COMPRESSED_ALIASES_AFTER_ROOT_AUTHORIZATION_AND_FRESH_OWNER_RECHECK",
+  "uniqueAllocatedBytes": 3181826048,
+  "uniqueInodes": 56,
+  "uniqueLogicalBytes": 3181388102
+}

@@ -1,0 +1,81 @@
+{
+  "archiveSHA256": "NOT_ESTABLISHED_NO_ARCHIVE_BYTES_RECEIVED",
+  "authorization": "One new bounded GET of this exact retained original archive authorized after newer archive-service successes; no repeated recovery loop.",
+  "disposition": "Stop this recovery. Original QL-03/QL-23 engine runner sources were not recovered. Existing historical campaign evidence remains historical; no new current native 2/8/24-hour execution is admitted.",
+  "failureReason": "The installed shared Drive client received HTTP403 RATE_LIMIT_EXCEEDED while resolving its configured remote root, before any archive content was read.",
+  "freshQL23SourceAddendum": {
+    "path": "docs/hq-qa/20261210-group-b/QL-23-FRESH-PARENT-SOURCE-ADDENDUM.json",
+    "sha256": "d8c2806436ce09f21002c5a048a3f3cfc5141c81666a37b8ce32d6fc6e0eb802"
+  },
+  "newActualAttempt": {
+    "bytes": 0,
+    "command": [
+      "/Users/m1/.local/bin/rclone",
+      "cat",
+      "dev_archive_crypt:evidence/iTorah-Quality-Lab/conv-0d48488488a7441f8294a511fec3448d/closed-evidence.tar",
+      "--contimeout",
+      "10s",
+      "--timeout",
+      "20s",
+      "--retries",
+      "1",
+      "--low-level-retries",
+      "1"
+    ],
+    "durationSeconds": 0.439969542,
+    "exit": 1,
+    "expectedOriginalListedBytes": 49469440,
+    "finishedAt": "2026-12-10T19:22:10.930998+00:00",
+    "priorAttempt": "/Users/m1/validation/otz-core-qa-04cf8e1a/original-ql-soak-20261210/CLOSED-EVIDENCE-READ-RESULT.json",
+    "remote": "dev_archive_crypt:evidence/iTorah-Quality-Lab/conv-0d48488488a7441f8294a511fec3448d/closed-evidence.tar",
+    "scope": "One newly authorized bounded read of this exact old archive after newer successful archive transactions; no runner edits, fixture substitution, credential changes or test execution.",
+    "startedAt": "2026-12-10T19:22:10.490925+00:00",
+    "status": "READ_FAILED_NO_RETRY",
+    "stderr": {
+      "bytes": 1709,
+      "path": "/Users/m1/validation/otz-core-qa-04cf8e1a/original-ql-soak-20261210/closed-evidence-recovery02/READ.stderr",
+      "sha256": "ba22a85bd2da273989d9ba14b7d8c225292ca5c3f46559a7b745ea1ba07efca5"
+    },
+    "timedOut": false
+  },
+  "observedUtc": "2026-12-10T19:30:30.025879+00:00",
+  "originalArchiveListedBytes": 49469440,
+  "originalAttempt": {
+    "bytes": 2466,
+    "downloadedBytes": 0,
+    "observedUtc": "2026-12-10T18:49:23.170766+00:00",
+    "path": "/Users/m1/validation/otz-core-qa-04cf8e1a/original-ql-soak-20261210/CLOSED-EVIDENCE-READ-RESULT.json",
+    "returncode": 1,
+    "sha256": "bc473bb5ee97e1a4008c3465e4be8cbb3c1c7c522f730afadf638a5659fbf6bb"
+  },
+  "relatedReview": {
+    "path": "docs/hq-qa/20261210-group-b/QL-CURRENT-NATIVE-SOAK-ADMISSION-REVIEW.json",
+    "sha256": "e0ba21976f715fe37c10b6e7318cf85dc9c92cd6d347805476a6315e0e411855"
+  },
+  "retainedOriginalFiles": [
+    {
+      "bytes": 1242,
+      "path": "/Users/m1/validation/otz-core-qa-04cf8e1a/original-ql-soak-20261210/closed-evidence-recovery02/RESULT.json",
+      "sha256": "1881eb710caca943195aa395898e039a39e630b66deb49e1217ac30f442fd73e"
+    },
+    {
+      "bytes": 3000,
+      "path": "/Users/m1/validation/otz-core-qa-04cf8e1a/original-ql-soak-20261210/closed-evidence-recovery02/ACTUAL-RECOVERY.py",
+      "sha256": "f1b07cf9eff1b9c4f4756c034ae524883c0db651f1bc215e1e1d3c5e982aa2f9"
+    },
+    {
+      "bytes": 1709,
+      "path": "/Users/m1/validation/otz-core-qa-04cf8e1a/original-ql-soak-20261210/closed-evidence-recovery02/READ.stderr",
+      "sha256": "ba22a85bd2da273989d9ba14b7d8c225292ca5c3f46559a7b745ea1ba07efca5"
+    }
+  ],
+  "runnerContents": "UNAVAILABLE_NOT_INSPECTED",
+  "schema": "otz.qa.original-ql-recovery-continuation/1",
+  "status": "READ_FAILED_403_ZERO_BYTES_STOPPED_NO_SOAK_ADMISSION",
+  "unchangedLimits": [
+    "No credentials, client configuration, account, archive helper or runner changed.",
+    "No replacement loop, fixture substitution or engine/corpus test ran.",
+    "Do not interpret successful unrelated archive transactions as access to this object.",
+    "Mac2, physical-device and original full-app ownership remain untouched."
+  ]
+}
