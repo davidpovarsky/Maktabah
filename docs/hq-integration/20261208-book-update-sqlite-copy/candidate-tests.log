@@ -1,0 +1,401 @@
+{
+  "cases" : [
+    {
+      "copied_rows_type_hex" : [
+        [
+          "1",
+          "text",
+          "D7A9D79CD795D79D00F09F939A20D7A1D795D7A3"
+        ]
+      ],
+      "name" : "embedded_nul_unicode",
+      "source_rows_type_hex" : [
+        [
+          "1",
+          "text",
+          "D7A9D79CD795D79D00F09F939A20D7A1D795D7A3"
+        ]
+      ],
+      "status" : "PASS"
+    },
+    {
+      "copied_rows_type_hex" : [
+        [
+          "1",
+          "text",
+          "00736F75726365"
+        ]
+      ],
+      "name" : "leading_nul",
+      "source_rows_type_hex" : [
+        [
+          "1",
+          "text",
+          "00736F75726365"
+        ]
+      ],
+      "status" : "PASS"
+    },
+    {
+      "copied_rows_type_hex" : [
+        [
+          "1",
+          "text",
+          "736F7572636500"
+        ]
+      ],
+      "name" : "trailing_nul",
+      "source_rows_type_hex" : [
+        [
+          "1",
+          "text",
+          "736F7572636500"
+        ]
+      ],
+      "status" : "PASS"
+    },
+    {
+      "copied_rows_type_hex" : [
+        [
+          "1",
+          "text",
+          "00D79000C3A900"
+        ]
+      ],
+      "name" : "multiple_nul",
+      "source_rows_type_hex" : [
+        [
+          "1",
+          "text",
+          "00D79000C3A900"
+        ]
+      ],
+      "status" : "PASS"
+    },
+    {
+      "copied_rows_type_hex" : [
+        [
+          "1",
+          "text",
+          "61FF0062"
+        ]
+      ],
+      "name" : "invalid_utf8_text_is_not_replaced_by_null",
+      "source_rows_type_hex" : [
+        [
+          "1",
+          "text",
+          "61FF0062"
+        ]
+      ],
+      "status" : "PASS"
+    },
+    {
+      "copied_rows_type_hex" : [
+        [
+          "1",
+          "blob",
+          ""
+        ]
+      ],
+      "name" : "zero_length_blob_keeps_blob_storage_class",
+      "source_rows_type_hex" : [
+        [
+          "1",
+          "blob",
+          ""
+        ]
+      ],
+      "status" : "PASS"
+    },
+    {
+      "copied_rows_type_hex" : [
+        [
+          "1",
+          "null",
+          ""
+        ],
+        [
+          "2",
+          "text",
+          ""
+        ],
+        [
+          "3",
+          "text",
+          "6F7264696E61727920D7A9D79CD795D79D"
+        ],
+        [
+          "4",
+          "blob",
+          "0001FF00"
+        ],
+        [
+          "5",
+          "integer",
+          "2D39323233333732303336383534373735383038"
+        ],
+        [
+          "6",
+          "integer",
+          "39323233333732303336383534373735383037"
+        ],
+        [
+          "7",
+          "real",
+          "312E3235"
+        ],
+        [
+          "8",
+          "real",
+          "2D342E35652B3230"
+        ]
+      ],
+      "name" : "unchanged_scalar_classes",
+      "source_rows_type_hex" : [
+        [
+          "1",
+          "null",
+          ""
+        ],
+        [
+          "2",
+          "text",
+          ""
+        ],
+        [
+          "3",
+          "text",
+          "6F7264696E61727920D7A9D79CD795D79D"
+        ],
+        [
+          "4",
+          "blob",
+          "0001FF00"
+        ],
+        [
+          "5",
+          "integer",
+          "2D39323233333732303336383534373735383038"
+        ],
+        [
+          "6",
+          "integer",
+          "39323233333732303336383534373735383037"
+        ],
+        [
+          "7",
+          "real",
+          "312E3235"
+        ],
+        [
+          "8",
+          "real",
+          "2D342E35652B3230"
+        ]
+      ],
+      "status" : "PASS"
+    },
+    {
+      "copied_rows_type_hex" : [
+        [
+          "1",
+          "text",
+          "610062"
+        ],
+        [
+          "2",
+          "blob",
+          ""
+        ],
+        [
+          "3",
+          "null",
+          ""
+        ],
+        [
+          "4",
+          "blob",
+          "0000FF"
+        ],
+        [
+          "5",
+          "text",
+          ""
+        ],
+        [
+          "6",
+          "integer",
+          "3432"
+        ],
+        [
+          "7",
+          "real",
+          "332E313235"
+        ],
+        [
+          "8",
+          "text",
+          "FF00"
+        ],
+        [
+          "9",
+          "text",
+          "6C617374"
+        ]
+      ],
+      "name" : "mixed_rows_rebind_complete_values",
+      "source_rows_type_hex" : [
+        [
+          "1",
+          "text",
+          "610062"
+        ],
+        [
+          "2",
+          "blob",
+          ""
+        ],
+        [
+          "3",
+          "null",
+          ""
+        ],
+        [
+          "4",
+          "blob",
+          "0000FF"
+        ],
+        [
+          "5",
+          "text",
+          ""
+        ],
+        [
+          "6",
+          "integer",
+          "3432"
+        ],
+        [
+          "7",
+          "real",
+          "332E313235"
+        ],
+        [
+          "8",
+          "text",
+          "FF00"
+        ],
+        [
+          "9",
+          "text",
+          "6C617374"
+        ]
+      ],
+      "status" : "PASS"
+    },
+    {
+      "copied_rows_type_hex" : [
+
+      ],
+      "name" : "empty_source_completes_without_false_error",
+      "source_rows_type_hex" : [
+
+      ],
+      "status" : "PASS"
+    },
+    {
+      "name" : "bind_range_error_is_propagated",
+      "sqlite_code_after_bind" : 25,
+      "status" : "PASS",
+      "thrown_code" : 25,
+      "thrown_domain" : "BookUpdate"
+    },
+    {
+      "audit_rows_after_failure" : [
+
+      ],
+      "copied_rows_after_failure" : [
+
+      ],
+      "name" : "bind_length_failure_rolls_back_original_transaction",
+      "status" : "PASS",
+      "thrown_code" : 18,
+      "thrown_domain" : "BookUpdate"
+    },
+    {
+      "audit_rows_after_failure" : [
+
+      ],
+      "copied_rows_after_failure" : [
+
+      ],
+      "name" : "late_source_read_failure_aborts_original_transaction",
+      "source_rows_unchanged" : true,
+      "status" : "PASS",
+      "thrown_code" : 1,
+      "thrown_domain" : "BookUpdate",
+      "thrown_message" : "Unable to read all rows for book conversion. (owned late source read failure)"
+    },
+    {
+      "name" : "committed_wal_copy_survives_reopen_with_exact_types_and_bytes",
+      "reopened_rows_type_hex" : [
+        [
+          "1",
+          "text",
+          "6E6F746500D7A2D791D7A8D799D7AA"
+        ],
+        [
+          "2",
+          "blob",
+          ""
+        ],
+        [
+          "3",
+          "null",
+          ""
+        ],
+        [
+          "4",
+          "blob",
+          "00FF"
+        ]
+      ],
+      "source_rows_type_hex" : [
+        [
+          "1",
+          "text",
+          "6E6F746500D7A2D791D7A8D799D7AA"
+        ],
+        [
+          "2",
+          "blob",
+          ""
+        ],
+        [
+          "3",
+          "null",
+          ""
+        ],
+        [
+          "4",
+          "blob",
+          "00FF"
+        ]
+      ],
+      "status" : "PASS"
+    }
+  ],
+  "compressed_nass_api_executed" : false,
+  "failed" : 0,
+  "native_app_ui_executed" : false,
+  "original_copy_and_transaction_executed" : true,
+  "passed" : 13,
+  "production_database_opened" : false,
+  "provider_authentication_executed" : false,
+  "skipped" : 0,
+  "sqlite_is_real" : true,
+  "sqlite_source_id" : "2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl",
+  "sqlite_version" : "3.54.0",
+  "suite" : "original-book-update-sqlite-copy"
+}

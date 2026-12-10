@@ -1,0 +1,23 @@
+{
+  "phase": "book-copy-candidate01",
+  "state": "passed",
+  "source_sha": "cfef7e0ae6cadb5de3c43064b51853945e5714ae",
+  "supervisor": "/Users/m1/builds/otz-integration-release-82e3b3e5/runtime-execution/hq-debug-app-9227dcfc-12/supervise-original-hq-debug-app.py",
+  "supervisor_sha256": "8f71bb440245c9e65cdeb58424ed9992665e1772aeb66701e9a1c091e2b139ad",
+  "started_at": "2026-12-08T18:16:40.051218+00:00",
+  "argv": [
+    "/opt/homebrew/opt/python@3.12/bin/python3.12",
+    "/Users/m1/builds/otz-book-update-copy-492f9042/tools/hq-sqlite-acceptance.py",
+    "--suite",
+    "book-copy",
+    "--artifacts-dir",
+    "/Users/m1/builds/otz-book-update-copy-492f9042/build/book-copy-candidate01/native"
+  ],
+  "child_pid": 34113,
+  "child_process_group": 34113,
+  "child_exit": 0,
+  "owned_group_termination": [],
+  "remaining_owned_child_pids": [],
+  "owned_group_hold": false,
+  "finished_at": "2026-12-08T18:16:42.274716+00:00"
+}

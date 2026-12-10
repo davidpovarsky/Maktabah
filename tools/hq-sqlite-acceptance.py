@@ -25,11 +25,94 @@ FROM line l JOIN book b ON b.id = l.bookId WHERE l.bookId = 1 ORDER BY l.lineInd
 def digest(path):
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
+def book_copy_sources(owned):
+    """Project exact original members; unrelated provider admission is never substituted."""
+    root_sql = ROOT / "Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift"
+    root_import = ROOT / "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift"
+    root_manager = ROOT / "Source/Features/Library/Database/Updater/BookUpdateManager.swift"
+    root_archive = ROOT / "Source/Core/Database/ArchiveDatabaseTools.swift"
+    original = {path: path.read_text(encoding="utf-8")
+                for path in (root_sql, root_import, root_manager, root_archive)}
+    members = []
+
+    def member(path, marker, optional=False):
+        text = original[path]
+        needle = "    " + marker
+        if optional and needle not in text:
+            return ""
+        if text.count(needle) != 1:
+            raise RuntimeError("Expected one original declaration: " + marker)
+        start = text.index(needle)
+        end = text.index("\n    }", start) + len("\n    }")
+        declaration = text[start:end] + "\n"
+        members.append({"path": str(path.relative_to(ROOT)), "marker": marker,
+                        "start": start, "end": end,
+                        "sha256": hashlib.sha256(declaration.encode()).hexdigest()})
+        return declaration
+
+    manager = original[root_manager]
+    start = manager.index("    let sqliteTransient = unsafeBitCast(")
+    end = manager.index("\n    )", start) + len("\n    )")
+    property_source = manager[start:end] + "\n"
+    members.append({"path": str(root_manager.relative_to(ROOT)), "marker": "let sqliteTransient",
+                    "start": start, "end": end,
+                    "sha256": hashlib.sha256(property_source.encode()).hexdigest()})
+    body = ["import Foundation\nimport SQLite3\n",
+            "final class BookUpdateManager {\n" + property_source + "}\n",
+            "extension BookUpdateManager {\n"]
+    for marker in ["func exec(", "func bindColumnValue(", "private func bindColumnText(",
+                   "private func bindColumnBlob(", "func sqliteError("]:
+        body.append(member(root_sql, marker, optional=marker.startswith("private func bindColumn")))
+    for marker in ["private func copyRowsCompressingNass(", "private func bindCompressedNass("]:
+        body.append(member(root_import, marker))
+    body.append("""
+    // Test-only access in the same file; the complete private original member above is unchanged.
+    func hqCopyRows(db: OpaquePointer, sourceTable: String, targetTable: String,
+                    columns: [ArchiveDatabaseTools.TableColumnInfo]) throws {
+        try copyRowsCompressingNass(db: db, sourceTable: sourceTable,
+                                   targetTable: targetTable, columns: columns)
+    }
+}
+extension ZstdDecompressor {
+    static func compressData(_ value: String) -> Data? {
+        fatalError("Compressed nass is outside this scalar-copy acceptance scope")
+    }
+}
+enum ArchiveDatabaseTools {
+""")
+    body.append(member(root_archive, "struct TableColumnInfo"))
+    body.append("    private enum SQL {\n")
+    for key in ("beginTx", "commitTx", "rollbackTx"):
+        matches = [line for line in original[root_archive].splitlines()
+                   if line.startswith("        static let " + key + " = ")]
+        if len(matches) != 1:
+            raise RuntimeError("Expected one original transaction literal: " + key)
+        body.append(matches[0] + "\n")
+        members.append({"path": str(root_archive.relative_to(ROOT)), "marker": "SQL." + key,
+                        "sha256": hashlib.sha256((matches[0] + "\n").encode()).hexdigest()})
+    body.append("    }\n")
+    for marker in ["static func withTransaction(", "static func makeCreateTableSQL(",
+                   "private static func prepareStatement(", "private static func exec(",
+                   "private static func sqliteError("]:
+        body.append(member(root_archive, marker))
+    body.append("}\n")
+    generated = owned / "OriginalBookCopy.swift"
+    generated.write_text("\n".join(body), encoding="utf-8")
+    report = {
+        "input_files": {str(path.relative_to(ROOT)): digest(path) for path in original},
+        "exact_original_members": members,
+        "generated_sha256": digest(generated),
+        "test_only_owner_and_access_boundary": True,
+        "provider_authentication_not_executed_or_bypassed": True,
+        "compression_boundary_fails_on_call": True
+    }
+    return generated, report
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifacts-dir", type=Path, default=ROOT / "build/artifacts/sqlite-source")
     parser.add_argument("--source-db", action="append", type=Path, default=[])
-    parser.add_argument("--suite", choices=("original", "text-binding", "fts-literal-near"), default="original")
+    parser.add_argument("--suite", choices=("original", "text-binding", "fts-literal-near", "book-copy"), default="original")
     args = parser.parse_args()
     artifacts = args.artifacts_dir.resolve()
     artifacts.mkdir(parents=True, exist_ok=True)
@@ -39,6 +122,7 @@ def main():
         "original": "Tests/HQ/sqlite/SQLiteDatabaseAcceptance.swift",
         "text-binding": "Tests/HQ/sqlite/SQLiteDatabaseTextBindingAcceptance.swift",
         "fts-literal-near": "Tests/HQ/search/FTSLiteralNearAcceptance.swift",
+        "book-copy": "Tests/HQ/sqlite/BookUpdateSQLiteCopyAcceptance.swift",
     }
     sources = [
         ROOT / "Source/Core/Database/SQLiteDatabase.swift",
@@ -71,6 +155,10 @@ def main():
                                 + "\nextension String {\n" + original_method + "\n}\n")
         sources.append(declarations)
         reference_sources = [mode_source, text_source]
+    component_projection = None
+    if args.suite == "book-copy":
+        generated, component_projection = book_copy_sources(owned)
+        sources.append(generated)
     compiler = shutil.which("swiftc")
     if compiler is None:
         raise RuntimeError("An existing Swift compiler is required; no toolchain installation is performed")
@@ -143,6 +231,8 @@ def main():
         "native_ui_executed": 0, "physical_device_executed": 0,
         "sqlite_is_real": True, "zstd_boundary_is_unexecuted": True,
     }
+    if component_projection is not None:
+        report["component_source_projection"] = component_projection
     if control_command is not None:
         control_build = subprocess.run(control_command, cwd=ROOT, capture_output=True,
                                        text=True, encoding="utf-8", timeout=30)
