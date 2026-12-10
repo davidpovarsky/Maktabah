@@ -52,6 +52,24 @@ def capture(command):
 def run(command, log, *, environment=None, timeout=3600, cwd=None):
     # Use the one reviewed boundary, including its exact real-child controls.
     # Original gh/fixture helpers retain their authenticated parent environment.
+    if (Path(log) == ROOT / "build/hq-stage2/study-observer-build.log"
+            and command[:2] == ["xcodebuild", "build-for-testing"]):
+        build = gate.read(ROOT, "build/hq-stage2/result.json")
+        if "react_header_projection" in build:
+            gate.require("-xcconfig" not in command,
+                         "Observer already has a different compiler configuration")
+            derived = ROOT / gate.relative(command[command.index("-derivedDataPath") + 1]
+                if not Path(command[command.index("-derivedDataPath") + 1]).is_absolute()
+                else Path(command[command.index("-derivedDataPath") + 1]).relative_to(ROOT).as_posix())
+            react_arguments, proof = module("react_header_projection.py")["simulator_arguments"](
+                ROOT, derived, ROOT / "build/hq-stage2/react-header-projection",
+                accepted=build["react_header_projection"])
+            # Mutate the original command list so build_observer's unchanged
+            # result["command"] records the actual invoked compiler arguments.
+            command.extend(react_arguments)
+            evidence = ROOT / "build/hq-stage2/study-observer-react-projection.json"
+            gate.require(not evidence.exists(), "Retain the previous observer projection")
+            write(evidence, proof)
     helper = module("hq-stage2-focused-apple.py")["xcodebuild_environment"]
     environment = helper(command, environment)
     Path(log).parent.mkdir(parents=True, exist_ok=True)
@@ -282,12 +300,6 @@ def build_observer(args):
                    "ARCHS=arm64", "ONLY_ACTIVE_ARCH=YES", "ENABLE_USER_SCRIPT_SANDBOXING=NO",
                    "RCT_NO_LAUNCH_PACKAGER=1", "SKIP_BUNDLING=1", "FAIL_ON_MISSING_BUNDLE=1",
                    "OTZARIA_DEFAULT_DATA_PROFILE=miniTest10"]
-        if "react_header_projection" in build:
-            react_arguments, result["react_header_projection"] = module(
-                "react_header_projection.py")["simulator_arguments"](
-                    ROOT, derived, ROOT / "build/hq-stage2/react-header-projection",
-                    accepted=build["react_header_projection"])
-            command.extend(react_arguments)
         result["command"] = command
         result["exit_code"] = run(command, ROOT / "build/hq-stage2/study-observer-build.log")
         gate.require(result["exit_code"] == 0, "Original hosted observer build failed")
