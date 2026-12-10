@@ -1,0 +1,758 @@
+{
+  "archive": {
+    "bytes": 1746273,
+    "hashes_sizes_and_modes_verified": true,
+    "inventory": {
+      "bytes": 44831,
+      "sha256": "bea69990de076ee368f0ee01152f36f0e8fb2379ac3daf2cd2a4802cbb43aade"
+    },
+    "path": "docs/hq-integration/20261210-backend-session-selection/backend-selection-e90a2b97-original-pair.tar.gz",
+    "payload_files_verified": 228,
+    "sha256": "4618d57c96e819d2236cc16c5119faa3aae852f59208c609bfc8ba2defa5c41f",
+    "tar_files_including_inventory": 229
+  },
+  "baseline": "2e931ca25c438ec7459600383f8d00d23fcc8852",
+  "candidate": "e90a2b97053eb0c92e825f3341450148c28b5950",
+  "changed_production_paths": [
+    "Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift",
+    "Source/UI/iOS/Managers/iOSNavigationManager.swift"
+  ],
+  "encrypted_custody": "Not independently established by this frozen packet; owner tracks subsequent custody separately.",
+  "frozen_assertion_definitions": {
+    "dynamic_checks": [
+      {
+        "assertion": "failure.same-view-models",
+        "both_original_runs_passed": true,
+        "cross_process_address_equality_required": false,
+        "scenario": "late-resolve"
+      },
+      {
+        "assertion": "failure.same-view-models",
+        "both_original_runs_passed": true,
+        "cross_process_address_equality_required": false,
+        "scenario": "participant-failure"
+      },
+      {
+        "assertion": "failure.same-view-models",
+        "both_original_runs_passed": true,
+        "cross_process_address_equality_required": false,
+        "scenario": "third-participant-failure"
+      },
+      {
+        "assertion": "failure.same-view-models",
+        "both_original_runs_passed": true,
+        "cross_process_address_equality_required": false,
+        "scenario": "cancelled"
+      },
+      {
+        "assertion": "failure.same-view-models",
+        "both_original_runs_passed": true,
+        "cross_process_address_equality_required": false,
+        "scenario": "flush-rollback"
+      }
+    ],
+    "dynamic_identity_checks_per_run": 5,
+    "literal_expected_values_equal": 378
+  },
+  "frozen_packet": "5300f3b4339c710cc5711de52ecfd7dffad48d2f",
+  "independent_assessment": [
+    "The original destination active UUID and selected AppMode are captured only after complete sanitized-session resolution. The adapter's absent callback retains first-tab fallback, and the publisher applies the mode only after all retained books can form tabs.",
+    "Actual baseline selection/mode and emitted target-snapshot consequences fail, while all five late-error/cancellation/rollback scenarios already pass. The same frozen controls pass in the candidate.",
+    "The original source retains currentMode, selectedBook, openTabs and activeTabId native publication hooks. Those properties are plain receivers in the Linux projection, so the receipt does not execute or qualify the native hooks.",
+    "The two complete constructor substitutions select fixture snapshot roots and a dedicated defaults suite. The original snapshot files, byte-exact rollback, codecs, coordinator and session DTO run; no user data is used.",
+    "The provider resolver is a declared deterministic book receiver. Source fixtures carry original BooksData/locator types, but these controls do not establish real-provider catalog or transport behavior.",
+    "The iOS session manager is an emitted-DTO receiver. A successful round trip also verifies a real backend snapshot file, but the global iOS persistence writer and cold launch are not executed."
+  ],
+  "pair_receipt": {
+    "bytes": 8642,
+    "sha256": "ffadc2d73898a243ddd36b97f36aacb4a5bb927edad1014793c63bc9f0e40a87"
+  },
+  "preserved_verification_only_failure": {
+    "reason": "The first packet verifier incorrectly required independently allocated ObjectIdentifier addresses to match across separate processes. Actual control source and runtime outputs did not change.",
+    "receipt": {
+      "bytes": 15512,
+      "sha256": "14603eb0e5f7ff1083535a07c9114fccf7f888db6dc1367a64e39a2782f7d7d8"
+    },
+    "test_replay": false
+  },
+  "product_base": "e74e734f08ef5f8bb83acbf69c2c8afafbfe4035",
+  "product_diff": {
+    "bytes": 4537,
+    "sha256": "26d3e7624d7cbdb1d14570e93de97d97439a2624490f6ec7272034c8580b029c"
+  },
+  "qa_execution_scope": {
+    "archive_replays": 0,
+    "database_reads": 0,
+    "mutations": "QA report only",
+    "new_compilations": 0,
+    "new_product_or_test_executions": 0
+  },
+  "qa_job_readback": {
+    "bytes": 2286,
+    "path": "BACKEND-SESSION-JOB-READBACK.json",
+    "sha256": "55f0fc64623a09f14e3b791ef0c2ae1bef47f69ce4706b017d4b34f71044679e"
+  },
+  "qa_review_script": {
+    "bytes": 18995,
+    "path": "review_backend_session_selection.py",
+    "sha256": "3e05a9422dd28324153cc22e11501725a2e62f4b3e889b29f2bbc668bdf47597"
+  },
+  "remaining_gates": [
+    "Apple compilation and iOS-only annotations/history AppMode cases",
+    "Actual native property publications, scene/observer interaction, group selection and active reader presentation",
+    "Actual provider catalog and asynchronous content/TOC loading",
+    "Global iOS persistence writer, cold launch, OS multi-window and physical-device acceptance",
+    "Full BATCH task acceptance and performance/soak gates"
+  ],
+  "reviewed_at_utc": "2026-12-10T17:36:33.217675+00:00",
+  "reviewer": "/root/performance_native_qa",
+  "schema": "otz.independent.backend-session-selection-review/1",
+  "source_input_count_per_variant": 16,
+  "status": "PASS_BOUNDED_ORIGINAL_LINUX_COMPONENT_WITH_NATIVE_UI_GATES_OPEN",
+  "task": "1219848601160933",
+  "unchanged_whole_inputs_between_variants": 14,
+  "variants": {
+    "baseline01": {
+      "assertion_count": 383,
+      "binary": {
+        "bytes": 2654912,
+        "sha256": "1267109629de809f62497503bebdbb227783d5c5a4f95192ee49e724708b6285"
+      },
+      "boundary_template": {
+        "bytes": 6947,
+        "sha256": "df9a35887b6637a496e9d15d53fb07da0cbb679a2590fd2c7b76382772429f1e"
+      },
+      "compile_returncode": 0,
+      "compiled_whole_sources": [
+        {
+          "bytes": 18881,
+          "constructor_seam": true,
+          "path": "Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift",
+          "sha256": "e17e5b1c5afd33826185d17475f106e27463ba1d326aa2560f4c18db95cab3c6"
+        },
+        {
+          "bytes": 7392,
+          "constructor_seam": false,
+          "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+          "sha256": "04ca3305a2dcc1520d17125a470167c3c48ec9dad4659e125c43e3b503d3fdfe"
+        },
+        {
+          "bytes": 2896,
+          "constructor_seam": false,
+          "path": "Source/ChavrusaText/Navigation/ReaderSessionRestoreCoordinator.swift",
+          "sha256": "3d9ecf798b4a2a99a58a8f7d354927d5a07a1ac6d5fadd8ededf346b1d9ba972"
+        },
+        {
+          "bytes": 2395,
+          "constructor_seam": false,
+          "path": "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
+          "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+        },
+        {
+          "bytes": 304,
+          "constructor_seam": false,
+          "path": "Source/Core/AppCoordinator/AppMode.swift",
+          "sha256": "d43c6980e3843aaa511513e1b7a4e8fe66fec791ce7e7d3cdef63c174abf9f9b"
+        },
+        {
+          "bytes": 12083,
+          "constructor_seam": false,
+          "path": "Source/Core/TextProcessing/String+Arabic.swift",
+          "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+        },
+        {
+          "bytes": 1386,
+          "constructor_seam": false,
+          "path": "Source/Core/TextProcessing/StringInterner.swift",
+          "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+        },
+        {
+          "bytes": 1899,
+          "constructor_seam": false,
+          "path": "Source/Features/Library/Models/BooksData.swift",
+          "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+        },
+        {
+          "bytes": 40280,
+          "constructor_seam": true,
+          "path": "Source/LibraryBackend/BackendCoordinator.swift",
+          "sha256": "b743560cf983fab434cec1c4e09f9dd72afe70f363a6ac1690ef65f2313aaea4"
+        },
+        {
+          "bytes": 32908,
+          "constructor_seam": false,
+          "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+          "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+        },
+        {
+          "bytes": 9146,
+          "constructor_seam": false,
+          "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        {
+          "bytes": 11604,
+          "constructor_seam": false,
+          "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+          "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+        },
+        {
+          "bytes": 12633,
+          "constructor_seam": false,
+          "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+          "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0"
+        },
+        {
+          "bytes": 15510,
+          "constructor_seam": false,
+          "path": "Source/Sefaria/Domain/SefariaModels.swift",
+          "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+        }
+      ],
+      "compiler": {
+        "compiler": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "compiler_sha256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e",
+        "compiler_version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n"
+      },
+      "compiler_stderr": {
+        "bytes": 634,
+        "sha256": "30a187cada7e645d9dd4eb1b4400962ef57e6b720ad07edaa8c6067915e2faa2"
+      },
+      "compiler_stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "driver": {
+        "bytes": 16635,
+        "sha256": "14d9482ea4d362772274db649234d9c7d0aa650b6e3dd37ebf8b86e9fb7d8a70"
+      },
+      "failed": 41,
+      "inputs": {
+        "bytes": 6282,
+        "sha256": "158538cd3ee8174e106f70e04e7d19f604c5e4aefe31d2dc7e7d4b84237a593b"
+      },
+      "original_job_readback": {
+        "exit_code": 1,
+        "finished_at": "2026-12-10T17:17:13.808804+00:00",
+        "id": "job_01362902be01",
+        "started_at": "2026-12-10T17:16:39.386729+00:00",
+        "status": "failed"
+      },
+      "original_source_count": 16,
+      "owned_compiler_and_runtime_groups_drained": true,
+      "passed": 342,
+      "projection": {
+        "bytes": 21688,
+        "sha256": "d571c3c5c7af0cbe29e97c665b42fd586d861c2f6f3d6076b3eb94c02dfc6a8e"
+      },
+      "result": {
+        "bytes": 132737,
+        "sha256": "2ca9a21aeb8d68f38b4215f549326131a09faeb164ed60b3ab2ac00416478c22"
+      },
+      "runner_frozen_git": {
+        "bytes": 12608,
+        "sha256": "0dba42568a9597cdd8d2cec1719ec432771ed9c3dfd86019f9d2165dfae9a8e2"
+      },
+      "scenario_count": 14,
+      "scenario_rows": [
+        {
+          "assertions": 55,
+          "failed": 10,
+          "failed_checks": [
+            "target.active-tab",
+            "target.selected-book",
+            "target.mode",
+            "target.session-output-active",
+            "target.session-output-mode",
+            "outgoing-return.active-tab",
+            "outgoing-return.selected-book",
+            "outgoing-return.session-output-active",
+            "roundtrip.target-file-active",
+            "roundtrip.target-file-mode"
+          ],
+          "passed": 45,
+          "returncode": 1,
+          "scenario": "roundtrip-remote"
+        },
+        {
+          "assertions": 55,
+          "failed": 10,
+          "failed_checks": [
+            "target.active-tab",
+            "target.selected-book",
+            "target.mode",
+            "target.session-output-active",
+            "target.session-output-mode",
+            "outgoing-return.active-tab",
+            "outgoing-return.selected-book",
+            "outgoing-return.session-output-active",
+            "roundtrip.target-file-active",
+            "roundtrip.target-file-mode"
+          ],
+          "passed": 45,
+          "returncode": 1,
+          "scenario": "roundtrip-embedded"
+        },
+        {
+          "assertions": 55,
+          "failed": 10,
+          "failed_checks": [
+            "target.active-tab",
+            "target.selected-book",
+            "target.mode",
+            "target.session-output-active",
+            "target.session-output-mode",
+            "outgoing-return.active-tab",
+            "outgoing-return.selected-book",
+            "outgoing-return.session-output-active",
+            "roundtrip.target-file-active",
+            "roundtrip.target-file-mode"
+          ],
+          "passed": 45,
+          "returncode": 1,
+          "scenario": "roundtrip-reverse"
+        },
+        {
+          "assertions": 26,
+          "failed": 2,
+          "failed_checks": [
+            "target.mode",
+            "target.session-output-mode"
+          ],
+          "passed": 24,
+          "returncode": 1,
+          "scenario": "missing-active"
+        },
+        {
+          "assertions": 26,
+          "failed": 2,
+          "failed_checks": [
+            "target.mode",
+            "target.session-output-mode"
+          ],
+          "passed": 24,
+          "returncode": 1,
+          "scenario": "stale-active"
+        },
+        {
+          "assertions": 12,
+          "failed": 2,
+          "failed_checks": [
+            "target.mode",
+            "target.session-output-mode"
+          ],
+          "passed": 10,
+          "returncode": 1,
+          "scenario": "empty-target"
+        },
+        {
+          "assertions": 26,
+          "failed": 5,
+          "failed_checks": [
+            "target.active-tab",
+            "target.selected-book",
+            "target.mode",
+            "target.session-output-active",
+            "target.session-output-mode"
+          ],
+          "passed": 21,
+          "returncode": 1,
+          "scenario": "invalid-mode"
+        },
+        {
+          "assertions": 7,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 7,
+          "returncode": 0,
+          "scenario": "clean-target"
+        },
+        {
+          "assertions": 22,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 22,
+          "returncode": 0,
+          "scenario": "late-resolve"
+        },
+        {
+          "assertions": 23,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 23,
+          "returncode": 0,
+          "scenario": "participant-failure"
+        },
+        {
+          "assertions": 25,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 25,
+          "returncode": 0,
+          "scenario": "third-participant-failure"
+        },
+        {
+          "assertions": 24,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 24,
+          "returncode": 0,
+          "scenario": "cancelled"
+        },
+        {
+          "assertions": 22,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 22,
+          "returncode": 0,
+          "scenario": "flush-rollback"
+        },
+        {
+          "assertions": 5,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 5,
+          "returncode": 0,
+          "scenario": "default-adapter-contract"
+        }
+      ],
+      "source": "2e931ca25c438ec7459600383f8d00d23fcc8852",
+      "supervisor": {
+        "maxrss_kib": 228792,
+        "output_exists": true,
+        "returncode": 1
+      },
+      "verbatim_navigation_methods": {
+        "    func abortTransition(from currentBackend:": {
+          "bytes": 411,
+          "sha256": "9b657a2c17fbfd034f91f6f3c639cb2de8894b1c9355d70359c35002bb761732"
+        },
+        "    func completeTransition(to targetBackend:": {
+          "bytes": 155,
+          "sha256": "973508c58aef66afced4acfe4180c88a4db0f5cf1150a016d4bd1562c29f4a80"
+        },
+        "    func persistCurrentSession(immediate:": {
+          "bytes": 874,
+          "sha256": "a74c5e07b4aea776e512c803a1e21576436ce6ee461aea463bd2cc8e17583622"
+        },
+        "    func prepareTransition(from currentBackend:": {
+          "bytes": 5044,
+          "sha256": "16bf129d06b6366f24926c302f61f5cc6b7a461fd1e54cfe61aa1c1797f2478e"
+        },
+        "    func prepareTransitionAsync(from currentBackend:": {
+          "bytes": 820,
+          "sha256": "58a2cc166609646f88a33a892163e1a852fbd8969c770f6530c7d369c63be34a"
+        },
+        "    func publishTransition(to targetBackend:": {
+          "bytes": 5158,
+          "sha256": "1b93c121eeec65afd30c118c9ee06bde9d298c032dd094ba81bc360d2054ebb9"
+        },
+        "    private func clearTabsForBackendSwitch() {": {
+          "bytes": 336,
+          "sha256": "1c08c892ffc9322f6cd7068cf845f6fa942a62fa3b343fc6727154e076fa63b3"
+        },
+        "    private func createTabSessions(from tabs:": {
+          "bytes": 1575,
+          "sha256": "33cc24ec11c9ab44ab70c97010e3fed9079f9cc18f2642bee9a2ed4fa79208bc"
+        }
+      }
+    },
+    "candidate01": {
+      "assertion_count": 383,
+      "binary": {
+        "bytes": 2660912,
+        "sha256": "4fcb9b51861db6c39d47653d713981705297f3d9d7cb9d2c340b201f9b9993f8"
+      },
+      "boundary_template": {
+        "bytes": 6947,
+        "sha256": "df9a35887b6637a496e9d15d53fb07da0cbb679a2590fd2c7b76382772429f1e"
+      },
+      "compile_returncode": 0,
+      "compiled_whole_sources": [
+        {
+          "bytes": 19203,
+          "constructor_seam": true,
+          "path": "Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift",
+          "sha256": "18a686a81b4defde46140858e9319568dadff62bf3a8157969e81fbea918e4d2"
+        },
+        {
+          "bytes": 7392,
+          "constructor_seam": false,
+          "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+          "sha256": "04ca3305a2dcc1520d17125a470167c3c48ec9dad4659e125c43e3b503d3fdfe"
+        },
+        {
+          "bytes": 2896,
+          "constructor_seam": false,
+          "path": "Source/ChavrusaText/Navigation/ReaderSessionRestoreCoordinator.swift",
+          "sha256": "3d9ecf798b4a2a99a58a8f7d354927d5a07a1ac6d5fadd8ededf346b1d9ba972"
+        },
+        {
+          "bytes": 2395,
+          "constructor_seam": false,
+          "path": "Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift",
+          "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+        },
+        {
+          "bytes": 304,
+          "constructor_seam": false,
+          "path": "Source/Core/AppCoordinator/AppMode.swift",
+          "sha256": "d43c6980e3843aaa511513e1b7a4e8fe66fec791ce7e7d3cdef63c174abf9f9b"
+        },
+        {
+          "bytes": 12083,
+          "constructor_seam": false,
+          "path": "Source/Core/TextProcessing/String+Arabic.swift",
+          "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+        },
+        {
+          "bytes": 1386,
+          "constructor_seam": false,
+          "path": "Source/Core/TextProcessing/StringInterner.swift",
+          "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+        },
+        {
+          "bytes": 1899,
+          "constructor_seam": false,
+          "path": "Source/Features/Library/Models/BooksData.swift",
+          "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+        },
+        {
+          "bytes": 40280,
+          "constructor_seam": true,
+          "path": "Source/LibraryBackend/BackendCoordinator.swift",
+          "sha256": "b743560cf983fab434cec1c4e09f9dd72afe70f363a6ac1690ef65f2313aaea4"
+        },
+        {
+          "bytes": 32908,
+          "constructor_seam": false,
+          "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+          "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+        },
+        {
+          "bytes": 9146,
+          "constructor_seam": false,
+          "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        {
+          "bytes": 11604,
+          "constructor_seam": false,
+          "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+          "sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894"
+        },
+        {
+          "bytes": 12633,
+          "constructor_seam": false,
+          "path": "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift",
+          "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0"
+        },
+        {
+          "bytes": 15510,
+          "constructor_seam": false,
+          "path": "Source/Sefaria/Domain/SefariaModels.swift",
+          "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e"
+        }
+      ],
+      "compiler": {
+        "compiler": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "compiler_sha256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e",
+        "compiler_version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n"
+      },
+      "compiler_stderr": {
+        "bytes": 635,
+        "sha256": "bdb51c1142b50c8d98f8e5f907e01353ae4face198288d99cd21cd9b66372cfc"
+      },
+      "compiler_stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "driver": {
+        "bytes": 16635,
+        "sha256": "14d9482ea4d362772274db649234d9c7d0aa650b6e3dd37ebf8b86e9fb7d8a70"
+      },
+      "failed": 0,
+      "inputs": {
+        "bytes": 6282,
+        "sha256": "b40dcf77470c6dd79403180ed94cd47564aa91ce9d4b55c2e88c9ef55baefecd"
+      },
+      "original_job_readback": {
+        "exit_code": 0,
+        "finished_at": "2026-12-10T17:19:14.849926+00:00",
+        "id": "job_182aeb94ae23",
+        "started_at": "2026-12-10T17:18:49.609706+00:00",
+        "status": "succeeded"
+      },
+      "original_source_count": 16,
+      "owned_compiler_and_runtime_groups_drained": true,
+      "passed": 383,
+      "projection": {
+        "bytes": 22241,
+        "sha256": "e48bf73555f7b8cf4e041834649c0600e26d61985353ea1da9628d988980ba8e"
+      },
+      "result": {
+        "bytes": 132754,
+        "sha256": "248bebe81a37e5ebf9d661a10ab713f91b9ac74d9eadbfb3b3d6e7db1215127d"
+      },
+      "runner_frozen_git": {
+        "bytes": 12608,
+        "sha256": "0dba42568a9597cdd8d2cec1719ec432771ed9c3dfd86019f9d2165dfae9a8e2"
+      },
+      "scenario_count": 14,
+      "scenario_rows": [
+        {
+          "assertions": 55,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 55,
+          "returncode": 0,
+          "scenario": "roundtrip-remote"
+        },
+        {
+          "assertions": 55,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 55,
+          "returncode": 0,
+          "scenario": "roundtrip-embedded"
+        },
+        {
+          "assertions": 55,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 55,
+          "returncode": 0,
+          "scenario": "roundtrip-reverse"
+        },
+        {
+          "assertions": 26,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 26,
+          "returncode": 0,
+          "scenario": "missing-active"
+        },
+        {
+          "assertions": 26,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 26,
+          "returncode": 0,
+          "scenario": "stale-active"
+        },
+        {
+          "assertions": 12,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 12,
+          "returncode": 0,
+          "scenario": "empty-target"
+        },
+        {
+          "assertions": 26,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 26,
+          "returncode": 0,
+          "scenario": "invalid-mode"
+        },
+        {
+          "assertions": 7,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 7,
+          "returncode": 0,
+          "scenario": "clean-target"
+        },
+        {
+          "assertions": 22,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 22,
+          "returncode": 0,
+          "scenario": "late-resolve"
+        },
+        {
+          "assertions": 23,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 23,
+          "returncode": 0,
+          "scenario": "participant-failure"
+        },
+        {
+          "assertions": 25,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 25,
+          "returncode": 0,
+          "scenario": "third-participant-failure"
+        },
+        {
+          "assertions": 24,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 24,
+          "returncode": 0,
+          "scenario": "cancelled"
+        },
+        {
+          "assertions": 22,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 22,
+          "returncode": 0,
+          "scenario": "flush-rollback"
+        },
+        {
+          "assertions": 5,
+          "failed": 0,
+          "failed_checks": [],
+          "passed": 5,
+          "returncode": 0,
+          "scenario": "default-adapter-contract"
+        }
+      ],
+      "source": "e90a2b97053eb0c92e825f3341450148c28b5950",
+      "supervisor": {
+        "maxrss_kib": 232632,
+        "output_exists": true,
+        "returncode": 0
+      },
+      "verbatim_navigation_methods": {
+        "    func abortTransition(from currentBackend:": {
+          "bytes": 411,
+          "sha256": "9b657a2c17fbfd034f91f6f3c639cb2de8894b1c9355d70359c35002bb761732"
+        },
+        "    func completeTransition(to targetBackend:": {
+          "bytes": 155,
+          "sha256": "973508c58aef66afced4acfe4180c88a4db0f5cf1150a016d4bd1562c29f4a80"
+        },
+        "    func persistCurrentSession(immediate:": {
+          "bytes": 874,
+          "sha256": "a74c5e07b4aea776e512c803a1e21576436ce6ee461aea463bd2cc8e17583622"
+        },
+        "    func prepareTransition(from currentBackend:": {
+          "bytes": 5324,
+          "sha256": "3dd26583f4c9ae615d93624022e23b14a5930a442547ab302b980030d50914ca"
+        },
+        "    func prepareTransitionAsync(from currentBackend:": {
+          "bytes": 820,
+          "sha256": "58a2cc166609646f88a33a892163e1a852fbd8969c770f6530c7d369c63be34a"
+        },
+        "    func publishTransition(to targetBackend:": {
+          "bytes": 5431,
+          "sha256": "e1a4cb3b2ed32327c06ce4cc886248a397bf095bdf916b3b6ce13bea55cbbac3"
+        },
+        "    private func clearTabsForBackendSwitch() {": {
+          "bytes": 336,
+          "sha256": "1c08c892ffc9322f6cd7068cf845f6fa942a62fa3b343fc6727154e076fa63b3"
+        },
+        "    private func createTabSessions(from tabs:": {
+          "bytes": 1575,
+          "sha256": "33cc24ec11c9ab44ab70c97010e3fed9079f9cc18f2642bee9a2ed4fa79208bc"
+        }
+      }
+    }
+  }
+}
