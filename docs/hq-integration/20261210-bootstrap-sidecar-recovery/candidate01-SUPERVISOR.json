@@ -1,0 +1,34 @@
+{
+  "label": "candidate01",
+  "source": "07905c391e3947a75cea95f88c79cfb474bdf3b9",
+  "command": [
+    "python3",
+    "/Users/m1/builds/otz-core-data-04cf8e1a/source/Tests/HQ/bootstrap-sidecar-recovery/bootstrap_sidecar_recovery_controls.py",
+    "--root",
+    "/Users/m1/builds/otz-core-data-04cf8e1a/source",
+    "--output",
+    "/Users/m1/builds/otz-core-data-04cf8e1a/candidate01",
+    "--source-ref",
+    "07905c391e3947a75cea95f88c79cfb474bdf3b9",
+    "--fixture",
+    "/Users/m1/builds/otz-core-data-04cf8e1a/source/Tests/HQ/bootstrap-sidecar-recovery/BootstrapSidecarRecoveryControls.swift",
+    "--module-cache",
+    "/Users/m1/builds/otz-core-data-04cf8e1a/module-cache"
+  ],
+  "pid_pgid": 42696,
+  "started_epoch": 1796915338.7369869,
+  "ended_epoch": 1796915340.800252,
+  "returncode": 0,
+  "group_after": [],
+  "free_after": 5762072576,
+  "result_sha256": "0123841a252e8329b7020dc759d11624573da4e4344cb8f331848c9c463129d9",
+  "result_status": "PASS",
+  "counts": {
+    "passed": 18,
+    "failed": 0,
+    "total": 18,
+    "assertions": 68,
+    "compile_returncode": 0,
+    "runtime_returncode": 0
+  }
+}

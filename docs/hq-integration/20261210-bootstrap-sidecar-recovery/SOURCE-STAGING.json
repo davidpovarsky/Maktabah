@@ -1,0 +1,119 @@
+{
+  "free_before": 7504130048,
+  "packet_sha256": "7f524c607f824d13a655f9f7c502e189121a229948f0f57585511ffffba9cc6c",
+  "receipts": [
+    {
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/builds/otz-current-source-metadata-492f9042",
+        "rev-parse",
+        "--show-toplevel"
+      ],
+      "at": "2026-12-10T15:08:08.970963+00:00",
+      "returncode": 0,
+      "stdout": "/Users/m1/builds/otz-current-source-metadata-492f9042\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/builds/otz-current-source-metadata-492f9042",
+        "cat-file",
+        "-t",
+        "fb8e280c7dc06e341b3e81e180441bb2bfef84c1"
+      ],
+      "at": "2026-12-10T15:08:09.010811+00:00",
+      "returncode": 0,
+      "stdout": "commit\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "clone",
+        "--shared",
+        "--no-checkout",
+        "/Users/m1/builds/otz-current-source-metadata-492f9042",
+        "/Users/m1/builds/otz-core-data-04cf8e1a/source"
+      ],
+      "at": "2026-12-10T15:08:09.041725+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Cloning into '/Users/m1/builds/otz-core-data-04cf8e1a/source'...\ndone.\n"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/builds/otz-core-data-04cf8e1a/source",
+        "fetch",
+        "/Users/m1/builds/otz-core-data-04cf8e1a/bootstrap07905c39.bundle",
+        "refs/heads/otz/core-data-library-04cf8e1a:refs/heads/otz/core-data-library-04cf8e1a"
+      ],
+      "at": "2026-12-10T15:08:09.284527+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "From /Users/m1/builds/otz-core-data-04cf8e1a/bootstrap07905c39.bundle\n * [new branch]          otz/core-data-library-04cf8e1a -> otz/core-data-library-04cf8e1a\n"
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/builds/otz-core-data-04cf8e1a/source",
+        "sparse-checkout",
+        "init",
+        "--cone"
+      ],
+      "at": "2026-12-10T15:08:09.639520+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/builds/otz-core-data-04cf8e1a/source",
+        "sparse-checkout",
+        "set",
+        "Source/Otzaria/Bootstrap",
+        "Tests/HQ/bootstrap-sidecar-recovery"
+      ],
+      "at": "2026-12-10T15:08:09.671426+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "-C",
+        "/Users/m1/builds/otz-core-data-04cf8e1a/source",
+        "checkout",
+        "otz/core-data-library-04cf8e1a"
+      ],
+      "at": "2026-12-10T15:08:09.691852+00:00",
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "Switched to branch 'otz/core-data-library-04cf8e1a'\n"
+    },
+    {
+      "command": [
+        "/Users/m1/.local/bin/mac-storage",
+        "plan",
+        "--workspace",
+        "/Users/m1/builds/otz-core-data-04cf8e1a/source",
+        "--project",
+        "Otzaria",
+        "--profile",
+        "bootstrap-sidecar-18"
+      ],
+      "at": "2026-12-10T15:08:10.163208+00:00",
+      "returncode": 0,
+      "stdout": "{\n  \"workspace\": \"/Users/m1/builds/otz-core-data-04cf8e1a/source\",\n  \"workspace_lock_key\": \"eac465eab36e0f96e04ceacc.workspace.lock\",\n  \"project\": \"Otzaria\",\n  \"profile\": \"bootstrap-sidecar-18\",\n  \"job_key\": \"fdd17f9c3b8ec9998b689835\",\n  \"package_key\": \"68e72104fb1aabad0c5e88cb\",\n  \"derived\": \"/Users/m1/caches/managed/derived/fdd17f9c3b8ec9998b689835\",\n  \"sources\": \"/Users/m1/caches/managed/sources/fdd17f9c3b8ec9998b689835\",\n  \"packages\": \"/Users/m1/caches/managed/packages/68e72104fb1aabad0c5e88cb\"\n}\n",
+      "stderr": ""
+    }
+  ]
+}
