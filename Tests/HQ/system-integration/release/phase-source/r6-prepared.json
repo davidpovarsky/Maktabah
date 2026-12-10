@@ -1,5 +1,5 @@
 {
-  "application_source_sha": "29c3c7f0a2d6d5e604ffb8f2949d84f165a9ae5f",
+  "application_source_sha": "9ae0b671560888c04e8b6b124c11483090f45182",
   "application_trees": {
     "Maktabah-iOSUITests": "824125e27fd4ca21c98ab00105b67331b87e27e6",
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
@@ -7,7 +7,7 @@
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "complete_product_delta_count": 652,
-  "manifest_sha256": "ca266595efbb2bab106b44e57f9d4722401c1ff241f74c9d8b653dd00e26af5f",
+  "manifest_sha256": "a2eede1122f03ac69480952433ee9bc89a157ace99a91b9c6cc1ee627ff0d93d",
   "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
   "native_ui_executed": 0,
   "phase": "R6",
@@ -16,17 +16,17 @@
       "added_provenance_inputs": [],
       "bytes": 61168,
       "execution_input_count": 270,
-      "sha256": "d9c7b9071c9f9439a57f94aca55b117eb1ed9151a0f72c04a1e829c9a1b3084f"
+      "sha256": "d8d3d451bf2430ecfef813a80300eba16db73a6c219b7f1c7dbabf243d92ca09"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
       "bytes": 65614,
       "execution_input_count": 292,
-      "sha256": "a03c3e654b0c713cd68512d45c0ef36bb78686393c0423672d1a5ec16599c7f3"
+      "sha256": "fd935eaf13cf4b32af5b21ebcbb5a191e687621d90c649278f6e553a532b5b2f"
     }
   },
   "review": {
-    "application_source_sha": "29c3c7f0a2d6d5e604ffb8f2949d84f165a9ae5f",
+    "application_source_sha": "9ae0b671560888c04e8b6b124c11483090f45182",
     "application_trees": {
       "Maktabah-iOSUITests": "824125e27fd4ca21c98ab00105b67331b87e27e6",
       "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
@@ -36,7 +36,7 @@
     "build_input_updates": {},
     "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
     "new_components": {
-      "reviewed_device_preflight_projection_6cae84ff": "29c3c7f0a2d6d5e604ffb8f2949d84f165a9ae5f"
+      "reviewed_native_dependency_header_projection_6cae84ff": "9ae0b671560888c04e8b6b124c11483090f45182"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -90,7 +90,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "e9606b6ac982c9b352d9620ed2ce82b23819ce80a742066abc3c14d5350ad785",
+    "previous_manifest_sha256": "ca266595efbb2bab106b44e57f9d4722401c1ff241f74c9d8b653dd00e26af5f",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -289,7 +289,7 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Root independently reviewed the necessary original signed-device preflight projection binding at29c3. Exact original19 xcodebuild argument lines, workflow outside this preflight build block, current Archive11, all27 original control method bytes and the existing authenticated projection helper are unchanged. The same28 original controls yield baseline27PASS/1actual-wiringFAIL and corrected28PASS. No Source, Vendor, project, native tests, SDK pin, signing identity or acceptance predicates change. Actual device settings/compiler/signature acceptance remains required and is not claimed.",
+    "project_review_scope": "Root independently reviewed the exact two-path 07864-to-9ae0b671 change in the original React header projection and its existing regression suite. Helper18feab5f authenticates all1701 canonical ReactNativeDependencies headers against already admitted archive74991cff, preserves original React VFS/Release ABI/default explicit-module scheduling, and adds only its authenticated Swift -Xcc include. Actual read-only Debug Simulator, Release Simulator and Release Device selector validation passed with identical complete inventory2c24ab63; this is not native products/settings/compiler qualification. All28 original test method, setup and helper bodies are byte-identical;12 additive provider controls fail with baseline helper and40/40 pass with exact candidate (RED2322bc1b, GREEN0573db6d). Root read code diffs and raw results/logs; independent Apple review agrees. Source, Vendor, Xcode project, UI tests and native tests are unchanged. Existing production-release and signed-device preflight bodies, SDK pins, signing identities and original acceptance predicates are unchanged. Preserve the complete existing196 profile additions, current prepared parentca266595, vendor source contract and original preparer/controller. No failed07864 full run, narrow Expo boundary, portable controls or diagnostic scan is represented as full product/UI/Archive acceptance. Future original gates, fresh native receipts and full integrated runtime remain mandatory.",
     "reviewed_native_test_delta": [],
     "reviewed_product_delta": [],
     "reviewed_vendor_source": {
@@ -299,7 +299,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "d6ede1597fc2c351445fb6a0a660d94517e0882320bf9fbfd4266b175eb576fc",
+  "separate_review_sha256": "8824b0a554c163f9cea2f7fb9531435dde73251fd3be66106f1fe882bd3727eb",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
