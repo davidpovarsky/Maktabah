@@ -1,0 +1,136 @@
+{
+  "base": "61b65426455b8ade84598e4643d81394033b760b",
+  "donor": "a706db906e12a64791ecb7c0b7ae2dfe996819f1",
+  "previousSourceCommit": "6da16c37252e9e117b8ad506ddbc6909f510d3f0",
+  "phase": "R6",
+  "nativeInvocationsRequired": 52,
+  "nativeUiExecuted": 0,
+  "sourceFiles": {
+    "Maktabah-iOSUITests/SystemIntegrationHanlinAcceptanceTests.swift": {
+      "bytes": 11829,
+      "sha256": "07f3eb3fb8594cc1524b4b9afbd030f43b59f302ded310f8f2aedeaa0029edd2",
+      "exactOriginalDonor": true
+    },
+    "Maktabah-iOSUITests/SystemIntegrationHanlinShortcuts.swift": {
+      "bytes": 6680,
+      "sha256": "44ae763977a0f2d5fe37a345a73de04695a964ff63a1273f21e8598424e5cce9",
+      "exactOriginalDonor": true
+    },
+    "Maktabah-iOSUITests/SystemIntegrationHanlinSupport.swift": {
+      "bytes": 9097,
+      "sha256": "585ca37a0f61ef8d0cc708ff68dc00c716bafc2fd570b119e9e79f840266e458",
+      "exactOriginalDonor": true
+    },
+    "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift": {
+      "bytes": 20129,
+      "sha256": "5d6b7757258fa0e7fc721abd610874b7ca2dffe2179781be03d36f16efa3bc4d",
+      "exactOriginalDonor": true
+    },
+    "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift": {
+      "bytes": 29286,
+      "sha256": "d8bd5302b33bf07dac8c008f94cbb82a2aa01814c4cccf38394a65ad5bf54814",
+      "exactOriginalDonor": false
+    },
+    "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift": {
+      "bytes": 20698,
+      "sha256": "8bd13befa8412fd51b5ec26f4e7d99110c1725b2d1fadccc88d858647ed65f9d",
+      "exactOriginalDonor": true
+    },
+    "Scripts/CI/current-sefaria-source-preparer.inputs.json": {
+      "bytes": 1892,
+      "sha256": "e4034413eefe21ed9d965f46e39d3fc9004a86e3bcae80af3685a8461ad13de8",
+      "exactOriginalDonor": false
+    },
+    "Scripts/CI/prepare-current-sefaria-source.py": {
+      "bytes": 6231,
+      "sha256": "d62645298e3cde52799ff345a4fa8c6e355a3ec1eacf35b02e7a0e47b635f1fa",
+      "exactOriginalDonor": false
+    },
+    "Scripts/CI/run-faithful-production-release.py": {
+      "bytes": 16510,
+      "sha256": "711f0d009a78f76fd71894cafc6e6dfec7eaeab832f4a89916cf33c16e93f8c5",
+      "exactOriginalDonor": false
+    },
+    "Scripts/CI/system-phase-workflow-deadline.py": {
+      "bytes": 12394,
+      "sha256": "13d68e5b95c02ff4abcccaa18a9ffe6a9ce6b08c82ea0880dd823a8ad40a7e7e",
+      "exactOriginalDonor": true
+    },
+    "Scripts/CI/system_phase_evidence_packet.py": {
+      "bytes": 11682,
+      "sha256": "f05a2359fe83c23ac3f8d7252c9832c515d326903e94dfdbc3bd623b6e100b43",
+      "exactOriginalDonor": true
+    },
+    "Scripts/CI/system_phase_private_evidence.py": {
+      "bytes": 25558,
+      "sha256": "ce9aad47bd426c086c145f54b84962004e28453fdb88141e594ec56945992afc",
+      "exactOriginalDonor": true
+    },
+    "Scripts/CI/test_current_sefaria_build_binding.py": {
+      "bytes": 7374,
+      "sha256": "0e6d3405650449921e9279beda2faaa98572ba323bdafdd310aa4138340cb4bd",
+      "exactOriginalDonor": false
+    },
+    "Source/ChavrusaText/SystemIntegration/Targets/targets.json": {
+      "bytes": 27441,
+      "sha256": "642df50def170772b92419f1b0a8910db05927156b6f69d9ae8aeb70eb760431",
+      "exactOriginalDonor": false
+    },
+    "Tests/HQ/system-integration/runtime/README.md": {
+      "bytes": 14106,
+      "sha256": "a3a72007ba8f983a71b4dec8039fcd22e2b1b6c7df54ef9de457caec69185f1b",
+      "exactOriginalDonor": true
+    },
+    "Tests/HQ/system-integration/runtime/fixtures/r3-read-share-source.json": {
+      "bytes": 54632,
+      "sha256": "26a3ae1edfd41e5e869830247b08a9c576f10d03c4c043734d3d1fffcd889fed",
+      "exactOriginalDonor": true
+    },
+    "Tests/HQ/system-integration/runtime/fixtures/r5-policy-source.json": {
+      "bytes": 30997,
+      "sha256": "420fb030cb620669b1ca1c6c87b30366b3e57ddbf2e194746edad8649de2fd7d",
+      "exactOriginalDonor": true
+    },
+    "Tests/HQ/system-integration/runtime/hanlin_https_fixture.py": {
+      "bytes": 16966,
+      "sha256": "c3baddf7dbc8ab49beda748b2eb639564b7ef2ce1818d816e2d90568e16551a7",
+      "exactOriginalDonor": true
+    },
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py": {
+      "bytes": 20830,
+      "sha256": "2efc2f1dab5990a88dfa589e42a93df0f71223787a0058623b1fe1a9d78d293e",
+      "exactOriginalDonor": true
+    },
+    "Tests/HQ/system-integration/runtime/run_phase.py": {
+      "bytes": 34409,
+      "sha256": "8fc5130bf1573a6b34d5c1c3cd6c62a959bd1569ec925c9ef00d8b3723c7dfde",
+      "exactOriginalDonor": true
+    },
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": {
+      "bytes": 54232,
+      "sha256": "0f67a130e661f7c0c20631c8fab79b01fbbb99da13abf8ddf38fcd9e128db964",
+      "exactOriginalDonor": true
+    },
+    "Tests/HQ/system-integration/runtime/selected-methods.json": {
+      "bytes": 6718,
+      "sha256": "d5e527ef620337eed078a2b3cc160367f6d6c91fddfacd46a6d0ac0e90d7ab11",
+      "exactOriginalDonor": true
+    },
+    "Tests/HQ/system-integration/runtime/test_hanlin_runtime.py": {
+      "bytes": 19756,
+      "sha256": "e83fa8a9a61e2497c46affdd4bc2a84f84416fca80a2373e4afe810218bdab41",
+      "exactOriginalDonor": true
+    },
+    "Tests/HQ/system-integration/runtime/test_runtime_policy.py": {
+      "bytes": 49029,
+      "sha256": "eb32c64fff0e721e20c85570eb624d0574c67e7f37405f4980fc38580b222771",
+      "exactOriginalDonor": true
+    }
+  },
+  "portableSystemControls": 46,
+  "preparerControls": 11,
+  "recordedAt": "2026-12-10T15:33:19.706501+00:00",
+  "originalPreparerByteIdentical": true,
+  "baseNativeCoreTestByteIdentical": true,
+  "baseSpotlightTestByteIdentical": true
+}
