@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "libraryReleaseTag": "v42-20261206004418",
+  "seforimDbZstSha256": "bb7d91b337237a7d52dc67ee14d83ddcf4ac16259df9a5bd21aa4591d0733115",
+  "indexArchive": "otzaria-library-index.tar.zst",
+  "indexArchiveSha256": "f68149522bb484bb1a79c79918dfed09670a80834ca6a0a1e7724715d81b3301",
+  "indexUncompressedBytes": 2544162216,
+  "seforimDbUncompressedBytes": 4623663104,
+  "catalogueBooks": 8338,
+  "indexSegments": 8,
+  "talmudBavliSha256": "0729aae1b9a8276e4e0e52ab11896b636c71e994d8f4498b89ca9c761d00a31e",
+  "talmudVolumesDigest": "66e6a9df19fa5ce87bf09f3909b6f63b9d1abc39bb907e4692f173c24e663f15",
+  "talmudVolumes": 38,
+  "includesPdfBooks": false,
+  "searchEngineVersion": "7.0.1",
+  "indexFormat": "otzaria-search-index",
+  "indexSchemaVersion": 10,
+  "minReadableSchemaVersion": 10,
+  "lineTextVersion": 4,
+  "semanticModels": {
+    "meivin-qa491-onnx": {
+      "chunkingIdentity": "2685558872390372738",
+      "familyId": "otzaria/Meivin-Embed-QA491-native256"
+    },
+    "meivin-qa491-windows-onnx": {
+      "chunkingIdentity": "320260894818558297",
+      "familyId": "otzaria/Meivin-Embed-QA491-native256"
+    },
+    "meivin-round2-onnx": {
+      "chunkingIdentity": "2685558872390372738",
+      "familyId": "ArieLLL123/judaic-semantic-round2-onnx-zayit@1ec8dc68888bcea774ae9f735b2fe7cd9dc7f3ca"
+    },
+    "meivin-round2-windows-onnx": {
+      "chunkingIdentity": "320260894818558297",
+      "familyId": "ArieLLL123/judaic-semantic-round2-onnx-zayit@1ec8dc68888bcea774ae9f735b2fe7cd9dc7f3ca"
+    }
+  },
+  "requiredSemanticModels": [
+    "meivin-qa491-onnx",
+    "meivin-qa491-windows-onnx"
+  ],
+  "channel": "released",
+  "otzaria": {
+    "repository": "Otzaria/otzaria",
+    "ref": "0.9.98.3+809",
+    "sha": "463030539460ee49a175acb9bfaec8722b23c838",
+    "runId": null,
+    "appVersion": "0.9.98+99803",
+    "releaseTag": "0.9.98.3+809"
+  },
+  "builtBy": {
+    "repository": "Otzaria/SeforimLibrary",
+    "runId": "47667336064"
+  },
+  "builtAt": "2026-12-06T16:04:43Z"
+}

@@ -1,0 +1,203 @@
+{
+  "schema_version": 1,
+  "observed_utc": "2026-12-10T15:12:39Z",
+  "scope": "Live original release metadata and verified isolated production DB acquisition. No engine/index/current-app acceptance yet.",
+  "production_database": {
+    "release_tag": "v42-20261206004418",
+    "release_id": 470805587,
+    "started_at": "2026-12-10T15:14:30.028898+00:00",
+    "free_before": 20552949760,
+    "expected_peak_bytes": 6985726300,
+    "parts": [
+      {
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/v42-20261206004418/seforim-schema7.db.zst.part-000",
+        "asset_id": 839058939,
+        "bytes": 1992294400,
+        "sha256": "7491237ec061c65cf6d070f176feaa2b6c59a5a0ef7d109fbb2b803b9bb28860"
+      },
+      {
+        "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/v42-20261206004418/seforim-schema7.db.zst.part-001",
+        "asset_id": 839102862,
+        "bytes": 369768796,
+        "sha256": "2f044e6c14ef7988c8c710056724d613351b41c5f37d3948342d96731f683535"
+      }
+    ],
+    "compressed_sha256": "bb7d91b337237a7d52dc67ee14d83ddcf4ac16259df9a5bd21aa4591d0733115",
+    "database_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/v42-20261206004418/seforim-schema7.db",
+    "database_bytes": 4623663104,
+    "database_sha256": "a4a5806e8812049072409442e0a6d9cad97e53036659bdd5ddbbaf02fe3059e9",
+    "completed_at": "2026-12-10T15:16:58.171336+00:00",
+    "free_after": 13533294592,
+    "scope": "isolated source DB for read-only validation; no app or user data mutation"
+  },
+  "native_packages": [
+    {
+      "engine": "otzaria",
+      "release_tag": "otzaria-search-data-v40-20261123094345-f8fea8efcac5",
+      "release_id": 458964363,
+      "published_at": "2026-11-26T04:55:46Z",
+      "manifest_asset_id": 794362877,
+      "manifest_digest": "sha256:c10824ac3cc38514b64cb59e0c588c8b56d5d86ac3213bcd56bd75048cfb2b8b"
+    },
+    {
+      "engine": "zayit",
+      "release_tag": "zayit-search-data-v40-20261123094345-17cabb80e86a",
+      "release_id": 458964380,
+      "published_at": "2026-11-26T05:04:42Z",
+      "manifest_asset_id": 794374545,
+      "manifest_digest": "sha256:577176375f735af240d8a1e84f0a1ad23bf18018ae4c0f716e8acb142d8d8691"
+    }
+  ],
+  "available_native_releases_page_complete": true,
+  "current_native_source_inputs": [
+    {
+      "path": "Vendor/OtzariaSearchEngine/Upstream/UPSTREAM_MANIFEST.json",
+      "source_ref": "fd0a51372122d6f0cca06f78289330b1923a5a86",
+      "sha256": "673e95031a60b8dbca09441fc53b80ea81d38dfc0ad0f1c611bd57c6fcf07cac",
+      "data": {
+        "additive_extension_commits": [
+          "fffd346555d4c4a0e487b30619aa79253b2372c3",
+          "d5d59d1269bdf87fb0a6901cf31941726a0c699b"
+        ],
+        "branch": "codex/otzaria-exact-occurrences-20261120",
+        "commit": "d5d59d1269bdf87fb0a6901cf31941726a0c699b",
+        "default_generation_order": 5,
+        "engine_package_version": "0.1.0",
+        "extension_contract": "exact-single-analyzed-token-occurrences-v1",
+        "index_schema_version": 4,
+        "original_upstream_base": "265a14ea54f959a3e266d6e8acfa3a3b98101d68",
+        "original_upstream_repository": "Otzaria/otzaria_search_engine",
+        "repository": "davidpovarsky/otzaria_search_engine",
+        "resources": {
+          "manifest": "RESOURCE_MANIFEST.json"
+        },
+        "semantic_sidecar_revision": "e836ea6cac05e695efdb03ef227e78cd1a624149",
+        "synced_at": "2026-11-20T01:36:23Z"
+      }
+    },
+    {
+      "path": "Vendor/ZayitSearchPort/Upstream/UPSTREAM_MANIFEST.json",
+      "source_ref": "fd0a51372122d6f0cca06f78289330b1923a5a86",
+      "sha256": "25dfdc207d2fded441638fc07a6636239cfdbcd0ec7d87a8248e0fd2c7e14d57",
+      "data": {
+        "repository": "kdroidFilter/SeforimLibrary",
+        "commit": "c53ea7b1a034c206f6c96c86188941c64b69ad2a",
+        "files": [
+          {
+            "upstream": "search/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/search/LuceneSearchEngine.kt",
+            "ports": [
+              "Rust/src/engine.rs",
+              "Rust/src/query_builder.rs",
+              "Rust/src/snippet_builder.rs"
+            ]
+          },
+          {
+            "upstream": "search/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/search/MagicDictionaryIndex.kt",
+            "ports": [
+              "Rust/src/magic_dictionary_index.rs"
+            ]
+          },
+          {
+            "upstream": "search/src/commonMain/kotlin/io/github/kdroidfilter/seforimlibrary/search/HebrewTextUtils.kt",
+            "ports": [
+              "Rust/src/hebrew_text_utils.rs"
+            ]
+          },
+          {
+            "upstream": "search/src/commonMain/kotlin/io/github/kdroidfilter/seforimlibrary/search/SearchQueryParser.kt",
+            "ports": [
+              "Rust/src/search_query_parser.rs"
+            ]
+          },
+          {
+            "upstream": "generator/searchindex/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/searchindex/lucene/LuceneTextIndexWriter.kt",
+            "ports": [
+              "Rust/src/index_schema.rs"
+            ]
+          },
+          {
+            "upstream": "generator/searchindex/src/jvmMain/kotlin/io/github/kdroidfilter/seforimlibrary/searchindex/BuildLuceneIndex.kt",
+            "ports": [
+              "Tools/index-builder/README.md"
+            ]
+          }
+        ]
+      }
+    }
+  ],
+  "metadata_inventory": [
+    {
+      "file": "Otzaria-SeforimLibrary-releases.json.gz",
+      "raw_bytes": 1028068,
+      "raw_sha256": "6d23e8b86f28379afd35fc1b92da3236cd6658b67f7c67b225e87bef18b41db5",
+      "stored_bytes": 72420,
+      "stored_sha256": "24351437e63dd32ec1243f8f43ccb42124f7fd68778ad9c1f086436b898c7b19"
+    },
+    {
+      "file": "davidpovarsky-Maktabah-releases.json.gz",
+      "raw_bytes": 1011253,
+      "raw_sha256": "11d5b9d6d1529e1ffeba3ac73399ff2baf9b219760333d58ed1b6cbe1b9bea50",
+      "stored_bytes": 53333,
+      "stored_sha256": "4a6b862da87e015ef5e9fef229a2a9567081401c57e884c425b65454a4953ab3"
+    },
+    {
+      "file": "v40-otzaria-search-manifest.json",
+      "raw_bytes": 7413,
+      "raw_sha256": "c10824ac3cc38514b64cb59e0c588c8b56d5d86ac3213bcd56bd75048cfb2b8b",
+      "stored_bytes": 7413,
+      "stored_sha256": "c10824ac3cc38514b64cb59e0c588c8b56d5d86ac3213bcd56bd75048cfb2b8b"
+    },
+    {
+      "file": "v40-zayit-search-manifest.json",
+      "raw_bytes": 25766,
+      "raw_sha256": "577176375f735af240d8a1e84f0a1ad23bf18018ae4c0f716e8acb142d8d8691",
+      "stored_bytes": 25766,
+      "stored_sha256": "577176375f735af240d8a1e84f0a1ad23bf18018ae4c0f716e8acb142d8d8691"
+    },
+    {
+      "file": "v42-otzaria-library-index-s12.provenance.json",
+      "raw_bytes": 2370,
+      "raw_sha256": "8997091e4c1dc3b0d061505c96cfaa8603a61a2dda026dc82f4ef0b0999d8d8a",
+      "stored_bytes": 2370,
+      "stored_sha256": "8997091e4c1dc3b0d061505c96cfaa8603a61a2dda026dc82f4ef0b0999d8d8a"
+    },
+    {
+      "file": "v42-otzaria-library-index.provenance.json",
+      "raw_bytes": 2004,
+      "raw_sha256": "4c340251406a8be19aa3616450b6d9a25c69392470e078323f6f904f382f8798",
+      "stored_bytes": 2004,
+      "stored_sha256": "4c340251406a8be19aa3616450b6d9a25c69392470e078323f6f904f382f8798"
+    },
+    {
+      "file": "v42-seforim-schema7.db.zst.manifest.json",
+      "raw_bytes": 589,
+      "raw_sha256": "b15251eb4bd7b3a23a92748a836393bca6385072030326ca73b483f923df1caa",
+      "stored_bytes": 589,
+      "stored_sha256": "b15251eb4bd7b3a23a92748a836393bca6385072030326ca73b483f923df1caa"
+    }
+  ],
+  "upstream_index_provenance": {
+    "released_engine": "7.0.1",
+    "released_schema": 10,
+    "candidate_engine": "7.5.3",
+    "candidate_schema": 12,
+    "catalogue_books": 8338,
+    "talmud_volumes": 38,
+    "native_compatibility": "Not interchangeable with current Maktabah Otzaria schema4 or Zayit schema2 manifests. No cross-version read qualification is inferred."
+  },
+  "actual_sqlite_counts_reported_by_data_owner": {
+    "books": 8300,
+    "lines": 8002738,
+    "links": 7063260,
+    "schema_version": 7,
+    "db_version": 42,
+    "quick_check": "ok",
+    "provenance_scope_inference": "8338 upstream catalogue =8300 SQLitebooks +38 separate Talmudvolumes; native manifests must be generated from actual SQLitebuilder output."
+  },
+  "open_requirements": [
+    "Build and validate current native packages from exact v42 DB using original engines",
+    "Exact-source queries, stable IDs and pagination on the resulting v42 packages",
+    "Coordinated Apple native installation/relauch/UI acceptance",
+    "Physical devices and long soaks as separately required"
+  ]
+}

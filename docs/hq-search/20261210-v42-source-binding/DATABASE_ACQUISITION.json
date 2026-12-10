@@ -1,0 +1,28 @@
+{
+  "release_tag": "v42-20261206004418",
+  "release_id": 470805587,
+  "started_at": "2026-12-10T15:14:30.028898+00:00",
+  "free_before": 20552949760,
+  "expected_peak_bytes": 6985726300,
+  "parts": [
+    {
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/v42-20261206004418/seforim-schema7.db.zst.part-000",
+      "asset_id": 839058939,
+      "bytes": 1992294400,
+      "sha256": "7491237ec061c65cf6d070f176feaa2b6c59a5a0ef7d109fbb2b803b9bb28860"
+    },
+    {
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/v42-20261206004418/seforim-schema7.db.zst.part-001",
+      "asset_id": 839102862,
+      "bytes": 369768796,
+      "sha256": "2f044e6c14ef7988c8c710056724d613351b41c5f37d3948342d96731f683535"
+    }
+  ],
+  "compressed_sha256": "bb7d91b337237a7d52dc67ee14d83ddcf4ac16259df9a5bd21aa4591d0733115",
+  "database_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/v42-20261206004418/seforim-schema7.db",
+  "database_bytes": 4623663104,
+  "database_sha256": "a4a5806e8812049072409442e0a6d9cad97e53036659bdd5ddbbaf02fe3059e9",
+  "completed_at": "2026-12-10T15:16:58.171336+00:00",
+  "free_after": 13533294592,
+  "scope": "isolated source DB for read-only validation; no app or user data mutation"
+}
