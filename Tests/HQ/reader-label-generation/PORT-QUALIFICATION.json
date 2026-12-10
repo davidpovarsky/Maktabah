@@ -1,0 +1,7 @@
+{
+  "originalBaselineJob": "job_5a3621b9a9eb",
+  "originalResult": "baseline01 PRODUCT_CONTROLS_FAILED17/4; preserved",
+  "correction": "Use actual Combine ObservableObject/@Published UInt64 backend notification contract; initial explicit port used Observation. No product file changed. Repeat same21 controls on original baseline, then candidate.",
+  "currentCoordinatorSHA256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919",
+  "productBeforeCandidate": "7b03ca345a7527bdb8a32604136a8f88fdbe7fcc82d503557122ea527551c640"
+}

@@ -11,6 +11,7 @@ import subprocess
 import time
 
 SOURCE = "Source/ChavrusaText/Navigation/ReaderNavigationDisplayPolicy.swift"
+COORDINATOR = "Source/LibraryBackend/BackendCoordinator.swift"
 PLATFORM = "#if canImport(SwiftUI) && os(iOS)"
 APPLE_HOST = "#if canImport(SwiftUI) && os(macOS)"
 TASK = "        .task(id: requestKey) {"
@@ -36,6 +37,11 @@ def main():
     args = parser.parse_args()
     args.out.mkdir(parents=True, exist_ok=False)
     raw = (args.repo / SOURCE).read_bytes()
+    coordinator = (args.repo / COORDINATOR).read_bytes()
+    # The host port must retain the actual Combine notification contract.
+    contract = coordinator.decode()
+    assert "@Published private(set) var generation: UInt64 = 0" in contract
+    assert "BackendCoordinator: ObservableObject" in contract
     text = raw.decode()
     assert text.count(PLATFORM) == 1 and text.count(TASK) == 1
     adapted = text.replace(PLATFORM, APPLE_HOST).replace(TASK, PROBE + TASK)
@@ -51,6 +57,8 @@ def main():
         files.append(target)
     inputs = {
         "source": SOURCE, "sourceSHA256": sha(raw),
+        "coordinatorContractReference": {"source": COORDINATOR, "sha256": sha(coordinator),
+            "compiled": False, "port": "Original Combine ObservableObject/@Published UInt64 interface; no backend transition acceptance."},
         "generatedSHA256": sha(generated.read_bytes()), "probeRemovalRecoversOriginal": True,
         "ports": "Explicit model/DB/epoch/UIDevice boundaries; original view/policy/task/cancellation/state unchanged.",
         "inputs": {p.name: {"bytes": p.stat().st_size, "sha256": sha(p.read_bytes())}

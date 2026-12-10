@@ -2,6 +2,7 @@ import Foundation
 import SwiftUI
 import AppKit
 import Observation
+import Combine
 
 // Explicit component boundaries. No application, SQLite, corpus, session or
 // backend transition implementation is substituted into the product.
@@ -18,9 +19,9 @@ struct TextLocator: Sendable {
 struct LabelBook: Sendable { let id: Int; let book: String }
 struct LabelReaderState { var selectedRange: NSRange? }
 struct LabelLineAnchor { let heRef: String }
-@MainActor @Observable final class BackendCoordinator {
+@MainActor final class BackendCoordinator: ObservableObject {
     static let shared = BackendCoordinator()
-    private(set) var generation = 0
+    @Published private(set) var generation: UInt64 = 0
     func advanceFixtureGeneration() { generation += 1 }
 }
 @MainActor @Observable final class ReaderViewModel {
