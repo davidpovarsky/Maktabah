@@ -55,3 +55,7 @@ The source check reconstructs each projected input and joins original/compiled h
 - Closed original receipts remain at `/mnt/development/projects/otz-core-reader-study-04cf8e1a/backend-selection-controls-20261210`; both compiler module caches remain locally retained outside the closed packet.
 
 Encrypted archive custody is tracked separately; this packet does not claim a remote encrypted copy before an actual verified upload/restore.
+
+## Encrypted custody
+
+The original 1,746,273-byte packet (SHA256 `4618d57c96e819d2236cc16c5119faa3aae852f59208c609bfc8ba2defa5c41f`) was put to the existing encrypted archive and restored into a fresh file on Mac1 at 17:31:55 UTC on 10 December 2026. Both original helper operations returned zero; source and restore hashes agree and their inodes differ. `CUSTODY.json` identifies the remote object. `custody-mac1-20261210` retains all 27 original small logs/receipts, their exact byte inventory, the terminal job result, the original quota failure, and the directory-only subpath correction. No original was deleted. This custody step executed no compiler or product tests. The separately retained APFS probe is filesystem capacity evidence only.

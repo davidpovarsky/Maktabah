@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "product_commit": "e90a2b97053eb0c92e825f3341450148c28b5950",
+  "evidence_commit": "5300f3b4339c710cc5711de52ecfd7dffad48d2f",
+  "status": "VERIFIED_ENCRYPTED_ROUNDTRIP",
+  "archive": {
+    "bytes": 1746273,
+    "sha256": "4618d57c96e819d2236cc16c5119faa3aae852f59208c609bfc8ba2defa5c41f",
+    "payloads": 228,
+    "tar_files": 229
+  },
+  "helper_sha256": "349ddeef7939daec47d3685c2537b807cbff24de835ea2d31182d5f70b58defe",
+  "remote": "dev_archive_crypt:evidence/Otzaria/backend-session-selection-e90a2b97-20261210/backend-selection-e90a2b97-original-pair.tar.gz",
+  "original_attempt": "job_e299ba1cd95a: successful SSH pull; encrypted put returned 2 / shared Drive client 403 quota; no restore attempted. The initial subpath also redundantly included the filename. All originals are retained.",
+  "retry": "job_84c38d4e3f18: one bounded retry after quiet period, corrected directory-only subpath, original helper put/get returned 0; distinct restore file verified.",
+  "scope": "Custody of the already executed 14-scenario / 383-assertion Linux component result only. No new tests, native build, original full-corpus publication gate, app or physical-device acceptance.",
+  "apfs_probe": "Raw files for the separate tiny filesystem-only capacity probe are preserved here because they share the owned Mac custody directory. Its 11 checks do not constitute corpus publication acceptance."
+}
