@@ -1,0 +1,1740 @@
+{
+  "archive": {
+    "allPayloadHashesSizesVerified": true,
+    "bytes": 636609,
+    "excludedDerivedOnly": [
+      "module-cache",
+      "__pycache__"
+    ],
+    "inventory": {
+      "bytes": 19018,
+      "member": "INVENTORY.json",
+      "sha256": "11eef80893a19c64c0c88daba435331230c6da678d22d048934ace605f28e587"
+    },
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/closed-evidence/reader-label-generation-325147d8-20261210.tar.gz",
+    "payloadCount": 98,
+    "sha256": "a8229ee1d1774aa3d56e36ab8218c25d4379b58b85301aa1126a6ebddb22cefe"
+  },
+  "firstReviewBeforeCustodyJoinSHA256": "04c70f72854a66b80c5b7dbcb7659240b165a9ef016f6a53f1b88a7e2a2bf9c6",
+  "method": "Independent in-memory archive SHA/member checks, raw output parsing, original Git joins and probe inverse; no product compile/runtime replay.",
+  "originalJobsAndEncryptedCustody": {
+    "bytes": 7430,
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/qa/docs/hq-qa/20261210-group-b/READER-LABEL-ORIGINAL-JOBS-AND-CUSTODY.json",
+    "sha256": "bc073e7efe72bf5946cfe5409acba46639377bbea60eae5cb633064713ae9c3b",
+    "verified": true
+  },
+  "pairedControls": [
+    {
+      "baseline": "baseline02",
+      "baselineFail": 4,
+      "baselineFailures": [
+        "generation.same-position-refresh",
+        "generation.new-original-query",
+        "generation.in-flight-successor-visible",
+        "generation.old-result-not-republished"
+      ],
+      "baselinePass": 17,
+      "byteExactDriverAndPorts": true,
+      "candidate": "candidate01",
+      "candidateFail": 0,
+      "candidatePass": 21,
+      "literalExpectedValuesEqual": 19,
+      "originalCount": 21,
+      "perProcessIdentityControls": [
+        "generation.same-host",
+        "generation.host-never-replaced"
+      ]
+    },
+    {
+      "baseline": "baseline03",
+      "baselineFail": 2,
+      "baselineFailures": [
+        "exclusive.no-query-while-preparing",
+        "exclusive.old-unit-title-invalidated"
+      ],
+      "baselinePass": 23,
+      "byteExactDriverAndPorts": true,
+      "candidate": "candidate02",
+      "candidateFail": 0,
+      "candidatePass": 25,
+      "literalExpectedValuesEqual": 23,
+      "originalCount": 25,
+      "perProcessIdentityControls": [
+        "generation.same-host",
+        "generation.host-never-replaced"
+      ]
+    }
+  ],
+  "runs": [
+    {
+      "acceptedScope": false,
+      "commands": [
+        {
+          "argv": [
+            "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+            "-parse-as-library",
+            "-swift-version",
+            "6",
+            "-Xfrontend",
+            "-strict-concurrency=complete",
+            "-sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+            "-target",
+            "arm64-apple-macosx15.0",
+            "-j",
+            "1",
+            "-num-threads",
+            "1",
+            "-module-cache-path",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline01/module-cache",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline01/ReaderNavigationDisplayPolicy.swift",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline01/LabelPorts.swift",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline01/LabelControls.swift",
+            "-o",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline01/LabelControls"
+          ],
+          "durationSeconds": 5.705365896224976,
+          "name": "compile",
+          "processGroup": 71313,
+          "remainingOwnProcessGroup": [],
+          "returncode": 0,
+          "started": 1796927074.980014
+        },
+        {
+          "argv": [
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline01/LabelControls"
+          ],
+          "durationSeconds": 2.6139237880706787,
+          "name": "runtime",
+          "processGroup": 71381,
+          "remainingOwnProcessGroup": [],
+          "returncode": 1,
+          "started": 1796927080.6857212
+        }
+      ],
+      "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "inputs": {
+        "bytes": 1141,
+        "member": "baseline01/INPUTS.json",
+        "sha256": "11775cceb7f6d7a322a8dc86678ced9a8c84365bb2838e99a018268b9585be53"
+      },
+      "name": "baseline01",
+      "nativeBinary": {
+        "bytes": 362736,
+        "member": "baseline01/LabelControls",
+        "sha256": "3b99890dff32766e07454efd353a201346f83537dd87e4e5ff21366e2e83831c"
+      },
+      "originalControlsAndPortsByteExact": true,
+      "qualification": "Initial Observation coordinator port; retained but not counted as accepted Combine evidence.",
+      "rawReport": {
+        "bridgeCalls": 4,
+        "checks": [
+          {
+            "actual": "ספר בדיקה, פרק א",
+            "expected": "ספר בדיקה, פרק א",
+            "name": "initial.original-title",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "initial.actual-background-query",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה, פרק א",
+            "expected": "ספר בדיקה, פרק ב",
+            "name": "generation.same-position-refresh",
+            "passed": false
+          },
+          {
+            "actual": "false",
+            "expected": "true",
+            "name": "generation.new-original-query",
+            "passed": false
+          },
+          {
+            "actual": "ObjectIdentifier(0x00000001023e6cc0)",
+            "expected": "ObjectIdentifier(0x00000001023e6cc0)",
+            "name": "generation.same-host",
+            "passed": true
+          },
+          {
+            "actual": "107",
+            "expected": "107",
+            "name": "generation.same-book",
+            "passed": true
+          },
+          {
+            "actual": "25",
+            "expected": "25",
+            "name": "generation.same-line",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "line.original-task-qualified",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה, פרק ג",
+            "expected": "ספר בדיקה, פרק ג",
+            "name": "line.original-title",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה ג:ב",
+            "expected": "ספר בדיקה ג:ב",
+            "name": "selection.explicit-exact-ref",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה, פרק ג",
+            "expected": "ספר בדיקה, פרק ג",
+            "name": "selection.clear-returns-unit",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "book.original-task-qualified",
+            "passed": true
+          },
+          {
+            "actual": "ספר שלישי",
+            "expected": "ספר שלישי, פרק חדש",
+            "name": "generation.in-flight-successor-visible",
+            "passed": false
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "generation.old-query-actually-completed",
+            "passed": true
+          },
+          {
+            "actual": "ספר שלישי, פרק ישן",
+            "expected": "ספר שלישי, פרק חדש",
+            "name": "generation.old-result-not-republished",
+            "passed": false
+          },
+          {
+            "actual": "ObjectIdentifier(0x00000001023e6cc0)",
+            "expected": "ObjectIdentifier(0x00000001023e6cc0)",
+            "name": "generation.host-never-replaced",
+            "passed": true
+          },
+          {
+            "actual": "רגיל",
+            "expected": "רגיל",
+            "name": "fallback.original-label",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "native.no-key-window",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "native.no-main-window",
+            "passed": true
+          },
+          {
+            "actual": "false",
+            "expected": "false",
+            "name": "native.no-visible-window",
+            "passed": true
+          },
+          {
+            "actual": "false",
+            "expected": "false",
+            "name": "native.application-not-active",
+            "passed": true
+          }
+        ],
+        "fail": 4,
+        "finalHost": "ObjectIdentifier(0x00000001023e6cc0)",
+        "originalHost": "ObjectIdentifier(0x00000001023e6cc0)",
+        "pass": 17,
+        "scope": "Original full label and policy, one platform conditional adaptation, passive snapshot; actual retained SwiftUI/AppKit lifecycle. Explicit reader/backend/database ports. No iOS/UIKit/app/corpus/device acceptance.",
+        "setupErrors": [],
+        "traces": {
+          "reader": [
+            {
+              "key": "107:25",
+              "title": "ספר בדיקה"
+            },
+            {
+              "key": "107:25",
+              "resolvedKey": "107:25",
+              "title": "ספר בדיקה, פרק א"
+            },
+            {
+              "key": "107:26",
+              "resolvedKey": "107:25",
+              "title": "ספר בדיקה"
+            },
+            {
+              "key": "107:26",
+              "resolvedKey": "107:26",
+              "title": "ספר בדיקה, פרק ג"
+            },
+            {
+              "key": "107:26",
+              "resolvedKey": "107:26",
+              "title": "ספר בדיקה ג:ב"
+            },
+            {
+              "key": "107:26",
+              "resolvedKey": "107:26",
+              "title": "ספר בדיקה, פרק ג"
+            },
+            {
+              "key": "108:26",
+              "resolvedKey": "107:26",
+              "title": "ספר שני"
+            },
+            {
+              "key": "108:26",
+              "resolvedKey": "108:26",
+              "title": "ספר שני, פרק ד"
+            },
+            {
+              "key": "109:26",
+              "resolvedKey": "108:26",
+              "title": "ספר שלישי"
+            },
+            {
+              "key": "109:26",
+              "resolvedKey": "109:26",
+              "title": "ספר שלישי, פרק ישן"
+            },
+            {
+              "key": "109:26",
+              "resolvedKey": "109:26",
+              "title": "רגיל"
+            }
+          ]
+        }
+      },
+      "result": {
+        "bytes": 7258,
+        "member": "baseline01/RESULT.json",
+        "sha256": "f83ab4c8e7c607d97ffe97451c92924e329b0f4b9f2b0e3e8df0f6e53f166a9c"
+      },
+      "sourceHead": "f5758b0d1cfca37366f88c20bea4f30a44a80b34",
+      "sourceJoins": [
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Source/ChavrusaText/Navigation/ReaderNavigationDisplayPolicy.swift",
+          "sha256": "7b03ca345a7527bdb8a32604136a8f88fdbe7fcc82d503557122ea527551c640"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/LabelPorts.swift",
+          "sha256": "fcc5f537fb9ede2403d15816e60d2f6b72eab396b32d9bb1fd5aefc7cf1f6b59"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/LabelControls.swift",
+          "sha256": "cf168b8a9390022fcf365e14007f49cde392f57183a085c84f6a7ea260072d68"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/run_controls.py",
+          "sha256": "88af15786811b5ce74a68f011f195ad2c28ad65884ae0252a7f1a38197bce51c"
+        }
+      ],
+      "sourceSHA256": "7b03ca345a7527bdb8a32604136a8f88fdbe7fcc82d503557122ea527551c640",
+      "wholeOriginalFileInverseVerified": true,
+      "wrapper": {
+        "bytes": 1658,
+        "member": "baseline01-wrapper/RESULT.json",
+        "sha256": "f81f8f98339fb02e05a04ee6cb7655a6c7920da9d91fb977fcc8dbf5e47f6053"
+      },
+      "wrapperDurationSeconds": 9.305,
+      "wrapperMeasuredRSSBytes": 478658560
+    },
+    {
+      "acceptedScope": true,
+      "commands": [
+        {
+          "argv": [
+            "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+            "-parse-as-library",
+            "-swift-version",
+            "6",
+            "-Xfrontend",
+            "-strict-concurrency=complete",
+            "-sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+            "-target",
+            "arm64-apple-macosx15.0",
+            "-j",
+            "1",
+            "-num-threads",
+            "1",
+            "-module-cache-path",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline02/module-cache",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline02/ReaderNavigationDisplayPolicy.swift",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline02/LabelPorts.swift",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline02/LabelControls.swift",
+            "-o",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline02/LabelControls"
+          ],
+          "durationSeconds": 5.766226768493652,
+          "name": "compile",
+          "processGroup": 73712,
+          "remainingOwnProcessGroup": [],
+          "returncode": 0,
+          "started": 1796927528.5672781
+        },
+        {
+          "argv": [
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline02/LabelControls"
+          ],
+          "durationSeconds": 2.7528011798858643,
+          "name": "runtime",
+          "processGroup": 73747,
+          "remainingOwnProcessGroup": [],
+          "returncode": 1,
+          "started": 1796927534.333886
+        }
+      ],
+      "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "inputs": {
+        "bytes": 1462,
+        "member": "baseline02/INPUTS.json",
+        "sha256": "e2346100e56ac9ce5224096b0c7a0518ebc8f73004399c3d22a8d7417afe5d82"
+      },
+      "name": "baseline02",
+      "nativeBinary": {
+        "bytes": 365472,
+        "member": "baseline02/LabelControls",
+        "sha256": "2b9e7065e2dae2f3c9b250a190c855e471ad0840dfc2d4294748b8d7eda96948"
+      },
+      "originalControlsAndPortsByteExact": true,
+      "qualification": "Actual whole SwiftUI label lifecycle with declared Combine coordinator/model/database/idiom ports.",
+      "rawReport": {
+        "bridgeCalls": 4,
+        "checks": [
+          {
+            "actual": "ספר בדיקה, פרק א",
+            "expected": "ספר בדיקה, פרק א",
+            "name": "initial.original-title",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "initial.actual-background-query",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה, פרק א",
+            "expected": "ספר בדיקה, פרק ב",
+            "name": "generation.same-position-refresh",
+            "passed": false
+          },
+          {
+            "actual": "false",
+            "expected": "true",
+            "name": "generation.new-original-query",
+            "passed": false
+          },
+          {
+            "actual": "ObjectIdentifier(0x0000000100cdf2a0)",
+            "expected": "ObjectIdentifier(0x0000000100cdf2a0)",
+            "name": "generation.same-host",
+            "passed": true
+          },
+          {
+            "actual": "107",
+            "expected": "107",
+            "name": "generation.same-book",
+            "passed": true
+          },
+          {
+            "actual": "25",
+            "expected": "25",
+            "name": "generation.same-line",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "line.original-task-qualified",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה, פרק ג",
+            "expected": "ספר בדיקה, פרק ג",
+            "name": "line.original-title",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה ג:ב",
+            "expected": "ספר בדיקה ג:ב",
+            "name": "selection.explicit-exact-ref",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה, פרק ג",
+            "expected": "ספר בדיקה, פרק ג",
+            "name": "selection.clear-returns-unit",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "book.original-task-qualified",
+            "passed": true
+          },
+          {
+            "actual": "ספר שלישי",
+            "expected": "ספר שלישי, פרק חדש",
+            "name": "generation.in-flight-successor-visible",
+            "passed": false
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "generation.old-query-actually-completed",
+            "passed": true
+          },
+          {
+            "actual": "ספר שלישי, פרק ישן",
+            "expected": "ספר שלישי, פרק חדש",
+            "name": "generation.old-result-not-republished",
+            "passed": false
+          },
+          {
+            "actual": "ObjectIdentifier(0x0000000100cdf2a0)",
+            "expected": "ObjectIdentifier(0x0000000100cdf2a0)",
+            "name": "generation.host-never-replaced",
+            "passed": true
+          },
+          {
+            "actual": "רגיל",
+            "expected": "רגיל",
+            "name": "fallback.original-label",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "native.no-key-window",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "native.no-main-window",
+            "passed": true
+          },
+          {
+            "actual": "false",
+            "expected": "false",
+            "name": "native.no-visible-window",
+            "passed": true
+          },
+          {
+            "actual": "false",
+            "expected": "false",
+            "name": "native.application-not-active",
+            "passed": true
+          }
+        ],
+        "fail": 4,
+        "finalHost": "ObjectIdentifier(0x0000000100cdf2a0)",
+        "originalHost": "ObjectIdentifier(0x0000000100cdf2a0)",
+        "pass": 17,
+        "scope": "Original full label and policy, one platform conditional adaptation, passive snapshot; actual retained SwiftUI/AppKit lifecycle. Explicit reader/backend/database ports. No iOS/UIKit/app/corpus/device acceptance.",
+        "setupErrors": [],
+        "traces": {
+          "reader": [
+            {
+              "key": "107:25",
+              "title": "ספר בדיקה"
+            },
+            {
+              "key": "107:25",
+              "resolvedKey": "107:25",
+              "title": "ספר בדיקה, פרק א"
+            },
+            {
+              "key": "107:26",
+              "resolvedKey": "107:25",
+              "title": "ספר בדיקה"
+            },
+            {
+              "key": "107:26",
+              "resolvedKey": "107:26",
+              "title": "ספר בדיקה, פרק ג"
+            },
+            {
+              "key": "107:26",
+              "resolvedKey": "107:26",
+              "title": "ספר בדיקה ג:ב"
+            },
+            {
+              "key": "107:26",
+              "resolvedKey": "107:26",
+              "title": "ספר בדיקה, פרק ג"
+            },
+            {
+              "key": "108:26",
+              "resolvedKey": "107:26",
+              "title": "ספר שני"
+            },
+            {
+              "key": "108:26",
+              "resolvedKey": "108:26",
+              "title": "ספר שני, פרק ד"
+            },
+            {
+              "key": "109:26",
+              "resolvedKey": "108:26",
+              "title": "ספר שלישי"
+            },
+            {
+              "key": "109:26",
+              "resolvedKey": "109:26",
+              "title": "ספר שלישי, פרק ישן"
+            },
+            {
+              "key": "109:26",
+              "resolvedKey": "109:26",
+              "title": "רגיל"
+            }
+          ]
+        }
+      },
+      "result": {
+        "bytes": 7258,
+        "member": "baseline02/RESULT.json",
+        "sha256": "9ac709bfcbb22ea9e5d3ebad1c536e4384ac9489196d57b9f320aa30a8847027"
+      },
+      "sourceHead": "ad799b3ecceba9545b788f195ec9218b2146be7e",
+      "sourceJoins": [
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Source/ChavrusaText/Navigation/ReaderNavigationDisplayPolicy.swift",
+          "sha256": "7b03ca345a7527bdb8a32604136a8f88fdbe7fcc82d503557122ea527551c640"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Source/LibraryBackend/BackendCoordinator.swift",
+          "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/LabelPorts.swift",
+          "sha256": "dfa24146e85f30188611cffb115f241938b019c491ae1471378cae6673965209"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/LabelControls.swift",
+          "sha256": "cf168b8a9390022fcf365e14007f49cde392f57183a085c84f6a7ea260072d68"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/run_controls.py",
+          "sha256": "3552306128ca59e584781055795cfdc569e240895856a780b7b26f34442c0f0c"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/PORT-QUALIFICATION.json",
+          "sha256": "3b0cd9e0dacb309b8a6f2f15214bb52d67c9cfbb23b26fa268aa8f2e693593d5"
+        }
+      ],
+      "sourceSHA256": "7b03ca345a7527bdb8a32604136a8f88fdbe7fcc82d503557122ea527551c640",
+      "wholeOriginalFileInverseVerified": true,
+      "wrapper": {
+        "bytes": 1911,
+        "member": "baseline02-wrapper/RESULT.json",
+        "sha256": "94209282562d40b939036453c58c2e4de89671039fe24ceeb2ed92b335c44fed"
+      },
+      "wrapperDurationSeconds": 9.072,
+      "wrapperMeasuredRSSBytes": 467058688
+    },
+    {
+      "acceptedScope": true,
+      "commands": [
+        {
+          "argv": [
+            "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+            "-parse-as-library",
+            "-swift-version",
+            "6",
+            "-Xfrontend",
+            "-strict-concurrency=complete",
+            "-sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+            "-target",
+            "arm64-apple-macosx15.0",
+            "-j",
+            "1",
+            "-num-threads",
+            "1",
+            "-module-cache-path",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/candidate01/module-cache",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/candidate01/ReaderNavigationDisplayPolicy.swift",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/candidate01/LabelPorts.swift",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/candidate01/LabelControls.swift",
+            "-o",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/candidate01/LabelControls"
+          ],
+          "durationSeconds": 5.356549978256226,
+          "name": "compile",
+          "processGroup": 74876,
+          "remainingOwnProcessGroup": [],
+          "returncode": 0,
+          "started": 1796927742.7502341
+        },
+        {
+          "argv": [
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/candidate01/LabelControls"
+          ],
+          "durationSeconds": 2.3994367122650146,
+          "name": "runtime",
+          "processGroup": 74911,
+          "remainingOwnProcessGroup": [],
+          "returncode": 0,
+          "started": 1796927748.1076531
+        }
+      ],
+      "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "inputs": {
+        "bytes": 1462,
+        "member": "candidate01/INPUTS.json",
+        "sha256": "7ed36b9d8cec3a950b0107d7613922f14e9a1facfed78f06ed8fd3c994f21864"
+      },
+      "name": "candidate01",
+      "nativeBinary": {
+        "bytes": 367328,
+        "member": "candidate01/LabelControls",
+        "sha256": "5a49774b6fa268645a9836eb881f53bb1c5ad444443b23fa60cf4f238cc15871"
+      },
+      "originalControlsAndPortsByteExact": true,
+      "qualification": "Actual whole SwiftUI label lifecycle with declared Combine coordinator/model/database/idiom ports.",
+      "rawReport": {
+        "bridgeCalls": 6,
+        "checks": [
+          {
+            "actual": "ספר בדיקה, פרק א",
+            "expected": "ספר בדיקה, פרק א",
+            "name": "initial.original-title",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "initial.actual-background-query",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה, פרק ב",
+            "expected": "ספר בדיקה, פרק ב",
+            "name": "generation.same-position-refresh",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "generation.new-original-query",
+            "passed": true
+          },
+          {
+            "actual": "ObjectIdentifier(0x000000010475a0a0)",
+            "expected": "ObjectIdentifier(0x000000010475a0a0)",
+            "name": "generation.same-host",
+            "passed": true
+          },
+          {
+            "actual": "107",
+            "expected": "107",
+            "name": "generation.same-book",
+            "passed": true
+          },
+          {
+            "actual": "25",
+            "expected": "25",
+            "name": "generation.same-line",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "line.original-task-qualified",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה, פרק ג",
+            "expected": "ספר בדיקה, פרק ג",
+            "name": "line.original-title",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה ג:ב",
+            "expected": "ספר בדיקה ג:ב",
+            "name": "selection.explicit-exact-ref",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה, פרק ג",
+            "expected": "ספר בדיקה, פרק ג",
+            "name": "selection.clear-returns-unit",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "book.original-task-qualified",
+            "passed": true
+          },
+          {
+            "actual": "ספר שלישי, פרק חדש",
+            "expected": "ספר שלישי, פרק חדש",
+            "name": "generation.in-flight-successor-visible",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "generation.old-query-actually-completed",
+            "passed": true
+          },
+          {
+            "actual": "ספר שלישי, פרק חדש",
+            "expected": "ספר שלישי, פרק חדש",
+            "name": "generation.old-result-not-republished",
+            "passed": true
+          },
+          {
+            "actual": "ObjectIdentifier(0x000000010475a0a0)",
+            "expected": "ObjectIdentifier(0x000000010475a0a0)",
+            "name": "generation.host-never-replaced",
+            "passed": true
+          },
+          {
+            "actual": "רגיל",
+            "expected": "רגיל",
+            "name": "fallback.original-label",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "native.no-key-window",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "native.no-main-window",
+            "passed": true
+          },
+          {
+            "actual": "false",
+            "expected": "false",
+            "name": "native.no-visible-window",
+            "passed": true
+          },
+          {
+            "actual": "false",
+            "expected": "false",
+            "name": "native.application-not-active",
+            "passed": true
+          }
+        ],
+        "fail": 0,
+        "finalHost": "ObjectIdentifier(0x000000010475a0a0)",
+        "originalHost": "ObjectIdentifier(0x000000010475a0a0)",
+        "pass": 21,
+        "scope": "Original full label and policy, one platform conditional adaptation, passive snapshot; actual retained SwiftUI/AppKit lifecycle. Explicit reader/backend/database ports. No iOS/UIKit/app/corpus/device acceptance.",
+        "setupErrors": [],
+        "traces": {
+          "reader": [
+            {
+              "key": "0:107:25",
+              "title": "ספר בדיקה"
+            },
+            {
+              "key": "0:107:25",
+              "resolvedKey": "0:107:25",
+              "title": "ספר בדיקה, פרק א"
+            },
+            {
+              "key": "1:107:25",
+              "resolvedKey": "0:107:25",
+              "title": "ספר בדיקה"
+            },
+            {
+              "key": "1:107:25",
+              "resolvedKey": "1:107:25",
+              "title": "ספר בדיקה, פרק ב"
+            },
+            {
+              "key": "1:107:26",
+              "resolvedKey": "1:107:25",
+              "title": "ספר בדיקה"
+            },
+            {
+              "key": "1:107:26",
+              "resolvedKey": "1:107:26",
+              "title": "ספר בדיקה, פרק ג"
+            },
+            {
+              "key": "1:107:26",
+              "resolvedKey": "1:107:26",
+              "title": "ספר בדיקה ג:ב"
+            },
+            {
+              "key": "1:107:26",
+              "resolvedKey": "1:107:26",
+              "title": "ספר בדיקה, פרק ג"
+            },
+            {
+              "key": "1:108:26",
+              "resolvedKey": "1:107:26",
+              "title": "ספר שני"
+            },
+            {
+              "key": "1:108:26",
+              "resolvedKey": "1:108:26",
+              "title": "ספר שני, פרק ד"
+            },
+            {
+              "key": "1:109:26",
+              "resolvedKey": "1:108:26",
+              "title": "ספר שלישי"
+            },
+            {
+              "key": "2:109:26",
+              "resolvedKey": "1:108:26",
+              "title": "ספר שלישי"
+            },
+            {
+              "key": "2:109:26",
+              "resolvedKey": "2:109:26",
+              "title": "ספר שלישי, פרק חדש"
+            },
+            {
+              "key": "2:109:26",
+              "resolvedKey": "2:109:26",
+              "title": "רגיל"
+            }
+          ]
+        }
+      },
+      "result": {
+        "bytes": 7687,
+        "member": "candidate01/RESULT.json",
+        "sha256": "16a1f9fe2b84ecc388238e7dbb1bae2a7487886963e42c13819edd26b8e7b02a"
+      },
+      "sourceHead": "6d2900bdf74040c412c98bf624ede61895853fb9",
+      "sourceJoins": [
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Source/ChavrusaText/Navigation/ReaderNavigationDisplayPolicy.swift",
+          "sha256": "69a8e0b9c64996a686e3b7e871afc367a011ddcd75c8605824b120e8bb09cc30"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Source/LibraryBackend/BackendCoordinator.swift",
+          "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/LabelPorts.swift",
+          "sha256": "dfa24146e85f30188611cffb115f241938b019c491ae1471378cae6673965209"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/LabelControls.swift",
+          "sha256": "cf168b8a9390022fcf365e14007f49cde392f57183a085c84f6a7ea260072d68"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/run_controls.py",
+          "sha256": "3552306128ca59e584781055795cfdc569e240895856a780b7b26f34442c0f0c"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/PORT-QUALIFICATION.json",
+          "sha256": "3b0cd9e0dacb309b8a6f2f15214bb52d67c9cfbb23b26fa268aa8f2e693593d5"
+        }
+      ],
+      "sourceSHA256": "69a8e0b9c64996a686e3b7e871afc367a011ddcd75c8605824b120e8bb09cc30",
+      "wholeOriginalFileInverseVerified": true,
+      "wrapper": {
+        "bytes": 1893,
+        "member": "candidate01-wrapper/RESULT.json",
+        "sha256": "1382064beea27a09959ba304314483a811310d905d0e6151d4fa0dc4d245110d"
+      },
+      "wrapperDurationSeconds": 8.476,
+      "wrapperMeasuredRSSBytes": 484327424
+    },
+    {
+      "acceptedScope": true,
+      "commands": [
+        {
+          "argv": [
+            "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+            "-parse-as-library",
+            "-swift-version",
+            "6",
+            "-Xfrontend",
+            "-strict-concurrency=complete",
+            "-sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+            "-target",
+            "arm64-apple-macosx15.0",
+            "-j",
+            "1",
+            "-num-threads",
+            "1",
+            "-module-cache-path",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline03/module-cache",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline03/ReaderNavigationDisplayPolicy.swift",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline03/LabelPorts.swift",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline03/LabelControls.swift",
+            "-o",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline03/LabelControls"
+          ],
+          "durationSeconds": 5.944967746734619,
+          "name": "compile",
+          "processGroup": 86475,
+          "remainingOwnProcessGroup": [],
+          "returncode": 0,
+          "started": 1796929617.7584782
+        },
+        {
+          "argv": [
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline03/LabelControls"
+          ],
+          "durationSeconds": 3.155877113342285,
+          "name": "runtime",
+          "processGroup": 86518,
+          "remainingOwnProcessGroup": [],
+          "returncode": 1,
+          "started": 1796929623.703861
+        }
+      ],
+      "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "inputs": {
+        "bytes": 1538,
+        "member": "baseline03/INPUTS.json",
+        "sha256": "0e4311191b4459d826260e557f7e48c3ebd63674c41899692f17843e9b5d3e9b"
+      },
+      "name": "baseline03",
+      "nativeBinary": {
+        "bytes": 372864,
+        "member": "baseline03/LabelControls",
+        "sha256": "ac2b2170da1b49bb6118f54406a149110c24a4da67040fed9ca8f2b7494fcad3"
+      },
+      "originalControlsAndPortsByteExact": true,
+      "qualification": "Actual whole SwiftUI label lifecycle with declared Combine coordinator/model/database/idiom ports.",
+      "rawReport": {
+        "bridgeCalls": 8,
+        "checks": [
+          {
+            "actual": "ספר בדיקה, פרק א",
+            "expected": "ספר בדיקה, פרק א",
+            "name": "initial.original-title",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "initial.actual-background-query",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה, פרק ב",
+            "expected": "ספר בדיקה, פרק ב",
+            "name": "generation.same-position-refresh",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "generation.new-original-query",
+            "passed": true
+          },
+          {
+            "actual": "ObjectIdentifier(0x00000001057a2570)",
+            "expected": "ObjectIdentifier(0x00000001057a2570)",
+            "name": "generation.same-host",
+            "passed": true
+          },
+          {
+            "actual": "107",
+            "expected": "107",
+            "name": "generation.same-book",
+            "passed": true
+          },
+          {
+            "actual": "25",
+            "expected": "25",
+            "name": "generation.same-line",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "line.original-task-qualified",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה, פרק ג",
+            "expected": "ספר בדיקה, פרק ג",
+            "name": "line.original-title",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה ג:ב",
+            "expected": "ספר בדיקה ג:ב",
+            "name": "selection.explicit-exact-ref",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה, פרק ג",
+            "expected": "ספר בדיקה, פרק ג",
+            "name": "selection.clear-returns-unit",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "book.original-task-qualified",
+            "passed": true
+          },
+          {
+            "actual": "ספר שלישי, פרק חדש",
+            "expected": "ספר שלישי, פרק חדש",
+            "name": "generation.in-flight-successor-visible",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "generation.old-query-actually-completed",
+            "passed": true
+          },
+          {
+            "actual": "ספר שלישי, פרק חדש",
+            "expected": "ספר שלישי, פרק חדש",
+            "name": "generation.old-result-not-republished",
+            "passed": true
+          },
+          {
+            "actual": "ObjectIdentifier(0x00000001057a2570)",
+            "expected": "ObjectIdentifier(0x00000001057a2570)",
+            "name": "generation.host-never-replaced",
+            "passed": true
+          },
+          {
+            "actual": "false",
+            "expected": "true",
+            "name": "exclusive.no-query-while-preparing",
+            "passed": false
+          },
+          {
+            "actual": "ספר שלישי, פרק בזמן עדכון",
+            "expected": "ספר שלישי",
+            "name": "exclusive.old-unit-title-invalidated",
+            "passed": false
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "exclusive.finished-generation-refreshes",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "exclusive.query-resumes-after-idle",
+            "passed": true
+          },
+          {
+            "actual": "רגיל",
+            "expected": "רגיל",
+            "name": "fallback.original-label",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "native.no-key-window",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "native.no-main-window",
+            "passed": true
+          },
+          {
+            "actual": "false",
+            "expected": "false",
+            "name": "native.no-visible-window",
+            "passed": true
+          },
+          {
+            "actual": "false",
+            "expected": "false",
+            "name": "native.application-not-active",
+            "passed": true
+          }
+        ],
+        "fail": 2,
+        "finalHost": "ObjectIdentifier(0x00000001057a2570)",
+        "originalHost": "ObjectIdentifier(0x00000001057a2570)",
+        "pass": 23,
+        "scope": "Original full label and policy, one platform conditional adaptation, passive snapshot; actual retained SwiftUI/AppKit lifecycle. Explicit reader/backend/database ports. No iOS/UIKit/app/corpus/device acceptance.",
+        "setupErrors": [],
+        "traces": {
+          "reader": [
+            {
+              "key": "0:107:25",
+              "title": "ספר בדיקה"
+            },
+            {
+              "key": "0:107:25",
+              "resolvedKey": "0:107:25",
+              "title": "ספר בדיקה, פרק א"
+            },
+            {
+              "key": "1:107:25",
+              "resolvedKey": "0:107:25",
+              "title": "ספר בדיקה"
+            },
+            {
+              "key": "1:107:25",
+              "resolvedKey": "1:107:25",
+              "title": "ספר בדיקה, פרק ב"
+            },
+            {
+              "key": "1:107:26",
+              "resolvedKey": "1:107:25",
+              "title": "ספר בדיקה"
+            },
+            {
+              "key": "1:107:26",
+              "resolvedKey": "1:107:26",
+              "title": "ספר בדיקה, פרק ג"
+            },
+            {
+              "key": "1:107:26",
+              "resolvedKey": "1:107:26",
+              "title": "ספר בדיקה ג:ב"
+            },
+            {
+              "key": "1:107:26",
+              "resolvedKey": "1:107:26",
+              "title": "ספר בדיקה, פרק ג"
+            },
+            {
+              "key": "1:108:26",
+              "resolvedKey": "1:107:26",
+              "title": "ספר שני"
+            },
+            {
+              "key": "1:108:26",
+              "resolvedKey": "1:108:26",
+              "title": "ספר שני, פרק ד"
+            },
+            {
+              "key": "1:109:26",
+              "resolvedKey": "1:108:26",
+              "title": "ספר שלישי"
+            },
+            {
+              "key": "2:109:26",
+              "resolvedKey": "1:108:26",
+              "title": "ספר שלישי"
+            },
+            {
+              "key": "2:109:26",
+              "resolvedKey": "2:109:26",
+              "title": "ספר שלישי, פרק חדש"
+            },
+            {
+              "key": "3:109:26",
+              "resolvedKey": "2:109:26",
+              "title": "ספר שלישי"
+            },
+            {
+              "key": "3:109:26",
+              "resolvedKey": "3:109:26",
+              "title": "ספר שלישי, פרק בזמן עדכון"
+            },
+            {
+              "key": "4:109:26",
+              "resolvedKey": "3:109:26",
+              "title": "ספר שלישי"
+            },
+            {
+              "key": "4:109:26",
+              "resolvedKey": "4:109:26",
+              "title": "ספר שלישי, פרק אחרי עדכון"
+            },
+            {
+              "key": "4:109:26",
+              "resolvedKey": "4:109:26",
+              "title": "רגיל"
+            }
+          ]
+        },
+        "transitionPortTrace": [
+          "preparing:3",
+          "idle:4"
+        ]
+      },
+      "result": {
+        "bytes": 8986,
+        "member": "baseline03/RESULT.json",
+        "sha256": "9bf81343104e5031bc8c3766fb2e8d67e7e258a39b0cc959a83ae6e1d6a228c1"
+      },
+      "sourceHead": "cb283ccfb1e9bd6167674315f42e10ebeb91f273",
+      "sourceJoins": [
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Source/ChavrusaText/Navigation/ReaderNavigationDisplayPolicy.swift",
+          "sha256": "69a8e0b9c64996a686e3b7e871afc367a011ddcd75c8605824b120e8bb09cc30"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Source/LibraryBackend/BackendCoordinator.swift",
+          "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/LabelPorts.swift",
+          "sha256": "c3fccd472f7393a59ba1228b7c91064798977f18fa39533b5752eba99e7aeb35"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/LabelControls.swift",
+          "sha256": "91ce14533791b407d248d3630e0d72e6a871752f566bd65662376002494bb8b5"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/run_controls.py",
+          "sha256": "229bc971bf23a6641be55d3b184c1ce1bfdc4fdd1533de8cf3fb47e77177be36"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/PORT-QUALIFICATION.json",
+          "sha256": "76bb98807ebbe107b543219a2cf760a109e4e9889f96284cfeecd81f950d9fb6"
+        }
+      ],
+      "sourceSHA256": "69a8e0b9c64996a686e3b7e871afc367a011ddcd75c8605824b120e8bb09cc30",
+      "wholeOriginalFileInverseVerified": true,
+      "wrapper": {
+        "bytes": 1914,
+        "member": "baseline03-wrapper/RESULT.json",
+        "sha256": "ffcd5ef2aa828aef329e5d91e4baa5164434f7ffbe6b8d7f8357ce11c61e1bb0"
+      },
+      "wrapperDurationSeconds": 10.136,
+      "wrapperMeasuredRSSBytes": 442613760
+    },
+    {
+      "acceptedScope": true,
+      "commands": [
+        {
+          "argv": [
+            "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+            "-parse-as-library",
+            "-swift-version",
+            "6",
+            "-Xfrontend",
+            "-strict-concurrency=complete",
+            "-sdk",
+            "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+            "-target",
+            "arm64-apple-macosx15.0",
+            "-j",
+            "1",
+            "-num-threads",
+            "1",
+            "-module-cache-path",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/candidate02/module-cache",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/candidate02/ReaderNavigationDisplayPolicy.swift",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/candidate02/LabelPorts.swift",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/candidate02/LabelControls.swift",
+            "-o",
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/candidate02/LabelControls"
+          ],
+          "durationSeconds": 4.748853921890259,
+          "name": "compile",
+          "processGroup": 86859,
+          "remainingOwnProcessGroup": [],
+          "returncode": 0,
+          "started": 1796929686.056669
+        },
+        {
+          "argv": [
+            "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/candidate02/LabelControls"
+          ],
+          "durationSeconds": 3.1078250408172607,
+          "name": "runtime",
+          "processGroup": 86890,
+          "remainingOwnProcessGroup": [],
+          "returncode": 0,
+          "started": 1796929690.80593
+        }
+      ],
+      "compiler": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+      "inputs": {
+        "bytes": 1538,
+        "member": "candidate02/INPUTS.json",
+        "sha256": "759016d9222412d3ae30ae77d7e98e5aede05e07d24cf21c3fe2aabf2468de06"
+      },
+      "name": "candidate02",
+      "nativeBinary": {
+        "bytes": 372864,
+        "member": "candidate02/LabelControls",
+        "sha256": "05acd92867e356095f87d965d97cf9c63371aa48f7b3bc59641664afe04fe5d2"
+      },
+      "originalControlsAndPortsByteExact": true,
+      "qualification": "Actual whole SwiftUI label lifecycle with declared Combine coordinator/model/database/idiom ports.",
+      "rawReport": {
+        "bridgeCalls": 7,
+        "checks": [
+          {
+            "actual": "ספר בדיקה, פרק א",
+            "expected": "ספר בדיקה, פרק א",
+            "name": "initial.original-title",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "initial.actual-background-query",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה, פרק ב",
+            "expected": "ספר בדיקה, פרק ב",
+            "name": "generation.same-position-refresh",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "generation.new-original-query",
+            "passed": true
+          },
+          {
+            "actual": "ObjectIdentifier(0x0000000104ffc150)",
+            "expected": "ObjectIdentifier(0x0000000104ffc150)",
+            "name": "generation.same-host",
+            "passed": true
+          },
+          {
+            "actual": "107",
+            "expected": "107",
+            "name": "generation.same-book",
+            "passed": true
+          },
+          {
+            "actual": "25",
+            "expected": "25",
+            "name": "generation.same-line",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "line.original-task-qualified",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה, פרק ג",
+            "expected": "ספר בדיקה, פרק ג",
+            "name": "line.original-title",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה ג:ב",
+            "expected": "ספר בדיקה ג:ב",
+            "name": "selection.explicit-exact-ref",
+            "passed": true
+          },
+          {
+            "actual": "ספר בדיקה, פרק ג",
+            "expected": "ספר בדיקה, פרק ג",
+            "name": "selection.clear-returns-unit",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "book.original-task-qualified",
+            "passed": true
+          },
+          {
+            "actual": "ספר שלישי, פרק חדש",
+            "expected": "ספר שלישי, פרק חדש",
+            "name": "generation.in-flight-successor-visible",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "generation.old-query-actually-completed",
+            "passed": true
+          },
+          {
+            "actual": "ספר שלישי, פרק חדש",
+            "expected": "ספר שלישי, פרק חדש",
+            "name": "generation.old-result-not-republished",
+            "passed": true
+          },
+          {
+            "actual": "ObjectIdentifier(0x0000000104ffc150)",
+            "expected": "ObjectIdentifier(0x0000000104ffc150)",
+            "name": "generation.host-never-replaced",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "exclusive.no-query-while-preparing",
+            "passed": true
+          },
+          {
+            "actual": "ספר שלישי",
+            "expected": "ספר שלישי",
+            "name": "exclusive.old-unit-title-invalidated",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "exclusive.finished-generation-refreshes",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "exclusive.query-resumes-after-idle",
+            "passed": true
+          },
+          {
+            "actual": "רגיל",
+            "expected": "רגיל",
+            "name": "fallback.original-label",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "native.no-key-window",
+            "passed": true
+          },
+          {
+            "actual": "true",
+            "expected": "true",
+            "name": "native.no-main-window",
+            "passed": true
+          },
+          {
+            "actual": "false",
+            "expected": "false",
+            "name": "native.no-visible-window",
+            "passed": true
+          },
+          {
+            "actual": "false",
+            "expected": "false",
+            "name": "native.application-not-active",
+            "passed": true
+          }
+        ],
+        "fail": 0,
+        "finalHost": "ObjectIdentifier(0x0000000104ffc150)",
+        "originalHost": "ObjectIdentifier(0x0000000104ffc150)",
+        "pass": 25,
+        "scope": "Original full label and policy, one platform conditional adaptation, passive snapshot; actual retained SwiftUI/AppKit lifecycle. Explicit reader/backend/database ports. No iOS/UIKit/app/corpus/device acceptance.",
+        "setupErrors": [],
+        "traces": {
+          "reader": [
+            {
+              "key": "0:107:25",
+              "title": "ספר בדיקה"
+            },
+            {
+              "key": "0:107:25",
+              "resolvedKey": "0:107:25",
+              "title": "ספר בדיקה, פרק א"
+            },
+            {
+              "key": "1:107:25",
+              "resolvedKey": "0:107:25",
+              "title": "ספר בדיקה"
+            },
+            {
+              "key": "1:107:25",
+              "resolvedKey": "1:107:25",
+              "title": "ספר בדיקה, פרק ב"
+            },
+            {
+              "key": "1:107:26",
+              "resolvedKey": "1:107:25",
+              "title": "ספר בדיקה"
+            },
+            {
+              "key": "1:107:26",
+              "resolvedKey": "1:107:26",
+              "title": "ספר בדיקה, פרק ג"
+            },
+            {
+              "key": "1:107:26",
+              "resolvedKey": "1:107:26",
+              "title": "ספר בדיקה ג:ב"
+            },
+            {
+              "key": "1:107:26",
+              "resolvedKey": "1:107:26",
+              "title": "ספר בדיקה, פרק ג"
+            },
+            {
+              "key": "1:108:26",
+              "resolvedKey": "1:107:26",
+              "title": "ספר שני"
+            },
+            {
+              "key": "1:108:26",
+              "resolvedKey": "1:108:26",
+              "title": "ספר שני, פרק ד"
+            },
+            {
+              "key": "1:109:26",
+              "resolvedKey": "1:108:26",
+              "title": "ספר שלישי"
+            },
+            {
+              "key": "2:109:26",
+              "resolvedKey": "1:108:26",
+              "title": "ספר שלישי"
+            },
+            {
+              "key": "2:109:26",
+              "resolvedKey": "2:109:26",
+              "title": "ספר שלישי, פרק חדש"
+            },
+            {
+              "key": "3:109:26",
+              "resolvedKey": "2:109:26",
+              "title": "ספר שלישי"
+            },
+            {
+              "key": "4:109:26",
+              "resolvedKey": "2:109:26",
+              "title": "ספר שלישי"
+            },
+            {
+              "key": "4:109:26",
+              "resolvedKey": "4:109:26",
+              "title": "ספר שלישי, פרק אחרי עדכון"
+            },
+            {
+              "key": "4:109:26",
+              "resolvedKey": "4:109:26",
+              "title": "רגיל"
+            }
+          ]
+        },
+        "transitionPortTrace": [
+          "preparing:3",
+          "idle:4"
+        ]
+      },
+      "result": {
+        "bytes": 8787,
+        "member": "candidate02/RESULT.json",
+        "sha256": "7050c8540e4c0bf95e31ebe19f7f546213ccdc361b8eb0602c78c52ab6825a5f"
+      },
+      "sourceHead": "325147d827b5854854bb4dde4cfbec9f3a4f91ab",
+      "sourceJoins": [
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Source/ChavrusaText/Navigation/ReaderNavigationDisplayPolicy.swift",
+          "sha256": "0bf41c0be2efa1ce96defa32e21d7941661bd2d1d6f795c81216b91740adb86f"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Source/LibraryBackend/BackendCoordinator.swift",
+          "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/LabelPorts.swift",
+          "sha256": "c3fccd472f7393a59ba1228b7c91064798977f18fa39533b5752eba99e7aeb35"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/LabelControls.swift",
+          "sha256": "91ce14533791b407d248d3630e0d72e6a871752f566bd65662376002494bb8b5"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/run_controls.py",
+          "sha256": "229bc971bf23a6641be55d3b184c1ce1bfdc4fdd1533de8cf3fb47e77177be36"
+        },
+        {
+          "closedSourceAndGitEqual": true,
+          "path": "Tests/HQ/reader-label-generation/PORT-QUALIFICATION.json",
+          "sha256": "76bb98807ebbe107b543219a2cf760a109e4e9889f96284cfeecd81f950d9fb6"
+        }
+      ],
+      "sourceSHA256": "0bf41c0be2efa1ce96defa32e21d7941661bd2d1d6f795c81216b91740adb86f",
+      "wholeOriginalFileInverseVerified": true,
+      "wrapper": {
+        "bytes": 1895,
+        "member": "candidate02-wrapper/RESULT.json",
+        "sha256": "394c62886164b33f5cfa1222fa868acf0f8867ce324be1d09b01efc18751a1cd"
+      },
+      "wrapperDurationSeconds": 8.622,
+      "wrapperMeasuredRSSBytes": 374718464
+    }
+  ],
+  "scope": {
+    "accepted": "Original whole retained SwiftUI label task, State and invalidation/publication under the explicit model, source and Combine coordinator contracts, hosted offscreen by real NSHostingView/AppKit.",
+    "coordinator": "Original complete coordinator source is a contract reference only, not compiled; phase order matches original exclusive update entry/defer.",
+    "counts": "Separate original 21-control pair and justified 25-control phase follow-up; not a combined 46-control acceptance suite.",
+    "encryptedCustody": "Subsequently verified original actual put/get terminal job c178f2c614f6 and exact independent restored bytes/SHA/different inode; see original-jobs-and-custody supplement. Earlier quota403 remains in original put stderr.",
+    "inFlightIO": "Original detached lookup can complete after invalidation; result publication is fenced. The change does not promise interruption of existing SQLite I/O.",
+    "noCurrentNativeGateCredit": [
+      "Actual SQLite/database replacement transaction",
+      "iOS/UIKit app behavior",
+      "Physical iPad/iPhone",
+      "Visual pixels, typography, RTL, VoiceOver or keyboard acceptance",
+      "Broad backend concurrency or resource performance SLA"
+    ],
+    "passiveProbe": "Immutable title/request-key values supplied to the original label expression, not a rendered glyph/image or accessibility-tree assertion. Probe removal and platform conditional reversal recover the exact original whole file.",
+    "qaReplay": false
+  },
+  "utc": "2026-12-10T19:13:14.185803+00:00",
+  "wholeSourceChange": {
+    "baseline": "ad799b3ecceba9545b788f195ec9218b2146be7e",
+    "candidate": "325147d827b5854854bb4dde4cfbec9f3a4f91ab",
+    "candidateSHA256": "0bf41c0be2efa1ce96defa32e21d7941661bd2d1d6f795c81216b91740adb86f",
+    "changes": [
+      "Observe original backend coordinator with its Combine ObservableObject contract.",
+      "Include resource generation in retained label task/state key.",
+      "Reject starting a new title lookup while the original coordinator reports transition."
+    ],
+    "path": "Source/ChavrusaText/Navigation/ReaderNavigationDisplayPolicy.swift",
+    "policyUnchanged": true
+  }
+}
