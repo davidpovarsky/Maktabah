@@ -16929,6 +16929,36 @@
           }
         }
       }
+    },
+    "Search Book Text": {
+      "comment": "Empty-state title for full-text search within book contents, distinct from catalogue book search.",
+      "extractionState": "manual",
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Search Book Text"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "חיפוש בטקסט הספרים"
+          }
+        },
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "البحث في نصوص الكتب"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cari Teks Kitab"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

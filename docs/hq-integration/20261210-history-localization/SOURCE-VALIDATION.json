@@ -1,31 +1,31 @@
 {
-  "at": "2026-12-10T16:37:23.616626+00:00",
+  "at": "2026-12-10T16:45:34.241909+00:00",
   "base": "7ae0460850744de668104ce1116e38974fd490d3",
   "product_files": {
     "Source/ChavrusaText/Search/UI/GlobalSearchHistoryContent.swift": {
       "before_sha256": "9e46465ad6490329db3704e0c33ffb12c3a420bc087f770051d067dd00515dd3",
-      "after_sha256": "5ab18ce4ef7405ae7daf7cdc213c948926cb472e606f4515d59a2ec1cd638a5c"
+      "after_sha256": "64d27d83e8ccd0b52a49489c141b7b25c5260910e2040132ffa5dd9c514cc6ff"
     },
     "Source/Localizable.xcstrings": {
       "before_sha256": "c2d60447237306440274314406c9299af5ff7ce7754f182804169d2ea3e42853",
-      "after_sha256": "6a535195aaab286d444d5521976530e88d3ab9f18fa5a982229c64b0cf15ea69"
+      "after_sha256": "64d5197f4ff0f67b52d70c9ae61c4fd82c0700b32e68c5d88abb2ff86d09ad81"
     }
   },
   "catalog": {
     "existing_keys": 819,
     "new_keys": [
       "Recent Searches",
-      "Enter words and press Search."
+      "Enter words and press Search.",
+      "Search Book Text"
     ],
     "reused_unchanged_keys": [
-      "Search Books",
       "Delete",
       "Clear All"
     ],
     "all_existing_values_unchanged": true,
     "removing_exact_append_recovers_original_bytes": true,
     "insert_offset": 429747,
-    "insert_bytes": 1630,
+    "insert_bytes": 2444,
     "duplicate_keys_absent": true,
     "new_entry_locale_set": [
       "en",
@@ -34,5 +34,10 @@
       "id"
     ]
   },
-  "runtime": "NOT_RUN; source/catalogue validation only; original HE/EN and physical gates remain pending"
+  "runtime": "NOT_RUN; source/catalogue validation only; original HE/EN and physical gates remain pending",
+  "review_correction": {
+    "parent": "301d3772ae6c58719cd6b92223899bf5de8374f5",
+    "reason": "Root review preserves original full-text title scope with exact Hebrew; generic Search Books is unchanged and unused here.",
+    "header_locale_AX_sizing_unchanged": true
+  }
 }

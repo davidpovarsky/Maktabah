@@ -10,7 +10,7 @@ struct GlobalSearchHistoryContent: View {
         List {
             Section {
                 if viewModel.searchHistory.isEmpty {
-                    ContentUnavailableView("Search Books", systemImage: "magnifyingglass",
+                    ContentUnavailableView("Search Book Text", systemImage: "magnifyingglass",
                                            description: Text("Enter words and press Search.")
                                                .foregroundStyle(Color.primary))
                 } else {

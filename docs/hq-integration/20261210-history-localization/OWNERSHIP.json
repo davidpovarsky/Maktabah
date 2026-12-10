@@ -24,7 +24,7 @@
       "path": "Source/Localizable.xcstrings",
       "classification": "SHARED_INTEGRATION_SEAM",
       "origin": "Original upstream app String Catalog, extended by downstream product.",
-      "edit": "Append two keys only; reuse Search Books/Delete/Clear All without modification. No alternative separate table is needed because original host already uses this app catalog."
+      "edit": "Append three keys only; reuse Delete/Clear All without modification. Original full-text title preserved separately from generic Search Books."
     }
   ],
   "open_prs": [
@@ -113,8 +113,8 @@
     "head": "9cb10ca055d9c1fd5e724fa54f61cd89aa9261d8",
     "catalog_patch_unavailable": true,
     "base_and_head_catalogs_read": true,
-    "new_two_keys_absent_in_both": true,
-    "old_reused_keys": "Incoming historic upstream PR omits Hebrew values; current original catalogue preserved exactly. No upstream merge performed."
+    "old_reused_keys": "Incoming historic upstream PR omits Hebrew values; current original catalogue preserved exactly. No upstream merge performed.",
+    "new_three_keys_absent_in_both": true
   },
   "pr4": {
     "catalog_patch_read": true,
