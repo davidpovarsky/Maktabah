@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "base": "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+  "original_fix": "57f898fc0ad4b136bf56717f741cebd5c6c0b136",
+  "original_evidence": "4ab8f02c4c846c78a358aaa3d67674bd1c0a6718",
+  "original_independent_review": "1c4e492a586a29ce5b9451dc9aa2da9b800a0c26",
+  "recovered_fix": "572bfeefa510f94b2fcb659cd754937a1922aa96",
+  "conversation": "conv-b1d564284a25480897fa233d908265cf",
+  "agent": "agent-0abb2c76e6bf4a5a8f7cdadaeeea26f3",
+  "new_test_execution": false,
+  "source_component_reuse": {
+    "baseline": {
+      "whole_source_sha256": "e18390a7597def1243fdcca3340d9c3ed3119694f80615aa50cc1c7e77db97a3",
+      "complete_controller_sha256": "e09011d4cdf27a279020f6b3994d94d29663c65d27c823650fe0c0a130393b09",
+      "generated_cases_sha256": "9f0ec3edb0576e0f0310c7b596fcc5764332b4bbc8dbdabc37399d893333e612",
+      "controller_matches_original": true,
+      "entire_compiler_input_matches_original": true
+    },
+    "candidate": {
+      "whole_source_sha256": "a4548773f094c1816078815c2b0903c40e46c52265b76896eef98590189d0289",
+      "complete_controller_sha256": "949ca31865a25ddb3f5c170666d68157eb0ff7fe8775ad4ed1faf3c040981c41",
+      "generated_cases_sha256": "e337a493de5ebc570bcc636c1296d0ef1827bbb266c5b0263589dfff1265d455",
+      "controller_matches_original": true,
+      "entire_compiler_input_matches_original": true
+    }
+  },
+  "prior_results": {
+    "baseline": {
+      "compile_returncode": 0,
+      "passed": 6,
+      "failed": 5,
+      "assertions": 53
+    },
+    "candidate": {
+      "compile_returncode": 0,
+      "passed": 11,
+      "failed": 0,
+      "assertions": 53
+    }
+  },
+  "scope": "Exact original fix cherry-picked without conflict. Original test runner and controls byte-identical. Complete reconstructed baseline and candidate Swift compiler inputs match the original executed acceptance hashes. Prior11-case acceptance reused, no build/test repeated. No UIKit/full-app acceptance or new SDK dependency."
+}
