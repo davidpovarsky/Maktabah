@@ -1,0 +1,56 @@
+{
+  "files": {
+    "BASELINE.json": {
+      "bytes": 428,
+      "sha256": "fe2bef6e86ca531d8f8e00f4837892edb7d826e4f5995b423ce889bd8320ddd1"
+    },
+    "CLOSURE.json": {
+      "bytes": 268,
+      "sha256": "feb87b22f6812da0221a6ffefc0a4c704ae1627050d53b392ae3cf544ac57ee0"
+    },
+    "OBSERVATION.json": {
+      "bytes": 1193,
+      "sha256": "0482d270d8b7747707d1fdfde3ae0b41f36d5687ae920a303b72d886d31ab51e"
+    },
+    "README.md": {
+      "bytes": 1670,
+      "sha256": "76d9589ad652499daf237bc440f069f64f6ece6dba19b1b959f5442fc9ba3f2a"
+    },
+    "RESULT.json": {
+      "bytes": 670,
+      "sha256": "9efe6409fe831209d138f32273b1f1ebbe0d804d265b161cac969b9034ba9e70"
+    },
+    "STATE.json": {
+      "bytes": 36858,
+      "sha256": "06068b58eba608d2a01087907e3f3a06a58af7e746b71aeec3d7fdfc2466d42e"
+    },
+    "baseline-release-wiring-command.json": {
+      "bytes": 176,
+      "sha256": "b9eb59d2995e2aba73e373773ea0fcdced009159c1e3a3ee02489443e51af023"
+    },
+    "baseline-release-wiring.log": {
+      "bytes": 1507,
+      "sha256": "d997f3ea6bb6d7931913bf4d70dcf7e348f477eee0aacca9507daa8d3a1196bf"
+    },
+    "candidate-controls-command.json": {
+      "bytes": 101,
+      "sha256": "34267021f864835a680bc3acc583af2f201471b69f8024fa805b1bb48cb42b6d"
+    },
+    "candidate-controls.log": {
+      "bytes": 3261,
+      "sha256": "11b709c2cd6eaf8f64d0abef02cedd6ce4d316cd66088ff1b38f9122ef62584b"
+    }
+  },
+  "additionalRetainedRawEvidence": {
+    "build-settings.stderr": {
+      "path": "/Users/m1/builds/otz-build-6cae84ff/release-settings01/build-settings.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build-settings.raw.json": {
+      "path": "/Users/m1/builds/otz-build-6cae84ff/release-settings01/build-settings.raw.json",
+      "bytes": 119390,
+      "sha256": "1909488c2c5ddca23cc5307cb01b4fe00930c4013611856fbabb7d4a7863dbae"
+    }
+  }
+}

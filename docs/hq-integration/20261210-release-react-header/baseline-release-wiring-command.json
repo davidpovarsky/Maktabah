@@ -1,0 +1,7 @@
+[
+  "/opt/homebrew/bin/python3.12",
+  "-B",
+  "Scripts/CI/test_react_header_projection.py",
+  "ProjectionTests.test_production_release_uses_bound_release_projection",
+  "-v"
+]

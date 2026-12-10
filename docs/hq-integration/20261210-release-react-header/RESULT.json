@@ -1,0 +1,13 @@
+{
+  "status": "FOCUSED_CONTROLS_PASS_NOT_NATIVE_ACCEPTANCE",
+  "sourceBase": "e1c420e48e2977500c64cbdd9055a5db0173617e",
+  "controls": 27,
+  "baselineWiringRegression": "FAIL_MISSING_XCCONFIG",
+  "originalReleaseBuildLiteralUnchanged": true,
+  "originalProjectionAndArchiveFunctionsUnchanged": true,
+  "files": {
+    "Scripts/CI/react_header_projection.py": "57b8d5acf61ce345bad6c97c873e87e681c1636e75b1282343751286bb524a63",
+    "Scripts/CI/test_react_header_projection.py": "16d824b316ff55ca4190905887131bbd81a55c69483c5c58262c95262fc59157",
+    "Scripts/CI/run-faithful-production-release.py": "99cb0929d6cba8455ab7331f5bcda236e396c45fdb3b9ac3254c875667180381"
+  }
+}

@@ -62,13 +62,20 @@ sdk_routes["admitted_route"](root, sdk_route_path, sdk_route_sha256, "Release", 
 # production Metro resources from the already-built Debug validation checkout.
 # Preserve the Simulator app destination and let SwiftPM macro tools use the host SDK.
 report["sdk_selection"] = "PER_TARGET_FROM_ORIGINAL_SIMULATOR_DESTINATION"
+react_projection = runpy.run_path(str(root / "Scripts/CI/react_header_projection.py"))
+projection_output = artifacts / "production-release-react-header-projection"
+projection_arguments, report["react_header_projection"] = react_projection["simulator_arguments"](
+    root, root / "build/ReleaseDerivedData", projection_output, configuration="Release")
 run(["xcodebuild", "build-for-testing", "-workspace", "Maktabah.xcworkspace", "-scheme", "Maktabah-iOS",
      "-configuration", "Release", "-destination", "generic/platform=iOS Simulator",
      "-derivedDataPath", "build/ReleaseDerivedData", "-clonedSourcePackagesDirPath", "build/SourcePackages",
      "-disableAutomaticPackageResolution", "-onlyUsePackageVersionsFromResolvedFile", "-jobs", "8", "CODE_SIGN_IDENTITY=-", "CODE_SIGNING_REQUIRED=YES",
      "CODE_SIGNING_ALLOWED=YES", "COMPILER_INDEX_STORE_ENABLE=NO", "ONLY_ACTIVE_ARCH=YES", "ARCHS=arm64",
      "ENABLE_USER_SCRIPT_SANDBOXING=NO", "RCT_NO_LAUNCH_PACKAGER=1", "SKIP_BUNDLING=1", "FAIL_ON_MISSING_BUNDLE=1",
-     "OTZARIA_DEFAULT_DATA_PROFILE=production"])
+     "OTZARIA_DEFAULT_DATA_PROFILE=production"] + projection_arguments)
+react_projection["simulator_arguments"](
+    root, root / "build/ReleaseDerivedData", projection_output, configuration="Release",
+    accepted=report["react_header_projection"])
 products = root / "build/ReleaseDerivedData/Build/Products/Release-iphonesimulator"
 release_app = products / "Maktabah.app"
 run(["bash", "Scripts/copy-sefaria-bundle-resources.sh", str(release_app)])

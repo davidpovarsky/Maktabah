@@ -1,0 +1,14 @@
+test_production_release_uses_bound_release_projection (__main__.ProjectionTests.test_production_release_uses_bound_release_projection) ... FAIL
+
+======================================================================
+FAIL: test_production_release_uses_bound_release_projection (__main__.ProjectionTests.test_production_release_uses_bound_release_projection)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-build-6cae84ff/source/Scripts/CI/test_react_header_projection.py", line 208, in test_production_release_uses_bound_release_projection
+    self.assertIn("-xcconfig",command)
+AssertionError: '-xcconfig' not found in ['xcodebuild', 'build-for-testing', '-workspace', 'Maktabah.xcworkspace', '-scheme', 'Maktabah-iOS', '-configuration', 'Release', '-destination', 'generic/platform=iOS Simulator', '-derivedDataPath', 'build/ReleaseDerivedData', '-clonedSourcePackagesDirPath', 'build/SourcePackages', '-disableAutomaticPackageResolution', '-onlyUsePackageVersionsFromResolvedFile', '-jobs', '8', 'CODE_SIGN_IDENTITY=-', 'CODE_SIGNING_REQUIRED=YES', 'CODE_SIGNING_ALLOWED=YES', 'COMPILER_INDEX_STORE_ENABLE=NO', 'ONLY_ACTIVE_ARCH=YES', 'ARCHS=arm64', 'ENABLE_USER_SCRIPT_SANDBOXING=NO', 'RCT_NO_LAUNCH_PACKAGER=1', 'SKIP_BUNDLING=1', 'FAIL_ON_MISSING_BUNDLE=1', 'OTZARIA_DEFAULT_DATA_PROFILE=production']
+
+----------------------------------------------------------------------
+Ran 1 test in 0.059s
+
+FAILED (failures=1)

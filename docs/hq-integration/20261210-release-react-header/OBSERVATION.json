@@ -1,0 +1,19 @@
+{
+  "source": "e1c420e48e2977500c64cbdd9055a5db0173617e",
+  "generatedProducer": "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+  "canonicalProjectTreeEquivalent": true,
+  "action": "showBuildSettings only",
+  "configuration": "Release",
+  "platform": "iphonesimulator",
+  "builtProducts": "/Users/m1/builds/otz-host-current-492f9042/source/build/release-projection-settings-6cae84ff/DerivedData/Build/Products/Release-iphonesimulator",
+  "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk",
+  "explicitModules": "YES",
+  "swiftCompilationMode": "wholemodule",
+  "firstHeaderSearch": "/Users/m1/builds/otz-host-current-492f9042/source/build/release-projection-settings-6cae84ff/DerivedData/Build/Products/Release-iphonesimulator/include",
+  "canonicalPhysicalHeaderIndex": 120,
+  "originalReactModuleMapInSwiftFlags": true,
+  "canonicalFirstSwiftHeaderFlagPresent": false,
+  "releaseProductsExist": false,
+  "representativeReleaseImportExecuted": false,
+  "limitation": "Release dependencies/products are not built; actual original Release BFT remains definitive acceptance. No Debug product path was substituted."
+}

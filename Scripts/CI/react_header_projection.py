@@ -140,8 +140,8 @@ def projection(root, receipt_path, receipt_sha256, products_include, output, *, 
         record.write_text(json.dumps(result,indent=2)+"\n")
     return result
 
-def simulator_arguments(root, derived_data, output, *, accepted=None):
-    """Bind the original Pod admission and retain identical flags for hosted tests.
+def simulator_arguments(root, derived_data, output, *, accepted=None, configuration="Debug"):
+    """Bind the original Pod admission for Debug or Release Simulator builds.
 
     The caller's existing original native input verification remains mandatory.
     This checks source identity, every projected header and exact generated flags.
@@ -156,7 +156,8 @@ def simulator_arguments(root, derived_data, output, *, accepted=None):
     output = owned(root, output)
     require(derived_data.is_relative_to(root / "build")
             and output.is_relative_to(root / "build"), "Foreign native build paths")
-    products = derived_data / "Build/Products/Debug-iphonesimulator/include"
+    require(configuration in ("Debug", "Release"), "Unsupported simulator configuration")
+    products = derived_data / f"Build/Products/{configuration}-iphonesimulator/include"
     version = subprocess.check_output(["xcodebuild", "-version"], cwd=root, text=True).strip()
     result = projection(root, receipt, digest(receipt), products, output,
                         verify_existing=accepted is not None, xcode_version=version)

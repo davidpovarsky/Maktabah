@@ -1,11 +1,15 @@
+import ast
 import hashlib
+import os
+import runpy
 import json
 import shlex
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from react_header_projection import projection, archive_products_include
+from unittest.mock import patch
+from react_header_projection import projection, archive_products_include, simulator_arguments
 
 class ProjectionTests(unittest.TestCase):
     def setUp(self):
@@ -129,6 +133,87 @@ class ProjectionTests(unittest.TestCase):
              target,self.out,xcode_version="Xcode 27.2\nBuild version 27B52")
         self.assertEqual(result["swiftModuleDependencyMode"],"default")
         self.assertNotIn("SWIFT_ENABLE_EXPLICIT_MODULES",(self.out/"ReactHeaderProjection.xcconfig").read_text())
+    def prepare_simulator_receipt(self):
+        self.data["embedOwner"]={"ownerTarget":"Maktabah-iOS",
+          "actualNativeConfiguration":"Release","frameworks":["React"],
+          "wholeNormalizedInventoryEqual":True}
+        self.receipt=self.root/".build/ci/original-expo-pods/pod-inputs.json"
+        self.receipt.parent.mkdir(parents=True)
+        self.write()
+    def simulator_call(self, **kwargs):
+        original=subprocess.check_output
+        def checked(command, *args, **options):
+            if command==["xcodebuild","-version"]:
+                return "Xcode 27.2\nBuild version 27B52\n"
+            return original(command, *args, **options)
+        with patch.dict(os.environ,{"OTZARIA_ORIGINAL_EXPO_POD_INPUTS":str(self.receipt)}), \
+             patch("react_header_projection.subprocess.check_output",side_effect=checked):
+            return simulator_arguments(self.root,self.root/"build/DerivedData",self.out,**kwargs)
+    def test_simulator_default_debug_projection_remains_exact(self):
+        self.prepare_simulator_receipt()
+        args,result=self.simulator_call()
+        self.assertEqual(result["productsInclude"],str(self.target))
+        self.assertEqual(result,projection(self.root,self.receipt,self.hash(self.receipt),
+            self.target,self.out,verify_existing=True,xcode_version="Xcode 27.2\nBuild version 27B52"))
+        self.assertEqual(self.simulator_call(configuration="Debug",accepted=result),(args,result))
+    def test_simulator_release_projects_its_own_product_headers(self):
+        self.prepare_simulator_receipt()
+        args,result=self.simulator_call(configuration="Release")
+        target=self.root/"build/DerivedData/Build/Products/Release-iphonesimulator/include"
+        self.assertEqual(result["productsInclude"],str(target))
+        self.assertEqual(json.loads((self.out/"headers-overlay.json").read_text())["roots"][0]["name"],str(target/"yoga.h"))
+        self.assertEqual(result["reactNativeABI"],"Release")
+        self.assertEqual(result["swiftModuleDependencyMode"],"default")
+        self.assertEqual(self.simulator_call(configuration="Release",accepted=result),(args,result))
+    def test_simulator_rejects_unknown_configuration(self):
+        self.prepare_simulator_receipt()
+        for configuration in ["release","Distribution","../../Debug"]:
+            with self.subTest(configuration=configuration):
+                with self.assertRaisesRegex(ValueError,"simulator configuration"):
+                    self.simulator_call(configuration=configuration)
+        self.assertFalse(self.out.exists())
+    def test_simulator_rejects_debug_projection_for_release(self):
+        self.prepare_simulator_receipt()
+        _,result=self.simulator_call()
+        with self.assertRaisesRegex(ValueError,"overlay changed"):
+            self.simulator_call(configuration="Release",accepted=result)
+    def test_production_release_uses_bound_release_projection(self):
+        self.prepare_simulator_receipt()
+        scripts=Path(__file__).resolve().parent
+        fixture_scripts=self.root/"Scripts/CI"
+        fixture_scripts.mkdir(parents=True)
+        (fixture_scripts/"react_header_projection.py").write_bytes((scripts/"react_header_projection.py").read_bytes())
+        tree=ast.parse((scripts/"run-faithful-production-release.py").read_text())
+        begin=next(i for i,node in enumerate(tree.body) if isinstance(node,ast.Assign)
+            and ast.unparse(node.targets[0])=="report['sdk_selection']")
+        end=next(i for i,node in enumerate(tree.body[begin:],begin) if isinstance(node,ast.Assign)
+            and isinstance(node.targets[0],ast.Name) and node.targets[0].id=="products")
+        block=ast.Module(body=tree.body[begin:end],type_ignores=[])
+        commands=[]
+        report={}
+        original=subprocess.check_output
+        def checked(command,*args,**options):
+            if command==["xcodebuild","-version"]:
+                return "Xcode 27.2\nBuild version 27B52\n"
+            return original(command,*args,**options)
+        with patch.dict(os.environ,{"OTZARIA_ORIGINAL_EXPO_POD_INPUTS":str(self.receipt)}), \
+             patch("react_header_projection.subprocess.check_output",side_effect=checked):
+            exec(compile(block,"production-release-build-block","exec"),
+                 {"root":self.root,"artifacts":self.root/"build/artifacts",
+                  "report":report,"runpy":runpy,"run":commands.append})
+        self.assertEqual(len(commands),1)
+        command=commands[0]
+        self.assertEqual(command[:2],["xcodebuild","build-for-testing"])
+        self.assertEqual(command[command.index("-configuration")+1],"Release")
+        self.assertIn("OTZARIA_DEFAULT_DATA_PROFILE=production",command)
+        self.assertIn("-xcconfig",command)
+        config=Path(command[command.index("-xcconfig")+1])
+        self.assertTrue(config.is_file())
+        result=report["react_header_projection"]
+        self.assertEqual(result["productsInclude"],str(self.root/"build/ReleaseDerivedData/Build/Products/Release-iphonesimulator/include"))
+        self.assertEqual(result["receiptSHA256"],self.hash(self.receipt))
+        self.assertEqual(result["xcconfigSHA256"],self.hash(config))
+        self.assertFalse(result["compilerAcceptance"])
     def archive_settings(self, product):
         return [{"target":"Maktabah-iOS","buildSettings":{
                     "CONFIGURATION":"Release","PLATFORM_NAME":"iphoneos",

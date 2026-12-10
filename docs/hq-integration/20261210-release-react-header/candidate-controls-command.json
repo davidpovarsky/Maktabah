@@ -1,0 +1,6 @@
+[
+  "/opt/homebrew/bin/python3.12",
+  "-B",
+  "Scripts/CI/test_react_header_projection.py",
+  "-v"
+]
