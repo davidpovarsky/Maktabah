@@ -22,6 +22,52 @@ struct SystemIntegrationRuntimeInput: Decodable {
         let lineIndex: Int?
         let selectionPoint: Point?
     }
+    struct ReadActions: Decodable, Equatable {
+        struct Identity: Decodable, Equatable { let backend: String; let workKey: String; let locator: String }
+        struct Compact: Decodable, Equatable {
+            let locator: String
+            let mode: String
+            let rawSourceSHA256: String
+            let text: String
+            let sourceSHA256: String
+            let projectedText: String
+            let projectedSHA256: String
+        }
+        struct Text: Decodable, Equatable {
+            let locator: String
+            let resolvedLocator: String
+            let text: String
+            let sourceSHA256: String
+            let compact: Compact?
+        }
+        struct Catalog: Decodable, Equatable {
+            let offset: Int
+            let limit: Int
+            let totalWorkCount: Int
+            let workKey: String
+            let entries: [Identity]
+        }
+        struct Contents: Decodable, Equatable { let limit: Int; let entries: [Identity]; let read: Text }
+        struct Reference: Decodable, Equatable {
+            let input: String
+            let normalizedLocator: String
+            let expected: Identity
+        }
+        struct Related: Decodable, Equatable {
+            let limit: Int
+            let sourceLocator: String
+            let originalProviderInput: String
+            let entries: [Identity]
+            let read: Text
+        }
+        let version: Int
+        let catalog: Catalog
+        let contents: Contents
+        let reference: Reference
+        let related: Related
+        let rawWitnessJSON: String
+        let rawWitnessSHA256: String
+    }
     struct Point: Decodable { let x: Double; let y: Double }
     struct BoundFile: Decodable {
         let path: String
@@ -59,6 +105,8 @@ struct SystemIntegrationRuntimeInput: Decodable {
     let language: Language
     let source: Source
     let spotlight: Spotlight?
+    let hanlin: SystemIntegrationHanlinInput?
+    let readActions: ReadActions?
 
     static func load() throws -> Self {
         let environment = ProcessInfo.processInfo.environment
@@ -67,7 +115,7 @@ struct SystemIntegrationRuntimeInput: Decodable {
         let bytes = try Data(contentsOf: URL(fileURLWithPath: path))
         let input = try JSONDecoder().decode(Self.self, from: bytes)
         XCTAssertEqual(input.version, 2)
-        XCTAssertTrue(["R2", "R3", "R4", "R5"].contains(input.phase))
+        XCTAssertTrue(["R2", "R3", "R4", "R5", "R6"].contains(input.phase))
         XCTAssertEqual(input.sourceRevision.count, 40)
         XCTAssertNotNil(UUID(uuidString: input.simulatorUDID))
         XCTAssertTrue(["otzaria", "sefaria", "sefariaEmbedded"].contains(input.source.backend))
@@ -81,6 +129,51 @@ struct SystemIntegrationRuntimeInput: Decodable {
         for file in [input.installationReport, input.provenance] + input.language.compiledCatalogs {
             XCTAssertEqual(sha256(try Data(contentsOf: URL(fileURLWithPath: file.path))), file.sha256,
                 "An original installation/provenance input changed after preparation.")
+        }
+        if let actions = input.readActions {
+            XCTAssertEqual(actions.version, 1)
+            XCTAssertEqual(actions.catalog.limit, 2)
+            XCTAssertEqual(actions.catalog.entries.count, 2)
+            XCTAssertGreaterThanOrEqual(actions.catalog.offset, 0)
+            XCTAssertEqual(actions.catalog.workKey, input.source.workKey)
+            XCTAssertEqual(actions.reference.expected.locator, input.source.locator)
+            XCTAssertEqual(actions.related.sourceLocator, actions.reference.expected.locator)
+            XCTAssertFalse(actions.contents.entries.isEmpty)
+            XCTAssertFalse(actions.related.entries.isEmpty)
+            XCTAssertEqual(actions.contents.read.locator, actions.contents.entries.first?.locator)
+            XCTAssertEqual(actions.related.read.locator, actions.related.entries.first?.locator)
+            for text in [actions.contents.read, actions.related.read] {
+                XCTAssertFalse(text.text.isEmpty)
+                XCTAssertEqual(sha256(Data(text.text.utf8)), text.sourceSHA256)
+                if let compact = text.compact {
+                    XCTAssertEqual(compact.mode, "source")
+                    XCTAssertFalse(compact.locator.isEmpty)
+                    XCTAssertFalse(compact.text.isEmpty)
+                    XCTAssertEqual(sha256(Data(compact.text.utf8)), compact.sourceSHA256)
+                    XCTAssertEqual(sha256(Data(compact.projectedText.utf8)), compact.projectedSHA256)
+                }
+            }
+            XCTAssertEqual(sha256(Data(actions.rawWitnessJSON.utf8)), actions.rawWitnessSHA256)
+            if actions.contents.read.compact != nil || actions.related.read.compact != nil {
+                struct OriginalSections: Decodable {
+                    let contentsSection: LibraryTextSection
+                    let relatedSection: LibraryTextSection
+                }
+                let sections = try JSONDecoder().decode(OriginalSections.self, from: Data(actions.rawWitnessJSON.utf8))
+                for (read, section) in [(actions.contents.read, sections.contentsSection),
+                                        (actions.related.read, sections.relatedSection)] {
+                    guard let compact = read.compact else { continue }
+                    let matches = section.segments.filter { $0.locator.persistenceKey == compact.locator }
+                    XCTAssertEqual(matches.count, 1, "Compact identity must name one actual original segment.")
+                    let original = try XCTUnwrap(matches.first)
+                    XCTAssertEqual(sha256(Data(original.sourceText.utf8)), compact.rawSourceSHA256)
+                }
+            }
+            struct Original: Decodable { let readActions: ReadActions? }
+            let original = try JSONDecoder().decode(Original.self,
+                from: Data(contentsOf: URL(fileURLWithPath: input.provenance.path)))
+            XCTAssertEqual(actions, original.readActions,
+                           "The runtime must consume the exact independent original read-action witnesses")
         }
         // Never read a user's unrelated store or infer a UUID from an old install.
         let root = URL(fileURLWithPath: input.sharedUserDataRoot).resolvingSymlinksInPath().path
@@ -124,7 +217,8 @@ class SystemIntegrationRuntimeBase: MaktabahUITestBase {
     private(set) var runtimeInput: SystemIntegrationRuntimeInput?
 
     @MainActor
-    func prepareRuntime(beforeHostTermination: (@MainActor (SystemIntegrationRuntimeInput) throws -> Void)? = nil)
+    func prepareRuntime(productionWorkspace: Bool = false,
+        beforeHostTermination: (@MainActor (SystemIntegrationRuntimeInput) throws -> Void)? = nil)
         throws -> SystemIntegrationRuntimeInput {
         let input = try SystemIntegrationRuntimeInput.load()
         runtimeInput = input
@@ -138,8 +232,8 @@ class SystemIntegrationRuntimeBase: MaktabahUITestBase {
         // Original bootstrap and canonical migration must run before a cold
         // extension consumes their publication. This is not a smoke scenario.
         launchWithTier(.production, backend: input.source.backend,
-            extraArgs: ["-studyWorkspaceTestingNamespace", namespace,
-                        "-libraryReaderTextMode.v1", "source"],
+            extraArgs: (productionWorkspace ? [] : ["-studyWorkspaceTestingNamespace", namespace])
+                + ["-libraryReaderTextMode.v1", "source"],
             language: input.language.identifier, locale: input.language.locale)
         XCTAssertTrue(app.otherElements["library-column"].waitForExistence(timeout: 60),
             "Require the original source-ready library after normal bootstrap.")
@@ -231,7 +325,7 @@ class SystemIntegrationRuntimeBase: MaktabahUITestBase {
         return host
     }
 
-    enum ShareSurface { case action, save }
+    enum ShareSurface { case action, read, save }
 
     @MainActor
     func openShareSurface(_ surface: ShareSurface) throws {
@@ -240,9 +334,21 @@ class SystemIntegrationRuntimeBase: MaktabahUITestBase {
             share.allElementsBoundByIndex.filter { $0.isHittable }.count == 1
         }
         try XCTUnwrap(share.allElementsBoundByIndex.first(where: { $0.isHittable })).tap()
-        let title = try label(surface == .action ? "actionTitle" : "saveTitle")
+        let titleKey: String
+        switch surface {
+        case .action: titleKey = "actionTitle"
+        case .save: titleKey = "saveTitle"
+        case .read:
+            let labels = try XCTUnwrap(runtimeInput).language.labels
+            let admitted = ["readTitle", "saveTitle"].filter { labels[$0] != nil }
+            guard admitted.count == 1, let key = admitted.first else {
+                throw SystemIntegrationRuntimeFailure.condition("Require one actual admitted Share principal.")
+            }
+            titleKey = key
+        }
+        let title = try label(titleKey)
         let target = safari.buttons.matching(NSPredicate(format: "label == %@", title))
-        if !target.firstMatch.waitForExistence(timeout: 5), surface == .save {
+        if !target.firstMatch.waitForExistence(timeout: 5), surface != .action {
             // Native More is the standard list of installed Share extensions.
             // Ambiguous controls fail with a hierarchy instead of a guessed tap.
             let more = safari.buttons.matching(NSPredicate(format: "label == %@", try label("more", system: true)))
@@ -259,8 +365,10 @@ class SystemIntegrationRuntimeBase: MaktabahUITestBase {
         }
         try XCTUnwrap(target.allElementsBoundByIndex.first(where: { $0.isHittable })).tap()
         _ = try element("system-share-query", timeout: 40)
-        if surface == .save {
-            XCTAssertTrue(safari.descendants(matching: .any)["system-share-save-root"].exists)
+        let root = titleKey == "saveTitle" ? "system-share-save-root" : "system-share-root"
+        XCTAssertTrue(safari.descendants(matching: .any)[root].exists)
+        if titleKey != "saveTitle" {
+            XCTAssertFalse(safari.descendants(matching: .any)["system-share-save-root"].exists)
         }
         requireHostTerminated("native extension opened")
         try assertHebrewSurface()

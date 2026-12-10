@@ -37,6 +37,7 @@ allowance. Every required invocation must run with zero skips.
 | R3 | 9 | Adds Safari → native Action → original source → explicit copy → genuine system paste into Safari, for all three engines |
 | R4 | 15 | Adds actual Spotlight long-press preview/book open and exact original category/descendant open for all three engines |
 | R5 | 29 | Adds five Otzaria Share/editor journeys and background note, invalid-note and favorite actions for all three engines |
+| R6 | 37 | Adds original Hanlin completion with the app terminated for all three engines, plus incomplete/limited/natural-deadline responses, unavailable/disabled connections, native compact Stop, retained-answer snippet toggle and native user cancellation |
 
 The five Share journeys cover durable note/tags and the same original app row,
 editor/extension cancellation, oversized-note error and one successful retry,
@@ -143,7 +144,9 @@ does not change a test's 240/300-second execution allowance. The shared policy
 counts each original UI host overhead (600 seconds), verifier (180), attachment
 export (300), three original input exports (2100 + 300 each), and 1800 seconds
 for shared setup/cleanup. The resulting additional caps are 16,920 / 20,880 /
-28,980 / 47,640 seconds for R2 / R3 / R4 / R5. These are conservative summed
+28,980 / 47,640 / 59,280 seconds for R2 / R3 / R4 / R5 / R6. R6 adds eight
+300-second invocations and 600 seconds of transport setup/cleanup within the
+unchanged policy. These are conservative summed
 maximum bounds, not observed or predicted run times. The existing production
 driver retains its separate 7200 seconds; root must give each later-phase
 workflow a matching job envelope including source restoration and uploads.

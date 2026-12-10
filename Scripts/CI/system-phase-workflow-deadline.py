@@ -111,9 +111,16 @@ def budget(repo):
     if manifest_exists:
         for name in (POLICY, SELECTION, MANIFEST):
             sources[name] = committed(repo, name)
+        document = json.loads(sources[MANIFEST])
+        if document.get("engineSources"):
+            name = document["engineSources"]
+            sources[name] = committed(repo, name)
+        if document.get("releasePhase") == "R6":
+            name = "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py"
+            sources[name] = committed(repo, name)
         policy = runpy.run_path(str(repo / POLICY))
         selected = policy["orchestration_budget"](repo)
-        require(selected.get("phase") in {"R2", "R3", "R4", "R5"}, "Unknown shipping system phase")
+        require(selected.get("phase") in {"R2", "R3", "R4", "R5", "R6"}, "Unknown shipping system phase")
     else:
         selected = {"phase": None, "additionalSeconds": 0}
     minutes = deadline(selected["additionalSeconds"])

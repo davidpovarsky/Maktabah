@@ -7,8 +7,13 @@ class SystemIntegrationShareAcceptanceTests: SystemIntegrationRuntimeBase {
     @MainActor
     func testActionCopiesOriginalSourceBackToSafariWithoutOpeningApp() async throws {
         let input = try prepareRuntime()
-        _ = try await openForeignHost(input)
+        let host = try await openForeignHost(input)
         try openShareSurface(.action)
+        let sharedQuery = try element("system-share-query")
+        let receivedText = try XCTUnwrap(sharedQuery.value as? String)
+        XCTAssertTrue(receivedText.utf8.elementsEqual(
+            host.note.trimmingCharacters(in: .whitespacesAndNewlines).utf8),
+            "Action must receive the actual Safari selection before its query is replaced.")
         _ = try openOriginalSource(input)
         try element("system-share-use-source").tap()
         try waitUntil("Action extension finishes to foreign host") {
@@ -29,6 +34,53 @@ class SystemIntegrationShareAcceptanceTests: SystemIntegrationRuntimeBase {
         attachment.lifetime = .keepAlways; add(attachment)
         requireHostTerminated("foreign host consumes source")
         captureSystemState("action-returned-original-source")
+    }
+
+    @MainActor
+    func testReadShareReadsOriginalContentsAndReturnsSourceToSafariWithoutOpeningApp() async throws {
+        let input = try prepareRuntime()
+        let actions = try XCTUnwrap(input.readActions, "Require the independent original native source witnesses.")
+        let entry = try XCTUnwrap(actions.contents.entries.first)
+        let host = try await openForeignHost(input)
+        let sentinel = try primeReadShareClipboard(host)
+        try openShareSurface(.read)
+        try assertReadShareInput(host)
+        _ = try openOriginalSource(input)
+        let compact = try openReadShareEntry(panel: "contents", entry: entry, witness: actions.contents.read)
+        try returnReadShareSourceToSafari(compact, sentinel: sentinel, name: "contents")
+    }
+
+    @MainActor
+    func testReadShareReadsOriginalRelatedSourceAndReturnsItToSafariWithoutOpeningApp() async throws {
+        let input = try prepareRuntime()
+        let actions = try XCTUnwrap(input.readActions, "Require the independent original native source witnesses.")
+        let entry = try XCTUnwrap(actions.related.entries.first)
+        let host = try await openForeignHost(input)
+        let sentinel = try primeReadShareClipboard(host)
+        try openShareSurface(.read)
+        try assertReadShareInput(host)
+        _ = try openOriginalSource(input)
+        let compact = try openReadShareEntry(panel: "related", entry: entry, witness: actions.related.read)
+        try returnReadShareSourceToSafari(compact, sentinel: sentinel, name: "related")
+    }
+
+    @MainActor
+    func testReadShareCancelPreservesForeignHostWithoutOpeningApp() async throws {
+        let input = try prepareRuntime(), store = SystemIntegrationOriginalStore(input: input)
+        let before = try store.counts()
+        let host = try await openForeignHost(input)
+        try openShareSurface(.read)
+        try assertReadShareInput(host)
+        try element("system-share-cancel").tap()
+        try waitUntil("Read Share cancellation returns to the actual Safari page") {
+            !self.safari.descendants(matching: .any)["system-share-root"].exists
+                && !self.safari.descendants(matching: .any)["system-share-save-root"].exists
+        }
+        XCTAssertTrue(safari.wait(for: .runningForeground, timeout: 15))
+        XCTAssertTrue(safari.buttons[try label("foreignSelect")].waitForExistence(timeout: 15))
+        XCTAssertEqual(try store.counts(), before, "Cancelling the reader must not create a note or mutation receipt.")
+        requireHostTerminated("Read Share cancelled")
+        captureSystemState("read-share-cancelled-in-safari")
     }
 
     @MainActor
@@ -174,6 +226,115 @@ class SystemIntegrationShareAcceptanceTests: SystemIntegrationRuntimeBase {
         XCTAssertTrue(app.wait(for: .notRunning, timeout: 10))
         try await restoreOriginalFavorite(input, favorite: false)
         XCTAssertFalse(try store.favorite())
+    }
+
+    @MainActor
+    private func primeReadShareClipboard(_ host: SystemIntegrationHostCase) throws -> String {
+        let sentinel = "Otzaria clipboard control " + host.token
+        let output = safari.textViews[try label("foreignReturned")]
+        XCTAssertTrue(output.waitForExistence(timeout: 15))
+        replaceText(output, with: sentinel)
+        output.typeKey("a", modifierFlags: .command)
+        output.typeKey("c", modifierFlags: .command)
+        replaceText(output, with: "")
+        output.typeKey("v", modifierFlags: .command)
+        try waitUntil("Actual Safari clipboard contains this invocation's sentinel") {
+            ((output.value as? String) ?? "").utf8.elementsEqual(sentinel.utf8)
+        }
+        let attachment = XCTAttachment(string: try XCTUnwrap(output.value as? String))
+        attachment.name = "actual-read-share-clipboard-sentinel"
+        attachment.lifetime = .keepAlways; add(attachment)
+        replaceText(output, with: "")
+        output.typeKey(.escape, modifierFlags: [])
+        // Editing the textarea changed DOM selection. Restore the actual
+        // authored note through the host's existing selection control.
+        let select = safari.buttons[try label("foreignSelect")]
+        XCTAssertTrue(select.waitForExistence(timeout: 15)); select.tap()
+        requireHostTerminated("Read Share clipboard setup")
+        return sentinel
+    }
+
+    @MainActor
+    private func assertReadShareInput(_ host: SystemIntegrationHostCase) throws {
+        let query = try element("system-share-query")
+        let received = try XCTUnwrap(query.value as? String)
+        XCTAssertTrue(received.utf8.elementsEqual(
+            host.note.trimmingCharacters(in: .whitespacesAndNewlines).utf8),
+            "The actual Safari selection must arrive before the test replaces the search query.")
+        let attachment = XCTAttachment(string: received)
+        attachment.name = "actual-read-share-safari-input"
+        attachment.lifetime = .keepAlways; add(attachment)
+    }
+
+    @MainActor
+    private func openReadShareEntry(panel: String, entry: SystemIntegrationRuntimeInput.ReadActions.Identity,
+                                   witness: SystemIntegrationRuntimeInput.ReadActions.Text) throws
+        -> SystemIntegrationRuntimeInput.ReadActions.Compact {
+        let compact = try XCTUnwrap(witness.compact,
+            "Read Share requires the original native presentation witness, not the GetPassageText result.")
+        XCTAssertEqual(witness.locator, entry.locator)
+        XCTAssertEqual(compact.mode, "source")
+        try element("system-share-source-actions").tap()
+        let action = safari.buttons.matching(NSPredicate(format: "label == %@", try label(panel)))
+        try waitUntil("Original source panel \(panel)") {
+            action.allElementsBoundByIndex.filter { $0.isHittable }.count == 1
+        }
+        try XCTUnwrap(action.allElementsBoundByIndex.first(where: { $0.isHittable })).tap()
+        let entryID = "system-share-source-entry-" + entry.locator
+        let rows = safari.buttons.matching(identifier: entryID)
+        try waitUntil("Original canonical source entry \(entryID)", timeout: 60) {
+            rows.allElementsBoundByIndex.filter { $0.isHittable }.count == 1
+        }
+        try XCTUnwrap(rows.allElementsBoundByIndex.first(where: { $0.isHittable })).tap()
+        let source = try element("compact-library-text-" + compact.locator, timeout: 60)
+        let actual = (source.value as? String) ?? source.label
+        let projected = LibraryStudyTextRanges.DirectionalProjection(actual).text
+        XCTAssertTrue(LibraryStudyTextRanges.sameBytes(projected, compact.projectedText),
+            "Compare the actual renderer to independent original presentation bytes; only original bidi projection is allowed.")
+        requireHostTerminated("Read Share original \(panel) source")
+        let evidence: [String: Any] = [
+            "panel": panel, "requestedLocator": witness.locator, "resolvedLocator": witness.resolvedLocator,
+            "segmentLocator": compact.locator, "rawSourceSHA256": compact.rawSourceSHA256,
+            "expectedProjectedSHA256": compact.projectedSHA256,
+            "actualProjectedSHA256": SystemIntegrationRuntimeInput.sha256(Data(projected.utf8))
+        ]
+        let attachment = XCTAttachment(data: try JSONSerialization.data(withJSONObject: evidence, options: [.sortedKeys]),
+                                       uniformTypeIdentifier: "public.json")
+        attachment.name = "actual-read-share-" + panel + "-source"; attachment.lifetime = .keepAlways; add(attachment)
+        captureSystemState("read-share-" + panel + "-original-reader")
+        return compact
+    }
+
+    @MainActor
+    private func returnReadShareSourceToSafari(_ compact: SystemIntegrationRuntimeInput.ReadActions.Compact,
+                                              sentinel: String, name: String) throws {
+        // Later shipping stages retain the same reader inside the Save principal.
+        // Its existing source-actions menu exposes Copy alongside Add Note.
+        if safari.descendants(matching: .any)["system-share-save-root"].exists {
+            try element("system-share-source-actions").tap()
+        }
+        try element("system-share-use-source").tap()
+        try waitUntil("Read Share Copy completes into Safari") {
+            !self.safari.descendants(matching: .any)["system-share-root"].exists
+                && !self.safari.descendants(matching: .any)["system-share-save-root"].exists
+        }
+        requireHostTerminated("Read Share Copy completion")
+        let output = safari.textViews[try label("foreignReturned")]
+        XCTAssertTrue(output.waitForExistence(timeout: 15))
+        replaceText(output, with: "")
+        output.typeKey("v", modifierFlags: .command)
+        let expected = Data(compact.text.utf8), stale = Data(sentinel.utf8)
+        try waitUntil("Safari receives exact original Read Share source bytes") {
+            let actual = Data(((output.value as? String) ?? "").utf8)
+            return actual.range(of: expected) != nil && actual.range(of: stale) == nil
+        }
+        let returned = try XCTUnwrap(output.value as? String)
+        XCTAssertNil(Data(returned.utf8).range(of: stale), "Copy must replace this invocation's proven clipboard sentinel.")
+        let attachment = XCTAttachment(string: returned)
+        attachment.name = "actual-read-share-" + name + "-pasted-in-safari"
+        attachment.lifetime = .keepAlways; add(attachment)
+        requireHostTerminated("Safari consumes Read Share source")
+        captureSystemState("read-share-" + name + "-returned-to-safari")
     }
 
     @MainActor

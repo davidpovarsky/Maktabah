@@ -1,0 +1,26 @@
+{
+  "base": "61b65426455b8ade84598e4643d81394033b760b",
+  "donor": "a706db906e12a64791ecb7c0b7ae2dfe996819f1",
+  "exact_original_file_count": 18,
+  "source_change_count": 24,
+  "all_prior_29_invocations_preserved": true,
+  "original_52_case_selection_exact": true,
+  "current_native_core_and_spotlight_files_unchanged": [
+    "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift",
+    "Maktabah-iOSUITests/SystemIntegrationSpotlightAcceptanceTests.swift"
+  ],
+  "shipping_app_extension_sdk_memberships_unchanged": true,
+  "phase": "R6",
+  "case_count": 52,
+  "budget": {
+    "phase": "R6",
+    "caseCount": 52,
+    "uiSeconds": 69840,
+    "hostedInputSeconds": 7200,
+    "setupCleanupSeconds": 2400,
+    "additionalSeconds": 79440,
+    "scope": "Summed existing native bounds plus shared setup/cleanup; original Release budget is separate"
+  },
+  "python_ast": "PASS",
+  "native_ui_executed": 0
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Apply one closed Sefaria source setter to the pinned original preparer.
+"""Apply the closed Sefaria setter and original R6 phase to the pinned preparer.
 
 All original source, SDK, profile, build-input and runtime-credit predicates
 remain in the original body. The exact executed derivation and this driver
@@ -17,6 +17,11 @@ DRIVER = "Scripts/CI/prepare-current-sefaria-source.py"
 DESCRIPTOR = "Scripts/CI/current-sefaria-source-preparer.inputs.json"
 GUARD = "Scripts/CI/reviewed_current_native15_vendor.py"
 RESOURCE_PROOF = "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
+R6_SOURCE = "a706db906e12a64791ecb7c0b7ae2dfe996819f1"
+R6_SOURCE_BLOB = "9484ef8a7ecff1925e13fd932863a7e99df41663"
+R6_SOURCE_SHA256 = "241f21573e1c8dadc1b6dc67e5f523b43aa3bc45178dc42af63579f0b46b5676"
+R6_BEFORE = b'self.review.get("phase") in {"R2", "R3", "R4", "R5"}'
+R6_AFTER = b'self.review.get("phase") in {"R2", "R3", "R4", "R5", "R6"}'
 ANCHOR = b'            proposed["hanlin_source_mode"] = "application-v1"\n'
 SETTER = b'''            sefaria = self.application_transition["sefaria_build_source"]
             require(sefaria["before"] == historical_build["sefaria_gitlink"]
@@ -36,27 +41,52 @@ def sha(raw):
     return hashlib.sha256(raw).hexdigest()
 
 
+def inverse(derived):
+    require(derived.count(ANCHOR + SETTER) == 1
+            and derived.count(R6_AFTER) == 1 and R6_BEFORE not in derived,
+            "Current preparer lost an exact reviewed transform")
+    without_setter = derived.replace(ANCHOR + SETTER, ANCHOR, 1)
+    return without_setter.replace(R6_AFTER, R6_BEFORE, 1)
+
+
 def derive(original):
     require(sha(original) == ORIGINAL_SHA256 and original.count(ANCHOR) == 1
             and SETTER not in original, "The pinned original preparer changed")
-    derived = original.replace(ANCHOR, ANCHOR + SETTER, 1)
-    require(derived.count(SETTER) == 1
-            and derived.replace(ANCHOR + SETTER, ANCHOR, 1) == original,
-            "Current preparer is not the exact single-setter derivation")
+    require(original.count(R6_BEFORE) == 1 and R6_AFTER not in original,
+            "The pinned original phase support changed")
+    derived = original.replace(R6_BEFORE, R6_AFTER, 1)
+    derived = derived.replace(ANCHOR, ANCHOR + SETTER, 1)
+    require(derived.count(SETTER) == 1 and inverse(derived) == original,
+            "Current preparer is not the exact reviewed two-transform derivation")
     return derived
+
+
+def validate_r6_source(source):
+    require(sha(source) == R6_SOURCE_SHA256
+            and source.count(R6_AFTER) == 1 and R6_BEFORE not in source,
+            "The original R6 phase donor changed")
+    return {"revision": R6_SOURCE, "path": ORIGINAL, "git_blob": R6_SOURCE_BLOB,
+            "sha256": sha(source), "before": R6_BEFORE.decode(), "after": R6_AFTER.decode()}
 
 
 def controller_record(root, raw):
     original, driver, guard, resources = (raw(path) for path in (
         ORIGINAL, DRIVER, GUARD, RESOURCE_PROOF))
     derived = derive(original)
+    phase_source = subprocess.check_output(["git", "show", R6_SOURCE + ":" + ORIGINAL], cwd=root)
+    phase_support = validate_r6_source(phase_source)
     record = {
         "schema": "otzaria.current-sefaria-source-preparer/1",
-        "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_WITH_ORIGINAL_PREDICATES",
+        "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES",
         "driver": {"path": DRIVER, "sha256": sha(driver)},
         "original": {"path": ORIGINAL, "sha256": sha(original)},
         "derived": {"bytes": len(derived), "sha256": sha(derived)},
-        "inverse": {"exact": True, "sha256": sha(original)},
+        "inverse": {"exact": True, "sha256": sha(original), "transforms": [
+            {"operation": "remove_exact_sefaria_setter",
+             "sha256": sha(derived.replace(ANCHOR + SETTER, ANCHOR, 1))},
+            {"operation": "restore_original_phase_set", "sha256": sha(inverse(derived))},
+        ]},
+        "phase_support": phase_support,
         "guard": {"path": GUARD, "sha256": sha(guard)},
         "resource_proof": {"path": RESOURCE_PROOF, "sha256": sha(resources)},
         "native_acceptance": False,

@@ -67,7 +67,7 @@ def selected(repo):
 def input_bindings(repo, source):
     repo = Path(repo).resolve(strict=True)
     api = policy(repo)
-    paths = {*api["RUNTIME_SOURCES"], TARGETS, SCRIPT, PACKET, RETENTION,
+    paths = {*api["runtime_sources"](repo), TARGETS, SCRIPT, PACKET, RETENTION,
         "Scripts/CI/runtime27_release_private_handoff.py", "Scripts/CI/runtime27_release_handoff.py",
         "Scripts/CI/retain-current-miniapps-evidence.py", "Scripts/CI/runtime27-release-stages.py",
         "Scripts/CI/verify-runtime27-release-gate.py", "Scripts/CI/runtime27.py",
@@ -89,7 +89,7 @@ def canonical_sha(value):
 
 
 def tag_for(source, run_id, attempt, phase):
-    require(re.fullmatch(r"[a-f0-9]{40}", source or "") and phase in {"R2", "R3", "R4", "R5"}
+    require(re.fullmatch(r"[a-f0-9]{40}", source or "") and phase in {"R2", "R3", "R4", "R5", "R6"}
             and original.positive_integer(run_id) and original.positive_integer(attempt),
             "Incomplete private phase identity")
     return f"runtime27-private-system-{phase.lower()}-{source[:12]}-run{run_id}-a{attempt}"

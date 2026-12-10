@@ -1,0 +1,401 @@
+{
+  "engineSources": "Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift\nSource/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift\nSource/ChavrusaText/Navigation/ReaderDestinationResolver.swift\nSource/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift\nSource/ChavrusaText/SystemIntegration/Common/MaktabahSystemDefaults.swift\nSource/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift\nSource/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift\nSource/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift\nSource/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift\nSource/Core/AppCoordinator/AppMode.swift\nSource/Core/Configuration/AppConfig.swift\nSource/Core/Configuration/AppLogger.swift\nSource/Core/Configuration/Typhography/ArabicFont.swift\nSource/Core/Configuration/UserDefaults.swift\nSource/Core/Database/SQLiteDatabase.swift\nSource/Core/Database/ZSTDContextWrapper.swift\nSource/Core/Database/ZstdDecompressor.swift\nSource/Core/Database/ZstdShim.swift\nSource/Core/Models/NotificationName.swift\nSource/Core/SearchEngine/FtsQueryParser.swift\nSource/Core/SearchEngine/SearchMode.swift\nSource/Core/TextProcessing/ArabicTextRenderer.swift\nSource/Core/TextProcessing/String+Arabic.swift\nSource/Core/TextProcessing/String+Search.swift\nSource/Core/TextProcessing/String+TextCleaning.swift\nSource/Core/TextProcessing/StringExt.swift\nSource/Core/TextProcessing/StringInterner.swift\nSource/Core/TextProcessing/TextStorage.swift\nSource/Core/TextProcessing/TextViewState.swift\nSource/Extensions/Color+Hex.swift\nSource/Extensions/NSAttributedString+Archiving.swift\nSource/Extensions/PlatformColor+Hex.swift\nSource/Extensions/RandomAccessCollection+Insertion.swift\nSource/Features/Annotations/Models/AnnotationSortOption.swift\nSource/Features/Annotations/Models/AnnotationValueModels.swift\nSource/Features/Library/Models/BooksData.swift\nSource/Features/Library/Models/CategoryData.swift\nSource/Features/Library/Models/Muallif.swift\nSource/Features/Narrator/Models/Rowi.swift\nSource/Features/Narrator/Models/TabaqaGroup.swift\nSource/Features/Reader/Cache/BookPageCache.swift\nSource/Features/Reader/Models/BackgroundColor.swift\nSource/Features/Reader/Models/BookContent.swift\nSource/Features/Reader/Models/CleanedTextKey.swift\nSource/Features/Reader/Models/CleanedTextResult.swift\nSource/Features/Reader/Models/ProcessedArabicContent.swift\nSource/Features/Reader/Models/TOC.swift\nSource/Features/Reader/Models/TOCNode.swift\nSource/Features/Search/Models/CopyableResult.swift\nSource/Features/Search/Models/SearchResultItem.swift\nSource/LibraryBackend/BackendComposition.swift\nSource/LibraryBackend/BackendCoordinator.swift\nSource/LibraryBackend/LegacyIdentityRegistry.swift\nSource/LibraryBackend/LibraryBackendModels.swift\nSource/LibraryBackend/LibraryBackendProtocols.swift\nSource/LibraryBackend/LibraryPresentationPolicy+Display.swift\nSource/LibraryBackend/LibraryTextSectionWindow.swift\nSource/LibraryBackend/QualifiedLocatorStore.swift\nSource/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift\nSource/LibraryBackend/StudyLayout/LibraryStudyModels.swift\nSource/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift\nSource/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift\nSource/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift\nSource/Otzaria/Actions/Integration/ActionLiveOccurrenceCounter.swift\nSource/Otzaria/Actions/Integration/ActionOccurrenceCoveragePolicy.swift\nSource/Otzaria/App/OtzariaAppContainer.swift\nSource/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift\nSource/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift\nSource/Otzaria/Compatibility/OtzariaGenericBackendAdapter.swift\nSource/Otzaria/Core/OtzariaDatabaseAccessController.swift\nSource/Otzaria/Core/OtzariaSQLiteConnection.swift\nSource/Otzaria/Core/OtzariaSQLiteError.swift\nSource/Otzaria/Core/OtzariaSQLiteStatement.swift\nSource/Otzaria/Core/OtzariaSecurityScopedAccess.swift\nSource/Otzaria/Core/OtzariaSecurityScopedBookmarkStore.swift\nSource/Otzaria/Core/String+OtzariaText.swift\nSource/Otzaria/Data/OtzariaBookSchemaCompatibility.swift\nSource/Otzaria/Data/OtzariaSQLiteBookTextRepository.swift\nSource/Otzaria/Data/OtzariaSQLiteLibraryRepository.swift\nSource/Otzaria/Data/OtzariaSQLiteSourceRepository.swift\nSource/Otzaria/Data/OtzariaSchema.swift\nSource/Otzaria/DataProfiles/OtzariaArtifactStorage.swift\nSource/Otzaria/DataProfiles/OtzariaDataProfile.swift\nSource/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift\nSource/Otzaria/Debug/OtzariaFileLogger.swift\nSource/Otzaria/Debug/OtzariaPerformanceTelemetry.swift\nSource/Otzaria/Domain/OtzariaModels.swift\nSource/Otzaria/Domain/OtzariaRepositories.swift\nSource/Otzaria/Reading/OtzariaCategoryPathResolver.swift\nSource/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift\nSource/Otzaria/Reading/OtzariaLineAnchor.swift\nSource/Otzaria/Reading/OtzariaLineSourcesService.swift\nSource/Otzaria/Reading/OtzariaLinkedSourceGrouping.swift\nSource/Otzaria/Reading/OtzariaMaktabahBridge+LineAnchors.swift\nSource/Otzaria/Reading/OtzariaMaktabahBridge+ReadingUnits.swift\nSource/Otzaria/Reading/OtzariaReadingUnit.swift\nSource/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift\nSource/Otzaria/Reading/OtzariaReadingUnitService.swift\nSource/Otzaria/Reading/OtzariaRelationshipClassifier.swift\nSource/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift\nSource/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift\nSource/Otzaria/Search/OtzariaExactOccurrenceModels.swift\nSource/Otzaria/Search/OtzariaExactOccurrenceOperation.swift\nSource/Otzaria/Search/OtzariaIndexFileLogger.swift\nSource/Otzaria/Search/OtzariaMagicDictionaryManager.swift\nSource/Otzaria/Search/OtzariaSearchEngineBridge.swift\nSource/Otzaria/Search/OtzariaSearchIndexManager.swift\nSource/Otzaria/Search/OtzariaSearchIndexingPolicy.swift\nSource/Otzaria/Search/OtzariaSearchMode.swift\nSource/Otzaria/Search/OtzariaSearchModels.swift\nSource/Otzaria/Search/OtzariaSearchSnippetRenderer.swift\nSource/Otzaria/Search/OtzariaTantivySearchRepository.swift\nSource/Otzaria/Storage/ITorahSharedContainer.swift\nSource/Sefaria/App/SefariaBackend.swift\nSource/Sefaria/Cache/SefariaDiskCache.swift\nSource/Sefaria/Domain/SefariaModels.swift\nSource/Sefaria/Domain/SefariaNavigationParser.swift\nSource/Sefaria/Downloads/SefariaBundleDownloadService.swift\nSource/Sefaria/Downloads/SefariaPackageManager.swift\nSource/Sefaria/Downloads/SefariaPackagePolicy.swift\nSource/Sefaria/Downloads/SefariaUpdateManager.swift\nSource/Sefaria/Network/SefariaDTOs.swift\nSource/Sefaria/Network/SefariaHTTPClient.swift\nSource/Sefaria/Network/SefariaNetworkConfiguration.swift\nSource/Sefaria/Network/SefariaRemoteStore.swift\nSource/Sefaria/Offline/SefariaArchiveValidator.swift\nSource/Sefaria/Offline/SefariaExportModels.swift\nSource/Sefaria/Offline/SefariaOfflineNavigationStore.swift\nSource/Sefaria/Offline/SefariaOfflinePaths.swift\nSource/Sefaria/Offline/SefariaOfflineStore.swift\nSource/Sefaria/Reading/SefariaHybridCatalogStore.swift\nSource/Sefaria/Reading/SefariaHybridNavigationStore.swift\nSource/Sefaria/Reading/SefariaHybridStore.swift\nSource/SefariaEmbedded/Adapters/SefariaEmbeddedCatalogAdapter.swift\nSource/SefariaEmbedded/Adapters/SefariaEmbeddedDownloadAdapter.swift\nSource/SefariaEmbedded/Adapters/SefariaEmbeddedNavigationAdapter.swift\nSource/SefariaEmbedded/Adapters/SefariaEmbeddedRelationshipsAdapter.swift\nSource/SefariaEmbedded/Adapters/SefariaEmbeddedSearchAdapter.swift\nSource/SefariaEmbedded/Adapters/SefariaEmbeddedTextAdapter.swift\nSource/SefariaEmbedded/App/SefariaMobileEmbeddedBackend.swift\nSource/SefariaEmbedded/Bridge/SefariaJSRPCBridge.swift\nSource/SefariaEmbedded/Bridge/SefariaOriginalTextReadControl.swift\nSource/SefariaEmbedded/Bridge/SefariaRPCModels.swift\nSource/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift\nSource/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift\nSource/SefariaEmbedded/Runtime/SefariaRuntimeManager.swift\nVendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.m\nVendor/SefariaMobile/Integration/iOS/ChavrusaSefariaBridgeModule.swift\nSource/Extensions/Array+Chunked.swift\nSource/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift\nSource/LibraryBackend/LibraryCatalogCategoryIdentity.swift\n",
+  "manifest": {
+    "appResources": [
+      "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings"
+    ],
+    "appSources": [
+      "Source/ChavrusaText/SystemIntegration/Background/Integration/MaktabahBackgroundLibraryService.swift",
+      "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift",
+      "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift",
+      "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundShortcuts.swift",
+      "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemAppearance.swift",
+      "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemDefaults.swift",
+      "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemStartup.swift",
+      "Source/ChavrusaText/SystemIntegration/Common/MaktabahUserDataPreparationView.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataBootstrap.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift",
+      "Source/Features/Annotations/Models/AnnotationValueModels.swift",
+      "Source/Features/Reader/Models/CleanedTextResult.swift",
+      "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift",
+      "Source/LibraryBackend/LibraryTextSectionWindow.swift",
+      "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift",
+      "Source/UI/iOS/MaktabahAppTheme.swift",
+      "Source/Features/Search/iOS/SearchResultRow.swift",
+      "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift",
+      "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryStorage.swift",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/CoreSpotlightLibrarySink.swift",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogIndexer.swift",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightCoordinator.swift",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightLifecycle.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundNoteDraft.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundUserDataService.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahOriginalNoteCommit.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahUserDataWriteError.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Intents/MaktabahUserDataIntents.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Presentation/MaktabahCompactNoteEditor.swift",
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift",
+      "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift",
+      "Source/Features/Annotations/Models/Annotation+BookTitles.swift",
+      "Source/Extensions/Array+Chunked.swift",
+      "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/MaktabahSpotlightRouter.swift",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightCatalogDestination.swift",
+      "Source/ChavrusaText/SystemIntegration/Spotlight/Routing/SpotlightNativeObservationWaiter.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Refresh/SharedUserDataChangeSignal.swift",
+      "Source/ChavrusaText/SystemIntegration/Writes/Refresh/MaktabahSharedUserDataObserver.swift"
+    ],
+    "engineSources": "Source/ChavrusaText/SystemIntegration/Targets/engine-sources.txt",
+    "existingTargetSources": {
+      "Maktabah-iOSUITests": [
+        "Source/LibraryBackend/LibraryBackendModels.swift",
+        "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift"
+      ]
+    },
+    "inheritMembership": [
+      {
+        "anchorFilename": "OtzariaDatabaseInstaller.swift",
+        "sources": [
+          "Source/Otzaria/Bootstrap/OtzariaDatabaseStorage.swift"
+        ]
+      },
+      {
+        "anchorFilename": "ReaderState.swift",
+        "sources": [
+          "Source/Features/Reader/Models/CleanedTextResult.swift"
+        ]
+      },
+      {
+        "anchorFilename": "Annotation.swift",
+        "sources": [
+          "Source/Features/Annotations/Models/AnnotationValueModels.swift",
+          "Source/Features/Annotations/Models/Annotation+BookTitles.swift"
+        ]
+      },
+      {
+        "anchorFilename": "AppConfig.swift",
+        "packages": [
+          "MaktabahBackgroundCore"
+        ],
+        "resources": [
+          "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings"
+        ],
+        "sources": [
+          "Source/ChavrusaText/SystemIntegration/Writes/Storage/LegacyIdentitySharedDatabase.swift",
+          "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataBootstrap.swift",
+          "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift",
+          "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift",
+          "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift"
+        ]
+      },
+      {
+        "anchorFilename": "SefariaExpoLifecycleAdapter.swift",
+        "packages": [
+          "MaktabahBackgroundCore"
+        ],
+        "sources": [
+          "Source/SefariaEmbedded/Runtime/SefariaEmbeddedSharedStorage.swift"
+        ]
+      },
+      {
+        "anchorFilename": "ActionBackendCoordinatorFacade.swift",
+        "sources": [
+          "Source/LibraryBackend/LibraryTextSectionWindow.swift"
+        ]
+      },
+      {
+        "anchorFilename": "SearchResultsListView.swift",
+        "sources": [
+          "Source/Features/Search/iOS/SearchResultRow.swift"
+        ]
+      },
+      {
+        "anchorFilename": "iOSIbarotTextView.swift",
+        "sources": [
+          "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift"
+        ]
+      },
+      {
+        "anchorFilename": "AnnotationLocalEditorPersistence.swift",
+        "sources": [
+          "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift"
+        ]
+      },
+      {
+        "anchorFilename": "AnnotationCloudEnvelope.swift",
+        "sources": [
+          "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift"
+        ]
+      },
+      {
+        "anchorFilename": "ReusableFunc.swift",
+        "sources": [
+          "Source/Extensions/Array+Chunked.swift"
+        ]
+      },
+      {
+        "anchorFilename": "MaktabahBackendAdapter.swift",
+        "sources": [
+          "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift"
+        ]
+      },
+      {
+        "anchorFilename": "OtzariaGenericBackendAdapter.swift",
+        "sources": [
+          "Source/LibraryBackend/LibraryCatalogCategoryIdentity.swift"
+        ]
+      },
+      {
+        "anchorFilename": "SefariaJSRPCBridge.swift",
+        "sources": [
+          "Source/SefariaEmbedded/Bridge/SefariaOriginalTextReadControl.swift"
+        ]
+      }
+    ],
+    "retiredAppResources": [
+      "Source/ChavrusaText/SystemIntegration/Common/AppShortcuts.xcstrings"
+    ],
+    "schemaVersion": 1,
+    "targets": [
+      {
+        "bundleIdentifier": "com.davidpovarsky.chavrusatext.SystemIntents",
+        "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "info": "Source/ChavrusaText/SystemIntegration/Targets/Intents-Info.plist",
+        "kind": "extensionkit-extension",
+        "name": "MaktabahSystemIntents",
+        "packages": [
+          "MaktabahBackgroundCore",
+          "OtzariaActionCore",
+          "TorahInspectorCore",
+          "ZIPFoundation",
+          "libzstd"
+        ],
+        "profileKey": "INTENTS",
+        "resources": [
+          "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+          "Source/Localizable.xcstrings",
+          "Source/Assets.xcassets",
+          "Source/Core/Configuration/Typhography/Fonts/Lateef-Bold.ttf",
+          "Source/Core/Configuration/Typhography/Fonts/Lateef-Regular.ttf",
+          "Source/Core/Configuration/Typhography/Fonts/ScheherazadeNew-Regular.ttf",
+          "Source/Core/Configuration/Typhography/Fonts/UthmanTN1-Ver10.otf",
+          "Source/Features/Widget/Config/NotoNaskhArabic-Medium.ttf",
+          "Source/Otzaria/DataProfiles/miniTest10.profile.json",
+          "Vendor/OtzariaSearchEngine/Resources/dictionary.json",
+          "Vendor/OtzariaSearchEngine/Resources/Acronyms.json",
+          "Source/PrivacyInfo.xcprivacy",
+          "Source/Features/Annotations/Models/Annotation.xcstrings"
+        ],
+        "sources": [
+          "Source/ChavrusaText/SystemIntegration/Targets/MaktabahIntentsExtension.swift",
+          "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift",
+          "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundIntents.swift",
+          "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundNoteDraft.swift",
+          "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundUserDataService.swift",
+          "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahOriginalNoteCommit.swift",
+          "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahUserDataWriteError.swift",
+          "Source/Core/CloudKit/SyncPendingStore.swift",
+          "Source/Features/Annotations/Models/Annotation.swift",
+          "Source/Features/Annotations/Models/AnnotationEvent.swift",
+          "Source/Features/Annotations/Database/AnnotationRepository.swift",
+          "Source/Features/Annotations/Database/AnnotationStore.swift",
+          "Source/Features/Annotations/Coordinator/AnnotationCoordinator.swift",
+          "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift",
+          "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift",
+          "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift",
+          "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift",
+          "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+          "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift",
+          "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift",
+          "Source/ChavrusaText/SystemIntegration/Writes/Intents/MaktabahUserDataIntents.swift",
+          "Source/ChavrusaText/SystemIntegration/Writes/Refresh/SharedUserDataChangeSignal.swift"
+        ],
+        "swiftObjCInteropMode": "objc"
+      },
+      {
+        "bundleIdentifier": "com.davidpovarsky.chavrusatext.Action",
+        "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "info": "Source/ChavrusaText/SystemIntegration/Share/Configuration/Action-Info.plist",
+        "kind": "app-extension",
+        "name": "MaktabahAction",
+        "packages": [
+          "MaktabahBackgroundCore",
+          "OtzariaActionCore",
+          "TorahInspectorCore",
+          "ZIPFoundation",
+          "libzstd"
+        ],
+        "profileKey": "ACTION",
+        "resources": [
+          "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+          "Source/Localizable.xcstrings",
+          "Source/Assets.xcassets",
+          "Source/Core/Configuration/Typhography/Fonts/Lateef-Bold.ttf",
+          "Source/Core/Configuration/Typhography/Fonts/Lateef-Regular.ttf",
+          "Source/Core/Configuration/Typhography/Fonts/ScheherazadeNew-Regular.ttf",
+          "Source/Core/Configuration/Typhography/Fonts/UthmanTN1-Ver10.otf",
+          "Source/Features/Widget/Config/NotoNaskhArabic-Medium.ttf",
+          "Source/Otzaria/DataProfiles/miniTest10.profile.json",
+          "Vendor/OtzariaSearchEngine/Resources/dictionary.json",
+          "Vendor/OtzariaSearchEngine/Resources/Acronyms.json",
+          "Source/PrivacyInfo.xcprivacy",
+          "Source/ChavrusaText/SystemIntegration/Share/Resources/SharePreprocessing.js",
+          "Source/ChavrusaText/SystemIntegration/Share/Resources/Action/InfoPlist.xcstrings",
+          "Source/Features/Annotations/Models/Annotation.xcstrings"
+        ],
+        "sources": [
+          "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift",
+          "Source/ChavrusaText/Search/ReaderSearchContextCoordinator.swift",
+          "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemAppearance.swift",
+          "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift",
+          "Source/ChavrusaText/SystemIntegration/Share/Core/MaktabahSharedInput.swift",
+          "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahExtensionInputLoader.swift",
+          "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahShareViewController.swift",
+          "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift",
+          "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+          "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahShareCopy.swift",
+          "Source/Core/TextProcessing/TextStorage.swift",
+          "Source/Features/Search/iOS/SearchResultRow.swift",
+          "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift",
+          "Source/UI/iOS/MaktabahAppTheme.swift",
+          "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift",
+          "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactSourceLinksView.swift",
+          "Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift"
+        ],
+        "swiftObjCInteropMode": "objc"
+      },
+      {
+        "bundleIdentifier": "com.davidpovarsky.chavrusatext.SpotlightPreview",
+        "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "info": "Source/ChavrusaText/SystemIntegration/Spotlight/Preview-Info.plist",
+        "kind": "app-extension",
+        "name": "MaktabahSpotlightPreview",
+        "packages": [
+          "MaktabahBackgroundCore",
+          "OtzariaActionCore",
+          "TorahInspectorCore",
+          "ZIPFoundation",
+          "libzstd"
+        ],
+        "profileKey": "SPOTLIGHT_PREVIEW",
+        "resources": [
+          "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+          "Source/Localizable.xcstrings",
+          "Source/Assets.xcassets",
+          "Source/Core/Configuration/Typhography/Fonts/Lateef-Bold.ttf",
+          "Source/Core/Configuration/Typhography/Fonts/Lateef-Regular.ttf",
+          "Source/Core/Configuration/Typhography/Fonts/ScheherazadeNew-Regular.ttf",
+          "Source/Core/Configuration/Typhography/Fonts/UthmanTN1-Ver10.otf",
+          "Source/Features/Widget/Config/NotoNaskhArabic-Medium.ttf",
+          "Source/Otzaria/DataProfiles/miniTest10.profile.json",
+          "Vendor/OtzariaSearchEngine/Resources/dictionary.json",
+          "Vendor/OtzariaSearchEngine/Resources/Acronyms.json",
+          "Source/PrivacyInfo.xcprivacy",
+          "Source/ChavrusaText/SystemIntegration/Spotlight/Resources/InfoPlist.xcstrings",
+          "Source/Features/Annotations/Models/Annotation.xcstrings"
+        ],
+        "sources": [
+          "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift",
+          "Source/ChavrusaText/Search/ReaderSearchContextCoordinator.swift",
+          "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemAppearance.swift",
+          "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift",
+          "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightPreviewController.swift",
+          "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightCatalogProjection.swift",
+          "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryIdentity.swift",
+          "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightLibraryStorage.swift",
+          "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightPreviewView.swift",
+          "Source/ChavrusaText/SystemIntegration/Spotlight/SpotlightProjectionStore.swift",
+          "Source/Core/TextProcessing/TextStorage.swift",
+          "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift",
+          "Source/UI/iOS/MaktabahAppTheme.swift",
+          "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift"
+        ],
+        "swiftObjCInteropMode": "objc"
+      },
+      {
+        "bundleIdentifier": "com.davidpovarsky.chavrusatext.Share",
+        "entitlements": "Source/ChavrusaText/SystemIntegration/Targets/SystemExtension.entitlements",
+        "info": "Source/ChavrusaText/SystemIntegration/Share/Configuration/Share-Info.plist",
+        "kind": "app-extension",
+        "name": "MaktabahShare",
+        "packages": [
+          "MaktabahBackgroundCore",
+          "OtzariaActionCore",
+          "TorahInspectorCore",
+          "ZIPFoundation",
+          "libzstd"
+        ],
+        "profileKey": "SHARE",
+        "resources": [
+          "Source/ChavrusaText/SystemIntegration/Common/SystemIntegration.xcstrings",
+          "Source/Localizable.xcstrings",
+          "Source/Assets.xcassets",
+          "Source/Core/Configuration/Typhography/Fonts/Lateef-Bold.ttf",
+          "Source/Core/Configuration/Typhography/Fonts/Lateef-Regular.ttf",
+          "Source/Core/Configuration/Typhography/Fonts/ScheherazadeNew-Regular.ttf",
+          "Source/Core/Configuration/Typhography/Fonts/UthmanTN1-Ver10.otf",
+          "Source/Features/Widget/Config/NotoNaskhArabic-Medium.ttf",
+          "Source/Otzaria/DataProfiles/miniTest10.profile.json",
+          "Vendor/OtzariaSearchEngine/Resources/dictionary.json",
+          "Vendor/OtzariaSearchEngine/Resources/Acronyms.json",
+          "Source/PrivacyInfo.xcprivacy",
+          "Source/ChavrusaText/SystemIntegration/Share/Resources/SharePreprocessing.js",
+          "Source/ChavrusaText/SystemIntegration/Share/Resources/Save/InfoPlist.xcstrings",
+          "Source/Features/Annotations/Models/Annotation.xcstrings"
+        ],
+        "sources": [
+          "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift",
+          "Source/ChavrusaText/Search/ReaderSearchContextCoordinator.swift",
+          "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemAppearance.swift",
+          "Source/ChavrusaText/SystemIntegration/Presentation/LibraryCompactTextView.swift",
+          "Source/ChavrusaText/SystemIntegration/Share/Core/MaktabahSharedInput.swift",
+          "Source/ChavrusaText/SystemIntegration/Share/Integration/MaktabahExtensionInputLoader.swift",
+          "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareModel.swift",
+          "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactShareView.swift",
+          "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahShareCopy.swift",
+          "Source/Core/TextProcessing/TextStorage.swift",
+          "Source/Features/Search/iOS/SearchResultRow.swift",
+          "Source/LibraryBackend/StudyLayout/Rendering/LibraryStudyTextBlock.swift",
+          "Source/UI/iOS/MaktabahAppTheme.swift",
+          "Source/UI/iOS/Wrappers/iOSCustomIbarotTextView.swift",
+          "Source/ChavrusaText/SystemIntegration/Share/UI/MaktabahCompactSourceLinksView.swift",
+          "Source/ChavrusaText/SystemIntegration/Common/MaktabahExtensionViewHost.swift",
+          "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundNoteDraft.swift",
+          "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahBackgroundUserDataService.swift",
+          "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahOriginalNoteCommit.swift",
+          "Source/ChavrusaText/SystemIntegration/Writes/Integration/MaktabahUserDataWriteError.swift",
+          "Source/Core/CloudKit/SyncPendingStore.swift",
+          "Source/Features/Annotations/Models/Annotation.swift",
+          "Source/Features/Annotations/Models/AnnotationEvent.swift",
+          "Source/Features/Annotations/Database/AnnotationRepository.swift",
+          "Source/Features/Annotations/Database/AnnotationStore.swift",
+          "Source/Features/Annotations/Coordinator/AnnotationCoordinator.swift",
+          "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift",
+          "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift",
+          "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift",
+          "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift",
+          "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+          "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorStoragePolicy.swift",
+          "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalTagBodyProjection.swift",
+          "Source/ChavrusaText/SystemIntegration/Writes/Presentation/MaktabahCompactNoteEditor.swift",
+          "Source/Features/Reader/iOS/iOSAnnotationEditorSheet.swift",
+          "Source/UI/iOS/Theme/ThemeComponents.swift",
+          "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahShareWriteSession.swift",
+          "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareView.swift",
+          "Source/ChavrusaText/SystemIntegration/Share/Writes/MaktabahSaveShareViewController.swift",
+          "Source/ChavrusaText/SystemIntegration/Writes/Refresh/SharedUserDataChangeSignal.swift"
+        ],
+        "swiftObjCInteropMode": "objc"
+      }
+    ]
+  },
+  "scope": "Exact R5 policy fixture only; no native execution or product acceptance",
+  "source": "45622786c57526d9707d80385bcb8a325f70c369"
+}

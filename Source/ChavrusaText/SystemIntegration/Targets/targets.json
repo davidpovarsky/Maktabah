@@ -404,7 +404,10 @@
     "Maktabah-iOSUITests": [
       "Source/LibraryBackend/LibraryBackendModels.swift",
       "Source/LibraryBackend/StudyLayout/Actions/LibraryStudyTextContext.swift",
-      "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift"
+      "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift",
+      "Maktabah-iOSUITests/SystemIntegrationHanlinAcceptanceTests.swift",
+      "Maktabah-iOSUITests/SystemIntegrationHanlinSupport.swift",
+      "Maktabah-iOSUITests/SystemIntegrationHanlinShortcuts.swift"
     ],
     "Maktabah": [
       "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift",
@@ -451,5 +454,6 @@
         }
       ]
     }
-  ]
+  ],
+  "releasePhase": "R6"
 }

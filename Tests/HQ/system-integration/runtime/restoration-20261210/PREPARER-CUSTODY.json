@@ -1,0 +1,47 @@
+{
+  "base": "61b65426455b8ade84598e4643d81394033b760b",
+  "original_donor": "a706db906e12a64791ecb7c0b7ae2dfe996819f1",
+  "only_original_preparer_delta": {
+    "from": "self.review.get(\"phase\") in {\"R2\", \"R3\", \"R4\", \"R5\"}",
+    "to": "self.review.get(\"phase\") in {\"R2\", \"R3\", \"R4\", \"R5\", \"R6\"}",
+    "exact_inverse": true,
+    "before_sha256": "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821",
+    "after_sha256": "8024bbea57d2af89799130fd4db1b208c0b3d50cafcfb82925b7a5f119d33864"
+  },
+  "driver_only_delta": "Updated exact original preparer SHA-256 pin",
+  "driver_inverse_exact": true,
+  "fixed_setter_unchanged": true,
+  "guard_unchanged": true,
+  "resource_proof_unchanged": true,
+  "derived_inverse_exact": true,
+  "descriptor": {
+    "schema": "otzaria.current-sefaria-source-preparer/1",
+    "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_WITH_ORIGINAL_PREDICATES",
+    "driver": {
+      "path": "Scripts/CI/prepare-current-sefaria-source.py",
+      "sha256": "b03ffec594d8bdb6753a66fa4dab73077bbd13439d6d93346a73e23f6358c592"
+    },
+    "original": {
+      "path": "Scripts/CI/prepare-system-phase-source.py",
+      "sha256": "8024bbea57d2af89799130fd4db1b208c0b3d50cafcfb82925b7a5f119d33864"
+    },
+    "derived": {
+      "bytes": 16440,
+      "sha256": "7d099a444b622edce58a696db244f39930d32290ed1b617e94e7479ebacf7cea"
+    },
+    "inverse": {
+      "exact": true,
+      "sha256": "8024bbea57d2af89799130fd4db1b208c0b3d50cafcfb82925b7a5f119d33864"
+    },
+    "guard": {
+      "path": "Scripts/CI/reviewed_current_native15_vendor.py",
+      "sha256": "b7b7a2ee99d717e04ae0aaa9924ed9450ca5ab685cc49408cb5993c0ef2c6e9e"
+    },
+    "resource_proof": {
+      "path": "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json",
+      "sha256": "1923d11c8460f92b2c1e9c8c7c9a263fbc93f3276dff6b541787207ffe8b1786"
+    },
+    "native_acceptance": false
+  },
+  "native_acceptance": false
+}

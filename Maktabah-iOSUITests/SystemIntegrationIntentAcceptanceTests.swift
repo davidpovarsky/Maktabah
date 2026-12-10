@@ -21,6 +21,24 @@ class SystemIntegrationIntentAcceptanceTests: SystemIntegrationRuntimeBase {
     }
 
     @MainActor
+    func testBackgroundSystemIntentsListContentsAndReadOriginalTextWithAppTerminated() async throws {
+        let input = try prepareRuntime()
+        let witness = try XCTUnwrap(input.readActions, "Require genuine original read-action witnesses")
+        let passage = try await originalCatalogContentsPassage(input, witness: witness)
+        try await verifyReadActionText(passage, expected: witness.contents.read, label: "catalog-contents")
+        captureSystemState("background-catalog-contents-original-result")
+    }
+
+    @MainActor
+    func testBackgroundSystemIntentsResolveRelatedAndReadOriginalTextWithAppTerminated() async throws {
+        let input = try prepareRuntime()
+        let witness = try XCTUnwrap(input.readActions, "Require genuine original read-action witnesses")
+        let passage = try await originalResolvedRelatedPassage(input, witness: witness)
+        try await verifyReadActionText(passage, expected: witness.related.read, label: "resolved-related")
+        captureSystemState("background-resolved-related-original-result")
+    }
+
+    @MainActor
     func testBackgroundSystemNoteCreatesOneOriginalDurableRowWithoutOpeningApp() async throws {
         let input = try prepareRuntime(), store = SystemIntegrationOriginalStore(input: input)
         let before = try store.counts(), passage = try await originalPassage(input)
@@ -135,6 +153,83 @@ extension SystemIntegrationRuntimeBase {
     }
 
     @MainActor
+    func originalCatalogContentsPassage(_ input: SystemIntegrationRuntimeInput,
+        witness: SystemIntegrationRuntimeInput.ReadActions) async throws -> AnyAppEntity {
+        let library = definitions.enums["MaktabahLibrarySource"].makeCase(input.source.backend)
+        let result = try await runWithTerminatedApp(definitions.intents["ListMaktabahBooksIntent"]
+            .makeIntent(library: library, limit: witness.catalog.limit, offset: witness.catalog.offset))
+        let books: [AnyAppEntity] = try result.value
+        try assertReadActionIdentities(books, expected: witness.catalog.entries, books: true)
+        let secondResult = try await runWithTerminatedApp(definitions.intents["ListMaktabahBooksIntent"]
+            .makeIntent(library: library, limit: 1, offset: witness.catalog.offset + 1))
+        let second: [AnyAppEntity] = try secondResult.value
+        try assertReadActionIdentities(second, expected: Array(witness.catalog.entries.suffix(1)), books: true)
+        let repeatedResult = try await runWithTerminatedApp(definitions.intents["ListMaktabahBooksIntent"]
+            .makeIntent(library: library, limit: witness.catalog.limit, offset: witness.catalog.offset))
+        let repeated: [AnyAppEntity] = try repeatedResult.value
+        XCTAssertEqual(repeated.map { $0.identifier.instanceIdentifier }, books.map { $0.identifier.instanceIdentifier },
+                       "The original source must retain its stable catalog identifiers across pages")
+        let matches = try books.filter {
+            let actual = try sourceIdentity($0, prefix: "maktabah-work-v1.")
+            return actual.backend == input.source.backend && actual.workKey == witness.catalog.workKey
+        }
+        XCTAssertEqual(matches.count, 1)
+        let book = try XCTUnwrap(matches.first)
+        let contentsResult = try await runWithTerminatedApp(definitions.intents["GetMaktabahContentsIntent"]
+            .makeIntent(book: book, limit: witness.contents.limit))
+        let contents: [AnyAppEntity] = try contentsResult.value
+        try assertReadActionIdentities(contents, expected: witness.contents.entries, books: false)
+        return try XCTUnwrap(contents.first, "Actual original TOC result must be useful to the following intent")
+    }
+
+    @MainActor
+    func originalResolvedRelatedPassage(_ input: SystemIntegrationRuntimeInput,
+        witness: SystemIntegrationRuntimeInput.ReadActions) async throws -> AnyAppEntity {
+        let library = definitions.enums["MaktabahLibrarySource"].makeCase(input.source.backend)
+        let resolvedResult = try await runWithTerminatedApp(definitions.intents["ResolveMaktabahReferenceIntent"]
+            .makeIntent(library: library, reference: witness.reference.input))
+        let resolved: [AnyAppEntity] = try resolvedResult.value
+        try assertReadActionIdentities(resolved, expected: [witness.reference.expected], books: false)
+        let source = try XCTUnwrap(resolved.first)
+        let relatedResult = try await runWithTerminatedApp(definitions.intents["GetMaktabahRelatedSourcesIntent"]
+            .makeIntent(passage: source, limit: witness.related.limit))
+        let related: [AnyAppEntity] = try relatedResult.value
+        try assertReadActionIdentities(related, expected: witness.related.entries, books: false)
+        return try XCTUnwrap(related.first, "Actual original related result must be useful to the following intent")
+    }
+
+    @MainActor
+    private func assertReadActionIdentities(_ values: [AnyAppEntity],
+        expected: [SystemIntegrationRuntimeInput.ReadActions.Identity], books: Bool) throws {
+        XCTAssertEqual(values.count, expected.count, "Actual bounded results differ from the independent original provider")
+        for (value, witness) in zip(values, expected) {
+            let identity = try sourceIdentity(value, prefix: books ? "maktabah-work-v1." : "maktabah-location-v1.")
+            XCTAssertEqual(identity.backend, witness.backend)
+            XCTAssertEqual(identity.workKey, witness.workKey)
+            if !books { XCTAssertEqual(identity.locator, witness.locator) }
+        }
+        let data = try JSONSerialization.data(withJSONObject: values.map { $0.identifier.instanceIdentifier },
+                                             options: [.sortedKeys])
+        let attachment = XCTAttachment(data: data, uniformTypeIdentifier: "public.json")
+        attachment.name = books ? "actual-system-catalog-entities" : "actual-system-location-entities"
+        attachment.lifetime = .keepAlways; add(attachment)
+    }
+
+    @MainActor
+    func verifyReadActionText(_ passage: AnyAppEntity,
+        expected: SystemIntegrationRuntimeInput.ReadActions.Text, label: String) async throws {
+        XCTAssertEqual(try sourceIdentity(passage, prefix: "maktabah-location-v1.").locator, expected.locator)
+        let result = try await runWithTerminatedApp(definitions.intents["GetMaktabahPassageTextIntent"]
+            .makeIntent(passage: passage, maximumSegments: 1))
+        let text: String = try result.value
+        XCTAssertTrue(text.utf8.elementsEqual(expected.text.utf8),
+                      "The actual returned entity must read the independent original section bytes")
+        XCTAssertEqual(SystemIntegrationRuntimeInput.sha256(Data(text.utf8)), expected.sourceSHA256)
+        let attachment = XCTAttachment(string: text); attachment.name = "actual-system-" + label + "-text"
+        attachment.lifetime = .keepAlways; add(attachment)
+    }
+
+    @MainActor
     private func resolveOriginalEntity(_ entity: AnyAppEntity, type: String, prefix: String,
                                        input: SystemIntegrationRuntimeInput,
                                        expectedLocator: String?) async throws -> AnyAppEntity {
@@ -164,7 +259,7 @@ extension SystemIntegrationRuntimeBase {
     }
 
     @MainActor
-    private func runWithTerminatedApp<Value: Sendable>(named operation: String,
+    func runWithTerminatedApp<Value: Sendable>(named operation: String,
         perform: @MainActor () async throws -> Value) async throws -> Value {
         requireHostTerminated("before \(operation)")
         let monitor = Task { @MainActor [app] in
