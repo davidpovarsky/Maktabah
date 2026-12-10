@@ -1,5 +1,6 @@
 import hashlib
 import json
+import shlex
 from pathlib import Path
 import subprocess
 import tempfile
@@ -42,6 +43,18 @@ class ProjectionTests(unittest.TestCase):
     def test_exact_existing_header(self):
         self.assertEqual(self.call()["headerCount"],1)
         self.assertEqual(json.loads((self.out/"headers-overlay.json").read_text())["roots"][0]["external-contents"],str(self.header))
+    def test_canonical_search_precedes_inherited_copied_headers(self):
+        self.call()
+        config=(self.out/"ReactHeaderProjection.xcconfig").read_text()
+        swift=next(line.split("=",1)[1] for line in config.splitlines()
+                   if line.startswith("OTHER_SWIFT_FLAGS ="))
+        inherited='-Xcc -I"'+str(self.target)+'"'
+        args=shlex.split(swift.replace("$(inherited)",inherited))
+        includes=[args[i+1][2:] for i,arg in enumerate(args[:-1])
+                  if arg=="-Xcc" and args[i+1].startswith("-I")]
+        self.assertEqual(includes,[str(self.canonical),str(self.target)])
+        self.assertIn("-ivfsoverlay",args)
+        self.assertNotIn("-fimplicit-modules",args)
     def test_release_abi_matches_verified_embedding_owner(self):
         self.data["embedOwner"]={"ownerTarget":"Maktabah-iOS",
           "actualNativeConfiguration":"Release","frameworks":["React"],
