@@ -84,5 +84,18 @@
     "finishedAt": "2026-12-10T19:12:00.371227+00:00"
   },
   "scope": "Original full SwiftUI label under explicit model/database/coordinator ports; retained offscreen AppKit lifecycle; one declared platform conditional and passive immutable probe. No actual iOS UIKit/app/database/backend transaction/physical-device acceptance. Baseline01 uses initial Observation port and is retained as a qualification attempt, not the accepted Combine pair.",
-  "independentSourceReview": "QA report04c70f72 qualified before documentation commit; exact review commit delivered separately. No extra controls rerun."
+  "independentSourceReview": "QA report04c70f72 qualified before documentation commit; exact review commit delivered separately. No extra controls rerun.",
+  "patchFile": "SOURCE.patch.gz",
+  "patchCompression": "gzip, lossless verified against original1974-byte patch",
+  "patchCompressedSHA256": "2854e86db25cad9e6ed1d32692dea0c7b12381d600d8fb1ee526669a7c473ab0",
+  "intakeVerificationHistory": [
+    {
+      "attempt": "root merge source filesystem read",
+      "outcome": "Source path sparse-excluded; successful merges preserved; verified exact Git blob instead."
+    },
+    {
+      "attempt": "root committed diff whitespace check",
+      "outcome": "Original diff context blank line reported as trailing whitespace in SOURCE.patch; source unchanged. Patch stored losslessly compressed; exact bytes retained privately and recovered from gzip."
+    }
+  ]
 }

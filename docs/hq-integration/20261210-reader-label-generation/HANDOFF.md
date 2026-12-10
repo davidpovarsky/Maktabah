@@ -23,4 +23,4 @@ Only Source/ChavrusaText/Navigation/ReaderNavigationDisplayPolicy.swift changes.
 
 ## Durable evidence
 
-The 636,609-byte closed packet contains 98 original payloads plus inventory, SHA-256 a8229ee1d1774aa3d56e36ab8218c25d4379b58b85301aa1126a6ebddb22cefe. Original encrypted archive put and fresh get both succeeded; the restored file has a distinct inode and the same hash. HANDOFF.json contains exact paths, source hashes, original result hashes and custody receipt. The source branch, raw results and source-only patch accompany this handoff. No broader task is closed solely from this component result.
+The 636,609-byte closed packet contains 98 original payloads plus inventory, SHA-256 a8229ee1d1774aa3d56e36ab8218c25d4379b58b85301aa1126a6ebddb22cefe. Original encrypted archive put and fresh get both succeeded; the restored file has a distinct inode and the same hash. HANDOFF.json contains exact paths, source hashes, original result hashes and custody receipt. The source branch, raw results and source-only patch (SOURCE.patch.gz, exact decompression verified) accompany this handoff. No broader task is closed solely from this component result.
