@@ -1,0 +1,11 @@
+{
+  "returncode": 1,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_fc225acfe5314a01868711c3d1493fcf/script.py\", line 11, in <module>\n    assert set(after['strings'])==set(original['strings'])|{key};assert all(after['strings'][k]==v for k,v in original['strings'].items());assert (new[:pos]+new[pos+len(added.encode()):])==old\n                                                                                                                                                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "duration": 1.51,
+  "command": [
+    "sudo",
+    "python3",
+    "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_fc225acfe5314a01868711c3d1493fcf/script.py"
+  ],
+  "classification": "Verification setup only: the inverse comparison incorrectly used a Unicode character offset to slice UTF-8 bytes. The generated catalogue was valid and all822 entry values already compared equal; product bytes were not rewritten for the corrected byte-offset check."
+}
