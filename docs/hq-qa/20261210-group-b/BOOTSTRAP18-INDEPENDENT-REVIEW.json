@@ -1,0 +1,116 @@
+{
+  "archive": {
+    "bytes": 439211,
+    "encrypted_upload": "PRODUCER_REPORTED_403_QUOTA_NOT_VERIFIED",
+    "hash_size_mode_and_loose_bytes_match": true,
+    "payloads_verified": 101,
+    "sha256": "d7d26c1654f9b89489e952cb719a26d990f96ccf89164c4b25ef4977c2b883b9",
+    "tar_files_verified": 102
+  },
+  "baseline": "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+  "conversation_id": "conv-04cf8e1ad1bb45cc977bc57b0b50cbca",
+  "fixture_sha256": "7ca63dfe69c1b58d6c95580932717d1938a7334da81a010a116802c940638c33",
+  "inventory_sha256": "ee757f98b95db97dfce41512bb1ede4cf0f8518124e6af0a532654e19e84cb3a",
+  "limits": [
+    "No HTTP request, downloaded real corpus, extraction, installed-library recovery, activation, migration or full app UI ran.",
+    "Multipart identity inspection is covered; actual multipart network transfer, crash recovery and library switch remain separate native product gates.",
+    "The current v42 production corpus and original native search-package compatibility are separate open joins.",
+    "Native full-app, multiwindow, 2/8/24h soaks and physical-device acceptance remain open.",
+    "Encrypted archive upload/fresh remote restoration is not qualified by local tar integrity."
+  ],
+  "native_job": "job_b50f6c8f2222",
+  "observed_at": "2026-12-10T15:20:09.394013+00:00",
+  "original_root": "/Users/m1/builds/otz-core-data-04cf8e1a",
+  "pair_sha256": "214715c430191ad668114bc35d0caf9b3ca9f1e88ee6593b92d88242331b74e0",
+  "phases": [
+    {
+      "assertions": 68,
+      "binary_digest_matches": true,
+      "failed": 9,
+      "failed_cases": [
+        "empty_json_partial_can_restart",
+        "truncated_json_partial_can_restart",
+        "missing_required_keys_partial_can_restart",
+        "wrong_field_type_partial_can_restart",
+        "invalid_date_partial_can_restart",
+        "invalid_utf8_partial_can_restart",
+        "corrupt_sidecar_without_partial_can_restart",
+        "repeated_retry_becomes_idempotent",
+        "corrupt_offline_resume_never_supplies_identity"
+      ],
+      "full_models_and_policy_exact": true,
+      "passed": 9,
+      "phase": "baseline01",
+      "projected_compiled_unit_reconstructed_exact": true,
+      "raw_stdout_equals_result": true,
+      "result_sha256": "76e93a96e15d5f8209f4f40fbb4a1035e3fff2e57931f3fd711a924aa196416b",
+      "source": "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+      "source_joins": [
+        {
+          "bytes": 31738,
+          "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift",
+          "sha256": "33411f699c3131be5a027a81d4c3a2ec7c6b83d36bcd78dd3389014d5cc2aeda"
+        },
+        {
+          "bytes": 17491,
+          "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+          "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+        },
+        {
+          "bytes": 2423,
+          "path": "Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift",
+          "sha256": "d51c4bfbd4e5ba85c0bb645cafe4eeb17cf3147cdc2dee35e39da776751e3b72"
+        }
+      ],
+      "supervisor_matches_pair_and_terminal": true,
+      "total": 18
+    },
+    {
+      "assertions": 68,
+      "binary_digest_matches": true,
+      "failed": 0,
+      "failed_cases": [],
+      "full_models_and_policy_exact": true,
+      "passed": 18,
+      "phase": "candidate01",
+      "projected_compiled_unit_reconstructed_exact": true,
+      "raw_stdout_equals_result": true,
+      "result_sha256": "0123841a252e8329b7020dc759d11624573da4e4344cb8f331848c9c463129d9",
+      "source": "07905c391e3947a75cea95f88c79cfb474bdf3b9",
+      "source_joins": [
+        {
+          "bytes": 31983,
+          "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift",
+          "sha256": "c1420d3e5e1085a2f9197e742b59cefc14f8012eb1be7cfc114acf8dc2076656"
+        },
+        {
+          "bytes": 17491,
+          "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+          "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+        },
+        {
+          "bytes": 2423,
+          "path": "Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift",
+          "sha256": "d51c4bfbd4e5ba85c0bb645cafe4eeb17cf3147cdc2dee35e39da776751e3b72"
+        }
+      ],
+      "supervisor_matches_pair_and_terminal": true,
+      "total": 18
+    }
+  ],
+  "qa_test_reexecutions": 0,
+  "review_route": "Read-only original Mac1 files and Git objects; no transfer, compiler, simulator or test execution",
+  "reviewer": "agent-c203ce69a5dc437dab70a5435352a8a2",
+  "runner_sha256": "d5ee995149fc66a1fb75ea7f750c6fd464c9a499e42025dcabc327a0bce80331",
+  "schema": "otz.qa.independent-bootstrap18.v1",
+  "source": "07905c391e3947a75cea95f88c79cfb474bdf3b9",
+  "source_review": [
+    "Only JSON DecodingError is converted to absent resume identity; Data(contentsOf:) remains outside the catch.",
+    "Original preparation policy invalidates only unidentifiable disposable download state, then writes the selected release identity.",
+    "All release DTO matches, checksums, download policy and HTTP implementation remain unchanged.",
+    "The fixture has real Foundation filesystem read/write errors and positive valid-resume preservation controls.",
+    "The unused installation-manifest profile initializer is explicitly doubled and not exercised."
+  ],
+  "status": "QUALIFIED_FOCUSED_NATIVE_COMPONENT",
+  "tasks_closed": false
+}
