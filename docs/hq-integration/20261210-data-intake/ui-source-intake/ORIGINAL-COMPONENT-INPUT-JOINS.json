@@ -1,0 +1,230 @@
+{
+  "ref": "7ae0460850744de668104ce1116e38974fd490d3",
+  "joins": [
+    {
+      "name": "palette_recents9",
+      "exact_count": 9,
+      "count": 9,
+      "files": [
+        {
+          "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/Command.swift",
+          "current_bytes": 3265,
+          "current_sha256": "6af64c0cb3b9a6899ad6f257beaa782b014ca28dc813036bb1d738ee93b1015b",
+          "original_sha256": "6af64c0cb3b9a6899ad6f257beaa782b014ca28dc813036bb1d738ee93b1015b",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/CommandShortcut.swift",
+          "current_bytes": 8352,
+          "current_sha256": "4fdccf403c5b47f24cbe1ac236c4fa42a23ea935d9fcbceb54cde713002bd959",
+          "original_sha256": "4fdccf403c5b47f24cbe1ac236c4fa42a23ea935d9fcbceb54cde713002bd959",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Recents/RecentCommands.swift",
+          "current_bytes": 4940,
+          "current_sha256": "8e8729efccafe3e4e9976d678273a1bcfc0b7f9442a4307115c13fbb793370ec",
+          "original_sha256": "8e8729efccafe3e4e9976d678273a1bcfc0b7f9442a4307115c13fbb793370ec",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteResults.swift",
+          "current_bytes": 7427,
+          "current_sha256": "e6eed3a0e583f7fa44896345e184263be92837412f2c3c438dcffb7864aa7966",
+          "original_sha256": "e6eed3a0e583f7fa44896345e184263be92837412f2c3c438dcffb7864aa7966",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteSelection.swift",
+          "current_bytes": 3809,
+          "current_sha256": "90aa8205d15691f97fcb34d8c6690589762d90c7ed27795902c41a1b09613010",
+          "original_sha256": "90aa8205d15691f97fcb34d8c6690589762d90c7ed27795902c41a1b09613010",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/FuzzyMatcher.swift",
+          "current_bytes": 8290,
+          "current_sha256": "3fd65eeb1a5f3b8d2006467d30e520646884f56721a855407162fe592d959471",
+          "original_sha256": "3fd65eeb1a5f3b8d2006467d30e520646884f56721a855407162fe592d959471",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteModifier.swift",
+          "current_bytes": 5299,
+          "current_sha256": "61e9ccc1546897d91ecc8b1d21b2a9bef367ab6231bebcf6d9a0f93f70be6533",
+          "original_sha256": "61e9ccc1546897d91ecc8b1d21b2a9bef367ab6231bebcf6d9a0f93f70be6533",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift",
+          "current_bytes": 21786,
+          "current_sha256": "b7e73ce9ea0b2a73d409924b3f88a42f06acb382186f997e7c23026ee4ee23db",
+          "original_sha256": "b7e73ce9ea0b2a73d409924b3f88a42f06acb382186f997e7c23026ee4ee23db",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/PaletteComponents.swift",
+          "current_bytes": 5595,
+          "current_sha256": "b24e9f6432ca62949a06171f7a7a52811f8555ba55832ed13fd36ec8ea0a154d",
+          "original_sha256": "b24e9f6432ca62949a06171f7a7a52811f8555ba55832ed13fd36ec8ea0a154d",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "name": "palette_unicode5",
+      "exact_count": 5,
+      "count": 5,
+      "files": [
+        {
+          "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/FuzzyMatcher.swift",
+          "current_bytes": 8290,
+          "current_sha256": "3fd65eeb1a5f3b8d2006467d30e520646884f56721a855407162fe592d959471",
+          "original_sha256": "3fd65eeb1a5f3b8d2006467d30e520646884f56721a855407162fe592d959471",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/Command.swift",
+          "current_bytes": 3265,
+          "current_sha256": "6af64c0cb3b9a6899ad6f257beaa782b014ca28dc813036bb1d738ee93b1015b",
+          "original_sha256": "6af64c0cb3b9a6899ad6f257beaa782b014ca28dc813036bb1d738ee93b1015b",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Model/CommandShortcut.swift",
+          "current_bytes": 8352,
+          "current_sha256": "4fdccf403c5b47f24cbe1ac236c4fa42a23ea935d9fcbceb54cde713002bd959",
+          "original_sha256": "4fdccf403c5b47f24cbe1ac236c4fa42a23ea935d9fcbceb54cde713002bd959",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Search/CommandPaletteResults.swift",
+          "current_bytes": 7427,
+          "current_sha256": "e6eed3a0e583f7fa44896345e184263be92837412f2c3c438dcffb7864aa7966",
+          "original_sha256": "e6eed3a0e583f7fa44896345e184263be92837412f2c3c438dcffb7864aa7966",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/PaletteComponents.swift",
+          "current_bytes": 5595,
+          "current_sha256": "b24e9f6432ca62949a06171f7a7a52811f8555ba55832ed13fd36ec8ea0a154d",
+          "original_sha256": "b24e9f6432ca62949a06171f7a7a52811f8555ba55832ed13fd36ec8ea0a154d",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "name": "workspace_order8",
+      "exact_count": 5,
+      "count": 8,
+      "files": [
+        {
+          "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+          "current_bytes": 32908,
+          "current_sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+          "original_sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+          "exact": false
+        },
+        {
+          "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+          "current_bytes": 9146,
+          "current_sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+          "original_sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+          "exact": true
+        },
+        {
+          "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+          "current_bytes": 11604,
+          "current_sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894",
+          "original_sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+          "current_bytes": 7392,
+          "current_sha256": "04ca3305a2dcc1520d17125a470167c3c48ec9dad4659e125c43e3b503d3fdfe",
+          "original_sha256": "383021f39c0ca1857768331f91de17ce7a10a8379cf7805beea52decaf537d11",
+          "exact": false
+        },
+        {
+          "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+          "current_bytes": 7731,
+          "current_sha256": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887",
+          "original_sha256": "28dffd63a56f51d83788db3ec96927d59f51f006eddca24846be0dda0dbdaa69",
+          "exact": false
+        },
+        {
+          "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspacePersistence.swift",
+          "current_bytes": 4159,
+          "current_sha256": "afbc5f229c48b3115aaddbad3e8e1280c2ea15b1e09ada0ffc318da3f62fbb76",
+          "original_sha256": "afbc5f229c48b3115aaddbad3e8e1280c2ea15b1e09ada0ffc318da3f62fbb76",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift",
+          "current_bytes": 16626,
+          "current_sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25",
+          "original_sha256": "2312adc6da96a26218e756424e5d5a363c9d8084e4dd6eba538c30093eed2f25",
+          "exact": true
+        },
+        {
+          "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceStore.swift",
+          "current_bytes": 15440,
+          "current_sha256": "6b2c24e2662f734557a11e1dfc85e27b6e3a56dd8d937366653cf1a3cf110d58",
+          "original_sha256": "6b2c24e2662f734557a11e1dfc85e27b6e3a56dd8d937366653cf1a3cf110d58",
+          "exact": true
+        }
+      ]
+    },
+    {
+      "name": "workspace_schema6",
+      "exact_count": 2,
+      "count": 6,
+      "files": [
+        {
+          "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+          "current_bytes": 32908,
+          "current_sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+          "original_sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+          "exact": false
+        },
+        {
+          "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+          "current_bytes": 9146,
+          "current_sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+          "original_sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+          "exact": true
+        },
+        {
+          "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+          "current_bytes": 11604,
+          "current_sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894",
+          "original_sha256": "9b9e41a72da6a911b266aeeee0d4050dfeb209434810210d08ab3b84556f1fcd",
+          "exact": false
+        },
+        {
+          "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+          "current_bytes": 7392,
+          "current_sha256": "04ca3305a2dcc1520d17125a470167c3c48ec9dad4659e125c43e3b503d3fdfe",
+          "original_sha256": "383021f39c0ca1857768331f91de17ce7a10a8379cf7805beea52decaf537d11",
+          "exact": false
+        },
+        {
+          "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+          "current_bytes": 7731,
+          "current_sha256": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887",
+          "original_sha256": "28dffd63a56f51d83788db3ec96927d59f51f006eddca24846be0dda0dbdaa69",
+          "exact": false
+        },
+        {
+          "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspacePersistence.swift",
+          "current_bytes": 4159,
+          "current_sha256": "afbc5f229c48b3115aaddbad3e8e1280c2ea15b1e09ada0ffc318da3f62fbb76",
+          "original_sha256": "afbc5f229c48b3115aaddbad3e8e1280c2ea15b1e09ada0ffc318da3f62fbb76",
+          "exact": true
+        }
+      ]
+    }
+  ],
+  "not_run": "No compiler/runtime/Native/UI executed in this intake audit"
+}

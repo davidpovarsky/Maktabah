@@ -1,0 +1,151 @@
+{
+  "observed_at": "2026-12-10T16:23:43.833890+00:00",
+  "current_ref": "7ae0460850744de668104ce1116e38974fd490d3",
+  "comparisons": [
+    {
+      "path": "Source/ChavrusaText/Dependencies/CommandPalette/Sources/CommandPalette/Views/CommandPaletteView.swift",
+      "accepted_ref": "ecb5a368e69ae7d94a01a84007997ca627b81144",
+      "current_returncode": 0,
+      "accepted_returncode": 0,
+      "current_bytes": 21786,
+      "accepted_bytes": 21786,
+      "current_sha256": "b7e73ce9ea0b2a73d409924b3f88a42f06acb382186f997e7c23026ee4ee23db",
+      "accepted_sha256": "b7e73ce9ea0b2a73d409924b3f88a42f06acb382186f997e7c23026ee4ee23db",
+      "whole_file_exact": true,
+      "accepted_error": null
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceStore.swift",
+      "accepted_ref": "0df187b03e5ff68ff499122a6b9d0ba16943e67a",
+      "current_returncode": 0,
+      "accepted_returncode": 0,
+      "current_bytes": 15440,
+      "accepted_bytes": 15440,
+      "current_sha256": "6b2c24e2662f734557a11e1dfc85e27b6e3a56dd8d937366653cf1a3cf110d58",
+      "accepted_sha256": "6b2c24e2662f734557a11e1dfc85e27b6e3a56dd8d937366653cf1a3cf110d58",
+      "whole_file_exact": true,
+      "accepted_error": null
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspacePersistence.swift",
+      "accepted_ref": "81dbb63dafda1f9176976dc1c457d9b6e3199c85",
+      "current_returncode": 0,
+      "accepted_returncode": 0,
+      "current_bytes": 4159,
+      "accepted_bytes": 4159,
+      "current_sha256": "afbc5f229c48b3115aaddbad3e8e1280c2ea15b1e09ada0ffc318da3f62fbb76",
+      "accepted_sha256": "afbc5f229c48b3115aaddbad3e8e1280c2ea15b1e09ada0ffc318da3f62fbb76",
+      "whole_file_exact": true,
+      "accepted_error": null
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/UI/DocumentTabsHost.swift",
+      "accepted_ref": "aa99ce108617fb47c1a8eef67f2d09d4480bbd2c",
+      "current_returncode": 0,
+      "accepted_returncode": 128,
+      "current_bytes": 4675,
+      "accepted_bytes": 0,
+      "current_sha256": "2443688dd883496e8103e63aad1e12aea0f8a2c51ed84078a173d48e5d9eec3b",
+      "accepted_sha256": null,
+      "whole_file_exact": false,
+      "accepted_error": "warning: lazy fetching disabled; some objects may not be available\nfatal: path 'Source/ChavrusaText/StudyWorkspace/UI/DocumentTabsHost.swift' does not exist in 'aa99ce108617fb47c1a8eef67f2d09d4480bbd2c'\n"
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabsBarViewController.swift",
+      "accepted_ref": "aa99ce108617fb47c1a8eef67f2d09d4480bbd2c",
+      "current_returncode": 0,
+      "accepted_returncode": 128,
+      "current_bytes": 35521,
+      "accepted_bytes": 0,
+      "current_sha256": "7eed999ac28819b586d06e13b143d7192bc596fbe803217c04fdd75e50d136c6",
+      "accepted_sha256": null,
+      "whole_file_exact": false,
+      "accepted_error": "warning: lazy fetching disabled; some objects may not be available\nfatal: path 'Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabsBarViewController.swift' does not exist in 'aa99ce108617fb47c1a8eef67f2d09d4480bbd2c'\n"
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabsBarCell.swift",
+      "accepted_ref": "aa99ce108617fb47c1a8eef67f2d09d4480bbd2c",
+      "current_returncode": 0,
+      "accepted_returncode": 128,
+      "current_bytes": 20411,
+      "accepted_bytes": 0,
+      "current_sha256": "40e8dd084ac1ad52dac99f1a3b702354d695336073b2ff2281d3245caa0799b6",
+      "accepted_sha256": null,
+      "whole_file_exact": false,
+      "accepted_error": "warning: lazy fetching disabled; some objects may not be available\nfatal: path 'Source/ChavrusaText/StudyWorkspace/UI/DuckDuckGoTabsPort/TabsBarCell.swift' does not exist in 'aa99ce108617fb47c1a8eef67f2d09d4480bbd2c'\n"
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/ReaderNavigationDisplayPolicy.swift",
+      "accepted_ref": "60cc8583e301e6d58da3bfcd3ee593a88b4b2b1a",
+      "current_returncode": 0,
+      "accepted_returncode": 0,
+      "current_bytes": 5029,
+      "accepted_bytes": 5029,
+      "current_sha256": "7b03ca345a7527bdb8a32604136a8f88fdbe7fcc82d503557122ea527551c640",
+      "accepted_sha256": "7b03ca345a7527bdb8a32604136a8f88fdbe7fcc82d503557122ea527551c640",
+      "whole_file_exact": true,
+      "accepted_error": null
+    },
+    {
+      "path": "Source/Features/Search/iOS/SearchComponents.swift",
+      "accepted_ref": "3086d10ddfd24edad470535495fc101284a0b38c",
+      "current_returncode": 0,
+      "accepted_returncode": 128,
+      "current_bytes": 37388,
+      "accepted_bytes": 0,
+      "current_sha256": "85620f580f9370645008a1d495c9bcd0cfe43a7f21070c0809f3420e47fc4a35",
+      "accepted_sha256": null,
+      "whole_file_exact": false,
+      "accepted_error": "warning: lazy fetching disabled; some objects may not be available\nfatal: could not fetch 8e18d27ce9395acd700da328574f6a70cc842d80 from promisor remote\n"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/Toolbar/iOSBookSearchView.swift",
+      "accepted_ref": "3086d10ddfd24edad470535495fc101284a0b38c",
+      "current_returncode": 0,
+      "accepted_returncode": 128,
+      "current_bytes": 6004,
+      "accepted_bytes": 0,
+      "current_sha256": "580ee709da51687a8f8bf6bf44c25db594784985b3e2bb3a3eaeb7367982ab90",
+      "accepted_sha256": null,
+      "whole_file_exact": false,
+      "accepted_error": "warning: lazy fetching disabled; some objects may not be available\nfatal: could not fetch e934ec3df44fe008d9d4eee42ce8474b88208c60 from promisor remote\n"
+    },
+    {
+      "path": "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift",
+      "accepted_ref": "93f9e290e5d22968549a80ea7a78b0fd20ebcc0a",
+      "current_returncode": 0,
+      "accepted_returncode": 128,
+      "current_bytes": 52589,
+      "accepted_bytes": 0,
+      "current_sha256": "f606e0687c9d7a26d4d982bfc80be2ca4bb5801c821eab610283954682c5a6e2",
+      "accepted_sha256": null,
+      "whole_file_exact": false,
+      "accepted_error": "fatal: path 'Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift' does not exist in '93f9e290e5d22968549a80ea7a78b0fd20ebcc0a'\n"
+    },
+    {
+      "path": "Source/Localizable.xcstrings",
+      "accepted_ref": "3612f66ea008ad3d501f3a5b4e528492b99a9913",
+      "current_returncode": 0,
+      "accepted_returncode": 0,
+      "current_bytes": 429774,
+      "accepted_bytes": 429774,
+      "current_sha256": "c2d60447237306440274314406c9299af5ff7ce7754f182804169d2ea3e42853",
+      "accepted_sha256": "c2d60447237306440274314406c9299af5ff7ce7754f182804169d2ea3e42853",
+      "whole_file_exact": true,
+      "accepted_error": null
+    },
+    {
+      "path": "Source/UI/iOS/Views/iPadLayout.swift",
+      "accepted_ref": "455e5afa4d221c810bb0a4e1fde1a208f3a16b7d",
+      "current_returncode": 128,
+      "accepted_returncode": 128,
+      "current_bytes": 0,
+      "accepted_bytes": 0,
+      "current_sha256": null,
+      "accepted_sha256": null,
+      "whole_file_exact": false,
+      "accepted_error": "warning: lazy fetching disabled; some objects may not be available\nfatal: could not fetch a962cb7c9ec3ac0a55bde7185086cc997e539c49 from promisor remote\n"
+    }
+  ],
+  "scope": "Read-only accepted source intake; no compile or UI execution."
+}
