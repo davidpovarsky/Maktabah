@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "status": "PREPARATION_ONLY_FULL_GATE_NOT_RUN",
+  "source": {
+    "source": "f2d19c93442d5f5eceae1a8c015d5d9524265ed3",
+    "files": [
+      {
+        "path": "Tests/HQ/library/full-production/FullProductionPublicationAcceptance.swift.in",
+        "bytes": 20559,
+        "sha256": "0161085e38ed23008377b9ee180108cb6a08c0d826dd27ba7878a4f79b3bbf7c",
+        "relevant": [
+          {
+            "line": 116,
+            "text": "        try fm.copyItem(at: originalDB, to: preparedDB)"
+          },
+          {
+            "line": 128,
+            "text": "        try fm.copyItem(at: source.appendingPathComponent(\"lexical.db\"), to: lexical)"
+          },
+          {
+            "line": 149,
+            "text": "            expanded += try OtzariaZstdStreamExtractor().extractPart("
+          },
+          {
+            "line": 201,
+            "text": "        let rollbackDB = storage.uniqueStagingDatabaseURL()"
+          },
+          {
+            "line": 202,
+            "text": "        let rollbackIndex = indexStorage.root.appendingPathComponent("
+          },
+          {
+            "line": 205,
+            "text": "        try fm.copyItem(at: storage.finalDatabaseURL, to: rollbackDB)"
+          },
+          {
+            "line": 206,
+            "text": "        try fm.copyItem(at: indexStorage.finalIndex, to: rollbackIndex)"
+          },
+          {
+            "line": 208,
+            "text": "            profileID: production, profileVersion: 1, database: rollbackDB, databaseManifest: beforeDBData,"
+          },
+          {
+            "line": 209,
+            "text": "            index: rollbackIndex, indexManifest: beforeIndexData, sourceAssetSHA256: sourceHash,"
+          }
+        ]
+      },
+      {
+        "path": "Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift",
+        "bytes": 12883,
+        "sha256": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71",
+        "identity_header": "import Foundation\n\nenum OtzariaCorpusInstallationMode: Sendable {\n    case databaseOnly\n    case databaseAndZayit\n}\n\nstruct OtzariaPreparedCorpusGeneration: Sendable {\n    let previous: OtzariaCorpusGenerationInstaller.PreviousGeneration\n    let index: ZayitPreparedCorpusIndex\n}\n\n/// A local observation of an original immutable installation member. Full\n/// checksums are computed by the existing Zayit helper, then this observation is\n/// rechecked under the original writer locks; it is never a content checksum.\nstruct OtzariaCorpusFileIdentity: Equatable, Sendable {\n    let device: UInt64\n    let inode: UInt64\n    let bytes: UInt64\n    let modified: Date\n    let type: String\n\n    init(_ url: URL) throws {\n        let attributes = try FileManager.default.attributesOfItem(atPath: url.path)\n        guard let type = attributes[.type] as? FileAttributeType,\n              type == .typeRegular || type == .typeDirectory,\n              let device = attributes[.systemNumber] as? NSNumber,\n              let inode = attributes[.systemFileNumber] as? NSNumber,\n              let bytes = attributes[.size] as? NSNumber,\n              let modified = attributes[.modificationDate] as? Date else {\n            throw ITorahSharedContainerError.invalidDataset(\"An original corpus member cannot be identified.\")\n        }\n        self.device = device.uint64Value\n        self.inode = inode.uint64Value\n        self.bytes = bytes.uint64Value\n        self.modified = modified\n        self.type = type.rawValue\n    }\n}\n\n/// Composition of the ORIGINAL database and Zayit installers. No transfer,\n/// SQLite, query, index, or native activation engine is implemented here.\nenum OtzariaCorpusGenerationInstaller: Sendable {\n    struct PreviousGeneration: Sendable {\n        let profileID: String\n        let files: [URL: OtzariaCorpusFileIdentity]\n        let absent: [URL]\n        let manifests: [URL: Data]\n\n        func validate() throws {\n            guard profileID == OtzariaDataProfileRegistry.activeProfileID else { throw CancellationError() }\n            for (url, identity) in files {\n                if try OtzariaCorpusFileIdentity(url) != identity {\n                    throw ITorahSharedContainerError.invalidDataset(\"The installed corpus changed during preparation.\")\n                }\n            }\n            for url in absent where FileManager.default.fileExists(atPath: url.path) {\n                throw ITorahSharedContainerError.invalidDataset(\"The installed corpus changed during preparation.\")\n            }\n            for (url, bytes) in manifests {\n                if try Self.manifestBytes(url) != bytes {\n                    throw ITorahSharedContainerError.invalidDataset(\"The installed corpus identity changed during preparation.\")\n                }\n            }\n        }\n\n        private static func manifestBytes(_ url: URL) throws -> Data {\n            try OtzariaCorpusGenerationInstaller.manifestBytes(url)\n        }\n    }\n\n    /// This route is an explicit update of a selected managed production DB.\n    /// Original standalone/first installation and external selections retain\n    /// their original path. No search failure can force a DB-only redownload.\n    static func capturePrevious(storage: OtzariaDatabaseStorage) throws -> PreviousGeneration {\n        try ITorahSharedContainer.requireNoCorpusGenerationTransaction(profileID: storage.profileID)\n        guard !FileManager.default.fileExists(atPath: storage.pendingInstallationManifestURL.path) else {\n            throw ITorahSharedContainerError.invalidDataset(\"The original database installation must finish recovery first.\")\n        }\n        let index = try ZayitSearchArtifactStorage()\n        guard storage.profileID == OtzariaDataProfileRegistry.productionID,\n              index.profileID == storage.profileID else { throw CancellationError() }\n        let urls = [storage.finalDatabaseURL, storage.installationManifestURL,\n                    index.finalIndex, index.installedManifest, lexicalURL]\n        var files: [URL: OtzariaCorpusFileIdentity] = [:]"
+      }
+    ]
+  },
+  "probe": {
+    "started_at": 1796923768.9490292,
+    "scope": "Tiny owned filesystem capacity/identity probe only; not the original corpus publication gate, no build or app execution",
+    "files": {
+      "source-initial": {
+        "path": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/source.bin",
+        "bytes": 1048576,
+        "device": 16777232,
+        "inode": 144028325,
+        "nlink": 1,
+        "blocks": 2048,
+        "sha256": "631b84027d6b9e52b539c4e8373622d23032dfadc64d60af87339c9037e4f769"
+      },
+      "clone-initial": {
+        "path": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/clonefile.bin",
+        "bytes": 1048576,
+        "device": 16777232,
+        "inode": 144028326,
+        "nlink": 1,
+        "blocks": 2048,
+        "sha256": "631b84027d6b9e52b539c4e8373622d23032dfadc64d60af87339c9037e4f769"
+      },
+      "foundation-initial": {
+        "path": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/foundation-copy.bin",
+        "bytes": 1048576,
+        "device": 16777232,
+        "inode": 144028328,
+        "nlink": 1,
+        "blocks": 2048,
+        "sha256": "631b84027d6b9e52b539c4e8373622d23032dfadc64d60af87339c9037e4f769"
+      },
+      "directory-original": {
+        "path": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/index-original/nested/index.bin",
+        "bytes": 65536,
+        "device": 16777232,
+        "inode": 144028335,
+        "nlink": 1,
+        "blocks": 128,
+        "sha256": "9ce267663a0fed025ba2eb83802c945c939a7d30e2bac57437cee708196d0307"
+      },
+      "directory-copy": {
+        "path": "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/index-copy/nested/index.bin",
+        "bytes": 65536,
+        "device": 16777232,
+        "inode": 144028339,
+        "nlink": 1,
+        "blocks": 128,
+        "sha256": "9ce267663a0fed025ba2eb83802c945c939a7d30e2bac57437cee708196d0307"
+      }
+    },
+    "checks": {
+      "three_distinct_inodes": true,
+      "same_apfs_device": true,
+      "not_hardlinks": true,
+      "original_bytes_equal": true,
+      "clone_write_leaves_other_files": true,
+      "foundation_write_leaves_source": true,
+      "source_write_leaves_both_copies": true,
+      "directory_distinct_inodes": true,
+      "directory_equal_bytes": true,
+      "directory_not_hardlinks": true,
+      "directory_write_isolation": true
+    },
+    "commands": [
+      {
+        "argv": [
+          "/usr/bin/osascript",
+          "-l",
+          "JavaScript",
+          "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/foundation-copy.js",
+          "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/source.bin",
+          "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/foundation-copy.bin"
+        ],
+        "rc": 0
+      },
+      {
+        "argv": [
+          "/usr/bin/osascript",
+          "-l",
+          "JavaScript",
+          "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/foundation-copy.js",
+          "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/index-original",
+          "/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe02/index-copy"
+        ],
+        "rc": 0
+      }
+    ],
+    "filesystem": {
+      "FilesystemType": "apfs",
+      "FilesystemName": "APFS",
+      "DeviceIdentifier": "disk3s5",
+      "VolumeUUID": "982D5271-FA16-4D1E-8A26-325FA94B495E",
+      "MountPoint": "/System/Volumes/Data",
+      "APFSContainerFree": 14679162880,
+      "VolumeFreeSpace": null
+    },
+    "clonefile_returncode": 0,
+    "clonefile_errno": 0,
+    "final_free_bytes": 14677966848,
+    "owned_logical_bytes": 3282001,
+    "status": "PASS_FILESYSTEM_ONLY",
+    "finished_at": 1796923769.270263
+  },
+  "first_setup_failure": {
+    "output": "Traceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_e804fbd32c2348818f284f3a6fb36c6a/script.py\", line 6, in <module>\n    p=subprocess.run(['/usr/sbin/diskutil','info','-plist',str(w)],capture_output=True,timeout=8);(w/'diskutil.stdout.plist').write_bytes(p.stdout);(w/'diskutil.stderr').write_bytes(p.stderr);p.check_returncode();disk=plistlib.loads(p.stdout);receipt['filesystem']={k:disk.get(k) for k in ['FilesystemType','FilesystemName','DeviceIdentifier','VolumeUUID','MountPoint','APFSContainerFree','VolumeFreeSpace']};assert disk.get('FilesystemType')=='apfs',disk.get('FilesystemType')\n  File \"/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/subprocess.py\", line 460, in check_returncode\n    raise CalledProcessError(self.returncode, self.args, self.stdout,\nsubprocess.CalledProcessError: Command '['/usr/sbin/diskutil', 'info', '-plist', '/Users/m1/builds/otz-backend-selection-04cf8e1a-custody/apfs-capacity-probe']' returned non-zero exit status 1.",
+    "returncode": 1,
+    "command": [
+      "python3",
+      "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_e804fbd32c2348818f284f3a6fb36c6a/script.py"
+    ]
+  },
+  "raw_probe_custody_commit": "fcb8eee2a4805a5ad4a9c82cffdbb42846396e7a",
+  "raw_probe_docs": "docs/hq-integration/20261210-backend-session-selection/custody-mac1-20261210",
+  "publication_gate_changed": false,
+  "large_copies_started": false,
+  "baseline_known_bytes": {
+    "database": 4623663104,
+    "zayit_index": 4134469052,
+    "lexical": 57122816,
+    "sum": 8815254972
+  },
+  "formula": "D + I + L + P + metadata / copy-on-write growth + separately reserved free headroom; P is exact closed compressed package bytes, still unknown. Corrected index size must replace baseline I.",
+  "last_observed_available": 14677966848,
+  "illustrative_reserve": 2147483648,
+  "max_P_before_additional_metadata_at_that_observation": 3715228228,
+  "is_current_capacity_reservation": false,
+  "primary_sources": [
+    "https://developer.apple.com/documentation/foundation/about-apple-file-system",
+    "https://github.com/apple-oss-distributions/xnu/blob/main/bsd/man/man2/clonefile.2"
+  ],
+  "boundaries": [
+    "Only tiny synthetic file/directory copies executed on actual APFS Mac1.",
+    "Direct clonefile and Foundation copyItem have distinct inodes; original files and copies were modified independently in the probe.",
+    "Probe stat_blocks is not exclusive allocation; no exact physical-allocation claim from st_blocks or globally changing free space.",
+    "Original full same-generation pair publication, rollback, child-process fences and admission still require actual corrected artifacts and original Darwin execution.",
+    "No hardlinks, no substitute corpus, no weakening of original identity checks or resource admission.",
+    "Preserve separate corrected-index acceptance from the known-defective baseline package."
+  ]
+}

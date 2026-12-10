@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "source": "f2d19c93442d5f5eceae1a8c015d5d9524265ed3",
+  "scope": "Read-only current-source intake; zero new compiler or test executions. Original broad BATCH product and native gates stay open.",
+  "apple_foundation55": {
+    "source": "f2d19c93442d5f5eceae1a8c015d5d9524265ed3",
+    "scope": "Read-only exact source join to retained Apple Foundation55; no test/compiler execution",
+    "inputs": [
+      {
+        "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+        "returncode": 0,
+        "expected": {
+          "bytes": 32908,
+          "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+          "gitBlobExact": true
+        },
+        "bytes": 32908,
+        "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+        "exact": true
+      },
+      {
+        "path": "Source/LibraryBackend/LibraryPresentationPolicy+Display.swift",
+        "returncode": 0,
+        "expected": {
+          "bytes": 2067,
+          "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+          "gitBlobExact": true
+        },
+        "bytes": 2067,
+        "sha256": "2c1fb6af7a1d28add6249bde17b52695ef138fd65860f320814ed6cc638b5384",
+        "exact": true
+      },
+      {
+        "path": "Source/Sefaria/Domain/SefariaModels.swift",
+        "returncode": 0,
+        "expected": {
+          "bytes": 15510,
+          "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+          "gitBlobExact": true
+        },
+        "bytes": 15510,
+        "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+        "exact": true
+      },
+      {
+        "path": "Source/Sefaria/Domain/SefariaNavigationParser.swift",
+        "returncode": 0,
+        "expected": {
+          "bytes": 34785,
+          "sha256": "c867b7384455f87e5bddec526f0f1c5bc9af4f7ec73707260df6de6c311e8a5f",
+          "gitBlobExact": true
+        },
+        "bytes": 34785,
+        "sha256": "c867b7384455f87e5bddec526f0f1c5bc9af4f7ec73707260df6de6c311e8a5f",
+        "exact": true
+      },
+      {
+        "path": "Source/Sefaria/Network/SefariaDTOs.swift",
+        "returncode": 0,
+        "expected": {
+          "bytes": 28563,
+          "sha256": "56681f88a450d000adc56ed08db4a791e7d6efd898f277cd50c247e6885aa7f0",
+          "gitBlobExact": true
+        },
+        "bytes": 28563,
+        "sha256": "56681f88a450d000adc56ed08db4a791e7d6efd898f277cd50c247e6885aa7f0",
+        "exact": true
+      },
+      {
+        "path": "Source/ChavrusaText/Localization/ChavrusaTextLocalizationResolver.swift",
+        "returncode": 0,
+        "expected": {
+          "bytes": 5433,
+          "sha256": "929cbb3052f7ef57b9ef3d2d8827f2ef5fbb8e43c81449d4210a001cf2808a17",
+          "gitBlobExact": true
+        },
+        "bytes": 5433,
+        "sha256": "929cbb3052f7ef57b9ef3d2d8827f2ef5fbb8e43c81449d4210a001cf2808a17",
+        "exact": true
+      },
+      {
+        "path": "Source/ChavrusaText/Localization/TalmudHebrewAddressFormatter.swift",
+        "returncode": 0,
+        "expected": {
+          "bytes": 2831,
+          "sha256": "8fbe763b1c4393c67c14a5b1887ac29b5531315940b5f8f6b619650647628ec2",
+          "gitBlobExact": true
+        },
+        "bytes": 2831,
+        "sha256": "8fbe763b1c4393c67c14a5b1887ac29b5531315940b5f8f6b619650647628ec2",
+        "exact": true
+      },
+      {
+        "path": "Source/Sefaria/Network/SefariaHTTPClient.swift",
+        "returncode": 0,
+        "expected": {
+          "bytes": 18702,
+          "sha256": "7e064e33a19f032e2175c0d4658f97c23e0fd70d77bc1eabe9e535e7b3aabefd",
+          "gitBlobExact": true
+        },
+        "bytes": 18702,
+        "sha256": "7e064e33a19f032e2175c0d4658f97c23e0fd70d77bc1eabe9e535e7b3aabefd",
+        "exact": true
+      },
+      {
+        "path": "Tests/HQ/sefaria-mobile-navigation/TOCTransportAcceptanceAppendix.swift",
+        "returncode": 0,
+        "expected": {
+          "bytes": 14167,
+          "sha256": "6e3533132d0d643875d42f3f7af54380475450a190996bb261c3ca245d06977e",
+          "gitBlobExact": true
+        },
+        "bytes": 14167,
+        "sha256": "6e3533132d0d643875d42f3f7af54380475450a190996bb261c3ca245d06977e",
+        "exact": true
+      },
+      {
+        "path": "tools/hq-sefaria-toc-transport.py",
+        "returncode": 0,
+        "expected": {
+          "bytes": 8768,
+          "sha256": "451bd2ea7e1722ec34cec24447da40fa8b54f964885c96def2e8a26ec216fcbd",
+          "gitBlobExact": true
+        },
+        "bytes": 8768,
+        "sha256": "451bd2ea7e1722ec34cec24447da40fa8b54f964885c96def2e8a26ec216fcbd",
+        "exact": true
+      },
+      {
+        "path": "tools/hq-sefaria-navigation-language.py",
+        "returncode": 0,
+        "expected": {
+          "bytes": 12770,
+          "sha256": "040f7c495014990c226b04a35c1b039622dc2f49bb60b86b18314f8985900fba",
+          "gitBlobExact": true
+        },
+        "bytes": 12770,
+        "sha256": "040f7c495014990c226b04a35c1b039622dc2f49bb60b86b18314f8985900fba",
+        "exact": true
+      },
+      {
+        "path": "Scripts/CI/sefaria-toc-apple55.py",
+        "returncode": 0,
+        "expected": {
+          "bytes": 14675,
+          "sha256": "682fa506c34af463844327850c5df0119b4c0c8fab0249527949b424809e465f",
+          "gitBlobExact": true
+        },
+        "bytes": 14675,
+        "sha256": "682fa506c34af463844327850c5df0119b4c0c8fab0249527949b424809e465f",
+        "exact": true
+      },
+      {
+        "path": "Scripts/CI/runtime27_interruption.py",
+        "returncode": 0,
+        "expected": {
+          "bytes": 7650,
+          "sha256": "4f41dfe0175d4da2983cf4c9df1e126e63eb00d3418dcf89149de81b350e488c",
+          "gitBlobExact": true
+        },
+        "bytes": 7650,
+        "sha256": "4f41dfe0175d4da2983cf4c9df1e126e63eb00d3418dcf89149de81b350e488c",
+        "exact": true
+      }
+    ],
+    "exact": 13,
+    "total": 13,
+    "at": 1796924205.6604724
+  },
+  "original_apple55_reuse_receipt": {
+    "schemaVersion": 1,
+    "status": "REUSED_VERIFIED_APPLE_FOUNDATION_55_PASS",
+    "checkout_sha": "f816fcd7f1b6ed2c49393f91cc458998364d886c",
+    "startedAt": "2026-12-08T19:21:03.779167+00:00",
+    "scope": "Reused original Apple Foundation55; exact 13-input closure only",
+    "historical_source": "f816fcd7f1b6ed2c49393f91cc458998364d886c",
+    "historical_run": null,
+    "historical_run_url": null,
+    "historical_evidence_commit": null,
+    "historical_manifest_sha256": null,
+    "historical_artifact_sha256": "c2ac6c8c5c030403aa79e08b489b9f494da0991548b40af2008ec7becb91795a",
+    "executed": 0,
+    "passed": 0,
+    "new_swift_compiles": 0,
+    "new_test_executions": 0,
+    "native": "NOT_RUN",
+    "iPadSDK": "NOT_RUN",
+    "realNetwork": "NOT_RUN",
+    "embeddedHermes": "NOT_RUN",
+    "physicalOffline": "NOT_RUN",
+    "execution_authority": "Scaleway Xcode 27 Apple Foundation run",
+    "verified_historical_cases": 55,
+    "exact_source_inputs": 13,
+    "inputHashesUnchanged": true,
+    "finishedAt": "2026-12-08T19:21:04.399237+00:00"
+  },
+  "original_evidence_commit": "f343bf8fd9b7d5474cf4cbbb25ee633ed076f9d3",
+  "original_reuse_predicates_reexecuted": false,
+  "toc": {
+    "files": {
+      "toc-observer-old": {
+        "sha": "dbf15ba68287a4139a945ed9365c7772b78baea1",
+        "characters": 15525
+      },
+      "toc-observer-current": {
+        "sha": "dbf15ba68287a4139a945ed9365c7772b78baea1",
+        "characters": 15525
+      },
+      "toc-recovery-old": {
+        "sha": "93b4327a1b8cf22c65e369aac866894ec4678d33",
+        "characters": 14469
+      },
+      "toc-recovery-current": {
+        "sha": "a91836e8203b2eee32979408cedf6489aa9edccf",
+        "characters": 18136
+      }
+    },
+    "observerWholeFileExact": true,
+    "recovery": {
+      "oldBlob": "93b4327a1b8cf22c65e369aac866894ec4678d33",
+      "currentBlob": "a91836e8203b2eee32979408cedf6489aa9edccf",
+      "methodEqual": true,
+      "method": "    func selectStructure(id: String) {\n        guard selectedStructureID != id,\n              let structure = navigationStructures.first(where: { $0.id == id }) else { return }\n        func convert(_ item: LibraryTOCNode, level: Int) throws -> TOCNode {\n            let id = try LegacyIdentityRegistry.shared.id(for: item.locator)\n            let node = TOCNode(backendTitle: item.title, level: level, sub: 0, id: id)\n            node.backendLocator = item.locator\n            node.children = try item.children.map { try convert($0, level: level + 1) }\n            return node\n        }\n        let tree: [TOCNode]\n        do { tree = try structure.nodes.map { try convert($0, level: 1) } }\n        catch {\n            loadFailure = .backend; loadingStatus = .failed(.backend)\n            Logger.reader.error(\"Failed to select TOC: \\(error.localizedDescription, privacy: .public)\")\n            return\n        }\n        selectedStructureID = id\n        tocNodes = tree\n        let allNodes = Self.flattenNodes(tree)\n        tocRanges = allNodes.map { TOCRange(start: $0.id, end: $0.id, node: $0) }\n        nodeIdCache = Self.buildNodeIdCache(allNodes)\n        let items = flatNavigationItems(for: id)\n        loadFailure = nil\n        loadingStatus = .loaded\n        onStructureChanged?(items)\n    }\n\n",
+      "method_sha256": "c520c7ebd04a0527a606952195099efba0c265e8092a560bf71343b0e40c6841"
+    }
+  },
+  "backend_scoped_preflight": {
+    "source": "f2d19c93442d5f5eceae1a8c015d5d9524265ed3",
+    "path": "Source/LibraryBackend/BackendCoordinator.swift",
+    "sha256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919",
+    "bytes": 40192,
+    "scoped_preflight": "        } catch {\n            lastTransitionErrorMessage = error.localizedDescription\n            return false\n        }\n    }\n\n    /// Throwing variant for callers that require explicit error reporting.\n    func commitChecked(_ backendID: BackendID) throws {\n        try performTwoPhaseSwitch(to: backendID)\n    }\n\n    /// Async variants for preflight with catalog resolution or async loading.\n    @discardableResult\n    func commitAsync(_ backendID: BackendID) async -> Bool {\n        lastTransitionErrorMessage = nil\n        do {\n            try await commitCheckedAsync(backendID)\n            lastTransitionErrorMessage = nil\n            return true\n        } catch {\n            lastTransitionErrorMessage = error.localizedDescription\n            return false\n        }\n    }\n\n    func commitCheckedAsync(_ backendID: BackendID,\n                            beforeCommit: () throws -> Void = {},\n                            publish: () -> Void = {}) async throws {\n        guard !isTransitioning else { throw BackendTransitionError.transitionSuperseded }\n        let expectedGeneration = generation\n        let expectedBackend = activeBackendID\n        func commit() async throws {\n            guard generation == expectedGeneration, activeBackendID == expectedBackend else {\n                throw BackendTransitionError.transitionSuperseded\n            }\n            if let snapshots = activeSessionSnapshots {\n                try await snapshots.withSnapshotRollback {\n                    try await performTwoPhaseSwitchAsync(to: backendID, beforeCommit: beforeCommit, publish: publish)\n                }\n            } else {\n                try await performTwoPhaseSwitchAsync(to: backendID, beforeCommit: beforeCommit, publish: publish)\n            }\n        }\n        #if canImport(UIKit) && !MAKTABAH_EXTENSION\n        let resolver = ChavrusaTextTargetBackendBookResolver.shared\n        if backendID != .otzaria, !resolver.hasPreparedCatalog(for: backendID) {\n            try await resolver.withTargetCatalog(in: backendID) { try await commit() }\n            return\n        }\n        #endif\n        try await commit()\n    }",
+    "async_transaction": "        }\n    }\n\n    private func performTwoPhaseSwitchAsync(to targetBackend: BackendID,\n                                          beforeCommit: () throws -> Void = {},\n                                          publish: () -> Void = {}) async throws {\n        guard !isTransitioning else {\n            throw BackendTransitionError.transitionSuperseded\n        }\n        let wasCommitted = committedBackendID == targetBackend\n        guard !wasCommitted || targetBackend != activeBackendID else {\n            try performCommittedBackendPublication(beforeCommit: beforeCommit, publish: publish)\n            return\n        }\n\n        // Validate target backend canonicality\n        guard targetBackend == .otzaria || targetBackend == .sefaria || targetBackend == .sefariaEmbedded else {\n            throw BackendTransitionError.invalidTargetBackend(targetBackend.rawValue)\n        }\n\n        // Validate registration if backends are registered\n        if !registrations.isEmpty && registrations[targetBackend] == nil {\n            throw BackendTransitionError.capabilityUnavailable(targetBackend)\n        }\n\n        let currentBackend = activeBackendID\n        activeTransitionToken &+= 1\n        let thisToken = activeTransitionToken\n        transitionPhase = .preparing(from: currentBackend, to: targetBackend, token: thisToken)\n\n        // Clean up dead participants\n        switchParticipants.removeAll(where: { $0.value == nil })\n        let activeParticipants = switchParticipants.compactMap { $0.value }\n\n        // PHASE 1: ASYNC PREPARE (Preflight and stage while currentBackend is STILL ACTIVE)\n        var preparedTransitions: [ObjectIdentifier: PreparedBackendTransition?] = [:]\n        do {\n            for participant in activeParticipants {\n                let transition = try await participant.prepareTransitionAsync(from: currentBackend, to: targetBackend, token: thisToken)\n                preparedTransitions[ObjectIdentifier(participant)] = transition\n            }\n            try Task.checkCancellation()\n            guard thisToken == activeTransitionToken else { throw BackendTransitionError.transitionSuperseded }\n            // Last throwing step. Persistent group selection must succeed before\n            // backend/defaults/session publication; failures abort all participants.\n            try activeSessionSnapshots?.flushStagedSnapshots()\n            try beforeCommit()\n        } catch {\n            for participant in activeParticipants {\n                participant.abortTransition(from: currentBackend, to: targetBackend, error: error)\n            }\n            transitionPhase = .failed(error: error.localizedDescription)\n            // FAIL-CLOSED: defaults, activeBackendID, generation, cancellations remain UNTOUCHED!\n            throw error\n        }\n\n        // Check if transition was superseded while preparing\n        guard thisToken == activeTransitionToken else {\n            let staleError = BackendTransitionError.transitionSuperseded\n            for participant in activeParticipants {\n                participant.abortTransition(from: currentBackend, to: targetBackend, error: staleError)\n            }\n            transitionPhase = .failed(error: staleError.localizedDescription)\n            throw staleError\n        }\n\n        // PHASE 2: ATOMIC COORDINATOR COMMIT\n        let oldRegistrations = registrations.values\n        pendingBackendID = nil\n        defaults.set(targetBackend.rawValue, forKey: Self.selectionDefaultsKey)\n        inFlightCancellations.values.forEach { $0() }\n        inFlightCancellations.removeAll()\n        generation &+= 1\n        activeBackendID = targetBackend\n        transitionPhase = .idle\n\n        Task {\n            for registration in oldRegistrations {\n                await registration.invalidateTransientState()\n            }\n        }\n\n        // PHASE 3: NON-THROWING PARTICIPANT PUBLICATION (New activeBackendID is active)\n        for participant in activeParticipants {"
+  },
+  "task_statuses": [
+    {
+      "id": "1219850124442105",
+      "status": "OPEN",
+      "remaining": "Whole natural section plus exact focus through all real Sefaria provider/search/history/tab routes; real highlighted text and app UI acceptance. Root Reader lane owns current integration."
+    },
+    {
+      "id": "1219850068707719",
+      "status": "OPEN",
+      "current_source": "All13 original Apple Foundation55 inputs exact; original selectStructure recovery body exact despite subsequent surrounding additions.",
+      "remaining": "Real remote/offline/Hermes transport and native loading/retry/RTL/VoiceOver app acceptance; source identity is not these product outcomes."
+    },
+    {
+      "id": "1219849919983208",
+      "status": "OPEN",
+      "current_source": "Entire iOSTOCView equals accepted cae561 source including equal-count object-identity observer.",
+      "remaining": "Original actual iPad scroll visibility,10 page transitions,manual touch behavior and physical follow-up; no reexecution of historical69 component controls."
+    },
+    {
+      "id": "1219873565492748",
+      "status": "OPEN",
+      "current_source": "Original FINAL02 TextKit/focus acceptance retained in prior intake and root Reader lane.",
+      "remaining": "Four original integrated iPad behaviors, canonical paging, live attributed highlight/clear action, durable annotation/relaunch, native tabbar/history and device acceptance."
+    },
+    {
+      "id": "1219848601160933",
+      "status": "OPEN",
+      "current_source": "Original target-qualified catalogue scope wraps preflight before commit. New selection/mode fix e90a2b97 independently qualified14scenarios383assertions, published fcb8eee2 pending root intake.",
+      "remaining": "Actual UIKit property hooks, global iOS session writer, real target providers/network and native UI failure/cancellation acceptance."
+    }
+  ]
+}
