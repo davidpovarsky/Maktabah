@@ -163,6 +163,68 @@ final class CatalogActionResolverTests: XCTestCase, @unchecked Sendable {
         await assertError(.invalidResponse) { _ = try await r.resolveReference(query, invocation: invocation) }
     }
 
+
+    func testWholeOtzariaTitleAndAliasUseCanonicalSourceRoot() async throws {
+        let source = ResolverSource(.otzaria), short = work(.otzaria, 1), full = work(.otzaria, 2)
+        let root = text(full, 41), shorter = text(short, 22)
+        let title = "כלי יקר על דברים"
+        await source.setup([entry(short, title: "כלי יקר"),
+                            entry(full, title: title, aliases: ["Kli Yakar Deuteronomy"])],
+                           verified: [root, shorter])
+        await source.setNamedSections([full.workKey: [title: .unique(root)],
+                                       short.workKey: ["דברים": .unique(shorter)]])
+        let r = resolver(source), invocation = await source.invocation()
+        for input in [" כלי   יקר על דברים ", "Kli Yakar Deuteronomy"] {
+            let resolved = try await r.resolveReference(.init(backend: .otzaria, text: input), invocation: invocation)
+            XCTAssertEqual(resolved, .unique(root), "Root must come from the canonical source TOC, never an assumed line zero")
+        }
+        let queries = await source.queries.filter { $0.workRef != nil }
+        XCTAssertEqual(queries.map(\.workRef), [full, full])
+        XCTAssertEqual(queries.map(\.section), [title, title])
+    }
+
+    func testWholeOtzariaTitleWithoutSourceRootNeverFabricatesLineZero() async throws {
+        let source = ResolverSource(.otzaria), ref = work(.otzaria)
+        let title = "כלי יקר על דברים"
+        await source.setup([entry(ref, title: title)], verified: [text(ref, 0)])
+        await source.setNamedSections([ref.workKey: [:]])
+        let r = resolver(source), invocation = await source.invocation()
+        let result = try await r.resolveReference(.init(backend: .otzaria, text: title), invocation: invocation)
+        XCTAssertEqual(result, .notFound)
+        let calls = await source.calls
+        XCTAssertFalse(calls.contains("validate"), "A catalog title is not an existence proof for a root locator")
+        let queries = await source.queries
+        XCTAssertEqual(queries.last?.section, title)
+    }
+
+    func testWholeOtzariaTitlesRetainEditionAmbiguityAndRejectWrongSource() async throws {
+        let source = ResolverSource(.otzaria), first = work(.otzaria, 1), second = work(.otzaria, 2)
+        let one = text(first, 7), two = text(second, 29), title = "כלי יקר על דברים"
+        await source.setup([entry(second, title: title), entry(first, title: title)], verified: [one, two])
+        await source.setNamedSections([first.workKey: [title: .unique(one)], second.workKey: [title: .unique(two)]])
+        let r = resolver(source), invocation = await source.invocation()
+        let query = ActionResolveReferenceQuery(backend: .otzaria, text: title)
+        guard case .ambiguous(let result) = try await r.resolveReference(query, invocation: invocation) else {
+            return XCTFail("Full source titles must not select one of two editions")
+        }
+        XCTAssertEqual(result.map { $0.ref["workKey"]?.string }, [first.workKey, second.workKey])
+        await source.setNamedSections([first.workKey: [title: .unique(two)], second.workKey: [title: .unique(two)]])
+        await assertError(.invalidResponse) { _ = try await r.resolveReference(query, invocation: invocation) }
+    }
+
+    func testWholeOtzariaTitleRetainsSourceExistenceAndEditionBudget() async throws {
+        let source = ResolverSource(.otzaria), ref = work(.otzaria), root = text(work(.otzaria), 35)
+        let title = "כלי יקר על דברים"
+        await source.setup([entry(ref, title: title)])
+        await source.setNamedSections([ref.workKey: [title: .unique(root)]])
+        let r = resolver(source), invocation = await source.invocation()
+        let query = ActionResolveReferenceQuery(backend: .otzaria, text: title)
+        let missing = try await r.resolveReference(query, invocation: invocation)
+        XCTAssertEqual(missing, .notFound, "Source TOC location must still exist in the actual text")
+        await source.setup((1...9).map { entry(work(.otzaria, $0), title: title) })
+        await assertError(.unavailable) { _ = try await r.resolveReference(query, invocation: invocation) }
+    }
+
     func testDuplicateTitlesEditionsAliasesAndLimitOne() async throws {
         let source = ResolverSource(.otzaria), refs = (1...35).map { work(.otzaria, $0) }
         var entries = refs.reversed().map { entry($0, aliases: ["Shared"]) }
