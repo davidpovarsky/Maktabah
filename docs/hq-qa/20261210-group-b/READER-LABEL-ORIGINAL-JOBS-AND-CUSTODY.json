@@ -1,0 +1,169 @@
+{
+  "encryptedCustody": {
+    "first403Preserved": "Original put stderr contains quota403 then built-in attempt2/2 success; no auth/config change or hidden retry claimed.",
+    "helperGet": {
+      "at": "2026-12-10T19:12:00.358393+00:00",
+      "bytes": 636609,
+      "destination": "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/closed01/archive01/restore01/reader-label-generation-325147d8-20261210.tar.gz",
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "remote": "dev_archive_crypt:evidence/Otzaria/reader-label-generation-325147d8-20261210/reader-label-generation-325147d8-20261210.tar.gz",
+      "schema": 1,
+      "sha256": "a8229ee1d1774aa3d56e36ab8218c25d4379b58b85301aa1126a6ebddb22cefe",
+      "status": "VERIFIED_RESTORE_OK"
+    },
+    "helperPut": {
+      "at": "2026-12-10T19:11:56.564162+00:00",
+      "bytes": 636609,
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "local_deleted": false,
+      "remote": "dev_archive_crypt:evidence/Otzaria/reader-label-generation-325147d8-20261210/reader-label-generation-325147d8-20261210.tar.gz",
+      "schema": 1,
+      "sha256": "a8229ee1d1774aa3d56e36ab8218c25d4379b58b85301aa1126a6ebddb22cefe",
+      "source": "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/closed01/reader-label-generation-325147d8-20261210.tar.gz",
+      "status": "VERIFIED_OFFLOAD_OK"
+    },
+    "independentMethod": "Read original small receipts and actual terminal notification, compared all exact hashes/bytes and distinct current source/restore inodes; did not repeat offload/restore.",
+    "originalSmallReceipts": [
+      {
+        "bytes": 817,
+        "path": "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/closed01/archive01/RESULT.json",
+        "sha256": "3671049c4eb634791e867a58afccd96424ae094d8d247e6505aa98221b371f7a"
+      },
+      {
+        "bytes": 263,
+        "path": "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/closed01/archive01/get.stderr",
+        "sha256": "328984991eea4be74a79dc30eafdfc38c782b58044f098da795b3eb0cbddebf3"
+      },
+      {
+        "bytes": 521,
+        "path": "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/closed01/archive01/get.stdout",
+        "sha256": "fa75dadcb9b54415721d0a10a431e2214f33ce45ff91e60cb006faa1718f628f"
+      },
+      {
+        "bytes": 2604,
+        "path": "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/closed01/archive01/put.stderr",
+        "sha256": "d94a1a9de5731273dd2a1e4c10bdb47e8dd3f0590a236cb00ad8d1651f7fba37"
+      },
+      {
+        "bytes": 520,
+        "path": "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/closed01/archive01/put.stdout",
+        "sha256": "c4fe92106fdf8fc15190fa01ad96e9785046c7219041c90c7f149d7699b06c55"
+      }
+    ],
+    "result": {
+      "bytes": 636609,
+      "finishedAt": "2026-12-10T19:12:00.371227+00:00",
+      "remote": "dev_archive_crypt:evidence/Otzaria/reader-label-generation-325147d8-20261210/reader-label-generation-325147d8-20261210.tar.gz",
+      "restored": "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/closed01/archive01/restore01/reader-label-generation-325147d8-20261210.tar.gz",
+      "restoredInode": 144103469,
+      "sha256": "a8229ee1d1774aa3d56e36ab8218c25d4379b58b85301aa1126a6ebddb22cefe",
+      "source": "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/closed01/reader-label-generation-325147d8-20261210.tar.gz",
+      "sourceInode": 144103088,
+      "startedAt": "2026-12-10T19:10:55.317552+00:00",
+      "status": "PASS",
+      "steps": [
+        {
+          "exit": 0,
+          "name": "put"
+        },
+        {
+          "exit": 0,
+          "name": "get"
+        }
+      ]
+    },
+    "sourceAndRestoreStat": [
+      {
+        "bytes": 636609,
+        "ctimeNs": 1796929769908350436,
+        "device": 16777232,
+        "inode": 144103088,
+        "mtimeNs": 1796929769908350436,
+        "statOnly": "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/closed01/reader-label-generation-325147d8-20261210.tar.gz"
+      },
+      {
+        "bytes": 636609,
+        "ctimeNs": 1796929920360109391,
+        "device": 16777232,
+        "inode": 144103469,
+        "mtimeNs": 1796929769908000000,
+        "statOnly": "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/closed01/archive01/restore01/reader-label-generation-325147d8-20261210.tar.gz"
+      }
+    ]
+  },
+  "jobStatusQualification": "The Mac collector job completes successfully even for failed product controls. Inner runtime and wrapper exits remain baseline01/02/03=1, candidate01/02=0; the product review uses those actual assertions, not only collector exit.",
+  "originalJobReadbacks": [
+    {
+      "duration_s": 11.04,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T18:24:43.716439+00:00",
+      "jobId": "job_5a3621b9a9eb",
+      "returnedOutputBytes": 1553,
+      "returnedOutputSHA256": "8e1a4941141ef6ec76948521287beca942c4f93b578cf8c7403e955e83938b27",
+      "started_at": "2026-12-10T18:24:32.672168+00:00",
+      "status": "succeeded"
+    },
+    {
+      "duration_s": 10.88,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T18:32:17.457203+00:00",
+      "jobId": "job_0bcde06755a9",
+      "returnedOutputBytes": 1798,
+      "returnedOutputSHA256": "92d4ca814453512d08abbe53ed191991f51a98acb03d54481d56688c469e2ffc",
+      "started_at": "2026-12-10T18:32:06.574990+00:00",
+      "status": "succeeded"
+    },
+    {
+      "duration_s": 10.33,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T18:35:51.034361+00:00",
+      "jobId": "job_6f9f3baef162",
+      "returnedOutputBytes": 1780,
+      "returnedOutputSHA256": "e52ad69e0dc97cfbce172f82f26ff929a3cbaf825dbcdb5f54125e93e0e892e1",
+      "started_at": "2026-12-10T18:35:40.700924+00:00",
+      "status": "succeeded"
+    },
+    {
+      "duration_s": 12.07,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T19:07:07.340823+00:00",
+      "jobId": "job_2cd2baa068fb",
+      "returnedOutputBytes": 1801,
+      "returnedOutputSHA256": "24984dfc0ccc39003ce2c3c16e2dc27a2311f5c72066cabe6a1a5b53c596d89b",
+      "started_at": "2026-12-10T19:06:55.271099+00:00",
+      "status": "succeeded"
+    },
+    {
+      "duration_s": 10.51,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T19:08:14.489132+00:00",
+      "jobId": "job_0a746505b887",
+      "returnedOutputBytes": 1782,
+      "returnedOutputSHA256": "90ab8186554da7ab640ce74eccccf19cd640eaf27f0754eb74867dcc75571e03",
+      "started_at": "2026-12-10T19:08:03.980446+00:00",
+      "status": "succeeded"
+    },
+    {
+      "duration_s": 2.38,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T19:09:32.095451+00:00",
+      "jobId": "job_3ff8515f2adf",
+      "returnedOutputBytes": 1758,
+      "returnedOutputSHA256": "f4ca53b8308836de90dc4341b971f4905c61b12d1343ddd7ee34d747dba156cf",
+      "started_at": "2026-12-10T19:09:29.716754+00:00",
+      "status": "succeeded"
+    },
+    {
+      "duration_s": 65.12,
+      "exit_code": 0,
+      "finished_at": "2026-12-10T19:12:00.379826+00:00",
+      "jobId": "job_c178f2c614f6",
+      "returnedOutputBytes": 744,
+      "returnedOutputSHA256": "2a9ac578d16c5c80ae70f0898a2ce3a8accb06e8d2f0235be47f57af8df6ac75",
+      "started_at": "2026-12-10T19:10:55.260814+00:00",
+      "status": "succeeded"
+    }
+  ],
+  "transientNotificationReadError": "One initial packet-transfer notification read returned internal error; one bounded later read succeeded. No job replay.",
+  "utc": "2026-12-10T19:14:31.193895+00:00"
+}

@@ -299,3 +299,11 @@ The first cancellation control remains 8/13 failed. The later two-CPU control is
 Source and retained evidence are clear for the one coordinated prepared full schema-3 producer at 09104eb57, after the execution owner checks current capacity and applies the original 3,300-second bound. QA did not execute the producer or replay these controls.
 
 QL-23-FRESH-PARENT-SOURCE-ADDENDUM.json binds the newly available minimal Asana parent snapshot. It confirms the original consumer separation, single-owner rules and terminal evidence requirements; current native performance and timed soak gates remain open. The preceding read failures and QL-03 source limit remain preserved.
+
+## Reader navigation title generation and update-phase evidence
+
+READER-LABEL-GENERATION-INDEPENDENT-REVIEW.json verifies the complete 98-payload original archive, 28 source-to-Git joins, each retained binary and raw runtime report, and exact inverse of the one platform-conditional adaptation plus passive probe. The accepted original Combine pair is 17/4 to 21/0; the justified exclusive-update phase pair is 23/2 to 25/0. Each pair keeps identical controls and ports; the two process-specific host identity values are compared within their actual runs. The initial Observation port attempt is preserved as unqualified, and the original 21 controls are preserved in the 25-control follow-up.
+
+The original whole SwiftUI label now observes backend generation, includes it in its task/state key and refuses a new title lookup while the resource-update phase is preparing. The title policy is unchanged. Actual retained NSHostingView/AppKit lifecycle and passive title/state values support this bounded component result. The original coordinator remains a source contract reference, not a compiled database transaction. Existing detached I/O may still finish; its obsolete result is publication-fenced. Actual iOS visuals, accessibility, corpus replacement and physical devices remain open.
+
+READER-LABEL-ORIGINAL-JOBS-AND-CUSTODY.json retains the seven original terminal readbacks and independently reviewed encrypted put/get receipts. The exact 636,609-byte archive SHA a8229ee1 was restored to a distinct inode. The original first quota error remains visible in the put log. QA did not rerun a component, restore or upload.
