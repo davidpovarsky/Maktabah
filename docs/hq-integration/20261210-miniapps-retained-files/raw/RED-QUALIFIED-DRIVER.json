@@ -1,0 +1,19 @@
+{
+  "command": [
+    "python3",
+    "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/Tests/HQ/miniapps/run_document_identity_checks.py",
+    "--root",
+    "/Users/m1/builds/otz-miniapps-retained-files-b1d56428",
+    "--bridge-products",
+    "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/build/retained-files-20261210/bridge-products",
+    "--sqlite-module",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include",
+    "--output",
+    "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/build/retained-files-20261210/red-qualified",
+    "--swiftc",
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "--case",
+    "retained_files"
+  ],
+  "exit": 1
+}

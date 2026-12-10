@@ -1,0 +1,10 @@
+PASS original Bridge durably delivers repeated attachment identities
+PASS same request and attachment has one retained file
+PASS first retained filename stays authoritative
+PASS enumeration preserves complete original receipt JSON
+PASS cold SQLite connection preserves one original retained file
+PASS same attachment in separate request folders remains distinct
+PASS different attachment identities retain both files despite equal names
+PASS identical repeated file content has one share reference
+PASS invalid later duplicate is validated before deduplication
+RESULT 9 PASS / 0 FAIL

@@ -1,0 +1,36 @@
+{
+  "command": [
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "-swift-version",
+    "6",
+    "-strict-concurrency=complete",
+    "-warnings-as-errors",
+    "-parse-as-library",
+    "-whole-module-optimization",
+    "-sdk",
+    "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "-emit-object",
+    "-emit-module",
+    "-module-name",
+    "HanlinMiniAppsBridge",
+    "-module-cache-path",
+    "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/build/retained-files-20261210/bridge-module-cache",
+    "-emit-module-path",
+    "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/build/retained-files-20261210/bridge-products/HanlinMiniAppsBridge.swiftmodule",
+    "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/build/retained-files-20261210/original-bridge/MiniAppContracts.swift",
+    "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/build/retained-files-20261210/original-bridge/MiniAppBridgeStore.swift",
+    "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/build/retained-files-20261210/original-bridge/MiniAppPreferences.swift",
+    "-o",
+    "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/build/retained-files-20261210/bridge-products/HanlinMiniAppsBridge.o"
+  ],
+  "exit": 0,
+  "seconds": 2.381286859512329,
+  "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "sources": {
+    "MiniAppPreferences.swift": "b7a07ed5b111d9272ff5b1334dfa7b1d51562a87f49211d3b3ab4af8b7178b39",
+    "MiniAppBridgeStore.swift": "a50fcd574c1716c62440ec46ed58e4576d0906c3084b9a7a0e1b3ddad97a1048",
+    "MiniAppContracts.swift": "68dd3e2a75baa2cb92b3b8dacf2595ca7d73d1421316c00ac29f5bad18c93f42"
+  },
+  "object_sha256": "f764f0e442556fac85cc89f1aba853105c49a3e47f030f9902578d533b96f8c0"
+}
