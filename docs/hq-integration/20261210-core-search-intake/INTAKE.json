@@ -1,0 +1,82 @@
+{
+  "schema": "otz.group-b.search-intake.v1",
+  "at": "2026-12-10T15:08:47.939718+00:00",
+  "conversation_id": "conv-04cf8e1ad1bb45cc977bc57b0b50cbca",
+  "agent_id": "agent-c3c23452c0194fdda249e99f7231fc95",
+  "base": "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+  "intake_head": "3d9b7e9ebbd137aeb3f1667366ec973efabe58b2",
+  "original_product": "230408f654bbb4df1600e93986b553a953d0ba17",
+  "original_evidence": "44c82a58ba9c74c776b7583cb4182a517f260e1c",
+  "original_independent_review": "c7d1061",
+  "source_bindings": [
+    {
+      "bytes": 14416,
+      "git": "230408f654bbb4df1600e93986b553a953d0ba17",
+      "path": "Source/Features/Search/iOS/SearchModeView.swift",
+      "phase": "candidate",
+      "sha256": "8b4ca91dbf25503dcbef48b33ebf51c2b2e12983c3edcf09ede651c39b0a6884"
+    },
+    {
+      "bytes": 43361,
+      "git": "230408f654bbb4df1600e93986b553a953d0ba17",
+      "path": "Source/ZayitSearch/UnifiedSearchSessionController.swift",
+      "phase": "candidate",
+      "sha256": "5733c7392c490f68cfefd71e7e8f6409cfa412db700ea7a49bb113bec9bea0b2"
+    },
+    {
+      "bytes": 10705,
+      "git": "230408f654bbb4df1600e93986b553a953d0ba17",
+      "path": "Tests/HQ/search-result-action-ownership/SearchResultActionOwnerControls.swift",
+      "phase": "candidate",
+      "sha256": "7c867dd9bb0da289e8e15dfdc139d48b275b2bfc9b3173a9b68f3d2089c38b00"
+    },
+    {
+      "bytes": 6975,
+      "git": "230408f654bbb4df1600e93986b553a953d0ba17",
+      "path": "Tests/HQ/search-result-action-ownership/search_result_action_owner_controls.py",
+      "phase": "candidate",
+      "sha256": "88ed5b74f3561481eb7b22acf2cdde833349dd204c7336089da51576cfc291a6"
+    }
+  ],
+  "reuse": {
+    "status": "REUSED",
+    "cases": 27,
+    "assertions": 234,
+    "new_test_executions": 0,
+    "result_sha256": "5b5269b5de46598cf77266f92e656937d242d7167779aa47c8d092d0c8830f19",
+    "reason": "Entire mount and controller files, original fixture and runner equal actual Apple component inputs."
+  },
+  "mechanical_checks": {
+    "baseline_mount_exact": true,
+    "production_scope_one_file_four_added_lines": true,
+    "controller_unchanged": true,
+    "four_candidate_inputs_exact": true,
+    "archive_members_verified": 54,
+    "archive_sha256": "df18b6b1f0a95604937db0867321eccb14baf861acc3c33a147f5c81241271db",
+    "source_test_diff_check": "PASS",
+    "whole_diff_check": "WARN_IMMUTABLE_RAW_TOOLCHAIN_TRAILING_WHITESPACE",
+    "raw_warnings": "docs/hq-integration/20261209-search-result-actions/qualification/baseline-toolchain.stderr.log:1: trailing whitespace.\n+swift-driver version: 1.168.6 \ndocs/hq-integration/20261209-search-result-actions/qualification/candidate-toolchain.stderr.log:1: trailing whitespace.\n+swift-driver version: 1.168.6 \n"
+  },
+  "upstream": {
+    "repository": "bismillah-100/Maktabah",
+    "live_head": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "accepted_merge_base": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+    "path": "Source/Features/Search/iOS/SearchModeView.swift",
+    "classification": "UPSTREAM_OWNED_SHARED_COMPOSITION_HOOK",
+    "reason": "The original mutable session cannot recover which retired result publication supplied a callback. Capture the existing generation at its original mount; no engine/API change."
+  },
+  "limits": [
+    "Actual search-engine execution",
+    "Rendered app UI or native provider acceptance",
+    "Automatic paging suppression after freshly filtered remount",
+    "Same-generation view/window lifecycle fencing",
+    "Full application, Archive, ASC or TestFlight",
+    "Existing owner signatures/release metadata untouched; changed protected patch needs normal PRO-01 release intake."
+  ],
+  "acquisition": {
+    "borrowed_fetch": "job_f7fb37be852a failed128 unresolved deltas; preserved",
+    "fresh_independent_clone": "job_cba15d0aa04e exit0",
+    "shallow_cherry_pick": "own isolated conflict aborted cleanly; original ancestry depth6 restored before exact one-file intake"
+  },
+  "tasks_closed": false
+}
