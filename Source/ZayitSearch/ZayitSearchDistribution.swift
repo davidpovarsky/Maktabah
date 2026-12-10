@@ -744,12 +744,25 @@ private extension ZayitSearchArtifactService {
             }
             installationURL = databaseURL.deletingLastPathComponent().appendingPathComponent("seforim-installation.json")
         } else {
-            // Preserve the original external-folder contract. A canonical
-            // managed installation, however, must never fall through on a
-            // missing manifest merely because its byte count happens to match.
+            // External folders have no managed release manifest. Bind their
+            // original database bytes to the package instead of accepting size
+            // alone; a same-sized replacement must not inherit another DB's IDs.
             guard let storage = try? OtzariaDatabaseStorage(),
                   databaseURL.standardizedFileURL == storage.finalDatabaseURL.standardizedFileURL,
-                  FileManager.default.fileExists(atPath: storage.installationManifestURL.path) else { return }
+                  FileManager.default.fileExists(atPath: storage.installationManifestURL.path) else {
+                let observed = try OtzariaCorpusFileIdentity(databaseURL)
+                let canonical = try digest(databaseURL)
+                try checkCancellation()
+                guard try OtzariaCorpusFileIdentity(databaseURL) == observed,
+                      selection == OtzariaDatabaseAccessController.shared.selectionObservation(),
+                      OtzariaDataProfileCompatibility.matchesActiveProfile(
+                        profileID: manifest.profileID, profileVersion: manifest.profileVersion
+                      ),
+                      canonical == manifest.requiredDatabase.canonicalSHA256.lowercased() else {
+                    throw ZayitSearchDistributionError.incompatible("external database identity changed or does not match the index")
+                }
+                return
+            }
             installationURL = storage.installationManifestURL
         }
         let maximum = 1_048_576
