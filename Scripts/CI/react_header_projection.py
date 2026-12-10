@@ -28,7 +28,7 @@ def owned(root, path):
             "Projection path escaped its owned repository or uses an alias")
     return path
 
-def projection(root, receipt_path, receipt_sha256, products_include, output, *, verify_existing=False):
+def projection(root, receipt_path, receipt_sha256, products_include, output, *, verify_existing=False, xcode_version=None):
     root = Path(root).resolve(strict=True)
     receipt_path = owned(root, receipt_path)
     require(receipt_path.is_file() and digest(receipt_path) == receipt_sha256,
@@ -112,6 +112,15 @@ def projection(root, receipt_path, receipt_sha256, products_include, output, *, 
     config_text = ('OTHER_CFLAGS = $(inherited) -ivfsoverlay "'+str(overlay)+'"'+abi+'\n'
                    'OTHER_CPLUSPLUSFLAGS = $(inherited) -ivfsoverlay "'+str(overlay)+'"'+abi+'\n'
                    'OTHER_SWIFT_FLAGS = $(inherited) -Xcc -ivfsoverlay -Xcc "'+str(overlay)+'"'+swift_abi+'\n')
+    # Xcode 27.2 build 27B52 emitted a broken explicit dependency graph
+    # for the actual ExpoModulesCore PCM (missing _DarwinFoundation1).
+    # Ordinary Swift module loading retains compiler type/module checks.
+    # Limit the workaround to the observed SDK, toolchain and Release ABI.
+    ordinary_swift_modules = (release_abi
+        and xcode_version == "Xcode 27.2\nBuild version 27B52"
+        and target.parent.name == "Debug-iphonesimulator")
+    if ordinary_swift_modules:
+        config_text += "SWIFT_ENABLE_EXPLICIT_MODULES[sdk=iphonesimulator*] = NO\n"
     if verify_existing:
         require(xcconfig.is_file() and not xcconfig.is_symlink()
                 and xcconfig.read_text() == config_text,
@@ -122,6 +131,8 @@ def projection(root, receipt_path, receipt_sha256, products_include, output, *, 
               "originalMapSHA256":staged["sha256"],"overlaySHA256":digest(overlay),
               "xcconfigSHA256":digest(xcconfig),"productsInclude":str(target),
               "reactNativeABI":"Release" if release_abi else None,
+              "swiftModuleDependencyMode":"ordinary" if ordinary_swift_modules else "default",
+              "xcodeVersion":xcode_version,
               "qualifiedFrameworkModified":False,"compilerAcceptance":False}
     record = output / "RESULT.json"
     if verify_existing:
@@ -149,8 +160,9 @@ def simulator_arguments(root, derived_data, output, *, accepted=None):
     require(derived_data.is_relative_to(root / "build")
             and output.is_relative_to(root / "build"), "Foreign native build paths")
     products = derived_data / "Build/Products/Debug-iphonesimulator/include"
+    version = subprocess.check_output(["xcodebuild", "-version"], cwd=root, text=True).strip()
     result = projection(root, receipt, digest(receipt), products, output,
-                        verify_existing=accepted is not None)
+                        verify_existing=accepted is not None, xcode_version=version)
     require(result["reactNativeABI"] == "Release", "Missing verified original React Release ABI")
     if accepted is not None:
         require(result == accepted, "Original simulator compiler projection differs")

@@ -81,6 +81,41 @@ class ProjectionTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"overlay changed"):
             projection(self.root,self.receipt,self.hash(self.receipt),
                        self.target,self.out,verify_existing=True)
+    def test_xcode_27_2_simulator_ordinary_module_compatibility(self):
+        self.data["embedOwner"]={"ownerTarget":"Maktabah-iOS",
+          "actualNativeConfiguration":"Release","frameworks":["React"],
+          "wholeNormalizedInventoryEqual":True}
+        self.write()
+        version="Xcode 27.2\nBuild version 27B52"
+        result=projection(self.root,self.receipt,self.hash(self.receipt),
+                         self.target,self.out,xcode_version=version)
+        self.assertEqual(result["swiftModuleDependencyMode"],"ordinary")
+        self.assertEqual(result["xcodeVersion"],version)
+        config=(self.out/"ReactHeaderProjection.xcconfig").read_text()
+        self.assertIn("SWIFT_ENABLE_EXPLICIT_MODULES[sdk=iphonesimulator*] = NO",config)
+        self.assertIn("-DREACT_NATIVE_PRODUCTION=1",config)
+        self.assertNotIn("-Wno-error",config)
+        self.assertEqual(projection(self.root,self.receipt,self.hash(self.receipt),
+                         self.target,self.out,xcode_version=version,verify_existing=True),result)
+    def test_other_toolchain_does_not_change_module_scheduler(self):
+        self.data["embedOwner"]={"ownerTarget":"Maktabah-iOS",
+          "actualNativeConfiguration":"Release","frameworks":["React"],
+          "wholeNormalizedInventoryEqual":True}
+        self.write()
+        result=projection(self.root,self.receipt,self.hash(self.receipt),
+             self.target,self.out,xcode_version="Xcode 27.3\nBuild version 27C10")
+        self.assertEqual(result["swiftModuleDependencyMode"],"default")
+        self.assertNotIn("SWIFT_ENABLE_EXPLICIT_MODULES",(self.out/"ReactHeaderProjection.xcconfig").read_text())
+    def test_device_does_not_change_module_scheduler(self):
+        self.data["embedOwner"]={"ownerTarget":"Maktabah-iOS",
+          "actualNativeConfiguration":"Release","frameworks":["React"],
+          "wholeNormalizedInventoryEqual":True}
+        self.write()
+        target=self.root/"build/DerivedData/Build/Products/Release-iphoneos/include"
+        result=projection(self.root,self.receipt,self.hash(self.receipt),
+             target,self.out,xcode_version="Xcode 27.2\nBuild version 27B52")
+        self.assertEqual(result["swiftModuleDependencyMode"],"default")
+        self.assertNotIn("SWIFT_ENABLE_EXPLICIT_MODULES",(self.out/"ReactHeaderProjection.xcconfig").read_text())
     def test_original_changed(self):
         self.header.write_bytes(b"changed")
         with self.assertRaisesRegex(ValueError,"Canonical original"):self.call()
