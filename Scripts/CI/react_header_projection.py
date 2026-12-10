@@ -168,13 +168,47 @@ def simulator_arguments(root, derived_data, output, *, accepted=None):
         require(result == accepted, "Original simulator compiler projection differs")
     return ["-xcconfig", str(output / "ReactHeaderProjection.xcconfig")], result
 
+def archive_products_include(root, derived_data, settings):
+    """Use the original archive action's observed build settings, not a guessed path."""
+    root = Path(root).resolve(strict=True)
+    derived = owned(root, derived_data)
+    require(derived.is_relative_to(root / "build"), "Foreign archive DerivedData")
+    app = [row for row in settings if row.get("target") == "Maktabah-iOS"]
+    require(len(app) == 1, "Require a unique Maktabah-iOS archive settings row")
+    values = app[0]["buildSettings"]
+    require(values.get("CONFIGURATION") == "Release"
+            and values.get("PLATFORM_NAME") == "iphoneos",
+            "Require original Release device build settings")
+    products = owned(root, values["BUILT_PRODUCTS_DIR"])
+    require(products.is_relative_to(derived), "Archive products outside DerivedData")
+    require(products.name == "Release-iphoneos", "Unexpected original device products path")
+    for row in settings:
+        extension = row.get("buildSettings", {})
+        if extension.get("WRAPPER_EXTENSION") == "appex":
+            require(extension.get("CONFIGURATION") == "Release"
+                    and extension.get("PLATFORM_NAME") == "iphoneos"
+                    and Path(extension["BUILT_PRODUCTS_DIR"]) == products,
+                    "Archive extension has different products directory")
+    return products / "include"
+
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(__doc__)
     ap.add_argument("--root", required=True)
     ap.add_argument("--receipt", required=True)
     ap.add_argument("--receipt-sha256", required=True)
-    ap.add_argument("--products-include", required=True)
+    group = ap.add_mutually_exclusive_group(required=True)
+    group.add_argument("--products-include")
+    group.add_argument("--archive-settings", type=Path)
+    ap.add_argument("--derived-data")
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
-    print(json.dumps(projection(args.root,args.receipt,args.receipt_sha256,
-                               args.products_include,args.out),indent=2))
+    products = args.products_include
+    if args.archive_settings:
+        require(args.derived_data, "Original archive DerivedData is required")
+        products = archive_products_include(args.root,args.derived_data,
+                    json.loads(args.archive_settings.read_text()))
+    version = subprocess.check_output(["xcodebuild","-version"],cwd=args.root,text=True).strip() if args.archive_settings else None
+    result = projection(args.root,args.receipt,args.receipt_sha256,products,args.out,xcode_version=version)
+    if args.archive_settings:
+        require(result["reactNativeABI"] == "Release", "Original Release React ABI is required for archive")
+    print(json.dumps(result,indent=2))

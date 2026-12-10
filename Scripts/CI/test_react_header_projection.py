@@ -4,7 +4,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from react_header_projection import projection
+from react_header_projection import projection, archive_products_include
 
 class ProjectionTests(unittest.TestCase):
     def setUp(self):
@@ -116,6 +116,35 @@ class ProjectionTests(unittest.TestCase):
              target,self.out,xcode_version="Xcode 27.2\nBuild version 27B52")
         self.assertEqual(result["swiftModuleDependencyMode"],"default")
         self.assertNotIn("SWIFT_ENABLE_EXPLICIT_MODULES",(self.out/"ReactHeaderProjection.xcconfig").read_text())
+    def archive_settings(self, product):
+        return [{"target":"Maktabah-iOS","buildSettings":{
+                    "CONFIGURATION":"Release","PLATFORM_NAME":"iphoneos",
+                    "BUILT_PRODUCTS_DIR":str(product)}}]
+    def test_archive_uses_actual_product_directory(self):
+        derived=self.root/"build/signed-ios/DerivedData"
+        product=derived/"Build/Intermediates.noindex/ArchiveIntermediates/Maktabah-iOS/BuildProductsPath/Release-iphoneos"
+        self.assertEqual(archive_products_include(self.root,derived,self.archive_settings(product)),product/"include")
+    def test_archive_rejects_simulator_or_debug(self):
+        derived=self.root/"build/signed-ios/DerivedData"
+        settings=self.archive_settings(derived/"Release-iphoneos")
+        settings[0]["buildSettings"]["PLATFORM_NAME"]="iphonesimulator"
+        with self.assertRaisesRegex(ValueError,"Release device"):archive_products_include(self.root,derived,settings)
+    def test_archive_rejects_foreign_products(self):
+        derived=self.root/"build/signed-ios/DerivedData"
+        settings=self.archive_settings(self.root/"build/foreign/Release-iphoneos")
+        with self.assertRaisesRegex(ValueError,"outside DerivedData"):archive_products_include(self.root,derived,settings)
+    def test_archive_rejects_ambiguous_app(self):
+        derived=self.root/"build/signed-ios/DerivedData"
+        settings=self.archive_settings(derived/"Release-iphoneos")
+        with self.assertRaisesRegex(ValueError,"unique"):archive_products_include(self.root,derived,settings+settings)
+    def test_archive_rejects_mismatched_extension_products(self):
+        derived=self.root/"build/signed-ios/DerivedData"
+        settings=self.archive_settings(derived/"Release-iphoneos")
+        extension=self.archive_settings(derived/"other/Release-iphoneos")[0]
+        extension["target"]="MaktabahAction"
+        extension["buildSettings"]["WRAPPER_EXTENSION"]="appex"
+        settings.append(extension)
+        with self.assertRaisesRegex(ValueError,"different products"):archive_products_include(self.root,derived,settings)
     def test_original_changed(self):
         self.header.write_bytes(b"changed")
         with self.assertRaisesRegex(ValueError,"Canonical original"):self.call()

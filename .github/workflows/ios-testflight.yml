@@ -1081,17 +1081,36 @@ jobs:
           if [ -d "Maktabah.xcworkspace" ]; then
             CONTAINER_ARGS=(-workspace Maktabah.xcworkspace)
           fi
-          xcodebuild archive \
-            "${CONTAINER_ARGS[@]}" \
-            -scheme "$SCHEME" \
-            -configuration Release \
-            -destination 'generic/platform=iOS' \
-            -archivePath "$BUILD_DIR/Maktabah-iOS.xcarchive" \
-            -derivedDataPath "$BUILD_DIR/DerivedData" \
-            -clonedSourcePackagesDirPath build/SourcePackages \
-            -disableAutomaticPackageResolution \
-            -parallelizeTargets -jobs "$JOBS" -showBuildTimingSummary \
-            "${signing_args[@]}" \
+          archive_args=(
+            "${CONTAINER_ARGS[@]}"
+            -scheme "$SCHEME"
+            -configuration Release
+            -destination 'generic/platform=iOS'
+            -archivePath "$BUILD_DIR/Maktabah-iOS.xcarchive"
+            -derivedDataPath "$BUILD_DIR/DerivedData"
+            -clonedSourcePackagesDirPath build/SourcePackages
+            -disableAutomaticPackageResolution
+            -parallelizeTargets -jobs "$JOBS" -showBuildTimingSummary
+            "${signing_args[@]}"
+          )
+          # Observe the actual Archive action's products path before generating
+          # the source-bound original React header and ABI projection.
+          projection_args=()
+          if [ "$(python3 -c 'import json; print(json.load(open("Scripts/CI/hq-stage2-focused-apple.inputs.json")).get("hanlin_source_mode","packages-v1"))')" = application-v1 ]; then
+            umask 077
+            archive_settings="$(mktemp "$RUNNER_TEMP/otzaria-archive-settings.XXXXXX")"
+            trap 'rm -f "$archive_settings"' EXIT
+            xcodebuild archive "${archive_args[@]}" -showBuildSettings -json > "$archive_settings"
+            native_receipt="${OTZARIA_ORIGINAL_EXPO_POD_INPUTS:-.build/ci/original-expo-pods/pod-inputs.json}"
+            receipt_sha="$(shasum -a 256 "$native_receipt" | cut -d ' ' -f 1)"
+            projection_dir="$BUILD_DIR/react-header-projection"
+            python3 Scripts/CI/react_header_projection.py \
+              --root "$PWD" --receipt "$native_receipt" --receipt-sha256 "$receipt_sha" \
+              --archive-settings "$archive_settings" --derived-data "$BUILD_DIR/DerivedData" \
+              --out "$projection_dir"
+            projection_args=(-xcconfig "$projection_dir/ReactHeaderProjection.xcconfig")
+          fi
+          xcodebuild archive "${archive_args[@]}" "${projection_args[@]}" \
             | tee "$BUILD_DIR/logs/archive.log"
 
       - name: Live Activity · refresh
