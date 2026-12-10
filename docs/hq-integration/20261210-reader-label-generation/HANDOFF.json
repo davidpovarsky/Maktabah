@@ -1,0 +1,88 @@
+{
+  "schema": "otz.reader-label-handoff/1",
+  "base": "7f362fbe144773022783fa65feda1cb31768215f",
+  "source": "325147d827b5854854bb4dde4cfbec9f3a4f91ab",
+  "sourceFiles": [
+    {
+      "path": "Source/ChavrusaText/Navigation/ReaderNavigationDisplayPolicy.swift",
+      "beforeSHA256": "7b03ca345a7527bdb8a32604136a8f88fdbe7fcc82d503557122ea527551c640",
+      "afterSHA256": "0bf41c0be2efa1ce96defa32e21d7941661bd2d1d6f795c81216b91740adb86f"
+    }
+  ],
+  "patchBytes": 1974,
+  "patchSHA256": "72ac02732684af94985385c42364ef1812a4defe7851215daa85c0d9145a4831",
+  "closedPacket": {
+    "archive": "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/closed01/reader-label-generation-325147d8-20261210.tar.gz",
+    "bytes": 636609,
+    "sha256": "a8229ee1d1774aa3d56e36ab8218c25d4379b58b85301aa1126a6ebddb22cefe",
+    "payloadCount": 98,
+    "payloadBytes": 2309957,
+    "inventorySHA256": "11eef80893a19c64c0c88daba435331230c6da678d22d048934ace605f28e587",
+    "gcp": {
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/closed-evidence/reader-label-generation-325147d8-20261210.tar.gz",
+      "bytes": 636609,
+      "sha256": "a8229ee1d1774aa3d56e36ab8218c25d4379b58b85301aa1126a6ebddb22cefe"
+    },
+    "outcomes": {
+      "baseline01": {
+        "status": "PRODUCT_CONTROLS_FAILED",
+        "pass": 17,
+        "fail": 4,
+        "sha256": "f83ab4c8e7c607d97ffe97451c92924e329b0f4b9f2b0e3e8df0f6e53f166a9c",
+        "sourceSHA256": "7b03ca345a7527bdb8a32604136a8f88fdbe7fcc82d503557122ea527551c640"
+      },
+      "baseline02": {
+        "status": "PRODUCT_CONTROLS_FAILED",
+        "pass": 17,
+        "fail": 4,
+        "sha256": "9ac709bfcbb22ea9e5d3ebad1c536e4384ac9489196d57b9f320aa30a8847027",
+        "sourceSHA256": "7b03ca345a7527bdb8a32604136a8f88fdbe7fcc82d503557122ea527551c640"
+      },
+      "candidate01": {
+        "status": "PASS",
+        "pass": 21,
+        "fail": 0,
+        "sha256": "16a1f9fe2b84ecc388238e7dbb1bae2a7487886963e42c13819edd26b8e7b02a",
+        "sourceSHA256": "69a8e0b9c64996a686e3b7e871afc367a011ddcd75c8605824b120e8bb09cc30"
+      },
+      "baseline03": {
+        "status": "PRODUCT_CONTROLS_FAILED",
+        "pass": 23,
+        "fail": 2,
+        "sha256": "9bf81343104e5031bc8c3766fb2e8d67e7e258a39b0cc959a83ae6e1d6a228c1",
+        "sourceSHA256": "69a8e0b9c64996a686e3b7e871afc367a011ddcd75c8605824b120e8bb09cc30"
+      },
+      "candidate02": {
+        "status": "PASS",
+        "pass": 25,
+        "fail": 0,
+        "sha256": "7050c8540e4c0bf95e31ebe19f7f546213ccdc361b8eb0602c78c52ab6825a5f",
+        "sourceSHA256": "0bf41c0be2efa1ce96defa32e21d7941661bd2d1d6f795c81216b91740adb86f"
+      }
+    }
+  },
+  "encryptedCustody": {
+    "startedAt": "2026-12-10T19:10:55.317552+00:00",
+    "source": "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/closed01/reader-label-generation-325147d8-20261210.tar.gz",
+    "sha256": "a8229ee1d1774aa3d56e36ab8218c25d4379b58b85301aa1126a6ebddb22cefe",
+    "bytes": 636609,
+    "steps": [
+      {
+        "name": "put",
+        "exit": 0
+      },
+      {
+        "name": "get",
+        "exit": 0
+      }
+    ],
+    "restored": "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/closed01/archive01/restore01/reader-label-generation-325147d8-20261210.tar.gz",
+    "sourceInode": 144103088,
+    "restoredInode": 144103469,
+    "remote": "dev_archive_crypt:evidence/Otzaria/reader-label-generation-325147d8-20261210/reader-label-generation-325147d8-20261210.tar.gz",
+    "status": "PASS",
+    "finishedAt": "2026-12-10T19:12:00.371227+00:00"
+  },
+  "scope": "Original full SwiftUI label under explicit model/database/coordinator ports; retained offscreen AppKit lifecycle; one declared platform conditional and passive immutable probe. No actual iOS UIKit/app/database/backend transaction/physical-device acceptance. Baseline01 uses initial Observation port and is retained as a qualification attempt, not the accepted Combine pair.",
+  "independentSourceReview": "QA report04c70f72 qualified before documentation commit; exact review commit delivered separately. No extra controls rerun."
+}
