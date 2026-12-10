@@ -1,0 +1,70 @@
+{
+  "at": "2026-12-10T17:21:06.615196+00:00",
+  "conclusion": "b152 is correct for this existing multipart native contract. The field name does not mean the concatenated compressed stream in this format. bb7 belongs to multipart archive identity and a4 to canonical SQLite. No metadata mutation, index reconstruction or product fix is warranted by this observation.",
+  "identities": {
+    "canonical_sqlite": {
+      "bytes": 4623663104,
+      "consumer_field": "requiredDatabase.canonicalSHA256",
+      "sha256": "a4a5806e8812049072409442e0a6d9cad97e53036659bdd5ddbbaf02fe3059e9"
+    },
+    "joined_multipart_compressed_archive": {
+      "bytes": 2362063196,
+      "original_model_field": "multipart.digest / archiveDigest",
+      "sha256": "bb7d91b337237a7d52dc67ee14d83ddcf4ac16259df9a5bd21aa4591d0733115"
+    },
+    "selected_official_manifest_asset": {
+      "bytes": 589,
+      "consumer_field": "requiredDatabase.compressedAssetSHA256 == installed.digest",
+      "sha256": "b15251eb4bd7b3a23a92748a836393bca6385072030326ca73b483f923df1caa"
+    }
+  },
+  "initial_question_receipt": {
+    "file": "ZAYIT-V42-COVERAGE-INFERENCE.json",
+    "sha256": "d43260abd3656fede4cdba9122124e83bf5e2d1b6f363cca1fb49bb4a4c28951"
+  },
+  "new_runtime_executions": 0,
+  "official_captured_release": {
+    "api_packet": {
+      "path": "docs/hq-search/20261210-v42-source-binding/Otzaria-SeforimLibrary-releases.json.gz",
+      "sha256": "24351437e63dd32ec1243f8f43ccb42124f7fd68778ad9c1f086436b898c7b19"
+    },
+    "id": 470805587,
+    "selected_asset": {
+      "digest": "sha256:b15251eb4bd7b3a23a92748a836393bca6385072030326ca73b483f923df1caa",
+      "id": 839058507,
+      "name": "seforim-schema7.db.zst.manifest.json",
+      "size": 589
+    },
+    "tag": "v42-20261206004418"
+  },
+  "product_changes": 0,
+  "reviewer": "independent QA /root/performance_native_qa",
+  "schema": 1,
+  "scope": "Source and retained official metadata review, not a new parser/network or installation execution.",
+  "source_bindings": [
+    {
+      "bytes": 52653,
+      "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+      "ref": "fd612841a44b792b2a6b6c94429143d9c8f1f181",
+      "sha256": "ae2e27b55b5fbe43d4181e7e857af754d6a9a15613f1c13a64e6df63e6322115"
+    },
+    {
+      "bytes": 14275,
+      "path": "Source/Otzaria/Bootstrap/OtzariaLibraryReleaseClient.swift",
+      "ref": "052ec4f0579d797683879c6026f6680e3f142662",
+      "sha256": "7619190c383e5042fd55ea1cf5ff5c19016b55a4ad34191f8c0d7699a25b12c7"
+    },
+    {
+      "bytes": 17491,
+      "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "ref": "052ec4f0579d797683879c6026f6680e3f142662",
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+    }
+  ],
+  "source_flow": [
+    "Original release parser retains the selected official manifest Asset as release.asset and independently validates/retains multipart archive identity.",
+    "Original installation manifest copies release.asset.digest into installed.digest and preserves release.multipart separately.",
+    "Both original Zayit admission paths compare requiredDatabase.compressedAssetSHA256 to installed.digest; canonical database hash remains a separate comparison."
+  ],
+  "status": "RESOLVED_EXISTING_NATIVE_SELECTED_ASSET_CONTRACT"
+}

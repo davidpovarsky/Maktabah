@@ -205,3 +205,15 @@ HISTORY-LOCALIZATION-INDEPENDENT-REVIEW.json binds corrected source 3ef8ec51f2bd
 ## Historical archive observation at 16:30 UTC
 
 ARCHIVE-DISCOVERY-1630.json retains the one bounded follow-up read after the newer Study archive succeeded. The older Quality Lab container still returned the original shared-client quota error, with zero bytes received. No historical container digest, restore verification, new soak or automatic retry is claimed. Existing original 2/8/24-hour evidence retains its historical source and platform limits.
+
+## Original full v42 Otzaria producer
+
+OTZARIA-V42-PRODUCER-INDEPENDENT-REVIEW.json verifies the actual terminal job, retained original compilation, 21 whole production Swift files plus one explicit unused boundary, complete original lock projection, actual binaries/libraries and 11 native bridge inputs. The source tuple also equals frozen root32a. Raw engine logs contain exactly 8,300 book additions totaling 8,002,738 documents; original reopen, checkpoint, zero quarantine and four bounded filtered queries agree. QA verified small metadata hashes and closed 5,605,040,035-byte inventory. Six large segment hashes remain original supervisor observations; no duplicate index rehash or producer execution occurred.
+
+The original Rust timeout, initial missing-Crypto-module failure and successful compilation's two warnings remain retained. Current local engine checkout is clean at original d5, with all 61 tracked Rust files equal Git and filesystem change times before successful compilation. A separate original pre-build checkout hash/dirty-command receipt was not retained; that custody limit is explicit. No Apple, semantic-runtime, installation, broad query, physical-device or performance gate is inferred.
+
+## Zayit coverage inference and selected-asset identity clarification
+
+ZAYIT-V42-COVERAGE-INFERENCE.json supports exactly 5,795 cleaned-empty source rows from original completed SQL counts, the two unique ID primary keys, zero original orphan counts and the exact producer's sole skip branch. This is an inference, not a row-ID enumeration or validation of every cleanup decision. The separate owner's bounded counter timed out and is not treated as a successful count.
+
+ZAYIT-V42-METADATA-IDENTITY-CLARIFICATION.json resolves the earlier field-name question. Original release/installation models preserve selected manifest asset b152, joined compressed archive bb7 and canonical SQLite a4 separately. Both original Zayit consumers compare requiredDatabase.compressedAssetSHA256 with installed.digest, which is the selected official asset. The existing b152 value is correct for this multipart native contract; no metadata edit or index rebuild is warranted. The original question and its exact source/official-asset resolution remain traceable.
