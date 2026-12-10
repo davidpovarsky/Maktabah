@@ -925,26 +925,43 @@ jobs:
           # The same exact source, Release configuration, device destination,
           # identity and profile feed preflight and archive. Xcode owns reuse.
           manual_derived="$BUILD_DIR/DerivedData"
-          xcodebuild build \
-            "${CONTAINER_ARGS[@]}" \
-            -scheme "$SCHEME" \
-            -configuration Release \
-            -destination 'generic/platform=iOS' \
-            -derivedDataPath "$manual_derived" \
-            -clonedSourcePackagesDirPath build/SourcePackages \
-            -disableAutomaticPackageResolution \
-            DEVELOPMENT_TEAM="$TEAM_ID" \
-            CHAVRUSATEXT_CODE_SIGN_STYLE=Manual \
-            "${manual_profile_args[@]}" \
-            CHAVRUSATEXT_CODE_SIGN_IDENTITY="$distribution_sha1" \
-            CHAVRUSATEXT_PROFILE_SPECIFIER="$profile_uuid" \
-            CURRENT_PROJECT_VERSION="$BUILD_NUMBER" \
-            OTZARIA_DEFAULT_DATA_PROFILE="$DATA_PROFILE" \
-            ENABLE_USER_SCRIPT_SANDBOXING=NO \
-            CLANG_USE_OPTIMIZATION_PROFILE=NO \
-            RCT_NO_LAUNCH_PACKAGER=1 \
-            SKIP_BUNDLING=1 \
-            PROJECT_ROOT="${PWD}/Vendor/SefariaMobile/Upstream" \
+          preflight_args=(
+            "${CONTAINER_ARGS[@]}"
+            -scheme "$SCHEME"
+            -configuration Release
+            -destination 'generic/platform=iOS'
+            -derivedDataPath "$manual_derived"
+            -clonedSourcePackagesDirPath build/SourcePackages
+            -disableAutomaticPackageResolution
+            DEVELOPMENT_TEAM="$TEAM_ID"
+            CHAVRUSATEXT_CODE_SIGN_STYLE=Manual
+            "${manual_profile_args[@]}"
+            CHAVRUSATEXT_CODE_SIGN_IDENTITY="$distribution_sha1"
+            CHAVRUSATEXT_PROFILE_SPECIFIER="$profile_uuid"
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
+            OTZARIA_DEFAULT_DATA_PROFILE="$DATA_PROFILE"
+            ENABLE_USER_SCRIPT_SANDBOXING=NO
+            CLANG_USE_OPTIMIZATION_PROFILE=NO
+            RCT_NO_LAUNCH_PACKAGER=1
+            SKIP_BUNDLING=1
+            PROJECT_ROOT="${PWD}/Vendor/SefariaMobile/Upstream"
+          )
+          preflight_projection_args=()
+          if [ "$(python3 -c 'import json; print(json.load(open("Scripts/CI/hq-stage2-focused-apple.inputs.json")).get("hanlin_source_mode","packages-v1"))')" = application-v1 ]; then
+            umask 077
+            preflight_settings="$(mktemp "$RUNNER_TEMP/otzaria-device-preflight-settings.XXXXXX")"
+            trap 'rm -f "$preflight_settings"' EXIT
+            xcodebuild build "${preflight_args[@]}" -showBuildSettings -json > "$preflight_settings"
+            native_receipt="${OTZARIA_ORIGINAL_EXPO_POD_INPUTS:-.build/ci/original-expo-pods/pod-inputs.json}"
+            receipt_sha="$(shasum -a 256 "$native_receipt" | cut -d ' ' -f 1)"
+            projection_dir="$BUILD_DIR/preflight-react-header-projection"
+            python3 Scripts/CI/react_header_projection.py \
+              --root "$PWD" --receipt "$native_receipt" --receipt-sha256 "$receipt_sha" \
+              --archive-settings "$preflight_settings" --derived-data "$manual_derived" \
+              --out "$projection_dir"
+            preflight_projection_args=(-xcconfig "$projection_dir/ReactHeaderProjection.xcconfig")
+          fi
+          xcodebuild build "${preflight_args[@]}" "${preflight_projection_args[@]}" \
             | tee "$BUILD_DIR/logs/profile-preflight-build.log"
           manual_app=$(find "$manual_derived/Build/Products/Release-iphoneos" -maxdepth 1 -type d -name '*.app' -print -quit)
           verify_signed_app "$manual_app" "$profile_origin"

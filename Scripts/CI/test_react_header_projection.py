@@ -6,6 +6,7 @@ import json
 import shlex
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -214,6 +215,96 @@ class ProjectionTests(unittest.TestCase):
         self.assertEqual(result["receiptSHA256"],self.hash(self.receipt))
         self.assertEqual(result["xcconfigSHA256"],self.hash(config))
         self.assertFalse(result["compilerAcceptance"])
+    def test_signed_device_preflight_executes_bound_original_projection(self):
+        self.prepare_simulator_receipt()
+        scripts=Path(__file__).resolve().parent
+        workflow=(scripts.parents[1]/".github/workflows/ios-testflight.yml").read_text()
+        begin=workflow.index("      - name: Obtain and verify App Store provisioning before archive")
+        end=workflow.index("\n      - name:",begin+1)
+        step=workflow[begin:end]
+        begin=step.index('          manual_derived="$BUILD_DIR/DerivedData"')
+        end=step.index("          manual_app=",begin)
+        block="\n".join(line[10:] for line in step[begin:end].splitlines())+"\n"
+        fixture_scripts=self.root/"Scripts/CI"
+        fixture_scripts.mkdir(parents=True)
+        helper=fixture_scripts/"react_header_projection.py"
+        helper.write_bytes((scripts/"react_header_projection.py").read_bytes())
+        (fixture_scripts/"hq-stage2-focused-apple.inputs.json").write_text(
+            json.dumps({"hanlin_source_mode":"application-v1"}))
+        build=self.root/"build/signed-ios"
+        derived=build/"DerivedData"
+        products=derived/"Build/Products/Release-iphoneos"
+        (build/"logs").mkdir(parents=True)
+        temporary=self.root/"build/runner-temp"
+        temporary.mkdir()
+        settings=temporary/"original-device-settings.json"
+        rows=self.archive_settings(products)
+        extension=self.archive_settings(products)[0]
+        extension["target"]="MaktabahSystemIntents"
+        extension["buildSettings"]["WRAPPER_EXTENSION"]="appex"
+        settings.write_text(json.dumps(rows+[extension]))
+        commands=temporary/"xcode-calls.jsonl"
+        fixture_bin=self.root/"control-bin"
+        fixture_bin.mkdir()
+        xcode=fixture_bin/"xcodebuild"
+        xcode.write_text("#!"+sys.executable+"\n"+"""import json,os,sys
+from pathlib import Path
+args=sys.argv[1:]
+with Path(os.environ["OTZ_TEST_XCODE_CALLS"]).open("a") as output:
+    output.write(json.dumps(args)+"\\n")
+if args==["-version"]:
+    print("Xcode 27.2\\nBuild version 27B52")
+elif args and args[0]=="build" and "-showBuildSettings" in args:
+    print(Path(os.environ["OTZ_TEST_DEVICE_SETTINGS"]).read_text())
+elif args and args[0]=="build":
+    print("CONTROL_ONLY_BUILD_COMMAND_RECORDED_NO_COMPILER")
+else:
+    raise SystemExit("Unexpected source-control command")
+""")
+        xcode.chmod(0o700)
+        values={"BUILD_DIR":str(build),"RUNNER_TEMP":str(temporary),
+            "SCHEME":"Maktabah-iOS","TEAM_ID":"CONTROLTEAM",
+            "distribution_sha1":"A"*40,"profile_uuid":"11111111-1111-1111-1111-111111111111",
+            "BUILD_NUMBER":"12000","DATA_PROFILE":"production"}
+        profiles=["MAKTABAH_"+name+"_PROFILE_SPECIFIER=control-"+name.lower()
+                  for name in ("INTENTS","ACTION","SPOTLIGHT_PREVIEW","SHARE")]
+        setup="set -Eeuo pipefail\n"+"\n".join(
+            name+"="+shlex.quote(value) for name,value in values.items())+"\n"
+        setup+="CONTAINER_ARGS=(-workspace Maktabah.xcworkspace)\n"
+        setup+="manual_profile_args=("+" ".join(map(shlex.quote,profiles))+")\n"
+        environment={**os.environ,"PATH":str(fixture_bin)+os.pathsep+os.environ["PATH"],
+            "OTZ_TEST_XCODE_CALLS":str(commands),"OTZ_TEST_DEVICE_SETTINGS":str(settings),
+            "OTZARIA_ORIGINAL_EXPO_POD_INPUTS":str(self.receipt)}
+        executed=subprocess.run(["bash","--noprofile","--norc","-c",setup+block],
+            cwd=self.root,env=environment,capture_output=True,text=True,timeout=30)
+        self.assertEqual(executed.returncode,0,executed.stdout+executed.stderr)
+        calls=[json.loads(line) for line in commands.read_text().splitlines()]
+        builds=[command for command in calls if command[0]=="build"]
+        self.assertEqual(len(builds),2,
+            "Original signed preflight must observe device settings before its projected build")
+        expected=["build","-workspace","Maktabah.xcworkspace","-scheme","Maktabah-iOS",
+            "-configuration","Release","-destination","generic/platform=iOS",
+            "-derivedDataPath",str(derived),"-clonedSourcePackagesDirPath","build/SourcePackages",
+            "-disableAutomaticPackageResolution","DEVELOPMENT_TEAM=CONTROLTEAM",
+            "CHAVRUSATEXT_CODE_SIGN_STYLE=Manual",*profiles,
+            "CHAVRUSATEXT_CODE_SIGN_IDENTITY="+values["distribution_sha1"],
+            "CHAVRUSATEXT_PROFILE_SPECIFIER="+values["profile_uuid"],
+            "CURRENT_PROJECT_VERSION=12000","OTZARIA_DEFAULT_DATA_PROFILE=production",
+            "ENABLE_USER_SCRIPT_SANDBOXING=NO","CLANG_USE_OPTIMIZATION_PROFILE=NO",
+            "RCT_NO_LAUNCH_PACKAGER=1","SKIP_BUNDLING=1",
+            "PROJECT_ROOT="+str(self.root/"Vendor/SefariaMobile/Upstream")]
+        config=build/"preflight-react-header-projection/ReactHeaderProjection.xcconfig"
+        self.assertEqual(calls,[expected+["-showBuildSettings","-json"],
+            ["-version"],expected+["-xcconfig",str(config)]])
+        proof=json.loads((config.parent/"RESULT.json").read_text())
+        self.assertEqual(proof["productsInclude"],str(products/"include"))
+        self.assertEqual(proof["source"],self.sha)
+        self.assertEqual(proof["receiptSHA256"],self.hash(self.receipt))
+        self.assertEqual(proof["xcconfigSHA256"],self.hash(config))
+        self.assertEqual(proof["reactNativeABI"],"Release")
+        self.assertEqual(proof["swiftModuleDependencyMode"],"default")
+        self.assertFalse(proof["compilerAcceptance"])
+        self.assertEqual(helper.read_bytes(),(scripts/"react_header_projection.py").read_bytes())
     def archive_settings(self, product):
         return [{"target":"Maktabah-iOS","buildSettings":{
                     "CONFIGURATION":"Release","PLATFORM_NAME":"iphoneos",
