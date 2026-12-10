@@ -90,12 +90,39 @@ class CurrentSefariaBinding(unittest.TestCase):
     def test_exact_original_inverse_and_actual_controller(self):
         record, derived = DRIVER["checked_controller"](ROOT)
         original = GATE["committed_bytes"](ROOT, DRIVER["ORIGINAL"])
-        self.assertEqual(derived.replace(DRIVER["ANCHOR"] + DRIVER["SETTER"],
-                                         DRIVER["ANCHOR"], 1), original)
+        without_setter = derived.replace(DRIVER["ANCHOR"] + DRIVER["SETTER"],
+                                         DRIVER["ANCHOR"], 1)
+        self.assertEqual(without_setter, original.replace(DRIVER["R6_BEFORE"],
+                                                         DRIVER["R6_AFTER"], 1))
+        self.assertEqual(without_setter.replace(DRIVER["R6_AFTER"], DRIVER["R6_BEFORE"], 1), original)
+        self.assertEqual(DRIVER["inverse"](derived), original)
         self.assertEqual(record["derived"]["sha256"], hashlib.sha256(derived).hexdigest())
         self.assertNotEqual(record["derived"]["sha256"], record["original"]["sha256"])
         with self.assertRaises(ValueError):
             DRIVER["derive"](original + b"\n")
+
+    def test_original_r6_donor_and_exact_phase_delta(self):
+        original = GATE["committed_bytes"](ROOT, DRIVER["ORIGINAL"])
+        source = GATE["git"](ROOT, "show", DRIVER["R6_SOURCE"] + ":" + DRIVER["ORIGINAL"])
+        record, derived = DRIVER["checked_controller"](ROOT)
+        self.assertEqual(record["phase_support"], DRIVER["validate_r6_source"](source))
+        self.assertEqual(record["original"]["sha256"], DRIVER["ORIGINAL_SHA256"])
+        self.assertEqual(derived.count(DRIVER["R6_AFTER"]), 1)
+        self.assertNotIn(DRIVER["R6_BEFORE"], derived)
+        with self.assertRaises(ValueError):
+            DRIVER["validate_r6_source"](source + b"\n")
+
+    def test_closed_inverse_rejects_missing_or_duplicate_transforms(self):
+        original = GATE["committed_bytes"](ROOT, DRIVER["ORIGINAL"])
+        derived = DRIVER["derive"](original)
+        for changed in [
+            derived.replace(DRIVER["R6_AFTER"], DRIVER["R6_BEFORE"], 1),
+            derived.replace(DRIVER["ANCHOR"] + DRIVER["SETTER"], DRIVER["ANCHOR"], 1),
+            derived + DRIVER["R6_AFTER"],
+            derived + DRIVER["ANCHOR"] + DRIVER["SETTER"],
+        ]:
+            with self.assertRaises(ValueError):
+                DRIVER["inverse"](changed)
 
     def test_current_review_and_original_helpers_preserved(self):
         self.assertEqual(GATE["sha"](GATE["committed_bytes"](ROOT, CURRENT["REVIEW_PATH"])),

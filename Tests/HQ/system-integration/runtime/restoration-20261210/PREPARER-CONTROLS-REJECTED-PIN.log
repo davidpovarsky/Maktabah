@@ -1,0 +1,19 @@
+setUpClass (__main__.CurrentSefariaBinding) ... ERROR
+
+======================================================================
+ERROR: setUpClass (__main__.CurrentSefariaBinding)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/otz-apple-system-6cae84ff/source/Scripts/CI/test_current_sefaria_build_binding.py", line 25, in setUpClass
+    cls.review = CURRENT["load_review"](ROOT, CURRENT["REFERENCE"], GATE)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/mnt/development/projects/otz-apple-system-6cae84ff/source/Scripts/CI/reviewed_current_native15_vendor.py", line 171, in load_review
+    require(gate["sha"](original) == digest
+  File "/mnt/development/projects/otz-apple-system-6cae84ff/source/Scripts/CI/final_integration_source.py", line 37, in require
+    raise RuntimeError(message)
+RuntimeError: Original source verifier changed: Scripts/CI/prepare-system-phase-source.py
+
+----------------------------------------------------------------------
+Ran 0 tests in 0.059s
+
+FAILED (errors=1)

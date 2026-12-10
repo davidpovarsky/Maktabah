@@ -5,7 +5,7 @@
   },
   "driver": {
     "path": "Scripts/CI/prepare-current-sefaria-source.py",
-    "sha256": "b03ffec594d8bdb6753a66fa4dab73077bbd13439d6d93346a73e23f6358c592"
+    "sha256": "d62645298e3cde52799ff345a4fa8c6e355a3ec1eacf35b02e7a0e47b635f1fa"
   },
   "guard": {
     "path": "Scripts/CI/reviewed_current_native15_vendor.py",
@@ -13,17 +13,35 @@
   },
   "inverse": {
     "exact": true,
-    "sha256": "8024bbea57d2af89799130fd4db1b208c0b3d50cafcfb82925b7a5f119d33864"
+    "sha256": "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821",
+    "transforms": [
+      {
+        "operation": "remove_exact_sefaria_setter",
+        "sha256": "8024bbea57d2af89799130fd4db1b208c0b3d50cafcfb82925b7a5f119d33864"
+      },
+      {
+        "operation": "restore_original_phase_set",
+        "sha256": "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821"
+      }
+    ]
   },
   "native_acceptance": false,
   "original": {
     "path": "Scripts/CI/prepare-system-phase-source.py",
-    "sha256": "8024bbea57d2af89799130fd4db1b208c0b3d50cafcfb82925b7a5f119d33864"
+    "sha256": "a3c915da3018aff281fb30c1cd3df3737f0ffdcdd0ba49de326c681af340c821"
+  },
+  "phase_support": {
+    "after": "self.review.get(\"phase\") in {\"R2\", \"R3\", \"R4\", \"R5\", \"R6\"}",
+    "before": "self.review.get(\"phase\") in {\"R2\", \"R3\", \"R4\", \"R5\"}",
+    "git_blob": "9484ef8a7ecff1925e13fd932863a7e99df41663",
+    "path": "Scripts/CI/prepare-system-phase-source.py",
+    "revision": "a706db906e12a64791ecb7c0b7ae2dfe996819f1",
+    "sha256": "241f21573e1c8dadc1b6dc67e5f523b43aa3bc45178dc42af63579f0b46b5676"
   },
   "resource_proof": {
     "path": "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json",
     "sha256": "1923d11c8460f92b2c1e9c8c7c9a263fbc93f3276dff6b541787207ffe8b1786"
   },
   "schema": "otzaria.current-sefaria-source-preparer/1",
-  "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_WITH_ORIGINAL_PREDICATES"
+  "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
 }

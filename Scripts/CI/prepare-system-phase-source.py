@@ -56,7 +56,7 @@ class Preparation:
                 "The separate reviewed source plan changed")
         self.review = json.loads(raw)
         require(self.review.get("schema") == "otzaria.system-phase-source-review/1"
-                and self.review.get("phase") in {"R2", "R3", "R4", "R5", "R6"},
+                and self.review.get("phase") in {"R2", "R3", "R4", "R5"},
                 "Unexpected phase source review")
         self.review_sha256 = digest
         self.source = self.review["application_source_sha"]
