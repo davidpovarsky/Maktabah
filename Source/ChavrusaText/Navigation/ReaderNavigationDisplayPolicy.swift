@@ -59,6 +59,7 @@ struct ReaderNavigationDisplayLabel: View {
     var locator: TextLocator? = nil
     var fallback: String
     @State private var resolved: ResolvedTitle?
+    @ObservedObject private var backendCoordinator = BackendCoordinator.shared
 
     private struct ResolvedTitle { let key: String; let title: String? }
     private var usesSemanticLabel: Bool {
@@ -68,7 +69,8 @@ struct ReaderNavigationDisplayLabel: View {
         if case .legacyLine(let index) = locator?.position { return index }
         return viewModel.currentContentId
     }
-    private var requestKey: String { "\(viewModel.currentBook?.id ?? 0):\(lineIndex)" }
+    // Managed library replacement can retain the same tab, book and line.
+    private var requestKey: String { "\(backendCoordinator.generation):\(viewModel.currentBook?.id ?? 0):\(lineIndex)" }
     private var explicitRef: String? {
         guard locator == nil,
               (viewModel.fetchSelectedRange?()?.length ?? viewModel.readerState.selectedRange?.length ?? 0) > 0
