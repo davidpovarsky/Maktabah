@@ -1,0 +1,47 @@
+{
+  "schema": 1,
+  "status": "CURRENT_PRODUCTION_CALLSITE_AUDIT_PASS",
+  "current_root": "686e4db03038aa92c7329e3c95d84014660e4301",
+  "product_source": "e90a2b97053eb0c92e825f3341450148c28b5950",
+  "whole_adapter_sha256": "267e98586b917eba6f07c771e912abf3b54fd21006b2a3300bedf2b45a456738",
+  "whole_manager_sha256": "573323315d28cced2d0eca5efeff402fb485c45ea4040911297355e289f5ae4e",
+  "direct_production_calls": 1,
+  "callsite": "Source/UI/iOS/Managers/iOSNavigationManager.swift prepareTransition",
+  "incomingValidator_explicitly_labeled": true,
+  "incomingSelection_explicitly_labeled": true,
+  "unlabeled_trailing_closure_calls": 0,
+  "other_same_name_calls": "BackendSwitchParticipant methods use from/to/token; these are not the adapter method with outgoingBackend/outgoingSession/incomingBackend labels.",
+  "only_shared_adapter_alias": "BackendCoordinator.activeSessionSnapshots is existential BackendSnapshotStaging, whose complete protocol exposes rollback/flush only and does not expose prepareTransition.",
+  "method_references_or_other_aliases_found": false,
+  "searched": "All Source files at immutable current_root; original grep stdout/stderr and exact source sections retained.",
+  "new_compiles": 0,
+  "new_test_executions": 0,
+  "boundary": "Static source compatibility only; no UIKit or native property-hook acceptance.",
+  "files": [
+    {
+      "name": "ADMISSION.json",
+      "bytes": 210,
+      "sha256": "9ae1902cb0b81147e07cd1d6ce20ceec8bd1cd72001a4cc81ab8f40c77cd73dc"
+    },
+    {
+      "name": "RESULT.json",
+      "bytes": 669,
+      "sha256": "4e74272c40ea6d863e25b6a9e1e146fd54ba0061033f4d3cd982d86dd0358c47"
+    },
+    {
+      "name": "grep.stdout",
+      "bytes": 5380,
+      "sha256": "f528fab8ec4ba041a107ebcb283fbcd2cfde605e50185e940df6a4bc6b979a86"
+    },
+    {
+      "name": "grep.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "SOURCE-JOIN.json",
+      "bytes": 15196,
+      "sha256": "cadf9b7b30e052696855d37f2f5d0b5f45f8f84dbe8d84b34f494988c2e71f4c"
+    }
+  ]
+}

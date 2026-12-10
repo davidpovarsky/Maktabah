@@ -1,0 +1,28 @@
+686e4db03038aa92c7329e3c95d84014660e4301:Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift:3:enum BackendNavigationAdapterError: Error, Equatable, LocalizedError {
+686e4db03038aa92c7329e3c95d84014660e4301:Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift:35:final class BackendNavigationAdapter: BackendSnapshotStaging, @unchecked Sendable {
+686e4db03038aa92c7329e3c95d84014660e4301:Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift:36:    static let shared = BackendNavigationAdapter()
+686e4db03038aa92c7329e3c95d84014660e4301:Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift:143:            throw BackendNavigationAdapterError.invalidBackendID(rawID)
+686e4db03038aa92c7329e3c95d84014660e4301:Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift:146:            throw BackendNavigationAdapterError.invalidBackendID(rawID)
+686e4db03038aa92c7329e3c95d84014660e4301:Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift:155:            throw BackendNavigationAdapterError.corruptedSnapshot("Cannot save empty snapshot data for \(backend.rawValue)")
+686e4db03038aa92c7329e3c95d84014660e4301:Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift:206:            throw BackendNavigationAdapterError.writeFailed(error.localizedDescription)
+686e4db03038aa92c7329e3c95d84014660e4301:Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift:261:                throw BackendNavigationAdapterError.writeFailed("Failed to remove snapshot file for \(backend.rawValue): \(error.localizedDescription)")
+686e4db03038aa92c7329e3c95d84014660e4301:Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift:278:    func prepareTransition(
+686e4db03038aa92c7329e3c95d84014660e4301:Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift:306:            throw BackendNavigationAdapterError.writeFailed(msg)
+686e4db03038aa92c7329e3c95d84014660e4301:Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift:320:                } catch let err as BackendNavigationAdapterError {
+686e4db03038aa92c7329e3c95d84014660e4301:Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift:340:                    throw BackendNavigationAdapterError.corruptedSnapshot(msg)
+686e4db03038aa92c7329e3c95d84014660e4301:Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift:393:            throw BackendNavigationAdapterError.writeFailed(msg)
+686e4db03038aa92c7329e3c95d84014660e4301:Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift:412:                    throw BackendNavigationAdapterError.corruptedSnapshot(msg)
+686e4db03038aa92c7329e3c95d84014660e4301:Source/LibraryBackend/BackendCoordinator.swift:189:    func prepareTransition(from currentBackend: BackendID, to targetBackend: BackendID, token: UInt64) throws -> PreparedBackendTransition?
+686e4db03038aa92c7329e3c95d84014660e4301:Source/LibraryBackend/BackendCoordinator.swift:206:    func prepareTransition(from currentBackend: BackendID, to targetBackend: BackendID, token: UInt64) throws -> PreparedBackendTransition? {
+686e4db03038aa92c7329e3c95d84014660e4301:Source/LibraryBackend/BackendCoordinator.swift:211:        try prepareTransition(from: currentBackend, to: targetBackend, token: token)
+686e4db03038aa92c7329e3c95d84014660e4301:Source/LibraryBackend/BackendCoordinator.swift:311:        sessionSnapshots ?? BackendNavigationAdapter.shared
+686e4db03038aa92c7329e3c95d84014660e4301:Source/LibraryBackend/BackendCoordinator.swift:574:                let transition = try participant.prepareTransition(from: currentBackend, to: targetBackend, token: thisToken)
+686e4db03038aa92c7329e3c95d84014660e4301:Source/UI/iOS/Managers/iOSNavigationManager.swift:895:                if let backendData = BackendNavigationAdapter.shared.retrieveBackendSessionSnapshot(backend: activeBackend),
+686e4db03038aa92c7329e3c95d84014660e4301:Source/UI/iOS/Managers/iOSNavigationManager.swift:909:    func prepareTransition(from currentBackend: BackendID, to targetBackend: BackendID, token: UInt64) throws -> PreparedBackendTransition? {
+686e4db03038aa92c7329e3c95d84014660e4301:Source/UI/iOS/Managers/iOSNavigationManager.swift:912:        let transition = try BackendNavigationAdapter.shared.prepareTransition(
+686e4db03038aa92c7329e3c95d84014660e4301:Source/UI/iOS/Managers/iOSNavigationManager.swift:942:                        try? BackendNavigationAdapter.shared.saveBackendSessionSnapshot(backend: targetBackend, sessionData: sanitizedData)
+686e4db03038aa92c7329e3c95d84014660e4301:Source/UI/iOS/Managers/iOSNavigationManager.swift:1022:        return try prepareTransition(from: currentBackend, to: targetBackend, token: token)
+686e4db03038aa92c7329e3c95d84014660e4301:Source/UI/iOS/Managers/iOSNavigationManager.swift:1092:            BackendNavigationAdapter.shared.commitTransition(incomingBackend: targetBackend)
+686e4db03038aa92c7329e3c95d84014660e4301:Source/UI/iOS/Managers/iOSNavigationManager.swift:1117:            BackendNavigationAdapter.shared.commitTransition(incomingBackend: targetBackend)
+686e4db03038aa92c7329e3c95d84014660e4301:Source/UI/iOS/Managers/iOSNavigationManager.swift:1128:        BackendNavigationAdapter.shared.completeTransition(incomingBackend: targetBackend)
+686e4db03038aa92c7329e3c95d84014660e4301:Source/UI/iOS/Managers/iOSNavigationManager.swift:1132:        BackendNavigationAdapter.shared.resetTransition()

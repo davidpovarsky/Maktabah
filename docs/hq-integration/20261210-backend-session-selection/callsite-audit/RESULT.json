@@ -1,0 +1,24 @@
+{
+  "source": "686e4db03038aa92c7329e3c95d84014660e4301",
+  "scope": "Every current Source Swift prepareTransition / BackendNavigationAdapter reference; static audit only",
+  "started_at": 1796924866.8646955,
+  "returncode": 0,
+  "finished_at": 1796924867.6194942,
+  "argv": [
+    "git",
+    "-c",
+    "gc.auto=0",
+    "-c",
+    "maintenance.auto=false",
+    "--git-dir=/mnt/development/projects/otz-core-reader-study-04cf8e1a/Maktabah-current.git",
+    "grep",
+    "-n",
+    "-E",
+    "BackendNavigationAdapter|prepareTransition[[:space:]]*\\(",
+    "686e4db03038aa92c7329e3c95d84014660e4301",
+    "--",
+    "Source"
+  ],
+  "stdout_bytes": 5380,
+  "stderr_bytes": 0
+}
