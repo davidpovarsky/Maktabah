@@ -1,0 +1,310 @@
+{
+  "schema": "otz.reader-label-generation/1",
+  "status": "PRODUCT_CONTROLS_FAILED",
+  "sourceSHA256": "69a8e0b9c64996a686e3b7e871afc367a011ddcd75c8605824b120e8bb09cc30",
+  "swiftVersion": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "commands": [
+    {
+      "name": "compile",
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-Xfrontend",
+        "-strict-concurrency=complete",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-target",
+        "arm64-apple-macosx15.0",
+        "-j",
+        "1",
+        "-num-threads",
+        "1",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline03/module-cache",
+        "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline03/ReaderNavigationDisplayPolicy.swift",
+        "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline03/LabelPorts.swift",
+        "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline03/LabelControls.swift",
+        "-o",
+        "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline03/LabelControls"
+      ],
+      "returncode": 0,
+      "started": 1796929617.7584782,
+      "processGroup": 86475,
+      "remainingOwnProcessGroup": [],
+      "durationSeconds": 5.944967746734619
+    },
+    {
+      "name": "runtime",
+      "argv": [
+        "/Users/m1/builds/otz-reader-label-generation-04cf8e1a/baseline03/LabelControls"
+      ],
+      "returncode": 1,
+      "started": 1796929623.703861,
+      "processGroup": 86518,
+      "remainingOwnProcessGroup": [],
+      "durationSeconds": 3.155877113342285
+    }
+  ],
+  "exit": 1,
+  "binarySHA256": "ac2b2170da1b49bb6118f54406a149110c24a4da67040fed9ca8f2b7494fcad3",
+  "report": {
+    "bridgeCalls": 8,
+    "checks": [
+      {
+        "actual": "ספר בדיקה, פרק א",
+        "expected": "ספר בדיקה, פרק א",
+        "name": "initial.original-title",
+        "passed": true
+      },
+      {
+        "actual": "true",
+        "expected": "true",
+        "name": "initial.actual-background-query",
+        "passed": true
+      },
+      {
+        "actual": "ספר בדיקה, פרק ב",
+        "expected": "ספר בדיקה, פרק ב",
+        "name": "generation.same-position-refresh",
+        "passed": true
+      },
+      {
+        "actual": "true",
+        "expected": "true",
+        "name": "generation.new-original-query",
+        "passed": true
+      },
+      {
+        "actual": "ObjectIdentifier(0x00000001057a2570)",
+        "expected": "ObjectIdentifier(0x00000001057a2570)",
+        "name": "generation.same-host",
+        "passed": true
+      },
+      {
+        "actual": "107",
+        "expected": "107",
+        "name": "generation.same-book",
+        "passed": true
+      },
+      {
+        "actual": "25",
+        "expected": "25",
+        "name": "generation.same-line",
+        "passed": true
+      },
+      {
+        "actual": "true",
+        "expected": "true",
+        "name": "line.original-task-qualified",
+        "passed": true
+      },
+      {
+        "actual": "ספר בדיקה, פרק ג",
+        "expected": "ספר בדיקה, פרק ג",
+        "name": "line.original-title",
+        "passed": true
+      },
+      {
+        "actual": "ספר בדיקה ג:ב",
+        "expected": "ספר בדיקה ג:ב",
+        "name": "selection.explicit-exact-ref",
+        "passed": true
+      },
+      {
+        "actual": "ספר בדיקה, פרק ג",
+        "expected": "ספר בדיקה, פרק ג",
+        "name": "selection.clear-returns-unit",
+        "passed": true
+      },
+      {
+        "actual": "true",
+        "expected": "true",
+        "name": "book.original-task-qualified",
+        "passed": true
+      },
+      {
+        "actual": "ספר שלישי, פרק חדש",
+        "expected": "ספר שלישי, פרק חדש",
+        "name": "generation.in-flight-successor-visible",
+        "passed": true
+      },
+      {
+        "actual": "true",
+        "expected": "true",
+        "name": "generation.old-query-actually-completed",
+        "passed": true
+      },
+      {
+        "actual": "ספר שלישי, פרק חדש",
+        "expected": "ספר שלישי, פרק חדש",
+        "name": "generation.old-result-not-republished",
+        "passed": true
+      },
+      {
+        "actual": "ObjectIdentifier(0x00000001057a2570)",
+        "expected": "ObjectIdentifier(0x00000001057a2570)",
+        "name": "generation.host-never-replaced",
+        "passed": true
+      },
+      {
+        "actual": "false",
+        "expected": "true",
+        "name": "exclusive.no-query-while-preparing",
+        "passed": false
+      },
+      {
+        "actual": "ספר שלישי, פרק בזמן עדכון",
+        "expected": "ספר שלישי",
+        "name": "exclusive.old-unit-title-invalidated",
+        "passed": false
+      },
+      {
+        "actual": "true",
+        "expected": "true",
+        "name": "exclusive.finished-generation-refreshes",
+        "passed": true
+      },
+      {
+        "actual": "true",
+        "expected": "true",
+        "name": "exclusive.query-resumes-after-idle",
+        "passed": true
+      },
+      {
+        "actual": "רגיל",
+        "expected": "רגיל",
+        "name": "fallback.original-label",
+        "passed": true
+      },
+      {
+        "actual": "true",
+        "expected": "true",
+        "name": "native.no-key-window",
+        "passed": true
+      },
+      {
+        "actual": "true",
+        "expected": "true",
+        "name": "native.no-main-window",
+        "passed": true
+      },
+      {
+        "actual": "false",
+        "expected": "false",
+        "name": "native.no-visible-window",
+        "passed": true
+      },
+      {
+        "actual": "false",
+        "expected": "false",
+        "name": "native.application-not-active",
+        "passed": true
+      }
+    ],
+    "fail": 2,
+    "finalHost": "ObjectIdentifier(0x00000001057a2570)",
+    "originalHost": "ObjectIdentifier(0x00000001057a2570)",
+    "pass": 23,
+    "scope": "Original full label and policy, one platform conditional adaptation, passive snapshot; actual retained SwiftUI/AppKit lifecycle. Explicit reader/backend/database ports. No iOS/UIKit/app/corpus/device acceptance.",
+    "setupErrors": [],
+    "traces": {
+      "reader": [
+        {
+          "key": "0:107:25",
+          "title": "ספר בדיקה"
+        },
+        {
+          "key": "0:107:25",
+          "resolvedKey": "0:107:25",
+          "title": "ספר בדיקה, פרק א"
+        },
+        {
+          "key": "1:107:25",
+          "resolvedKey": "0:107:25",
+          "title": "ספר בדיקה"
+        },
+        {
+          "key": "1:107:25",
+          "resolvedKey": "1:107:25",
+          "title": "ספר בדיקה, פרק ב"
+        },
+        {
+          "key": "1:107:26",
+          "resolvedKey": "1:107:25",
+          "title": "ספר בדיקה"
+        },
+        {
+          "key": "1:107:26",
+          "resolvedKey": "1:107:26",
+          "title": "ספר בדיקה, פרק ג"
+        },
+        {
+          "key": "1:107:26",
+          "resolvedKey": "1:107:26",
+          "title": "ספר בדיקה ג:ב"
+        },
+        {
+          "key": "1:107:26",
+          "resolvedKey": "1:107:26",
+          "title": "ספר בדיקה, פרק ג"
+        },
+        {
+          "key": "1:108:26",
+          "resolvedKey": "1:107:26",
+          "title": "ספר שני"
+        },
+        {
+          "key": "1:108:26",
+          "resolvedKey": "1:108:26",
+          "title": "ספר שני, פרק ד"
+        },
+        {
+          "key": "1:109:26",
+          "resolvedKey": "1:108:26",
+          "title": "ספר שלישי"
+        },
+        {
+          "key": "2:109:26",
+          "resolvedKey": "1:108:26",
+          "title": "ספר שלישי"
+        },
+        {
+          "key": "2:109:26",
+          "resolvedKey": "2:109:26",
+          "title": "ספר שלישי, פרק חדש"
+        },
+        {
+          "key": "3:109:26",
+          "resolvedKey": "2:109:26",
+          "title": "ספר שלישי"
+        },
+        {
+          "key": "3:109:26",
+          "resolvedKey": "3:109:26",
+          "title": "ספר שלישי, פרק בזמן עדכון"
+        },
+        {
+          "key": "4:109:26",
+          "resolvedKey": "3:109:26",
+          "title": "ספר שלישי"
+        },
+        {
+          "key": "4:109:26",
+          "resolvedKey": "4:109:26",
+          "title": "ספר שלישי, פרק אחרי עדכון"
+        },
+        {
+          "key": "4:109:26",
+          "resolvedKey": "4:109:26",
+          "title": "רגיל"
+        }
+      ]
+    },
+    "transitionPortTrace": [
+      "preparing:3",
+      "idle:4"
+    ]
+  }
+}
