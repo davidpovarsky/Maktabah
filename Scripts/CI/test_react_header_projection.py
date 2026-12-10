@@ -1,0 +1,65 @@
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from react_header_projection import projection
+
+class ProjectionTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp=tempfile.TemporaryDirectory()
+        self.root=Path(self.tmp.name).resolve()
+        subprocess.run(["git","init","-q"],cwd=self.root,check=True)
+        subprocess.run(["git","-c","user.name=Test","-c","user.email=test@example.invalid",
+                        "commit","--allow-empty","-qm","fixture"],cwd=self.root,check=True)
+        self.sha=subprocess.check_output(["git","rev-parse","HEAD"],cwd=self.root,text=True).strip()
+        self.canonical=self.root/"Pods/React-Core-prebuilt/Headers"
+        self.canonical.mkdir(parents=True)
+        self.map=self.canonical/"module.modulemap"
+        self.map.write_text('module Yoga { header "yoga.h" export * }\n')
+        self.header=self.canonical/"yoga.h"
+        self.header.write_bytes(b"original header")
+        self.staged=self.root/"original.modulemap"
+        self.staged.write_bytes(self.map.read_bytes())
+        self.target=self.root/"build/DerivedData/Build/Products/Debug-iphonesimulator/include"
+        self.target.mkdir(parents=True)
+        (self.target/"yoga.h").write_bytes(self.header.read_bytes())
+        self.receipt=self.root/"receipt.json"
+        m=self.hash(self.staged)
+        self.data={"applicationRoot":str(self.root),"applicationSource":self.sha,
+            "reactHeaderModulemap":{"schema":"otzaria.original-react-native-header-map/1",
+             "qualifiedFrameworkModified":False,"stagedModulemap":{"path":str(self.staged),
+             "bytes":self.staged.stat().st_size,"sha256":m},"slices":[{"sha256":m},{"sha256":m}],
+             "headersInventory":{"yoga.h":{"bytes":self.header.stat().st_size,
+                                            "sha256":self.hash(self.header)}}}}
+        self.write()
+        self.out=self.root/"build/projection"
+    def tearDown(self):self.tmp.cleanup()
+    def hash(self,p):return hashlib.sha256(p.read_bytes()).hexdigest()
+    def write(self):self.receipt.write_text(json.dumps(self.data))
+    def call(self):return projection(self.root,self.receipt,self.hash(self.receipt),self.target,self.out)
+    def test_exact_existing_header(self):
+        self.assertEqual(self.call()["headerCount"],1)
+        self.assertEqual(json.loads((self.out/"headers-overlay.json").read_text())["roots"][0]["external-contents"],str(self.header))
+    def test_original_changed(self):
+        self.header.write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError,"Canonical original"):self.call()
+    def test_copy_changed(self):
+        (self.target/"yoga.h").write_bytes(b"changed")
+        with self.assertRaisesRegex(ValueError,"Generated header copy differs"):self.call()
+    def test_missing_future_copy(self):
+        (self.target/"yoga.h").unlink()
+        self.assertEqual(self.call()["headerCount"],1)
+    def test_foreign_source(self):
+        self.data["applicationSource"]="0"*40
+        self.write()
+        with self.assertRaisesRegex(ValueError,"another application source"):self.call()
+    def test_foreign_output(self):
+        self.out=self.root.parent/"outside-projection"
+        with self.assertRaisesRegex(ValueError,"escaped"):self.call()
+    def test_existing_output_refused(self):
+        self.out.mkdir()
+        with self.assertRaisesRegex(ValueError,"Retain earlier"):self.call()
+
+if __name__=="__main__":unittest.main()
