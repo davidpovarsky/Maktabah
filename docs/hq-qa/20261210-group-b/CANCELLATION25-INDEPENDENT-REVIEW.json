@@ -1,0 +1,807 @@
+{
+  "at": "2026-12-10T16:18:16.661179+00:00",
+  "current_original_excerpts": [
+    {
+      "bytes": 491,
+      "original_excerpt_exact": true,
+      "path": "Source/Core/Database/CoreDatabaseDownloader.swift",
+      "sha256": "bf09fa84c9205c34df3e3b27f385f314f66a5f00d9ff4664d71dec8053a20359"
+    },
+    {
+      "bytes": 595,
+      "original_excerpt_exact": true,
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "3e1b68972f6f96265bc18c7960064be8d7bc3757f73d1a095d45dfb2e4f166d6"
+    },
+    {
+      "bytes": 877,
+      "original_excerpt_exact": true,
+      "path": "Source/LibraryBackend/BackendCoordinator.swift",
+      "sha256": "0098fc3ea01679da095f77fd3185788640036165f81511c2ce8562012517886e"
+    },
+    {
+      "bytes": 313,
+      "original_excerpt_exact": true,
+      "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseBootstrapService.swift",
+      "sha256": "39c2cf123d5a9765e24319e1c01fa146d07fa71461c0f028b772f482c8916a79"
+    }
+  ],
+  "current_source": "7ae0460850744de668104ce1116e38974fd490d3",
+  "evidence_commit": "47f6e287b1e5ed423e1fd30ddc7cc5f0781a3f9a",
+  "executed_boundary": "Whole Bootstrap and Settings files, unchanged original adapter/models/policy; exact original Core progress/BackendID/exclusive-resource/Preparation declarations. Explicit network/storage/engine and remaining app-host ports. macOS SwiftUI/Observation compilation; no iOS navigation/UI, database, installer, native engine or full-app acceptance.",
+  "initial_original_failure": {
+    "NOT_RUN": 50,
+    "baseline_repair": "Original Task self ownership made explicit by one-line capture; initial raw source compile failure is retained and not relabeled",
+    "bytes": 3462,
+    "qualified_behavioral_baseline": "f181145e1076df676da8a9b03d7267f41a14fcf9",
+    "sha256": "2f9e10b60979ef78d8b848e867105b023fb48cdafd1c7eb3f4eaf100a3ca8ea7",
+    "source": "d90a51dfd60e9494ea6a0a4f10fa2722cdca120e",
+    "status": "COMPILE_FAILED"
+  },
+  "input_files_verified": [
+    {
+      "bytes": 2758,
+      "path": "CASES.json",
+      "sha256": "201ef4a5594f97d9f8f4aa558ab304a926bffc422e4a2a8c89c0dfa5ba5bbadc"
+    },
+    {
+      "bytes": 21518,
+      "path": "baseline/BootstrapManager.swift",
+      "sha256": "a2afd7ea764e30978b56ae61dc0357d4eb236883c993ff06292477eaa219a8e8"
+    },
+    {
+      "bytes": 14347,
+      "path": "baseline/OtzariaLibraryUpdateView.swift",
+      "sha256": "08a247be293fe6f9ee5ef1250641bb0d83c0690f1378fadd64b9656b6f4a4135"
+    },
+    {
+      "bytes": 21768,
+      "path": "candidate/BootstrapManager.swift",
+      "sha256": "64b0aa34e1164803285ef3fdb0fd7434eedf3a3e8d2950d4c1eb4779dfba647e"
+    },
+    {
+      "bytes": 14702,
+      "path": "candidate/OtzariaLibraryUpdateView.swift",
+      "sha256": "a25ef654da957089dda2ec374dc3cf9dbc244dd955efc2b79733f2692bacdd2e"
+    },
+    {
+      "bytes": 26442,
+      "path": "common/CancellationOwnerControls.swift",
+      "sha256": "f795b1fe78795431a7fe857cdbadc34b83ddf4d0e4f06829d8c53ab56d43dc0f"
+    },
+    {
+      "bytes": 20487,
+      "path": "common/CancellationOwnerFixtures.swift",
+      "sha256": "dd3c633cf4dc3102135add17894f6dd26ad69081dba52c3c42ea4024786b9c77"
+    },
+    {
+      "bytes": 1122,
+      "path": "common/OriginalStateModels.swift",
+      "sha256": "8397ef8f9cb88d5dd675903e8fc5b5ac314bedf4503d4413698a1261aa9da918"
+    },
+    {
+      "bytes": 13034,
+      "path": "common/OtzariaBootstrapAdapter.swift",
+      "sha256": "423a59d047c224cb7b3c0aa1335d919bb6b5d976a660400500c82918591dc72d"
+    },
+    {
+      "bytes": 17491,
+      "path": "common/OtzariaDatabaseDownloadModels.swift",
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+    },
+    {
+      "bytes": 4136,
+      "path": "common/OtzariaLibraryUpdatePolicy.swift",
+      "sha256": "70ae95a11fe93a1c87c1c732822e864f9b07895c3fb39873074eb6e723b8c11d"
+    },
+    {
+      "bytes": 20267,
+      "path": "original-source/Source/Core/Database/CoreDatabaseDownloader.swift",
+      "sha256": "259b3c4526515eefd1f3df410cb365962846554c6f6f053376443ca344627f0c"
+    },
+    {
+      "bytes": 39930,
+      "path": "original-source/Source/LibraryBackend/BackendCoordinator.swift",
+      "sha256": "1edb32c791991cf8756a16bbc2876f01a96e6aa680bbef3d09d04bf3c4065250"
+    },
+    {
+      "bytes": 32419,
+      "path": "original-source/Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d"
+    },
+    {
+      "bytes": 13034,
+      "path": "original-source/Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+      "sha256": "423a59d047c224cb7b3c0aa1335d919bb6b5d976a660400500c82918591dc72d"
+    },
+    {
+      "bytes": 11600,
+      "path": "original-source/Source/Otzaria/Bootstrap/OtzariaDatabaseBootstrapService.swift",
+      "sha256": "1a5e4afbb177c51d8653294c80cf2c405ae31207acb446d225fc344215e26167"
+    },
+    {
+      "bytes": 17491,
+      "path": "original-source/Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+    },
+    {
+      "bytes": 4136,
+      "path": "original-source/Source/Otzaria/Bootstrap/OtzariaLibraryUpdatePolicy.swift",
+      "sha256": "70ae95a11fe93a1c87c1c732822e864f9b07895c3fb39873074eb6e723b8c11d"
+    },
+    {
+      "bytes": 14149,
+      "path": "original-source/Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "sha256": "0409a8efe96fc001a879030cbf23cfd0dd74a1b18f8adc08c02c7b6f752fa4e1"
+    },
+    {
+      "bytes": 21323,
+      "path": "original-source/Source/UI/iOS/Managers/BootstrapManager.swift",
+      "sha256": "e6f3ba69a6cb003d58bb40360eb73b591a5a1cdde6193d1df2107c5780cac187"
+    },
+    {
+      "bytes": 5303,
+      "path": "run_cancellation_owner.py",
+      "sha256": "04588c6816b0c513cb01bf2842c18945340abc0c83e45b8d274c6ec83e4f08e8"
+    }
+  ],
+  "input_manifest": {
+    "bytes": 9723,
+    "sha256": "2641912f3943fee1a1f69eab23b0a29b970a639b749295cd862c09d0d41a1542"
+  },
+  "limits": [
+    "Real Swift task/SwiftUI/Observation owner component; no iOS app launch or visual interaction",
+    "Explicit network, storage, engine and remaining app-host ports",
+    "No complete current corpus installation, real downloader/installer lifecycle or backend UI acceptance",
+    "No original encrypted archive roundtrip revalidated by this audit; retained local packet only",
+    "No full QL parent, multiwindow, physical-device or release gate closure"
+  ],
+  "new_product_compiles": 0,
+  "new_product_runs": 0,
+  "original_actual_result": {
+    "NOT_RUN": 0,
+    "SKIP": 0,
+    "bytes": 88334,
+    "ended_at": "2026-12-06T21:27:35.482747+00:00",
+    "sha256": "d019e5c1e657f039db173f0169df3540aa7a349225e56e5b036ad3e678a4ab4c",
+    "started_at": "2026-12-06T21:27:20.126711+00:00",
+    "toolchain": {
+      "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+      "compiler": "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "sdk": "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.2.sdk",
+      "version": "Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n",
+      "xcode": "Xcode 27.2\nBuild version 27B52\n"
+    },
+    "variants": {
+      "baseline": {
+        "FAIL": 13,
+        "PASS": 12,
+        "assertions": 203,
+        "binary_sha256": "6f406f644dafaad44ca8622c813a6f1376dee9d641c08355be4822d151c81d1a",
+        "cases": [
+          {
+            "assertions": 8,
+            "case": "bootstrap_idle_cancel_preserves_foreign_database",
+            "exit": 1,
+            "scoped_tasks_drained": true,
+            "status": "FAIL",
+            "stdout": {
+              "bytes": 716,
+              "sha256": "c31986dd5fa3d537e88a152a98d633141245da3f31e4a578962f3604da2d9e77"
+            }
+          },
+          {
+            "assertions": 8,
+            "case": "bootstrap_pre_admission_cancel_preserves_foreign_database",
+            "exit": 1,
+            "scoped_tasks_drained": true,
+            "status": "FAIL",
+            "stdout": {
+              "bytes": 725,
+              "sha256": "d420920c0846f72ad0d40daa5becd92c1b086e52ebf753da35e9b943882f54b7"
+            }
+          },
+          {
+            "assertions": 7,
+            "case": "bootstrap_pre_admission_cancel_does_not_enter_adapter",
+            "exit": 1,
+            "scoped_tasks_drained": true,
+            "status": "FAIL",
+            "stdout": {
+              "bytes": 497,
+              "sha256": "65db7c9d211960186092b8bb292d835f56c1f51a22b053ce03a9313f2a2053dd"
+            }
+          },
+          {
+            "assertions": 7,
+            "case": "bootstrap_owned_database_cancel_preserves_optional_search_owners",
+            "exit": 1,
+            "scoped_tasks_drained": true,
+            "status": "FAIL",
+            "stdout": {
+              "bytes": 591,
+              "sha256": "24575f1cc31b41c6557f9ddd6212706969f5fda57af076424198a3f3bf1948b4"
+            }
+          },
+          {
+            "assertions": 6,
+            "case": "bootstrap_idle_cancel_preserves_foreign_corpus",
+            "exit": 1,
+            "scoped_tasks_drained": true,
+            "status": "FAIL",
+            "stdout": {
+              "bytes": 735,
+              "sha256": "acce73cf62854831f770c9473b4eddeb75159a03df4b5eb74340c4d3ddb07b61"
+            }
+          },
+          {
+            "assertions": 5,
+            "case": "bootstrap_terminal_failure_retires_progress",
+            "exit": 1,
+            "scoped_tasks_drained": true,
+            "status": "FAIL",
+            "stdout": {
+              "bytes": 468,
+              "sha256": "3bad4d103ac3231d2e63108a5354ae78941e8b439a5730c6e25936da0dcd5e7b"
+            }
+          },
+          {
+            "assertions": 6,
+            "case": "bootstrap_terminal_success_retires_progress",
+            "exit": 1,
+            "scoped_tasks_drained": true,
+            "status": "FAIL",
+            "stdout": {
+              "bytes": 643,
+              "sha256": "cd7d216c643f2dd5028d42c7f0fdf2998ff19abe53358707edbcff25751dcd8b"
+            }
+          },
+          {
+            "assertions": 4,
+            "case": "bootstrap_cancel_retires_progress",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 463,
+              "sha256": "927df5b4e98a1e7da1c11ae2649b3bce543a37e964166d74bbf831cdaffefb1b"
+            }
+          },
+          {
+            "assertions": 5,
+            "case": "bootstrap_retry_accepts_only_current_progress",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 527,
+              "sha256": "870d96c848df386f15d7f6627c364b6391b8bf7e48b71f91d74c910c16305d96"
+            }
+          },
+          {
+            "assertions": 9,
+            "case": "bootstrap_promotion_finishes_after_cancel",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 574,
+              "sha256": "9620238ed08ed1fce193867729bc332130208d2e921a05d3c12247e181b0600d"
+            }
+          },
+          {
+            "assertions": 7,
+            "case": "settings_idle_cancel_preserves_foreign_database",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 545,
+              "sha256": "7f4801cafced8886e7ed2b9fd8844775c8d6f4af4821f4d4a1419cc06897ecb2"
+            }
+          },
+          {
+            "assertions": 7,
+            "case": "settings_pre_admission_cancel_preserves_foreign_database",
+            "exit": 1,
+            "scoped_tasks_drained": true,
+            "status": "FAIL",
+            "stdout": {
+              "bytes": 656,
+              "sha256": "5d0ec0a7670964888b3f220984690bfc6f2c0d33266688e3c0374a65f9d4db6b"
+            }
+          },
+          {
+            "assertions": 9,
+            "case": "settings_pre_admission_cancel_does_not_acquire_resources",
+            "exit": 1,
+            "scoped_tasks_drained": true,
+            "status": "FAIL",
+            "stdout": {
+              "bytes": 597,
+              "sha256": "3c524a02903046c06a9c8a2498cf23a2a1950f99321572b1b6aaccfa8aa55b88"
+            }
+          },
+          {
+            "assertions": 8,
+            "case": "settings_pre_admission_cancel_preserves_foreign_corpus",
+            "exit": 1,
+            "scoped_tasks_drained": true,
+            "status": "FAIL",
+            "stdout": {
+              "bytes": 732,
+              "sha256": "87131618494da52c2427bebc92c560d8085445d03384baae19f0f189222bdb13"
+            }
+          },
+          {
+            "assertions": 10,
+            "case": "settings_owned_database_cancel_drains_original_child",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 472,
+              "sha256": "2527b7002179448913341cf99f99af0753f9d107773b77cac2638b2659274c56"
+            }
+          },
+          {
+            "assertions": 12,
+            "case": "settings_cancel_retires_progress_before_drain",
+            "exit": 1,
+            "scoped_tasks_drained": true,
+            "status": "FAIL",
+            "stdout": {
+              "bytes": 518,
+              "sha256": "eb8a57948d98c6d480ab5b88dc1173de5a7a65dbdb9e4caa7d146fa3485640d4"
+            }
+          },
+          {
+            "assertions": 8,
+            "case": "settings_retry_after_failure_rejects_old_progress",
+            "exit": 1,
+            "scoped_tasks_drained": true,
+            "status": "FAIL",
+            "stdout": {
+              "bytes": 607,
+              "sha256": "804e64b2243651cb5c085e7f5e57fae5e5d20211a9c831d3b2b9a8d0b70a8c8a"
+            }
+          },
+          {
+            "assertions": 8,
+            "case": "settings_retry_after_cancel_rejects_old_progress",
+            "exit": 1,
+            "scoped_tasks_drained": true,
+            "status": "FAIL",
+            "stdout": {
+              "bytes": 625,
+              "sha256": "26c0c103baf7ffde73fea5629dbf31f51324d35cca499b77df9a7e1f06786bcc"
+            }
+          },
+          {
+            "assertions": 6,
+            "case": "settings_live_progress_is_published",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 454,
+              "sha256": "3216b787122e5f38f5064ad68edfc6a90e12e7b124f985a929caacfeac54223f"
+            }
+          },
+          {
+            "assertions": 9,
+            "case": "settings_changed_selection_rejects_before_admission",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 383,
+              "sha256": "dcec5f1e963cf9df13be26349706a58dcc62338007ad4fcd03068c6df2379302"
+            }
+          },
+          {
+            "assertions": 10,
+            "case": "settings_changed_selection_before_promotion_preserves_previous_snapshot",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 490,
+              "sha256": "c983aca5d4dafc2cd2e0d8dac29632fa0c0982c8349d690594f2db5a277121eb"
+            }
+          },
+          {
+            "assertions": 13,
+            "case": "settings_database_promotion_ignores_late_cancel",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 544,
+              "sha256": "9119ccde75cb07ce31a991ff79feecf8e51d8e809feb7c9927f790badc0dee52"
+            }
+          },
+          {
+            "assertions": 11,
+            "case": "settings_corpus_cancel_drains_original_child",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 522,
+              "sha256": "106e8253d1baa90e47b6420f2347df1e1c04b543607ee61305d7a3ba24d1d27a"
+            }
+          },
+          {
+            "assertions": 13,
+            "case": "settings_corpus_promotion_ignores_late_cancel",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 574,
+              "sha256": "82beb36a02c42c6e4f0e6abb6d560e977bef6721aaa45da935d9034a63ffae4b"
+            }
+          },
+          {
+            "assertions": 7,
+            "case": "settings_terminal_completion_retires_progress",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 541,
+              "sha256": "93f5ee54450f399b3f92b82a4b08b9fcba240a70905e5fb89c54a0e3361af5d0"
+            }
+          }
+        ],
+        "compile_exit": 0
+      },
+      "candidate": {
+        "FAIL": 0,
+        "PASS": 25,
+        "assertions": 203,
+        "binary_sha256": "b94d219d9107346e580a943e54ce87929603b754bd4e7ecc3eabc6dab9b84479",
+        "cases": [
+          {
+            "assertions": 8,
+            "case": "bootstrap_idle_cancel_preserves_foreign_database",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 529,
+              "sha256": "d5129bccc17d95b184cc7f85a39a694c814ee1e1664e1f3743d14bd5cbad42ea"
+            }
+          },
+          {
+            "assertions": 8,
+            "case": "bootstrap_pre_admission_cancel_preserves_foreign_database",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 538,
+              "sha256": "b5755929d3d8de6095b9bfad65ec786f895684796b297e802169c05db7c6073c"
+            }
+          },
+          {
+            "assertions": 7,
+            "case": "bootstrap_pre_admission_cancel_does_not_enter_adapter",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 369,
+              "sha256": "244e0dc966778944318acb644921064fcb41fc0ed8063e96ac84748233967808"
+            }
+          },
+          {
+            "assertions": 7,
+            "case": "bootstrap_owned_database_cancel_preserves_optional_search_owners",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 450,
+              "sha256": "9214a33bdea36050e7eed3f18960d414aa89fd80eca8201cdd5de0ef61f9c047"
+            }
+          },
+          {
+            "assertions": 6,
+            "case": "bootstrap_idle_cancel_preserves_foreign_corpus",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 559,
+              "sha256": "344dd8c94a95626fab1b112d5de1a6c0d20239679ff7cac9478816a3c47328c5"
+            }
+          },
+          {
+            "assertions": 5,
+            "case": "bootstrap_terminal_failure_retires_progress",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 410,
+              "sha256": "2762c23c53145629c7ef483d1957469d468ff539d17ee1fe5fb82e32e0d207fd"
+            }
+          },
+          {
+            "assertions": 6,
+            "case": "bootstrap_terminal_success_retires_progress",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 585,
+              "sha256": "07d19cb88b66fe80853717cb1f29c6b94f15d7094022816ec2c17aff484fccb6"
+            }
+          },
+          {
+            "assertions": 4,
+            "case": "bootstrap_cancel_retires_progress",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 419,
+              "sha256": "30817013052c98167585acff0866dc0d3a04b1d8905cf89d1e41c04f6bd60eb1"
+            }
+          },
+          {
+            "assertions": 5,
+            "case": "bootstrap_retry_accepts_only_current_progress",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 483,
+              "sha256": "f819c6921040e18f4b8fdfca3572265e909c216607f1f7188288c4db2c04fcd2"
+            }
+          },
+          {
+            "assertions": 9,
+            "case": "bootstrap_promotion_finishes_after_cancel",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 530,
+              "sha256": "bc3b104d2b4f9a9697bc876bb177127fb3ac77cc9cb05f54aa687e5b2da4c542"
+            }
+          },
+          {
+            "assertions": 7,
+            "case": "settings_idle_cancel_preserves_foreign_database",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 545,
+              "sha256": "7f4801cafced8886e7ed2b9fd8844775c8d6f4af4821f4d4a1419cc06897ecb2"
+            }
+          },
+          {
+            "assertions": 7,
+            "case": "settings_pre_admission_cancel_preserves_foreign_database",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 554,
+              "sha256": "3b15c5e4ba95f6a6d325162c65663017b7b7cc116e4633f27b2f15df72378058"
+            }
+          },
+          {
+            "assertions": 9,
+            "case": "settings_pre_admission_cancel_does_not_acquire_resources",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 388,
+              "sha256": "fa98b91a3e28ac330650a2a6f91e3ed0a6d5f51e27aec2c1b6faf36936593f57"
+            }
+          },
+          {
+            "assertions": 8,
+            "case": "settings_pre_admission_cancel_preserves_foreign_corpus",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 584,
+              "sha256": "fa70909d2aa01ae6c770d3a182f222dd20e9becb4fceeaaaf8c288123cdcd6d0"
+            }
+          },
+          {
+            "assertions": 10,
+            "case": "settings_owned_database_cancel_drains_original_child",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 472,
+              "sha256": "2527b7002179448913341cf99f99af0753f9d107773b77cac2638b2659274c56"
+            }
+          },
+          {
+            "assertions": 12,
+            "case": "settings_cancel_retires_progress_before_drain",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 465,
+              "sha256": "5b56693ad621eebfa2cf2eaedae77c545a57676f99329afce87209c91dfcede1"
+            }
+          },
+          {
+            "assertions": 8,
+            "case": "settings_retry_after_failure_rejects_old_progress",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 536,
+              "sha256": "4d88f2874116ec430e65fd2b4eba06d48f8982f68c62c3f62c8363022e38e13a"
+            }
+          },
+          {
+            "assertions": 8,
+            "case": "settings_retry_after_cancel_rejects_old_progress",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 554,
+              "sha256": "4bba235c7dbd5abe96a2693f1257a70148684ef7af169586ac632bb2c16c1e58"
+            }
+          },
+          {
+            "assertions": 6,
+            "case": "settings_live_progress_is_published",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 454,
+              "sha256": "3216b787122e5f38f5064ad68edfc6a90e12e7b124f985a929caacfeac54223f"
+            }
+          },
+          {
+            "assertions": 9,
+            "case": "settings_changed_selection_rejects_before_admission",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 383,
+              "sha256": "dcec5f1e963cf9df13be26349706a58dcc62338007ad4fcd03068c6df2379302"
+            }
+          },
+          {
+            "assertions": 10,
+            "case": "settings_changed_selection_before_promotion_preserves_previous_snapshot",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 490,
+              "sha256": "c983aca5d4dafc2cd2e0d8dac29632fa0c0982c8349d690594f2db5a277121eb"
+            }
+          },
+          {
+            "assertions": 13,
+            "case": "settings_database_promotion_ignores_late_cancel",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 544,
+              "sha256": "9119ccde75cb07ce31a991ff79feecf8e51d8e809feb7c9927f790badc0dee52"
+            }
+          },
+          {
+            "assertions": 11,
+            "case": "settings_corpus_cancel_drains_original_child",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 522,
+              "sha256": "106e8253d1baa90e47b6420f2347df1e1c04b543607ee61305d7a3ba24d1d27a"
+            }
+          },
+          {
+            "assertions": 13,
+            "case": "settings_corpus_promotion_ignores_late_cancel",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 574,
+              "sha256": "82beb36a02c42c6e4f0e6abb6d560e977bef6721aaa45da935d9034a63ffae4b"
+            }
+          },
+          {
+            "assertions": 7,
+            "case": "settings_terminal_completion_retires_progress",
+            "exit": 0,
+            "scoped_tasks_drained": true,
+            "status": "PASS",
+            "stdout": {
+              "bytes": 541,
+              "sha256": "93f5ee54450f399b3f92b82a4b08b9fcba240a70905e5fb89c54a0e3361af5d0"
+            }
+          }
+        ],
+        "compile_exit": 0
+      }
+    }
+  },
+  "original_raw_archive": {
+    "all_payload_hashes_sizes_modes_match": true,
+    "bytes": 928697,
+    "embedded_manifest": {
+      "bytes": 172700,
+      "sha256": "4fbfdf1ecb8684c4d0d53dbdf3fccaae5a3e52bfa0c0fcabfa8d5ba1e62cf5ca"
+    },
+    "members": 345,
+    "payloads_verified": 344,
+    "sha256": "e3a8d385667540a5083a0e0fb5eaf04c3ce41cb8c353cf3aa0e9b94425f5aae5"
+  },
+  "schema": 1,
+  "status": "PASS_RETAINED_CANCELLATION25_EVIDENCE_AND_CURRENT_SOURCE_JOIN_NO_REPLAY",
+  "whole_current_inputs": [
+    {
+      "bytes": 21573,
+      "compiled_input": {
+        "bytes": 21768,
+        "sha256": "64b0aa34e1164803285ef3fdb0fd7434eedf3a3e8d2950d4c1eb4779dfba647e"
+      },
+      "path": "Source/UI/iOS/Managers/BootstrapManager.swift",
+      "sha256": "4b3970fef94f04d6f42e99b1510017191b9f1d11ecf5eba9e33ee8898907a536",
+      "test_only_accessor": {
+        "bytes": 195,
+        "sha256": "f2422a55cc068e787befb41acfbf56dcb38e690a989ab923c804c7f1e926522c"
+      },
+      "whole_original_file_and_test_accessor_exact": true
+    },
+    {
+      "bytes": 14504,
+      "compiled_input": {
+        "bytes": 14702,
+        "sha256": "a25ef654da957089dda2ec374dc3cf9dbc244dd955efc2b79733f2692bacdd2e"
+      },
+      "path": "Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "sha256": "c74c2d2ab01321f0bbfcb2fefe61a07b370637ab50a7fa782c537e5648d61a41",
+      "test_only_accessor": {
+        "bytes": 198,
+        "sha256": "8292d7eacbdae61a44a0b5eadf5e33d8474eb2b37f0cdce93cfbe69ec0fbf453"
+      },
+      "whole_original_file_and_test_accessor_exact": true
+    },
+    {
+      "bytes": 13034,
+      "path": "Source/Otzaria/Bootstrap/OtzariaBootstrapAdapter.swift",
+      "sha256": "423a59d047c224cb7b3c0aa1335d919bb6b5d976a660400500c82918591dc72d",
+      "whole_compiled_input_exact": true
+    },
+    {
+      "bytes": 17491,
+      "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f",
+      "whole_compiled_input_exact": true
+    },
+    {
+      "bytes": 4136,
+      "path": "Source/Otzaria/Bootstrap/OtzariaLibraryUpdatePolicy.swift",
+      "sha256": "70ae95a11fe93a1c87c1c732822e864f9b07895c3fb39873074eb6e723b8c11d",
+      "whole_compiled_input_exact": true
+    }
+  ]
+}
