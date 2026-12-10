@@ -1,0 +1,268 @@
+{
+  "allocation_failure_injected" : false,
+  "cases" : [
+    {
+      "actual_id_storage_utf8hex" : [
+        [
+          "1",
+          "blob",
+          "D7A9D79CD795D79D00F09F939A20D7A1D795D7A3"
+        ],
+        [
+          "2",
+          "blob",
+          ""
+        ],
+        [
+          "3",
+          "null",
+          "<SQL-NULL>"
+        ],
+        [
+          "4",
+          "blob",
+          "006669727374"
+        ],
+        [
+          "5",
+          "blob",
+          "6C61737400"
+        ]
+      ],
+      "compressed_rows_type_hex" : [
+        [
+          "1",
+          "blob",
+          "28B52FFD2014A10000D7A9D79CD795D79D00F09F939A20D7A1D795D7A3"
+        ],
+        [
+          "2",
+          "blob",
+          ""
+        ],
+        [
+          "3",
+          "null",
+          ""
+        ],
+        [
+          "4",
+          "blob",
+          "28B52FFD2006310000006669727374"
+        ],
+        [
+          "5",
+          "blob",
+          "28B52FFD20052900006C61737400"
+        ]
+      ],
+      "expected_id_storage_utf8hex" : [
+        [
+          "1",
+          "blob",
+          "D7A9D79CD795D79D00F09F939A20D7A1D795D7A3"
+        ],
+        [
+          "2",
+          "blob",
+          ""
+        ],
+        [
+          "3",
+          "null",
+          "<SQL-NULL>"
+        ],
+        [
+          "4",
+          "blob",
+          "006669727374"
+        ],
+        [
+          "5",
+          "blob",
+          "6C61737400"
+        ]
+      ],
+      "name" : "authentic_zstd_roundtrip_preserves_nul_unicode_empty_and_sql_null",
+      "status" : "PASS"
+    },
+    {
+      "audit_rows_after_failure" : [
+
+      ],
+      "copied_rows_after_failure" : [
+
+      ],
+      "name" : "invalid_utf8_first_row_aborts_without_null_replacement",
+      "source_after_type_hex" : [
+        [
+          "1",
+          "text",
+          "61FF0062"
+        ]
+      ],
+      "source_before_type_hex" : [
+        [
+          "1",
+          "text",
+          "61FF0062"
+        ]
+      ],
+      "status" : "PASS",
+      "thrown_code" : 20,
+      "thrown_domain" : "BookUpdate"
+    },
+    {
+      "audit_rows_after_failure" : [
+
+      ],
+      "copied_rows_after_failure" : [
+
+      ],
+      "name" : "invalid_utf8_later_row_rolls_back_prior_compression",
+      "source_after_type_hex" : [
+        [
+          "1",
+          "text",
+          "666972737420D7A9D79CD795D79D"
+        ],
+        [
+          "2",
+          "text",
+          "7365636F6E64"
+        ],
+        [
+          "3",
+          "text",
+          "FF0061"
+        ]
+      ],
+      "source_before_type_hex" : [
+        [
+          "1",
+          "text",
+          "666972737420D7A9D79CD795D79D"
+        ],
+        [
+          "2",
+          "text",
+          "7365636F6E64"
+        ],
+        [
+          "3",
+          "text",
+          "FF0061"
+        ]
+      ],
+      "status" : "PASS",
+      "thrown_code" : 20,
+      "thrown_domain" : "BookUpdate"
+    },
+    {
+      "actual_sqlite_error" : 25,
+      "name" : "compressed_text_bind_range_is_not_discarded",
+      "status" : "PASS",
+      "thrown_code" : 25,
+      "thrown_domain" : "BookUpdate"
+    },
+    {
+      "actual_sqlite_error" : 25,
+      "name" : "sql_null_bind_range_is_not_discarded",
+      "status" : "PASS",
+      "thrown_code" : 25,
+      "thrown_domain" : "BookUpdate"
+    },
+    {
+      "actual_sqlite_error" : 25,
+      "name" : "empty_text_bind_range_is_not_discarded",
+      "status" : "PASS",
+      "thrown_code" : 25,
+      "thrown_domain" : "BookUpdate"
+    },
+    {
+      "actual_zstd_bytes" : 1387,
+      "audit_rows_after_failure" : [
+
+      ],
+      "copied_rows_after_failure" : [
+
+      ],
+      "input_utf8_bytes" : 2654,
+      "name" : "actual_compressed_bind_toobig_rolls_back_original_transaction",
+      "status" : "PASS",
+      "thrown_code" : 18,
+      "thrown_domain" : "BookUpdate"
+    },
+    {
+      "actual_reopened_id_storage_utf8hex" : [
+        [
+          "1",
+          "blob",
+          "D7A9D79CD795D79D00F09F939A20D7A1D795D7A3"
+        ],
+        [
+          "2",
+          "blob",
+          ""
+        ],
+        [
+          "3",
+          "null",
+          "<SQL-NULL>"
+        ],
+        [
+          "4",
+          "blob",
+          "006669727374"
+        ],
+        [
+          "5",
+          "blob",
+          "6C61737400"
+        ]
+      ],
+      "expected_id_storage_utf8hex" : [
+        [
+          "1",
+          "blob",
+          "D7A9D79CD795D79D00F09F939A20D7A1D795D7A3"
+        ],
+        [
+          "2",
+          "blob",
+          ""
+        ],
+        [
+          "3",
+          "null",
+          "<SQL-NULL>"
+        ],
+        [
+          "4",
+          "blob",
+          "006669727374"
+        ],
+        [
+          "5",
+          "blob",
+          "6C61737400"
+        ]
+      ],
+      "name" : "authentic_compressed_copy_survives_wal_close_and_readonly_reopen",
+      "status" : "PASS"
+    }
+  ],
+  "failed" : 0,
+  "native_app_ui_executed" : false,
+  "original_copy_and_transaction_executed" : true,
+  "original_pinned_native_zstd_reused" : true,
+  "passed" : 8,
+  "production_database_opened" : false,
+  "provider_authentication_executed" : false,
+  "skipped" : 0,
+  "sqlite_is_real" : true,
+  "sqlite_source_id" : "2026-04-09 12:25:13 8fa8248e303219400c646a885e36dfc52eae33d83f4412e3f369b2be5373aapl",
+  "sqlite_version" : "3.54.0",
+  "suite" : "original-book-update-compressed-nass",
+  "whole_original_zstd_wrappers_executed" : true
+}
