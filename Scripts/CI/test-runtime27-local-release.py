@@ -16,6 +16,7 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr
 from unittest.mock import patch
+from types import SimpleNamespace
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "Scripts/CI"))
@@ -24,11 +25,120 @@ gate = runpy.run_path(str(ROOT / "Scripts/CI/verify-runtime27-release-gate.py"))
 runtime = runpy.run_path(str(ROOT / "Scripts/CI/runtime27.py"))
 handoff = runpy.run_path(str(ROOT / "Scripts/CI/runtime27_release_handoff.py"))
 system_fixture = runpy.run_path(str(ROOT / "Tests/HQ/system-integration/runtime/test_runtime_policy.py"))
+hanlin_fixture = runpy.run_path(str(ROOT / "Tests/HQ/system-integration/runtime/test_hanlin_runtime.py"))
 dependencies = runpy.run_path(str(ROOT / "Scripts/CI/test-runtime27-release-gate.py"))["dependency_fixture"]
 SCOPE = "SYNTHETIC LOCAL PROVENANCE CONTROL; NEVER NATIVE/UI/SDK ACCEPTANCE"
 
 
+def complete_synthetic_r6(control, revision, certificates):
+    """Extend only disposable control inputs; no simulator, trust or model call."""
+    rules = hanlin_fixture["evidence"]
+    result, policy = control.result, system_fixture["policy"]
+    if result["plan"]["phase"] != "R6":
+        raise ValueError("This current-source control requires the full R6 plan")
+    with patch.dict(hanlin_fixture["owner"].__globals__, {"REVISION": revision}):
+        owner = hanlin_fixture["owner"](ROOT)
+    device = owner["simulatorUDID"]
+    transport = {
+        "version": 1, "sourceRevision": revision, "simulatorUDID": device,
+        "fixtureID": "00000000-0000-4000-8000-000000000006",
+        "origin": "https://127.0.0.1:47123", "productTLSChanges": False,
+        "privateKeysRetained": False, "fixtureScope": SCOPE,
+        "freshOwner": control.retain("hanlin-https/owner.json", owner),
+        "actualDevice": control.retain("hanlin-https/device.json", {"devices": {
+            owner["runtimeIdentifier"]: [{"udid": device, "state": "Booted",
+                "deviceTypeIdentifier": owner["deviceTypeIdentifier"],
+                "name": owner["creation"]["command"][3]}]}}),
+        "trustCommand": control.retain("hanlin-https/trust.json", {
+            "status": "FINISHED", "exitCode": 0, "fixtureScope": SCOPE,
+            "command": ["xcrun", "simctl", "keychain", device, "add-root-cert",
+                        "SYNTHETIC-CONTROL-ONLY.pem"]}),
+    }
+    for key, public in (("ca", "ca"), ("serverCertificate", "server")):
+        transport[key] = control.retain("hanlin-https/" + public + ".pem",
+            Path(certificates["public"][public]["path"]).read_bytes())
+    language = json.loads(policy.read_record(control.build, result["language"]))
+    language["systemLabels"], language["r6SystemUI"] = {}, {}
+    for index, (relative, keys) in enumerate(rules.SYSTEM_UI_CATALOGS.items()):
+        values = {key: SCOPE + ":" + label for label, key in keys.items()}
+        language["systemLabels"].update({label: values[key] for label, key in keys.items()})
+        language["r6SystemUI"][relative] = control.retain(
+            f"hanlin-system-ui/{index}.strings", plistlib.dumps(values))
+    control.replace_retained(result["language"], language)
+    result["hanlinTransport"] = control.retain("hanlin-https/transport.json", transport)
+    result["hanlinFixtureCleaned"] = True
+    required = {row["id"]: row for row in result["plan"]["cases"]}
+    for index, case in enumerate(result["cases"]):
+        row = required[case["id"]]
+        if row["phase"] != "R6":
+            continue
+        incoming = json.loads(policy.read_record(control.build, case["runtimeInput"]))
+        value = {key: transport[key] for key in
+                 ("version", "fixtureID", "sourceRevision", "simulatorUDID", "origin")}
+        value.update(caseID=row["id"], token="synthetic-case-" + str(index),
+            sourceSHA256=incoming["source"]["sourceSHA256"],
+            modelID="synthetic-control-model", question=SCOPE)
+        incoming["hanlin"] = value
+        control.replace_retained(case["runtimeInput"], incoming)
+        name = row["selector"].removeprefix(rules.CASE_PREFIX)
+        scenarios, events = ["stop"], []
+        if "IncompleteLimitedAndExpired" in name:
+            scenarios = ["eof", "length", "oversize", "stall"]
+            events = [
+                {"name": "before-deadline-expiration", "requestCount": 3,
+                 "activeRequests": 0, "monotonicSeconds": 100.0},
+                {"name": "after-deadline-expiration", "requestCount": 4,
+                 "activeRequests": 0, "monotonicSeconds": 125.3, "callerElapsedSeconds": 25.2},
+            ]
+        elif "UnavailableAndDisabled" in name:
+            scenarios = []
+            events = [{"name": name} for name in
+                      ("after-unavailable-invocation", "after-disabled-invocation")]
+        elif "StopsTransport" in name:
+            scenarios = ["stop", "stall"]
+        elif "UserCancel" in name:
+            scenarios = ["stall"]
+        requests = []
+        for ordinal, scenario in enumerate(scenarios):
+            raw = hanlin_fixture["RealHTTPSPeerControls"].body(
+                SimpleNamespace(case=value), text=incoming["source"]["text"])
+            requests.append({
+                "scenario": scenario,
+                "status": ("CLIENT_DISCONNECTED" if scenario == "stall" else
+                           "INTENTIONAL_EOF_WITHOUT_FINISH" if scenario == "eof" else "FINISH_SENT"),
+                "retainedRequest": control.retain(f"case-{index}/request-{ordinal}.json", raw),
+                "requestSHA256": hashlib.sha256(raw).hexdigest(),
+                "sourceSHA256": value["sourceSHA256"],
+                "questionSHA256": hashlib.sha256(value["question"].encode()).hexdigest(),
+                "tlsVersion": "TLSv1.3", "startedMonotonic": ordinal + 1,
+                "endedMonotonic": ordinal + 2,
+            })
+        if "IncompleteLimitedAndExpired" in name:
+            requests[-1].update(startedMonotonic=101.0, endedMonotonic=125.1)
+        if "StopsTransport" in name or "UserCancel" in name:
+            events.append({"name": "before-native-cancel",
+                           "monotonicSeconds": requests[-1]["endedMonotonic"] - 0.5})
+        if "SnippetToggle" in name:
+            events = [{"name": name, "requestCount": 1, "activeRequests": 0,
+                       "monotonicSeconds": ordinal + 3}
+                      for ordinal, name in enumerate(("before-snippet-toggle", "after-snippet-toggle"))]
+        case["hanlinObservation"] = control.retain(f"case-{index}/hanlin-observation.json", {
+            "fixtureID": value["fixtureID"], "token": value["token"], "caseID": row["id"],
+            "activeRequests": 0, "refusals": [], "modelAttemptCount": len(requests),
+            "requests": requests, "events": events, "fixtureScope": SCOPE})
+
+
 class LocalCompleteReleaseControls(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        # Reuse the original TLS control's real disposable certificate helper.
+        # Private keys stay outside all retained synthetic build artifacts.
+        cls.certificates_temporary = tempfile.TemporaryDirectory(prefix="local-r6-control-certificates-")
+        cls.addClassCleanup(cls.certificates_temporary.cleanup)
+        directory = Path(cls.certificates_temporary.name)
+        cls.certificates = hanlin_fixture["generate_certificates"](
+            directory / "private", directory / "public")
+
     def setUp(self):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
@@ -96,6 +206,7 @@ class LocalCompleteReleaseControls(unittest.TestCase):
         control.output = control.build / system_fixture["policy"].OUTPUT
         with patch.dict(control.fixture.__globals__, {"REVISION": self.sha}):
             control.result = control.fixture()
+        complete_synthetic_r6(control, self.sha, self.certificates)
         self.save("build/artifacts/system-surfaces/RESULT.json", control.result)
         self.globals = gate["seal_local_release"].__globals__
         self.prepared_reports = []
@@ -109,7 +220,7 @@ class LocalCompleteReleaseControls(unittest.TestCase):
         native_boundary = patch.dict(self.globals, {
             "local_identity": lambda *args: copy.deepcopy(self.identity),
             # The dedicated SharedSettings source/custody tests exercise its
-            # real verifier. This existing synthetic 136+2/R5 fixture keeps its
+            # real verifier. This existing synthetic 136+2/R6 fixture keeps its
             # explicit native boundary double; it grants no native acceptance.
             "local_module": lambda root, name: (
                 {"verify_local_release_shared_settings": lambda root, context: {
@@ -209,7 +320,8 @@ class LocalCompleteReleaseControls(unittest.TestCase):
         checked = self.check()
         self.assertEqual(checked["required_ui_passed"], 136)
         self.assertEqual(checked["separate_oracle_executed"], 2)
-        self.assertEqual(checked["system_surfaces"]["additional_ui_executed"], 29)
+        self.assertEqual(checked["system_surfaces"]["additional_ui_executed"], 52)
+        self.assertEqual(checked["system_surfaces"]["phase"], "R6")
         self.assertEqual(checked["provenance_kind"], "LOCAL_MAC_COMPLETE_RELEASE")
         self.assertEqual(checked["shared_settings"]["executed_total"], 8)
         self.assertFalse(checked["shared_settings"]["signed_keychain_acceptance"])
@@ -270,9 +382,17 @@ class LocalCompleteReleaseControls(unittest.TestCase):
             self.seal()
 
     def test_missing_one_r5_backend_case_never_seals(self):
-        self.alter("build/artifacts/system-surfaces/RESULT.json", lambda d: d["cases"].pop())
-        with self.assertRaisesRegex(ValueError, "system case"):
-            self.seal()
+        path = "build/artifacts/system-surfaces/RESULT.json"
+        original = json.loads((self.root / path).read_bytes())
+        for phase in ("R5", "R6"):
+            with self.subTest(missing_phase=phase):
+                missing = next(row["id"] for row in original["plan"]["cases"]
+                               if row["phase"] == phase)
+                value = copy.deepcopy(original)
+                value["cases"] = [row for row in value["cases"] if row["id"] != missing]
+                self.save(path, value)
+                with self.assertRaisesRegex(ValueError, "system case"):
+                    self.seal()
 
     def test_production_miniature_database_never_seals(self):
         name = "build/" + self.result["configurations"][-1]["data_evidence_path"]
@@ -432,15 +552,37 @@ class DispatchAndLegacyControls(unittest.TestCase):
                 self.assertEqual(function(old), function(new), path + ":" + name)
 
     def test_original_r5_budget_preserves_all_case_deadlines(self):
-        policy = system_fixture["policy"]
+        policy, rules = system_fixture["policy"], hanlin_fixture["evidence"]
         plan = policy.plan(ROOT)
-        self.assertEqual(len(plan["cases"]), 29)
+        self.assertEqual((plan["phase"], len(plan["cases"])), ("R6", 52))
+        self.assertEqual(sum(row["phase"] == "R6" for row in plan["cases"]), 8)
+        selection = json.loads((ROOT / policy.SELECTION).read_bytes())
+        rules.validate_selection(selection)
+        original_selection = json.loads(subprocess.check_output(["git", "show",
+            "7da5e4492a20040156751837fe00cbbee428c37d:" + policy.SELECTION],
+            cwd=ROOT))
+        original_selectors = {row["selector"] for row in original_selection["cases"]}
+        historical = [row for row in selection["cases"] if row["selector"] in original_selectors]
+        # Only this historical comparison selects a subset. Admission and the
+        # positive complete fixture always consume all 52 current invocations.
+        self.assertEqual(historical, original_selection["cases"])
+        self.assertEqual(sum(len(row["backends"]) for row in historical), 29)
+        self.assertEqual(hashlib.sha256(json.dumps(historical, sort_keys=True,
+            separators=(",", ":")).encode()).hexdigest(), rules.LEGACY_SELECTION_SHA256)
         budget = policy.orchestration_budget(ROOT)
-        self.assertEqual(budget["caseCount"], 29)
+        self.assertEqual((budget["caseCount"], budget["additionalSeconds"]), (52, 79_440))
+        path = "Tests/HQ/system-integration/runtime/runtime_policy.py"
         original = subprocess.check_output(["git", "show",
-            "7da5e4492a20040156751837fe00cbbee428c37d:Tests/HQ/system-integration/runtime/runtime_policy.py"],
-            cwd=ROOT)
-        self.assertEqual(original, (ROOT / "Tests/HQ/system-integration/runtime/runtime_policy.py").read_bytes())
+            "7da5e4492a20040156751837fe00cbbee428c37d:" + path], cwd=ROOT, text=True)
+        current = (ROOT / path).read_text()
+        for name in ("ORIGINAL_UI_HOST_OVERHEAD_SECONDS", "ORIGINAL_UI_VERIFICATION_SECONDS",
+                     "ORIGINAL_UI_ATTACHMENT_EXPORT_SECONDS", "HOSTED_INPUT_SECONDS",
+                     "HOSTED_VERIFICATION_SECONDS", "SHARED_SETUP_CLEANUP_SECONDS"):
+            def constant(source):
+                return next(ast.dump(node.value) for node in ast.parse(source).body
+                    if isinstance(node, ast.Assign) and any(
+                        isinstance(target, ast.Name) and target.id == name for target in node.targets))
+            self.assertEqual(constant(original), constant(current), name)
         source = (ROOT / "Scripts/CI/runtime27-release.py").read_text()
         self.assertIn('production_budget += additional["additionalSeconds"]', source)
         self.assertIn('"release-production-driver.log", production_budget,', source)

@@ -1,0 +1,38 @@
+{
+  "scope": "SYNTHETIC LOCAL PROVENANCE CONTROL; NEVER NATIVE/UI/SDK ACCEPTANCE",
+  "command": [
+    "/opt/homebrew/bin/python3.12",
+    "Scripts/CI/test-runtime27-local-release.py",
+    "-v"
+  ],
+  "cwd": "/Users/m1/builds/otz-local-release-controls-6cae84ff/source",
+  "baseRevision": "4f0719afc8de9516d0d3cfca7b22d7e8a797ba80",
+  "startedAt": "2026-12-10T15:55:35.032579+00:00",
+  "finishedAt": "2026-12-10T15:55:45.090191+00:00",
+  "durationSeconds": 10.057,
+  "exitCode": 0,
+  "testSHA256": "99a5575a68c6ff8248aad477d3431d07a8e6205d266298a42b7772e500315a5a",
+  "productionChanges": [
+    "Scripts/CI/test-runtime27-local-release.py"
+  ],
+  "baselineReuse": {
+    "originalPath": "/Users/m1/builds/otz-release-6cae84ff-evidence/combined-controls02/stderr.log",
+    "sha256": "7a8aa8f5b120fc5c55b01c221df6a0534dc4b8174e0408c47d5b1d6e277c3799",
+    "bytes": 35909,
+    "executedAgain": false
+  },
+  "artifacts": {
+    "stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stderr.log": {
+      "bytes": 4974,
+      "sha256": "6e8e007ea67e8462da75225968d232f6ffc059454cf1c160ee86ee73f1ab8f36"
+    },
+    "baseline-retained-stderr.log": {
+      "bytes": 35909,
+      "sha256": "7a8aa8f5b120fc5c55b01c221df6a0534dc4b8174e0408c47d5b1d6e277c3799"
+    }
+  }
+}

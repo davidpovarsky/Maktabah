@@ -1,0 +1,69 @@
+{
+  "scope": "SYNTHETIC LOCAL PROVENANCE CONTROL; NEVER NATIVE/UI/SDK ACCEPTANCE",
+  "baseRevision": "4f0719afc8de9516d0d3cfca7b22d7e8a797ba80",
+  "testBeforeSHA256": "bec41b71890ff3e4d6bb8d9d5f7ba39d1887e99407c7902bce44dfbc0457b453",
+  "testAfterSHA256": "99a5575a68c6ff8248aad477d3431d07a8e6205d266298a42b7772e500315a5a",
+  "originalTestMethodsRetained": 32,
+  "modifiedTestMethods": [
+    "test_complete_fixture_reaches_unchanged_136_plus_2_and_r5_guards",
+    "test_missing_one_r5_backend_case_never_seals",
+    "test_original_r5_budget_preserves_all_case_deadlines"
+  ],
+  "unchangedTestMethods": 29,
+  "productionAndCanonicalFixtureProof": {
+    "Scripts/CI/verify-runtime27-release-gate.py": {
+      "sha256": "175417168fc58c4c55697274c2b4e5851422d826c257cd743fe33436a73f3ef5",
+      "byteIdenticalToBase": true
+    },
+    "Scripts/CI/runtime27.py": {
+      "sha256": "8ad87d0b028202905efef7f325859031c29ca97e19e4504cbc6afd3d03941455",
+      "byteIdenticalToBase": true
+    },
+    "Scripts/CI/runtime27-release.py": {
+      "sha256": "19bc0772c07ba2d3702b0e9eddbc21968f16eacda0f5d20f8618cae150c35d2a",
+      "byteIdenticalToBase": true
+    },
+    "Scripts/CI/runtime27_release_handoff.py": {
+      "sha256": "907b7604574103b0f3c09169634d2121407c57662eaf56a749b87562806e6509",
+      "byteIdenticalToBase": true
+    },
+    "Tests/HQ/system-integration/runtime/runtime_policy.py": {
+      "sha256": "0f67a130e661f7c0c20631c8fab79b01fbbb99da13abf8ddf38fcd9e128db964",
+      "byteIdenticalToBase": true
+    },
+    "Tests/HQ/system-integration/runtime/hanlin_runtime_evidence.py": {
+      "sha256": "2efc2f1dab5990a88dfa589e42a93df0f71223787a0058623b1fe1a9d78d293e",
+      "byteIdenticalToBase": true
+    },
+    "Tests/HQ/system-integration/runtime/hanlin_https_fixture.py": {
+      "sha256": "c3baddf7dbc8ab49beda748b2eb639564b7ef2ce1818d816e2d90568e16551a7",
+      "byteIdenticalToBase": true
+    },
+    "Tests/HQ/system-integration/runtime/selected-methods.json": {
+      "sha256": "d5e527ef620337eed078a2b3cc160367f6d6c91fddfacd46a6d0ac0e90d7ab11",
+      "byteIdenticalToBase": true
+    },
+    "Tests/HQ/system-integration/runtime/test_runtime_policy.py": {
+      "sha256": "eb32c64fff0e721e20c85570eb624d0574c67e7f37405f4980fc38580b222771",
+      "byteIdenticalToBase": true
+    },
+    "Tests/HQ/system-integration/runtime/test_hanlin_runtime.py": {
+      "sha256": "e83fa8a9a61e2497c46affdd4bc2a84f84416fca80a2373e4afe810218bdab41",
+      "byteIdenticalToBase": true
+    }
+  },
+  "currentPhase": "R6",
+  "requiredAdditionalInvocations": 52,
+  "historicalCohortInvocations": 29,
+  "remainingOriginalR2R5Invocations": 15,
+  "hanlinInvocations": 8,
+  "additionalBudgetSeconds": 79440,
+  "newNativeExecutions": 0,
+  "newSDKBuilds": 0,
+  "syntheticTLSPrivateKeysRetained": false,
+  "originalR6ValidatorsMocked": false,
+  "testOnlyBoundaryDoublesUnchanged": true,
+  "resultSHA256": "92171b1461a9db255e882d143a15378b20a3a6f54d4c20ed2ad9f84c11b09d70",
+  "baselineReusedWithoutRerun": true,
+  "reviewedAt": "2026-12-10T15:57:01.812663+00:00"
+}
