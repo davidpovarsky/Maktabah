@@ -63,6 +63,24 @@ class ProjectionTests(unittest.TestCase):
         result=self.call()
         self.assertIsNone(result["reactNativeABI"])
         self.assertNotIn("REACT_NATIVE_PRODUCTION", (self.out/"ReactHeaderProjection.xcconfig").read_text())
+    def test_existing_projection_reuses_exact_flags(self):
+        first=self.call()
+        self.assertEqual(projection(self.root,self.receipt,self.hash(self.receipt),
+                                     self.target,self.out,verify_existing=True),first)
+    def test_existing_projection_detects_changed_flags(self):
+        self.call()
+        p=self.out/"ReactHeaderProjection.xcconfig"
+        p.write_text(p.read_text()+"// drift")
+        with self.assertRaisesRegex(ValueError,"compiler settings changed"):
+            projection(self.root,self.receipt,self.hash(self.receipt),
+                       self.target,self.out,verify_existing=True)
+    def test_existing_projection_detects_changed_overlay(self):
+        self.call()
+        p=self.out/"headers-overlay.json"
+        p.write_text("{}")
+        with self.assertRaisesRegex(ValueError,"overlay changed"):
+            projection(self.root,self.receipt,self.hash(self.receipt),
+                       self.target,self.out,verify_existing=True)
     def test_original_changed(self):
         self.header.write_bytes(b"changed")
         with self.assertRaisesRegex(ValueError,"Canonical original"):self.call()

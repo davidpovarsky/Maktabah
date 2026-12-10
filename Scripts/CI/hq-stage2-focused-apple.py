@@ -1381,6 +1381,12 @@ def main():
                    "RCT_NO_LAUNCH_PACKAGER=1", "SKIP_BUNDLING=1", "FAIL_ON_MISSING_BUNDLE=1"]
         if args.simulator_data_profile:
             command.append("OTZARIA_DEFAULT_DATA_PROFILE=" + args.simulator_data_profile)
+        if config.get("hanlin_source_mode") == "application-v1" and (
+                args.original_editor_routes or args.original_editor_admission):
+            react_projection = runpy.run_path(str(ROOT / "Scripts/CI/react_header_projection.py"))
+            projection_args, report["react_header_projection"] = react_projection["simulator_arguments"](
+                ROOT, derived_data, OUT / "react-header-projection")
+            command.extend(projection_args)
         if compiler_retry is not None:
             compiler_retry["validate_command"](retry_admission, command)
         if args.compiler_capacity_plans:

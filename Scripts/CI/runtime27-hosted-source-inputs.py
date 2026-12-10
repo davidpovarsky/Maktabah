@@ -625,13 +625,20 @@ class Producer:
         self.run([sys.executable, "Scripts/CI/original-editor-hosted-tests.py", "prepare", "--evidence",
                   str((OUT / "project-projection").relative_to(ROOT)), *projection_arguments],
                  "prepare-original-hosted-imports", 900 if debug is not None else 180)
+        react_arguments = []
+        if "react_header_projection" in build:
+            react_arguments, self.report["react_header_projection"] = module(
+                "react_header_projection.py")["simulator_arguments"](
+                    ROOT, ROOT / "build/DerivedData", ROOT / "build/hq-stage2/react-header-projection",
+                    accepted=build["react_header_projection"])
         self.run(["xcodebuild", "build-for-testing", "-workspace", "Maktabah.xcworkspace", "-scheme", TARGET,
             "-clonedSourcePackagesDirPath", "build/SourcePackages", "-configuration", "Debug",
             "-destination", "generic/platform=iOS Simulator", "-derivedDataPath", "build/DerivedData",
             "-disableAutomaticPackageResolution", "-onlyUsePackageVersionsFromResolvedFile", "-jobs", "2",
             "CODE_SIGNING_ALLOWED=YES", "CODE_SIGNING_REQUIRED=YES", "CODE_SIGN_IDENTITY=-",
             "ARCHS=arm64", "ONLY_ACTIVE_ARCH=YES", "ENABLE_USER_SCRIPT_SANDBOXING=NO",
-            "RCT_NO_LAUNCH_PACKAGER=1", "SKIP_BUNDLING=1", "FAIL_ON_MISSING_BUNDLE=1"], "build-real-hosted-tests", 2400)
+            "RCT_NO_LAUNCH_PACKAGER=1", "SKIP_BUNDLING=1", "FAIL_ON_MISSING_BUNDLE=1",
+            *react_arguments], "build-real-hosted-tests", 2400)
         require(immutable_app_inputs(APP) == before and original_ui[0].read_bytes() == ui_bytes,
                 "Hosted compilation changed original app executable/resources or the UI test-run file")
         self.run(["codesign", "--verify", "--deep", "--strict", str(APP)], "verify-hosted-app-signature", 120)

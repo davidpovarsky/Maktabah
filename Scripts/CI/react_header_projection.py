@@ -8,6 +8,7 @@ bind the actual prepared native input receipt and exact products location.
 import argparse
 import hashlib
 import json
+import os
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
@@ -27,7 +28,7 @@ def owned(root, path):
             "Projection path escaped its owned repository or uses an alias")
     return path
 
-def projection(root, receipt_path, receipt_sha256, products_include, output):
+def projection(root, receipt_path, receipt_sha256, products_include, output, *, verify_existing=False):
     root = Path(root).resolve(strict=True)
     receipt_path = owned(root, receipt_path)
     require(receipt_path.is_file() and digest(receipt_path) == receipt_sha256,
@@ -72,7 +73,10 @@ def projection(root, receipt_path, receipt_sha256, products_include, output):
             "Expected an owned Xcode generated include directory")
     require(not target.exists() or target.is_dir(), "Invalid generated include root")
     output = owned(root, output)
-    require(not output.exists(), "Retain earlier projection outputs")
+    if verify_existing:
+        require(output.is_dir(), "Missing previously verified React projection")
+    else:
+        require(not output.exists(), "Retain earlier projection outputs")
     rows = []
     for name in names:
         rel = PurePosixPath(name)
@@ -89,26 +93,68 @@ def projection(root, receipt_path, receipt_sha256, products_include, output):
             require(b.is_file() and b.read_bytes() == a.read_bytes(),
                     "Generated header copy differs: " + name)
         rows.append({"type":"file", "name":str(b), "external-contents":str(a)})
-    output.mkdir(parents=True)
     overlay = output / "headers-overlay.json"
-    overlay.write_text(json.dumps({"version":0,"case-sensitive":"true",
-        "use-external-names":"true","roots":rows}, indent=2))
+    overlay_text = json.dumps({"version":0,"case-sensitive":"true",
+        "use-external-names":"true","roots":rows}, indent=2)
+    if verify_existing:
+        require(overlay.is_file() and not overlay.is_symlink()
+                and overlay.read_text() == overlay_text,
+                "Previously admitted React overlay changed")
+    else:
+        output.mkdir(parents=True)
+        overlay.write_text(overlay_text)
     require(not any(c in str(overlay) for c in ('"', "\n", "\r")),
             "Invalid xcconfig path")
     # C++ inherits C flags through the existing generated CocoaPods settings.
     xcconfig = output / "ReactHeaderProjection.xcconfig"
     abi = " -DREACT_NATIVE_PRODUCTION=1" if release_abi else ""
     swift_abi = " -Xcc -DREACT_NATIVE_PRODUCTION=1" if release_abi else ""
-    xcconfig.write_text('OTHER_CFLAGS = $(inherited) -ivfsoverlay "'+str(overlay)+'"'+abi+'\n'
-                        'OTHER_CPLUSPLUSFLAGS = $(inherited) -ivfsoverlay "'+str(overlay)+'"'+abi+'\n'
-                        'OTHER_SWIFT_FLAGS = $(inherited) -Xcc -ivfsoverlay -Xcc "'+str(overlay)+'"'+swift_abi+'\n')
+    config_text = ('OTHER_CFLAGS = $(inherited) -ivfsoverlay "'+str(overlay)+'"'+abi+'\n'
+                   'OTHER_CPLUSPLUSFLAGS = $(inherited) -ivfsoverlay "'+str(overlay)+'"'+abi+'\n'
+                   'OTHER_SWIFT_FLAGS = $(inherited) -Xcc -ivfsoverlay -Xcc "'+str(overlay)+'"'+swift_abi+'\n')
+    if verify_existing:
+        require(xcconfig.is_file() and not xcconfig.is_symlink()
+                and xcconfig.read_text() == config_text,
+                "Previously admitted React compiler settings changed")
+    else:
+        xcconfig.write_text(config_text)
     result = {"source":source,"headerCount":len(rows),"receiptSHA256":receipt_sha256,
               "originalMapSHA256":staged["sha256"],"overlaySHA256":digest(overlay),
               "xcconfigSHA256":digest(xcconfig),"productsInclude":str(target),
               "reactNativeABI":"Release" if release_abi else None,
               "qualifiedFrameworkModified":False,"compilerAcceptance":False}
-    (output / "RESULT.json").write_text(json.dumps(result,indent=2)+"\n")
+    record = output / "RESULT.json"
+    if verify_existing:
+        require(record.is_file() and not record.is_symlink()
+                and json.loads(record.read_text()) == result,
+                "Previously admitted React projection receipt changed")
+    else:
+        record.write_text(json.dumps(result,indent=2)+"\n")
     return result
+
+def simulator_arguments(root, derived_data, output, *, accepted=None):
+    """Bind the original Pod admission and retain identical flags for hosted tests.
+
+    The caller's existing original native input verification remains mandatory.
+    This checks source identity, every projected header and exact generated flags.
+    A hosted/observer build cannot regenerate or silently alter its earlier input.
+    """
+    root = Path(root).resolve(strict=True)
+    receipt = owned(root, os.environ.get("OTZARIA_ORIGINAL_EXPO_POD_INPUTS",
+                    ".build/ci/original-expo-pods/pod-inputs.json"))
+    require(receipt.is_file() and receipt.is_relative_to(root / ".build"),
+            "Missing original native Pod admission for React projection")
+    derived_data = owned(root, derived_data)
+    output = owned(root, output)
+    require(derived_data.is_relative_to(root / "build")
+            and output.is_relative_to(root / "build"), "Foreign native build paths")
+    products = derived_data / "Build/Products/Debug-iphonesimulator/include"
+    result = projection(root, receipt, digest(receipt), products, output,
+                        verify_existing=accepted is not None)
+    require(result["reactNativeABI"] == "Release", "Missing verified original React Release ABI")
+    if accepted is not None:
+        require(result == accepted, "Original simulator compiler projection differs")
+    return ["-xcconfig", str(output / "ReactHeaderProjection.xcconfig")], result
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(__doc__)
