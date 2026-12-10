@@ -1,0 +1,231 @@
+<module-includes>:6:9: note: in file included from <module-includes>:6:
+4 | #import "react/debug/flags.h"
+5 | #import "react/renderer/debug/flags.h"
+6 | #import "react/runtime/JSRuntimeFactory.h"
+  |         `- note: in file included from <module-includes>:6:
+7 | #import "react/runtime/JSRuntimeFactoryCAPI.h"
+8 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/react/runtime/JSRuntimeFactory.h:15:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/react/runtime/JSRuntimeFactory.h:15:
+13 | 
+14 | #include <jsi/jsi.h>
+15 | #include "jsinspector-modern/ReactCdp.h"
+   |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/react/runtime/JSRuntimeFactory.h:15:
+16 | 
+17 | namespace facebook::react {
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/ReactCdp.h:11:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/ReactCdp.h:11:
+ 9 | 
+10 | #include "ExecutionContext.h"
+11 | #include "FallbackRuntimeTargetDelegate.h"
+   |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/ReactCdp.h:11:
+12 | #include "HostTarget.h"
+13 | #include "InstanceTarget.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/FallbackRuntimeTargetDelegate.h:10:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/FallbackRuntimeTargetDelegate.h:10:
+ 8 | #pragma once
+ 9 | 
+10 | #include "InspectorInterfaces.h"
+   |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/FallbackRuntimeTargetDelegate.h:10:
+11 | #include "RuntimeTarget.h"
+12 | #include "SessionState.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/InspectorInterfaces.h:10:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/InspectorInterfaces.h:10:
+  8 | #pragma once
+  9 | 
+ 10 | #include <folly/dynamic.h>
+    |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/InspectorInterfaces.h:10:
+ 11 | 
+ 12 | #include <functional>
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/dynamic.h:3:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/dynamic.h:3:
+1 | #pragma once
+2 | #if __has_include(<folly/json/dynamic.h>)
+3 | #include <folly/json/dynamic.h>
+  |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/dynamic.h:3:
+4 | #elif __has_include("folly/json/dynamic.h")
+5 | #include "folly/json/dynamic.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/json/dynamic.h:74:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/json/dynamic.h:74:
+  72 | #include <folly/Traits.h>
+  73 | #include <folly/container/Access.h>
+  74 | #include <folly/container/F14Map.h>
+     |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/json/dynamic.h:74:
+  75 | #include <folly/json_pointer.h>
+  76 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/F14Map.h:41:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/F14Map.h:41:
+  39 | #include <folly/container/F14Map-fwd.h>
+  40 | #include <folly/container/Iterator.h>
+  41 | #include <folly/container/detail/F14MapFallback.h>
+     |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/F14Map.h:41:
+  42 | #include <folly/container/detail/F14Policy.h>
+  43 | #include <folly/container/detail/F14Table.h>
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14MapFallback.h:26:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14MapFallback.h:26:
+ 24 | #include <folly/lang/Assume.h>
+ 25 | 
+ 26 | #include <folly/container/detail/F14Table.h>
+    |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14MapFallback.h:26:
+ 27 | #include <folly/container/detail/Util.h>
+ 28 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14Table.h:36:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14Table.h:36:
+  34 | #include <folly/ConstexprMath.h>
+  35 | #include <folly/Likely.h>
+  36 | #include <folly/Memory.h>
+     |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14Table.h:36:
+  37 | #include <folly/Portability.h>
+  38 | #include <folly/ScopeGuard.h>
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/Memory.h:523:20: warning: passing '__sized_by_or_null' pointer as 'auto' initializer is not yet supported
+521 | 
+522 |   T* allocate(size_t count) {
+523 |     auto const p = std::malloc(sizeof(T) * count);
+    |                    `- warning: passing '__sized_by_or_null' pointer as 'auto' initializer is not yet supported
+524 |     if (!p) {
+525 |       throw_exception<std::bad_alloc>();
+
+<module-includes>:6:9: note: in file included from <module-includes>:6:
+4 | #import "react/debug/flags.h"
+5 | #import "react/renderer/debug/flags.h"
+6 | #import "react/runtime/JSRuntimeFactory.h"
+  |         `- note: in file included from <module-includes>:6:
+7 | #import "react/runtime/JSRuntimeFactoryCAPI.h"
+8 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/react/runtime/JSRuntimeFactory.h:15:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/react/runtime/JSRuntimeFactory.h:15:
+13 | 
+14 | #include <jsi/jsi.h>
+15 | #include "jsinspector-modern/ReactCdp.h"
+   |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/react/runtime/JSRuntimeFactory.h:15:
+16 | 
+17 | namespace facebook::react {
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/ReactCdp.h:11:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/ReactCdp.h:11:
+ 9 | 
+10 | #include "ExecutionContext.h"
+11 | #include "FallbackRuntimeTargetDelegate.h"
+   |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/ReactCdp.h:11:
+12 | #include "HostTarget.h"
+13 | #include "InstanceTarget.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/FallbackRuntimeTargetDelegate.h:10:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/FallbackRuntimeTargetDelegate.h:10:
+ 8 | #pragma once
+ 9 | 
+10 | #include "InspectorInterfaces.h"
+   |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/FallbackRuntimeTargetDelegate.h:10:
+11 | #include "RuntimeTarget.h"
+12 | #include "SessionState.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/InspectorInterfaces.h:10:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/InspectorInterfaces.h:10:
+  8 | #pragma once
+  9 | 
+ 10 | #include <folly/dynamic.h>
+    |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsinspector-modern/InspectorInterfaces.h:10:
+ 11 | 
+ 12 | #include <functional>
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/dynamic.h:3:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/dynamic.h:3:
+1 | #pragma once
+2 | #if __has_include(<folly/json/dynamic.h>)
+3 | #include <folly/json/dynamic.h>
+  |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/dynamic.h:3:
+4 | #elif __has_include("folly/json/dynamic.h")
+5 | #include "folly/json/dynamic.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/json/dynamic.h:74:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/json/dynamic.h:74:
+  72 | #include <folly/Traits.h>
+  73 | #include <folly/container/Access.h>
+  74 | #include <folly/container/F14Map.h>
+     |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/json/dynamic.h:74:
+  75 | #include <folly/json_pointer.h>
+  76 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/F14Map.h:41:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/F14Map.h:41:
+  39 | #include <folly/container/F14Map-fwd.h>
+  40 | #include <folly/container/Iterator.h>
+  41 | #include <folly/container/detail/F14MapFallback.h>
+     |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/F14Map.h:41:
+  42 | #include <folly/container/detail/F14Policy.h>
+  43 | #include <folly/container/detail/F14Table.h>
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14MapFallback.h:26:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14MapFallback.h:26:
+ 24 | #include <folly/lang/Assume.h>
+ 25 | 
+ 26 | #include <folly/container/detail/F14Table.h>
+    |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14MapFallback.h:26:
+ 27 | #include <folly/container/detail/Util.h>
+ 28 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14Table.h:36:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14Table.h:36:
+  34 | #include <folly/ConstexprMath.h>
+  35 | #include <folly/Likely.h>
+  36 | #include <folly/Memory.h>
+     |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14Table.h:36:
+  37 | #include <folly/Portability.h>
+  38 | #include <folly/ScopeGuard.h>
+
+2 warnings generated.
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/Memory.h:801:12: warning: passing '__sized_by_or_null' pointer as 'auto' initializer is not yet supported
+799 | 
+800 | inline SysBufferUniquePtr allocate_sys_buffer(std::size_t size) {
+801 |   auto p = std::malloc(size);
+    |            `- warning: passing '__sized_by_or_null' pointer as 'auto' initializer is not yet supported
+802 |   if (!p) {
+803 |     throw_exception<std::bad_alloc>();
+error: generate-pcm command failed with exit code 1 (use -v to see invocation)
+<module-includes>:1:9: note: in file included from <module-includes>:1:
+1 | #import "Headers/ExpoModulesCore_umbrella.h"
+  |         `- note: in file included from <module-includes>:1:
+2 | #import "Headers/ExpoModulesCore-Swift.h"
+3 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:1:9: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:1:
+ 1 | #import "BridgelessJSCallInvoker.h"
+   |         `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:1:
+ 2 | #import "ContentOriginRegistry.h"
+ 3 | #import "EventEmitter.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/BridgelessJSCallInvoker.h:8:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/BridgelessJSCallInvoker.h:8:
+ 6 | 
+ 7 | #include <ReactCommon/CallInvoker.h>
+ 8 | #include <ReactCommon/RuntimeExecutor.h>
+   |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/BridgelessJSCallInvoker.h:8:
+ 9 | 
+10 | namespace jsi = facebook::jsi;
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/ReactCommon/RuntimeExecutor.h:10:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/ReactCommon/RuntimeExecutor.h:10:
+ 8 | #pragma once
+ 9 | 
+10 | #include <jsi/jsi.h>
+   |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/ReactCommon/RuntimeExecutor.h:10:
+11 | 
+12 | namespace facebook::react {
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsi/jsi.h:10:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsi/jsi.h:10:
+   8 | #pragma once
+   9 | 
+  10 | #include <cassert>
+     |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/include/jsi/jsi.h:10:
+  11 | #include <cmath>
+  12 | #include <cstdint>
+
+/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/include/c++/v1/cassert:26:14: note: in file included from /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/include/c++/v1/cassert:26:
+24 | // <assert.h> is not provided by libc++
+25 | #  if __has_include(<assert.h>)
+26 | #    include <assert.h>
+   |              `- note: in file included from /Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/include/c++/v1/cassert:26:
+27 | #    ifdef _LIBCPP_ASSERT_H
+28 | #      error "If libc++ starts defining <assert.h>, the __has_include check should move to libc++'s <assert.h>"
+
+1 error generated.
+/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/include/assert.h:42:10: error: module '_DarwinFoundation1' is needed but has not been provided, and implicit use of module files is disabled
+40 |  */
+41 | 
+42 | #include <sys/cdefs.h>
+   |          `- error: module '_DarwinFoundation1' is needed but has not been provided, and implicit use of module files is disabled
+43 | 
+44 | /*
+
+<unknown>:0: error: failed to emit precompiled module '/Users/m1/builds/otz-build-6cae84ff/target-import07/baseline-cache/ExpoModulesCore-AED3Z3IJXOTGQHPA6SJJH0RRC.pcm' for module map '/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Modules/module.modulemap'

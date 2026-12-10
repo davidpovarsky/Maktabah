@@ -1,0 +1,73 @@
+{
+  "schema": "otzaria.compiler-diagnostic-evidence/1",
+  "capturedAt": "2026-12-10T15:23:09.467615+00:00",
+  "sourcePatch": "ff95e75b8b339cc4a86b21af67771416b76b94cb",
+  "baselineTooling": "61b65426455b8ade84598e4643d81394033b760b",
+  "applicationSource": "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+  "applicationRoot": "/Users/m1/builds/otz-host-current-492f9042/source",
+  "originalFailedLogSHA256": "6a7051f927fb5f1ca418fc7ea059b9fee9b828128da8c27475e5b54a52b48c0d",
+  "originalPodReceiptSHA256": "bdf341e06b4d53ddf8389c78b10ccc890b9dbdaf8acba01e8117d7b358dd05b8",
+  "helperSHA256": "5d0c6dd48e57182f6a7842abfb62d8440fe51b48b10d36eef256229c2f3bb0f5",
+  "testSHA256": "b8b6155a4027375c6acb200e1250afa1f870c857566e1ad0822912612dae1c04",
+  "files": [
+    {
+      "path": "helper-controls01/RESULT.json",
+      "bytes": 353,
+      "sha256": "0f3260e54e0a3193bb6a2d680e28ee348f1adf7152885a08d39d2a84455beaf5",
+      "original": "/Users/m1/builds/otz-build-6cae84ff/helper-controls01/RESULT.json"
+    },
+    {
+      "path": "helper-controls01/tests.log",
+      "bytes": 121,
+      "sha256": "b651ee6490572f75ea4a594f4608ceec21543207d5d15bdfb990f822e72b801e",
+      "original": "/Users/m1/builds/otz-build-6cae84ff/helper-controls01/tests.log"
+    },
+    {
+      "path": "helper-controls01/baseline-new-control.log",
+      "bytes": 1645,
+      "sha256": "0deb05ae35c67975787116d7c467fd084be1ca4463c42b5ea8342d070ca65675",
+      "original": "/Users/m1/builds/otz-build-6cae84ff/helper-controls01/baseline-new-control.log"
+    },
+    {
+      "path": "target-import07/RESULT.json",
+      "bytes": 1001,
+      "sha256": "3031f5bd14059c10a780e34c2414a2b1a34864cd4c256168b72bc970d876fc2e",
+      "original": "/Users/m1/builds/otz-build-6cae84ff/target-import07/RESULT.json"
+    },
+    {
+      "path": "target-import07/baseline-command.json",
+      "bytes": 45343,
+      "sha256": "1e039973581045487fff208d1968170edf0c00adc31c87b9155a2910427e3699",
+      "original": "/Users/m1/builds/otz-build-6cae84ff/target-import07/baseline-command.json"
+    },
+    {
+      "path": "target-import07/baseline.log",
+      "bytes": 17707,
+      "sha256": "7590bd2c379ade03898adf59b169a6aa409c1d1108d0193e48062c9ca4c40875",
+      "original": "/Users/m1/builds/otz-build-6cae84ff/target-import07/baseline.log"
+    },
+    {
+      "path": "target-import07/canonical-first-command.json",
+      "bytes": 45450,
+      "sha256": "94fca6d080e4c5f1200048428855cc013e9b0ebeff11c35e303dd4ee68de031e",
+      "original": "/Users/m1/builds/otz-build-6cae84ff/target-import07/canonical-first-command.json"
+    },
+    {
+      "path": "target-import07/canonical-first.log",
+      "bytes": 28190,
+      "sha256": "8b0738bae537ff92e1790fd8ed5123c2d95667dd69299990b4a74dd0be61fd5b",
+      "original": "/Users/m1/builds/otz-build-6cae84ff/target-import07/canonical-first.log"
+    },
+    {
+      "path": "target-import07/probe.swift",
+      "bytes": 87,
+      "sha256": "e70c492430f9f0927981470105ee2eb9764ce45f60117028171944c9241f45a5",
+      "original": "/Users/m1/builds/otz-expo-direct-66505ff9/expo-swift-darwin-module-probe01/probe.swift"
+    }
+  ],
+  "appBuildAcceptance": false,
+  "runtimeAcceptance": false,
+  "archiveAcceptance": false,
+  "testFlightUploaded": false,
+  "cacheBinariesIncluded": false
+}
