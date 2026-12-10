@@ -1,0 +1,71 @@
+{
+  "fresh_independent_mac_file_observation": {
+    "files": [
+      {
+        "bytes": 202211,
+        "device": 16777232,
+        "inode": 143111299,
+        "path": "/Users/m1/builds/otz-core-data-04cf8e1a/v42-custody/v42-original-admission-8bed1876.tar.gz",
+        "sha256": "191041e3482ebed5a363fda2eb325c60159c9a59e3c31293b139882b64549f70"
+      },
+      {
+        "bytes": 202211,
+        "device": 16777232,
+        "inode": 143111378,
+        "path": "/Users/m1/builds/otz-core-data-04cf8e1a/v42-custody/restore-check/v42-original-admission-8bed1876.tar.gz",
+        "sha256": "191041e3482ebed5a363fda2eb325c60159c9a59e3c31293b139882b64549f70"
+      }
+    ],
+    "new_archive_get": false,
+    "new_test_runs": 0,
+    "observed_at": "2026-12-10T15:57:39.464744+00:00",
+    "status": "PASS_DISTINCT_ORIGINAL_MAC_SOURCE_AND_RESTORE"
+  },
+  "historical_pending_receipt_preserved": true,
+  "new_archive_transfers": 0,
+  "new_native_or_product_tests": 0,
+  "original_helper_records": {
+    "custody": {
+      "bytes": 202211,
+      "get_returncode": 0,
+      "native_source_ref": "8bed18765232659243ca5702e4396b17653b85b6",
+      "original_gcp_and_git_preserved": true,
+      "put_returncode": 0,
+      "remote": "dev_archive_crypt:evidence/Otzaria/v42-admission-8bed1876-20261210/v42-original-admission-8bed1876.tar.gz",
+      "restore": "/Users/m1/builds/otz-core-data-04cf8e1a/v42-custody/restore-check/v42-original-admission-8bed1876.tar.gz",
+      "restore_equal": true,
+      "sha256": "191041e3482ebed5a363fda2eb325c60159c9a59e3c31293b139882b64549f70",
+      "source": "/Users/m1/builds/otz-core-data-04cf8e1a/v42-custody/v42-original-admission-8bed1876.tar.gz",
+      "source_commit": "736e206ecd9037bc7abf4b017c991530c8fc2f26"
+    },
+    "get": {
+      "at": "2026-12-10T15:38:46.937461+00:00",
+      "bytes": 202211,
+      "destination": "/Users/m1/builds/otz-core-data-04cf8e1a/v42-custody/restore-check/v42-original-admission-8bed1876.tar.gz",
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "remote": "dev_archive_crypt:evidence/Otzaria/v42-admission-8bed1876-20261210/v42-original-admission-8bed1876.tar.gz",
+      "schema": 1,
+      "sha256": "191041e3482ebed5a363fda2eb325c60159c9a59e3c31293b139882b64549f70",
+      "status": "VERIFIED_RESTORE_OK"
+    },
+    "put": {
+      "at": "2026-12-10T15:38:43.035725+00:00",
+      "bytes": 202211,
+      "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+      "local_deleted": false,
+      "remote": "dev_archive_crypt:evidence/Otzaria/v42-admission-8bed1876-20261210/v42-original-admission-8bed1876.tar.gz",
+      "schema": 1,
+      "sha256": "191041e3482ebed5a363fda2eb325c60159c9a59e3c31293b139882b64549f70",
+      "source": "/Users/m1/builds/otz-core-data-04cf8e1a/v42-custody/v42-original-admission-8bed1876.tar.gz",
+      "status": "VERIFIED_OFFLOAD_OK"
+    }
+  },
+  "receipt_hashes": {
+    "ARCHIVE-CUSTODY.json": "4c7654dbef40851374b921fbb6e854432c24119a994d36e22083b7d43f89bdc9",
+    "GET.stdout.log": "2a1455af59a7f61ac29b2b98757a17d5a2bfc61d14c5a32876f712a0f68ef01b",
+    "PUT.stdout.log": "f83443d915937ab9372ccff5ed3bd67d0889777ef30b226ad096f370d5725f41"
+  },
+  "schema": "otz.qa.v42-data-archive-custody.v1",
+  "source_receipt_commit": "b36d167d21886b74acc04193365962b35b9dc7dc",
+  "status": "PASS_EXISTING_ENCRYPTED_RESTORE_CUSTODY"
+}

@@ -1,0 +1,166 @@
+{
+  "acceptance_limits": [
+    "This is Linux original-component execution with Swift5 language mode, not a full Apple application or Swift6 strict-concurrency qualification.",
+    "Installation manifests are in memory; original release-client parser/network, full downloader, physical installation, recovery, migrations and UI are not executed.",
+    "The native driver reuses the original acquired full-v42 database identity and checks schema/profile/model admission. It does not rerun full quick_check or certify all relational constraints.",
+    "The retained initial SQL aggregate ERROR and successful bounded follow-up remain separate; neither is rewritten into a fictitious first-attempt pass.",
+    "No current engine package, native product, performance SLA, multiple-window, 2/8/24-hour soak or physical-device gate is closed."
+  ],
+  "actual_commands_numeric_exits_owned_groups_and_stdout_joined": true,
+  "all8_full_production_files_and_driver_exact": true,
+  "archive": {
+    "all_hashes_and_sizes_exact": true,
+    "bytes": 202211,
+    "encrypted_custody_at_this_frozen_receipt": "PENDING transfer through already authorized Mac helper; no accepted encrypted custody claim yet",
+    "members_verified": 22,
+    "sha256": "191041e3482ebed5a363fda2eb325c60159c9a59e3c31293b139882b64549f70"
+  },
+  "bounded_sql_invariant_receipts": {
+    "all_foreign_keys_checked": false,
+    "followup_sha256": "3bb76a7c696cd17ef5dff6f8310e0fc517bbc8d08c4cbf99c89908c054945c12",
+    "followup_status": "PASS",
+    "initial_partial_error_preserved": true,
+    "initial_sha256": "b79109aa0912724209a581ef09f71d9bb64583ebb04fbc85eac86fbfeddc780b",
+    "initial_status": "ERROR",
+    "qualification_sha256": "f6461200bd25c468c3944a9feff0520675bb64923e865b4f5914d93a105b6574"
+  },
+  "compiler": {
+    "actual_command": [
+      "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+      "-parse-as-library",
+      "-swift-version",
+      "5",
+      "-D",
+      "OTZARIA_SHARED_CORPUS",
+      "-I",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210",
+      "-module-cache-path",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/module-cache",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaSQLiteConnection.swift",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaSQLiteStatement.swift",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaSQLiteError.swift",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaSchema.swift",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaDatabaseDownloadModels.swift",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaLibraryUpdatePolicy.swift",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaDataProfile.swift",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/OtzariaDataProfileRegistry.swift",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/inputs/ProductionDataAdmission.swift",
+      "-o",
+      "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-v42-native-admission-20261210/ProductionDataAdmission"
+    ],
+    "language_mode": "Swift5",
+    "sha256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e",
+    "target": "Linux x86_64",
+    "version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu"
+  },
+  "conversation_id": "conv-04cf8e1ad1bb45cc977bc57b0b50cbca",
+  "corpus": {
+    "acquisition_receipt_sha256": "98d59e457bd666e83af9ca605715571df834abc0b9fd994698fc8dbe436f6c94",
+    "bytes": 4623663104,
+    "no_qa_rehash_or_query_reexecution": true,
+    "release": "v42-20261206004418",
+    "sha256_reused_from_original_acquisition": "a4a5806e8812049072409442e0a6d9cad97e53036659bdd5ddbbaf02fe3059e9"
+  },
+  "full_database_rehashes": 0,
+  "independent_plan_joins": [
+    {
+      "manifest_sha256": "ab51577bad2f457e24ab5f28082ba830597951ab5738a39652dec821e1dff2e3",
+      "plan_sha256": "a145e1e574e427ac1b98c74d3a2b65b6ee555501e0a321a7445efdbd4e5be63a",
+      "raw_api_asset_and_multipart_manifest_values_exact": true,
+      "release_id": 455390662,
+      "tag": "v40-20261123094345"
+    },
+    {
+      "manifest_sha256": "b15251eb4bd7b3a23a92748a836393bca6385072030326ca73b483f923df1caa",
+      "plan_sha256": "b301f33dec36df67547cee1b52d94ac6e5d63b788eb3a7b70ee5121aa289899d",
+      "raw_api_asset_and_multipart_manifest_values_exact": true,
+      "release_id": 470805587,
+      "tag": "v42-20261206004418"
+    }
+  ],
+  "new_native_compiles": 0,
+  "new_product_test_runs": 0,
+  "observed_at": "2026-12-10T15:42:57.083070+00:00",
+  "raw_official_release_api_sha256": "6d23e8b86f28379afd35fc1b92da3236cd6658b67f7c67b225e87bef18b41db5",
+  "receipts": "736e206ecd9037bc7abf4b017c991530c8fc2f26",
+  "result_sha256": "7975779ffa8f08aec9383547f5df34548271bc99dbad64e96915a8ae9a6ca817",
+  "reviewer": "agent-c203ce69a5dc437dab70a5435352a8a2",
+  "runtime_result": {
+    "current_release": "v42-20261206004418",
+    "database_installs": 0,
+    "downgrade_not_admitted": true,
+    "forward_update": true,
+    "full_quick_check_reexecuted": false,
+    "input_boundary": "Official live metadata mapped to original DTO; in-memory installation manifests only",
+    "localization_boundary": "FAIL_IF_CALLED_UNUSED_UI_INITIALIZER",
+    "manifest_roundtrip_exact": true,
+    "old_release": "v40-20261123094345",
+    "release_client_network_or_parser_executed": false,
+    "same_release_not_update": true,
+    "schema": {
+      "alternateTOC": true,
+      "books": 8300,
+      "contentHash": true,
+      "databaseVersion": "42",
+      "diagnostics": [],
+      "queryOnly": true,
+      "ranges": true,
+      "schemaVersion": "7",
+      "splitContent": true,
+      "sqliteReadOnly": true,
+      "versions": true
+    },
+    "scope": "ORIGINAL_SCHEMA_PROFILE_AND_UPDATE_MODEL_ADMISSION",
+    "status": "PASS",
+    "user_data_opened": false,
+    "wrong_profile_rejected": true
+  },
+  "schema": "otz.qa.independent-v42-schema-model.v1",
+  "source": "8bed18765232659243ca5702e4396b17653b85b6",
+  "source_inputs": {
+    "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift": {
+      "bytes": 17491,
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+    },
+    "Source/Otzaria/Bootstrap/OtzariaLibraryUpdatePolicy.swift": {
+      "bytes": 4136,
+      "sha256": "70ae95a11fe93a1c87c1c732822e864f9b07895c3fb39873074eb6e723b8c11d"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteConnection.swift": {
+      "bytes": 2549,
+      "sha256": "2f15ef14ba6ce1b71176b241db097bf47ec5c713069568a0fc0e5e72377e0978"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": {
+      "bytes": 1363,
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad"
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": {
+      "bytes": 3082,
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d"
+    },
+    "Source/Otzaria/Data/OtzariaSchema.swift": {
+      "bytes": 8815,
+      "sha256": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfile.swift": {
+      "bytes": 3950,
+      "sha256": "3ac83a1f548b6ffb5a9a3a42f50cd25780c3162c077a5731ded94154e50f0348"
+    },
+    "Source/Otzaria/DataProfiles/OtzariaDataProfileRegistry.swift": {
+      "bytes": 2720,
+      "sha256": "b2dcb938d724eb01619e95d14a915f55de069da4b09ac007c15da92ecdd6d84d"
+    },
+    "Tests/HQ/library/ProductionDataAdmission.swift": {
+      "bytes": 6843,
+      "sha256": "4228cac54110386312d279befada2c3358321a4a7b0511c14700b54f8ce964fe"
+    }
+  },
+  "source_review": [
+    "The driver invokes the original read-only connection, named schema validator and capabilities, original production profile, release DTO validation and update policy.",
+    "Original model checks admit current v40 to v42, reject downgrade/same-release update and wrong test profile, and preserve current installation manifest identity through actual Codable roundtrip.",
+    "Metadata input is independently mapped from actual retained release/API assets and multipart manifest; all IDs, names, URLs, bytes and digests join exactly.",
+    "The Linux localization initializer is an explicit unused fail-on-call UI boundary; no original model declaration is substituted."
+  ],
+  "status": "QUALIFIED_ORIGINAL_LINUX_SCHEMA_PROFILE_AND_UPDATE_MODEL_COMPONENT",
+  "tasks_closed": false
+}
