@@ -23,7 +23,7 @@ Source-only audit: frozen root 7ae0460850744de668104ce1116e38974fd490d3. This is
 
 The intake found no omitted accepted fix among the corrections above. It did identify a separate current English-language gap in the original GlobalSearchHistoryContent: five Hebrew literals had no corresponding catalogue keys; the UIKit heading assigned its literal only at construction.
 
-Root allocated a separate branch and two-file correction. Published source **301d3772ae6c58719cd6b92223899bf5de8374f5**, branch otz/history-localization-04cf8e1a, reuses Search Books/Delete/Clear All and adds only Recent Searches plus its instruction. The same UILabel reads the SwiftUI environment locale and updates using LocalizedStringResource. All819 existing catalogue entries and their original bytes are retained. This has source/catalogue validation and independent source review; no native visual/locale-change pass is claimed. See docs/hq-integration/20261210-history-localization at that source.
+Root allocated a separate branch and two-file correction. Published source **3ef8ec51f2bdd2770b5c3f27b2ad570401354f8d**, branch otz/history-localization-04cf8e1a, reuses Delete/Clear All and adds Recent Searches, its instruction, and Search Book Text. The latter preserves the exact original Hebrew full-text title after root copy review of the initial301d3772. The same UILabel reads the SwiftUI environment locale and updates using LocalizedStringResource. All819 existing catalogue entries and their original bytes are retained. This has source/catalogue validation and independent source review; no native visual/locale-change pass is claimed. See docs/hq-integration/20261210-history-localization at that source.
 
 ## Exact evidence and limits
 
