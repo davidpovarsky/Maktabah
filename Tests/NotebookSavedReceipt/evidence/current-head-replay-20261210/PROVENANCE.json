@@ -1,0 +1,31 @@
+{
+  "base": "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+  "branch": "otz/notebook-receipt-b1d56428",
+  "conversation_id": "conv-b1d564284a25480897fa233d908265cf",
+  "agent_id": "agent-0abb2c76e6bf4a5a8f7cdadaeeea26f3",
+  "run_id": "chat-ea8e730c11a24d6b80f8aa8a35125121",
+  "host": "Mac1 (normal m1), arm64 macOS27, Swift6.4",
+  "upstream": {
+    "repository": "bismillah-100/Maktabah",
+    "current_head": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "verification": "git ls-remote HEAD and available exact object tree",
+    "changed_paths": "Downstream Source/ChavrusaText adapter and Tests/NotebookSavedReceipt; both trees absent upstream. No upstream implementation edits."
+  },
+  "notebook_original_ref": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+  "notebook_source": "Existing original Notebook source; runner verifies all three unchanged original Git blobs",
+  "storage_sha256": "9c04f43d48501ca97828f102c6c82325d0a20ad02e80b022a4960c856979889e",
+  "tests_sha256": "7b0cc7d0a105f47f1cd577ee85fd4a022a722ef045e30c4ff41909b38c1ef8b9",
+  "first_save_suffix_sha256": "761787d348b888400501fc69e2770bfb36a2671e6459a1bacf31dc8e0165bd06",
+  "original_source_last_commit": "1c3a2138bdb17c92120e4bf05ad96cf146f4c54a",
+  "baseline": {
+    "compile_exit": 0,
+    "passed": 12,
+    "failed": 9
+  },
+  "fixed": {
+    "compile_exit": 0,
+    "passed": 21,
+    "failed": 0
+  },
+  "scope": "Executed production saved-note adapter/projection and original Notebook contract values with explicit host/session boundary doubles. No original SQLite, UIKit, iOS app or three-app release acceptance."
+}

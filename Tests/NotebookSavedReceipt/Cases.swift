@@ -123,6 +123,8 @@ final class LocalOwner: NotebookAnnotationLocalSession {
     var prepared: [AnnotationLocalEditorIntent] = []
     var submitted: [AnnotationLocalEditorIntent] = []
     var lastReceipt: AnnotationExchangeCommit?
+    var readCount = 0
+    var onRead: (@MainActor () async throws -> Void)?
 
     init() {
         annotationUUID = UUID()
@@ -134,7 +136,11 @@ final class LocalOwner: NotebookAnnotationLocalSession {
             databaseURL: databaseURL, revision: 0, document: nil, source: witness, version: nil)
     }
     func retire() { isCurrent = false }
-    func read() async throws -> AnnotationLocalEditorSnapshot { snapshot }
+    func read() async throws -> AnnotationLocalEditorSnapshot {
+        readCount += 1
+        try await onRead?()
+        return snapshot
+    }
     func prepareSave(snapshot: AnnotationLocalEditorSnapshot, mutationID: UUID,
                      body: TorahAnnotationEnvelope.RichBody, textPreview: String,
                      editorRevision: String?) throws -> AnnotationLocalEditorIntent {
@@ -237,7 +243,102 @@ struct Cases {
             try expect(saved.source.utf8.elementsEqual(changes.source!.utf8), "Source bytes changed")
             try expect(saved.opaqueState == Data("complete acknowledged original envelope".utf8), "Opaque body lost")
             try expect(replay == saved && f.local.submitted.count == 1, "Acknowledged replay resubmitted")
+            try expect(f.local.readCount == 2, "Acknowledged replay did not reread the original head")
             try expect(f.storage.isCurrent && f.storage.committedWithoutDelivery == nil, "Success lost ownership")
+        }))
+        for mutation in ["advancedRevision", "replacedMutation", "changedWitness", "opaqueBytes", "unicodeSource"] {
+            tests.append(("AcknowledgedReplayRejects\(mutation)WithoutRedispatch", {
+                let f = try Fixture(); let baseline = try await f.load()
+                let changes = NotebookEditorChanges(source: "Saved original שלום Cafe\u{0301}")
+                _ = try await f.storage.save(changes: changes, basedOn: baseline)
+                let saved = f.local.snapshot
+                var revision = saved.revision
+                var version = saved.version!
+                var witness = saved.source
+                var document = saved.document
+                switch mutation {
+                case "advancedRevision":
+                    revision += 1
+                    version = .init(mutationID: UUID(), payloadDigest: String(repeating: "c", count: 64),
+                        sourceDigest: version.sourceDigest, destinationsJSON: version.destinationsJSON)
+                case "replacedMutation":
+                    version = .init(mutationID: UUID(), payloadDigest: version.payloadDigest,
+                        sourceDigest: version.sourceDigest, destinationsJSON: version.destinationsJSON)
+                case "changedWitness":
+                    witness = .init(exists: true, annotationUUID: witness.annotationUUID,
+                        metadata: witness.metadata, digest: witness.digest, canonicalBytes: Data("different original location".utf8))
+                case "opaqueBytes":
+                    guard case .supported(let envelope, _) = document else { throw FixtureFailure.test("Missing committed envelope") }
+                    document = .supported(envelope, Data("new opaque original envelope bytes".utf8))
+                case "unicodeSource":
+                    guard case .supported(let envelope, let bytes) = document, let body = envelope.richBody
+                    else { throw FixtureFailure.test("Missing committed body") }
+                    let normalized = changes.source!.precomposedStringWithCanonicalMapping
+                    try expect(normalized == changes.source! && !normalized.utf8.elementsEqual(changes.source!.utf8),
+                               "Unicode control is not canonically equivalent and byte-distinct")
+                    document = .supported(.init(annotationUUID: envelope.annotationUUID, deletionState: .active,
+                        source: envelope.source, richBody: .init(format: body.format, formatVersion: body.formatVersion,
+                            bytes: Data(normalized.utf8))), bytes)
+                default: throw FixtureFailure.test("Unknown mutation")
+                }
+                f.local.snapshot = .init(annotation: saved.annotation, annotationUUID: saved.annotationUUID,
+                    databaseURL: saved.databaseURL, revision: revision, document: document, source: witness, version: version)
+                do {
+                    _ = try await f.storage.save(changes: changes, basedOn: baseline)
+                    throw FixtureFailure.test("Historical acknowledged content was delivered after \(mutation)")
+                } catch {
+                    try expect(error is NotebookAnnotationDeliveryError && !(error is NotebookEditorStorageError),
+                               "Known commit was not retained as a delivery failure: \(error)")
+                }
+                try expect(f.storage.committedWithoutDelivery?.mutationID == changes.operationID && !f.storage.isCurrent,
+                           "Historical durable receipt lost after current-head refusal")
+                do { _ = try await f.storage.save(changes: changes, basedOn: baseline); throw FixtureFailure.test("Fenced replay delivered") }
+                catch NotebookAnnotationDeliveryError.committedWithoutOwnership {}
+                try expect(f.local.prepared.count == 1 && f.local.submitted.count == 1 && f.local.readCount == 2,
+                           "Replay resubmitted, re-prepared, or bypassed the delivery fence")
+            }))
+        }
+        tests.append(("AcknowledgedReplayReadFailureRetainsKnownCommit", {
+            let f = try Fixture(); let baseline = try await f.load()
+            let changes = NotebookEditorChanges(source: "Durable original")
+            _ = try await f.storage.save(changes: changes, basedOn: baseline)
+            f.local.onRead = { throw NotebookEditorStorageError.notFound }
+            do { _ = try await f.storage.save(changes: changes, basedOn: baseline); throw FixtureFailure.test("Unreadable head delivered") }
+            catch NotebookAnnotationDeliveryError.committedWithoutOwnership {}
+            try expect(f.storage.committedWithoutDelivery?.mutationID == changes.operationID
+                && f.local.prepared.count == 1 && f.local.submitted.count == 1 && f.local.readCount == 2,
+                "Read failure lost the original receipt or resubmitted")
+        }))
+        tests.append(("AcknowledgedReplayRechecksOwnershipAfterAwait", {
+            let f = try Fixture(); let baseline = try await f.load()
+            let changes = NotebookEditorChanges(source: "Owned original")
+            _ = try await f.storage.save(changes: changes, basedOn: baseline)
+            f.local.onRead = { await Task.yield(); f.owner.retire() }
+            do { _ = try await f.storage.save(changes: changes, basedOn: baseline); throw FixtureFailure.test("Retired owner received cached content") }
+            catch NotebookAnnotationDeliveryError.committedWithoutOwnership {}
+            f.local.onRead = nil
+            try expect(f.storage.committedWithoutDelivery?.mutationID == changes.operationID
+                && f.local.submitted.count == 1 && f.local.readCount == 2, "Ownership loss discarded the known commit")
+        }))
+        tests.append(("AcknowledgedReplayHoldsBusyAcrossOriginalRead", {
+            let f = try Fixture(); let baseline = try await f.load()
+            let changes = NotebookEditorChanges(source: "Owned original")
+            let saved = try await f.storage.save(changes: changes, basedOn: baseline)
+            var checked = false
+            f.local.onRead = {
+                await Task.yield()
+                do { _ = try await f.storage.load(documentID: f.local.annotationUUID.uuidString); throw FixtureFailure.test("Concurrent load entered") }
+                catch NotebookEditorError.busy {}
+                do { _ = try await f.storage.save(changes: .init(source: "new operation"), basedOn: saved); throw FixtureFailure.test("Concurrent save entered") }
+                catch NotebookEditorError.busy {}
+                checked = true
+            }
+            let replay = try await f.storage.save(changes: changes, basedOn: baseline)
+            f.local.onRead = nil
+            try expect(checked && replay == saved && f.storage.isCurrent && f.storage.committedWithoutDelivery == nil,
+                       "Replay omitted the owned read or failed to restore the busy state")
+            try expect(f.local.prepared.count == 1 && f.local.submitted.count == 1 && f.local.readCount == 2,
+                       "Reentrant operation reached the original owner")
         }))
         for reply in [LocalOwner.Reply.completedWithoutOwnership, .retiredAfterCommit] {
             tests.append(("Existing\(reply)ReceiptBarrierIsPreserved", {

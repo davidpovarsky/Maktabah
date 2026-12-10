@@ -1,0 +1,22 @@
+PASS CommittedunsupportedEnvelopeRetainsReceiptAndNeverRedispatches
+PASS CommittedunsupportedBodyRetainsReceiptAndNeverRedispatches
+PASS CommittedmissingSourceRetainsReceiptAndNeverRedispatches
+PASS CommittedsourceMismatchRetainsReceiptAndNeverRedispatches
+PASS CommittedsnapshotMismatchRetainsReceiptAndNeverRedispatches
+PASS CommittedreturnedSourceMismatchRetainsReceiptAndNeverRedispatches
+FAIL ExactSuccessAndAcknowledgedReplayKeepOriginalReceipt: test("Acknowledged replay did not reread the original head")
+FAIL AcknowledgedReplayRejectsadvancedRevisionWithoutRedispatch: test("Known commit was not retained as a delivery failure: test(\"Historical acknowledged content was delivered after advancedRevision\")")
+FAIL AcknowledgedReplayRejectsreplacedMutationWithoutRedispatch: test("Known commit was not retained as a delivery failure: test(\"Historical acknowledged content was delivered after replacedMutation\")")
+FAIL AcknowledgedReplayRejectschangedWitnessWithoutRedispatch: test("Known commit was not retained as a delivery failure: test(\"Historical acknowledged content was delivered after changedWitness\")")
+FAIL AcknowledgedReplayRejectsopaqueBytesWithoutRedispatch: test("Known commit was not retained as a delivery failure: test(\"Historical acknowledged content was delivered after opaqueBytes\")")
+FAIL AcknowledgedReplayRejectsunicodeSourceWithoutRedispatch: test("Known commit was not retained as a delivery failure: test(\"Historical acknowledged content was delivered after unicodeSource\")")
+FAIL AcknowledgedReplayReadFailureRetainsKnownCommit: test("Unreadable head delivered")
+FAIL AcknowledgedReplayRechecksOwnershipAfterAwait: test("Retired owner received cached content")
+FAIL AcknowledgedReplayHoldsBusyAcrossOriginalRead: test("Replay omitted the owned read or failed to restore the busy state")
+PASS ExistingcompletedWithoutOwnershipReceiptBarrierIsPreserved
+PASS ExistingretiredAfterCommitReceiptBarrierIsPreserved
+PASS UnprovenmalformedReceiptRetainsExactRetryWithoutInventingCommit
+PASS UnprovenlostAcknowledgementRetainsExactRetryWithoutInventingCommit
+PASS DefinitiveBeforeCommitConflictAllowsASeparateCorrection
+PASS UncertainRetryConflictCannotEraseEarlierUnknownOperation
+RESULT passed=12 failed=9 total=21
