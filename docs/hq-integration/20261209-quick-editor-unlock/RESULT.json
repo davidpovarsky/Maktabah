@@ -1,0 +1,201 @@
+{
+  "finished_at": "2026-12-09T16:18:50.549058+00:00",
+  "inputs": {
+    "baseline": {
+      "complete_controller_sha256": "e09011d4cdf27a279020f6b3994d94d29663c65d27c823650fe0c0a130393b09",
+      "generated_cases_sha256": "9f0ec3edb0576e0f0310c7b596fcc5764332b4bbc8dbdabc37399d893333e612",
+      "whole_original_source_sha256": "e18390a7597def1243fdcca3340d9c3ed3119694f80615aa50cc1c7e77db97a3"
+    },
+    "candidate": {
+      "complete_controller_sha256": "949ca31865a25ddb3f5c170666d68157eb0ff7fe8775ad4ed1faf3c040981c41",
+      "generated_cases_sha256": "e337a493de5ebc570bcc636c1296d0ef1827bbb266c5b0263589dfff1265d455",
+      "whole_original_source_sha256": "a4548773f094c1816078815c2b0903c40e46c52265b76896eef98590189d0289"
+    }
+  },
+  "native_UI_or_app_acceptance": false,
+  "original_storage_or_provider_authority_changed": false,
+  "results": {
+    "baseline": {
+      "assertions": 53,
+      "cases": [
+        {
+          "assertions": 6,
+          "case": "same_owner_prior_flags",
+          "failures": [],
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "assertions": 6,
+          "case": "same_owner_prior_disabled",
+          "failures": [],
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "assertions": 6,
+          "case": "same_owner_source_edit",
+          "failures": [],
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "assertions": 4,
+          "case": "replacement_view_is_untouched",
+          "failures": [],
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "assertions": 4,
+          "case": "replacement_id_is_untouched",
+          "failures": [],
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "assertions": 6,
+          "case": "old_token_cannot_unlock_next_operation",
+          "failures": [],
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "assertions": 4,
+          "case": "same_view_remount_preserves_new_flags",
+          "failures": [
+            "an old mounted generation cannot overwrite replacement owner flags"
+          ],
+          "returncode": 1,
+          "status": "FAIL"
+        },
+        {
+          "assertions": 4,
+          "case": "same_view_new_window_preserves_new_flags",
+          "failures": [
+            "an old window cannot overwrite a reparented view's flags"
+          ],
+          "returncode": 1,
+          "status": "FAIL"
+        },
+        {
+          "assertions": 4,
+          "case": "detached_view_preserves_current_flags",
+          "failures": [
+            "an unmounted view is not restored by an old callback"
+          ],
+          "returncode": 1,
+          "status": "FAIL"
+        },
+        {
+          "assertions": 5,
+          "case": "reentrant_focus_drain_preserves_replacement_flags",
+          "failures": [
+            "unlock after focus-drain reentry does not restore stale flags"
+          ],
+          "returncode": 1,
+          "status": "FAIL"
+        },
+        {
+          "assertions": 4,
+          "case": "released_window_preserves_current_flags",
+          "failures": [
+            "a released captured window cannot restore flags"
+          ],
+          "returncode": 1,
+          "status": "FAIL"
+        }
+      ],
+      "compile_returncode": 0,
+      "failed": 5,
+      "passed": 6
+    },
+    "candidate": {
+      "assertions": 53,
+      "cases": [
+        {
+          "assertions": 6,
+          "case": "same_owner_prior_flags",
+          "failures": [],
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "assertions": 6,
+          "case": "same_owner_prior_disabled",
+          "failures": [],
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "assertions": 6,
+          "case": "same_owner_source_edit",
+          "failures": [],
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "assertions": 4,
+          "case": "replacement_view_is_untouched",
+          "failures": [],
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "assertions": 4,
+          "case": "replacement_id_is_untouched",
+          "failures": [],
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "assertions": 6,
+          "case": "old_token_cannot_unlock_next_operation",
+          "failures": [],
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "assertions": 4,
+          "case": "same_view_remount_preserves_new_flags",
+          "failures": [],
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "assertions": 4,
+          "case": "same_view_new_window_preserves_new_flags",
+          "failures": [],
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "assertions": 4,
+          "case": "detached_view_preserves_current_flags",
+          "failures": [],
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "assertions": 5,
+          "case": "reentrant_focus_drain_preserves_replacement_flags",
+          "failures": [],
+          "returncode": 0,
+          "status": "PASS"
+        },
+        {
+          "assertions": 4,
+          "case": "released_window_preserves_current_flags",
+          "failures": [],
+          "returncode": 0,
+          "status": "PASS"
+        }
+      ],
+      "compile_returncode": 0,
+      "failed": 0,
+      "passed": 11
+    }
+  },
+  "schema": "otz.original-quick-editor-unlock-controls/1",
+  "scope": "COMPLETE_ORIGINAL_CONTROL_WITH_EXPLICIT_UIKIT_FIXTURE_BOUNDARY"
+}
