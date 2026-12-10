@@ -1,0 +1,1203 @@
+{
+  "schema_version": 1,
+  "created_utc": "2026-12-10T15:37:58.059055+00:00",
+  "baseline_ref": "5643f0bd93390b89beb3ea3aee50498c46265428",
+  "runs": [
+    {
+      "folder": "zayit-external_database-followup-baseline-01",
+      "passed": 14,
+      "failed": 3,
+      "total": 17,
+      "scope": "Compiled original validation method and original file-identity struct; explicit selection/profile/installation/hash transport ports. Real file bytes and SHA-256. No app, engine, CryptoKit, UI or physical-device acceptance.",
+      "binding": {
+        "runner_sha256": "4cb620d12c00ce7f8a11a82bac4c640d51e2ab929338fe086c9c248132956a12",
+        "compiler": {
+          "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "resolved": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+          "sha256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e",
+          "version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu"
+        },
+        "source_ref": "5643f0bd93390b89beb3ea3aee50498c46265428",
+        "sources": [
+          {
+            "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+            "bytes": 51381,
+            "sha256": "d9ba91e5865df6d34a93b1b076c62e476ab3590b853daef61c345bdad7a63491"
+          },
+          {
+            "path": "Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift",
+            "bytes": 12883,
+            "sha256": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71"
+          },
+          {
+            "path": "Tests/HQ/search/ZayitExternalDatabaseIdentityFixtures.swift",
+            "bytes": 10949,
+            "sha256": "fdadb00155da4734ae84b216246ef91f2ecd65c540535b89b33370bc1ec5881b"
+          }
+        ],
+        "method_sha256": "2ca55718a90f2a944d35aa60a4b5b024ae47d42d1069769611ca078f7075f77b",
+        "identity_sha256": "56e1c60b4176555ff42ad726d7cef86c1e8ba07835615d058e399df15cbc12c5",
+        "projection_sha256": "5c1df5e33fc8cd5a2567db51e17f8fc7400f0dbffffe39e76fdf3f196b92f88d",
+        "compile_command": [
+          "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-parse-as-library",
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external_database-followup-baseline-01/OriginalValidation.swift",
+          "-o",
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external_database-followup-baseline-01/fixture"
+        ],
+        "runtime_command": [
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external_database-followup-baseline-01/fixture",
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external_database-followup-baseline-01/files",
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external_database-followup-baseline-01/RESULT.json"
+        ]
+      }
+    },
+    {
+      "folder": "zayit-external_database-followup-candidate-01",
+      "passed": 17,
+      "failed": 0,
+      "total": 17,
+      "scope": "Compiled original validation method and original file-identity struct; explicit selection/profile/installation/hash transport ports. Real file bytes and SHA-256. No app, engine, CryptoKit, UI or physical-device acceptance.",
+      "binding": {
+        "runner_sha256": "4cb620d12c00ce7f8a11a82bac4c640d51e2ab929338fe086c9c248132956a12",
+        "compiler": {
+          "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "resolved": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+          "sha256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e",
+          "version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu"
+        },
+        "source_ref": "worktree",
+        "sources": [
+          {
+            "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+            "bytes": 52653,
+            "sha256": "ae2e27b55b5fbe43d4181e7e857af754d6a9a15613f1c13a64e6df63e6322115"
+          },
+          {
+            "path": "Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift",
+            "bytes": 12883,
+            "sha256": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71"
+          },
+          {
+            "path": "Tests/HQ/search/ZayitExternalDatabaseIdentityFixtures.swift",
+            "bytes": 10949,
+            "sha256": "fdadb00155da4734ae84b216246ef91f2ecd65c540535b89b33370bc1ec5881b"
+          }
+        ],
+        "method_sha256": "0c424d5779d7d3c9fd89897c6eb7666ff872ba938451a551b9f10b58b23764df",
+        "identity_sha256": "56e1c60b4176555ff42ad726d7cef86c1e8ba07835615d058e399df15cbc12c5",
+        "projection_sha256": "666ac64cfd5057871abc2ffd3d69a981741e83bac72e6a7b90cabb7b6362928e",
+        "compile_command": [
+          "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-parse-as-library",
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external_database-followup-candidate-01/OriginalValidation.swift",
+          "-o",
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external_database-followup-candidate-01/fixture"
+        ],
+        "runtime_command": [
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external_database-followup-candidate-01/fixture",
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external_database-followup-candidate-01/files",
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external_database-followup-candidate-01/RESULT.json"
+        ]
+      }
+    },
+    {
+      "folder": "zayit-install_source-followup-baseline-01",
+      "passed": 4,
+      "failed": 11,
+      "total": 15,
+      "scope": "Original async performInstall and promote compiled unchanged in actor with exact original file identity. Explicit resolver/staging/lock/publication ports; real file replacement. No original network, download, atomic publication, index or app runtime.",
+      "binding": {
+        "source_ref": "5643f0bd93390b89beb3ea3aee50498c46265428",
+        "sources": [
+          {
+            "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+            "bytes": 51381,
+            "sha256": "d9ba91e5865df6d34a93b1b076c62e476ab3590b853daef61c345bdad7a63491"
+          },
+          {
+            "path": "Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift",
+            "bytes": 12883,
+            "sha256": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71"
+          },
+          {
+            "path": "Tests/HQ/search/ZayitInstallSourceIdentityFixtures.swift",
+            "bytes": 11636,
+            "sha256": "1d44ed6960cc5ab4ac0644cab6e30285ae924e1b78c5289b60262daeeaae4620"
+          }
+        ],
+        "perform_sha256": "b4aab0ebe011f1fe4d1bfc478e3725f1874964f6512dbc4a3a63b45ce7d3a2f5",
+        "promote_sha256": "3da9433fa986fd768d2a9fb6be895fe1d748ce6402cff1421ee5b1dfdf67f8ec",
+        "identity_sha256": "56e1c60b4176555ff42ad726d7cef86c1e8ba07835615d058e399df15cbc12c5",
+        "projection_sha256": "eb7581c8dbd5b1b710615be55f120fe01d7ec82630ea476b7097d5e68ceddf2f",
+        "runner_sha256": "dcbae5f2a57e92b0033856ceb6acbb5bbc294b890cd451a3be004e73e944fc9f",
+        "compiler": {
+          "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "resolved": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+          "sha256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e",
+          "version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu"
+        },
+        "compile_command": [
+          "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-parse-as-library",
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-install_source-followup-baseline-01/OriginalInstall.swift",
+          "-o",
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-install_source-followup-baseline-01/fixture"
+        ],
+        "runtime_command": [
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-install_source-followup-baseline-01/fixture",
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-install_source-followup-baseline-01/files",
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-install_source-followup-baseline-01/RESULT.json"
+        ]
+      }
+    },
+    {
+      "folder": "zayit-install_source-followup-candidate-01",
+      "passed": 15,
+      "failed": 0,
+      "total": 15,
+      "scope": "Original async performInstall and promote compiled unchanged in actor with exact original file identity. Explicit resolver/staging/lock/publication ports; real file replacement. No original network, download, atomic publication, index or app runtime.",
+      "binding": {
+        "source_ref": "worktree",
+        "sources": [
+          {
+            "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+            "bytes": 52653,
+            "sha256": "ae2e27b55b5fbe43d4181e7e857af754d6a9a15613f1c13a64e6df63e6322115"
+          },
+          {
+            "path": "Source/Otzaria/Bootstrap/OtzariaCorpusGenerationInstaller.swift",
+            "bytes": 12883,
+            "sha256": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71"
+          },
+          {
+            "path": "Tests/HQ/search/ZayitInstallSourceIdentityFixtures.swift",
+            "bytes": 11636,
+            "sha256": "1d44ed6960cc5ab4ac0644cab6e30285ae924e1b78c5289b60262daeeaae4620"
+          }
+        ],
+        "perform_sha256": "01ac8d8018343d4d567ebee95456cc60822baf71437d0e5ea3c92e1a10e59919",
+        "promote_sha256": "2687bd1150246ad32af1d4bf74e55164d0da3888e507ca23f69fe7985f259d35",
+        "identity_sha256": "56e1c60b4176555ff42ad726d7cef86c1e8ba07835615d058e399df15cbc12c5",
+        "projection_sha256": "d35bb5466c2f18295d861a2085d83a3c7fec10aa7ca93b48e0e605f2641c89ef",
+        "runner_sha256": "dcbae5f2a57e92b0033856ceb6acbb5bbc294b890cd451a3be004e73e944fc9f",
+        "compiler": {
+          "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "resolved": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift-driver",
+          "sha256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e",
+          "version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu"
+        },
+        "compile_command": [
+          "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+          "-swift-version",
+          "6",
+          "-strict-concurrency=complete",
+          "-parse-as-library",
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-install_source-followup-candidate-01/OriginalInstall.swift",
+          "-o",
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-install_source-followup-candidate-01/fixture"
+        ],
+        "runtime_command": [
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-install_source-followup-candidate-01/fixture",
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-install_source-followup-candidate-01/files",
+          "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-install_source-followup-candidate-01/RESULT.json"
+        ]
+      }
+    }
+  ],
+  "archive": {
+    "file": "original-executions.tar.gz",
+    "bytes": 465356,
+    "sha256": "45e690cf3bafe966b6495db3db22edd709158bf94c220a3b0a8861f29c0141d2",
+    "members": [
+      {
+        "path": "zayit-external_database-followup-baseline-01/OriginalValidation.swift",
+        "bytes": 18729,
+        "mode": "0o664",
+        "sha256": "5c1df5e33fc8cd5a2567db51e17f8fc7400f0dbffffe39e76fdf3f196b92f88d"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/RESULT.json",
+        "bytes": 4702,
+        "mode": "0o664",
+        "sha256": "9c69364d8acfadb4ae2ee357531d33e277f4131ba67f2602376d98e4c17ded3d"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/compile.stderr.log",
+        "bytes": 0,
+        "mode": "0o664",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/compile.stdout.log",
+        "bytes": 0,
+        "mode": "0o664",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/compiler-version.log",
+        "bytes": 75,
+        "mode": "0o664",
+        "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/distribution-source.swift",
+        "bytes": 51381,
+        "mode": "0o664",
+        "sha256": "d9ba91e5865df6d34a93b1b076c62e476ab3590b853daef61c345bdad7a63491"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/file-identity-source.swift",
+        "bytes": 12883,
+        "mode": "0o664",
+        "sha256": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/external_digest_cancelled/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/external_digest_read_error/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/external_exact_digest/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/external_initial_foreign_selection/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/external_initial_missing_selection/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/external_initial_unselected_source/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/external_profile_rotated_during_digest/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/external_same_path_replaced_during_digest/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/external_selection_rotated_during_digest/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/external_storage_unavailable_exact/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/external_storage_unavailable_wrong/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "f34fe622a8fe7565fc15be3ce8bc43d7e32a0dd744ebef509fa0bdb130c0ac31"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/external_uppercase_digest/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/external_wrong_byte_count/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/external_wrong_same_byte_count/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "f34fe622a8fe7565fc15be3ce8bc43d7e32a0dd744ebef509fa0bdb130c0ac31"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/managed_missing_manifest_rejected/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/managed_valid_manifest_preserved/seforim-installation.json",
+        "bytes": 134,
+        "mode": "0o664",
+        "sha256": "69d362ad41995abc1008d5f59bf0a36c823fed8d02001c4fe630a16be8467c0a"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/managed_valid_manifest_preserved/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/managed_wrong_release_rejected/seforim-installation.json",
+        "bytes": 136,
+        "mode": "0o664",
+        "sha256": "6368843fbf63a62f80ee7418ecc3647ab6c7173d64640f11e0d01bc0c8dcdd00"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/files/managed_wrong_release_rejected/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/fixture",
+        "bytes": 361592,
+        "mode": "0o775",
+        "sha256": "d101259ef5900ea20a95ac2560dbadb8bfa4da6a8be7f91f6a56ceddc50ac33f"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/fixture-source.swift",
+        "bytes": 10949,
+        "mode": "0o664",
+        "sha256": "fdadb00155da4734ae84b216246ef91f2ecd65c540535b89b33370bc1ec5881b"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/runner-source.py",
+        "bytes": 4544,
+        "mode": "0o664",
+        "sha256": "4cb620d12c00ce7f8a11a82bac4c640d51e2ab929338fe086c9c248132956a12"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/runtime.stderr.log",
+        "bytes": 0,
+        "mode": "0o664",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/runtime.stdout.log",
+        "bytes": 638,
+        "mode": "0o664",
+        "sha256": "13ce334de49d0c251cdc3eb91dd7f96460d660c5d406edc32027b392d08eea0b"
+      },
+      {
+        "path": "zayit-external_database-followup-baseline-01/source-binding.json",
+        "bytes": 2227,
+        "mode": "0o664",
+        "sha256": "91ba4d8da7fbbaa3e0f1977ec0609726af4982b174c1dcc34ce62605ed0bf120"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/OriginalValidation.swift",
+        "bytes": 19014,
+        "mode": "0o664",
+        "sha256": "666ac64cfd5057871abc2ffd3d69a981741e83bac72e6a7b90cabb7b6362928e"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/RESULT.json",
+        "bytes": 4926,
+        "mode": "0o664",
+        "sha256": "74315016cdc5bfd45bb9f846f8a05074f94b8b2924541f2b1cbfa775192bdee6"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/compile.stderr.log",
+        "bytes": 0,
+        "mode": "0o664",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/compile.stdout.log",
+        "bytes": 0,
+        "mode": "0o664",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/compiler-version.log",
+        "bytes": 75,
+        "mode": "0o664",
+        "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/distribution-source.swift",
+        "bytes": 52653,
+        "mode": "0o664",
+        "sha256": "ae2e27b55b5fbe43d4181e7e857af754d6a9a15613f1c13a64e6df63e6322115"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/file-identity-source.swift",
+        "bytes": 12883,
+        "mode": "0o664",
+        "sha256": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/external_digest_cancelled/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/external_digest_read_error/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/external_exact_digest/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/external_initial_foreign_selection/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/external_initial_missing_selection/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/external_initial_unselected_source/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/external_profile_rotated_during_digest/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/external_same_path_replaced_during_digest/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/external_selection_rotated_during_digest/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/external_storage_unavailable_exact/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/external_storage_unavailable_wrong/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "f34fe622a8fe7565fc15be3ce8bc43d7e32a0dd744ebef509fa0bdb130c0ac31"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/external_uppercase_digest/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/external_wrong_byte_count/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/external_wrong_same_byte_count/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "f34fe622a8fe7565fc15be3ce8bc43d7e32a0dd744ebef509fa0bdb130c0ac31"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/managed_missing_manifest_rejected/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/managed_valid_manifest_preserved/seforim-installation.json",
+        "bytes": 134,
+        "mode": "0o664",
+        "sha256": "d09cce37d1e32578c1c11b905540fd5c5c866f09810bc4d5cb11427c191499ba"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/managed_valid_manifest_preserved/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/managed_wrong_release_rejected/seforim-installation.json",
+        "bytes": 136,
+        "mode": "0o664",
+        "sha256": "95f5273955ee71f4041e82d963557967f11756241331a868b9303a100ebce814"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/files/managed_wrong_release_rejected/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/fixture",
+        "bytes": 361640,
+        "mode": "0o775",
+        "sha256": "03b22b2e5530c7f2a0db70addf4df50fff31d09145d8ca4c335e676bab40d1d8"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/fixture-source.swift",
+        "bytes": 10949,
+        "mode": "0o664",
+        "sha256": "fdadb00155da4734ae84b216246ef91f2ecd65c540535b89b33370bc1ec5881b"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/runner-source.py",
+        "bytes": 4544,
+        "mode": "0o664",
+        "sha256": "4cb620d12c00ce7f8a11a82bac4c640d51e2ab929338fe086c9c248132956a12"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/runtime.stderr.log",
+        "bytes": 0,
+        "mode": "0o664",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/runtime.stdout.log",
+        "bytes": 638,
+        "mode": "0o664",
+        "sha256": "d49d1953712327ad7be5f7d861b3b990b234fa55a135322644827b74eab36219"
+      },
+      {
+        "path": "zayit-external_database-followup-candidate-01/source-binding.json",
+        "bytes": 2200,
+        "mode": "0o664",
+        "sha256": "5cc46977afd06f4fb859f68e83544fd49d73c46c6c40e52f83f31d1707d57887"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/OriginalInstall.swift",
+        "bytes": 16672,
+        "mode": "0o664",
+        "sha256": "eb7581c8dbd5b1b710615be55f120fe01d7ec82630ea476b7097d5e68ceddf2f"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/RESULT.json",
+        "bytes": 4845,
+        "mode": "0o664",
+        "sha256": "4bca29f7f7aebc758ba9d63a79a4256972c74ab2efb06f415afba22024bebaa3"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/compile.stderr.log",
+        "bytes": 0,
+        "mode": "0o664",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/compile.stdout.log",
+        "bytes": 0,
+        "mode": "0o664",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/compiler-version.log",
+        "bytes": 75,
+        "mode": "0o664",
+        "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/distribution-source.swift",
+        "bytes": 51381,
+        "mode": "0o664",
+        "sha256": "d9ba91e5865df6d34a93b1b076c62e476ab3590b853daef61c345bdad7a63491"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/file-identity-source.swift",
+        "bytes": 12883,
+        "mode": "0o664",
+        "sha256": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/cancellation_after_stage/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/cancellation_after_stage/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/database_replaced_at_publication_lock/index.installing/fixture-part",
+        "bytes": 6,
+        "mode": "0o664",
+        "sha256": "8d906d61f92c9696387e566ecee255b733c79536074173a8eab915bad2d1fa28"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/database_replaced_at_publication_lock/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/database_replaced_at_publication_lock/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/database_replaced_during_resolve/index.installing/fixture-part",
+        "bytes": 6,
+        "mode": "0o664",
+        "sha256": "8d906d61f92c9696387e566ecee255b733c79536074173a8eab915bad2d1fa28"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/database_replaced_during_resolve/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/database_replaced_during_resolve/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/database_replaced_during_stage/index.installing/fixture-part",
+        "bytes": 6,
+        "mode": "0o664",
+        "sha256": "8d906d61f92c9696387e566ecee255b733c79536074173a8eab915bad2d1fa28"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/database_replaced_during_stage/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/database_replaced_during_stage/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/foreign_initial_selection_rejected/index.installing/fixture-part",
+        "bytes": 6,
+        "mode": "0o664",
+        "sha256": "8d906d61f92c9696387e566ecee255b733c79536074173a8eab915bad2d1fa28"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/foreign_initial_selection_rejected/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/foreign_initial_selection_rejected/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/lexical_replaced_at_publication_lock/index.installing/fixture-part",
+        "bytes": 6,
+        "mode": "0o664",
+        "sha256": "8d906d61f92c9696387e566ecee255b733c79536074173a8eab915bad2d1fa28"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/lexical_replaced_at_publication_lock/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/lexical_replaced_at_publication_lock/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/lexical_replaced_during_resolve/index.installing/fixture-part",
+        "bytes": 6,
+        "mode": "0o664",
+        "sha256": "8d906d61f92c9696387e566ecee255b733c79536074173a8eab915bad2d1fa28"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/lexical_replaced_during_resolve/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/lexical_replaced_during_resolve/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/lexical_replaced_during_stage/index.installing/fixture-part",
+        "bytes": 6,
+        "mode": "0o664",
+        "sha256": "8d906d61f92c9696387e566ecee255b733c79536074173a8eab915bad2d1fa28"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/lexical_replaced_during_stage/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/lexical_replaced_during_stage/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/missing_initial_selection_rejected/index.installing/fixture-part",
+        "bytes": 6,
+        "mode": "0o664",
+        "sha256": "8d906d61f92c9696387e566ecee255b733c79536074173a8eab915bad2d1fa28"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/missing_initial_selection_rejected/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/missing_initial_selection_rejected/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/profile_changed_during_resolve/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/profile_changed_during_resolve/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/profile_changed_during_stage/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/profile_changed_during_stage/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/selection_changed_at_publication_lock/index.installing/fixture-part",
+        "bytes": 6,
+        "mode": "0o664",
+        "sha256": "8d906d61f92c9696387e566ecee255b733c79536074173a8eab915bad2d1fa28"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/selection_changed_at_publication_lock/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/selection_changed_at_publication_lock/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/selection_changed_during_resolve/index.installing/fixture-part",
+        "bytes": 6,
+        "mode": "0o664",
+        "sha256": "8d906d61f92c9696387e566ecee255b733c79536074173a8eab915bad2d1fa28"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/selection_changed_during_resolve/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/selection_changed_during_resolve/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/selection_changed_during_stage/index.installing/fixture-part",
+        "bytes": 6,
+        "mode": "0o664",
+        "sha256": "8d906d61f92c9696387e566ecee255b733c79536074173a8eab915bad2d1fa28"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/selection_changed_during_stage/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/selection_changed_during_stage/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/unchanged_source_publishes/index.installing/fixture-part",
+        "bytes": 6,
+        "mode": "0o664",
+        "sha256": "8d906d61f92c9696387e566ecee255b733c79536074173a8eab915bad2d1fa28"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/unchanged_source_publishes/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/files/unchanged_source_publishes/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/fixture",
+        "bytes": 385808,
+        "mode": "0o775",
+        "sha256": "a9aaf2c60620f2122e4c8bf466ecca32a7a4cf25dfbbc0739be37452fdeffbd8"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/fixture-source.swift",
+        "bytes": 11636,
+        "mode": "0o664",
+        "sha256": "1d44ed6960cc5ab4ac0644cab6e30285ae924e1b78c5289b60262daeeaae4620"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/runner-source.py",
+        "bytes": 4351,
+        "mode": "0o664",
+        "sha256": "dcbae5f2a57e92b0033856ceb6acbb5bbc294b890cd451a3be004e73e944fc9f"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/runtime.stderr.log",
+        "bytes": 0,
+        "mode": "0o664",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/runtime.stdout.log",
+        "bytes": 560,
+        "mode": "0o664",
+        "sha256": "c0675e3dc9f7fc5dbc101fae99c96641133c12cf5dd18b2e8258f853084499e9"
+      },
+      {
+        "path": "zayit-install_source-followup-baseline-01/source-binding.json",
+        "bytes": 2295,
+        "mode": "0o664",
+        "sha256": "d69612244c5c9fc27d96d86453bb053da2a6bcd7a1b22b190c82cae570479e3b"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/OriginalInstall.swift",
+        "bytes": 17659,
+        "mode": "0o664",
+        "sha256": "d35bb5466c2f18295d861a2085d83a3c7fec10aa7ca93b48e0e605f2641c89ef"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/RESULT.json",
+        "bytes": 5881,
+        "mode": "0o664",
+        "sha256": "970b03869591134bd4a7f0952ff3b33a9109025c8f17890938fa572f4fa45ab0"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/compile.stderr.log",
+        "bytes": 0,
+        "mode": "0o664",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/compile.stdout.log",
+        "bytes": 0,
+        "mode": "0o664",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/compiler-version.log",
+        "bytes": 75,
+        "mode": "0o664",
+        "sha256": "5795b7899972e970dc6ab30bfb7bcedffd3a947b80f839df0e5c4cf3e7bd1193"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/distribution-source.swift",
+        "bytes": 52653,
+        "mode": "0o664",
+        "sha256": "ae2e27b55b5fbe43d4181e7e857af754d6a9a15613f1c13a64e6df63e6322115"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/file-identity-source.swift",
+        "bytes": 12883,
+        "mode": "0o664",
+        "sha256": "86387af81e9d09a7e7c7fe73a70c6bf285a7930703dab49017868d9f8e6bff71"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/cancellation_after_stage/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/cancellation_after_stage/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/database_replaced_at_publication_lock/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/database_replaced_at_publication_lock/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/database_replaced_during_resolve/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/database_replaced_during_resolve/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/database_replaced_during_stage/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/database_replaced_during_stage/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/foreign_initial_selection_rejected/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/foreign_initial_selection_rejected/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/lexical_replaced_at_publication_lock/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/lexical_replaced_at_publication_lock/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/lexical_replaced_during_resolve/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/lexical_replaced_during_resolve/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/lexical_replaced_during_stage/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/lexical_replaced_during_stage/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/missing_initial_selection_rejected/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/missing_initial_selection_rejected/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/profile_changed_during_resolve/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/profile_changed_during_resolve/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/profile_changed_during_stage/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/profile_changed_during_stage/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/selection_changed_at_publication_lock/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/selection_changed_at_publication_lock/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/selection_changed_during_resolve/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/selection_changed_during_resolve/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/selection_changed_during_stage/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/selection_changed_during_stage/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/unchanged_source_publishes/index.installing/fixture-part",
+        "bytes": 6,
+        "mode": "0o664",
+        "sha256": "8d906d61f92c9696387e566ecee255b733c79536074173a8eab915bad2d1fa28"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/unchanged_source_publishes/lexical.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "ab9c0838740e4b18b97f6280b20c0456d9c31f7363ee956513eb1325f86a4b02"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/files/unchanged_source_publishes/seforim.db",
+        "bytes": 4,
+        "mode": "0o664",
+        "sha256": "edeaaff3f1774ad2888673770c6d64097e391bc362d7d6fb34982ddf0efd18cb"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/fixture",
+        "bytes": 390792,
+        "mode": "0o775",
+        "sha256": "bd7a5822cfcf24910979f8481897487f860c9c7072a2a0caedb260a793a723de"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/fixture-source.swift",
+        "bytes": 11636,
+        "mode": "0o664",
+        "sha256": "1d44ed6960cc5ab4ac0644cab6e30285ae924e1b78c5289b60262daeeaae4620"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/runner-source.py",
+        "bytes": 4351,
+        "mode": "0o664",
+        "sha256": "dcbae5f2a57e92b0033856ceb6acbb5bbc294b890cd451a3be004e73e944fc9f"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/runtime.stderr.log",
+        "bytes": 0,
+        "mode": "0o664",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/runtime.stdout.log",
+        "bytes": 560,
+        "mode": "0o664",
+        "sha256": "eef5647be7e3dc75a69d6d3859458ef874917f294c380cf511e4de6594b65836"
+      },
+      {
+        "path": "zayit-install_source-followup-candidate-01/source-binding.json",
+        "bytes": 2268,
+        "mode": "0o664",
+        "sha256": "8127f6c58033481e8dd4a8afc7f484c50db774c939988b44609c6d4a7f1d0934"
+      }
+    ]
+  },
+  "production_sha256": "ae2e27b55b5fbe43d4181e7e857af754d6a9a15613f1c13a64e6df63e6322115"
+}

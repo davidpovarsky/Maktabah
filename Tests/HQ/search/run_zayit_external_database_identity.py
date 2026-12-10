@@ -31,6 +31,12 @@ method = extract(distribution.decode(), "    func validateCompatibility(", "    
 file_identity = extract(identity.decode(), "struct OtzariaCorpusFileIdentity:", "/// Composition of the ORIGINAL")
 fixture_path = args.source_root / "Tests/HQ/search/ZayitExternalDatabaseIdentityFixtures.swift"
 fixture = fixture_path.read_bytes()
+(args.output / "fixture-source.swift").write_bytes(fixture)
+runner = pathlib.Path(__file__).read_bytes()
+(args.output / "runner-source.py").write_bytes(runner)
+version = subprocess.run([args.swiftc, "--version"], capture_output=True, check=True)
+(args.output / "compiler-version.log").write_bytes(version.stdout + version.stderr)
+compiler_path = pathlib.Path(args.swiftc).resolve()
 assert fixture.decode().count("    // PRODUCTION_METHOD") == 1
 projected = fixture.decode().replace("    // PRODUCTION_METHOD", method.rstrip())
 projected = "import Foundation\n" + manifest + "\n" + file_identity + "\n" + projected
@@ -39,6 +45,8 @@ mount.write_text(projected)
 (args.output / "distribution-source.swift").write_bytes(distribution)
 (args.output / "file-identity-source.swift").write_bytes(identity)
 binding = {
+    "runner_sha256": sha(runner),
+    "compiler": {"path": args.swiftc, "resolved": str(compiler_path), "sha256": sha(compiler_path.read_bytes()), "version": version.stdout.decode().strip()},
     "source_ref": args.source_ref or "worktree", "sources": [
         {"path": distribution_path, "bytes": len(distribution), "sha256": sha(distribution)},
         {"path": identity_path, "bytes": len(identity), "sha256": sha(identity)},
@@ -49,6 +57,9 @@ binding = {
 (args.output / "source-binding.json").write_text(json.dumps(binding, indent=2) + "\n")
 compile_cmd = [args.swiftc, "-swift-version", "6", "-strict-concurrency=complete", "-parse-as-library",
                str(mount), "-o", str(args.output / "fixture")]
+binding["compile_command"] = compile_cmd
+binding["runtime_command"] = [str(args.output / "fixture"), str(args.output / "files"), str(args.output / "RESULT.json")]
+(args.output / "source-binding.json").write_text(json.dumps(binding, indent=2) + "\n")
 compiled = subprocess.run(compile_cmd, capture_output=True)
 (args.output / "compile.stdout.log").write_bytes(compiled.stdout)
 (args.output / "compile.stderr.log").write_bytes(compiled.stderr)

@@ -1,0 +1,47 @@
+{
+  "record_kind": "provenance supplement; no reexecution",
+  "original_runner_source_ref": "5643f0bd93390b89beb3ea3aee50498c46265428",
+  "original_invocations": [
+    {
+      "variant": "baseline",
+      "args": [
+        "python3",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-actions/Tests/HQ/search/run_zayit_external_database_identity.py",
+        "--source-root",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-actions",
+        "--swiftc",
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "--output",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external-identity-baseline-01",
+        "--source-ref",
+        "fd0a51372122d6f0cca06f78289330b1923a5a86"
+      ],
+      "status": "same argv values as original executor; option order normalized for this supplement"
+    },
+    {
+      "variant": "candidate",
+      "args": [
+        "python3",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-actions/Tests/HQ/search/run_zayit_external_database_identity.py",
+        "--source-root",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-actions",
+        "--swiftc",
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "--output",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/zayit-external-identity-candidate-01"
+      ],
+      "status": "same argv values as original executor; option order normalized for this supplement"
+    }
+  ],
+  "command_status": "Original outer invocations are retained from the executor interaction; inner commands reconstructed from the unchanged original runner. Original compiler hash was not recorded before those first executions. Successor executions now record exact runner/compiler provenance before compile.",
+  "run_zayit_external_database_identity.py": {
+    "file": "original-run_zayit_external_database_identity.py",
+    "bytes": 3720,
+    "sha256": "3d095756af7d4e3a42ec146b30f772b15ffbac33401683dd3bf894850ae06fb4"
+  },
+  "ZayitExternalDatabaseIdentityFixtures.swift": {
+    "file": "original-ZayitExternalDatabaseIdentityFixtures.swift",
+    "bytes": 10392,
+    "sha256": "3487d3304f14dabbe831d6005ae5ba7e1c2ae62ea35bbc4199a8478138e6f3ea"
+  }
+}

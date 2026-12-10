@@ -28,8 +28,8 @@ enum ITorahSharedContainer {
     static func validateCorpusReadAdmission(profileID: String, databaseURL: URL) throws {}
 }
 struct FixtureSelection: Equatable, Sendable {
-    enum Source: Sendable { case managedInternal, externalFolder }
-    var source: Source = .externalFolder
+    enum Source: Sendable { case managedInternal, externalBookmark }
+    var source: Source? = .externalBookmark
     var url: URL?
     var generation = 1
 }
@@ -110,7 +110,7 @@ final class ZayitSearchArtifactService {
             FixtureWorld.failDigest = false
             FixtureWorld.afterDigest = nil
             OtzariaDatabaseAccessController.shared.selection = .init(
-                source: managed ? .managedInternal : .externalFolder, url: database)
+                source: managed ? .managedInternal : .externalBookmark, url: database)
             var input = Input(url: database, expectedHash: try realSHA256(database),
                               service: ZayitSearchArtifactService())
             try configure(&input)
@@ -141,6 +141,15 @@ final class ZayitSearchArtifactService {
             print("\(pass ? "PASS" : "FAIL") \(name)")
         }
         try run("external_exact_digest", allowed: true)
+        try run("external_initial_foreign_selection", allowed: false) { input in
+            OtzariaDatabaseAccessController.shared.selection.url = input.url.deletingLastPathComponent().appendingPathComponent("other.db")
+        }
+        try run("external_initial_missing_selection", allowed: false) { _ in
+            OtzariaDatabaseAccessController.shared.selection.url = nil
+        }
+        try run("external_initial_unselected_source", allowed: false) { _ in
+            OtzariaDatabaseAccessController.shared.selection.source = nil
+        }
         try run("external_wrong_same_byte_count", allowed: false) { input in
             try Data("xyz\n".utf8).write(to: input.url)
         }
