@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "source_base": "c47a4611b652967ad4bf706e7076e770daea32cb",
+  "original_cancel_commit": "28af486f73f3473daf5a5dfb399e495ab43993ad",
+  "compatible_cancel_commit": "c76517fd317a11b5cba71c26300f7345b94e2201",
+  "resolver_product_and_controls_commit": "7fa79ea96073556eece40e2cd9a588856cbeea23",
+  "prepared_observer_commit": "9f3082714c6ea47e3a24677366e5973e900cf9e5",
+  "branch": "otz/core-actions-v42-04cf8e1a",
+  "real_current_v42_resolver": {
+    "baseline": {
+      "status": "CHECK_FAILED",
+      "passed": 8,
+      "failed": 2,
+      "receipt": "resolver-baseline-02/RESULT.json",
+      "sha256": "76fce8f19d79691d97b8a383265e844135c2fb8799006d5e5d21f9f3ab5b33fd"
+    },
+    "candidate": {
+      "status": "PASS",
+      "passed": 10,
+      "failed": 0,
+      "receipt": "resolver-candidate-01/RESULT.json",
+      "sha256": "3c7857f474a188a846a3ce8d71ef25aec9bfcdb251c77d7ae00a99884764c606"
+    },
+    "database_bytes": 4623663104,
+    "database_sha256": "a4a5806e8812049072409442e0a6d9cad97e53036659bdd5ddbbaf02fe3059e9",
+    "real_catalog_books": 8300,
+    "work_key": "book:3478",
+    "canonical_title": "כלי יקר על דברים",
+    "root_toc_id": 403309,
+    "root_source_line_id": 2302673,
+    "root_line_index": 0,
+    "chapter_a_toc_id": 403310,
+    "chapter_a_source_line_id": 2302675,
+    "chapter_a_line_index": 2,
+    "source_identity_unchanged": true
+  },
+  "focused_current_core": {
+    "core-baseline-01": {
+      "tests": 52,
+      "passed": 47,
+      "failed_cases": 5,
+      "raw_log_sha256": "c692ee6ed214e2fbe136e662f0dc08d00f6231be77840978230d5848ff85cdd0",
+      "scope": "Observed XCTest stdout; SwiftPM only emitted a separate empty Swift Testing XML, not XCTest JUnit"
+    },
+    "core-candidate-01": {
+      "tests": 52,
+      "passed": 52,
+      "failed_cases": 0,
+      "raw_log_sha256": "385fba2c74fd3507618542f45c2d84573dcbb78cd662625ae5329aaa05af8b82",
+      "scope": "Observed XCTest stdout; SwiftPM only emitted a separate empty Swift Testing XML, not XCTest JUnit"
+    }
+  },
+  "setup_failures_retained": [
+    "resolver-baseline-01: fixture initializer argument order; no product execution",
+    "core-baseline-01: one original external fixture missing because snapshot path did not retain repo depth; actual log retained. Four new resolver cases also fail (seven assertions). Candidate retained original repository hierarchy and original external fixture."
+  ],
+  "limits": [
+    "Complete original ActionCore compiled and executed on Linux; original numeric normalizer complete declaration and whole original SQLite connection execute with explicitly declared app-readiness/catalog source ports.",
+    "Current SefariaPackageManager and facade changes are an origin-bound compatible intake with all three current child cancellation handlers preserved; current full Darwin installer execution and full app wiring remain pending.",
+    "Prepared original Darwin read-only task observer now reads activeInstall.task; this prepared fixture was not executed.",
+    "No PRO03 shared SDK or AI exposure changes; 22 native implemented wire actions after original packages.cancel intake; no publication or task closure.",
+    "Raw XCTest outcomes are taken from original stdout; no claim that the empty Swift Testing XML is XCTest JUnit."
+  ],
+  "raw_custody": {
+    "archive": "raw-evidence.tar.gz",
+    "sha256": "23cba9b098aa9f598dd6caa82e3dd55c1ffe313c2374f617174c99e004395022",
+    "bytes": 11181137,
+    "files": 436,
+    "uncompressed_bytes": 45243346,
+    "inventory": "RAW-MANIFEST.json",
+    "inventory_sha256": "d759ff54b9fe7f010d6b6bb04aca39eec93864aff29bae8bd94bad223431ec78"
+  }
+}

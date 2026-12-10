@@ -1,0 +1,2620 @@
+{
+  "files": [
+    {
+      "path": "ORIGINAL_PACKAGES_CANCEL_28af486.patch",
+      "bytes": 28873,
+      "sha256": "241fbbe308f08d1f5049214047f6a147a336da7d079fb4d5352c9dbc4a10bd3a",
+      "mode": "0o664"
+    },
+    {
+      "path": "PRODUCT_AND_PREPARED_OBSERVER.diff",
+      "bytes": 36502,
+      "sha256": "c51174227f540d22fae66f71ccfe35a545c0454a523f8c25ba3fa1b98ad52e53",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/ACTUAL_RUNNER.py",
+      "bytes": 2531,
+      "sha256": "f4e84046637a25895426adb33c9e1cd6782c422d0223d87599906696e5bb50d0",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/INPUTS.json",
+      "bytes": 15657,
+      "sha256": "deb08aa0628952abc4554475c299e8361f2124525a9101547cff1a4162b93406",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OBSERVED-XCTEST.json",
+      "bytes": 8419,
+      "sha256": "eebeb0042789c4537b04ed5207a89a90be508c7a2796b673293a22ad71f7abc0",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/.gitignore",
+      "bytes": 35,
+      "sha256": "fbd5357ebfae65e60bc6a2a35c8c2a1b66215080e1b42aaafe2b43c233d18c3c",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Integration/ActionAppIdentityBridge.swift",
+      "bytes": 9314,
+      "sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Integration/ActionBackendCoordinatorFacade.swift",
+      "bytes": 71468,
+      "sha256": "2e4d238ac73508a80b5bd50b053037649382507ec75ae6393f43defba8688fbb",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Integration/ActionLiveBackendBridge.swift",
+      "bytes": 36179,
+      "sha256": "cce70009409b468d4bd65fa085f99d312fb87fddef3d745a02acbdd053b018ba",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Integration/ActionLiveOccurrenceCounter.swift",
+      "bytes": 12257,
+      "sha256": "61a3cbbd3578713454f20bea7854b7a5bcbc3de396740862a064f64d4ab63312",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Integration/ActionOccurrenceCoveragePolicy.swift",
+      "bytes": 4779,
+      "sha256": "e308e16cc8da3e1efed5abe4a3424fb173095727676caca70dc0bec1894a6e43",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Package.swift",
+      "bytes": 446,
+      "sha256": "f3c61079df27e8b27ad08675db230b478995218f3f781993488a622390799944",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/README.md",
+      "bytes": 3456,
+      "sha256": "c710336818740b4d2980e5b13ef6ed20b75a75955c3a72548a1f3bfc799dbd6d",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift",
+      "bytes": 1618,
+      "sha256": "f1c46980c4f39d98991629f04699d6a5ddf7cd8d4f4a1db1433d86ec02bba7b1",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift",
+      "bytes": 1747,
+      "sha256": "7134e762c385c6dbd4ad7ee21b0237f0ce5440943329911fe583cc1fd1684de6",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift",
+      "bytes": 4725,
+      "sha256": "d28f2578557eac47cb15864823d7727e2b10c80921e97326f9de24cf4fbd90e5",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift",
+      "bytes": 12099,
+      "sha256": "1c6bfc7b8e09404b126c42c3706bfef63543f7c168b7b8e0f3abb55e27bfafaf",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift",
+      "bytes": 9437,
+      "sha256": "902863b2b4ef706176ed998e29ba550199eb6fc29c7bba7497b5f85e8a02ec40",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionCommentary.swift",
+      "bytes": 3725,
+      "sha256": "89a02ef21a689fe24afccb612ba93593443818200e3b5bda4cffd42c35247717",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift",
+      "bytes": 2619,
+      "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift",
+      "bytes": 1275,
+      "sha256": "3ab7a8fce4297ee72b16e72ae10891333bd26b00c66e6138e6b98640acd34666",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift",
+      "bytes": 5097,
+      "sha256": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift",
+      "bytes": 7473,
+      "sha256": "ecac5538a3fae48ef1d3f3682f31b3407785aa8867bcbac1e78b462972d31dd7",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift",
+      "bytes": 2440,
+      "sha256": "3e2ed2a88f00434f42980365300fbfdfe5f9d03eba22b45827ea422e95e9cd64",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift",
+      "bytes": 8009,
+      "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift",
+      "bytes": 5919,
+      "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift",
+      "bytes": 4589,
+      "sha256": "2ace2006d6aefddb6e277da24d88f95abbdebd86665e8f40e1dae7db965e4843",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift",
+      "bytes": 2353,
+      "sha256": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift",
+      "bytes": 10506,
+      "sha256": "9bf5428034fe430f3367ab03a5232496b123ede009219c9d00b08c45ad08e250",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift",
+      "bytes": 5278,
+      "sha256": "912f536e17c9fdcc3d6392208678c4a931d9c94fa7c268adc2281b1d36791f01",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionUserDataMutation.swift",
+      "bytes": 2571,
+      "sha256": "bde6df4dbc5e53e857857bd980b4170096fc7586768328834ce9b8007543a402",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift",
+      "bytes": 9216,
+      "sha256": "0035a8a0f717e767330ad9fa9a98432323c521a3ef4f3ca888a0dbed74b327ab",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift",
+      "bytes": 3154,
+      "sha256": "3cbeb8013798aba9782059e29bddf88d21a98714d6e2e342d7fc5e2257ba2c49",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+      "bytes": 84139,
+      "sha256": "1b05ac72fef59d3d5bbea437af65fe3652c11df50402ed45e5d3d5feb153ebf9",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift",
+      "bytes": 14414,
+      "sha256": "11267448ee64f23ccbc858a5aaf0b89ae6dda208262177a0015cca52d6ed0a03",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Engine/ActionSourceTextContribution.swift",
+      "bytes": 4964,
+      "sha256": "119b75bab9183a652086aa53023029f8cbc7a7b7bb26928621912b342ec462c3",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Engine/ActionUserDataMutationRunner.swift",
+      "bytes": 5676,
+      "sha256": "8eaf3f0e1ad395fcae0b1c02f4214a063e5813530433a1d3a080abc91c9358ef",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift",
+      "bytes": 1688,
+      "sha256": "db6e08a5e436bf38db37af732755beab236e5b52bfa4b1d166501fd50536e06c",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Policy/ActionPolicy.swift",
+      "bytes": 4844,
+      "sha256": "bc356126c53d2022323ae1983c9e4e5a2204c4a2dd16a6721f009ab31c3807b6",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Policy/ActionValidation.swift",
+      "bytes": 7952,
+      "sha256": "1230c42e974b63bd26af3b60804d625ce9cea79cfe9b9186872ff50d0cb09086",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift",
+      "bytes": 12181,
+      "sha256": "d88100268e2179bedac5eecce4941d28a8d9b64b2c525ff733cdc91b0d97afdb",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift",
+      "bytes": 1327,
+      "sha256": "7b171d100dcf5e20c2cafca81dd7b19ec9d3dc264f0121c8f18c544445d9d7eb",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Ports/ActionPorts.swift",
+      "bytes": 8189,
+      "sha256": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift",
+      "bytes": 5039,
+      "sha256": "fadde3192ca5d03ea9537c72265e883881b0b89ecfecc42021bb81685af26903",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift",
+      "bytes": 2129,
+      "sha256": "260bc2c3449a6a1a84be711a2d6a47e0219948da9c11818be26822bcfa0ae1db",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift",
+      "bytes": 2922,
+      "sha256": "9e6e9c568c4927bb760b69f95d845bb095ff279baf65ab9a4197632d70eedb0d",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift",
+      "bytes": 28048,
+      "sha256": "3a81482b17d635a68525f62ef420ae59990372691a32b26e8e8b461ee80fb4ef",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Resources/action-catalog.v1.json",
+      "bytes": 43332,
+      "sha256": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Resources/action-request.v1.schema.json",
+      "bytes": 1510,
+      "sha256": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Resources/action-result.v1.schema.json",
+      "bytes": 3669,
+      "sha256": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Resources/backend-acceptance-cases.v1.json",
+      "bytes": 95749,
+      "sha256": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json",
+      "bytes": 36033,
+      "sha256": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Sources/OtzariaActionCore/Resources/examples.v1.json",
+      "bytes": 10140,
+      "sha256": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/BackendSemantics/BackendSemanticsTests.swift",
+      "bytes": 15913,
+      "sha256": "14e09f1d6a0c0dbbd91b3b7313418504440a0d7b468acf5ee20a780219e101d2",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Contracts/ContractAPITests.swift",
+      "bytes": 1000,
+      "sha256": "e74b362654f3396f0274fee3a493110205384b5d8c498d25f181a30a4e2ec9df",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Contracts/WireSecurityTests.swift",
+      "bytes": 9826,
+      "sha256": "d24c68de5e2ee1e2733a6b83914ed4d3cf84a9f1fd96035b5d266c73394a8765",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/CatalogAuthorsActionTests.swift",
+      "bytes": 2434,
+      "sha256": "4ef9a4b0d3832850da19cfa4212a0dfafcbfe5e251bd7acdc9db46f52d27581f",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/ColdSearchExecutionOfflineTests.swift",
+      "bytes": 19796,
+      "sha256": "54c2d18250e7e9715352ff029139ba690e296c15877bfb23e092d1dff02b0f22",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/EngineTests.swift",
+      "bytes": 19429,
+      "sha256": "638580f65fb7f1436bb91ded515f94f66dda39ef1bcd2a0562d059898d083a84",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/ExistingSearchPreparationObservationTests.swift",
+      "bytes": 16954,
+      "sha256": "ad24426235ea2b469c84b9b23e99309651cc27e647df9b077129379fb525fd0a",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/NativeInvocationLifetimeTests.swift",
+      "bytes": 6642,
+      "sha256": "b56e392dbe26657037256c562d5b7dbd10e487f34976296e3c39592f7ce4aa7b",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/NavigationItemsActionTests.swift",
+      "bytes": 3353,
+      "sha256": "845e23bf882314d1dc6c2f409b2700c2deb932c3c14cfe575c38f7cbf6ee2c47",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/NavigationStructuresActionTests.swift",
+      "bytes": 3147,
+      "sha256": "38ac17d42f3df34e0bbb6865c47960678d8221b4cf71ccbee2144a5b727c082b",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/NoteDraftActionTests.swift",
+      "bytes": 15263,
+      "sha256": "b4031a94105c6f198b00bd4419afe0d3d1693003ccd9ee5288384a5e2871f852",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/OccurrenceActionTests.swift",
+      "bytes": 18193,
+      "sha256": "db5a29b8ae9053a7cae202c4b7be3d4f81b8c161cd546b6c2dc0cf1ec841a608",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageCancellationTests.swift",
+      "bytes": 6246,
+      "sha256": "e5b87431294e9a2624b5c60ddd70df1aee7ced77f349fbe48d0487ec7ba7f4ae",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageObservationTests.swift",
+      "bytes": 3069,
+      "sha256": "f615035d31f61df44edb56c83bc0c9390a0569df43302cfd154f61756764d67d",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/ReadSectionActionTests.swift",
+      "bytes": 15901,
+      "sha256": "9673f9dd3a99c34b4cddef4bec3f0a82dd858622bc0d16b51f4ed4356cff425b",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/RelatedRefsAndTopicsActionTests.swift",
+      "bytes": 3964,
+      "sha256": "a51e339e8a5678b78b1ebcba31d4b271b9bbe608522da5a36c6fac03a3f27b07",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/RelatedSourcesActionTests.swift",
+      "bytes": 3372,
+      "sha256": "74dbee7e0bf165e7b452731b72ef9115eb71622c71e23823531276563a7b5cc2",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/SemanticJourneyTests.swift",
+      "bytes": 30792,
+      "sha256": "6bf41160e05f894207e641c2c9a6d39553814b0b3fcab6fd99c71d37b56e6943",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/TableOfContentsActionTests.swift",
+      "bytes": 4274,
+      "sha256": "baeba7d78ce57c736e7d0624076411c92df124632c7f6dfcc066ad3e8a03e94c",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/UserDataMutationTests.swift",
+      "bytes": 14797,
+      "sha256": "4c487195185c3e1db8be67af818567704be256e11ce8c842ad1e140d3adc3109",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/VersionListActionTests.swift",
+      "bytes": 4609,
+      "sha256": "55459fc55c12e7ccb23ec4b5cb035501242f2209bcb8cfe3fc61000265b175fa",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Ports/MockPorts.swift",
+      "bytes": 7735,
+      "sha256": "c2f575a0c8b224cca29b1715e372f6f0785a2df93c4ff85c7bc582fde189448c",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift",
+      "bytes": 32394,
+      "sha256": "cd3be925df22046428673b53b2782d4d0f9797a9865231cb6eeaebe9be142523",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Resolver/CatalogSourceSectionsTests.swift",
+      "bytes": 5342,
+      "sha256": "502c9445d753960caa233d1b3f290a2eab8517e2080a44f592121f76eb087254",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Resolver/CommentaryActionTests.swift",
+      "bytes": 21162,
+      "sha256": "a8df3edd8832ea9f1b383ba52b84113fb3e108405b4fd1fe2a1d97ecfb554f7a",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Resolver/SearchResultsActionTests.swift",
+      "bytes": 14564,
+      "sha256": "db189ccc54e82b2280b078dcd02e845d07ad3cba52a86f6d7a5e52551411e2a9",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/RESULT.json",
+      "bytes": 83,
+      "sha256": "7be7feebcd1d5135a126f529bd972a3413b9b140f8eace35e72b9659deb64023",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/binaries/OtzariaActionCoreTests-test-runner",
+      "bytes": 1472232,
+      "sha256": "5170706360b6d653bf26237b14e0e41a93d9b6a1143268b1c92c899ed2ccdb99",
+      "mode": "0o775"
+    },
+    {
+      "path": "core-baseline-01/binaries/OtzariaActionCoreTests.so",
+      "bytes": 13457320,
+      "sha256": "5a9fc48a884ececc1bb1bb129f5ab12109f4b64c2c20ba009589b926f2a0f35c",
+      "mode": "0o775"
+    },
+    {
+      "path": "core-baseline-01/generated/out/Intermediates.noindex/OtzariaActionCore.build/Debug-linux-x86_64/OtzariaActionCore-t.build/DerivedSources/resource_bundle_accessor.swift",
+      "bytes": 1746,
+      "sha256": "f7b40a7f0389fcbc9f05d48696fa07f1f109bfdec95f9f12ec833e2a1d5b84c0",
+      "mode": "0o644"
+    },
+    {
+      "path": "core-baseline-01/generated/out/Intermediates.noindex/OtzariaActionCore.build/Debug-linux-x86_64/OtzariaActionCoreTests-p.build/DerivedSources/test_anchor.swift",
+      "bytes": 53,
+      "sha256": "cfad918d27c6ac1f678105b61334180f02b41b66d77d6d0de47963e0fcc15b82",
+      "mode": "0o644"
+    },
+    {
+      "path": "core-baseline-01/generated/out/Intermediates.noindex/OtzariaActionCore.build/Debug-linux-x86_64/OtzariaActionCoreTests-test-runner.build/DerivedSources/test_entry_point.swift",
+      "bytes": 61463,
+      "sha256": "e8b527a3643728d5d1c3398599f5bba2517eaeaf9e54dc93b06f44bfa4b8810b",
+      "mode": "0o644"
+    },
+    {
+      "path": "core-baseline-01/tests-swift-testing.xml",
+      "bytes": 179,
+      "sha256": "faca38fd631cf71ffe5543320e4604106bd4a2eb6f96342bed34133bb95d6836",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-baseline-01/tests.log",
+      "bytes": 19280,
+      "sha256": "c692ee6ed214e2fbe136e662f0dc08d00f6231be77840978230d5848ff85cdd0",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/ACTUAL_RUNNER.py",
+      "bytes": 2945,
+      "sha256": "069dce132a9cb6d1cbf95c9673f0718b93fd6cd0265097d29980a0af36b94c96",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/INPUTS.json",
+      "bytes": 15846,
+      "sha256": "79ed9f4a8706c95bb93082d0093b96c08e21ef08f2177386f7e824a40e4039a4",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/OBSERVED-XCTEST.json",
+      "bytes": 8395,
+      "sha256": "8faa6540c7644cf0c729d4c26aade85fa6ff8906b3a7c2067de442d476473b00",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/RESULT.json",
+      "bytes": 77,
+      "sha256": "b5af5db0d8b8adae83ddcde8be37b0d08d701edbd7bf99e28008807968117c3f",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/.gitignore",
+      "bytes": 35,
+      "sha256": "fbd5357ebfae65e60bc6a2a35c8c2a1b66215080e1b42aaafe2b43c233d18c3c",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift",
+      "bytes": 9314,
+      "sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift",
+      "bytes": 71468,
+      "sha256": "2e4d238ac73508a80b5bd50b053037649382507ec75ae6393f43defba8688fbb",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift",
+      "bytes": 36179,
+      "sha256": "cce70009409b468d4bd65fa085f99d312fb87fddef3d745a02acbdd053b018ba",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Integration/ActionLiveOccurrenceCounter.swift",
+      "bytes": 12257,
+      "sha256": "61a3cbbd3578713454f20bea7854b7a5bcbc3de396740862a064f64d4ab63312",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Integration/ActionOccurrenceCoveragePolicy.swift",
+      "bytes": 4779,
+      "sha256": "e308e16cc8da3e1efed5abe4a3424fb173095727676caca70dc0bec1894a6e43",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Package.swift",
+      "bytes": 446,
+      "sha256": "f3c61079df27e8b27ad08675db230b478995218f3f781993488a622390799944",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/README.md",
+      "bytes": 3456,
+      "sha256": "c710336818740b4d2980e5b13ef6ed20b75a75955c3a72548a1f3bfc799dbd6d",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift",
+      "bytes": 1618,
+      "sha256": "f1c46980c4f39d98991629f04699d6a5ddf7cd8d4f4a1db1433d86ec02bba7b1",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift",
+      "bytes": 1747,
+      "sha256": "7134e762c385c6dbd4ad7ee21b0237f0ce5440943329911fe583cc1fd1684de6",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift",
+      "bytes": 4725,
+      "sha256": "d28f2578557eac47cb15864823d7727e2b10c80921e97326f9de24cf4fbd90e5",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift",
+      "bytes": 12099,
+      "sha256": "1c6bfc7b8e09404b126c42c3706bfef63543f7c168b7b8e0f3abb55e27bfafaf",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift",
+      "bytes": 9437,
+      "sha256": "902863b2b4ef706176ed998e29ba550199eb6fc29c7bba7497b5f85e8a02ec40",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionCommentary.swift",
+      "bytes": 3725,
+      "sha256": "89a02ef21a689fe24afccb612ba93593443818200e3b5bda4cffd42c35247717",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift",
+      "bytes": 2619,
+      "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift",
+      "bytes": 1275,
+      "sha256": "3ab7a8fce4297ee72b16e72ae10891333bd26b00c66e6138e6b98640acd34666",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift",
+      "bytes": 5097,
+      "sha256": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift",
+      "bytes": 7473,
+      "sha256": "ecac5538a3fae48ef1d3f3682f31b3407785aa8867bcbac1e78b462972d31dd7",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift",
+      "bytes": 2440,
+      "sha256": "3e2ed2a88f00434f42980365300fbfdfe5f9d03eba22b45827ea422e95e9cd64",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift",
+      "bytes": 8009,
+      "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift",
+      "bytes": 5919,
+      "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift",
+      "bytes": 4589,
+      "sha256": "2ace2006d6aefddb6e277da24d88f95abbdebd86665e8f40e1dae7db965e4843",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift",
+      "bytes": 2353,
+      "sha256": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift",
+      "bytes": 10506,
+      "sha256": "9bf5428034fe430f3367ab03a5232496b123ede009219c9d00b08c45ad08e250",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift",
+      "bytes": 5278,
+      "sha256": "912f536e17c9fdcc3d6392208678c4a931d9c94fa7c268adc2281b1d36791f01",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionUserDataMutation.swift",
+      "bytes": 2571,
+      "sha256": "bde6df4dbc5e53e857857bd980b4170096fc7586768328834ce9b8007543a402",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift",
+      "bytes": 9216,
+      "sha256": "0035a8a0f717e767330ad9fa9a98432323c521a3ef4f3ca888a0dbed74b327ab",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift",
+      "bytes": 3154,
+      "sha256": "3cbeb8013798aba9782059e29bddf88d21a98714d6e2e342d7fc5e2257ba2c49",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+      "bytes": 84139,
+      "sha256": "1b05ac72fef59d3d5bbea437af65fe3652c11df50402ed45e5d3d5feb153ebf9",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift",
+      "bytes": 14414,
+      "sha256": "11267448ee64f23ccbc858a5aaf0b89ae6dda208262177a0015cca52d6ed0a03",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSourceTextContribution.swift",
+      "bytes": 4964,
+      "sha256": "119b75bab9183a652086aa53023029f8cbc7a7b7bb26928621912b342ec462c3",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionUserDataMutationRunner.swift",
+      "bytes": 5676,
+      "sha256": "8eaf3f0e1ad395fcae0b1c02f4214a063e5813530433a1d3a080abc91c9358ef",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift",
+      "bytes": 1688,
+      "sha256": "db6e08a5e436bf38db37af732755beab236e5b52bfa4b1d166501fd50536e06c",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionPolicy.swift",
+      "bytes": 4844,
+      "sha256": "bc356126c53d2022323ae1983c9e4e5a2204c4a2dd16a6721f009ab31c3807b6",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionValidation.swift",
+      "bytes": 7952,
+      "sha256": "1230c42e974b63bd26af3b60804d625ce9cea79cfe9b9186872ff50d0cb09086",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift",
+      "bytes": 12181,
+      "sha256": "d88100268e2179bedac5eecce4941d28a8d9b64b2c525ff733cdc91b0d97afdb",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift",
+      "bytes": 1327,
+      "sha256": "7b171d100dcf5e20c2cafca81dd7b19ec9d3dc264f0121c8f18c544445d9d7eb",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionPorts.swift",
+      "bytes": 8189,
+      "sha256": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift",
+      "bytes": 5039,
+      "sha256": "fadde3192ca5d03ea9537c72265e883881b0b89ecfecc42021bb81685af26903",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift",
+      "bytes": 2129,
+      "sha256": "260bc2c3449a6a1a84be711a2d6a47e0219948da9c11818be26822bcfa0ae1db",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift",
+      "bytes": 2922,
+      "sha256": "9e6e9c568c4927bb760b69f95d845bb095ff279baf65ab9a4197632d70eedb0d",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift",
+      "bytes": 28298,
+      "sha256": "16a217cea545fe658ad3c7fb4feaa66ed95e219aac8d49848e6089791f970fde",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-catalog.v1.json",
+      "bytes": 43332,
+      "sha256": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-request.v1.schema.json",
+      "bytes": 1510,
+      "sha256": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-result.v1.schema.json",
+      "bytes": 3669,
+      "sha256": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-acceptance-cases.v1.json",
+      "bytes": 95749,
+      "sha256": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json",
+      "bytes": 36033,
+      "sha256": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/examples.v1.json",
+      "bytes": 10140,
+      "sha256": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/BackendSemantics/BackendSemanticsTests.swift",
+      "bytes": 15913,
+      "sha256": "14e09f1d6a0c0dbbd91b3b7313418504440a0d7b468acf5ee20a780219e101d2",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Contracts/ContractAPITests.swift",
+      "bytes": 1000,
+      "sha256": "e74b362654f3396f0274fee3a493110205384b5d8c498d25f181a30a4e2ec9df",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Contracts/WireSecurityTests.swift",
+      "bytes": 9826,
+      "sha256": "d24c68de5e2ee1e2733a6b83914ed4d3cf84a9f1fd96035b5d266c73394a8765",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/CatalogAuthorsActionTests.swift",
+      "bytes": 2434,
+      "sha256": "4ef9a4b0d3832850da19cfa4212a0dfafcbfe5e251bd7acdc9db46f52d27581f",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/ColdSearchExecutionOfflineTests.swift",
+      "bytes": 19796,
+      "sha256": "54c2d18250e7e9715352ff029139ba690e296c15877bfb23e092d1dff02b0f22",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/EngineTests.swift",
+      "bytes": 19429,
+      "sha256": "638580f65fb7f1436bb91ded515f94f66dda39ef1bcd2a0562d059898d083a84",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/ExistingSearchPreparationObservationTests.swift",
+      "bytes": 16954,
+      "sha256": "ad24426235ea2b469c84b9b23e99309651cc27e647df9b077129379fb525fd0a",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/NativeInvocationLifetimeTests.swift",
+      "bytes": 6642,
+      "sha256": "b56e392dbe26657037256c562d5b7dbd10e487f34976296e3c39592f7ce4aa7b",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/NavigationItemsActionTests.swift",
+      "bytes": 3353,
+      "sha256": "845e23bf882314d1dc6c2f409b2700c2deb932c3c14cfe575c38f7cbf6ee2c47",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/NavigationStructuresActionTests.swift",
+      "bytes": 3147,
+      "sha256": "38ac17d42f3df34e0bbb6865c47960678d8221b4cf71ccbee2144a5b727c082b",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/NoteDraftActionTests.swift",
+      "bytes": 15263,
+      "sha256": "b4031a94105c6f198b00bd4419afe0d3d1693003ccd9ee5288384a5e2871f852",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/OccurrenceActionTests.swift",
+      "bytes": 18193,
+      "sha256": "db5a29b8ae9053a7cae202c4b7be3d4f81b8c161cd546b6c2dc0cf1ec841a608",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageCancellationTests.swift",
+      "bytes": 6246,
+      "sha256": "e5b87431294e9a2624b5c60ddd70df1aee7ced77f349fbe48d0487ec7ba7f4ae",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageObservationTests.swift",
+      "bytes": 3069,
+      "sha256": "f615035d31f61df44edb56c83bc0c9390a0569df43302cfd154f61756764d67d",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/ReadSectionActionTests.swift",
+      "bytes": 15901,
+      "sha256": "9673f9dd3a99c34b4cddef4bec3f0a82dd858622bc0d16b51f4ed4356cff425b",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/RelatedRefsAndTopicsActionTests.swift",
+      "bytes": 3964,
+      "sha256": "a51e339e8a5678b78b1ebcba31d4b271b9bbe608522da5a36c6fac03a3f27b07",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/RelatedSourcesActionTests.swift",
+      "bytes": 3372,
+      "sha256": "74dbee7e0bf165e7b452731b72ef9115eb71622c71e23823531276563a7b5cc2",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/SemanticJourneyTests.swift",
+      "bytes": 30792,
+      "sha256": "6bf41160e05f894207e641c2c9a6d39553814b0b3fcab6fd99c71d37b56e6943",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/TableOfContentsActionTests.swift",
+      "bytes": 4274,
+      "sha256": "baeba7d78ce57c736e7d0624076411c92df124632c7f6dfcc066ad3e8a03e94c",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/UserDataMutationTests.swift",
+      "bytes": 14797,
+      "sha256": "4c487195185c3e1db8be67af818567704be256e11ce8c842ad1e140d3adc3109",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/VersionListActionTests.swift",
+      "bytes": 4609,
+      "sha256": "55459fc55c12e7ccb23ec4b5cb035501242f2209bcb8cfe3fc61000265b175fa",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Ports/MockPorts.swift",
+      "bytes": 7735,
+      "sha256": "c2f575a0c8b224cca29b1715e372f6f0785a2df93c4ff85c7bc582fde189448c",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift",
+      "bytes": 32394,
+      "sha256": "cd3be925df22046428673b53b2782d4d0f9797a9865231cb6eeaebe9be142523",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogSourceSectionsTests.swift",
+      "bytes": 5342,
+      "sha256": "502c9445d753960caa233d1b3f290a2eab8517e2080a44f592121f76eb087254",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CommentaryActionTests.swift",
+      "bytes": 21162,
+      "sha256": "a8df3edd8832ea9f1b383ba52b84113fb3e108405b4fd1fe2a1d97ecfb554f7a",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/SearchResultsActionTests.swift",
+      "bytes": 14564,
+      "sha256": "db189ccc54e82b2280b078dcd02e845d07ad3cba52a86f6d7a5e52551411e2a9",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/binaries/OtzariaActionCoreTests-test-runner",
+      "bytes": 1472304,
+      "sha256": "371e65b981ba7a96c28f61c7e2fff7114f08ddea49dcb28a50686e6bc457d411",
+      "mode": "0o775"
+    },
+    {
+      "path": "core-candidate-01/binaries/OtzariaActionCoreTests.so",
+      "bytes": 13458792,
+      "sha256": "4f03b02635fb95528feda94be28f1a9339bcd5a6730f30a9d39ccd5531e026c7",
+      "mode": "0o775"
+    },
+    {
+      "path": "core-candidate-01/docs/hq-actions-bridge/embedded-handler-fixtures.json",
+      "bytes": 9467,
+      "sha256": "b8cd14b074f50f3be46a799e059125e1441b07b2682c8e32c7ad7c015f19d7e1",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/generated/out/Intermediates.noindex/OtzariaActionCore.build/Debug-linux-x86_64/OtzariaActionCore-t.build/DerivedSources/resource_bundle_accessor.swift",
+      "bytes": 1746,
+      "sha256": "f7b40a7f0389fcbc9f05d48696fa07f1f109bfdec95f9f12ec833e2a1d5b84c0",
+      "mode": "0o644"
+    },
+    {
+      "path": "core-candidate-01/generated/out/Intermediates.noindex/OtzariaActionCore.build/Debug-linux-x86_64/OtzariaActionCoreTests-p.build/DerivedSources/test_anchor.swift",
+      "bytes": 53,
+      "sha256": "cfad918d27c6ac1f678105b61334180f02b41b66d77d6d0de47963e0fcc15b82",
+      "mode": "0o644"
+    },
+    {
+      "path": "core-candidate-01/generated/out/Intermediates.noindex/OtzariaActionCore.build/Debug-linux-x86_64/OtzariaActionCoreTests-test-runner.build/DerivedSources/test_entry_point.swift",
+      "bytes": 61463,
+      "sha256": "e8b527a3643728d5d1c3398599f5bba2517eaeaf9e54dc93b06f44bfa4b8810b",
+      "mode": "0o644"
+    },
+    {
+      "path": "core-candidate-01/tests-swift-testing.xml",
+      "bytes": 180,
+      "sha256": "c20a00e8c0ad4ba584a66764b332cfa5d060ee5cc99064704e9c95ff2b804bed",
+      "mode": "0o664"
+    },
+    {
+      "path": "core-candidate-01/tests.log",
+      "bytes": 14440,
+      "sha256": "385fba2c74fd3507618542f45c2d84573dcbb78cd662625ae5329aaa05af8b82",
+      "mode": "0o664"
+    },
+    {
+      "path": "manager-source/compatible_intake/Source/Sefaria/Downloads/SefariaPackageManager.swift",
+      "bytes": 19309,
+      "sha256": "94b8d1245b8b822cad11111f6a22626f421a09124fa238562aefb163c53ab93e",
+      "mode": "0o664"
+    },
+    {
+      "path": "manager-source/current_before/Source/Sefaria/Downloads/SefariaPackageManager.swift",
+      "bytes": 18790,
+      "sha256": "dc4639eb97820030e4d3ddb6779e0c8394bd2397c8c6432105f103e8520e92f6",
+      "mode": "0o664"
+    },
+    {
+      "path": "prepared-not-executed/ManagerObservation.swift",
+      "bytes": 270,
+      "sha256": "cdcaecabe327003264b6a6d1ae320ffce7fb00275946a9bf10eab7f69e806ed2",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/ACTUAL_RUNNER.py",
+      "bytes": 6466,
+      "sha256": "9ecfaf434196867a4a29c70bb83214d25e12cb62eff4c43c56062f0327b3dde7",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/INPUTS.json",
+      "bytes": 29591,
+      "sha256": "acc926fb0ad789933fa5a357c7eb4d2294b06001a9891840af404b4695592a80",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Integration/ActionAppIdentityBridge.swift",
+      "bytes": 9314,
+      "sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Integration/ActionBackendCoordinatorFacade.swift",
+      "bytes": 69886,
+      "sha256": "5632d02534353de1ac81202b08964ab1fa57b50bc939274d4777d74a03baadca",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Integration/ActionLiveBackendBridge.swift",
+      "bytes": 36179,
+      "sha256": "cce70009409b468d4bd65fa085f99d312fb87fddef3d745a02acbdd053b018ba",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Integration/ActionLiveOccurrenceCounter.swift",
+      "bytes": 12257,
+      "sha256": "61a3cbbd3578713454f20bea7854b7a5bcbc3de396740862a064f64d4ab63312",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Integration/ActionOccurrenceCoveragePolicy.swift",
+      "bytes": 4779,
+      "sha256": "e308e16cc8da3e1efed5abe4a3424fb173095727676caca70dc0bec1894a6e43",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Package.swift",
+      "bytes": 446,
+      "sha256": "f3c61079df27e8b27ad08675db230b478995218f3f781993488a622390799944",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift",
+      "bytes": 1618,
+      "sha256": "f1c46980c4f39d98991629f04699d6a5ddf7cd8d4f4a1db1433d86ec02bba7b1",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift",
+      "bytes": 1747,
+      "sha256": "7134e762c385c6dbd4ad7ee21b0237f0ce5440943329911fe583cc1fd1684de6",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift",
+      "bytes": 4725,
+      "sha256": "d28f2578557eac47cb15864823d7727e2b10c80921e97326f9de24cf4fbd90e5",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift",
+      "bytes": 12045,
+      "sha256": "8a01cf3b0de87b51d81c82f549c18bb0d1ed1e7243e1ef0a6a311bc9b8ac5f2d",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift",
+      "bytes": 9437,
+      "sha256": "902863b2b4ef706176ed998e29ba550199eb6fc29c7bba7497b5f85e8a02ec40",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionCommentary.swift",
+      "bytes": 3725,
+      "sha256": "89a02ef21a689fe24afccb612ba93593443818200e3b5bda4cffd42c35247717",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift",
+      "bytes": 2619,
+      "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift",
+      "bytes": 1275,
+      "sha256": "3ab7a8fce4297ee72b16e72ae10891333bd26b00c66e6138e6b98640acd34666",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift",
+      "bytes": 5097,
+      "sha256": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift",
+      "bytes": 7473,
+      "sha256": "ecac5538a3fae48ef1d3f3682f31b3407785aa8867bcbac1e78b462972d31dd7",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift",
+      "bytes": 1862,
+      "sha256": "8dc4c515b8848b014e1e8c79d2ac5d6dc019591ba305b65459fb26f9fc9a557b",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift",
+      "bytes": 8009,
+      "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift",
+      "bytes": 5919,
+      "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift",
+      "bytes": 4589,
+      "sha256": "2ace2006d6aefddb6e277da24d88f95abbdebd86665e8f40e1dae7db965e4843",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift",
+      "bytes": 2353,
+      "sha256": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift",
+      "bytes": 10506,
+      "sha256": "9bf5428034fe430f3367ab03a5232496b123ede009219c9d00b08c45ad08e250",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift",
+      "bytes": 5278,
+      "sha256": "912f536e17c9fdcc3d6392208678c4a931d9c94fa7c268adc2281b1d36791f01",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionUserDataMutation.swift",
+      "bytes": 2571,
+      "sha256": "bde6df4dbc5e53e857857bd980b4170096fc7586768328834ce9b8007543a402",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift",
+      "bytes": 9216,
+      "sha256": "0035a8a0f717e767330ad9fa9a98432323c521a3ef4f3ca888a0dbed74b327ab",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift",
+      "bytes": 3154,
+      "sha256": "3cbeb8013798aba9782059e29bddf88d21a98714d6e2e342d7fc5e2257ba2c49",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+      "bytes": 81558,
+      "sha256": "b54733ce70e28e9326d7e5073a04c8830c47bb4ed100a73aa72565bc2dccdaaf",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift",
+      "bytes": 14414,
+      "sha256": "11267448ee64f23ccbc858a5aaf0b89ae6dda208262177a0015cca52d6ed0a03",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Engine/ActionSourceTextContribution.swift",
+      "bytes": 4964,
+      "sha256": "119b75bab9183a652086aa53023029f8cbc7a7b7bb26928621912b342ec462c3",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Engine/ActionUserDataMutationRunner.swift",
+      "bytes": 5676,
+      "sha256": "8eaf3f0e1ad395fcae0b1c02f4214a063e5813530433a1d3a080abc91c9358ef",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift",
+      "bytes": 1688,
+      "sha256": "db6e08a5e436bf38db37af732755beab236e5b52bfa4b1d166501fd50536e06c",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Policy/ActionPolicy.swift",
+      "bytes": 4844,
+      "sha256": "bc356126c53d2022323ae1983c9e4e5a2204c4a2dd16a6721f009ab31c3807b6",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Policy/ActionValidation.swift",
+      "bytes": 7952,
+      "sha256": "1230c42e974b63bd26af3b60804d625ce9cea79cfe9b9186872ff50d0cb09086",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift",
+      "bytes": 12181,
+      "sha256": "d88100268e2179bedac5eecce4941d28a8d9b64b2c525ff733cdc91b0d97afdb",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift",
+      "bytes": 1327,
+      "sha256": "7b171d100dcf5e20c2cafca81dd7b19ec9d3dc264f0121c8f18c544445d9d7eb",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Ports/ActionPorts.swift",
+      "bytes": 8189,
+      "sha256": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift",
+      "bytes": 5039,
+      "sha256": "fadde3192ca5d03ea9537c72265e883881b0b89ecfecc42021bb81685af26903",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift",
+      "bytes": 2110,
+      "sha256": "eeddfc6f63093138bd7ad537cd1b20fe15d2d8efc6319ec9bb07452de191ac37",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift",
+      "bytes": 2922,
+      "sha256": "9e6e9c568c4927bb760b69f95d845bb095ff279baf65ab9a4197632d70eedb0d",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift",
+      "bytes": 28048,
+      "sha256": "3a81482b17d635a68525f62ef420ae59990372691a32b26e8e8b461ee80fb4ef",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Resources/action-catalog.v1.json",
+      "bytes": 43332,
+      "sha256": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Resources/action-request.v1.schema.json",
+      "bytes": 1510,
+      "sha256": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Resources/action-result.v1.schema.json",
+      "bytes": 3669,
+      "sha256": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Resources/backend-acceptance-cases.v1.json",
+      "bytes": 95749,
+      "sha256": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json",
+      "bytes": 36033,
+      "sha256": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Sources/OtzariaActionCore/Resources/examples.v1.json",
+      "bytes": 10140,
+      "sha256": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/BackendSemantics/BackendSemanticsTests.swift",
+      "bytes": 15913,
+      "sha256": "14e09f1d6a0c0dbbd91b3b7313418504440a0d7b468acf5ee20a780219e101d2",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Contracts/ContractAPITests.swift",
+      "bytes": 1000,
+      "sha256": "e74b362654f3396f0274fee3a493110205384b5d8c498d25f181a30a4e2ec9df",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Contracts/WireSecurityTests.swift",
+      "bytes": 9807,
+      "sha256": "6652f126c99367dd477c2d86d1e0d8d64368d343c32a42daa54a44c0822c0f6e",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/CatalogAuthorsActionTests.swift",
+      "bytes": 2434,
+      "sha256": "4ef9a4b0d3832850da19cfa4212a0dfafcbfe5e251bd7acdc9db46f52d27581f",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/ColdSearchExecutionOfflineTests.swift",
+      "bytes": 19796,
+      "sha256": "54c2d18250e7e9715352ff029139ba690e296c15877bfb23e092d1dff02b0f22",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/EngineTests.swift",
+      "bytes": 19429,
+      "sha256": "638580f65fb7f1436bb91ded515f94f66dda39ef1bcd2a0562d059898d083a84",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/ExistingSearchPreparationObservationTests.swift",
+      "bytes": 16954,
+      "sha256": "ad24426235ea2b469c84b9b23e99309651cc27e647df9b077129379fb525fd0a",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/NativeInvocationLifetimeTests.swift",
+      "bytes": 6642,
+      "sha256": "b56e392dbe26657037256c562d5b7dbd10e487f34976296e3c39592f7ce4aa7b",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/NavigationItemsActionTests.swift",
+      "bytes": 3353,
+      "sha256": "845e23bf882314d1dc6c2f409b2700c2deb932c3c14cfe575c38f7cbf6ee2c47",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/NavigationStructuresActionTests.swift",
+      "bytes": 3147,
+      "sha256": "38ac17d42f3df34e0bbb6865c47960678d8221b4cf71ccbee2144a5b727c082b",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/NoteDraftActionTests.swift",
+      "bytes": 15263,
+      "sha256": "b4031a94105c6f198b00bd4419afe0d3d1693003ccd9ee5288384a5e2871f852",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/OccurrenceActionTests.swift",
+      "bytes": 18193,
+      "sha256": "db5a29b8ae9053a7cae202c4b7be3d4f81b8c161cd546b6c2dc0cf1ec841a608",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageObservationTests.swift",
+      "bytes": 3069,
+      "sha256": "f615035d31f61df44edb56c83bc0c9390a0569df43302cfd154f61756764d67d",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/ReadSectionActionTests.swift",
+      "bytes": 15901,
+      "sha256": "9673f9dd3a99c34b4cddef4bec3f0a82dd858622bc0d16b51f4ed4356cff425b",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/RelatedRefsAndTopicsActionTests.swift",
+      "bytes": 3964,
+      "sha256": "a51e339e8a5678b78b1ebcba31d4b271b9bbe608522da5a36c6fac03a3f27b07",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/RelatedSourcesActionTests.swift",
+      "bytes": 3372,
+      "sha256": "74dbee7e0bf165e7b452731b72ef9115eb71622c71e23823531276563a7b5cc2",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/SemanticJourneyTests.swift",
+      "bytes": 30792,
+      "sha256": "6bf41160e05f894207e641c2c9a6d39553814b0b3fcab6fd99c71d37b56e6943",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/TableOfContentsActionTests.swift",
+      "bytes": 4274,
+      "sha256": "baeba7d78ce57c736e7d0624076411c92df124632c7f6dfcc066ad3e8a03e94c",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/UserDataMutationTests.swift",
+      "bytes": 14797,
+      "sha256": "4c487195185c3e1db8be67af818567704be256e11ce8c842ad1e140d3adc3109",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/VersionListActionTests.swift",
+      "bytes": 4609,
+      "sha256": "55459fc55c12e7ccb23ec4b5cb035501242f2209bcb8cfe3fc61000265b175fa",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Ports/MockPorts.swift",
+      "bytes": 7735,
+      "sha256": "c2f575a0c8b224cca29b1715e372f6f0785a2df93c4ff85c7bc582fde189448c",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift",
+      "bytes": 28159,
+      "sha256": "3d6b0bfd026fe77110476df60096ef8a98970757b7a68efff26e20b3bf4d4114",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Resolver/CatalogSourceSectionsTests.swift",
+      "bytes": 5342,
+      "sha256": "502c9445d753960caa233d1b3f290a2eab8517e2080a44f592121f76eb087254",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Resolver/CommentaryActionTests.swift",
+      "bytes": 21162,
+      "sha256": "a8df3edd8832ea9f1b383ba52b84113fb3e108405b4fd1fe2a1d97ecfb554f7a",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalActions/Tests/OtzariaActionCoreTests/Resolver/SearchResultsActionTests.swift",
+      "bytes": 14564,
+      "sha256": "db189ccc54e82b2280b078dcd02e845d07ad3cba52a86f6d7a5e52551411e2a9",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/OriginalOtzariaGenericBackendAdapter.swift",
+      "bytes": 23958,
+      "sha256": "4c8984beedcdc7724354dc22d98c32ba70ea38da6cad449546338f1a887e445d",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/Package.swift",
+      "bytes": 379,
+      "sha256": "d40045b46b6914846011b1c49a42e972e5838864fc5916054c5d6dc390ad2312",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/RESULT.json",
+      "bytes": 470,
+      "sha256": "e2b55d2e7630237a8b2432743b3ff7f665af7ca2ba2b5fd17cae2f23689196e5",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/Sources/CurrentCorpusSourceProof/CurrentCorpusSourceProof.swift",
+      "bytes": 9704,
+      "sha256": "5d895cde55c6700754a687e9787d5a3e6c4d51cd7a07ea5241f1123a902551e3",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/Sources/CurrentCorpusSourceProof/OriginalOtzariaReferenceParser.swift",
+      "bytes": 721,
+      "sha256": "7ad765945fe1fe56866a828838cb17c5a040b5004b47cbd9c120b3c411dc39da",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/Sources/CurrentCorpusSourceProof/SQLiteDatabase.swift",
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/Sources/CurrentCorpusSourceProof/UnusedZstdBoundary.swift",
+      "bytes": 443,
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/Sources/SQLite3/module.modulemap",
+      "bytes": 84,
+      "sha256": "4a598a07687311d35727280b02d935cce65e86ebed1d2502f1ef0b2d5d19ddc2",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/build.log",
+      "bytes": 7393,
+      "sha256": "1d24d7682e18b66c8285aab8e22d6a793e32e5490ef2e5d3af83b490d4cfd0cb",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-01/generated/out/Intermediates.noindex/OtzariaActionCore.build/Release-linux-x86_64/OtzariaActionCore-t.build/DerivedSources/resource_bundle_accessor.swift",
+      "bytes": 1746,
+      "sha256": "f7b40a7f0389fcbc9f05d48696fa07f1f109bfdec95f9f12ec833e2a1d5b84c0",
+      "mode": "0o644"
+    },
+    {
+      "path": "resolver-baseline-02/ACTUAL_RUNNER.py",
+      "bytes": 6570,
+      "sha256": "3531f1d1375ab666f2e33d5e7f63e26761f3882db574e0f966daefd979f22a35",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/CASES.json",
+      "bytes": 97640,
+      "sha256": "3a2dfd8f5b7c146c3797657b861d7ccb3ffbda8932f064f8b4f93c27569a58ee",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/EXECUTION.json",
+      "bytes": 891,
+      "sha256": "483195c4e8b0870a7be8237de26cc7746a70fcaf9a59dab2988dd6a3a1c3beb6",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/INPUTS.json",
+      "bytes": 29612,
+      "sha256": "8a05677ccd856b2fdbdd318dad7ff14d94bd5507f0e7051df631dfd17a5ed944",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Integration/ActionAppIdentityBridge.swift",
+      "bytes": 9314,
+      "sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Integration/ActionBackendCoordinatorFacade.swift",
+      "bytes": 69886,
+      "sha256": "5632d02534353de1ac81202b08964ab1fa57b50bc939274d4777d74a03baadca",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Integration/ActionLiveBackendBridge.swift",
+      "bytes": 36179,
+      "sha256": "cce70009409b468d4bd65fa085f99d312fb87fddef3d745a02acbdd053b018ba",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Integration/ActionLiveOccurrenceCounter.swift",
+      "bytes": 12257,
+      "sha256": "61a3cbbd3578713454f20bea7854b7a5bcbc3de396740862a064f64d4ab63312",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Integration/ActionOccurrenceCoveragePolicy.swift",
+      "bytes": 4779,
+      "sha256": "e308e16cc8da3e1efed5abe4a3424fb173095727676caca70dc0bec1894a6e43",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Package.swift",
+      "bytes": 446,
+      "sha256": "f3c61079df27e8b27ad08675db230b478995218f3f781993488a622390799944",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift",
+      "bytes": 1618,
+      "sha256": "f1c46980c4f39d98991629f04699d6a5ddf7cd8d4f4a1db1433d86ec02bba7b1",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift",
+      "bytes": 1747,
+      "sha256": "7134e762c385c6dbd4ad7ee21b0237f0ce5440943329911fe583cc1fd1684de6",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift",
+      "bytes": 4725,
+      "sha256": "d28f2578557eac47cb15864823d7727e2b10c80921e97326f9de24cf4fbd90e5",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift",
+      "bytes": 12045,
+      "sha256": "8a01cf3b0de87b51d81c82f549c18bb0d1ed1e7243e1ef0a6a311bc9b8ac5f2d",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift",
+      "bytes": 9437,
+      "sha256": "902863b2b4ef706176ed998e29ba550199eb6fc29c7bba7497b5f85e8a02ec40",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionCommentary.swift",
+      "bytes": 3725,
+      "sha256": "89a02ef21a689fe24afccb612ba93593443818200e3b5bda4cffd42c35247717",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift",
+      "bytes": 2619,
+      "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift",
+      "bytes": 1275,
+      "sha256": "3ab7a8fce4297ee72b16e72ae10891333bd26b00c66e6138e6b98640acd34666",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift",
+      "bytes": 5097,
+      "sha256": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift",
+      "bytes": 7473,
+      "sha256": "ecac5538a3fae48ef1d3f3682f31b3407785aa8867bcbac1e78b462972d31dd7",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift",
+      "bytes": 1862,
+      "sha256": "8dc4c515b8848b014e1e8c79d2ac5d6dc019591ba305b65459fb26f9fc9a557b",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift",
+      "bytes": 8009,
+      "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift",
+      "bytes": 5919,
+      "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift",
+      "bytes": 4589,
+      "sha256": "2ace2006d6aefddb6e277da24d88f95abbdebd86665e8f40e1dae7db965e4843",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift",
+      "bytes": 2353,
+      "sha256": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift",
+      "bytes": 10506,
+      "sha256": "9bf5428034fe430f3367ab03a5232496b123ede009219c9d00b08c45ad08e250",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift",
+      "bytes": 5278,
+      "sha256": "912f536e17c9fdcc3d6392208678c4a931d9c94fa7c268adc2281b1d36791f01",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionUserDataMutation.swift",
+      "bytes": 2571,
+      "sha256": "bde6df4dbc5e53e857857bd980b4170096fc7586768328834ce9b8007543a402",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift",
+      "bytes": 9216,
+      "sha256": "0035a8a0f717e767330ad9fa9a98432323c521a3ef4f3ca888a0dbed74b327ab",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift",
+      "bytes": 3154,
+      "sha256": "3cbeb8013798aba9782059e29bddf88d21a98714d6e2e342d7fc5e2257ba2c49",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+      "bytes": 81558,
+      "sha256": "b54733ce70e28e9326d7e5073a04c8830c47bb4ed100a73aa72565bc2dccdaaf",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift",
+      "bytes": 14414,
+      "sha256": "11267448ee64f23ccbc858a5aaf0b89ae6dda208262177a0015cca52d6ed0a03",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Engine/ActionSourceTextContribution.swift",
+      "bytes": 4964,
+      "sha256": "119b75bab9183a652086aa53023029f8cbc7a7b7bb26928621912b342ec462c3",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Engine/ActionUserDataMutationRunner.swift",
+      "bytes": 5676,
+      "sha256": "8eaf3f0e1ad395fcae0b1c02f4214a063e5813530433a1d3a080abc91c9358ef",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift",
+      "bytes": 1688,
+      "sha256": "db6e08a5e436bf38db37af732755beab236e5b52bfa4b1d166501fd50536e06c",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Policy/ActionPolicy.swift",
+      "bytes": 4844,
+      "sha256": "bc356126c53d2022323ae1983c9e4e5a2204c4a2dd16a6721f009ab31c3807b6",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Policy/ActionValidation.swift",
+      "bytes": 7952,
+      "sha256": "1230c42e974b63bd26af3b60804d625ce9cea79cfe9b9186872ff50d0cb09086",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift",
+      "bytes": 12181,
+      "sha256": "d88100268e2179bedac5eecce4941d28a8d9b64b2c525ff733cdc91b0d97afdb",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift",
+      "bytes": 1327,
+      "sha256": "7b171d100dcf5e20c2cafca81dd7b19ec9d3dc264f0121c8f18c544445d9d7eb",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Ports/ActionPorts.swift",
+      "bytes": 8189,
+      "sha256": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift",
+      "bytes": 5039,
+      "sha256": "fadde3192ca5d03ea9537c72265e883881b0b89ecfecc42021bb81685af26903",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift",
+      "bytes": 2110,
+      "sha256": "eeddfc6f63093138bd7ad537cd1b20fe15d2d8efc6319ec9bb07452de191ac37",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift",
+      "bytes": 2922,
+      "sha256": "9e6e9c568c4927bb760b69f95d845bb095ff279baf65ab9a4197632d70eedb0d",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift",
+      "bytes": 28048,
+      "sha256": "3a81482b17d635a68525f62ef420ae59990372691a32b26e8e8b461ee80fb4ef",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Resources/action-catalog.v1.json",
+      "bytes": 43332,
+      "sha256": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Resources/action-request.v1.schema.json",
+      "bytes": 1510,
+      "sha256": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Resources/action-result.v1.schema.json",
+      "bytes": 3669,
+      "sha256": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Resources/backend-acceptance-cases.v1.json",
+      "bytes": 95749,
+      "sha256": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json",
+      "bytes": 36033,
+      "sha256": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Sources/OtzariaActionCore/Resources/examples.v1.json",
+      "bytes": 10140,
+      "sha256": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/BackendSemantics/BackendSemanticsTests.swift",
+      "bytes": 15913,
+      "sha256": "14e09f1d6a0c0dbbd91b3b7313418504440a0d7b468acf5ee20a780219e101d2",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Contracts/ContractAPITests.swift",
+      "bytes": 1000,
+      "sha256": "e74b362654f3396f0274fee3a493110205384b5d8c498d25f181a30a4e2ec9df",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Contracts/WireSecurityTests.swift",
+      "bytes": 9807,
+      "sha256": "6652f126c99367dd477c2d86d1e0d8d64368d343c32a42daa54a44c0822c0f6e",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Engine/CatalogAuthorsActionTests.swift",
+      "bytes": 2434,
+      "sha256": "4ef9a4b0d3832850da19cfa4212a0dfafcbfe5e251bd7acdc9db46f52d27581f",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Engine/ColdSearchExecutionOfflineTests.swift",
+      "bytes": 19796,
+      "sha256": "54c2d18250e7e9715352ff029139ba690e296c15877bfb23e092d1dff02b0f22",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Engine/EngineTests.swift",
+      "bytes": 19429,
+      "sha256": "638580f65fb7f1436bb91ded515f94f66dda39ef1bcd2a0562d059898d083a84",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Engine/ExistingSearchPreparationObservationTests.swift",
+      "bytes": 16954,
+      "sha256": "ad24426235ea2b469c84b9b23e99309651cc27e647df9b077129379fb525fd0a",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Engine/NativeInvocationLifetimeTests.swift",
+      "bytes": 6642,
+      "sha256": "b56e392dbe26657037256c562d5b7dbd10e487f34976296e3c39592f7ce4aa7b",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Engine/NavigationItemsActionTests.swift",
+      "bytes": 3353,
+      "sha256": "845e23bf882314d1dc6c2f409b2700c2deb932c3c14cfe575c38f7cbf6ee2c47",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Engine/NavigationStructuresActionTests.swift",
+      "bytes": 3147,
+      "sha256": "38ac17d42f3df34e0bbb6865c47960678d8221b4cf71ccbee2144a5b727c082b",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Engine/NoteDraftActionTests.swift",
+      "bytes": 15263,
+      "sha256": "b4031a94105c6f198b00bd4419afe0d3d1693003ccd9ee5288384a5e2871f852",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Engine/OccurrenceActionTests.swift",
+      "bytes": 18193,
+      "sha256": "db5a29b8ae9053a7cae202c4b7be3d4f81b8c161cd546b6c2dc0cf1ec841a608",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageObservationTests.swift",
+      "bytes": 3069,
+      "sha256": "f615035d31f61df44edb56c83bc0c9390a0569df43302cfd154f61756764d67d",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Engine/ReadSectionActionTests.swift",
+      "bytes": 15901,
+      "sha256": "9673f9dd3a99c34b4cddef4bec3f0a82dd858622bc0d16b51f4ed4356cff425b",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Engine/RelatedRefsAndTopicsActionTests.swift",
+      "bytes": 3964,
+      "sha256": "a51e339e8a5678b78b1ebcba31d4b271b9bbe608522da5a36c6fac03a3f27b07",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Engine/RelatedSourcesActionTests.swift",
+      "bytes": 3372,
+      "sha256": "74dbee7e0bf165e7b452731b72ef9115eb71622c71e23823531276563a7b5cc2",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Engine/SemanticJourneyTests.swift",
+      "bytes": 30792,
+      "sha256": "6bf41160e05f894207e641c2c9a6d39553814b0b3fcab6fd99c71d37b56e6943",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Engine/TableOfContentsActionTests.swift",
+      "bytes": 4274,
+      "sha256": "baeba7d78ce57c736e7d0624076411c92df124632c7f6dfcc066ad3e8a03e94c",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Engine/UserDataMutationTests.swift",
+      "bytes": 14797,
+      "sha256": "4c487195185c3e1db8be67af818567704be256e11ce8c842ad1e140d3adc3109",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Engine/VersionListActionTests.swift",
+      "bytes": 4609,
+      "sha256": "55459fc55c12e7ccb23ec4b5cb035501242f2209bcb8cfe3fc61000265b175fa",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Ports/MockPorts.swift",
+      "bytes": 7735,
+      "sha256": "c2f575a0c8b224cca29b1715e372f6f0785a2df93c4ff85c7bc582fde189448c",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift",
+      "bytes": 28159,
+      "sha256": "3d6b0bfd026fe77110476df60096ef8a98970757b7a68efff26e20b3bf4d4114",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Resolver/CatalogSourceSectionsTests.swift",
+      "bytes": 5342,
+      "sha256": "502c9445d753960caa233d1b3f290a2eab8517e2080a44f592121f76eb087254",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Resolver/CommentaryActionTests.swift",
+      "bytes": 21162,
+      "sha256": "a8df3edd8832ea9f1b383ba52b84113fb3e108405b4fd1fe2a1d97ecfb554f7a",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalActions/Tests/OtzariaActionCoreTests/Resolver/SearchResultsActionTests.swift",
+      "bytes": 14564,
+      "sha256": "db189ccc54e82b2280b078dcd02e845d07ad3cba52a86f6d7a5e52551411e2a9",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/OriginalOtzariaGenericBackendAdapter.swift",
+      "bytes": 23958,
+      "sha256": "4c8984beedcdc7724354dc22d98c32ba70ea38da6cad449546338f1a887e445d",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/Package.swift",
+      "bytes": 379,
+      "sha256": "d40045b46b6914846011b1c49a42e972e5838864fc5916054c5d6dc390ad2312",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/RESULT.json",
+      "bytes": 1297,
+      "sha256": "76fce8f19d79691d97b8a383265e844135c2fb8799006d5e5d21f9f3ab5b33fd",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/Sources/CurrentCorpusSourceProof/CurrentCorpusSourceProof.swift",
+      "bytes": 9705,
+      "sha256": "3bbc23abb489305fcfd04f97c46e483fb27bb96d37d5a19e9ce922abfd1fc6cc",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/Sources/CurrentCorpusSourceProof/OriginalOtzariaReferenceParser.swift",
+      "bytes": 721,
+      "sha256": "7ad765945fe1fe56866a828838cb17c5a040b5004b47cbd9c120b3c411dc39da",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/Sources/CurrentCorpusSourceProof/SQLiteDatabase.swift",
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/Sources/CurrentCorpusSourceProof/UnusedZstdBoundary.swift",
+      "bytes": 443,
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/Sources/SQLite3/module.modulemap",
+      "bytes": 84,
+      "sha256": "4a598a07687311d35727280b02d935cce65e86ebed1d2502f1ef0b2d5d19ddc2",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/binaries/CurrentCorpusSourceProof",
+      "bytes": 4950640,
+      "sha256": "5471968e9f42ec77f0065461a531311afe654a4881951e73bddb60c0462f7edf",
+      "mode": "0o775"
+    },
+    {
+      "path": "resolver-baseline-02/build.log",
+      "bytes": 391,
+      "sha256": "0b35f600c6b83f62916f9f33c13dcbb996124b7ec6fa07a55672ba6546d84ef9",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/generated/out/Intermediates.noindex/OtzariaActionCore.build/Release-linux-x86_64/OtzariaActionCore-t.build/DerivedSources/resource_bundle_accessor.swift",
+      "bytes": 1746,
+      "sha256": "f7b40a7f0389fcbc9f05d48696fa07f1f109bfdec95f9f12ec833e2a1d5b84c0",
+      "mode": "0o644"
+    },
+    {
+      "path": "resolver-baseline-02/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-baseline-02/stdout.log",
+      "bytes": 36,
+      "sha256": "38fa9e1278972161d74006e6c77c64fceca29b34d964ae5547d51aa09d12a48a",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/ACTUAL_RUNNER.py",
+      "bytes": 6570,
+      "sha256": "3531f1d1375ab666f2e33d5e7f63e26761f3882db574e0f966daefd979f22a35",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/CASES.json",
+      "bytes": 133341,
+      "sha256": "6cb083d17bbe3fad281d1b908b241515e284b2c08d844428f782ed18cdd752c6",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/EXECUTION.json",
+      "bytes": 894,
+      "sha256": "2697946f93bfbf9fe0acf30b78fb7600d16efa6b3c4655b936232c2b46acd3ab",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/INPUTS.json",
+      "bytes": 30006,
+      "sha256": "53f2ddb50f28c88d1d6ced91f9fda85e4b69c5d35d0e1b0b538ebc5afa020bde",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Integration/ActionAppIdentityBridge.swift",
+      "bytes": 9314,
+      "sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Integration/ActionBackendCoordinatorFacade.swift",
+      "bytes": 71468,
+      "sha256": "2e4d238ac73508a80b5bd50b053037649382507ec75ae6393f43defba8688fbb",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Integration/ActionLiveBackendBridge.swift",
+      "bytes": 36179,
+      "sha256": "cce70009409b468d4bd65fa085f99d312fb87fddef3d745a02acbdd053b018ba",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Integration/ActionLiveOccurrenceCounter.swift",
+      "bytes": 12257,
+      "sha256": "61a3cbbd3578713454f20bea7854b7a5bcbc3de396740862a064f64d4ab63312",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Integration/ActionOccurrenceCoveragePolicy.swift",
+      "bytes": 4779,
+      "sha256": "e308e16cc8da3e1efed5abe4a3424fb173095727676caca70dc0bec1894a6e43",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Package.swift",
+      "bytes": 446,
+      "sha256": "f3c61079df27e8b27ad08675db230b478995218f3f781993488a622390799944",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift",
+      "bytes": 1618,
+      "sha256": "f1c46980c4f39d98991629f04699d6a5ddf7cd8d4f4a1db1433d86ec02bba7b1",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift",
+      "bytes": 1747,
+      "sha256": "7134e762c385c6dbd4ad7ee21b0237f0ce5440943329911fe583cc1fd1684de6",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift",
+      "bytes": 4725,
+      "sha256": "d28f2578557eac47cb15864823d7727e2b10c80921e97326f9de24cf4fbd90e5",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift",
+      "bytes": 12099,
+      "sha256": "1c6bfc7b8e09404b126c42c3706bfef63543f7c168b7b8e0f3abb55e27bfafaf",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift",
+      "bytes": 9437,
+      "sha256": "902863b2b4ef706176ed998e29ba550199eb6fc29c7bba7497b5f85e8a02ec40",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionCommentary.swift",
+      "bytes": 3725,
+      "sha256": "89a02ef21a689fe24afccb612ba93593443818200e3b5bda4cffd42c35247717",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift",
+      "bytes": 2619,
+      "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift",
+      "bytes": 1275,
+      "sha256": "3ab7a8fce4297ee72b16e72ae10891333bd26b00c66e6138e6b98640acd34666",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift",
+      "bytes": 5097,
+      "sha256": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift",
+      "bytes": 7473,
+      "sha256": "ecac5538a3fae48ef1d3f3682f31b3407785aa8867bcbac1e78b462972d31dd7",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift",
+      "bytes": 2440,
+      "sha256": "3e2ed2a88f00434f42980365300fbfdfe5f9d03eba22b45827ea422e95e9cd64",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift",
+      "bytes": 8009,
+      "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift",
+      "bytes": 5919,
+      "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift",
+      "bytes": 4589,
+      "sha256": "2ace2006d6aefddb6e277da24d88f95abbdebd86665e8f40e1dae7db965e4843",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift",
+      "bytes": 2353,
+      "sha256": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift",
+      "bytes": 10506,
+      "sha256": "9bf5428034fe430f3367ab03a5232496b123ede009219c9d00b08c45ad08e250",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift",
+      "bytes": 5278,
+      "sha256": "912f536e17c9fdcc3d6392208678c4a931d9c94fa7c268adc2281b1d36791f01",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionUserDataMutation.swift",
+      "bytes": 2571,
+      "sha256": "bde6df4dbc5e53e857857bd980b4170096fc7586768328834ce9b8007543a402",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift",
+      "bytes": 9216,
+      "sha256": "0035a8a0f717e767330ad9fa9a98432323c521a3ef4f3ca888a0dbed74b327ab",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift",
+      "bytes": 3154,
+      "sha256": "3cbeb8013798aba9782059e29bddf88d21a98714d6e2e342d7fc5e2257ba2c49",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+      "bytes": 84139,
+      "sha256": "1b05ac72fef59d3d5bbea437af65fe3652c11df50402ed45e5d3d5feb153ebf9",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift",
+      "bytes": 14414,
+      "sha256": "11267448ee64f23ccbc858a5aaf0b89ae6dda208262177a0015cca52d6ed0a03",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Engine/ActionSourceTextContribution.swift",
+      "bytes": 4964,
+      "sha256": "119b75bab9183a652086aa53023029f8cbc7a7b7bb26928621912b342ec462c3",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Engine/ActionUserDataMutationRunner.swift",
+      "bytes": 5676,
+      "sha256": "8eaf3f0e1ad395fcae0b1c02f4214a063e5813530433a1d3a080abc91c9358ef",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift",
+      "bytes": 1688,
+      "sha256": "db6e08a5e436bf38db37af732755beab236e5b52bfa4b1d166501fd50536e06c",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Policy/ActionPolicy.swift",
+      "bytes": 4844,
+      "sha256": "bc356126c53d2022323ae1983c9e4e5a2204c4a2dd16a6721f009ab31c3807b6",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Policy/ActionValidation.swift",
+      "bytes": 7952,
+      "sha256": "1230c42e974b63bd26af3b60804d625ce9cea79cfe9b9186872ff50d0cb09086",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift",
+      "bytes": 12181,
+      "sha256": "d88100268e2179bedac5eecce4941d28a8d9b64b2c525ff733cdc91b0d97afdb",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift",
+      "bytes": 1327,
+      "sha256": "7b171d100dcf5e20c2cafca81dd7b19ec9d3dc264f0121c8f18c544445d9d7eb",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Ports/ActionPorts.swift",
+      "bytes": 8189,
+      "sha256": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift",
+      "bytes": 5039,
+      "sha256": "fadde3192ca5d03ea9537c72265e883881b0b89ecfecc42021bb81685af26903",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift",
+      "bytes": 2129,
+      "sha256": "260bc2c3449a6a1a84be711a2d6a47e0219948da9c11818be26822bcfa0ae1db",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift",
+      "bytes": 2922,
+      "sha256": "9e6e9c568c4927bb760b69f95d845bb095ff279baf65ab9a4197632d70eedb0d",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift",
+      "bytes": 28298,
+      "sha256": "16a217cea545fe658ad3c7fb4feaa66ed95e219aac8d49848e6089791f970fde",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Resources/action-catalog.v1.json",
+      "bytes": 43332,
+      "sha256": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Resources/action-request.v1.schema.json",
+      "bytes": 1510,
+      "sha256": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Resources/action-result.v1.schema.json",
+      "bytes": 3669,
+      "sha256": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Resources/backend-acceptance-cases.v1.json",
+      "bytes": 95749,
+      "sha256": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json",
+      "bytes": 36033,
+      "sha256": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Sources/OtzariaActionCore/Resources/examples.v1.json",
+      "bytes": 10140,
+      "sha256": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/BackendSemantics/BackendSemanticsTests.swift",
+      "bytes": 15913,
+      "sha256": "14e09f1d6a0c0dbbd91b3b7313418504440a0d7b468acf5ee20a780219e101d2",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Contracts/ContractAPITests.swift",
+      "bytes": 1000,
+      "sha256": "e74b362654f3396f0274fee3a493110205384b5d8c498d25f181a30a4e2ec9df",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Contracts/WireSecurityTests.swift",
+      "bytes": 9826,
+      "sha256": "d24c68de5e2ee1e2733a6b83914ed4d3cf84a9f1fd96035b5d266c73394a8765",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/CatalogAuthorsActionTests.swift",
+      "bytes": 2434,
+      "sha256": "4ef9a4b0d3832850da19cfa4212a0dfafcbfe5e251bd7acdc9db46f52d27581f",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/ColdSearchExecutionOfflineTests.swift",
+      "bytes": 19796,
+      "sha256": "54c2d18250e7e9715352ff029139ba690e296c15877bfb23e092d1dff02b0f22",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/EngineTests.swift",
+      "bytes": 19429,
+      "sha256": "638580f65fb7f1436bb91ded515f94f66dda39ef1bcd2a0562d059898d083a84",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/ExistingSearchPreparationObservationTests.swift",
+      "bytes": 16954,
+      "sha256": "ad24426235ea2b469c84b9b23e99309651cc27e647df9b077129379fb525fd0a",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/NativeInvocationLifetimeTests.swift",
+      "bytes": 6642,
+      "sha256": "b56e392dbe26657037256c562d5b7dbd10e487f34976296e3c39592f7ce4aa7b",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/NavigationItemsActionTests.swift",
+      "bytes": 3353,
+      "sha256": "845e23bf882314d1dc6c2f409b2700c2deb932c3c14cfe575c38f7cbf6ee2c47",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/NavigationStructuresActionTests.swift",
+      "bytes": 3147,
+      "sha256": "38ac17d42f3df34e0bbb6865c47960678d8221b4cf71ccbee2144a5b727c082b",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/NoteDraftActionTests.swift",
+      "bytes": 15263,
+      "sha256": "b4031a94105c6f198b00bd4419afe0d3d1693003ccd9ee5288384a5e2871f852",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/OccurrenceActionTests.swift",
+      "bytes": 18193,
+      "sha256": "db5a29b8ae9053a7cae202c4b7be3d4f81b8c161cd546b6c2dc0cf1ec841a608",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageCancellationTests.swift",
+      "bytes": 6246,
+      "sha256": "e5b87431294e9a2624b5c60ddd70df1aee7ced77f349fbe48d0487ec7ba7f4ae",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageObservationTests.swift",
+      "bytes": 3069,
+      "sha256": "f615035d31f61df44edb56c83bc0c9390a0569df43302cfd154f61756764d67d",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/ReadSectionActionTests.swift",
+      "bytes": 15901,
+      "sha256": "9673f9dd3a99c34b4cddef4bec3f0a82dd858622bc0d16b51f4ed4356cff425b",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/RelatedRefsAndTopicsActionTests.swift",
+      "bytes": 3964,
+      "sha256": "a51e339e8a5678b78b1ebcba31d4b271b9bbe608522da5a36c6fac03a3f27b07",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/RelatedSourcesActionTests.swift",
+      "bytes": 3372,
+      "sha256": "74dbee7e0bf165e7b452731b72ef9115eb71622c71e23823531276563a7b5cc2",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/SemanticJourneyTests.swift",
+      "bytes": 30792,
+      "sha256": "6bf41160e05f894207e641c2c9a6d39553814b0b3fcab6fd99c71d37b56e6943",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/TableOfContentsActionTests.swift",
+      "bytes": 4274,
+      "sha256": "baeba7d78ce57c736e7d0624076411c92df124632c7f6dfcc066ad3e8a03e94c",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/UserDataMutationTests.swift",
+      "bytes": 14797,
+      "sha256": "4c487195185c3e1db8be67af818567704be256e11ce8c842ad1e140d3adc3109",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Engine/VersionListActionTests.swift",
+      "bytes": 4609,
+      "sha256": "55459fc55c12e7ccb23ec4b5cb035501242f2209bcb8cfe3fc61000265b175fa",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Ports/MockPorts.swift",
+      "bytes": 7735,
+      "sha256": "c2f575a0c8b224cca29b1715e372f6f0785a2df93c4ff85c7bc582fde189448c",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift",
+      "bytes": 32394,
+      "sha256": "cd3be925df22046428673b53b2782d4d0f9797a9865231cb6eeaebe9be142523",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Resolver/CatalogSourceSectionsTests.swift",
+      "bytes": 5342,
+      "sha256": "502c9445d753960caa233d1b3f290a2eab8517e2080a44f592121f76eb087254",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Resolver/CommentaryActionTests.swift",
+      "bytes": 21162,
+      "sha256": "a8df3edd8832ea9f1b383ba52b84113fb3e108405b4fd1fe2a1d97ecfb554f7a",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalActions/Tests/OtzariaActionCoreTests/Resolver/SearchResultsActionTests.swift",
+      "bytes": 14564,
+      "sha256": "db189ccc54e82b2280b078dcd02e845d07ad3cba52a86f6d7a5e52551411e2a9",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/OriginalOtzariaGenericBackendAdapter.swift",
+      "bytes": 23958,
+      "sha256": "4c8984beedcdc7724354dc22d98c32ba70ea38da6cad449546338f1a887e445d",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/Package.swift",
+      "bytes": 379,
+      "sha256": "d40045b46b6914846011b1c49a42e972e5838864fc5916054c5d6dc390ad2312",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/RESULT.json",
+      "bytes": 1294,
+      "sha256": "3c7857f474a188a846a3ce8d71ef25aec9bfcdb251c77d7ae00a99884764c606",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/Sources/CurrentCorpusSourceProof/CurrentCorpusSourceProof.swift",
+      "bytes": 9705,
+      "sha256": "3bbc23abb489305fcfd04f97c46e483fb27bb96d37d5a19e9ce922abfd1fc6cc",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/Sources/CurrentCorpusSourceProof/OriginalOtzariaReferenceParser.swift",
+      "bytes": 721,
+      "sha256": "7ad765945fe1fe56866a828838cb17c5a040b5004b47cbd9c120b3c411dc39da",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/Sources/CurrentCorpusSourceProof/SQLiteDatabase.swift",
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/Sources/CurrentCorpusSourceProof/UnusedZstdBoundary.swift",
+      "bytes": 443,
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/Sources/SQLite3/module.modulemap",
+      "bytes": 84,
+      "sha256": "4a598a07687311d35727280b02d935cce65e86ebed1d2502f1ef0b2d5d19ddc2",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/binaries/CurrentCorpusSourceProof",
+      "bytes": 5010728,
+      "sha256": "5e8affb8b8cea6af1f8e7c518167029e156718f7abbd34b1d267887fb0ad1e80",
+      "mode": "0o775"
+    },
+    {
+      "path": "resolver-candidate-01/build.log",
+      "bytes": 269,
+      "sha256": "c5e4b4ffece7285c575f4ec05bb9973d73e214b1cbae9d56740bbc1bf9c7a5ac",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/generated/out/Intermediates.noindex/OtzariaActionCore.build/Release-linux-x86_64/OtzariaActionCore-t.build/DerivedSources/resource_bundle_accessor.swift",
+      "bytes": 1746,
+      "sha256": "f7b40a7f0389fcbc9f05d48696fa07f1f109bfdec95f9f12ec833e2a1d5b84c0",
+      "mode": "0o644"
+    },
+    {
+      "path": "resolver-candidate-01/stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o664"
+    },
+    {
+      "path": "resolver-candidate-01/stdout.log",
+      "bytes": 37,
+      "sha256": "308f53421d29d6feba60f4bcf4ac4fc1533c3d94b5ce562f5e18326b870f9b7f",
+      "mode": "0o664"
+    }
+  ]
+}
