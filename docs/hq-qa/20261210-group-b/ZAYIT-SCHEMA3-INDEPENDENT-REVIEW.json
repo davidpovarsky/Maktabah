@@ -1,0 +1,2075 @@
+{
+  "actual_candidate_query_frames_equal_prior_verified_frames": true,
+  "actual_original_checks": {
+    "failed": 0,
+    "native_admission": 8,
+    "packaging": 2,
+    "real_source_pair": 6,
+    "swift_manual_managed_and_constant": 17,
+    "total": 33
+  },
+  "actual_runner": {
+    "bytes": 9838,
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/ACTUAL_RUNNER.py",
+    "sha256": "0f836abc128c6e3a243aea461f9b0ef88c28fb74e28fd52006e7ee81106f7933"
+  },
+  "boundaries": [
+    "Original Rust native factory/builder/C ABI consumer and complete original Swift Models/Validator run on Linux.",
+    "Swift host defines only the production profile identifier needed by the complete manifest declaration; actual active profile switching/distribution service is outside this component.",
+    "The real-source fixture contains two original v42 rows under an explicit isolated test release/profile. It is not the production corpus or a complete miniTest10 acceptance.",
+    "These source changes justify the owner's new focused execution. The earlier schema2 pair remains retained in its original scope."
+  ],
+  "changed_rust_inputs_since_prior_pair": [
+    "Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs",
+    "Vendor/ZayitSearchPort/Rust/src/engine.rs",
+    "Vendor/ZayitSearchPort/Rust/src/index_schema.rs"
+  ],
+  "closed_binaries": [
+    {
+      "bytes": 455680,
+      "closed_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/closed-binaries/current-swift-index-admission",
+      "original_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/current-swift-index-admission",
+      "sha256": "52bc24169498bf9d84ea1f68a85b0b6b0e43ba83c93c67fc12e1b1f82045cebd"
+    },
+    {
+      "bytes": 21149088,
+      "closed_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/closed-binaries/current-zayit-ffi-consumer",
+      "original_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/current-zayit-ffi-consumer",
+      "sha256": "45468049fe4af548cc63c3c228d7b1c835f159b0cf43e00bd0b670c10f8c8ef4"
+    },
+    {
+      "bytes": 10314672,
+      "closed_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/closed-binaries/zayit-index-builder",
+      "original_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/target/release/zayit-index-builder",
+      "sha256": "55c13cd506917e27e1189513505a3c8548bbdb07b5b6a87fd44723b485881e38"
+    },
+    {
+      "bytes": 8657736,
+      "closed_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/closed-binaries/zayit-query",
+      "original_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/target/release/zayit-query",
+      "sha256": "ff329da0e096b20b38b4ae41ee3f1fc169c2ef06945491d2f7cd1fb816f04632"
+    },
+    {
+      "bytes": 56870946,
+      "closed_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/closed-binaries/libmaktabah_zayit_search.a",
+      "original_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/target/release/libmaktabah_zayit_search.a",
+      "sha256": "55bdcc88786c952a84fb0df9ac4359350ac49e9dedc08879192fefdb10d001e6"
+    }
+  ],
+  "complete_manifest_projection": {
+    "bytes": 1951,
+    "sha256": "620a03525350574c1ea1b2f0096b72932ef37a9c2f29ea3c6b78a209cfe848cd"
+  },
+  "contract_inputs": [
+    {
+      "bytes": 5361,
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift",
+      "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9"
+    },
+    {
+      "bytes": 2649,
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift",
+      "sha256": "2c0f9d7387d010ba150938cd7c129522c36fce64e7fa68e885edd8b78a075b1f"
+    },
+    {
+      "bytes": 52653,
+      "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+      "sha256": "7f166bde31962fb9bba70e98be555dd53722db5a01c0a76af61ffe903ff371cf"
+    },
+    {
+      "bytes": 31895,
+      "path": "Source/ZayitSearch/ZayitSearchSessionController.swift",
+      "sha256": "fbadf97db872d979df9cdaf1e77519c900e4e93e916baf5a7b7945a0adc07ad3"
+    },
+    {
+      "bytes": 8561,
+      "path": "Scripts/package-zayit-search-artifact.py",
+      "sha256": "b17d9bda50893a30a001d33c67994f3aed9b186d573ab3df32c74b80b2d5ec3b"
+    },
+    {
+      "bytes": 1684,
+      "path": "Tests/HQ/search/ZayitIndexVersionAdmission.swift",
+      "sha256": "358a89ff217132d3e045cc3a5c5d3f6f5d8b1d8af4223c4ef9ca46d3bccf4e36"
+    },
+    {
+      "bytes": 5925,
+      "path": "Tests/HQ/search/Schema3AdmissionSupplement.py",
+      "sha256": "79f60704b1646dda609bd591059346a56f76579f9c492d1cc4add34d7d267519"
+    }
+  ],
+  "native_rejections_are_structured_exit3_not_crashes": true,
+  "old_package_rejection": {
+    "exit": 1,
+    "expected_schema_guard": true,
+    "output_directory_absent": true
+  },
+  "original_commands": [
+    {
+      "argv": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/toolchain/rust-1.100.1-x86_64/bin/cargo",
+        "build",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-unicode-compat/Vendor/ZayitSearchPort/Rust/Cargo.toml",
+        "-j",
+        "1",
+        "--lib",
+        "--bin",
+        "zayit-index-builder",
+        "--bin",
+        "zayit-query"
+      ],
+      "exit": 0,
+      "label": "compile-bounded-builder",
+      "seconds": 38.22743284702301,
+      "stderr_sha256": "95ecc56b3cf55dc4de14b19cd5ff0c63e8f72de7d2359b37af6b76e7035b9375",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cc",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-unicode-compat/Tests/HQ/search/CurrentZayitFFIQueryConsumer.c",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/target/release/libmaktabah_zayit_search.a",
+        "-lpthread",
+        "-ldl",
+        "-lm",
+        "-o",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/current-zayit-ffi-consumer"
+      ],
+      "exit": 0,
+      "label": "compile-original-consumer",
+      "seconds": 1.9785123160108924,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/target/release/zayit-index-builder",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/actual-v42-two-rows.db",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/baseline-index"
+      ],
+      "exit": 0,
+      "label": "baseline-build",
+      "seconds": 0.16665472695603967,
+      "stderr_sha256": "2981315762053c598dc4a6dc3260c6059a0ad89650545c5d4745064bbfc714f7",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/target/release/zayit-index-builder",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/actual-v42-two-rows.db",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/candidate-index"
+      ],
+      "exit": 0,
+      "label": "candidate-build",
+      "seconds": 0.1671378129394725,
+      "stderr_sha256": "107137cb39099a78c80d8d97eee96ec51f51c00e43e5d60dc68b613619e69c79",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-parse-as-library",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-unicode-compat/Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-unicode-compat/Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/OriginalManifestDeclaration.swift",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-unicode-compat/Tests/HQ/search/ZayitIndexVersionAdmission.swift",
+        "-o",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/current-swift-index-admission"
+      ],
+      "exit": 0,
+      "label": "compile-original-swift-admission",
+      "seconds": 4.840148736024275,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/current-swift-index-admission",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/VARIANTS.json",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/SWIFT-CHECKS.json"
+      ],
+      "exit": 0,
+      "label": "original-swift-admission",
+      "seconds": 0.03297549800481647,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "616d399ebe6d7c018c2b3213e191d61036214408f76cad29b559e9abc076a3fc"
+    },
+    {
+      "argv": [
+        "python3",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-unicode-compat/Scripts/package-zayit-search-artifact.py",
+        "--index",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/package-input",
+        "--output",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/mini-schema3-package",
+        "--lexical-version",
+        "v0.4.1",
+        "--lexical-sha256",
+        "b42e36626802629fed178068e8cf11f0f034d6f24ae3b72ac9999b9311bf299f",
+        "--lexical-bytes",
+        "57122816",
+        "--peak-build-bytes",
+        "10984",
+        "--data-profile",
+        "miniTest10",
+        "--data-profile-version",
+        "1",
+        "--compression-threads",
+        "1"
+      ],
+      "exit": 0,
+      "label": "package-actual-schema3",
+      "seconds": 1.4772494790377095,
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "original_job": {
+    "exit_code": 0,
+    "finished_at": "2026-12-10T17:50:12.829166+00:00",
+    "id": "job_60cbea0ad127",
+    "started_at": "2026-12-10T17:49:21.350647+00:00",
+    "status": "succeeded"
+  },
+  "package": {
+    "actual_books": 2,
+    "actual_lines": 2,
+    "artifact_identity_independently_recomputed": "c0d29124fc0389f3e9e0e71712e0bd70905afc0c9b369e2985df042a4465d10e",
+    "decoded_total_bytes": 10482,
+    "manifest": {
+      "bytes": 5749,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/mini-schema3-package/zayit-search-manifest.json",
+      "sha256": "14ab8872272bf88c5124d7e9dbbd7a010177ebd35791ec2ef2b16770c70fe0ae"
+    },
+    "packaged_total_bytes": 4298,
+    "parts": [
+      {
+        "asset": "zayit-index-0000.zst",
+        "compressed": {
+          "bytes": 288,
+          "sha256": "2abbc320e8686b8722d401a08bca8910eeab4415cd2cdbc22e3ec950746845c8"
+        },
+        "decoded_sha256": "db8410b2ba8bbf1f35b9f6284ca971f139cc68ed1232873a8055a8b3c8daa065",
+        "destination": "b34b51f82beb47f9bf5b34d6fae77d2a.fast",
+        "exact_source_range": true,
+        "offset": 0,
+        "uncompressed_bytes": 434
+      },
+      {
+        "asset": "zayit-index-0001.zst",
+        "compressed": {
+          "bytes": 152,
+          "sha256": "b48f845eaca531e418be2e1d47c00b1ecdd4c0bf276e4ff6d31e6c0333d4c3bf"
+        },
+        "decoded_sha256": "acd62cc8aa392a21b3f491f6fb0177742b8633071412af420e865ec169cc3d84",
+        "destination": "b34b51f82beb47f9bf5b34d6fae77d2a.fieldnorm",
+        "exact_source_range": true,
+        "offset": 0,
+        "uncompressed_bytes": 206
+      },
+      {
+        "asset": "zayit-index-0002.zst",
+        "compressed": {
+          "bytes": 245,
+          "sha256": "eb15ff8f22cf70d77f8b88c95a76ad829c27b147f0605c1105cf6c56f2896851"
+        },
+        "decoded_sha256": "a15fc9e0c9d04811ab1797672e94a90cfc9b2a406bf8c963a717985fbe157f0a",
+        "destination": "b34b51f82beb47f9bf5b34d6fae77d2a.idx",
+        "exact_source_range": true,
+        "offset": 0,
+        "uncompressed_bytes": 439
+      },
+      {
+        "asset": "zayit-index-0003.zst",
+        "compressed": {
+          "bytes": 274,
+          "sha256": "7d1b96503a0f9c7fee81429bf4823a641364e35e8730bf05a17a0f158b69fe15"
+        },
+        "decoded_sha256": "6e46bba95525329401867297796c5f2451735f267b7ce4d3d0e1291b1f95df27",
+        "destination": "b34b51f82beb47f9bf5b34d6fae77d2a.pos",
+        "exact_source_range": true,
+        "offset": 0,
+        "uncompressed_bytes": 342
+      },
+      {
+        "asset": "zayit-index-0004.zst",
+        "compressed": {
+          "bytes": 311,
+          "sha256": "3a5553bc583c80bca9433bcf42677676bf86178f76bc951e47d338276a8090e4"
+        },
+        "decoded_sha256": "1846d1d43568984c753d6a12f2ea229e00959d2308484a94706ff353841312ff",
+        "destination": "b34b51f82beb47f9bf5b34d6fae77d2a.store",
+        "exact_source_range": true,
+        "offset": 0,
+        "uncompressed_bytes": 347
+      },
+      {
+        "asset": "zayit-index-0005.zst",
+        "compressed": {
+          "bytes": 939,
+          "sha256": "c59424ff84abae8613d55844ddd7d0fd5fab3bab755d83a5cc2c6ca482407d96"
+        },
+        "decoded_sha256": "0b41d4c89791dbc659cd8b18e85a24fa568dfd26f22cbf67595c87394b3250fa",
+        "destination": "b34b51f82beb47f9bf5b34d6fae77d2a.term",
+        "exact_source_range": true,
+        "offset": 0,
+        "uncompressed_bytes": 2497
+      },
+      {
+        "asset": "zayit-index-0006.zst",
+        "compressed": {
+          "bytes": 229,
+          "sha256": "0ecf477b80bf1d46a0108014aa065a3523387baae12cfb0698da67bfc7fd080d"
+        },
+        "decoded_sha256": "f75f3452364f5161d3d6fdc2f1e61283ccd598d9c88045065e8fbfdff364d56b",
+        "destination": "b9e98837ea264735b3c16df435002a88.fast",
+        "exact_source_range": true,
+        "offset": 0,
+        "uncompressed_bytes": 370
+      },
+      {
+        "asset": "zayit-index-0007.zst",
+        "compressed": {
+          "bytes": 140,
+          "sha256": "c3d164a41d35a078448267dc751b9c7aa647939b22bd0118c5680194063def1a"
+        },
+        "decoded_sha256": "695cfd70ca51e65d41a2fdbf007cd7f9a19956965a1fd83c97a69a9de8a5c41f",
+        "destination": "b9e98837ea264735b3c16df435002a88.fieldnorm",
+        "exact_source_range": true,
+        "offset": 0,
+        "uncompressed_bytes": 183
+      },
+      {
+        "asset": "zayit-index-0008.zst",
+        "compressed": {
+          "bytes": 139,
+          "sha256": "44ff2bb0665f531b0687ae03490f0b8b84a66ed5d3ccb9d233732c1805ec41fd"
+        },
+        "decoded_sha256": "37a304ae73dd5f86eda0a51ed9d6bf09d63a2732006418dbe3419caac7aa863c",
+        "destination": "b9e98837ea264735b3c16df435002a88.idx",
+        "exact_source_range": true,
+        "offset": 0,
+        "uncompressed_bytes": 207
+      },
+      {
+        "asset": "zayit-index-0009.zst",
+        "compressed": {
+          "bytes": 131,
+          "sha256": "c7c0e7c5d9b2e846db1cc20c3ff0026828e68d871e10c4c02d208d58f5870cf1"
+        },
+        "decoded_sha256": "ed32b8148299084c7ee638e4b4d56fb801aeed0cca7cb0f443015171f85cc44c",
+        "destination": "b9e98837ea264735b3c16df435002a88.pos",
+        "exact_source_range": true,
+        "offset": 0,
+        "uncompressed_bytes": 145
+      },
+      {
+        "asset": "zayit-index-0010.zst",
+        "compressed": {
+          "bytes": 199,
+          "sha256": "119fdacc126ed73cbf95cc2efaaf9dda3015ca0eadbaf77c08d5965011281e76"
+        },
+        "decoded_sha256": "355529021f9d280259ac14847c780fe2803682d270712df7b13fae45cf9b35f1",
+        "destination": "b9e98837ea264735b3c16df435002a88.store",
+        "exact_source_range": true,
+        "offset": 0,
+        "uncompressed_bytes": 217
+      },
+      {
+        "asset": "zayit-index-0011.zst",
+        "compressed": {
+          "bytes": 266,
+          "sha256": "b6d3a653911682b20a5a90571918802e10ddf06c778870a454d5434aeaa5bf5a"
+        },
+        "decoded_sha256": "4cf47d902abe1f31268028473b2aa0a380bd2350c5c1e27664358e1bc7800063",
+        "destination": "b9e98837ea264735b3c16df435002a88.term",
+        "exact_source_range": true,
+        "offset": 0,
+        "uncompressed_bytes": 998
+      },
+      {
+        "asset": "zayit-index-0012.zst",
+        "compressed": {
+          "bytes": 480,
+          "sha256": "4964bfd8dd0bd05cfda594747e0ceb85ac28b6e7d85f78078431738795533d14"
+        },
+        "decoded_sha256": "46950222637a44deed5ebdae3dccdfb5b8571e5a314330666989b946b4a1d5e7",
+        "destination": "meta.json",
+        "exact_source_range": true,
+        "offset": 0,
+        "uncompressed_bytes": 3131
+      },
+      {
+        "asset": "zayit-index-0013.zst",
+        "compressed": {
+          "bytes": 505,
+          "sha256": "179f4c94a109209265407ee7db465405620fc79469c3d77532db15ad61061668"
+        },
+        "decoded_sha256": "b0b43774029efe6d6da70b6837b2a85f7d4bbc6c096b0fb472b0a35736665a53",
+        "destination": "zayit-index-metadata.json",
+        "exact_source_range": true,
+        "offset": 0,
+        "uncompressed_bytes": 966
+      }
+    ],
+    "profile": "miniTest10",
+    "profile_version": 1,
+    "source_ranges_complete_contiguous_nonoverlapping": true
+  },
+  "product": "5a32b3cdbec82f2e66fea3199e9c984f3306d232",
+  "qa_execution_scope": {
+    "new_builds_or_test_replays": 0,
+    "new_indexes": 0,
+    "new_product_or_query_executions": 0,
+    "new_sql_source_reads_or_decodes": 0,
+    "tiny_retained_package_frames_decoded_for_byte_comparison": 14
+  },
+  "raw_local_inventory": [
+    {
+      "bytes": 9838,
+      "path": "ACTUAL_RUNNER.py",
+      "sha256": "0f836abc128c6e3a243aea461f9b0ef88c28fb74e28fd52006e7ee81106f7933"
+    },
+    {
+      "bytes": 12021,
+      "path": "CASES.json",
+      "sha256": "b6d6a3014b7d85b09b8c84326be2b8a2e83554f0183e7a41294818f8345a56ed"
+    },
+    {
+      "bytes": 2139,
+      "path": "CLOSED-BINARIES.json",
+      "sha256": "eb818bc42f1009d7afb4a1e0be53d6fdd120f6ac70a278f34f2fc177765eb23b"
+    },
+    {
+      "bytes": 5885,
+      "path": "COMMANDS.json",
+      "sha256": "10704457d494bcfe01ea17cc41744debf4251c825c91c8ef63393dc0d480542e"
+    },
+    {
+      "bytes": 1225,
+      "path": "CONTRACT-INPUTS.json",
+      "sha256": "8b9995b30d05c1398544c286d520c5868749070bbe828bc368d0880ab634c13d"
+    },
+    {
+      "bytes": 336,
+      "path": "CONTRACT-SCOPE.json",
+      "sha256": "1466613ae3f440bf3c16545b533a00bd9939d6c19cd163a15f62f5b4be6e963d"
+    },
+    {
+      "bytes": 4293,
+      "path": "INPUTS.json",
+      "sha256": "ce749b0f01e9e0e410109a9777d0dae24343908de82544093ba2b573c071682d"
+    },
+    {
+      "bytes": 302,
+      "path": "MANIFEST-PROJECTION.json",
+      "sha256": "5a4e836d4c16526152e364b278b2568f548be6a807843c9f85c992a50f4aa588"
+    },
+    {
+      "bytes": 6944,
+      "path": "NATIVE-ADMISSION.json",
+      "sha256": "d20c503055fa2272cee32fc24e4e724193c4815ccae8a3bf17b290e6609afd5f"
+    },
+    {
+      "bytes": 795,
+      "path": "OLD-PACKAGE-REJECTION.json",
+      "sha256": "e0bd3a641e2d647aa7f560e241269077db87e8b03f5b20c07291beb25f96870e"
+    },
+    {
+      "bytes": 1951,
+      "path": "OriginalManifestDeclaration.swift",
+      "sha256": "620a03525350574c1ea1b2f0096b72932ef37a9c2f29ea3c6b78a209cfe848cd"
+    },
+    {
+      "bytes": 951,
+      "path": "REAL_SOURCE_ROWS.json",
+      "sha256": "48283ad1c47e62a0c89f579962e1ea12e8f6e20479fe8978a391af3c36b7a586"
+    },
+    {
+      "bytes": 10841,
+      "path": "RESULT.json",
+      "sha256": "a4b117bc21526395fc5d855904768e17c471a7262c1b7d3d4537076df5231e57"
+    },
+    {
+      "bytes": 745,
+      "path": "SUBSET.json",
+      "sha256": "886367a5df280a08e859b43ed2f6948424298c10bc35ce02dad69e1503eab0d7"
+    },
+    {
+      "bytes": 1687,
+      "path": "SWIFT-CHECKS.json",
+      "sha256": "a44fbeec7d5eaa71bb565f5cb254c164c3357d6247beac5ac25fc9af192182df"
+    },
+    {
+      "bytes": 260,
+      "path": "SWIFT-COMPILER.json",
+      "sha256": "f1e68163d2507cd6e7f51d7a0675c04f9687e24fd25a4fd1d7799c1e48752c3b"
+    },
+    {
+      "bytes": 1650,
+      "path": "VARIANTS.json",
+      "sha256": "6bd5979e8f80793a79c034e03228eb4988c764d230ea54b5d9d2d7e6b8553caa"
+    },
+    {
+      "bytes": 2580480,
+      "path": "actual-v42-two-rows.db",
+      "sha256": "9f017e5784c47abcd703cf6e97a795146724fe1a19191252b00f6accf6995c28"
+    },
+    {
+      "bytes": 0,
+      "path": "actual_old_schema2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 182,
+      "path": "actual_old_schema2.stdout",
+      "sha256": "685cd15c8be1104303969902943ed0caf9c70683b873c7c5e2309d51e84d08b2"
+    },
+    {
+      "bytes": 187,
+      "path": "baseline-build.stderr",
+      "sha256": "2981315762053c598dc4a6dc3260c6059a0ad89650545c5d4745064bbfc714f7"
+    },
+    {
+      "bytes": 0,
+      "path": "baseline-build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 258,
+      "path": "baseline-index/.managed.json",
+      "sha256": "85ea629e0614c2260b82b85458121f6a4fd40ad033c272ab03568a1a0ffcd310"
+    },
+    {
+      "bytes": 0,
+      "path": "baseline-index/.tantivy-meta.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "baseline-index/.tantivy-writer.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 435,
+      "path": "baseline-index/7d2fb59dfb8649b08284aafb438d2262.fast",
+      "sha256": "01453a3614074887a5756ebbc9f979f536c9930fd5d68db6a6f77b2dca16c4ef"
+    },
+    {
+      "bytes": 219,
+      "path": "baseline-index/7d2fb59dfb8649b08284aafb438d2262.fieldnorm",
+      "sha256": "ae50c16d2050fa72ba12a9262483e75876739a7ab13f52eb5a591c2463f1de20"
+    },
+    {
+      "bytes": 451,
+      "path": "baseline-index/7d2fb59dfb8649b08284aafb438d2262.idx",
+      "sha256": "6682efb744764ad207d5ab1efd5f966f0590b3674918f6592e9c46158496e978"
+    },
+    {
+      "bytes": 348,
+      "path": "baseline-index/7d2fb59dfb8649b08284aafb438d2262.pos",
+      "sha256": "5db4974917af704476f5bba8feb3177b338b000280fb25b8beeb967712abfacd"
+    },
+    {
+      "bytes": 363,
+      "path": "baseline-index/7d2fb59dfb8649b08284aafb438d2262.store",
+      "sha256": "c7db82193be0d91f1b4b1d3805339b0d5746d8441fc475af3569b92ccd6ce775"
+    },
+    {
+      "bytes": 2562,
+      "path": "baseline-index/7d2fb59dfb8649b08284aafb438d2262.term",
+      "sha256": "cacccf51ec3c800652b70df4f58d171916d2cb25244d81ed5c5851b3098e069e"
+    },
+    {
+      "bytes": 3016,
+      "path": "baseline-index/meta.json",
+      "sha256": "d95c02d7649c9de37d6f56a23469af322f8df680b5284849acaf8f440f0f0312"
+    },
+    {
+      "bytes": 965,
+      "path": "baseline-index/zayit-index-metadata.json",
+      "sha256": "eb415f01ac15199f69964d7190c477672e52b7d620d0cc1b94aa37cab65e6138"
+    },
+    {
+      "bytes": 0,
+      "path": "baseline-query.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1666,
+      "path": "baseline-query.stdout",
+      "sha256": "6be097c4a32e3af04982dcd7b3b984eb25b738e97bc51b88d8f4a95915958c93"
+    },
+    {
+      "bytes": 0,
+      "path": "boolean_schema.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 145,
+      "path": "boolean_schema.stdout",
+      "sha256": "9ec02e3e04a7f339bcb2395ebcc5104eb4ab722040862462e068be3f61b153e5"
+    },
+    {
+      "bytes": 187,
+      "path": "candidate-build.stderr",
+      "sha256": "107137cb39099a78c80d8d97eee96ec51f51c00e43e5d60dc68b613619e69c79"
+    },
+    {
+      "bytes": 0,
+      "path": "candidate-build.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 502,
+      "path": "candidate-index/.managed.json",
+      "sha256": "7e5713f7c2a2906b76533fd96c230cf7a89a3195aab7338e60db471d399562d7"
+    },
+    {
+      "bytes": 0,
+      "path": "candidate-index/.tantivy-meta.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "candidate-index/.tantivy-writer.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 434,
+      "path": "candidate-index/b34b51f82beb47f9bf5b34d6fae77d2a.fast",
+      "sha256": "db8410b2ba8bbf1f35b9f6284ca971f139cc68ed1232873a8055a8b3c8daa065"
+    },
+    {
+      "bytes": 206,
+      "path": "candidate-index/b34b51f82beb47f9bf5b34d6fae77d2a.fieldnorm",
+      "sha256": "acd62cc8aa392a21b3f491f6fb0177742b8633071412af420e865ec169cc3d84"
+    },
+    {
+      "bytes": 439,
+      "path": "candidate-index/b34b51f82beb47f9bf5b34d6fae77d2a.idx",
+      "sha256": "a15fc9e0c9d04811ab1797672e94a90cfc9b2a406bf8c963a717985fbe157f0a"
+    },
+    {
+      "bytes": 342,
+      "path": "candidate-index/b34b51f82beb47f9bf5b34d6fae77d2a.pos",
+      "sha256": "6e46bba95525329401867297796c5f2451735f267b7ce4d3d0e1291b1f95df27"
+    },
+    {
+      "bytes": 347,
+      "path": "candidate-index/b34b51f82beb47f9bf5b34d6fae77d2a.store",
+      "sha256": "1846d1d43568984c753d6a12f2ea229e00959d2308484a94706ff353841312ff"
+    },
+    {
+      "bytes": 2497,
+      "path": "candidate-index/b34b51f82beb47f9bf5b34d6fae77d2a.term",
+      "sha256": "0b41d4c89791dbc659cd8b18e85a24fa568dfd26f22cbf67595c87394b3250fa"
+    },
+    {
+      "bytes": 370,
+      "path": "candidate-index/b9e98837ea264735b3c16df435002a88.fast",
+      "sha256": "f75f3452364f5161d3d6fdc2f1e61283ccd598d9c88045065e8fbfdff364d56b"
+    },
+    {
+      "bytes": 183,
+      "path": "candidate-index/b9e98837ea264735b3c16df435002a88.fieldnorm",
+      "sha256": "695cfd70ca51e65d41a2fdbf007cd7f9a19956965a1fd83c97a69a9de8a5c41f"
+    },
+    {
+      "bytes": 207,
+      "path": "candidate-index/b9e98837ea264735b3c16df435002a88.idx",
+      "sha256": "37a304ae73dd5f86eda0a51ed9d6bf09d63a2732006418dbe3419caac7aa863c"
+    },
+    {
+      "bytes": 145,
+      "path": "candidate-index/b9e98837ea264735b3c16df435002a88.pos",
+      "sha256": "ed32b8148299084c7ee638e4b4d56fb801aeed0cca7cb0f443015171f85cc44c"
+    },
+    {
+      "bytes": 217,
+      "path": "candidate-index/b9e98837ea264735b3c16df435002a88.store",
+      "sha256": "355529021f9d280259ac14847c780fe2803682d270712df7b13fae45cf9b35f1"
+    },
+    {
+      "bytes": 998,
+      "path": "candidate-index/b9e98837ea264735b3c16df435002a88.term",
+      "sha256": "4cf47d902abe1f31268028473b2aa0a380bd2350c5c1e27664358e1bc7800063"
+    },
+    {
+      "bytes": 3131,
+      "path": "candidate-index/meta.json",
+      "sha256": "46950222637a44deed5ebdae3dccdfb5b8571e5a314330666989b946b4a1d5e7"
+    },
+    {
+      "bytes": 966,
+      "path": "candidate-index/zayit-index-metadata.json",
+      "sha256": "b0b43774029efe6d6da70b6837b2a85f7d4bbc6c096b0fb472b0a35736665a53"
+    },
+    {
+      "bytes": 0,
+      "path": "candidate-query.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 3239,
+      "path": "candidate-query.stdout",
+      "sha256": "af1573a0df55df774e69f050c3a6ccda096d9009507a1b1a800d32ff550c6abf"
+    },
+    {
+      "bytes": 455680,
+      "path": "closed-binaries/current-swift-index-admission",
+      "sha256": "52bc24169498bf9d84ea1f68a85b0b6b0e43ba83c93c67fc12e1b1f82045cebd"
+    },
+    {
+      "bytes": 21149088,
+      "path": "closed-binaries/current-zayit-ffi-consumer",
+      "sha256": "45468049fe4af548cc63c3c228d7b1c835f159b0cf43e00bd0b670c10f8c8ef4"
+    },
+    {
+      "bytes": 56870946,
+      "path": "closed-binaries/libmaktabah_zayit_search.a",
+      "sha256": "55bdcc88786c952a84fb0df9ac4359350ac49e9dedc08879192fefdb10d001e6"
+    },
+    {
+      "bytes": 10314672,
+      "path": "closed-binaries/zayit-index-builder",
+      "sha256": "55c13cd506917e27e1189513505a3c8548bbdb07b5b6a87fd44723b485881e38"
+    },
+    {
+      "bytes": 8657736,
+      "path": "closed-binaries/zayit-query",
+      "sha256": "ff329da0e096b20b38b4ae41ee3f1fc169c2ef06945491d2f7cd1fb816f04632"
+    },
+    {
+      "bytes": 214,
+      "path": "compile-bounded-builder.stderr",
+      "sha256": "95ecc56b3cf55dc4de14b19cd5ff0c63e8f72de7d2359b37af6b76e7035b9375"
+    },
+    {
+      "bytes": 0,
+      "path": "compile-bounded-builder.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "compile-original-consumer.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "compile-original-consumer.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "compile-original-swift-admission.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "compile-original-swift-admission.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 8561,
+      "path": "contract-inputs/Scripts/package-zayit-search-artifact.py",
+      "sha256": "b17d9bda50893a30a001d33c67994f3aed9b186d573ab3df32c74b80b2d5ec3b"
+    },
+    {
+      "bytes": 52653,
+      "path": "contract-inputs/Source/ZayitSearch/ZayitSearchDistribution.swift",
+      "sha256": "7f166bde31962fb9bba70e98be555dd53722db5a01c0a76af61ffe903ff371cf"
+    },
+    {
+      "bytes": 31895,
+      "path": "contract-inputs/Source/ZayitSearch/ZayitSearchSessionController.swift",
+      "sha256": "fbadf97db872d979df9cdaf1e77519c900e4e93e916baf5a7b7945a0adc07ad3"
+    },
+    {
+      "bytes": 5925,
+      "path": "contract-inputs/Tests/HQ/search/Schema3AdmissionSupplement.py",
+      "sha256": "79f60704b1646dda609bd591059346a56f76579f9c492d1cc4add34d7d267519"
+    },
+    {
+      "bytes": 1684,
+      "path": "contract-inputs/Tests/HQ/search/ZayitIndexVersionAdmission.swift",
+      "sha256": "358a89ff217132d3e045cc3a5c5d3f6f5d8b1d8af4223c4ef9ca46d3bccf4e36"
+    },
+    {
+      "bytes": 2649,
+      "path": "contract-inputs/Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift",
+      "sha256": "2c0f9d7387d010ba150938cd7c129522c36fce64e7fa68e885edd8b78a075b1f"
+    },
+    {
+      "bytes": 5361,
+      "path": "contract-inputs/Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift",
+      "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9"
+    },
+    {
+      "bytes": 455680,
+      "path": "current-swift-index-admission",
+      "sha256": "52bc24169498bf9d84ea1f68a85b0b6b0e43ba83c93c67fc12e1b1f82045cebd"
+    },
+    {
+      "bytes": 21149088,
+      "path": "current-zayit-ffi-consumer",
+      "sha256": "45468049fe4af548cc63c3c228d7b1c835f159b0cf43e00bd0b670c10f8c8ef4"
+    },
+    {
+      "bytes": 0,
+      "path": "malformed_metadata.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 145,
+      "path": "malformed_metadata.stdout",
+      "sha256": "9ec02e3e04a7f339bcb2395ebcc5104eb4ab722040862462e068be3f61b153e5"
+    },
+    {
+      "bytes": 288,
+      "path": "mini-schema3-package/zayit-index-0000.zst",
+      "sha256": "2abbc320e8686b8722d401a08bca8910eeab4415cd2cdbc22e3ec950746845c8"
+    },
+    {
+      "bytes": 152,
+      "path": "mini-schema3-package/zayit-index-0001.zst",
+      "sha256": "b48f845eaca531e418be2e1d47c00b1ecdd4c0bf276e4ff6d31e6c0333d4c3bf"
+    },
+    {
+      "bytes": 245,
+      "path": "mini-schema3-package/zayit-index-0002.zst",
+      "sha256": "eb15ff8f22cf70d77f8b88c95a76ad829c27b147f0605c1105cf6c56f2896851"
+    },
+    {
+      "bytes": 274,
+      "path": "mini-schema3-package/zayit-index-0003.zst",
+      "sha256": "7d1b96503a0f9c7fee81429bf4823a641364e35e8730bf05a17a0f158b69fe15"
+    },
+    {
+      "bytes": 311,
+      "path": "mini-schema3-package/zayit-index-0004.zst",
+      "sha256": "3a5553bc583c80bca9433bcf42677676bf86178f76bc951e47d338276a8090e4"
+    },
+    {
+      "bytes": 939,
+      "path": "mini-schema3-package/zayit-index-0005.zst",
+      "sha256": "c59424ff84abae8613d55844ddd7d0fd5fab3bab755d83a5cc2c6ca482407d96"
+    },
+    {
+      "bytes": 229,
+      "path": "mini-schema3-package/zayit-index-0006.zst",
+      "sha256": "0ecf477b80bf1d46a0108014aa065a3523387baae12cfb0698da67bfc7fd080d"
+    },
+    {
+      "bytes": 140,
+      "path": "mini-schema3-package/zayit-index-0007.zst",
+      "sha256": "c3d164a41d35a078448267dc751b9c7aa647939b22bd0118c5680194063def1a"
+    },
+    {
+      "bytes": 139,
+      "path": "mini-schema3-package/zayit-index-0008.zst",
+      "sha256": "44ff2bb0665f531b0687ae03490f0b8b84a66ed5d3ccb9d233732c1805ec41fd"
+    },
+    {
+      "bytes": 131,
+      "path": "mini-schema3-package/zayit-index-0009.zst",
+      "sha256": "c7c0e7c5d9b2e846db1cc20c3ff0026828e68d871e10c4c02d208d58f5870cf1"
+    },
+    {
+      "bytes": 199,
+      "path": "mini-schema3-package/zayit-index-0010.zst",
+      "sha256": "119fdacc126ed73cbf95cc2efaaf9dda3015ca0eadbaf77c08d5965011281e76"
+    },
+    {
+      "bytes": 266,
+      "path": "mini-schema3-package/zayit-index-0011.zst",
+      "sha256": "b6d3a653911682b20a5a90571918802e10ddf06c778870a454d5434aeaa5bf5a"
+    },
+    {
+      "bytes": 480,
+      "path": "mini-schema3-package/zayit-index-0012.zst",
+      "sha256": "4964bfd8dd0bd05cfda594747e0ceb85ac28b6e7d85f78078431738795533d14"
+    },
+    {
+      "bytes": 505,
+      "path": "mini-schema3-package/zayit-index-0013.zst",
+      "sha256": "179f4c94a109209265407ee7db465405620fc79469c3d77532db15ad61061668"
+    },
+    {
+      "bytes": 272,
+      "path": "mini-schema3-package/zayit-search-build-metrics.json",
+      "sha256": "c07456062208c28a15daa0f9aa901ba2587aa58f251ceae406195528fc7fe53f"
+    },
+    {
+      "bytes": 5749,
+      "path": "mini-schema3-package/zayit-search-manifest.json",
+      "sha256": "14ab8872272bf88c5124d7e9dbbd7a010177ebd35791ec2ef2b16770c70fe0ae"
+    },
+    {
+      "bytes": 0,
+      "path": "missing_metadata.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 152,
+      "path": "missing_metadata.stdout",
+      "sha256": "5d5116738eaa7cc076857c5d2ae1ccc9623199626dc641d12d379512fb5d4ee6"
+    },
+    {
+      "bytes": 0,
+      "path": "missing_schema.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 145,
+      "path": "missing_schema.stdout",
+      "sha256": "9ec02e3e04a7f339bcb2395ebcc5104eb4ab722040862462e068be3f61b153e5"
+    },
+    {
+      "bytes": 472,
+      "path": "old-package.stderr",
+      "sha256": "0beccf3b76dcb1f9c6af70ed764d2e5c1a121ff420669d4302176f1272073104"
+    },
+    {
+      "bytes": 0,
+      "path": "old-package.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 38948,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/Cargo.lock",
+      "sha256": "efb295fc7b6cea8189c7ef35c6a51bb51d3284cc5378eb1f709334a85085a234"
+    },
+    {
+      "bytes": 645,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/Cargo.toml",
+      "sha256": "f36ea6c4dffba0f8aed23afd4cba62890e858f1df2a2a3a13807be17baf8eb8b"
+    },
+    {
+      "bytes": 423,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/include/maktabah_zayit_search.h",
+      "sha256": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba"
+    },
+    {
+      "bytes": 21879,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs",
+      "sha256": "35fce38f110c72d099d49b04ae873b4a61c5c3110fd236a8e039caa8fb618213"
+    },
+    {
+      "bytes": 1142,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/src/bin/zayit_query.rs",
+      "sha256": "a8bd76bae685a455e4b99bf7e3dbb078e2b1967ee0f6b21e0ab3dddd712c1d41"
+    },
+    {
+      "bytes": 13937,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/src/engine.rs",
+      "sha256": "675c1be206cb8dd3da5fee8b887464b8a7b85b4a995bd306288381c432f6595e"
+    },
+    {
+      "bytes": 2487,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/src/ffi.rs",
+      "sha256": "3de2ce452c58194f4071b5e8eb02ec1736fdf42bf715dbb186ed33168cdd64b9"
+    },
+    {
+      "bytes": 5002,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs",
+      "sha256": "81159f73dad199b4f6d88f3458f24b597c0fa32dbc9e84a6bb47857a9ee9e2fb"
+    },
+    {
+      "bytes": 1683,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/src/index_schema.rs",
+      "sha256": "390cf66a71fda8f63433bf21cfab9dbb3f7ad484d3f987ea0a39dfdb9c9d1e8f"
+    },
+    {
+      "bytes": 280,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/src/lib.rs",
+      "sha256": "5d13b205de888ea0e90f85133d93b0c1d2c9935152760aba56411a460c82d8b6"
+    },
+    {
+      "bytes": 5809,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/src/line_decoder.rs",
+      "sha256": "250e3646ba55f75a71f4696e65961ef8c90c80a1811edc04df7d08b8928dc8e6"
+    },
+    {
+      "bytes": 8401,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/src/magic_dictionary_index.rs",
+      "sha256": "ef6b9f78f3cc8585e2a04a57ea84227af6a95c02973b7cf002018fa698bede54"
+    },
+    {
+      "bytes": 1440,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/src/models.rs",
+      "sha256": "ddac2129bfdac1f060cf1893bfc6d99bdc753c9acf2e692512b1ed7ff524bd2c"
+    },
+    {
+      "bytes": 2354,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/src/query_builder.rs",
+      "sha256": "a313626a7c834f0b6f6d8b4bfa2cd1879bae73ce6c282060baf3fdcc0cec9e9d"
+    },
+    {
+      "bytes": 2132,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/src/search_query_parser.rs",
+      "sha256": "16531aa3e98c6d1ff1651e82b04f6cb7b0e81db332da8de5798a1852198c9a8b"
+    },
+    {
+      "bytes": 6100,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs",
+      "sha256": "e35de99babc49edb6f042c8e71df3c6992182e0b49b249a4df5f5f2d9fa1afd8"
+    },
+    {
+      "bytes": 20090,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/tests/fixture_index_search.rs",
+      "sha256": "eccd28a2b1795578258813d2e745d31648047a556576de8cae845adaf365d851"
+    },
+    {
+      "bytes": 4898,
+      "path": "original-product-inputs/Vendor/ZayitSearchPort/Rust/tests/line_decoder_tests.rs",
+      "sha256": "982b2a35b89b04261467bd8d187acd48ae201f037a3a9861d7399bad65fdb06c"
+    },
+    {
+      "bytes": 0,
+      "path": "original-swift-admission.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 49,
+      "path": "original-swift-admission.stdout",
+      "sha256": "616d399ebe6d7c018c2b3213e191d61036214408f76cad29b559e9abc076a3fc"
+    },
+    {
+      "bytes": 0,
+      "path": "package-actual-schema3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "package-actual-schema3.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 434,
+      "path": "package-input/b34b51f82beb47f9bf5b34d6fae77d2a.fast",
+      "sha256": "db8410b2ba8bbf1f35b9f6284ca971f139cc68ed1232873a8055a8b3c8daa065"
+    },
+    {
+      "bytes": 206,
+      "path": "package-input/b34b51f82beb47f9bf5b34d6fae77d2a.fieldnorm",
+      "sha256": "acd62cc8aa392a21b3f491f6fb0177742b8633071412af420e865ec169cc3d84"
+    },
+    {
+      "bytes": 439,
+      "path": "package-input/b34b51f82beb47f9bf5b34d6fae77d2a.idx",
+      "sha256": "a15fc9e0c9d04811ab1797672e94a90cfc9b2a406bf8c963a717985fbe157f0a"
+    },
+    {
+      "bytes": 342,
+      "path": "package-input/b34b51f82beb47f9bf5b34d6fae77d2a.pos",
+      "sha256": "6e46bba95525329401867297796c5f2451735f267b7ce4d3d0e1291b1f95df27"
+    },
+    {
+      "bytes": 347,
+      "path": "package-input/b34b51f82beb47f9bf5b34d6fae77d2a.store",
+      "sha256": "1846d1d43568984c753d6a12f2ea229e00959d2308484a94706ff353841312ff"
+    },
+    {
+      "bytes": 2497,
+      "path": "package-input/b34b51f82beb47f9bf5b34d6fae77d2a.term",
+      "sha256": "0b41d4c89791dbc659cd8b18e85a24fa568dfd26f22cbf67595c87394b3250fa"
+    },
+    {
+      "bytes": 370,
+      "path": "package-input/b9e98837ea264735b3c16df435002a88.fast",
+      "sha256": "f75f3452364f5161d3d6fdc2f1e61283ccd598d9c88045065e8fbfdff364d56b"
+    },
+    {
+      "bytes": 183,
+      "path": "package-input/b9e98837ea264735b3c16df435002a88.fieldnorm",
+      "sha256": "695cfd70ca51e65d41a2fdbf007cd7f9a19956965a1fd83c97a69a9de8a5c41f"
+    },
+    {
+      "bytes": 207,
+      "path": "package-input/b9e98837ea264735b3c16df435002a88.idx",
+      "sha256": "37a304ae73dd5f86eda0a51ed9d6bf09d63a2732006418dbe3419caac7aa863c"
+    },
+    {
+      "bytes": 145,
+      "path": "package-input/b9e98837ea264735b3c16df435002a88.pos",
+      "sha256": "ed32b8148299084c7ee638e4b4d56fb801aeed0cca7cb0f443015171f85cc44c"
+    },
+    {
+      "bytes": 217,
+      "path": "package-input/b9e98837ea264735b3c16df435002a88.store",
+      "sha256": "355529021f9d280259ac14847c780fe2803682d270712df7b13fae45cf9b35f1"
+    },
+    {
+      "bytes": 998,
+      "path": "package-input/b9e98837ea264735b3c16df435002a88.term",
+      "sha256": "4cf47d902abe1f31268028473b2aa0a380bd2350c5c1e27664358e1bc7800063"
+    },
+    {
+      "bytes": 3131,
+      "path": "package-input/meta.json",
+      "sha256": "46950222637a44deed5ebdae3dccdfb5b8571e5a314330666989b946b4a1d5e7"
+    },
+    {
+      "bytes": 966,
+      "path": "package-input/zayit-index-metadata.json",
+      "sha256": "b0b43774029efe6d6da70b6837b2a85f7d4bbc6c096b0fb472b0a35736665a53"
+    },
+    {
+      "bytes": 0,
+      "path": "schema3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 26,
+      "path": "schema3.stdout",
+      "sha256": "ee35d423904204218e27a9002e35ad1decfc5889ccb725895790df586a6c3ff3"
+    },
+    {
+      "bytes": 0,
+      "path": "schema4.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 182,
+      "path": "schema4.stdout",
+      "sha256": "005c001e1532d5afea5b22f1b7664776b6457cd479edbe8397d3109527ae06be"
+    },
+    {
+      "bytes": 0,
+      "path": "string_schema3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 145,
+      "path": "string_schema3.stdout",
+      "sha256": "9ec02e3e04a7f339bcb2395ebcc5104eb4ab722040862462e068be3f61b153e5"
+    },
+    {
+      "path": "variants/actual_old_schema2/lexical.db",
+      "symlink_target": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/lexical-v0.4.1/lexical.db"
+    },
+    {
+      "path": "variants/actual_old_schema2/seforim.db",
+      "symlink_target": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/actual-v42-two-rows.db"
+    },
+    {
+      "bytes": 258,
+      "path": "variants/actual_old_schema2/zayit-search-index/.managed.json",
+      "sha256": "85ea629e0614c2260b82b85458121f6a4fd40ad033c272ab03568a1a0ffcd310"
+    },
+    {
+      "bytes": 0,
+      "path": "variants/actual_old_schema2/zayit-search-index/.tantivy-meta.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "variants/actual_old_schema2/zayit-search-index/.tantivy-writer.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 435,
+      "path": "variants/actual_old_schema2/zayit-search-index/7d2fb59dfb8649b08284aafb438d2262.fast",
+      "sha256": "01453a3614074887a5756ebbc9f979f536c9930fd5d68db6a6f77b2dca16c4ef"
+    },
+    {
+      "bytes": 219,
+      "path": "variants/actual_old_schema2/zayit-search-index/7d2fb59dfb8649b08284aafb438d2262.fieldnorm",
+      "sha256": "ae50c16d2050fa72ba12a9262483e75876739a7ab13f52eb5a591c2463f1de20"
+    },
+    {
+      "bytes": 451,
+      "path": "variants/actual_old_schema2/zayit-search-index/7d2fb59dfb8649b08284aafb438d2262.idx",
+      "sha256": "6682efb744764ad207d5ab1efd5f966f0590b3674918f6592e9c46158496e978"
+    },
+    {
+      "bytes": 348,
+      "path": "variants/actual_old_schema2/zayit-search-index/7d2fb59dfb8649b08284aafb438d2262.pos",
+      "sha256": "5db4974917af704476f5bba8feb3177b338b000280fb25b8beeb967712abfacd"
+    },
+    {
+      "bytes": 363,
+      "path": "variants/actual_old_schema2/zayit-search-index/7d2fb59dfb8649b08284aafb438d2262.store",
+      "sha256": "c7db82193be0d91f1b4b1d3805339b0d5746d8441fc475af3569b92ccd6ce775"
+    },
+    {
+      "bytes": 2562,
+      "path": "variants/actual_old_schema2/zayit-search-index/7d2fb59dfb8649b08284aafb438d2262.term",
+      "sha256": "cacccf51ec3c800652b70df4f58d171916d2cb25244d81ed5c5851b3098e069e"
+    },
+    {
+      "bytes": 3016,
+      "path": "variants/actual_old_schema2/zayit-search-index/meta.json",
+      "sha256": "d95c02d7649c9de37d6f56a23469af322f8df680b5284849acaf8f440f0f0312"
+    },
+    {
+      "bytes": 965,
+      "path": "variants/actual_old_schema2/zayit-search-index/zayit-index-metadata.json",
+      "sha256": "eb415f01ac15199f69964d7190c477672e52b7d620d0cc1b94aa37cab65e6138"
+    },
+    {
+      "path": "variants/boolean_schema/lexical.db",
+      "symlink_target": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/lexical-v0.4.1/lexical.db"
+    },
+    {
+      "path": "variants/boolean_schema/seforim.db",
+      "symlink_target": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/actual-v42-two-rows.db"
+    },
+    {
+      "bytes": 502,
+      "path": "variants/boolean_schema/zayit-search-index/.managed.json",
+      "sha256": "7e5713f7c2a2906b76533fd96c230cf7a89a3195aab7338e60db471d399562d7"
+    },
+    {
+      "bytes": 0,
+      "path": "variants/boolean_schema/zayit-search-index/.tantivy-meta.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "variants/boolean_schema/zayit-search-index/.tantivy-writer.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 434,
+      "path": "variants/boolean_schema/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.fast",
+      "sha256": "db8410b2ba8bbf1f35b9f6284ca971f139cc68ed1232873a8055a8b3c8daa065"
+    },
+    {
+      "bytes": 206,
+      "path": "variants/boolean_schema/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.fieldnorm",
+      "sha256": "acd62cc8aa392a21b3f491f6fb0177742b8633071412af420e865ec169cc3d84"
+    },
+    {
+      "bytes": 439,
+      "path": "variants/boolean_schema/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.idx",
+      "sha256": "a15fc9e0c9d04811ab1797672e94a90cfc9b2a406bf8c963a717985fbe157f0a"
+    },
+    {
+      "bytes": 342,
+      "path": "variants/boolean_schema/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.pos",
+      "sha256": "6e46bba95525329401867297796c5f2451735f267b7ce4d3d0e1291b1f95df27"
+    },
+    {
+      "bytes": 347,
+      "path": "variants/boolean_schema/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.store",
+      "sha256": "1846d1d43568984c753d6a12f2ea229e00959d2308484a94706ff353841312ff"
+    },
+    {
+      "bytes": 2497,
+      "path": "variants/boolean_schema/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.term",
+      "sha256": "0b41d4c89791dbc659cd8b18e85a24fa568dfd26f22cbf67595c87394b3250fa"
+    },
+    {
+      "bytes": 370,
+      "path": "variants/boolean_schema/zayit-search-index/b9e98837ea264735b3c16df435002a88.fast",
+      "sha256": "f75f3452364f5161d3d6fdc2f1e61283ccd598d9c88045065e8fbfdff364d56b"
+    },
+    {
+      "bytes": 183,
+      "path": "variants/boolean_schema/zayit-search-index/b9e98837ea264735b3c16df435002a88.fieldnorm",
+      "sha256": "695cfd70ca51e65d41a2fdbf007cd7f9a19956965a1fd83c97a69a9de8a5c41f"
+    },
+    {
+      "bytes": 207,
+      "path": "variants/boolean_schema/zayit-search-index/b9e98837ea264735b3c16df435002a88.idx",
+      "sha256": "37a304ae73dd5f86eda0a51ed9d6bf09d63a2732006418dbe3419caac7aa863c"
+    },
+    {
+      "bytes": 145,
+      "path": "variants/boolean_schema/zayit-search-index/b9e98837ea264735b3c16df435002a88.pos",
+      "sha256": "ed32b8148299084c7ee638e4b4d56fb801aeed0cca7cb0f443015171f85cc44c"
+    },
+    {
+      "bytes": 217,
+      "path": "variants/boolean_schema/zayit-search-index/b9e98837ea264735b3c16df435002a88.store",
+      "sha256": "355529021f9d280259ac14847c780fe2803682d270712df7b13fae45cf9b35f1"
+    },
+    {
+      "bytes": 998,
+      "path": "variants/boolean_schema/zayit-search-index/b9e98837ea264735b3c16df435002a88.term",
+      "sha256": "4cf47d902abe1f31268028473b2aa0a380bd2350c5c1e27664358e1bc7800063"
+    },
+    {
+      "bytes": 3131,
+      "path": "variants/boolean_schema/zayit-search-index/meta.json",
+      "sha256": "46950222637a44deed5ebdae3dccdfb5b8571e5a314330666989b946b4a1d5e7"
+    },
+    {
+      "bytes": 923,
+      "path": "variants/boolean_schema/zayit-search-index/zayit-index-metadata.json",
+      "sha256": "fb4ea847088fa7706ffb18f47c70a9425ca0b0e8ca6ed1109e2d167dfae8560e"
+    },
+    {
+      "path": "variants/malformed_metadata/lexical.db",
+      "symlink_target": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/lexical-v0.4.1/lexical.db"
+    },
+    {
+      "path": "variants/malformed_metadata/seforim.db",
+      "symlink_target": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/actual-v42-two-rows.db"
+    },
+    {
+      "bytes": 502,
+      "path": "variants/malformed_metadata/zayit-search-index/.managed.json",
+      "sha256": "7e5713f7c2a2906b76533fd96c230cf7a89a3195aab7338e60db471d399562d7"
+    },
+    {
+      "bytes": 0,
+      "path": "variants/malformed_metadata/zayit-search-index/.tantivy-meta.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "variants/malformed_metadata/zayit-search-index/.tantivy-writer.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 434,
+      "path": "variants/malformed_metadata/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.fast",
+      "sha256": "db8410b2ba8bbf1f35b9f6284ca971f139cc68ed1232873a8055a8b3c8daa065"
+    },
+    {
+      "bytes": 206,
+      "path": "variants/malformed_metadata/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.fieldnorm",
+      "sha256": "acd62cc8aa392a21b3f491f6fb0177742b8633071412af420e865ec169cc3d84"
+    },
+    {
+      "bytes": 439,
+      "path": "variants/malformed_metadata/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.idx",
+      "sha256": "a15fc9e0c9d04811ab1797672e94a90cfc9b2a406bf8c963a717985fbe157f0a"
+    },
+    {
+      "bytes": 342,
+      "path": "variants/malformed_metadata/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.pos",
+      "sha256": "6e46bba95525329401867297796c5f2451735f267b7ce4d3d0e1291b1f95df27"
+    },
+    {
+      "bytes": 347,
+      "path": "variants/malformed_metadata/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.store",
+      "sha256": "1846d1d43568984c753d6a12f2ea229e00959d2308484a94706ff353841312ff"
+    },
+    {
+      "bytes": 2497,
+      "path": "variants/malformed_metadata/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.term",
+      "sha256": "0b41d4c89791dbc659cd8b18e85a24fa568dfd26f22cbf67595c87394b3250fa"
+    },
+    {
+      "bytes": 370,
+      "path": "variants/malformed_metadata/zayit-search-index/b9e98837ea264735b3c16df435002a88.fast",
+      "sha256": "f75f3452364f5161d3d6fdc2f1e61283ccd598d9c88045065e8fbfdff364d56b"
+    },
+    {
+      "bytes": 183,
+      "path": "variants/malformed_metadata/zayit-search-index/b9e98837ea264735b3c16df435002a88.fieldnorm",
+      "sha256": "695cfd70ca51e65d41a2fdbf007cd7f9a19956965a1fd83c97a69a9de8a5c41f"
+    },
+    {
+      "bytes": 207,
+      "path": "variants/malformed_metadata/zayit-search-index/b9e98837ea264735b3c16df435002a88.idx",
+      "sha256": "37a304ae73dd5f86eda0a51ed9d6bf09d63a2732006418dbe3419caac7aa863c"
+    },
+    {
+      "bytes": 145,
+      "path": "variants/malformed_metadata/zayit-search-index/b9e98837ea264735b3c16df435002a88.pos",
+      "sha256": "ed32b8148299084c7ee638e4b4d56fb801aeed0cca7cb0f443015171f85cc44c"
+    },
+    {
+      "bytes": 217,
+      "path": "variants/malformed_metadata/zayit-search-index/b9e98837ea264735b3c16df435002a88.store",
+      "sha256": "355529021f9d280259ac14847c780fe2803682d270712df7b13fae45cf9b35f1"
+    },
+    {
+      "bytes": 998,
+      "path": "variants/malformed_metadata/zayit-search-index/b9e98837ea264735b3c16df435002a88.term",
+      "sha256": "4cf47d902abe1f31268028473b2aa0a380bd2350c5c1e27664358e1bc7800063"
+    },
+    {
+      "bytes": 3131,
+      "path": "variants/malformed_metadata/zayit-search-index/meta.json",
+      "sha256": "46950222637a44deed5ebdae3dccdfb5b8571e5a314330666989b946b4a1d5e7"
+    },
+    {
+      "bytes": 11,
+      "path": "variants/malformed_metadata/zayit-search-index/zayit-index-metadata.json",
+      "sha256": "41776dc9d766480208ef22583a6e500732061c2c46ca31e243e48e31f39d6005"
+    },
+    {
+      "path": "variants/missing_metadata/lexical.db",
+      "symlink_target": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/lexical-v0.4.1/lexical.db"
+    },
+    {
+      "path": "variants/missing_metadata/seforim.db",
+      "symlink_target": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/actual-v42-two-rows.db"
+    },
+    {
+      "bytes": 502,
+      "path": "variants/missing_metadata/zayit-search-index/.managed.json",
+      "sha256": "7e5713f7c2a2906b76533fd96c230cf7a89a3195aab7338e60db471d399562d7"
+    },
+    {
+      "bytes": 0,
+      "path": "variants/missing_metadata/zayit-search-index/.tantivy-meta.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "variants/missing_metadata/zayit-search-index/.tantivy-writer.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 434,
+      "path": "variants/missing_metadata/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.fast",
+      "sha256": "db8410b2ba8bbf1f35b9f6284ca971f139cc68ed1232873a8055a8b3c8daa065"
+    },
+    {
+      "bytes": 206,
+      "path": "variants/missing_metadata/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.fieldnorm",
+      "sha256": "acd62cc8aa392a21b3f491f6fb0177742b8633071412af420e865ec169cc3d84"
+    },
+    {
+      "bytes": 439,
+      "path": "variants/missing_metadata/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.idx",
+      "sha256": "a15fc9e0c9d04811ab1797672e94a90cfc9b2a406bf8c963a717985fbe157f0a"
+    },
+    {
+      "bytes": 342,
+      "path": "variants/missing_metadata/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.pos",
+      "sha256": "6e46bba95525329401867297796c5f2451735f267b7ce4d3d0e1291b1f95df27"
+    },
+    {
+      "bytes": 347,
+      "path": "variants/missing_metadata/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.store",
+      "sha256": "1846d1d43568984c753d6a12f2ea229e00959d2308484a94706ff353841312ff"
+    },
+    {
+      "bytes": 2497,
+      "path": "variants/missing_metadata/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.term",
+      "sha256": "0b41d4c89791dbc659cd8b18e85a24fa568dfd26f22cbf67595c87394b3250fa"
+    },
+    {
+      "bytes": 370,
+      "path": "variants/missing_metadata/zayit-search-index/b9e98837ea264735b3c16df435002a88.fast",
+      "sha256": "f75f3452364f5161d3d6fdc2f1e61283ccd598d9c88045065e8fbfdff364d56b"
+    },
+    {
+      "bytes": 183,
+      "path": "variants/missing_metadata/zayit-search-index/b9e98837ea264735b3c16df435002a88.fieldnorm",
+      "sha256": "695cfd70ca51e65d41a2fdbf007cd7f9a19956965a1fd83c97a69a9de8a5c41f"
+    },
+    {
+      "bytes": 207,
+      "path": "variants/missing_metadata/zayit-search-index/b9e98837ea264735b3c16df435002a88.idx",
+      "sha256": "37a304ae73dd5f86eda0a51ed9d6bf09d63a2732006418dbe3419caac7aa863c"
+    },
+    {
+      "bytes": 145,
+      "path": "variants/missing_metadata/zayit-search-index/b9e98837ea264735b3c16df435002a88.pos",
+      "sha256": "ed32b8148299084c7ee638e4b4d56fb801aeed0cca7cb0f443015171f85cc44c"
+    },
+    {
+      "bytes": 217,
+      "path": "variants/missing_metadata/zayit-search-index/b9e98837ea264735b3c16df435002a88.store",
+      "sha256": "355529021f9d280259ac14847c780fe2803682d270712df7b13fae45cf9b35f1"
+    },
+    {
+      "bytes": 998,
+      "path": "variants/missing_metadata/zayit-search-index/b9e98837ea264735b3c16df435002a88.term",
+      "sha256": "4cf47d902abe1f31268028473b2aa0a380bd2350c5c1e27664358e1bc7800063"
+    },
+    {
+      "bytes": 3131,
+      "path": "variants/missing_metadata/zayit-search-index/meta.json",
+      "sha256": "46950222637a44deed5ebdae3dccdfb5b8571e5a314330666989b946b4a1d5e7"
+    },
+    {
+      "path": "variants/missing_schema/lexical.db",
+      "symlink_target": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/lexical-v0.4.1/lexical.db"
+    },
+    {
+      "path": "variants/missing_schema/seforim.db",
+      "symlink_target": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/actual-v42-two-rows.db"
+    },
+    {
+      "bytes": 502,
+      "path": "variants/missing_schema/zayit-search-index/.managed.json",
+      "sha256": "7e5713f7c2a2906b76533fd96c230cf7a89a3195aab7338e60db471d399562d7"
+    },
+    {
+      "bytes": 0,
+      "path": "variants/missing_schema/zayit-search-index/.tantivy-meta.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "variants/missing_schema/zayit-search-index/.tantivy-writer.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 434,
+      "path": "variants/missing_schema/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.fast",
+      "sha256": "db8410b2ba8bbf1f35b9f6284ca971f139cc68ed1232873a8055a8b3c8daa065"
+    },
+    {
+      "bytes": 206,
+      "path": "variants/missing_schema/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.fieldnorm",
+      "sha256": "acd62cc8aa392a21b3f491f6fb0177742b8633071412af420e865ec169cc3d84"
+    },
+    {
+      "bytes": 439,
+      "path": "variants/missing_schema/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.idx",
+      "sha256": "a15fc9e0c9d04811ab1797672e94a90cfc9b2a406bf8c963a717985fbe157f0a"
+    },
+    {
+      "bytes": 342,
+      "path": "variants/missing_schema/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.pos",
+      "sha256": "6e46bba95525329401867297796c5f2451735f267b7ce4d3d0e1291b1f95df27"
+    },
+    {
+      "bytes": 347,
+      "path": "variants/missing_schema/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.store",
+      "sha256": "1846d1d43568984c753d6a12f2ea229e00959d2308484a94706ff353841312ff"
+    },
+    {
+      "bytes": 2497,
+      "path": "variants/missing_schema/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.term",
+      "sha256": "0b41d4c89791dbc659cd8b18e85a24fa568dfd26f22cbf67595c87394b3250fa"
+    },
+    {
+      "bytes": 370,
+      "path": "variants/missing_schema/zayit-search-index/b9e98837ea264735b3c16df435002a88.fast",
+      "sha256": "f75f3452364f5161d3d6fdc2f1e61283ccd598d9c88045065e8fbfdff364d56b"
+    },
+    {
+      "bytes": 183,
+      "path": "variants/missing_schema/zayit-search-index/b9e98837ea264735b3c16df435002a88.fieldnorm",
+      "sha256": "695cfd70ca51e65d41a2fdbf007cd7f9a19956965a1fd83c97a69a9de8a5c41f"
+    },
+    {
+      "bytes": 207,
+      "path": "variants/missing_schema/zayit-search-index/b9e98837ea264735b3c16df435002a88.idx",
+      "sha256": "37a304ae73dd5f86eda0a51ed9d6bf09d63a2732006418dbe3419caac7aa863c"
+    },
+    {
+      "bytes": 145,
+      "path": "variants/missing_schema/zayit-search-index/b9e98837ea264735b3c16df435002a88.pos",
+      "sha256": "ed32b8148299084c7ee638e4b4d56fb801aeed0cca7cb0f443015171f85cc44c"
+    },
+    {
+      "bytes": 217,
+      "path": "variants/missing_schema/zayit-search-index/b9e98837ea264735b3c16df435002a88.store",
+      "sha256": "355529021f9d280259ac14847c780fe2803682d270712df7b13fae45cf9b35f1"
+    },
+    {
+      "bytes": 998,
+      "path": "variants/missing_schema/zayit-search-index/b9e98837ea264735b3c16df435002a88.term",
+      "sha256": "4cf47d902abe1f31268028473b2aa0a380bd2350c5c1e27664358e1bc7800063"
+    },
+    {
+      "bytes": 3131,
+      "path": "variants/missing_schema/zayit-search-index/meta.json",
+      "sha256": "46950222637a44deed5ebdae3dccdfb5b8571e5a314330666989b946b4a1d5e7"
+    },
+    {
+      "bytes": 2,
+      "path": "variants/missing_schema/zayit-search-index/zayit-index-metadata.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "path": "variants/schema3/lexical.db",
+      "symlink_target": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/lexical-v0.4.1/lexical.db"
+    },
+    {
+      "path": "variants/schema3/seforim.db",
+      "symlink_target": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/actual-v42-two-rows.db"
+    },
+    {
+      "bytes": 502,
+      "path": "variants/schema3/zayit-search-index/.managed.json",
+      "sha256": "7e5713f7c2a2906b76533fd96c230cf7a89a3195aab7338e60db471d399562d7"
+    },
+    {
+      "bytes": 0,
+      "path": "variants/schema3/zayit-search-index/.tantivy-meta.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "variants/schema3/zayit-search-index/.tantivy-writer.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 434,
+      "path": "variants/schema3/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.fast",
+      "sha256": "db8410b2ba8bbf1f35b9f6284ca971f139cc68ed1232873a8055a8b3c8daa065"
+    },
+    {
+      "bytes": 206,
+      "path": "variants/schema3/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.fieldnorm",
+      "sha256": "acd62cc8aa392a21b3f491f6fb0177742b8633071412af420e865ec169cc3d84"
+    },
+    {
+      "bytes": 439,
+      "path": "variants/schema3/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.idx",
+      "sha256": "a15fc9e0c9d04811ab1797672e94a90cfc9b2a406bf8c963a717985fbe157f0a"
+    },
+    {
+      "bytes": 342,
+      "path": "variants/schema3/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.pos",
+      "sha256": "6e46bba95525329401867297796c5f2451735f267b7ce4d3d0e1291b1f95df27"
+    },
+    {
+      "bytes": 347,
+      "path": "variants/schema3/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.store",
+      "sha256": "1846d1d43568984c753d6a12f2ea229e00959d2308484a94706ff353841312ff"
+    },
+    {
+      "bytes": 2497,
+      "path": "variants/schema3/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.term",
+      "sha256": "0b41d4c89791dbc659cd8b18e85a24fa568dfd26f22cbf67595c87394b3250fa"
+    },
+    {
+      "bytes": 370,
+      "path": "variants/schema3/zayit-search-index/b9e98837ea264735b3c16df435002a88.fast",
+      "sha256": "f75f3452364f5161d3d6fdc2f1e61283ccd598d9c88045065e8fbfdff364d56b"
+    },
+    {
+      "bytes": 183,
+      "path": "variants/schema3/zayit-search-index/b9e98837ea264735b3c16df435002a88.fieldnorm",
+      "sha256": "695cfd70ca51e65d41a2fdbf007cd7f9a19956965a1fd83c97a69a9de8a5c41f"
+    },
+    {
+      "bytes": 207,
+      "path": "variants/schema3/zayit-search-index/b9e98837ea264735b3c16df435002a88.idx",
+      "sha256": "37a304ae73dd5f86eda0a51ed9d6bf09d63a2732006418dbe3419caac7aa863c"
+    },
+    {
+      "bytes": 145,
+      "path": "variants/schema3/zayit-search-index/b9e98837ea264735b3c16df435002a88.pos",
+      "sha256": "ed32b8148299084c7ee638e4b4d56fb801aeed0cca7cb0f443015171f85cc44c"
+    },
+    {
+      "bytes": 217,
+      "path": "variants/schema3/zayit-search-index/b9e98837ea264735b3c16df435002a88.store",
+      "sha256": "355529021f9d280259ac14847c780fe2803682d270712df7b13fae45cf9b35f1"
+    },
+    {
+      "bytes": 998,
+      "path": "variants/schema3/zayit-search-index/b9e98837ea264735b3c16df435002a88.term",
+      "sha256": "4cf47d902abe1f31268028473b2aa0a380bd2350c5c1e27664358e1bc7800063"
+    },
+    {
+      "bytes": 3131,
+      "path": "variants/schema3/zayit-search-index/meta.json",
+      "sha256": "46950222637a44deed5ebdae3dccdfb5b8571e5a314330666989b946b4a1d5e7"
+    },
+    {
+      "bytes": 966,
+      "path": "variants/schema3/zayit-search-index/zayit-index-metadata.json",
+      "sha256": "b0b43774029efe6d6da70b6837b2a85f7d4bbc6c096b0fb472b0a35736665a53"
+    },
+    {
+      "path": "variants/schema4/lexical.db",
+      "symlink_target": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/lexical-v0.4.1/lexical.db"
+    },
+    {
+      "path": "variants/schema4/seforim.db",
+      "symlink_target": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/actual-v42-two-rows.db"
+    },
+    {
+      "bytes": 502,
+      "path": "variants/schema4/zayit-search-index/.managed.json",
+      "sha256": "7e5713f7c2a2906b76533fd96c230cf7a89a3195aab7338e60db471d399562d7"
+    },
+    {
+      "bytes": 0,
+      "path": "variants/schema4/zayit-search-index/.tantivy-meta.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "variants/schema4/zayit-search-index/.tantivy-writer.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 434,
+      "path": "variants/schema4/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.fast",
+      "sha256": "db8410b2ba8bbf1f35b9f6284ca971f139cc68ed1232873a8055a8b3c8daa065"
+    },
+    {
+      "bytes": 206,
+      "path": "variants/schema4/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.fieldnorm",
+      "sha256": "acd62cc8aa392a21b3f491f6fb0177742b8633071412af420e865ec169cc3d84"
+    },
+    {
+      "bytes": 439,
+      "path": "variants/schema4/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.idx",
+      "sha256": "a15fc9e0c9d04811ab1797672e94a90cfc9b2a406bf8c963a717985fbe157f0a"
+    },
+    {
+      "bytes": 342,
+      "path": "variants/schema4/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.pos",
+      "sha256": "6e46bba95525329401867297796c5f2451735f267b7ce4d3d0e1291b1f95df27"
+    },
+    {
+      "bytes": 347,
+      "path": "variants/schema4/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.store",
+      "sha256": "1846d1d43568984c753d6a12f2ea229e00959d2308484a94706ff353841312ff"
+    },
+    {
+      "bytes": 2497,
+      "path": "variants/schema4/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.term",
+      "sha256": "0b41d4c89791dbc659cd8b18e85a24fa568dfd26f22cbf67595c87394b3250fa"
+    },
+    {
+      "bytes": 370,
+      "path": "variants/schema4/zayit-search-index/b9e98837ea264735b3c16df435002a88.fast",
+      "sha256": "f75f3452364f5161d3d6fdc2f1e61283ccd598d9c88045065e8fbfdff364d56b"
+    },
+    {
+      "bytes": 183,
+      "path": "variants/schema4/zayit-search-index/b9e98837ea264735b3c16df435002a88.fieldnorm",
+      "sha256": "695cfd70ca51e65d41a2fdbf007cd7f9a19956965a1fd83c97a69a9de8a5c41f"
+    },
+    {
+      "bytes": 207,
+      "path": "variants/schema4/zayit-search-index/b9e98837ea264735b3c16df435002a88.idx",
+      "sha256": "37a304ae73dd5f86eda0a51ed9d6bf09d63a2732006418dbe3419caac7aa863c"
+    },
+    {
+      "bytes": 145,
+      "path": "variants/schema4/zayit-search-index/b9e98837ea264735b3c16df435002a88.pos",
+      "sha256": "ed32b8148299084c7ee638e4b4d56fb801aeed0cca7cb0f443015171f85cc44c"
+    },
+    {
+      "bytes": 217,
+      "path": "variants/schema4/zayit-search-index/b9e98837ea264735b3c16df435002a88.store",
+      "sha256": "355529021f9d280259ac14847c780fe2803682d270712df7b13fae45cf9b35f1"
+    },
+    {
+      "bytes": 998,
+      "path": "variants/schema4/zayit-search-index/b9e98837ea264735b3c16df435002a88.term",
+      "sha256": "4cf47d902abe1f31268028473b2aa0a380bd2350c5c1e27664358e1bc7800063"
+    },
+    {
+      "bytes": 3131,
+      "path": "variants/schema4/zayit-search-index/meta.json",
+      "sha256": "46950222637a44deed5ebdae3dccdfb5b8571e5a314330666989b946b4a1d5e7"
+    },
+    {
+      "bytes": 920,
+      "path": "variants/schema4/zayit-search-index/zayit-index-metadata.json",
+      "sha256": "5e33d1dcd685dfee572055bc611e5a7875a896cf577d6c7d88a50d1da34f14c0"
+    },
+    {
+      "path": "variants/string_schema3/lexical.db",
+      "symlink_target": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/lexical-v0.4.1/lexical.db"
+    },
+    {
+      "path": "variants/string_schema3/seforim.db",
+      "symlink_target": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/actual-v42-two-rows.db"
+    },
+    {
+      "bytes": 502,
+      "path": "variants/string_schema3/zayit-search-index/.managed.json",
+      "sha256": "7e5713f7c2a2906b76533fd96c230cf7a89a3195aab7338e60db471d399562d7"
+    },
+    {
+      "bytes": 0,
+      "path": "variants/string_schema3/zayit-search-index/.tantivy-meta.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "variants/string_schema3/zayit-search-index/.tantivy-writer.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 434,
+      "path": "variants/string_schema3/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.fast",
+      "sha256": "db8410b2ba8bbf1f35b9f6284ca971f139cc68ed1232873a8055a8b3c8daa065"
+    },
+    {
+      "bytes": 206,
+      "path": "variants/string_schema3/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.fieldnorm",
+      "sha256": "acd62cc8aa392a21b3f491f6fb0177742b8633071412af420e865ec169cc3d84"
+    },
+    {
+      "bytes": 439,
+      "path": "variants/string_schema3/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.idx",
+      "sha256": "a15fc9e0c9d04811ab1797672e94a90cfc9b2a406bf8c963a717985fbe157f0a"
+    },
+    {
+      "bytes": 342,
+      "path": "variants/string_schema3/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.pos",
+      "sha256": "6e46bba95525329401867297796c5f2451735f267b7ce4d3d0e1291b1f95df27"
+    },
+    {
+      "bytes": 347,
+      "path": "variants/string_schema3/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.store",
+      "sha256": "1846d1d43568984c753d6a12f2ea229e00959d2308484a94706ff353841312ff"
+    },
+    {
+      "bytes": 2497,
+      "path": "variants/string_schema3/zayit-search-index/b34b51f82beb47f9bf5b34d6fae77d2a.term",
+      "sha256": "0b41d4c89791dbc659cd8b18e85a24fa568dfd26f22cbf67595c87394b3250fa"
+    },
+    {
+      "bytes": 370,
+      "path": "variants/string_schema3/zayit-search-index/b9e98837ea264735b3c16df435002a88.fast",
+      "sha256": "f75f3452364f5161d3d6fdc2f1e61283ccd598d9c88045065e8fbfdff364d56b"
+    },
+    {
+      "bytes": 183,
+      "path": "variants/string_schema3/zayit-search-index/b9e98837ea264735b3c16df435002a88.fieldnorm",
+      "sha256": "695cfd70ca51e65d41a2fdbf007cd7f9a19956965a1fd83c97a69a9de8a5c41f"
+    },
+    {
+      "bytes": 207,
+      "path": "variants/string_schema3/zayit-search-index/b9e98837ea264735b3c16df435002a88.idx",
+      "sha256": "37a304ae73dd5f86eda0a51ed9d6bf09d63a2732006418dbe3419caac7aa863c"
+    },
+    {
+      "bytes": 145,
+      "path": "variants/string_schema3/zayit-search-index/b9e98837ea264735b3c16df435002a88.pos",
+      "sha256": "ed32b8148299084c7ee638e4b4d56fb801aeed0cca7cb0f443015171f85cc44c"
+    },
+    {
+      "bytes": 217,
+      "path": "variants/string_schema3/zayit-search-index/b9e98837ea264735b3c16df435002a88.store",
+      "sha256": "355529021f9d280259ac14847c780fe2803682d270712df7b13fae45cf9b35f1"
+    },
+    {
+      "bytes": 998,
+      "path": "variants/string_schema3/zayit-search-index/b9e98837ea264735b3c16df435002a88.term",
+      "sha256": "4cf47d902abe1f31268028473b2aa0a380bd2350c5c1e27664358e1bc7800063"
+    },
+    {
+      "bytes": 3131,
+      "path": "variants/string_schema3/zayit-search-index/meta.json",
+      "sha256": "46950222637a44deed5ebdae3dccdfb5b8571e5a314330666989b946b4a1d5e7"
+    },
+    {
+      "bytes": 922,
+      "path": "variants/string_schema3/zayit-search-index/zayit-index-metadata.json",
+      "sha256": "8ee8dc14ba5efb3a8af8100d7bdd469075a05ee61f976439b9d819226fdc7c90"
+    }
+  ],
+  "remaining": [
+    "Corrected full-v42 producer/index and distribution package",
+    "Original current-source managed corpus transaction/installation gate",
+    "Apple compilation, application state/scene/cache behavior and native error localization",
+    "Full UI, actual OS windows, VoiceOver and physical devices"
+  ],
+  "result": {
+    "bytes": 10841,
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/RESULT.json",
+    "sha256": "a4b117bc21526395fc5d855904768e17c471a7262c1b7d3d4537076df5231e57"
+  },
+  "reused_source_qualification": {
+    "exact_prior_subset_bytes_and_record_bytes": true,
+    "new_sql_reads_or_decodes": 0,
+    "prior_review": {
+      "bytes": 39099,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/qa/docs/hq-qa/20261210-group-b/ZAYIT-REAL-SOURCE-UNICODE-INDEPENDENT-REVIEW.json",
+      "sha256": "90028a486652e4ac5bac6e894e6183b12a68bb26544bd42d3afe20edcf7af353"
+    },
+    "raw_source_records": {
+      "bytes": 951,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/REAL_SOURCE_ROWS.json",
+      "sha256": "48283ad1c47e62a0c89f579962e1ea12e8f6e20479fe8978a391af3c36b7a586"
+    },
+    "subset": {
+      "bytes": 2580480,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-unicode/schema3-admission-01/actual-v42-two-rows.db",
+      "sha256": "9f017e5784c47abcd703cf6e97a795146724fe1a19191252b00f6accf6995c28"
+    }
+  },
+  "reviewed_at_utc": "2026-12-10T17:57:01.809320+00:00",
+  "reviewer": "/root/performance_native_qa",
+  "rust_inputs": [
+    {
+      "bytes": 38948,
+      "path": "Vendor/ZayitSearchPort/Rust/Cargo.lock",
+      "sha256": "efb295fc7b6cea8189c7ef35c6a51bb51d3284cc5378eb1f709334a85085a234"
+    },
+    {
+      "bytes": 645,
+      "path": "Vendor/ZayitSearchPort/Rust/Cargo.toml",
+      "sha256": "f36ea6c4dffba0f8aed23afd4cba62890e858f1df2a2a3a13807be17baf8eb8b"
+    },
+    {
+      "bytes": 423,
+      "path": "Vendor/ZayitSearchPort/Rust/include/maktabah_zayit_search.h",
+      "sha256": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba"
+    },
+    {
+      "bytes": 21879,
+      "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs",
+      "sha256": "35fce38f110c72d099d49b04ae873b4a61c5c3110fd236a8e039caa8fb618213"
+    },
+    {
+      "bytes": 1142,
+      "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_query.rs",
+      "sha256": "a8bd76bae685a455e4b99bf7e3dbb078e2b1967ee0f6b21e0ab3dddd712c1d41"
+    },
+    {
+      "bytes": 13937,
+      "path": "Vendor/ZayitSearchPort/Rust/src/engine.rs",
+      "sha256": "675c1be206cb8dd3da5fee8b887464b8a7b85b4a995bd306288381c432f6595e"
+    },
+    {
+      "bytes": 2487,
+      "path": "Vendor/ZayitSearchPort/Rust/src/ffi.rs",
+      "sha256": "3de2ce452c58194f4071b5e8eb02ec1736fdf42bf715dbb186ed33168cdd64b9"
+    },
+    {
+      "bytes": 5002,
+      "path": "Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs",
+      "sha256": "81159f73dad199b4f6d88f3458f24b597c0fa32dbc9e84a6bb47857a9ee9e2fb"
+    },
+    {
+      "bytes": 1683,
+      "path": "Vendor/ZayitSearchPort/Rust/src/index_schema.rs",
+      "sha256": "390cf66a71fda8f63433bf21cfab9dbb3f7ad484d3f987ea0a39dfdb9c9d1e8f"
+    },
+    {
+      "bytes": 280,
+      "path": "Vendor/ZayitSearchPort/Rust/src/lib.rs",
+      "sha256": "5d13b205de888ea0e90f85133d93b0c1d2c9935152760aba56411a460c82d8b6"
+    },
+    {
+      "bytes": 5809,
+      "path": "Vendor/ZayitSearchPort/Rust/src/line_decoder.rs",
+      "sha256": "250e3646ba55f75a71f4696e65961ef8c90c80a1811edc04df7d08b8928dc8e6"
+    },
+    {
+      "bytes": 8401,
+      "path": "Vendor/ZayitSearchPort/Rust/src/magic_dictionary_index.rs",
+      "sha256": "ef6b9f78f3cc8585e2a04a57ea84227af6a95c02973b7cf002018fa698bede54"
+    },
+    {
+      "bytes": 1440,
+      "path": "Vendor/ZayitSearchPort/Rust/src/models.rs",
+      "sha256": "ddac2129bfdac1f060cf1893bfc6d99bdc753c9acf2e692512b1ed7ff524bd2c"
+    },
+    {
+      "bytes": 2354,
+      "path": "Vendor/ZayitSearchPort/Rust/src/query_builder.rs",
+      "sha256": "a313626a7c834f0b6f6d8b4bfa2cd1879bae73ce6c282060baf3fdcc0cec9e9d"
+    },
+    {
+      "bytes": 2132,
+      "path": "Vendor/ZayitSearchPort/Rust/src/search_query_parser.rs",
+      "sha256": "16531aa3e98c6d1ff1651e82b04f6cb7b0e81db332da8de5798a1852198c9a8b"
+    },
+    {
+      "bytes": 6100,
+      "path": "Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs",
+      "sha256": "e35de99babc49edb6f042c8e71df3c6992182e0b49b249a4df5f5f2d9fa1afd8"
+    },
+    {
+      "bytes": 20090,
+      "path": "Vendor/ZayitSearchPort/Rust/tests/fixture_index_search.rs",
+      "sha256": "eccd28a2b1795578258813d2e745d31648047a556576de8cae845adaf365d851"
+    },
+    {
+      "bytes": 4898,
+      "path": "Vendor/ZayitSearchPort/Rust/tests/line_decoder_tests.rs",
+      "sha256": "982b2a35b89b04261467bd8d187acd48ae201f037a3a9861d7399bad65fdb06c"
+    }
+  ],
+  "schema": "otz.independent.schema3-admission-review/1",
+  "source": "33f6f451455accd433ee4210a90254da5738fac3",
+  "source_only_paths": [
+    "Distribution service uses the version3 manifest constant at original discovery/compatibility/publication gates; this execution compiles the complete manifest declaration, not the entire service.",
+    "Session configuration stamp includes version3; actual ready-model cache invalidation and full application lifecycle are source-reviewed, not executed by these controls."
+  ],
+  "status": "PASS_ORIGINAL_SCHEMA3_COMPONENT_AND_ISOLATED_PACKAGE_WITH_FULL_CORPUS_AND_APP_GATES_OPEN",
+  "swift_compiler_original_receipt": {
+    "path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swiftc",
+    "sha256": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e",
+    "version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n"
+  },
+  "variant_results": [
+    {
+      "all_non_metadata_payloads_match_control": true,
+      "expected_allowed": true,
+      "native_exit": 0,
+      "original_error_or_admission": "original native factory admitted schema3",
+      "swift_managed_allowed": true,
+      "swift_manual_allowed": true,
+      "variant": "schema3"
+    },
+    {
+      "all_non_metadata_payloads_match_control": true,
+      "expected_allowed": false,
+      "native_exit": 3,
+      "original_error_or_admission": "invalid Zayit data folder: missing=[], errors=[\"Zayit index schema 2 is incompatible with required schema 3; install an updated search package\"]",
+      "swift_managed_allowed": false,
+      "swift_manual_allowed": false,
+      "variant": "actual_old_schema2"
+    },
+    {
+      "all_non_metadata_payloads_match_control": true,
+      "expected_allowed": false,
+      "native_exit": 3,
+      "original_error_or_admission": "invalid Zayit data folder: missing=[], errors=[\"zayit-index-metadata.json is missing; rebuild the prebuilt index\"]",
+      "swift_managed_allowed": false,
+      "swift_manual_allowed": false,
+      "variant": "missing_metadata"
+    },
+    {
+      "all_non_metadata_payloads_match_control": true,
+      "expected_allowed": false,
+      "native_exit": 3,
+      "original_error_or_admission": "invalid Zayit data folder: missing=[], errors=[\"invalid Zayit index metadata: decode Zayit index metadata\"]",
+      "swift_managed_allowed": false,
+      "swift_manual_allowed": false,
+      "variant": "malformed_metadata"
+    },
+    {
+      "all_non_metadata_payloads_match_control": true,
+      "expected_allowed": false,
+      "native_exit": 3,
+      "original_error_or_admission": "invalid Zayit data folder: missing=[], errors=[\"invalid Zayit index metadata: decode Zayit index metadata\"]",
+      "swift_managed_allowed": false,
+      "swift_manual_allowed": false,
+      "variant": "missing_schema"
+    },
+    {
+      "all_non_metadata_payloads_match_control": true,
+      "expected_allowed": false,
+      "native_exit": 3,
+      "original_error_or_admission": "invalid Zayit data folder: missing=[], errors=[\"Zayit index schema 4 is incompatible with required schema 3; install an updated search package\"]",
+      "swift_managed_allowed": false,
+      "swift_manual_allowed": false,
+      "variant": "schema4"
+    },
+    {
+      "all_non_metadata_payloads_match_control": true,
+      "expected_allowed": false,
+      "native_exit": 3,
+      "original_error_or_admission": "invalid Zayit data folder: missing=[], errors=[\"invalid Zayit index metadata: decode Zayit index metadata\"]",
+      "swift_managed_allowed": false,
+      "swift_manual_allowed": false,
+      "variant": "string_schema3"
+    },
+    {
+      "all_non_metadata_payloads_match_control": true,
+      "expected_allowed": false,
+      "native_exit": 3,
+      "original_error_or_admission": "invalid Zayit data folder: missing=[], errors=[\"invalid Zayit index metadata: decode Zayit index metadata\"]",
+      "swift_managed_allowed": false,
+      "swift_manual_allowed": false,
+      "variant": "boolean_schema"
+    }
+  ]
+}
