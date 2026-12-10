@@ -1,0 +1,65 @@
+{
+  "at": "2026-12-10T16:48:08.189435+00:00",
+  "base": "7ae0460850744de668104ce1116e38974fd490d3",
+  "catalogue": {
+    "all_existing_values_unchanged": true,
+    "bytes": 432218,
+    "exact_original_catalogue_bytes_recovered_by_insertion_inverse": true,
+    "existing_entries": 819,
+    "new_keys": [
+      "Enter words and press Search.",
+      "Recent Searches",
+      "Search Book Text"
+    ],
+    "path": "Source/Localizable.xcstrings",
+    "reused_unchanged_keys": [
+      "Delete",
+      "Clear All"
+    ],
+    "sha256": "64d5197f4ff0f67b52d70c9ae61c4fd82c0700b32e68c5d88abb2ff86d09ad81",
+    "total_entries": 822
+  },
+  "changed_product_paths": [
+    "Source/ChavrusaText/Search/UI/GlobalSearchHistoryContent.swift",
+    "Source/Localizable.xcstrings"
+  ],
+  "copy_precision": "Corrected Search Book Text retains exact original Hebrew full-text meaning; generic intermediate Search Books is not final",
+  "limitations": [
+    "Source/catalogue review only; no native rendering, live locale switch, VoiceOver or size measurement executed",
+    "Original iPad/iPhone HE/EN RTL/LTR Light/Dark Dynamic Type/multiwindow gates remain open",
+    "The two reused existing catalogue translations remain their previous exact values; original action semantics unchanged",
+    "No broader history/global search/UI task closure inferred"
+  ],
+  "locale_flow": "UIViewRepresentable reads environment locale; resource locale is set explicitly; same label text set in makeUIView and updateUIView",
+  "new_compiles": 0,
+  "new_tests": 0,
+  "original_native_heading_preserved": [
+    "same UILabel construction and identity",
+    "original preferred headline font and Dynamic Type adjustment",
+    "original accessibility identifier and behavior",
+    "original sizeThatFits and layout code"
+  ],
+  "original_product_patch": {
+    "decoded_patch": {
+      "bytes": 6198,
+      "sha256": "9a880a79a550c3e3721af673d81a46fbab33f1ead2aa6184db874333325c7611"
+    },
+    "path": "docs/hq-integration/20261210-history-localization/PRODUCT-DIFF.json",
+    "public_encoding_preserves_exact_diff": true
+  },
+  "product_source": {
+    "bytes": 3752,
+    "path": "Source/ChavrusaText/Search/UI/GlobalSearchHistoryContent.swift",
+    "sha256": "64d27d83e8ccd0b52a49489c141b7b25c5260910e2040132ffa5dd9c514cc6ff"
+  },
+  "reviewed_commit": "3ef8ec51f2bdd2770b5c3f27b2ad570401354f8d",
+  "schema": 1,
+  "source_validation_receipt": {
+    "bytes": 1499,
+    "path": "docs/hq-integration/20261210-history-localization/SOURCE-VALIDATION.json",
+    "sha256": "7da734aea11a4a7a85562b957735dc3f680799bd2791a7ebf0d5e8bf450a3f1e"
+  },
+  "status": "PASS_CORRECTED_SOURCE_AND_CATALOGUE_REVIEW_NATIVE_UI_NOT_RUN",
+  "superseded_intermediate": "301d3772ae6c58719cd6b92223899bf5de8374f5",
+  "whole_source_equals_explicit_localization_only_transform": true
+}

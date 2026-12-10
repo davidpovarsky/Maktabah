@@ -1,0 +1,582 @@
+{
+  "core_baseline_binding_note": "core-baseline-01 is a retained working-tree snapshot: cancellation intake and four added resolver controls already present on Git base c47. Its eight changes all equal final candidate. It is not an unchanged c47 source claim. True unchanged source comparison is head-only resolver-baseline-02 vs head-only candidate.",
+  "core_baseline_to_candidate_changed_source_files": [
+    "Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift"
+  ],
+  "custody": {
+    "all_payload_hash_size_mode_checks": true,
+    "encrypted_remote_roundtrip": "NOT_OBSERVED_IN_THIS_ACTION_REVIEW",
+    "manifest": {
+      "bytes": 109397,
+      "sha256": "d759ff54b9fe7f010d6b6bb04aca39eec93864aff29bae8bd94bad223431ec78"
+    },
+    "payload_files": 436,
+    "raw_archive": {
+      "bytes": 11181137,
+      "sha256": "23cba9b098aa9f598dd6caa82e3dd55c1ffe313c2374f617174c99e004395022"
+    },
+    "uncompressed_bytes": 45243346
+  },
+  "focused_core": [
+    {
+      "complete_inventory_files": 74,
+      "different_from_recorded_git_head": [
+        {
+          "bytes": 71468,
+          "equals_final_candidate": true,
+          "path": "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift",
+          "sha256": "2e4d238ac73508a80b5bd50b053037649382507ec75ae6393f43defba8688fbb"
+        },
+        {
+          "bytes": 12099,
+          "equals_final_candidate": true,
+          "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift",
+          "sha256": "1c6bfc7b8e09404b126c42c3706bfef63543f7c168b7b8e0f3abb55e27bfafaf"
+        },
+        {
+          "bytes": 2440,
+          "equals_final_candidate": true,
+          "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift",
+          "sha256": "3e2ed2a88f00434f42980365300fbfdfe5f9d03eba22b45827ea422e95e9cd64"
+        },
+        {
+          "bytes": 84139,
+          "equals_final_candidate": true,
+          "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+          "sha256": "1b05ac72fef59d3d5bbea437af65fe3652c11df50402ed45e5d3d5feb153ebf9"
+        },
+        {
+          "bytes": 2129,
+          "equals_final_candidate": true,
+          "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift",
+          "sha256": "260bc2c3449a6a1a84be711a2d6a47e0219948da9c11818be26822bcfa0ae1db"
+        },
+        {
+          "bytes": 9826,
+          "equals_final_candidate": true,
+          "path": "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Contracts/WireSecurityTests.swift",
+          "sha256": "d24c68de5e2ee1e2733a6b83914ed4d3cf84a9f1fd96035b5d266c73394a8765"
+        },
+        {
+          "bytes": 6246,
+          "equals_final_candidate": true,
+          "path": "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageCancellationTests.swift",
+          "sha256": "e5b87431294e9a2624b5c60ddd70df1aee7ced77f349fbe48d0487ec7ba7f4ae"
+        },
+        {
+          "bytes": 32394,
+          "equals_final_candidate": true,
+          "path": "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift",
+          "sha256": "cd3be925df22046428673b53b2782d4d0f9797a9865231cb6eeaebe9be142523"
+        }
+      ],
+      "failed_cases": [
+        "BackendSemanticsTests.testActualEmbeddedHandlerFixtures",
+        "CatalogActionResolverTests.testWholeOtzariaTitleAndAliasUseCanonicalSourceRoot",
+        "CatalogActionResolverTests.testWholeOtzariaTitleRetainsSourceExistenceAndEditionBudget",
+        "CatalogActionResolverTests.testWholeOtzariaTitleWithoutSourceRootNeverFabricatesLineZero",
+        "CatalogActionResolverTests.testWholeOtzariaTitlesRetainEditionAmbiguityAndRejectWrongSource"
+      ],
+      "fixture_setup_failure": "missing original external fixture due snapshot hierarchy",
+      "observed_xctest_log": {
+        "bytes": 19280,
+        "sha256": "c692ee6ed214e2fbe136e662f0dc08d00f6231be77840978230d5848ff85cdd0"
+      },
+      "passed": 47,
+      "receipt": {
+        "bytes": 83,
+        "sha256": "7be7feebcd1d5135a126f529bd972a3413b9b140f8eace35e72b9659deb64023"
+      },
+      "recorded_head": "c47a4611b652967ad4bf706e7076e770daea32cb",
+      "recorded_head_is_entire_actual_snapshot": false,
+      "run": "core-baseline-01",
+      "runner": {
+        "bytes": 2531,
+        "sha256": "f4e84046637a25895426adb33c9e1cd6782c422d0223d87599906696e5bb50d0"
+      },
+      "scope": "52 selected original Core XCTest cases; source ports. No current native manager/facade compile or installer execution.",
+      "xctest_cases": 52
+    },
+    {
+      "complete_inventory_files": 74,
+      "different_from_recorded_git_head": [],
+      "failed_cases": [],
+      "fixture_setup_failure": null,
+      "observed_xctest_log": {
+        "bytes": 14440,
+        "sha256": "385fba2c74fd3507618542f45c2d84573dcbb78cd662625ae5329aaa05af8b82"
+      },
+      "passed": 52,
+      "receipt": {
+        "bytes": 77,
+        "sha256": "b5af5db0d8b8adae83ddcde8be37b0d08d701edbd7bf99e28008807968117c3f"
+      },
+      "recorded_head": "7fa79ea96073556eece40e2cd9a588856cbeea23",
+      "recorded_head_is_entire_actual_snapshot": true,
+      "run": "core-candidate-01",
+      "runner": {
+        "bytes": 2945,
+        "sha256": "069dce132a9cb6d1cbf95c9673f0718b93fd6cd0265097d29980a0af36b94c96"
+      },
+      "scope": "52 selected original Core XCTest cases; source ports. No current native manager/facade compile or installer execution.",
+      "xctest_cases": 52
+    }
+  ],
+  "frozen_source": "08cbc8a8e31c04308b8497c384ca08d587b96a14",
+  "independent_sql_postvalidation": {
+    "catalog_rows": 8300,
+    "database": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/v42-20261206004418/seforim-schema7.db",
+    "digest_scope": "Original acquisition digest reused; no full database rehash.",
+    "identity_after": {
+      "ctime_ns": 1796915818170355049,
+      "device": 2049,
+      "inode": 7181519,
+      "mtime_ns": 1796915788962327114,
+      "size": 4623663104
+    },
+    "identity_before": {
+      "ctime_ns": 1796915818170355049,
+      "device": 2049,
+      "inode": 7181519,
+      "mtime_ns": 1796915788962327114,
+      "size": 4623663104
+    },
+    "mutation_observed": false,
+    "retained_observation_joins": [
+      {
+        "exact_raw_observations_verified": {
+          "catalog": 10,
+          "existence": 4,
+          "toc": 5
+        },
+        "observation_count": 19,
+        "run": "resolver-baseline-02"
+      },
+      {
+        "exact_raw_observations_verified": {
+          "catalog": 10,
+          "existence": 6,
+          "toc": 7
+        },
+        "observation_count": 23,
+        "run": "resolver-candidate-01"
+      }
+    ],
+    "root_and_first_chapter": [
+      [
+        "403309",
+        "כלי יקר על דברים",
+        "2302673",
+        "0"
+      ],
+      [
+        "403310",
+        "פרק א",
+        "2302675",
+        "2"
+      ]
+    ],
+    "scope": "One read of original catalog, one original work TOC, two exact source locators, plus schema observation; no ActionCore/resolver replay.",
+    "sidecars_after": [],
+    "sidecars_before": [],
+    "source_digest": "a4a5806e8812049072409442e0a6d9cad97e53036659bdd5ddbbaf02fe3059e9",
+    "sqlite_query_count": 5,
+    "toc_rows": 166
+  },
+  "initial_fixture_compile_failure": {
+    "build_log": {
+      "bytes": 7393,
+      "sha256": "1d24d7682e18b66c8285aab8e22d6a793e32e5490ef2e5d3af83b490d4cfd0cb"
+    },
+    "exact_fixture_correction": [
+      {
+        "added": "            let entries = rows.map { ActionSourceSectionEntry(\n                locator: .init(backend: .otzaria, workKey: work.workKey, position: .legacyLine(Int64($0.3))), title: $0.1) }\n",
+        "removed": "            let entries = rows.map { ActionSourceSectionEntry(title: $0.1,\n                locator: .init(backend: .otzaria, workKey: work.workKey, position: .legacyLine(Int64($0.3)))) }\n"
+      }
+    ],
+    "no_product_execution": true,
+    "result": {
+      "bytes": 470,
+      "sha256": "e2b55d2e7630237a8b2432743b3ff7f665af7ca2ba2b5fd17cae2f23689196e5"
+    }
+  },
+  "limits": [
+    "52 means the explicitly selected original Core XCTest cases, not the entire ActionCore test inventory.",
+    "Fixture ports provide app readiness, fixed generation42, and read-only real SQLite catalog/TOC source transport. No complete live app backend lifecycle execution.",
+    "Integration/facade files in source inventories are preserved inputs, not a claim that Linux Core package compiled the Apple app integration.",
+    "No actual foreground Apple scene, package downloader/installer cancellation, physical device, native UI, full product acceptance, or PRO03 Hanlin/MCP exposure credit.",
+    "No tests, engine queries, new builds, installer copies, or Quality Lab replays were performed by this review."
+  ],
+  "manager_compatible_intake": {
+    "all_six_original_change_blocks_exact": true,
+    "all_three_current_child_cancellation_handlers_retained_verbatim": true,
+    "current_native_installer_execution": "NOT_RUN",
+    "scope": "Source-only compatible original intake plus Core port execution. Facade cancels captured original UUID-bound Task after original authorization; current full Darwin/app/scene wiring not executed."
+  },
+  "original_evidence": {
+    "bytes": 3659,
+    "sha256": "4881aab8d7281d1b6c06bc7f16d9230d20722343d83b2da6c85854ddc5e2b2ed"
+  },
+  "original_resolver_executions": [
+    {
+      "binary": {
+        "bytes": 4950640,
+        "sha256": "5471968e9f42ec77f0065461a531311afe654a4881951e73bddb60c0462f7edf"
+      },
+      "build_exit": 0,
+      "cases": [
+        {
+          "expected": "book:3478",
+          "name": "exact_current_canonical_work",
+          "observed": "unique(OtzariaActionCore.ActionWorkRef(backend: OtzariaActionCore.ActionBackendID.otzaria, workKey: \"book:3478\", catalogRevision: nil))",
+          "passed": true
+        },
+        {
+          "expected": "book:3478|0",
+          "name": "whole_canonical_title",
+          "observed": "not_found",
+          "passed": false
+        },
+        {
+          "expected": "book:3478|0",
+          "name": "whole_title_whitespace",
+          "observed": "not_found",
+          "passed": false
+        },
+        {
+          "expected": "book:3478|2",
+          "name": "whole_title_original_chapter",
+          "observed": "book:3478|2",
+          "passed": true
+        },
+        {
+          "expected": "book:3478|0",
+          "name": "explicit_root_TOC_proof",
+          "observed": "book:3478|0",
+          "passed": true
+        },
+        {
+          "expected": "book:3478|2",
+          "name": "explicit_chapter_TOC_proof",
+          "observed": "book:3478|2",
+          "passed": true
+        },
+        {
+          "expected": "book:3478|2",
+          "name": "original_numeric_parser_and_source",
+          "observed": "book:3478|2",
+          "passed": true
+        },
+        {
+          "expected": "not_found",
+          "name": "foreign_book_title_is_not_a_section",
+          "observed": "not_found",
+          "passed": true
+        },
+        {
+          "expected": "not_found",
+          "name": "absent_source_chapter",
+          "observed": "not_found",
+          "passed": true
+        },
+        {
+          "expected": "not_found",
+          "name": "unreported_alias",
+          "observed": "not_found",
+          "passed": true
+        }
+      ],
+      "cases_receipt": {
+        "bytes": 97640,
+        "sha256": "3a2dfd8f5b7c146c3797657b861d7ccb3ffbda8932f064f8b4f93c27569a58ee"
+      },
+      "failed": 2,
+      "passed": 8,
+      "result": {
+        "bytes": 1297,
+        "sha256": "76fce8f19d79691d97b8a383265e844135c2fb8799006d5e5d21f9f3ab5b33fd"
+      },
+      "run": "resolver-baseline-02",
+      "run_exit": 1
+    },
+    {
+      "binary": {
+        "bytes": 5010728,
+        "sha256": "5e8affb8b8cea6af1f8e7c518167029e156718f7abbd34b1d267887fb0ad1e80"
+      },
+      "build_exit": 0,
+      "cases": [
+        {
+          "expected": "book:3478",
+          "name": "exact_current_canonical_work",
+          "observed": "unique(OtzariaActionCore.ActionWorkRef(backend: OtzariaActionCore.ActionBackendID.otzaria, workKey: \"book:3478\", catalogRevision: nil))",
+          "passed": true
+        },
+        {
+          "expected": "book:3478|0",
+          "name": "whole_canonical_title",
+          "observed": "book:3478|0",
+          "passed": true
+        },
+        {
+          "expected": "book:3478|0",
+          "name": "whole_title_whitespace",
+          "observed": "book:3478|0",
+          "passed": true
+        },
+        {
+          "expected": "book:3478|2",
+          "name": "whole_title_original_chapter",
+          "observed": "book:3478|2",
+          "passed": true
+        },
+        {
+          "expected": "book:3478|0",
+          "name": "explicit_root_TOC_proof",
+          "observed": "book:3478|0",
+          "passed": true
+        },
+        {
+          "expected": "book:3478|2",
+          "name": "explicit_chapter_TOC_proof",
+          "observed": "book:3478|2",
+          "passed": true
+        },
+        {
+          "expected": "book:3478|2",
+          "name": "original_numeric_parser_and_source",
+          "observed": "book:3478|2",
+          "passed": true
+        },
+        {
+          "expected": "not_found",
+          "name": "foreign_book_title_is_not_a_section",
+          "observed": "not_found",
+          "passed": true
+        },
+        {
+          "expected": "not_found",
+          "name": "absent_source_chapter",
+          "observed": "not_found",
+          "passed": true
+        },
+        {
+          "expected": "not_found",
+          "name": "unreported_alias",
+          "observed": "not_found",
+          "passed": true
+        }
+      ],
+      "cases_receipt": {
+        "bytes": 133341,
+        "sha256": "6cb083d17bbe3fad281d1b908b241515e284b2c08d844428f782ed18cdd752c6"
+      },
+      "failed": 0,
+      "passed": 10,
+      "result": {
+        "bytes": 1294,
+        "sha256": "3c7857f474a188a846a3ce8d71ef25aec9bfcdb251c77d7ae00a99884764c606"
+      },
+      "run": "resolver-candidate-01",
+      "run_exit": 0
+    }
+  ],
+  "prepared_readonly_manager_observer": {
+    "change_blocks": [
+      {
+        "added": "    func hqActiveInstall() -> Task<Void, Error>? { activeInstall?.task }\n",
+        "removed": "    func hqActiveInstall() -> Task<Void, Error>? { activeInstall }\n"
+      }
+    ],
+    "execution": "NOT_RUN",
+    "path": "Tests/HQ/sefaria-install-cancellation/ManagerObservation.swift",
+    "source": {
+      "bytes": 270,
+      "sha256": "cdcaecabe327003264b6a6d1ae320ffce7fb00275946a9bf10eab7f69e806ed2"
+    }
+  },
+  "resolver_execution_inputs": [
+    {
+      "all_complete_source_bytes_equal_ref": true,
+      "complete_inputs": 74,
+      "fixture": {
+        "bytes": 9704,
+        "sha256": "5d895cde55c6700754a687e9787d5a3e6c4d51cd7a07ea5241f1123a902551e3"
+      },
+      "inputs": {
+        "bytes": 29591,
+        "sha256": "acc926fb0ad789933fa5a357c7eb4d2294b06001a9891840af404b4695592a80"
+      },
+      "result": {
+        "bytes": 470,
+        "sha256": "e2b55d2e7630237a8b2432743b3ff7f665af7ca2ba2b5fd17cae2f23689196e5"
+      },
+      "run": "resolver-baseline-01",
+      "runner": {
+        "bytes": 6466,
+        "sha256": "9ecfaf434196867a4a29c70bb83214d25e12cb62eff4c43c56062f0327b3dde7"
+      },
+      "scope": "Complete Core package executes; app integration files are inventoried but not part of this Linux product target. Original numeric parser is a complete verbatim declaration; source/readiness are explicit fixture ports.",
+      "source_ref": "c47a4611b652967ad4bf706e7076e770daea32cb"
+    },
+    {
+      "all_complete_source_bytes_equal_ref": true,
+      "complete_inputs": 74,
+      "fixture": {
+        "bytes": 9705,
+        "sha256": "3bbc23abb489305fcfd04f97c46e483fb27bb96d37d5a19e9ce922abfd1fc6cc"
+      },
+      "inputs": {
+        "bytes": 29612,
+        "sha256": "8a05677ccd856b2fdbdd318dad7ff14d94bd5507f0e7051df631dfd17a5ed944"
+      },
+      "result": {
+        "bytes": 1297,
+        "sha256": "76fce8f19d79691d97b8a383265e844135c2fb8799006d5e5d21f9f3ab5b33fd"
+      },
+      "run": "resolver-baseline-02",
+      "runner": {
+        "bytes": 6570,
+        "sha256": "3531f1d1375ab666f2e33d5e7f63e26761f3882db574e0f966daefd979f22a35"
+      },
+      "scope": "Complete Core package executes; app integration files are inventoried but not part of this Linux product target. Original numeric parser is a complete verbatim declaration; source/readiness are explicit fixture ports.",
+      "source_ref": "c47a4611b652967ad4bf706e7076e770daea32cb"
+    },
+    {
+      "all_complete_source_bytes_equal_ref": true,
+      "complete_inputs": 75,
+      "fixture": {
+        "bytes": 9705,
+        "sha256": "3bbc23abb489305fcfd04f97c46e483fb27bb96d37d5a19e9ce922abfd1fc6cc"
+      },
+      "inputs": {
+        "bytes": 30006,
+        "sha256": "53f2ddb50f28c88d1d6ced91f9fda85e4b69c5d35d0e1b0b538ebc5afa020bde"
+      },
+      "result": {
+        "bytes": 1294,
+        "sha256": "3c7857f474a188a846a3ce8d71ef25aec9bfcdb251c77d7ae00a99884764c606"
+      },
+      "run": "resolver-candidate-01",
+      "runner": {
+        "bytes": 6570,
+        "sha256": "3531f1d1375ab666f2e33d5e7f63e26761f3882db574e0f966daefd979f22a35"
+      },
+      "scope": "Complete Core package executes; app integration files are inventoried but not part of this Linux product target. Original numeric parser is a complete verbatim declaration; source/readiness are explicit fixture ports.",
+      "source_ref": "7fa79ea96073556eece40e2cd9a588856cbeea23"
+    }
+  ],
+  "review_script": {
+    "bytes": 18491,
+    "sha256": "eceed95fc63990d1cff5ae3388477742a0c1cdc9995bdfb41202c98a46478758"
+  },
+  "reviewed_utc": "2026-12-10T17:02:41.848822+00:00",
+  "reviewer": "independent QA /root/performance_native_qa",
+  "schema_version": 1,
+  "source_changes": [
+    {
+      "base": {
+        "bytes": 69886,
+        "sha256": "5632d02534353de1ac81202b08964ab1fa57b50bc939274d4777d74a03baadca"
+      },
+      "candidate": {
+        "bytes": 71468,
+        "sha256": "2e4d238ac73508a80b5bd50b053037649382507ec75ae6393f43defba8688fbb"
+      },
+      "original_cancel_change_blocks": 4,
+      "original_cancel_change_blocks_exact": true,
+      "path": "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift",
+      "whole_file_equals_original_cancel": false
+    },
+    {
+      "base": {
+        "bytes": 12045,
+        "sha256": "8a01cf3b0de87b51d81c82f549c18bb0d1ed1e7243e1ef0a6a311bc9b8ac5f2d"
+      },
+      "candidate": {
+        "bytes": 12099,
+        "sha256": "1c6bfc7b8e09404b126c42c3706bfef63543f7c168b7b8e0f3abb55e27bfafaf"
+      },
+      "original_cancel_change_blocks": 3,
+      "original_cancel_change_blocks_exact": true,
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift",
+      "whole_file_equals_original_cancel": true
+    },
+    {
+      "base": {
+        "bytes": 1862,
+        "sha256": "8dc4c515b8848b014e1e8c79d2ac5d6dc019591ba305b65459fb26f9fc9a557b"
+      },
+      "candidate": {
+        "bytes": 2440,
+        "sha256": "3e2ed2a88f00434f42980365300fbfdfe5f9d03eba22b45827ea422e95e9cd64"
+      },
+      "original_cancel_change_blocks": 4,
+      "original_cancel_change_blocks_exact": true,
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift",
+      "whole_file_equals_original_cancel": true
+    },
+    {
+      "base": {
+        "bytes": 81558,
+        "sha256": "b54733ce70e28e9326d7e5073a04c8830c47bb4ed100a73aa72565bc2dccdaaf"
+      },
+      "candidate": {
+        "bytes": 84139,
+        "sha256": "1b05ac72fef59d3d5bbea437af65fe3652c11df50402ed45e5d3d5feb153ebf9"
+      },
+      "original_cancel_change_blocks": 5,
+      "original_cancel_change_blocks_exact": true,
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
+      "whole_file_equals_original_cancel": false
+    },
+    {
+      "base": {
+        "bytes": 2110,
+        "sha256": "eeddfc6f63093138bd7ad537cd1b20fe15d2d8efc6319ec9bb07452de191ac37"
+      },
+      "candidate": {
+        "bytes": 2129,
+        "sha256": "260bc2c3449a6a1a84be711a2d6a47e0219948da9c11818be26822bcfa0ae1db"
+      },
+      "original_cancel_change_blocks": 1,
+      "original_cancel_change_blocks_exact": true,
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift",
+      "whole_file_equals_original_cancel": true
+    },
+    {
+      "base": {
+        "bytes": 28048,
+        "sha256": "3a81482b17d635a68525f62ef420ae59990372691a32b26e8e8b461ee80fb4ef"
+      },
+      "behavior": "Whole title/known alias forwards canonical source title to original TOC matching; exact existence validation, edition ambiguity and eight-edition budget remain original.",
+      "candidate": {
+        "bytes": 28298,
+        "sha256": "16a217cea545fe658ad3c7fb4feaa66ed95e219aac8d49848e6089791f970fde"
+      },
+      "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift",
+      "resolver_only_changed_blocks": 2
+    },
+    {
+      "base": {
+        "bytes": 18790,
+        "sha256": "dc4639eb97820030e4d3ddb6779e0c8394bd2397c8c6432105f103e8520e92f6"
+      },
+      "candidate": {
+        "bytes": 19309,
+        "sha256": "94b8d1245b8b822cad11111f6a22626f421a09124fa238562aefb163c53ab93e"
+      },
+      "original_cancel_change_blocks": 6,
+      "original_cancel_change_blocks_exact": true,
+      "path": "Source/Sefaria/Downloads/SefariaPackageManager.swift",
+      "whole_file_equals_original_cancel": false
+    }
+  ],
+  "status": "PASS_WITH_EXPLICIT_COMPONENT_AND_SOURCE_SCOPE",
+  "toolchain": {
+    "no_new_compilation": true,
+    "original_driver_path": "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+    "original_input_hash_and_current_readback": "af1677fded5375ea13562c192426a847958228870ba4a26648d7f79086da835e",
+    "version": "Swift version 6.4.3 (swift-6.4.3-RELEASE)\nTarget: x86_64-unknown-linux-gnu\n"
+  }
+}
