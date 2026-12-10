@@ -1,0 +1,77 @@
+{
+  "scope": "Synthetic provenance control fixture only; no native, SDK, UI, release or signing acceptance",
+  "base": "61b65426455b8ade84598e4643d81394033b760b",
+  "test_sha256": "bec41b71890ff3e4d6bb8d9d5f7ba39d1887e99407c7902bce44dfbc0457b453",
+  "original_test_methods": 30,
+  "unchanged_original_method_bodies": 28,
+  "updated_original_method_bodies": [
+    "test_complete_fixture_reaches_unchanged_136_plus_2_and_r5_guards",
+    "test_original_gate_and_manual_context_functions_remain_byte_identical"
+  ],
+  "new_methods": [
+    "test_successful_hq_contract_refuses_missing_or_foreign_fields",
+    "test_successful_hq_report_refuses_aliased_input"
+  ],
+  "unchanged_release_source": [
+    {
+      "path": "Scripts/CI/verify-runtime27-release-gate.py",
+      "sha256": "175417168fc58c4c55697274c2b4e5851422d826c257cd743fe33436a73f3ef5",
+      "same_as_base": true
+    },
+    {
+      "path": "Scripts/CI/runtime27.py",
+      "sha256": "8ad87d0b028202905efef7f325859031c29ca97e19e4504cbc6afd3d03941455",
+      "same_as_base": true
+    },
+    {
+      "path": "Scripts/CI/runtime27-release.py",
+      "sha256": "19bc0772c07ba2d3702b0e9eddbc21968f16eacda0f5d20f8618cae150c35d2a",
+      "same_as_base": true
+    },
+    {
+      "path": "Scripts/CI/runtime27_release_handoff.py",
+      "sha256": "907b7604574103b0f3c09169634d2121407c57662eaf56a749b87562806e6509",
+      "same_as_base": true
+    },
+    {
+      "path": "Scripts/CI/prepared_native_host_source.py",
+      "sha256": "24465560770670248b6570e65b44a6a4707b812e12a3ef5ed67cddc84ce0ea88",
+      "same_as_base": true
+    },
+    {
+      "path": "Scripts/CI/runtime27-release-manifest.json",
+      "sha256": "0a7876e35f8363c55a1ed22ad1ed04dc7981033a251a0afd72c4440873876f66",
+      "same_as_base": true
+    },
+    {
+      "path": "Tests/HQ/system-integration/runtime/runtime_policy.py",
+      "sha256": "e92b68a429fc25d88fee4963c72c603b51656c392b3c674614e7c5b2e1808185",
+      "same_as_base": true
+    },
+    {
+      "path": "Tests/HQ/system-integration/runtime/test_runtime_policy.py",
+      "sha256": "c4d836e45baf18dff3eda049e982a34610d6aed0a709e138942e651fb722ce27",
+      "same_as_base": true
+    }
+  ],
+  "baseline": {
+    "tests": 30,
+    "failures": 1,
+    "errors": 22,
+    "exit": 1
+  },
+  "candidate": {
+    "tests": 32,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "exit": 0
+  },
+  "changes": [
+    "Real temporary Git HEAD satisfies original same-SHA predicate; original native/signing boundaries remain explicit synthetic doubles.",
+    "Complete synthetic HQ scope/prepared marker; actual prepared report must reach existing dependency double.",
+    "Original codesign double no longer intercepts genuine temporary Git reads.",
+    "Exact cad204 authenticated prepared-source function pin replaces obsolete expected body only for the two historically changed functions.",
+    "All original negative controls retained; 4 missing/foreign HQ field subcases plus input alias negative added."
+  ]
+}
