@@ -1,0 +1,8 @@
+{
+  "stage": "sparse source preparation",
+  "command": "git sparse-checkout add --no-cone",
+  "exit": 129,
+  "cause": "installed Git add subcommand does not support --no-cone; repeated set with complete existing patterns",
+  "product_modified": false,
+  "tests_run": false
+}
