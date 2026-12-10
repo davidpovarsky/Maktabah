@@ -1,0 +1,13 @@
+{
+  "source_commit": "736e206ecd9037bc7abf4b017c991530c8fc2f26",
+  "native_source_ref": "8bed18765232659243ca5702e4396b17653b85b6",
+  "source": "/Users/m1/builds/otz-core-data-04cf8e1a/v42-custody/v42-original-admission-8bed1876.tar.gz",
+  "sha256": "191041e3482ebed5a363fda2eb325c60159c9a59e3c31293b139882b64549f70",
+  "bytes": 202211,
+  "remote": "dev_archive_crypt:evidence/Otzaria/v42-admission-8bed1876-20261210/v42-original-admission-8bed1876.tar.gz",
+  "put_returncode": 0,
+  "original_gcp_and_git_preserved": true,
+  "get_returncode": 0,
+  "restore": "/Users/m1/builds/otz-core-data-04cf8e1a/v42-custody/restore-check/v42-original-admission-8bed1876.tar.gz",
+  "restore_equal": true
+}

@@ -77,3 +77,9 @@ The current matching native search package is owned by the Search lane. Full pai
 Product rollback is scoped: revert20c6, thenf4d2 if removing both updater fixes; revert07905 to remove resume recovery. Preserve the evidence commits. No installed database or user data was mutated by this lane, so there is no user-data rollback action.
 
 Parent conversation: `conv-04cf8e1ad1bb45cc977bc57b0b50cbca`. Reporting agent: `agent-14cb80a63afb4c64aee396028132cf6d`; run`chat-723bec4bc4034202a77be9e5e27ed256`. Original task ownership:1219682272017128,1220539610434045,1219613714507780,1221097401313307; reader-facing1219613714504405 remains coordinated with the root.
+
+## v42 encrypted custody continuation
+
+The closed original v42 native admission archive was uploaded by the existing encrypted archive helper and restored to a distinct verification path on Mac1. Job `job_948eba5b5ea4` completed with put and get exit code 0; the restored 202,211 bytes match SHA-256 `191041e3482ebed5a363fda2eb325c60159c9a59e3c31293b139882b64549f70`. The original pre-upload RAW-ARCHIVE.json remains the historical packet record. See v42-native/ARCHIVE-CUSTODY.json and the unmodified helper stdout for the later completed custody step.
+
+Encrypted location: `dev_archive_crypt:evidence/Otzaria/v42-admission-8bed1876-20261210/v42-original-admission-8bed1876.tar.gz`. No source, user data, other run, or unique evidence was removed.
