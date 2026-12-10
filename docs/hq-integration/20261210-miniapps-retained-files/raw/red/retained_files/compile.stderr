@@ -1,0 +1,7 @@
+/Users/m1/builds/otz-miniapps-retained-files-b1d56428/Source/Core/Database/SQLiteDatabase.swift:710:20: error: cannot find 'ZstdDecompressor' in scope
+708 |             return columnString(index) ?? ""
+709 |         } else if type == SQLITE_BLOB, let raw = columnRawBlob(index) {
+710 |             return ZstdDecompressor.decompressData(from: raw)
+    |                    `- error: cannot find 'ZstdDecompressor' in scope
+711 |         }
+712 |         return ""

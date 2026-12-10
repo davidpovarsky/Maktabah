@@ -1,0 +1,48 @@
+{
+  "retained_files": {
+    "started_at": "2026-12-10T15:08:30.308563+00:00",
+    "command": [
+      "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "-swift-version",
+      "6",
+      "-strict-concurrency=complete",
+      "-warnings-as-errors",
+      "-I",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/build/retained-files-20261210/bridge-products",
+      "-I",
+      "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include",
+      "-module-cache-path",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/build/retained-files-20261210/green-source/module-cache",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/Source/Core/Database/SQLiteDatabase.swift",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/Tests/HQ/miniapps/SQLiteTextOnlyTestSupport.swift",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/Source/ChavrusaText/MiniApps/OtzariaMiniAppsDocument.swift",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/build/retained-files-20261210/green-source/Persistence.swift",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/build/retained-files-20261210/green-source/OriginalPlainWriteGuard.swift",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/Tests/HQ/miniapps/OtzariaMiniAppsPersistenceIdentitySupport.swift",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/Tests/HQ/miniapps/OtzariaMiniAppsRetainedFileChecks.swift",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/build/retained-files-20261210/bridge-products/HanlinMiniAppsBridge.o",
+      "-o",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/build/retained-files-20261210/green-source/retained_files/checks"
+    ],
+    "input_sha256": {
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/Source/Core/Database/SQLiteDatabase.swift": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/Source/ChavrusaText/MiniApps/OtzariaMiniAppsReceiptJournal.swift": "28cd0244894ec1ececfa52c5e299ea5005bad137c4e46bab57aab8919363a09a",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/Tests/HQ/miniapps/SQLiteTextOnlyTestSupport.swift": "df0cee3bfd06c77d66ba3826470ac38ade6a22d779bed9c1e0503c470999ce11",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/Source/ChavrusaText/MiniApps/OtzariaMiniAppsDocument.swift": "0d21c657e2106ce3907059f11e2e8d3d12f83d1e793d7efe9b615fee77b22e74",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/build/retained-files-20261210/green-source/Persistence.swift": "4c1bc8c38188a8db57fdc990b8197425cdeff14b826ff2136b641789686a284c",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/build/retained-files-20261210/green-source/OriginalPlainWriteGuard.swift": "a3e8245ed9a5f4ab8e0a4e2c3ac5bc4cd5a5ef80be720a041f2a0f34fd97320a",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/Tests/HQ/miniapps/OtzariaMiniAppsPersistenceIdentitySupport.swift": "5bf3b9b77ca35bb10c342eac26696cc098ecae40413b232959f44406537bdd87",
+      "/Users/m1/builds/otz-miniapps-retained-files-b1d56428/Tests/HQ/miniapps/OtzariaMiniAppsRetainedFileChecks.swift": "8ecf878ab131e6aebe15a4466c5c862cd50f455cec12b6a03505334de8f08cef"
+    },
+    "original_plain_write_source_sha256": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96",
+    "original_plain_write_method_sha256": "235f0f9d031174f53c4ba032c5f21bebb11837e66c4ae6980dc2601f48b7593b",
+    "bridge_object_sha256": "f764f0e442556fac85cc89f1aba853105c49a3e47f030f9902578d533b96f8c0",
+    "scope": "Original SQLite/journal and full MiniApps persistence except outer iOS guard; exact original plain-write guard; explicit repository/model/sync boundary doubles; no rich-ledger schema, native UI, SDK provider or whole-app claim",
+    "compile_exit": 0,
+    "run_exit": 0,
+    "passed": 9,
+    "failed": 0,
+    "finished_at": "2026-12-10T15:08:34.704118+00:00"
+  }
+}

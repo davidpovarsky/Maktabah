@@ -1,0 +1,32 @@
+test_archive_rejects_ambiguous_app (__main__.ProjectionTests.test_archive_rejects_ambiguous_app) ... ok
+test_archive_rejects_foreign_products (__main__.ProjectionTests.test_archive_rejects_foreign_products) ... ok
+test_archive_rejects_mismatched_extension_products (__main__.ProjectionTests.test_archive_rejects_mismatched_extension_products) ... ok
+test_archive_rejects_simulator_or_debug (__main__.ProjectionTests.test_archive_rejects_simulator_or_debug) ... ok
+test_archive_uses_actual_product_directory (__main__.ProjectionTests.test_archive_uses_actual_product_directory) ... ok
+test_canonical_search_precedes_inherited_copied_headers (__main__.ProjectionTests.test_canonical_search_precedes_inherited_copied_headers) ... ok
+test_copy_changed (__main__.ProjectionTests.test_copy_changed) ... ok
+test_device_does_not_change_module_scheduler (__main__.ProjectionTests.test_device_does_not_change_module_scheduler) ... ok
+test_exact_existing_header (__main__.ProjectionTests.test_exact_existing_header) ... ok
+test_existing_output_refused (__main__.ProjectionTests.test_existing_output_refused) ... ok
+test_existing_projection_detects_changed_flags (__main__.ProjectionTests.test_existing_projection_detects_changed_flags) ... ok
+test_existing_projection_detects_changed_overlay (__main__.ProjectionTests.test_existing_projection_detects_changed_overlay) ... ok
+test_existing_projection_reuses_exact_flags (__main__.ProjectionTests.test_existing_projection_reuses_exact_flags) ... ok
+test_foreign_output (__main__.ProjectionTests.test_foreign_output) ... ok
+test_foreign_source (__main__.ProjectionTests.test_foreign_source) ... ok
+test_missing_future_copy (__main__.ProjectionTests.test_missing_future_copy) ... ok
+test_no_abi_override_without_release_owner (__main__.ProjectionTests.test_no_abi_override_without_release_owner) ... ok
+test_original_changed (__main__.ProjectionTests.test_original_changed) ... ok
+test_other_toolchain_does_not_change_module_scheduler (__main__.ProjectionTests.test_other_toolchain_does_not_change_module_scheduler) ... ok
+test_production_release_uses_bound_release_projection (__main__.ProjectionTests.test_production_release_uses_bound_release_projection) ... ok
+test_release_abi_matches_verified_embedding_owner (__main__.ProjectionTests.test_release_abi_matches_verified_embedding_owner) ... ok
+test_release_abi_rejects_unqualified_owner (__main__.ProjectionTests.test_release_abi_rejects_unqualified_owner) ... ok
+test_simulator_default_debug_projection_remains_exact (__main__.ProjectionTests.test_simulator_default_debug_projection_remains_exact) ... ok
+test_simulator_rejects_debug_projection_for_release (__main__.ProjectionTests.test_simulator_rejects_debug_projection_for_release) ... ok
+test_simulator_rejects_unknown_configuration (__main__.ProjectionTests.test_simulator_rejects_unknown_configuration) ... ok
+test_simulator_release_projects_its_own_product_headers (__main__.ProjectionTests.test_simulator_release_projects_its_own_product_headers) ... ok
+test_xcode_27_2_simulator_preserves_original_module_scheduler (__main__.ProjectionTests.test_xcode_27_2_simulator_preserves_original_module_scheduler) ... ok
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.552s
+
+OK

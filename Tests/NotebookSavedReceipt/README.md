@@ -40,3 +40,22 @@ The committed evidence contains baseline/fixed input hashes, compiler output, re
 
 The FirstSave suffix SHA-256 is unchanged:
 **761787d348b888400501fc69e2770bfb36a2671e6459a1bacf31dc8e0165bd06**.
+
+## Current-head acknowledgment replay (2026-12-10)
+
+Base **fb8e280c7dc06e341b3e81e180441bb2bfef84c1** retained a durable acknowledgment but returned its cached document on an exact retry without reading the original current head. A later writer or source change could therefore be hidden by replaying historical content. FirstSave already rereads its original saved owner.
+
+The saved adapter now retains the acknowledged original snapshot, holds its existing busy guard across an original local.read(), rechecks ownership after the await, and compares the saved identity, source witness, revision and version. It also compares the complete projected document with byte-exact text and opaque data. If readback, validation or ownership fails, the known receipt remains behind the existing delivery barrier; the original write is never dispatched again. Initial Save, uncertain retry, the original SDK and the FirstSave suffix are unchanged.
+
+The same expanded test input ran against baseline and fixed production source on Mac1 using Apple Swift 6.4, arm64 macOS 27, Swift 6 mode and warnings-as-errors:
+
+| Source | Compile | Tests |
+| --- | --- | --- |
+| Baseline current-head replay | exit 0 | 12 passed / 9 failed; exit 1 |
+| Corrected current-head replay | exit 0 | 21 passed / 0 failed; exit 0 |
+
+The eight added cases cover an advanced revision, replacement operation, changed original source witness, changed opaque bytes, canonically equivalent but byte-distinct source, an original read failure, ownership loss during the await, and reentrant load/save while the read is pending. The existing successful replay control now requires a fresh original read. All twelve other original controls remain passing.
+
+Exact input hashes, raw output, toolchain and provenance are in evidence/current-head-replay-20261210/. Both runs used the unchanged runner and the same three original Notebook contract files with their pinned Git blob checks. This is executed source-component verification with explicit boundary doubles, not full application, original SQLite transaction, UIKit interaction, device, signing or three-app acceptance. No new SDK, store, dependency pin, migration or release artifact was introduced.
+
+Current upstream **bismillah-100/Maktabah** HEAD was verified as **4203de5fd77beb119e5826e039be1a61325f7be0**. The changed adapter and test tree are downstream additions and are absent from that upstream tree.

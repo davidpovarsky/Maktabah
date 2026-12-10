@@ -1,0 +1,224 @@
+{
+  "schema": 1,
+  "base": "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+  "bridge_source": "284b54803ab9708526cb19afcd5b89f36b72b141",
+  "qualified_red": {
+    "path": "raw/red-source/retained_files/RESULT.json",
+    "pass": 5,
+    "fail": 4
+  },
+  "green": {
+    "path": "raw/green-source/retained_files/RESULT.json",
+    "pass": 9,
+    "fail": 0
+  },
+  "native_app_acceptance": "NOT_RUN",
+  "files": {
+    "Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift": "e0c374842075e327c05b9c9a87aa887fd60fc9a1d93cbbede46b5739903cbc37",
+    "Tests/HQ/miniapps/OtzariaMiniAppsRetainedFileChecks.swift": "8ecf878ab131e6aebe15a4466c5c862cd50f455cec12b6a03505334de8f08cef",
+    "Tests/HQ/miniapps/run_document_identity_checks.py": "3b6af6e16d4da14fb26f122b6cfbaa974a66be0ab428bfd0460a6bb8d50d9b2d"
+  },
+  "raw_evidence": [
+    {
+      "path": "raw/BRIDGE-COMPILE.json",
+      "bytes": 1993,
+      "sha256": "670bd6c747f5ab97c2fa43c5275982bee574cb34b356b25d574383a780c51940"
+    },
+    {
+      "path": "raw/RED-QUALIFIED-DRIVER.json",
+      "bytes": 783,
+      "sha256": "0211ef05ee4da8638821c0a2eeffd468fafd89528bcd382d628e52e7f71f8590"
+    },
+    {
+      "path": "raw/red-source-driver.stdout",
+      "bytes": 584,
+      "sha256": "7171e11e2f1217f15d251bf513770790626ae28c0666b3e6466aff524d554e16"
+    },
+    {
+      "path": "raw/green-source-driver.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/red-qualified-driver.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/green-source-driver.stdout",
+      "bytes": 584,
+      "sha256": "baa54c8418adda84e5a2346e2f4f3f7a048a3c974296669ff5e29e67796887e6"
+    },
+    {
+      "path": "raw/red-qualified-driver.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/red-source-driver.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/ORIGINAL-BRIDGE-SOURCE.json",
+      "bytes": 789,
+      "sha256": "8e84550287b19d582ec74b02f7c6feb2b02e2819dca54337a2e623737b9ab00d"
+    },
+    {
+      "path": "raw/red-driver.stdout",
+      "bytes": 464,
+      "sha256": "ce46ee1fff74a99a81409067ae690ad04d9561440d483b445ce297fbcced6ad7"
+    },
+    {
+      "path": "raw/RED-DRIVER.json",
+      "bytes": 773,
+      "sha256": "ebb9ce0eacad4d150d88587f15963e829e9e7646468916e44dbcd20ba7e72285"
+    },
+    {
+      "path": "raw/bridge-compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/PREPARATION-FAILURE.json",
+      "bytes": 275,
+      "sha256": "a1eb4f59cbb68c912856ddabc9d9ab945d5caba912542f4b6e095097fed80635"
+    },
+    {
+      "path": "raw/bridge-compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/RED-SOURCE-DRIVER.json",
+      "bytes": 780,
+      "sha256": "07ed056f76fad437ff2031754aac2baa402d0434057c35b51131d46921ccb583"
+    },
+    {
+      "path": "raw/red-driver.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/GREEN-SOURCE-DRIVER.json",
+      "bytes": 782,
+      "sha256": "54a8d4acfff2c2fd908d8bf95a4b4590b79b82c1870292bef522418c2ce2983d"
+    },
+    {
+      "path": "raw/bridge-products/HanlinMiniAppsBridge.abi.json",
+      "bytes": 149,
+      "sha256": "4277ac6b49f8511196028a5ac20f5b1b1dfa754c24615d34068089f0b1739728"
+    },
+    {
+      "path": "raw/green-source/RESULT.json",
+      "bytes": 4201,
+      "sha256": "aaaf2a13a5498cd53d95e5246c869527fb3715852d7fd4b4d3558dff442f4fe3"
+    },
+    {
+      "path": "raw/green-source/retained_files/run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/green-source/retained_files/RESULT.json",
+      "bytes": 4087,
+      "sha256": "6efcb2f26f6f2817ad504768adddb4affc68d96af838dc86027b161aaf4b64a4"
+    },
+    {
+      "path": "raw/green-source/retained_files/run.stdout",
+      "bytes": 584,
+      "sha256": "baa54c8418adda84e5a2346e2f4f3f7a048a3c974296669ff5e29e67796887e6"
+    },
+    {
+      "path": "raw/green-source/retained_files/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/green-source/retained_files/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/red/RESULT.json",
+      "bytes": 4094,
+      "sha256": "950d9194c6dfb2deeed85ec2b85cdd3fc39d5d65b1397335e317572e9ae7c807"
+    },
+    {
+      "path": "raw/red/retained_files/RESULT.json",
+      "bytes": 3986,
+      "sha256": "8547e1093ff106709ed83789601ee0a7289b4f6e0e220159b11f1072582d94e1"
+    },
+    {
+      "path": "raw/red/retained_files/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/red/retained_files/compile.stderr",
+      "bytes": 463,
+      "sha256": "7c9fb347889046cac9165e6757249e3fe58e51f1fea7aaeb68d291b49287836d"
+    },
+    {
+      "path": "raw/red-qualified/RESULT.json",
+      "bytes": 4208,
+      "sha256": "448789e461a06138609a1966ec9a43569a16c44e7977aa3766ddf7bc247cffb9"
+    },
+    {
+      "path": "raw/red-qualified/retained_files/run.stderr",
+      "bytes": 127,
+      "sha256": "f53d94a0feae6f1aa89b56bc36bd4fefd325ed97025158f979503f07933eed17"
+    },
+    {
+      "path": "raw/red-qualified/retained_files/RESULT.json",
+      "bytes": 4094,
+      "sha256": "f9db71c6a770d4b3e330d5616ba90bc2dfb898fe1621ae4d0b2b6cffd10afbf9"
+    },
+    {
+      "path": "raw/red-qualified/retained_files/run.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/red-qualified/retained_files/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/red-qualified/retained_files/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/red-source/RESULT.json",
+      "bytes": 4189,
+      "sha256": "b4536667e1c427d46f378b83194317b7715e7bfa540a64bc5f45ba17588cc5b0"
+    },
+    {
+      "path": "raw/red-source/retained_files/run.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/red-source/retained_files/RESULT.json",
+      "bytes": 4075,
+      "sha256": "3cee5314a8fad9b4227ad3bd86b61d9898e1d56d8548364785f37242cc329ba6"
+    },
+    {
+      "path": "raw/red-source/retained_files/run.stdout",
+      "bytes": 584,
+      "sha256": "7171e11e2f1217f15d251bf513770790626ae28c0666b3e6466aff524d554e16"
+    },
+    {
+      "path": "raw/red-source/retained_files/compile.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw/red-source/retained_files/compile.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "scope": "original MiniApps persistence+SQLite component; explicit repository/model boundaries; no UI/device/release claim"
+}

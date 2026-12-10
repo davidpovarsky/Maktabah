@@ -1,0 +1,45 @@
+{
+  "source_head": "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+  "notebook_ref": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+  "inputs": {
+    "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationStorage.swift": {
+      "sha256": "9c04f43d48501ca97828f102c6c82325d0a20ad02e80b022a4960c856979889e",
+      "bytes": 28025
+    },
+    "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationProjection.swift": {
+      "sha256": "d60a9f1375b14b1da6d0a89743234b67c1ce877b157bd6593948e5638788f0ab",
+      "bytes": 4689
+    },
+    "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift": {
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521",
+      "bytes": 9791
+    },
+    "notebook:Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift": {
+      "sha256": "2d267fca094897ef6ea10d27a46cd907c12f73e9b69405f4b441b60f43ea7297",
+      "bytes": 5482,
+      "git_blob": "43ad0583e3c0440a9a72e1ef9d23f5218ce9b020"
+    },
+    "notebook:Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraft.swift": {
+      "sha256": "a8312624d130d0509305e845db9a45e199c7b32645ba2fbc65bd23e5ddc3b466",
+      "bytes": 4404,
+      "git_blob": "f9b7423f06f2ee04e0b93e1beb61445f8ee66dab"
+    },
+    "notebook:Packages/NotebookKit/Sources/NotebookKit/Markdown/NoteSyntax.swift": {
+      "sha256": "4c6fee3eb7184aef9768ad05049f7496a7b7e74268dc3a57f956072fe0de7fb1",
+      "bytes": 3863,
+      "git_blob": "29a745c40278ba15a27be2c52e7842824ab9868f"
+    },
+    "Tests/NotebookSavedReceipt/Cases.swift": {
+      "sha256": "7b0cc7d0a105f47f1cd577ee85fd4a022a722ef045e30c4ff41909b38c1ef8b9",
+      "bytes": 23672
+    }
+  },
+  "saved_adapter_section_sha256": "21faf349a479bc521d3d453400a6a880ad97cae2bc199a1e5fc95a9c64e2f268",
+  "transformations": [
+    "Exact saved adapter and ports; remove only two production concrete-owner conformance lines.",
+    "Exact projection body; remove only platform/import guards.",
+    "Exact production body-format value and whole original Notebook contract/draft/syntax files.",
+    "Host session/domain values are explicit fixture doubles; no original database or native UI is replaced."
+  ],
+  "scope": "Original saved-note consumer behavior; no original SQLite, UIKit, full app or release acceptance"
+}

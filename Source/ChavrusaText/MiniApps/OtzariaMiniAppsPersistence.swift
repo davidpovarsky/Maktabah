@@ -176,10 +176,15 @@ enum OtzariaMiniAppsPersistence {
                 guard result.requestID == requestID, result.status == .success else {
                     throw MiniAppBridgeError.conflictingResult
                 }
+                // The coordinator retains one path per attachment, using its
+                // first result item's name. Repeated attachment references are not new
+                // files; a later alias has no independently retained path.
+                var retained = Set<UUID>()
                 for item in result.items where item.kind == .file {
-                    guard item.attachmentID != nil, item.text == nil, item.url == nil else {
+                    guard let attachmentID = item.attachmentID, item.text == nil, item.url == nil else {
                         throw MiniAppBridgeError.invalidAttachment
                     }
+                    guard retained.insert(attachmentID).inserted else { continue }
                     files.append(.init(requestID: requestID, content: item))
                 }
             }

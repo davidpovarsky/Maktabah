@@ -62,6 +62,7 @@ final class NotebookAnnotationStorage: NotebookAnnotationEditorStorage {
         let baseline: NotebookEditorDocument
         let document: NotebookEditorDocument
         let receipt: AnnotationExchangeCommit
+        let snapshot: AnnotationLocalEditorSnapshot
     }
 
     let local: any NotebookAnnotationLocalSession
@@ -131,8 +132,24 @@ final class NotebookAnnotationStorage: NotebookAnnotationEditorStorage {
                   Self.sameDocument(acknowledged.baseline, baseline) else {
                 throw NotebookEditorStorageError.unsupportedProjection
             }
-            do { try requireCurrent() }
-            catch {
+            busy = true
+            defer { busy = false }
+            do {
+                try requireCurrent()
+                // The receipt proves the earlier write, not that its content
+                // remains the original head. Never roll the editor back to a
+                // cached snapshot after another writer or source change.
+                let loaded = try await local.read()
+                try requireCurrent()
+                try requireSameSavedSource(acknowledged.snapshot, loaded)
+                let projected = try NotebookAnnotationProjection.document(from: loaded,
+                    title: acknowledged.document.title)
+                guard Self.sameDocument(projected, acknowledged.document) else {
+                    throw NotebookEditorError.invalidStorageResponse
+                }
+            } catch {
+                // Readback or ownership failure cannot erase a known commit
+                // or authorize another dispatch of its original operation.
                 committedWithoutDelivery = acknowledged.receipt
                 throw NotebookAnnotationDeliveryError.committedWithoutOwnership
             }
@@ -238,7 +255,7 @@ final class NotebookAnnotationStorage: NotebookAnnotationEditorStorage {
         }
         snapshot = committedSnapshot
         acknowledged = .init(changes: operation.changes, baseline: operation.baseline,
-                             document: saved, receipt: receipt)
+                             document: saved, receipt: receipt, snapshot: committedSnapshot)
         pending = nil
         current = saved
         return saved

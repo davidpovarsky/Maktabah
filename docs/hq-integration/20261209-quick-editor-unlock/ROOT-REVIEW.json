@@ -1,0 +1,59 @@
+{
+  "schema": "otz.independent-peer-review/1",
+  "reviewer": "root / agent-fee71c65b09a45548183a4f9d1a5d57c",
+  "conversation_id": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "status": "ACCEPTED_SOURCE_AND_BOUNDED_COMPONENT_EVIDENCE_ONLY",
+  "source_commit": "57f898fc0ad4b136bf56717f741cebd5c6c0b136",
+  "evidence_commit": "4ab8f02c4c846c78a358aaa3d67674bd1c0a6718",
+  "branch": "otz/quick-editor-unlock-05536079",
+  "worktree": "/Users/m1/builds/otz-quick-editor-unlock-05536079/source",
+  "product_file": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+  "product_sha256": "a4548773f094c1816078815c2b0903c40e46c52265b76896eef98590189d0289",
+  "scope": "Original downstream quick-editor controller input-lock restoration lifetime. Original provider/storage/capture authority unchanged. First5cf frozen unchanged.",
+  "findings": [
+    "One production hunk aligns restoration with existing capture/disable identity requirements: captured weak window, same native view and viewID, mount generation and window identity. Only the captured operation can release its lock; older tokens cannot unlock later operations.",
+    "Same-owner edit-generation changes intentionally do not prevent restoring that owner's exact prior editable/interaction flags. Reentrant focus drain, detached/released window and remount are explicitly covered.",
+    "Read the complete original control, real original iOSAnnotationEditorSheet call sites, source commit, full fixture and driver. The fixture uses explicit minimal UIKit ports; it is not native UIKit delivery.",
+    "Independently rehashed all71 archive members and matched original baseline to bothf8 and current5cf, candidate to committed source, contract DTOs to current5cf, committed test/driver to actual executed bytes, all5 exact declarations and both complete generated compilation units.",
+    "Independently matched all22 case stdout records to recorded status and actual exit0/1, both real compiler terminal exit0 and driver exit0. Baseline6PASS5FAIL/candidate11PASS0FAIL,53assertions each. No duplicate compile or case rerun."
+  ],
+  "verification": {
+    "at": "2026-12-09T16:34:36.171338+00:00",
+    "contract_path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift",
+    "archive_members_all_size_mode_sha_verified": 71,
+    "archive_sha256": "ecf85f4dda0aed00e7d28234516888d8461d1fdac523e7f74d565fe428475790",
+    "exact_baseline_equals_current_frozen_5cf": true,
+    "exact_candidate_and_driver_committed": true,
+    "exact_all5extractions_and2generated_sources": true,
+    "actual22case_records_match_raw_logs_and_exit_codes": true,
+    "result_sha256": "6342ecc364bd911385d7111d2e96e258531cfbea569e78e9f42391c486022f4a",
+    "actual_summary": {
+      "baseline": {
+        "compile_returncode": 0,
+        "passed": 6,
+        "failed": 5,
+        "assertions": 53
+      },
+      "candidate": {
+        "compile_returncode": 0,
+        "passed": 11,
+        "failed": 0,
+        "assertions": 53
+      }
+    },
+    "terminal_sha256": "c8466aed376793f15e25b3f43c3a349ef67a66de31a43cb38f623e0d42b36a28",
+    "driver_terminal_at": "2026-12-09T16:18:50.564415+00:00",
+    "no_compilation_or_case_rerun": true
+  },
+  "limits": [
+    "Real SwiftUI/UIKit remount, replacement-owner initialization of native flags, mounted iPad/iPhone editor switching and unchanged draft UI require native acceptance.",
+    "Original UI updateUIView does not itself establish this review's remount initialization proof. Fixture explicitly sets replacement-owner flags; no native flag initialization or focus-lifecycle acceptance claim.",
+    "No original storage CAS, durable process recovery, account/workspace authority, three-editor/product or distribution acceptance established by these component controls.",
+    "Source review and component evidence do not close UD-G4/UD-G5 or authorize adding future-only features to first5cf."
+  ],
+  "review_orchestration": [
+    "Initial root validation assumed wrong contract directory and stopped read-only before any mutation; second found archived test duplicates. Final validation selected actual production Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift from git tree and passed. These were review-path assumptions, not product test reruns or altered source."
+  ],
+  "next": "Publish this peer receipt in the same future branch without changing source. Keep native remount/flag initialization acceptance open for original app gate lane. Continue independent original Notebook save/draft lifecycle work.",
+  "reviewed_at": "2026-12-09T16:35:18.679539+00:00"
+}

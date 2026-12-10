@@ -1,0 +1,60 @@
+{
+  "utc_started": "2026-12-09T16:18:48.214298+00:00",
+  "host": "scaleway-mac",
+  "parent_conversation": "conv-05536079ea71494bb9862d9f36d2bbcd",
+  "agent": "agent-e7478202dac64d6baa1a736171cf07df",
+  "source_commit": "f8cde805f40c2c065d925a005a6e69416379b840",
+  "bounded_private_cache": "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/candidate/module-cache",
+  "cache_before_bytes": 30629888,
+  "free_before_bytes": 20117647360,
+  "native_processes_before": [],
+  "budget_bytes": 104857600,
+  "command": [
+    "nice",
+    "-n",
+    "10",
+    "python3",
+    "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/quick-editor-unlock-pair01/source/run.py",
+    "--source",
+    "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/quick-editor-unlock-pair01/source",
+    "--output",
+    "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/quick-editor-unlock-pair01/run01",
+    "--swiftc",
+    "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "--module-cache",
+    "/Users/m1/builds/otz-documents-scoped-borrow-05536079/build/source-window-pair01/candidate/module-cache"
+  ],
+  "inputs": {
+    "run.py": {
+      "sha256": "3b9d647dae9548104a807ecda822370fe267504ade5ef6bb694df92e82b74cf7",
+      "bytes": 7321
+    },
+    "Controls.swift": {
+      "sha256": "860e04bb3cd35f5525a17b76a2eecc1cdfdf4c99cbdd5a7a717fd2a792e30aa9",
+      "bytes": 8738
+    },
+    "PREPARATION.md": {
+      "sha256": "09738429d55c697dfa9075a2fc12709363fb276378658ae4f981a5e58d48c270",
+      "bytes": 2425
+    },
+    "AnnotationEditorDraftSwitch.swift": {
+      "sha256": "5f85dd103007d5fe36c2a2bc763dbeaf4a0d86848ad576164421b4fc5ed604ed",
+      "bytes": 11827
+    },
+    "candidate/AnnotationOriginalEditorProductionUI.swift": {
+      "sha256": "a4548773f094c1816078815c2b0903c40e46c52265b76896eef98590189d0289",
+      "bytes": 70910
+    },
+    "baseline/AnnotationOriginalEditorProductionUI.swift": {
+      "sha256": "e18390a7597def1243fdcca3340d9c3ed3119694f80615aa50cc1c7e77db97a3",
+      "bytes": 70671
+    }
+  },
+  "driver_pid": 48553,
+  "utc_finished": "2026-12-09T16:18:50.564415+00:00",
+  "returncode": 0,
+  "cache_after_bytes": 30629888,
+  "cache_increment_bytes": 0,
+  "fixture_allocated_bytes": 700416,
+  "increment_within_budget": true
+}

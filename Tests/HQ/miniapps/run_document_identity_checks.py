@@ -17,6 +17,8 @@ def main():
     parser.add_argument("--sqlite-module", required=True)
     parser.add_argument("--output", required=True)
     parser.add_argument("--swiftc", default="swiftc")
+    parser.add_argument("--case", choices=["journal", "persistence", "existing_receipts", "retained_files"], action="append",
+                        help="Run only the selected original component cases")
     args = parser.parse_args()
     root = Path(args.root).resolve()
     output = Path(args.output).resolve()
@@ -54,6 +56,14 @@ def main():
         ],
         "existing_receipts": [tests / "OtzariaMiniAppsReceiptChecks.swift"],
     }
+    if args.case and "retained_files" in args.case:
+        cases["retained_files"] = [
+            source / "OtzariaMiniAppsDocument.swift", portable, extracted,
+            tests / "OtzariaMiniAppsPersistenceIdentitySupport.swift",
+            tests / "OtzariaMiniAppsRetainedFileChecks.swift",
+        ]
+    if args.case:
+        cases = {name: cases[name] for name in dict.fromkeys(args.case)}
     reports = {}
     for name, specific in cases.items():
         folder = output / name

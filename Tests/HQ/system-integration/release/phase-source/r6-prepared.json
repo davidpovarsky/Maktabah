@@ -1,13 +1,13 @@
 {
-  "application_source_sha": "3b740b0119417c58c28b5c757a85f72fc6aeec72",
+  "application_source_sha": "e2b166480e02ede1d380209d7462e09ddeac6c5e",
   "application_trees": {
     "Maktabah-iOSUITests": "824125e27fd4ca21c98ab00105b67331b87e27e6",
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-    "Source": "f8121cbad58bc3d1c6c182e3e67c6bf30404fa8b",
+    "Source": "6c67d46ea4ee585f3316aec1e764c8c0d0356dc5",
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "complete_product_delta_count": 652,
-  "manifest_sha256": "afdf904dbecd103443f2c3c86c344f6dc83b04945d114fd08c95a21cb0d6283d",
+  "manifest_sha256": "e9606b6ac982c9b352d9620ed2ce82b23819ce80a742066abc3c14d5350ad785",
   "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
   "native_ui_executed": 0,
   "phase": "R6",
@@ -16,32 +16,30 @@
       "added_provenance_inputs": [],
       "bytes": 61168,
       "execution_input_count": 270,
-      "sha256": "9e642e4b049864db68d179651efb8db96a1bc226ebdc9d757fe0b668a8776ff8"
+      "sha256": "495eb3183f8b27b2faecbc284197a4e7de03d9cc21206b7ec3ce4cb63964d62b"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
       "bytes": 65614,
       "execution_input_count": 292,
-      "sha256": "e3aa5ab835b35d722e143d15810680b599f32a9c67b6c69cc5a6b90f4af0ece6"
+      "sha256": "e1bdaf22ece8a64145c0c5dec1d7fb98b7fbd322ca1015eb53716565c39ebf08"
     }
   },
   "review": {
-    "application_source_sha": "3b740b0119417c58c28b5c757a85f72fc6aeec72",
+    "application_source_sha": "e2b166480e02ede1d380209d7462e09ddeac6c5e",
     "application_trees": {
       "Maktabah-iOSUITests": "824125e27fd4ca21c98ab00105b67331b87e27e6",
       "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-      "Source": "f8121cbad58bc3d1c6c182e3e67c6bf30404fa8b",
+      "Source": "6c67d46ea4ee585f3316aec1e764c8c0d0356dc5",
       "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
     },
     "build_input_updates": {},
     "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
     "new_components": {
-      "reviewed_explicit_react_pcm_6cae84ff": "ff95e75b8b339cc4a86b21af67771416b76b94cb",
-      "reviewed_integrated_r6_controls_6cae84ff": "3b740b0119417c58c28b5c757a85f72fc6aeec72",
-      "reviewed_local_release_controls_6cae84ff": "4ceb443c00643beb49c4036a361aef28e62db334",
-      "reviewed_original_system_r6_6cae84ff": "65562496029daa6641d5e08db36076b3d9611f7b",
-      "reviewed_release_profile_inputs_6cae84ff": "4f0719afc8de9516d0d3cfca7b22d7e8a797ba80",
-      "reviewed_release_tools_6cae84ff": "61b65426455b8ade84598e4643d81394033b760b"
+      "pro03_miniapps_retained_files_20261210": "100facf6143025b99338c944b8f0b04cd0cbe0f5",
+      "pro03_notebook_acknowledgement_20261210": "4c69c0844f827b717cc24d7426188de22f880037",
+      "pro03_quick_editor_unlock_20261210": "7f2c78912c058fa52cd60f8100d7b9eedf166f43",
+      "reviewed_release_react_projection_6cae84ff": "9cdbaa120c329b883946936ec40d21c0c7a7c3d4"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -95,7 +93,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "0b0139cf4a59d5d7dc549c38a3af7f082eebb135594dac5692ecbf0ec775b84c",
+    "previous_manifest_sha256": "afdf904dbecd103443f2c3c86c344f6dc83b04945d114fd08c95a21cb0d6283d",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -294,130 +292,68 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Original current source/SDK predicates retained. Authenticated canonical React include precedence, repaired real local-release control contract, original cumulative R6 system52 acceptance and exact execution-input closure. Shipping code and SDK pins unchanged; fresh full native/runtime/Study/owner/signing/TestFlight acceptance required. Integrated R6 synthetic local-release controls repaired against unchanged production verifiers; exact 32 controls retained and actual pass evidence independently reviewed.",
+    "project_review_scope": "Root independently reviewed exact Release projection repair9cdbaa and original PRO03 PR127/128/129. Only three product files change: per-request MiniApps retained-file deduplication, Notebook saved acknowledgement retry freshness and original editor stale-window unlock fence. Full73path review retains original test defaults, SDK/project/owner/source/native selection contracts unchanged. All original component source objects preserved verbatim with merge ancestry; no native runtime, UI, signing or Apple acceptance is claimed.",
     "reviewed_native_test_delta": [],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 11829,
+          "bytes": 70910,
           "kind": "blob",
           "mode": "100644",
-          "object": "0eebaf28815211eadb12c784a88ecb080b8e920a",
-          "sha256": "07f3eb3fb8594cc1524b4b9afbd030f43b59f302ded310f8f2aedeaa0029edd2"
-        },
-        "before": null,
-        "component": "reviewed_original_system_r6_6cae84ff",
-        "path": "Maktabah-iOSUITests/SystemIntegrationHanlinAcceptanceTests.swift",
-        "reason": "Restore the exact reviewed original shipping R6 system acceptance boundary and test memberships. Root verified authentic donor closure, unchanged shipping memberships/SDKs and original helper custody. Native execution is required and not claimed."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 6680,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "6603b6978374b0416735f0a5d435cefbf1773ab8",
-          "sha256": "44ae763977a0f2d5fe37a345a73de04695a964ff63a1273f21e8598424e5cce9"
-        },
-        "before": null,
-        "component": "reviewed_original_system_r6_6cae84ff",
-        "path": "Maktabah-iOSUITests/SystemIntegrationHanlinShortcuts.swift",
-        "reason": "Restore the exact reviewed original shipping R6 system acceptance boundary and test memberships. Root verified authentic donor closure, unchanged shipping memberships/SDKs and original helper custody. Native execution is required and not claimed."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 9097,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "458592652e83fa240f235909b7c09af5eca39047",
-          "sha256": "585ca37a0f61ef8d0cc708ff68dc00c716bafc2fd570b119e9e79f840266e458"
-        },
-        "before": null,
-        "component": "reviewed_original_system_r6_6cae84ff",
-        "path": "Maktabah-iOSUITests/SystemIntegrationHanlinSupport.swift",
-        "reason": "Restore the exact reviewed original shipping R6 system acceptance boundary and test memberships. Root verified authentic donor closure, unchanged shipping memberships/SDKs and original helper custody. Native execution is required and not claimed."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 20129,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "de5285f948235a0974cf29c664234ab54c8d7a5c",
-          "sha256": "5d6b7757258fa0e7fc721abd610874b7ca2dffe2179781be03d36f16efa3bc4d"
+          "object": "1dbbf1e56781df0e90833f3c22d9073d8db437ae",
+          "sha256": "a4548773f094c1816078815c2b0903c40e46c52265b76896eef98590189d0289"
         },
         "before": {
-          "bytes": 13560,
+          "bytes": 70671,
           "kind": "blob",
           "mode": "100644",
-          "object": "a1265edacecc9ff3c2aaa05be570028412bf82fb",
-          "sha256": "e44455b0f89d7b4a3973bd4ccb85c97ba721e7d247d9891a38d5e08104b3d8d2"
+          "object": "8c8324b4c13a1de36c6f143ed7995302fbb05609",
+          "sha256": "e18390a7597def1243fdcca3340d9c3ed3119694f80615aa50cc1c7e77db97a3"
         },
-        "component": "reviewed_original_system_r6_6cae84ff",
-        "path": "Maktabah-iOSUITests/SystemIntegrationIntentAcceptanceTests.swift",
-        "reason": "Restore the exact reviewed original shipping R6 system acceptance boundary and test memberships. Root verified authentic donor closure, unchanged shipping memberships/SDKs and original helper custody. Native execution is required and not claimed."
+        "component": "pro03_quick_editor_unlock_20261210",
+        "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+        "reason": "Exact independently reviewed original PRO03 component; source-only proof, full original native acceptance remains required."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 29286,
+          "bytes": 28025,
           "kind": "blob",
           "mode": "100644",
-          "object": "dbec61793ec3ef7c25e187b4cc19e2c7ce461caa",
-          "sha256": "d8bd5302b33bf07dac8c008f94cbb82a2aa01814c4cccf38394a65ad5bf54814"
+          "object": "9f0a927439afc7afc6c0774a54fe4a8784fc8d9d",
+          "sha256": "9c04f43d48501ca97828f102c6c82325d0a20ad02e80b022a4960c856979889e"
         },
         "before": {
-          "bytes": 23752,
+          "bytes": 27011,
           "kind": "blob",
           "mode": "100644",
-          "object": "f38fd51892733c393cc07fe835d8ca6d796c101b",
-          "sha256": "fe93c43871c5bc51c81039c19b56b7d0c2ce5d82f1198b6c4ca1c03e356dcb32"
+          "object": "b72db690f9b1c376b05e7a16c3aa4ccc22a750bf",
+          "sha256": "c44f1720b65426e48e4b4ef23c0207a0c7edd63677727fc6c3aad8d21203ce85"
         },
-        "component": "reviewed_original_system_r6_6cae84ff",
-        "path": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
-        "reason": "Restore the exact reviewed original shipping R6 system acceptance boundary and test memberships. Root verified authentic donor closure, unchanged shipping memberships/SDKs and original helper custody. Native execution is required and not claimed."
+        "component": "pro03_notebook_acknowledgement_20261210",
+        "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationStorage.swift",
+        "reason": "Exact independently reviewed original PRO03 component; source-only proof, full original native acceptance remains required."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 20698,
+          "bytes": 16144,
           "kind": "blob",
           "mode": "100644",
-          "object": "fcea0ccb4d0e7880414282eef0dbd97b1d637020",
-          "sha256": "8bd13befa8412fd51b5ec26f4e7d99110c1725b2d1fadccc88d858647ed65f9d"
+          "object": "ebdf727497ec083e86b0b56e38e4a5917245b034",
+          "sha256": "e0c374842075e327c05b9c9a87aa887fd60fc9a1d93cbbede46b5739903cbc37"
         },
         "before": {
-          "bytes": 11046,
+          "bytes": 15764,
           "kind": "blob",
           "mode": "100644",
-          "object": "01ab67c17ac03f8c52fee9562a4518b92addb65d",
-          "sha256": "01a63b31058d74dbf8892d6963f7c083850390b4e97679e174e7e3572415bbd3"
+          "object": "e6d33067017b621112aaed49ac79970bef1c6a5b",
+          "sha256": "4dfd0c6243e8ed665706fc8545d552387f2f629a8e34def99181a3399438585d"
         },
-        "component": "reviewed_original_system_r6_6cae84ff",
-        "path": "Maktabah-iOSUITests/SystemIntegrationShareAcceptanceTests.swift",
-        "reason": "Restore the exact reviewed original shipping R6 system acceptance boundary and test memberships. Root verified authentic donor closure, unchanged shipping memberships/SDKs and original helper custody. Native execution is required and not claimed."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 27441,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "25f889b6c35c3b3bfed0eb2e3adf931d76b1de0d",
-          "sha256": "642df50def170772b92419f1b0a8910db05927156b6f69d9ae8aeb70eb760431"
-        },
-        "before": {
-          "bytes": 27209,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3d48ad3eba15ddfa802476ea87c29b7194b64eca",
-          "sha256": "ce7fc0cbef2870b56c9b62a99dd73da732cbc7dd68d56f204acd26433128774b"
-        },
-        "component": "reviewed_original_system_r6_6cae84ff",
-        "path": "Source/ChavrusaText/SystemIntegration/Targets/targets.json",
-        "reason": "Restore the exact reviewed original shipping R6 system acceptance boundary and test memberships. Root verified authentic donor closure, unchanged shipping memberships/SDKs and original helper custody. Native execution is required and not claimed."
+        "component": "pro03_miniapps_retained_files_20261210",
+        "path": "Source/ChavrusaText/MiniApps/OtzariaMiniAppsPersistence.swift",
+        "reason": "Exact independently reviewed original PRO03 component; source-only proof, full original native acceptance remains required."
       }
     ],
     "reviewed_vendor_source": {
@@ -427,7 +363,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "b69d4ca4bb6042b30bc0a7cf8a35aa7593bc80d44a277939282f27e1fb98335e",
+  "separate_review_sha256": "68deb3ba1e043c2ba63103321a63d75146aeb2a3207e5df121fff0eb170b652d",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
