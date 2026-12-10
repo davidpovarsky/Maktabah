@@ -5,12 +5,24 @@ Status: work continues. This packet is ready for coordinated source intake; it i
 ## Source and ownership
 
 Base: `fb8e280c7dc06e341b3e81e180441bb2bfef84c1`.
-Published product checkpoint: `1706a3cd25feb0d47abe7afd8c32544b3fccff15`, branch `otz/core-reader-study-04cf8e1a`.
-Subsequent merges add source-bound evidence and preparation only. The exact publication commit of this document is authoritative for its own tree.
+Current product checkpoint: `35343fd85039192cca4afc9e557fb20a092f14c8`, branch `otz/core-reader-study-04cf8e1a`.
+This checkpoint changes17 product files and3 original Core test files from the recovered base. The exact publication commit of this document is authoritative for its own tree.
 
 PRO-02 owns original data safety, native search/actions, Reader/Study and native product UI. PRO-01 owns full Apple acceptance, Study13/14, the final candidate and TestFlight. PRO-03 owns editor/shared SDK/AI/Hanlin/MCP exposure. No shared SDK pin was changed by this lane.
 
-The five product files delivered so far repair original Books scalar/NASS import, corrupt bootstrap sidecar recovery, stale Search action ownership and exact current database identity across Zayit staging/publication. Their individual source, execution and independent-review receipts remain in the Data/Search/QA folders.
+The source fixes preserve the original product components:
+
+| Area | Delivered behavior | Evidence scope |
+| --- | --- | --- |
+| Library and bootstrap | Original scalar/NASS import and corrupt sidecar recovery | Original qualified inputs; fresh Bootstrap18 Darwin pair retained |
+| Search ownership | Stale action rejection and exact database identity through staging/publication | Original current source controls and independent review |
+| Search history | English/Hebrew labels with the original native heading, layout and accessibility | All819 prior catalog entries retained; full native UI pending |
+| Native actions | Exact canonical title/root TOC resolution and UUID-bound package cancellation | Actual current-v42 resolver8/10 to10/10; selected Core52;436 raw items independently checked |
+| Study controls | Bind option, mode and global-default callbacks to their original book/backend | Original40/28/23 component receipts;9 current generated inputs byte-identical;317 raw items checked; no replay or combined91 run |
+| Backend switching | Restore the saved active tab and display mode through the original transaction | Same14 scenarios/383 assertions:342PASS41FAIL to383PASS0FAIL;228 raw items checked; actual UIKit publication pending |
+| Index update guidance | One EN/HE message for an outdated index | All822 existing entries preserved; the version3 consumer itself is still in the separate Search lane |
+
+See [Action intake](ACTION-INTAKE.json), [Study intake](STUDY-OWNERSHIP-INTAKE.json), [backend intake](BACKEND-SELECTION-INTAKE.json) and [source scope](SOURCE-SCOPE.json). Current original reader-unit-mode repairs are already present; the later legacy publication invalidation guard was preserved. No older ReaderViewModel was restored.
 
 ## Current full corpus and Reader/Study result
 
@@ -75,15 +87,16 @@ The original cancellation25 ownership proof also joins the five whole current in
 
 ## Remaining active implementation and verification
 
-Both original native index producers are running on the current corpus. Neither old native v40 packages nor upstream incompatible engine formats are substituted:
+Both original native producers have completed on the actual current corpus; their acceptance remains scoped:
 
-- Zayit original full v42 producer: `job_1d40f77cef3e`.
-- Otzaria original Swift → C → Rust d5 full v42 producer: `job_a1f438c3bfb8`. The Linux producer is explicitly lexical-only; Apple semantic capability is not inferred.
-- Current producer/consumer tests and original one-thread packaging remain in the Search lane.
-- Current occurrence-count admission needs actual complete-source proof and an authenticated current manifest.
-- Accepted original packages.cancel intake and exact-title/root-TOC semantic resolution are being audited or implemented in the native ActionCore lane.
-- The original full-pair publication/recovery/cancellation gate is prepared. It preserves two independent full database/index pairs and the actual separate-process/fresh-process checks. No large copies were started before source/package/capacity admission. Linux thread locks are not claimed as Darwin interprocess locking.
+- Original Zayit full v42 producer `job_1d40f77cef3e` passed in3223.22seconds, with a4,134,469,052-byte index. Its original C ABI30 checks and independent287 SQL locators are genuine. Independent QA found a canonical Unicode presentation-form mismatch; therefore this baseline is not final corrected search acceptance.
+- Original Otzaria Swift/C/Rust d5 producer `job_a1f438c3bfb8` passed in2933.257seconds, indexed and reopened all8,300 books and8,002,738 documents, with zero quarantines and four original search checks. The closed index is5,605,040,035bytes. Independent QA verified original production sources, lock projection, binaries and all8,300 raw book-addition log records. The six large segment hashes remain original supervisor observations; no redundant5.6GB rehash was claimed. Linux remains explicitly lexical-only.
+- The Zayit canonical fix passed six coherent controls over two unchanged real source rows, including original-byte snippet highlighting. A matching original index version3 producer/consumer/manual-import/cache contract is being completed before its single full corrected rebuild. No old index is accepted as version3 and no user database is deleted on mismatch.
+- The first baseline package attempt reached its unchanged3300-second bound and failed. Its partial frames and failure remain intact; a separate continuation validates source ranges and reuses only complete matching frames. No partial package is accepted. This custody continuation is separate from the corrected Unicode package.
+- Original independent full-source occurrence scanning on v42 is active. Current Action occurrence admission stays open until that complete proof and exact original producer identity are bound. No old v40/JVM result is substituted.
+- The original full-pair Darwin publication/recovery/cancellation gate remains prepared and NOT_RUN, awaiting the corrected closed package and fresh capacity admission. A tiny real APFS/Foundation probe confirmed distinct inodes and independent writes for original FileManager copies; it does not accept the full corpus, rollback or app. No original gate was rewritten. Linux thread locks are not counted as Darwin interprocess locking.
 
+The backend regression raw packet was also uploaded through the existing encrypted archive and restored to a distinct file:1,746,273bytes, SHA2564618d57c96e819d2236cc16c5119faa3aae852f59208c609bfc8ba2defa5c41f. Both actual put/get succeeded at17:31:55UTC after one bounded retry; the earlier quota403 and setup details are retained. [Original custody](../20261210-backend-session-selection/CUSTODY.json).
 The original native product manifest has136 cases plus its two original release prototype oracles. The separate Study embedded observer `StudyLayoutEmbeddedOracleTests/testOriginalEmbeddedTextAndRelationshipsOracle` also remains required; it is not replaced by either prototype oracle. The [full original native matrix](../../hq-qa/20261210-group-b/NATIVE-ACCEPTANCE-MATRIX.json) retains VoiceOver, actual HID acknowledgement and all selector/device/provider requirements. Dedicated Study22 has16 selector-name overlaps, but13 of the overlapping iPad selections previously run on11inch do not establish the required13inch route. Reuse requires the same source, bundle, device, configuration, provider and oracle. The user's iPad/iPhone, HE/EN, RTL/LTR, Light/Dark, Dynamic Type, multiwindow and Split View requirements remain explicit.
 
 One approved, bounded original Bootstrap18 component pair on Mac1 completed and is retained in the Data evidence. No full-app, simulator or release build was allocated by this lane. Draft PR creation can itself trigger original self-hosted search workflows, so source intake is coordinated with PRO-01 before consuming that lane. The published branch is available for review and coordinated merge.

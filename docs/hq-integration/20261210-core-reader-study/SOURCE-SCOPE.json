@@ -1,0 +1,32 @@
+{
+  "schema": "otz.current-source-scope/1",
+  "at": "2026-12-10T17:44:28.656480+00:00",
+  "base": "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+  "productCheckpoint": "35343fd85039192cca4afc9e557fb20a092f14c8",
+  "productFiles": {
+    "Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift": "267e98586b917eba6f07c771e912abf3b54fd21006b2a3300bedf2b45a456738",
+    "Source/ChavrusaText/Search/UI/GlobalSearchHistoryContent.swift": "64d27d83e8ccd0b52a49489c141b7b25c5260910e2040132ffa5dd9c514cc6ff",
+    "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift": "6c1bd51e7dda66e7a611f4fddfe49033e509941dae733eec943c105e8b1b4c1a",
+    "Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift": "f8bd3180771a7945a8367ffb91298f82317255cb5021f034906ca970ae3a9c16",
+    "Source/Features/Search/iOS/SearchModeView.swift": "8b4ca91dbf25503dcbef48b33ebf51c2b2e12983c3edcf09ede651c39b0a6884",
+    "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift": "2438664fe87a6838162cef56e519ea5480461ac35151d4dde0850deb46c7b679",
+    "Source/Localizable.xcstrings": "4e3b7b95a1578251b385b65bcc73a31eaf280cbab3bf5391b0bd85e717b73e4d",
+    "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift": "2e4d238ac73508a80b5bd50b053037649382507ec75ae6393f43defba8688fbb",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift": "1c6bfc7b8e09404b126c42c3706bfef63543f7c168b7b8e0f3abb55e27bfafaf",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift": "3e2ed2a88f00434f42980365300fbfdfe5f9d03eba22b45827ea422e95e9cd64",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift": "1b05ac72fef59d3d5bbea437af65fe3652c11df50402ed45e5d3d5feb153ebf9",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift": "260bc2c3449a6a1a84be711a2d6a47e0219948da9c11818be26822bcfa0ae1db",
+    "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift": "16a217cea545fe658ad3c7fb4feaa66ed95e219aac8d49848e6089791f970fde",
+    "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift": "c1420d3e5e1085a2f9197e742b59cefc14f8012eb1be7cfc114acf8dc2076656",
+    "Source/Sefaria/Downloads/SefariaPackageManager.swift": "94b8d1245b8b822cad11111f6a22626f421a09124fa238562aefb163c53ab93e",
+    "Source/UI/iOS/Managers/iOSNavigationManager.swift": "573323315d28cced2d0eca5efeff402fb485c45ea4040911297355e289f5ae4e",
+    "Source/ZayitSearch/ZayitSearchDistribution.swift": "ae2e27b55b5fbe43d4181e7e857af754d6a9a15613f1c13a64e6df63e6322115"
+  },
+  "coreTestFiles": [
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Contracts/WireSecurityTests.swift",
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageCancellationTests.swift",
+    "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift"
+  ],
+  "noSharedSDKPinChange": true,
+  "fullAppAcceptance": false
+}
