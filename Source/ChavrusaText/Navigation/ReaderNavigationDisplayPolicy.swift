@@ -83,7 +83,8 @@ struct ReaderNavigationDisplayLabel: View {
             navigationUnitTitle: resolved?.key == requestKey ? resolved?.title : nil,
             explicitSelectionRef: explicitRef) : fallback)
         .task(id: requestKey) {
-            guard usesSemanticLabel, let book = viewModel.currentBook else { return }
+            guard usesSemanticLabel, !backendCoordinator.isTransitioning,
+                  let book = viewModel.currentBook else { return }
             let key = requestKey
             let index = lineIndex
             let title = await Task.detached(priority: .userInitiated) {
