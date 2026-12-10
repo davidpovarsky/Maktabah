@@ -1,0 +1,85 @@
+{
+  "allocation": {
+    "conversation_id": "conv-04cf8e1ad1bb45cc977bc57b0b50cbca",
+    "agent_id": "agent-14cb80a63afb4c64aee396028132cf6d",
+    "source": "07905c391e3947a75cea95f88c79cfb474bdf3b9",
+    "baseline": "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+    "temporary_budget_bytes": 268435456,
+    "free_before": 5802688512,
+    "started_at": "2026-12-10T15:08:54.612019+00:00",
+    "scope": "Original Bootstrap18 paired component only; zero network/database/app/simulator"
+  },
+  "results": [
+    {
+      "label": "baseline01",
+      "source": "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+      "command": [
+        "python3",
+        "/Users/m1/builds/otz-core-data-04cf8e1a/source/Tests/HQ/bootstrap-sidecar-recovery/bootstrap_sidecar_recovery_controls.py",
+        "--root",
+        "/Users/m1/builds/otz-core-data-04cf8e1a/source",
+        "--output",
+        "/Users/m1/builds/otz-core-data-04cf8e1a/baseline01",
+        "--source-ref",
+        "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+        "--fixture",
+        "/Users/m1/builds/otz-core-data-04cf8e1a/source/Tests/HQ/bootstrap-sidecar-recovery/BootstrapSidecarRecoveryControls.swift",
+        "--module-cache",
+        "/Users/m1/builds/otz-core-data-04cf8e1a/module-cache"
+      ],
+      "pid_pgid": 42638,
+      "started_epoch": 1796915334.614157,
+      "ended_epoch": 1796915338.735949,
+      "returncode": 1,
+      "group_after": [],
+      "free_after": 5763682304,
+      "result_sha256": "76e93a96e15d5f8209f4f40fbb4a1035e3fff2e57931f3fd711a924aa196416b",
+      "result_status": "FAIL",
+      "counts": {
+        "passed": 9,
+        "failed": 9,
+        "total": 18,
+        "assertions": 68,
+        "compile_returncode": 0,
+        "runtime_returncode": 1
+      }
+    },
+    {
+      "label": "candidate01",
+      "source": "07905c391e3947a75cea95f88c79cfb474bdf3b9",
+      "command": [
+        "python3",
+        "/Users/m1/builds/otz-core-data-04cf8e1a/source/Tests/HQ/bootstrap-sidecar-recovery/bootstrap_sidecar_recovery_controls.py",
+        "--root",
+        "/Users/m1/builds/otz-core-data-04cf8e1a/source",
+        "--output",
+        "/Users/m1/builds/otz-core-data-04cf8e1a/candidate01",
+        "--source-ref",
+        "07905c391e3947a75cea95f88c79cfb474bdf3b9",
+        "--fixture",
+        "/Users/m1/builds/otz-core-data-04cf8e1a/source/Tests/HQ/bootstrap-sidecar-recovery/BootstrapSidecarRecoveryControls.swift",
+        "--module-cache",
+        "/Users/m1/builds/otz-core-data-04cf8e1a/module-cache"
+      ],
+      "pid_pgid": 42696,
+      "started_epoch": 1796915338.7369869,
+      "ended_epoch": 1796915340.800252,
+      "returncode": 0,
+      "group_after": [],
+      "free_after": 5762072576,
+      "result_sha256": "0123841a252e8329b7020dc759d11624573da4e4344cb8f331848c9c463129d9",
+      "result_status": "PASS",
+      "counts": {
+        "passed": 18,
+        "failed": 0,
+        "total": 18,
+        "assertions": 68,
+        "compile_returncode": 0,
+        "runtime_returncode": 0
+      }
+    }
+  ],
+  "ended_at": "2026-12-10T15:09:00.815703+00:00",
+  "workspace_du": "39604\t/Users/m1/builds/otz-core-data-04cf8e1a",
+  "free_after": 5762068480
+}

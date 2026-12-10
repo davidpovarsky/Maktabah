@@ -1,0 +1,512 @@
+{
+  "source": "07905c391e3947a75cea95f88c79cfb474bdf3b9",
+  "baseline": "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+  "native_job": "job_b50f6c8f2222",
+  "files": [
+    {
+      "path": "ALLOCATION.json",
+      "bytes": 448,
+      "sha256": "c80f04c415b38c0c72b3fb81b2ce291c2a3953a4f562b2eb6b49538b10001e64"
+    },
+    {
+      "path": "PAIR-RESULT.json",
+      "bytes": 3151,
+      "sha256": "214715c430191ad668114bc35d0caf9b3ca9f1e88ee6593b92d88242331b74e0"
+    },
+    {
+      "path": "SOURCE-STAGING.json",
+      "bytes": 3782,
+      "sha256": "e4135c7ca7bdc9de32e5caf754fef5e41336a179ceabc2af9096d64a984ba6f4"
+    },
+    {
+      "path": "baseline01/BootstrapSidecarRecoveryChecks",
+      "bytes": 618816,
+      "sha256": "2da0e3c0b639e144343873ea00c6398318ef552d0e750cd22a6156002d72e156"
+    },
+    {
+      "path": "baseline01/OriginalDownloadModels.swift",
+      "bytes": 17491,
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+    },
+    {
+      "path": "baseline01/OriginalDownloadPolicy.swift",
+      "bytes": 2423,
+      "sha256": "d51c4bfbd4e5ba85c0bb645cafe4eeb17cf3147cdc2dee35e39da776751e3b72"
+    },
+    {
+      "path": "baseline01/OriginalMetadataRecoveryControls.swift",
+      "bytes": 24811,
+      "sha256": "31183d17bf0f22ed71a08ab2bd469f7df9c7b68f77d5306501c99720282a6246"
+    },
+    {
+      "path": "baseline01/RESULT.json",
+      "bytes": 12397,
+      "sha256": "76e93a96e15d5f8209f4f40fbb4a1035e3fff2e57931f3fd711a924aa196416b"
+    },
+    {
+      "path": "baseline01/SOURCE.json",
+      "bytes": 2528,
+      "sha256": "d59f725d50da48cdae7deed60c8930189af94b1446597618c1ed36f3a6c2f7e5"
+    },
+    {
+      "path": "baseline01/compile-command.json",
+      "bytes": 577,
+      "sha256": "6f46987ab1cb11d45f0b274dcc0108026bd5e67f038aa1ce66b7075b34ac67cf"
+    },
+    {
+      "path": "baseline01/compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/fixture-state/corrupt_offline_resume_never_supplies_identity/seforim.db.zst.part",
+      "bytes": 28,
+      "sha256": "3b6f869bae997a503d89e0c2eca8550a45bc1de4b270575a656462f1c98d0c98"
+    },
+    {
+      "path": "baseline01/fixture-state/corrupt_offline_resume_never_supplies_identity/seforim.db.zst.part.json",
+      "bytes": 1,
+      "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    {
+      "path": "baseline01/fixture-state/corrupt_sidecar_without_partial_can_restart/seforim.db.zst.part.json",
+      "bytes": 1,
+      "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    {
+      "path": "baseline01/fixture-state/different_release_uses_original_invalidation/seforim.db.zst.part.json",
+      "bytes": 480,
+      "sha256": "1a76de3aa5f8f0b48d5d76f917a5833d1779c9e91dde6b8a198a27ca7b3a72e3"
+    },
+    {
+      "path": "baseline01/fixture-state/directory_read_error_is_not_masked/seforim.db.zst.part",
+      "bytes": 28,
+      "sha256": "3b6f869bae997a503d89e0c2eca8550a45bc1de4b270575a656462f1c98d0c98"
+    },
+    {
+      "path": "baseline01/fixture-state/directory_read_error_is_not_masked/seforim.db.zst.part.json/owned-marker.txt",
+      "bytes": 8,
+      "sha256": "1daf82f62247f3a1d148c2d88b1828c9efa2d5f087d7059e98650aafe7afdea3"
+    },
+    {
+      "path": "baseline01/fixture-state/empty_json_partial_can_restart/seforim.db.zst.part",
+      "bytes": 28,
+      "sha256": "3b6f869bae997a503d89e0c2eca8550a45bc1de4b270575a656462f1c98d0c98"
+    },
+    {
+      "path": "baseline01/fixture-state/empty_json_partial_can_restart/seforim.db.zst.part.json",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/fixture-state/fresh_request_creates_identity/seforim.db.zst.part.json",
+      "bytes": 480,
+      "sha256": "1a76de3aa5f8f0b48d5d76f917a5833d1779c9e91dde6b8a198a27ca7b3a72e3"
+    },
+    {
+      "path": "baseline01/fixture-state/invalid_date_partial_can_restart/seforim.db.zst.part",
+      "bytes": 28,
+      "sha256": "3b6f869bae997a503d89e0c2eca8550a45bc1de4b270575a656462f1c98d0c98"
+    },
+    {
+      "path": "baseline01/fixture-state/invalid_date_partial_can_restart/seforim.db.zst.part.json",
+      "bytes": 447,
+      "sha256": "1f5fb8f7c3f88aeab7739e16ae70b1b1ca498959fb23b9661d469bffa0b02021"
+    },
+    {
+      "path": "baseline01/fixture-state/invalid_utf8_partial_can_restart/seforim.db.zst.part",
+      "bytes": 28,
+      "sha256": "3b6f869bae997a503d89e0c2eca8550a45bc1de4b270575a656462f1c98d0c98"
+    },
+    {
+      "path": "baseline01/fixture-state/invalid_utf8_partial_can_restart/seforim.db.zst.part.json",
+      "bytes": 2,
+      "sha256": "eddf68639913a3cb8331cdfe7f87559e0beccf2c289c0d90ac4d89b3204004f8"
+    },
+    {
+      "path": "baseline01/fixture-state/matching_partial_preserved/seforim.db.zst.part",
+      "bytes": 28,
+      "sha256": "3b6f869bae997a503d89e0c2eca8550a45bc1de4b270575a656462f1c98d0c98"
+    },
+    {
+      "path": "baseline01/fixture-state/matching_partial_preserved/seforim.db.zst.part.json",
+      "bytes": 457,
+      "sha256": "9b9a148c99020cd351458984ac85aa13d8e4e22b15f32c06c10c6054daacc27d"
+    },
+    {
+      "path": "baseline01/fixture-state/missing_identity_discards_unverifiable_partial/seforim.db.zst.part.json",
+      "bytes": 480,
+      "sha256": "1a76de3aa5f8f0b48d5d76f917a5833d1779c9e91dde6b8a198a27ca7b3a72e3"
+    },
+    {
+      "path": "baseline01/fixture-state/missing_partial_clears_recorded_progress/seforim.db.zst.part.json",
+      "bytes": 480,
+      "sha256": "1a76de3aa5f8f0b48d5d76f917a5833d1779c9e91dde6b8a198a27ca7b3a72e3"
+    },
+    {
+      "path": "baseline01/fixture-state/missing_required_keys_partial_can_restart/seforim.db.zst.part",
+      "bytes": 28,
+      "sha256": "3b6f869bae997a503d89e0c2eca8550a45bc1de4b270575a656462f1c98d0c98"
+    },
+    {
+      "path": "baseline01/fixture-state/missing_required_keys_partial_can_restart/seforim.db.zst.part.json",
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "path": "baseline01/fixture-state/non_directory_parent_write_error_is_not_masked/not-a-directory",
+      "bytes": 20,
+      "sha256": "45557ea22981608e56fcb52d8158a69c27587f7e4fc3d531d31a6d7b86872e29"
+    },
+    {
+      "path": "baseline01/fixture-state/repeated_retry_becomes_idempotent/seforim.db.zst.part",
+      "bytes": 28,
+      "sha256": "3b6f869bae997a503d89e0c2eca8550a45bc1de4b270575a656462f1c98d0c98"
+    },
+    {
+      "path": "baseline01/fixture-state/repeated_retry_becomes_idempotent/seforim.db.zst.part.json",
+      "bytes": 1,
+      "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    {
+      "path": "baseline01/fixture-state/truncated_json_partial_can_restart/seforim.db.zst.part",
+      "bytes": 28,
+      "sha256": "3b6f869bae997a503d89e0c2eca8550a45bc1de4b270575a656462f1c98d0c98"
+    },
+    {
+      "path": "baseline01/fixture-state/truncated_json_partial_can_restart/seforim.db.zst.part.json",
+      "bytes": 228,
+      "sha256": "03bfc793cfe6d6a51dbc6d1e3208f2ec5fa364da3242568b252b3a367b282edb"
+    },
+    {
+      "path": "baseline01/fixture-state/valid_multipart_cache_keeps_original_validation/seforim.db.zst.part.json",
+      "bytes": 1753,
+      "sha256": "c3d71ebbc0fe415cb5f5fd149f054f74e9b7c8365f0c299d222813941e50a78d"
+    },
+    {
+      "path": "baseline01/fixture-state/valid_multipart_cache_keeps_original_validation/seforim.db.zst.parts/part-000/seforim.db.zst.part",
+      "bytes": 28,
+      "sha256": "3b6f869bae997a503d89e0c2eca8550a45bc1de4b270575a656462f1c98d0c98"
+    },
+    {
+      "path": "baseline01/fixture-state/valid_multipart_cache_keeps_original_validation/seforim.db.zst.parts/part-000/seforim.db.zst.part.json",
+      "bytes": 527,
+      "sha256": "6566e8643cf81e0bdadaf5f526c08b0669c5d8e8bfc7d700ca46a198594f7ac8"
+    },
+    {
+      "path": "baseline01/fixture-state/valid_offline_resume_identity_preserved/seforim.db.zst.part",
+      "bytes": 28,
+      "sha256": "3b6f869bae997a503d89e0c2eca8550a45bc1de4b270575a656462f1c98d0c98"
+    },
+    {
+      "path": "baseline01/fixture-state/valid_offline_resume_identity_preserved/seforim.db.zst.part.json",
+      "bytes": 457,
+      "sha256": "9b9a148c99020cd351458984ac85aa13d8e4e22b15f32c06c10c6054daacc27d"
+    },
+    {
+      "path": "baseline01/fixture-state/wrong_field_type_partial_can_restart/seforim.db.zst.part",
+      "bytes": 28,
+      "sha256": "3b6f869bae997a503d89e0c2eca8550a45bc1de4b270575a656462f1c98d0c98"
+    },
+    {
+      "path": "baseline01/fixture-state/wrong_field_type_partial_can_restart/seforim.db.zst.part.json",
+      "bytes": 470,
+      "sha256": "d3399f6c616f41ba9effc136364a70cf5658b334bca00146fdcb39502044b00a"
+    },
+    {
+      "path": "baseline01/inputs/BootstrapSidecarRecoveryControls.swift",
+      "bytes": 19170,
+      "sha256": "7ca63dfe69c1b58d6c95580932717d1938a7334da81a010a116802c940638c33"
+    },
+    {
+      "path": "baseline01/inputs/OtzariaDatabaseDownloadModels.swift",
+      "bytes": 17491,
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+    },
+    {
+      "path": "baseline01/inputs/OtzariaDatabaseDownloader.swift",
+      "bytes": 31738,
+      "sha256": "33411f699c3131be5a027a81d4c3a2ec7c6b83d36bcd78dd3389014d5cc2aeda"
+    },
+    {
+      "path": "baseline01/inputs/OtzariaDownloadPolicy.swift",
+      "bytes": 2423,
+      "sha256": "d51c4bfbd4e5ba85c0bb645cafe4eeb17cf3147cdc2dee35e39da776751e3b72"
+    },
+    {
+      "path": "baseline01/inputs/bootstrap_sidecar_recovery_controls.py",
+      "bytes": 8657,
+      "sha256": "d5ee995149fc66a1fb75ea7f750c6fd464c9a499e42025dcabc327a0bce80331"
+    },
+    {
+      "path": "baseline01/runtime-command.json",
+      "bytes": 160,
+      "sha256": "c7640a2a8a0f563be8d91d9aafce1a46da9b3bf35dc6773c51bc541efc89788f"
+    },
+    {
+      "path": "baseline01/runtime.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "baseline01/runtime.stdout.log",
+      "bytes": 8075,
+      "sha256": "ea8a3cd70f01f5fa9e77862db16ff8b678239e67fd0d4a2c0a3e8bc22848220b"
+    },
+    {
+      "path": "baseline01/toolchain.stderr.log",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "baseline01/toolchain.stdout.log",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "path": "baseline01-SUPERVISOR.json",
+      "bytes": 1110,
+      "sha256": "909ab348e3a570dee8b40bd19fdccd42dd7bcf61d945c845091b4e7d2ff09b03"
+    },
+    {
+      "path": "baseline01-outer.log",
+      "bytes": 76,
+      "sha256": "0cf09ff9500d1c857e471099684d7812eb061a621c8698117723b58980f45dfd"
+    },
+    {
+      "path": "bootstrap07905c39.bundle",
+      "bytes": 8709,
+      "sha256": "7f524c607f824d13a655f9f7c502e189121a229948f0f57585511ffffba9cc6c"
+    },
+    {
+      "path": "candidate01/BootstrapSidecarRecoveryChecks",
+      "bytes": 618816,
+      "sha256": "0b4ad87a7cba1b4a08696ac5927b5f7f7dec04ce123dfdc015ca9a4cc33097e3"
+    },
+    {
+      "path": "candidate01/OriginalDownloadModels.swift",
+      "bytes": 17491,
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+    },
+    {
+      "path": "candidate01/OriginalDownloadPolicy.swift",
+      "bytes": 2423,
+      "sha256": "d51c4bfbd4e5ba85c0bb645cafe4eeb17cf3147cdc2dee35e39da776751e3b72"
+    },
+    {
+      "path": "candidate01/OriginalMetadataRecoveryControls.swift",
+      "bytes": 25056,
+      "sha256": "fc6e12c375880012c76fc0d996a4acf24b045b41610d8afda39f242d556d6d6a"
+    },
+    {
+      "path": "candidate01/RESULT.json",
+      "bytes": 7224,
+      "sha256": "0123841a252e8329b7020dc759d11624573da4e4344cb8f331848c9c463129d9"
+    },
+    {
+      "path": "candidate01/SOURCE.json",
+      "bytes": 2528,
+      "sha256": "268ed3e992efe3c0397b734a0e1c0f4f28d233ce28c728c115bd96cc884424f8"
+    },
+    {
+      "path": "candidate01/compile-command.json",
+      "bytes": 581,
+      "sha256": "9dee1700c6bda1dd7d30ec21c4e57139ae3746a2b35f06b5d91dac3542ab1c94"
+    },
+    {
+      "path": "candidate01/compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/fixture-state/corrupt_offline_resume_never_supplies_identity/seforim.db.zst.part",
+      "bytes": 28,
+      "sha256": "3b6f869bae997a503d89e0c2eca8550a45bc1de4b270575a656462f1c98d0c98"
+    },
+    {
+      "path": "candidate01/fixture-state/corrupt_offline_resume_never_supplies_identity/seforim.db.zst.part.json",
+      "bytes": 1,
+      "sha256": "021fb596db81e6d02bf3d2586ee3981fe519f275c0ac9ca76bbcf2ebb4097d96"
+    },
+    {
+      "path": "candidate01/fixture-state/corrupt_sidecar_without_partial_can_restart/seforim.db.zst.part.json",
+      "bytes": 480,
+      "sha256": "38e09d3dc648168ea1de5473f8759b6f19833cce167c0994106d54f7520692f6"
+    },
+    {
+      "path": "candidate01/fixture-state/different_release_uses_original_invalidation/seforim.db.zst.part.json",
+      "bytes": 480,
+      "sha256": "38e09d3dc648168ea1de5473f8759b6f19833cce167c0994106d54f7520692f6"
+    },
+    {
+      "path": "candidate01/fixture-state/directory_read_error_is_not_masked/seforim.db.zst.part",
+      "bytes": 28,
+      "sha256": "3b6f869bae997a503d89e0c2eca8550a45bc1de4b270575a656462f1c98d0c98"
+    },
+    {
+      "path": "candidate01/fixture-state/directory_read_error_is_not_masked/seforim.db.zst.part.json/owned-marker.txt",
+      "bytes": 8,
+      "sha256": "1daf82f62247f3a1d148c2d88b1828c9efa2d5f087d7059e98650aafe7afdea3"
+    },
+    {
+      "path": "candidate01/fixture-state/empty_json_partial_can_restart/seforim.db.zst.part.json",
+      "bytes": 480,
+      "sha256": "38e09d3dc648168ea1de5473f8759b6f19833cce167c0994106d54f7520692f6"
+    },
+    {
+      "path": "candidate01/fixture-state/fresh_request_creates_identity/seforim.db.zst.part.json",
+      "bytes": 480,
+      "sha256": "38e09d3dc648168ea1de5473f8759b6f19833cce167c0994106d54f7520692f6"
+    },
+    {
+      "path": "candidate01/fixture-state/invalid_date_partial_can_restart/seforim.db.zst.part.json",
+      "bytes": 480,
+      "sha256": "38e09d3dc648168ea1de5473f8759b6f19833cce167c0994106d54f7520692f6"
+    },
+    {
+      "path": "candidate01/fixture-state/invalid_utf8_partial_can_restart/seforim.db.zst.part.json",
+      "bytes": 480,
+      "sha256": "38e09d3dc648168ea1de5473f8759b6f19833cce167c0994106d54f7520692f6"
+    },
+    {
+      "path": "candidate01/fixture-state/matching_partial_preserved/seforim.db.zst.part",
+      "bytes": 28,
+      "sha256": "3b6f869bae997a503d89e0c2eca8550a45bc1de4b270575a656462f1c98d0c98"
+    },
+    {
+      "path": "candidate01/fixture-state/matching_partial_preserved/seforim.db.zst.part.json",
+      "bytes": 457,
+      "sha256": "9b9a148c99020cd351458984ac85aa13d8e4e22b15f32c06c10c6054daacc27d"
+    },
+    {
+      "path": "candidate01/fixture-state/missing_identity_discards_unverifiable_partial/seforim.db.zst.part.json",
+      "bytes": 480,
+      "sha256": "38e09d3dc648168ea1de5473f8759b6f19833cce167c0994106d54f7520692f6"
+    },
+    {
+      "path": "candidate01/fixture-state/missing_partial_clears_recorded_progress/seforim.db.zst.part.json",
+      "bytes": 480,
+      "sha256": "38e09d3dc648168ea1de5473f8759b6f19833cce167c0994106d54f7520692f6"
+    },
+    {
+      "path": "candidate01/fixture-state/missing_required_keys_partial_can_restart/seforim.db.zst.part.json",
+      "bytes": 480,
+      "sha256": "38e09d3dc648168ea1de5473f8759b6f19833cce167c0994106d54f7520692f6"
+    },
+    {
+      "path": "candidate01/fixture-state/non_directory_parent_write_error_is_not_masked/not-a-directory",
+      "bytes": 20,
+      "sha256": "45557ea22981608e56fcb52d8158a69c27587f7e4fc3d531d31a6d7b86872e29"
+    },
+    {
+      "path": "candidate01/fixture-state/repeated_retry_becomes_idempotent/seforim.db.zst.part.json",
+      "bytes": 480,
+      "sha256": "38e09d3dc648168ea1de5473f8759b6f19833cce167c0994106d54f7520692f6"
+    },
+    {
+      "path": "candidate01/fixture-state/truncated_json_partial_can_restart/seforim.db.zst.part.json",
+      "bytes": 480,
+      "sha256": "38e09d3dc648168ea1de5473f8759b6f19833cce167c0994106d54f7520692f6"
+    },
+    {
+      "path": "candidate01/fixture-state/valid_multipart_cache_keeps_original_validation/seforim.db.zst.part.json",
+      "bytes": 1753,
+      "sha256": "f752da2872c88bcea9decb07e40f4ce99c87e92b4336a624f7b2c12ba3dee675"
+    },
+    {
+      "path": "candidate01/fixture-state/valid_multipart_cache_keeps_original_validation/seforim.db.zst.parts/part-000/seforim.db.zst.part",
+      "bytes": 28,
+      "sha256": "3b6f869bae997a503d89e0c2eca8550a45bc1de4b270575a656462f1c98d0c98"
+    },
+    {
+      "path": "candidate01/fixture-state/valid_multipart_cache_keeps_original_validation/seforim.db.zst.parts/part-000/seforim.db.zst.part.json",
+      "bytes": 527,
+      "sha256": "40560e6bbd2e627f030fde9ff069e565a7bcd4edce630dcb41c9c2ed56d88467"
+    },
+    {
+      "path": "candidate01/fixture-state/valid_offline_resume_identity_preserved/seforim.db.zst.part",
+      "bytes": 28,
+      "sha256": "3b6f869bae997a503d89e0c2eca8550a45bc1de4b270575a656462f1c98d0c98"
+    },
+    {
+      "path": "candidate01/fixture-state/valid_offline_resume_identity_preserved/seforim.db.zst.part.json",
+      "bytes": 457,
+      "sha256": "9b9a148c99020cd351458984ac85aa13d8e4e22b15f32c06c10c6054daacc27d"
+    },
+    {
+      "path": "candidate01/fixture-state/wrong_field_type_partial_can_restart/seforim.db.zst.part.json",
+      "bytes": 480,
+      "sha256": "38e09d3dc648168ea1de5473f8759b6f19833cce167c0994106d54f7520692f6"
+    },
+    {
+      "path": "candidate01/inputs/BootstrapSidecarRecoveryControls.swift",
+      "bytes": 19170,
+      "sha256": "7ca63dfe69c1b58d6c95580932717d1938a7334da81a010a116802c940638c33"
+    },
+    {
+      "path": "candidate01/inputs/OtzariaDatabaseDownloadModels.swift",
+      "bytes": 17491,
+      "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+    },
+    {
+      "path": "candidate01/inputs/OtzariaDatabaseDownloader.swift",
+      "bytes": 31983,
+      "sha256": "c1420d3e5e1085a2f9197e742b59cefc14f8012eb1be7cfc114acf8dc2076656"
+    },
+    {
+      "path": "candidate01/inputs/OtzariaDownloadPolicy.swift",
+      "bytes": 2423,
+      "sha256": "d51c4bfbd4e5ba85c0bb645cafe4eeb17cf3147cdc2dee35e39da776751e3b72"
+    },
+    {
+      "path": "candidate01/inputs/bootstrap_sidecar_recovery_controls.py",
+      "bytes": 8657,
+      "sha256": "d5ee995149fc66a1fb75ea7f750c6fd464c9a499e42025dcabc327a0bce80331"
+    },
+    {
+      "path": "candidate01/runtime-command.json",
+      "bytes": 162,
+      "sha256": "a4d244071d8270176109ee9f45761595964da33f5dec99ce99514e3c901b39a6"
+    },
+    {
+      "path": "candidate01/runtime.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "candidate01/runtime.stdout.log",
+      "bytes": 3450,
+      "sha256": "d411142c4c1b823270797bd3412738954cdeccd94ef2e96765ac7f69f0c2a02f"
+    },
+    {
+      "path": "candidate01/toolchain.stderr.log",
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "path": "candidate01/toolchain.stdout.log",
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "path": "candidate01-SUPERVISOR.json",
+      "bytes": 1114,
+      "sha256": "b73394b5ed3d6640d49eaa9f7e5c6b1a18808c94a7d780cedb7965ef09214c23"
+    },
+    {
+      "path": "candidate01-outer.log",
+      "bytes": 77,
+      "sha256": "09653c9174fbba467dc379554a7ad9102037223bc0bb9f3a23aff61b335f19e0"
+    }
+  ]
+}
