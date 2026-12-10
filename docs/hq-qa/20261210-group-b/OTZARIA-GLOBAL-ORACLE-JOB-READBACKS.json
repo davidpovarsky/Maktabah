@@ -1,0 +1,74 @@
+{
+  "global": {
+    "id": "job_b17f012ff0df",
+    "type": "job_result",
+    "source": "exec@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "exec",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796923421.948436,
+    "started_at": "2026-12-10T17:23:41.990634+00:00",
+    "finished_at": "2026-12-10T18:17:28.114147+00:00",
+    "duration_s": 3226.12,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 3600,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"status\": \"COMPLETE\", \"exit\": 0, \"original_result_sha256\": \"f0b491c17b575277c58453a9e41ee606dcbe43a99003e2c3aa0ce46586b0e5c1\", \"rowsScanned\": 8002738, \"counts\": {\"בראשית\": {\"occurrences\": 150752, \"matchingLiveDocuments\": 109501, \"firstMatchingLineIDs\": [1, 135442, 135769, 135804, 135805, 135806, 135807, 135813, 135829, 135870, 135873, 135891, 135896, 135897, 135952, 135970, 135971, 135974, 136055, 136057, 136148, 136184, 136192, 136197, 136214], \"matchingLineMultiplicitySHA256\": \"1ab5cfe1f8834d7638554de3fffa6ac5fca9a407fc5309179eea80a42877a285\"}, \"אברהם\": {\"occurrences\": 184284, \"matchingLiveDocuments\": 119008, \"firstMatchingLineIDs\": [135764, 135766, 135767, 135768, 135769, 135770, 135772, 135773, 135776, 135778, 135779, 135780, 135781, 135782, 135783, 135784, 135785, 135786, 135787, 135789, 135792, 135793, 135797, 135798, 135801], \"matchingLineMultiplicitySHA256\": \"fc6a98eef2b136d00b7d87332ffa18fbbefc0f4f459e25958abcffaa058cdbf6\"}}, \"seconds\": 3225.959206701955, \"finished_utc\": \"2026-12-10T18:17:28.063420+00:00\", \"source_stat_after\": {\"bytes\": 4623663104, \"inode\": 7181519, \"device\": 2049, \"mtime_ns\": 1796915788962327114, \"ctime_ns\": 1796915818170355049}}"
+  },
+  "torah": {
+    "id": "job_ca1dc0dde257",
+    "type": "job_result",
+    "source": "exec@host_d9371d7904a92eba",
+    "severity": "info",
+    "tool": "exec",
+    "host": "host_d9371d7904a92eba",
+    "status": "succeeded",
+    "exit_code": 0,
+    "created_at": 1796925874.6826894,
+    "started_at": "2026-12-10T18:04:34.829340+00:00",
+    "finished_at": "2026-12-10T18:04:37.349029+00:00",
+    "duration_s": 2.52,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 180,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\n  \"actualSourceBooks\": [\n    [\n      1,\n      \"בראשית\",\n      2,\n      1,\n      1584\n    ],\n    [\n      2,\n      \"שמות\",\n      2,\n      1,\n      1251\n    ],\n    [\n      3,\n      \"ויקרא\",\n      2,\n      1,\n      887\n    ],\n    [\n      4,\n      \"במדבר\",\n      2,\n      1,\n      1325\n    ],\n    [\n      5,\n      \"דברים\",\n      2,\n      1,\n      991\n    ]\n  ],\n  \"checks\": {\n    \"allScopedRows\": true,\n    \"exactDocumentCount\": true,\n    \"exactOccurrences\": true,\n    \"explicitOriginalBookFacets\": true,\n    \"sourceUnchanged\": true\n  },\n  \"counts\": {\n    \"books\": {\n      \"1\": {\n        \"matchingLiveDocuments\": 0,\n        \"occurrences\": 0\n      },\n      \"2\": {\n        \"matchingLiveDocuments\": 248,\n        \"occurrences\": 271\n      },\n      \"3\": {\n        \"matchingLiveDocuments\": 80,\n        \"occurrences\": 85\n      },\n      \"4\": {\n        \"matchingLiveDocuments\": 207,\n        \"occurrences\": 223\n      },\n      \"5\": {\n        \"matchingLiveDocuments\": 34,\n        \"occurrences\": 37\n      }\n    },\n    \"matchingLiveDocuments\": 569,\n    \"occurrences\": 616\n  },\n  \"decodedRows\": 6038,\n  \"nativeFramesSHA256\": \"61eee5aea4da63593bac223191adcebe33f5948cb516cf316c7a67189d18eefd\",\n  \"originalScanner\": {\n    \"path\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/otzaria-v42/original-occurrence-oracle-inputs/otzaria_original_sql_oracle.py\",\n    \"sha256\": \"9b1fd4d1db7433d0a60a0fa7c05d5861aca1142bd76ecb71d51b9d51fee31c9d\"\n  },\n  \"originalSqlResultSHA256\": \"86716ff00c4ca5a497d90277802ae20c83e7ef072cb4268f825bc10fc956a188\",\n  \"runnerSHA256\": \"19480e4b6ebae06aa6b9dd1d5262a498b00c17778811445fc35a51a2290e0492\",\n  \"scope\": \"Original decoder and token-position scanner, actual five canonical Torah books, read-only v42; no guessed count or global proof.\",\n  \"seconds\": 2.380683060036972,\n  \"sourceAfter\": [\n    4623663104,\n    7181519,\n    1796915788962327114,\n    1796915818170355049\n  ],\n  \"sourceBefore\": [\n    4623663104,\n    7181519,\n    1796915788962327114,\n    1796915818170355049\n  ],\n  \"status\": \"PASS\"\n}"
+  },
+  "initialSetupFailure": {
+    "id": "job_8a80de0f2de8",
+    "type": "job_result",
+    "source": "exec@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "exec",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796923329.0525362,
+    "started_at": "2026-12-10T17:22:09.097174+00:00",
+    "finished_at": "2026-12-10T17:22:10.642591+00:00",
+    "duration_s": 1.55,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 3600,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"status\": \"ERROR\", \"exit\": 1, \"seconds\": 1.283769246074371, \"finished_utc\": \"2026-12-10T17:22:10.629529+00:00\", \"source_stat_after\": {\"bytes\": 4623663104, \"inode\": 7181519, \"device\": 2049, \"mtime_ns\": 1796915788962327114, \"ctime_ns\": 1796915818170355049}}"
+  }
+}
