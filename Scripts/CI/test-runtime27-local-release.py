@@ -33,7 +33,16 @@ class LocalCompleteReleaseControls(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name).resolve()
-        self.sha = system_fixture["REVISION"]
+        # This fixture owns a real temporary Git checkout so the unchanged
+        # successful_build_report verifier reads its actual HEAD. All products,
+        # XCTest reports and signing below remain explicitly synthetic.
+        subprocess.run(["git", "init", "--quiet", str(self.root)], check=True)
+        subprocess.run(["git", "-c", "user.name=Runtime27 Control",
+                        "-c", "user.email=runtime27-control@example.invalid",
+                        "-c", "commit.gpgsign=false", "commit", "--quiet",
+                        "--allow-empty", "-m", SCOPE], cwd=self.root, check=True)
+        self.sha = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=self.root, text=True).strip()
         self.manifest = json.loads((ROOT / "Scripts/CI/runtime27-release-manifest.json").read_text())
         self.save("Scripts/CI/runtime27-release-manifest.json", self.manifest)
         self.manifest_sha = gate["sha256"](self.root / "Scripts/CI/runtime27-release-manifest.json")
@@ -57,6 +66,8 @@ class LocalCompleteReleaseControls(unittest.TestCase):
         self.write("build/study-layout-source-oracle/fixture.json", b'{"synthetic":true}')
         self.save("Source/ChavrusaText/SystemIntegration/Targets/targets.json", {})
         self.build = {"status": "SIMULATOR_BUILD_FOR_REAL_UI_PASS", "checkout_sha": self.sha,
+                      "scope": "SIMULATOR_BUILD_FOR_REAL_UI",
+                      "prepared_native_host_source": {"fixture_scope": SCOPE},
                       "application_trees": self.trees, "actual_source_inputs_verified": 1,
                       "package_pins": self.dependencies["package_pins"],
                       "package_resolved_sha256": self.dependencies["package_resolved_sha256"],
@@ -83,9 +94,18 @@ class LocalCompleteReleaseControls(unittest.TestCase):
         control = system_fixture["PhasePolicyControls"]()
         control.repo, control.build = ROOT, self.root / "build"
         control.output = control.build / system_fixture["policy"].OUTPUT
-        control.result = control.fixture()
+        with patch.dict(control.fixture.__globals__, {"REVISION": self.sha}):
+            control.result = control.fixture()
         self.save("build/artifacts/system-surfaces/RESULT.json", control.result)
         self.globals = gate["seal_local_release"].__globals__
+        self.prepared_reports = []
+        def dependency_boundary(prepared_report):
+            # Keep the real successful-HQ predicate and require the complete
+            # source-bound document to reach the existing dependency double.
+            self.assertEqual(prepared_report, json.loads(
+                (self.root / "build/hq-stage2/result.json").read_text()))
+            self.prepared_reports.append(copy.deepcopy(prepared_report))
+            return copy.deepcopy(self.dependencies)
         native_boundary = patch.dict(self.globals, {
             "local_identity": lambda *args: copy.deepcopy(self.identity),
             # The dedicated SharedSettings source/custody tests exercise its
@@ -98,12 +118,15 @@ class LocalCompleteReleaseControls(unittest.TestCase):
                     "fixture_scope": SCOPE}}
                 if name == "runtime27-hosted-source-inputs.py" else
                 runpy.run_path(str(ROOT / "Scripts/CI" / name))),
-            "candidate_dependency_requirements": lambda: copy.deepcopy(self.dependencies),
+            "candidate_dependency_requirements": dependency_boundary,
             "verify_prepared_inputs": lambda path: {"status": "RELEASE_UI_INPUTS_PASS", "fixture_scope": SCOPE},
         })
         native_boundary.start()
         self.addCleanup(native_boundary.stop)
+        original_run = subprocess.run
         def synthetic_codesign(command, **kwargs):
+            if command[0] != "codesign":
+                return original_run(command, **kwargs)
             self.assertEqual(command[:4], ["codesign", "--verify", "--deep", "--strict"])
             return subprocess.CompletedProcess(command, 0, b"", b"")
         signing_boundary = patch.object(subprocess, "run", side_effect=synthetic_codesign)
@@ -190,6 +213,33 @@ class LocalCompleteReleaseControls(unittest.TestCase):
         self.assertEqual(checked["provenance_kind"], "LOCAL_MAC_COMPLETE_RELEASE")
         self.assertEqual(checked["shared_settings"]["executed_total"], 8)
         self.assertFalse(checked["shared_settings"]["signed_keychain_acceptance"])
+        self.assertEqual(self.prepared_reports, [self.build, self.build])
+
+    def test_successful_hq_contract_refuses_missing_or_foreign_fields(self):
+        changes = ({"status": "FAILED"}, {"scope": "PREPARED_INPUTS_ONLY"},
+                   {"checkout_sha": "f" * 40}, {"prepared_native_host_source": None})
+        for change in changes:
+            with self.subTest(change=change):
+                document = copy.deepcopy(self.build)
+                document.update(change)
+                if change.get("prepared_native_host_source", False) is None:
+                    document.pop("prepared_native_host_source")
+                self.save("build/hq-stage2/result.json", document)
+                try:
+                    with self.assertRaisesRegex(RuntimeError, "same-SHA successful HQ"):
+                        self.seal()
+                    self.assertEqual(self.prepared_reports, [])
+                finally:
+                    self.save("build/hq-stage2/result.json", self.build)
+
+    def test_successful_hq_report_refuses_aliased_input(self):
+        source = self.root / "build/hq-stage2/result.json"
+        target = self.write("outside-hq.json", source.read_bytes())
+        source.unlink()
+        source.symlink_to(target)
+        with self.assertRaisesRegex(RuntimeError, "aliased original prepared input"):
+            self.seal()
+        self.assertEqual(self.prepared_reports, [])
 
     def test_partial_five_configuration_matrix_never_seals(self):
         self.alter("build/artifacts/runtime27/result.json", lambda d: d["configurations"].pop())
@@ -360,12 +410,19 @@ class DispatchAndLegacyControls(unittest.TestCase):
 
     def test_original_gate_and_manual_context_functions_remain_byte_identical(self):
         previous = "7da5e4492a20040156751837fe00cbbee428c37d"
-        selections = {
-            "Scripts/CI/verify-runtime27-release-gate.py": ["verify", "verify_artifact_evidence",
-                                                          "candidate_dependency_requirements", "verify_prepared_inputs"],
-            "Scripts/CI/runtime27_release_handoff.py": ["_manual_context", "validate_receipt", "fetch"],
-        }
-        for path, names in selections.items():
+        # cad204 introduced the authenticated prepared-report route after the
+        # original controls. Pin only its two changed functions to that exact
+        # accepted source; keep every other original body on its original pin.
+        prepared_source = "cad204c273a0b52f948efac8ac9145da8308d830"
+        selections = [
+            ("Scripts/CI/verify-runtime27-release-gate.py",
+             ["verify", "verify_artifact_evidence"], previous),
+            ("Scripts/CI/verify-runtime27-release-gate.py",
+             ["candidate_dependency_requirements", "verify_prepared_inputs"], prepared_source),
+            ("Scripts/CI/runtime27_release_handoff.py",
+             ["_manual_context", "validate_receipt", "fetch"], previous),
+        ]
+        for path, names, previous in selections:
             old = subprocess.check_output(["git", "show", previous + ":" + path], cwd=ROOT, text=True)
             new = (ROOT / path).read_text()
             for name in names:

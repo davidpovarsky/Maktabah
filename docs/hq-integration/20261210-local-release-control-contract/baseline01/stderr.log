@@ -1,0 +1,508 @@
+test_forward_engine_directory_only_to_original_authenticated_hq (__main__.DispatchAndLegacyControls.test_forward_engine_directory_only_to_original_authenticated_hq) ... ok
+test_github_environment_is_not_accepted_as_local_identity (__main__.DispatchAndLegacyControls.test_github_environment_is_not_accepted_as_local_identity) ... ok
+test_local_option_rejects_probe_ui_and_partial_release (__main__.DispatchAndLegacyControls.test_local_option_rejects_probe_ui_and_partial_release) ... ok
+test_malformed_local_context_never_falls_back_to_github (__main__.DispatchAndLegacyControls.test_malformed_local_context_never_falls_back_to_github) ... ok
+test_original_gate_and_manual_context_functions_remain_byte_identical (__main__.DispatchAndLegacyControls.test_original_gate_and_manual_context_functions_remain_byte_identical) ... FAIL
+test_original_hq_command_is_unchanged_without_explicit_option (__main__.DispatchAndLegacyControls.test_original_hq_command_is_unchanged_without_explicit_option) ... ok
+test_original_r5_budget_preserves_all_case_deadlines (__main__.DispatchAndLegacyControls.test_original_r5_budget_preserves_all_case_deadlines) ... ok
+test_actual_binary_differs_from_report_never_seals (__main__.LocalCompleteReleaseControls.test_actual_binary_differs_from_report_never_seals) ... ERROR
+test_complete_fixture_reaches_unchanged_136_plus_2_and_r5_guards (__main__.LocalCompleteReleaseControls.test_complete_fixture_reaches_unchanged_136_plus_2_and_r5_guards) ... ERROR
+test_context_substitution_and_foreign_source_refuse (__main__.LocalCompleteReleaseControls.test_context_substitution_and_foreign_source_refuse) ... ERROR
+test_dependency_lock_drift_still_refused (__main__.LocalCompleteReleaseControls.test_dependency_lock_drift_still_refused) ... ERROR
+test_exact_candidate_required_even_for_documentation_descendant (__main__.LocalCompleteReleaseControls.test_exact_candidate_required_even_for_documentation_descendant) ... ERROR
+test_failed_or_interrupted_full_report_never_seals (__main__.LocalCompleteReleaseControls.test_failed_or_interrupted_full_report_never_seals) ... ok
+test_hosted_predecessor_cannot_change_execution (__main__.LocalCompleteReleaseControls.test_hosted_predecessor_cannot_change_execution) ... ok
+test_missing_current_system_surfaces_never_borrows_136_pass (__main__.LocalCompleteReleaseControls.test_missing_current_system_surfaces_never_borrows_136_pass) ... ERROR
+test_missing_one_r5_backend_case_never_seals (__main__.LocalCompleteReleaseControls.test_missing_one_r5_backend_case_never_seals) ... ERROR
+test_missing_separate_oracle_never_seals (__main__.LocalCompleteReleaseControls.test_missing_separate_oracle_never_seals) ... ERROR
+test_no_external_envelope_import_or_unpinned_digest (__main__.LocalCompleteReleaseControls.test_no_external_envelope_import_or_unpinned_digest) ... ERROR
+test_original_prepared_source_auditor_failure_remains_blocking (__main__.LocalCompleteReleaseControls.test_original_prepared_source_auditor_failure_remains_blocking) ... ERROR
+test_partial_five_configuration_matrix_never_seals (__main__.LocalCompleteReleaseControls.test_partial_five_configuration_matrix_never_seals) ... ERROR
+test_preserve_previous_sealed_execution (__main__.LocalCompleteReleaseControls.test_preserve_previous_sealed_execution) ... ERROR
+test_previous_native_raw_results_cannot_be_relabelled (__main__.LocalCompleteReleaseControls.test_previous_native_raw_results_cannot_be_relabelled) ... ERROR
+test_production_miniature_database_never_seals (__main__.LocalCompleteReleaseControls.test_production_miniature_database_never_seals) ... ERROR
+test_raw_evidence_alias_refused_even_with_matching_bytes (__main__.LocalCompleteReleaseControls.test_raw_evidence_alias_refused_even_with_matching_bytes) ... ERROR
+test_sdk_source_drift_still_refused_by_original_guard (__main__.LocalCompleteReleaseControls.test_sdk_source_drift_still_refused_by_original_guard) ... ERROR
+test_sealed_binary_and_raw_artifact_tampering_refuse (__main__.LocalCompleteReleaseControls.test_sealed_binary_and_raw_artifact_tampering_refuse) ... 
+  test_sealed_binary_and_raw_artifact_tampering_refuse (__main__.LocalCompleteReleaseControls.test_sealed_binary_and_raw_artifact_tampering_refuse) (kind='binary') ... ERROR
+  test_sealed_binary_and_raw_artifact_tampering_refuse (__main__.LocalCompleteReleaseControls.test_sealed_binary_and_raw_artifact_tampering_refuse) (kind='raw') ... ERROR
+test_skipped_original_case_never_seals (__main__.LocalCompleteReleaseControls.test_skipped_original_case_never_seals) ... ERROR
+test_stale_and_future_completed_receipts_refuse (__main__.LocalCompleteReleaseControls.test_stale_and_future_completed_receipts_refuse) ... ERROR
+test_unknown_binary_configuration_never_seals (__main__.LocalCompleteReleaseControls.test_unknown_binary_configuration_never_seals) ... ERROR
+test_wrong_original_os_and_device_never_seals (__main__.LocalCompleteReleaseControls.test_wrong_original_os_and_device_never_seals) ... ERROR
+
+======================================================================
+ERROR: test_actual_binary_differs_from_report_never_seals (__main__.LocalCompleteReleaseControls.test_actual_binary_differs_from_report_never_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 237, in test_actual_binary_differs_from_report_never_seals
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_complete_fixture_reaches_unchanged_136_plus_2_and_r5_guards (__main__.LocalCompleteReleaseControls.test_complete_fixture_reaches_unchanged_136_plus_2_and_r5_guards)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 185, in test_complete_fixture_reaches_unchanged_136_plus_2_and_r5_guards
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_context_substitution_and_foreign_source_refuse (__main__.LocalCompleteReleaseControls.test_context_substitution_and_foreign_source_refuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 260, in test_context_substitution_and_foreign_source_refuse
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_dependency_lock_drift_still_refused (__main__.LocalCompleteReleaseControls.test_dependency_lock_drift_still_refused)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 304, in test_dependency_lock_drift_still_refused
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_exact_candidate_required_even_for_documentation_descendant (__main__.LocalCompleteReleaseControls.test_exact_candidate_required_even_for_documentation_descendant)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 266, in test_exact_candidate_required_even_for_documentation_descendant
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_missing_current_system_surfaces_never_borrows_136_pass (__main__.LocalCompleteReleaseControls.test_missing_current_system_surfaces_never_borrows_136_pass)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 220, in test_missing_current_system_surfaces_never_borrows_136_pass
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_missing_one_r5_backend_case_never_seals (__main__.LocalCompleteReleaseControls.test_missing_one_r5_backend_case_never_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 225, in test_missing_one_r5_backend_case_never_seals
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_missing_separate_oracle_never_seals (__main__.LocalCompleteReleaseControls.test_missing_separate_oracle_never_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 209, in test_missing_separate_oracle_never_seals
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_no_external_envelope_import_or_unpinned_digest (__main__.LocalCompleteReleaseControls.test_no_external_envelope_import_or_unpinned_digest)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 315, in test_no_external_envelope_import_or_unpinned_digest
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_original_prepared_source_auditor_failure_remains_blocking (__main__.LocalCompleteReleaseControls.test_original_prepared_source_auditor_failure_remains_blocking)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 322, in test_original_prepared_source_auditor_failure_remains_blocking
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_partial_five_configuration_matrix_never_seals (__main__.LocalCompleteReleaseControls.test_partial_five_configuration_matrix_never_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 197, in test_partial_five_configuration_matrix_never_seals
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_preserve_previous_sealed_execution (__main__.LocalCompleteReleaseControls.test_preserve_previous_sealed_execution)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 328, in test_preserve_previous_sealed_execution
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_previous_native_raw_results_cannot_be_relabelled (__main__.LocalCompleteReleaseControls.test_previous_native_raw_results_cannot_be_relabelled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 283, in test_previous_native_raw_results_cannot_be_relabelled
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_production_miniature_database_never_seals (__main__.LocalCompleteReleaseControls.test_production_miniature_database_never_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 231, in test_production_miniature_database_never_seals
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_raw_evidence_alias_refused_even_with_matching_bytes (__main__.LocalCompleteReleaseControls.test_raw_evidence_alias_refused_even_with_matching_bytes)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 312, in test_raw_evidence_alias_refused_even_with_matching_bytes
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_sdk_source_drift_still_refused_by_original_guard (__main__.LocalCompleteReleaseControls.test_sdk_source_drift_still_refused_by_original_guard)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 299, in test_sdk_source_drift_still_refused_by_original_guard
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_sealed_binary_and_raw_artifact_tampering_refuse (__main__.LocalCompleteReleaseControls.test_sealed_binary_and_raw_artifact_tampering_refuse) (kind='binary')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 248, in test_sealed_binary_and_raw_artifact_tampering_refuse
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_sealed_binary_and_raw_artifact_tampering_refuse (__main__.LocalCompleteReleaseControls.test_sealed_binary_and_raw_artifact_tampering_refuse) (kind='raw')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 248, in test_sealed_binary_and_raw_artifact_tampering_refuse
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_skipped_original_case_never_seals (__main__.LocalCompleteReleaseControls.test_skipped_original_case_never_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 203, in test_skipped_original_case_never_seals
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_stale_and_future_completed_receipts_refuse (__main__.LocalCompleteReleaseControls.test_stale_and_future_completed_receipts_refuse)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 271, in test_stale_and_future_completed_receipts_refuse
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_unknown_binary_configuration_never_seals (__main__.LocalCompleteReleaseControls.test_unknown_binary_configuration_never_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 243, in test_unknown_binary_configuration_never_seals
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+ERROR: test_wrong_original_os_and_device_never_seals (__main__.LocalCompleteReleaseControls.test_wrong_original_os_and_device_never_seals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 215, in test_wrong_original_os_and_device_never_seals
+    self.seal()
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 172, in seal
+    return gate["seal_local_release"](self.root)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 557, in seal_local_release
+    result, manifest, dependencies, checked = local_checked_inputs(root, context)
+                                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/verify-runtime27-release-gate.py", line 531, in local_checked_inputs
+    prepared = local_module(root, "prepared_native_host_source.py")["successful_build_report"](root)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 376, in successful_build_report
+    require(report.get("status") == "SIMULATOR_BUILD_FOR_REAL_UI_PASS"
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/prepared_native_host_source.py", line 45, in require
+    raise RuntimeError(reason)
+RuntimeError: Post-build source verification requires its real same-SHA successful HQ
+
+======================================================================
+FAIL: test_original_gate_and_manual_context_functions_remain_byte_identical (__main__.DispatchAndLegacyControls.test_original_gate_and_manual_context_functions_remain_byte_identical)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-local-release-controls-6cae84ff/source/Scripts/CI/test-runtime27-local-release.py", line 375, in test_original_gate_and_manual_context_functions_remain_byte_identical
+    self.assertEqual(function(old), function(new), path + ":" + name)
+AssertionError: 'def [29 chars]ents():\n    # Read the committed lock, not a [1532 chars]sult' != 'def [29 chars]ents(prepared_report=None):\n    # Read the co[1646 chars]sult'
+Diff is 2106 characters long. Set self.maxDiff to None to see it. : Scripts/CI/verify-runtime27-release-gate.py:candidate_dependency_requirements
+
+----------------------------------------------------------------------
+Ran 30 tests in 2.280s
+
+FAILED (failures=1, errors=22)
