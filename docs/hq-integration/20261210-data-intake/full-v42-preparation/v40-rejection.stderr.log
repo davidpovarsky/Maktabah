@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-library/Tests/HQ/library/full-production/prepare-full-v42.py", line 181, in <module>
+    main()
+  File "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-library/Tests/HQ/library/full-production/prepare-full-v42.py", line 103, in main
+    require(needed == {
+  File "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-library/Tests/HQ/library/full-production/prepare-full-v42.py", line 32, in require
+    raise RuntimeError(message)
+RuntimeError: Index is not bound to this actual production corpus
