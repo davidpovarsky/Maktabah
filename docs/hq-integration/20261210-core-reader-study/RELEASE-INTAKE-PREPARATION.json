@@ -1,0 +1,158 @@
+{
+  "schema": "otz.pro02-release-intake/1",
+  "at": "2026-12-10T16:58:47.752399+00:00",
+  "status": "PASS_SOURCE_INTAKE_ONLY",
+  "releaseBase": "e1c420e48e2977500c64cbdd9055a5db0173617e",
+  "coreSource": "2d8fedac04e14fe67a3dafe890700ef6b5af6e84",
+  "candidate": "f505dad25eb9077bd38b465c5af9d3fafe244669",
+  "candidateBranch": "otz/pro02-release-intake-04cf8e1a",
+  "ownerReleaseBranchModified": false,
+  "changedProductFiles": [
+    "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift",
+    "Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift",
+    "Source/Features/Search/iOS/SearchModeView.swift",
+    "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift",
+    "Source/ZayitSearch/ZayitSearchDistribution.swift"
+  ],
+  "studyAcceptedJob": "job_3fc37f294710",
+  "studyOriginalComponentInputMatches": {
+    "Source/Core/Database/SQLiteDatabase.swift": {
+      "bytes": 30263,
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "matchesAcceptedInput": true
+    },
+    "Source/Core/Database/ZstdShim.swift": {
+      "bytes": 3213,
+      "sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+      "matchesAcceptedInput": true
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteError.swift": {
+      "bytes": 1363,
+      "sha256": "4efcd109c42e95d78710ae031cc2ee750186691c596660542f81752807232dad",
+      "matchesAcceptedInput": true
+    },
+    "Source/Otzaria/Core/OtzariaSQLiteStatement.swift": {
+      "bytes": 3082,
+      "sha256": "20ba3b7900f3118f3986436d00b75b2a6d09b3439f6f0ef94f63638075d9746d",
+      "matchesAcceptedInput": true
+    },
+    "Source/Otzaria/Core/String+OtzariaText.swift": {
+      "bytes": 5538,
+      "sha256": "47f4e35dedab7f2ac5e6a761fe40c3bb0aac8fcd07310c24fdb81ffa0f0bda0d",
+      "matchesAcceptedInput": true
+    },
+    "Source/Otzaria/Data/OtzariaSchema.swift": {
+      "bytes": 8815,
+      "sha256": "01cf50b537d442744bb4d425bd0b8b6ce3eb00594154754349e254258eea137d",
+      "matchesAcceptedInput": true
+    },
+    "Source/Otzaria/Data/OtzariaBookSchemaCompatibility.swift": {
+      "bytes": 10452,
+      "sha256": "c2e5e3bca9b29f78ea902de70faa042590aed8e6025bc02d3f6e2bff36df62a3",
+      "matchesAcceptedInput": true
+    },
+    "Source/Otzaria/Domain/OtzariaModels.swift": {
+      "bytes": 5255,
+      "sha256": "8964882c57ed906c41f5d775e486c1b4c3bfa95c4140c2cd9a80905e54a486cb",
+      "matchesAcceptedInput": true
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnit.swift": {
+      "bytes": 4821,
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a",
+      "matchesAcceptedInput": true
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnitDescriptor.swift": {
+      "bytes": 2146,
+      "sha256": "9c01b971ef6093fc7f9a2ea9680353aa9ad9f6b3bb87f7eefd4ac9a6780a4b02",
+      "matchesAcceptedInput": true
+    },
+    "Source/Otzaria/Reading/OtzariaLineAnchor.swift": {
+      "bytes": 199,
+      "sha256": "46c7282330eba729c77ddfbf732582bdcbfef2fcc7473b455cc5061bdd3931a6",
+      "matchesAcceptedInput": true
+    },
+    "Source/Otzaria/Reading/OtzariaReadingUnitService.swift": {
+      "bytes": 32023,
+      "sha256": "473567bd704b9fe1683f93c2be355623e80821fd4dc139725f93e1f817b423fe",
+      "matchesAcceptedInput": true
+    },
+    "Source/Otzaria/Reading/OtzariaCategoryPathResolver.swift": {
+      "bytes": 1031,
+      "sha256": "1eef8a0721d48e644631db33bbc7ee524c5945e56c7e2f374d3080caaf544a9a",
+      "matchesAcceptedInput": true
+    },
+    "Source/Otzaria/Reading/OtzariaRelationshipClassifier.swift": {
+      "bytes": 13357,
+      "sha256": "97197c59f64f96073bae1b99154dbef788464a1485d80e9c68a9494cb0534ae5",
+      "matchesAcceptedInput": true
+    },
+    "Source/Otzaria/Reading/OtzariaLineSourcesService.swift": {
+      "bytes": 36353,
+      "sha256": "5002cb24234de756403e4f77af331fa5b9abc966be9ed2cb96c67297f8c4dceb",
+      "matchesAcceptedInput": true
+    },
+    "Tests/HQ/sqlite/UnusedZstdBoundary.swift": {
+      "bytes": 443,
+      "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6",
+      "matchesAcceptedInput": true
+    },
+    "Source/LibraryBackend/LibraryBackendModels.swift": {
+      "bytes": 32908,
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+      "matchesAcceptedInput": true
+    },
+    "Source/LibraryBackend/LibraryBackendProtocols.swift": {
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "matchesAcceptedInput": true
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyModels.swift": {
+      "bytes": 12633,
+      "sha256": "b72f7bcf444c84c8db9ea83df141ea6ea59bc0b71d65974834d9596c521b6dc0",
+      "matchesAcceptedInput": true
+    },
+    "Source/Sefaria/Domain/SefariaModels.swift": {
+      "bytes": 15510,
+      "sha256": "9ca65bbd7aae69c33a3dc67998998620e30064f9f5ee2869caae21e472daaf1e",
+      "matchesAcceptedInput": true
+    },
+    "Source/Otzaria/Reading/OtzariaInspectorRelationshipsProvider.swift": {
+      "bytes": 17632,
+      "sha256": "ba00068cbff1304839979a16d5934af37a80b2f16ff3fde74c8834e13434b48b",
+      "matchesAcceptedInput": true
+    },
+    "Source/LibraryBackend/StudyLayout/LibraryStudyRepository.swift": {
+      "bytes": 12693,
+      "sha256": "800c9b6acd26eeb07b602b62d009ec48355da0725c7fb5b153e0900bbbbc3848",
+      "matchesAcceptedInput": true
+    }
+  },
+  "corePin": {
+    "identity": "torahinspectorkit",
+    "kind": "remoteSourceControl",
+    "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+    "state": {
+      "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+    }
+  },
+  "instructions": {
+    "AGENTS.md": "03d462f7a9083b6bbf5b425521eb530864e6abdc",
+    "PROJECT_AGENT_GUIDANCE.md": "77952126169991d431766f44b5d62ecd2567a189",
+    "docs/architecture/UPSTREAM_INTEGRITY_POLICY.md": "8999f5329b0045f56f280c903f40a91e500fd36b"
+  },
+  "nativeTestsReexecuted": false,
+  "fullAppBuild": false,
+  "nativeUI": false,
+  "physicalDevice": false,
+  "releaseAcceptance": false,
+  "mergeJob": "job_60b6c1b0b394",
+  "retainedPriorFailedJobs": [
+    "job_b428218b8be6",
+    "job_58b12a703c65"
+  ],
+  "limits": [
+    "Current original Linux component evidence remains limited to its tested host and explicit ports.",
+    "No assertion of full Apple acceptance or PRO-01 intake approval.",
+    "History and native Action follow-ups are separate, not included in this initial five-file candidate."
+  ]
+}
