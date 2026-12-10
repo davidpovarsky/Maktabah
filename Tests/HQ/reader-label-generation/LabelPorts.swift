@@ -20,9 +20,25 @@ struct LabelBook: Sendable { let id: Int; let book: String }
 struct LabelReaderState { var selectedRange: NSRange? }
 struct LabelLineAnchor { let heRef: String }
 @MainActor final class BackendCoordinator: ObservableObject {
+    enum FixturePhase { case idle, preparing }
     static let shared = BackendCoordinator()
     @Published private(set) var generation: UInt64 = 0
+    @Published private(set) var transitionPhase: FixturePhase = .idle
+    var isTransitioning: Bool { transitionPhase != .idle }
+    private(set) var phaseTrace: [String] = []
     func advanceFixtureGeneration() { generation += 1 }
+    // Match the original withExclusiveResourceUpdate notification order only.
+    // This port does not implement, replace or accept the backend transaction.
+    func beginFixtureResourceUpdate() {
+        transitionPhase = .preparing
+        generation &+= 1
+        phaseTrace.append("preparing:\(generation)")
+    }
+    func finishFixtureResourceUpdate() {
+        generation &+= 1
+        transitionPhase = .idle
+        phaseTrace.append("idle:\(generation)")
+    }
 }
 @MainActor @Observable final class ReaderViewModel {
     let fixtureID: String

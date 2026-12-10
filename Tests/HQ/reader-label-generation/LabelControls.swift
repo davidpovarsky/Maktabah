@@ -76,6 +76,7 @@ struct LabelCheck: Codable {
             let originalHost: String?
             let finalHost: String?
             let bridgeCalls: Int
+            let transitionPortTrace: [String]
         }
         let pass = checks.filter(\.passed).count
         let fail = checks.count - pass
@@ -84,7 +85,8 @@ struct LabelCheck: Codable {
             setupErrors: setupErrors, checks: checks, pass: pass, fail: fail,
             traces: LabelProbeSink.traces, originalHost: host?.originalIdentity,
             finalHost: host.map { String(describing: ObjectIdentifier($0.hosting)) },
-            bridgeCalls: OtzariaMaktabahBridge.shared.observation().calls
+            bridgeCalls: OtzariaMaktabahBridge.shared.observation().calls,
+            transitionPortTrace: BackendCoordinator.shared.phaseTrace
         )
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]
@@ -159,6 +161,19 @@ struct LabelCheck: Codable {
         pump()
         expect("generation.old-result-not-republished", title, "ספר שלישי, פרק חדש")
         expect("generation.host-never-replaced", String(describing: ObjectIdentifier(host.hosting)), host.originalIdentity)
+
+        // The original resource-update entry increments generation while the
+        // coordinator is still preparing. No new DB lookup belongs in that phase.
+        let callsBeforeUpdate = bridge.observation().calls
+        bridge.setTitle("פרק בזמן עדכון", book: 109)
+        BackendCoordinator.shared.beginFixtureResourceUpdate()
+        pump(0.35)
+        expect("exclusive.no-query-while-preparing", bridge.observation().calls == callsBeforeUpdate, true)
+        expect("exclusive.old-unit-title-invalidated", title, "ספר שלישי")
+        bridge.setTitle("פרק אחרי עדכון", book: 109)
+        BackendCoordinator.shared.finishFixtureResourceUpdate()
+        expect("exclusive.finished-generation-refreshes", waitFor({ title == "ספר שלישי, פרק אחרי עדכון" }), true)
+        expect("exclusive.query-resumes-after-idle", bridge.observation().calls > callsBeforeUpdate, true)
 
         reader.isOtzariaReaderEnabled = false
         pump()

@@ -3,5 +3,28 @@
   "originalResult": "baseline01 PRODUCT_CONTROLS_FAILED17/4; preserved",
   "correction": "Use actual Combine ObservableObject/@Published UInt64 backend notification contract; initial explicit port used Observation. No product file changed. Repeat same21 controls on original baseline, then candidate.",
   "currentCoordinatorSHA256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919",
-  "productBeforeCandidate": "7b03ca345a7527bdb8a32604136a8f88fdbe7fcc82d503557122ea527551c640"
+  "productBeforeCandidate": "7b03ca345a7527bdb8a32604136a8f88fdbe7fcc82d503557122ea527551c640",
+  "exclusivePhaseFollowup": {
+    "sourceSHA256": "65710ceeb2b0c1e51af222848903530c4066c46c71bfbfab36ba5be6ee0fb919",
+    "originalBeginOrder": [
+      "transitionPhase.preparing",
+      "generation.increment"
+    ],
+    "originalEndOrder": [
+      "generation.increment",
+      "transitionPhase.idle"
+    ],
+    "portIsActualTransaction": false,
+    "purpose": "Observe original retained SwiftUI label task; no new DB query while original source replacement is preparing. Existing full backend acceptance is not claimed."
+  },
+  "helperTargetMembership": {
+    "projectSHA256": "24366d1145b29c13c86ef0559ae48058902a45d26a5acf66affa1e8e904c093d",
+    "synchronizedRoots": [
+      "Maktabah-iOSUITests",
+      "MaktabahTests",
+      "Maktabah-iOSNativeTests"
+    ],
+    "helperPath": "Tests/HQ/reader-label-generation",
+    "implicitOrExplicitTargetMember": false
+  }
 }

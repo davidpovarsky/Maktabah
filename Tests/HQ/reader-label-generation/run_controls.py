@@ -42,6 +42,11 @@ def main():
     contract = coordinator.decode()
     assert "@Published private(set) var generation: UInt64 = 0" in contract
     assert "BackendCoordinator: ObservableObject" in contract
+    assert "@Published private(set) var transitionPhase: TransitionPhase = .idle" in contract
+    exclusive = contract.split("func withExclusiveResourceUpdate<Result>(", 1)[1].split("func register(", 1)[0]
+    assert exclusive.index("transitionPhase = .preparing(") < exclusive.index("generation &+= 1")
+    deferred = exclusive.split("defer {", 1)[1]
+    assert deferred.index("generation &+= 1") < deferred.index("transitionPhase = .idle")
     text = raw.decode()
     assert text.count(PLATFORM) == 1 and text.count(TASK) == 1
     adapted = text.replace(PLATFORM, APPLE_HOST).replace(TASK, PROBE + TASK)
@@ -58,7 +63,7 @@ def main():
     inputs = {
         "source": SOURCE, "sourceSHA256": sha(raw),
         "coordinatorContractReference": {"source": COORDINATOR, "sha256": sha(coordinator),
-            "compiled": False, "port": "Original Combine ObservableObject/@Published UInt64 interface; no backend transition acceptance."},
+            "compiled": False, "port": "Original Combine ObservableObject/@Published UInt64 and phase interface, original exclusive-update notification order. No actual backend transaction or database acceptance."},
         "generatedSHA256": sha(generated.read_bytes()), "probeRemovalRecoversOriginal": True,
         "ports": "Explicit model/DB/epoch/UIDevice boundaries; original view/policy/task/cancellation/state unchanged.",
         "inputs": {p.name: {"bytes": p.stat().st_size, "sha256": sha(p.read_bytes())}
