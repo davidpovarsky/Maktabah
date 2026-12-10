@@ -1,0 +1,18 @@
+{
+  "schema": "otz.backend-session-selection-ownership/1",
+  "task": "1219848601160933",
+  "conversation": "conv-04cf8e1ad1bb45cc977bc57b0b50cbca",
+  "owner": "/root/data_library",
+  "rootBase": "e74e734f08ef5f8bb83acbf69c2c8afafbfe4035",
+  "branch": "otz/backend-session-selection-04cf8e1a",
+  "worktree": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/backend-session-selection",
+  "productFiles": [
+    "Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift",
+    "Source/UI/iOS/Managers/iOSNavigationManager.swift"
+  ],
+  "approval": "Root explicitly allocated these two original files after a read-only task/source review. User standing development/commit authorization applies.",
+  "qa": "Independent QA requested; no QA reexecution",
+  "sourceReadFailure": "Retained Sentinel hub timeout hreq_8162c89c9edf4814; no product mutation or build was dispatched in that failed read.",
+  "scope": "Original adapter/coordinator/navigation metadata only. No PRO01/PRO03 contract, reader engine, release source or shared file mutation.",
+  "resource": "GCP only, one CPU; no Mac/simulator/Apple resource used."
+}
