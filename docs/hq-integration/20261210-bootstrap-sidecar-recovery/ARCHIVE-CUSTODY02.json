@@ -1,0 +1,12 @@
+{
+  "source": "/Users/m1/builds/otz-core-data-04cf8e1a/bootstrap18-native-07905c39.tar.gz",
+  "sha256": "d7d26c1654f9b89489e952cb719a26d990f96ccf89164c4b25ef4977c2b883b9",
+  "bytes": 439211,
+  "remote": "dev_archive_crypt:evidence/Otzaria/bootstrap18-07905c39-20261210/bootstrap18-native-07905c39.tar.gz",
+  "put_returncode": 0,
+  "original_preserved": true,
+  "get_returncode": 0,
+  "restore": "/Users/m1/builds/otz-core-data-04cf8e1a/restore-check02/bootstrap18-native-07905c39.tar.gz",
+  "restore_sha256": "d7d26c1654f9b89489e952cb719a26d990f96ccf89164c4b25ef4977c2b883b9",
+  "restore_equal": true
+}

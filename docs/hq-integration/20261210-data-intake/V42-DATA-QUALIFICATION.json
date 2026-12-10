@@ -1,0 +1,21 @@
+{
+  "status": "PASS_BOUNDED_DATA_INVARIANTS",
+  "invariants": {
+    "quick_check_ok": true,
+    "schema7_version42": true,
+    "books8300": true,
+    "line_content_counts_equal": true,
+    "book_line_sum_exact": true,
+    "content_hashes_all_present": true,
+    "no_orphan_line_book": true,
+    "no_orphan_line_content": true,
+    "readonly_preserved": true
+  },
+  "source_db_sha256": "a4a5806e8812049072409442e0a6d9cad97e53036659bdd5ddbbaf02fe3059e9",
+  "original_status_preserved": "Initial aggregate job timed out only in later orphan query, after quick_check completed; raw ERROR remains. Followup executes only remaining two queries. No full quick_check repeated.",
+  "original_result_sha256": "b79109aa0912724209a581ef09f71d9bb64583ebb04fbc85eac86fbfeddc780b",
+  "followup_result_sha256": "3bb76a7c696cd17ef5dff6f8310e0fc517bbc8d08c4cbf99c89908c054945c12",
+  "full_application_acceptance": false,
+  "all_foreign_keys_checked": false,
+  "native_result_sha256": "7975779ffa8f08aec9383547f5df34548271bc99dbad64e96915a8ae9a6ca817"
+}

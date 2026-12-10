@@ -1,0 +1,273 @@
+{
+  "assertions": 68,
+  "cases": [
+    {
+      "assertions": 4,
+      "case": "fresh_request_creates_identity",
+      "failures": [],
+      "observed_errors": [],
+      "status": "PASS"
+    },
+    {
+      "assertions": 4,
+      "case": "matching_partial_preserved",
+      "failures": [],
+      "observed_errors": [],
+      "status": "PASS"
+    },
+    {
+      "assertions": 3,
+      "case": "missing_identity_discards_unverifiable_partial",
+      "failures": [],
+      "observed_errors": [],
+      "status": "PASS"
+    },
+    {
+      "assertions": 3,
+      "case": "missing_partial_clears_recorded_progress",
+      "failures": [],
+      "observed_errors": [],
+      "status": "PASS"
+    },
+    {
+      "assertions": 3,
+      "case": "different_release_uses_original_invalidation",
+      "failures": [],
+      "observed_errors": [],
+      "status": "PASS"
+    },
+    {
+      "assertions": 5,
+      "case": "empty_json_partial_can_restart",
+      "failures": [
+        "A valid selected release must recover unusable resume JSON",
+        "Original invalidation must discard unidentifiable partial bytes",
+        "Recovered sidecar must match the selected original release",
+        "Recovery must not claim retained bytes or a trusted old range",
+        "The selected checksum requirement must remain exact"
+      ],
+      "observed_errors": [
+        "Swift.DecodingError: DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 \"Unexpected end of file\" UserInfo={NSDebugDescription=Unexpected end of file}"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "assertions": 5,
+      "case": "truncated_json_partial_can_restart",
+      "failures": [
+        "A valid selected release must recover unusable resume JSON",
+        "Original invalidation must discard unidentifiable partial bytes",
+        "Recovered sidecar must match the selected original release",
+        "Recovery must not claim retained bytes or a trusted old range",
+        "The selected checksum requirement must remain exact"
+      ],
+      "observed_errors": [
+        "Swift.DecodingError: DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 \"Unexpected end of file\" UserInfo={NSDebugDescription=Unexpected end of file}"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "assertions": 5,
+      "case": "missing_required_keys_partial_can_restart",
+      "failures": [
+        "A valid selected release must recover unusable resume JSON",
+        "Original invalidation must discard unidentifiable partial bytes",
+        "Recovered sidecar must match the selected original release",
+        "Recovery must not claim retained bytes or a trusted old range",
+        "The selected checksum requirement must remain exact"
+      ],
+      "observed_errors": [
+        "Swift.DecodingError: DecodingError.keyNotFound: Key 'repository' not found in keyed decoding container. Debug description: No value associated with key CodingKeys(stringValue: \"repository\", intValue: nil) (\"repository\")."
+      ],
+      "status": "FAIL"
+    },
+    {
+      "assertions": 5,
+      "case": "wrong_field_type_partial_can_restart",
+      "failures": [
+        "A valid selected release must recover unusable resume JSON",
+        "Original invalidation must discard unidentifiable partial bytes",
+        "Recovered sidecar must match the selected original release",
+        "Recovery must not claim retained bytes or a trusted old range",
+        "The selected checksum requirement must remain exact"
+      ],
+      "observed_errors": [
+        "Swift.DecodingError: DecodingError.typeMismatch: Expected value of type Int64. Path: assetID. Debug description: Expected to decode Int64 but found a string instead."
+      ],
+      "status": "FAIL"
+    },
+    {
+      "assertions": 5,
+      "case": "invalid_date_partial_can_restart",
+      "failures": [
+        "A valid selected release must recover unusable resume JSON",
+        "Original invalidation must discard unidentifiable partial bytes",
+        "Recovered sidecar must match the selected original release",
+        "Recovery must not claim retained bytes or a trusted old range",
+        "The selected checksum requirement must remain exact"
+      ],
+      "observed_errors": [
+        "Swift.DecodingError: DecodingError.dataCorrupted: Data was corrupted. Debug description: Expected date string to be ISO8601-formatted."
+      ],
+      "status": "FAIL"
+    },
+    {
+      "assertions": 5,
+      "case": "invalid_utf8_partial_can_restart",
+      "failures": [
+        "A valid selected release must recover unusable resume JSON",
+        "Original invalidation must discard unidentifiable partial bytes",
+        "Recovered sidecar must match the selected original release",
+        "Recovery must not claim retained bytes or a trusted old range",
+        "The selected checksum requirement must remain exact"
+      ],
+      "observed_errors": [
+        "Swift.DecodingError: DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 \"Unexpected character '\u00c3' around line 1, column 1.\" UserInfo={NSJSONSerializationErrorIndex=0, NSDebugDescription=Unexpected character '\u00c3' around line 1, column 1.}"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "assertions": 3,
+      "case": "corrupt_sidecar_without_partial_can_restart",
+      "failures": [
+        "Corrupt metadata alone must not trap a fresh request",
+        "Fresh valid identity must be written"
+      ],
+      "observed_errors": [
+        "Swift.DecodingError: DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 \"Unexpected end of file\" UserInfo={NSDebugDescription=Unexpected end of file}"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "assertions": 4,
+      "case": "repeated_retry_becomes_idempotent",
+      "failures": [
+        "Both the recovering retry and subsequent preparation must succeed",
+        "Retry must not remain trapped on the same bad JSON",
+        "The original unidentifiable partial stays retired"
+      ],
+      "observed_errors": [
+        "Swift.DecodingError: DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 \"Unexpected end of file\" UserInfo={NSDebugDescription=Unexpected end of file}",
+        "Swift.DecodingError: DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 \"Unexpected end of file\" UserInfo={NSDebugDescription=Unexpected end of file}"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "assertions": 3,
+      "case": "valid_offline_resume_identity_preserved",
+      "failures": [],
+      "observed_errors": [],
+      "status": "PASS"
+    },
+    {
+      "assertions": 2,
+      "case": "corrupt_offline_resume_never_supplies_identity",
+      "failures": [
+        "Invalid JSON must provide no cached release identity"
+      ],
+      "observed_errors": [
+        "Swift.DecodingError: DecodingError.dataCorrupted: Data was corrupted. Debug description: The given data was not valid JSON.. Underlying error: Error Domain=NSCocoaErrorDomain Code=3840 \"Unexpected end of file\" UserInfo={NSDebugDescription=Unexpected end of file}"
+      ],
+      "status": "FAIL"
+    },
+    {
+      "assertions": 3,
+      "case": "directory_read_error_is_not_masked",
+      "failures": [],
+      "observed_errors": [
+        "NSError: Error Domain=NSCocoaErrorDomain Code=256 \"The file \u201cseforim.db.zst.part.json\u201d couldn\u2019t be opened.\" UserInfo={NSFilePath=/Users/m1/builds/otz-core-data-04cf8e1a/baseline01/fixture-state/directory_read_error_is_not_masked/seforim.db.zst.part.json, NSURL=file:///Users/m1/builds/otz-core-data-04cf8e1a/baseline01/fixture-state/directory_read_error_is_not_masked/seforim.db.zst.part.json, NSUnderlyingError=0x75c88504e0 {Error Domain=NSPOSIXErrorDomain Code=21 \"Is a directory\"}}"
+      ],
+      "status": "PASS"
+    },
+    {
+      "assertions": 3,
+      "case": "non_directory_parent_write_error_is_not_masked",
+      "failures": [],
+      "observed_errors": [
+        "NSError: Error Domain=NSCocoaErrorDomain Code=512 \"The file \u201cmetadata.json\u201d couldn\u2019t be saved in the folder \u201cnot-a-directory\u201d.\" UserInfo={NSFilePath=/Users/m1/builds/otz-core-data-04cf8e1a/baseline01/fixture-state/non_directory_parent_write_error_is_not_masked/not-a-directory/metadata.json, NSURL=file:///Users/m1/builds/otz-core-data-04cf8e1a/baseline01/fixture-state/non_directory_parent_write_error_is_not_masked/not-a-directory/metadata.json, NSUnderlyingError=0x75c88504e0 {Error Domain=NSPOSIXErrorDomain Code=20 \"Not a directory\"}}"
+      ],
+      "status": "PASS"
+    },
+    {
+      "assertions": 3,
+      "case": "valid_multipart_cache_keeps_original_validation",
+      "failures": [],
+      "observed_errors": [],
+      "status": "PASS"
+    }
+  ],
+  "compile_returncode": 0,
+  "database_installs": 0,
+  "executable_sha256": "2da0e3c0b639e144343873ea00c6398318ef552d0e750cd22a6156002d72e156",
+  "failed": 9,
+  "http_requests": 0,
+  "passed": 9,
+  "profile_port": "UNUSED_INSTALLATION_MANIFEST_INITIALIZER_ONLY",
+  "rendered_ui": false,
+  "runtime_returncode": 1,
+  "scope": "ORIGINAL_METADATA_HELPERS_AND_REAL_FOUNDATION_DISPOSABLE_FILES",
+  "source": {
+    "compile_boundary": "UNUSED_INSTALLATION_MANIFEST_PROFILE_INITIALIZER",
+    "compiler": {
+      "path": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+      "sha256": "84b410d8143298f90ab0b721d488dab90e2fdbf23577ae6186162832a1155cb7"
+    },
+    "complete_original_compiled_files": [
+      "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift",
+      "Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift"
+    ],
+    "database_installs": 0,
+    "filesystem": "REAL_FOUNDATION_OWNED_DISPOSABLE_FILES",
+    "fixture_sha256": "7ca63dfe69c1b58d6c95580932717d1938a7334da81a010a116802c940638c33",
+    "generated_sha256": "31183d17bf0f22ed71a08ab2bd469f7df9c7b68f77d5306501c99720282a6246",
+    "http_requests": 0,
+    "input_mode": "EXACT_GIT_OBJECTS",
+    "native_application_acceptance": false,
+    "prepared_case_count": 18,
+    "projection_inverse_exact": true,
+    "projections": {
+      "/*__ORIGINAL_CANCELLATION_FIELD__*/": {
+        "bytes": 45,
+        "sha256": "c6179079f8fcc01fd0a201d8493495852fc68d7488ca4c5c32475ea24e4d1178"
+      },
+      "/*__ORIGINAL_CONSTANTS__*/": {
+        "bytes": 238,
+        "sha256": "ab6b2fd0a69ac33cdab5c3a1e769a180b8c4c17e1b10006368e6bbdaf36e5c51"
+      },
+      "/*__ORIGINAL_EXISTING_PARTIAL_SIZE__*/": {
+        "bytes": 1167,
+        "sha256": "6bb4cc6b5774588c0ecebc22f1bca1b98aa3b9d0e60b0a5c4a3a411d38f8cafb"
+      },
+      "/*__ORIGINAL_HELPER_EXTENSION__*/": {
+        "bytes": 3277,
+        "sha256": "2488f888121c1fb2d85b3bb14b4a63de1a18fe46d06237eaec886895f8280f5a"
+      },
+      "/*__ORIGINAL_MULTIPART_PATH__*/": {
+        "bytes": 266,
+        "sha256": "366b5424d70bd18a7b41b686fb07b8afa1808f96b960ac01806c1bbb090e3273"
+      },
+      "/*__ORIGINAL_RESUMABLE_RELEASE__*/": {
+        "bytes": 845,
+        "sha256": "0a03e0798775f820fae6164d363899e03037b13cc0858518ad0a9281cf7a83d5"
+      }
+    },
+    "runner_sha256": "d5ee995149fc66a1fb75ea7f750c6fd464c9a499e42025dcabc327a0bce80331",
+    "source_ref": "fb8e280c7dc06e341b3e81e180441bb2bfef84c1",
+    "sources": {
+      "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloadModels.swift": {
+        "bytes": 17491,
+        "sha256": "bce1f3d267684384b1235a3d23b05cdcddad2ac9ea0029d55f536f9063192d9f"
+      },
+      "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift": {
+        "bytes": 31738,
+        "sha256": "33411f699c3131be5a027a81d4c3a2ec7c6b83d36bcd78dd3389014d5cc2aeda"
+      },
+      "Source/Otzaria/Bootstrap/OtzariaDownloadPolicy.swift": {
+        "bytes": 2423,
+        "sha256": "d51c4bfbd4e5ba85c0bb645cafe4eeb17cf3147cdc2dee35e39da776751e3b72"
+      }
+    }
+  },
+  "status": "FAIL",
+  "total": 18
+}

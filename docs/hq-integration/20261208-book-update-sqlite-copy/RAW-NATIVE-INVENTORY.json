@@ -1,0 +1,224 @@
+{
+  "archive": "RAW-NATIVE.tar.gz",
+  "bytes": 191425,
+  "members": {
+    "book-copy-baseline01/SUPERVISOR-RESULT.json": {
+      "bytes": 928,
+      "sha256": "dfb19c14820f299596aedec475bebc21d2dff0406e4e164acf423d84efa814dc"
+    },
+    "book-copy-baseline01/native/RESULT.json": {
+      "bytes": 18381,
+      "sha256": "03a7d65a6c6a5315a1e9b9537966bd5fc75da26aa71ba1924d0a9d2f1f28d01d"
+    },
+    "book-copy-baseline01/native/compile.log": {
+      "bytes": 2033,
+      "sha256": "19b59bc582219fdc1aaa4f4e5fba3194c1bacfb5470e447c3e55f669266672bd"
+    },
+    "book-copy-baseline01/native/control-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/OriginalBookCopy.swift": {
+      "bytes": 7973,
+      "sha256": "76ba8a192ae1f78ca7787d6d3551e4a15a577cd8751d736e0e0754643e39bc9d"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/RESULT.json": {
+      "bytes": 8136,
+      "sha256": "0747de96012a13196b0ccc9fbff363cc3f158fa7294d9c38230a05d110e6ebff"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/SQLiteMemoryStatusControl.o": {
+      "bytes": 632,
+      "sha256": "e6a27ff6e7c93083f73a06cf10bda1f26af9fef619f459a11fecd7507a17096c"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/bind-range.sqlite": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/embedded_nul_unicode.sqlite": {
+      "bytes": 12288,
+      "sha256": "9884aa371f1e6cb3907d7d3f7e7f98fe4a321dd2ae83f4f4f050af32e6238860"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/empty_source_completes_without_false_error.sqlite": {
+      "bytes": 12288,
+      "sha256": "58575ce0832d1010384b8a31314c391839272c031a31ae78ff8ef1e22728d22a"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/invalid_utf8_text_is_not_replaced_by_null.sqlite": {
+      "bytes": 12288,
+      "sha256": "edc89583fa5eb44c898677b771c43524d4ea6205faed40f9abbc9aebf5abd268"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/late-read.sqlite": {
+      "bytes": 16384,
+      "sha256": "60395f82cc9394581f311fd7bf7aec6a39fe37d99cdc0a5ff138ef6761df1e31"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/leading_nul.sqlite": {
+      "bytes": 12288,
+      "sha256": "f182638cf9cd738bb83d97f9b827b85540bff51cc85444e8fab1bf54aa444a87"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/limit-source.sqlite": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/limit-target.sqlite": {
+      "bytes": 12288,
+      "sha256": "ac83e7dc91cbef2fd8b2cda920b16ebb3cee33af745c0cd5d47dca47e81338a1"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/mixed_rows_rebind_complete_values.sqlite": {
+      "bytes": 12288,
+      "sha256": "810dc2ae45503d0de68200d0b70f9ddaa925eed2e376862b5c095da5c73787aa"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/multiple_nul.sqlite": {
+      "bytes": 12288,
+      "sha256": "c89143bf69617ef37a972e19712d6b571f314b5c12f50aee0446eaf314ddaba8"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/source-oracles.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/sqlite-acceptance": {
+      "bytes": 284352,
+      "sha256": "aa0fd71f2ffb64fa6a1064832871176bde61012eb13265dd3d8c95137e7d1d05"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/trailing_nul.sqlite": {
+      "bytes": 12288,
+      "sha256": "46faf71fd2c7013c02d31033868141c5d5de3c247891644b7fe3916611cd266c"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/unchanged_scalar_classes.sqlite": {
+      "bytes": 12288,
+      "sha256": "999a3b9606329bf946ae4d9bb5bd811bfb792cca6845364b3162edb8d98c6026"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/wal-reopen.sqlite": {
+      "bytes": 12288,
+      "sha256": "bfe15560431b988867e6be46a50268cb6a204540cfd168ed8ff6bdd79c57e0a5"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/wal-reopen.sqlite-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/wal-reopen.sqlite-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "book-copy-baseline01/native/owned-fixture-4590adab-8291-478c-b340-4fcc618f008d/zero_length_blob_keeps_blob_storage_class.sqlite": {
+      "bytes": 12288,
+      "sha256": "6bd7ddd744b05db5a28254bbe25cb1843fd2397a691f02fe6126caffbb005d58"
+    },
+    "book-copy-baseline01/native/tests.log": {
+      "bytes": 8137,
+      "sha256": "8b1d3c16d8bf92f30fac5a7bae58b330e102250aa930280933b07036a3175026"
+    },
+    "book-copy-baseline01/supervisor.log": {
+      "bytes": 9136,
+      "sha256": "e117900e0b69e49dbd178ae9a498bb5fa0996106b0dd14b820686270201de2ec"
+    },
+    "book-copy-candidate01/SUPERVISOR-RESULT.json": {
+      "bytes": 930,
+      "sha256": "f62caedf4edd48404cbbd57aea22d8225cec7024bfb3576648c5447b155c04b3"
+    },
+    "book-copy-candidate01/native/RESULT.json": {
+      "bytes": 16918,
+      "sha256": "1cf3a46c3c2fe22465b3caa2c5221fe177fefff0f4f42d0dc7d25452a8a2d7a6"
+    },
+    "book-copy-candidate01/native/compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "book-copy-candidate01/native/control-compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/OriginalBookCopy.swift": {
+      "bytes": 6973,
+      "sha256": "fad396ca0722663843dfe89329e5c66b4d30775206dbc0cf2a54ad3c9742e134"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/RESULT.json": {
+      "bytes": 7296,
+      "sha256": "06c5a407f54492213b0f6748372d07634d532a5819cb2eec0831066af2b42443"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/SQLiteMemoryStatusControl.o": {
+      "bytes": 632,
+      "sha256": "e6a27ff6e7c93083f73a06cf10bda1f26af9fef619f459a11fecd7507a17096c"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/bind-range.sqlite": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/embedded_nul_unicode.sqlite": {
+      "bytes": 12288,
+      "sha256": "f38033b342143e4bb229182df790dd39dddce3e78457a9c7834c461a08e1c622"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/empty_source_completes_without_false_error.sqlite": {
+      "bytes": 12288,
+      "sha256": "58575ce0832d1010384b8a31314c391839272c031a31ae78ff8ef1e22728d22a"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/invalid_utf8_text_is_not_replaced_by_null.sqlite": {
+      "bytes": 12288,
+      "sha256": "452762c03f235c71715f226f6df399830b70d62c6681db2f78fb281128ea95a1"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/late-read.sqlite": {
+      "bytes": 16384,
+      "sha256": "74a573f9e30c7cfb23e03668430b9f976786e024af9deb0748339cb49656f496"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/leading_nul.sqlite": {
+      "bytes": 12288,
+      "sha256": "59230c1b7c272bde7edb11dd5e82a02331625ab7c2d84291fb957f327da81f1d"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/limit-source.sqlite": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/limit-target.sqlite": {
+      "bytes": 12288,
+      "sha256": "50b4016ac89794d1a0b0d11beea56a4e379a5c6cd55ac800fb6a33618c1ce082"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/mixed_rows_rebind_complete_values.sqlite": {
+      "bytes": 12288,
+      "sha256": "590bff0cbc2d586e2286517136f6f91372faa33030e3078948380beb3f772d3c"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/multiple_nul.sqlite": {
+      "bytes": 12288,
+      "sha256": "271813b3fa9d0f231566d54edb066f8cd08563a74d5ba8e43417371b6608743f"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/source-oracles.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/sqlite-acceptance": {
+      "bytes": 283120,
+      "sha256": "c80370848246f4f1803b8e3ba27372cd57d54826d66472100e8525beb40a494d"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/trailing_nul.sqlite": {
+      "bytes": 12288,
+      "sha256": "95022d74e1dda826945c8b388d46353135c5bbac539352d057d54371b1e83694"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/unchanged_scalar_classes.sqlite": {
+      "bytes": 12288,
+      "sha256": "999a3b9606329bf946ae4d9bb5bd811bfb792cca6845364b3162edb8d98c6026"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/wal-reopen.sqlite": {
+      "bytes": 12288,
+      "sha256": "1900097636f7a175ce5cbd4e984855c5908e7f7c608d98e0cd735808a45a1050"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/wal-reopen.sqlite-shm": {
+      "bytes": 32768,
+      "sha256": "fd4c9fda9cd3f9ae7c962b0ddf37232294d55580e1aa165aa06129b8549389eb"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/wal-reopen.sqlite-wal": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "book-copy-candidate01/native/owned-fixture-8c7542d1-9d24-4bd2-91f7-8f9fd07bb338/zero_length_blob_keeps_blob_storage_class.sqlite": {
+      "bytes": 12288,
+      "sha256": "b446e6460f45bfa8498c53519b1ddf329bcefc9b043178031531a17f6090aae2"
+    },
+    "book-copy-candidate01/native/tests.log": {
+      "bytes": 7297,
+      "sha256": "c53c28e39877d4da40327fd875b60030ac35d48d12ee8ce118d0ab48226aee47"
+    },
+    "book-copy-candidate01/supervisor.log": {
+      "bytes": 8319,
+      "sha256": "2bc25d926ce665a5c0cb8c42d835a51e4011e7aab4f3fab7698f3d17cea5dcdd"
+    }
+  },
+  "readback_all_members_verified": true,
+  "sha256": "36a25664276a26c768827f57cc5e728d6176597ee9ac670c4e9c02856b0d2a73"
+}
