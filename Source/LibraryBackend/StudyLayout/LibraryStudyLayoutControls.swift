@@ -46,6 +46,13 @@ extension ReaderViewModel {
         // Do not navigate to a stale saved source merely by changing a mode.
         studyLayoutPreferences = preferences
     }
+
+    func setStudyLayoutMode(_ mode: LibraryStudyLayoutMode, for work: TextLocator?) {
+        let current = studyLayoutWorkIdentity
+        guard current?.backend == work?.backend,
+              current?.workKey == work?.workKey else { return }
+        setStudyLayoutMode(mode)
+    }
 }
 
 /// An additive native menu inside the original reader's existing More menu.
@@ -55,10 +62,11 @@ struct LibraryStudyLayoutMenu: View {
 
     var body: some View {
         if viewModel.studyLayoutAvailable || viewModel.studyLayoutPreferences.mode != .book {
+            let work = viewModel.studyLayoutWorkIdentity
             Menu {
                 ForEach(LibraryStudyLayoutMode.allCases) { mode in
                     Button {
-                        viewModel.setStudyLayoutMode(mode)
+                        viewModel.setStudyLayoutMode(mode, for: work)
                     } label: {
                         Label(mode.title(locale: locale), systemImage: viewModel.studyLayoutPreferences.mode == mode ? "checkmark" : mode.symbol)
                     }
@@ -82,7 +90,11 @@ struct LibraryStudyLayoutOptions: View {
 
     private var text: StudyWorkspaceText { StudyWorkspaceText(locale: locale) }
     private func binding<Value>(_ keyPath: WritableKeyPath<LibraryStudyLayoutPreferences, Value>) -> Binding<Value> {
-        Binding(get: { viewModel.studyLayoutPreferences[keyPath: keyPath] }, set: { value in
+        let work = viewModel.studyLayoutWorkIdentity
+        return Binding(get: { viewModel.studyLayoutPreferences[keyPath: keyPath] }, set: { value in
+            let current = viewModel.studyLayoutWorkIdentity
+            guard current?.backend == work?.backend,
+                  current?.workKey == work?.workKey else { return }
             var preferences = viewModel.studyLayoutPreferences
             preferences[keyPath: keyPath] = value
             viewModel.studyLayoutPreferences = preferences
@@ -90,10 +102,11 @@ struct LibraryStudyLayoutOptions: View {
     }
 
     var body: some View {
+        let work = viewModel.studyLayoutWorkIdentity
         ThemeSection(text("Study Layout", "פריסת הלימוד")) {
             Picker(text("Layout", "פריסה"), selection: Binding(
                 get: { viewModel.studyLayoutPreferences.mode },
-                set: { viewModel.setStudyLayoutMode($0) }
+                set: { viewModel.setStudyLayoutMode($0, for: work) }
             )) {
                 ForEach(LibraryStudyLayoutMode.allCases) { mode in
                     Label(mode.title(locale: locale), systemImage: mode.symbol).tag(mode)
@@ -148,6 +161,9 @@ struct LibraryStudyLayoutOptions: View {
                     }
                 }
                 Button(text("Layout and Size for All Books", "פריסה וגודל לכל הספרים")) {
+                    let current = viewModel.studyLayoutWorkIdentity
+                    guard current?.backend == work?.backend,
+                          current?.workKey == work?.workKey else { return }
                     let saved = LibraryStudyLayoutDefaults.shared.saveGlobal(viewModel.studyLayoutPreferences)
                     savedMessage = saved ? text("General layout defaults saved.", "ברירות המחדל הכלליות של הפריסה נשמרו.")
                         : text("Layout defaults could not be saved. Existing preferences were preserved.",
@@ -157,6 +173,9 @@ struct LibraryStudyLayoutOptions: View {
             .accessibilityIdentifier("reader-study-save-defaults")
 
             Button(text("Restore Saved Defaults", "שחזור ברירות המחדל השמורות")) {
+                let current = viewModel.studyLayoutWorkIdentity
+                guard current?.backend == work?.backend,
+                      current?.workKey == work?.workKey else { return }
                 viewModel.studyLayoutPreferences = LibraryStudyLayoutDefaults.shared.resolve(
                     work: viewModel.studyLayoutWorkIdentity, categoryID: viewModel.currentBook?.catId)
                 savedMessage = nil

@@ -280,6 +280,7 @@ final class BackendNavigationAdapter: BackendSnapshotStaging, @unchecked Sendabl
         outgoingSession: () throws -> Data?,
         incomingBackend: BackendID,
         incomingValidator: ((Data) throws -> [PreparedBackendTransition.StagedTabSession])? = nil,
+        incomingSelection: (() -> (activeTabId: UUID?, modeRaw: String?))? = nil,
         token: UInt64 = 0
     ) throws -> PreparedBackendTransition {
         lock.lock()
@@ -339,6 +340,8 @@ final class BackendNavigationAdapter: BackendSnapshotStaging, @unchecked Sendabl
                     throw BackendNavigationAdapterError.corruptedSnapshot(msg)
                 }
             }
+            // Selection belongs to the successfully validated incoming session.
+            let selectedPresentation = incomingSelection?()
             return PreparedBackendTransition(
                 transitionToken: token,
                 outgoingBackend: outgoingBackend,
@@ -347,7 +350,8 @@ final class BackendNavigationAdapter: BackendSnapshotStaging, @unchecked Sendabl
                 incomingSnapshotData: incomingData,
                 isCleanDestination: false,
                 stagedTabs: stagedTabs,
-                targetActiveTabId: stagedTabs.first?.id
+                targetActiveTabId: selectedPresentation?.activeTabId ?? stagedTabs.first?.id,
+                targetModeRaw: selectedPresentation?.modeRaw
             )
         } else {
             return PreparedBackendTransition(

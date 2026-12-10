@@ -211,6 +211,7 @@ struct SearchModeView: View {
 
     private func searchResultsView(session: UnifiedSearchSessionController) -> some View {
         let filtered = session.filteredResults
+        let publishedGeneration = session.nativeContinuationGeneration
 
         return SearchResultsListView(
             results: filtered,
@@ -219,15 +220,18 @@ struct SearchModeView: View {
             automaticallyLoadsMore: session.allowsAutomaticPaging && session.resultKitabFilter.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
             nativeContinuation: session.nativeSearchContinuation,
             onLoadMore: {
+                guard session.nativeContinuationGeneration == publishedGeneration else { return }
                 session.loadNextPage()
             },
             onSearchInBook: { item in
+                guard session.nativeContinuationGeneration == publishedGeneration else { return }
                 session.searchInBook(item)
             },
             query: session.query,
             mode: session.searchModeForReader,
             nearDistance: session.nearDistanceForReader
         ) { item in
+            guard session.nativeContinuationGeneration == publishedGeneration else { return }
             session.openResult(item, using: navigationManager)
         }
         .accessibilityIdentifier("global-search-results")
