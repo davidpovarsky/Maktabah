@@ -1,0 +1,30 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[1 / 4]
+[2 / 5] iTorahCommunicationKit
+[3 / 6] iTorahCommunicationKit
+[11 / 15] iTorahCommunicationKit
+[12 / 15] iTorahCommunicationKit
+[13 / 16] iTorahCommunicationKit
+[18 / 20] iTorahCommunicationKitTests-product
+[21 / 23] iTorahCommunicationKitTests-product
+[25 / 26] iTorahCommunicationKitTests-product
+[28 / 28] iTorahCommunicationKit-product
+Build complete! (4,79 secs)
+Test Suite 'Selected tests' started at 2026-12-10 16:10:54.579.
+Test Suite 'iTorahCommunicationKitTests.xctest' started at 2026-12-10 16:10:54.580.
+Test Suite 'ConnectionLifecycleTests' started at 2026-12-10 16:10:54.580.
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testCanceledAttemptCannotResetReplacementAttempt]' started.
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testCanceledAttemptCannotResetReplacementAttempt]' passed (0.131 seconds).
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testCancellationDoesNotBecomeConnectionFailure]' started.
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testCancellationDoesNotBecomeConnectionFailure]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testLeaveCancelsPendingCredentialRequest]' started.
+Test Case '-[iTorahCommunicationKitTests.ConnectionLifecycleTests testLeaveCancelsPendingCredentialRequest]' passed (0.001 seconds).
+Test Suite 'ConnectionLifecycleTests' passed at 2026-12-10 16:10:54.712.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.132 (0.132) seconds
+Test Suite 'iTorahCommunicationKitTests.xctest' passed at 2026-12-10 16:10:54.713.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.132 (0.132) seconds
+Test Suite 'Selected tests' passed at 2026-12-10 16:10:54.713.
+	 Executed 3 tests, with 0 failures (0 unexpected) in 0.132 (0.133) seconds

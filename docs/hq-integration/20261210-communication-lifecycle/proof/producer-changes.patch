@@ -1,0 +1,480 @@
+From 2afb2ac3f7a7b1b4962443ef6791b02779c55241 Mon Sep 17 00:00:00 2001
+From: davidpovarsky <davidpovarski1@gmail.com>
+Date: Thu, 10 Dec 2026 15:23:15 +0000
+Subject: [PATCH 1/2] fix: align original invitation API validation with PR126
+
+---
+ .../InvitationClient.swift                       |  8 ++++++--
+ .../InvitationTests.swift                        | 16 ++++++++++++++++
+ 2 files changed, 22 insertions(+), 2 deletions(-)
+
+diff --git a/Sources/iTorahCommunicationKit/InvitationClient.swift b/Sources/iTorahCommunicationKit/InvitationClient.swift
+index 9c3a5e5..77cd0bd 100644
+--- a/Sources/iTorahCommunicationKit/InvitationClient.swift
++++ b/Sources/iTorahCommunicationKit/InvitationClient.swift
+@@ -9,12 +9,16 @@ public struct InvitationConfiguration: Sendable {
+     }
+     public var isValid: Bool {
+         guard brokerURL.scheme == "https", signalingURL.scheme == "wss" else { return false }
+-        for url in [brokerURL, signalingURL] {
++        for (isBroker, url) in [(true, brokerURL), (false, signalingURL)] {
+             guard let parts = URLComponents(url: url, resolvingAgainstBaseURL: false),
+                   let host = parts.host, !host.isEmpty,
+                   parts.user == nil, parts.password == nil,
+                   parts.query == nil, parts.fragment == nil else { return false }
+-            if !parts.path.isEmpty && parts.path != "/" { return false }
++            if parts.percentEncodedPath.isEmpty || parts.percentEncodedPath == "/" { continue }
++            // Only the canonical iTorah broker may use the deployed path prefix.
++            guard isBroker, host.lowercased() == "api.itorah.pp.ua",
++                  parts.port == nil || parts.port == 443,
++                  parts.percentEncodedPath == "/meetings" else { return false }
+         }
+         return true
+     }
+diff --git a/Tests/iTorahCommunicationKitTests/InvitationTests.swift b/Tests/iTorahCommunicationKitTests/InvitationTests.swift
+index d2ff850..55d8792 100644
+--- a/Tests/iTorahCommunicationKitTests/InvitationTests.swift
++++ b/Tests/iTorahCommunicationKitTests/InvitationTests.swift
+@@ -9,6 +9,22 @@ final class InvitationTests: XCTestCase {
+         XCTAssertFalse(InvitationClient.isValidCode(String(repeating: "א", count: 43)))
+         XCTAssertFalse(InvitationClient.isValidCode(String(repeating: "/", count: 43)))
+     }
++    func testCentralITorahAPIPath() {
++        let signaling = URL(string: "wss://api.itorah.pp.ua")!
++        func accepts(_ broker: String, signal: URL? = nil) -> Bool {
++            InvitationConfiguration(brokerURL: URL(string: broker)!,
++                                    signalingURL: signal ?? signaling).isValid
++        }
++        XCTAssertTrue(accepts("https://api.itorah.pp.ua/meetings"))
++        XCTAssertTrue(accepts("https://api.itorah.pp.ua:443/meetings"))
++        XCTAssertFalse(accepts("https://example.org/meetings"))
++        XCTAssertFalse(accepts("https://api.itorah.pp.ua:8445/meetings"))
++        XCTAssertFalse(accepts("https://api.itorah.pp.ua/meetings/other"))
++        XCTAssertFalse(accepts("https://api.itorah.pp.ua/%6deetings"))
++        XCTAssertFalse(accepts("https://api.itorah.pp.ua/meetings?x=1"))
++        XCTAssertFalse(accepts("https://api.itorah.pp.ua/meetings",
++                               signal: URL(string: "wss://api.itorah.pp.ua/meetings")!))
++    }
+     func testInvitationTransport() {
+         let secure = InvitationConfiguration(brokerURL: URL(string:"https://example.org:8445")!,
+                                              signalingURL: URL(string:"wss://example.org:8444")!)
+-- 
+2.43.0
+
+
+From 90eb26c9a10595c06fba972d3c3044b5a48af474 Mon Sep 17 00:00:00 2001
+From: davidpovarsky <davidpovarski1@gmail.com>
+Date: Thu, 10 Dec 2026 15:23:15 +0000
+Subject: [PATCH 2/2] fix: cancel and drain original meeting connection
+ attempts
+
+---
+ .../CommunicationRoomPanel.swift              |  4 +
+ .../CommunicationSession.swift                | 78 +++++++++++++++---
+ .../MeetingController.swift                   | 41 +++++++++-
+ .../MeetingInvitationPanel.swift              | 10 ++-
+ .../ConnectionLifecycleTests.swift            | 79 +++++++++++++++++++
+ .../NativeRoomTests.swift                     | 33 ++++++++
+ docs/20261210-lifecycle-b1d56428.md           | 29 +++++++
+ 7 files changed, 258 insertions(+), 16 deletions(-)
+ create mode 100644 Tests/iTorahCommunicationKitTests/ConnectionLifecycleTests.swift
+ create mode 100644 docs/20261210-lifecycle-b1d56428.md
+
+diff --git a/Sources/iTorahCommunicationKit/CommunicationRoomPanel.swift b/Sources/iTorahCommunicationKit/CommunicationRoomPanel.swift
+index 2cefefa..b7ec0db 100644
+--- a/Sources/iTorahCommunicationKit/CommunicationRoomPanel.swift
++++ b/Sources/iTorahCommunicationKit/CommunicationRoomPanel.swift
+@@ -107,6 +107,10 @@ public struct CommunicationRoomPanel: View {
+                 if session.busy || room.connectionState != .disconnected {
+                     ProgressView(t("Connecting", "מתחבר"))
+                         .frame(maxWidth: .infinity, minHeight: 100)
++                    Button(t("Cancel connection", "בטל התחברות"), role: .cancel) {
++                        Task { await session.leave() }
++                    }
++                    .accessibilityIdentifier("communication.connection.cancel")
+                 } else {
+                     Button {
+                         Task { await session.join(using: tokenProvider) }
+diff --git a/Sources/iTorahCommunicationKit/CommunicationSession.swift b/Sources/iTorahCommunicationKit/CommunicationSession.swift
+index 0acee27..e3da444 100644
+--- a/Sources/iTorahCommunicationKit/CommunicationSession.swift
++++ b/Sources/iTorahCommunicationKit/CommunicationSession.swift
+@@ -60,6 +60,10 @@ public final class CommunicationSession: ObservableObject {
+     private let relay: AnchorRelay
+     private var eventTask: Task<Void, Never>?
+     private var receivedSequences: [String: UInt64] = [:]
++    private var attemptID: UUID?
++    private var connectionTask: Task<Void, Never>?
++    private var connectingAttemptID: UUID?
++    private var leaving = false
+ 
+     public init() {
+         let stream = AsyncStream<AnchorEvent>.makeStream(bufferingPolicy: .bufferingNewest(64))
+@@ -87,35 +91,85 @@ public final class CommunicationSession: ObservableObject {
+     deinit {
+         relay.finish()
+         eventTask?.cancel()
++        connectionTask?.cancel()
+     }
+ 
+-    public func join(using provider: TokenProvider) async {
++    public func join(using provider: @escaping TokenProvider) async {
+         guard !busy, room.connectionState == .disconnected else { return }
++        let id = UUID()
++        attemptID = id
+         busy = true
+         connectionFailed = false
+         receivedSequences.removeAll()
+         lastRemoteAnchor = nil
+         lastRemoteAnchorEvent = nil
+-        defer { busy = false }
+-        do {
+-            let credentials = try await provider()
+-            guard credentials.isValid else { throw CommunicationError.invalidCredentials }
+-            // Media is enabled only by an explicit participant action.
+-            try await room.connect(url: credentials.serverURL.absoluteString, token: credentials.token)
+-        } catch {
+-            await room.disconnect()
+-            connectionFailed = true
++
++        let task = Task { @MainActor in
++            defer {
++                if self.connectingAttemptID == id { self.connectingAttemptID = nil }
++                if self.attemptID == id {
++                    self.attemptID = nil
++                    self.connectionTask = nil
++                    self.busy = false
++                }
++            }
++            do {
++                try Task.checkCancellation()
++                let credentials = try await provider()
++                guard self.attemptID == id else { return }
++                try Task.checkCancellation()
++                guard credentials.isValid else { throw CommunicationError.invalidCredentials }
++                // Media remains opt-in. A leave cancels this exact SDK connection.
++                self.connectingAttemptID = id
++                try await self.room.connect(url: credentials.serverURL.absoluteString,
++                                            token: credentials.token)
++                try Task.checkCancellation()
++            } catch {
++                guard self.attemptID == id else { return }
++                await self.room.disconnect()
++                guard self.attemptID == id else { return }
++                self.connectionFailed = !(error is CancellationError) && !Task.isCancelled
++            }
++        }
++        connectionTask = task
++        await withTaskCancellationHandler {
++            await task.value
++        } onCancel: {
++            task.cancel()
+         }
+     }
+ 
+     public func leave() async {
+-        guard !busy else { return }
++        guard !leaving else { return }
++        leaving = true
++        let id = UUID()
++        let pending = connectionTask
++        let mustDrainConnection = connectingAttemptID != nil
++        attemptID = id
++        connectionTask = nil
++        pending?.cancel()
+         busy = true
+-        defer { busy = false }
++        defer {
++            leaving = false
++            if attemptID == id {
++                attemptID = nil
++                busy = false
++            }
++        }
+         await room.disconnect()
++        // An in-flight SDK connection must finish its own cleanup before reuse.
++        // A credential provider that ignores cancellation cannot hold Leave open.
++        if mustDrainConnection {
++            await pending?.value
++            guard attemptID == id else { return }
++            // The SDK may finish an async connect after the first disconnect.
++            await room.disconnect()
++        }
++        guard attemptID == id else { return }
+         receivedSequences.removeAll()
+         lastRemoteAnchor = nil
+         lastRemoteAnchorEvent = nil
++        connectionFailed = false
+     }
+ 
+     public func publish(_ anchor: StudyAnchor) async throws {
+diff --git a/Sources/iTorahCommunicationKit/MeetingController.swift b/Sources/iTorahCommunicationKit/MeetingController.swift
+index fd904bd..eef1966 100644
+--- a/Sources/iTorahCommunicationKit/MeetingController.swift
++++ b/Sources/iTorahCommunicationKit/MeetingController.swift
+@@ -10,6 +10,9 @@ public final class MeetingController: ObservableObject {
+     @Published public private(set) var failed = false
+     private let client: InvitationClient
+     private var nextSequence: UInt64 = 0
++    private var redemptionID: UUID?
++    private var redemptionTask: Task<InvitationGrant, Error>?
++    private var cancelling = false
+ 
+     public init(configuration: InvitationConfiguration) {
+         self.client = InvitationClient(configuration: configuration)
+@@ -19,20 +22,52 @@ public final class MeetingController: ObservableObject {
+ 
+     public func redeem(_ code: String, role: InvitationRole) async {
+         guard !busy, session.room.connectionState == .disconnected else { return }
++        let id = UUID()
++        redemptionID = id
+         busy = true; failed = false; details = nil; nextSequence = 0
+-        defer { busy = false }
++        let request = Task { try await client.redeem(code: code, role: role) }
++        redemptionTask = request
++        defer {
++            if redemptionID == id {
++                redemptionID = nil
++                redemptionTask = nil
++                busy = false
++            }
++        }
+         do {
+-            let grant = try await client.redeem(code: code, role: role)
++            let grant = try await withTaskCancellationHandler {
++                try await request.value
++            } onCancel: {
++                request.cancel()
++            }
++            guard redemptionID == id, !Task.isCancelled else { return }
+             await session.join {
+                 CommunicationCredentials(serverURL: grant.serverURL, token: grant.token)
+             }
++            guard redemptionID == id, !Task.isCancelled else { return }
+             guard isConnected else { failed = true; return }
+             details = grant.details(role: role)
+         } catch {
+-            failed = true
++            guard redemptionID == id else { return }
++            failed = !(error is CancellationError) && !Task.isCancelled
+         }
+     }
+ 
++    /// Cancels only the pending invitation/connection; collapsing a panel keeps calls alive.
++    public func cancelPendingJoin() async {
++        guard busy, !cancelling else { return }
++        cancelling = true
++        redemptionID = nil
++        redemptionTask?.cancel()
++        redemptionTask = nil
++        await session.leave()
++        details = nil
++        nextSequence = 0
++        failed = false
++        busy = false
++        cancelling = false
++    }
++
+     public func sharePosition(bookID: String, locationID: String) async throws {
+         guard isConnected, details?.role == .host else { throw InvitationError.refused }
+         nextSequence += 1
+diff --git a/Sources/iTorahCommunicationKit/MeetingInvitationPanel.swift b/Sources/iTorahCommunicationKit/MeetingInvitationPanel.swift
+index 170833a..d866e11 100644
+--- a/Sources/iTorahCommunicationKit/MeetingInvitationPanel.swift
++++ b/Sources/iTorahCommunicationKit/MeetingInvitationPanel.swift
+@@ -34,14 +34,16 @@ public struct MeetingInvitationPanel: View {
+                     Text(t("Host", "אירוח")).tag(InvitationRole.host)
+                 }
+                 .pickerStyle(.segmented)
++                .disabled(controller.busy)
+                 SecureField(role == .host ? t("Host code", "קוד מארח") : t("Invitation code", "קוד הזמנה"), text: $code)
+                     .textFieldStyle(.roundedBorder)
+                     .environment(\.layoutDirection, .leftToRight)
+                     .accessibilityIdentifier("communication.invitation.code")
+                 Button {
+                     let submitted = code.trimmingCharacters(in: .whitespacesAndNewlines)
++                    let submittedRole = role
+                     code = ""
+-                    Task { await controller.redeem(submitted, role: role) }
++                    Task { await controller.redeem(submitted, role: submittedRole) }
+                 } label: {
+                     if controller.busy { ProgressView() }
+                     else {
+@@ -51,6 +53,12 @@ public struct MeetingInvitationPanel: View {
+                 .buttonStyle(.borderedProminent)
+                 .disabled(controller.busy || !InvitationClient.isValidCode(code.trimmingCharacters(in: .whitespacesAndNewlines)))
+                 .accessibilityIdentifier("communication.invitation.submit")
++                if controller.busy {
++                    Button(t("Cancel connection", "בטל התחברות"), role: .cancel) {
++                        Task { await controller.cancelPendingJoin() }
++                    }
++                    .accessibilityIdentifier("communication.invitation.cancel")
++                }
+                 if controller.failed {
+                     Text(t("Unable to join. Check the invitation or request a new one.", "לא ניתן להתחבר. בדוק את ההזמנה או בקש קוד חדש."))
+                         .font(.footnote).foregroundStyle(.secondary)
+diff --git a/Tests/iTorahCommunicationKitTests/ConnectionLifecycleTests.swift b/Tests/iTorahCommunicationKitTests/ConnectionLifecycleTests.swift
+new file mode 100644
+index 0000000..4988d57
+--- /dev/null
++++ b/Tests/iTorahCommunicationKitTests/ConnectionLifecycleTests.swift
+@@ -0,0 +1,79 @@
++import XCTest
++@testable import iTorahCommunicationKit
++
++@MainActor
++private final class SuspendedCredentials {
++    var continuation: CheckedContinuation<CommunicationCredentials, Error>?
++    func get() async throws -> CommunicationCredentials {
++        try await withCheckedThrowingContinuation { continuation = $0 }
++    }
++    func release() {
++        continuation?.resume(returning: CommunicationCredentials(
++            serverURL: URL(string: "https://invalid.example")!, token: "unused"))
++        continuation = nil
++    }
++}
++
++final class ConnectionLifecycleTests: XCTestCase {
++    @MainActor
++    private func waitForProvider(_ provider: SuspendedCredentials) async {
++        for _ in 0..<100 {
++            if provider.continuation != nil { return }
++            await Task.yield()
++        }
++        XCTFail("Credential provider did not suspend")
++    }
++
++    @MainActor
++    func testLeaveCancelsPendingCredentialRequest() async {
++        let session = CommunicationSession()
++        let provider = SuspendedCredentials()
++        let joining = Task { await session.join(using: provider.get) }
++        await waitForProvider(provider)
++        XCTAssertTrue(session.busy)
++        await session.leave()
++        XCTAssertFalse(session.busy, "Leave must finish even while credentials are pending")
++        provider.release()
++        await joining.value
++        XCTAssertFalse(session.connectionFailed, "A canceled attempt must not report a connection failure")
++        XCTAssertFalse(session.busy)
++        XCTAssertEqual(session.room.connectionState, .disconnected)
++    }
++
++    @MainActor
++    func testCancellationDoesNotBecomeConnectionFailure() async {
++        let session = CommunicationSession()
++        let provider = SuspendedCredentials()
++        let joining = Task { await session.join(using: provider.get) }
++        await waitForProvider(provider)
++        joining.cancel()
++        provider.release()
++        await joining.value
++        XCTAssertFalse(session.connectionFailed, "Task cancellation is not a failed connection")
++        XCTAssertFalse(session.busy)
++        XCTAssertEqual(session.room.connectionState, .disconnected)
++    }
++
++    @MainActor
++    func testCanceledAttemptCannotResetReplacementAttempt() async {
++        let session = CommunicationSession()
++        let first = SuspendedCredentials()
++        let firstJoin = Task { await session.join(using: first.get) }
++        await waitForProvider(first)
++        await session.leave()
++
++        let second = SuspendedCredentials()
++        let secondJoin = Task { await session.join(using: second.get) }
++        await waitForProvider(second)
++        first.release()
++        await firstJoin.value
++        XCTAssertTrue(session.busy, "Old completion must not clear the current attempt")
++        XCTAssertFalse(session.connectionFailed, "Old completion must not fail the current attempt")
++        await session.leave()
++        second.release()
++        await secondJoin.value
++        XCTAssertFalse(session.busy)
++        XCTAssertFalse(session.connectionFailed)
++        XCTAssertEqual(session.room.connectionState, .disconnected)
++    }
++}
+diff --git a/Tests/iTorahCommunicationKitTests/NativeRoomTests.swift b/Tests/iTorahCommunicationKitTests/NativeRoomTests.swift
+index a49d762..4858423 100644
+--- a/Tests/iTorahCommunicationKitTests/NativeRoomTests.swift
++++ b/Tests/iTorahCommunicationKitTests/NativeRoomTests.swift
+@@ -70,4 +70,37 @@ final class NativeRoomTests: XCTestCase {
+         XCTAssertEqual(a.room.connectionState, .disconnected)
+         XCTAssertEqual(b.room.connectionState, .disconnected)
+     }
++    @MainActor
++    func testCancelInFlightJoinDrainsOriginalRoom() async throws {
++        let env = ProcessInfo.processInfo.environment
++        guard let address = env["ITC_TEST_URL"], let url = URL(string: address),
++              let token = env["ITC_TEST_TOKEN_A"] else {
++            throw XCTSkip("Requires isolated LiveKit pilot server")
++        }
++        let session = CommunicationSession()
++        let joining = Task {
++            await session.join { CommunicationCredentials(serverURL: url, token: token) }
++        }
++        var observedConnecting = false
++        for _ in 0..<500 {
++            if session.room.connectionState == .connecting {
++                observedConnecting = true
++                break
++            }
++            if session.room.connectionState == .connected { break }
++            try? await Task.sleep(nanoseconds: 1_000_000)
++        }
++        XCTAssertTrue(observedConnecting, "The actual SDK must enter connecting before cancellation")
++        await session.leave()
++        await joining.value
++        XCTAssertEqual(session.room.connectionState, .disconnected)
++        XCTAssertFalse(session.busy)
++        XCTAssertFalse(session.connectionFailed)
++        // Reuse only after the canceled SDK operation and cleanup have both drained.
++        await session.join { CommunicationCredentials(serverURL: url, token: token) }
++        XCTAssertEqual(session.room.connectionState, .connected)
++        await session.leave()
++        XCTAssertEqual(session.room.connectionState, .disconnected)
++    }
++
+ }
+diff --git a/docs/20261210-lifecycle-b1d56428.md b/docs/20261210-lifecycle-b1d56428.md
+new file mode 100644
+index 0000000..2e224b3
+--- /dev/null
++++ b/docs/20261210-lifecycle-b1d56428.md
+@@ -0,0 +1,29 @@
++# Original iTorahCommunicationKit lifecycle correction — 2026-12-10
++
++Owner: OTZ-AI-EDITORS-SHARED-SDK-MASTER-CONTINUOUS-PRO, conv-b1d564284a25480897fa233d908265cf.
++Scope: existing producer and its existing Maktabah pilot consumer; production services and the TestFlight release branch are not changed.
++
++## Source
++Original producer: 74e81d9350916b05fb13527a0f4b9a4cac8408cc.
++Existing consumer API correction: Maktabah PR126, c898a700f370c2495643f57837a42dee74b7363e.
++InvitationClient.swift and InvitationTests.swift are synchronized byte for byte from that accepted review input to the original producer. No additional endpoint or permissive validation is introduced.
++Package.swift and Package.resolved remain pinned to the original LiveKit 2.21.0 / LiveKitComponents 0.1.7 dependencies.
++
++## Product correction
++The original session could not leave while a credential or SDK connection attempt was busy. Each join now owns a task and an attempt ID. Leave invalidates that ownership, cancels the pending attempt, drains an active SDK connect and disconnects again before allowing reuse. Old credential/catch/defer continuations cannot mutate or disconnect a replacement attempt. Cancellation is not surfaced as a failed call.
++The original invitation controller cancels its own HTTP redemption and session. The original SwiftUI invitation and room panels expose Cancel while connecting; collapsing an established panel continues to preserve the call.
++TokenProvider is now escaping because its lifetime is explicitly owned by the connection task. All original SDK sources and native tests compiled together. Full application consumer acceptance remains with PRO-01.
++
++## Executed evidence
++- New ConnectionLifecycleTests against unchanged producer: 3 test methods, 7 failing assertions. Baseline log SHA256 e7eca9b1ef1588384105ca3a6d961b681e997a362bfa395e4038978d1c14da3b.
++- Same 3 methods against the initial lifecycle correction: 3/3 passed. Candidate log SHA256 adacd641b32d2c1cde89d3ac4b02e9419efda28e5f02822438ee586b97bca524.
++- Original two-client NativeRoomTests.testNativeRoomStudyAnchorAndMedia: 1/1 passed. Real native LiveKit SDK clients, real isolated loopback server and synthetic video publisher, bidirectional Hebrew study anchors, stale sequence rejection, video subscription and disconnect. Supervisor log SHA256 1e0653db0ce4399b1651232ac96e06a8d409ecb752f0b78e94258d2eb3e5c476.
++- Independent source review required a final disconnect after draining connect. That change was applied and accepted by a separate lane.
++- Final exact source: NativeRoomTests.testCancelInFlightJoinDrainsOriginalRoom passed 1/1, observing the real SDK connecting state, then leave, completed cancellation, disconnected/busy/failure assertions, same-session reconnect and final leave. Supervisor log SHA256 16adfb460ab045970a657aa76241bbf79f53d49eb3f00e5b65ea4e3f59f64aea.
++- Final CommunicationSession.swift SHA256 7d7b35e22b629f3f8035b979e856d924523c7e121613841588213d4db1211675; NativeRoomTests.swift SHA256 81096518f4ff377f0613c4ba0b70ce84e6b108e557c50b18b5d1204297d19064.
++- Package.resolved SHA256 d598c6940468feda24ab558ab3b7e6d9cca13bfb3ac0016a50e81d4c62804832.
++All local test servers/publishers stopped. No full app build, physical-device media/permissions, account invitation acceptance, screen sharing or new forced-TURN result is claimed by this patch. Previous valid forced-TURN evidence is retained rather than repeated.
++
++## Deployment dependencies
++The actual canonical /meetings/healthz endpoint returned private-staging. The existing account-services foundation explicitly uses synthetic identity inputs; a production authenticated account principal is not yet an accepted producer contract. This patch preserves that boundary and does not provision a parallel identity service.
++The pilot is not present in release source fb8e280c7dc06e341b3e81e180441bb2bfef84c1. Deliver it as its existing pilot cohort after PR126; do not delay the current TestFlight candidate or promote SDK pins without owner acceptance.
+-- 
+2.43.0
+

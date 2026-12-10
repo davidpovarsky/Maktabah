@@ -1,0 +1,126 @@
+{
+  "closed_at": "2026-12-10T15:26:11.953556+00:00",
+  "producer_commit": "90eb26c9a10595c06fba972d3c3044b5a48af474",
+  "files": {
+    "final-native-products.zip": {
+      "bytes": 172840163,
+      "sha256": "ea71066da9585cdba11bc5fa6cd19be4f2977b7af61cd0b6e71e1397d108b7d0"
+    },
+    "native-e2e-supervisor.log": {
+      "bytes": 1444,
+      "sha256": "1e0653db0ce4399b1651232ac96e06a8d409ecb752f0b78e94258d2eb3e5c476"
+    },
+    "NATIVE-CANCEL-RESULT.json": {
+      "bytes": 2055,
+      "sha256": "a600df8c4331f8c18a3ddef22f48218821c7f2aa9113c83fa162d9defcbea0a7"
+    },
+    "BASELINE-BINARIES.json": {
+      "bytes": 2,
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "producer-baseline-source.tar": {
+      "bytes": 51200,
+      "sha256": "d973c3a67a53f73dffea6067c6d613095d35fb30534208d9c74a970a8305b64d"
+    },
+    "NATIVE-DRIVER.json": {
+      "bytes": 302,
+      "sha256": "b7e0d1375c73fe65bcb88e3714de950fb1c6319f7a9e2fc6cbb3b79ac9cc21fb"
+    },
+    "SOURCE-BASELINE.json": {
+      "bytes": 1660,
+      "sha256": "f81e518793e5139474c48f162936f29fb2b52465c5b6943e3974851689c15cd8"
+    },
+    "FINAL-BINARIES.json": {
+      "bytes": 325,
+      "sha256": "ed3ed415614fe1629ac12d32bc86811fd98afa50919e71a74ed03a850d81f304"
+    },
+    "candidate.log": {
+      "bytes": 2031,
+      "sha256": "adacd641b32d2c1cde89d3ac4b02e9419efda28e5f02822438ee586b97bca524"
+    },
+    "baseline-command.json": {
+      "bytes": 179,
+      "sha256": "755d88d180659baeb74f3c1cae6b6a5c61ce81643dac90e41d7ec73f9af2b0e9"
+    },
+    "storage-plan.json": {
+      "bytes": 533,
+      "sha256": "6cd40c37bb959c22e0cc8230061276a103be95deb0a0ac31322cd029eabfe992"
+    },
+    "baseline-native-tests-0.zip": {
+      "bytes": 20232430,
+      "sha256": "ed22830d411378d596d1dc9100405e28cdf1ce320274802496586d7264aea521"
+    },
+    "CACHE-RECOVERY.json": {
+      "bytes": 1638,
+      "sha256": "495b3e28f0f0d5f445cd3e1786311197c1b38473ccb47f25069bcc6c900d4088"
+    },
+    "producer-final-source.tar": {
+      "bytes": 71680,
+      "sha256": "7def244636c09b7605a671846393cad387d429838c41e161f136ed0943590f48"
+    },
+    "baseline.log": {
+      "bytes": 8954,
+      "sha256": "e7eca9b1ef1588384105ca3a6d961b681e997a362bfa395e4038978d1c14da3b"
+    },
+    "NATIVE-E2E-RESULT.json": {
+      "bytes": 166,
+      "sha256": "69e93c0a4bacb6df83c70f5cb3b72e0fdcc662b63491c8369b136fb3b170cacb"
+    },
+    "producer-changes.patch": {
+      "bytes": 25064,
+      "sha256": "335c176eb6a05661a7fbca45cbca1dc1d3204cddf5da50311dfe3162ca48e0b8"
+    },
+    "BASELINE-RESULT.json": {
+      "bytes": 315,
+      "sha256": "4b6507623f92751d1fd4e0bf8c349656db61e80e9dcac338bd9979a0d7286d8e"
+    },
+    "CANDIDATE-SOURCE.json": {
+      "bytes": 527,
+      "sha256": "14d8da08577417fd104b83a947510bc4e65ac9c22ca6621bf972c0e6a8b4ea00"
+    },
+    "CANDIDATE-RESULT.json": {
+      "bytes": 259,
+      "sha256": "2766ed2cfe943413bf18e30b1e4e2f6f1a531114b67ba742b53710da15307b6d"
+    },
+    "native-cancel-supervisor.log": {
+      "bytes": 1401,
+      "sha256": "16adfb460ab045970a657aa76241bbf79f53d49eb3f00e5b65ea4e3f59f64aea"
+    },
+    "storage-plan.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "native-e2e/publisher.log": {
+      "bytes": 4351,
+      "sha256": "17083eb9ceb4208c2734d28c04c3f132e9d996cc239226300e0107ca1a84b4df"
+    },
+    "native-e2e/swift-native-test.log": {
+      "bytes": 1402,
+      "sha256": "22fa6ed6a9f3631409b6eeda7074aebe07db0b9c7c48b8518bc2c25facd46251"
+    },
+    "native-e2e/exit-code.txt": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "native-e2e/server.log": {
+      "bytes": 20812,
+      "sha256": "56a6d8d6835157a1e438cfd214a4f429ca07215ca7b3ac49b3f70d050df2a318"
+    },
+    "native-cancel-e2e/publisher.log": {
+      "bytes": 2639,
+      "sha256": "c1e57264ec293b054bf0abd90f3d6faa1e140b0808c32108ef22604c2625e487"
+    },
+    "native-cancel-e2e/swift-native-test.log": {
+      "bytes": 1359,
+      "sha256": "3ab8427215d425a085da7c575ee9e047a967202f995cac1a891da41a489be7aa"
+    },
+    "native-cancel-e2e/exit-code.txt": {
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    "native-cancel-e2e/server.log": {
+      "bytes": 21855,
+      "sha256": "1535837edf3a5e8519049fe656b16d6f8b4de2d8f14776760f5f606173091fc3"
+    }
+  }
+}
