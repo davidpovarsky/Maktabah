@@ -10,8 +10,8 @@ struct GlobalSearchHistoryContent: View {
         List {
             Section {
                 if viewModel.searchHistory.isEmpty {
-                    ContentUnavailableView("חיפוש בטקסט הספרים", systemImage: "magnifyingglass",
-                                           description: Text("הקלידו מילים ולחצו על חיפוש.")
+                    ContentUnavailableView("Search Books", systemImage: "magnifyingglass",
+                                           description: Text("Enter words and press Search.")
                                                .foregroundStyle(Color.primary))
                 } else {
                     ForEach(viewModel.searchHistory, id: \.self) { query in
@@ -24,7 +24,7 @@ struct GlobalSearchHistoryContent: View {
                         }
                         .accessibilityIdentifier("global-search-history-\(query)")
                         .swipeActions {
-                            Button("מחק", role: .destructive) { viewModel.removeFromHistory(query) }
+                            Button("Delete", role: .destructive) { viewModel.removeFromHistory(query) }
                         }
                     }
                 }
@@ -33,7 +33,7 @@ struct GlobalSearchHistoryContent: View {
                     NativeSearchHistoryHeading()
                     Spacer()
                     if !viewModel.searchHistory.isEmpty {
-                        Button("נקה הכול") {
+                        Button("Clear All") {
                             for query in viewModel.searchHistory { viewModel.removeFromHistory(query) }
                         }
                         .accessibilityIdentifier("global-search-history-clear")
@@ -54,9 +54,17 @@ struct GlobalSearchHistoryContent: View {
 /// List section host otherwise synthesizes a second, window-wide text element
 /// even when its SwiftUI HStack uses `.contain` (Native run 44633736259).
 private struct NativeSearchHistoryHeading: UIViewRepresentable {
+    @Environment(\.locale) private var locale
+
+    private var localizedTitle: String {
+        var resource: LocalizedStringResource = "Recent Searches"
+        resource.locale = locale
+        return String(localized: resource)
+    }
+
     func makeUIView(context: Context) -> UILabel {
         let label = UILabel()
-        label.text = "חיפושים אחרונים"
+        label.text = localizedTitle
         label.font = UIFont.preferredFont(forTextStyle: .headline)
         label.adjustsFontForContentSizeCategory = true
         label.textColor = .label
@@ -70,7 +78,9 @@ private struct NativeSearchHistoryHeading: UIViewRepresentable {
         return label
     }
 
-    func updateUIView(_ label: UILabel, context: Context) {}
+    func updateUIView(_ label: UILabel, context: Context) {
+        label.text = localizedTitle
+    }
 
     func sizeThatFits(_ proposal: ProposedViewSize, uiView: UILabel, context: Context) -> CGSize? {
         let width = max(0, proposal.width ?? uiView.intrinsicContentSize.width)

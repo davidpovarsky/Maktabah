@@ -1,0 +1,135 @@
+{
+  "base": "7ae0460850744de668104ce1116e38974fd490d3",
+  "observed_successor": "2d8fedac04e14fe67a3dafe890700ef6b5af6e84",
+  "both_product_blobs_equal_successor": true,
+  "branch": "otz/history-localization-04cf8e1a",
+  "worktree": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/ui-history-localization",
+  "root_allocation": "Original history content plus only its five corresponding catalogue labels; no native/full build.",
+  "search_peer": "Explicit no-overlap acknowledgement",
+  "qa": "Independent source review requested; no rerun",
+  "upstream": {
+    "repository": "bismillah-100/Maktabah",
+    "ref": "4203de5fd77beb119e5826e039be1a61325f7be0",
+    "catalog_blob": "bbc0c3eff843f58c9cea0ac30aa76c2a9ffcf710",
+    "history_path_absent": true
+  },
+  "paths": [
+    {
+      "path": "Source/ChavrusaText/Search/UI/GlobalSearchHistoryContent.swift",
+      "classification": "DOWNSTREAM_OWNED",
+      "origin": "Original ChavrusaText history component; existing native UILabel accessibility correction4fee561 retained.",
+      "edit": "Localize existing five labels; UILabel reads SwiftUI locale using LocalizedStringResource and updates same instance."
+    },
+    {
+      "path": "Source/Localizable.xcstrings",
+      "classification": "SHARED_INTEGRATION_SEAM",
+      "origin": "Original upstream app String Catalog, extended by downstream product.",
+      "edit": "Append two keys only; reuse Search Books/Delete/Clear All without modification. No alternative separate table is needed because original host already uses this app catalog."
+    }
+  ],
+  "open_prs": [
+    {
+      "number": 2,
+      "filenames_count": 174,
+      "overlap": [
+        "Source/Localizable.xcstrings"
+      ]
+    },
+    {
+      "number": 129,
+      "filenames_count": 14,
+      "overlap": []
+    },
+    {
+      "number": 128,
+      "filenames_count": 14,
+      "overlap": []
+    },
+    {
+      "number": 127,
+      "filenames_count": 45,
+      "overlap": []
+    },
+    {
+      "number": 130,
+      "filenames_count": 38,
+      "overlap": []
+    },
+    {
+      "number": 126,
+      "filenames_count": 3,
+      "overlap": []
+    },
+    {
+      "number": 123,
+      "filenames_count": 1032,
+      "overlap": []
+    },
+    {
+      "number": 58,
+      "filenames_count": 3,
+      "overlap": []
+    },
+    {
+      "number": 36,
+      "filenames_count": 20,
+      "overlap": []
+    },
+    {
+      "number": 15,
+      "filenames_count": 83,
+      "overlap": []
+    },
+    {
+      "number": 5,
+      "filenames_count": 253,
+      "overlap": []
+    },
+    {
+      "number": 6,
+      "filenames_count": 9,
+      "overlap": []
+    },
+    {
+      "number": 4,
+      "filenames_count": 1554,
+      "overlap": [
+        "Source/Localizable.xcstrings"
+      ]
+    },
+    {
+      "number": 3,
+      "filenames_count": 33,
+      "overlap": []
+    },
+    {
+      "number": 1,
+      "filenames_count": 46,
+      "overlap": []
+    }
+  ],
+  "pr2": {
+    "base": "f239428739996d71a9e9696cb931f8ce35a83161",
+    "head": "9cb10ca055d9c1fd5e724fa54f61cd89aa9261d8",
+    "catalog_patch_unavailable": true,
+    "base_and_head_catalogs_read": true,
+    "new_two_keys_absent_in_both": true,
+    "old_reused_keys": "Incoming historic upstream PR omits Hebrew values; current original catalogue preserved exactly. No upstream merge performed."
+  },
+  "pr4": {
+    "catalog_patch_read": true,
+    "patch_bytes": 11589,
+    "none_of_five_key_names_in_patch": true
+  },
+  "api_authority": [
+    {
+      "url": "https://developer.apple.com/documentation/swift/string/init(localized:table:bundle:locale:comment:)",
+      "finding": "locale controls interpolated-value formatting, not localization lookup."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/foundation/localizedstringresource/locale",
+      "finding": "resource.locale selects the localization lookup language before String(localized:resource)."
+    }
+  ],
+  "validation_boundary": "Source/catalogue only; no UIKit compile, device, native UI or compiled catalogue acceptance."
+}
