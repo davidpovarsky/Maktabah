@@ -1,0 +1,56 @@
+[
+  {
+    "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+    "accepted_ref": "0df187b03e5ff68ff499122a6b9d0ba16943e67a",
+    "accepted_sha256": "b05a2e40eca5577441992d6fa1648ec7ae9ef617a23d52ef8a7f1e46e2c9d14d",
+    "current_sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+    "whole_file_exact": false,
+    "diff_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-ui-intake-audit-20261210/diffs/0df187b03e5ff68ff499122a6b9d0ba16943e67a-LibraryBackendModels.swift.diff",
+    "diff": "--- accepted\n+++ current\n@@ -242,6 +242,19 @@\n     let id: String\n     let title: String\n     let nodes: [LibraryTOCNode]\n+}\n+\n+/// A durable TOC preference is scoped to its provider and work, never a row\n+/// index or a process-local book identity. Older sessions omit this value.\n+struct ReaderTOCStructureSelection: Codable, Equatable, Sendable {\n+    let backend: BackendID\n+    let workKey: String\n+    let structureID: String\n+\n+    func normalized(for locator: TextLocator?) -> Self? {\n+        guard let locator, locator.backend == backend, locator.workKey == workKey else { return nil }\n+        return self\n+    }\n }\n \n struct LibraryMetadataField: Codable, Hashable, Identifiable, Sendable {\n"
+  },
+  {
+    "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+    "accepted_ref": "0df187b03e5ff68ff499122a6b9d0ba16943e67a",
+    "accepted_sha256": "383021f39c0ca1857768331f91de17ce7a10a8379cf7805beea52decaf537d11",
+    "current_sha256": "04ca3305a2dcc1520d17125a470167c3c48ec9dad4659e125c43e3b503d3fdfe",
+    "whole_file_exact": false,
+    "diff_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-ui-intake-audit-20261210/diffs/0df187b03e5ff68ff499122a6b9d0ba16943e67a-BackendSessionIntegrityRepair.swift.diff",
+    "diff": "--- accepted\n+++ current\n@@ -61,6 +61,7 @@\n     let highlightTerms: [String]?\n     let studyLayout: LibraryStudyLayoutPreferences?\n     let selectedTextVersion: LibraryTextVersionSelection?\n+    let selectedTOCStructure: ReaderTOCStructureSelection?\n \n     init(\n         id: UUID = UUID(),\n@@ -81,7 +82,8 @@\n         nearDistance: Int? = nil,\n         highlightTerms: [String]? = nil,\n         studyLayout: LibraryStudyLayoutPreferences? = nil,\n-        selectedTextVersion: LibraryTextVersionSelection? = nil\n+        selectedTextVersion: LibraryTextVersionSelection? = nil,\n+        selectedTOCStructure: ReaderTOCStructureSelection? = nil\n     ) {\n         self.id = id\n         self.bookId = bookId\n@@ -102,6 +104,7 @@\n         self.highlightTerms = highlightTerms\n         self.studyLayout = studyLayout?.normalized(for: backendLocator ?? locator)\n         self.selectedTextVersion = selectedTextVersion\n+        self.selectedTOCStructure = selectedTOCStructure?.normalized(for: backendLocator ?? locator)\n     }\n }\n \n"
+  },
+  {
+    "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+    "accepted_ref": "0df187b03e5ff68ff499122a6b9d0ba16943e67a",
+    "accepted_sha256": "28dffd63a56f51d83788db3ec96927d59f51f006eddca24846be0dda0dbdaa69",
+    "current_sha256": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887",
+    "whole_file_exact": false,
+    "diff_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-ui-intake-audit-20261210/diffs/0df187b03e5ff68ff499122a6b9d0ba16943e67a-StudyWorkspaceModels.swift.diff",
+    "diff": "--- accepted\n+++ current\n@@ -27,7 +27,7 @@\n             selectedRange: s.selectedRange, expandedNodeIDs: s.expandedNodeIDs, sidebarScrollPosition: s.sidebarScrollPosition,\n             isSidebarCollapsed: s.isSidebarCollapsed, searchText: s.searchText, searchModeRaw: s.searchModeRaw,\n             nearDistance: s.nearDistance, highlightTerms: s.highlightTerms, studyLayout: s.studyLayout,\n-            selectedTextVersion: s.selectedTextVersion))\n+            selectedTextVersion: s.selectedTextVersion, selectedTOCStructure: s.selectedTOCStructure))\n     }\n }\n \n"
+  },
+  {
+    "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutPreferences.swift",
+    "accepted_ref": "81dbb63dafda1f9176976dc1c457d9b6e3199c85",
+    "accepted_sha256": "9b9e41a72da6a911b266aeeee0d4050dfeb209434810210d08ab3b84556f1fcd",
+    "current_sha256": "fda7814f5743128c0cbe8efe803f7398272b0e489f96378ae2a13987982ff894",
+    "whole_file_exact": false,
+    "diff_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-ui-intake-audit-20261210/diffs/81dbb63dafda1f9176976dc1c457d9b6e3199c85-LibraryStudyLayoutPreferences.swift.diff",
+    "diff": "--- accepted\n+++ current\n@@ -171,6 +171,10 @@\n         var categories: [Record] = []\n     }\n \n+    private struct VersionEnvelope: Decodable {\n+        let version: Int\n+    }\n+\n     init(defaults: UserDefaults = .standard, storageKey: String = \"libraryStudyLayout.defaults.v1\") {\n         self.defaults = defaults\n         self.storageKey = storageKey\n@@ -189,35 +193,39 @@\n         return (snapshot.global ?? .init()).normalized(for: work)\n     }\n \n-    func saveGlobal(_ preferences: LibraryStudyLayoutPreferences) {\n+    @discardableResult\n+    func saveGlobal(_ preferences: LibraryStudyLayoutPreferences) -> Bool {\n         var snapshot = read()\n         snapshot.global = preferences.preset(includingGroups: false)\n-        write(snapshot)\n-    }\n-\n-    func saveWork(_ preferences: LibraryStudyLayoutPreferences, work: TextLocator) {\n+        return write(snapshot)\n+    }\n+\n+    @discardableResult\n+    func saveWork(_ preferences: LibraryStudyLayoutPreferences, work: TextLocator) -> Bool {\n         var snapshot = read()\n         snapshot.works.removeAll { $0.key == Self.workKey(work) }\n         snapshot.works.append(.init(key: Self.workKey(work),\n             preferences: preferences.preset(includingGroups: true), updatedAt: Date()))\n         snapshot.works = Array(snapshot.works.sorted { $0.updatedAt > $1.updatedAt }.prefix(128))\n-        write(snapshot)\n-    }\n-\n-    func saveCategory(_ preferences: LibraryStudyLayoutPreferences, backend: BackendID, categoryID: Int) {\n+        return write(snapshot)\n+    }\n+\n+    @discardableResult\n+    func saveCategory(_ preferences: LibraryStudyLayoutPreferences, backend: BackendID, categoryID: Int) -> Bool {\n         var snapshot = read()\n         let key = Self.categoryKey(backend, categoryID)\n         snapshot.categories.removeAll { $0.key == key }\n         snapshot.categories.append(.init(key: key,\n             preferences: preferences.preset(includingGroups: false), updatedAt: Date()))\n         snapshot.categories = Array(snapshot.categories.sorted { $0.updatedAt > $1.updatedAt }.prefix(64))\n-        write(snapshot)\n-    }\n-\n-    func removeWork(_ work: TextLocator) {\n+        return write(snapshot)\n+    }\n+\n+    @discardableResult\n+    func removeWork(_ work: TextLocator) -> Bool {\n         var snapshot = read()\n         snapshot.works.removeAll { $0.key == Self.workKey(work) }\n-        write(snapshot)\n+        return write(snapshot)\n     }\n \n     private static func workKey(_ work: TextLocator) -> String { \"\\(work.backend.rawValue)|\\(work.workKey)\" }\n@@ -233,10 +241,17 @@\n         cachedSnapshot = value\n         return value\n     }\n-    private func write(_ value: Snapshot) {\n-        if let data = try? JSONEncoder().encode(value) {\n-            defaults.set(data, forKey: storageKey)\n-            cachedSnapshot = value\n-        }\n+    private func write(_ value: Snapshot) -> Bool {\n+        // Recheck durable data even when read() returned a cached snapshot.\n+        // A future payload may not decode as Snapshot and must survive intact.\n+        if let stored = defaults.data(forKey: storageKey),\n+           let envelope = try? JSONDecoder().decode(VersionEnvelope.self, from: stored),\n+           envelope.version != 1 {\n+            return false\n+        }\n+        guard let data = try? JSONEncoder().encode(value) else { return false }\n+        defaults.set(data, forKey: storageKey)\n+        cachedSnapshot = value\n+        return true\n     }\n }\n"
+  },
+  {
+    "path": "Source/ChavrusaText/Search/UI/GlobalSearchHistoryContent.swift",
+    "accepted_ref": "4fee5615914e0987c98f0b999e48f4f9ef49eab0",
+    "accepted_sha256": "3c591f21c7b545a0d612f01f9cdd86bef543503ad1f7d91be71dc24cb8235b14",
+    "current_sha256": "9e46465ad6490329db3704e0c33ffb12c3a420bc087f770051d067dd00515dd3",
+    "whole_file_exact": false,
+    "diff_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-ui-intake-audit-20261210/diffs/4fee5615914e0987c98f0b999e48f4f9ef49eab0-GlobalSearchHistoryContent.swift.diff",
+    "diff": "--- accepted\n+++ current\n@@ -11,7 +11,8 @@\n             Section {\n                 if viewModel.searchHistory.isEmpty {\n                     ContentUnavailableView(\"\u05d7\u05d9\u05e4\u05d5\u05e9 \u05d1\u05d8\u05e7\u05e1\u05d8 \u05d4\u05e1\u05e4\u05e8\u05d9\u05dd\", systemImage: \"magnifyingglass\",\n-                                           description: Text(\"\u05d4\u05e7\u05dc\u05d9\u05d3\u05d5 \u05de\u05d9\u05dc\u05d9\u05dd \u05d5\u05dc\u05d7\u05e6\u05d5 \u05e2\u05dc \u05d7\u05d9\u05e4\u05d5\u05e9.\"))\n+                                           description: Text(\"\u05d4\u05e7\u05dc\u05d9\u05d3\u05d5 \u05de\u05d9\u05dc\u05d9\u05dd \u05d5\u05dc\u05d7\u05e6\u05d5 \u05e2\u05dc \u05d7\u05d9\u05e4\u05d5\u05e9.\")\n+                                               .foregroundStyle(Color.primary))\n                 } else {\n                     ForEach(viewModel.searchHistory, id: \\.self) { query in\n                         Button {\n"
+  },
+  {
+    "path": "Source/Features/Reader/iOS/Toolbar/iOSBookSearchView.swift",
+    "accepted_ref": "4fee5615914e0987c98f0b999e48f4f9ef49eab0",
+    "accepted_sha256": "580ee709da51687a8f8bf6bf44c25db594784985b3e2bb3a3eaeb7367982ab90",
+    "current_sha256": "580ee709da51687a8f8bf6bf44c25db594784985b3e2bb3a3eaeb7367982ab90",
+    "whole_file_exact": true,
+    "diff_path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/data-ui-intake-audit-20261210/diffs/4fee5615914e0987c98f0b999e48f4f9ef49eab0-iOSBookSearchView.swift.diff",
+    "diff": ""
+  }
+]

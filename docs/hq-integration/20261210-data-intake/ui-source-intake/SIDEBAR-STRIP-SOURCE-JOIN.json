@@ -1,0 +1,16 @@
+[
+  {
+    "ref": "a686e1fde69b866a37991a0d11ec79193fbd7dbd",
+    "path": "Source/ChavrusaText/ReaderHost/ReaderSidebarPager.swift",
+    "original_sha256": "4549047d28085a9c3b3a638bbcffd8eed6b21db779e838a6ad26379cccaef612",
+    "current_sha256": "f1875068203a324421ddccec2e7046bcdc9200414fe08a46272825a993e4ae54",
+    "delta": "--- \n+++ \n@@ -243,12 +243,15 @@\n /// fixed for this view's lifetime; changing pages does not replace its content.\n struct ReaderSidebarContentsSearch: ViewModifier {\n     @Binding var text: String\n+    var nativeQuery: MaktabahNativeTOCQueryCopy? = nil\n     @Environment(\\.readerSidebarContentsQuery) private var sidebarQuery\n \n     func body(content: Content) -> some View {\n         if let sidebarQuery {\n             content\n                 .onChange(of: sidebarQuery.wrappedValue, initial: true) { _, value in\n+                    let originalCopy = nativeQuery?.begin(value: value, read: { text })\n+                    defer { nativeQuery?.end(originalCopy, actual: text) }\n                     if text != value { text = value }\n                 }\n                 .onChange(of: text) { _, value in\n"
+  },
+  {
+    "ref": "6bacd6097be8f21cdc37e10653b94b5428897404",
+    "path": "Source/Features/Reader/iOS/iOSReaderTabView.swift",
+    "original_sha256": "eee8aa3febd604409589dfc0330a59df0100a5aee9ed77d97eeb86b3022ff66e",
+    "current_sha256": "887a97378a9bf76422e3220d275ed1438c07d77705bf091f8ee92ad2783b62ae",
+    "delta": "--- \n+++ \n@@ -60,6 +60,7 @@\n                             .foregroundColor(.secondary)\n                     }\n                 }\n+                .modifier(MaktabahNativeRoutingSurface(kind: .emptyReader))\n             }\n         }\n     }\n"
+  }
+]

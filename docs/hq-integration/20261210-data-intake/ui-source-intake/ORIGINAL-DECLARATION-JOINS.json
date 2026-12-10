@@ -1,0 +1,44 @@
+[
+  {
+    "declaration": "private var readerHeaderTitle: String",
+    "exact": true,
+    "current_sha256": "cd2b2d5f8035652f22f2dff7ae0a1c6fa9152e14af198e0d2f0bec6c2352fba7",
+    "original_sha256": "cd2b2d5f8035652f22f2dff7ae0a1c6fa9152e14af198e0d2f0bec6c2352fba7",
+    "current_bytes": 494
+  },
+  {
+    "declaration": "private var readerHeaderSubtitle: String",
+    "exact": true,
+    "current_sha256": "320bfa16e39a70946fd92f613deaba5b50bc28815acd74842f063c15c0edacb6",
+    "original_sha256": "320bfa16e39a70946fd92f613deaba5b50bc28815acd74842f063c15c0edacb6",
+    "current_bytes": 744
+  },
+  {
+    "path": "Source/ChavrusaText/ReaderHost/ReaderSidebarPageCoordinator.swift",
+    "declaration": "struct Exact9401WorkspaceLifecycle: ViewModifier",
+    "exact": true,
+    "current_sha256": "595144e3953a6a77bc27d035f32cd723069f3e28976613e1f3538f673d16ece5",
+    "original_sha256": "595144e3953a6a77bc27d035f32cd723069f3e28976613e1f3538f673d16ece5",
+    "current_bytes": 3425
+  },
+  {
+    "path": "Source/UI/iOS/Views/iPadLayout.swift",
+    "declaration": "private var viewerTabContent: some View",
+    "exact": true,
+    "current_sha256": "2c283403dbe23c5f12a0edd21ae52d1470345c396e3e1c190eeb9b27f7977768",
+    "original_sha256": "2c283403dbe23c5f12a0edd21ae52d1470345c396e3e1c190eeb9b27f7977768",
+    "current_bytes": 193
+  },
+  {
+    "path": "Source/UI/iOS/Views/iPadLayout.swift",
+    "declaration": "private var originalViewerTabContent: some View",
+    "exact": true,
+    "current_sha256": "25c6d2bcbf975d0c4dfbf275f705d71187d48fc10668518dd2058dae5b5e7279",
+    "original_sha256": "25c6d2bcbf975d0c4dfbf275f705d71187d48fc10668518dd2058dae5b5e7279",
+    "current_bytes": 1759
+  },
+  {
+    "condition": "sidebar: MaktabahApp.isIpad && ChavrusaTextReaderUI.isEnabled ? sidebar : nil",
+    "present": true
+  }
+]
