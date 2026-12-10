@@ -1111,19 +1111,19 @@
       "patch_id": "OWNER_PATCH_011",
       "approval_ref": "OWNER_PATCH_011",
       "status": "APPROVED",
-      "expected_head_blob_sha": "076c7b559c5ff2ea6eec88ab76b1802a26d9f5a3",
-      "patch_digest_sha256": "82717c62468e932aa8f0c6222d051c6c827febf305f20028353ba7e936aa462a",
+      "expected_head_blob_sha": "2771267c05ba4ee93b7384c9b9bb5488fb0a1cd4",
+      "patch_digest_sha256": "b53fd346c8af66d1f0fd7b762d02d053ff5441003023a32a5f8795db98dac602",
       "upstream_sha": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
       "owner_attestation": {
         "repo": "davidpovarsky/Maktabah",
         "approval_id": "OWNER_PATCH_011",
         "base_sha": "157729471b649a023a81f923be33fb7bfa6e41c9",
-        "expected_head_blob_sha": "076c7b559c5ff2ea6eec88ab76b1802a26d9f5a3",
-        "patch_digest_sha256": "82717c62468e932aa8f0c6222d051c6c827febf305f20028353ba7e936aa462a",
+        "expected_head_blob_sha": "2771267c05ba4ee93b7384c9b9bb5488fb0a1cd4",
+        "patch_digest_sha256": "b53fd346c8af66d1f0fd7b762d02d053ff5441003023a32a5f8795db98dac602",
         "signer_public_key": "2e12388ab1ac11ec32a6f17054dc8b4ae9cb456af40d363d5fa7e1537cebdaac",
-        "signature": "6bbc77cb8f8c7b1afd0367b6b8f01f114bfd1662825345a0242b0cc704f742ffdbc996568272dc5109480de2c5e5e2fb21f8ccd1e6365efff1cd175760ac7c02",
-        "signed_at": "2026-11-26T00:52:17Z",
-        "expires_at": "2027-11-26T00:52:17Z"
+        "signature": "525c1f172cbdedecefabedd3dec3e794a3db13c4be8fc37b8ca5ba29a169fafe1a77c59e7f0cb40f7d8286bf89b3587cb5e881b9a74178be2057e9e880c2af0a",
+        "signed_at": "2026-12-10T23:50:16Z",
+        "expires_at": "2027-12-10T23:50:16Z"
       }
     },
     {
@@ -1131,19 +1131,19 @@
       "patch_id": "OWNER_PATCH_012",
       "approval_ref": "OWNER_PATCH_012",
       "status": "APPROVED",
-      "expected_head_blob_sha": "7727f5dc3248ac315f083c3dfe4c884839e650b7",
-      "patch_digest_sha256": "3f8b01644ba0aa34a5ab39a5acf75bc7959d315fdff4c8d1e99c1b50011c298d",
+      "expected_head_blob_sha": "37344a0f625a95eae8bae8b8f4c35e8493b997b4",
+      "patch_digest_sha256": "0c545954bacc91032535017c01e160d36c2a1a4fb115f352ebdb56a66c636d68",
       "upstream_sha": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
       "owner_attestation": {
         "repo": "davidpovarsky/Maktabah",
         "approval_id": "OWNER_PATCH_012",
         "base_sha": "157729471b649a023a81f923be33fb7bfa6e41c9",
-        "expected_head_blob_sha": "7727f5dc3248ac315f083c3dfe4c884839e650b7",
-        "patch_digest_sha256": "3f8b01644ba0aa34a5ab39a5acf75bc7959d315fdff4c8d1e99c1b50011c298d",
+        "expected_head_blob_sha": "37344a0f625a95eae8bae8b8f4c35e8493b997b4",
+        "patch_digest_sha256": "0c545954bacc91032535017c01e160d36c2a1a4fb115f352ebdb56a66c636d68",
         "signer_public_key": "2e12388ab1ac11ec32a6f17054dc8b4ae9cb456af40d363d5fa7e1537cebdaac",
-        "signature": "13e21b6139a89d37f84ce4b25e1d464d697ca05902c90bdcb83153d07d67a44d70ac5e261b5d80912461fa79cb457cf1b25a55843cf858c31e6510d9a00ae907",
-        "signed_at": "2026-11-26T00:52:17Z",
-        "expires_at": "2027-11-26T00:52:17Z"
+        "signature": "7886cd40368929cb07d66eb861773ff1b024095cd9ee8445c5e9e23e07efc8c18f905cff5e0a98e4aefbdc100400794043f4870b29c599bdf7ea2dd5ea6d3905",
+        "signed_at": "2026-12-10T23:50:16Z",
+        "expires_at": "2027-12-10T23:50:16Z"
       }
     },
     {
@@ -2051,19 +2051,19 @@
       "patch_id": "OWNER_PATCH_036",
       "approval_ref": "OWNER_PATCH_036",
       "status": "APPROVED",
-      "expected_head_blob_sha": "0c8653f393e249350ad4908b1626a2b20a14ae37",
-      "patch_digest_sha256": "08779a3673c6b832f9444cc34b27c51779f8db5bfbf23c33b1e8deccea2d2828",
+      "expected_head_blob_sha": "b5d41aa50a651db454a9f380d500d7d99a1ca8c4",
+      "patch_digest_sha256": "9f7163bc103e8496eea7605e40e24895e5c2687318108fafcfe50c1c8caa94da",
       "upstream_sha": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
       "owner_attestation": {
         "repo": "davidpovarsky/Maktabah",
         "approval_id": "OWNER_PATCH_036",
         "base_sha": "157729471b649a023a81f923be33fb7bfa6e41c9",
-        "expected_head_blob_sha": "0c8653f393e249350ad4908b1626a2b20a14ae37",
-        "patch_digest_sha256": "08779a3673c6b832f9444cc34b27c51779f8db5bfbf23c33b1e8deccea2d2828",
+        "expected_head_blob_sha": "b5d41aa50a651db454a9f380d500d7d99a1ca8c4",
+        "patch_digest_sha256": "9f7163bc103e8496eea7605e40e24895e5c2687318108fafcfe50c1c8caa94da",
         "signer_public_key": "2e12388ab1ac11ec32a6f17054dc8b4ae9cb456af40d363d5fa7e1537cebdaac",
-        "signature": "26a0f17ca9471c55b5c80a3e0515a256cc89455f6a6adf0af12557389f206180c45f1ad36d80898afd04b93682b9a725f0a74f683943f8f61fdd4f29794e1f0f",
-        "signed_at": "2026-11-29T22:05:02Z",
-        "expires_at": "2027-11-29T22:05:02Z"
+        "signature": "4643d7f5e9f1141491741bcc128e488b51fc2bc80f08fd256c0af1ac1a87e2f5c507e23611b9fc9e764fc794f0840084199a9a3a2fe1ae3a855b149e9ee6e407",
+        "signed_at": "2026-12-10T23:50:16Z",
+        "expires_at": "2027-12-10T23:50:16Z"
       }
     },
     {
@@ -2191,19 +2191,19 @@
       "patch_id": "OWNER_PATCH_040",
       "approval_ref": "OWNER_PATCH_040",
       "status": "APPROVED",
-      "expected_head_blob_sha": "3c1da6042c181c286e80c660ccedcaab1211aaf3",
-      "patch_digest_sha256": "cc6009de57c8ea281911b079a9d797ec18d9e6ae74ee3f6317dc0a5f703bd303",
+      "expected_head_blob_sha": "7e477eec071bc059ab3a8bdf09202708af7575e5",
+      "patch_digest_sha256": "c89b956a1f271f9a431629ccc19ce16d0dd6df8ba610d014e9c632c19c5aa489",
       "upstream_sha": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
       "owner_attestation": {
         "repo": "davidpovarsky/Maktabah",
         "approval_id": "OWNER_PATCH_040",
         "base_sha": "157729471b649a023a81f923be33fb7bfa6e41c9",
-        "expected_head_blob_sha": "3c1da6042c181c286e80c660ccedcaab1211aaf3",
-        "patch_digest_sha256": "cc6009de57c8ea281911b079a9d797ec18d9e6ae74ee3f6317dc0a5f703bd303",
+        "expected_head_blob_sha": "7e477eec071bc059ab3a8bdf09202708af7575e5",
+        "patch_digest_sha256": "c89b956a1f271f9a431629ccc19ce16d0dd6df8ba610d014e9c632c19c5aa489",
         "signer_public_key": "2e12388ab1ac11ec32a6f17054dc8b4ae9cb456af40d363d5fa7e1537cebdaac",
-        "signature": "03228e3bb0275f7bf54243a426597fb31b533791e297b95acd3c032b648fde38fbaaa66e0d7858435cac379eedfa360e1a152a9a1574a44893597af730016c0d",
-        "signed_at": "2026-12-08T02:41:07Z",
-        "expires_at": "2027-12-08T02:41:07Z"
+        "signature": "5def59cbed924cf0e5c55b58c6ff37255b877b1dabb0675e93acaede2dd619049c5eafbd931968ac70bc06f3f82d2247592a068d4494aa992df28ec4fa4b750b",
+        "signed_at": "2026-12-10T23:50:16Z",
+        "expires_at": "2027-12-10T23:50:16Z"
       }
     },
     {
@@ -2271,19 +2271,19 @@
       "patch_id": "OWNER_PATCH_043",
       "approval_ref": "OWNER_PATCH_043",
       "status": "APPROVED",
-      "expected_head_blob_sha": "8c6fce7d344f8a8da081dc7547774792e583a8e4",
-      "patch_digest_sha256": "e4a04935b0e4460ff10124472b126bf7ca3d2e4bcbab3bfe50bdd81daa4c0f92",
+      "expected_head_blob_sha": "8a03e159e182392a9c4aa28c75beeb207bcd3c31",
+      "patch_digest_sha256": "e99f50c8e7bf1fe531a94f9490a67c445ad5d7634581c68d5dd23f4d79874c4a",
       "upstream_sha": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
       "owner_attestation": {
         "repo": "davidpovarsky/Maktabah",
         "approval_id": "OWNER_PATCH_043",
         "base_sha": "157729471b649a023a81f923be33fb7bfa6e41c9",
-        "expected_head_blob_sha": "8c6fce7d344f8a8da081dc7547774792e583a8e4",
-        "patch_digest_sha256": "e4a04935b0e4460ff10124472b126bf7ca3d2e4bcbab3bfe50bdd81daa4c0f92",
+        "expected_head_blob_sha": "8a03e159e182392a9c4aa28c75beeb207bcd3c31",
+        "patch_digest_sha256": "e99f50c8e7bf1fe531a94f9490a67c445ad5d7634581c68d5dd23f4d79874c4a",
         "signer_public_key": "2e12388ab1ac11ec32a6f17054dc8b4ae9cb456af40d363d5fa7e1537cebdaac",
-        "signature": "b84e51716a184c3ca26fae00ae515e7d0760903719562e753c560b9977410c943f24a5dc47b841c8290d43d7f99cf24370de4eb125bd1db6e76c5d2b33b50805",
-        "signed_at": "2026-12-08T02:41:07Z",
-        "expires_at": "2027-12-08T02:41:07Z"
+        "signature": "b4ee0215efcf94c204c6952f5ddddcd7da4cc735ab7bf7fa2704aadb465e6f86be1cf5ab2733f57965d6c8be4a68dc22347da1a8e68c6c489a22a408063e6903",
+        "signed_at": "2026-12-10T23:50:16Z",
+        "expires_at": "2027-12-10T23:50:16Z"
       }
     },
     {
@@ -2789,10 +2789,10 @@
     }
   ],
   "status": "APPROVED_OWNER_SIGNED",
-  "last_signed": "2026-12-09T22:54:41Z",
+  "last_signed": "2026-12-10T23:50:16Z",
   "owner_verification_public_key": "2e12388ab1ac11ec32a6f17054dc8b4ae9cb456af40d363d5fa7e1537cebdaac",
   "owner_review": {
-    "source_sha": "e4eb0c5d6d800e323c0100d367904d138fcb3de1",
-    "manifest_sha256": "f99e2b8f3bd52b5cfe668201f851198d5454798c8c94f8a8fcac5eb9cd9cf0f2"
+    "source_sha": "8a6813be46d3b1c1ce3be1b09d3ae4728c1443ee",
+    "manifest_sha256": "d6b95087865e708781fd30abf6077c7b28544bd508a94644c912990514ee84e1"
   }
 }
