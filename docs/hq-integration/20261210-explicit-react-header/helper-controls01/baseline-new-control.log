@@ -1,0 +1,29 @@
+F
+======================================================================
+FAIL: test_canonical_search_precedes_inherited_copied_headers (test_react_header_projection.ProjectionTests.test_canonical_search_precedes_inherited_copied_headers)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-build-6cae84ff/helper-controls01/baseline/test_react_header_projection.py", line 55, in test_canonical_search_precedes_inherited_copied_headers
+    self.assertEqual(includes,[str(self.canonical),str(self.target)])
+AssertionError: Lists differ: ['/pr[61 chars]vugk/build/DerivedData/Build/Products/Debug-ip[18 chars]ude'] != ['/pr[61 chars]vugk/Pods/React-Core-prebuilt/Headers', '/priv[123 chars]ude']
+
+First differing element 0:
+'/pri[60 chars]vugk/build/DerivedData/Build/Products/Debug-ip[17 chars]lude'
+'/pri[60 chars]vugk/Pods/React-Core-prebuilt/Headers'
+
+Second list contains 1 additional elements.
+First extra element 1:
+'/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/tmp37lsvugk/build/DerivedData/Build/Products/Debug-iphonesimulator/include'
+
++ ['/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/tmp37lsvugk/Pods/React-Core-prebuilt/Headers',
+- ['/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/tmp37lsvugk/build/DerivedData/Build/Products/Debug-iphonesimulator/include']
+? ^
+
++  '/private/var/folders/gc/cfct9cdj5y3fydcmx_32wmjc0000gn/T/tmp37lsvugk/build/DerivedData/Build/Products/Debug-iphonesimulator/include']
+? ^
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.071s
+
+FAILED (failures=1)

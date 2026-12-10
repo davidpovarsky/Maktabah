@@ -1,0 +1,366 @@
+<module-includes>:6:9: note: in file included from <module-includes>:6:
+4 | #import "react/debug/flags.h"
+5 | #import "react/renderer/debug/flags.h"
+6 | #import "react/runtime/JSRuntimeFactory.h"
+  |         `- note: in file included from <module-includes>:6:
+7 | #import "react/runtime/JSRuntimeFactoryCAPI.h"
+8 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/react/runtime/JSRuntimeFactory.h:15:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/react/runtime/JSRuntimeFactory.h:15:
+13 | 
+14 | #include <jsi/jsi.h>
+15 | #include "jsinspector-modern/ReactCdp.h"
+   |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/react/runtime/JSRuntimeFactory.h:15:
+16 | 
+17 | namespace facebook::react {
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/ReactCdp.h:11:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/ReactCdp.h:11:
+ 9 | 
+10 | #include "ExecutionContext.h"
+11 | #include "FallbackRuntimeTargetDelegate.h"
+   |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/ReactCdp.h:11:
+12 | #include "HostTarget.h"
+13 | #include "InstanceTarget.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/FallbackRuntimeTargetDelegate.h:10:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/FallbackRuntimeTargetDelegate.h:10:
+ 8 | #pragma once
+ 9 | 
+10 | #include "InspectorInterfaces.h"
+   |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/FallbackRuntimeTargetDelegate.h:10:
+11 | #include "RuntimeTarget.h"
+12 | #include "SessionState.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/InspectorInterfaces.h:10:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/InspectorInterfaces.h:10:
+  8 | #pragma once
+  9 | 
+ 10 | #include <folly/dynamic.h>
+    |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/InspectorInterfaces.h:10:
+ 11 | 
+ 12 | #include <functional>
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/dynamic.h:3:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/dynamic.h:3:
+1 | #pragma once
+2 | #if __has_include(<folly/json/dynamic.h>)
+3 | #include <folly/json/dynamic.h>
+  |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/dynamic.h:3:
+4 | #elif __has_include("folly/json/dynamic.h")
+5 | #include "folly/json/dynamic.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/json/dynamic.h:74:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/json/dynamic.h:74:
+  72 | #include <folly/Traits.h>
+  73 | #include <folly/container/Access.h>
+  74 | #include <folly/container/F14Map.h>
+     |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/json/dynamic.h:74:
+  75 | #include <folly/json_pointer.h>
+  76 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/F14Map.h:41:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/F14Map.h:41:
+  39 | #include <folly/container/F14Map-fwd.h>
+  40 | #include <folly/container/Iterator.h>
+  41 | #include <folly/container/detail/F14MapFallback.h>
+     |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/F14Map.h:41:
+  42 | #include <folly/container/detail/F14Policy.h>
+  43 | #include <folly/container/detail/F14Table.h>
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14MapFallback.h:26:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14MapFallback.h:26:
+ 24 | #include <folly/lang/Assume.h>
+ 25 | 
+ 26 | #include <folly/container/detail/F14Table.h>
+    |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14MapFallback.h:26:
+ 27 | #include <folly/container/detail/Util.h>
+ 28 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14Table.h:36:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14Table.h:36:
+  34 | #include <folly/ConstexprMath.h>
+  35 | #include <folly/Likely.h>
+  36 | #include <folly/Memory.h>
+     |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14Table.h:36:
+  37 | #include <folly/Portability.h>
+  38 | #include <folly/ScopeGuard.h>
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/Memory.h:523:20: warning: passing '__sized_by_or_null' pointer as 'auto' initializer is not yet supported
+521 | 
+522 |   T* allocate(size_t count) {
+523 |     auto const p = std::malloc(sizeof(T) * count);
+    |                    `- warning: passing '__sized_by_or_null' pointer as 'auto' initializer is not yet supported
+524 |     if (!p) {
+525 |       throw_exception<std::bad_alloc>();
+
+<module-includes>:6:9: note: in file included from <module-includes>:6:
+4 | #import "react/debug/flags.h"
+5 | #import "react/renderer/debug/flags.h"
+6 | #import "react/runtime/JSRuntimeFactory.h"
+  |         `- note: in file included from <module-includes>:6:
+7 | #import "react/runtime/JSRuntimeFactoryCAPI.h"
+8 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/react/runtime/JSRuntimeFactory.h:15:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/react/runtime/JSRuntimeFactory.h:15:
+13 | 
+14 | #include <jsi/jsi.h>
+15 | #include "jsinspector-modern/ReactCdp.h"
+   |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/react/runtime/JSRuntimeFactory.h:15:
+16 | 
+17 | namespace facebook::react {
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/ReactCdp.h:11:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/ReactCdp.h:11:
+ 9 | 
+10 | #include "ExecutionContext.h"
+11 | #include "FallbackRuntimeTargetDelegate.h"
+   |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/ReactCdp.h:11:
+12 | #include "HostTarget.h"
+13 | #include "InstanceTarget.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/FallbackRuntimeTargetDelegate.h:10:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/FallbackRuntimeTargetDelegate.h:10:
+ 8 | #pragma once
+ 9 | 
+10 | #include "InspectorInterfaces.h"
+   |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/FallbackRuntimeTargetDelegate.h:10:
+11 | #include "RuntimeTarget.h"
+12 | #include "SessionState.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/InspectorInterfaces.h:10:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/InspectorInterfaces.h:10:
+  8 | #pragma once
+  9 | 
+ 10 | #include <folly/dynamic.h>
+    |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/React-Core-prebuilt/Headers/jsinspector-modern/InspectorInterfaces.h:10:
+ 11 | 
+ 12 | #include <functional>
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/dynamic.h:3:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/dynamic.h:3:
+1 | #pragma once
+2 | #if __has_include(<folly/json/dynamic.h>)
+3 | #include <folly/json/dynamic.h>
+  |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/dynamic.h:3:
+4 | #elif __has_include("folly/json/dynamic.h")
+5 | #include "folly/json/dynamic.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/json/dynamic.h:74:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/json/dynamic.h:74:
+  72 | #include <folly/Traits.h>
+  73 | #include <folly/container/Access.h>
+  74 | #include <folly/container/F14Map.h>
+     |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/json/dynamic.h:74:
+  75 | #include <folly/json_pointer.h>
+  76 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/F14Map.h:41:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/F14Map.h:41:
+  39 | #include <folly/container/F14Map-fwd.h>
+  40 | #include <folly/container/Iterator.h>
+  41 | #include <folly/container/detail/F14MapFallback.h>
+     |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/F14Map.h:41:
+  42 | #include <folly/container/detail/F14Policy.h>
+  43 | #include <folly/container/detail/F14Table.h>
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14MapFallback.h:26:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14MapFallback.h:26:
+ 24 | #include <folly/lang/Assume.h>
+ 25 | 
+ 26 | #include <folly/container/detail/F14Table.h>
+    |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14MapFallback.h:26:
+ 27 | #include <folly/container/detail/Util.h>
+ 28 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14Table.h:36:10: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14Table.h:36:
+  34 | #include <folly/ConstexprMath.h>
+  35 | #include <folly/Likely.h>
+  36 | #include <folly/Memory.h>
+     |          `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/container/detail/F14Table.h:36:
+  37 | #include <folly/Portability.h>
+  38 | #include <folly/ScopeGuard.h>
+
+2 warnings generated.
+/Users/m1/builds/otz-host-current-492f9042/source/Pods/Headers/Public/ReactNativeDependencies/folly/Memory.h:801:12: warning: passing '__sized_by_or_null' pointer as 'auto' initializer is not yet supported
+799 | 
+800 | inline SysBufferUniquePtr allocate_sys_buffer(std::size_t size) {
+801 |   auto p = std::malloc(size);
+    |            `- warning: passing '__sized_by_or_null' pointer as 'auto' initializer is not yet supported
+802 |   if (!p) {
+803 |     throw_exception<std::bad_alloc>();
+<module-includes>:1:9: note: in file included from <module-includes>:1:
+1 | #import "Headers/ExpoModulesCore_umbrella.h"
+  |         `- note: in file included from <module-includes>:1:
+2 | #import "Headers/ExpoModulesCore-Swift.h"
+3 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:27:9: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:27:
+25 | #import "EXFaceDetectorManagerInterface.h"
+26 | #import "EXFaceDetectorManagerProviderInterface.h"
+27 | #import "EXFilePermissionModuleInterface.h"
+   |         `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:27:
+28 | #import "EXFileSystemInterface.h"
+29 | #import "EXGyroscopeInterface.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXFilePermissionModuleInterface.h:3:9: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXFilePermissionModuleInterface.h:3:
+ 1 | // Copyright 2018-present 650 Industries. All rights reserved.
+ 2 | 
+ 3 | #import <ExpoModulesCore/EXFileSystemInterface.h>
+   |         `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXFilePermissionModuleInterface.h:3:
+ 4 | 
+ 5 | @protocol EXFilePermissionModuleInterface
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXFileSystemInterface.h:14:42: warning: pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified)
+12 | @protocol EXFileSystemInterface
+13 | 
+14 | @property (nonatomic, readonly) NSString *documentDirectory;
+   |                                          |- warning: pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified)
+   |                                          |- note: insert '_Nullable' if the pointer may be null
+   |                                          `- note: insert '_Nonnull' if the pointer should never be null
+15 | @property (nonatomic, readonly) NSString *cachesDirectory;
+16 | @property (nonatomic, readonly) NSString *applicationSupportDirectory;
+
+<module-includes>:1:9: note: in file included from <module-includes>:1:
+1 | #import "Headers/ExpoModulesCore_umbrella.h"
+  |         `- note: in file included from <module-includes>:1:
+2 | #import "Headers/ExpoModulesCore-Swift.h"
+3 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:27:9: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:27:
+25 | #import "EXFaceDetectorManagerInterface.h"
+26 | #import "EXFaceDetectorManagerProviderInterface.h"
+27 | #import "EXFilePermissionModuleInterface.h"
+   |         `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:27:
+28 | #import "EXFileSystemInterface.h"
+29 | #import "EXGyroscopeInterface.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXFilePermissionModuleInterface.h:3:9: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXFilePermissionModuleInterface.h:3:
+ 1 | // Copyright 2018-present 650 Industries. All rights reserved.
+ 2 | 
+ 3 | #import <ExpoModulesCore/EXFileSystemInterface.h>
+   |         `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXFilePermissionModuleInterface.h:3:
+ 4 | 
+ 5 | @protocol EXFilePermissionModuleInterface
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXFileSystemInterface.h:20:57: warning: pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified)
+18 | // TODO: Move permissionsForURI to EXFileSystemManagerInterface
+19 | - (EXFileSystemPermissionFlags)permissionsForURI:(NSURL *)uri;
+20 | - (nonnull NSString *)generatePathInDirectory:(NSString *)directory withExtension:(NSString *)extension;
+   |                                                         |- warning: pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified)
+   |                                                         |- note: insert '_Nullable' if the pointer may be null
+   |                                                         `- note: insert '_Nonnull' if the pointer should never be null
+21 | - (BOOL)ensureDirExistsWithPath:(NSString *)path;
+22 | 
+
+<module-includes>:1:9: note: in file included from <module-includes>:1:
+1 | #import "Headers/ExpoModulesCore_umbrella.h"
+  |         `- note: in file included from <module-includes>:1:
+2 | #import "Headers/ExpoModulesCore-Swift.h"
+3 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:27:9: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:27:
+25 | #import "EXFaceDetectorManagerInterface.h"
+26 | #import "EXFaceDetectorManagerProviderInterface.h"
+27 | #import "EXFilePermissionModuleInterface.h"
+   |         `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:27:
+28 | #import "EXFileSystemInterface.h"
+29 | #import "EXGyroscopeInterface.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXFilePermissionModuleInterface.h:3:9: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXFilePermissionModuleInterface.h:3:
+ 1 | // Copyright 2018-present 650 Industries. All rights reserved.
+ 2 | 
+ 3 | #import <ExpoModulesCore/EXFileSystemInterface.h>
+   |         `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXFilePermissionModuleInterface.h:3:
+ 4 | 
+ 5 | @protocol EXFilePermissionModuleInterface
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXFileSystemInterface.h:20:93: warning: pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified)
+18 | // TODO: Move permissionsForURI to EXFileSystemManagerInterface
+19 | - (EXFileSystemPermissionFlags)permissionsForURI:(NSURL *)uri;
+20 | - (nonnull NSString *)generatePathInDirectory:(NSString *)directory withExtension:(NSString *)extension;
+   |                                                                                             |- warning: pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified)
+   |                                                                                             |- note: insert '_Nullable' if the pointer may be null
+   |                                                                                             `- note: insert '_Nonnull' if the pointer should never be null
+21 | - (BOOL)ensureDirExistsWithPath:(NSString *)path;
+22 | 
+
+<module-includes>:1:9: note: in file included from <module-includes>:1:
+1 | #import "Headers/ExpoModulesCore_umbrella.h"
+  |         `- note: in file included from <module-includes>:1:
+2 | #import "Headers/ExpoModulesCore-Swift.h"
+3 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:27:9: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:27:
+25 | #import "EXFaceDetectorManagerInterface.h"
+26 | #import "EXFaceDetectorManagerProviderInterface.h"
+27 | #import "EXFilePermissionModuleInterface.h"
+   |         `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:27:
+28 | #import "EXFileSystemInterface.h"
+29 | #import "EXGyroscopeInterface.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXFilePermissionModuleInterface.h:3:9: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXFilePermissionModuleInterface.h:3:
+ 1 | // Copyright 2018-present 650 Industries. All rights reserved.
+ 2 | 
+ 3 | #import <ExpoModulesCore/EXFileSystemInterface.h>
+   |         `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXFilePermissionModuleInterface.h:3:
+ 4 | 
+ 5 | @protocol EXFilePermissionModuleInterface
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXFileSystemInterface.h:21:43: warning: pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified)
+19 | - (EXFileSystemPermissionFlags)permissionsForURI:(NSURL *)uri;
+20 | - (nonnull NSString *)generatePathInDirectory:(NSString *)directory withExtension:(NSString *)extension;
+21 | - (BOOL)ensureDirExistsWithPath:(NSString *)path;
+   |                                           |- warning: pointer is missing a nullability type specifier (_Nonnull, _Nullable, or _Null_unspecified)
+   |                                           |- note: insert '_Nullable' if the pointer may be null
+   |                                           `- note: insert '_Nonnull' if the pointer should never be null
+22 | 
+23 | @end
+
+<module-includes>:1:9: note: in file included from <module-includes>:1:
+1 | #import "Headers/ExpoModulesCore_umbrella.h"
+  |         `- note: in file included from <module-includes>:1:
+2 | #import "Headers/ExpoModulesCore-Swift.h"
+3 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:31:9: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:31:
+29 | #import "EXGyroscopeInterface.h"
+30 | #import "EXHostWrapper.h"
+31 | #import "EXImageLoader.h"
+   |         `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:31:
+32 | #import "EXImageLoaderInterface.h"
+33 | #import "EXInternalModule.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXImageLoader.h:14:38: warning: cannot find protocol definition for 'EXImageLoaderInterface'
+ 8 | @class RCTBridge;
+ 9 | @class RCTImageLoader;
+10 | @protocol EXImageLoaderInterface;
+   |           `- note: protocol 'EXImageLoaderInterface' has no definition
+11 | #endif
+12 | 
+13 | NS_SWIFT_NAME(ImageLoader)
+14 | @interface EXImageLoader : NSObject <EXImageLoaderInterface>
+   |                                      `- warning: cannot find protocol definition for 'EXImageLoaderInterface'
+15 | 
+16 | - (nonnull instancetype)initWithBridge:(nonnull RCTBridge *)bridge;
+
+<module-includes>:1:9: note: in file included from <module-includes>:1:
+1 | #import "Headers/ExpoModulesCore_umbrella.h"
+  |         `- note: in file included from <module-includes>:1:
+2 | #import "Headers/ExpoModulesCore-Swift.h"
+3 | 
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:65:9: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:65:
+63 | #import "EXUtilitiesInterface.h"
+64 | #import "ExpoFabricViewObjC.h"
+65 | #import "ExpoModulesCore.h"
+   |         `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore_umbrella.h:65:
+66 | #import "Platform.h"
+67 | #import "Swift.h"
+
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore.h:42:9: note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore.h:42:
+40 | #import <ExpoModulesCore/EXModuleRegistryDelegate.h>
+41 | #import <ExpoModulesCore/EXModuleRegistryAdapter.h>
+42 | #import <ExpoModulesCore/EXModuleRegistryHolderReactModule.h>
+   |         `- note: in file included from /Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/ExpoModulesCore.h:42:
+43 | #import <ExpoModulesCore/EXModuleRegistryProvider.h>
+44 | #import <ExpoModulesCore/EXAppLifecycleListener.h>
+
+6 warnings generated.
+/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Headers/EXModuleRegistryHolderReactModule.h:7:58: warning: cannot find protocol definition for 'RCTBridgeModule'
+ 1 | // Copyright 2018-present 650 Industries. All rights reserved.
+ 2 | 
+ 3 | @protocol RCTBridgeModule;
+   |           `- note: protocol 'RCTBridgeModule' has no definition
+ 4 | 
+ 5 | #import <ExpoModulesCore/EXModuleRegistry.h>
+ 6 | 
+ 7 | @interface EXModuleRegistryHolderReactModule : NSObject <RCTBridgeModule>
+   |                                                          `- warning: cannot find protocol definition for 'RCTBridgeModule'
+ 8 | 
+ 9 | - (nonnull instancetype)initWithModuleRegistry:(nonnull EXModuleRegistry *)moduleRegistry;

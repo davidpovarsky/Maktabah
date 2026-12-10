@@ -1,0 +1,17 @@
+[
+  {
+    "case": "baseline",
+    "exit": 1,
+    "errors": [
+      "error: generate-pcm command failed with exit code 1 (use -v to see invocation)",
+      "/Applications/Xcode_27.2.app/Contents/Developer/Platforms/iPhoneSimulator.platform/Developer/SDKs/iPhoneSimulator27.2.sdk/usr/include/assert.h:42:10: error: module '_DarwinFoundation1' is needed but has not been provided, and implicit use of module files is disabled",
+      "   |          `- error: module '_DarwinFoundation1' is needed but has not been provided, and implicit use of module files is disabled",
+      "<unknown>:0: error: failed to emit precompiled module '/Users/m1/builds/otz-build-6cae84ff/target-import07/baseline-cache/ExpoModulesCore-AED3Z3IJXOTGQHPA6SJJH0RRC.pcm' for module map '/Users/m1/builds/otz-host-current-492f9042/source/build/DerivedData/Build/Products/Debug-iphonesimulator/ExpoModulesCore.framework/Modules/module.modulemap'"
+    ]
+  },
+  {
+    "case": "canonical-first",
+    "exit": 0,
+    "errors": []
+  }
+]
