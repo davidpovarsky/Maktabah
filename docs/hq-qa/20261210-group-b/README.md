@@ -217,3 +217,11 @@ The original Rust timeout, initial missing-Crypto-module failure and successful 
 ZAYIT-V42-COVERAGE-INFERENCE.json supports exactly 5,795 cleaned-empty source rows from original completed SQL counts, the two unique ID primary keys, zero original orphan counts and the exact producer's sole skip branch. This is an inference, not a row-ID enumeration or validation of every cleanup decision. The separate owner's bounded counter timed out and is not treated as a successful count.
 
 ZAYIT-V42-METADATA-IDENTITY-CLARIFICATION.json resolves the earlier field-name question. Original release/installation models preserve selected manifest asset b152, joined compressed archive bb7 and canonical SQLite a4 separately. Both original Zayit consumers compare requiredDatabase.compressedAssetSHA256 with installed.digest, which is the selected official asset. The existing b152 value is correct for this multipart native contract; no metadata edit or index rebuild is warranted. The original question and its exact source/official-asset resolution remain traceable.
+
+## Restored original Study control ownership
+
+STUDY-OWNERSHIP-INTAKE-INDEPENDENT-REVIEW.json verifies frozen7cd and exact final controls SHA2438664f against the original three accepted source changes. All317 payload hashes and sizes in the original39/46/232-file packets match. The original pairs remain distinct: options24PASS/16FAIL to40PASS (200assertions), mode18PASS/10FAIL to28PASS (140assertions), and defaults15PASS/8FAIL to23PASS (128assertions).
+
+Re-evaluating only the exact original pure projection recipes with frozen immutable Git bytes reproduces all9 original compiled candidate inputs byte-for-byte. No compiler, binary, native suite or original main was invoked. The earlier book/category save callback guards also remain byte-exact from the current root source.
+
+The original40 and28 observations use actual Apple SwiftUI.Binding with explicit Reader boundaries. The original23 uses the full Foundation preferences/store and exact callbacks through one reversible fresh-suite constructor seam. These remain separate component observations; there is no combined91-case run, rendered original options view, cold restart, physical device or multiwindow acceptance claim. The earlier15-case evidence is not newly executed or requalified by this review.
