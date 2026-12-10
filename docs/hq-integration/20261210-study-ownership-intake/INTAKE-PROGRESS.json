@@ -1,0 +1,86 @@
+{
+  "schema": "otz.original-study-ownership-intake/1",
+  "started": "2026-12-10T17:14:21.331707+00:00",
+  "base": "e74e734f08ef5f8bb83acbf69c2c8afafbfe4035",
+  "nativeReplays": 0,
+  "priorPreparationFailure": {
+    "job": "job_54d59596166c",
+    "cause": "New no-checkout worktree index was empty; no product edit or test executed.",
+    "resolvedBy": "Populate exact HEAD index with git read-tree -mu after bounded sparse configuration."
+  },
+  "picks": [
+    {
+      "original": "0be60e3c06d32f7ac1f23ca53d5e880b1e43452a",
+      "intake": "d9539d9010b82d4599d8bcf1b4cc41128bd1c275",
+      "paths": [
+        "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift",
+        "Tests/HQ/study-layout/StudyOptionsOwnerControls.swift",
+        "Tests/HQ/study-layout/study_options_owner_controls.py"
+      ]
+    },
+    {
+      "original": "ac6b1e2488fd0ebb927207b9c069aa8c228a2018",
+      "intake": "f219e5a1f1d31f1eef9db9b7f305614ed721e282",
+      "paths": [
+        "docs/hq-integration/20261209-study-options-owner/BASELINE-RESULT.json",
+        "docs/hq-integration/20261209-study-options-owner/CANDIDATE-RESULT.json",
+        "docs/hq-integration/20261209-study-options-owner/COMMITTED-SOURCE-BINDING.json",
+        "docs/hq-integration/20261209-study-options-owner/OWNERSHIP.json",
+        "docs/hq-integration/20261209-study-options-owner/RAW-CONTROLS.tar.gz",
+        "docs/hq-integration/20261209-study-options-owner/RAW-MANIFEST.json",
+        "docs/hq-integration/20261209-study-options-owner/README.md"
+      ]
+    },
+    {
+      "original": "342f193c1a0d58ddd456dad9f42d4d369164fd9f",
+      "intake": "f0227027664bbd2ddac33cc0a26a8042d7f0c250",
+      "paths": [
+        "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift",
+        "Tests/HQ/study-layout/StudyModeOwnerControls.swift",
+        "Tests/HQ/study-layout/study_mode_owner_controls.py"
+      ]
+    },
+    {
+      "original": "e05b7c847898982da2f52603acc99d4512628000",
+      "intake": "02e374f26ed3faf45b0d5477aec36b551a248958",
+      "paths": [
+        "docs/hq-integration/20261209-study-mode-owner/BASELINE-RESULT.json",
+        "docs/hq-integration/20261209-study-mode-owner/CANDIDATE-RESULT.json",
+        "docs/hq-integration/20261209-study-mode-owner/COMMITTED-SOURCE-BINDING.json",
+        "docs/hq-integration/20261209-study-mode-owner/GENERIC-CONTROL-INPUT-EQUIVALENCE.json",
+        "docs/hq-integration/20261209-study-mode-owner/OWNERSHIP.json",
+        "docs/hq-integration/20261209-study-mode-owner/RAW-CONTROLS.tar.gz",
+        "docs/hq-integration/20261209-study-mode-owner/RAW-MANIFEST.json",
+        "docs/hq-integration/20261209-study-mode-owner/README.md"
+      ]
+    },
+    {
+      "original": "48ec587821fd933f1bff55ce5b93991ad807a7ef",
+      "intake": "4bccc027d41fc2e25cb751c2b38ecac8f8c5e972",
+      "paths": [
+        "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift",
+        "Tests/HQ/study-layout/StudyRemainingDefaultsOwnerControls.swift",
+        "Tests/HQ/study-layout/study_remaining_defaults_owner_controls.py"
+      ]
+    },
+    {
+      "original": "ee25234e8c2b5617a4af98e13a19f00ceb6224df",
+      "intake": "6526aca4eb1e598adb9eaebec3215978a41db78b",
+      "paths": [
+        "docs/hq-integration/20261209-study-remaining-defaults-owner/BASELINE-RESULT.json",
+        "docs/hq-integration/20261209-study-remaining-defaults-owner/CANDIDATE-RESULT.json",
+        "docs/hq-integration/20261209-study-remaining-defaults-owner/COMMITTED-SOURCE-BINDING.json",
+        "docs/hq-integration/20261209-study-remaining-defaults-owner/OWNERSHIP.json",
+        "docs/hq-integration/20261209-study-remaining-defaults-owner/RAW-CONTROLS.tar.gz",
+        "docs/hq-integration/20261209-study-remaining-defaults-owner/RAW-MANIFEST.json",
+        "docs/hq-integration/20261209-study-remaining-defaults-owner/README.md",
+        "docs/hq-integration/20261209-study-remaining-defaults-owner/SOURCE-PATCH.json",
+        "docs/hq-integration/20261209-study-remaining-defaults-owner/UNCHANGED-PRIOR-COMPONENT-INPUTS.json"
+      ]
+    }
+  ],
+  "status": "SOURCE_RESTORED_PENDING_INDEPENDENT_INPUT_JOIN",
+  "sourceSHA256": "2438664fe87a6838162cef56e519ea5480461ac35151d4dde0850deb46c7b679",
+  "sourceIntakeHead": "6526aca4eb1e598adb9eaebec3215978a41db78b",
+  "finished": "2026-12-10T17:14:28.970659+00:00"
+}
