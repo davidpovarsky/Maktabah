@@ -136,7 +136,10 @@ final class AnnotationOriginalEditorPlainDraftControl {
                 guard self.lockID == operation else { return }
                 self.lockID = nil
                 self.isLocked = false
-                if let view, self.textView === view, self.viewID == id {
+                // The lock token may be released after a remount, but only
+                // its captured window owner may restore these native flags.
+                if let view, let window, self.textView === view, self.viewID == id,
+                   self.mountGeneration == mount, view.window === window {
                     if let priorEditable { view.isEditable = priorEditable }
                     if let priorInteraction { view.isUserInteractionEnabled = priorInteraction }
                 }
