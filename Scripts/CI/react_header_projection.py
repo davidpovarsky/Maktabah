@@ -12,6 +12,7 @@ import os
 from pathlib import Path, PurePosixPath
 import re
 import subprocess
+import tarfile
 
 def require(ok, message):
     if not ok:
@@ -27,6 +28,80 @@ def owned(root, path):
     require(path.resolve() == path and path.is_relative_to(root),
             "Projection path escaped its owned repository or uses an alias")
     return path
+
+def dependency_headers(root, receipt, products_include):
+    """Verify the original Pod's complete transitive header provider.
+
+    Slice framework inventories contain binaries, not the XCFramework-root
+    Headers. The already admitted whole dependencies archive is their source.
+    """
+    if "ReactNativeDependencies" not in receipt.get("embedOwner", {}).get("frameworks", []):
+        return None
+    configuration, separator, platform = products_include.parent.name.partition("-")
+    require(separator and (configuration, platform) in (
+        ("Debug", "iphonesimulator"), ("Release", "iphonesimulator"),
+        ("Release", "iphoneos")), "Unsupported native dependency products")
+    comparisons = [row for row in receipt.get("wholeFrameworkComparisons", [])
+                   if row.get("framework") == "ReactNativeDependencies"
+                   and row.get("configuration") == configuration
+                   and row.get("platform") == platform]
+    require(len(comparisons) == 1
+            and receipt.get("embedOwner", {}).get("wholeNormalizedInventoryEqual") is True,
+            "Missing original native dependency platform admission")
+    record = receipt.get("archives", {}).get("dependencies")
+    require(isinstance(record, dict) and isinstance(record.get("path"), str),
+            "Missing original native dependency archive")
+    archive = owned(root, record["path"])
+    require(archive.is_relative_to(root / ".build") and archive.is_file()
+            and archive.stat().st_size == record.get("bytes")
+            and digest(archive) == record.get("sha256"),
+            "Original native dependency archive changed")
+    canonical = owned(root, "Pods/ReactNativeDependencies/Headers")
+    require(canonical.is_dir(), "Missing canonical native dependency headers")
+    prefix = "packages/react-native/third-party/ReactNativeDependencies.xcframework/Headers/"
+    expected, expected_directories, members = {}, set(), set()
+    with tarfile.open(archive, "r:gz") as original:
+        for member in original:
+            name = member.name.rstrip("/") if member.isdir() else member.name
+            rel = PurePosixPath(name)
+            require(not rel.is_absolute() and rel.as_posix() == name
+                    and all(part not in ("", ".", "..") for part in rel.parts)
+                    and name not in members, "Unsafe or duplicate native dependency archive member")
+            members.add(name)
+            if name == prefix.rstrip("/"):
+                require(member.isdir(), "Invalid original native dependency header root")
+                continue
+            if not name.startswith(prefix):
+                continue
+            relative = name[len(prefix):]
+            if member.isdir():
+                expected_directories.add(relative)
+                continue
+            require(member.isfile(), "Aliased original native dependency header")
+            data = original.extractfile(member).read()
+            require(len(data) == member.size, "Truncated original native dependency header")
+            expected[relative] = {"bytes": member.size,
+                                  "sha256": hashlib.sha256(data).hexdigest()}
+            expected_directories.update(str(parent) for parent in PurePosixPath(relative).parents
+                                        if str(parent) != ".")
+    require(expected, "Original native dependency archive has no headers")
+    actual, actual_directories = {}, set()
+    for directory, directories, files in os.walk(canonical, followlinks=False):
+        for name in directories:
+            path = owned(root, Path(directory) / name)
+            require(path.is_dir(), "Invalid canonical native dependency directory")
+            actual_directories.add(path.relative_to(canonical).as_posix())
+        for name in files:
+            path = owned(root, Path(directory) / name)
+            require(path.is_file(), "Invalid canonical native dependency header")
+            actual[path.relative_to(canonical).as_posix()] = {
+                "bytes": path.stat().st_size, "sha256": digest(path)}
+    require(actual == expected and actual_directories == expected_directories,
+            "Canonical native dependency headers differ from original archive")
+    inventory = json.dumps(expected, sort_keys=True, separators=(",", ":")).encode()
+    return {"path": str(canonical), "archiveSHA256": record["sha256"],
+            "headerCount": len(expected), "inventorySHA256": hashlib.sha256(inventory).hexdigest(),
+            "configuration": configuration, "platform": platform}
 
 def projection(root, receipt_path, receipt_sha256, products_include, output, *, verify_existing=False, xcode_version=None):
     root = Path(root).resolve(strict=True)
@@ -72,6 +147,7 @@ def projection(root, receipt_path, receipt_sha256, products_include, output, *, 
     require(target.name == "include" and "build" in target.relative_to(root).parts,
             "Expected an owned Xcode generated include directory")
     require(not target.exists() or target.is_dir(), "Invalid generated include root")
+    dependencies = dependency_headers(root, receipt, target)
     output = owned(root, output)
     if verify_existing:
         require(output.is_dir(), "Missing previously verified React projection")
@@ -112,9 +188,10 @@ def projection(root, receipt_path, receipt_sha256, products_include, output, *, 
     # Clang explicit scans can prune a VFS overlay after resolving physical
     # header identity. Search the authenticated canonical headers first so the
     # emitted PCM command resolves the same originals even after that pruning.
+    dependency_include = ' -Xcc -I"'+dependencies["path"]+'"' if dependencies else ""
     config_text = ('OTHER_CFLAGS = $(inherited) -ivfsoverlay "'+str(overlay)+'"'+abi+'\n'
                    'OTHER_CPLUSPLUSFLAGS = $(inherited) -ivfsoverlay "'+str(overlay)+'"'+abi+'\n'
-                   'OTHER_SWIFT_FLAGS = -Xcc -I"'+str(canonical)+'" $(inherited) -Xcc -ivfsoverlay -Xcc "'+str(overlay)+'"'+swift_abi+'\n')
+                   'OTHER_SWIFT_FLAGS = -Xcc -I"'+str(canonical)+'"'+dependency_include+' $(inherited) -Xcc -ivfsoverlay -Xcc "'+str(overlay)+'"'+swift_abi+'\n')
     # Preserve the native toolchain's module scheduling. The ordinary-mode
     # experiment failed on the original C++ interop ExpoWidgetsHost target;
     # fresh explicit target probes succeeded without changing SDK bytes.
@@ -131,6 +208,8 @@ def projection(root, receipt_path, receipt_sha256, products_include, output, *, 
               "swiftModuleDependencyMode":"default",
               "xcodeVersion":xcode_version,
               "qualifiedFrameworkModified":False,"compilerAcceptance":False}
+    if dependencies is not None:
+        result["nativeDependencyHeaders"] = dependencies
     record = output / "RESULT.json"
     if verify_existing:
         require(record.is_file() and not record.is_symlink()
