@@ -1,0 +1,24 @@
+{
+  "id": "job_991a32e66bf1",
+  "type": "job_result",
+  "source": "exec@host_d9371d7904a92eba",
+  "severity": "info",
+  "tool": "exec",
+  "host": "host_d9371d7904a92eba",
+  "status": "succeeded",
+  "exit_code": 0,
+  "created_at": 1796925636.8886278,
+  "started_at": "2026-12-10T18:00:36.944806+00:00",
+  "finished_at": "2026-12-10T18:00:44.539367+00:00",
+  "duration_s": 7.59,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 900,
+  "read": false,
+  "notified": {
+    "telegram": null,
+    "resend": null
+  },
+  "notify_spec": {},
+  "output": "{\"status\": \"PASS_NATIVE_OBSERVATIONS\", \"checks\": [{\"name\": \"original native process exits normally\", \"passed\": true}, {\"name\": \"original engine opened and closed\", \"passed\": true}, {\"name\": \"all current source documents before and after\", \"passed\": true}, {\"name\": \"actual original upstream d5 engine\", \"passed\": true}, {\"name\": \"occurrence-0/complete native numeric observation\", \"passed\": true}, {\"name\": \"occurrence-1/complete native numeric observation\", \"passed\": true}, {\"name\": \"moses-in-torah/complete native numeric observation\", \"passed\": true}, {\"name\": \"work budget rejects without partial numeric result\", \"passed\": true}, {\"name\": \"three native pages beyond fifty return fifty each\", \"passed\": true}, {\"name\": \"first150 native source identities are unique\", \"passed\": true}, {\"name\": \"first150 carry original source metadata\", \"passed\": true}, {\"name\": \"nikkud/native request succeeds\", \"passed\": true}, {\"name\": \"presentation/native request succeeds\", \"passed\": true}, {\"name\": \"torah-search/native request succeeds\", \"passed\": true}, {\"name\": \"advanced-adjacent/native request succeeds\", \"passed\": true}, {\"name\": \"closed source index observation unchanged\", \"passed\": true}], \"passed\": 16, \"failed\": 0, \"commands\": [{\"argv\": [\"cc\", \"-O2\", \"-Wall\", \"-Wextra\", \"-DHAS_OCCURRENCES\", \"-I\", \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/otzaria-v42/native-query-01\", \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/otzaria-v42/native-query-01/original-consumer.c\", \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/otzaria-v42/target/release/libotzaria_search_engine_ios.a\", \"-lpthread\", \"-ldl\", \"-lm\", \"-o\", \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/otzaria-v42/native-query-01/original-native-consumer\"], \"exit\": 0}, {\"argv\": [\"taskset\", \"-c\", \"2\", \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/otzaria-v42/native-query-01/original-native-consumer\", \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/otzaria-v42/producer-output/app-support/Otzaria/TantivySearchIndex/64fea72f37b2354e\", \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/otzaria-v42/native-query-01/commands.tsv\"], \"exit\": 0, \"seconds\": 2.634171389043331}], \"framesSha256\": \"61eee5aea4da63593bac223191adcebe33f5948cb516cf316c7a67189d18eefd\", \"inputSha256\": \"f8e277469502c20b3a0238348795dcf4c1b1d7f6de547442ca58737151af7c69\", \"requestsSha256\": \"55542817a93ada99269b3a029452a5a03e0ef4fc0adb9f891f568780b2299c57\", \"durationSeconds\": 7.430748261976987, \"independentCountOracle\": \"PENDING_SEPARATE_CURRENT_FULL_SQL_JOIN\", \"sourceMetadataJoin\": \"PENDING_BOUNDED_SQL_JOIN\", \"normalizationComparison\": \"OBSERVATION_ONLY_PENDING_EXACT_SOURCE_INTERPRETATION\", \"scope\": \"Original full current index/native C ABI, no rendered UI or Darwin installer claim.\"}"
+}

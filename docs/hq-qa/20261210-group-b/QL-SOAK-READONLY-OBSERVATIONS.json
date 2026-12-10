@@ -1,0 +1,925 @@
+{
+  "asanaFailures": [
+    {
+      "response": {
+        "error": "network_error",
+        "error_code": "INVALID_ARGUMENT",
+        "message": "The Asana API is temporarily unavailable. Please try again.",
+        "suggestion": "Asana is temporarily unavailable. Ask the user to retry in 30 seconds."
+      },
+      "task": "1221095503518781"
+    },
+    {
+      "response": {
+        "error": "network_error",
+        "error_code": "INVALID_ARGUMENT",
+        "message": "The Asana API is temporarily unavailable. Please try again.",
+        "suggestion": "Asana is temporarily unavailable. Ask the user to retry in 30 seconds."
+      },
+      "task": "1221095598383535"
+    },
+    {
+      "response": {
+        "error": "network_error",
+        "error_code": "INVALID_ARGUMENT",
+        "message": "The Asana API is temporarily unavailable. Please try again.",
+        "suggestion": "Asana is temporarily unavailable. Ask the user to retry in 30 seconds."
+      },
+      "task": "1221095673623390"
+    }
+  ],
+  "currentReleaseOwners": [
+    {
+      "ageSeconds": 80,
+      "agent_id": "agent-fcd04d1cca8145cdbfbc1d55269ffac5",
+      "at": 1796928548,
+      "conversation_id": "conv-6cae84ff6ff94bfd8beb300f7ea36486",
+      "evidence": "job96adfd177a27 PASS232s; rootreview1def2488; manifestca266595; original219+3/121 next; nativeNOT_RUN",
+      "project": "אוצריא",
+      "run": "chat-353ae50b6e2f4c4da0a01f733c8ce08e",
+      "stage": "Source08 original preparation PASS; six outputs independently accepted; final commit publishing",
+      "state": "working"
+    },
+    {
+      "ageSeconds": 257,
+      "agent_id": "agent-1c2dadf0df1b47ef9642cce7f46776a3",
+      "at": 1796928371,
+      "conversation_id": "conv-6cae84ff6ff94bfd8beb300f7ea36486",
+      "evidence": "RESULT79dce5d8; CLOSURE1d8d1790; original appsource29c/reviewd6; no native02/BFT. Source64MiB/1.5GiB allocation released.",
+      "project": "אוצריא",
+      "run": "chat-8d42fcfdb0ef47dba072b7758162a53b",
+      "stage": "Mac2 original source08 PASS232s; six metadata outputs ready for root review; own PID/group/lease closed",
+      "state": "working"
+    },
+    {
+      "ageSeconds": 374,
+      "agent_id": "agent-e3da450280b943f3ac6579164be8bc63",
+      "at": 1796928254,
+      "conversation_id": "conv-6cae84ff6ff94bfd8beb300f7ea36486",
+      "evidence": "121 f152 PASS; original32 controls retained. Platform25 physically closed7d33; source08 PID49130/49174 active. Mac1 Notebook74750 remaining bounds requested; no own native/cleanup.",
+      "project": "אוצריא",
+      "run": "chat-da8add000e264510a0b62728fc9c26d7",
+      "stage": "Original source08 on Mac2; next immutable owner gate ready; real peer closure joined",
+      "state": "working"
+    },
+    {
+      "ageSeconds": 787,
+      "agent_id": "agent-8bd4c36becb4440489220521a87a0e37",
+      "at": 1796927841,
+      "conversation_id": "conv-6cae84ff6ff94bfd8beb300f7ea36486",
+      "evidence": "29c3c7f0 published+accepted; 28/28 controls only. Archive handoff d988408fa537 / source evidence903aa9bf0669. No native/signing/ASC. Final source receipts pending root.",
+      "project": "אוצריא",
+      "run": "chat-f10855e7c551474dba1a3f0ab2fa8b3e",
+      "stage": "Original Archive/Study22 handoff persisted; current UI01-05/SYS acceptance mapping",
+      "state": "working"
+    }
+  ],
+  "exactEngineSearch": [
+    {
+      "git_toplevel": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-actions/Vendor/OtzariaSearchEngine/Checkout/otzaria_search_engine",
+      "head": "d5d59d1269bdf87fb0a6901cf31941726a0c699b",
+      "root": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-actions/Vendor/OtzariaSearchEngine/Checkout/otzaria_search_engine"
+    },
+    {
+      "count": 0,
+      "hits": []
+    }
+  ],
+  "gcpProcesses": [
+    {
+      "count": 0,
+      "processes": []
+    }
+  ],
+  "heartbeatObservedUtc": "2026-12-10T18:50:28.578736+00:00",
+  "largerArchive": {
+    "bytes": 0,
+    "observedUtc": "2026-12-10T18:49:23.170766+00:00",
+    "reason": "Google Drive shared-client 403 rateLimitExceeded; original stderr preserved on Mac, no retries, no readback claim.",
+    "receipt": "/Users/m1/validation/otz-core-qa-04cf8e1a/original-ql-soak-20261210/CLOSED-EVIDENCE-READ-RESULT.json",
+    "remote": "dev_archive_crypt:evidence/iTorah-Quality-Lab/conv-0d48488488a7441f8294a511fec3448d/closed-evidence.tar",
+    "returncode": 1
+  },
+  "macInventory": [
+    {
+      "exists": true,
+      "observedUtc": "2026-12-10T18:50:18.415643+00:00",
+      "root": "/Users/m1/itorah-quality-lab",
+      "top": [
+        "menu-qa-21c24a6f-r1",
+        "locks",
+        ".storage-pin",
+        "conv-0d48488488a7441f8294a511fec3448d",
+        "bin",
+        "README.md",
+        "multi-app",
+        "menu-qa-21c24a6f-r2",
+        "harness",
+        "acceptance",
+        "inventory",
+        "scenarios",
+        "fixtures",
+        "runners",
+        "baselines",
+        "reports",
+        "toolchain"
+      ]
+    }
+  ],
+  "macProcesses": [
+    {
+      "count": 1,
+      "matchedProcesses": [
+        "87204     1 Wed Dec  2 04:22:33 2026     /opt/homebrew/Cellar/node@22/22.23.5_2/bin/node /Users/m1/itorah-quality-lab/toolchain/packages/node/node_modules/simlock/dist/daemon/main.js"
+      ],
+      "observedUtc": "2026-12-10T18:49:47.297702+00:00"
+    }
+  ],
+  "macSupervisor": [
+    {
+      "lines": [
+        [
+          1,
+          "#!/usr/bin/env python3"
+        ],
+        [
+          2,
+          "\"\"\"Durable owned-simulator campaign: 5000 native events then an active 24h soak."
+        ],
+        [
+          3,
+          ""
+        ],
+        [
+          4,
+          "2h/8h/24h are separately accepted milestones of one continuous, identical"
+        ],
+        [
+          5,
+          "workload. Interrupted segments never combine to reach a continuous milestone."
+        ],
+        [
+          6,
+          "No background ChatGPT activity is claimed; this is an observable host process."
+        ],
+        [
+          7,
+          "\"\"\""
+        ],
+        [
+          8,
+          "import argparse, datetime, fcntl, hashlib, json, math, os, pathlib, plistlib, re"
+        ],
+        [
+          9,
+          "import selectors, signal, sqlite3, subprocess, sys, time, uuid, urllib.parse"
+        ],
+        [
+          10,
+          ""
+        ],
+        [
+          11,
+          "LAB=pathlib.Path(\"/Users/m1/itorah-quality-lab\")"
+        ],
+        [
+          12,
+          "HARNESS=LAB/\"harness/hanlin-campaign-20261202-durable\""
+        ],
+        [
+          13,
+          "REPORTS=LAB/\"reports/hanlin-campaign-20261202/durable-runs\""
+        ],
+        [
+          14,
+          "UDID=\"2709CA8C-D112-46DD-8AE4-F5B58867EA8D\""
+        ],
+        [
+          15,
+          "BUNDLE=\"com.itorah.chavrusachat\""
+        ],
+        [
+          16,
+          "CONVERSATION=\"conv-5ee2d430ae46417b9e9d341cd2f1bd15\""
+        ],
+        [
+          17,
+          "STOP=False"
+        ],
+        [
+          18,
+          ""
+        ],
+        [
+          19,
+          "def wall():return datetime.datetime.now(datetime.timezone.utc).isoformat()"
+        ],
+        [
+          20,
+          "def digest(p):"
+        ],
+        [
+          21,
+          "    h=hashlib.sha256()"
+        ],
+        [
+          22,
+          "    with open(p,\"rb\") as f:"
+        ],
+        [
+          23,
+          "        for b in iter(lambda:f.read(1048576),b\"\"):h.update(b)"
+        ],
+        [
+          24,
+          "    return h.hexdigest()"
+        ],
+        [
+          25,
+          "def atomic(p,v):"
+        ],
+        [
+          26,
+          "    p.parent.mkdir(parents=True,exist_ok=True);tmp=p.with_suffix(p.suffix+\".new\")"
+        ],
+        [
+          27,
+          "    with tmp.open(\"w\") as f:json.dump(v,f,indent=2,sort_keys=True);f.flush();os.fsync(f.fileno())"
+        ],
+        [
+          28,
+          "    os.replace(tmp,p)"
+        ],
+        [
+          29,
+          "def journal(p,v):"
+        ],
+        [
+          30,
+          "    p.parent.mkdir(parents=True,exist_ok=True)"
+        ],
+        [
+          31,
+          "    with p.open(\"a\") as f:f.write(json.dumps(v,sort_keys=True)+\"\\n\");f.flush();os.fsync(f.fileno())"
+        ],
+        [
+          32,
+          "def command(argv,timeout=45,env=None):"
+        ],
+        [
+          33,
+          "    start=time.monotonic()"
+        ],
+        [
+          34,
+          "    try:"
+        ],
+        [
+          35,
+          "        p=subprocess.run(argv,capture_output=True,text=True,timeout=timeout,env=env)"
+        ],
+        [
+          36,
+          "        return dict(argv=argv,rc=p.returncode,stdout=p.stdout,stderr=p.stderr,"
+        ],
+        [
+          37,
+          "                    seconds=time.monotonic()-start,wall=wall())"
+        ],
+        [
+          38,
+          "    except subprocess.TimeoutExpired as e:"
+        ],
+        [
+          39,
+          "        dec=lambda s:s.decode(errors=\"replace\") if isinstance(s,bytes) else (s or \"\")"
+        ],
+        [
+          40,
+          "        return dict(argv=argv,rc=124,stdout=dec(e.stdout),stderr=dec(e.stderr),"
+        ],
+        [
+          41,
+          "                    seconds=time.monotonic()-start,wall=wall(),timed_out=True)"
+        ],
+        [
+          42,
+          "def checked(argv,timeout=45,env=None):"
+        ],
+        [
+          43,
+          "    r=command(argv,timeout,env)"
+        ],
+        [
+          44,
+          "    if r[\"rc\"]:raise RuntimeError(\"TOOL_FAILED \"+json.dumps(r)[-1800:])"
+        ],
+        [
+          45,
+          "    return r[\"stdout\"]"
+        ],
+        [
+          46,
+          "def flatten(v):"
+        ],
+        [
+          47,
+          "    if isinstance(v,list):"
+        ],
+        [
+          48,
+          "        for x in v:yield from flatten(x)"
+        ],
+        [
+          49,
+          "    elif isinstance(v,dict):"
+        ],
+        [
+          50,
+          "        yield v"
+        ],
+        [
+          51,
+          "        for x in v.get(\"children\",[]):yield from flatten(x)"
+        ],
+        [
+          52,
+          "def process_line(pid):"
+        ],
+        [
+          53,
+          "    p=command([\"ps\",\"-p\",str(pid),\"-o\",\"pid=,lstart=,command=\"],10)"
+        ],
+        [
+          54,
+          "    return p[\"stdout\"].strip() if p[\"rc\"]==0 else None"
+        ],
+        [
+          55,
+          "def proc_key(p):return \"%s|%s\"%(p[\"pid\"],p[\"started\"]) if p else None"
+        ],
+        [
+          56,
+          "def stopped(*_):"
+        ],
+        [
+          57,
+          "    global STOP"
+        ],
+        [
+          58,
+          "    STOP=True"
+        ],
+        [
+          59,
+          ""
+        ],
+        [
+          60,
+          "class ActiveClock:"
+        ],
+        [
+          61,
+          "    \"\"\"Confirmed action-to-action time; gap and restart boundaries are explicit.\"\"\""
+        ],
+        [
+          62,
+          "    def __init__(self,state,max_gap):"
+        ],
+        [
+          63,
+          "        self.s=state;self.max_gap=max_gap"
+        ],
+        [
+          64,
+          "        self.s.setdefault(\"segment\",None);self.s.setdefault(\"segments\",[])"
+        ],
+        [
+          65,
+          "        self.s.setdefault(\"cumulative_active_seconds\",0.0)"
+        ],
+        [
+          91,
+          "            \"udid\":a.udid,\"bundle\":BUNDLE,\"source_sha\":a.source_sha,"
+        ],
+        [
+          99,
+          "            \"soak_milestones_seconds\":[] if a.stop_after_monkey else [7200,28800,86400],"
+        ],
+        [
+          100,
+          "            \"max_action_gap_seconds\":a.max_action_gap,\"chunk_timeout_seconds\":a.chunk_timeout,"
+        ],
+        [
+          114,
+          "            self.clock=ActiveClock(self.s[\"soak\"],a.max_action_gap)"
+        ],
+        [
+          137,
+          "            self.clock=ActiveClock(self.s[\"soak\"],a.max_action_gap)"
+        ],
+        [
+          204,
+          "                    if any(v.get(\"AXUniqueId\")==\"hanlin-root-content\" for v in flatten(tree)) and self.store.exists():"
+        ],
+        [
+          277,
+          "            if not (p.name.startswith(\"AI_Hanlin\") or p.name.startswith(\"HanlinDurableCampaign\")):continue"
+        ],
+        [
+          338,
+          "        method=\"testMonkeyChunk\" if phase==\"monkey\" else \"testSoakCycle\""
+        ],
+        [
+          342,
+          "            \"-only-testing:HanlinDurableCampaignUITests/DurableCampaignTests/\"+method,"
+        ],
+        [
+          432,
+          "        for target in (7200,28800,86400):"
+        ],
+        [
+          452,
+          "                self.clock.break_segment(\"explicit-bounded-dispatch-checkpoint\");self.s[\"status\"]=\"CHECKPOINTED\""
+        ],
+        [
+          477,
+          "            if \"86400\" in self.s[\"soak\"][\"milestones\"]:"
+        ],
+        [
+          500,
+          "    if not re.fullmatch(\"[0-9a-f]{40}\",a.source_sha):p.error(\"Full source SHA required.\")"
+        ],
+        [
+          503,
+          "    if min(a.monkey_actions,a.monkey_chunk,a.soak_scrolls,a.max_action_gap,a.chunk_timeout,a.sample_seconds)<=0:p.error(\"Counts and operation deadlines must be positive.\")"
+        ]
+      ],
+      "sha256": "1937d012bd3c07bb24de09cb037f170455ed80ef2aab966f917629fc24a01e16",
+      "source": "/Users/m1/itorah-quality-lab/runners/campaign-supervisor-20261202.py"
+    },
+    {
+      "command": [
+        "ps",
+        "-p",
+        "65570",
+        "-o",
+        "pid,ppid,lstart,comm"
+      ],
+      "returncode": 1,
+      "stderr": "",
+      "stdout": "  PID  PPID STARTED                      COMM\n"
+    },
+    {
+      "command": [
+        "/usr/sbin/lsof",
+        "-F",
+        "pcu",
+        "/Users/m1/itorah-quality-lab/locks/exclusive.lock"
+      ],
+      "returncode": 1,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "nativeBenchmarks": [
+    {
+      "bytes": 10878,
+      "hits": [
+        [
+          5,
+          "use search_engine::api::benchmark::{BenchmarkResult, RegexBenchmarker, TestCase};"
+        ],
+        [
+          7,
+          "fn main() -> Result<()> {"
+        ],
+        [
+          14,
+          "    let index_path = if args.len() > 1 {"
+        ],
+        [
+          20,
+          "    println!(\"Initializing benchmark with index: {}\", index_path);"
+        ],
+        [
+          22,
+          "    let mut benchmarker = RegexBenchmarker::new(index_path);"
+        ],
+        [
+          24,
+          "    // Check if custom benchmark mode is requested"
+        ],
+        [
+          26,
+          "        run_custom_benchmark(&mut benchmarker)?;"
+        ],
+        [
+          28,
+          "        run_comprehensive_benchmark(&mut benchmarker)?;"
+        ],
+        [
+          34,
+          "fn run_comprehensive_benchmark(benchmarker: &mut RegexBenchmarker) -> Result<()> {"
+        ],
+        [
+          35,
+          "    println!(\"Running comprehensive regex phrase query benchmark...\");"
+        ],
+        [
+          38,
+          "    let suite = benchmarker.run_comprehensive_benchmark()?;"
+        ],
+        [
+          50,
+          "fn run_custom_benchmark(benchmarker: &mut RegexBenchmarker) -> Result<()> {"
+        ],
+        [
+          51,
+          "    println!(\"Running custom benchmark with Hebrew text patterns...\");"
+        ],
+        [
+          151,
+          "    let suite = benchmarker.benchmark_custom_queries(custom_queries)?;"
+        ],
+        [
+          162,
+          "fn analyze_performance_patterns(results: &[BenchmarkResult]) {"
+        ],
+        [
+          238,
+          "fn analyze_hebrew_patterns(results: &[BenchmarkResult]) {"
+        ],
+        [
+          300,
+          "fn analyze_regex_complexity(terms: &[String]) -> String {"
+        ]
+      ],
+      "path": "rust/src/bin/benchmark_cli.rs",
+      "sha256": "cd2ff932fa7b2f7c68904ec573cb06c82cd86c8b5e1c612331510380558a7545"
+    },
+    {
+      "bytes": 23439,
+      "hits": [
+        [
+          3,
+          "use std::time::{Duration, Instant};"
+        ],
+        [
+          6,
+          "pub struct BenchmarkResult {"
+        ],
+        [
+          18,
+          "pub struct BenchmarkSuite {"
+        ],
+        [
+          22,
+          "    pub fastest_query: Option<BenchmarkResult>,"
+        ],
+        [
+          23,
+          "    pub slowest_query: Option<BenchmarkResult>,"
+        ],
+        [
+          24,
+          "    pub results: Vec<BenchmarkResult>,"
+        ],
+        [
+          27,
+          "pub struct RegexBenchmarker {"
+        ],
+        [
+          31,
+          "impl RegexBenchmarker {"
+        ],
+        [
+          32,
+          "    pub fn new(index_path: &str) -> Self {"
+        ],
+        [
+          34,
+          "            search_engine: SearchEngine::new(index_path),"
+        ],
+        [
+          38,
+          "    /// Run a comprehensive benchmark suite with various regex complexity levels"
+        ],
+        [
+          39,
+          "    pub fn run_comprehensive_benchmark(&mut self) -> Result<BenchmarkSuite> {"
+        ],
+        [
+          42,
+          "        let mut total_time = Duration::new(0, 0);"
+        ],
+        [
+          44,
+          "        println!(\"Starting comprehensive regex phrase query benchmark...\");"
+        ],
+        [
+          56,
+          "            let result = self.benchmark_single_query("
+        ],
+        [
+          64,
+          "            total_time += Duration::from_millis(result.execution_time_ms);"
+        ],
+        [
+          73,
+          "        self.print_benchmark_summary(&suite);"
+        ],
+        [
+          78,
+          "    fn generate_test_cases(&self) -> Vec<TestCase> {"
+        ],
+        [
+          189,
+          "                max_expansions: 1000,"
+        ],
+        [
+          262,
+          "    /// Benchmark a single query with multiple runs for accuracy"
+        ],
+        [
+          263,
+          "    fn benchmark_single_query("
+        ],
+        [
+          270,
+          "    ) -> Result<BenchmarkResult> {"
+        ],
+        [
+          271,
+          "        const WARMUP_RUNS: usize = 2;"
+        ],
+        [
+          272,
+          "        const BENCHMARK_RUNS: usize = 5;"
+        ],
+        [
+          274,
+          "        // Warmup runs"
+        ],
+        [
+          275,
+          "        for _ in 0..WARMUP_RUNS {"
+        ],
+        [
+          288,
+          "        // Benchmark runs"
+        ],
+        [
+          292,
+          "        for _ in 0..BENCHMARK_RUNS {"
+        ],
+        [
+          304,
+          "            let duration = start.elapsed();"
+        ],
+        [
+          306,
+          "            times.push(duration.as_millis() as u64);"
+        ],
+        [
+          316,
+          "        Ok(BenchmarkResult {"
+        ],
+        [
+          329,
+          "    fn estimate_memory_usage(&self, regex_terms: &[String], max_expansions: u32) -> f64 {"
+        ]
+      ],
+      "path": "rust/src/api/benchmark.rs",
+      "sha256": "ee53c2865eaa906b7c1b0c9883e09a0b1ec396d60d061d9c2252b01665667cf8"
+    },
+    {
+      "bytes": 4074,
+      "hits": [
+        [
+          5,
+          "pub fn run_focused_benchmark() -> Result<()> {"
+        ],
+        [
+          6,
+          "    run_focused_benchmark_at_index(r\"C:\\אוצריא\\index\")"
+        ],
+        [
+          9,
+          "fn run_focused_benchmark_at_index(index_path: &str) -> Result<()> {"
+        ],
+        [
+          10,
+          "    if !std::path::Path::new(index_path).exists() {"
+        ],
+        [
+          11,
+          "        println!(\"Index not found at {}\", index_path);"
+        ],
+        [
+          15,
+          "    println!(\"Running focused benchmark on regex phrase queries...\");"
+        ],
+        [
+          16,
+          "    println!(\"Index: {}\", index_path);"
+        ],
+        [
+          19,
+          "    let search_engine = SearchEngine::new(index_path);"
+        ],
+        [
+          46,
+          "            1000,"
+        ],
+        [
+          49,
+          "        (\"Broad wildcard\", vec![\".*[א-ת].*\".to_string()], 0, 10000),"
+        ],
+        [
+          66,
+          "            1000,"
+        ],
+        [
+          81,
+          "        // Warmup"
+        ],
+        [
+          93,
+          "        // Actual benchmark"
+        ],
+        [
+          106,
+          "                let duration = start.elapsed();"
+        ],
+        [
+          107,
+          "                println!(\"  Time: {}ms\", duration.as_millis());"
+        ],
+        [
+          112,
+          "                let duration = start.elapsed();"
+        ],
+        [
+          113,
+          "                println!(\"  Time: {}ms (failed)\", duration.as_millis());"
+        ],
+        [
+          121,
+          "    println!(\"Benchmark completed!\");"
+        ],
+        [
+          131,
+          "    #[ignore = \"requires an explicitly owned disposable diagnostic fixture\"]"
+        ],
+        [
+          132,
+          "    fn test_focused_benchmark() {"
+        ],
+        [
+          133,
+          "        let index_path = crate::diagnostic_test_fixture::owned_diagnostic_index_path();"
+        ],
+        [
+          134,
+          "        match run_focused_benchmark_at_index(&index_path) {"
+        ],
+        [
+          135,
+          "            Ok(_) => println!(\"Focused benchmark completed successfully\"),"
+        ],
+        [
+          136,
+          "            Err(e) => println!(\"Focused benchmark failed: {}\", e),"
+        ]
+      ],
+      "path": "rust/src/api/focused_benchmark.rs",
+      "sha256": "d6f0895e2c40c30527bd72bf12364dc7c38aaf7a84d4df48c8829b02e87e48c3"
+    },
+    {
+      "bytes": 3673,
+      "hits": [
+        [
+          5,
+          "pub fn run_diagnostic_test() -> Result<()> {"
+        ],
+        [
+          9,
+          "fn run_diagnostic_test_at_index(index_path: &str) -> Result<()> {"
+        ],
+        [
+          10,
+          "    if !std::path::Path::new(index_path).exists() {"
+        ],
+        [
+          11,
+          "        println!(\"Index not found at {}\", index_path);"
+        ],
+        [
+          16,
+          "    println!(\"Index: {}\", index_path);"
+        ],
+        [
+          19,
+          "    let search_engine = SearchEngine::new(index_path);"
+        ],
+        [
+          54,
+          "                let duration = start.elapsed();"
+        ],
+        [
+          55,
+          "                println!(\"  Time: {}ms\", duration.as_millis());"
+        ],
+        [
+          72,
+          "                let duration = start.elapsed();"
+        ],
+        [
+          73,
+          "                println!(\"  Time: {}ms (failed)\", duration.as_millis());"
+        ],
+        [
+          82,
+          "    match search_engine.count(vec![\".*\".to_string()], &[], 0, 1000) {"
+        ],
+        [
+          98,
+          "    #[ignore = \"requires an explicitly owned disposable diagnostic fixture\"]"
+        ],
+        [
+          99,
+          "    fn test_diagnostic() {"
+        ],
+        [
+          100,
+          "        let index_path = crate::diagnostic_test_fixture::owned_diagnostic_index_path();"
+        ],
+        [
+          101,
+          "        match run_diagnostic_test_at_index(&index_path) {"
+        ]
+      ],
+      "path": "rust/src/api/diagnostic_test.rs",
+      "sha256": "958e65490ecb4e72cca3a4924caacb6730e022e84453a3e0e64bc4db6b36962a"
+    },
+    {
+      "bytes": 4327,
+      "hits": [
+        [
+          36,
+          "name = \"benchmark_cli\""
+        ],
+        [
+          37,
+          "path = \"src/bin/benchmark_cli.rs\""
+        ]
+      ],
+      "path": "rust/Cargo.toml",
+      "sha256": "3e9584afbfb53cd97ae08371ae17831c59652f12b6073f6ed1756d7e5e1f586d"
+    }
+  ],
+  "nativeSourceSearch": [
+    {
+      "count": 1,
+      "maktabah_hits": [
+        "HEAD:Tests/HQ/search/run_current_zayit_ffi_queries.py:156:result={\"schema_version\":1,\"provenance\":provenance,\"scope\":\"Original native Zayit C ABI on full current source DB/index; exact SQLite source joins. No Apple app/UI/physical-device/soak acceptance.\","
+      ]
+    }
+  ],
+  "observationUtc": "2026-12-10T18:53:00+00:00",
+  "originalQualityHeartbeat": [
+    {
+      "observedUtc": "2026-12-10T18:51:44.509861+00:00",
+      "rows": [
+        {
+          "ageSeconds": 587262,
+          "agent_id": "agent-fd7d5696092f4432b70a11c33cd7cb93",
+          "agent_kind": "codex",
+          "at": 1796341442,
+          "conversation_id": "conv-0d48488488a7441f8294a511fec3448d",
+          "conversation_title": "iTorah Quality Lab — Codex continuation",
+          "evidence": "17 verified 24h passes. VReader geometry failed. Menu harness rebuilt. Five excluded setup dismissals independently checked. Encrypted 23:22 handoff verified.",
+          "first_at": 1796246492,
+          "path": "/var/lib/project-heartbeat/sessions/84115fb091f6367a3cb34e0bd7d01fd7--chat-1a46d6db84514a8797e8b81a33a05368.json",
+          "project": "iTorah Quality Lab",
+          "project_id": "84115fb091f6367a3cb34e0bd7d01fd7",
+          "run": "chat-1a46d6db84514a8797e8b81a33a05368",
+          "stage": "Hanlin 17 gestures and 16 lifecycle actions verified. ASan original seed passed 20 gestures. Two cycles and restoration pending.",
+          "state": "working"
+        }
+      ]
+    }
+  ],
+  "smallArchive": {
+    "bytes": 1066546,
+    "matchingEngineMembers": [],
+    "memberCount": 147,
+    "observedUtc": "2026-12-10T18:48:45.010848+00:00",
+    "remote": "dev_archive_crypt:evidence/iTorah-Quality-Lab/conv-0d48488488a7441f8294a511fec3448d/components-24h-dec3.tar.gz",
+    "returncode": 0,
+    "saved": "/Users/m1/validation/otz-core-qa-04cf8e1a/original-ql-soak-20261210/components-24h-dec3.tar.gz",
+    "scope": "Fresh object byte read; no original engine campaign members present, so not QL03/QL23 source/terminal recovery.",
+    "sha256": "e5cdfd5b003d61978bf20100d7e1eda10dc4d1c00d46ac4373eda5e2b5b7d725"
+  }
+}

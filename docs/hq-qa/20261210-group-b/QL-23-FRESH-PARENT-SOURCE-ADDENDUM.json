@@ -1,0 +1,25 @@
+{
+  "decision": "No change to NOT_ADMITTED source-qualified current-native timed-runner decision; original QL-03/23 current performance and 2/8/24-hour gates remain open for coordinated ownership.",
+  "findings": [
+    "The original QL-23 parent distinguishes the original Kotlin application and embedded iOS consumer, requiring exact artifact/version for each.",
+    "Original campaign registration is not execution; source+runtime coverage, terminal assertions, exact source/binary, counts and raw evidence remain required.",
+    "Synthetic/disposable data only; exactly one owned Apple QA simulator and one owner per check; original failures and physical-device gates remain separate.",
+    "The original parent does not establish a standalone Rust endurance runner or permit substituting a short current native component/producer/oracle for the original timed soak gates.",
+    "Fresh QL-03 parent notes remain unavailable; previous network errors and earlier requirement recovery are retained rather than overwritten."
+  ],
+  "priorReview": {
+    "bytes": 20894,
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/qa/docs/hq-qa/20261210-group-b/QL-CURRENT-NATIVE-SOAK-ADMISSION-REVIEW.json",
+    "sha256": "e0ba21976f715fe37c10b6e7318cf85dc9c92cd6d347805476a6315e0e411855"
+  },
+  "readMethod": "Fresh minimal Asana get_task in this turn, comments/subtasks omitted.",
+  "source": {
+    "bytes": 4032,
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/private-task-snapshots/1221095598383535-current.json",
+    "sha256": "7d5cb573891321783d64ff6b82645bb63b4d0afeed229a0443ebe8f290275b62"
+  },
+  "taskCompleted": false,
+  "taskId": "1221095598383535",
+  "taskModifiedAt": "2026-12-10T18:21:47.243Z",
+  "utc": "2026-12-10T19:07:50.644920+00:00"
+}

@@ -1,0 +1,122 @@
+{
+  "job_2a07653631ef": {
+    "created_at": 1796920436.360478,
+    "duration_s": 3301.24,
+    "error": null,
+    "exit_code": 1,
+    "finished_at": "2026-12-10T17:28:57.628590+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_2a07653631ef",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"exit\": -15, \"stop_reason\": \"original_packaging_deadline_3300s\", \"duration_seconds\": 3300.901397360023, \"peak_package_bytes\": 2393585475, \"status\": \"FAILED\", \"elapsed_seconds\": 3300.901602450991, \"free_after\": 9329475584}",
+    "output_truncated": false,
+    "read": true,
+    "severity": "warning",
+    "source": "exec@host_d9371d7904a92eba",
+    "started_at": "2026-12-10T16:33:56.383973+00:00",
+    "status": "failed",
+    "timeout_s": 3600,
+    "tool": "exec",
+    "type": "job_result"
+  },
+  "job_6540155e67f7": {
+    "created_at": 1796923906.3228896,
+    "duration_s": 1334.98,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-10T17:54:01.343418+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_6540155e67f7",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"exit\": 0, \"stop_reason\": null, \"duration_seconds\": 1200.297102854005, \"peak_package_bytes\": 3181221653, \"status\": \"PASS\", \"manifest_sha256\": \"3ece82d811afd99ce6178bd1b2d909fccc660fe65dbebb27444e3253f7efb073\", \"artifact_identity\": \"759c82e1aac3e0269894109b1cf2bbf105ec320b3eb0581fc9e34c7a299b08af\", \"manifest_path\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02/bundle/zayit-search-manifest.json\", \"extracted_bytes\": 4134467827, \"packaged_bytes\": 3181388102, \"parts\": 56, \"required_database\": {\"bytes\": 4623663104, \"canonicalSHA256\": \"a4a5806e8812049072409442e0a6d9cad97e53036659bdd5ddbbaf02fe3059e9\", \"compressedAssetSHA256\": \"b15251eb4bd7b3a23a92748a836393bca6385072030326ca73b483f923df1caa\", \"releaseTag\": \"v42-20261206004418\"}, \"source_content_observation_unchanged\": true, \"elapsed_seconds\": 1257.8437249499839, \"free_after\": 11649490944}",
+    "output_truncated": false,
+    "read": true,
+    "severity": "info",
+    "source": "exec@host_d9371d7904a92eba",
+    "started_at": "2026-12-10T17:31:46.367779+00:00",
+    "status": "succeeded",
+    "timeout_s": 2400,
+    "tool": "exec",
+    "type": "job_result"
+  },
+  "job_66619aba28b0": {
+    "created_at": 1796927308.2861118,
+    "duration_s": 27.02,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-10T18:28:55.356507+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_66619aba28b0",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"schema\": \"zayit.expanded-derived-duplicate-retirement-review/1\", \"status\": \"READY_FOR_ROOT_AND_QA_REVIEW\", \"observedUtc\": \"2026-12-10T18:28:55.339492+00:00\", \"sourceFileCount\": 59, \"uniqueLogicalBytes\": 4134470037, \"uniqueAllocatedBytes\": 4134813696, \"proposedAliasRoots\": [\"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/index\", \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-01/package-input\"], \"openFiles\": [], \"mappedSources\": [], \"processPermissionGaps\": [], \"processesObserved\": 223, \"originalProducerReceiptSHA256\": \"916fda78760a1869b0d89c17e7fd05bf7a6d5479a13adf10954b54304dd027e4\", \"originalFullRoundtripReceiptSHA256\": \"fa8274808730fbfa1f5984f563033e1522122aed206e8c8738be06bca431ac8b\", \"closedManifestSHA256\": \"3ece82d811afd99ce6178bd1b2d909fccc660fe65dbebb27444e3253f7efb073\", \"closedArchiveInventorySHA256\": \"96e6599da24bd8ab4c00e4ecdc4256e2cb2b3875b00618f1e9285c952a0a1ae8\", \"retained\": [\"All original compressed parts in package-run-02/bundle\", \"Every original failed package-run-01 receipt and its unique interrupted part\", \"All closed source metadata, original binaries and source/result receipts\", \"Parent independently verified second-host72-payload/2-inventory container; exact receipt joins in root review\"], \"encryptionStatus\": \"BLOCKED_QUOTA_403_NO_FRESH_GET; no encrypted custody PASS asserted\", \"secondHostReceiptVerifiedByThisProcess\": false, \"reconstructionLimit\": \"Exact bytes, modes and recorded mtimes can be restored. Original inode numbers cannot be recreated; their observed identities remain evidence and restored trees require fresh runtime admission.\", \"retirementAuthorized\": false, \"mutationsPerformed\": \"Only this new small read-only review receipt; no deletion, move, chmod or index/DB mutation.\", \"freeBytes\": 10717839360}\nRESULT_SHA256 005bdb26f274e369f245f99996a101b2b1bdcaec92f802009aa966f19a886595",
+    "output_truncated": false,
+    "read": false,
+    "severity": "info",
+    "source": "script_run@host_d9371d7904a92eba",
+    "started_at": "2026-12-10T18:28:28.335709+00:00",
+    "status": "succeeded",
+    "timeout_s": 300,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "job_7a5e0f6d1def": {
+    "created_at": 1796925886.0849667,
+    "duration_s": 388.42,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-10T18:11:14.611461+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_7a5e0f6d1def",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"schema\": \"otz.closed-custody/1\", \"scope\": \"closed schema2 baseline; known Unicode failure retained; not schema3 acceptance\", \"at\": \"2026-12-10T18:04:46.298658+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"sourceHost\": \"development-server\", \"sourceRoot\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-v42/package-run-02\", \"status\": \"LOCAL_CUSTODY_READY\", \"deletedFiles\": 0, \"priorTransportAdmission\": {\"job\": \"job_ec19aead4c6f\", \"durationSeconds\": 0, \"error\": \"tool timeout must be between1and3600; script did not execute\"}, \"sha256\": \"1627b8e614fc980a4e517285f5b7042ee97f9c7930f7cfa9836660c3b28aafec\", \"bytes\": 3181660160, \"source\": \"/Users/m1/builds/otz-zayit-v42-baseline-custody-04cf8e1a/attempt01/zayit-v42-schema2-baseline-package-20261210.tar\", \"sourceStat\": {\"inode\": 144070222, \"mtimeNs\": 1796926271244259304}, \"payloadCount\": 72, \"members\": 74, \"archivePut\": \"NOT_RUN\", \"freshRestoreVerified\": false, \"retirementAuthorized\": false, \"freeAfter\": 11667271680, \"finishedAt\": \"2026-12-10T18:11:14.605932+00:00\", \"durationSeconds\": 388.308}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "info",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-10T18:04:46.188664+00:00",
+    "status": "succeeded",
+    "timeout_s": 1800,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "job_c7eb9c82cb04": {
+    "created_at": 1796927249.3597867,
+    "duration_s": 394.35,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-10T18:34:03.751855+00:00",
+    "host": "host_4b47bdb65d00e49d",
+    "id": "job_c7eb9c82cb04",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"schema\": \"otz.encrypted-custody/1\", \"status\": \"PASS\", \"at\": \"2026-12-10T18:27:29.468012+00:00\", \"source\": \"/Users/m1/builds/otz-zayit-v42-baseline-custody-04cf8e1a/attempt01/zayit-v42-schema2-baseline-package-20261210.tar\", \"sourceSHA256\": \"1627b8e614fc980a4e517285f5b7042ee97f9c7930f7cfa9836660c3b28aafec\", \"bytes\": 3181660160, \"sourceInode\": 144070222, \"sourceMtimeNs\": 1796926271244259304, \"remote\": \"dev_archive_crypt:evidence/Otzaria/zayit-v42-schema2-baseline-04cf8e1a-20261210/zayit-v42-schema2-baseline-package-20261210.tar\", \"priorFailureJob\": \"job_a41a81d2a472\", \"priorFailureSHA256\": \"e8f05b48507d117fa6a346202fa375b43e3624c2df584ebde2bc1372ebeb9bf6\", \"change\": \"One bounded retry; installed rclone-supported per-process upload chunk256Mi reduces multipart requests. Same immutable helper/account/object; no config/auth change.\", \"environmentOverrides\": {\"RCLONE_DRIVE_CHUNK_SIZE\": \"256Mi\"}, \"freshRestoreVerified\": true, \"retirementAuthorized\": false, \"deletedFiles\": 0, \"restored\": \"/Users/m1/builds/otz-zayit-v42-baseline-custody-04cf8e1a/attempt01/retry01/restore01/zayit-v42-schema2-baseline-package-20261210.tar\", \"restoredSHA256\": \"1627b8e614fc980a4e517285f5b7042ee97f9c7930f7cfa9836660c3b28aafec\", \"restoredInode\": 144088581, \"restoredBytes\": 3181660160, \"freeAfter\": 8357117952, \"finishedAt\": \"2026-12-10T18:34:03.746699+00:00\", \"durationSeconds\": 394.28}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "info",
+    "source": "script_run@host_4b47bdb65d00e49d",
+    "started_at": "2026-12-10T18:27:29.402826+00:00",
+    "status": "succeeded",
+    "timeout_s": 3300,
+    "tool": "script_run",
+    "type": "job_result"
+  }
+}

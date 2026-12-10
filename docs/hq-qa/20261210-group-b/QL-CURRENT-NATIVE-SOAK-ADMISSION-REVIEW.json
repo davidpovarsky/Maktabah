@@ -1,0 +1,277 @@
+{
+  "actions": {
+    "corpusCopiesOrWrites": 0,
+    "deletedFiles": 0,
+    "leaseChanges": 0,
+    "nativeBuilds": 0,
+    "newSoaks": 0,
+    "processOrSimulatorChanges": 0,
+    "runnerEdits": 0
+  },
+  "archiveDiscovery": {
+    "closedEvidence": {
+      "bytes": 0,
+      "observedUtc": "2026-12-10T18:49:23.170766+00:00",
+      "reason": "Google Drive shared-client 403 rateLimitExceeded; original stderr preserved on Mac, no retries, no readback claim.",
+      "receipt": "/Users/m1/validation/otz-core-qa-04cf8e1a/original-ql-soak-20261210/CLOSED-EVIDENCE-READ-RESULT.json",
+      "remote": "dev_archive_crypt:evidence/iTorah-Quality-Lab/conv-0d48488488a7441f8294a511fec3448d/closed-evidence.tar",
+      "returncode": 1
+    },
+    "components24h": {
+      "bytes": 1066546,
+      "matchingEngineMembers": [],
+      "memberCount": 147,
+      "observedUtc": "2026-12-10T18:48:45.010848+00:00",
+      "remote": "dev_archive_crypt:evidence/iTorah-Quality-Lab/conv-0d48488488a7441f8294a511fec3448d/components-24h-dec3.tar.gz",
+      "returncode": 0,
+      "saved": "/Users/m1/validation/otz-core-qa-04cf8e1a/original-ql-soak-20261210/components-24h-dec3.tar.gz",
+      "scope": "Fresh object byte read; no original engine campaign members present, so not QL03/QL23 source/terminal recovery.",
+      "sha256": "e5cdfd5b003d61978bf20100d7e1eda10dc4d1c00d46ac4373eda5e2b5b7d725"
+    },
+    "corpusRestored": false,
+    "credentialsOrConfigChanges": false,
+    "retryLoop": false
+  },
+  "authority": {
+    "freshAsanaReads": "Three full parent/STRESS calls returned temporary network_error. Parent independently attempts reduced reads; no invented fresh task notes.",
+    "originalQL23TaskSnapshot": {
+      "modifiedAt": "2026-12-02T22:00:33.215Z",
+      "path": "/mnt/development/projects/evidence/otz-pro03-hanlin-ql23-intake-20261202-2252/ASANA-TASK.json",
+      "scope": "Original Dec2 registration; not current task state. Separates Kotlin application/shared index and embedded iOS consumer, exact source/binary, synthetic/disposable profiles, one owner, terminal assertions/raw archive.",
+      "sha256": "0c433c8a24508370b2991a1967aef5efdae8239edea86b45023d711ea02c1ca4",
+      "task": "1221095598383535"
+    },
+    "rootRequest": "Read-only review of original requirements/runners/live ownership; no soak start or runner mutation.",
+    "stressChildren": [
+      "1221095673623390",
+      "1221095976698929"
+    ],
+    "taskRoots": [
+      "1221095503518781",
+      "1221095598383535"
+    ]
+  },
+  "currentNativeSource": {
+    "completedEvidence": "Original full v42 producer, original C ABI observations and full SQL occurrence oracle remain independent completed evidence. Their durations cannot be concatenated into a soak.",
+    "corpus": "v42-20261206004418",
+    "databaseSHA256": "a4a5806e8812049072409442e0a6d9cad97e53036659bdd5ddbbaf02fe3059e9",
+    "existingBenchmark": {
+      "measuredRuns": 5,
+      "path": "rust/src/api/benchmark.rs",
+      "scope": "Per-query latency benchmark, not continuous timed endurance/cancellation/recovery assertions.",
+      "sha256": "ee53c2865eaa906b7c1b0c9883e09a0b1ec396d60d061d9c2252b01665667cf8",
+      "warmups": 2
+    },
+    "nativeLibrarySHA256": "ef980028056fb9f8afef6f52b9909a1027d191f5cbf61a45537ee6c4cadf6979",
+    "repo": "davidpovarsky/otzaria_search_engine",
+    "sha": "d5d59d1269bdf87fb0a6901cf31941726a0c699b",
+    "sourceSearch": "No soak/endurance/--duration/--seconds entry found in inspected complete current Rust source/test scripts and current Maktabah tool/Tests/Scripts paths. This is a bounded source search, not a claim about every remote or archived runner."
+  },
+  "decision": "Do not start a replacement repetition loop or count already completed indexing/query/oracle time as an original 2/8/24-hour soak. Preserve accepted historical component receipts and qualify the missing current native workload and sole execution owner first.",
+  "gatesBeforeStart": [
+    "Recover exact original applicable engine runner/assertions/seed/dataset/terminal ledger; archived engine source is still not freshly available.",
+    "Bind the chosen original consumer and source inputs to exact current d5 native binary, complete v42/index metadata and separate disposable profile; preserve actual assertions, operation distributions and error/cancel/recovery semantics.",
+    "If adapting an original timing/host wrapper, explicitly qualify that new source before calling it a current native soak; never credit old JVM/SQLite or Hanlin scope as current native acceptance.",
+    "Obtain one live execution owner and cross-host/Quality Lab/PRO01 nonduplication allocation; preserve current corrected Zayit producer reservations.",
+    "Retain separate 2h/8h/24h terminal checkpoints, actual dispatched/skipped/failed counts, source/binary/corpus observation, process identities, crash/reopen/recovery evidence and resource samples.",
+    "App/UI/real windows, sanitizers, physical-device and native framework gates remain separately scheduled on the actual supported host."
+  ],
+  "historicalCampaigns": [
+    {
+      "counts24h": {
+        "cycles": 5761,
+        "exactRows": 517926,
+        "pairedReaderTransitions": 23044,
+        "queryGroups": 184352
+      },
+      "inspector": "/mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/inspect-engine-soaks.py --preserve",
+      "lane": "QL-03",
+      "limit": "Original source predates the integrated lifetime fix. Not a native d5 search consumer, current full-v42 product or UI proof. Original local runner root absent.",
+      "root": "/mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/maktabah-storage-reader-0fb34599-r1/campaign-r1",
+      "runtime": "dual-schema synthetic SQLite storage/reader fixture",
+      "source": "0fb345999ded39a2d68e91e348d449bd06b2408c",
+      "terminalSHA256": "2ded0cdebda99d49b4bfcd6288408f8334e6642a329b60c949bf00692d42c9a3"
+    },
+    {
+      "counts24h": {
+        "actualCancellations": 11522,
+        "cycles": 5761,
+        "indexCommits": 5761,
+        "pages": 46088
+      },
+      "lane": "QL-23",
+      "limit": "JVM/Lucene engine and synthetic dataset; not embedded Zayit Rust/Tantivy or native Otzaria d5. Original local runner root absent.",
+      "root": "/mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/zayit-lucene-endurance-1e503013-r1/campaign-r1",
+      "runtime": "Kotlin/JVM Lucene synthetic index campaign",
+      "source": "1e503013039fe96e21b122aa7930a1a5a7d0b1f5",
+      "terminalSHA256": "384236b71f15da697f41ced0349dfc29039b6bd0e25259b7fc37211a11a825b2"
+    }
+  ],
+  "macOriginalSupervisor": {
+    "applicability": "Hanlin-only runtime/store/draft/source identity. Changing bundle/selector/workload would create a new adapted runner requiring qualification, not an unchanged Otzaria campaign.",
+    "bundle": "com.itorah.chavrusachat",
+    "originalMilestonesSeconds": [
+      7200,
+      28800,
+      86400
+    ],
+    "path": "/Users/m1/itorah-quality-lab/runners/campaign-supervisor-20261202.py",
+    "selector": "HanlinDurableCampaignUITests/DurableCampaignTests/testSoakCycle",
+    "sha256": "1937d012bd3c07bb24de09cb037f170455ed80ef2aab966f917629fc24a01e16",
+    "timingContract": "Confirmed action-to-action continuous segments; gaps/restarts break a segment, interrupted segments cannot combine to meet one milestone. Separate terminal checkpoint records.",
+    "udid": "2709CA8C-D112-46DD-8AE4-F5B58867EA8D"
+  },
+  "observationsFile": {
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/qa/docs/hq-qa/20261210-group-b/QL-SOAK-READONLY-OBSERVATIONS.json",
+    "sha256": "0e0b737da3c9b83fa4932679945a61b5d500c962a32a87cce02886cb7efb096d"
+  },
+  "observedUtc": "2026-12-10T18:54:35.333914+00:00",
+  "originalCheckpointComments": [
+    {
+      "comment_gid": "1221125938767243",
+      "created_at": "2026-12-03T10:28:15.265Z",
+      "task_gid": "1221095673623390",
+      "text": "[רוני | QA] [SUBAGENT] · Maktabah/Otzaria · timed QA checkpoints verified\n\nSource 0fb345999ded39a2d68e91e348d449bd06b2408c. The independent raw audit on Dec 3 10:26 UTC verified both elapsed checkpoints and the original live continuation.\n\n2h PASS after 7200.472 s. 1,924 paired transitions, 15,392 queries and 43,346 exact lines. mark-7200.json SHA-256 5659e8bae06f41f146b1f8b8e0e779fda0bd712c23c8bfd06c92a8ce7bc5adb3.\n8h PASS after 28800.727 s. 7,684 paired transitions, 61,472 queries and 172,756 exact lines. mark-28800.json SHA-256 1be39d8d323ba5cde51fbcb2eb0dcde9582919c49978d2a972dafe1e55bcdfd6.\n\nFour replacement processes reopened both hashes with SQLite quick checks and zero FK violations. This is the dual-schema reader fixture. f67 fix integration/native application acceptance remain separate. Full 24h result pending, earliest Dec 3 22:39:25 UTC.\n\nQA owner /root/qa_engine. Evidence /mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/maktabah-storage-reader-0fb34599-r1/campaign-r1. Verify via python3 /mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/inspect-engine-soaks.py --preserve under the existing run owner. Continue the active campaign by its current PIDs and receipts, preserving the synthetic fixtures and evidence."
+    },
+    {
+      "comment_gid": "1221151091730425",
+      "created_at": "2026-12-03T22:41:29.428Z",
+      "task_gid": "1221095673623390",
+      "text": "PASS בבדיקת 24 שעות על 0fb345999ded39a2d68e91e348d449bd06b2408c. בדיקת SQLite עברה 24 שעות ב־0fb34599. אומתו 23,044 מעברים בין קוראים, 184,352 קבוצות שאילתות ו־517,926 שורות ב־5,761 מחזורים ללא כשל. תיקון SQLite שנבדק בענף השילוב e40b56b7 עדיין דורש אימות שילוב ב־dev ובממשק הקריאה. אומתו רציפות מול נקודות השעתיים ושמונה השעות וחתימת קובץ הסיום. ראיות בשרת הפיתוח /mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/checkpoints/engine/accepted-24h-4.json SHA256 2ded0cdebda99d49b4bfcd6288408f8334e6642a329b60c949bf00692d42c9a3"
+    },
+    {
+      "comment_gid": "1221125954508209",
+      "created_at": "2026-12-03T10:28:53.975Z",
+      "task_gid": "1221095976698929",
+      "text": "[רוני | QA] [SUBAGENT] · Zayit · timed QA checkpoints verified\n\nSource 1e503013039fe96e21b122aa7930a1a5a7d0b1f5. The independent raw audit on Dec 3 10:26 UTC verified both elapsed checkpoints and the original live continuation.\n\n2h PASS after 7214.612 s. 481 Lucene commits, 962 actual cancellations and 3,848 pages. mark-7200.json SHA-256 b1fb5b57a466bb515f98d8fd3093c48864b318714b420d9756132bfc91f35fb4.\n8h PASS after 28812.120 s. 1,921 commits, 3,842 old snapshots, 3,842 new snapshots, 3,842 actual cancellations and 15,368 pages. mark-28800.json SHA-256 2f37272eab5042a2e5c41299f65d8866626326a4a699dfff91231dca1f881858.\n\nThree new JVMs reopened matching Lucene segment digests and validated the expected generation. Full app/installer gates remain separate. Full 24h result pending, earliest Dec 3 22:45:05 UTC.\n\nQA owner /root/qa_engine. Evidence /mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/zayit-lucene-endurance-1e503013-r1/campaign-r1. Verify via python3 /mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/inspect-engine-soaks.py --preserve under the existing run owner. Continue the active campaign by its current PIDs and receipts, preserving the synthetic fixtures and evidence."
+    },
+    {
+      "comment_gid": "1221151093004994",
+      "created_at": "2026-12-03T22:46:54.065Z",
+      "task_gid": "1221095976698929",
+      "text": "PASS בבדיקת 24 שעות על 1e503013039fe96e21b122aa7930a1a5a7d0b1f5. לאחר 86 בדיקות Kotlin, ‏5,000 שאילתות חיפוש ו־10 בדיקות Rust, בדיקת האינדקס עברה 24 שעות. אומתו 5,761 עדכונים, 11,522 ביטולים ו־46,088 דפי תוצאות ללא כשל. ממשק הקריאה והיישומים המארחים עדיין פתוחים. אומתו רציפות מול נקודות השעתיים ושמונה השעות וחתימת קובץ הסיום. ראיות בשרת הפיתוח /mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/checkpoints/engine/accepted-24h-5.json SHA256 384236b71f15da697f41ced0349dfc29039b6bd0e25259b7fc37211a11a825b2"
+    },
+    {
+      "comment_gid": "1221150846274718",
+      "created_at": "2026-12-03T22:41:32.126Z",
+      "task_gid": "1221095503518781",
+      "text": "PASS בבדיקת 24 שעות על 0fb345999ded39a2d68e91e348d449bd06b2408c. בדיקת SQLite עברה 24 שעות ב־0fb34599. אומתו 23,044 מעברים בין קוראים, 184,352 קבוצות שאילתות ו־517,926 שורות ב־5,761 מחזורים ללא כשל. תיקון SQLite שנבדק בענף השילוב e40b56b7 עדיין דורש אימות שילוב ב־dev ובממשק הקריאה. אומתו רציפות מול נקודות השעתיים ושמונה השעות וחתימת קובץ הסיום. ראיות בשרת הפיתוח /mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/checkpoints/engine/accepted-24h-4.json SHA256 2ded0cdebda99d49b4bfcd6288408f8334e6642a329b60c949bf00692d42c9a3"
+    },
+    {
+      "comment_gid": "1221151093013975",
+      "created_at": "2026-12-03T22:46:58.338Z",
+      "task_gid": "1221095598383535",
+      "text": "PASS בבדיקת 24 שעות על 1e503013039fe96e21b122aa7930a1a5a7d0b1f5. לאחר 86 בדיקות Kotlin, ‏5,000 שאילתות חיפוש ו־10 בדיקות Rust, בדיקת האינדקס עברה 24 שעות. אומתו 5,761 עדכונים, 11,522 ביטולים ו־46,088 דפי תוצאות ללא כשל. ממשק הקריאה והיישומים המארחים עדיין פתוחים. אומתו רציפות מול נקודות השעתיים ושמונה השעות וחתימת קובץ הסיום. ראיות בשרת הפיתוח /mnt/development/projects/itorah-quality-lab-runs/conv-0d48488488a7441f8294a511fec3448d/checkpoints/engine/accepted-24h-5.json SHA256 384236b71f15da697f41ced0349dfc29039b6bd0e25259b7fc37211a11a825b2"
+    }
+  ],
+  "otherRetainedNativeRunner": {
+    "corpus": "full-v40",
+    "fixture": "Tests/HQ/reader/FullSourceReaderStress.swift",
+    "fixtureSHA256": "755ed37be255ee9dc844b945c8dd07cc12defe9ba0d74c9ecf495b3e75de766a",
+    "originalDurationSeconds": 24.57,
+    "originalJob": "job_bcd88541dba6",
+    "path": "tools/hq-full-source-reader-native.py",
+    "scope": "Original reader component stress: shared/independent reads, caches/generation, actual active/waiting cancellation; 121 complete outputs. No new run; cannot substitute for a timed current-v42 soak.",
+    "sha256": "bf94aa967570466b098978bb6247d2b03154d01b7ba14de1c4d9cc3a75604b6e",
+    "source": "bc106ebfed763bcb28a5b2c57456c116d7929754"
+  },
+  "ownership": {
+    "currentAppleCoordinator": "PRO-01 conv-6cae84ff6ff94bfd8beb300f7ea36486; source08 preparation currently reported, full native/release allocation owned separately.",
+    "currentNativeSoakExecutionOwner": "NOT_ESTABLISHED; root must coordinate a single explicit owner before admission.",
+    "gcpObservedMatchingEngineSoaks": 0,
+    "historicalOwner": "/root/qa_engine within conv-0d48488488a7441f8294a511fec3448d",
+    "lastQualityLabReporter": "chat-1a46d6db84514a8797e8b81a33a05368 / agent-fd7d5696092f4432b70a11c33cd7cb93",
+    "lastReporterObservation": "Original Quality Lab heartbeat is approximately6.8days old; stale working text is not an active lease.",
+    "limitation": "Read-only GCP and Mac1 process/name/heartbeat observations only. No universal no-owner claim, no lease takeover; other hosts and live external owners require coordinator confirmation.",
+    "mac1ObservedMatchingEngineSoaks": 0,
+    "mac1SimlockDaemon": {
+      "pid": 87204,
+      "scope": "Existing lab infrastructure only; not proof of a running engine soak or permission to claim its simulator."
+    },
+    "oldExclusiveLock": {
+      "freshPidPresent": false,
+      "lsofHolderObserved": false,
+      "pid": 65570,
+      "recordedWall": "2026-12-03T23:38:06.910445+00:00",
+      "removedOrReclaimed": false,
+      "run": "hanlin-asan-v32-r6"
+    }
+  },
+  "requirementsFromPreviouslyRecoveredTaskBodies": [
+    {
+      "existing": "5500 original core lifetime outcomes and15000 sustained reads are distinct from UI monkey events. Historical24h old0fb34599 accepted with source limitations; raw restore pending.",
+      "gid": "1221095673623390",
+      "lane": "QL-03-STRESS",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "PRO-01 coordinates one current-product stress owner after source/corpus join; preserve accepted unaffected cohorts. No duplicate old soak.",
+      "original": [
+        "At least 5000 actual seeded UI events where applicable; separately count dispatched/skipped/failed events.",
+        "Hundreds of lifecycle/restart/orientation cycles; crash during save, fault/reconnect recovery and before/after checksums.",
+        "Separate terminal2h/8h/24h receipts; ASan/TSan/UBSan separately with exact supported platform/toolchain."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "2/3/4SQLite handles passed original reads; handles are not OS windows.",
+      "gid": "1221095715386985",
+      "lane": "QL-03-PARALLEL",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Run real scene scenarios in same admitted native campaign, cross-referencing existing matching receipts.",
+      "original": [
+        "Actual2/3/4 OS scenes with distinct scene IDs or independent measured geometry and per-scene state.",
+        "Resize,cancel,close during work,save/reopen,conflict resolution; relevant shared corpora/AppGroups."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Original GCP core p50/p95/RSS describes synthetic core workloads only.",
+      "gid": "1221095420633853",
+      "lane": "QL-03-PERF",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Profile original app/current full corpus; physical metrics remain independently PENDING.",
+      "original": [
+        "Cold/warm screen readiness, typing/gesture/scroll latency; CPU/GPU/RSS/allocations/leaks/hitches.",
+        "Storage/index/network/cumulative large-data usage with raw traces/TOC/exports/xcresult and contention metadata."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Historical1e50301324h:5761updates,11522cancellations,46088pages; raw path absent. JVM component5000queries is not native consumer soak.",
+      "gid": "1221095976698929",
+      "lane": "QL-23-STRESS",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Recover original raw archive and retain historic scope; allocate only missing current-native cases through PRO-01.",
+      "original": [
+        "Seeded graduated engine load, lifecycle/recovery and2h/8h/24h terminal checkpoints.",
+        "Record actual selected/dispatched/skipped operations,source/binary/checksums and supported sanitizers."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Original4caller lanes share one JVM engine instance; not four independent processes or native windows.",
+      "gid": "1221096062949204",
+      "lane": "QL-23-PARALLEL",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Native engine/process/store and actual OS scene coverage at exact current source/corpus.",
+      "original": [
+        "Real independent clients/processes/shared-store races; actual2/3/4OSscenes for product.",
+        "Resize,cancel,close during work,save/reopen,conflict resolution with per-client identity."
+      ],
+      "status": "OPEN"
+    },
+    {
+      "existing": "Original compilation229.270s and index creation12.686s are different measurements; no current full-native benchmark.",
+      "gid": "1221095987595250",
+      "lane": "QL-23-PERF",
+      "native_execution_owner": "PRO-01 coordinated original native lane",
+      "next": "Profile actual original native engines over current corpus with raw trace and source/index bindings.",
+      "original": [
+        "Index/search latency,CPU/RSS/allocations/leaks,large datasets and cumulative use.",
+        "Actual Kotlin/JVM profiling and native consumer metrics where applicable; comparable environment required."
+      ],
+      "status": "OPEN"
+    }
+  ],
+  "schema": "otz.qa.current-native-soak-admission/1",
+  "status": "NOT_ADMITTED_NO_SOURCE_QUALIFIED_CURRENT_NATIVE_TIMED_RUNNER_ESTABLISHED"
+}

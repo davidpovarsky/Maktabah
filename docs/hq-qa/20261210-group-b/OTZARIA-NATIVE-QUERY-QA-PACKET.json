@@ -1,0 +1,16 @@
+{
+  "schema": "otzaria.qa.closed-native-source-witnesses-receipt/1",
+  "status": "CLOSED_LOCAL_PACKET_REVIEWED_ENCRYPTED_CUSTODY_PENDING",
+  "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/qa-otzaria-native-query-closed01/otzaria-v42-native-query-qa-witnesses.tar.gz",
+  "bytes": 297548,
+  "sha256": "201e94bc579375b1b3155232305ed26c1d90a5183821e64f6c7d55e40c548b26",
+  "payloads": 16,
+  "inventory": {
+    "bytes": 3501,
+    "sha256": "6f1ec9d2574efd659c5816e101efe68454e523945e6c4059cd0b55c6f40ec7cf"
+  },
+  "allPayloadSizesHashesModesReadback": true,
+  "fullSourceTextIsPrivatePacketOnly": true,
+  "originalNativeQueryJob": "job_991a32e66bf1",
+  "engineReexecuted": false
+}
