@@ -1,0 +1,208 @@
+{
+  "AppleOnlyModes": "annotations/history excluded by original os(iOS) conditional on Linux; no Apple mode/scene/UI claim",
+  "acceptedSuiteReplays": 0,
+  "boundary": "14 whole original production files (12 unchanged compilation units and two exact reversible singleton-constructor seams), complete original iOS session/book/repair/rollback/coordinator data, eight verbatim original navigation methods plus complete ReaderTab/activeTab declarations, and the original text-normalization helper. Provider catalog/transport, UIKit/ReaderViewModel state and global iOS persistence output are explicit receivers. Backend adapter snapshot files and UserDefaults are real and newly isolated. No real user data, full navigation manager, UI observer, rendered scene, Apple platform or full app acceptance.",
+  "changedProductionInputs": [
+    "Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift",
+    "Source/UI/iOS/Managers/iOSNavigationManager.swift"
+  ],
+  "dynamicIdentityControls": [
+    {
+      "check": {
+        "actual": "[ObjectIdentifier(0x00005a20e17db270), ObjectIdentifier(0x00005a20e17db560)]",
+        "expected": "[ObjectIdentifier(0x00005a20e17db270), ObjectIdentifier(0x00005a20e17db560)]",
+        "name": "failure.same-view-models",
+        "passed": true
+      },
+      "meaning": "same two original object identities within this runtime; cross-process addresses need not match",
+      "scenario": "late-resolve",
+      "variant": "baseline01"
+    },
+    {
+      "check": {
+        "actual": "[ObjectIdentifier(0x000064ef937012e0), ObjectIdentifier(0x000064ef937015d0)]",
+        "expected": "[ObjectIdentifier(0x000064ef937012e0), ObjectIdentifier(0x000064ef937015d0)]",
+        "name": "failure.same-view-models",
+        "passed": true
+      },
+      "meaning": "same two original object identities within this runtime; cross-process addresses need not match",
+      "scenario": "participant-failure",
+      "variant": "baseline01"
+    },
+    {
+      "check": {
+        "actual": "[ObjectIdentifier(0x000062cdba270520), ObjectIdentifier(0x000062cdba270810)]",
+        "expected": "[ObjectIdentifier(0x000062cdba270520), ObjectIdentifier(0x000062cdba270810)]",
+        "name": "failure.same-view-models",
+        "passed": true
+      },
+      "meaning": "same two original object identities within this runtime; cross-process addresses need not match",
+      "scenario": "third-participant-failure",
+      "variant": "baseline01"
+    },
+    {
+      "check": {
+        "actual": "[ObjectIdentifier(0x00005ab387bc44c0), ObjectIdentifier(0x00005ab387bc47b0)]",
+        "expected": "[ObjectIdentifier(0x00005ab387bc44c0), ObjectIdentifier(0x00005ab387bc47b0)]",
+        "name": "failure.same-view-models",
+        "passed": true
+      },
+      "meaning": "same two original object identities within this runtime; cross-process addresses need not match",
+      "scenario": "cancelled",
+      "variant": "baseline01"
+    },
+    {
+      "check": {
+        "actual": "[ObjectIdentifier(0x0000633c86aca2c0), ObjectIdentifier(0x0000633c86aca5b0)]",
+        "expected": "[ObjectIdentifier(0x0000633c86aca2c0), ObjectIdentifier(0x0000633c86aca5b0)]",
+        "name": "failure.same-view-models",
+        "passed": true
+      },
+      "meaning": "same two original object identities within this runtime; cross-process addresses need not match",
+      "scenario": "flush-rollback",
+      "variant": "baseline01"
+    },
+    {
+      "check": {
+        "actual": "[ObjectIdentifier(0x00005f0f114bc250), ObjectIdentifier(0x00005f0f114bc540)]",
+        "expected": "[ObjectIdentifier(0x00005f0f114bc250), ObjectIdentifier(0x00005f0f114bc540)]",
+        "name": "failure.same-view-models",
+        "passed": true
+      },
+      "meaning": "same two original object identities within this runtime; cross-process addresses need not match",
+      "scenario": "late-resolve",
+      "variant": "candidate01"
+    },
+    {
+      "check": {
+        "actual": "[ObjectIdentifier(0x00005977b87631e0), ObjectIdentifier(0x00005977b87634d0)]",
+        "expected": "[ObjectIdentifier(0x00005977b87631e0), ObjectIdentifier(0x00005977b87634d0)]",
+        "name": "failure.same-view-models",
+        "passed": true
+      },
+      "meaning": "same two original object identities within this runtime; cross-process addresses need not match",
+      "scenario": "participant-failure",
+      "variant": "candidate01"
+    },
+    {
+      "check": {
+        "actual": "[ObjectIdentifier(0x00006358c27e43f0), ObjectIdentifier(0x00006358c27e46e0)]",
+        "expected": "[ObjectIdentifier(0x00006358c27e43f0), ObjectIdentifier(0x00006358c27e46e0)]",
+        "name": "failure.same-view-models",
+        "passed": true
+      },
+      "meaning": "same two original object identities within this runtime; cross-process addresses need not match",
+      "scenario": "third-participant-failure",
+      "variant": "candidate01"
+    },
+    {
+      "check": {
+        "actual": "[ObjectIdentifier(0x000058b14421d3d0), ObjectIdentifier(0x000058b14421d6c0)]",
+        "expected": "[ObjectIdentifier(0x000058b14421d3d0), ObjectIdentifier(0x000058b14421d6c0)]",
+        "name": "failure.same-view-models",
+        "passed": true
+      },
+      "meaning": "same two original object identities within this runtime; cross-process addresses need not match",
+      "scenario": "cancelled",
+      "variant": "candidate01"
+    },
+    {
+      "check": {
+        "actual": "[ObjectIdentifier(0x00005c5d3426e330), ObjectIdentifier(0x00005c5d3426e620)]",
+        "expected": "[ObjectIdentifier(0x00005c5d3426e330), ObjectIdentifier(0x00005c5d3426e620)]",
+        "name": "failure.same-view-models",
+        "passed": true
+      },
+      "meaning": "same two original object identities within this runtime; cross-process addresses need not match",
+      "scenario": "flush-rollback",
+      "variant": "candidate01"
+    }
+  ],
+  "dynamicIdentityExpectedChecksPerRun": 5,
+  "expectedDefinitionSHA256": "701456ed1b51d13fe3407158a53da3c24bdad3ba17544696a5a29639548edd17",
+  "frozenExpectedCheckDefinitionsEqual": true,
+  "literalExpectedChecksEqual": 378,
+  "newComponentExecutions": {
+    "compilations": 2,
+    "scenarioProcesses": 28
+  },
+  "originalNavigationMethodCount": 8,
+  "preservedVerificationFailure": "VERIFICATION-ATTEMPT-01.json records the invalid cross-process-address-equality assumption. Tests were unchanged and were not rerun.",
+  "schema": "otz.backend-session-selection-original-component/1",
+  "sourceBase": "e74e734f08ef5f8bb83acbf69c2c8afafbfe4035",
+  "sourceInputCount": 16,
+  "status": "PASS_FOCUSED_LINUX_ORIGINAL_COMPONENT",
+  "task": "1219848601160933",
+  "unchangedInputs": 14,
+  "variants": {
+    "baseline01": {
+      "allCompiledWholeUnitsJoined": true,
+      "allOriginalSourcesJoined": true,
+      "binarySHA256": "1267109629de809f62497503bebdbb227783d5c5a4f95192ee49e724708b6285",
+      "counts": {
+        "assertionCount": 383,
+        "compileReturncode": 0,
+        "failed": 41,
+        "passed": 342,
+        "runtimeReturncodes": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scenarioCount": 14
+      },
+      "inputsSHA256": "158538cd3ee8174e106f70e04e7d19f604c5e4aefe31d2dc7e7d4b84237a593b",
+      "ownedGroupsDrained": true,
+      "rawCaseStdoutResultReturncodeJoins": true,
+      "resultSHA256": "2ca9a21aeb8d68f38b4215f549326131a09faeb164ed60b3ab2ac00416478c22",
+      "sourceHead": "2e931ca25c438ec7459600383f8d00d23fcc8852",
+      "verbatimNavigationReconstruction": true
+    },
+    "candidate01": {
+      "allCompiledWholeUnitsJoined": true,
+      "allOriginalSourcesJoined": true,
+      "binarySHA256": "4fcb9b51861db6c39d47653d713981705297f3d9d7cb9d2c340b201f9b9993f8",
+      "counts": {
+        "assertionCount": 383,
+        "compileReturncode": 0,
+        "failed": 0,
+        "passed": 383,
+        "runtimeReturncodes": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "scenarioCount": 14
+      },
+      "inputsSHA256": "b40dcf77470c6dd79403180ed94cd47564aa91ce9d4b55c2e88c9ef55baefecd",
+      "ownedGroupsDrained": true,
+      "rawCaseStdoutResultReturncodeJoins": true,
+      "resultSHA256": "248bebe81a37e5ebf9d661a10ab713f91b9ac74d9eadbfb3b3d6e7db1215127d",
+      "sourceHead": "e90a2b97053eb0c92e825f3341450148c28b5950",
+      "verbatimNavigationReconstruction": true
+    }
+  },
+  "wholeCompiledProductionFiles": 14
+}
