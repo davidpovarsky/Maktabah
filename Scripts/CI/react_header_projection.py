@@ -109,9 +109,12 @@ def projection(root, receipt_path, receipt_sha256, products_include, output, *, 
     xcconfig = output / "ReactHeaderProjection.xcconfig"
     abi = " -DREACT_NATIVE_PRODUCTION=1" if release_abi else ""
     swift_abi = " -Xcc -DREACT_NATIVE_PRODUCTION=1" if release_abi else ""
+    # Clang explicit scans can prune a VFS overlay after resolving physical
+    # header identity. Search the authenticated canonical headers first so the
+    # emitted PCM command resolves the same originals even after that pruning.
     config_text = ('OTHER_CFLAGS = $(inherited) -ivfsoverlay "'+str(overlay)+'"'+abi+'\n'
                    'OTHER_CPLUSPLUSFLAGS = $(inherited) -ivfsoverlay "'+str(overlay)+'"'+abi+'\n'
-                   'OTHER_SWIFT_FLAGS = $(inherited) -Xcc -ivfsoverlay -Xcc "'+str(overlay)+'"'+swift_abi+'\n')
+                   'OTHER_SWIFT_FLAGS = -Xcc -I"'+str(canonical)+'" $(inherited) -Xcc -ivfsoverlay -Xcc "'+str(overlay)+'"'+swift_abi+'\n')
     # Preserve the native toolchain's module scheduling. The ordinary-mode
     # experiment failed on the original C++ interop ExpoWidgetsHost target;
     # fresh explicit target probes succeeded without changing SDK bytes.
