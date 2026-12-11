@@ -1,13 +1,13 @@
 {
-  "application_source_sha": "8a6813be46d3b1c1ce3be1b09d3ae4728c1443ee",
+  "application_source_sha": "2cec1bf2cf9e54bf69222258812a09e6a5a50c26",
   "application_trees": {
     "Maktabah-iOSUITests": "824125e27fd4ca21c98ab00105b67331b87e27e6",
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-    "Source": "805e1ef60c877c34de4d67115591870be286dd42",
+    "Source": "42eebbab008e59cd3e2671930f2291b5bcbf80ba",
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "complete_product_delta_count": 657,
-  "manifest_sha256": "c10140687b9335472ca8f1d7e830b4b49d9a01261a4641960a8dd083d445afe1",
+  "manifest_sha256": "73d618394af8b60d063bed933b9e58faaec0364e267c7a37fc83c15414567911",
   "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
   "native_ui_executed": 0,
   "phase": "R6",
@@ -16,28 +16,27 @@
       "added_provenance_inputs": [],
       "bytes": 61168,
       "execution_input_count": 270,
-      "sha256": "d7001a7fd57924c85413b45cd747e8a39d749015f1947783053a79bfa6137cd7"
+      "sha256": "5520b5dcc31d2e424cc933072806deac44f34133bd3e9c49e88f94eb07041d43"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
       "bytes": 65614,
       "execution_input_count": 292,
-      "sha256": "a8524b1f5507ae4dad4e0d15f0e863ea1de0878a48de24cc1e298570d6762ae2"
+      "sha256": "0211e201304ee1ad574204aad9644b69e21eb9cbc77ef6b9f6582b1c5b141ad9"
     }
   },
   "review": {
-    "application_source_sha": "8a6813be46d3b1c1ce3be1b09d3ae4728c1443ee",
+    "application_source_sha": "2cec1bf2cf9e54bf69222258812a09e6a5a50c26",
     "application_trees": {
       "Maktabah-iOSUITests": "824125e27fd4ca21c98ab00105b67331b87e27e6",
       "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-      "Source": "805e1ef60c877c34de4d67115591870be286dd42",
+      "Source": "42eebbab008e59cd3e2671930f2291b5bcbf80ba",
       "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
     },
     "build_input_updates": {},
     "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
     "new_components": {
-      "pro02_reviewed_reader_label": "8a6813be46d3b1c1ce3be1b09d3ae4728c1443ee",
-      "pro02_reviewed_source_wave2": "0cb4df3279140cda95a4b22e4f06c7c502917833"
+      "ios_compiler_compatibility": "2cec1bf2cf9e54bf69222258812a09e6a5a50c26"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -91,7 +90,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "a2eede1122f03ac69480952433ee9bc89a157ace99a91b9c6cc1ee627ff0d93d",
+    "previous_manifest_sha256": "c10140687b9335472ca8f1d7e830b4b49d9a01261a4641960a8dd083d445afe1",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -290,422 +289,88 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "The frozen integration 8a6813be adopts the exact 20-path PRO-02 source handoff and the independently reviewed reader navigation label fix. All 21 changed product-root blobs match their reviewed component objects. The Xcode project, Vendor tree, existing app native tests, runtime and release predicates remain byte-identical. The real application tests and TestFlight acceptance are pending.",
+    "project_review_scope": "Four source-level corrections address observed Xcode 27.2 simulator compilation failures after integrating 8a6813be. The native marker roles keep their lifecycle behavior, Hanlin uses its existing ChatCore type, and the search filter passes the existing category stamp to its superclass. Runtime and TestFlight acceptance are pending.",
     "reviewed_native_test_delta": [],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 19150,
+          "bytes": 50669,
           "kind": "blob",
           "mode": "100644",
-          "object": "dede7bb320d63652a6699de2647fcb543b3a19ba",
-          "sha256": "267e98586b917eba6f07c771e912abf3b54fd21006b2a3300bedf2b45a456738"
+          "object": "654c746f666f02b56cf80fa88c044adfb375060d",
+          "sha256": "8ff7791b2e2829c0359708321f4eb962bc9b1cf2fe88140f733c69f91d99ae4b"
         },
         "before": {
-          "bytes": 18828,
+          "bytes": 50647,
           "kind": "blob",
           "mode": "100644",
-          "object": "36f81e79ff3712c452d702244e92b9b3e2327523",
-          "sha256": "67cd2b7a0ecf0f3a25a0ada658e00b05cda9a7c7d31be0acdfac65626ecd3dc0"
+          "object": "988f32f9ccb7af28c980a85fd2828d488ac9062b",
+          "sha256": "caa413d232fafeacb61e5ca24906ff0f7603b2929b9ee680e0936fc1ed279dbb"
         },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/ChavrusaText/Navigation/BackendNavigationAdapter.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
+        "component": "ios_compiler_compatibility",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+        "reason": "Minimal correction for an observed compiler error in the original Xcode 27.2 simulator build."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 5271,
+          "bytes": 66861,
           "kind": "blob",
           "mode": "100644",
-          "object": "7c7a4cd9c0fea266fb6ca70027abb147bde46fdb",
-          "sha256": "0bf41c0be2efa1ce96defa32e21d7941661bd2d1d6f795c81216b91740adb86f"
+          "object": "bb6aab67c221fd36bf83d566cfb2a1f4bf33dd5d",
+          "sha256": "fe876b7d51ecfa441c612c9b21b120767f4bdb8d4f5c47e43193d472a63a69d0"
         },
         "before": {
-          "bytes": 5029,
+          "bytes": 66811,
           "kind": "blob",
           "mode": "100644",
-          "object": "5a0cd0ee4eaf48256d5150aee0516805e5741a2c",
-          "sha256": "7b03ca345a7527bdb8a32604136a8f88fdbe7fcc82d503557122ea527551c640"
+          "object": "8b24974eb9b51f2df935ab51ff8db33576948acc",
+          "sha256": "e718da5aef04543036e150278154b854611a75845514286beea5c91113be7c54"
         },
-        "component": "pro02_reviewed_reader_label",
-        "path": "Source/ChavrusaText/Navigation/ReaderNavigationDisplayPolicy.swift",
-        "reason": "Retains reader title identity across backend generations and suppresses queries while resources are replaced. Reuses the exact independently reviewed file and 25 passing focused component controls."
+        "component": "ios_compiler_compatibility",
+        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeInspectorSelection.swift",
+        "reason": "Minimal correction for an observed compiler error in the original Xcode 27.2 simulator build."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 3752,
+          "bytes": 11443,
           "kind": "blob",
           "mode": "100644",
-          "object": "8a7271516e6121110798609e635c27342a193516",
-          "sha256": "64d27d83e8ccd0b52a49489c141b7b25c5260910e2040132ffa5dd9c514cc6ff"
+          "object": "b363ce90b5885705ce7330e7ad023b3ee877ce38",
+          "sha256": "53d009f27182baa79e62f4d8ced30ee827dfa4686db9038400f119a245812567"
         },
         "before": {
-          "bytes": 3537,
+          "bytes": 11410,
           "kind": "blob",
           "mode": "100644",
-          "object": "2fc7554d7bacf3df97e566f45ec32cf597a2362d",
-          "sha256": "9e46465ad6490329db3704e0c33ffb12c3a420bc087f770051d067dd00515dd3"
+          "object": "43c4215bb92640926f2753c5e23cd9eb382f7327",
+          "sha256": "426148a7d9ea9338dc99aa398bcda1f3ec37da279746e118bfd0257ef888b9da"
         },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/ChavrusaText/Search/UI/GlobalSearchHistoryContent.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
+        "component": "ios_compiler_compatibility",
+        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSavedResultsViews.swift",
+        "reason": "Minimal correction for an observed compiler error in the original Xcode 27.2 simulator build."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 26413,
+          "bytes": 15053,
           "kind": "blob",
           "mode": "100644",
-          "object": "2771267c05ba4ee93b7384c9b9bb5488fb0a1cd4",
-          "sha256": "6c1bd51e7dda66e7a611f4fddfe49033e509941dae733eec943c105e8b1b4c1a"
+          "object": "92d275c7c4c0dcdbce18e17f0c3cc1e16b128d15",
+          "sha256": "ab5dbf332a3104a4948c45904e861e536505eb938dec56feabb1b44f92092a8f"
         },
         "before": {
-          "bytes": 24755,
+          "bytes": 14928,
           "kind": "blob",
           "mode": "100644",
-          "object": "076c7b559c5ff2ea6eec88ab76b1802a26d9f5a3",
-          "sha256": "d153cd9b3438710d779d81a54e77a7a6faa1b9a9d1b1764cbb321de15982056d"
+          "object": "2c50511983cfc4661f18c1575b5221e4a00f4f84",
+          "sha256": "58f7b72a83212b8a5baa922f9012fcdba044586ae767078d7647d2c32cda5b9a"
         },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+Import.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 5676,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "37344a0f625a95eae8bae8b8f4c35e8493b997b4",
-          "sha256": "f8bd3180771a7945a8367ffb91298f82317255cb5021f034906ca970ae3a9c16"
-        },
-        "before": {
-          "bytes": 6924,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "7727f5dc3248ac315f083c3dfe4c884839e650b7",
-          "sha256": "eead3a4cd92c8500160db51cfbf27871973c30ebe062ac5a6fbac2c4c02d8482"
-        },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/Features/Library/Database/Updater/BookUpdateMgr+SQLite.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 14416,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "b5d41aa50a651db454a9f380d500d7d99a1ca8c4",
-          "sha256": "8b4ca91dbf25503dcbef48b33ebf51c2b2e12983c3edcf09ede651c39b0a6884"
-        },
-        "before": {
-          "bytes": 14055,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "0c8653f393e249350ad4908b1626a2b20a14ae37",
-          "sha256": "45f2a9968b2d9ef5aafaf04d38afa84de780ad0787f4551c3cf58ae1397417fd"
-        },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/Features/Search/iOS/SearchModeView.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 10745,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "c01ac6cc757766ae1cf9a8b1f2304307f17ff1c7",
-          "sha256": "2438664fe87a6838162cef56e519ea5480461ac35151d4dde0850deb46c7b679"
-        },
-        "before": {
-          "bytes": 9689,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e86216d4dd44eb9029eb0bc6961c9ae3e284840f",
-          "sha256": "31e5179bc45ddfd4fd329885485b89629f16c92a52366a2fea617dc51eb5e354"
-        },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/LibraryBackend/StudyLayout/LibraryStudyLayoutControls.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 432947,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "7e477eec071bc059ab3a8bdf09202708af7575e5",
-          "sha256": "4e3b7b95a1578251b385b65bcc73a31eaf280cbab3bf5391b0bd85e717b73e4d"
-        },
-        "before": {
-          "bytes": 429774,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3c1da6042c181c286e80c660ccedcaab1211aaf3",
-          "sha256": "c2d60447237306440274314406c9299af5ff7ce7754f182804169d2ea3e42853"
-        },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/Localizable.xcstrings",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 71468,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f6d2ce7116721193e7f29096e0ea30dc6ac7c36a",
-          "sha256": "2e4d238ac73508a80b5bd50b053037649382507ec75ae6393f43defba8688fbb"
-        },
-        "before": {
-          "bytes": 69886,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "930d6ce0bdf173c5cb45f7a2dc9181b65114d9b1",
-          "sha256": "5632d02534353de1ac81202b08964ab1fa57b50bc939274d4777d74a03baadca"
-        },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 12099,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "b3f37b60ea2688c0c5d88c81a5eda0b84dfecf6a",
-          "sha256": "1c6bfc7b8e09404b126c42c3706bfef63543f7c168b7b8e0f3abb55e27bfafaf"
-        },
-        "before": {
-          "bytes": 12045,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "8895c83f51c043fc59d801525647e978baff3ccb",
-          "sha256": "8a01cf3b0de87b51d81c82f549c18bb0d1ed1e7243e1ef0a6a311bc9b8ac5f2d"
-        },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 2440,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "101e68f6bda00b50355d31e245fde519f40c9fbf",
-          "sha256": "3e2ed2a88f00434f42980365300fbfdfe5f9d03eba22b45827ea422e95e9cd64"
-        },
-        "before": {
-          "bytes": 1862,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "1b76ccb211d7e5e5e01dfb1c16ccb3ffa757392d",
-          "sha256": "8dc4c515b8848b014e1e8c79d2ac5d6dc019591ba305b65459fb26f9fc9a557b"
-        },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 84139,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "8f2ad970d4bcc624f560e0da6feb4a6f94d36a3e",
-          "sha256": "1b05ac72fef59d3d5bbea437af65fe3652c11df50402ed45e5d3d5feb153ebf9"
-        },
-        "before": {
-          "bytes": 81558,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "5a36f730c27ee8615b58b646423c3127b9d71bab",
-          "sha256": "b54733ce70e28e9326d7e5073a04c8830c47bb4ed100a73aa72565bc2dccdaaf"
-        },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 2129,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "c404735ffbdb735fd3182b9bd8ed9c8979054964",
-          "sha256": "260bc2c3449a6a1a84be711a2d6a47e0219948da9c11818be26822bcfa0ae1db"
-        },
-        "before": {
-          "bytes": 2110,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3e117dab91a96fdfffd4836797f4e291ba922092",
-          "sha256": "eeddfc6f63093138bd7ad537cd1b20fe15d2d8efc6319ec9bb07452de191ac37"
-        },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 28298,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "550a459c6d889e2c67e51abdafe774d5ef8995c2",
-          "sha256": "16a217cea545fe658ad3c7fb4feaa66ed95e219aac8d49848e6089791f970fde"
-        },
-        "before": {
-          "bytes": 28048,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ae41a3d0ab4489ed70838f6c802918b3f034cb82",
-          "sha256": "3a81482b17d635a68525f62ef420ae59990372691a32b26e8e8b461ee80fb4ef"
-        },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 9826,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ba46142dd4fbb92f3c3b992289577e20f4e411e3",
-          "sha256": "d24c68de5e2ee1e2733a6b83914ed4d3cf84a9f1fd96035b5d266c73394a8765"
-        },
-        "before": {
-          "bytes": 9807,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "d7216dfd1e03b52c6b177aaa0a8fe538d8cbc536",
-          "sha256": "6652f126c99367dd477c2d86d1e0d8d64368d343c32a42daa54a44c0822c0f6e"
-        },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Contracts/WireSecurityTests.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 6246,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "9ac8cf5e759ef0621545c226ec588f4ce2d3e400",
-          "sha256": "e5b87431294e9a2624b5c60ddd70df1aee7ced77f349fbe48d0487ec7ba7f4ae"
-        },
-        "before": null,
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageCancellationTests.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 32394,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3b2e521fea2d5e5a43f419acfb4d37b27fe59e79",
-          "sha256": "cd3be925df22046428673b53b2782d4d0f9797a9865231cb6eeaebe9be142523"
-        },
-        "before": {
-          "bytes": 28159,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "6b2d0096daa471ab3912a0b80a470fb886d14b25",
-          "sha256": "3d6b0bfd026fe77110476df60096ef8a98970757b7a68efff26e20b3bf4d4114"
-        },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 31983,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "725bcb41a746259f62518f415d07ae2f815b933b",
-          "sha256": "c1420d3e5e1085a2f9197e742b59cefc14f8012eb1be7cfc114acf8dc2076656"
-        },
-        "before": {
-          "bytes": 31738,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "197272a5d3aecfd16e40b686443368c140f40305",
-          "sha256": "33411f699c3131be5a027a81d4c3a2ec7c6b83d36bcd78dd3389014d5cc2aeda"
-        },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/Otzaria/Bootstrap/OtzariaDatabaseDownloader.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 19309,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "0b5ede9980067b3e7c129ff1a3ef2061b96ec9fd",
-          "sha256": "94b8d1245b8b822cad11111f6a22626f421a09124fa238562aefb163c53ab93e"
-        },
-        "before": {
-          "bytes": 18790,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "3111fd7cc7e12e9e78def96e4a93cc79b168d27c",
-          "sha256": "dc4639eb97820030e4d3ddb6779e0c8394bd2397c8c6432105f103e8520e92f6"
-        },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/Sefaria/Downloads/SefariaPackageManager.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 58001,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "8a03e159e182392a9c4aa28c75beeb207bcd3c31",
-          "sha256": "573323315d28cced2d0eca5efeff402fb485c45ea4040911297355e289f5ae4e"
-        },
-        "before": {
-          "bytes": 57448,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "8c6fce7d344f8a8da081dc7547774792e583a8e4",
-          "sha256": "614a7aa7c23a4b28e3d8197910bcbc5d27afbbeb59249ec5a5f85a328d607d00"
-        },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 52653,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "c8f372e0f49c5e55a36fda510d43b5aeea41065b",
-          "sha256": "ae2e27b55b5fbe43d4181e7e857af754d6a9a15613f1c13a64e6df63e6322115"
-        },
-        "before": {
-          "bytes": 50553,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "b91e64ba2aa419bec29a02e6aa0162b2f364de6a",
-          "sha256": "0cc66c318da715ee78ce06ee1659d9c446e697ce61a76e99b77cc4e58c826367"
-        },
-        "component": "pro02_reviewed_source_wave2",
-        "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
-        "reason": "Exact path from the reviewed PRO-02 wave 2 source handoff, integrated with its original component test evidence. The upstream protected subset is verified separately for distribution."
+        "component": "ios_compiler_compatibility",
+        "path": "Source/Features/Search/iOS/iOSSearchFilterViewController.swift",
+        "reason": "Minimal correction for an observed compiler error in the original Xcode 27.2 simulator build."
       }
     ],
     "reviewed_vendor_source": {
@@ -715,7 +380,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "6f0e12b2e7a5e74408811dce07d8ca2c7adc7013076d6f2d817a3d78affd09f6",
+  "separate_review_sha256": "f3bfd1e5ef5c460017541126856643b15e93e59b3a13e3bb864713a99a972048",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
