@@ -1,5 +1,5 @@
 {
-  "application_source_sha": "a597aa227fefd6fddc737168b4bd4a829b07153a",
+  "application_source_sha": "3bece2ae20ae0b746bbd1e2aa1168520ea21f460",
   "application_trees": {
     "Maktabah.xcodeproj": "f49b8787109b30bdd6f5caf424e1803ce6055fe2",
     "Source": "319925fbbb0a9192a571c3a16334fb2081d21ba4",
@@ -78,7 +78,7 @@
   },
   "final_product_source": {
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
-    "sha256": "f38a7a5036ae43e1124d95adeb404c212c2e10795f12975ad6370244e76003b3"
+    "sha256": "7f2306b841f640575a03e26301550aa37c0b67dd449be66d11e64f4ade6826da"
   },
   "hanlin_gitlink": "284b54803ab9708526cb19afcd5b89f36b72b141",
   "hanlin_source_mode": "application-v1",
@@ -89,7 +89,7 @@
     "new_runtime_acceptance_required": true,
     "previous_application_source_sha": "7d5510dd29af2b66d740de136352916868c341ed"
   },
-  "otzaria_test_additions_sha256": "233992760fbf4b49ca3d6527c97cc5c4ee69f798828fe5b6c527af003a8b4ea9",
+  "otzaria_test_additions_sha256": "447ef77ad02cd01f81cd512bf58c07d2057eca551740d5ad554677818e4200bd",
   "rebuild_zayit_framework": false,
   "resource_bundle_sha256": "9094dbbfd97292abc5329213c5c3476476bff4afe63bcf798a06b1fb77eb9530",
   "resource_producer_sha": "70810eec46ad1fec6f30d983bf31e5f922dacb61",

@@ -1,5 +1,5 @@
 {
-  "application_source_sha": "a597aa227fefd6fddc737168b4bd4a829b07153a",
+  "application_source_sha": "3bece2ae20ae0b746bbd1e2aa1168520ea21f460",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "f49b8787109b30bdd6f5caf424e1803ce6055fe2",
@@ -7,26 +7,66 @@
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "complete_product_delta_count": 658,
-  "manifest_sha256": "f38a7a5036ae43e1124d95adeb404c212c2e10795f12975ad6370244e76003b3",
+  "manifest_sha256": "7f2306b841f640575a03e26301550aa37c0b67dd449be66d11e64f4ade6826da",
   "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
   "native_ui_executed": 0,
   "phase": "R6",
   "profiles": {
     "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
-      "added_provenance_inputs": [],
-      "bytes": 61168,
-      "execution_input_count": 270,
-      "sha256": "7004d2b522e8e7e3a7784021d02f460a1cbb0550dc6e3f7a13c5e0ae8894451a"
+      "added_provenance_inputs": [
+        "Scripts/CI/study-original-provider-derivation-20261211-release.inputs.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/DERIVATION-ADMISSION.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/DERIVATION-COMMAND.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/DERIVATION-RESULT.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/RECIPE-REVIEW.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-01-CONTEXT.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-01-STDERR.txt",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-01-STDOUT.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-02-CONTEXT.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-02-STDERR.txt",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-02-STDOUT.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-03-CONTEXT.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-03-STDERR.txt",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-03-STDOUT.json"
+      ],
+      "bytes": 66100,
+      "execution_input_count": 289,
+      "sha256": "86da2519a033bd29b1a1e8a10bba82284b3cb97c16ea1a8bd3ee2e093f97a9cb"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
-      "added_provenance_inputs": [],
-      "bytes": 65614,
-      "execution_input_count": 292,
-      "sha256": "a333df7d189968c54c60c6dc098768767d643c32a48ec49e9dbcb068599062f3"
+      "added_provenance_inputs": [
+        "Scripts/CI/study-original-provider-derivation-20261211-release.inputs.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/DERIVATION-ADMISSION.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/DERIVATION-COMMAND.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/DERIVATION-RESULT.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/RECIPE-REVIEW.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-01-CONTEXT.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-01-STDERR.txt",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-01-STDOUT.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-02-CONTEXT.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-02-STDERR.txt",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-02-STDOUT.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-03-CONTEXT.json",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-03-STDERR.txt",
+        "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-03-STDOUT.json"
+      ],
+      "bytes": 70546,
+      "execution_input_count": 311,
+      "sha256": "558b96ce10db3a5913e25c95fc446b138bd606898efd075c3e6728cbc0272b1b"
     }
   },
   "review": {
-    "application_source_sha": "a597aa227fefd6fddc737168b4bd4a829b07153a",
+    "application_source_sha": "3bece2ae20ae0b746bbd1e2aa1168520ea21f460",
     "application_trees": {
       "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
       "Maktabah.xcodeproj": "f49b8787109b30bdd6f5caf424e1803ce6055fe2",
@@ -36,7 +76,7 @@
     "build_input_updates": {},
     "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
     "new_components": {
-      "original_expoasset_swiftpm_source_reference_20261211": "a597aa227fefd6fddc737168b4bd4a829b07153a"
+      "original_study_provider_derivation_20261211": "3bece2ae20ae0b746bbd1e2aa1168520ea21f460"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -90,7 +130,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "824869722e10e0738ed2be4c8096141ebc2a5adf7f09f3c7255784bde474aeb3",
+    "previous_manifest_sha256": "f38a7a5036ae43e1124d95adeb404c212c2e10795f12975ad6370244e76003b3",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -286,10 +326,29 @@
       "docs/hq-integration/20261209-expo-original-provider-derivation/INTAKE-INPUTS.json",
       "docs/hq-integration/20261209-expo-original-provider-derivation/INTAKE-LEASE-CLOSED.json",
       "docs/hq-integration/20261209-expo-original-provider-derivation/EXPO-COMPILER-RESULT.json",
+      "Scripts/CI/study-original-provider-derivation-20261211-release.inputs.json",
+      "docs/hq-integration/20261211-release-original-provider-derivation/DERIVATION-ADMISSION.json",
+      "docs/hq-integration/20261211-release-original-provider-derivation/DERIVATION-COMMAND.json",
+      "docs/hq-integration/20261211-release-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
+      "docs/hq-integration/20261211-release-original-provider-derivation/DERIVATION-RESULT.json",
+      "docs/hq-integration/20261211-release-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
+      "docs/hq-integration/20261211-release-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
+      "docs/hq-integration/20261211-release-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
+      "docs/hq-integration/20261211-release-original-provider-derivation/RECIPE-REVIEW.json",
+      "docs/hq-integration/20261211-release-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
+      "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-01-CONTEXT.json",
+      "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-01-STDERR.txt",
+      "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-01-STDOUT.json",
+      "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-02-CONTEXT.json",
+      "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-02-STDERR.txt",
+      "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-02-STDOUT.json",
+      "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-03-CONTEXT.json",
+      "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-03-STDERR.txt",
+      "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-03-STDOUT.json",
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "The generated app filters the ExpoAsset XCFramework source reference before the original SDK linkage is resolved. The reviewed static implementation remains solely in the admitted original editor. Preserve the app source and the exact native tests.",
+    "project_review_scope": "Bind the actual fresh execution of the original Study producer and unchanged raw observations to the exact current provider and test objects. Preserve app source and native acceptance logic.",
     "reviewed_native_test_delta": [],
     "reviewed_product_delta": [],
     "reviewed_vendor_source": {
@@ -299,7 +358,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "6b237d601ad242360ae94fe6479c5ac50bc9d0814ff6cb02126a28f0e7bac4ac",
+  "separate_review_sha256": "d222c98af3b5d1313d14328c8408f0fbd01212fdc3426ab0048c79ae6058cd50",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
