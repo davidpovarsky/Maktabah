@@ -11,7 +11,6 @@ final class MaktabahSpotlightCoordinator: NSObject, CSSearchableIndexDelegate {
     static let shared = MaktabahSpotlightCoordinator()
     private var store: SpotlightProjectionStore?
     private var writer: SpotlightCatalogIndexer?
-    private var index: CSSearchableIndex?
     private var refreshes: [BackendID: Task<SpotlightIndexReceipt, Error>] = [:]
     private var revisions: [BackendID: UUID] = [:]
     private let logger = Logger(subsystem: "com.davidpovarsky.chavrusatext", category: "LibrarySpotlight")
@@ -72,34 +71,33 @@ final class MaktabahSpotlightCoordinator: NSObject, CSSearchableIndexDelegate {
     private func configure() throws {
         guard writer == nil else { return }
         let store = try SpotlightProjectionStore(url: SpotlightLibraryStorage.databaseURL())
-        let index = CSSearchableIndex(name: CoreSpotlightLibrarySink.indexName, protectionClass: .completeUntilFirstUserAuthentication)
-        index.indexDelegate = self
-        self.index = index
         self.store = store
-        writer = SpotlightCatalogIndexer(sink: CoreSpotlightLibrarySink(index: index), store: store)
+        writer = SpotlightCatalogIndexer(sink: CoreSpotlightLibrarySink(delegate: self), store: store)
     }
 
     nonisolated func searchableIndex(_ searchableIndex: CSSearchableIndex,
         reindexAllSearchableItemsWithAcknowledgementHandler acknowledgementHandler: @escaping () -> Void) {
+        let acknowledge = SpotlightReindexAcknowledgement(acknowledgementHandler)
         Task { @MainActor [weak self] in
-            guard let self else { acknowledgementHandler(); return }
+            guard let self else { acknowledge(); return }
             guard await self.recordReindexRequest(for: BackendID.allCases) else { return }
             await self.refreshAll(force: true)
-            acknowledgementHandler()
+            acknowledge()
         }
     }
 
     nonisolated func searchableIndex(_ searchableIndex: CSSearchableIndex,
         reindexSearchableItemsWithIdentifiers identifiers: [String], acknowledgementHandler: @escaping () -> Void) {
+        let acknowledge = SpotlightReindexAcknowledgement(acknowledgementHandler)
         Task { @MainActor [weak self] in
-            guard let self else { acknowledgementHandler(); return }
+            guard let self else { acknowledge(); return }
             let sources = Set(identifiers.compactMap { SpotlightLibraryIdentity(searchableIdentifier: $0)?.backend })
             guard await self.recordReindexRequest(for: Array(sources)) else { return }
             for backend in sources {
                 do { try await self.refresh(backend: backend, force: true) }
                 catch { self.logger.error("Requested library reindex did not complete: \(error.localizedDescription, privacy: .public)") }
             }
-            acknowledgementHandler()
+            acknowledge()
         }
     }
 
@@ -114,6 +112,26 @@ final class MaktabahSpotlightCoordinator: NSObject, CSSearchableIndexDelegate {
             logger.error("Could not save the system reindex request: \(error.localizedDescription, privacy: .public)")
             return false
         }
+    }
+}
+
+/// Core Spotlight passes an Objective-C block that must outlive the delegate call.
+private final class SpotlightReindexAcknowledgement: @unchecked Sendable {
+    private let lock = NSLock()
+    private var handler: (() -> Void)?
+
+    init(_ handler: @escaping () -> Void) {
+        self.handler = handler
+    }
+
+    @MainActor
+    func callAsFunction() {
+        let callback = lock.withLock {
+            let callback = handler
+            handler = nil
+            return callback
+        }
+        callback?()
     }
 }
 #endif

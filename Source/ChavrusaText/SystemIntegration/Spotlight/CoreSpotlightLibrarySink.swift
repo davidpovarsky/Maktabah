@@ -12,7 +12,11 @@ actor CoreSpotlightLibrarySink: SpotlightIndexSink {
     static let contentTypeIdentifier = "com.davidpovarsky.chavrusatext.library-item"
     private let index: CSSearchableIndex
 
-    init(index: CSSearchableIndex) { self.index = index }
+    init(delegate: any CSSearchableIndexDelegate & Sendable) {
+        let index = CSSearchableIndex(name: Self.indexName, protectionClass: .completeUntilFirstUserAuthentication)
+        index.indexDelegate = delegate
+        self.index = index
+    }
 
     func upsert(_ items: [SpotlightLibraryItem]) async throws {
         let contentType = UTType(exportedAs: Self.contentTypeIdentifier, conformingTo: .content)
