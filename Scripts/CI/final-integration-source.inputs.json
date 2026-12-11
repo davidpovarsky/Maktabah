@@ -155,6 +155,7 @@
     "integration_release_review_20261206_d6fe80677d85": "d6fe80677d852a59cb0801de1442b7b192987d1e",
     "integration_sdk15_20261205_26e05a0b1919": "26e05a0b1919f033d4c620aec26a0cb29098fe26",
     "ios_compiler_compatibility": "2cec1bf2cf9e54bf69222258812a09e6a5a50c26",
+    "ios_expo_and_typecheck_compatibility": "60f0e6157cf1bfd099e12ee8f4c83454965f1393",
     "library": "74ae9510d90b50343e961967616e5630d1682295",
     "library_install_cancel_rollback": "7212133b9a7366021382d2e80932c692b780b3f3",
     "local_application_ownership_20261206_a801296eb945": "a801296eb945983a8ccdc695023ccbf7c066e299",
@@ -344,11 +345,11 @@
     "wave3_retained_user_integration_29a": "29a731e273f9a757c743c49e182fece0e8047d46",
     "wave3_system_intent_localization": "9090271b6ccd132e0e3a39951c48e758e58a57cc"
   },
-  "application_source_sha": "2cec1bf2cf9e54bf69222258812a09e6a5a50c26",
+  "application_source_sha": "60f0e6157cf1bfd099e12ee8f4c83454965f1393",
   "application_trees": {
     "Maktabah-iOSUITests": "824125e27fd4ca21c98ab00105b67331b87e27e6",
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-    "Source": "42eebbab008e59cd3e2671930f2291b5bcbf80ba",
+    "Source": "0ff9ee4b222a332080191eeec7e5c1eb73df41c1",
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "hanlin_source": "284b54803ab9708526cb19afcd5b89f36b72b141",
@@ -363,18 +364,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "8a6813be46d3b1c1ce3be1b09d3ae4728c1443ee",
+    "application_source_sha": "2cec1bf2cf9e54bf69222258812a09e6a5a50c26",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 636568,
+      "bytes": 637152,
       "kind": "blob",
       "mode": "100644",
-      "object": "f512304b639c654b5319f8889615d106d8dd1c3e",
-      "sha256": "c10140687b9335472ca8f1d7e830b4b49d9a01261a4641960a8dd083d445afe1"
+      "object": "4efe71672dfa62db2835548665d046eb25c58e48",
+      "sha256": "73d618394af8b60d063bed933b9e58faaec0364e267c7a37fc83c15414567911"
     },
-    "manifest_source": "2cec1bf2cf9e54bf69222258812a09e6a5a50c26",
+    "manifest_source": "60f0e6157cf1bfd099e12ee8f4c83454965f1393",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "c10140687b9335472ca8f1d7e830b4b49d9a01261a4641960a8dd083d445afe1"
+    "sha256": "73d618394af8b60d063bed933b9e58faaec0364e267c7a37fc83c15414567911"
   },
   "product_delta": [
     {
@@ -1977,11 +1978,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 50669,
+        "bytes": 49697,
         "kind": "blob",
         "mode": "100644",
-        "object": "654c746f666f02b56cf80fa88c044adfb375060d",
-        "sha256": "8ff7791b2e2829c0359708321f4eb962bc9b1cf2fe88140f733c69f91d99ae4b"
+        "object": "08ac0581fc9a4acca5b5a6b9cc8d746ffdf11f6e",
+        "sha256": "57ff945b244b36f43971a1c73dca361da6f4f8a5e3b67989441eb1e031a3fc65"
       },
       "before": {
         "bytes": 22959,
@@ -1990,7 +1991,7 @@
         "object": "9956c8d5d4b9d618b9bb10e45cd347ac2dc91379",
         "sha256": "0e0c2837474533513762d37639bd5e49a0a44eb943c03da865460546b0b24c28"
       },
-      "component": "ios_compiler_compatibility",
+      "component": "ios_expo_and_typecheck_compatibility",
       "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift"
     },
     {
@@ -4500,14 +4501,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 14272,
+        "bytes": 14279,
         "kind": "blob",
         "mode": "100644",
-        "object": "ba57bc9b56c8eadfcc2bf70bbe3527f535b4f96e",
-        "sha256": "8f1a8140bd57dca796f860589ea77d441bf51fd688a33f580637404fa235d362"
+        "object": "5e1ffc2d72768c3f81d134555095a0f6871462c5",
+        "sha256": "e83b6e3b5696104adfc59a4146ec1e00598a65a97e88d80afd502951f27bb9ff"
       },
       "before": null,
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "ios_expo_and_typecheck_compatibility",
       "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeHistoryReaderSource.swift"
     },
     {
@@ -4539,14 +4540,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 66861,
+        "bytes": 66872,
         "kind": "blob",
         "mode": "100644",
-        "object": "bb6aab67c221fd36bf83d566cfb2a1f4bf33dd5d",
-        "sha256": "fe876b7d51ecfa441c612c9b21b120767f4bdb8d4f5c47e43193d472a63a69d0"
+        "object": "46524d53eb790ecc5b5f475ed9df8cb4314ea8b2",
+        "sha256": "22d2490c3f8c4bcafa160c9dad1ce66df7acc17216cb2335adfde4763076001a"
       },
       "before": null,
-      "component": "ios_compiler_compatibility",
+      "component": "ios_expo_and_typecheck_compatibility",
       "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeInspectorSelection.swift"
     },
     {
@@ -4636,24 +4637,24 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 37066,
+        "bytes": 37071,
         "kind": "blob",
         "mode": "100644",
-        "object": "d9d3aef481a56f5a3444fb68ce0d03a3eb2da524",
-        "sha256": "69ed030407e1fbe6901004f067cc8c87554f007cd32a9063fc0430801ac94cc8"
+        "object": "4d4e26f9abc5beb405f699b857376d17695c66bd",
+        "sha256": "6006911ba5928282f104b8f3511b8f3809dfe530a110dcbb0826678a647d2ed1"
       },
       "before": null,
-      "component": "otz_pro03_original_public_invocation_7d8_3c28c3dd",
+      "component": "ios_expo_and_typecheck_compatibility",
       "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePhoneTOCPresentation.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 24104,
+        "bytes": 24115,
         "kind": "blob",
         "mode": "100644",
-        "object": "f9e9942a6b36288b28ccec67a7d1c228ed7c4083",
-        "sha256": "53dcba0671253613325b98655b8c4e6940c9dc15b3873196349028f1c7ca67db"
+        "object": "58e1aa02a57a986f41d1acc12cf74768971e7833",
+        "sha256": "d039a8af2e081384640ca0340101896d9520c6f1af3ce8a0af73b40ed597ea1d"
       },
       "before": {
         "bytes": 17210,
@@ -4662,27 +4663,8 @@
         "object": "4ac661ab2936ff7503e0af8fe99d9eae3fc9ab60",
         "sha256": "6b67a3502b0060db50c735a6c3442fb7a5776717d01582d9c69b4746db5f568d"
       },
-      "component": "release_completion_retained_source_df87ef96",
-      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePublicBindingAdapter.swift",
-      "previous_source_attribution": {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 19689,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "1fc7eed19d5b9cf65ded4e8770d3ab78788f132b",
-          "sha256": "31bbcb4cdd7f8716f1bd87e4037f674954739123e705b59db2daf2d74a8c6244"
-        },
-        "before": {
-          "bytes": 17210,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "4ac661ab2936ff7503e0af8fe99d9eae3fc9ab60",
-          "sha256": "6b67a3502b0060db50c735a6c3442fb7a5776717d01582d9c69b4746db5f568d"
-        },
-        "component": "wave3_component_source_lifetime",
-        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePublicBindingAdapter.swift"
-      }
+      "component": "ios_expo_and_typecheck_compatibility",
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePublicBindingAdapter.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
@@ -4713,11 +4695,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 368933,
+        "bytes": 369041,
         "kind": "blob",
         "mode": "100644",
-        "object": "37557f0f6b36755d89f52aaad2d047d98f9b99cf",
-        "sha256": "e6a22b6fd367c0040dc1d03780fa9bae9d8e586907cff9cc467960f6c682908e"
+        "object": "935cf469ce3adc39c96d4e01c9c7cb2e88d1e990",
+        "sha256": "e6c71c1d8567c111e484ffadb970a2010381558b8aff9a3dcc602fbd3513bcee"
       },
       "before": {
         "bytes": 152357,
@@ -4726,7 +4708,7 @@
         "object": "df28f34439dd0d22f1c8d5ad13326adb6ed686f7",
         "sha256": "89a4a7dd90d458dfc91e69c9d840530372b42702182a77864487a5eb30fde93d"
       },
-      "component": "integration_release_20261205_f43f2ce06e51",
+      "component": "ios_expo_and_typecheck_compatibility",
       "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
     },
     {
@@ -4905,14 +4887,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 32594,
+        "bytes": 32728,
         "kind": "blob",
         "mode": "100644",
-        "object": "6c71ee67743c390e3c2cde6cb4bf86d938ec751f",
-        "sha256": "a079dc0a66c391e59a8aa2ad93aef711cc551d3c94ea37afaf8bc8519ab5a9da"
+        "object": "bc97b8ad154beddd865f1cb26cc182d4ab600545",
+        "sha256": "93f4a55787a783878b14d699bd272987c7b4b8b48cd1d3025bfb8c9e9f5062d5"
       },
       "before": null,
-      "component": "otz_pro03_original_public_invocation_7d8_3c28c3dd",
+      "component": "ios_expo_and_typecheck_compatibility",
       "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSearchEntry.swift"
     },
     {
@@ -4983,14 +4965,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 54674,
+        "bytes": 54819,
         "kind": "blob",
         "mode": "100644",
-        "object": "945771f851b5ffee2b15a2432fac566ab279039c",
-        "sha256": "1f213593e81a8780f9c183bda01fb8577fe667d7120ac23836649fe6aaa8f65d"
+        "object": "74dfcef7885b75efd9a2c7bc4cf9d88666a64261",
+        "sha256": "bde6c66d0c8291860e7808c727e8d6f1a44bfca999eafc0deda5ecfacc73db37"
       },
       "before": null,
-      "component": "otz_pro03_original_public_invocation_7d8_3c28c3dd",
+      "component": "ios_expo_and_typecheck_compatibility",
       "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryFocusBinding.swift"
     },
     {
@@ -7336,6 +7318,13 @@
           "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
           "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
         },
+        "ios_expo_and_typecheck_compatibility": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
         "library": {
           "bytes": 6351,
           "kind": "blob",
@@ -9157,6 +9146,25 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
+        "bytes": 7124,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "a35bc2cfe89bbb27a469ff524158c1b6d9adb235",
+        "sha256": "e051f857209ea5303fc226ebe97899fc34da02480601631d79a98c5f3ac6804f"
+      },
+      "before": {
+        "bytes": 7106,
+        "kind": "blob",
+        "mode": "100644",
+        "object": "276bc61f6c1a1b302bbc98a2153f224e3624860d",
+        "sha256": "c9fe7a8abc0784ee234da37a549e04a0925469e312f3ae5f70d06dde4631feac"
+      },
+      "component": "ios_expo_and_typecheck_compatibility",
+      "path": "Source/Features/Library/Database/Downloader/BookDownloadDelegate.swift"
+    },
+    {
+      "adoption": "UNCHANGED_COMPONENT_OBJECT",
+      "after": {
         "bytes": 48042,
         "kind": "blob",
         "mode": "100644",
@@ -10031,11 +10039,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 24773,
+        "bytes": 24803,
         "kind": "blob",
         "mode": "100644",
-        "object": "d4fa7b1a930a02047cc6b94e9a522a863166e7dd",
-        "sha256": "21b5827d4b9983053329a01377bc1d2f4dff8c3d4fcc0b85118ffbc7ace0f195"
+        "object": "4c414bae0e399e9ea465f356d15047af05a317ba",
+        "sha256": "ce330493ec115eb9f5eb75ea266ed1fdce25b8ddf68b1b6e07dd2fabbf7cf865"
       },
       "before": {
         "bytes": 20065,
@@ -10044,7 +10052,7 @@
         "object": "d8b91be607657bc47476ebe91e013ca7c222c7a1",
         "sha256": "68de873ac09b141c1ecc3e2323707bacf1975f34a04c9e169f385c42d149ac87"
       },
-      "component": "integration_release_20261205_12eb2896a842",
+      "component": "ios_expo_and_typecheck_compatibility",
       "path": "Source/Features/Search/iOS/SearchResultsListView.swift"
     },
     {
@@ -11327,6 +11335,13 @@
           "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
         },
         "ios_compiler_compatibility": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "ios_expo_and_typecheck_compatibility": {
           "bytes": 9146,
           "kind": "blob",
           "mode": "100644",
@@ -13960,14 +13975,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 44278,
+        "bytes": 44337,
         "kind": "blob",
         "mode": "100644",
-        "object": "e0d3adca7315bf31f5e6835a1eadb9814fd7a920",
-        "sha256": "6dccb278b066d9ae764a68c3f547495762f49d0e553a197171cce65b030d66b9"
+        "object": "7642c3f1b22e35553ddb50eacdfc4fab84b82ce1",
+        "sha256": "462df7645622bac7addb11816165b6406c2ecd692dfe14b12de2f823b1bef568"
       },
       "before": null,
-      "component": "integration_release_20261205_6b7dbd172c19",
+      "component": "ios_expo_and_typecheck_compatibility",
       "path": "Source/Otzaria/Reading/MaktabahTorahProviderAdapter.swift"
     },
     {
@@ -14030,11 +14045,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 43601,
+        "bytes": 43504,
         "kind": "blob",
         "mode": "100644",
-        "object": "1c4117f16b2c02294e70661af12ab3b10df74ed2",
-        "sha256": "38eab97137de62e29354a168ff606e2a69d72bd8b4f8416075aaa98c7679edeb"
+        "object": "cd3d5f452baf71eba4f5cc1e2ea724ee68d54907",
+        "sha256": "127472562c843f617ce9f85aaa1863b3e58d1a7e74d0bced39e2d41592317c2b"
       },
       "before": {
         "bytes": 21721,
@@ -14043,7 +14058,7 @@
         "object": "b7898901d4108b8d141e058ac97660eab7355d9b",
         "sha256": "2f53c4136145100382ea86dd2b659c8457ec7b56e19173eafb8d7c0ba464fa25"
       },
-      "component": "integration_release_20261205_9531a6d37964",
+      "component": "ios_expo_and_typecheck_compatibility",
       "path": "Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift"
     },
     {
@@ -14838,11 +14853,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 11286,
+        "bytes": 10648,
         "kind": "blob",
         "mode": "100644",
-        "object": "08351a43113a9410d1d93f604f0b3207c5f2b446",
-        "sha256": "4a2b02fcdbd6e57527872308960c890d62f4c96fcd627e2534a7af63aae96ae1"
+        "object": "ba607adb1a4377999d11447c58c46216cfb9defc",
+        "sha256": "c188a0e2277676115b987b9fa35c9cf6d2b7f943daf6aa14454aa78afb938057"
       },
       "before": {
         "bytes": 7644,
@@ -14851,7 +14866,7 @@
         "object": "5b57b725a661f58bf133812328e36a30fe44c33b",
         "sha256": "2792d42f3531f7753e6de12ce27fb5cab87ca75be6711b8d99e241e5283e7d83"
       },
-      "component": "reviewed_expo_lifecycle_compiler_66505ff9",
+      "component": "ios_expo_and_typecheck_compatibility",
       "path": "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift"
     },
     {
@@ -14940,11 +14955,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 17791,
+        "bytes": 17561,
         "kind": "blob",
         "mode": "100644",
-        "object": "b4b6c0848f92c1c9f9a6ac499d5769a0f6c08cff",
-        "sha256": "da3ea7fb90697415ad3539cb720534c7e5952c6d9aaf44ff72f6270ed05768c6"
+        "object": "bfc6dcb2f2846d9e24cb9fdc0d1682043a9cedd4",
+        "sha256": "47c46cfca03e3446f8159a24fc98888db0f2a25d3e0d8f2ea7addb8996ff112d"
       },
       "before": {
         "bytes": 14660,
@@ -14953,7 +14968,7 @@
         "object": "465c81c9af7c75136898e0afe92fb80b35178d7c",
         "sha256": "1954ba44e312863a2a9c82641eb295365c8294ce86330e5c9e9a862780eb2647"
       },
-      "component": "reviewed_expo_lifecycle_compiler_66505ff9",
+      "component": "ios_expo_and_typecheck_compatibility",
       "path": "Source/UI/iOS/MaktabahApp.swift"
     },
     {
