@@ -315,7 +315,9 @@ def configure_sdk_variant(config, plan, before, shared, suffix = '')
     exclusions = owned_source_products + sdk_owned_objects
     # The Pod projection already removes the explicit Asset link. Prevent
     # SwiftPM from independently adding the same static implementation.
-    exclusions << 'ExpoAsset.framework' if plan.fetch('shared_pod_link_route').key?('original_expo_static_ownership')
+    if plan.fetch('shared_pod_link_route').key?('original_expo_static_ownership')
+      exclusions += %w[ExpoAsset.framework ExpoAsset.xcframework]
+    end
     append_variant_settings(settings, 'EXCLUDED_SOURCE_FILE_NAMES', suffix, exclusions)
   end
   search_paths = {
