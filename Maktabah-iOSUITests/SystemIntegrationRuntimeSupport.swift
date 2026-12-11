@@ -260,7 +260,8 @@ class SystemIntegrationRuntimeBase: MaktabahUITestBase {
 
     @MainActor
     func captureSystemState(_ name: String) {
-        let state = "APP STATE \(app?.state.rawValue ?? -1)\nAPP\n\(app?.debugDescription ?? "nil")"
+        let appState = app?.state.rawValue.description ?? "-1"
+        let state = "APP STATE \(appState)\nAPP\n\(app?.debugDescription ?? "nil")"
             + "\nSAFARI\n\(safari.debugDescription)\nSPRINGBOARD\n\(springboard.debugDescription)"
         let tree = XCTAttachment(string: state); tree.name = name + "-hierarchy"
         tree.lifetime = .keepAlways; add(tree)
