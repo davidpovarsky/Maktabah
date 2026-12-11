@@ -154,6 +154,7 @@
     "integration_release_review_20261206_c3e7d7d7759f": "c3e7d7d7759f0d90fe10206412077777612b66ce",
     "integration_release_review_20261206_d6fe80677d85": "d6fe80677d852a59cb0801de1442b7b192987d1e",
     "integration_sdk15_20261205_26e05a0b1919": "26e05a0b1919f033d4c620aec26a0cb29098fe26",
+    "ios_category_validation_and_device_entitlement_20261211": "c432f5c1e69f149a10870e1e64dacc29ba69f2e2",
     "ios_compiler_compatibility": "2cec1bf2cf9e54bf69222258812a09e6a5a50c26",
     "ios_expo_and_typecheck_compatibility": "60f0e6157cf1bfd099e12ee8f4c83454965f1393",
     "ios_native_link_and_sdk_embedding": "fe21dec4dcf6169e18e5ecc143ef8c2f7eb066c2",
@@ -349,11 +350,11 @@
     "xcode_code_free_image_and_sdk_module_ownership_20261211": "f5715f8d71e2d5522121c671a6577b81ddb121d7",
     "xctest_unsigned_app_state_diagnostic_20261211": "cdd6e49ecf123a2b3859f928769713aba2b9878f"
   },
-  "application_source_sha": "f5715f8d71e2d5522121c671a6577b81ddb121d7",
+  "application_source_sha": "c432f5c1e69f149a10870e1e64dacc29ba69f2e2",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "f49b8787109b30bdd6f5caf424e1803ce6055fe2",
-    "Source": "d7884cdada61b4939409cb399d5a4e79c59c5af2",
+    "Source": "319925fbbb0a9192a571c3a16334fb2081d21ba4",
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "hanlin_source": "284b54803ab9708526cb19afcd5b89f36b72b141",
@@ -368,18 +369,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "cdd6e49ecf123a2b3859f928769713aba2b9878f",
+    "application_source_sha": "f5715f8d71e2d5522121c671a6577b81ddb121d7",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 639643,
+      "bytes": 640370,
       "kind": "blob",
       "mode": "100644",
-      "object": "6e22a3d99ec006f5a7008159c3cc4d0ac032b45d",
-      "sha256": "14bfe726503c820d42647d36c8ab9a5ba30ed93a078b5f16cab0bd22a6257197"
+      "object": "bf66993a024a0a111eb56d697b3989621c3227c6",
+      "sha256": "705c2bda0e84dead722a47cd0924175d9b33d129a46e13bde4c1bab183005686"
     },
-    "manifest_source": "f5715f8d71e2d5522121c671a6577b81ddb121d7",
+    "manifest_source": "c432f5c1e69f149a10870e1e64dacc29ba69f2e2",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "14bfe726503c820d42647d36c8ab9a5ba30ed93a078b5f16cab0bd22a6257197"
+    "sha256": "705c2bda0e84dead722a47cd0924175d9b33d129a46e13bde4c1bab183005686"
   },
   "product_delta": [
     {
@@ -5919,11 +5920,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 14982,
+        "bytes": 15000,
         "kind": "blob",
         "mode": "100644",
-        "object": "9d974a33241242504c27285086c4d78b9fc00695",
-        "sha256": "76dd510a376fe8e069bac715e6d1cee0ccde7b9145c4a3b6d4ad6bf3c7968a12"
+        "object": "6ce7e4d922d968f517d591b508137cc581c7b95e",
+        "sha256": "ca77a91ae804d6592be7a5cec218e1771d99dc7997840ae88d8c81bf0064a0db"
       },
       "before": {
         "bytes": 14906,
@@ -5932,7 +5933,7 @@
         "object": "970f67f278ecf9f38070eae88fc1d5d46a6b370b",
         "sha256": "1d0778f9b096983378ebc8d9ce44cb59300792b8beccf50adf46a5ee1a87ece0"
       },
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "ios_category_validation_and_device_entitlement_20261211",
       "path": "Source/Core/CloudKit/CloudKitCoreManager.swift"
     },
     {
@@ -7309,6 +7310,13 @@
           "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
         },
         "integration_sdk15_20261205_26e05a0b1919": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "ios_category_validation_and_device_entitlement_20261211": {
           "bytes": 1580,
           "kind": "blob",
           "mode": "100644",
@@ -11366,6 +11374,13 @@
           "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
           "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
         },
+        "ios_category_validation_and_device_entitlement_20261211": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
         "ios_compiler_compatibility": {
           "bytes": 9146,
           "kind": "blob",
@@ -15110,11 +15125,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 8425,
+        "bytes": 8437,
         "kind": "blob",
         "mode": "100644",
-        "object": "8353ec080aa9352c26356da787d39f5d00108966",
-        "sha256": "eedd84680e0a8d224a75fbf4f7c197d13b367f7be0a053a4d3c1d04171a460e9"
+        "object": "568684d756aa57bdd5e063050b561a2f1eb98270",
+        "sha256": "acb10bea12a1890a9d645ef984786d0d195223bad3ed8a70d7db4403d6600905"
       },
       "before": {
         "bytes": 7923,
@@ -15123,17 +15138,17 @@
         "object": "e1801690bd1ae5f7e21b9a44c759a6e14f68c995",
         "sha256": "369c6f73ded8f2a0c5d2ee9513648150993760109e314b599d66dae0890abac2"
       },
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "ios_category_validation_and_device_entitlement_20261211",
       "path": "Source/UI/iOS/Views/Common/BaseHierarchicalListViewController.swift"
     },
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 22907,
+        "bytes": 22925,
         "kind": "blob",
         "mode": "100644",
-        "object": "807c719d796b5f6cbbae67bc0021e449bf539197",
-        "sha256": "e7b6c848b16ff3c9b2651a84ba7b2d4343a57f8bcb128992c60283dcb3a9f30d"
+        "object": "1b68eb6562ce2f40542188b794135ad7d54c2399",
+        "sha256": "6b174399a261c9cc569f2f2f90572227a9eb4c29999fb00c9091594eade526cb"
       },
       "before": {
         "bytes": 19998,
@@ -15142,7 +15157,7 @@
         "object": "3f7bb041252146dc4893d407b44f343646de4f8b",
         "sha256": "f6be0e9682141fd6f5ed2107cabda8495679e5d600a477e2fe80092bb785951a"
       },
-      "component": "release_completion_retained_source_df87ef96",
+      "component": "ios_category_validation_and_device_entitlement_20261211",
       "path": "Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift"
     },
     {
