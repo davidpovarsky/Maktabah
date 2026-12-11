@@ -312,7 +312,11 @@ def configure_sdk_variant(config, plan, before, shared, suffix = '')
     # The SDK supplies these Swift extensions, cmark and Objective-C math.
     # Its separately admitted Logging framework supplies the Logging ABI.
     sdk_owned_objects += %w[HanlinScriptExtensions.o cmark-gfm.o cmark-gfm-extensions.o iosMath.o Logging.o]
-    append_variant_settings(settings, 'EXCLUDED_SOURCE_FILE_NAMES', suffix, owned_source_products + sdk_owned_objects)
+    exclusions = owned_source_products + sdk_owned_objects
+    # The Pod projection already removes the explicit Asset link. Prevent
+    # SwiftPM from independently adding the same static implementation.
+    exclusions << 'ExpoAsset.framework' if plan.fetch('shared_pod_link_route').key?('original_expo_static_ownership')
+    append_variant_settings(settings, 'EXCLUDED_SOURCE_FILE_NAMES', suffix, exclusions)
   end
   search_paths = {
     'FRAMEWORK_SEARCH_PATHS' => '/Frameworks',
