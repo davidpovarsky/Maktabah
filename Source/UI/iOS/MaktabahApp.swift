@@ -260,20 +260,11 @@ class AppDelegate: MaktabahAppDelegateBase {
     }
 
     @objc var reactNativeFactory: Any? {
-        get {
-            #if canImport(UIKit)
-            return self.factory ?? SefariaExpoLifecycleAdapter.shared.reactNativeFactory
-            #else
-            nil
-            #endif
-        }
-        set {
-            #if canImport(UIKit)
-            if let f = newValue as? RCTReactNativeFactory {
-                self.factory = f
-            }
-            #endif
-        }
+        #if canImport(UIKit) && canImport(React)
+        SefariaExpoLifecycleAdapter.shared.reactNativeFactory
+        #else
+        nil
+        #endif
     }
 
     @objc var reactNativeDelegate: Any? {

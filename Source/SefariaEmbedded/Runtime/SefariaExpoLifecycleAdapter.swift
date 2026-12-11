@@ -142,14 +142,9 @@ final class SefariaExpoLifecycleAdapter {
         #if canImport(UIKit) && canImport(React)
         if isHostActive {
             #if canImport(Expo)
-            // A process-only main-app caller may have initialized the engine
-            // earlier. Bind that same factory when the foreground UI requests
-            // an original surface; never create a second runtime.
-            if let factory = reactNativeFactory as? ExpoReactNativeFactory {
+            // Expose the existing factory to Expo when a headless host enters the foreground.
+            if reactNativeFactory is ExpoReactNativeFactory {
                 ExpoKVCSupport.configureTargetedDelegateKVC()
-                let appDelegate = (UIApplication.shared.delegate as? ExpoAppDelegate)
-                    ?? (MaktabahApp.sharedAppDelegate as? ExpoAppDelegate)
-                appDelegate?.bindReactNativeFactory(factory)
             }
             #endif
             return
@@ -175,10 +170,6 @@ final class SefariaExpoLifecycleAdapter {
 
         // Ensure targeted KVC support on runtime delegate
         ExpoKVCSupport.configureTargetedDelegateKVC()
-
-        // Bind factory to app delegate if conforming to ExpoAppDelegate
-        let actualAppDelegate = (UIApplication.shared.delegate as? ExpoAppDelegate) ?? (MaktabahApp.sharedAppDelegate as? ExpoAppDelegate)
-        actualAppDelegate?.bindReactNativeFactory(factory)
 
         // Mount a persistent background UIWindow attached to the active window scene
         // to bootstrap the Hermes engine, global context, and JS RPC module without
