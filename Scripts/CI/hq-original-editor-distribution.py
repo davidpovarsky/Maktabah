@@ -1235,9 +1235,13 @@ def verify_built_app(root, admitted, app, evidence, *, after_ui=False, imported_
         expected_configuration = ("Release" if admitted.get("schema") == "otzaria.original-editor.production-admission/1" else "Debug")
         require(app.parent.name == expected_configuration + "-iphonesimulator", "Wrong actual Simulator product directory")
         require_no_syntax_names(path.relative_to(app.parent).as_posix() for path in app.parent.rglob("*"))
-        if after_ui:
-            if "consumer_runtime_absence" not in admitted:
-                retained = read_json(evidence / "swift-syntax-runtime-absence.json")
+        initial_receipt = evidence / "swift-syntax-runtime-absence.json"
+        reuse_initial_receipt = not after_ui and (initial_receipt.exists() or initial_receipt.is_symlink())
+        if after_ui or reuse_initial_receipt:
+            if reuse_initial_receipt or "consumer_runtime_absence" not in admitted:
+                require(initial_receipt.is_file() and not initial_receipt.is_symlink(),
+                        "Missing or linked built-app runtime proof")
+                retained = read_json(initial_receipt)
                 require(retained.get("status") == "EXACT_REVIEWED_BUILD_TOOL_PAIR_WITH_ACTUAL_RUNTIME_ABSENCE"
                         and retained.get("sdk") == sdk_proof, "Retained built-app runtime proof differs")
                 admitted["consumer_runtime_absence"] = retained["app"]
@@ -1246,11 +1250,12 @@ def verify_built_app(root, admitted, app, evidence, *, after_ui=False, imported_
         else:
             admitted["consumer_runtime_absence"] = runtime_absence_proof(
                 root, app, evidence / "swift-syntax-app", reused=sdk_proof)
-        write(evidence / (prefix + "swift-syntax-runtime-absence.json"), {
-            "status": "EXACT_REVIEWED_BUILD_TOOL_PAIR_WITH_ACTUAL_RUNTIME_ABSENCE",
-            "maktabah_revision": SYNTAX_APP, "sdk_revision": SYNTAX_SDK,
-            "sdk": sdk_proof, "app": admitted["consumer_runtime_absence"],
-            "new_native_execution": False, "lock_or_macro_inputs_changed": False})
+        if not reuse_initial_receipt:
+            write(evidence / (prefix + "swift-syntax-runtime-absence.json"), {
+                "status": "EXACT_REVIEWED_BUILD_TOOL_PAIR_WITH_ACTUAL_RUNTIME_ABSENCE",
+                "maktabah_revision": SYNTAX_APP, "sdk_revision": SYNTAX_SDK,
+                "sdk": sdk_proof, "app": admitted["consumer_runtime_absence"],
+                "new_native_execution": False, "lock_or_macro_inputs_changed": False})
     if admitted.get("schema") in {3, "otzaria.original-editor.production-admission/1"}:
         shared = runpy.run_path(str(owned_path(root, "Scripts/CI/original_editor_shared_runtime.py")))
         observe_application_clang(root, admitted, evidence, recheck=True)
