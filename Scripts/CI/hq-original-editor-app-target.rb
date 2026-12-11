@@ -309,6 +309,9 @@ def configure_sdk_variant(config, plan, before, shared, suffix = '')
     # SwiftPM still builds these dependencies for host-only products.
     # The admitted SDK supplies their implementation when the app links.
     sdk_owned_objects = modules.map { |name| "#{name}.o" }
+    # The SDK supplies these Swift extensions, cmark and Objective-C math.
+    # Its separately admitted Logging framework supplies the Logging ABI.
+    sdk_owned_objects += %w[HanlinScriptExtensions.o cmark-gfm.o cmark-gfm-extensions.o iosMath.o Logging.o]
     append_variant_settings(settings, 'EXCLUDED_SOURCE_FILE_NAMES', suffix, owned_source_products + sdk_owned_objects)
   end
   search_paths = {
