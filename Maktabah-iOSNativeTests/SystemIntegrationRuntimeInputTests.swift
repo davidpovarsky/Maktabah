@@ -84,7 +84,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
             try requireOriginalSource()
             let roots = try await coordinator.catalog()
             try requireOriginalSource()
-            let works = uniqueWorks(roots)
+            let works = Self.uniqueWorks(roots)
             let originalBook: BooksData?
             if backend == .otzaria { originalBook = try OtzariaMaktabahBridge.shared.fetchBook(byId: 1) }
             else { originalBook = nil }
@@ -98,11 +98,11 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
             let first = try LibraryReadingUnitPolicy.resolve(work.locator, navigationItems: navigation)
             let firstSection = try await coordinator.section(at: first)
             try requireOriginalSource()
-            let segment = try selectSource(firstSection.segments)
+            let segment = try Self.selectSource(firstSection.segments)
             let text = LibraryPresentationPolicy.text(source: segment.primaryText,
                 translation: segment.translation, mode: .source)
             let projected = LibraryStudyTextRanges.DirectionalProjection(text).text
-            let query = try searchPhrase(text)
+            let query = try Self.searchPhrase(text)
             var request = LibrarySearchRequest(query: query, offset: 0, limit: 25)
             request.options.searchMode = .phrase; request.options.matchMode = .exact
             request.options.wordDistance = 0
@@ -511,18 +511,18 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
                     let roots = try await coordinator.catalog()
                     let book = try XCTUnwrap(bridge.fetchBook(byId: 1))
                     let workKey = try XCTUnwrap(book.backendLocator?.workKey)
-                    let matches = self.uniqueWorks(roots).filter {
+                    let matches = Self.uniqueWorks(roots).filter {
                         $0.locator.backend == .otzaria && $0.locator.workKey == workKey
                     }
-                    try self.require(matches.count == 1, "Original canonical source is absent or ambiguous")
+                    try Self.requireCondition(matches.count == 1, "Original canonical source is absent or ambiguous")
                     let work = try XCTUnwrap(matches.first)
                     let navigation = try await coordinator.navigationItems(for: work)
                     let first = try LibraryReadingUnitPolicy.resolve(work.locator, navigationItems: navigation)
                     let section = try await coordinator.section(at: first)
-                    let segment = try self.selectSource(section.segments)
+                    let segment = try Self.selectSource(section.segments)
                     let text = LibraryPresentationPolicy.text(source: segment.primaryText,
                         translation: segment.translation, mode: .source)
-                    let query = try self.searchPhrase(text)
+                    let query = try Self.searchPhrase(text)
                     var request = LibrarySearchRequest(query: query, offset: 0, limit: 25)
                     request.options.searchMode = .phrase; request.options.matchMode = .exact
                     request.options.wordDistance = 0
@@ -964,7 +964,7 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
             "rawWitnessJSON": String(decoding: raw, as: UTF8.self), "rawWitnessSHA256": digest(raw)]
     }
 
-    private func uniqueWorks(_ roots: [LibraryCatalogNode]) -> [LibraryWork] {
+    private static func uniqueWorks(_ roots: [LibraryCatalogNode]) -> [LibraryWork] {
         var seen: Set<String> = [], result: [LibraryWork] = []
         func visit(_ nodes: [LibraryCatalogNode]) {
             for node in nodes {
@@ -975,17 +975,17 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
         visit(roots); return result
     }
 
-    private func words(_ text: String) throws -> [String] {
+    private static func words(_ text: String) throws -> [String] {
         let expression = try NSRegularExpression(pattern: "[\\p{L}\\p{M}]+")
         return expression.matches(in: text, range: NSRange(text.startIndex..., in: text)).map {
             (text as NSString).substring(with: $0.range)
         }
     }
 
-    private func selectSource(_ segments: [LibraryTextSegment]) throws -> LibraryTextSegment {
+    private static func selectSource(_ segments: [LibraryTextSegment]) throws -> LibraryTextSegment {
         let candidates = try segments.filter { segment in
             let text = LibraryPresentationPolicy.text(source: segment.primaryText, translation: segment.translation, mode: .source)
-            let tokens = try words(text)
+            let tokens = try Self.words(text)
             return (30...350).contains(text.utf16.count) && tokens.count >= 6
                 && text.unicodeScalars.contains { (0x0590...0x05FF).contains($0.value) }
         }
@@ -993,15 +993,15 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
         // chooses source content with an independently observable repeated word.
         for segment in candidates {
             let text = LibraryPresentationPolicy.text(source: segment.primaryText, translation: segment.translation, mode: .source)
-            let tokens = try words(text).filter { $0.utf16.count >= 3 }.map { Data($0.utf8) }
+            let tokens = try Self.words(text).filter { $0.utf16.count >= 3 }.map { Data($0.utf8) }
             if Set(tokens).count < tokens.count { return segment }
         }
         return try XCTUnwrap(candidates.first, "No bounded actual Hebrew source segment for native acceptance")
     }
 
-    private func searchPhrase(_ text: String) throws -> String {
-        let value = try words(text).prefix(12).joined(separator: " ")
-        try require(!value.isEmpty && value.count <= 512, "Original source search phrase exceeds actual bounds")
+    private static func searchPhrase(_ text: String) throws -> String {
+        let value = try Self.words(text).prefix(12).joined(separator: " ")
+        try Self.requireCondition(!value.isEmpty && value.count <= 512, "Original source search phrase exceeds actual bounds")
         return value
     }
 
@@ -1091,6 +1091,10 @@ final class SystemIntegrationRuntimeInputTests: XCTestCase {
     }
 
     private func require(_ condition: Bool, _ message: String) throws {
+        try Self.requireCondition(condition, message)
+    }
+
+    private static func requireCondition(_ condition: Bool, _ message: String) throws {
         guard condition else { XCTFail(message); throw Failure.unavailable(message) }
     }
     private func object<T: Encodable>(_ value: T) throws -> Any {

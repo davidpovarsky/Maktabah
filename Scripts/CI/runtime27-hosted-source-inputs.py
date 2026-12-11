@@ -48,7 +48,7 @@ CORE_BRIDGE_CASES = (
     "SystemIntegrationRuntimeInputTests/testCoreAdmittedOriginalPreparedGlobalSearchRetiresEngine",
 )
 CORE_BRIDGE_SOURCE = "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift"
-CORE_BRIDGE_SOURCE_SHA256 = "0d5e0b498d87361425d14459def6cfb3c04c5d8e272b58b1df6b93186ec4b760"
+CORE_BRIDGE_SOURCE_SHA256 = "cdd5d41a41b8f6016685f5af2d6529cff2afe4b65b3eb8a9ebf7ca87ab8d45e3"
 CORE_GROUP = "group.com.davidpovarsky.itorah"
 
 

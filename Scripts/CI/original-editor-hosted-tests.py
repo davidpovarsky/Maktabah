@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Configure a genuine hosted XCTest to import the already admitted app SDK.
 
-The generated projection changes only the hosted test import settings and
-removes two redundant test-target package links to the app's implementations.
-Restore the exact generated project before using another acceptance route.
+The generated projection builds the hosted test bundle against the admitted app.
+It keeps the original test host and imports and removes only redundant build and
+link dependencies on that app. Restore the generated project before other routes.
 """
 import argparse
 import hashlib
@@ -26,7 +26,8 @@ TEST_NAME = "Maktabah-iOSNativeTests"
 BUNDLE = "com.davidpovarsky.chavrusatext"
 TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Maktabah.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Maktabah"
 KEYS = ("FRAMEWORK_SEARCH_PATHS", "SWIFT_INCLUDE_PATHS",
-        "LIBRARY_SEARCH_PATHS", "HEADER_SEARCH_PATHS", "OTHER_SWIFT_FLAGS")
+        "LIBRARY_SEARCH_PATHS", "HEADER_SEARCH_PATHS", "OTHER_SWIFT_FLAGS",
+        "SWIFT_OBJC_INTEROP_MODE", "CLANG_CXX_LANGUAGE_STANDARD")
 
 
 def require(value, message):
@@ -75,7 +76,10 @@ def project_host_package_links(project, expected):
         "SharedSettingsKit": ("AACFCDB826CEAB222CBC703E", "70AE743D70C12B798B68F8A9"),
         "ITorahSharedAccountAdapter": ("70E03AA5B29537496DDFB2C4", "5FE622D5A3957B9B0FA303C8"),
     }
-    removed = []
+    host_dependencies = [key for key in test["dependencies"] if objects[key].get("target") == APP_TARGET]
+    require(len(host_dependencies) == 1, "Expected one original direct build dependency on the host")
+    test["dependencies"].remove(host_dependencies[0])
+    projected_references = [host_dependencies[0]]
     for name, (link, product) in links.items():
         require(name in host_products and objects[product]["productName"] == name
                 and objects[link]["productRef"] == product
@@ -83,13 +87,15 @@ def project_host_package_links(project, expected):
                 "Unexpected original host and hosted-test package linkage: " + name)
         framework_phase["files"].remove(link)
         test["packageProductDependencies"].remove(product)
-        for identity in (link, product):
-            pattern = re.compile(r"^\t\t\t\t" + identity + r" /\* [^\n]* \*/,\n", re.M)
-            matches = list(pattern.finditer(project))
-            require(len(matches) == 1, "Ambiguous generated hosted package reference: " + name)
-            row = matches[0]
-            removed.append((row.start(), row.group()))
-            project = project[:row.start()] + project[row.end():]
+        projected_references.extend((link, product))
+    removed = []
+    for identity in projected_references:
+        pattern = re.compile(r"^\t\t\t\t" + identity + r" /\* [^\n]* \*/,\n", re.M)
+        matches = list(pattern.finditer(project))
+        require(len(matches) == 1, "Ambiguous generated hosted dependency reference: " + identity)
+        row = matches[0]
+        removed.append((row.start(), row.group()))
+        project = project[:row.start()] + project[row.end():]
     return project, removed, phases[0]
 
 
@@ -154,6 +160,17 @@ def prepare(route_path, route_sha, evidence, *, debug_admission=None):
         require(key in app_settings, "Actual SDK import setting is absent: " + key)
         require(isinstance(app_settings[key], (str, list)), "Unexpected app import shape")
         adjusted[key] = app_settings[key]
+    # Select the existing prebuilt framework headers before similarly named
+    # wrappers in the application products directory. These are Clang import
+    # paths, and do not add a framework to the XCTest link or to the app.
+    prebuilt_headers = ("React-Core-prebuilt", "ExpoModulesWorklets", "ExpoModulesCore")
+    header_flags = [flag for framework in prebuilt_headers
+                    for flag in ("-Xcc", "-F$(BUILT_PRODUCTS_DIR)/XCFrameworkIntermediates/" + framework)]
+    swift_flags = adjusted["OTHER_SWIFT_FLAGS"]
+    if isinstance(swift_flags, str):
+        adjusted["OTHER_SWIFT_FLAGS"] = " ".join([*header_flags, swift_flags])
+    else:
+        adjusted["OTHER_SWIFT_FLAGS"] = [*header_flags, *swift_flags]
     # Only the genuine framework is linked directly. The already built Host
     # owns its original static/shared implementations; none are duplicated here.
     require(settings["OTHER_LDFLAGS"] == ["$(inherited)", "-framework", "AnytypeOriginalEditor"],

@@ -1,10 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Scheme LastUpgradeVersion="2700" version="1.7">
-   <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES">
+   <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="NO">
       <BuildActionEntries>
-         <BuildActionEntry buildForTesting="YES" buildForRunning="NO" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="YES">
-            <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="F30576DD2FA46222005732C6" BuildableName="Maktabah.app" BlueprintName="Maktabah-iOS" ReferencedContainer="container:Maktabah.xcodeproj"/>
-         </BuildActionEntry>
          <BuildActionEntry buildForTesting="YES" buildForRunning="NO" buildForProfiling="NO" buildForArchiving="NO" buildForAnalyzing="YES">
             <BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="9A7A8DF8CEC43F196DDCD80A" BuildableName="Maktabah-iOSNativeTests.xctest" BlueprintName="Maktabah-iOSNativeTests" ReferencedContainer="container:Maktabah.xcodeproj"/>
          </BuildActionEntry>
