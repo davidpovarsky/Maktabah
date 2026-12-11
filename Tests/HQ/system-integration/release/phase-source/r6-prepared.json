@@ -1,5 +1,5 @@
 {
-  "application_source_sha": "c432f5c1e69f149a10870e1e64dacc29ba69f2e2",
+  "application_source_sha": "a597aa227fefd6fddc737168b4bd4a829b07153a",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "f49b8787109b30bdd6f5caf424e1803ce6055fe2",
@@ -7,7 +7,7 @@
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "complete_product_delta_count": 658,
-  "manifest_sha256": "824869722e10e0738ed2be4c8096141ebc2a5adf7f09f3c7255784bde474aeb3",
+  "manifest_sha256": "f38a7a5036ae43e1124d95adeb404c212c2e10795f12975ad6370244e76003b3",
   "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
   "native_ui_executed": 0,
   "phase": "R6",
@@ -16,17 +16,17 @@
       "added_provenance_inputs": [],
       "bytes": 61168,
       "execution_input_count": 270,
-      "sha256": "92dcf64a292a98c3220e41529c7ae3bb9fda3db1494df721cf37a05f2792764c"
+      "sha256": "7004d2b522e8e7e3a7784021d02f460a1cbb0550dc6e3f7a13c5e0ae8894451a"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
       "bytes": 65614,
       "execution_input_count": 292,
-      "sha256": "ad5a3390095021ccc447f31975d3cfd9ecf011ca6960c6a2732c7cc78a01df5b"
+      "sha256": "a333df7d189968c54c60c6dc098768767d643c32a48ec49e9dbcb068599062f3"
     }
   },
   "review": {
-    "application_source_sha": "c432f5c1e69f149a10870e1e64dacc29ba69f2e2",
+    "application_source_sha": "a597aa227fefd6fddc737168b4bd4a829b07153a",
     "application_trees": {
       "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
       "Maktabah.xcodeproj": "f49b8787109b30bdd6f5caf424e1803ce6055fe2",
@@ -36,7 +36,7 @@
     "build_input_updates": {},
     "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
     "new_components": {
-      "ios_category_validation_and_device_entitlement_20261211": "c432f5c1e69f149a10870e1e64dacc29ba69f2e2"
+      "original_expoasset_swiftpm_source_reference_20261211": "a597aa227fefd6fddc737168b4bd4a829b07153a"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -90,7 +90,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "705c2bda0e84dead722a47cd0924175d9b33d129a46e13bde4c1bab183005686",
+    "previous_manifest_sha256": "824869722e10e0738ed2be4c8096141ebc2a5adf7f09f3c7255784bde474aeb3",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -289,70 +289,9 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Preserve the certified SDK linkage and original native test sources. Use direct dispatch for the two category validators and give Foundation the default immutable options for device entitlement property lists. Keep the original owner approval for every other protected path.",
+    "project_review_scope": "The generated app filters the ExpoAsset XCFramework source reference before the original SDK linkage is resolved. The reviewed static implementation remains solely in the admitted original editor. Preserve the app source and the exact native tests.",
     "reviewed_native_test_delta": [],
-    "reviewed_product_delta": [
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 15000,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "6ce7e4d922d968f517d591b508137cc581c7b95e",
-          "sha256": "ca77a91ae804d6592be7a5cec218e1771d99dc7997840ae88d8c81bf0064a0db"
-        },
-        "before": {
-          "bytes": 14982,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "9d974a33241242504c27285086c4d78b9fc00695",
-          "sha256": "76dd510a376fe8e069bac715e6d1cee0ccde7b9145c4a3b6d4ad6bf3c7968a12"
-        },
-        "component": "ios_category_validation_and_device_entitlement_20261211",
-        "path": "Source/Core/CloudKit/CloudKitCoreManager.swift",
-        "reason": "Use the default immutable read options with both Foundation import forms for the device entitlement plist."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 8437,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "568684d756aa57bdd5e063050b561a2f1eb98270",
-          "sha256": "acb10bea12a1890a9d645ef984786d0d195223bad3ed8a70d7db4403d6600905"
-        },
-        "before": {
-          "bytes": 8425,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "8353ec080aa9352c26356da787d39f5d00108966",
-          "sha256": "eedd84680e0a8d224a75fbf4f7c197d13b367f7be0a053a4d3c1d04171a460e9"
-        },
-        "component": "ios_category_validation_and_device_entitlement_20261211",
-        "path": "Source/UI/iOS/Views/Common/BaseHierarchicalListViewController.swift",
-        "reason": "Use direct dispatch for the non-overridden MainActor validation method."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 22925,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "1b68eb6562ce2f40542188b794135ad7d54c2399",
-          "sha256": "6b174399a261c9cc569f2f2f90572227a9eb4c29999fb00c9091594eade526cb"
-        },
-        "before": {
-          "bytes": 22907,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "807c719d796b5f6cbbae67bc0021e449bf539197",
-          "sha256": "e7b6c848b16ff3c9b2651a84ba7b2d4343a57f8bcb128992c60283dcb3a9f30d"
-        },
-        "component": "ios_category_validation_and_device_entitlement_20261211",
-        "path": "Source/UI/iOS/Views/Common/iOSHierarchicalCollectionViewController.swift",
-        "reason": "Use direct dispatch for the private MainActor validation method."
-      }
-    ],
+    "reviewed_product_delta": [],
     "reviewed_vendor_source": {
       "manifest": "Scripts/CI/reviewed-current-native15-vendor.inputs.json",
       "sha256": "3c919a8bbe465a78fd8cdd930ad9cd08d5018d8f513915ac915a222eb5025885"
@@ -360,7 +299,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "fda9f9d5496c56e3ba1684a09a7c9b263f348eaa46d514b57ab2a445414b164e",
+  "separate_review_sha256": "6b237d601ad242360ae94fe6479c5ac50bc9d0814ff6cb02126a28f0e7bac4ac",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
