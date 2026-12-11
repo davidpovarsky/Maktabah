@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Configure a genuine hosted XCTest to import the already admitted app SDK.
 
-This changes one generated Debug test configuration, never app settings, SDK
-ownership, identity, entitlements, or a production acceptance selector. Restore
-the exact generated project before continuing another app acceptance route.
+The generated projection changes only the hosted test import settings and
+removes two redundant test-target package links to the app's implementations.
+Restore the exact generated project before using another acceptance route.
 """
 import argparse
 import hashlib
@@ -59,6 +59,38 @@ def project_path():
     path = ROOT / "Maktabah.xcodeproj/project.pbxproj"
     require(path.is_file() and not path.is_symlink(), "Expected the original generated project")
     return path
+
+
+def project_host_package_links(project, expected):
+    """Use the host's already-linked account and settings implementations."""
+    objects = expected["objects"]
+    test = objects[TEST_TARGET]
+    app = objects[APP_TARGET]
+    phases = [key for key in test["buildPhases"] if objects[key]["isa"] == "PBXFrameworksBuildPhase"]
+    require(len(phases) == 1 and phases[0] not in app["buildPhases"],
+            "The hosted target must have its own frameworks phase")
+    framework_phase = objects[phases[0]]
+    host_products = {objects[key].get("productName") for key in app["packageProductDependencies"]}
+    links = {
+        "SharedSettingsKit": ("AACFCDB826CEAB222CBC703E", "70AE743D70C12B798B68F8A9"),
+        "ITorahSharedAccountAdapter": ("70E03AA5B29537496DDFB2C4", "5FE622D5A3957B9B0FA303C8"),
+    }
+    removed = []
+    for name, (link, product) in links.items():
+        require(name in host_products and objects[product]["productName"] == name
+                and objects[link]["productRef"] == product
+                and link in framework_phase["files"] and product in test["packageProductDependencies"],
+                "Unexpected original host and hosted-test package linkage: " + name)
+        framework_phase["files"].remove(link)
+        test["packageProductDependencies"].remove(product)
+        for identity in (link, product):
+            pattern = re.compile(r"^\t\t\t\t" + identity + r" /\* [^\n]* \*/,\n", re.M)
+            matches = list(pattern.finditer(project))
+            require(len(matches) == 1, "Ambiguous generated hosted package reference: " + name)
+            row = matches[0]
+            removed.append((row.start(), row.group()))
+            project = project[:row.start()] + project[row.end():]
+    return project, removed, phases[0]
 
 
 def prepare(route_path, route_sha, evidence, *, debug_admission=None):
@@ -136,7 +168,11 @@ def prepare(route_path, route_sha, evidence, *, debug_admission=None):
     match = matches[0]
     body = "".join("\n\t\t\t\t" + key + " = " + atom(value) + ";"
                    for key, value in sorted(adjusted.items()))
-    altered = (source[:match.start(2)] + body + source[match.end(2):]).encode()
+    configured = source[:match.start(2)] + body + source[match.end(2):]
+    expected = json.loads(json.dumps(before))
+    expected["objects"][TEST_CONFIG]["buildSettings"] = adjusted
+    projected, removed_links, test_frameworks = project_host_package_links(configured, expected)
+    altered = projected.encode()
     require(altered != raw, "Hosted SDK projection is already present")
     evidence.mkdir(parents=True)
     backup = evidence / "project.before.pbxproj"
@@ -144,22 +180,25 @@ def prepare(route_path, route_sha, evidence, *, debug_admission=None):
     backup.write_bytes(raw)
     candidate.write_bytes(altered)
     after = parsed(candidate)
-    expected = json.loads(json.dumps(before))
-    expected["objects"][TEST_CONFIG]["buildSettings"] = adjusted
     require(after == expected, "Projection changed another object or test setting")
-    inverse = (altered.decode()[:match.start(2)] + match.group(2) +
-               altered.decode()[match.start(2) + len(body):]).encode()
+    inverse_links = projected
+    for offset, exact in reversed(removed_links):
+        inverse_links = inverse_links[:offset] + exact + inverse_links[offset:]
+    inverse = (inverse_links[:match.start(2)] + match.group(2) +
+               inverse_links[match.start(2) + len(body):]).encode()
     require(inverse == raw, "Hosted project inverse is not byte exact")
     receipt = {
-        "schema": "otzaria.original-editor.hosted-test-import-projection/1",
-        "status": "EXACT_TEST_IMPORT_PROJECTION_ONLY",
+        "schema": "otzaria.original-editor.hosted-test-import-projection/2",
+        "status": "EXACT_HOSTED_TEST_IMPORTS_AND_HOST_LINKAGE",
         "sdk_source_sha": admitted["source_sha"],
         "route_path": route_path, "route_sha256": route_sha,
         "app_admission_receipt_path": row["path"],
         "app_admission_receipt_sha256": row["sha256"],
         "app_project_receipt_sha256": sha(proof_raw),
         "before_project_sha256": sha(raw), "after_project_sha256": sha(altered),
-        "only_changed_object": TEST_CONFIG, "only_changed_keys": list(KEYS),
+        "only_changed_objects": [TEST_CONFIG, TEST_TARGET, test_frameworks],
+        "only_changed_keys": list(KEYS),
+        "host_linked_products": ["SharedSettingsKit", "ITorahSharedAccountAdapter"],
         "all_app_objects_unchanged": True, "whole_project_inverse_exact": True,
         "app_identity": BUNDLE, "hosted_target": TEST_NAME,
         "sdk_implementation_copies_added": 0,
@@ -184,8 +223,12 @@ def restore(evidence):
     require(receipt_path.is_file() and not receipt_path.is_symlink(),
             "Missing the retained hosted projection transaction")
     receipt = json.loads(receipt_path.read_bytes())
-    require(receipt["schema"] == "otzaria.original-editor.hosted-test-import-projection/1"
-            and receipt["only_changed_object"] == TEST_CONFIG,
+    schema = receipt["schema"]
+    require((schema == "otzaria.original-editor.hosted-test-import-projection/1"
+             and receipt.get("only_changed_object") == TEST_CONFIG)
+            or (schema == "otzaria.original-editor.hosted-test-import-projection/2"
+                and receipt.get("only_changed_objects", [])[:2] == [TEST_CONFIG, TEST_TARGET]
+                and len(receipt["only_changed_objects"]) == 3),
             "Wrong hosted projection receipt")
     backup = routes.owned(ROOT, receipt["backup"], "build/")
     require(backup.parent == evidence, "Backup belongs to another evidence directory")
