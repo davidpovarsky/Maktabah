@@ -2091,19 +2091,19 @@
       "patch_id": "OWNER_PATCH_038",
       "approval_ref": "OWNER_PATCH_038",
       "status": "APPROVED",
-      "expected_head_blob_sha": "2c50511983cfc4661f18c1575b5221e4a00f4f84",
-      "patch_digest_sha256": "4c6d589c30fcacf8689ed707549276a908f45d0b67315a52f0c156ce1c5f8749",
+      "expected_head_blob_sha": "92d275c7c4c0dcdbce18e17f0c3cc1e16b128d15",
+      "patch_digest_sha256": "b3a22bee0c489db0ee2603a8559f340dd099f46efc4416750a2ce154077cde6a",
       "upstream_sha": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
       "owner_attestation": {
         "repo": "davidpovarsky/Maktabah",
         "approval_id": "OWNER_PATCH_038",
         "base_sha": "157729471b649a023a81f923be33fb7bfa6e41c9",
-        "expected_head_blob_sha": "2c50511983cfc4661f18c1575b5221e4a00f4f84",
-        "patch_digest_sha256": "4c6d589c30fcacf8689ed707549276a908f45d0b67315a52f0c156ce1c5f8749",
+        "expected_head_blob_sha": "92d275c7c4c0dcdbce18e17f0c3cc1e16b128d15",
+        "patch_digest_sha256": "b3a22bee0c489db0ee2603a8559f340dd099f46efc4416750a2ce154077cde6a",
         "signer_public_key": "2e12388ab1ac11ec32a6f17054dc8b4ae9cb456af40d363d5fa7e1537cebdaac",
-        "signature": "a4df9a5c9809f25c12484163b0e5fd6d43d6b44f6eaf7fa162bd7ca55b9ea45648370b855bba1c07deefa0a4e8c94d6bb44cdc335a39e98bb15247c99c98b200",
-        "signed_at": "2026-12-08T02:41:07Z",
-        "expires_at": "2027-12-08T02:41:07Z"
+        "signature": "7273008a4ad72d4b68dd58f46666b34ca6507eae4e648c66b76421c361f899a959bc564d79859575d0038c3d523f02bd7030441588851fbbf5363d1abf5fd20a",
+        "signed_at": "2026-12-11T01:07:44Z",
+        "expires_at": "2027-12-11T01:07:44Z"
       }
     },
     {
@@ -2789,10 +2789,10 @@
     }
   ],
   "status": "APPROVED_OWNER_SIGNED",
-  "last_signed": "2026-12-10T23:50:16Z",
+  "last_signed": "2026-12-11T01:07:44Z",
   "owner_verification_public_key": "2e12388ab1ac11ec32a6f17054dc8b4ae9cb456af40d363d5fa7e1537cebdaac",
   "owner_review": {
-    "source_sha": "8a6813be46d3b1c1ce3be1b09d3ae4728c1443ee",
-    "manifest_sha256": "d6b95087865e708781fd30abf6077c7b28544bd508a94644c912990514ee84e1"
+    "source_sha": "2cec1bf2cf9e54bf69222258812a09e6a5a50c26",
+    "manifest_sha256": "9ec37c6db3653490f2f4803cdb1de0d5e969ec4524b513bd8607979636c5b70a"
   }
 }
