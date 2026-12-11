@@ -1150,11 +1150,14 @@ def prepare(root, admission_path, report, out, logged, *, variant=None, apply_pr
         plan.update(admission_schema=2, clang_import_context=admitted["clang_import_context"],
                     host_clang_context=admitted["host_clang_context"])
     if shared:
+        runtime = admitted["shared_runtime"]
         plan.update(admission_schema=3, clang_import_context=admitted["clang_import_context"],
                     host_clang_context=admitted["host_clang_context"],
-                    shared_runtime={"host_products": admitted["shared_runtime"]["host_products"],
-                                    "producer_identity": admitted["shared_runtime"]["producer_identity"]},
+                    shared_runtime={"host_products": runtime["host_products"],
+                                    "producer_identity": runtime["producer_identity"]},
                     shared_pod_link_route=admitted["shared_pod_link_route"])
+        if "application_shared_clang" in plan["host_clang_context"]:
+            plan["shared_runtime"]["implementation_modules"] = runtime["implementation_modules"]
     write(evidence / "app-target-plan.json", plan)
     if not apply_project:
         return admitted

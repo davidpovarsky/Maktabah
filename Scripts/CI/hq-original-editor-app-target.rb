@@ -163,6 +163,8 @@ unless release_variants.empty?
     raise 'Invalid Release dynamic products' unless products.is_a?(Array) && products.uniq == products &&
       products.include?('AnytypeOriginalEditor.framework') && products.all? { |name| name.match?(/\A[A-Za-z0-9_.+-]+\.framework\z/) }
     raise 'Release source-sharing contract differs' unless variant.fetch('shared_runtime').fetch('host_products') == plan.fetch('shared_runtime').fetch('host_products')
+    raise 'Release SDK implementation ownership differs' unless variant.fetch('shared_runtime')['implementation_modules'] ==
+      plan.fetch('shared_runtime')['implementation_modules']
   end
   sim_route = release_variants.fetch('release-simulator').fetch('shared_pod_link_route')
   device_route = release_variants.fetch('release-device').fetch('shared_pod_link_route')
@@ -301,7 +303,13 @@ def configure_sdk_variant(config, plan, before, shared, suffix = '')
     # The admitted SDK embed phase owns these dynamic frameworks.
     settings['PACKAGE_SKIP_AUTO_EMBEDDING_DYNAMIC_BINARY_FRAMEWORKS' + suffix] = 'YES'
     owned_source_products = names & %w[HanlinExpoNativeCore.framework HanlinNodeBridge.framework]
-    append_variant_settings(settings, 'EXCLUDED_SOURCE_FILE_NAMES', suffix, owned_source_products)
+    modules = plan.fetch('shared_runtime').fetch('implementation_modules')
+    raise 'Invalid admitted SDK implementation modules' unless modules.is_a?(Array) && !modules.empty? &&
+      modules.uniq == modules && modules.all? { |name| name.is_a?(String) && name.match?(/\A[A-Za-z_][A-Za-z0-9_]*\z/) }
+    # SwiftPM still builds these dependencies for host-only products.
+    # The admitted SDK supplies their implementation when the app links.
+    sdk_owned_objects = modules.map { |name| "#{name}.o" }
+    append_variant_settings(settings, 'EXCLUDED_SOURCE_FILE_NAMES', suffix, owned_source_products + sdk_owned_objects)
   end
   search_paths = {
     'FRAMEWORK_SEARCH_PATHS' => '/Frameworks',
