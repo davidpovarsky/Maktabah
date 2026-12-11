@@ -1,13 +1,13 @@
 {
-  "application_source_sha": "60f0e6157cf1bfd099e12ee8f4c83454965f1393",
+  "application_source_sha": "c049e1e4f7fa20c06c44d0c6dc489729ecf1b4e8",
   "application_trees": {
     "Maktabah-iOSUITests": "824125e27fd4ca21c98ab00105b67331b87e27e6",
     "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-    "Source": "0ff9ee4b222a332080191eeec7e5c1eb73df41c1",
+    "Source": "d7884cdada61b4939409cb399d5a4e79c59c5af2",
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "complete_product_delta_count": 658,
-  "manifest_sha256": "052c5f581aebdcd7c0ff851913955b0410e258254323c3d26508e0f4e7ae902d",
+  "manifest_sha256": "ff93859573d63e23276b70287e4994b8ded95ebb1c636f85d861ce5cc443e40e",
   "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
   "native_ui_executed": 0,
   "phase": "R6",
@@ -16,27 +16,27 @@
       "added_provenance_inputs": [],
       "bytes": 61168,
       "execution_input_count": 270,
-      "sha256": "82f6156c12bbafc980962ee04c259a6d70d4d821a1249947e22b3d55ee319ace"
+      "sha256": "b00daa8a3b7fa3e720b3d2c116a5b674567f9a00f59e354a8646346a96b20588"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
       "bytes": 65614,
       "execution_input_count": 292,
-      "sha256": "b28e783255f1b363fe93ee76b54569988f1adee2dc86b9373106fd7b4a7e5d96"
+      "sha256": "cf162ce327878de07ba563d56749a2d6508e20907707cb07af91d09cd47f1d6f"
     }
   },
   "review": {
-    "application_source_sha": "60f0e6157cf1bfd099e12ee8f4c83454965f1393",
+    "application_source_sha": "c049e1e4f7fa20c06c44d0c6dc489729ecf1b4e8",
     "application_trees": {
       "Maktabah-iOSUITests": "824125e27fd4ca21c98ab00105b67331b87e27e6",
       "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
-      "Source": "0ff9ee4b222a332080191eeec7e5c1eb73df41c1",
+      "Source": "d7884cdada61b4939409cb399d5a4e79c59c5af2",
       "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
     },
     "build_input_updates": {},
     "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
     "new_components": {
-      "ios_expo_and_typecheck_compatibility": "60f0e6157cf1bfd099e12ee8f4c83454965f1393"
+      "spotlight_swift_ownership": "c049e1e4f7fa20c06c44d0c6dc489729ecf1b4e8"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -90,7 +90,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "73d618394af8b60d063bed933b9e58faaec0364e267c7a37fc83c15414567911",
+    "previous_manifest_sha256": "052c5f581aebdcd7c0ff851913955b0410e258254323c3d26508e0f4e7ae902d",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -289,287 +289,47 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Minimal source corrections for the actual iOS SDK compiler diagnostics. The existing Expo factory owner, source provenance, actor-isolated routing services, screen actions and provider capability checks are preserved. The separate whole-app Swift typecheck passed; runtime and TestFlight acceptance are pending.",
+    "project_review_scope": "The actual Xcode 27.2 compiler reported Core Spotlight isolation diagnostics. These two files keep the index in the sinking actor and acknowledge original requests once at the existing durable boundary. A separate whole-app SIL diagnostic passed. Runtime and TestFlight acceptance are pending.",
     "reviewed_native_test_delta": [],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 49697,
+          "bytes": 2735,
           "kind": "blob",
           "mode": "100644",
-          "object": "08ac0581fc9a4acca5b5a6b9cc8d746ffdf11f6e",
-          "sha256": "57ff945b244b36f43971a1c73dca361da6f4f8a5e3b67989441eb1e031a3fc65"
+          "object": "2af36223dd7e113e21084774281b709801b0024e",
+          "sha256": "ad93cc1d71e98a482ec172651e11f3552156d440913f801a4b0e8d40e2fb01a1"
         },
         "before": {
-          "bytes": 50669,
+          "bytes": 2542,
           "kind": "blob",
           "mode": "100644",
-          "object": "654c746f666f02b56cf80fa88c044adfb375060d",
-          "sha256": "8ff7791b2e2829c0359708321f4eb962bc9b1cf2fe88140f733c69f91d99ae4b"
+          "object": "09fadc8643f695a54685ca32146bd0e42acffe2f",
+          "sha256": "2b62356040e135f8e05f19bb1773ba661a3ffa298409163e0b44543c55ba4cbf"
         },
-        "component": "ios_expo_and_typecheck_compatibility",
-        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+        "component": "spotlight_swift_ownership",
+        "path": "Source/ChavrusaText/SystemIntegration/Spotlight/CoreSpotlightLibrarySink.swift",
         "reason": "Correct a compiler diagnostic observed on actual Xcode 27.2 SDK source inputs."
       },
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 14279,
+          "bytes": 6252,
           "kind": "blob",
           "mode": "100644",
-          "object": "5e1ffc2d72768c3f81d134555095a0f6871462c5",
-          "sha256": "e83b6e3b5696104adfc59a4146ec1e00598a65a97e88d80afd502951f27bb9ff"
+          "object": "b114e7760df89e79dac8db2a08e7aa935d34edc8",
+          "sha256": "64495b45b37edd2aab5b560729f1f8c32de9883dc1ca7a3ab275f549ab510f5f"
         },
         "before": {
-          "bytes": 14272,
+          "bytes": 5847,
           "kind": "blob",
           "mode": "100644",
-          "object": "ba57bc9b56c8eadfcc2bf70bbe3527f535b4f96e",
-          "sha256": "8f1a8140bd57dca796f860589ea77d441bf51fd688a33f580637404fa235d362"
+          "object": "80d64432676255d2effcad6507a8ea6c56bfaa3d",
+          "sha256": "cc1b7cbe33c51c227fe5ac8bae85925e3130f6cb385bbaa24e94dcca563654c7"
         },
-        "component": "ios_expo_and_typecheck_compatibility",
-        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeHistoryReaderSource.swift",
-        "reason": "Correct a compiler diagnostic observed on actual Xcode 27.2 SDK source inputs."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 66872,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "46524d53eb790ecc5b5f475ed9df8cb4314ea8b2",
-          "sha256": "22d2490c3f8c4bcafa160c9dad1ce66df7acc17216cb2335adfde4763076001a"
-        },
-        "before": {
-          "bytes": 66861,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "bb6aab67c221fd36bf83d566cfb2a1f4bf33dd5d",
-          "sha256": "fe876b7d51ecfa441c612c9b21b120767f4bdb8d4f5c47e43193d472a63a69d0"
-        },
-        "component": "ios_expo_and_typecheck_compatibility",
-        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeInspectorSelection.swift",
-        "reason": "Correct a compiler diagnostic observed on actual Xcode 27.2 SDK source inputs."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 37071,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "4d4e26f9abc5beb405f699b857376d17695c66bd",
-          "sha256": "6006911ba5928282f104b8f3511b8f3809dfe530a110dcbb0826678a647d2ed1"
-        },
-        "before": {
-          "bytes": 37066,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "d9d3aef481a56f5a3444fb68ce0d03a3eb2da524",
-          "sha256": "69ed030407e1fbe6901004f067cc8c87554f007cd32a9063fc0430801ac94cc8"
-        },
-        "component": "ios_expo_and_typecheck_compatibility",
-        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePhoneTOCPresentation.swift",
-        "reason": "Correct a compiler diagnostic observed on actual Xcode 27.2 SDK source inputs."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 24115,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "58e1aa02a57a986f41d1acc12cf74768971e7833",
-          "sha256": "d039a8af2e081384640ca0340101896d9520c6f1af3ce8a0af73b40ed597ea1d"
-        },
-        "before": {
-          "bytes": 24104,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f9e9942a6b36288b28ccec67a7d1c228ed7c4083",
-          "sha256": "53dcba0671253613325b98655b8c4e6940c9dc15b3873196349028f1c7ca67db"
-        },
-        "component": "ios_expo_and_typecheck_compatibility",
-        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePublicBindingAdapter.swift",
-        "reason": "Correct a compiler diagnostic observed on actual Xcode 27.2 SDK source inputs."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 369041,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "935cf469ce3adc39c96d4e01c9c7cb2e88d1e990",
-          "sha256": "e6c71c1d8567c111e484ffadb970a2010381558b8aff9a3dcc602fbd3513bcee"
-        },
-        "before": {
-          "bytes": 368933,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "37557f0f6b36755d89f52aaad2d047d98f9b99cf",
-          "sha256": "e6a22b6fd367c0040dc1d03780fa9bae9d8e586907cff9cc467960f6c682908e"
-        },
-        "component": "ios_expo_and_typecheck_compatibility",
-        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
-        "reason": "Correct a compiler diagnostic observed on actual Xcode 27.2 SDK source inputs."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 32728,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "bc97b8ad154beddd865f1cb26cc182d4ab600545",
-          "sha256": "93f4a55787a783878b14d699bd272987c7b4b8b48cd1d3025bfb8c9e9f5062d5"
-        },
-        "before": {
-          "bytes": 32594,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "6c71ee67743c390e3c2cde6cb4bf86d938ec751f",
-          "sha256": "a079dc0a66c391e59a8aa2ad93aef711cc551d3c94ea37afaf8bc8519ab5a9da"
-        },
-        "component": "ios_expo_and_typecheck_compatibility",
-        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSearchEntry.swift",
-        "reason": "Correct a compiler diagnostic observed on actual Xcode 27.2 SDK source inputs."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 54819,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "74dfcef7885b75efd9a2c7bc4cf9d88666a64261",
-          "sha256": "bde6c66d0c8291860e7808c727e8d6f1a44bfca999eafc0deda5ecfacc73db37"
-        },
-        "before": {
-          "bytes": 54674,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "945771f851b5ffee2b15a2432fac566ab279039c",
-          "sha256": "1f213593e81a8780f9c183bda01fb8577fe667d7120ac23836649fe6aaa8f65d"
-        },
-        "component": "ios_expo_and_typecheck_compatibility",
-        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeTOCQueryFocusBinding.swift",
-        "reason": "Correct a compiler diagnostic observed on actual Xcode 27.2 SDK source inputs."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 7124,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a35bc2cfe89bbb27a469ff524158c1b6d9adb235",
-          "sha256": "e051f857209ea5303fc226ebe97899fc34da02480601631d79a98c5f3ac6804f"
-        },
-        "before": {
-          "bytes": 7106,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "276bc61f6c1a1b302bbc98a2153f224e3624860d",
-          "sha256": "c9fe7a8abc0784ee234da37a549e04a0925469e312f3ae5f70d06dde4631feac"
-        },
-        "component": "ios_expo_and_typecheck_compatibility",
-        "path": "Source/Features/Library/Database/Downloader/BookDownloadDelegate.swift",
-        "reason": "Correct a compiler diagnostic observed on actual Xcode 27.2 SDK source inputs."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 24803,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "4c414bae0e399e9ea465f356d15047af05a317ba",
-          "sha256": "ce330493ec115eb9f5eb75ea266ed1fdce25b8ddf68b1b6e07dd2fabbf7cf865"
-        },
-        "before": {
-          "bytes": 24773,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "d4fa7b1a930a02047cc6b94e9a522a863166e7dd",
-          "sha256": "21b5827d4b9983053329a01377bc1d2f4dff8c3d4fcc0b85118ffbc7ace0f195"
-        },
-        "component": "ios_expo_and_typecheck_compatibility",
-        "path": "Source/Features/Search/iOS/SearchResultsListView.swift",
-        "reason": "Correct a compiler diagnostic observed on actual Xcode 27.2 SDK source inputs."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 44337,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "7642c3f1b22e35553ddb50eacdfc4fab84b82ce1",
-          "sha256": "462df7645622bac7addb11816165b6406c2ecd692dfe14b12de2f823b1bef568"
-        },
-        "before": {
-          "bytes": 44278,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e0d3adca7315bf31f5e6835a1eadb9814fd7a920",
-          "sha256": "6dccb278b066d9ae764a68c3f547495762f49d0e553a197171cce65b030d66b9"
-        },
-        "component": "ios_expo_and_typecheck_compatibility",
-        "path": "Source/Otzaria/Reading/MaktabahTorahProviderAdapter.swift",
-        "reason": "Correct a compiler diagnostic observed on actual Xcode 27.2 SDK source inputs."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 43504,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "cd3d5f452baf71eba4f5cc1e2ea724ee68d54907",
-          "sha256": "127472562c843f617ce9f85aaa1863b3e58d1a7e74d0bced39e2d41592317c2b"
-        },
-        "before": {
-          "bytes": 43601,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "1c4117f16b2c02294e70661af12ab3b10df74ed2",
-          "sha256": "38eab97137de62e29354a168ff606e2a69d72bd8b4f8416075aaa98c7679edeb"
-        },
-        "component": "ios_expo_and_typecheck_compatibility",
-        "path": "Source/Otzaria/Reading/OtzariaReaderSourcesInspectorHost.swift",
-        "reason": "Correct a compiler diagnostic observed on actual Xcode 27.2 SDK source inputs."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 10648,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ba607adb1a4377999d11447c58c46216cfb9defc",
-          "sha256": "c188a0e2277676115b987b9fa35c9cf6d2b7f943daf6aa14454aa78afb938057"
-        },
-        "before": {
-          "bytes": 11286,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "08351a43113a9410d1d93f604f0b3207c5f2b446",
-          "sha256": "4a2b02fcdbd6e57527872308960c890d62f4c96fcd627e2534a7af63aae96ae1"
-        },
-        "component": "ios_expo_and_typecheck_compatibility",
-        "path": "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift",
-        "reason": "Correct a compiler diagnostic observed on actual Xcode 27.2 SDK source inputs."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 17561,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "bfc6dcb2f2846d9e24cb9fdc0d1682043a9cedd4",
-          "sha256": "47c46cfca03e3446f8159a24fc98888db0f2a25d3e0d8f2ea7addb8996ff112d"
-        },
-        "before": {
-          "bytes": 17791,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "b4b6c0848f92c1c9f9a6ac499d5769a0f6c08cff",
-          "sha256": "da3ea7fb90697415ad3539cb720534c7e5952c6d9aaf44ff72f6270ed05768c6"
-        },
-        "component": "ios_expo_and_typecheck_compatibility",
-        "path": "Source/UI/iOS/MaktabahApp.swift",
+        "component": "spotlight_swift_ownership",
+        "path": "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightCoordinator.swift",
         "reason": "Correct a compiler diagnostic observed on actual Xcode 27.2 SDK source inputs."
       }
     ],
@@ -580,7 +340,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "3a53a4353745cb30d7e6934f03dbba495336198e17d562d27a757fbf8820a46e",
+  "separate_review_sha256": "45a235103837d08db52b73af11696bf21d34fca638e76e872aafaeea5f4cb39a",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
