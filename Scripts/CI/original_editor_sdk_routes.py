@@ -320,6 +320,11 @@ def verify(root, route_path, configuration, platform, app, *, route_sha256, afte
             'after_ui': after_ui, 'after_archive': after_archive, 'native_editor_ui_credit': False}
 
 
+def record_hosted_runtime(root, route_path, route_sha256, app):
+    row, admitted = admitted_route(root, route_path, route_sha256, "Debug", "iphonesimulator")
+    sdk_api(root)["record_hosted_runtime_absence"](root, admitted, app, Path(root) / row["evidence"])
+
+
 def verify_rehydrated_context(root, original, restored, restored_evidence):
     """Compare real job preparations while preserving their distinct process IDs."""
     root, restored_evidence = Path(root), Path(restored_evidence)

@@ -1186,6 +1186,36 @@ def configure(root, plan, report, evidence, logged):
     return receipt
 
 
+def require_hosted_runtime_delta(initial, hosted):
+    """Allow only the actual hosted XCTest images to augment the app closure."""
+    prefix = "PlugIns/Maktabah-iOSNativeTests.xctest/"
+    added = hosted.keys() - initial.keys()
+    require(all(hosted.get(name) == image for name, image in initial.items())
+            and added and all(name.startswith(prefix) for name in added),
+            "Hosted build changed the original app image closure or added an unexpected image")
+
+
+def record_hosted_runtime_absence(root, admitted, app, evidence):
+    root, evidence = Path(root), Path(evidence)
+    app = app_bundle(root, app)
+    require(app.parent.name == "Debug-iphonesimulator", "Hosted observations require the original Debug product")
+    policy = admitted["shared_package_policy"]
+    if not policy["swift_syntax_requires_actual_runtime_absence"]:
+        return
+    initial_receipt = evidence / "swift-syntax-runtime-absence.json"
+    hosted_receipt = evidence / "hosted-swift-syntax-runtime-absence.json"
+    require(not hosted_receipt.exists() and not hosted_receipt.is_symlink(), "Preserve existing hosted runtime proof")
+    initial = read_json(initial_receipt)
+    sdk_proof = policy["producer_runtime_absence"]
+    require(initial.get("status") == "EXACT_REVIEWED_BUILD_TOOL_PAIR_WITH_ACTUAL_RUNTIME_ABSENCE"
+            and initial.get("sdk") == sdk_proof, "Hosted runtime requires the verified original app receipt")
+    images = code_images(app)
+    require_hosted_runtime_delta(initial["app"]["images"], images)
+    proof = runtime_absence_proof(root, app, evidence / "swift-syntax-hosted-app", reused=sdk_proof)
+    require(proof["images"] == images, "Hosted app images changed before native tests")
+    write(hosted_receipt, {"initial_receipt_sha256": digest(initial_receipt), "app": proof})
+
+
 def verify_built_app(root, admitted, app, evidence, *, after_ui=False, imported_debug_origin=None):
     root, evidence = Path(root), Path(evidence)
     app = app_bundle(root, app)
@@ -1237,7 +1267,17 @@ def verify_built_app(root, admitted, app, evidence, *, after_ui=False, imported_
         require_no_syntax_names(path.relative_to(app.parent).as_posix() for path in app.parent.rglob("*"))
         initial_receipt = evidence / "swift-syntax-runtime-absence.json"
         reuse_initial_receipt = not after_ui and (initial_receipt.exists() or initial_receipt.is_symlink())
-        if after_ui or reuse_initial_receipt:
+        hosted_path = evidence / "hosted-swift-syntax-runtime-absence.json"
+        if after_ui and (hosted_path.exists() or hosted_path.is_symlink()):
+            require(hosted_path.is_file() and not hosted_path.is_symlink(), "Missing or linked hosted runtime proof")
+            hosted = read_json(hosted_path)
+            require(hosted["initial_receipt_sha256"] == digest(initial_receipt),
+                    "Hosted runtime proof belongs to different original app bytes")
+            initial = read_json(initial_receipt)
+            require_hosted_runtime_delta(initial["app"]["images"], hosted["app"]["images"])
+            admitted["consumer_runtime_absence"] = hosted["app"]
+            verify_absence_receipt(root, app, hosted["app"], reused=sdk_proof, observed_app=original_app)
+        elif after_ui or reuse_initial_receipt:
             if reuse_initial_receipt or "consumer_runtime_absence" not in admitted:
                 require(initial_receipt.is_file() and not initial_receipt.is_symlink(),
                         "Missing or linked built-app runtime proof")

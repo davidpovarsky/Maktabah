@@ -668,6 +668,8 @@ class Producer:
             "main_jsbundle_sha256": digest(APP / "main.jsbundle")}
         handoff.write_json(OUT / "hosted-build-receipt.json", build_receipt)
         self.report["hosted_build_receipt"] = evidence(OUT / "hosted-build-receipt.json")
+        if debug is None:
+            sdk["record_hosted_runtime"](ROOT, route["path"], route["sha256"], APP)
         if self.build_hosted_only:
             self.report.update(status="ORIGINAL_HOSTED_TEST_BUILD_ONLY_PASS",
                                native_cases_executed=0, test_execution_status="NOT_RUN")
