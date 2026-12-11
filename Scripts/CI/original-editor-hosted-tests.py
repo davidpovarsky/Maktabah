@@ -79,7 +79,19 @@ def project_host_package_links(project, expected):
     host_dependencies = [key for key in test["dependencies"] if objects[key].get("target") == APP_TARGET]
     require(len(host_dependencies) == 1, "Expected one original direct build dependency on the host")
     test["dependencies"].remove(host_dependencies[0])
-    projected_references = [host_dependencies[0]]
+    # The test Podfile target inherits search paths only. Its empty aggregate
+    # archive would otherwise schedule a build dependency outside this bundle.
+    pod_links = [
+        link for link in framework_phase["files"]
+        if objects.get(objects[link].get("fileRef"), {}).get("path")
+        == "libPods-Maktabah-iOSNativeTests.a"
+    ]
+    require(len(pod_links) == 1 and re.search(
+                r"target 'Maktabah-iOSNativeTests' do\s+inherit! :search_paths\s+end",
+                (ROOT / "Podfile").read_text()),
+            "Unexpected CocoaPods ownership for the hosted test")
+    framework_phase["files"].remove(pod_links[0])
+    projected_references = [host_dependencies[0], pod_links[0]]
     for name, (link, product) in links.items():
         require(name in host_products and objects[product]["productName"] == name
                 and objects[link]["productRef"] == product
@@ -171,10 +183,21 @@ def prepare(route_path, route_sha, evidence, *, debug_admission=None):
         adjusted["OTHER_SWIFT_FLAGS"] = " ".join([*header_flags, swift_flags])
     else:
         adjusted["OTHER_SWIFT_FLAGS"] = [*header_flags, *swift_flags]
-    # Only the genuine framework is linked directly. The already built Host
-    # owns its original static/shared implementations; none are duplicated here.
+    # The test-only scheme does not schedule the host target, so identify the
+    # exact existing dylib and embedded Notebook framework it normally supplies.
     require(settings["OTHER_LDFLAGS"] == ["$(inherited)", "-framework", "AnytypeOriginalEditor"],
             "Unreviewed hosted test linker inputs")
+    host_products = (
+        "Maktabah.app/Maktabah.debug.dylib",
+        "Maktabah.app/Frameworks/NotebookKit.framework/NotebookKit",
+    )
+    products = ROOT / "build/DerivedData/Build/Products/Debug-iphonesimulator"
+    for name in host_products:
+        binary = routes.owned(ROOT, (products / name).relative_to(ROOT).as_posix(), "build/")
+        require(binary.is_file(), "Missing admitted application linker input: " + name)
+    adjusted["OTHER_LDFLAGS"] = [
+        *settings["OTHER_LDFLAGS"], *["$(BUILT_PRODUCTS_DIR)/" + name for name in host_products],
+    ]
     source = raw.decode()
     pattern = re.compile(r"(\t\t" + TEST_CONFIG +
                          r" /\* [^\n]+ \*/ = \{\n"
@@ -214,8 +237,9 @@ def prepare(route_path, route_sha, evidence, *, debug_admission=None):
         "app_project_receipt_sha256": sha(proof_raw),
         "before_project_sha256": sha(raw), "after_project_sha256": sha(altered),
         "only_changed_objects": [TEST_CONFIG, TEST_TARGET, test_frameworks],
-        "only_changed_keys": list(KEYS),
-        "host_linked_products": ["SharedSettingsKit", "ITorahSharedAccountAdapter"],
+        "only_changed_keys": [*KEYS, "OTHER_LDFLAGS"],
+        "host_linked_products": list(host_products),
+        "removed_duplicate_package_products": ["SharedSettingsKit", "ITorahSharedAccountAdapter"],
         "all_app_objects_unchanged": True, "whole_project_inverse_exact": True,
         "app_identity": BUNDLE, "hosted_target": TEST_NAME,
         "sdk_implementation_copies_added": 0,
