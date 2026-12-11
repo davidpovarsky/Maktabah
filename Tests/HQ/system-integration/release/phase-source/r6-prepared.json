@@ -1,13 +1,13 @@
 {
-  "application_source_sha": "c049e1e4f7fa20c06c44d0c6dc489729ecf1b4e8",
+  "application_source_sha": "fe21dec4dcf6169e18e5ecc143ef8c2f7eb066c2",
   "application_trees": {
     "Maktabah-iOSUITests": "824125e27fd4ca21c98ab00105b67331b87e27e6",
-    "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
+    "Maktabah.xcodeproj": "f49b8787109b30bdd6f5caf424e1803ce6055fe2",
     "Source": "d7884cdada61b4939409cb399d5a4e79c59c5af2",
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "complete_product_delta_count": 658,
-  "manifest_sha256": "ff93859573d63e23276b70287e4994b8ded95ebb1c636f85d861ce5cc443e40e",
+  "manifest_sha256": "3c04431ab8c8be55014ac9b15d4834afa7375bd2aa8d66a78f828eaa38263d93",
   "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
   "native_ui_executed": 0,
   "phase": "R6",
@@ -16,27 +16,27 @@
       "added_provenance_inputs": [],
       "bytes": 61168,
       "execution_input_count": 270,
-      "sha256": "b00daa8a3b7fa3e720b3d2c116a5b674567f9a00f59e354a8646346a96b20588"
+      "sha256": "a19e3a1f3c640d497d873fae32671d9bfea048b1995b5ecdec77a6b3a5a0f17b"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
       "bytes": 65614,
       "execution_input_count": 292,
-      "sha256": "cf162ce327878de07ba563d56749a2d6508e20907707cb07af91d09cd47f1d6f"
+      "sha256": "99e4ce3357b8492ba47c66113e6af98edf40957e225908ae954c182eb69b0a2e"
     }
   },
   "review": {
-    "application_source_sha": "c049e1e4f7fa20c06c44d0c6dc489729ecf1b4e8",
+    "application_source_sha": "fe21dec4dcf6169e18e5ecc143ef8c2f7eb066c2",
     "application_trees": {
       "Maktabah-iOSUITests": "824125e27fd4ca21c98ab00105b67331b87e27e6",
-      "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
+      "Maktabah.xcodeproj": "f49b8787109b30bdd6f5caf424e1803ce6055fe2",
       "Source": "d7884cdada61b4939409cb399d5a4e79c59c5af2",
       "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
     },
     "build_input_updates": {},
     "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
     "new_components": {
-      "spotlight_swift_ownership": "c049e1e4f7fa20c06c44d0c6dc489729ecf1b4e8"
+      "ios_native_link_and_sdk_embedding": "fe21dec4dcf6169e18e5ecc143ef8c2f7eb066c2"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -90,7 +90,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "052c5f581aebdcd7c0ff851913955b0410e258254323c3d26508e0f4e7ae902d",
+    "previous_manifest_sha256": "ff93859573d63e23276b70287e4994b8ded95ebb1c636f85d861ce5cc443e40e",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -289,48 +289,28 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "The actual Xcode 27.2 compiler reported Core Spotlight isolation diagnostics. These two files keep the index in the sinking actor and acknowledge original requests once at the existing durable boundary. A separate whole-app SIL diagnostic passed. Runtime and TestFlight acceptance are pending.",
+    "project_review_scope": "Observed actual iOS native compile, link and original SDK packaging issues. Textual invocation is file-local for the React bridge and the iOS linker uses DWARF with its exception information intact. Keep the exact qualified SDK as shared dynamic owner and preserve verified SwiftPM resource copies before installing the exact admitted resources.",
     "reviewed_native_test_delta": [],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 2735,
+          "bytes": 1058105,
           "kind": "blob",
           "mode": "100644",
-          "object": "2af36223dd7e113e21084774281b709801b0024e",
-          "sha256": "ad93cc1d71e98a482ec172651e11f3552156d440913f801a4b0e8d40e2fb01a1"
+          "object": "d4b748c89c039740a084ab7a9bb0e09b58aa9f23",
+          "sha256": "c2f148c43d12e43a1b6636e90f92d11294a5b8a05d9ce617a0b75d5beaeaf97b"
         },
         "before": {
-          "bytes": 2542,
+          "bytes": 1057995,
           "kind": "blob",
           "mode": "100644",
-          "object": "09fadc8643f695a54685ca32146bd0e42acffe2f",
-          "sha256": "2b62356040e135f8e05f19bb1773ba661a3ffa298409163e0b44543c55ba4cbf"
+          "object": "68aa86e13519d6bcca20246cf625aee30c79a77f",
+          "sha256": "24366d1145b29c13c86ef0559ae48058902a45d26a5acf66affa1e8e904c093d"
         },
-        "component": "spotlight_swift_ownership",
-        "path": "Source/ChavrusaText/SystemIntegration/Spotlight/CoreSpotlightLibrarySink.swift",
-        "reason": "Correct a compiler diagnostic observed on actual Xcode 27.2 SDK source inputs."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 6252,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "b114e7760df89e79dac8db2a08e7aa935d34edc8",
-          "sha256": "64495b45b37edd2aab5b560729f1f8c32de9883dc1ca7a3ab275f549ab510f5f"
-        },
-        "before": {
-          "bytes": 5847,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "80d64432676255d2effcad6507a8ea6c56bfaa3d",
-          "sha256": "cc1b7cbe33c51c227fe5ac8bae85925e3130f6cb385bbaa24e94dcca563654c7"
-        },
-        "component": "spotlight_swift_ownership",
-        "path": "Source/ChavrusaText/SystemIntegration/Spotlight/MaktabahSpotlightCoordinator.swift",
-        "reason": "Correct a compiler diagnostic observed on actual Xcode 27.2 SDK source inputs."
+        "component": "ios_native_link_and_sdk_embedding",
+        "path": "Maktabah.xcodeproj/project.pbxproj",
+        "reason": "Use textual React headers only for the iOS Objective-C bridge and retain DWARF for the four distinct native exception personalities."
       }
     ],
     "reviewed_vendor_source": {
@@ -340,7 +320,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "45a235103837d08db52b73af11696bf21d34fca638e76e872aafaeea5f4cb39a",
+  "separate_review_sha256": "3c20920c0cc776e2ae30dd1f3deb5177be7d8e5dfed6ce8649a744052c8188d4",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }

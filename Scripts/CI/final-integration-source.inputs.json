@@ -156,6 +156,7 @@
     "integration_sdk15_20261205_26e05a0b1919": "26e05a0b1919f033d4c620aec26a0cb29098fe26",
     "ios_compiler_compatibility": "2cec1bf2cf9e54bf69222258812a09e6a5a50c26",
     "ios_expo_and_typecheck_compatibility": "60f0e6157cf1bfd099e12ee8f4c83454965f1393",
+    "ios_native_link_and_sdk_embedding": "fe21dec4dcf6169e18e5ecc143ef8c2f7eb066c2",
     "library": "74ae9510d90b50343e961967616e5630d1682295",
     "library_install_cancel_rollback": "7212133b9a7366021382d2e80932c692b780b3f3",
     "local_application_ownership_20261206_a801296eb945": "a801296eb945983a8ccdc695023ccbf7c066e299",
@@ -346,10 +347,10 @@
     "wave3_retained_user_integration_29a": "29a731e273f9a757c743c49e182fece0e8047d46",
     "wave3_system_intent_localization": "9090271b6ccd132e0e3a39951c48e758e58a57cc"
   },
-  "application_source_sha": "c049e1e4f7fa20c06c44d0c6dc489729ecf1b4e8",
+  "application_source_sha": "fe21dec4dcf6169e18e5ecc143ef8c2f7eb066c2",
   "application_trees": {
     "Maktabah-iOSUITests": "824125e27fd4ca21c98ab00105b67331b87e27e6",
-    "Maktabah.xcodeproj": "462ae09c12a54959c90477bda9f0cc7160a19f81",
+    "Maktabah.xcodeproj": "f49b8787109b30bdd6f5caf424e1803ce6055fe2",
     "Source": "d7884cdada61b4939409cb399d5a4e79c59c5af2",
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
@@ -365,18 +366,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "60f0e6157cf1bfd099e12ee8f4c83454965f1393",
+    "application_source_sha": "c049e1e4f7fa20c06c44d0c6dc489729ecf1b4e8",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 637677,
+      "bytes": 638282,
       "kind": "blob",
       "mode": "100644",
-      "object": "9b8c3d7373ba3629f6ad3c86c109ab0025fab206",
-      "sha256": "052c5f581aebdcd7c0ff851913955b0410e258254323c3d26508e0f4e7ae902d"
+      "object": "bf452c6761cc3be3ed873a664403bc1d09d0c7a0",
+      "sha256": "ff93859573d63e23276b70287e4994b8ded95ebb1c636f85d861ce5cc443e40e"
     },
-    "manifest_source": "c049e1e4f7fa20c06c44d0c6dc489729ecf1b4e8",
+    "manifest_source": "fe21dec4dcf6169e18e5ecc143ef8c2f7eb066c2",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "052c5f581aebdcd7c0ff851913955b0410e258254323c3d26508e0f4e7ae902d"
+    "sha256": "ff93859573d63e23276b70287e4994b8ded95ebb1c636f85d861ce5cc443e40e"
   },
   "product_delta": [
     {
@@ -968,11 +969,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 1057995,
+        "bytes": 1058105,
         "kind": "blob",
         "mode": "100644",
-        "object": "68aa86e13519d6bcca20246cf625aee30c79a77f",
-        "sha256": "24366d1145b29c13c86ef0559ae48058902a45d26a5acf66affa1e8e904c093d"
+        "object": "d4b748c89c039740a084ab7a9bb0e09b58aa9f23",
+        "sha256": "c2f148c43d12e43a1b6636e90f92d11294a5b8a05d9ce617a0b75d5beaeaf97b"
       },
       "before": {
         "bytes": 602975,
@@ -981,7 +982,7 @@
         "object": "009ef4838a6a92ed1f5025f1ab510faf51ceda64",
         "sha256": "4b0e0b54ae37282dd6b9218097abcedadcafe3f29e4738cfd50017f123f098fa"
       },
-      "component": "release_original_namespace_49f107bfcbaa",
+      "component": "ios_native_link_and_sdk_embedding",
       "path": "Maktabah.xcodeproj/project.pbxproj"
     },
     {
@@ -7326,6 +7327,13 @@
           "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
           "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
         },
+        "ios_native_link_and_sdk_embedding": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
         "library": {
           "bytes": 6351,
           "kind": "blob",
@@ -11350,6 +11358,13 @@
           "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
         },
         "ios_expo_and_typecheck_compatibility": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "ios_native_link_and_sdk_embedding": {
           "bytes": 9146,
           "kind": "blob",
           "mode": "100644",
