@@ -1,6 +1,7 @@
 import XCTest
 import Foundation
 import NotebookKit
+import OtzariaActionCore
 @testable import Maktabah
 
 /// Tests the new consumer against genuine NotebookKit contract types and
