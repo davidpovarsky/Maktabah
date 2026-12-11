@@ -8,6 +8,7 @@ import argparse, hashlib, io, json, os, re, signal, subprocess, tarfile, time
 BASE="41f268d7688b0691f71d275aae17c1725aeb901b"
 SDK="50b69740252c519d46a46ec0e766b17cf25c8064"
 SESSION="Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift"
+REPLAY="Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinStructuredReplay.swift"
 STORE="Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift"
 OLD="docs/hq-integration/20261207-hanlin-structured-answers"
 TEST="Tests/HQ/hanlin-consumer/OtzariaHanlinReplayBudgetTests.swift"
@@ -85,11 +86,16 @@ def run(args):
  baseline=gitfile(BASE,SESSION)
  store=gitfile(head,STORE);assert store==gitfile(BASE,STORE)==(repo/STORE).read_bytes(),"Persistence owner must remain unchanged"
  put("Sources/OtzariaReplayBoundary/OtzariaHanlinConversationStore.swift",store,{"path":STORE,"revision":head,"wholeOriginalFile":True})
- s=current.decode();a=s.index("struct OtzariaHanlinStructuredReplayPlan {");z=s.index("\n/// Scene-owned presentation",a)
- helper=s[a:z]
- excerpts.append({"path":SESSION,"revision":head,"prefix":"struct OtzariaHanlinStructuredReplayPlan","sha256":sha(helper.encode()),"verbatim":True})
+ s=current.decode()
+ replay_path=REPLAY if subprocess.check_output(["git","ls-tree","--name-only",head,"--",REPLAY],cwd=repo).strip() else SESSION
+ replay_bytes=gitfile(head,replay_path);assert replay_bytes==(repo/replay_path).read_bytes()
+ replay_text=replay_bytes.decode()
+ a=replay_text.index("struct OtzariaHanlinStructuredReplayPlan {")
+ z=(replay_text.index("\n/// Scene-owned presentation",a) if replay_path==SESSION else replay_text.rindex("\n#endif"))
+ helper=replay_text[a:z]
+ excerpts.append({"path":replay_path,"revision":head,"prefix":"struct OtzariaHanlinStructuredReplayPlan","sha256":sha(helper.encode()),"verbatim":True})
  imports="import Foundation\nimport AI_Hanlin\nimport HanlinA2UI\nimport HanlinChatCore\nimport HanlinHostContracts\nimport HanlinPlatformContracts\n"
- put("Sources/OtzariaReplayBoundary/OriginalHostReplayPlan.swift",(imports+helper).encode(),{"path":SESSION,"revision":head,"sourceSHA256":sha(current)})
+ put("Sources/OtzariaReplayBoundary/OriginalHostReplayPlan.swift",(imports+helper).encode(),{"path":replay_path,"revision":head,"sourceSHA256":sha(replay_bytes)})
  for kind,text,rev in [("OriginalBaselineRestore",baseline.decode(),BASE),("RepairedRestore",s,head)]:
   body=exc(SESSION,text,"private func restoreStructuredAnswers(",rev)
   projection=exc(SESSION,text,"func structuredProjection(for message:",rev)
@@ -148,6 +154,7 @@ let package = Package(name: "OtzariaOriginalReplayControls", platforms: [.macOS(
  passed=sorted(set(re.findall(r"Test Case '-\[\S+ (test\w+)\]' passed",log)))
  warnings=[line for line in log.splitlines() if "warning:" in line]
  unchanged=gitfile(head,SESSION)==(repo/SESSION).read_bytes()==current and gitfile(head,STORE)==(repo/STORE).read_bytes()==store
+ unchanged=unchanged and gitfile(head,replay_path)==(repo/replay_path).read_bytes()==replay_bytes
  for path,row in inputs.items():unchanged=unchanged and sha((package/path).read_bytes())==row["sha256"]
  success=rc==0 and passed==expected and not warnings and unchanged
  result={"status":"PASS" if success else "FAIL","exitCode":rc,"product":head,"sdk":SDK,"expected":expected,"passed":passed,"PASS":len(passed),"warnings":warnings,"unchangedInputs":unchanged,"elapsedSeconds":time.monotonic()-start,"logSHA256":sha(log.encode()),"sourceSHA256":sha((out/"INPUTS.json").read_bytes()),"fullAppOrRendererAcceptance":False,"caseOnly":args.case_only}

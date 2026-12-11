@@ -13,6 +13,7 @@ BASE = "7e9909992589ce51a06dc3937a110fb9235f3a84"
 PACKET = "047d3f1bb75256321bd3ddca2de8de19524dee3d3003424c518526224f632de0"
 MANIFEST = "85f549ecc3f6863feb45ecc59361aaadafe936d313c4bb71b4e9c7d67ad589de"
 SESSION = "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift"
+REPLAY = "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinStructuredReplay.swift"
 STORE = "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinConversationStore.swift"
 TEST = "Tests/HQ/hanlin-consumer/OtzariaHanlinStructuredAnswerTests.swift"
 LIFETIME = "6189f25bfe469d615d3ac1f0d9863e49e1bd27c890baa57e174931b5d7e302e4"
@@ -31,9 +32,12 @@ def projector(text):
     assert result.endswith("}") and result.count("func prepareInteraction(") == 1
     return result + "\n"
 
-def lifetime_admission(text):
+def lifetime_admission(text, *, separate_file=False):
     start = text.index("struct OtzariaHanlinStructuredPresentationAdmission {")
-    end = text.index("\n/// Scene-owned presentation state", start)
+    if separate_file:
+        end = text.rindex("\n#endif")
+    else:
+        end = text.index("\n/// Scene-owned presentation state", start)
     result = text[start:end].rstrip()
     assert result.endswith("}") and result.count("func observeOriginalRun(") == 1
     return result + "\n"
@@ -92,9 +96,16 @@ def prepare(repo, packet, output):
     limits = lifetime["files"][limits_path]
     put("Sources/OtzariaStructuredAnswerBoundary/OriginalHanlinA2UIContentLimits.swift", limits["text"].encode(),
         {k: v for k, v in limits.items() if k != "text"})
+    head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+    replay_tracked = bool(subprocess.check_output(["git", "ls-tree", "--name-only", head, "--", REPLAY], cwd=repo).strip())
+    replay_path = REPLAY if replay_tracked else SESSION
+    replay = current
+    if replay_tracked:
+        replay = subprocess.check_output(["git", "show", head + ":" + REPLAY], cwd=repo)
+        assert replay == (repo / REPLAY).read_bytes()
     put("Sources/OtzariaStructuredAnswerBoundary/ActualStructuredAdmission.swift",
-        ("import Foundation\n\n" + lifetime_admission(current.decode())).encode(),
-        {"path": SESSION, "sha256": digest(current), "extraction": "Whole host admission struct only; no original consumer replacement."})
+        ("import Foundation\n\n" + lifetime_admission(replay.decode(), separate_file=replay_tracked)).encode(),
+        {"path": replay_path, "sha256": digest(replay), "extraction": "Whole host admission struct only; no original consumer replacement."})
     put("Sources/OtzariaStructuredAnswerBoundary/OtzariaHanlinConversationStore.swift", (repo / STORE).read_bytes(),
         {"path": STORE, "scope": "Whole unmodified candidate file."})
     test = (repo / TEST).read_bytes()
@@ -113,7 +124,7 @@ let package = Package(name: "OtzariaStructuredAnswerCheck", platforms: [.macOS(.
 """
     put("Package.swift", package_manifest.encode(), {"scope": BOUNDARY})
     source = {"schema": "otzaria.structured-answer-focused-controls/1", "sdk_revision": SDK, "baseline": BASE,
-        "candidate_head": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip(),
+        "candidate_head": head,
         "repository": str(repo), "packet_sha256": PACKET, "manifest_sha256": MANIFEST, "lifetime_sha256": LIFETIME,
         "session_sha256": digest(current), "store_sha256": digest((repo / STORE).read_bytes()),
         "test_sha256": digest(test), "inputs": inputs, "boundary": BOUNDARY,
