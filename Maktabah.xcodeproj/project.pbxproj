@@ -818,6 +818,7 @@
 		F30577662FA46222005732C6 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4BF392EB2EFCC15700460756 /* Localizable.xcstrings */; };
 		F3A775592FB2288E00C82F7B /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = F3A775582FB2288E00C82F7B /* GoogleService-Info.plist */; };
 		F30577842FA463B1005732C6 /* iOSMainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F305777A2FA463B1005732C6 /* iOSMainView.swift */; };
+		20B09D487C0344749FF38D6B /* iOSMainViewSmokeAutomation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DE62D4A893E441398A721C9 /* iOSMainViewSmokeAutomation.swift */; };
 		F30577852FA463B1005732C6 /* SearchModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F305777B2FA463B1005732C6 /* SearchModeView.swift */; };
 		F30577882FA463B1005732C6 /* AuthorModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30577782FA463B1005732C6 /* AuthorModeView.swift */; };
 		F305778B2FA463B1005732C6 /* iOSReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30577752FA463B1005732C6 /* iOSReaderView.swift */; };
@@ -5979,6 +5980,7 @@
 		F30577792FA463B1005732C7 /* iOSLibraryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSLibraryViewController.swift; sourceTree = "<group>"; };
 		F30577792FA463B1005732C8 /* LibraryViewControllerWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryViewControllerWrapper.swift; sourceTree = "<group>"; };
 		F305777A2FA463B1005732C6 /* iOSMainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSMainView.swift; sourceTree = "<group>"; };
+		0DE62D4A893E441398A721C9 /* iOSMainViewSmokeAutomation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Testing/iOSMainViewSmokeAutomation.swift; sourceTree = "<group>"; };
 		F305777B2FA463B1005732C6 /* SearchModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchModeView.swift; sourceTree = "<group>"; };
 		F305777D2FA463B1005732C6 /* ViewOptionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewOptionsView.swift; sourceTree = "<group>"; };
 		F30577802FA463B1005732C6 /* BookListWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookListWrapper.swift; sourceTree = "<group>"; };
@@ -8124,6 +8126,7 @@
 		CFEE00000000000000000001 /* ChavrusaText */ = {
 			isa = PBXGroup;
 			children = (
+				0DE62D4A893E441398A721C9 /* iOSMainViewSmokeAutomation.swift */,
 				754916F7F4FBFD3D12AAC9CB /* MaktabahNativeAnnotationEditorViews.swift */,
 				19CC9E671ADE09B048FC6B1E /* MaktabahNativeAnnotationEditorControls.swift */,
 				290DD7F493F92FCD81E1180D /* MaktabahNativeInspectorSelection.swift */,
@@ -12092,6 +12095,7 @@
 				F30576F22FA46222005732C6 /* ArchiveErrors.swift in Sources */,
 				F3B60E312FC8017D00A9EF58 /* iOSReaderTabsPopoverView.swift in Sources */,
 				F30577842FA463B1005732C6 /* iOSMainView.swift in Sources */,
+				20B09D487C0344749FF38D6B /* iOSMainViewSmokeAutomation.swift in Sources */,
 				F30577852FA463B1005732C6 /* SearchModeView.swift in Sources */,
 				F3D02D5B2FE0522E0054807F /* SearchViewModel.swift in Sources */,
 				07E7057281BEA64047ED3789 /* OriginalSearchPageLedger.swift in Sources */,
