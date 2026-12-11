@@ -729,6 +729,62 @@ def compare_or_copy(source, target):
     return "COPIED_MISSING"
 
 
+def install_admitted_resource_bundle(root, admitted, source, target, evidence, products):
+    """Retain a verified SwiftPM copy before installing the admitted SDK resource."""
+    root, source, target = Path(root), Path(source), Path(target)
+    if (admitted.get("shared_runtime", {}).get("hanlin_source_mode") != "application-v1"
+            or not target.exists()):
+        return compare_or_copy(source, target), None
+
+    evidence = owned_path(root, Path(evidence).absolute().relative_to(root).as_posix(), build=True)
+    target = owned_path(root, target.absolute().relative_to(root).as_posix(), build=True)
+    require(source.name == target.name and target.name in admitted["resource_bundles"],
+            "Original SDK resource is not in the admitted inventory")
+    require(target.parent.name == "Maktabah.app", "Expected the top-level app resource destination")
+    transitions = evidence / "retained-swiftpm-resource-copies"
+    record = transitions / (target.name + ".json")
+    existing = inventory(target, metadata=True)
+    expected = inventory(source, metadata=True)
+
+    def inventory_digest(files):
+        return hashlib.sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
+
+    if existing == expected:
+        if not record.is_file():
+            return "REUSED_IDENTICAL", None
+        proof = read_json(record)
+        retained = owned_path(root, proof["retained_path"], build=True)
+        require(retained.is_relative_to(transitions) and retained.name == target.name
+                and inventory_digest(inventory(retained, metadata=True)) == proof["inventory_sha256"],
+                "Retained SwiftPM resource proof changed")
+        return "REUSED_IDENTICAL", proof
+
+    require(products and Path(products).is_absolute(), "Missing observed Xcode product root")
+    product_root = Path(products).resolve(strict=True)
+    original = owned_path(root, (product_root / target.name).relative_to(root).as_posix(), build=True)
+    require(original != target and original.resolve() != source.resolve()
+            and existing == inventory(original, metadata=True),
+            "Existing app resource is not the exact Xcode-generated SwiftPM copy: " + target.name)
+
+    transitions.mkdir(exist_ok=True)
+    staging = Path(tempfile.mkdtemp(prefix="resource-", dir=transitions))
+    retained = staging / target.name
+    staged_sdk = staging / "admitted"
+    compare_or_copy(source, staged_sdk)
+    require(inventory(target, metadata=True) == existing, "SwiftPM resource changed during SDK staging")
+    target.rename(retained)
+    try:
+        staged_sdk.rename(target)
+    except OSError:
+        retained.rename(target)
+        raise
+    proof = {"retained_path": retained.relative_to(root).as_posix(),
+             "generated_path": original.relative_to(root).as_posix(),
+             "inventory_sha256": inventory_digest(existing)}
+    write(record, proof)
+    return "COPIED_ADMITTED_RESOURCE", proof
+
+
 def app_bundle(root, path):
     path = Path(path)
     require(path.is_dir() and not path.is_symlink() and path.name == "Maktabah.app"
@@ -752,7 +808,8 @@ def observe_application_clang(root, admitted, evidence, *, recheck=False):
     previous = read_json(receipt) if recheck else None
     object_root = previous["object_root"] if recheck else os.environ.get("OBJROOT", "")
     platform = previous["platform"] if recheck else os.environ.get("PLATFORM_NAME")
-    require(platform == admitted["platform"], "Application Clang observation uses another SDK platform")
+    expected_platform = "iphonesimulator" if admitted.get("schema") == 3 else admitted["platform"]
+    require(platform == expected_platform, "Application Clang observation uses another SDK platform")
     observed = helper["observe_application_maps"](root, context, object_root, platform)
     if recheck:
         require(observed == previous, "Actual Application Clang inputs changed after native embedding")
@@ -765,7 +822,8 @@ def embed(root, admission_receipt, receipt_sha256, target, evidence):
     root, evidence = Path(root), Path(evidence)
     require(re.fullmatch(r"[a-f0-9]{64}", receipt_sha256) and digest(admission_receipt) == receipt_sha256,
             "Original SDK admission receipt changed after app-target preparation")
-    admitted = read_json(admission_receipt)
+    # Generated admissions include complete SDK inventories and are digest-checked above.
+    admitted = read_json(admission_receipt, maximum=64 * 1024 * 1024)
     production = admitted.get("schema") == "otzaria.original-editor.production-admission/1"
     require(not production or (admitted.get("configuration") == "Release"
             and admitted.get("platform") == "iphonesimulator"), "Wrong production Simulator distribution")
@@ -782,9 +840,16 @@ def embed(root, admission_receipt, receipt_sha256, target, evidence):
         for name in names:
             source = distribution / kind / name
             destination = target / "Frameworks" / name if kind == "Frameworks" else target / name
-            result = compare_or_copy(source, destination)
-            receipts.append({"kind": kind, "name": name, "disposition": result,
-                             "files": inventory(destination, metadata=True)})
+            if kind == "Bundles":
+                result, retained = install_admitted_resource_bundle(
+                    root, admitted, source, destination, evidence, os.environ.get("BUILT_PRODUCTS_DIR"))
+            else:
+                result, retained = compare_or_copy(source, destination), None
+            row = {"kind": kind, "name": name, "disposition": result,
+                   "files": inventory(destination, metadata=True)}
+            if retained is not None:
+                row["retained_swiftpm_copy"] = retained
+            receipts.append(row)
     require_unchanged(root, admitted)
     write(evidence / "app-embedding.json", {"status": "EXACT_PRODUCTS_PRESENT", "target": str(target),
           "products": receipts, "overwritten_products": 0, "codesign_on_copy": False, "remove_headers_on_copy": False})

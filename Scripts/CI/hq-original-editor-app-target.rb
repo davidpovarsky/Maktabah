@@ -296,6 +296,13 @@ def configure_sdk_variant(config, plan, before, shared, suffix = '')
   root = '$(SRCROOT)/' + plan.fetch('distribution_root')
   settings = config.build_settings
   names = plan.fetch('dynamic_frameworks')
+  owned_source_products = []
+  if shared && plan.fetch('host_clang_context', {}).key?('application_shared_clang')
+    # The admitted SDK embed phase owns these dynamic frameworks.
+    settings['PACKAGE_SKIP_AUTO_EMBEDDING_DYNAMIC_BINARY_FRAMEWORKS' + suffix] = 'YES'
+    owned_source_products = names & %w[HanlinExpoNativeCore.framework HanlinNodeBridge.framework]
+    append_variant_settings(settings, 'EXCLUDED_SOURCE_FILE_NAMES', suffix, owned_source_products)
+  end
   search_paths = {
     'FRAMEWORK_SEARCH_PATHS' => '/Frameworks',
     'SWIFT_INCLUDE_PATHS' => '/Modules',
@@ -363,7 +370,14 @@ def configure_sdk_variant(config, plan, before, shared, suffix = '')
   old_flags = before.fetch('objects').fetch(config.uuid).fetch('buildSettings')['OTHER_LDFLAGS']
   raise 'Unexpected original linker setting shape' unless old_flags.nil? || old_flags.is_a?(Array) || old_flags == '$(inherited)'
   old_flags = ['$(inherited)'] if old_flags.nil? || old_flags == '$(inherited)'
-  settings['OTHER_LDFLAGS' + suffix] = old_flags.dup + names.flat_map { |name| ['-framework', name.delete_suffix('.framework')] }
+  settings['OTHER_LDFLAGS' + suffix] = old_flags.dup + names.flat_map do |name|
+    executable = name.delete_suffix('.framework')
+    if owned_source_products.include?(name)
+      [root + '/Frameworks/' + name + '/' + executable]
+    else
+      ['-framework', executable]
+    end
+  end
   append_variant_settings(settings, 'LD_RUNPATH_SEARCH_PATHS', suffix, ['@executable_path/Frameworks'])
 end
 configure_sdk_variant(config, plan, before, shared)

@@ -135,7 +135,7 @@
 		CE3000000000000000000034 /* SefariaMobileEmbeddedBackend.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000034 /* SefariaMobileEmbeddedBackend.swift */; };
 		CE3000000000000000000035 /* SefariaEmbeddedNativeSurfaceHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000035 /* SefariaEmbeddedNativeSurfaceHost.swift */; };
 		CE3000000000000000000036 /* ChavrusaSefariaBridgeModule.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000036 /* ChavrusaSefariaBridgeModule.swift */; };
-		CE3000000000000000000037 /* ChavrusaSefariaBridgeModule.m in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000037 /* ChavrusaSefariaBridgeModule.m */; };
+		CE3000000000000000000037 /* ChavrusaSefariaBridgeModule.m in Sources */ = {isa = PBXBuildFile; fileRef = CE0000000000000000000037 /* ChavrusaSefariaBridgeModule.m */; settings = {COMPILER_FLAGS = "-fno-modules"; }; };
 		CF1000000000000000000012 /* BackendSessionIntegrityRepair.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF0000000000000000000012 /* BackendSessionIntegrityRepair.swift */; };
 		CF2000000000000000000012 /* BackendSessionIntegrityRepair.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF0000000000000000000012 /* BackendSessionIntegrityRepair.swift */; };
 		F3F000040000000000000004 /* iOSReaderSessionTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F3F000030000000000000003 /* iOSReaderSessionTests.swift */; };
@@ -14006,6 +14006,7 @@
 				MARKETING_VERSION = 1.0.0;
 				OTHER_CFLAGS = "";
 				OTHER_LDFLAGS = (
+					"-Wl,-no_compact_unwind",
 					"$(inherited)",
 					"-lc++",
 					"-framework",
@@ -14069,6 +14070,7 @@
 				MARKETING_VERSION = 1.0.0;
 				OTHER_CFLAGS = "";
 				OTHER_LDFLAGS = (
+					"-Wl,-no_compact_unwind",
 					"$(inherited)",
 					"-lc++",
 					"-framework",

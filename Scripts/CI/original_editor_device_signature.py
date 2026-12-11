@@ -283,7 +283,7 @@ def context(root, admission_receipt, receipt_sha256, target, evidence):
     admission_receipt, evidence = owned(admission_receipt), owned(evidence)
     require(re.fullmatch(r"[a-f0-9]{64}", receipt_sha256) and digest(admission_receipt) == receipt_sha256,
             "Device distribution admission receipt changed")
-    admitted = sdk["read_json"](admission_receipt)
+    admitted = sdk["read_json"](admission_receipt, maximum=64 * 1024**2)
     require(admitted.get("schema") == SCHEMA and admitted.get("configuration") == "Release"
             and admitted.get("platform") == "iphoneos" and admitted.get("architectures") == ["arm64"],
             "Only the qualified Release device distribution is admitted")
@@ -511,8 +511,12 @@ def embed(root, admission_receipt, receipt_sha256, target, evidence):
     bundles = []
     for name in admitted["resource_bundles"]:
         source, destination = distribution / "Bundles" / name, target / name
-        disposition = sdk["compare_or_copy"](source, destination)
-        bundles.append({"name": name, "disposition": disposition, "files": sdk["inventory"](destination, metadata=True)})
+        disposition, retained = sdk["install_admitted_resource_bundle"](
+            root, admitted, source, destination, evidence, host_products["canonical_products_root"])
+        row = {"name": name, "disposition": disposition, "files": sdk["inventory"](destination, metadata=True)}
+        if retained is not None:
+            row["retained_swiftpm_copy"] = retained
+        bundles.append(row)
     require(sdk["inventory"](distribution) == admitted["distribution_files"], "Signing changed the original distribution")
     result = {"status": "SIGNED_ORIGINAL_DEVICE_PRODUCTS_PRESENT", "schema": "otzaria.original-editor.device-embedding/1",
               "admission_receipt_sha256": receipt_sha256, "target": str(target), "configuration": "Release",
