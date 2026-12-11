@@ -8,6 +8,40 @@ from pathlib import Path
 import subprocess
 import sys
 
+def original_ui_target_sources():
+    """Compile the Swift files in the Xcode UI test target's synchronized group."""
+    project = Path("Maktabah.xcodeproj/project.pbxproj")
+    parse = runpy.run_path("docs/hq-integration/verify_source_registration.py")["parse"]
+    document, _ = parse(project.read_text(encoding="utf-8"))
+    objects = document["objects"]
+    project_object = objects[document["rootObject"]]
+    target_name = "Maktabah-iOSUITests"
+    target = next(objects[key] for key in project_object["targets"]
+                  if objects[key]["name"] == target_name)
+    group_ids = target.get("fileSystemSynchronizedGroups", [])
+    if len(group_ids) != 1:
+        raise RuntimeError(f"{target_name} must have one synchronized source group")
+    group_id = group_ids[0]
+    group = objects[group_id]
+    if (group_id not in objects[project_object["mainGroup"]]["children"]
+            or group.get("isa") != "PBXFileSystemSynchronizedRootGroup"
+            or group.get("sourceTree") != "<group>"
+            or group.get("path") != target_name
+            or any(group.get(key) for key in ("exceptions", "explicitFileTypes", "explicitFolders"))):
+        raise RuntimeError(f"{target_name} source group changed; review its Swift membership")
+    if any(objects[key]["files"] for key in target["buildPhases"]
+           if objects[key]["isa"] == "PBXSourcesBuildPhase"):
+        raise RuntimeError(f"{target_name} has explicit sources outside its synchronized group")
+
+    test_root = Path(group["path"])
+    tracked = subprocess.check_output(["git", "ls-files", "-z", "--", str(test_root)]).decode("utf-8")
+    sources = sorted(path for path in tracked.split("\0") if path.endswith(".swift"))
+    present = sorted(path.as_posix() for path in test_root.rglob("*.swift"))
+    if not sources or sources != present:
+        raise RuntimeError(f"{target_name} Swift source tree disagrees with the Git index")
+    return sources
+
+
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--ui-compile-only", action="store_true",
                     help="Compile the original UI test sources with the actual Apple SDK, without running other suites")
@@ -47,16 +81,7 @@ command = ["xcrun", "swiftc", "-c", "-whole-module-optimization", "-o", "build/U
 # Exact upcoming-feature flags from the real app UI-test SwiftDriver invocation.
 for feature in ["MemberImportVisibility", "InferIsolatedConformances", "NonisolatedNonsendingByDefault"]:
     command.extend(["-enable-upcoming-feature", feature])
-ui_sources = ["Maktabah-iOSUITests/MaktabahUITestBase.swift", "Maktabah-iOSUITests/FaithfulReaderUIAcceptanceTests.swift",
-              "Maktabah-iOSUITests/Build8401SevenDefectsAcceptanceTests.swift",
-              "Maktabah-iOSUITests/PullNavigationAcceptanceTests.swift",
-              "Maktabah-iOSUITests/SefariaEmbeddedAcceptanceTests.swift"]
-if Path("Maktabah-iOSUITests/NativeRoutingAcceptanceTests.swift").is_file():
-    ui_sources.append("Maktabah-iOSUITests/NativeRoutingAcceptanceTests.swift")
-for name in ["GlobalSearchNativeAcceptanceTests.swift", "R27NativeInteractionAcceptanceTests.swift", "Sidebar11201AcceptanceTests.swift", "HanlinConsumerAcceptanceTests.swift", "BookHistoryScopeAcceptanceTests.swift", "MiniAppsAnnotationAcceptanceTests.swift"]:
-    path = "Maktabah-iOSUITests/" + name
-    if Path(path).is_file():
-        ui_sources.append(path)
+ui_sources = original_ui_target_sources()
 compiler_options = command.copy()
 command.extend(ui_sources)
 result = subprocess.run(command, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
