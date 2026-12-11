@@ -11,8 +11,8 @@ import sys
 def original_ui_target_sources():
     """Compile the Swift files in the Xcode UI test target's synchronized group."""
     project = Path("Maktabah.xcodeproj/project.pbxproj")
-    parse = runpy.run_path("docs/hq-integration/verify_source_registration.py")["parse"]
-    document, _ = parse(project.read_text(encoding="utf-8"))
+    project_tools = runpy.run_path("docs/hq-integration/verify_source_registration.py")
+    document, _ = project_tools["parse"](project.read_text(encoding="utf-8"))
     objects = document["objects"]
     project_object = objects[document["rootObject"]]
     target_name = "Maktabah-iOSUITests"
@@ -29,9 +29,6 @@ def original_ui_target_sources():
             or group.get("path") != target_name
             or any(group.get(key) for key in ("exceptions", "explicitFileTypes", "explicitFolders"))):
         raise RuntimeError(f"{target_name} source group changed; review its Swift membership")
-    if any(objects[key]["files"] for key in target["buildPhases"]
-           if objects[key]["isa"] == "PBXSourcesBuildPhase"):
-        raise RuntimeError(f"{target_name} has explicit sources outside its synchronized group")
 
     test_root = Path(group["path"])
     tracked = subprocess.check_output(["git", "ls-files", "-z", "--", str(test_root)]).decode("utf-8")
@@ -39,7 +36,17 @@ def original_ui_target_sources():
     present = sorted(path.as_posix() for path in test_root.rglob("*.swift"))
     if not sources or sources != present:
         raise RuntimeError(f"{target_name} Swift source tree disagrees with the Git index")
-    return sources
+
+    # The target also compiles several shared Swift files registered explicitly.
+    _, build_files = project_tools["target_sources"](document)[target_name]
+    for build_file in build_files:
+        reference = objects[objects[build_file]["fileRef"]]
+        path = Path(reference["path"])
+        if (reference.get("sourceTree") != "SOURCE_ROOT" or path.is_absolute()
+                or ".." in path.parts or path.suffix != ".swift" or not path.is_file()):
+            raise RuntimeError(f"Cannot resolve {target_name} explicit Swift source: {path}")
+        sources.append(path.as_posix())
+    return sorted(set(sources))
 
 
 parser = argparse.ArgumentParser(description=__doc__)
