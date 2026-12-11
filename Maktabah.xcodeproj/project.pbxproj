@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		FAA753E5E54E96F8DB0B19BD /* OtzariaHanlinStructuredReplay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55C170636799D70C124D2236 /* OtzariaHanlinStructuredReplay.swift */; };
 		F4F53D249BD2F67EDD1ADC4C /* OtzariaHanlinTorahInstallation.swift in Sources */ = {isa = PBXBuildFile; fileRef = A08840F753275923AA5BF1CD /* OtzariaHanlinTorahInstallation.swift */; };
 		D70A050AAEEBA3EE32684930 /* HanlinApplication in Frameworks */ = {isa = PBXBuildFile; productRef = 806C0D834E1B1ACFDEC8F0A7 /* HanlinApplication */; };
 		2E6B7701B70FBC685DF6A77A /* HanlinExternalBridgeUI in Frameworks */ = {isa = PBXBuildFile; productRef = F1289359F3AFD2D8D3F3814C /* HanlinExternalBridgeUI */; };
@@ -5535,6 +5536,7 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		55C170636799D70C124D2236 /* OtzariaHanlinStructuredReplay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "HanlinHostAdapter/OtzariaHanlinStructuredReplay.swift"; sourceTree = "<group>"; };
 		A08840F753275923AA5BF1CD /* OtzariaHanlinTorahInstallation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinTorahInstallation.swift; sourceTree = SOURCE_ROOT; };
 		E7117E78E62BEB44CF259B84 /* AnnotationOriginalEditorReceive.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationOriginalEditorReceive.swift"; sourceTree = "<group>"; };
 		0275BE1B7E407A2BF86459A8 /* AnnotationOriginalEditorRevision.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Annotations/LocalEditor/AnnotationOriginalEditorRevision.swift"; sourceTree = "<group>"; };
@@ -8132,6 +8134,7 @@
 			children = (
 				066D91F15564411A9D4F0868 /* MaktabahNativeRoutingAcceptanceProbes.swift */,
 				0DE62D4A893E441398A721C9 /* iOSMainViewSmokeAutomation.swift */,
+				55C170636799D70C124D2236 /* OtzariaHanlinStructuredReplay.swift */,
 				754916F7F4FBFD3D12AAC9CB /* MaktabahNativeAnnotationEditorViews.swift */,
 				19CC9E671ADE09B048FC6B1E /* MaktabahNativeAnnotationEditorControls.swift */,
 				290DD7F493F92FCD81E1180D /* MaktabahNativeInspectorSelection.swift */,
@@ -11824,6 +11827,7 @@
 				C31B159BA33B25556FE52B07 /* OtzariaHanlinInspectorEmbedding.swift in Sources */,
 				A9D65D7E636EA0A17CE85A6B /* OtzariaHanlinExternalBridgeOwner.swift in Sources */,
 				4ABF24C49DF9D33D87252086 /* OtzariaHanlinChatSession.swift in Sources */,
+				FAA753E5E54E96F8DB0B19BD /* OtzariaHanlinStructuredReplay.swift in Sources */,
 				6D1791650F3AFF85633314E5 /* OtzariaHanlinChatView.swift in Sources */,
 				BB72DD22574E9AAA36CB64FB /* OtzariaHanlinConversationStore.swift in Sources */,
 				3865C0F9E0544C8295042E32 /* OtzariaMiniAppsReceiptJournal.swift in Sources */,
