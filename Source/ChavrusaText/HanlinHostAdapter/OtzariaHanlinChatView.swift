@@ -2,6 +2,7 @@
 import SwiftUI
 import UIKit
 import ITorahSharedAccountAdapter
+import HanlinChatCore
 import HanlinChatUI
 import HanlinLocalization
 import HanlinScriptUI

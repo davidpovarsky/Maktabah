@@ -62,9 +62,12 @@ class iOSSearchFilterViewController: iOSHierarchicalCollectionViewController {
     }
 
     /// Reset cache saat categories berubah
-    override func applyCategories(_ categories: [CategoryData]) {
+    override func applyCategories(
+        _ categories: [CategoryData],
+        nativeSource: MaktabahNativeLibraryListPublication.CategoriesStamp? = nil
+    ) {
         bookCache.removeAll()
-        super.applyCategories(categories)
+        super.applyCategories(categories, nativeSource: nativeSource)
     }
 
     // MARK: - Cell Registrations

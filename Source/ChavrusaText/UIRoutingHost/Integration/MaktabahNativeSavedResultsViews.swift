@@ -89,7 +89,7 @@ private struct MaktabahNativeSavedResultsWitness: UIViewRepresentable {
     }
     let token = UUID()
     let owner: UUID
-    let role: Role
+    private let markerRole: Role
     weak var binding: MaktabahNativeSavedResultsBinding?
     weak var model: ResultsViewModel?
     var access: MaktabahNativeSavedResultsBinding.SheetAccess?
@@ -100,7 +100,7 @@ private struct MaktabahNativeSavedResultsWitness: UIViewRepresentable {
     private var attachment = UUID()
 
     init(binding: MaktabahNativeSavedResultsBinding, owner: UUID, role: Role, model: ResultsViewModel? = nil) {
-        self.binding = binding; self.owner = owner; self.role = role; self.model = model
+        self.binding = binding; self.owner = owner; self.markerRole = role; self.model = model
         super.init(frame: .zero)
         backgroundColor = .clear; isUserInteractionEnabled = false; isAccessibilityElement = false
     }
@@ -108,11 +108,11 @@ private struct MaktabahNativeSavedResultsWitness: UIViewRepresentable {
     func matches(binding: MaktabahNativeSavedResultsBinding, owner: UUID, role: Role,
                  model: ResultsViewModel? = nil) -> Bool {
         active && self.binding === binding && self.owner == owner
-            && self.role.identity == role.identity && self.model === model
+            && markerRole.identity == role.identity && self.model === model
     }
     func register() {
         guard active, let binding, window != nil else { return }
-        switch role {
+        switch markerRole {
         case .sheet:
             guard let access, access.model === model else { return }
             binding.attachSheet(access: access, view: self)
@@ -132,7 +132,7 @@ private struct MaktabahNativeSavedResultsWitness: UIViewRepresentable {
         binding = nil; access = nil; reveal = nil; waitingCoordinator = nil
     }
     private func removeRegistration() {
-        switch role {
+        switch markerRole {
         case .sheet: binding?.detachSheet(owner: owner, view: self)
         case .page(let folder): binding?.detachPage(token: token, sheet: owner, folder: folder, view: self)
         case .row(_, let node): binding?.detachRow(token: token, node: node, view: self)

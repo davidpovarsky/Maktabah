@@ -988,7 +988,7 @@ struct MaktabahNativeInspectorMarkerView: UIViewRepresentable {
     }
     func updateUIView(_ view: MaktabahNativeInspectorMarker, context: Context) {
         guard view.matches(workspace: workspace, context: self.context, role: role) else { view.detach(); return }
-        view.role = role; view.register()
+        view.markerRole = role; view.register()
     }
     static func dismantleUIView(_ view: MaktabahNativeInspectorMarker, coordinator: ()) { view.detach() }
 }
@@ -1015,7 +1015,7 @@ struct MaktabahNativeInspectorMarkerView: UIViewRepresentable {
     let token = UUID()
     let context: MaktabahNativeInspectorSelection.HostContext
     weak var workspace: MaktabahNativeInspectorWorkspace?
-    var role: Role
+    var markerRole: Role
     private weak var registered: MaktabahNativeInspectorSelection?
     private var active = true
     private var attachment = UUID()
@@ -1023,14 +1023,14 @@ struct MaktabahNativeInspectorMarkerView: UIViewRepresentable {
     private var previous: MaktabahNativeSavedResultsGeometry.Evidence?
     init(workspace: MaktabahNativeInspectorWorkspace,
          context: MaktabahNativeInspectorSelection.HostContext, role: Role) {
-        self.workspace = workspace; self.context = context; self.role = role
+        self.workspace = workspace; self.context = context; self.markerRole = role
         super.init(frame: .zero)
         backgroundColor = .clear; isUserInteractionEnabled = false; isAccessibilityElement = false
     }
     required init?(coder: NSCoder) { fatalError("init(coder:) is unavailable") }
     func matches(workspace: MaktabahNativeInspectorWorkspace,
                  context: MaktabahNativeInspectorSelection.HostContext, role: Role) -> Bool {
-        active && self.workspace === workspace && self.context.matches(context) && self.role.identity == role.identity
+        active && self.workspace === workspace && self.context.matches(context) && markerRole.identity == role.identity
     }
     /// Fixed local lifecycle metadata only; never source validation or routing
     /// permission. A detached marker cannot be revived by its still-live view.
@@ -1038,7 +1038,7 @@ struct MaktabahNativeInspectorMarkerView: UIViewRepresentable {
                                        workspace: MaktabahNativeInspectorWorkspace,
                                        attachment: UUID, role: Role) -> Bool {
         active && registered === binding && self.workspace === workspace
-            && self.attachment == attachment && self.role.identity == role.identity && window != nil
+            && self.attachment == attachment && markerRole.identity == role.identity && window != nil
     }
     func register() {
         guard active, let workspace, let window else { return }
@@ -1048,15 +1048,15 @@ struct MaktabahNativeInspectorMarkerView: UIViewRepresentable {
             // Detach can synchronously retire/rebind this actual marker. Clear
             // its old ownership and consume the attachment BEFORE that call.
             registered = nil; attachment = UUID(); waitingCoordinator = nil
-            let capturedAttachment = attachment, capturedRole = role.identity
+            let capturedAttachment = attachment, capturedRole = markerRole.identity
             removeRegistration(from: old)
             guard active, self.workspace === workspace, self.window === window,
                   workspace.binding === binding, attachment == capturedAttachment,
-                  role.identity == capturedRole, registered == nil else { return }
+                  markerRole.identity == capturedRole, registered == nil else { return }
         }
         registered = binding
         let capturedAttachment = attachment
-        switch role {
+        switch markerRole {
         case .host: binding.attachHost(token: token, registration: capturedAttachment, context: context, view: self, workspace: workspace)
         case .panel(let panel): binding.attachPanel(token: token, registration: capturedAttachment, original: panel, context: context, view: self)
         case .target(let owner, let anchor):
@@ -1070,7 +1070,7 @@ struct MaktabahNativeInspectorMarkerView: UIViewRepresentable {
         workspace?.forget(self); workspace = nil; registered = nil
     }
     private func removeRegistration(from binding: MaktabahNativeInspectorSelection) {
-        switch role {
+        switch markerRole {
         case .host: binding.detachHost(token: token, view: self)
         case .panel: binding.detachPanel(token: token, view: self)
         case .target: binding.detachWitness(token: token, view: self)
@@ -1090,7 +1090,7 @@ struct MaktabahNativeInspectorMarkerView: UIViewRepresentable {
         guard active, let binding = registered, workspace?.binding === binding else { return }
         let actual = MaktabahNativeSavedResultsGeometry.evidence(self)
         let panelLayout: Bool
-        if case .panel = role { panelLayout = originalLayout } else { panelLayout = false }
+        if case .panel = markerRole { panelLayout = originalLayout } else { panelLayout = false }
         if actual != previous || panelLayout {
             previous = actual
             binding.originalLayout(token: token, view: self, panelLayout: panelLayout)
