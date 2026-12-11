@@ -18,6 +18,7 @@ from original_editor_hanlin_source_composition import read_source_review, verify
 import original_editor_current_hosted_ownership as current_ownership
 import original_editor_application_ownership as application_ownership
 import original_expo_pod_inputs as expo_inputs
+from original_editor_device_signature import verify_simulator_host_launcher
 
 RUNTIME = 'OriginalEditorSharedFirebase'
 EDITOR = 'AnytypeOriginalEditor'
@@ -473,15 +474,22 @@ def verify_app_ownership(root, admitted, app, evidence, command, *, after_ui=Fal
             require(previous.get(expo_inputs.STATIC_OWNER_FIELD) == static_owner,
                     'Original static Asset ownership changed during UI execution')
         current = {name: digest(path) for name, path in images.items()}
+        original_hashes = previous['image_sha256']
+        changed = {name for name, sha in current.items() if original_hashes.get(name) != sha}
         require(previous['status'] == 'PASS_SINGLE_SHARED_APP_IMPLEMENTATIONS'
                 and previous['producer'] == owner['producer']
-                and previous['image_sha256'] == current,
+                and original_hashes.keys() == current.keys() and changed <= {'Maktabah.app'},
                 'Previously verified app/provider image closure changed during UI execution')
+        if changed:
+            verify_simulator_host_launcher(app, evidence, original_hashes['Maktabah.app'], current['Maktabah.app'])
         if current_contract is not None:
             ownership_api.validate_reuse(current_contract, previous, app)
         reused = {**previous, 'source_receipt_sha256': digest(evidence / 'shared-app-ownership.json'),
                   'verification': 'EXACT_BINARY_CLOSURE_REUSES_PRE_UI_NATIVE_SYMBOL_PROOF',
                   'native_symbol_commands_replayed': False}
+        if changed:
+            reused.update(verification='SIGNATURE_ONLY_HOST_CHANGE_REUSES_PRE_UI_NATIVE_SYMBOL_PROOF',
+                          hosted_launcher_sha256=current['Maktabah.app'])
         (evidence / 'after-ui-shared-app-ownership.json').write_text(
             json.dumps(reused, indent=2, sort_keys=True) + '\n')
         return reused

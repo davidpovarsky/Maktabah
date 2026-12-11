@@ -611,6 +611,7 @@ class Producer:
             self.report["hosted_immutable_before"] = debug["hosted_product_fingerprint"](ROOT)
         executable = APP / plistlib.loads((APP / "Info.plist").read_bytes())["CFBundleExecutable"]
         self.report["original_signed_app_executable_sha256"] = digest(executable)
+        original_launcher = OUT / "original-host-launcher.macho"
         original_ui = list(PRODUCTS.glob("Maktabah-iOS_iphonesimulator*-arm64.xctestrun"))
         require(len(original_ui) == 1, "Require the unchanged original native UI test-run file")
         ui_bytes = original_ui[0].read_bytes()
@@ -620,6 +621,11 @@ class Producer:
         if self.shared_settings_cases and not self.include_shared_settings:
             self.execute_shared_settings(context, debug, before, original_ui[0], ui_bytes)
             return
+        if debug is None:
+            with executable.open("rb") as original, original_launcher.open("xb") as retained:
+                shutil.copyfileobj(original, retained)
+            require(digest(original_launcher) == self.report["original_signed_app_executable_sha256"],
+                    "Retained simulator launcher does not match the original signature observation")
         self.before_project_sha256 = digest(ROOT / "Maktabah.xcodeproj/project.pbxproj")
         self.projected = True
         self.run([sys.executable, "Scripts/CI/original-editor-hosted-tests.py", "prepare", "--evidence",
@@ -641,6 +647,16 @@ class Producer:
             *react_arguments], "build-real-hosted-tests", 2400)
         require(immutable_app_inputs(APP) == before and original_ui[0].read_bytes() == ui_bytes,
                 "Hosted compilation changed original app executable/resources or the UI test-run file")
+        if debug is None:
+            plugin = APP / "PlugIns" / (TARGET + ".xctest")
+            self.run(["codesign", "--verify", "--strict", str(plugin)], "verify-hosted-test-signature", 120)
+            # The isolated XCTest target adds the plug-in after Xcode signed the host.
+            # Seal the outer Simulator app only; nested code retains its original signature.
+            self.run(["codesign", "--force", "--sign", "-", "--timestamp=none",
+                      "--preserve-metadata=identifier,entitlements,flags,requirements", str(APP)],
+                     "reseal-hosted-simulator-app", 120)
+            require(immutable_app_inputs(APP) == before and original_ui[0].read_bytes() == ui_bytes,
+                    "Hosted simulator reseal changed original app code, resources or UI test-run bytes")
         self.run(["codesign", "--verify", "--deep", "--strict", str(APP)], "verify-hosted-app-signature", 120)
         require(self.app_entitlements("hosted-app-entitlements") == before_entitlements,
                 "Hosted compilation changed original app entitlements")
@@ -669,7 +685,7 @@ class Producer:
         handoff.write_json(OUT / "hosted-build-receipt.json", build_receipt)
         self.report["hosted_build_receipt"] = evidence(OUT / "hosted-build-receipt.json")
         if debug is None:
-            sdk["record_hosted_runtime"](ROOT, route["path"], route["sha256"], APP)
+            sdk["record_hosted_runtime"](ROOT, route["path"], route["sha256"], APP, original_launcher)
         if self.build_hosted_only:
             self.report.update(status="ORIGINAL_HOSTED_TEST_BUILD_ONLY_PASS",
                                native_cases_executed=0, test_execution_status="NOT_RUN")

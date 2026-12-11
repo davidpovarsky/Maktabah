@@ -166,6 +166,20 @@ def macho_identity(path, *, expected_platform=2, expected_filetype=6):
             "normalization": "signature-size+__LINKEDIT-sizes+single-FAT-slice-size-only"}
 
 
+def verify_simulator_host_launcher(app, evidence, original_sha256, current_sha256):
+    """Replay the original Debug launcher's code identity across an ad-hoc reseal."""
+    app = Path(app)
+    require(app.parent.name == "Debug-iphonesimulator" and app.name == "Maktabah.app",
+            "Only the original Debug simulator host may change its signature storage")
+    original = Path(evidence) / "original-host-launcher.macho"
+    current = app / "Maktabah"
+    original_code = macho_identity(original, expected_platform=7, expected_filetype=2)
+    current_code = macho_identity(current, expected_platform=7, expected_filetype=2)
+    require(original_code == current_code and digest(original) == original_sha256
+            and digest(current) == current_sha256,
+            "Hosted simulator launcher code or original signature evidence differs")
+
+
 def resources_without_signature(records, executable):
     """Keep every non-signature member, including Info.plist and file modes."""
     require(all(name == "_CodeSignature/CodeResources" for name in records if name.startswith("_CodeSignature/")),
