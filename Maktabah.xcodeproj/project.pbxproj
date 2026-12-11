@@ -818,6 +818,7 @@
 		F30577662FA46222005732C6 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 4BF392EB2EFCC15700460756 /* Localizable.xcstrings */; };
 		F3A775592FB2288E00C82F7B /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = F3A775582FB2288E00C82F7B /* GoogleService-Info.plist */; };
 		F30577842FA463B1005732C6 /* iOSMainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F305777A2FA463B1005732C6 /* iOSMainView.swift */; };
+		20B09D487C0344749FF38D6B /* iOSMainViewSmokeAutomation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0DE62D4A893E441398A721C9 /* iOSMainViewSmokeAutomation.swift */; };
 		F30577852FA463B1005732C6 /* SearchModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F305777B2FA463B1005732C6 /* SearchModeView.swift */; };
 		F30577882FA463B1005732C6 /* AuthorModeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30577782FA463B1005732C6 /* AuthorModeView.swift */; };
 		F305778B2FA463B1005732C6 /* iOSReaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F30577752FA463B1005732C6 /* iOSReaderView.swift */; };
@@ -1388,6 +1389,7 @@
 		272FA036D80429868E339D38 /* MaktabahNativeSceneBindings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 348F3CE98841B091C9694605 /* MaktabahNativeSceneBindings.swift */; };
 		AA725622473EC7E3A537C03B /* MaktabahNativeSceneProjection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3679E7CCB7DA2D4DF51A2FC5 /* MaktabahNativeSceneProjection.swift */; };
 		4516A179B623B5FC4CBAC1FF /* MaktabahNativeSceneSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F87859DF502D48133E2C6E /* MaktabahNativeSceneSession.swift */; };
+		BD4C75F0817CD532BFF6368D /* MaktabahNativeWindowAndRootSources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0496C48E8F631F2DC27F663E /* MaktabahNativeWindowAndRootSources.swift */; };
 		6274C19EF48599FF678A6515 /* MaktabahNativeURLHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20D070C658D432A4CD59CE1 /* MaktabahNativeURLHandler.swift */; };
 		8D2678655749473E1E6C56D3 /* MaktabahNativeWorkspaceOwner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 346A39685ADFBA6B7F19E3F5 /* MaktabahNativeWorkspaceOwner.swift */; };
 		5236809E8664B2AD25C159B5 /* MaktabahNativePublicBindingAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F65E4BEE5F3C1AE7ADBFB345 /* MaktabahNativePublicBindingAdapter.swift */; };
@@ -5980,6 +5982,7 @@
 		F30577792FA463B1005732C7 /* iOSLibraryViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSLibraryViewController.swift; sourceTree = "<group>"; };
 		F30577792FA463B1005732C8 /* LibraryViewControllerWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryViewControllerWrapper.swift; sourceTree = "<group>"; };
 		F305777A2FA463B1005732C6 /* iOSMainView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSMainView.swift; sourceTree = "<group>"; };
+		0DE62D4A893E441398A721C9 /* iOSMainViewSmokeAutomation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Testing/iOSMainViewSmokeAutomation.swift; sourceTree = "<group>"; };
 		F305777B2FA463B1005732C6 /* SearchModeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SearchModeView.swift; sourceTree = "<group>"; };
 		F305777D2FA463B1005732C6 /* ViewOptionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewOptionsView.swift; sourceTree = "<group>"; };
 		F30577802FA463B1005732C6 /* BookListWrapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookListWrapper.swift; sourceTree = "<group>"; };
@@ -6248,6 +6251,7 @@
 		348F3CE98841B091C9694605 /* MaktabahNativeSceneBindings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift; sourceTree = "<group>"; };
 		3679E7CCB7DA2D4DF51A2FC5 /* MaktabahNativeSceneProjection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift; sourceTree = "<group>"; };
 		65F87859DF502D48133E2C6E /* MaktabahNativeSceneSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift; sourceTree = "<group>"; };
+		0496C48E8F631F2DC27F663E /* MaktabahNativeWindowAndRootSources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIRoutingHost/Integration/MaktabahNativeWindowAndRootSources.swift"; sourceTree = "<group>"; };
 		F20D070C658D432A4CD59CE1 /* MaktabahNativeURLHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeURLHandler.swift; sourceTree = "<group>"; };
 		346A39685ADFBA6B7F19E3F5 /* MaktabahNativeWorkspaceOwner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWorkspaceOwner.swift; sourceTree = SOURCE_ROOT; };
 		F65E4BEE5F3C1AE7ADBFB345 /* MaktabahNativePublicBindingAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePublicBindingAdapter.swift; sourceTree = SOURCE_ROOT; };
@@ -8127,6 +8131,7 @@
 			isa = PBXGroup;
 			children = (
 				066D91F15564411A9D4F0868 /* MaktabahNativeRoutingAcceptanceProbes.swift */,
+				0DE62D4A893E441398A721C9 /* iOSMainViewSmokeAutomation.swift */,
 				754916F7F4FBFD3D12AAC9CB /* MaktabahNativeAnnotationEditorViews.swift */,
 				19CC9E671ADE09B048FC6B1E /* MaktabahNativeAnnotationEditorControls.swift */,
 				290DD7F493F92FCD81E1180D /* MaktabahNativeInspectorSelection.swift */,
@@ -8156,6 +8161,7 @@
 				A20B73611D970D1B78DC36D0 /* StudyWorkspaceGroupSelectionReservation.swift */,
 				79DF2FCDAA17BA6758CB76B8 /* MaktabahNativeWorkspaceSelectionBinding.swift */,
 				149B5F31303AE8A6B6FA38FE /* MaktabahNativeWindowObservation.swift */,
+				0496C48E8F631F2DC27F663E /* MaktabahNativeWindowAndRootSources.swift */,
 				D9FD326436C83506D445C32B /* MaktabahNativeViewerParentContinuation.swift */,
 				91630BAFA48B14C39ADC1931 /* MaktabahNativeViewerParentWitness.swift */,
 				85A0535A669DAD310BAAF96E /* MaktabahNativeSearchContinuationOwner.swift */,
@@ -11832,6 +11838,7 @@
 				272FA036D80429868E339D38 /* MaktabahNativeSceneBindings.swift in Sources */,
 				AA725622473EC7E3A537C03B /* MaktabahNativeSceneProjection.swift in Sources */,
 				4516A179B623B5FC4CBAC1FF /* MaktabahNativeSceneSession.swift in Sources */,
+				BD4C75F0817CD532BFF6368D /* MaktabahNativeWindowAndRootSources.swift in Sources */,
 				6274C19EF48599FF678A6515 /* MaktabahNativeURLHandler.swift in Sources */,
 				8D2678655749473E1E6C56D3 /* MaktabahNativeWorkspaceOwner.swift in Sources */,
 				5236809E8664B2AD25C159B5 /* MaktabahNativePublicBindingAdapter.swift in Sources */,
@@ -12096,6 +12103,7 @@
 				F30576F22FA46222005732C6 /* ArchiveErrors.swift in Sources */,
 				F3B60E312FC8017D00A9EF58 /* iOSReaderTabsPopoverView.swift in Sources */,
 				F30577842FA463B1005732C6 /* iOSMainView.swift in Sources */,
+				20B09D487C0344749FF38D6B /* iOSMainViewSmokeAutomation.swift in Sources */,
 				F30577852FA463B1005732C6 /* SearchModeView.swift in Sources */,
 				F3D02D5B2FE0522E0054807F /* SearchViewModel.swift in Sources */,
 				07E7057281BEA64047ED3789 /* OriginalSearchPageLedger.swift in Sources */,
