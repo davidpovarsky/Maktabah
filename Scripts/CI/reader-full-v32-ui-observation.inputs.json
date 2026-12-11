@@ -1,5 +1,5 @@
 {
-  "application_source_sha": "3bece2ae20ae0b746bbd1e2aa1168520ea21f460",
+  "application_source_sha": "0cc6f261d99267b7949ffb7836bcb2d831c3fef3",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "f49b8787109b30bdd6f5caf424e1803ce6055fe2",
@@ -346,8 +346,8 @@
     "Scripts/CI/hanlin-application-sdk15.inputs.json": "c5fed3fce2c0f3b5c2beda6aade8bac7eb53d0d88b99673be374d94e28834220",
     "Scripts/CI/hanlin-application-source.inputs.json": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
     "Scripts/CI/hanlin_application_source.py": "b69f3515e4ef47e9e83294d9e83f571cb9e1f60b9d9f69d83298f0a05c29f0a0",
-    "Scripts/CI/hq-original-editor-distribution.py": "753f7431adf97a6d6838acae2607b639325aeeff28afe8c13e2162c843cf50be",
-    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "ac88557016834fa5b722cb59eeeaa1f10eb06f6f7c09b31eafb27f6b3aee08fc",
+    "Scripts/CI/hq-original-editor-distribution.py": "928191f0ca536091a371a549ec74f571f6c931fb2698fe9b2b7af1ae685c0804",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "13b8ca72f294aa921944bd7cf9ec2c6bb08a9e04b4f99e7e31e9c8efc7ba5dff",
     "Scripts/CI/hq-stage2-focused-apple.py": "d0536a82db09d84ab3f4b39d6b555073cf2a1fa9d8901e8a2d545e4ce76d091f",
     "Scripts/CI/library-morph-focused-native.inputs.json": "2e61c9a97a7cb3862fdf1c716575541d322b3ca0d0dbe381da43f32ca4071e4d",
     "Scripts/CI/library-morph-focused-native.py": "13d9c4dbb24591b6406e6a3da5c0d619c5785c726d894182383d899ce9373fc3",
@@ -423,7 +423,7 @@
     "Scripts/CI/run-faithful-ipad-matrix.py": "c805a28de4e238466f105b4979509b037c27c2aa9b8dcddc38e6fea2bc4885e6",
     "Scripts/CI/run-faithful-production-release.py": "99cb0929d6cba8455ab7331f5bcda236e396c45fdb3b9ac3254c875667180381",
     "Scripts/CI/runtime27-final-source-composition.inputs.json": "36d14ddf2b9c7cb594e0cc982acb1f0d8e69b808d3c5868876b9fe79d2c994b0",
-    "Scripts/CI/runtime27-hosted-source-inputs.py": "929d80683554b3d7b2bb1f10b403356438f40b4eac75627951de89fed1c73199",
+    "Scripts/CI/runtime27-hosted-source-inputs.py": "f0064307bb88f8d44c49306a71b73dbf2089ae804ade824593b084a20e27f8db",
     "Scripts/CI/runtime27-original-editor-routes.inputs.json": "593e77f9c3ac598c80421792278b17a2429c684d6e57be68f36c3f1501f9683e",
     "Scripts/CI/runtime27-release-manifest.json": "0a7876e35f8363c55a1ed22ad1ed04dc7981033a251a0afd72c4440873876f66",
     "Scripts/CI/runtime27-release.py": "19bc0772c07ba2d3702b0e9eddbc21968f16eacda0f5d20f8618cae150c35d2a",
