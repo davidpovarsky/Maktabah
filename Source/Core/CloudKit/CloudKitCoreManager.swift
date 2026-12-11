@@ -102,7 +102,7 @@ final class CloudKitCoreManager: Sendable {
             }
             let plistString = String(string[start.lowerBound..<end.upperBound])
             guard let plistData = plistString.data(using: .utf8),
-                  let plist = try? PropertyListSerialization.propertyList(from: plistData, format: nil) as? [String: Any],
+                  let plist = try? PropertyListSerialization.propertyList(from: plistData, options: [], format: nil) as? [String: Any],
                   let entitlements = plist["Entitlements"] as? [String: Any] else {
                 return false
             }
