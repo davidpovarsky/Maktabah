@@ -4240,7 +4240,8 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
             catch { logIntentFailure(error, stage: "library_item"); throw error }
         })
         AppDependencyManager.shared.add(dependency: libraryService)
-        AppDependencyManager.shared.add(dependency: originalLibraryQueryService())
+        let libraryQueryService = originalLibraryQueryService()
+        AppDependencyManager.shared.add(dependency: libraryQueryService)
         let bookInformationService = NativeBookInfoIntentService(read: { [self] in
             try librarySelectionCatalog($0)
         }, windows: { [self] in
@@ -4315,7 +4316,8 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
             catch { logIntentFailure(error, stage: "search_navigation"); throw error }
         })
         AppDependencyManager.shared.add(dependency: searchService)
-        AppDependencyManager.shared.add(dependency: searchContinuationIntentService)
+        let continuationService = searchContinuationIntentService
+        AppDependencyManager.shared.add(dependency: continuationService)
         #if DEBUG
         acceptanceReaderIntentService = readerService
         #endif

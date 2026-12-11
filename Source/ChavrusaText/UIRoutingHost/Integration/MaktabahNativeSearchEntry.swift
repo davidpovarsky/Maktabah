@@ -413,8 +413,12 @@ final class MaktabahNativeSearchEntryBinding {
         guard pending === value, value.source.valid else { throw UIRouteError(.staleState, "native_search_entry_reentered") }
         value.source.phase = .applying
         do {
+            var beforeEffect: (@MainActor () throws -> Void)?
+            if value.beforeOriginalEffect != nil {
+                beforeEffect = { try self.beforeOriginalEffect(value) }
+            }
             try bindings.presentOriginalSearchEntry(value.source.parent,
-                beforeOriginalEffect: value.beforeOriginalEffect == nil ? nil : { try beforeOriginalEffect(value) })
+                beforeOriginalEffect: beforeEffect)
         }
         catch { retire(); throw error }
         value.source.phase = .presented

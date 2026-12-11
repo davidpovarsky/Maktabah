@@ -77,26 +77,30 @@ final class MaktabahTorahProviderAdapter {
             guard let self else { throw TorahProviderError.unavailable(descriptor.id) }
             return try await self.run { try await self.read(request) }
         }
-        let links: TorahProviderRegistration.Links? = capabilities.contains(.links) ? { [weak self] source in
+        let links: TorahProviderRegistration.Links = { [weak self] source in
             guard let self else { throw TorahProviderError.unavailable(descriptor.id) }
             return try await self.run { try await self.relationships(source) }
-        } : nil
-        let topics: TorahProviderRegistration.Topics? = capabilities.contains(.topics) ? { [weak self] source in
+        }
+        let topics: TorahProviderRegistration.Topics = { [weak self] source in
             guard let self else { throw TorahProviderError.unavailable(descriptor.id) }
             return try await self.run { try await self.topicResults(source) }
-        } : nil
-        let search: TorahProviderRegistration.Search? = capabilities.contains(.search) ? { [weak self] request in
+        }
+        let search: TorahProviderRegistration.Search = { [weak self] request in
             guard let self else { throw TorahProviderError.unavailable(descriptor.id) }
             return try await self.run { try await self.search(request) }
-        } : nil
+        }
 
         let registry = registry
         let useZayit = backend == .otzaria
         let task = Task { @MainActor [weak self] in
             guard let self else { throw TorahProviderError.unavailable(descriptor.id) }
             try self.validateHost()
-            try await registry.register(.init(descriptor: descriptor, read: read,
-                links: links, topics: topics, search: search))
+            try await registry.register(.init(
+                descriptor: descriptor, read: read,
+                links: capabilities.contains(.links) ? links : nil,
+                topics: capabilities.contains(.topics) ? topics : nil,
+                search: capabilities.contains(.search) ? search : nil
+            ))
             try self.validateHost()
             if useZayit {
                 try await registry.register(.init(descriptor: .init(

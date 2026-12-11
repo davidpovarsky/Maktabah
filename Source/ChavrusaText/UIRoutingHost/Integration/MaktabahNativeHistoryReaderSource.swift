@@ -131,9 +131,9 @@ import ChavrusaUIRoutingHost
                 // The existing Otzaria bridge owns this exact numeric work
                 // mapping. No title match, cross-backend alias or line guess.
                 let workKey = "book:\(book.id)"
-                let actual = try OtzariaMaktabahBridge.shared.resolveBook(
-                    stableKey: workKey, expectedBookId: book.id)
-                guard actual.id == book.id, actual.book.utf8.elementsEqual(book.book.utf8),
+                guard let actual = try OtzariaMaktabahBridge.shared.resolveBook(
+                    stableKey: workKey, expectedBookId: book.id),
+                      actual.id == book.id, actual.book.utf8.elementsEqual(book.book.utf8),
                       book.backendLocator == nil || book.backendLocator?.workKey == workKey else {
                     throw UIRouteError(.staleState, "history_reader_original_work_changed")
                 }

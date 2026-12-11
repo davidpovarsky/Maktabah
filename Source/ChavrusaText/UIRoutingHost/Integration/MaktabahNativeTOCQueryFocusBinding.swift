@@ -885,8 +885,12 @@ final class MaktabahNativeTOCQueryFocusBinding {
             guard let self, let value, anchor == Self.anchor, self.host === host else { return .awaitingOriginalLayout }
             do {
                 try self.requirePending(value); try self.validate(source)
+                var beforeEffect: (@MainActor () throws -> Void)?
+                if value.beforeOriginalEffect != nil {
+                    beforeEffect = { try self.beforeOriginalEffect(value) }
+                }
                 return try controller.reveal(requestID: source.requestID,
-                    beforeOriginalEffect: value.beforeOriginalEffect == nil ? nil : { try self.beforeOriginalEffect(value) }) {
+                    beforeOriginalEffect: beforeEffect) {
                     try self.requirePending(value); try self.validate(source)
                     guard self.host === host, source.host === host,
                           controller.attachment == host.attachment else {

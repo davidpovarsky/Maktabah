@@ -1004,7 +1004,7 @@ struct MaktabahNativeInspectorMarkerView: UIViewRepresentable {
             let focus: TorahInspectorFocus?
             let anchor: TorahInspectorNavigationAnchor?
         }
-        var identity: Identity {
+        @MainActor var identity: Identity {
             switch self {
             case .host: .init(kind: 0, owner: nil, focus: nil, anchor: nil)
             case .panel(let panel): .init(kind: 1, owner: panel.ownerID, focus: panel.focus, anchor: nil)

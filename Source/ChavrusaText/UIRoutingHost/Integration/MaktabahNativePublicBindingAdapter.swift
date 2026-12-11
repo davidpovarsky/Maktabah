@@ -22,7 +22,7 @@ struct MaktabahNativePublicPresentation {
     /// From the independently witnessed original Reader or Inspector; nil is unknown.
     var witnessedInspectorVisible: Bool? = nil
 
-    func ready(for destination: UIDestinationID, component: UIDestinationID? = nil) -> Bool {
+    @MainActor func ready(for destination: UIDestinationID, component: UIDestinationID? = nil) -> Bool {
         if destination == MaktabahNativeTOCQueryFocusBinding.destination,
            component == MaktabahNativeTOCQueryFocusBinding.anchor { return readyTableOfContentsQuery }
         switch destination.rawValue {

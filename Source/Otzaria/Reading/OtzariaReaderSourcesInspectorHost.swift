@@ -51,7 +51,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
             if selectedToolID != value.toolID { selectedToolID = value.toolID }
         }
         .onChange(of: nativeSheet?.isPeek) { _, peek in
-            if peek == true, selectedToolID == .ai || selectedToolID == .search {
+            if peek == true, selectedToolID == .ai {
                 extensibleTool.wrappedValue = selectedTool.toolID
             }
         }
@@ -113,7 +113,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
             if let nativeNavigation {
                 let context = MaktabahNativeInspectorSelection.HostContext(
                     session: inspectorSession, repository: inspectorSession.repository, selection: selection,
-                    contentID: contentID, expandOriginalPeek: nativeSheet.map { original in { original.expand() } })
+                    contentID: contentID, expandOriginalPeek: nativeSheet?.expand)
                 let marker = MaktabahNativeInspectorMarkerView(workspace: nativeNavigation, context: context, role: .host)
                 marker.id(marker.identity)
             }
@@ -125,7 +125,7 @@ struct OtzariaReaderSourcesInspectorHost: View {
         let repository = originalSession.repository
         let originalNavigation = MaktabahNativeInspectorSelection.HostContext(
             session: inspectorSession, repository: repository, selection: selection,
-            contentID: contentID, expandOriginalPeek: nativeSheet.map { original in { original.expand() } })
+            contentID: contentID, expandOriginalPeek: nativeSheet?.expand)
         var actions = TorahInspectorHostActions(
             onClose: closeOriginalInspector,
             showsCloseButton: showsCloseButton

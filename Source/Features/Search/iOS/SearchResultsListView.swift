@@ -269,7 +269,7 @@ struct SearchResultRow: View {
         #if MAKTABAH_EXTENSION
         let resolver = snippetProvider
         #else
-        let resolver = snippetProvider ?? .original
+        let resolver: SearchResultSnippetProvider? = snippetProvider ?? .original
         #endif
         let requestID = resolver?.requestID(item, keywords, mode, nearDistance)
         let currentSnippet = resolvedRequestID == requestID ? resolvedSnippet : nil

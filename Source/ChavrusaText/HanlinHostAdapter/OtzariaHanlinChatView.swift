@@ -325,76 +325,13 @@ struct OtzariaHanlinChatView: View {
                 LazyVStack(alignment: .leading, spacing: 16) {
                     ForEach(session.messages) { message in
                         VStack(alignment: .leading, spacing: 10) {
-                            if message.role == "user" {
-                                HanlinChatMessageBubble(message: message, presentationMode: .full)
-                                if let selected = session.messageCapabilities[message.id] {
-                                    HanlinCapabilityAttachmentChips(attachments: selected)
-                                }
-                            } else if let state = session.messageStates[message.id] {
-                                if let reasoning = session.reasoning[message.id], !reasoning.isEmpty {
-                                    DisclosureGroup(String(localized: "Thinking"), isExpanded: Binding(
-                                        get: { state.expandedActivityIDs.contains("reasoning") },
-                                        set: { state.setExpanded($0, activityID: "reasoning") })) {
-                                        HanlinMarkdownView(text: reasoning)
+                            transcriptContent(message)
+                                .environment(\.openURL, OpenURLAction { url in
+                                    if url.scheme?.lowercased() == "maktabah" {
+                                        return session.requestNavigation(url, messageID: message.id) ? .handled : .discarded
                                     }
-                                    .disclosureGroupStyle(HanlinMotionDisclosureStyle())
-                                }
-                                ForEach(session.activities.filter { $0.messageID == message.id }) { activity in
-                                    DisclosureGroup(isExpanded: Binding(
-                                        get: { state.expandedActivityIDs.contains(activity.id) },
-                                        set: { state.setExpanded($0, activityID: activity.id) })) {
-                                        Text(activity.arguments).font(.system(.footnote, design: .monospaced)).textSelection(.enabled)
-                                        if let result = activity.result { HanlinMarkdownView(text: result) }
-                                    } label: {
-                                        HanlinToolActivityHeader(title: activity.name, status: activity.status,
-                                            symbol: "wrench.and.screwdriver", isActive: activity.isActive)
-                                    }
-                                    .disclosureGroupStyle(HanlinMotionDisclosureStyle())
-                                }
-                                if message.content.isEmpty && session.isStreaming && message.id == session.messages.last?.id
-                                    && !session.visibleStructuredMessages.contains(message.id) {
-                                    ProgressView().accessibilityLabel(String(localized: "Thinking"))
-                                }
-                                if session.structuredRuns[message.id] != nil {
-                                    structuredAnswer(message)
-                                } else {
-                                ForEach(OpenUIInlineParts.split(message.content, identity: state.identity,
-                                    catalogs: state.profile.catalogs.map(\.reference),
-                                    isStreaming: session.isStreaming && message.id == session.messages.last?.id)) { part in
-                                        switch part.payload {
-                                        case .markdown(let text):
-                                            HanlinMarkdownView(text: text)
-                                            if session.canPrepareNoteDraft(messageID: message.id, partID: part.id) {
-                                                Button {
-                                                    session.requestNoteDraft(messageID: message.id, partID: part.id)
-                                                } label: {
-                                                    Label(String(localized: "Prepare note draft"), systemImage: "note.text.badge.plus")
-                                                }
-                                                .accessibilityIdentifier("otzaria-hanlin-note-draft-" + part.id)
-                                            }
-                                        case .openUI:
-                                            OpenUIBlock(part: part, state: state) { action in
-                                                try await session.performPresentationAction(action)
-                                            }
-                                        }
-                                    }
-                                }
-                                ForEach(session.sources.filter { $0.messageID == message.id }) { source in
-                                    Button {
-                                        session.requestNavigation(source)
-                                    } label: {
-                                        Label(String(localized: "Open source"), systemImage: "book")
-                                    }
-                                    .disabled(!session.canOpenSource(source))
-                                    .accessibilityIdentifier("otzaria-hanlin-source-" + source.id.uuidString)
-                                }
-                            }
-                            .environment(\.openURL, OpenURLAction { url in
-                                if url.scheme?.lowercased() == "maktabah" {
-                                    return session.requestNavigation(url, messageID: message.id) ? .handled : .discarded
-                                }
-                                return ["https", "http"].contains(url.scheme?.lowercased() ?? "") ? .systemAction : .discarded
-                            })
+                                    return ["https", "http"].contains(url.scheme?.lowercased() ?? "") ? .systemAction : .discarded
+                                })
                         }
                         .id(message.id)
                     }
@@ -419,6 +356,79 @@ struct OtzariaHanlinChatView: View {
                         || session.structuredRuns[last.id] != nil else { return }
                 reader.scrollTo(last.id, anchor: .bottom)
             }
+        }
+    }
+
+    @ViewBuilder
+    private func transcriptContent(_ message: HanlinChatMessage) -> some View {
+        if message.role == "user" {
+            HanlinChatMessageBubble(message: message, presentationMode: .full)
+            if let selected = session.messageCapabilities[message.id] {
+                HanlinCapabilityAttachmentChips(attachments: selected)
+            }
+        } else if let state = session.messageStates[message.id] {
+            if let reasoning = session.reasoning[message.id], !reasoning.isEmpty {
+                DisclosureGroup(String(localized: "Thinking"), isExpanded: Binding(
+                    get: { state.expandedActivityIDs.contains("reasoning") },
+                    set: { state.setExpanded($0, activityID: "reasoning") })) {
+                    HanlinMarkdownView(text: reasoning)
+                }
+                .disclosureGroupStyle(HanlinMotionDisclosureStyle())
+            }
+            ForEach(session.activities.filter { $0.messageID == message.id }) { activity in
+                DisclosureGroup(isExpanded: Binding(
+                    get: { state.expandedActivityIDs.contains(activity.id) },
+                    set: { state.setExpanded($0, activityID: activity.id) })) {
+                    Text(activity.arguments).font(.system(.footnote, design: .monospaced)).textSelection(.enabled)
+                    if let result = activity.result { HanlinMarkdownView(text: result) }
+                } label: {
+                    HanlinToolActivityHeader(title: activity.name, status: activity.status,
+                        symbol: "wrench.and.screwdriver", isActive: activity.isActive)
+                }
+                .disclosureGroupStyle(HanlinMotionDisclosureStyle())
+            }
+            if message.content.isEmpty && session.isStreaming && message.id == session.messages.last?.id
+                && !session.visibleStructuredMessages.contains(message.id) {
+                ProgressView().accessibilityLabel(String(localized: "Thinking"))
+            }
+            if session.structuredRuns[message.id] != nil {
+                structuredAnswer(message)
+            } else {
+                ForEach(OpenUIInlineParts.split(message.content, identity: state.identity,
+                    catalogs: state.profile.catalogs.map(\.reference),
+                    isStreaming: session.isStreaming && message.id == session.messages.last?.id)) { part in
+                    switch part.payload {
+                    case .markdown(let text):
+                        HanlinMarkdownView(text: text)
+                        if session.canPrepareNoteDraft(messageID: message.id, partID: part.id) {
+                            Button {
+                                session.requestNoteDraft(messageID: message.id, partID: part.id)
+                            } label: {
+                                Label(String(localized: "Prepare note draft"), systemImage: "note.text.badge.plus")
+                            }
+                            .accessibilityIdentifier("otzaria-hanlin-note-draft-" + part.id)
+                        }
+                    case .openUI:
+                        OpenUIBlock(part: part, state: state) { action in
+                            try await session.performPresentationAction(action)
+                        }
+                    }
+                }
+            }
+            sourceButtons(for: message.id)
+        }
+    }
+
+    private func sourceButtons(for messageID: UUID) -> some View {
+        let title = String(localized: "Open source")
+        return ForEach(session.sources.filter { $0.messageID == messageID }) { source in
+            Button {
+                session.requestNavigation(source)
+            } label: {
+                Label(title, systemImage: "book")
+            }
+            .disabled(!session.canOpenSource(source))
+            .accessibilityIdentifier("otzaria-hanlin-source-" + source.id.uuidString)
         }
     }
 

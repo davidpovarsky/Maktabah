@@ -590,7 +590,7 @@ final class MaktabahNativePhoneTOCPresentationBinding {
                         throw UIRouteError(.staleState, "native_phone_toc_effect_boundary_missing")
                     }
                     try presentReaderWithBoundary(value.source.tab) {
-                        try beforeOriginalEffect(value)
+                        try self.beforeOriginalEffect(value)
                     }
                 } else { try presentReader(value.source.tab) }
             }
