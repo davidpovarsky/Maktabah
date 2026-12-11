@@ -1,5 +1,5 @@
 {
-  "application_source_sha": "cdd6e49ecf123a2b3859f928769713aba2b9878f",
+  "application_source_sha": "f5715f8d71e2d5522121c671a6577b81ddb121d7",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "f49b8787109b30bdd6f5caf424e1803ce6055fe2",
@@ -7,7 +7,7 @@
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "complete_product_delta_count": 658,
-  "manifest_sha256": "14bfe726503c820d42647d36c8ab9a5ba30ed93a078b5f16cab0bd22a6257197",
+  "manifest_sha256": "705c2bda0e84dead722a47cd0924175d9b33d129a46e13bde4c1bab183005686",
   "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
   "native_ui_executed": 0,
   "phase": "R6",
@@ -16,17 +16,17 @@
       "added_provenance_inputs": [],
       "bytes": 61168,
       "execution_input_count": 270,
-      "sha256": "d66898c12a44fbbdfeba332db4ef13c0f9a4ec2986818dc634ca30d650ec1b63"
+      "sha256": "350a3e9f30393654915f1c7c2ef6ae4d3b8b7abddc82066865f28144c7582be7"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
       "bytes": 65614,
       "execution_input_count": 292,
-      "sha256": "910c7316decfeb4d06b965ee5a752bc7d854f1358f3207bbc1ca28eb8c2c4f6e"
+      "sha256": "1c9e0483dfe82ff6e780711a8dda155cc4122836631ece5c780d121852fc4986"
     }
   },
   "review": {
-    "application_source_sha": "cdd6e49ecf123a2b3859f928769713aba2b9878f",
+    "application_source_sha": "f5715f8d71e2d5522121c671a6577b81ddb121d7",
     "application_trees": {
       "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
       "Maktabah.xcodeproj": "f49b8787109b30bdd6f5caf424e1803ce6055fe2",
@@ -36,7 +36,7 @@
     "build_input_updates": {},
     "native_test_tree": "bb8420e67326bad074ed81c3b68e58322a13f976",
     "new_components": {
-      "xctest_unsigned_app_state_diagnostic_20261211": "cdd6e49ecf123a2b3859f928769713aba2b9878f"
+      "xcode_code_free_image_and_sdk_module_ownership_20261211": "f5715f8d71e2d5522121c671a6577b81ddb121d7"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -90,7 +90,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "3c04431ab8c8be55014ac9b15d4834afa7375bd2aa8d66a78f828eaa38263d93",
+    "previous_manifest_sha256": "14bfe726503c820d42647d36c8ab9a5ba30ed93a078b5f16cab0bd22a6257197",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -289,30 +289,9 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Preserve the approved iOS application project and rebind the UI test support diagnostic to current XCTest. Test assertions and selected tests are unchanged.",
+    "project_review_scope": "Preserve the approved iOS project and test source bytes. The original runtime scan authenticates Xcode-generated code-free images with exact native evidence. Generated app settings require every authenticated Swift implementation module to link solely from its admitted provider on all three reviewed routes, including the existing Logging provider and reviewed cmark and math namespaces. The original admitted static ExpoAsset owner also replaces the duplicate SwiftPM link.",
     "reviewed_native_test_delta": [],
-    "reviewed_product_delta": [
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 29300,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "edc1782801f41ef8642680407c7ff10bf0f8346b",
-          "sha256": "5c085e6c4e381fa1c2abcbe38271811116958dcd23e805029c995b07526d0327"
-        },
-        "before": {
-          "bytes": 29286,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "dbec61793ec3ef7c25e187b4cc19e2c7ce461caa",
-          "sha256": "d8bd5302b33bf07dac8c008f94cbb82a2aa01814c4cccf38394a65ad5bf54814"
-        },
-        "component": "xctest_unsigned_app_state_diagnostic_20261211",
-        "path": "Maktabah-iOSUITests/SystemIntegrationRuntimeSupport.swift",
-        "reason": "Use the same string diagnostic for missing app state without coercing -1 into XCTest unsigned raw values."
-      }
-    ],
+    "reviewed_product_delta": [],
     "reviewed_vendor_source": {
       "manifest": "Scripts/CI/reviewed-current-native15-vendor.inputs.json",
       "sha256": "3c919a8bbe465a78fd8cdd930ad9cd08d5018d8f513915ac915a222eb5025885"
@@ -320,7 +299,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "371443cd92d62a6b61dfef058e793711d5d09fe052148e16c45c919a8c935ad7",
+  "separate_review_sha256": "3c75326603074e843e0ea92b16aaccc8f21a505796850ac71782d45e3b4804cd",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
