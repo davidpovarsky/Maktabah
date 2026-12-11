@@ -1,0 +1,14 @@
+{
+  "actualOutputWorkspace": "/Users/m1/builds/otz-study-original-provider-derivation-7b02e2e2-01",
+  "at": "2026-12-11T10:27:21.779498+00:00",
+  "authorization": "Run original independent source derivation for the current Otzaria release.",
+  "compiler_before": [],
+  "free_bytes": 9960341504,
+  "own_incremental_bytes": 536870912,
+  "peers": [],
+  "reclaimable_ram_bytes": 4400463872,
+  "required_bytes": 4831838208,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "sourceCommit": "7b02e2e2000ef4827df593d6c2512f481a5b948c",
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    13095.\nPages active:                                 256286.\nPages inactive:                               255073.\nPages speculative:                               415.\nPages throttled:                                   0.\nPages wired down:                             300163.\nPages purgeable:                                2876.\n\"Translation faults\":                    60997807023.\nPages copy-on-write:                      2156842814.\nPages zero filled:                       25304073483.\nPages reactivated:                        3353367373.\nPages purged:                              189713229.\nFile-backed pages:                            244000.\nAnonymous pages:                              267774.\nPages stored in compressor:                   622481.\nPages occupied by compressor:                 190016.\nDecompressions:                           3024062261.\nCompressions:                             4419968343.\nPageins:                                  3442573577.\nPageouts:                                   11473031.\nSwapins:                                    42811389.\nSwapouts:                                   51711058.\n"
+}
