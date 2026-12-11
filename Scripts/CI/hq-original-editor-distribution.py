@@ -210,7 +210,7 @@ def code_images(directory):
     return images
 
 
-def scan_binary_output(path, *, symbols, xcode_preview=False):
+def scan_binary_output(path, *, symbols, xcode_symbol_free=False):
     count, nonempty = 0, False
     path = Path(path)
     open_output = gzip.open if path.suffix == ".gz" else open
@@ -221,11 +221,11 @@ def scan_binary_output(path, *, symbols, xcode_preview=False):
             if re.match(rb"^\s*(?:[a-fA-F0-9]+\s+)?[A-Za-z?]\s+\S+", line):
                 count += 1
     require(nonempty, "Missing actual full binary-command output")
-    require(not symbols or count > 0 or xcode_preview, "Missing nonempty actual full symbol-table evidence")
+    require(not symbols or count > 0 or xcode_symbol_free, "Missing nonempty actual full symbol-table evidence")
     return {"symbol_lines": count if symbols else None}
 
 
-def binary_command(argv, *, root, evidence, label, symbols=False, xcode_preview=False):
+def binary_command(argv, *, root, evidence, label, symbols=False, xcode_symbol_free=False):
     """Retain full successful output, compressed without truncation; no mocks."""
     evidence = Path(evidence)
     evidence.mkdir(parents=True, exist_ok=True)
@@ -258,13 +258,28 @@ def binary_command(argv, *, root, evidence, label, symbols=False, xcode_preview=
            "output": destination.name, "bytes": destination.stat().st_size, "sha256": digest(destination)}
     write(evidence / (label + ".json"), row)
     require(returncode == 0, "Actual runtime closure command failed: " + label)
-    row.update(scan_binary_output(destination, symbols=symbols, xcode_preview=xcode_preview))
+    row.update(scan_binary_output(destination, symbols=symbols, xcode_symbol_free=xcode_symbol_free))
     write(evidence / (label + ".json"), row)
     return row
 
 
-def verify_symbol_free_xcode_preview(directory, relative, evidence, checks, *, observed_app=None):
-    require(directory.suffix == ".app" and relative == "__preview.dylib"
+def is_symbol_free_xcode_image(directory, relative):
+    if directory.suffix != ".app":
+        return False
+    parts = PurePosixPath(relative).parts
+    if parts in {
+        ("Frameworks", "ExpoAsset.framework", "ExpoAsset"),
+        ("Frameworks", "ExpoUI.framework", "ExpoUI"),
+    }:
+        return True
+    return parts == ("__preview.dylib",) or (
+        len(parts) == 3 and parts[0] in {"PlugIns", "Extensions"}
+        and parts[1].endswith(".appex") and parts[2] == "__preview.dylib"
+    )
+
+
+def verify_symbol_free_xcode_image(directory, relative, evidence, checks, *, observed_app=None):
+    require(is_symbol_free_xcode_image(directory, relative)
             and checks["symbols"].get("symbol_lines") == 0, "Unexpected symbol-free runtime image")
     # The authenticated handoff preserves original tool output and image hashes.
     observed = (observed_app or directory) / relative
@@ -278,18 +293,28 @@ def verify_symbol_free_xcode_preview(directory, relative, evidence, checks, *, o
         return raw
 
     require(output("symbols").strip() == str(observed) + ": no symbols",
-            "Apple nm did not report the exact Xcode preview image")
+            "Apple nm did not report the exact Xcode placeholder image")
     loads = output("loads")
     symtab = re.findall(r"(?m)^\s*cmd LC_SYMTAB\n((?:(?!Load command)[^\n]*\n)*)", loads)
     build = re.findall(r"(?m)^\s*cmd LC_BUILD_VERSION\n((?:(?!Load command)[^\n]*\n)*)", loads)
+    is_preview = PurePosixPath(relative).name == "__preview.dylib"
+    platform = r"(?:7|IOSSIMULATOR)" if is_preview else r"(?:2|IOS|7|IOSSIMULATOR)"
+    sections = re.findall(
+        r"(?m)^\s*sectname\s+(\S+)\n\s*segname\s+(\S+)\n"
+        r"\s*addr\s+\S+\n\s*size\s+(0x[0-9a-fA-F]+)", loads)
+    metadata = {"__entitlements", "__ents_der"} if is_preview else set()
+    require(("__text", "__TEXT") in {(section, segment) for section, segment, _ in sections}
+            and all(int(size, 16) == 0 or (segment == "__TEXT" and section in metadata)
+                    for section, segment, size in sections),
+            "Xcode placeholder contains nonempty executable or other unexpected sections")
     require(len(symtab) == 1 and re.search(r"(?m)^\s*nsyms 0$", symtab[0])
-            and len(build) == 1 and re.search(r"(?m)^\s*platform (?:7|IOSSIMULATOR)$", build[0])
+            and len(build) == 1 and re.search(rf"(?m)^\s*platform {platform}$", build[0])
             and "LC_DYLD_EXPORTS_TRIE" in loads and "LC_ID_DYLIB" in loads,
-            "Xcode Simulator preview does not have a provably empty nlist")
+            "Xcode placeholder does not have a provably empty nlist")
     exports = [line.strip() for line in output("exports").splitlines() if line.strip()]
     require(len(exports) == 3 and exports[0] == str(observed) + " [arm64]:"
             and exports[1] == "-exports:" and exports[2].split() == ["offset", "symbol"],
-            "Xcode preview has an export or unexpected dyld inventory")
+            "Xcode placeholder has an export or unexpected dyld inventory")
 
 
 def has_dyld_symbol_tables(path):
@@ -312,7 +337,7 @@ def runtime_absence_proof(root, directory, evidence, *, reused=None):
             continue
         binary = directory / relative
         checks = {}
-        preview = directory.suffix == ".app" and relative == "__preview.dylib"
+        preview = is_symbol_free_xcode_image(directory, relative)
         checks["loads"] = binary_command(["otool", "-l", str(binary)], root=root, evidence=evidence,
                                          label=f"image-{number}-loads")
         dyld_tables = has_dyld_symbol_tables(evidence / checks["loads"]["output"])
@@ -327,10 +352,10 @@ def runtime_absence_proof(root, directory, evidence, *, reused=None):
         for name, argv in [("symbols", symbols), *options]:
             checks[name] = binary_command([*argv, str(binary)], root=root, evidence=evidence,
                                           label=f"image-{number}-{name}", symbols=name == "symbols",
-                                          xcode_preview=preview and name == "symbols")
+                                          xcode_symbol_free=preview and name == "symbols")
         if checks["symbols"]["symbol_lines"] == 0:
-            require(dyld_tables, "Xcode preview is missing its expected dyld metadata")
-            verify_symbol_free_xcode_preview(directory, relative, evidence, checks)
+            require(dyld_tables, "Xcode placeholder is missing its expected dyld metadata")
+            verify_symbol_free_xcode_image(directory, relative, evidence, checks)
         require(digest(binary) == image["sha256"], "Runtime image changed during symbol/import inspection")
         verified[relative] = {**image, "checks": checks}
     require(code_images(directory) == images, "Runtime image closure changed during inspection")
@@ -366,7 +391,7 @@ def verify_absence_receipt(root, directory, proof, *, reused=None, observed_app=
         else:
             checks = row.get("checks", {})
             symbol_lines = checks.get("symbols", {}).get("symbol_lines")
-            symbol_free_preview = (relative == "__preview.dylib" and directory.suffix == ".app"
+            symbol_free_preview = (is_symbol_free_xcode_image(directory, relative)
                                    and symbol_lines == 0)
             expected = {"symbols", "imports", "loads"}
             if symbol_free_preview:
@@ -391,7 +416,7 @@ def verify_absence_receipt(root, directory, proof, *, reused=None, observed_app=
                     and (symbol_free_preview or isinstance(symbol_lines, int) and symbol_lines > 0),
                     "Missing symbol/import/load closure")
         if symbol_free_preview:
-            verify_symbol_free_xcode_preview(directory, relative, evidence, row["checks"], observed_app=observed_app)
+            verify_symbol_free_xcode_image(directory, relative, evidence, row["checks"], observed_app=observed_app)
 
 
 def require_compiled_host_api(qualification, *, retained_original=None, admission_schema=1, production=False,
