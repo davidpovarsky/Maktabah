@@ -261,9 +261,9 @@ class iOSHierarchicalCollectionViewController: BaseHierarchicalListViewControlle
         setOriginalCategoryExpanded(item, willBeExpanded: willBeExpanded)
     }
 
-    private func setOriginalCategoryExpanded(_ item: LibraryItem, willBeExpanded: Bool,
-                                            animated: Bool = true,
-                                            validating isCurrent: (@MainActor () -> Bool)? = nil) {
+    private final func setOriginalCategoryExpanded(_ item: LibraryItem, willBeExpanded: Bool,
+                                                  animated: Bool = true,
+                                                  validating isCurrent: (@MainActor () -> Bool)? = nil) {
         guard isCurrent?() ?? true, case let .category(identifier, _) = item else { return }
         if willBeExpanded {
             expandedCategories.insert(identifier)

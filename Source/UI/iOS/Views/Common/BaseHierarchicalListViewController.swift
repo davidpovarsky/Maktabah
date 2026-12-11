@@ -131,8 +131,8 @@ class BaseHierarchicalListViewController<ItemType: Hashable & Sendable>: UIViewC
     }
 
     /// Toggle expand/collapse dan jalankan animasi chevron otomatis
-    func toggleExpansion(for item: ItemType, isExpanding: Bool, in section: Int = 0,
-                         animated: Bool = true, validating isCurrent: (@MainActor () -> Bool)? = nil) {
+    final func toggleExpansion(for item: ItemType, isExpanding: Bool, in section: Int = 0,
+                               animated: Bool = true, validating isCurrent: (@MainActor () -> Bool)? = nil) {
         guard isCurrent?() ?? true else { return }
         var sectionSnapshot = dataSource.snapshot(for: section)
         guard isCurrent?() ?? true else { return }
