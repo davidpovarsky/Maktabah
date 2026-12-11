@@ -32,12 +32,10 @@ def projector(text):
     assert result.endswith("}") and result.count("func prepareInteraction(") == 1
     return result + "\n"
 
-def lifetime_admission(text, *, separate_file=False):
+def lifetime_admission(text):
     start = text.index("struct OtzariaHanlinStructuredPresentationAdmission {")
-    if separate_file:
-        end = text.rindex("\n#endif")
-    else:
-        end = text.index("\n/// Scene-owned presentation state", start)
+    # The top-level brace ends admission before the separate replay planner.
+    end = text.index("\n}\n", start) + 2
     result = text[start:end].rstrip()
     assert result.endswith("}") and result.count("func observeOriginalRun(") == 1
     return result + "\n"
@@ -104,7 +102,7 @@ def prepare(repo, packet, output):
         replay = subprocess.check_output(["git", "show", head + ":" + REPLAY], cwd=repo)
         assert replay == (repo / REPLAY).read_bytes()
     put("Sources/OtzariaStructuredAnswerBoundary/ActualStructuredAdmission.swift",
-        ("import Foundation\n\n" + lifetime_admission(replay.decode(), separate_file=replay_tracked)).encode(),
+        ("import Foundation\n\n" + lifetime_admission(replay.decode())).encode(),
         {"path": replay_path, "sha256": digest(replay), "extraction": "Whole host admission struct only; no original consumer replacement."})
     put("Sources/OtzariaStructuredAnswerBoundary/OtzariaHanlinConversationStore.swift", (repo / STORE).read_bytes(),
         {"path": STORE, "scope": "Whole unmodified candidate file."})
