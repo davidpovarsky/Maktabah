@@ -1383,6 +1383,7 @@
 		0E9CF3EC22339C1D8A3C4838 /* ChavrusaUIRoutingHost in Frameworks */ = {isa = PBXBuildFile; productRef = 051C43E6363E71B6FF327F74 /* ChavrusaUIRoutingHost */; };
 		DFC8CE07B634812E1D8AF37E /* MaktabahNativeIntents.swift in Sources */ = {isa = PBXBuildFile; fileRef = D32E4455D153D553B8725C5B /* MaktabahNativeIntents.swift */; };
 		00701EB57805E06E41C36D74 /* MaktabahNativeRoutingComposition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 211B7EF6AFB2FC51C8BCF2D4 /* MaktabahNativeRoutingComposition.swift */; };
+		40C98AE4C0644FD08A2448CB /* MaktabahNativeRoutingAcceptanceProbes.swift in Sources */ = {isa = PBXBuildFile; fileRef = 066D91F15564411A9D4F0868 /* MaktabahNativeRoutingAcceptanceProbes.swift */; };
 		BE73D8D2D661A23C82874079 /* MaktabahNativeRoutingHost.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9DBFB4BB6059F173573A2F20 /* MaktabahNativeRoutingHost.swift */; };
 		272FA036D80429868E339D38 /* MaktabahNativeSceneBindings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 348F3CE98841B091C9694605 /* MaktabahNativeSceneBindings.swift */; };
 		AA725622473EC7E3A537C03B /* MaktabahNativeSceneProjection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3679E7CCB7DA2D4DF51A2FC5 /* MaktabahNativeSceneProjection.swift */; };
@@ -6242,6 +6243,7 @@
 		C2942E0C742F60E22D222A90 /* ActionLiveBackendBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Actions/Integration/ActionLiveBackendBridge.swift"; sourceTree = "<group>"; };
 		D32E4455D153D553B8725C5B /* MaktabahNativeIntents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeIntents.swift; sourceTree = "<group>"; };
 		211B7EF6AFB2FC51C8BCF2D4 /* MaktabahNativeRoutingComposition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift; sourceTree = "<group>"; };
+		066D91F15564411A9D4F0868 /* MaktabahNativeRoutingAcceptanceProbes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIRoutingHost/Testing/MaktabahNativeRoutingAcceptanceProbes.swift; sourceTree = "<group>"; };
 		9DBFB4BB6059F173573A2F20 /* MaktabahNativeRoutingHost.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift; sourceTree = "<group>"; };
 		348F3CE98841B091C9694605 /* MaktabahNativeSceneBindings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift; sourceTree = "<group>"; };
 		3679E7CCB7DA2D4DF51A2FC5 /* MaktabahNativeSceneProjection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift; sourceTree = "<group>"; };
@@ -8124,6 +8126,7 @@
 		CFEE00000000000000000001 /* ChavrusaText */ = {
 			isa = PBXGroup;
 			children = (
+				066D91F15564411A9D4F0868 /* MaktabahNativeRoutingAcceptanceProbes.swift */,
 				754916F7F4FBFD3D12AAC9CB /* MaktabahNativeAnnotationEditorViews.swift */,
 				19CC9E671ADE09B048FC6B1E /* MaktabahNativeAnnotationEditorControls.swift */,
 				290DD7F493F92FCD81E1180D /* MaktabahNativeInspectorSelection.swift */,
@@ -11824,6 +11827,7 @@
 				271517033AF3F4DB5556A1C9 /* OtzariaMiniAppsPersistence.swift in Sources */,
 				A8D0FDD98E7AC822576830D0 /* OtzariaMiniAppsDocument.swift in Sources */,
 				00701EB57805E06E41C36D74 /* MaktabahNativeRoutingComposition.swift in Sources */,
+				40C98AE4C0644FD08A2448CB /* MaktabahNativeRoutingAcceptanceProbes.swift in Sources */,
 				BE73D8D2D661A23C82874079 /* MaktabahNativeRoutingHost.swift in Sources */,
 				272FA036D80429868E339D38 /* MaktabahNativeSceneBindings.swift in Sources */,
 				AA725622473EC7E3A537C03B /* MaktabahNativeSceneProjection.swift in Sources */,
