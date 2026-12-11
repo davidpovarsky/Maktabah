@@ -1387,6 +1387,7 @@
 		272FA036D80429868E339D38 /* MaktabahNativeSceneBindings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 348F3CE98841B091C9694605 /* MaktabahNativeSceneBindings.swift */; };
 		AA725622473EC7E3A537C03B /* MaktabahNativeSceneProjection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3679E7CCB7DA2D4DF51A2FC5 /* MaktabahNativeSceneProjection.swift */; };
 		4516A179B623B5FC4CBAC1FF /* MaktabahNativeSceneSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65F87859DF502D48133E2C6E /* MaktabahNativeSceneSession.swift */; };
+		BD4C75F0817CD532BFF6368D /* MaktabahNativeWindowAndRootSources.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0496C48E8F631F2DC27F663E /* MaktabahNativeWindowAndRootSources.swift */; };
 		6274C19EF48599FF678A6515 /* MaktabahNativeURLHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = F20D070C658D432A4CD59CE1 /* MaktabahNativeURLHandler.swift */; };
 		8D2678655749473E1E6C56D3 /* MaktabahNativeWorkspaceOwner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 346A39685ADFBA6B7F19E3F5 /* MaktabahNativeWorkspaceOwner.swift */; };
 		5236809E8664B2AD25C159B5 /* MaktabahNativePublicBindingAdapter.swift in Sources */ = {isa = PBXBuildFile; fileRef = F65E4BEE5F3C1AE7ADBFB345 /* MaktabahNativePublicBindingAdapter.swift */; };
@@ -6246,6 +6247,7 @@
 		348F3CE98841B091C9694605 /* MaktabahNativeSceneBindings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift; sourceTree = "<group>"; };
 		3679E7CCB7DA2D4DF51A2FC5 /* MaktabahNativeSceneProjection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneProjection.swift; sourceTree = "<group>"; };
 		65F87859DF502D48133E2C6E /* MaktabahNativeSceneSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift; sourceTree = "<group>"; };
+		0496C48E8F631F2DC27F663E /* MaktabahNativeWindowAndRootSources.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "UIRoutingHost/Integration/MaktabahNativeWindowAndRootSources.swift"; sourceTree = "<group>"; };
 		F20D070C658D432A4CD59CE1 /* MaktabahNativeURLHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeURLHandler.swift; sourceTree = "<group>"; };
 		346A39685ADFBA6B7F19E3F5 /* MaktabahNativeWorkspaceOwner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWorkspaceOwner.swift; sourceTree = SOURCE_ROOT; };
 		F65E4BEE5F3C1AE7ADBFB345 /* MaktabahNativePublicBindingAdapter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativePublicBindingAdapter.swift; sourceTree = SOURCE_ROOT; };
@@ -8153,6 +8155,7 @@
 				A20B73611D970D1B78DC36D0 /* StudyWorkspaceGroupSelectionReservation.swift */,
 				79DF2FCDAA17BA6758CB76B8 /* MaktabahNativeWorkspaceSelectionBinding.swift */,
 				149B5F31303AE8A6B6FA38FE /* MaktabahNativeWindowObservation.swift */,
+				0496C48E8F631F2DC27F663E /* MaktabahNativeWindowAndRootSources.swift */,
 				D9FD326436C83506D445C32B /* MaktabahNativeViewerParentContinuation.swift */,
 				91630BAFA48B14C39ADC1931 /* MaktabahNativeViewerParentWitness.swift */,
 				85A0535A669DAD310BAAF96E /* MaktabahNativeSearchContinuationOwner.swift */,
@@ -11828,6 +11831,7 @@
 				272FA036D80429868E339D38 /* MaktabahNativeSceneBindings.swift in Sources */,
 				AA725622473EC7E3A537C03B /* MaktabahNativeSceneProjection.swift in Sources */,
 				4516A179B623B5FC4CBAC1FF /* MaktabahNativeSceneSession.swift in Sources */,
+				BD4C75F0817CD532BFF6368D /* MaktabahNativeWindowAndRootSources.swift in Sources */,
 				6274C19EF48599FF678A6515 /* MaktabahNativeURLHandler.swift in Sources */,
 				8D2678655749473E1E6C56D3 /* MaktabahNativeWorkspaceOwner.swift in Sources */,
 				5236809E8664B2AD25C159B5 /* MaktabahNativePublicBindingAdapter.swift in Sources */,
