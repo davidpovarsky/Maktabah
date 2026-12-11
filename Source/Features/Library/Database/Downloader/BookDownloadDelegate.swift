@@ -113,7 +113,7 @@ final class DownloadStreamDelegate: NSObject, URLSessionDownloadDelegate, Sendab
 
     static func cleanupResumeDataTempFile(_ data: Data) {
         let tmpDir = FileManager.default.temporaryDirectory
-        if let plist = try? PropertyListSerialization.propertyList(from: data, options: [], format: nil) as? [String: Any] {
+        if let plist = try? PropertyListSerialization.propertyList(from: data, options: .init(), format: nil) as? [String: Any] {
             if let tempName = plist["NSURLSessionResumeInfoTempFileName"] as? String {
                 try? FileManager.default.removeItem(at: tmpDir.appendingPathComponent(tempName))
             } else if let objects = plist["$objects"] as? [Any] {
