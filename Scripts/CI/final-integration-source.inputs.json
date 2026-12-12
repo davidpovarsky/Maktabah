@@ -300,6 +300,7 @@
     "reviewed_signed_core_05536079": "9753aab3a327770af9d68b4aa1c5d12c578ff702",
     "reviewed_vendor_semantics_a0e3b05d": "a0e3b05df9d914cc886b843524915c509f70a852",
     "safari_toolbar_localization": "104168712f060f0a21a78d27fcde98dc312d9527",
+    "sefaria_headless_react_dev_menu_fallback": "a75c448e4618e59e8530068819091cb54bcee7d1",
     "shared_original_account_exchange_ui": "7f956284abf4c07d00a2db5c91187eaca7bfdcc6",
     "spotlight_swift_ownership": "c049e1e4f7fa20c06c44d0c6dc489729ecf1b4e8",
     "stable_native_group_segments": "816672732d0c96f192a2a2af22f405df67855272",
@@ -354,11 +355,11 @@
     "xcode_code_free_image_and_sdk_module_ownership_20261211": "f5715f8d71e2d5522121c671a6577b81ddb121d7",
     "xctest_unsigned_app_state_diagnostic_20261211": "cdd6e49ecf123a2b3859f928769713aba2b9878f"
   },
-  "application_source_sha": "c8986e2f90b3432ec9a22059e60287c19bbe7510",
+  "application_source_sha": "a75c448e4618e59e8530068819091cb54bcee7d1",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-    "Source": "319925fbbb0a9192a571c3a16334fb2081d21ba4",
+    "Source": "f1107e3a6aed1c73f18740fc0e51bc367c8d1904",
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "hanlin_source": "284b54803ab9708526cb19afcd5b89f36b72b141",
@@ -373,18 +374,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "0cc6f261d99267b7949ffb7836bcb2d831c3fef3",
+    "application_source_sha": "c8986e2f90b3432ec9a22059e60287c19bbe7510",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 643227,
+      "bytes": 643934,
       "kind": "blob",
       "mode": "100644",
-      "object": "45780438d71014542c219069bf4f47f5ed1efa82",
-      "sha256": "ce445010d909ea04fbda134a13226931f9f02807340e2a654bd2bb2265c0316d"
+      "object": "51b567591df1352b5e4e0bd199694d792ec66a88",
+      "sha256": "6be746a8fba01c74611753a46cd5220205a21058a6d398e019c097bbe5e00a38"
     },
-    "manifest_source": "c8986e2f90b3432ec9a22059e60287c19bbe7510",
+    "manifest_source": "a75c448e4618e59e8530068819091cb54bcee7d1",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "ce445010d909ea04fbda134a13226931f9f02807340e2a654bd2bb2265c0316d"
+    "sha256": "6be746a8fba01c74611753a46cd5220205a21058a6d398e019c097bbe5e00a38"
   },
   "product_delta": [
     {
@@ -8342,6 +8343,13 @@
           "object": "e88cffe612ba294d9b818fbb09fc05d5b86a3991",
           "sha256": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d"
         },
+        "sefaria_headless_react_dev_menu_fallback": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
         "shared_original_account_exchange_ui": {
           "bytes": 6351,
           "kind": "blob",
@@ -12428,6 +12436,13 @@
           "object": "50b61805c18e574fa7d1339a01ee93e7d17cea40",
           "sha256": "de28cf7350e82b3766b6a5404e2f7e9271c48723a124d752e02e244f6de4e674"
         },
+        "sefaria_headless_react_dev_menu_fallback": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
         "shared_original_account_exchange_ui": {
           "bytes": 6741,
           "kind": "blob",
@@ -14988,11 +15003,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 10648,
+        "bytes": 10848,
         "kind": "blob",
         "mode": "100644",
-        "object": "ba607adb1a4377999d11447c58c46216cfb9defc",
-        "sha256": "c188a0e2277676115b987b9fa35c9cf6d2b7f943daf6aa14454aa78afb938057"
+        "object": "af3a8bd62386b5a7d70c67a80cec052f562d5f91",
+        "sha256": "cd9104ee9225d0366ee262112abc5e2923b6b6f33b9ecf4b3ccc3e778aac0b10"
       },
       "before": {
         "bytes": 7644,
@@ -15001,7 +15016,7 @@
         "object": "5b57b725a661f58bf133812328e36a30fe44c33b",
         "sha256": "2792d42f3531f7753e6de12ce27fb5cab87ca75be6711b8d99e241e5283e7d83"
       },
-      "component": "ios_expo_and_typecheck_compatibility",
+      "component": "sefaria_headless_react_dev_menu_fallback",
       "path": "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift"
     },
     {

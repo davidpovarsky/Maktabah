@@ -1,42 +1,42 @@
 {
-  "application_source_sha": "c8986e2f90b3432ec9a22059e60287c19bbe7510",
+  "application_source_sha": "a75c448e4618e59e8530068819091cb54bcee7d1",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-    "Source": "319925fbbb0a9192a571c3a16334fb2081d21ba4",
+    "Source": "f1107e3a6aed1c73f18740fc0e51bc367c8d1904",
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "complete_product_delta_count": 658,
-  "manifest_sha256": "6be746a8fba01c74611753a46cd5220205a21058a6d398e019c097bbe5e00a38",
+  "manifest_sha256": "9c76ab8f3270fcacfaed87ec1538014394b5486009a8059e15a06b0a44258913",
   "native_test_tree": "58d18517f6cbbd9a1fe5d30769dc408f62e5713f",
   "native_ui_executed": 0,
   "phase": "R6",
   "profiles": {
     "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
-      "bytes": 66100,
-      "execution_input_count": 289,
-      "sha256": "e5e9958eb1f7607a82da91d3d589846eeca561f1679954c077868036285e2472"
+      "bytes": 66440,
+      "execution_input_count": 291,
+      "sha256": "541a3094436ad35937e09cc59300f0f0b3c5c2048d80964ad92c5a9ad3999810"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
-      "bytes": 70546,
-      "execution_input_count": 311,
-      "sha256": "83f73e8ebe12504b6856f5b05785ce228736ae325f3c01b3cf3fb4e948a7eac1"
+      "bytes": 70886,
+      "execution_input_count": 313,
+      "sha256": "f416f6f4425e850f3924ee7d01d815f84e4f207268d450c34d46d153a49c34fd"
     }
   },
   "review": {
-    "application_source_sha": "c8986e2f90b3432ec9a22059e60287c19bbe7510",
+    "application_source_sha": "a75c448e4618e59e8530068819091cb54bcee7d1",
     "application_trees": {
       "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
       "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-      "Source": "319925fbbb0a9192a571c3a16334fb2081d21ba4",
+      "Source": "f1107e3a6aed1c73f18740fc0e51bc367c8d1904",
       "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
     },
     "build_input_updates": {},
     "native_test_tree": "58d18517f6cbbd9a1fe5d30769dc408f62e5713f",
     "new_components": {
-      "original_prebuilt_native_test_inputs_20261211": "c8986e2f90b3432ec9a22059e60287c19bbe7510"
+      "sefaria_headless_react_dev_menu_fallback": "a75c448e4618e59e8530068819091cb54bcee7d1"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -90,7 +90,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "ce445010d909ea04fbda134a13226931f9f02807340e2a654bd2bb2265c0316d",
+    "previous_manifest_sha256": "6be746a8fba01c74611753a46cd5220205a21058a6d398e019c097bbe5e00a38",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -308,69 +308,28 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Compile only the hosted XCTest bundle against the admitted application and original debug products. Match the host C++ mode and prebuilt header inputs. Retain the original selectors and assertions while eliminating the XCTestCase capture from the prepared-search operation.",
-    "reviewed_native_test_delta": [
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 22049,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "55bcf00c7ad933bcd79d4336edaa659c405b3d18",
-          "sha256": "e07d53391e3f5e60ea130fc2fad85b8ecfa162a5eba30f088052ae7729c30cd9"
-        },
-        "before": {
-          "bytes": 22024,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "769f1d228039d2c68c063c87b791d377dd351d17",
-          "sha256": "1b5fe474037e0cbb1db74dff6630c13aa87bc893c1d0c06c7fda9378c3697baf"
-        },
-        "component": "original_prebuilt_native_test_inputs_20261211",
-        "path": "Maktabah-iOSNativeTests/NotebookAnnotationConsumerTests.swift",
-        "reason": "Import the defining enum module explicitly in the original Notebook assertions."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 70788,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ec02465783250b17d9e41bad9501f34af135b728",
-          "sha256": "cdd5d41a41b8f6016685f5af2d6529cff2afe4b65b3eb8a9ebf7ca87ab8d45e3"
-        },
-        "before": {
-          "bytes": 70558,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ed65bad7f107eeef5b56f6869c8ec0ae8120a1be",
-          "sha256": "0d5e0b498d87361425d14459def6cfb3c04c5d8e272b58b1df6b93186ec4b760"
-        },
-        "component": "original_prebuilt_native_test_inputs_20261211",
-        "path": "Maktabah-iOSNativeTests/SystemIntegrationRuntimeInputTests.swift",
-        "reason": "Keep the original assertions and actual prepared search lease while avoiding a non-Sendable XCTestCase capture."
-      }
-    ],
+    "project_review_scope": "The headless Sefaria compatibility correction keeps the original Xcode project, native test tree, compiler configuration, and package inputs.",
+    "reviewed_native_test_delta": [],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 1586,
+          "bytes": 10848,
           "kind": "blob",
           "mode": "100644",
-          "object": "b7bb6d188eeabad408cb7b5dadd72ca3411d909c",
-          "sha256": "e5e1ec5d276f17bc741b88d8e37e33a27989a6683368f5a643cd9d57e88e297a"
+          "object": "af3a8bd62386b5a7d70c67a80cec052f562d5f91",
+          "sha256": "cd9104ee9225d0366ee262112abc5e2923b6b6f33b9ecf4b3ccc3e778aac0b10"
         },
         "before": {
-          "bytes": 1976,
+          "bytes": 10648,
           "kind": "blob",
           "mode": "100644",
-          "object": "2f606debd9df1313bc949798e94526ab0e6fabf0",
-          "sha256": "4459c74b79d69719568368712fe38d16b0803bd6e92befe08a281ba72be91787"
+          "object": "ba607adb1a4377999d11447c58c46216cfb9defc",
+          "sha256": "c188a0e2277676115b987b9fa35c9cf6d2b7f943daf6aa14454aa78afb938057"
         },
-        "component": "original_prebuilt_native_test_inputs_20261211",
-        "path": "Maktabah.xcodeproj/xcshareddata/xcschemes/Maktabah-iOSNativeTests.xcscheme",
-        "reason": "Let Xcode build package inputs in dependency order while keeping the same host, test target and serial test execution."
+        "component": "sefaria_headless_react_dev_menu_fallback",
+        "path": "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift",
+        "reason": "The original headless Expo/Hermes host receives a valid empty developer menu configuration when the linked React returns nil for its compiled-out menu. Existing factory configuration and original host startup are preserved."
       }
     ],
     "reviewed_vendor_source": {
@@ -380,7 +339,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "7212635fb4eea8258440304f13ed4a05a35c3e0c694a8dc187bd40024fdfeceb",
+  "separate_review_sha256": "f6b699495e919dd3c915a2092eb45a7e12522410380ffbf2c12162bf2045e630",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
