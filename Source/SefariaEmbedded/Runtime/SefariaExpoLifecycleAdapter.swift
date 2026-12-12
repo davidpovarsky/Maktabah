@@ -120,10 +120,12 @@ final class SefariaExpoLifecycleAdapter {
         // This original API creates the real React/Hermes host without a view.
         // The embedded entry point registers its RPC bridge directly; mounting
         // a surface would enter ExpoReactDelegate's UIApplication fallback.
+        // React's default is nil when its developer menu is compiled out.
+        let defaultDevMenuConfiguration: RCTDevMenuConfiguration? = RCTDevMenuConfiguration.default()
         factory.rootViewFactory.initializeReactHost(
             launchOptions: nil,
             bundleConfiguration: factory.bundleConfiguration,
-            devMenuConfiguration: factory.devMenuConfiguration ?? RCTDevMenuConfiguration.default()
+            devMenuConfiguration: factory.devMenuConfiguration ?? defaultDevMenuConfiguration ?? RCTDevMenuConfiguration()
         )
         isHostActive = true
         #else
