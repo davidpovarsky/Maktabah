@@ -152,6 +152,7 @@ final class iOSReaderSessionManager: @unchecked Sendable {
             backendLocator: book.backendLocator ?? legacyState.currentLocator,
             contentId: legacyState.currentID,
             locator: legacyState.currentLocator,
+            otzariaSourceAnchor: legacyState.otzariaSourceAnchor,
             page: legacyState.currentPage,
             part: legacyState.currentPart,
             scrollPosition: legacyState.scrollPosition,

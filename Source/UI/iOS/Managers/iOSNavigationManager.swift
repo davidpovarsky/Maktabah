@@ -1033,6 +1033,10 @@ class iOSNavigationManager: BackendSwitchParticipant {
             // NO second throwing book resolver call and NO `continue` dropping failed tabs.
             var restoredTabs: [ReaderTab] = []
             var allSucceeded = true
+            // Use the exact snapshot retained by prepare, never a later global file.
+            let incomingSession = activeTransition.incomingSnapshotData.flatMap {
+                try? JSONDecoder().decode(iOSReaderSession.self, from: $0)
+            }
 
             for staged in activeTransition.stagedTabs {
                 guard let book = staged.retainedBook as? BooksData else {
@@ -1056,13 +1060,18 @@ class iOSNavigationManager: BackendSwitchParticipant {
                 if let terms = staged.highlightTerms { viewModel.highlightTerms = terms }
                 viewModel.readerState.studyLayout = staged.studyLayout?.normalized(for: book.backendLocator ?? staged.locator)
 
-                if let locator = staged.locator {
-                    viewModel.loadBackendContent(locator)
-                } else if let contentId = staged.contentId {
-                    viewModel.loadInitialContent(initialContentId: contentId)
-                } else {
-                    viewModel.loadInitialContent(initialContentId: nil)
-                }
+                let savedTabs = incomingSession?.tabs.filter { $0.id == staged.id } ?? []
+                let sourceAnchor = savedTabs.count == 1 ? savedTabs.first?.otzariaSourceAnchor : nil
+                viewModel.readerState.currentLocator = staged.locator
+                viewModel.readerState.currentID = staged.contentId
+                viewModel.readerState.currentPage = staged.page
+                viewModel.readerState.currentPart = staged.part
+                viewModel.readerState.otzariaSourceAnchor = sourceAnchor
+                let savedBook = savedTabs.count == 1 ? savedTabs.first.map {
+                    OtzariaReaderRestorationIdentity(bookID: $0.bookId, title: $0.bookTitle, backendLocator: $0.backendLocator)
+                } : nil
+                viewModel.restoreSavedContent(locator: staged.locator, initialContentId: staged.contentId,
+                    savedBook: savedBook ?? .init(bookID: staged.bookId, title: staged.bookTitle, backendLocator: book.backendLocator))
                 viewModel.loadTOC(book: book)
 
                 restoredTabs.append(ReaderTab(
@@ -1154,17 +1163,19 @@ class iOSNavigationManager: BackendSwitchParticipant {
         tabs.map { tab in
             let vm = tab.viewModel
             let state = vm.readerState
+            let pending = state.otzariaRestorationPosition
             return iOSReaderTabSession(
                 id: tab.id,
-                bookId: tab.book.id,
-                bookTitle: tab.book.title,
-                backendLocator: tab.book.backendLocator,
-                contentId: vm.currentID ?? tab.initialContentId ?? state.currentID ?? (vm.currentContentId > 0 ? vm.currentContentId : nil),
-                locator: vm.currentDestination?.focusLocator ?? vm.currentLocator ?? state.currentLocator,
-                page: vm.currentPage ?? state.currentPage,
-                part: vm.currentPart ?? state.currentPart,
-                scrollPosition: state.scrollPosition ?? vm.fetchScrollPosition?(),
-                selectedRange: state.selectedRange ?? vm.fetchSelectedRange?(),
+                bookId: pending?.book.bookID ?? tab.book.id,
+                bookTitle: pending == nil ? tab.book.title : pending?.book.title,
+                backendLocator: pending == nil ? tab.book.backendLocator : pending?.book.backendLocator,
+                contentId: pending == nil ? (vm.currentID ?? tab.initialContentId ?? state.currentID ?? (vm.currentContentId > 0 ? vm.currentContentId : nil)) : pending?.contentID,
+                locator: pending == nil ? (vm.currentDestination?.focusLocator ?? vm.currentLocator ?? state.currentLocator) : pending?.locator,
+                otzariaSourceAnchor: state.otzariaSourceAnchor,
+                page: pending == nil ? (vm.currentPage ?? state.currentPage) : pending?.page,
+                part: pending == nil ? (vm.currentPart ?? state.currentPart) : pending?.part,
+                scrollPosition: pending == nil ? (state.scrollPosition ?? vm.fetchScrollPosition?()) : pending?.scrollPosition,
+                selectedRange: pending == nil ? (state.selectedRange ?? vm.fetchSelectedRange?()) : pending?.selectedRange,
                 expandedNodeIDs: state.expandedNodeIDs,
                 sidebarScrollPosition: state.sidebarScrollPosition,
                 isSidebarCollapsed: state.isSidebarCollapsed,
@@ -1234,13 +1245,13 @@ class iOSNavigationManager: BackendSwitchParticipant {
             }
             viewModel.readerState.studyLayout = tabSession.studyLayout?.normalized(for: validBook.backendLocator ?? tabSession.locator)
 
-            if let locator = tabSession.locator {
-                viewModel.loadBackendContent(locator)
-            } else if let contentId = tabSession.contentId {
-                viewModel.loadInitialContent(initialContentId: contentId)
-            } else {
-                viewModel.loadInitialContent(initialContentId: nil)
-            }
+            viewModel.readerState.currentLocator = tabSession.locator
+            viewModel.readerState.currentID = tabSession.contentId
+            viewModel.readerState.currentPage = tabSession.page
+            viewModel.readerState.currentPart = tabSession.part
+            viewModel.readerState.otzariaSourceAnchor = tabSession.otzariaSourceAnchor
+            viewModel.restoreSavedContent(locator: tabSession.locator, initialContentId: tabSession.contentId,
+                savedBook: .init(bookID: tabSession.bookId, title: tabSession.bookTitle, backendLocator: tabSession.backendLocator))
             viewModel.loadTOC(book: validBook)
 
             let tab = ReaderTab(

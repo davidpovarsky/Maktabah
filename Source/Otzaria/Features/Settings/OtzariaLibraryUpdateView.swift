@@ -257,8 +257,8 @@ struct OtzariaLibraryUpdateView: View {
 #if os(iOS)
 @MainActor
 enum OtzariaLibraryUpdateNavigation {
-    /// The ordinary reader resolves stable locators again against the new
-    /// database. A missing book remains visible as an error, never a dropped tab.
+    /// Rebind only a source anchor captured by a successful original read.
+    /// Unproved positions and missing books remain saved in their original tab.
     static func reload(_ manager: iOSNavigationManager) {
         guard BackendCoordinator.shared.activeBackendID == .otzaria else { return }
         let generation = BackendCoordinator.shared.generation
@@ -274,16 +274,17 @@ enum OtzariaLibraryUpdateNavigation {
                     id: tab.book.id, backendLocator: tab.book.backendLocator?.workKey,
                     title: tab.book.title, in: .otzaria
                 )
-                let locator = reader.currentLocator ?? reader.readerState.currentLocator
+                let pending = reader.readerState.otzariaRestorationPosition
+                let locator = pending == nil ? (reader.currentDestination?.focusLocator ?? reader.currentLocator ?? reader.readerState.currentLocator) : pending?.locator
+                let savedBook = pending?.book ?? .init(bookID: tab.book.id, title: tab.book.title,
+                    backendLocator: tab.book.backendLocator)
                 reader.currentBook = book
                 reader.navigationItems = []
                 reader.needsScrollRestore = true
                 reader.recordHistory = false
-                if let locator {
-                    reader.loadBackendContent(locator)
-                } else {
-                    reader.loadInitialContent(initialContentId: tab.initialContentId)
-                }
+                reader.restoreSavedContent(locator: locator,
+                    initialContentId: pending == nil ? (reader.currentID ?? tab.initialContentId ?? reader.readerState.currentID) : pending?.contentID,
+                    savedBook: savedBook)
                 reader.loadTOC(book: book)
                 return .init(id: tab.id, book: book, initialContentId: tab.initialContentId, viewModel: reader)
             } catch {
