@@ -2801,7 +2801,11 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
                          identity: try projection.identity(workspacePresentation: workspacePresentation, sefariaSurface: sefariaSurfaceBinding, savedResults: savedResultsBinding, annotationEditor: annotationEditorControls))
         }, validateLifetime: validateLifetime)
     }
+}
 
+// MARK: - Public effects and scene observation
+
+extension MaktabahNativeSceneSession {
     /// Same original Session observation, never a source store or a new grant.
     /// The forwarding registration supplies only weak captured-caller callbacks.
     func retainOriginalPublicEffect(_ value: UISceneCommand,
@@ -3101,7 +3105,11 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         do { try bindOriginalPublicEffectBoundaries(value) }
         catch { endObservation(requestID: value.invocation.requestId); throw error }
     }
+}
 
+// MARK: - Reader reservations and history windows
+
+extension MaktabahNativeSceneSession {
     func retainReader(_ content: ActionReaderDestination, requestID: UUID,
                       historySource: MaktabahNativeHistoryReaderSource? = nil,
                       revoke: @escaping @MainActor () -> Void) throws -> MaktabahNativeReaderBinding {
@@ -3235,7 +3243,11 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         try validate()
         return validate
     }
+}
 
+// MARK: - Annotation selection and editor ownership
+
+extension MaktabahNativeSceneSession {
     /// Reuse the unchanged original root/window/workspace fence. Only the
     /// exact warm editor substitutes its own captured modal facet; no caller
     /// supplies a new scene, editor, record, backend or lifetime.
@@ -3263,6 +3275,103 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         return validate
     }
 
+    private func captureAnnotationOpeningWindow(owner: UUID, annotation: Annotation, requestID: UUID) throws
+        -> @MainActor () throws -> Void {
+        guard isOriginalAnnotationEditorRootReady, let original = annotationEditorOpening else {
+            throw UIRouteError(.unavailable, "original_annotation_opening_root_unavailable")
+        }
+        let observation = MaktabahNativeComponentSourceObservation {
+            _ = mounted; _ = studyChatPresentationID
+            _ = workspacePresentation?.originalStateRevision
+            _ = sefariaSurfaceBinding?.presentationFacets
+            _ = savedResultsBinding?.isRequestedOrMounted
+        }
+        let search = try retainHistorySearchPresentationObservation()
+        let annotations = try retainOriginalAnnotationOpeningPresentationObservation(owner: owner,
+            annotation: annotation, requestID: requestID)
+        let root = try captureHistoryReaderWindow(searchPresentation: search, annotationPresentation: annotations)
+        let validate: @MainActor () throws -> Void = { [weak self, weak original] in
+            try observation.validate(); try root()
+            guard let self, let original, self.annotationEditorOpening === original,
+                  self.isOriginalAnnotationEditorRootReady else {
+                throw UIRouteError(.staleState, "original_annotation_opening_root_changed")
+            }
+            try root(); try observation.validate()
+        }
+        try validate()
+        return validate
+    }
+    func retainAnnotationEditor(_ record: NativeAnnotationSelectionIntentService.Record, requestID: UUID) throws
+        -> MaktabahNativeAnnotationEditorOpening {
+        guard mounted, let original = annotationEditorOpening else {
+            throw UIRouteError(.unavailable, "original_annotation_opening_owner_missing")
+        }
+        try original.retain(record: record, requestID: requestID)
+        return original
+    }
+    func prepareAnnotationEditor(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec {
+        guard mounted, foreground, scene.sceneID == sceneID, let original = annotationEditorOpening else {
+            throw UIRouteError(.staleState, "original_annotation_opening_window_changed")
+        }
+        let selected = try original.selectedItem(requestID: invocation.requestId)
+        let identity = try project().identity(workspacePresentation: workspacePresentation, sefariaSurface: sefariaSurfaceBinding,
+            savedResults: savedResultsBinding, annotationEditor: annotationEditorControls)
+        return RouteSpec(requestId: invocation.requestId, destination: MaktabahNativeAnnotationEditorOpening.destination,
+            backend: invocation.snapshot.backend, presentation: .init(kind: .sheet),
+            state: .init(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID, selectedItemID: selected),
+            scene: .init(kind: .specific, sceneID: sceneID, expectedRevision: scene.revision),
+            expectedBackendSnapshot: invocation.snapshot)
+    }
+    func validateCompletedAnnotationEditor(_ receipt: UISceneReceipt,
+        original: MaktabahNativeAnnotationEditorOpening) throws {
+        guard annotationEditorOpening === original,
+              receipt.route.destination == MaktabahNativeAnnotationEditorOpening.destination,
+              original.hasVisibleSurface(requestID: receipt.requestId),
+              original.observedItem(requestID: receipt.requestId) == receipt.route.state.selectedItemID else {
+            throw UIRouteError(.staleState, "original_annotation_opening_completion_changed")
+        }
+        try original.validateCompletedSurface(requestID: receipt.requestId)
+        try validateCompletedJourneySurface(receipt)
+        try original.validateSource(requestID: receipt.requestId)
+    }
+
+    func retainAnnotation(_ record: NativeAnnotationSelectionIntentService.Record, requestID: UUID) throws
+        -> MaktabahNativeAnnotationSelectionBinding {
+        guard mounted, let original = annotationSelectionBinding else {
+            throw UIRouteError(.unavailable, "native_annotation_owner_missing")
+        }
+        try original.retain(record: record, requestID: requestID)
+        return original
+    }
+    func prepareAnnotation(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec {
+        guard mounted, foreground, scene.sceneID == sceneID, let original = annotationSelectionBinding else {
+            throw UIRouteError(.staleState, "native_annotation_window_changed")
+        }
+        let selected = try original.selectedItem(requestID: invocation.requestId)
+        let identity = try project().identity(workspacePresentation: workspacePresentation, sefariaSurface: sefariaSurfaceBinding, savedResults: savedResultsBinding, annotationEditor: annotationEditorControls)
+        return RouteSpec(requestId: invocation.requestId, destination: MaktabahNativeAnnotationSelectionBinding.destination,
+            backend: invocation.snapshot.backend, presentation: .init(kind: .currentTab),
+            state: .init(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID, selectedItemID: selected),
+            scene: .init(kind: .specific, sceneID: sceneID, expectedRevision: scene.revision),
+            expectedBackendSnapshot: invocation.snapshot)
+    }
+    func validateCompletedAnnotation(_ receipt: UISceneReceipt,
+                                     original: MaktabahNativeAnnotationSelectionBinding) throws {
+        guard annotationSelectionBinding === original,
+              receipt.route.destination == MaktabahNativeAnnotationSelectionBinding.destination,
+              original.hasVisibleSurface(requestID: receipt.requestId),
+              original.observedItem(requestID: receipt.requestId) == receipt.route.state.selectedItemID else {
+            throw UIRouteError(.staleState, "native_annotation_completion_changed")
+        }
+        try original.validateCompletedSurface(requestID: receipt.requestId)
+        try validateCompletedJourneySurface(receipt)
+        try original.validateSource(requestID: receipt.requestId)
+    }
+}
+
+// MARK: - Book information presentation
+
+extension MaktabahNativeSceneSession {
     /// Same original generic binding predicates, with precisely one typed
     /// own-property exception. The retained original setter is checked around
     /// the remaining getters; no numeric revision predicate grants authority.
@@ -3431,66 +3540,6 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             && noteEditorOwner?.current == nil && noteEditorOwner?.presentationActive != true
     }
 
-    private func captureAnnotationOpeningWindow(owner: UUID, annotation: Annotation, requestID: UUID) throws
-        -> @MainActor () throws -> Void {
-        guard isOriginalAnnotationEditorRootReady, let original = annotationEditorOpening else {
-            throw UIRouteError(.unavailable, "original_annotation_opening_root_unavailable")
-        }
-        let observation = MaktabahNativeComponentSourceObservation {
-            _ = mounted; _ = studyChatPresentationID
-            _ = workspacePresentation?.originalStateRevision
-            _ = sefariaSurfaceBinding?.presentationFacets
-            _ = savedResultsBinding?.isRequestedOrMounted
-        }
-        let search = try retainHistorySearchPresentationObservation()
-        let annotations = try retainOriginalAnnotationOpeningPresentationObservation(owner: owner,
-            annotation: annotation, requestID: requestID)
-        let root = try captureHistoryReaderWindow(searchPresentation: search, annotationPresentation: annotations)
-        let validate: @MainActor () throws -> Void = { [weak self, weak original] in
-            try observation.validate(); try root()
-            guard let self, let original, self.annotationEditorOpening === original,
-                  self.isOriginalAnnotationEditorRootReady else {
-                throw UIRouteError(.staleState, "original_annotation_opening_root_changed")
-            }
-            try root(); try observation.validate()
-        }
-        try validate()
-        return validate
-    }
-    func retainAnnotationEditor(_ record: NativeAnnotationSelectionIntentService.Record, requestID: UUID) throws
-        -> MaktabahNativeAnnotationEditorOpening {
-        guard mounted, let original = annotationEditorOpening else {
-            throw UIRouteError(.unavailable, "original_annotation_opening_owner_missing")
-        }
-        try original.retain(record: record, requestID: requestID)
-        return original
-    }
-    func prepareAnnotationEditor(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec {
-        guard mounted, foreground, scene.sceneID == sceneID, let original = annotationEditorOpening else {
-            throw UIRouteError(.staleState, "original_annotation_opening_window_changed")
-        }
-        let selected = try original.selectedItem(requestID: invocation.requestId)
-        let identity = try project().identity(workspacePresentation: workspacePresentation, sefariaSurface: sefariaSurfaceBinding,
-            savedResults: savedResultsBinding, annotationEditor: annotationEditorControls)
-        return RouteSpec(requestId: invocation.requestId, destination: MaktabahNativeAnnotationEditorOpening.destination,
-            backend: invocation.snapshot.backend, presentation: .init(kind: .sheet),
-            state: .init(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID, selectedItemID: selected),
-            scene: .init(kind: .specific, sceneID: sceneID, expectedRevision: scene.revision),
-            expectedBackendSnapshot: invocation.snapshot)
-    }
-    func validateCompletedAnnotationEditor(_ receipt: UISceneReceipt,
-        original: MaktabahNativeAnnotationEditorOpening) throws {
-        guard annotationEditorOpening === original,
-              receipt.route.destination == MaktabahNativeAnnotationEditorOpening.destination,
-              original.hasVisibleSurface(requestID: receipt.requestId),
-              original.observedItem(requestID: receipt.requestId) == receipt.route.state.selectedItemID else {
-            throw UIRouteError(.staleState, "original_annotation_opening_completion_changed")
-        }
-        try original.validateCompletedSurface(requestID: receipt.requestId)
-        try validateCompletedJourneySurface(receipt)
-        try original.validateSource(requestID: receipt.requestId)
-    }
-
     func retainBookInformation(_ record: NativeBookInfoIntentService.Record, requestID: UUID) throws
         -> MaktabahNativeBookInfoPresentation {
         guard mounted, let original = bookInfoPresentation else {
@@ -3543,7 +3592,11 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         // The service still validates its same request after navigate returns.
         // Only the next capture or actual source retirement clears this proof.
     }
+}
 
+// MARK: - Library query and item selection
+
+extension MaktabahNativeSceneSession {
     /// Private query text lives only in the exact original Library owner.
     /// The route and acknowledgement contain no query, item or content payload.
     func retainLibraryQuery(_ query: String, scope: NativeLibraryQueryIntentService.ScopeRecord? = nil,
@@ -3634,8 +3687,11 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         try validateCompletedJourneySurface(receipt)
         try original.validateSource(requestID: receipt.requestId)
     }
+}
 
+// MARK: - Inspector selection
 
+extension MaktabahNativeSceneSession {
     /// Original non-Inspector presentations are retained separately from the
     /// one declared Inspector visibility write. The Reader/mapping/window and
     /// exact +0/+1 visibility proof remain owned by InspectorSelection.
@@ -3753,40 +3809,11 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             throw UIRouteError(.staleState, "native_inspector_released_completion_changed")
         }
     }
+}
 
-    func retainAnnotation(_ record: NativeAnnotationSelectionIntentService.Record, requestID: UUID) throws
-        -> MaktabahNativeAnnotationSelectionBinding {
-        guard mounted, let original = annotationSelectionBinding else {
-            throw UIRouteError(.unavailable, "native_annotation_owner_missing")
-        }
-        try original.retain(record: record, requestID: requestID)
-        return original
-    }
-    func prepareAnnotation(invocation: ActionPortInvocation, scene: UISceneSnapshot) throws -> RouteSpec {
-        guard mounted, foreground, scene.sceneID == sceneID, let original = annotationSelectionBinding else {
-            throw UIRouteError(.staleState, "native_annotation_window_changed")
-        }
-        let selected = try original.selectedItem(requestID: invocation.requestId)
-        let identity = try project().identity(workspacePresentation: workspacePresentation, sefariaSurface: sefariaSurfaceBinding, savedResults: savedResultsBinding, annotationEditor: annotationEditorControls)
-        return RouteSpec(requestId: invocation.requestId, destination: MaktabahNativeAnnotationSelectionBinding.destination,
-            backend: invocation.snapshot.backend, presentation: .init(kind: .currentTab),
-            state: .init(workspaceID: identity.state.workspaceID, profileID: identity.state.profileID, selectedItemID: selected),
-            scene: .init(kind: .specific, sceneID: sceneID, expectedRevision: scene.revision),
-            expectedBackendSnapshot: invocation.snapshot)
-    }
-    func validateCompletedAnnotation(_ receipt: UISceneReceipt,
-                                     original: MaktabahNativeAnnotationSelectionBinding) throws {
-        guard annotationSelectionBinding === original,
-              receipt.route.destination == MaktabahNativeAnnotationSelectionBinding.destination,
-              original.hasVisibleSurface(requestID: receipt.requestId),
-              original.observedItem(requestID: receipt.requestId) == receipt.route.state.selectedItemID else {
-            throw UIRouteError(.staleState, "native_annotation_completion_changed")
-        }
-        try original.validateCompletedSurface(requestID: receipt.requestId)
-        try validateCompletedJourneySurface(receipt)
-        try original.validateSource(requestID: receipt.requestId)
-    }
+// MARK: - Saved results and history records
 
+extension MaktabahNativeSceneSession {
     func retainSavedResult(_ record: NativeSavedResultIntentService.Record, requestID: UUID) throws
         -> MaktabahNativeSavedResultsBinding {
         guard mounted, let original = savedResultsBinding else {
@@ -3853,7 +3880,11 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         try validateCompletedJourneySurface(receipt)
         try original.validateSource(requestID: receipt.requestId)
     }
+}
 
+// MARK: - Surface validation
+
+extension MaktabahNativeSceneSession {
     func validateSurface(_ command: UISceneCommand) throws {
         guard mounted, foreground else { throw UIRouteError(.requiresForeground, "exact_foreground_scene_required") }
         guard isPresentationReady(for: command) else {
@@ -4057,7 +4088,11 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         default: throw UIRouteError(.notSupported, "native_surface_not_installed")
         }
     }
+}
 
+// MARK: - Parent selection and command execution
+
+extension MaktabahNativeSceneSession {
     // Opt-in ONLY for the finite original Reader-tab or prepared workspace
     // selection retained on a foreign root. The same preparation owns both effects; these
     // methods grant nothing and never call an async feature action from render.
@@ -4468,7 +4503,11 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
             throw error
         }
     }
+}
 
+// MARK: - Scene state and presentation
+
+extension MaktabahNativeSceneSession {
     func nativeStateChanged() throws {
         guard let lease else { return }
         try directory.invalidate(lease)
@@ -4662,7 +4701,11 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
     func observeVisibility(for destination: UIDestinationID, check: @escaping @MainActor () -> NativeSurfaceWitness.Evidence?) {
         visibilityChecks[destination] = check
     }
+}
 
+// MARK: - Search continuation and results
+
+extension MaktabahNativeSceneSession {
     /// Retain the exact mounted original Search BEFORE any asynchronous work.
     /// Source metadata never selects a window or submits a new query.
     func retainSearchContinuation(requestID: UUID,
@@ -4827,7 +4870,11 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         }
         try searchResultsBinding.validateCompleted()
     }
+}
 
+// MARK: - Route preparation and observation
+
+extension MaktabahNativeSceneSession {
     func windowLabel(number: Int) -> String {
         let projection = try? project()
         let names = [projection?.workspace?.profile?.name, projection?.workspace?.group?.name]
@@ -5270,7 +5317,11 @@ final class MaktabahNativeSceneSession: NativeParentSelectionSceneDriver {
         try source.validate(bindings, workspace: workspacePresentation)
         return evidence
     }
+}
 
+// MARK: - Unmounting and surface identity
+
+extension MaktabahNativeSceneSession {
     func unmount() {
         originalPublicEffect = nil
         guard mounted else { return }
