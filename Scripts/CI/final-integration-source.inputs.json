@@ -16,6 +16,7 @@
     "continue_shared_reader_toc_b1f6b740": "b1f6b740a861ebe2b1e6cb860225af67776f820f",
     "continue_visible_hydration_fffbc616": "fffbc616efb7032da896d9fe952802c6d6be0af4",
     "current_sefaria_build_source_binding": "29fe0982a1c2976b2456b0ad603d11053d63fc26",
+    "downstream_storage_and_routing_pr132": "984ec78fe6b884ab541087e21b14da92ff70e9c5",
     "empty_note": "6b330a2964adf30932cfb7e86fc984068c7c5d10",
     "exact_current_expo_lock_binding_05536079": "df5aa25f665f9bb4ea173679def79c600fdd01c5",
     "exact_current_native_study_profile_closure_05536079": "184795d866655aef3189255d63c74bcbe97652c0",
@@ -355,11 +356,11 @@
     "xcode_code_free_image_and_sdk_module_ownership_20261211": "f5715f8d71e2d5522121c671a6577b81ddb121d7",
     "xctest_unsigned_app_state_diagnostic_20261211": "cdd6e49ecf123a2b3859f928769713aba2b9878f"
   },
-  "application_source_sha": "a75c448e4618e59e8530068819091cb54bcee7d1",
+  "application_source_sha": "e9c15408516bef72148d7342dbb4a262a81608c3",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-    "Source": "f1107e3a6aed1c73f18740fc0e51bc367c8d1904",
+    "Source": "2080847566c5de351d6a61194af4858dc64af1e3",
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "hanlin_source": "284b54803ab9708526cb19afcd5b89f36b72b141",
@@ -374,18 +375,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "c8986e2f90b3432ec9a22059e60287c19bbe7510",
+    "application_source_sha": "a75c448e4618e59e8530068819091cb54bcee7d1",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 643934,
+      "bytes": 644620,
       "kind": "blob",
       "mode": "100644",
-      "object": "51b567591df1352b5e4e0bd199694d792ec66a88",
-      "sha256": "6be746a8fba01c74611753a46cd5220205a21058a6d398e019c097bbe5e00a38"
+      "object": "627e4de30fed5eb049e365f9469dc511953747d8",
+      "sha256": "9c76ab8f3270fcacfaed87ec1538014394b5486009a8059e15a06b0a44258913"
     },
-    "manifest_source": "a75c448e4618e59e8530068819091cb54bcee7d1",
+    "manifest_source": "e9c15408516bef72148d7342dbb4a262a81608c3",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "6be746a8fba01c74611753a46cd5220205a21058a6d398e019c097bbe5e00a38"
+    "sha256": "9c76ab8f3270fcacfaed87ec1538014394b5486009a8059e15a06b0a44258913"
   },
   "product_delta": [
     {
@@ -1969,11 +1970,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 111173,
+        "bytes": 111350,
         "kind": "blob",
         "mode": "100644",
-        "object": "499a7c73b6b6e1b157fa13f6d1e424227adf492e",
-        "sha256": "c9cdc5a33ffe823b79e4b04fff0776e5fe79bb933b1cbc9f498525ce9a1a226c"
+        "object": "07287bb782c88f02d717f7e4cd6a938f6cebbca3",
+        "sha256": "4dffbd154dfab9ca8c59b54ddf541cbd84a8ecde24c138a4b7c5e8b9e27b023a"
       },
       "before": {
         "bytes": 38814,
@@ -1982,7 +1983,7 @@
         "object": "28167e2212c50df668df96ba8ae96fbcda69109d",
         "sha256": "249135ca8ff3936f10f7ab599d447eaab77367c55b3cddc9e6a1d31c6962d012"
       },
-      "component": "continue_hanlin_replay_67a16c86",
+      "component": "downstream_storage_and_routing_pr132",
       "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift"
     },
     {
@@ -4705,11 +4706,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 369041,
+        "bytes": 370556,
         "kind": "blob",
         "mode": "100644",
-        "object": "935cf469ce3adc39c96d4e01c9c7cb2e88d1e990",
-        "sha256": "e6c71c1d8567c111e484ffadb970a2010381558b8aff9a3dcc602fbd3513bcee"
+        "object": "338fd31c8f182b1a6c38a38fc148704005708474",
+        "sha256": "f0ef848e1bc294165c2faca1231622183d46455489668b9fc7315ddcc0062453"
       },
       "before": {
         "bytes": 152357,
@@ -4718,7 +4719,7 @@
         "object": "df28f34439dd0d22f1c8d5ad13326adb6ed686f7",
         "sha256": "89a4a7dd90d458dfc91e69c9d840530372b42702182a77864487a5eb30fde93d"
       },
-      "component": "ios_expo_and_typecheck_compatibility",
+      "component": "downstream_storage_and_routing_pr132",
       "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift"
     },
     {
@@ -4839,11 +4840,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 331636,
+        "bytes": 332745,
         "kind": "blob",
         "mode": "100644",
-        "object": "b5ab970d25d8260b169ef556e0df4c66cdd01c63",
-        "sha256": "17cff397e7b94c2f8d01c9536ed342baf24f58b3856fbe018736206be2049692"
+        "object": "aadf7f2766eb60516af35f45281b0ee426b6bdd3",
+        "sha256": "dd9d49a26d98ce2ad3c6d5747ae55891356807de410b9afcd5894b0777b9ec95"
       },
       "before": {
         "bytes": 45049,
@@ -4852,7 +4853,7 @@
         "object": "da38520df403bf4331a1811529586e82d67b528e",
         "sha256": "f163d68594c4a45c3a3f4f02f0aace306feab5cdc5b828f5e25656d7a328050f"
       },
-      "component": "integration_release_20261205_30393463cc7e",
+      "component": "downstream_storage_and_routing_pr132",
       "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift"
     },
     {
@@ -6349,6 +6350,13 @@
           "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
         },
         "current_sefaria_build_source_binding": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "downstream_storage_and_routing_pr132": {
           "bytes": 1580,
           "kind": "blob",
           "mode": "100644",
@@ -10442,6 +10450,13 @@
           "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
         },
         "current_sefaria_build_source_binding": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "downstream_storage_and_routing_pr132": {
           "bytes": 9146,
           "kind": "blob",
           "mode": "100644",
@@ -14564,11 +14579,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 114324,
+        "bytes": 115004,
         "kind": "blob",
         "mode": "100644",
-        "object": "882536d42befec8bf85974be42a66ac11b59e719",
-        "sha256": "d337c4da68078dacf0ca155fd0ab89925694d9e43fdb363ff1e5e31e44be3aa7"
+        "object": "a413369da647b24031988361169b781c9894315a",
+        "sha256": "19b3d95e1cf093b0e5cd7a62a6f0c0798b3968e0801a03f2cb98b53bccfa79d8"
       },
       "before": {
         "bytes": 42358,
@@ -14577,7 +14592,7 @@
         "object": "8df9fc1232e154fae2787f4dbddf199c7f00494c",
         "sha256": "d4fc6b5ae5f52d78806448cf5d499f46421fce15734d651c400ab1f08cd0aa67"
       },
-      "component": "integration_release_20261205_0c7e42102b02",
+      "component": "downstream_storage_and_routing_pr132",
       "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift"
     },
     {

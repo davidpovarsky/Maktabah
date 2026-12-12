@@ -1,13 +1,13 @@
 {
-  "application_source_sha": "a75c448e4618e59e8530068819091cb54bcee7d1",
+  "application_source_sha": "e9c15408516bef72148d7342dbb4a262a81608c3",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-    "Source": "f1107e3a6aed1c73f18740fc0e51bc367c8d1904",
+    "Source": "2080847566c5de351d6a61194af4858dc64af1e3",
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "complete_product_delta_count": 658,
-  "manifest_sha256": "9c76ab8f3270fcacfaed87ec1538014394b5486009a8059e15a06b0a44258913",
+  "manifest_sha256": "f1c5b4a5046f2cbee1f04b5635622341a9ca5b5ba368305398320778f471d08c",
   "native_test_tree": "58d18517f6cbbd9a1fe5d30769dc408f62e5713f",
   "native_ui_executed": 0,
   "phase": "R6",
@@ -16,27 +16,27 @@
       "added_provenance_inputs": [],
       "bytes": 66440,
       "execution_input_count": 291,
-      "sha256": "541a3094436ad35937e09cc59300f0f0b3c5c2048d80964ad92c5a9ad3999810"
+      "sha256": "295faf4427cff0cc25169e3877e1c3aafe71b24f6d663b67282a31324f40d016"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
       "bytes": 70886,
       "execution_input_count": 313,
-      "sha256": "f416f6f4425e850f3924ee7d01d815f84e4f207268d450c34d46d153a49c34fd"
+      "sha256": "6ce70c67818c595a91ecffc4ff23bac8b25148c019dc8fca00e530f22e95ba3c"
     }
   },
   "review": {
-    "application_source_sha": "a75c448e4618e59e8530068819091cb54bcee7d1",
+    "application_source_sha": "e9c15408516bef72148d7342dbb4a262a81608c3",
     "application_trees": {
       "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
       "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-      "Source": "f1107e3a6aed1c73f18740fc0e51bc367c8d1904",
+      "Source": "2080847566c5de351d6a61194af4858dc64af1e3",
       "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
     },
     "build_input_updates": {},
     "native_test_tree": "58d18517f6cbbd9a1fe5d30769dc408f62e5713f",
     "new_components": {
-      "sefaria_headless_react_dev_menu_fallback": "a75c448e4618e59e8530068819091cb54bcee7d1"
+      "downstream_storage_and_routing_pr132": "984ec78fe6b884ab541087e21b14da92ff70e9c5"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -90,7 +90,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "6be746a8fba01c74611753a46cd5220205a21058a6d398e019c097bbe5e00a38",
+    "previous_manifest_sha256": "9c76ab8f3270fcacfaed87ec1538014394b5486009a8059e15a06b0a44258913",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -308,28 +308,88 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "The headless Sefaria compatibility correction keeps the original Xcode project, native test tree, compiler configuration, and package inputs.",
+    "project_review_scope": "Integrate the merged downstream storage and routing changes with the Sefaria headless correction. The Xcode project, both XCTest trees, SDK routes and dependencies retain their reviewed Git objects.",
     "reviewed_native_test_delta": [],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 10848,
+          "bytes": 111350,
           "kind": "blob",
           "mode": "100644",
-          "object": "af3a8bd62386b5a7d70c67a80cec052f562d5f91",
-          "sha256": "cd9104ee9225d0366ee262112abc5e2923b6b6f33b9ecf4b3ccc3e778aac0b10"
+          "object": "07287bb782c88f02d717f7e4cd6a938f6cebbca3",
+          "sha256": "4dffbd154dfab9ca8c59b54ddf541cbd84a8ecde24c138a4b7c5e8b9e27b023a"
         },
         "before": {
-          "bytes": 10648,
+          "bytes": 111173,
           "kind": "blob",
           "mode": "100644",
-          "object": "ba607adb1a4377999d11447c58c46216cfb9defc",
-          "sha256": "c188a0e2277676115b987b9fa35c9cf6d2b7f943daf6aa14454aa78afb938057"
+          "object": "499a7c73b6b6e1b157fa13f6d1e424227adf492e",
+          "sha256": "c9cdc5a33ffe823b79e4b04fff0776e5fe79bb933b1cbc9f498525ce9a1a226c"
         },
-        "component": "sefaria_headless_react_dev_menu_fallback",
-        "path": "Source/SefariaEmbedded/Runtime/SefariaExpoLifecycleAdapter.swift",
-        "reason": "The original headless Expo/Hermes host receives a valid empty developer menu configuration when the linked React returns nil for its compiled-out menu. Existing factory configuration and original host startup are preserved."
+        "component": "downstream_storage_and_routing_pr132",
+        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
+        "reason": "Preserve the merged PR's chat session operations grouped by their original owner, with the existing connection policy."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 370556,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "338fd31c8f182b1a6c38a38fc148704005708474",
+          "sha256": "f0ef848e1bc294165c2faca1231622183d46455489668b9fc7315ddcc0062453"
+        },
+        "before": {
+          "bytes": 369041,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "935cf469ce3adc39c96d4e01c9c7cb2e88d1e990",
+          "sha256": "e6c71c1d8567c111e484ffadb970a2010381558b8aff9a3dcc602fbd3513bcee"
+        },
+        "component": "downstream_storage_and_routing_pr132",
+        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
+        "reason": "Preserve the merged PR's downstream navigation responsibilities including the current native library intents."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 332745,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "aadf7f2766eb60516af35f45281b0ee426b6bdd3",
+          "sha256": "dd9d49a26d98ce2ad3c6d5747ae55891356807de410b9afcd5894b0777b9ec95"
+        },
+        "before": {
+          "bytes": 331636,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "b5ab970d25d8260b169ef556e0df4c66cdd01c63",
+          "sha256": "17cff397e7b94c2f8d01c9536ed342baf24f58b3856fbe018736206be2049692"
+        },
+        "component": "downstream_storage_and_routing_pr132",
+        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
+        "reason": "Preserve the merged PR's scene session groups and routing behavior."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 115004,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "a413369da647b24031988361169b781c9894315a",
+          "sha256": "19b3d95e1cf093b0e5cd7a62a6f0c0798b3968e0801a03f2cb98b53bccfa79d8"
+        },
+        "before": {
+          "bytes": 114324,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "882536d42befec8bf85974be42a66ac11b59e719",
+          "sha256": "d337c4da68078dacf0ca155fd0ab89925694d9e43fdb363ff1e5e31e44be3aa7"
+        },
+        "component": "downstream_storage_and_routing_pr132",
+        "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
+        "reason": "Preserve the merged PR's downstream storage groups for validation, migration, journal recovery and publication."
       }
     ],
     "reviewed_vendor_source": {
@@ -339,7 +399,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "f6b699495e919dd3c915a2092eb45a7e12522410380ffbf2c12162bf2045e630",
+  "separate_review_sha256": "6d64948f12dfb9ce9bfcf8a32be03bde5e4427f5eb806876b62705ab48a3d6b3",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
