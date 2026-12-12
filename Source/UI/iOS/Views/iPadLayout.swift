@@ -36,11 +36,22 @@ struct iPadLayout: View {
         reduceMotion ? nil : .spring(response: 0.34, dampingFraction: 0.90)
     }
 
-    // Only the selected Reader supplies a preference to the global tab bar.
-    // Other tabs retain their original system policy.
+    // The application's system destinations are not document tabs. An open
+    // book owns the reading surface; scroll/TOC/inspector changes must never
+    // reveal the global tab bar. An empty library and other selected tabs
+    // retain native navigation.
     private var readerTabBarVisibility: Visibility? {
-        guard ChavrusaTextReaderUI.isEnabled, selectedTab == .viewer else { return nil }
-        return sidebar.navigationChrome.isVisible ? .visible : .hidden
+        guard selectedTab == .viewer else { return nil }
+        return bManager.activeTab == nil ? .visible : .hidden
+    }
+
+    private var readerDetailBackground: Color {
+        bManager.activeTab == nil ? Color.appBackground : TextViewState.shared.backgroundColor.color
+    }
+
+    private var windowBackground: Color {
+        selectedTab == .viewer && bManager.activeTab != nil && !readerSidebarIsOpen
+            ? readerDetailBackground : Color.appBackground
     }
 
     var body: some View {
@@ -76,7 +87,7 @@ struct iPadLayout: View {
             }
         }
         .themeTint()
-        .background(Color.appBackground.ignoresSafeArea())
+        .background(windowBackground.ignoresSafeArea())
         .sheet(isPresented: $showingAddFavorites) {
             iOSAddFavoriteSheet(viewModel: historyViewModel)
         }
@@ -175,7 +186,7 @@ struct iPadLayout: View {
                     usesToolbarDocumentTabs: horizontalSizeClass != .regular
                 )
             }
-            .background(Color.appBackground)
+            .background(readerDetailBackground.ignoresSafeArea(.container, edges: .vertical))
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("reader-detail-column")
             .modifier(MaktabahNativeRoutingSurface(kind: .reader))
@@ -325,7 +336,7 @@ struct iPadLayout: View {
                 columnVisibility: $columnVisibility,
                 preferredCompactColumn: $preferredLibraryCompactColumn
             )
-            .background(Color.appBackground)
+            .background(readerDetailBackground.ignoresSafeArea(.container, edges: .vertical))
             .accessibilityElement(children: .contain)
             .accessibilityIdentifier("reader-detail-column")
             .modifier(MaktabahNativeRoutingSurface(kind: .reader))
@@ -553,11 +564,6 @@ private struct GlobalTabBarVisibility: ViewModifier {
 
     @ViewBuilder
     func body(content: Content) -> some View {
-        if ChavrusaTextReaderUI.isEnabled {
-            content.modifier(ReaderTabBarVisibility(visibility: isSelected ? .visible : nil))
-        } else {
-            // The original flags-off destination has no added preference host.
-            content
-        }
+        content.modifier(ReaderTabBarVisibility(visibility: isSelected ? .visible : nil))
     }
 }

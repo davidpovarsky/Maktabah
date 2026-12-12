@@ -2,79 +2,96 @@
 //  iPadTabBarAcceptanceTests.swift
 //  Maktabah-iOSUITests
 //
-//  Priority A3.1: iPad Tab Bar persistence & visibility verification.
+//  Owner correction 2026-12-13: the global system tab bar must be absent
+//  while reading. Keep the historical selector names for the existing
+//  native runners; their formerly contradictory expectations are superseded.
 //
 
 import XCTest
 
 final class iPadTabBarAcceptanceTests: MaktabahUITestBase {
+    private var historyButtons: XCUIElementQuery {
+        app.buttons.matching(NSPredicate(format: "label == %@ OR label == %@", "היסטוריה", "History"))
+    }
+
+    private func assertGlobalBarHidden(file: StaticString = #file, line: UInt = #line) {
+        let exposed = historyButtons.allElementsBoundByIndex.filter { $0.exists && $0.isHittable }
+        XCTAssertTrue(exposed.isEmpty, "System History tab must not be visible or hittable in Reader",
+                      file: file, line: line)
+        for bar in app.tabBars.allElementsBoundByIndex where bar.exists {
+            XCTAssertFalse(bar.isHittable, "System tab bar must be hidden in Reader", file: file, line: line)
+        }
+    }
+
+    private func assertReaderUsesTopSpace(file: StaticString = #file, line: UInt = #line) {
+        let reader = app.textViews["reader-text"]
+        XCTAssertTrue(reader.waitForExistence(timeout: 15), file: file, line: line)
+        let window = app.windows.firstMatch.frame
+        XCTAssertGreaterThan(reader.frame.height, 0, file: file, line: line)
+        XCTAssertTrue(window.intersects(reader.frame), file: file, line: line)
+        // Actual viewport, not just a color-painted gap: the scrolling text
+        // surface must extend into the native top toolbar region.
+        let study = app.buttons["reader-study-toggle"]
+        XCTAssertTrue(study.waitForExistence(timeout: 8), file: file, line: line)
+        XCTAssertLessThanOrEqual(reader.frame.minY, study.frame.midY,
+                                 "Reader viewport must extend behind its floating toolbar",
+                                 file: file, line: line)
+        let capture = XCTAttachment(screenshot: app.screenshot())
+        capture.name = "reader-edge-to-edge"
+        capture.lifetime = .keepAlways
+        add(capture)
+    }
 
     func testiPadTabBarVisibleAndHittableInReader() throws {
         launchWithScenario("reader", backend: "sefaria")
-
+        dismissAlertsIfNeeded()
+        let reader = app.textViews["reader-text"]
+        XCTAssertTrue(reader.waitForExistence(timeout: 15))
+        assertGlobalBarHidden()
         if isPad {
-            dismissAlertsIfNeeded()
-
-            // On iPad, TabView renders either as floating tab bar or top bar.
-            // Verify tab buttons exist and have valid visible geometry.
-            let libraryButton = findTabButton(hebrew: "ספר", english: "Library")
-            let historyButton = findTabButton(hebrew: "היסטוריה", english: "History")
-
-            XCTAssertTrue(waitForElement(libraryButton, timeout: 10.0), "Library tab button must exist on iPad in reader")
-            XCTAssertTrue(libraryButton.frame.width > 0 && libraryButton.frame.height > 0, "Library tab button must have valid geometry")
-
-            XCTAssertTrue(waitForElement(historyButton, timeout: 5.0), "History tab button must exist on iPad in reader")
-            XCTAssertTrue(historyButton.frame.width > 0 && historyButton.frame.height > 0, "History tab button must have valid geometry")
-
-            // Verify reader workspace is also visible simultaneously
-            let readerSurface = app.otherElements["reader-surface"]
-            XCTAssertTrue(readerSurface.waitForExistence(timeout: 5.0), "Reader surface must be visible alongside iPad tab bar")
-        } else {
-            // On iPhone, verify reader occupies full screen and tab bar is hidden
-            let tabBar = app.tabBars.firstMatch
-            if tabBar.exists {
-                XCTAssertFalse(tabBar.isHittable, "Tab bar must not be hittable in full-screen reader on iPhone")
-            }
+            assertReaderUsesTopSpace()
+            reader.swipeUp()
+            assertGlobalBarHidden()
+            reader.swipeDown()
+            assertGlobalBarHidden()
+            let more = app.buttons["reader-more-menu"]
+            XCTAssertTrue(more.waitForExistence(timeout: 8))
+            more.tap()
+            let destination = app.buttons["reader-global-destination-3"]
+            XCTAssertTrue(destination.waitForExistence(timeout: 8))
+            destination.tap()
+            let history = historyButtons.firstMatch
+            XCTAssertTrue(history.waitForExistence(timeout: 10))
+            XCTAssertTrue(history.isHittable, "System destinations must return outside Reader")
         }
     }
 
     func testiPadTabBarPersistsAcrossTOCAndInspectorTransitions() throws {
         guard isPad else {
-            throw XCTSkip("This test specifically verifies iPad multi-column tab bar persistence")
+            throw XCTSkip("This case covers iPad multi-column reader transitions")
         }
-
         launchWithScenario("reader", backend: "sefaria")
         dismissAlertsIfNeeded()
+        XCTAssertTrue(app.textViews["reader-text"].waitForExistence(timeout: 15))
+        assertGlobalBarHidden()
 
-        // 1. Initial reader state - tab bar is visible
-        let historyButton = findTabButton(hebrew: "היסטוריה", english: "History")
-        XCTAssertTrue(waitForElement(historyButton, timeout: 10.0), "History tab button must exist")
-        XCTAssertTrue(historyButton.frame.width > 0 && historyButton.frame.height > 0, "History tab button must be visible on iPad")
-
-        // 2. Open TOC
+        let more = app.buttons["reader-more-menu"]
+        XCTAssertTrue(more.waitForExistence(timeout: 8))
+        more.tap()
         let tocToggle = app.buttons["reader-toc-toggle"]
-        if tocToggle.waitForExistence(timeout: 5.0) {
-            tocToggle.tap()
+        XCTAssertTrue(tocToggle.waitForExistence(timeout: 8))
+        tocToggle.tap()
+        XCTAssertTrue(app.otherElements["toc-column"].waitForExistence(timeout: 10))
+        assertGlobalBarHidden()
+        let tocClose = app.buttons["toc-close"]
+        if tocClose.exists && tocClose.isHittable { tocClose.tap() }
 
-            // Verify tab bar remains visible while TOC is presented
-            XCTAssertTrue(historyButton.exists, "History tab button must remain present with TOC open")
-            XCTAssertTrue(historyButton.frame.width > 0, "History tab button must remain visible with TOC open")
-
-            // Close TOC
-            let tocClose = app.buttons["toc-close"]
-            if tocClose.waitForExistence(timeout: 3.0) {
-                tocClose.tap()
-            }
-        }
-
-        // 3. Open Study/Inspector
         let studyToggle = app.buttons["reader-study-toggle"]
-        if studyToggle.waitForExistence(timeout: 5.0) {
-            studyToggle.tap()
-
-            // Verify tab bar remains visible while Inspector is presented
-            XCTAssertTrue(historyButton.exists, "History tab button must remain present with Inspector open")
-            XCTAssertTrue(historyButton.frame.width > 0, "History tab button must remain visible with Inspector open")
-        }
+        XCTAssertTrue(studyToggle.waitForExistence(timeout: 8))
+        studyToggle.tap()
+        assertGlobalBarHidden()
+        studyToggle.tap()
+        assertGlobalBarHidden()
+        assertReaderUsesTopSpace()
     }
 }
