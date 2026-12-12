@@ -1,0 +1,15 @@
+diff --git a/review-v1/source/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinExternalBridgeOwner.swift b/review-v2/source/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinExternalBridgeOwner.swift
+index 4edf5e3..f248294 100644
+--- a/review-v1/source/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinExternalBridgeOwner.swift
++++ b/review-v2/source/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinExternalBridgeOwner.swift
+@@ -364,8 +364,8 @@ struct OtzariaHanlinBridgeSettingsProjection: View {
+         }
+         if !scene.hasConnectionSetup && !scene.isConfigured {
+             return isHebrew
+-                ? "החיבור החיצוני של Hanlin עדיין אינו מוגדר באפליקציה. אפשרויות החיבור יופיעו כשהגדרת החשבון והחלון המקוריים תהיה זמינה."
+-                : "Hanlin's external connection is not set up for this app. Connection controls will be available when the original account and window setup is ready."
++                ? "החיבור ל־Hanlin אינו זמין כרגע באפליקציה זו."
++                : "A Hanlin connection is not available in this app right now."
+         }
+         return nil
+     }
