@@ -858,7 +858,11 @@ final class OtzariaHanlinChatSession: Identifiable {
         guard !closed, current == identity.context else { throw HanlinHostError.staleContext }
         try validateOwner()
     }
+}
 
+// MARK: - Model selection and connection
+
+extension OtzariaHanlinChatSession {
     /// Only the current native presentation opens the original settings or
     /// picker. App-wide provider preferences outlive this session; its access
     /// and model execution callbacks do not.
@@ -1137,6 +1141,91 @@ final class OtzariaHanlinChatSession: Identifiable {
         }
     }
 
+    static func configuration(endpoint: String, modelID: String, credential: String) throws -> HanlinChatModelConfiguration {
+        try OtzariaHanlinModelConnectionPolicy.configuration(endpoint: endpoint, modelID: modelID, credential: credential)
+    }
+
+    func hasBackgroundConnection() -> Bool {
+        guard !closed, (try? validateOwner()) != nil,
+              let scope = try? MaktabahHanlinConnectionScope(namespace: identity.context.namespace) else { return false }
+        return (try? MaktabahHanlinConnections.load(scope)) != nil
+    }
+
+    func disableBackgroundConnection() throws {
+        guard !closed else { throw HanlinHostError.staleContext }
+        try validateOwner()
+        try MaktabahHanlinConnections.disable(namespace: identity.context.namespace)
+    }
+
+    private func backgroundConnectionTitle() throws -> String {
+        let namespace = identity.context.namespace
+        let snapshot = StudyWorkspaceStore.forCurrentProcess().snapshot
+        guard let profile = snapshot?.profiles.first(where: { $0.id.uuidString == namespace.account }),
+              let group = snapshot?.groups.first(where: {
+                  $0.id.uuidString == namespace.workspace && $0.profileID == profile.id
+              }), let backend = BackendID(rawValue: namespace.space) else { throw HanlinHostError.staleContext }
+        let library = LibraryPresentationPolicy.prefersHebrew() ? backend.displayName : backend.englishDisplayName
+        return [profile.name, group.name, library].joined(separator: " · ")
+    }
+}
+
+// MARK: - Assistant host and capability catalog
+
+extension OtzariaHanlinChatSession {
+    private func prepareOriginalLibraryBeforeCatalog() async throws {
+        if originalLibraryPrepared { return }
+        guard !closed, !originalLibraryPreparationAttempted else { throw HanlinHostError.staleContext }
+        originalLibraryPreparationAttempted = true
+        try await requireCurrent()
+        try await prepareOriginalLibraryTools?()
+        try Task.checkCancellation()
+        guard !closed else { throw HanlinHostError.staleContext }
+        try await requireCurrent()
+        originalLibraryPrepared = true
+    }
+
+    private func configureAssistantHost() async throws -> OtzariaHanlinComposedHost {
+        try await requireCurrent()
+        let nativeCatalog = try await host.catalog(for: identity.context)
+        try await requireCurrent()
+        updateToolReferences(nativeCatalog)
+        guard let appIdentifier = Bundle.main.bundleIdentifier else { throw HanlinHostError.invalidContext }
+        // The original runtime must retain this same model container even
+        // when a temporary connection or MiniApp is the first entry point.
+        _ = try OtzariaHanlinApplicationCatalog.context()
+        let services = try HanlinAssistantServices.sharedRuntime(
+            runtimeConfiguration: .applicationSupport(appIdentifier: appIdentifier),
+            availableTools: { [weak self] in
+                guard let self, !self.closed, (try? self.validateOwner()) != nil else { return [] }
+                return self.currentToolReferences
+            },
+            validateConversation: { [weak self] conversationID in
+                guard let self, !self.closed, conversationID == self.identity.conversationID else {
+                    throw HanlinHostError.staleContext
+                }
+                try self.validateOwner()
+            })
+        let capabilityHost = services.makeConversationHost(identity: identity,
+            validateCurrent: { [weak self] in
+                guard let self, !self.closed else { throw HanlinHostError.staleContext }
+                try self.validateOwner()
+            }, consent: assistantConsent)
+        let composed = OtzariaHanlinComposedHost(identity: identity, library: host, assistant: capabilityHost)
+        if let catalog = miniAppsCatalog { dismissMiniAppsCatalog(catalog.id) }
+        assistantServices = services
+        assistantHost = capabilityHost
+        composedHost = composed
+        await services.prepare()
+        try await requireCurrent()
+        capabilityCatalog = try capabilityHost.capabilityCatalog()
+        return composed
+    }
+
+    private func updateToolReferences(_ catalog: HanlinHostCatalog) {
+        currentToolReferences = catalog.tools.map {
+            HanlinSkillToolReference(name: $0.route.alias, title: $0.descriptor.title.resolved(locale: .current))
+        }
+    }
 
     /// Original capability metadata and management remain in the selected facade.
     /// Opening a picker does not prepare a request or execute a tool.
@@ -1203,7 +1292,11 @@ final class OtzariaHanlinChatSession: Identifiable {
         }
         assistantConsent.answer(id: id, allowed: allowed)
     }
+}
 
+// MARK: - Mini app presentation
+
+extension OtzariaHanlinChatSession {
     var canOpenMiniAppsCatalog: Bool {
         isConfigured && !closed && !storageFailed && !isStreaming && !isConnecting && !isNavigating
             && operation == nil && sourceNavigation == nil && assistantServices != nil && miniAppsCatalog == nil
@@ -1245,97 +1338,11 @@ final class OtzariaHanlinChatSession: Identifiable {
         catalog.retire()
         miniAppsCatalog = nil
     }
+}
 
-    private func prepareOriginalLibraryBeforeCatalog() async throws {
-        if originalLibraryPrepared { return }
-        guard !closed, !originalLibraryPreparationAttempted else { throw HanlinHostError.staleContext }
-        originalLibraryPreparationAttempted = true
-        try await requireCurrent()
-        try await prepareOriginalLibraryTools?()
-        try Task.checkCancellation()
-        guard !closed else { throw HanlinHostError.staleContext }
-        try await requireCurrent()
-        originalLibraryPrepared = true
-    }
+// MARK: - Turn lifecycle and streaming
 
-    private func configureAssistantHost() async throws -> OtzariaHanlinComposedHost {
-        try await requireCurrent()
-        let nativeCatalog = try await host.catalog(for: identity.context)
-        try await requireCurrent()
-        updateToolReferences(nativeCatalog)
-        guard let appIdentifier = Bundle.main.bundleIdentifier else { throw HanlinHostError.invalidContext }
-        // The original runtime must retain this same model container even
-        // when a temporary connection or MiniApp is the first entry point.
-        _ = try OtzariaHanlinApplicationCatalog.context()
-        let services = try HanlinAssistantServices.sharedRuntime(
-            runtimeConfiguration: .applicationSupport(appIdentifier: appIdentifier),
-            availableTools: { [weak self] in
-                guard let self, !self.closed, (try? self.validateOwner()) != nil else { return [] }
-                return self.currentToolReferences
-            },
-            validateConversation: { [weak self] conversationID in
-                guard let self, !self.closed, conversationID == self.identity.conversationID else {
-                    throw HanlinHostError.staleContext
-                }
-                try self.validateOwner()
-            })
-        let capabilityHost = services.makeConversationHost(identity: identity,
-            validateCurrent: { [weak self] in
-                guard let self, !self.closed else { throw HanlinHostError.staleContext }
-                try self.validateOwner()
-            }, consent: assistantConsent)
-        let composed = OtzariaHanlinComposedHost(identity: identity, library: host, assistant: capabilityHost)
-        if let catalog = miniAppsCatalog { dismissMiniAppsCatalog(catalog.id) }
-        assistantServices = services
-        assistantHost = capabilityHost
-        composedHost = composed
-        await services.prepare()
-        try await requireCurrent()
-        capabilityCatalog = try capabilityHost.capabilityCatalog()
-        return composed
-    }
-
-    private func updateToolReferences(_ catalog: HanlinHostCatalog) {
-        currentToolReferences = catalog.tools.map {
-            HanlinSkillToolReference(name: $0.route.alias, title: $0.descriptor.title.resolved(locale: .current))
-        }
-    }
-
-    static func configuration(endpoint: String, modelID: String, credential: String) throws -> HanlinChatModelConfiguration {
-        let model = modelID.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard let url = URL(string: endpoint.trimmingCharacters(in: .whitespacesAndNewlines)),
-              url.scheme == "https", let host = url.host, !host.isEmpty,
-              url.user == nil, url.password == nil, url.query == nil, url.fragment == nil,
-              !model.isEmpty, model.utf8.count <= 128, !credential.isEmpty, credential.utf8.count <= 4_096 else {
-            throw HanlinHostError.invalidArguments
-        }
-        return .init(modelID: model, company: "OPENAI", apiType: "OpenAI", endpoint: url,
-                     apiKey: credential, supportsToolUse: true)
-    }
-
-    func hasBackgroundConnection() -> Bool {
-        guard !closed, (try? validateOwner()) != nil,
-              let scope = try? MaktabahHanlinConnectionScope(namespace: identity.context.namespace) else { return false }
-        return (try? MaktabahHanlinConnections.load(scope)) != nil
-    }
-
-    func disableBackgroundConnection() throws {
-        guard !closed else { throw HanlinHostError.staleContext }
-        try validateOwner()
-        try MaktabahHanlinConnections.disable(namespace: identity.context.namespace)
-    }
-
-    private func backgroundConnectionTitle() throws -> String {
-        let namespace = identity.context.namespace
-        let snapshot = StudyWorkspaceStore.forCurrentProcess().snapshot
-        guard let profile = snapshot?.profiles.first(where: { $0.id.uuidString == namespace.account }),
-              let group = snapshot?.groups.first(where: {
-                  $0.id.uuidString == namespace.workspace && $0.profileID == profile.id
-              }), let backend = BackendID(rawValue: namespace.space) else { throw HanlinHostError.staleContext }
-        let library = LibraryPresentationPolicy.prefersHebrew() ? backend.displayName : backend.englishDisplayName
-        return [profile.name, group.name, library].joined(separator: " · ")
-    }
-
+extension OtzariaHanlinChatSession {
     func send() {
         OtzariaHanlinConnectionDiagnostic.record(.sendEntered, flags: [
             .closed: closed, .storageFailed: storageFailed, .configured: isConfigured,
@@ -1634,7 +1641,11 @@ final class OtzariaHanlinChatSession: Identifiable {
             }
         }
     }
+}
 
+// MARK: - Source and conversation controls
+
+extension OtzariaHanlinChatSession {
     private func admitSourceControls(messageID: UUID, runID: UUID, agent: HanlinAgentSession) throws {
         for link in sources where link.messageID == messageID {
             guard let event = pendingSourceReceipts[link.id], event.call.runID == runID,
@@ -1688,7 +1699,11 @@ final class OtzariaHanlinChatSession: Identifiable {
             liveConversationInteractions[key] = nil
         }
     }
+}
 
+// MARK: - Note drafts
+
+extension OtzariaHanlinChatSession {
     /// The proposal is exactly one displayed prose part, never an OpenUI
     /// payload or a model-supplied locator/selection. The native producer owns
     /// the actual reader selection when the user activates this control.
@@ -1727,7 +1742,11 @@ final class OtzariaHanlinChatSession: Identifiable {
             if !closed { errorMessage = String(localized: "The note draft could not be opened for the original reader selection.") }
         }
     }
+}
 
+// MARK: - Source navigation
+
+extension OtzariaHanlinChatSession {
     func canOpenSource(_ source: OtzariaHanlinSourceLink) -> Bool {
         !closed && !storageFailed && !isStreaming && !isConnecting && !isNavigating
             && operation == nil && sourceNavigation == nil
@@ -1795,7 +1814,11 @@ final class OtzariaHanlinChatSession: Identifiable {
         sourceNavigation = task
         return task
     }
+}
 
+// MARK: - Structured answers and presentation actions
+
+extension OtzariaHanlinChatSession {
     /// Original OpenUI supplies the message/part identity and invokes this only
     /// for a user action. Neither a model URL nor arbitrary tool arguments are
     /// forwarded. Navigation uses the live receipt; conversation follow-ups use
@@ -1930,7 +1953,11 @@ final class OtzariaHanlinChatSession: Identifiable {
             if case .surface(let key) = part.content { _ = consumer.discard(key) }
         }
     }
+}
 
+// MARK: - Session dismissal and revocation
+
+extension OtzariaHanlinChatSession {
     func close() { onClose() }
 
     /// Revocation is synchronous before async SDK cancellation or sheet dismissal.
