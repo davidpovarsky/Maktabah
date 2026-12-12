@@ -585,6 +585,11 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         .init(subjectID: "maktabah.scene:" + sceneID.rawValue, origin: origin,
               allowedBackends: [snapshot.backend], scopes: [.navigation, .discovery], foregroundSceneID: sceneID.rawValue)
     }
+}
+
+// MARK: - Hanlin session and source navigation
+
+extension MaktabahNativeRoutingComposition {
     /// An immutable comparison key from the SAME private native projector.
     /// This is neither an SDK Session nor a permission/navigation witness.
     fileprivate struct HanlinSourcePreparationIdentity: Equatable {
@@ -1111,7 +1116,11 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         try acknowledgement.validate(for: destination, session: session)
         return acknowledgement
     }
+}
 
+// MARK: - System navigation and foreground sessions
+
+extension MaktabahNativeRoutingComposition {
     func open(destination: NativeIntentService.Destination) async throws -> UISceneAcknowledgement {
         guard MaktabahNativeSefariaSurfaceBinding.semanticTarget(for: destination.destination)?.isPublicNavigation != false else {
             throw UIRouteError(.notSupported, "native_sefaria_guide_only")
@@ -1149,6 +1158,30 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         record(result)
         return result
     }
+
+    /// Reuse the original manager-bound cold mount/foreground continuation.
+    /// Returning a session grants no navigation or source mutation authority.
+    func sessionForSystemNavigation(manager: iOSNavigationManager, until end: UInt64) async throws
+        -> MaktabahNativeSceneSession {
+        let managerID = ObjectIdentifier(manager)
+        let sceneID = try await NativeObservationDeadline.run(until: end, clock: SystemActionClock()) { [self] in
+            try await waitForMount(managerID: managerID)
+        }
+        guard let entry = scenes[sceneID], entry.managerID == managerID, entry.manager === manager,
+              entry.session.mounted, entry.session.foreground else {
+            throw UIRouteError(.unavailable, "native_system_navigation_window_unavailable")
+        }
+        return entry.session
+    }
+
+    func systemNavigationSnapshot() throws -> ActionBackendSnapshot {
+        try backend.currentBackendSnapshot()
+    }
+}
+
+// MARK: - Library selection and queries
+
+extension MaktabahNativeRoutingComposition {
     private func librarySelectionCatalog(_ lookup: NativeLibrarySelectionIntentService.Lookup) throws -> NativeLibrarySelectionIntentService.Catalog {
         try Task.checkCancellation()
         let snapshot = try backend.currentBackendSnapshot()
@@ -1209,25 +1242,6 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         })
     }
 
-    /// Reuse the original manager-bound cold mount/foreground continuation.
-    /// Returning a session grants no navigation or source mutation authority.
-    func sessionForSystemNavigation(manager: iOSNavigationManager, until end: UInt64) async throws
-        -> MaktabahNativeSceneSession {
-        let managerID = ObjectIdentifier(manager)
-        let sceneID = try await NativeObservationDeadline.run(until: end, clock: SystemActionClock()) { [self] in
-            try await waitForMount(managerID: managerID)
-        }
-        guard let entry = scenes[sceneID], entry.managerID == managerID, entry.manager === manager,
-              entry.session.mounted, entry.session.foreground else {
-            throw UIRouteError(.unavailable, "native_system_navigation_window_unavailable")
-        }
-        return entry.session
-    }
-
-    func systemNavigationSnapshot() throws -> ActionBackendSnapshot {
-        try backend.currentBackendSnapshot()
-    }
-
     private func libraryQueryWindows() throws -> [NativeIntentService.Destination] {
         try Task.checkCancellation()
         let snapshot = try backend.currentBackendSnapshot()
@@ -1244,187 +1258,6 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         try Task.checkCancellation()
         guard try backend.currentBackendSnapshot() == snapshot else { throw ActionPortError.staleState }
         return values
-    }
-    private func bookInformationWindows() throws -> [NativeIntentService.Destination] {
-        let snapshot = try backend.currentBackendSnapshot()
-        let candidates = try librarySelectionWindows()
-        var values: [NativeIntentService.Destination] = []
-        for candidate in candidates {
-            guard let entry = scenes[candidate.sceneID], entry.session.mounted,
-                  let original = entry.session.bookInfoPresentation, original.isAvailable,
-                  let library = entry.session.librarySelectionBinding,
-                  (try library.catalog(.suggested)).contains(where: { $0.reference.kind == .book }),
-                  scenes[candidate.sceneID]?.session === entry.session,
-                  entry.session.bookInfoPresentation === original,
-                  entry.session.librarySelectionBinding === library else { continue }
-            values.append(candidate)
-        }
-        try Task.checkCancellation()
-        guard try backend.currentBackendSnapshot() == snapshot else { throw ActionPortError.staleState }
-        return values
-    }
-
-    /// Identity-only association check. Every callback-bearing original source
-    /// or backend read is separately bracketed by this same check. A validating
-    /// entry remains in the map only to reject replacement/reentry; its receipt
-    /// has already been consumed and cannot be submitted for validation twice.
-    private func requireBookInformationCompletion(_ value: BookInformationCompletion,
-        phase: BookInformationCompletion.Phase, foreground: Bool) throws
-        -> (MaktabahNativeSceneSession, MaktabahNativeBookInfoPresentation) {
-        try Task.checkCancellation()
-        let sceneID = value.request.window.sceneID
-        guard value.phase == phase, bookInformationCompletions[sceneID] === value,
-              SystemActionClock().now() < value.end,
-              let session = value.session, let owner = value.owner, let manager = value.manager,
-              let current = scenes[sceneID], current.session === session,
-              current.lease == value.lease, current.managerID == value.managerID,
-              current.manager === manager, ObjectIdentifier(manager) == value.managerID,
-              session.sceneID == sceneID, session.mounted, !foreground || session.foreground,
-              session.bookInfoPresentation === owner else {
-            throw UIRouteError(.staleState, "native_book_information_completion_changed")
-        }
-        return (session, owner)
-    }
-
-    private func openBookInformation(_ request: NativeBookInfoIntentService.OpenRequest) async throws
-        -> UISceneAcknowledgement {
-        try Task.checkCancellation()
-        let window = request.window, end = deadline()
-        // A new capture closes the previous weak association before any live
-        // discovery callbacks. The owner itself controls its completed proof.
-        bookInformationCompletions.removeValue(forKey: window.sceneID)?.retire()
-        let matches = try bookInformationWindows().filter { $0 == window }
-        guard matches.count == 1, request.record.sceneID == window.sceneID,
-              window.backend == request.expectedSnapshot.backend, window.destination.rawValue == "native.library",
-              let original = scenes[window.sceneID], original.session.mounted,
-              let manager = original.manager, ObjectIdentifier(manager) == original.managerID,
-              try backend.currentBackendSnapshot() == request.expectedSnapshot else {
-            throw UIRouteError(.staleState, "native_book_information_window_changed")
-        }
-        // Captures the exact setter publication BEFORE the original Library
-        // getters and holds that same source before any foreground/Core await.
-        let retained = try original.session.retainBookInformation(request.record, requestID: request.requestID)
-        let completion = BookInformationCompletion(request: request, original: original,
-            manager: manager, owner: retained, end: end)
-        guard bookInformationCompletions[window.sceneID] == nil else {
-            retained.releaseSource(requestID: request.requestID)
-            throw UIRouteError(.staleState, "native_book_information_capture_reentered")
-        }
-        bookInformationCompletions[window.sceneID] = completion
-        defer {
-            retained.releaseSource(requestID: request.requestID)
-            // Completed sources survive the navigation defer for the SAME
-            // service callback. Failed/non-acknowledged navigation never does.
-            if completion.phase != .acknowledged {
-                if bookInformationCompletions[window.sceneID] === completion {
-                    bookInformationCompletions.removeValue(forKey: window.sceneID)
-                }
-                completion.retire()
-            }
-        }
-        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: false)
-        let activated = try await NativeObservationDeadline.run(until: end, clock: SystemActionClock()) { [self] in
-            try await waitForMount(managerID: original.managerID)
-        }
-        guard activated == window.sceneID else {
-            throw UIRouteError(.staleState, "native_book_information_activation_changed")
-        }
-        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
-        let activatedSnapshot = try backend.currentBackendSnapshot()
-        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
-        guard activatedSnapshot == request.expectedSnapshot else {
-            throw UIRouteError(.staleState, "native_book_information_activation_changed")
-        }
-        try retained.validateSource(requestID: request.requestID)
-        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
-        let context = context(sceneID: window.sceneID, origin: .appIntent, snapshot: request.expectedSnapshot)
-        try issue(context, sceneID: window.sceneID)
-        defer { finish(context, sceneID: window.sceneID) }
-        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
-        let invocation = ActionPortInvocation(requestId: request.requestID, snapshot: request.expectedSnapshot,
-                                             deadlineUptimeNanoseconds: end)
-        let scene = try await directory.currentScene(sceneID: window.sceneID, context: context, invocation: invocation)
-        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
-        try retained.validateSource(requestID: request.requestID)
-        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
-        let sourceSnapshot = try backend.currentBackendSnapshot()
-        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
-        guard sourceSnapshot == request.expectedSnapshot else {
-            throw UIRouteError(.staleState, "native_book_information_source_changed")
-        }
-        let route = try original.session.prepareBookInformation(invocation: invocation, scene: scene)
-        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
-        let command = try UISceneCommand(route: registry.validate(route), invocation: invocation, scene: scene)
-        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
-        let result = try await orchestrator.commit(command, context: context)
-        record(result)
-        if case .acknowledged(let receipt) = result {
-            do {
-                _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
-                let snapshot = try backend.currentBackendSnapshot()
-                _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
-                guard snapshot == request.expectedSnapshot else {
-                    throw UIRouteError(.staleState, "native_book_information_completion_changed")
-                }
-                try original.session.validateCompletedBookInformation(receipt, original: retained)
-                _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
-                guard receipt.requestId == request.requestID, receipt.sceneID == window.sceneID,
-                      receipt.route.state.selectedItemID == request.record.itemID else {
-                    throw UIRouteError(.failed, "native_effect_uncertain")
-                }
-                completion.acknowledgedReceipt = receipt
-                completion.phase = .acknowledged
-            } catch { throw NativeBookInfoIntentService.Failure(acknowledgement: result, underlying: error) }
-        }
-        return result
-    }
-
-    private func validateBookInformationCompletion(_ request: NativeBookInfoIntentService.OpenRequest,
-        receipt: UISceneReceipt) throws {
-        guard let value = bookInformationCompletions[request.window.sceneID], value.phase == .acknowledged,
-              value.request.requestID == request.requestID, value.request.record == request.record,
-              value.request.window == request.window, value.request.expectedSnapshot == request.expectedSnapshot,
-              value.acknowledgedReceipt == receipt,
-              receipt.requestId == request.requestID, receipt.sceneID == request.record.sceneID,
-              receipt.sceneID == request.window.sceneID,
-              receipt.route.state.selectedItemID == request.record.itemID else {
-            throw UIRouteError(.staleState, "native_book_information_completion_changed")
-        }
-        // Consume BEFORE Task/source/backend/geometry callbacks. Keeping this
-        // now-consumed object in the map until defer detects nested replacement
-        // without rearming it or accepting a second validation invocation.
-        value.phase = .validating
-        defer {
-            if bookInformationCompletions[request.window.sceneID] === value {
-                bookInformationCompletions.removeValue(forKey: request.window.sceneID)
-            }
-            value.retire()
-        }
-        let (session, original) = try requireBookInformationCompletion(value, phase: .validating, foreground: true)
-        let snapshot = try backend.currentBackendSnapshot()
-        _ = try requireBookInformationCompletion(value, phase: .validating, foreground: true)
-        guard snapshot == request.expectedSnapshot else {
-            throw UIRouteError(.staleState, "native_book_information_completion_changed")
-        }
-        // No Library catalog/window rediscovery after its own sheet coverage.
-        // This exact completed source, original lease and absolute deadline
-        // were retained before the FIRST await, not recaptured here.
-        try session.validateCompletedBookInformation(receipt, original: original)
-        _ = try requireBookInformationCompletion(value, phase: .validating, foreground: true)
-        let finalSnapshot = try backend.currentBackendSnapshot()
-        _ = try requireBookInformationCompletion(value, phase: .validating, foreground: true)
-        guard finalSnapshot == request.expectedSnapshot else {
-            throw UIRouteError(.staleState, "native_book_information_completion_changed")
-        }
-        // That last external backend getter may retire the SAME completed
-        // source without replacing its owner. Recheck the original source
-        // after it, then finish with the callback-free identity/deadline join.
-        try session.validateCompletedBookInformation(receipt, original: original)
-        _ = try requireBookInformationCompletion(value, phase: .validating, foreground: true)
-        // A service cancellation/shape failure BEFORE this callback cannot be
-        // observed through the frozen API. Its weak single-scene association
-        // instead expires fail-closed and is replaced on next capture/unmount.
-        // The owner's completed source is deliberately not cleared here.
     }
 
     private func revealLibraryItem(_ request: NativeLibrarySelectionIntentService.OpenRequest) async throws
@@ -1619,7 +1452,197 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         try Task.checkCancellation()
         try requireOriginal()
     }
+}
 
+// MARK: - Book information
+
+extension MaktabahNativeRoutingComposition {
+    private func bookInformationWindows() throws -> [NativeIntentService.Destination] {
+        let snapshot = try backend.currentBackendSnapshot()
+        let candidates = try librarySelectionWindows()
+        var values: [NativeIntentService.Destination] = []
+        for candidate in candidates {
+            guard let entry = scenes[candidate.sceneID], entry.session.mounted,
+                  let original = entry.session.bookInfoPresentation, original.isAvailable,
+                  let library = entry.session.librarySelectionBinding,
+                  (try library.catalog(.suggested)).contains(where: { $0.reference.kind == .book }),
+                  scenes[candidate.sceneID]?.session === entry.session,
+                  entry.session.bookInfoPresentation === original,
+                  entry.session.librarySelectionBinding === library else { continue }
+            values.append(candidate)
+        }
+        try Task.checkCancellation()
+        guard try backend.currentBackendSnapshot() == snapshot else { throw ActionPortError.staleState }
+        return values
+    }
+
+    /// Identity-only association check. Every callback-bearing original source
+    /// or backend read is separately bracketed by this same check. A validating
+    /// entry remains in the map only to reject replacement/reentry; its receipt
+    /// has already been consumed and cannot be submitted for validation twice.
+    private func requireBookInformationCompletion(_ value: BookInformationCompletion,
+        phase: BookInformationCompletion.Phase, foreground: Bool) throws
+        -> (MaktabahNativeSceneSession, MaktabahNativeBookInfoPresentation) {
+        try Task.checkCancellation()
+        let sceneID = value.request.window.sceneID
+        guard value.phase == phase, bookInformationCompletions[sceneID] === value,
+              SystemActionClock().now() < value.end,
+              let session = value.session, let owner = value.owner, let manager = value.manager,
+              let current = scenes[sceneID], current.session === session,
+              current.lease == value.lease, current.managerID == value.managerID,
+              current.manager === manager, ObjectIdentifier(manager) == value.managerID,
+              session.sceneID == sceneID, session.mounted, !foreground || session.foreground,
+              session.bookInfoPresentation === owner else {
+            throw UIRouteError(.staleState, "native_book_information_completion_changed")
+        }
+        return (session, owner)
+    }
+
+    private func openBookInformation(_ request: NativeBookInfoIntentService.OpenRequest) async throws
+        -> UISceneAcknowledgement {
+        try Task.checkCancellation()
+        let window = request.window, end = deadline()
+        // A new capture closes the previous weak association before any live
+        // discovery callbacks. The owner itself controls its completed proof.
+        bookInformationCompletions.removeValue(forKey: window.sceneID)?.retire()
+        let matches = try bookInformationWindows().filter { $0 == window }
+        guard matches.count == 1, request.record.sceneID == window.sceneID,
+              window.backend == request.expectedSnapshot.backend, window.destination.rawValue == "native.library",
+              let original = scenes[window.sceneID], original.session.mounted,
+              let manager = original.manager, ObjectIdentifier(manager) == original.managerID,
+              try backend.currentBackendSnapshot() == request.expectedSnapshot else {
+            throw UIRouteError(.staleState, "native_book_information_window_changed")
+        }
+        // Captures the exact setter publication BEFORE the original Library
+        // getters and holds that same source before any foreground/Core await.
+        let retained = try original.session.retainBookInformation(request.record, requestID: request.requestID)
+        let completion = BookInformationCompletion(request: request, original: original,
+            manager: manager, owner: retained, end: end)
+        guard bookInformationCompletions[window.sceneID] == nil else {
+            retained.releaseSource(requestID: request.requestID)
+            throw UIRouteError(.staleState, "native_book_information_capture_reentered")
+        }
+        bookInformationCompletions[window.sceneID] = completion
+        defer {
+            retained.releaseSource(requestID: request.requestID)
+            // Completed sources survive the navigation defer for the SAME
+            // service callback. Failed/non-acknowledged navigation never does.
+            if completion.phase != .acknowledged {
+                if bookInformationCompletions[window.sceneID] === completion {
+                    bookInformationCompletions.removeValue(forKey: window.sceneID)
+                }
+                completion.retire()
+            }
+        }
+        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: false)
+        let activated = try await NativeObservationDeadline.run(until: end, clock: SystemActionClock()) { [self] in
+            try await waitForMount(managerID: original.managerID)
+        }
+        guard activated == window.sceneID else {
+            throw UIRouteError(.staleState, "native_book_information_activation_changed")
+        }
+        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
+        let activatedSnapshot = try backend.currentBackendSnapshot()
+        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
+        guard activatedSnapshot == request.expectedSnapshot else {
+            throw UIRouteError(.staleState, "native_book_information_activation_changed")
+        }
+        try retained.validateSource(requestID: request.requestID)
+        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
+        let context = context(sceneID: window.sceneID, origin: .appIntent, snapshot: request.expectedSnapshot)
+        try issue(context, sceneID: window.sceneID)
+        defer { finish(context, sceneID: window.sceneID) }
+        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
+        let invocation = ActionPortInvocation(requestId: request.requestID, snapshot: request.expectedSnapshot,
+                                             deadlineUptimeNanoseconds: end)
+        let scene = try await directory.currentScene(sceneID: window.sceneID, context: context, invocation: invocation)
+        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
+        try retained.validateSource(requestID: request.requestID)
+        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
+        let sourceSnapshot = try backend.currentBackendSnapshot()
+        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
+        guard sourceSnapshot == request.expectedSnapshot else {
+            throw UIRouteError(.staleState, "native_book_information_source_changed")
+        }
+        let route = try original.session.prepareBookInformation(invocation: invocation, scene: scene)
+        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
+        let command = try UISceneCommand(route: registry.validate(route), invocation: invocation, scene: scene)
+        _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
+        let result = try await orchestrator.commit(command, context: context)
+        record(result)
+        if case .acknowledged(let receipt) = result {
+            do {
+                _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
+                let snapshot = try backend.currentBackendSnapshot()
+                _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
+                guard snapshot == request.expectedSnapshot else {
+                    throw UIRouteError(.staleState, "native_book_information_completion_changed")
+                }
+                try original.session.validateCompletedBookInformation(receipt, original: retained)
+                _ = try requireBookInformationCompletion(completion, phase: .pending, foreground: true)
+                guard receipt.requestId == request.requestID, receipt.sceneID == window.sceneID,
+                      receipt.route.state.selectedItemID == request.record.itemID else {
+                    throw UIRouteError(.failed, "native_effect_uncertain")
+                }
+                completion.acknowledgedReceipt = receipt
+                completion.phase = .acknowledged
+            } catch { throw NativeBookInfoIntentService.Failure(acknowledgement: result, underlying: error) }
+        }
+        return result
+    }
+
+    private func validateBookInformationCompletion(_ request: NativeBookInfoIntentService.OpenRequest,
+        receipt: UISceneReceipt) throws {
+        guard let value = bookInformationCompletions[request.window.sceneID], value.phase == .acknowledged,
+              value.request.requestID == request.requestID, value.request.record == request.record,
+              value.request.window == request.window, value.request.expectedSnapshot == request.expectedSnapshot,
+              value.acknowledgedReceipt == receipt,
+              receipt.requestId == request.requestID, receipt.sceneID == request.record.sceneID,
+              receipt.sceneID == request.window.sceneID,
+              receipt.route.state.selectedItemID == request.record.itemID else {
+            throw UIRouteError(.staleState, "native_book_information_completion_changed")
+        }
+        // Consume BEFORE Task/source/backend/geometry callbacks. Keeping this
+        // now-consumed object in the map until defer detects nested replacement
+        // without rearming it or accepting a second validation invocation.
+        value.phase = .validating
+        defer {
+            if bookInformationCompletions[request.window.sceneID] === value {
+                bookInformationCompletions.removeValue(forKey: request.window.sceneID)
+            }
+            value.retire()
+        }
+        let (session, original) = try requireBookInformationCompletion(value, phase: .validating, foreground: true)
+        let snapshot = try backend.currentBackendSnapshot()
+        _ = try requireBookInformationCompletion(value, phase: .validating, foreground: true)
+        guard snapshot == request.expectedSnapshot else {
+            throw UIRouteError(.staleState, "native_book_information_completion_changed")
+        }
+        // No Library catalog/window rediscovery after its own sheet coverage.
+        // This exact completed source, original lease and absolute deadline
+        // were retained before the FIRST await, not recaptured here.
+        try session.validateCompletedBookInformation(receipt, original: original)
+        _ = try requireBookInformationCompletion(value, phase: .validating, foreground: true)
+        let finalSnapshot = try backend.currentBackendSnapshot()
+        _ = try requireBookInformationCompletion(value, phase: .validating, foreground: true)
+        guard finalSnapshot == request.expectedSnapshot else {
+            throw UIRouteError(.staleState, "native_book_information_completion_changed")
+        }
+        // That last external backend getter may retire the SAME completed
+        // source without replacing its owner. Recheck the original source
+        // after it, then finish with the callback-free identity/deadline join.
+        try session.validateCompletedBookInformation(receipt, original: original)
+        _ = try requireBookInformationCompletion(value, phase: .validating, foreground: true)
+        // A service cancellation/shape failure BEFORE this callback cannot be
+        // observed through the frozen API. Its weak single-scene association
+        // instead expires fail-closed and is replaced on next capture/unmount.
+        // The owner's completed source is deliberately not cleared here.
+    }
+}
+
+// MARK: - Inspector selection
+
+extension MaktabahNativeRoutingComposition {
     private func inspectorSelectionCatalog() throws -> NativeInspectorSelectionIntentService.Catalog {
         try Task.checkCancellation()
         let snapshot = try backend.currentBackendSnapshot()
@@ -1784,7 +1807,11 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         try Task.checkCancellation()
         try requireOriginal()
     }
+}
 
+// MARK: - Annotation selection and editing
+
+extension MaktabahNativeRoutingComposition {
     private func annotationSelectionCatalog() throws -> NativeAnnotationSelectionIntentService.Catalog {
         try Task.checkCancellation()
         let snapshot = try backend.currentBackendSnapshot()
@@ -1947,7 +1974,11 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
             throw UIRouteError(.staleState, "original_annotation_opening_completion_changed")
         }
     }
+}
 
+// MARK: - Saved results and history
+
+extension MaktabahNativeRoutingComposition {
     private func savedResultsCatalog() throws -> NativeSavedResultIntentService.Catalog {
         try Task.checkCancellation()
         let snapshot = try backend.currentBackendSnapshot()
@@ -2098,7 +2129,11 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         }
         return result
     }
+}
 
+// MARK: - Guides and Sefaria destinations
+
+extension MaktabahNativeRoutingComposition {
     func makeGuide(_ definition: UIGuideDefinition, session: MaktabahNativeSceneSession,
                    manager: iOSNavigationManager) -> UIGuideRun {
         let sceneID = session.sceneID, managerID = ObjectIdentifier(manager)
@@ -2493,8 +2528,11 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         record(result)
         return result
     }
+}
 
+// MARK: - Semantic journeys
 
+extension MaktabahNativeRoutingComposition {
     /// An explicit trusted caller must supply its live read authority. This API
     /// does not grant corpus access, expose a Hanlin tool, or send a message.
     func countThenOpenSearchResults(query: ActionOccurrenceQuery, manager: iOSNavigationManager,
@@ -2756,7 +2794,11 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         }
         owner.observation = observed
     }
+}
 
+// MARK: - Search results and continuation
+
+extension MaktabahNativeRoutingComposition {
     /// Explicit local submission into the original global results UI. Paging
     /// and result ownership remain with that existing session and its engines.
     func openSearchResults(query: ActionSearchResultsQuery, manager: iOSNavigationManager) async throws -> ActionResult {
@@ -3149,7 +3191,11 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         }
         try entry.session.validateSearchResultsCompletion(requestID: search.invocation.requestId)
     }
+}
 
+// MARK: - Commentary and note drafts
+
+extension MaktabahNativeRoutingComposition {
     /// Local, explicit commentary navigation. Resolution runs in the same Core;
     /// only the original scene owner may retain the resolved target. No Hanlin
     /// content scope, note write or new agent tool is granted by this entry.
@@ -3391,7 +3437,11 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         // do not introduce another callback/await or invent a scene snapshot.
         try entry.session.validateNoteDraftCompletion(bound, route: native.route)
     }
+}
 
+// MARK: - Reader delivery and scene mounting
+
+extension MaktabahNativeRoutingComposition {
     private static func uncertainNativeEffect(_ error: any Error) -> ActionNativeUIFailure {
         let status = (error as? UIRouteError)?.status ?? (error as? ActionNavigationError)?.status
             ?? (error as? ActionNativeUIFailure)?.status
@@ -3500,6 +3550,11 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
             }
         }
     }
+}
+
+// MARK: - Intent destinations and metadata
+
+extension MaktabahNativeRoutingComposition {
     func destinations() async throws -> [NativeIntentService.Destination] {
         var values: [NativeIntentService.Destination] = []
         for (id, entry) in scenes.sorted(by: { $0.key.rawValue < $1.key.rawValue }) where entry.session.foreground {
@@ -3652,8 +3707,11 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         // No context, grant, mutation or receipt exists before this boundary.
         // The caller must still discover and authorize the current destination.
     }
+}
 
+// MARK: - History and reader tools
 
+extension MaktabahNativeRoutingComposition {
     private func originalHistoryReaderCatalog() -> MaktabahNativeHistoryReaderCatalog {
         if let historyReaderCatalog { return historyReaderCatalog }
         let value = MaktabahNativeHistoryReaderCatalog(snapshot: { [weak self] in
@@ -3891,7 +3949,11 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         }
         return receipt
     }
+}
 
+// MARK: - Reader and workspace intents
+
+extension MaktabahNativeRoutingComposition {
     private func openReaderIntent(_ request: NativeReaderIntentService.OpenRequest) async throws -> UISceneAcknowledgement {
         let identities = try intentRootEntities().filter {
             $0.destination.rawValue == "native.library" && $0.id == request.windowIdentifier
@@ -4168,7 +4230,11 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         record(result)
         return result
     }
+}
 
+// MARK: - Intent registration and diagnostics
+
+extension MaktabahNativeRoutingComposition {
     func installIntentDependency() {
         guard !intentsInstalled else { return }
         let service = NativeIntentService(discover: { [self] in
@@ -4353,6 +4419,11 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         }
         #endif
     }
+}
+
+// MARK: - Destination eligibility and receipts
+
+extension MaktabahNativeRoutingComposition {
     func currentScene(sceneID: UIStableID, context: ActionExecutionContext, invocation: ActionPortInvocation) async throws -> UISceneSnapshot {
         try await directory.currentScene(sceneID: sceneID, context: context, invocation: invocation)
     }
