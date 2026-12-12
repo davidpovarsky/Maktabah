@@ -1,0 +1,16 @@
+{
+  "base_candidate": "61ef2a4e1e7f235116618cf432e9756ec60ccea4",
+  "reviewer": "יעל",
+  "source_task": "1221379792516307",
+  "matrix_story": "1221440361496073",
+  "full_126_path_ledger_story": "1221440645785258",
+  "release_decision_story": "1221386702715653",
+  "deliveries": [
+    {"repository":"davidpovarsky/Maktabah","pr":127,"head":"100facf6143025b99338c944b8f0b04cd0cbe0f5","status":"ALREADY_INCLUDED_EXACT","unchanged_paths":45,"existing_component_cases":"9/9","rerun":false},
+    {"repository":"davidpovarsky/Maktabah","pr":128,"head":"4c69c0844f827b717cc24d7426188de22f880037","status":"ALREADY_INCLUDED_EXACT","unchanged_paths":14,"existing_component_cases":"21/21","rerun":false},
+    {"repository":"davidpovarsky/Maktabah","pr":129,"head":"7f2c78912c058fa52cd60f8100d7b9eedf166f43","status":"ALREADY_INCLUDED_EXACT","unchanged_paths":14,"existing_component_cases":"11/11, 53 assertions","rerun":false},
+    {"repository":"davidpovarsky/TorahInspectorKit","pr":2,"head":"630d65fca69c34d2be5d775dcf99f570af610295","status":"SEPARATE_FUTURE_INTAKE","original_base":"1742ca3814f4722cc180c351c1e65ec54fd6b6fb","consumer_pin":"fc4b0aca347e6ad9f9172231b3f06d0fba184fea","existing_component_cases":"2 mounted SwiftUI cases on original PR base","rerun":false,"required":"Original owner successor on current pin or coordinated complete cohort, followed by acceptance for that exact source; original 1742 tests are not an fc4 acceptance."},
+    {"repository":"davidpovarsky/Maktabah","pr":130,"head":"86588c64e5df5e9893c5c229d505f861aacdf9e6","status":"SEPARATE_FUTURE_INTAKE","original_base":"c898a700f370c2495643f57837a42dee74b7363e","producer":"90eb26c9a10595c06fba972d3c3044b5a48af474","rerun":false,"required":"Original Communication producer/cohort and release-owner intake. Vendor/iTorahCommunicationKit is absent from current candidate."}
+  ],
+  "acceptance_limit": "Existing source/component evidence only; not combined app/native UI, physical device, signing or TestFlight acceptance."
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "otzaria-source-handoff-v1",
+  "created_at_utc": "2026-12-12T18:44:05.821536+00:00",
+  "owner": {
+    "name": "מיה",
+    "conversation_id": "conv-8d3e0362a1064f41b73523c466f2995d",
+    "agent_id": "agent-ff352dbfe55d46f3baaa4c74226610aa",
+    "run_id": "chat-cfc04c2229f5402d8d8733fb3609635b"
+  },
+  "status": "SOURCE_REVIEWED_NATIVE_NOT_RUN",
+  "base_commit": "61ef2a4e1e7f235116618cf432e9756ec60ccea4",
+  "product_path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+  "before": {
+    "bytes": 26455,
+    "git_blob": "56329fcbb71e11f6588b4ab25ce30b8388b63f3c",
+    "sha256": "30b0e6cb41c9d5d567deab667ede56efca136b5b052245e6a10be24ac4efcf79"
+  },
+  "after": {
+    "bytes": 32632,
+    "git_blob": "953399b97fb4489ce71f0fa658244a0ba835b10d",
+    "sha256": "3c997fdf65b4948ab3a27378d3957d8d3a0f9f2fe919012d30f73dc9dfa9507a"
+  },
+  "patch": {
+    "name": "NOTEBOOK-DRAFT-CONSUMER.patch",
+    "bytes": 8796,
+    "sha256": "5b98e746483857288780d0d0175083892ff99c9b4d02d26b670525137a4e70b2"
+  },
+  "checks": {
+    "git_apply_check": "PASS",
+    "forward_byte_equality": "PASS",
+    "reverse_byte_equality": "PASS",
+    "consumer_compile": "NOT_RUN",
+    "consumer_behavior_tests": "NOT_RUN",
+    "native_ui": "NOT_RUN",
+    "testflight": "NOT_RUN"
+  },
+  "source_review": {
+    "reviewer": "יעל",
+    "agent_id": "agent-1cf6033bf4d54465883b7c198cd1aced",
+    "mailbox": "1221440361206152",
+    "accepted_story": "1221440585762516",
+    "prior_reviewed_sha256": "2835ee4d426f3aaaa36f2fbbbe91311b2f638d671bf8ea6564687f8df7a2068e",
+    "normalization": "A single extra terminal newline introduced by scratch ingestion was removed. Appending that newline reproduces the exact accepted review hash; no semantic delta.",
+    "normalized_review_story": "1221440868820161",
+    "accepted_final_sha256": "3c997fdf65b4948ab3a27378d3957d8d3a0f9f2fe919012d30f73dc9dfa9507a"
+  },
+  "producer": {
+    "repository": "davidpovarsky/notebook-hebrew",
+    "original_uikit_source": "49242d1e686dcbbac8c66f11ff94db9f5a34ece6",
+    "contract_release": "a648f8ecbeb5cdd9b28bbc73d38b0bc742e95e60",
+    "latest_source_handoff": "3cf412b029096683e97e4bf7f0fb6e935770941d",
+    "current_otzaria_pin": "7162a75e0c8d5783959aac69b7e049fea2c61165",
+    "current_pin_compatible": false,
+    "format": "com.notebook.editor-draft",
+    "version": 1,
+    "original_api_inputs": [
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+        "bytes": 68122,
+        "git_blob": "a254387984b1123b527ee089aa96dfb2a30ddc47",
+        "sha256": "63ec84b49e68ad2afe9ab2911d65f40f80f9fa8e2301238d8862c6accd5bbcd9"
+      },
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraftExport.swift",
+        "bytes": 9036,
+        "git_blob": "83dcf0e0da8614eefeee224e48fa1c336a56be09",
+        "sha256": "fe85695faa70c597113df2bb5852ca1e0f5c892d238c3373f9efc9ef09478ade"
+      },
+      {
+        "path": "Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorCheckpoint.swift",
+        "bytes": 1988,
+        "git_blob": "8ed9a59078e0ac5699e94ddd03d467026d5099d3",
+        "sha256": "c206f0a9b470a78b4d214ae5b4cb0e79f22661206750f4b878cef23d44f36ae5"
+      }
+    ]
+  },
+  "gates": {
+    "qualified_uikit_module": "BLOCKED: producer confirms none transferable; historical Mac1 derived cache missing",
+    "pinkha_original_importer": "PENDING: no original com.notebook.editor-draft/v1 importer and retained-target receipt delivered",
+    "release_intake": "OWNER_COORDINATION_REQUIRED: Eitan/Codex retain original combined source, native, signing and distribution gates"
+  },
+  "scope": {
+    "saved_local_session_only": true,
+    "incoming_plain_import_unchanged": true,
+    "implicit_save_create_or_cas": false,
+    "pins_modified": false,
+    "release_branch_modified": false,
+    "original_sdk_reimplemented": false,
+    "build_started": false,
+    "source_changes_activated": false,
+    "delivery": "Versioned patch only; apply to product source only with a coherently qualified original future producer cohort."
+  }
+}

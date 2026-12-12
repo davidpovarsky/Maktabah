@@ -1,0 +1,188 @@
+--- a/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift
++++ b/Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift
+@@ -229,6 +229,13 @@
+     let presentation: AnnotationEditorHostedPresentation
+     private let model: NotebookAnnotationEditorPresentation
+     private var retired = false
++    private var editingEnabled = false
++    private var requestedEditingEnabled = false
++    private var editingRequestGeneration: UInt64 = 0
++    private var applyingEditingRequest = false
++    private var preparedCheckpoint: NotebookEditorDraftCheckpoint?
++    private var preparedExport: NotebookEditorDraftExport?
++    private var exportedDraft: AnnotationEditorDraft?
+ 
+     init(key: AnnotationEditorSessionKey, model: NotebookAnnotationEditorPresentation,
+          presentation: AnnotationEditorHostedPresentation) {
+@@ -237,13 +244,68 @@
+         self.presentation = presentation
+     }
+ 
+-    // This adapter proves local → Notebook only. It does not invent a
+-    // nonterminal rich-export contract for switching back to Pinkha.
+-    var canTransferDraft: Bool { false }
++    // Eligibility never captures or flattens the original rich document. The
++    // target still needs its own original importer for this versioned format.
++    var canTransferDraft: Bool {
++        guard !retired, editingEnabled, requestedEditingEnabled, !applyingEditingRequest,
++              preparedCheckpoint == nil,
++              !model.session.configuration.isReadOnly,
++              !model.session.isDraftCheckpointFrozen else { return false }
++        do {
++            try model.requireSavedDraftSource(key)
++            return true
++        } catch { return false }
++    }
++
+     func checkpointDraft() async throws -> AnnotationEditorDraft {
+-        throw AnnotationEditorSwitchError.unavailable
+-    }
+-    func isCheckpointCurrent(_ draft: AnnotationEditorDraft) -> Bool { false }
++        try Task.checkCancellation()
++        guard !retired, !editingEnabled, !requestedEditingEnabled, !applyingEditingRequest,
++              preparedCheckpoint == nil,
++              model.session.configuration.isReadOnly, model.session.controller.isReadOnly,
++              !model.session.isDraftCheckpointFrozen else {
++            throw AnnotationEditorSwitchError.unavailable
++        }
++        try model.requireSavedDraftSource(key)
++        let request = editingRequestGeneration
++        // The original SDK refuses active marked text, drawing and embedded
++        // renderers. Read-only alone is not evidence that native work drained.
++        let checkpoint = try model.session.prepareDraftCheckpoint()
++        preparedCheckpoint = checkpoint
++        // Native configuration can synchronously cancel the host's switch
++        // before prepare returns its checkpoint. Honour that request now.
++        guard !retired, request == editingRequestGeneration, !requestedEditingEnabled else {
++            _ = cancelPreparedCheckpoint(checkpoint)
++            applyRequestedEditingState()
++            throw AnnotationEditorSwitchError.cancelled
++        }
++        let exported = try model.session.exportDraftCheckpoint(checkpoint)
++        guard case let .saved(document) = exported.context,
++              document.documentID.utf8.elementsEqual(key.documentID.utf8) else {
++            throw AnnotationEditorSwitchError.wrongIdentity
++        }
++        let draft = try AnnotationEditorDraft(key: key, sourceEditor: editor,
++            checkpointID: exported.checkpointID, format: NotebookEditorDraftExport.format,
++            formatVersion: NotebookEditorDraftExport.formatVersion, bytes: exported.bytes,
++            selection: exported.selection)
++        try model.session.validateDraftExport(exported)
++        preparedExport = exported
++        exportedDraft = draft
++        return draft
++    }
++
++    func isCheckpointCurrent(_ draft: AnnotationEditorDraft) -> Bool {
++        guard !retired, !editingEnabled, !requestedEditingEnabled, !applyingEditingRequest,
++              exportedDraft == draft,
++              let preparedCheckpoint, let preparedExport,
++              draft.checkpointID == preparedCheckpoint.checkpointID else { return false }
++        do {
++            try model.requireSavedDraftSource(key)
++            // The host calls this again after every awaited target operation.
++            // Opaque bytes never recreate the source's original live authority.
++            try model.session.validateDraftExport(preparedExport)
++            return true
++        } catch { return false }
++    }
+ 
+     func validateRestoredDraft(_ draft: AnnotationEditorDraft) throws {
+         guard !retired, draft.key == key else { throw AnnotationEditorSwitchError.wrongIdentity }
+@@ -252,7 +314,43 @@
+ 
+     func setEditingEnabled(_ enabled: Bool) {
+         guard !retired else { return }
+-        model.setRestoredEditingEnabled(enabled)
++        editingRequestGeneration &+= 1
++        requestedEditingEnabled = enabled
++        applyRequestedEditingState()
++    }
++
++    private func applyRequestedEditingState() {
++        guard !retired, !applyingEditingRequest else { return }
++        applyingEditingRequest = true
++        defer { applyingEditingRequest = false }
++        while !retired {
++            let request = editingRequestGeneration
++            let enabled = requestedEditingEnabled
++            if enabled {
++                // Cancel this exact freeze before changing configuration. A
++                // reentrant request must not mutate an in-progress SDK setter.
++                if let preparedCheckpoint {
++                    guard cancelPreparedCheckpoint(preparedCheckpoint) else { return }
++                    if request != editingRequestGeneration { continue }
++                }
++                guard !model.session.isDraftCheckpointFrozen else { return }
++            }
++            guard model.setRestoredEditingEnabled(enabled), !retired else { return }
++            editingEnabled = enabled
++            if request == editingRequestGeneration || requestedEditingEnabled == enabled { return }
++        }
++    }
++
++    private func cancelPreparedCheckpoint(_ checkpoint: NotebookEditorDraftCheckpoint) -> Bool {
++        guard preparedCheckpoint?.checkpointID == checkpoint.checkpointID else { return false }
++        do { try model.session.cancelDraftCheckpoint(checkpoint) }
++        catch { return false } // Keep changed ownership and its original bytes frozen.
++        if preparedCheckpoint?.checkpointID == checkpoint.checkpointID {
++            preparedCheckpoint = nil
++            preparedExport = nil
++            exportedDraft = nil
++        }
++        return true
+     }
+ 
+     func retire() {
+@@ -260,6 +358,7 @@
+         retired = true
+         presentation.abandonBeforePresentation()
+         model.retire()
++        presentation.originalEditorDidClose()
+     }
+ }
+ 
+@@ -372,9 +471,32 @@
+         }
+     }
+ 
+-    fileprivate func setRestoredEditingEnabled(_ enabled: Bool) {
+-        guard !closed, storage.isCurrent else { return }
+-        session.configuration.isReadOnly = !enabled
++    fileprivate func requireSavedDraftSource(_ key: AnnotationEditorSessionKey) throws {
++        try storage.requireCurrent()
++        guard case .local = key.origin,
++              let document = session.document,
++              document.documentID.utf8.elementsEqual(key.documentID.utf8),
++              storage.editorDocumentID.utf8.elementsEqual(key.documentID.utf8) else {
++            throw AnnotationEditorSwitchError.wrongIdentity
++        }
++        guard !closed, stage == .editing, restoredPlainDraft != nil,
++              saveOperation == nil, !session.isBusy, session.draft == nil,
++              !session.hasUnacknowledgedSave, !session.hasUnacknowledgedCreation,
++              !session.hasPendingRecovery, !session.isClosedForRecovery,
++              !session.isEditingAuthorityRevoked,
++              session.pendingSaveOperationID == nil, session.pendingCreationOperationID == nil,
++              storage.committedWithoutDelivery == nil else {
++            throw AnnotationEditorSwitchError.unavailable
++        }
++    }
++
++    @discardableResult
++    fileprivate func setRestoredEditingEnabled(_ enabled: Bool) -> Bool {
++        guard !closed, storage.isCurrent, !session.isEditingAuthorityRevoked else { return false }
++        if session.configuration.isReadOnly != !enabled {
++            session.configuration.isReadOnly = !enabled
++        }
++        return true
+     }
+ 
+     private struct RestoredPlainDraft {
+@@ -427,6 +549,7 @@
+     func retire() {
+         guard !closed else { return }
+         closed = true
++        session.revokeEditingAuthority()
+         retainedOpening?.cancel()
+         lifetime.retire()
+         storage.retire()
