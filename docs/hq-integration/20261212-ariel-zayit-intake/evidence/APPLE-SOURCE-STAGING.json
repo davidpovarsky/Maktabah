@@ -1,0 +1,58 @@
+{
+  "status": "SOURCE_STAGED_NO_BUILD",
+  "source": "/Users/m1/builds/otz-zayit-schema3-04cf8e1a/source",
+  "sourceBundleSHA256": "616268ce72263c96c652b75a78c98802c783bd62e71ab098c117403d735f2dd0",
+  "sourceFiles": 36,
+  "free": 10146709504,
+  "toolchainRootExists": false,
+  "rustupCandidates": [
+    {
+      "path": "/Users/m1/builds/otz-integration-search-82e3b3e5/build/zayit-native/toolchain/cargo/bin/rustup",
+      "exists": false
+    },
+    {
+      "path": "/Users/m1/builds/otz-integration-search-82e3b3e5/build/zayit-native/toolchain/bin/rustup",
+      "exists": false
+    },
+    {
+      "path": "/Users/m1/.cargo/bin/rustup",
+      "exists": false
+    }
+  ],
+  "cargoHomes": [
+    {
+      "path": "/Users/m1/builds/otz-integration-search-82e3b3e5/build/zayit-native/toolchain/cargo",
+      "exists": false
+    },
+    {
+      "path": "/Users/m1/.cargo",
+      "exists": false
+    }
+  ],
+  "noCargoOrRustupInvoked": true,
+  "rustc": {
+    "path": "/Users/m1/builds/otz-integration-search-82e3b3e5/build/zayit-native/toolchain/rustup/toolchains/1.100.1-aarch64-apple-darwin/bin/rustc",
+    "exists": false
+  },
+  "cargo": {
+    "path": "/Users/m1/builds/otz-integration-search-82e3b3e5/build/zayit-native/toolchain/rustup/toolchains/1.100.1-aarch64-apple-darwin/bin/cargo",
+    "exists": false
+  },
+  "installedTargets": [
+    {
+      "target": "aarch64-apple-ios",
+      "libdirExists": false,
+      "coreLibraries": []
+    },
+    {
+      "target": "aarch64-apple-ios-sim",
+      "libdirExists": false,
+      "coreLibraries": []
+    },
+    {
+      "target": "x86_64-apple-ios",
+      "libdirExists": false,
+      "coreLibraries": []
+    }
+  ]
+}

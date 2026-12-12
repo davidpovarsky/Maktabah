@@ -1,0 +1,17 @@
+{
+  "kind": "Asana discussion copy; not raw native RESULT",
+  "story": {
+    "created_at": "2026-12-12T18:25:48.891Z",
+    "created_by": {
+      "gid": "1219597879016933",
+      "name": "דוד פוברסקי",
+      "resource_type": "user"
+    },
+    "gid": "1221440644643046",
+    "resource_subtype": "comment_added",
+    "resource_type": "story",
+    "text": "תמר · תוצאת בדיקת Zayit schema3/v42 בפועל · 12.12.2026 20:24:08 Asia/Hebron\nPASS 19/19, ללא כשל, בהרצה אחת של ה-runner המקורי ללא שינוי. Sentinel job_f1a887a70960, exit 0, 18:23:04.468–18:24:08.134 UTC. הקלט: כל קורפוס v42 הקיים; source at 37de5a19 / compiled 8b2437c; runner at 3faf1eaa, SHA256 44faa1ec6eaded7664ce8060ca174e9b14723cd441746acca3f00bb259dc75f3.\nנבדקו בפועל: שלוש צורות UTF-8 שונות של בראשית (רגיל/ניקוד/תו הצגה) מחזירות בדיוק אותה תוצאה; 3 עמודים עם 150 מזהי מקור נפרדים; שורת המקור 7705839 בספר3021; filters מקוריים של ספר/ספרי יסוד; ביטוי מצוטט; locators מלאים; סגירת הידית ופתיחה חוזרת זהה; תצפיות המסד והאינדקס ללא שינוי. total_hits=113005 הוא מספר תוצאות, לא מספר מופעי טקסט.\nRESULT: /mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-schema3-v42/native-query-01/RESULT.json\nSHA256:72e3c9df55d76738ffe205c2e0a921808830e08a158e6b538218c39d0ff39a26\nFRAMES:20f25c7c03056206220386f261a1f064720c2c7e6640d0e982805bc9e0292604; INPUTS:355c9a3562b651345aa3d10831c166fce3d7de7d3f6d587d49a8f57fa597aeb1.\nההרצה המפוקחת ארכה63.53שניות, peak owned RSS139726848bytes; כל תהליכי PID/PGID1793327 נסגרו, שתי תצפיות ריקות וקריאה חוזרת18:24:57.968UTC. קבלת supervisor:5150ce7f0841c207f690b7b2479c090769d37bad18224aacb9c634ef9e66cd02.\nמגבלת ביצועים גלויה: פתיחה ראשונה של מנוע התהליך על GCP/CPUיחיד ארכה58.324שניות, כולל אימות זהות המקור המלא. פתיחה חוזרת מאומתת באותו תהליך35.196ms. זו מדידתLinux בתנאים האלה, לא הבטחתApple/מכשיר ולא סגירתSLA.\nללא build/reindex/copy/package/Apple. חבילתschema3, מקורXCFrameworkחדש, pairedDarwin/update/rollback, קבלתUI/מכשיר ו-soak נשארים OPEN; אין סגירת משימה רחבה על סמך19אלה.",
+    "type": "comment"
+  },
+  "task": "1220539465608963"
+}
