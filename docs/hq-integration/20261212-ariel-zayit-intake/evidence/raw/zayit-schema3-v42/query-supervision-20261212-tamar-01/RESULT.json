@@ -1,0 +1,28 @@
+{
+  "allOwnedProcessesClosed": true,
+  "closureSamples": [
+    [],
+    []
+  ],
+  "diskFreeAfter": 1214255104,
+  "elapsedSeconds": 63.53139780694619,
+  "exit": 0,
+  "memAvailableAfter": 2863091712,
+  "newEvidenceBytesBeforeFinalReceipt": 456230,
+  "newSourceOrCorpusBuild": false,
+  "originalResult": {
+    "failed": 0,
+    "passed": 19,
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-schema3-v42/native-query-01/RESULT.json",
+    "sha256": "72e3c9df55d76738ffe205c2e0a921808830e08a158e6b538218c39d0ff39a26",
+    "status": "PASS"
+  },
+  "originalRunnerUnchanged": true,
+  "peakOwnedRSSBytes": 139726848,
+  "pgid": 1793327,
+  "pid": 1793327,
+  "scope": "One previously unexecuted original schema3 full-v42 query. No compile, index rebuild, package, Apple or release.",
+  "status": "PASS",
+  "stopReason": null,
+  "utc": "2026-12-12T18:24:08.098889+00:00"
+}

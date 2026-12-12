@@ -1,0 +1,527 @@
+{
+  "argv": [
+    "taskset",
+    "-c",
+    "2",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/current-zayit-ffi-consumer",
+    "{\"seforim_db\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/v42-20261206004418/seforim-schema7.db\", \"lexical_db\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/datasets/lexical-v0.4.1/lexical.db\", \"index_dir\": \"/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-schema3-v42/index\"}"
+  ],
+  "compiledSourceInputSHA256": "fc24660436ee936ce11bd9bef793639df20ba901cd112c645ebf127edf38124a",
+  "consumer": {
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/current-zayit-ffi-consumer",
+    "sha256": "1d632308e1c6b2a501dec2aacf6d6a931bc04eb839d32412a957f276d5756554"
+  },
+  "databaseBefore": {
+    "bytes": 4623663104,
+    "ctimeNs": 1796915818170355049,
+    "device": 2049,
+    "inode": 7181519,
+    "mtimeNs": 1796915788962327114
+  },
+  "head": "3faf1eaa236deff7c24a3e76a51340c289089171",
+  "indexBefore": {
+    ".managed.json": {
+      "bytes": 2698,
+      "ctimeNs": 1796932934475731061,
+      "device": 2049,
+      "inode": 8481361,
+      "mtimeNs": 1796932934473730853
+    },
+    ".tantivy-meta.lock": {
+      "bytes": 0,
+      "ctimeNs": 1796929718493342482,
+      "device": 2049,
+      "inode": 8411540,
+      "mtimeNs": 1796929718493342482
+    },
+    ".tantivy-writer.lock": {
+      "bytes": 0,
+      "ctimeNs": 1796929712692741156,
+      "device": 2049,
+      "inode": 8411541,
+      "mtimeNs": 1796929712692741156
+    },
+    "0f3acb2dea5243248005671218634fea.fast": {
+      "bytes": 614041,
+      "ctimeNs": 1796932934353718412,
+      "device": 2049,
+      "inode": 8507570,
+      "mtimeNs": 1796932934353718412
+    },
+    "0f3acb2dea5243248005671218634fea.fieldnorm": {
+      "bytes": 960193,
+      "ctimeNs": 1796932930921362592,
+      "device": 2049,
+      "inode": 8507571,
+      "mtimeNs": 1796932930921362592
+    },
+    "0f3acb2dea5243248005671218634fea.idx": {
+      "bytes": 14850979,
+      "ctimeNs": 1796932934368719967,
+      "device": 2049,
+      "inode": 8507575,
+      "mtimeNs": 1796932934368719967
+    },
+    "0f3acb2dea5243248005671218634fea.pos": {
+      "bytes": 16179684,
+      "ctimeNs": 1796932934410724322,
+      "device": 2049,
+      "inode": 8507577,
+      "mtimeNs": 1796932934410724322
+    },
+    "0f3acb2dea5243248005671218634fea.store": {
+      "bytes": 1104778,
+      "ctimeNs": 1796932934444727847,
+      "device": 2049,
+      "inode": 8507569,
+      "mtimeNs": 1796932934444727847
+    },
+    "0f3acb2dea5243248005671218634fea.term": {
+      "bytes": 2157283,
+      "ctimeNs": 1796932934358718930,
+      "device": 2049,
+      "inode": 8507574,
+      "mtimeNs": 1796932934358718930
+    },
+    "307e486a16404a30a048d1c3ae0bdb55.fast": {
+      "bytes": 819443,
+      "ctimeNs": 1796932909566148776,
+      "device": 2049,
+      "inode": 8507580,
+      "mtimeNs": 1796932909566148776
+    },
+    "307e486a16404a30a048d1c3ae0bdb55.fieldnorm": {
+      "bytes": 960193,
+      "ctimeNs": 1796932905707748790,
+      "device": 2049,
+      "inode": 8507583,
+      "mtimeNs": 1796932905707748790
+    },
+    "307e486a16404a30a048d1c3ae0bdb55.idx": {
+      "bytes": 23347648,
+      "ctimeNs": 1796932909581150331,
+      "device": 2049,
+      "inode": 8507590,
+      "mtimeNs": 1796932909581150331
+    },
+    "307e486a16404a30a048d1c3ae0bdb55.pos": {
+      "bytes": 24751849,
+      "ctimeNs": 1796932909635155930,
+      "device": 2049,
+      "inode": 8507589,
+      "mtimeNs": 1796932909635155930
+    },
+    "307e486a16404a30a048d1c3ae0bdb55.store": {
+      "bytes": 1189854,
+      "ctimeNs": 1796932909714164120,
+      "device": 2049,
+      "inode": 8507581,
+      "mtimeNs": 1796932909714164120
+    },
+    "307e486a16404a30a048d1c3ae0bdb55.term": {
+      "bytes": 2451715,
+      "ctimeNs": 1796932909572149398,
+      "device": 2049,
+      "inode": 8507586,
+      "mtimeNs": 1796932909572149398
+    },
+    "33993d5e912045709ca4d66c3bc649dc.fast": {
+      "bytes": 36858,
+      "ctimeNs": 1796932933237602709,
+      "device": 2049,
+      "inode": 8507567,
+      "mtimeNs": 1796932933237602709
+    },
+    "33993d5e912045709ca4d66c3bc649dc.fieldnorm": {
+      "bytes": 41942,
+      "ctimeNs": 1796932933067585083,
+      "device": 2049,
+      "inode": 8507572,
+      "mtimeNs": 1796932933067585083
+    },
+    "33993d5e912045709ca4d66c3bc649dc.idx": {
+      "bytes": 355282,
+      "ctimeNs": 1796932933247603745,
+      "device": 2049,
+      "inode": 8507597,
+      "mtimeNs": 1796932933247603745
+    },
+    "33993d5e912045709ca4d66c3bc649dc.pos": {
+      "bytes": 232151,
+      "ctimeNs": 1796932933257604782,
+      "device": 2049,
+      "inode": 8507600,
+      "mtimeNs": 1796932933257604782
+    },
+    "33993d5e912045709ca4d66c3bc649dc.store": {
+      "bytes": 50389,
+      "ctimeNs": 1796932933263605404,
+      "device": 2049,
+      "inode": 8490966,
+      "mtimeNs": 1796932933263605404
+    },
+    "33993d5e912045709ca4d66c3bc649dc.term": {
+      "bytes": 293833,
+      "ctimeNs": 1796932933242603227,
+      "device": 2049,
+      "inode": 8507594,
+      "mtimeNs": 1796932933242603227
+    },
+    "34dc2f7e82024f3bb86e7e45d602f3de.fast": {
+      "bytes": 22037,
+      "ctimeNs": 1796932933285607685,
+      "device": 2049,
+      "inode": 8507568,
+      "mtimeNs": 1796932933285607685
+    },
+    "34dc2f7e82024f3bb86e7e45d602f3de.fieldnorm": {
+      "bytes": 42962,
+      "ctimeNs": 1796932933068585187,
+      "device": 2049,
+      "inode": 8507573,
+      "mtimeNs": 1796932933068585187
+    },
+    "34dc2f7e82024f3bb86e7e45d602f3de.idx": {
+      "bytes": 356063,
+      "ctimeNs": 1796932933295608722,
+      "device": 2049,
+      "inode": 8507599,
+      "mtimeNs": 1796932933295608722
+    },
+    "34dc2f7e82024f3bb86e7e45d602f3de.pos": {
+      "bytes": 234289,
+      "ctimeNs": 1796932933301609344,
+      "device": 2049,
+      "inode": 8507595,
+      "mtimeNs": 1796932933301609344
+    },
+    "34dc2f7e82024f3bb86e7e45d602f3de.store": {
+      "bytes": 51327,
+      "ctimeNs": 1796932933305609758,
+      "device": 2049,
+      "inode": 8507565,
+      "mtimeNs": 1796932933305609758
+    },
+    "34dc2f7e82024f3bb86e7e45d602f3de.term": {
+      "bytes": 301193,
+      "ctimeNs": 1796932933288607996,
+      "device": 2049,
+      "inode": 8507596,
+      "mtimeNs": 1796932933288607996
+    },
+    "36b52d99ece747d78795b8cb6da0298f.fast": {
+      "bytes": 5764072,
+      "ctimeNs": 1796932612390341659,
+      "device": 2049,
+      "inode": 8480989,
+      "mtimeNs": 1796932612390341659
+    },
+    "36b52d99ece747d78795b8cb6da0298f.fieldnorm": {
+      "bytes": 7680193,
+      "ctimeNs": 1796932595776619375,
+      "device": 2049,
+      "inode": 8481116,
+      "mtimeNs": 1796932595776619375
+    },
+    "36b52d99ece747d78795b8cb6da0298f.idx": {
+      "bytes": 101843287,
+      "ctimeNs": 1796932612423345080,
+      "device": 2049,
+      "inode": 8481285,
+      "mtimeNs": 1796932612423345080
+    },
+    "36b52d99ece747d78795b8cb6da0298f.pos": {
+      "bytes": 74837743,
+      "ctimeNs": 1796932612827386965,
+      "device": 2049,
+      "inode": 8481292,
+      "mtimeNs": 1796932612827386965
+    },
+    "36b52d99ece747d78795b8cb6da0298f.store": {
+      "bytes": 9310643,
+      "ctimeNs": 1796932613169422423,
+      "device": 2049,
+      "inode": 8480951,
+      "mtimeNs": 1796932613169422423
+    },
+    "36b52d99ece747d78795b8cb6da0298f.term": {
+      "bytes": 6880868,
+      "ctimeNs": 1796932612402342903,
+      "device": 2049,
+      "inode": 8481149,
+      "mtimeNs": 1796932612402342903
+    },
+    "6d0295fc1f264dd693ed1880259d68a7.fast": {
+      "bytes": 5460814,
+      "ctimeNs": 1796932853391325340,
+      "device": 2049,
+      "inode": 8481310,
+      "mtimeNs": 1796932853391325340
+    },
+    "6d0295fc1f264dd693ed1880259d68a7.fieldnorm": {
+      "bytes": 7680193,
+      "ctimeNs": 1796932824142293201,
+      "device": 2049,
+      "inode": 8481306,
+      "mtimeNs": 1796932824142293201
+    },
+    "6d0295fc1f264dd693ed1880259d68a7.idx": {
+      "bytes": 172626842,
+      "ctimeNs": 1796932853434329798,
+      "device": 2049,
+      "inode": 8481336,
+      "mtimeNs": 1796932853434329798
+    },
+    "6d0295fc1f264dd693ed1880259d68a7.pos": {
+      "bytes": 178363524,
+      "ctimeNs": 1796932854167405793,
+      "device": 2049,
+      "inode": 8481358,
+      "mtimeNs": 1796932854167405793
+    },
+    "6d0295fc1f264dd693ed1880259d68a7.store": {
+      "bytes": 9404104,
+      "ctimeNs": 1796932854978489875,
+      "device": 2049,
+      "inode": 8481347,
+      "mtimeNs": 1796932854978489875
+    },
+    "6d0295fc1f264dd693ed1880259d68a7.term": {
+      "bytes": 8256774,
+      "ctimeNs": 1796932853410327310,
+      "device": 2049,
+      "inode": 8481349,
+      "mtimeNs": 1796932853410327310
+    },
+    "74202555cc004451bc5df74c71745631.fast": {
+      "bytes": 6683314,
+      "ctimeNs": 1796932439592428338,
+      "device": 2049,
+      "inode": 8474255,
+      "mtimeNs": 1796932439592428338
+    },
+    "74202555cc004451bc5df74c71745631.fieldnorm": {
+      "bytes": 7680193,
+      "ctimeNs": 1796932407230073452,
+      "device": 2049,
+      "inode": 8411554,
+      "mtimeNs": 1796932407230073452
+    },
+    "74202555cc004451bc5df74c71745631.idx": {
+      "bytes": 212909476,
+      "ctimeNs": 1796932439613430515,
+      "device": 2049,
+      "inode": 8474844,
+      "mtimeNs": 1796932439613430515
+    },
+    "74202555cc004451bc5df74c71745631.pos": {
+      "bytes": 245314482,
+      "ctimeNs": 1796932440557528386,
+      "device": 2049,
+      "inode": 8478952,
+      "mtimeNs": 1796932440557528386
+    },
+    "74202555cc004451bc5df74c71745631.store": {
+      "bytes": 9368217,
+      "ctimeNs": 1796932441647641394,
+      "device": 2049,
+      "inode": 8473860,
+      "mtimeNs": 1796932441647641394
+    },
+    "74202555cc004451bc5df74c71745631.term": {
+      "bytes": 9173606,
+      "ctimeNs": 1796932439606429789,
+      "device": 2049,
+      "inode": 8474748,
+      "mtimeNs": 1796932439606429789
+    },
+    "81d99870055246d083def7a6bcc97fb1.fast": {
+      "bytes": 55685618,
+      "ctimeNs": 1796932024409387853,
+      "device": 2049,
+      "inode": 8481247,
+      "mtimeNs": 1796932024409387853
+    },
+    "81d99870055246d083def7a6bcc97fb1.fieldnorm": {
+      "bytes": 61440204,
+      "ctimeNs": 1796931821225324515,
+      "device": 2049,
+      "inode": 8481252,
+      "mtimeNs": 1796931821225324515
+    },
+    "81d99870055246d083def7a6bcc97fb1.idx": {
+      "bytes": 1103254549,
+      "ctimeNs": 1796932024530400398,
+      "device": 2049,
+      "inode": 8481260,
+      "mtimeNs": 1796932024530400398
+    },
+    "81d99870055246d083def7a6bcc97fb1.pos": {
+      "bytes": 1112367947,
+      "ctimeNs": 1796932025567507911,
+      "device": 2049,
+      "inode": 8481276,
+      "mtimeNs": 1796932025567507911
+    },
+    "81d99870055246d083def7a6bcc97fb1.store": {
+      "bytes": 76402660,
+      "ctimeNs": 1796932026235577167,
+      "device": 2049,
+      "inode": 8481008,
+      "mtimeNs": 1796932026235577167
+    },
+    "81d99870055246d083def7a6bcc97fb1.term": {
+      "bytes": 33422413,
+      "ctimeNs": 1796932024523399672,
+      "device": 2049,
+      "inode": 8481259,
+      "mtimeNs": 1796932024523399672
+    },
+    "871ed086b8c248e2a20daed89475fd67.fast": {
+      "bytes": 913631,
+      "ctimeNs": 1796932878991979265,
+      "device": 2049,
+      "inode": 8489353,
+      "mtimeNs": 1796932878991979265
+    },
+    "871ed086b8c248e2a20daed89475fd67.fieldnorm": {
+      "bytes": 960192,
+      "ctimeNs": 1796932876218691769,
+      "device": 2049,
+      "inode": 8507554,
+      "mtimeNs": 1796932876218691769
+    },
+    "871ed086b8c248e2a20daed89475fd67.idx": {
+      "bytes": 13787401,
+      "ctimeNs": 1796932879013981546,
+      "device": 2049,
+      "inode": 8507561,
+      "mtimeNs": 1796932879013981546
+    },
+    "871ed086b8c248e2a20daed89475fd67.pos": {
+      "bytes": 12023861,
+      "ctimeNs": 1796932879044984760,
+      "device": 2049,
+      "inode": 8507562,
+      "mtimeNs": 1796932879044984760
+    },
+    "871ed086b8c248e2a20daed89475fd67.store": {
+      "bytes": 1223624,
+      "ctimeNs": 1796932879073987767,
+      "device": 2049,
+      "inode": 8507550,
+      "mtimeNs": 1796932879073987767
+    },
+    "871ed086b8c248e2a20daed89475fd67.term": {
+      "bytes": 2326089,
+      "ctimeNs": 1796932879000980198,
+      "device": 2049,
+      "inode": 8507560,
+      "mtimeNs": 1796932879000980198
+    },
+    "cb1235fcce484847bee87bbd8c0dadda.fast": {
+      "bytes": 6449732,
+      "ctimeNs": 1796932176843190099,
+      "device": 2049,
+      "inode": 8411546,
+      "mtimeNs": 1796932176843190099
+    },
+    "cb1235fcce484847bee87bbd8c0dadda.fieldnorm": {
+      "bytes": 7680193,
+      "ctimeNs": 1796932138170181012,
+      "device": 2049,
+      "inode": 8411547,
+      "mtimeNs": 1796932138170181012
+    },
+    "cb1235fcce484847bee87bbd8c0dadda.idx": {
+      "bytes": 201472438,
+      "ctimeNs": 1796932176865192380,
+      "device": 2049,
+      "inode": 8411550,
+      "mtimeNs": 1796932176865192380
+    },
+    "cb1235fcce484847bee87bbd8c0dadda.pos": {
+      "bytes": 267088400,
+      "ctimeNs": 1796932177322239761,
+      "device": 2049,
+      "inode": 8411553,
+      "mtimeNs": 1796932177322239761
+    },
+    "cb1235fcce484847bee87bbd8c0dadda.store": {
+      "bytes": 9398261,
+      "ctimeNs": 1796932178158326435,
+      "device": 2049,
+      "inode": 8411539,
+      "mtimeNs": 1796932178158326435
+    },
+    "cb1235fcce484847bee87bbd8c0dadda.term": {
+      "bytes": 9709048,
+      "ctimeNs": 1796932176860191862,
+      "device": 2049,
+      "inode": 8411548,
+      "mtimeNs": 1796932176860191862
+    },
+    "f27238fc1684494fa54d4027dfb205c1.fast": {
+      "bytes": 701972,
+      "ctimeNs": 1796932855233516313,
+      "device": 2049,
+      "inode": 8507620,
+      "mtimeNs": 1796932855233516313
+    },
+    "f27238fc1684494fa54d4027dfb205c1.fieldnorm": {
+      "bytes": 960193,
+      "ctimeNs": 1796932851419120889,
+      "device": 2049,
+      "inode": 8507619,
+      "mtimeNs": 1796932851419120889
+    },
+    "f27238fc1684494fa54d4027dfb205c1.idx": {
+      "bytes": 13807785,
+      "ctimeNs": 1796932855261519216,
+      "device": 2049,
+      "inode": 8507623,
+      "mtimeNs": 1796932855261519216
+    },
+    "f27238fc1684494fa54d4027dfb205c1.pos": {
+      "bytes": 11564975,
+      "ctimeNs": 1796932855290522223,
+      "device": 2049,
+      "inode": 8507624,
+      "mtimeNs": 1796932855290522223
+    },
+    "f27238fc1684494fa54d4027dfb205c1.store": {
+      "bytes": 1235245,
+      "ctimeNs": 1796932855314524711,
+      "device": 2049,
+      "inode": 8507616,
+      "mtimeNs": 1796932855314524711
+    },
+    "f27238fc1684494fa54d4027dfb205c1.term": {
+      "bytes": 2232691,
+      "ctimeNs": 1796932855248517868,
+      "device": 2049,
+      "inode": 8507622,
+      "mtimeNs": 1796932855248517868
+    },
+    "meta.json": {
+      "bytes": 4220,
+      "ctimeNs": 1796932934455728987,
+      "device": 2049,
+      "inode": 8507566,
+      "mtimeNs": 1796932934453728780
+    },
+    "zayit-index-metadata.json": {
+      "bytes": 985,
+      "ctimeNs": 1796932980370488800,
+      "device": 2049,
+      "inode": 8481362,
+      "mtimeNs": 1796932980370488800
+    }
+  },
+  "producerReceipt": {
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-schema3-v42/RESULT.json",
+    "sha256": "5c0d96551ed5b962b7edcfeee2795180eb16f9a8cec6e6a9f1ce07c4e23208eb"
+  },
+  "runnerSHA256": "44faa1ec6eaded7664ce8060ca174e9b14723cd441746acca3f00bb259dc75f3",
+  "scope": "Actual corrected original C ABI against complete immutable v42 index and database. Focused changed-normalization/source-mapping, pagination and original filter/phrase controls; prior unrelated suites are not repeated."
+}

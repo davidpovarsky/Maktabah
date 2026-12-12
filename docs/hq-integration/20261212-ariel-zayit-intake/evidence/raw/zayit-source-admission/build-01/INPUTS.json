@@ -1,0 +1,134 @@
+{
+  "compiler": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0\nCopyright (C) 2023 Free Software Foundation, Inc.\nThis is free software; see the source for copying conditions.  There is NO\nwarranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.\n\n",
+  "files": [
+    {
+      "bytes": 1649,
+      "path": "Tests/HQ/search/CurrentZayitFFIQueryConsumer.c",
+      "sha256": "af8e19f26b8a1381b5e686bd4fbec37620deda41438c6fe8942d8fb8409034da"
+    },
+    {
+      "bytes": 38948,
+      "path": "Vendor/ZayitSearchPort/Rust/Cargo.lock",
+      "sha256": "efb295fc7b6cea8189c7ef35c6a51bb51d3284cc5378eb1f709334a85085a234"
+    },
+    {
+      "bytes": 645,
+      "path": "Vendor/ZayitSearchPort/Rust/Cargo.toml",
+      "sha256": "f36ea6c4dffba0f8aed23afd4cba62890e858f1df2a2a3a13807be17baf8eb8b"
+    },
+    {
+      "bytes": 423,
+      "path": "Vendor/ZayitSearchPort/Rust/include/maktabah_zayit_search.h",
+      "sha256": "e2708de44e7f6cb43d656b1fe7824a6febf6729a19e6a0789311930b528acbba"
+    },
+    {
+      "bytes": 76,
+      "path": "Vendor/ZayitSearchPort/Rust/include/module.modulemap",
+      "sha256": "9252228d2eb2c9da13c844c6be454ace057648d096af763d72913c7ce77d06ac"
+    },
+    {
+      "bytes": 21879,
+      "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs",
+      "sha256": "35fce38f110c72d099d49b04ae873b4a61c5c3110fd236a8e039caa8fb618213"
+    },
+    {
+      "bytes": 1142,
+      "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_query.rs",
+      "sha256": "a8bd76bae685a455e4b99bf7e3dbb078e2b1967ee0f6b21e0ab3dddd712c1d41"
+    },
+    {
+      "bytes": 5769,
+      "path": "Vendor/ZayitSearchPort/Rust/src/database_identity.rs",
+      "sha256": "ca82d4c822e23d5b78008a6ee4c4247d75b962cdac84005c747fdd36c7f6dc67"
+    },
+    {
+      "bytes": 5724,
+      "path": "Vendor/ZayitSearchPort/Rust/src/database_identity/tests.rs",
+      "sha256": "559745b819faeec074d83a8782682d3f131524f06f131b4bf4b12726997b095c"
+    },
+    {
+      "bytes": 14705,
+      "path": "Vendor/ZayitSearchPort/Rust/src/engine.rs",
+      "sha256": "c8a029eb3f7fb7e20415e3c91e18db3e455885d898815a59a703251afc86132e"
+    },
+    {
+      "bytes": 2487,
+      "path": "Vendor/ZayitSearchPort/Rust/src/ffi.rs",
+      "sha256": "3de2ce452c58194f4071b5e8eb02ec1736fdf42bf715dbb186ed33168cdd64b9"
+    },
+    {
+      "bytes": 5002,
+      "path": "Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs",
+      "sha256": "81159f73dad199b4f6d88f3458f24b597c0fa32dbc9e84a6bb47857a9ee9e2fb"
+    },
+    {
+      "bytes": 1683,
+      "path": "Vendor/ZayitSearchPort/Rust/src/index_schema.rs",
+      "sha256": "390cf66a71fda8f63433bf21cfab9dbb3f7ad484d3f987ea0a39dfdb9c9d1e8f"
+    },
+    {
+      "bytes": 303,
+      "path": "Vendor/ZayitSearchPort/Rust/src/lib.rs",
+      "sha256": "a8997e04d15320fc053aefb0199587927a149b210223b1d9f1c88d0d83195411"
+    },
+    {
+      "bytes": 5809,
+      "path": "Vendor/ZayitSearchPort/Rust/src/line_decoder.rs",
+      "sha256": "250e3646ba55f75a71f4696e65961ef8c90c80a1811edc04df7d08b8928dc8e6"
+    },
+    {
+      "bytes": 8401,
+      "path": "Vendor/ZayitSearchPort/Rust/src/magic_dictionary_index.rs",
+      "sha256": "ef6b9f78f3cc8585e2a04a57ea84227af6a95c02973b7cf002018fa698bede54"
+    },
+    {
+      "bytes": 1440,
+      "path": "Vendor/ZayitSearchPort/Rust/src/models.rs",
+      "sha256": "ddac2129bfdac1f060cf1893bfc6d99bdc753c9acf2e692512b1ed7ff524bd2c"
+    },
+    {
+      "bytes": 2354,
+      "path": "Vendor/ZayitSearchPort/Rust/src/query_builder.rs",
+      "sha256": "a313626a7c834f0b6f6d8b4bfa2cd1879bae73ce6c282060baf3fdcc0cec9e9d"
+    },
+    {
+      "bytes": 2132,
+      "path": "Vendor/ZayitSearchPort/Rust/src/search_query_parser.rs",
+      "sha256": "16531aa3e98c6d1ff1651e82b04f6cb7b0e81db332da8de5798a1852198c9a8b"
+    },
+    {
+      "bytes": 6100,
+      "path": "Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs",
+      "sha256": "e35de99babc49edb6f042c8e71df3c6992182e0b49b249a4df5f5f2d9fa1afd8"
+    },
+    {
+      "bytes": 20090,
+      "path": "Vendor/ZayitSearchPort/Rust/tests/fixture_index_search.rs",
+      "sha256": "eccd28a2b1795578258813d2e745d31648047a556576de8cae845adaf365d851"
+    },
+    {
+      "bytes": 4898,
+      "path": "Vendor/ZayitSearchPort/Rust/tests/line_decoder_tests.rs",
+      "sha256": "982b2a35b89b04261467bd8d187acd48ae201f037a3a9861d7399bad65fdb06c"
+    },
+    {
+      "bytes": 3028,
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchEngineBridge.swift",
+      "sha256": "47d644af4d52e28aaa51995bbe72245a3a01c9cd4711abdf0738b63261891c1f"
+    },
+    {
+      "bytes": 5361,
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchModels.swift",
+      "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9"
+    },
+    {
+      "bytes": 2318,
+      "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchRepository.swift",
+      "sha256": "3d1906a6310a6cfd6316e471df36a1cfe2a350f4e7791b3d940284741c553e0c"
+    }
+  ],
+  "freeBefore": 10710691840,
+  "head": "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+  "runnerSHA256": "d74741bf7160b6b8ffc9cef778193f153ba4a54d90c3d2816c3df53c05027db6",
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+}

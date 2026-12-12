@@ -1,0 +1,105 @@
+{
+  "binaries": [
+    {
+      "bytes": 56953278,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/libmaktabah_zayit_search.a",
+      "sha256": "fa0bb4bd6abdb271767f68d08865dcc454ff58d6034a376cfb535236b1a447e0"
+    },
+    {
+      "bytes": 10318288,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/zayit-index-builder",
+      "sha256": "e94b14a6aca9be6281bf9b74547266e1aa6ac37a2701cf097aa270b9d6bfde61"
+    },
+    {
+      "bytes": 8694600,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/zayit-query",
+      "sha256": "0a31ec9f5bb56b7133d6f01a19a4e20a1117b4103d4c2ec6e1541a5f91bb838e"
+    },
+    {
+      "bytes": 21198344,
+      "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/current-zayit-ffi-consumer",
+      "sha256": "1d632308e1c6b2a501dec2aacf6d6a931bc04eb839d32412a957f276d5756554"
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "2",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/toolchain/rust-1.100.1-x86_64/bin/cargo",
+        "--color",
+        "never",
+        "test",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-zayit-source/Vendor/ZayitSearchPort/Rust/Cargo.toml",
+        "-j",
+        "1",
+        "--lib",
+        "database_identity::tests",
+        "--",
+        "--test-threads=1"
+      ],
+      "exit": 0,
+      "label": "identity-controls",
+      "seconds": 28.55029873608146,
+      "stderrSHA256": "a31a087cee2bf440f5cc87ab90b1ee55c80d31b6e84a141ed8eb2fb01d52769d",
+      "stdoutSHA256": "a155b9219d0e681b9d69032bb728c826b6af6fb037633c75d39f280d2e5b0b19"
+    },
+    {
+      "argv": [
+        "taskset",
+        "-c",
+        "2",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/toolchain/rust-1.100.1-x86_64/bin/cargo",
+        "--color",
+        "never",
+        "build",
+        "--locked",
+        "--release",
+        "--manifest-path",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-zayit-source/Vendor/ZayitSearchPort/Rust/Cargo.toml",
+        "-j",
+        "1",
+        "--lib",
+        "--bin",
+        "zayit-index-builder",
+        "--bin",
+        "zayit-query"
+      ],
+      "exit": 0,
+      "label": "original-updated-binaries",
+      "seconds": 28.43300384702161,
+      "stderrSHA256": "657d5465aa3bec3e111096576c34de3cd08fe166a43c5e44da990602d1a1a220",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "cc",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-zayit-source/Tests/HQ/search/CurrentZayitFFIQueryConsumer.c",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/libmaktabah_zayit_search.a",
+        "-lpthread",
+        "-ldl",
+        "-lm",
+        "-o",
+        "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-admission/build-01/closed-binaries/current-zayit-ffi-consumer"
+      ],
+      "exit": 0,
+      "label": "original-c-consumer",
+      "seconds": 1.8710538509767503,
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "scope": "Nine original source-identity controls and current original native binaries; no corpus rebuild.",
+  "seconds": 60.08875331503805,
+  "sourceHead": "8b2437c413e204b1bc4251bac9e2299c84102ef8",
+  "sourceInputSHA256": "fc24660436ee936ce11bd9bef793639df20ba901cd112c645ebf127edf38124a",
+  "sourceUnchangedDuringExecution": true,
+  "status": "PASS"
+}

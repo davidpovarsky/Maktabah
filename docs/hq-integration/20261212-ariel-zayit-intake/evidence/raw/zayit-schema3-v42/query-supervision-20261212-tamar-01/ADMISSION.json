@@ -1,0 +1,44 @@
+{
+  "entry": {
+    "diskFree": 1460793344,
+    "load": [
+      3.39697265625,
+      3.00341796875,
+      3.36474609375
+    ],
+    "memAvailable": 2885054464,
+    "supervisorPid": 1793275,
+    "utc": "2026-12-12T18:23:04.567542+00:00"
+  },
+  "identity": {
+    "agent_id": "agent-1455ef1652d541dc8323292dc22bb6d3",
+    "conversation_id": "conv-58f13cb2966d45e2b6ec953a516bda90",
+    "name": "תמר",
+    "run_id": "chat-c4f6da10b60442b1845e8355000ce8c5"
+  },
+  "limits": {
+    "closureSeconds": 15,
+    "cpuAffinity": [
+      2
+    ],
+    "entryMemAvailableBytes": 2684354560,
+    "maxOwnedRSSBytes": 805306368,
+    "maximumNewEvidenceBytes": 16777216,
+    "minimumDiskFreeBytes": 1073741824,
+    "runtimeMemAvailableBytes": 1073741824,
+    "wholeSeconds": 240,
+    "workSeconds": 225
+  },
+  "originalRunner": {
+    "assertionsUnchanged": true,
+    "frameSeconds": 120,
+    "head": "3faf1eaa236deff7c24a3e76a51340c289089171",
+    "path": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-zayit-publication/Tests/HQ/search/run_current_zayit_schema3_queries.py",
+    "processWaitSeconds": 15,
+    "sha256": "44faa1ec6eaded7664ce8060ca174e9b14723cd441746acca3f00bb259dc75f3"
+  },
+  "producerMinimumDiskReserveBytes": 7516192768,
+  "producerRerun": false,
+  "producerReserveAltered": false,
+  "scope": "One previously unexecuted original schema3 full-v42 query. No compile, index rebuild, package, Apple or release."
+}

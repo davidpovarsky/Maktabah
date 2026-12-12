@@ -1,0 +1,712 @@
+{
+  "identity": {
+    "name": "תמר",
+    "conversation_id": "conv-58f13cb2966d45e2b6ec953a516bda90",
+    "agent_id": "agent-1455ef1652d541dc8323292dc22bb6d3",
+    "run_id": "chat-c4f6da10b60442b1845e8355000ce8c5"
+  },
+  "admission": {
+    "utc": "2026-12-12T19:14:35.730090+00:00",
+    "hostname": "development-server",
+    "freeBytes": 2379333632,
+    "head": "3faf1eaa236deff7c24a3e76a51340c289089171",
+    "status": "",
+    "branch": "otz/zayit-source-publication-04cf8e1a",
+    "files": [
+      {
+        "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+        "bytes": 52653,
+        "sha256": "7f166bde31962fb9bba70e98be555dd53722db5a01c0a76af61ffe903ff371cf",
+        "gitBlob": "4a3078cc2061bf25aa110e6e5f59babeca8487d4"
+      },
+      {
+        "path": "Source/ZayitSearch/ZayitSearchSessionController.swift",
+        "bytes": 31895,
+        "sha256": "fbadf97db872d979df9cdaf1e77519c900e4e93e916baf5a7b7945a0adc07ad3",
+        "gitBlob": "bad138411b12711fb0f195f539337358c2856e39"
+      },
+      {
+        "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift",
+        "bytes": 2649,
+        "sha256": "2c0f9d7387d010ba150938cd7c129522c36fce64e7fa68e885edd8b78a075b1f",
+        "gitBlob": "0e999afa7a676f4f292b73a0a38c6d18c4737591"
+      }
+    ],
+    "receiptCandidates": [
+      {
+        "dir": "native-build/zayit-schema3-v42",
+        "files": [
+          {
+            "name": "ACTUAL_RUNNER.py",
+            "bytes": 8549
+          },
+          {
+            "name": "CAPACITY-OWNER-CHECKPOINT-1940.json",
+            "bytes": 2814
+          },
+          {
+            "name": "CHECKPOINT-1920.json",
+            "bytes": 551
+          },
+          {
+            "name": "INPUTS.json",
+            "bytes": 8468
+          },
+          {
+            "name": "PROGRESS.json",
+            "bytes": 200
+          },
+          {
+            "name": "RESULT.json",
+            "bytes": 13940
+          },
+          {
+            "name": "index-build.log",
+            "bytes": 614142
+          }
+        ]
+      },
+      {
+        "dir": "native-build/zayit-schema3-v42/native-query-01",
+        "files": [
+          {
+            "name": "ACTUAL_RUNNER.py",
+            "bytes": 8063
+          },
+          {
+            "name": "FRAMES.json",
+            "bytes": 403427
+          },
+          {
+            "name": "INPUTS.json",
+            "bytes": 15768
+          },
+          {
+            "name": "RESULT.json",
+            "bytes": 17025
+          },
+          {
+            "name": "stderr.log",
+            "bytes": 0
+          }
+        ]
+      },
+      {
+        "dir": "native-build/zayit-schema3-v42/query-supervision-20261212-tamar-01",
+        "files": [
+          {
+            "name": "ADMISSION.json",
+            "bytes": 1429
+          },
+          {
+            "name": "RESOURCE-SAMPLES.json",
+            "bytes": 37524
+          },
+          {
+            "name": "RESULT.json",
+            "bytes": 897
+          },
+          {
+            "name": "START.json",
+            "bytes": 332
+          },
+          {
+            "name": "SUPERVISOR.py",
+            "bytes": 7825
+          },
+          {
+            "name": "stderr.log",
+            "bytes": 0
+          },
+          {
+            "name": "stdout.log",
+            "bytes": 2361
+          }
+        ]
+      },
+      {
+        "dir": "native-build/zayit-source-admission/build-01",
+        "files": [
+          {
+            "name": "ACTUAL_RUNNER.py",
+            "bytes": 3950
+          },
+          {
+            "name": "COMMANDS.json",
+            "bytes": 2418
+          },
+          {
+            "name": "INPUTS.json",
+            "bytes": 5293
+          },
+          {
+            "name": "RESULT.json",
+            "bytes": 4068
+          },
+          {
+            "name": "identity-controls.stderr",
+            "bytes": 435
+          },
+          {
+            "name": "identity-controls.stdout",
+            "bytes": 1006
+          },
+          {
+            "name": "original-c-consumer.stderr",
+            "bytes": 0
+          },
+          {
+            "name": "original-c-consumer.stdout",
+            "bytes": 0
+          },
+          {
+            "name": "original-updated-binaries.stderr",
+            "bytes": 212
+          },
+          {
+            "name": "original-updated-binaries.stdout",
+            "bytes": 0
+          }
+        ]
+      }
+    ]
+  },
+  "all14Comparison": {
+    "utc": "2026-12-12T19:17:06.574358+00:00",
+    "base": "61ef2a4e1e7f235116618cf432e9756ec60ccea4",
+    "donor": "3faf1eaa236deff7c24a3e76a51340c289089171",
+    "verifiedDeltaRows": 14,
+    "allExact": true,
+    "rows": [
+      {
+        "path": "Scripts/package-zayit-search-artifact.py",
+        "bytes": 8561,
+        "sha256": "b17d9bda50893a30a001d33c67994f3aed9b186d573ab3df32c74b80b2d5ec3b",
+        "gitBlob": "36a0796a3bed9c72df6dc86a4b1f6c34a1a996a2",
+        "baseExists": true,
+        "baseSHA256": "651905a3d35d7e2004171f7c2832f72d21112a8b4701375844552aad507167eb",
+        "baseBlob": "50c181a99d88f261de4404f6fab509c220f0cfc2"
+      },
+      {
+        "path": "Source/ZayitSearch/ZayitSearchDistribution.swift",
+        "bytes": 52653,
+        "sha256": "7f166bde31962fb9bba70e98be555dd53722db5a01c0a76af61ffe903ff371cf",
+        "gitBlob": "4a3078cc2061bf25aa110e6e5f59babeca8487d4",
+        "baseExists": true,
+        "baseSHA256": "ae2e27b55b5fbe43d4181e7e857af754d6a9a15613f1c13a64e6df63e6322115",
+        "baseBlob": "c8f372e0f49c5e55a36fda510d43b5aeea41065b"
+      },
+      {
+        "path": "Source/ZayitSearch/ZayitSearchSessionController.swift",
+        "bytes": 31895,
+        "sha256": "fbadf97db872d979df9cdaf1e77519c900e4e93e916baf5a7b7945a0adc07ad3",
+        "gitBlob": "bad138411b12711fb0f195f539337358c2856e39",
+        "baseExists": true,
+        "baseSHA256": "c4f3893b01282c77cfa259f6107de57c9db23bbdeceee96d88d36b36e6665ff3",
+        "baseBlob": "b5c3dc5066dee51ff064ea473aee9b1e73896356"
+      },
+      {
+        "path": "Vendor/ZayitSearchPort/Rust/Cargo.lock",
+        "bytes": 38948,
+        "sha256": "efb295fc7b6cea8189c7ef35c6a51bb51d3284cc5378eb1f709334a85085a234",
+        "gitBlob": "d512e4cdfa064b85ca08e79f8b37cc011d379882",
+        "baseExists": true,
+        "baseSHA256": "c33122307109c6d8db89eeb3043d8bb76eb61c8caa9b89655d334bc037709388",
+        "baseBlob": "91cb30d92ea0f04a3875f7e2fac0f5e47ad904e4"
+      },
+      {
+        "path": "Vendor/ZayitSearchPort/Rust/Cargo.toml",
+        "bytes": 645,
+        "sha256": "f36ea6c4dffba0f8aed23afd4cba62890e858f1df2a2a3a13807be17baf8eb8b",
+        "gitBlob": "757731c7804821fb86f62de7b19c012c8165eb19",
+        "baseExists": true,
+        "baseSHA256": "e0443591c8b1530e3a093e79af0baff23f976dc24329f37c7e59d139e3c98cf0",
+        "baseBlob": "3de04e337f060cecdb8316010be39102d408276e"
+      },
+      {
+        "path": "Vendor/ZayitSearchPort/Rust/src/bin/zayit_index_builder.rs",
+        "bytes": 21879,
+        "sha256": "35fce38f110c72d099d49b04ae873b4a61c5c3110fd236a8e039caa8fb618213",
+        "gitBlob": "1a69414c5f058cbc8090ef839561fc43f086541d",
+        "baseExists": true,
+        "baseSHA256": "2e27346fad31b6920a258c6228b798e5bd7a4ae78fdf303115bb764a070a010c",
+        "baseBlob": "7dbc4b852e17ad3884187590a6985599efd5472e"
+      },
+      {
+        "path": "Vendor/ZayitSearchPort/Rust/src/database_identity.rs",
+        "bytes": 5769,
+        "sha256": "ca82d4c822e23d5b78008a6ee4c4247d75b962cdac84005c747fdd36c7f6dc67",
+        "gitBlob": "f3ce5feb2dee4840c3d8ea761847d578306e1974",
+        "baseExists": false
+      },
+      {
+        "path": "Vendor/ZayitSearchPort/Rust/src/database_identity/tests.rs",
+        "bytes": 5724,
+        "sha256": "559745b819faeec074d83a8782682d3f131524f06f131b4bf4b12726997b095c",
+        "gitBlob": "de96354971791cfe577308b97cd39e91676bcf4c",
+        "baseExists": false
+      },
+      {
+        "path": "Vendor/ZayitSearchPort/Rust/src/engine.rs",
+        "bytes": 14705,
+        "sha256": "c8a029eb3f7fb7e20415e3c91e18db3e455885d898815a59a703251afc86132e",
+        "gitBlob": "22735908baff0836ed2f4589d0c88986b784bd35",
+        "baseExists": true,
+        "baseSHA256": "fcb853cf1de98a5ed9d97abe9aa42c0fe44570d1a1633c23c2cdeec6bce48dee",
+        "baseBlob": "a0f9ac0575e1bf03ceca8f95c748144f35f8695d"
+      },
+      {
+        "path": "Vendor/ZayitSearchPort/Rust/src/hebrew_text_utils.rs",
+        "bytes": 5002,
+        "sha256": "81159f73dad199b4f6d88f3458f24b597c0fa32dbc9e84a6bb47857a9ee9e2fb",
+        "gitBlob": "a3880400a550b8beea2dbdb643914175d364486c",
+        "baseExists": true,
+        "baseSHA256": "39bb3ac2062bfdaad1826331159a29269135f048d3ce7eb445fc4aecdeda8461",
+        "baseBlob": "23b8c633575ad696fea4f8746130cf10502290b2"
+      },
+      {
+        "path": "Vendor/ZayitSearchPort/Rust/src/index_schema.rs",
+        "bytes": 1683,
+        "sha256": "390cf66a71fda8f63433bf21cfab9dbb3f7ad484d3f987ea0a39dfdb9c9d1e8f",
+        "gitBlob": "9caddbe6edcbe31274d0a87560e2260e5c0ce275",
+        "baseExists": true,
+        "baseSHA256": "a9ac1ad4242dc13b535c3249234d8143e4b87f33df1b8ae8888fb5a4d45adee9",
+        "baseBlob": "d13d8dac9359e6c080a882dd342413892b86eb06"
+      },
+      {
+        "path": "Vendor/ZayitSearchPort/Rust/src/lib.rs",
+        "bytes": 303,
+        "sha256": "a8997e04d15320fc053aefb0199587927a149b210223b1d9f1c88d0d83195411",
+        "gitBlob": "58050e13c0a2286ed567ab03fcf019a854cc41cb",
+        "baseExists": true,
+        "baseSHA256": "5d13b205de888ea0e90f85133d93b0c1d2c9935152760aba56411a460c82d8b6",
+        "baseBlob": "664cea24161fa10e968a5e045eb2e8a6f7c1411b"
+      },
+      {
+        "path": "Vendor/ZayitSearchPort/Rust/src/snippet_builder.rs",
+        "bytes": 6100,
+        "sha256": "e35de99babc49edb6f042c8e71df3c6992182e0b49b249a4df5f5f2d9fa1afd8",
+        "gitBlob": "95f99797e305eafa3b8e311b7168da5c6e952207",
+        "baseExists": true,
+        "baseSHA256": "981297025200a0342ae34bc5eb3b7a86549074d9aa7b195f89544139c884f1c4",
+        "baseBlob": "e104bedc9106499a4a4903c62afb541384fe1280"
+      },
+      {
+        "path": "Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift",
+        "bytes": 2649,
+        "sha256": "2c0f9d7387d010ba150938cd7c129522c36fce64e7fa68e885edd8b78a075b1f",
+        "gitBlob": "0e999afa7a676f4f292b73a0a38c6d18c4737591",
+        "baseExists": true,
+        "baseSHA256": "3c132be38be2d18427741b9d0f4d85c0dc7cd87adc2a84a4e6f23817039baa33",
+        "baseBlob": "ffb402b06f85d413a9099476334b94d85ac520dc"
+      }
+    ]
+  },
+  "stageCopyReadback": {
+    "utc": "2026-12-12T19:16:39.470783+00:00",
+    "stage": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-recovery-20261212-tamar-02",
+    "prefix": "/mnt/development/projects/otz-core-reader-study-04cf8e1a/native-build/zayit-source-recovery-20261212-tamar-02/docs/hq-integration/20261212-ariel-zayit-intake",
+    "freeBefore": 2378723328,
+    "freeAfter": 2377986048,
+    "files": [
+      {
+        "source": "search-zayit-publication/Source/ZayitSearch/ZayitSearchDistribution.swift",
+        "destination": "payload/Source/ZayitSearch/ZayitSearchDistribution.swift",
+        "bytes": 52653,
+        "sha256": "7f166bde31962fb9bba70e98be555dd53722db5a01c0a76af61ffe903ff371cf",
+        "gitBlob": "4a3078cc2061bf25aa110e6e5f59babeca8487d4",
+        "readbackSHA256": "7f166bde31962fb9bba70e98be555dd53722db5a01c0a76af61ffe903ff371cf"
+      },
+      {
+        "source": "search-zayit-publication/Source/ZayitSearch/ZayitSearchSessionController.swift",
+        "destination": "payload/Source/ZayitSearch/ZayitSearchSessionController.swift",
+        "bytes": 31895,
+        "sha256": "fbadf97db872d979df9cdaf1e77519c900e4e93e916baf5a7b7945a0adc07ad3",
+        "gitBlob": "bad138411b12711fb0f195f539337358c2856e39",
+        "readbackSHA256": "fbadf97db872d979df9cdaf1e77519c900e4e93e916baf5a7b7945a0adc07ad3"
+      },
+      {
+        "source": "search-zayit-publication/Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift",
+        "destination": "payload/Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift",
+        "bytes": 2649,
+        "sha256": "2c0f9d7387d010ba150938cd7c129522c36fce64e7fa68e885edd8b78a075b1f",
+        "gitBlob": "0e999afa7a676f4f292b73a0a38c6d18c4737591",
+        "readbackSHA256": "2c0f9d7387d010ba150938cd7c129522c36fce64e7fa68e885edd8b78a075b1f"
+      },
+      {
+        "path": "native-build/zayit-schema3-v42/INPUTS.json",
+        "bytes": 8468,
+        "sha256": "b2adf4c2367e604704d0b7af21e650628a014e4d2436f980ca164000de301c14",
+        "gitBlob": "a3dae37cc697472097023d01ef4ceee99f9a2dde",
+        "source": "native-build/zayit-schema3-v42/INPUTS.json",
+        "destination": "evidence/raw/zayit-schema3-v42/INPUTS.json",
+        "readbackSHA256": "b2adf4c2367e604704d0b7af21e650628a014e4d2436f980ca164000de301c14"
+      },
+      {
+        "path": "native-build/zayit-schema3-v42/RESULT.json",
+        "bytes": 13940,
+        "sha256": "5c0d96551ed5b962b7edcfeee2795180eb16f9a8cec6e6a9f1ce07c4e23208eb",
+        "gitBlob": "ebadbce17802e4ea01262d8a997f5def2fe791ac",
+        "source": "native-build/zayit-schema3-v42/RESULT.json",
+        "destination": "evidence/raw/zayit-schema3-v42/RESULT.json",
+        "readbackSHA256": "5c0d96551ed5b962b7edcfeee2795180eb16f9a8cec6e6a9f1ce07c4e23208eb"
+      },
+      {
+        "path": "native-build/zayit-schema3-v42/ACTUAL_RUNNER.py",
+        "bytes": 8549,
+        "sha256": "047999356f7e2aa85d5fc5a0f70789b899630eaf0de2875861459e558edda9e9",
+        "gitBlob": "6692f62035ee45cf6dae8692551a229daf27e805",
+        "source": "native-build/zayit-schema3-v42/ACTUAL_RUNNER.py",
+        "destination": "evidence/raw/zayit-schema3-v42/ACTUAL_RUNNER.py",
+        "readbackSHA256": "047999356f7e2aa85d5fc5a0f70789b899630eaf0de2875861459e558edda9e9"
+      },
+      {
+        "path": "native-build/zayit-schema3-v42/native-query-01/INPUTS.json",
+        "bytes": 15768,
+        "sha256": "355c9a3562b651345aa3d10831c166fce3d7de7d3f6d587d49a8f57fa597aeb1",
+        "gitBlob": "5e5b297953ac0157aab87c0956c68d2fa006aca6",
+        "source": "native-build/zayit-schema3-v42/native-query-01/INPUTS.json",
+        "destination": "evidence/raw/zayit-schema3-v42/native-query-01/INPUTS.json",
+        "readbackSHA256": "355c9a3562b651345aa3d10831c166fce3d7de7d3f6d587d49a8f57fa597aeb1"
+      },
+      {
+        "path": "native-build/zayit-schema3-v42/native-query-01/RESULT.json",
+        "bytes": 17025,
+        "sha256": "72e3c9df55d76738ffe205c2e0a921808830e08a158e6b538218c39d0ff39a26",
+        "gitBlob": "9cf3d8f6a2c9d1cf4db68542f3be52b340bef8b0",
+        "source": "native-build/zayit-schema3-v42/native-query-01/RESULT.json",
+        "destination": "evidence/raw/zayit-schema3-v42/native-query-01/RESULT.json",
+        "readbackSHA256": "72e3c9df55d76738ffe205c2e0a921808830e08a158e6b538218c39d0ff39a26"
+      },
+      {
+        "path": "native-build/zayit-schema3-v42/native-query-01/FRAMES.json",
+        "bytes": 403427,
+        "sha256": "20f25c7c03056206220386f261a1f064720c2c7e6640d0e982805bc9e0292604",
+        "gitBlob": "b0f035509be4c03d732e03e400d710c6ac1ee502",
+        "source": "native-build/zayit-schema3-v42/native-query-01/FRAMES.json",
+        "destination": "evidence/raw/zayit-schema3-v42/native-query-01/FRAMES.json",
+        "readbackSHA256": "20f25c7c03056206220386f261a1f064720c2c7e6640d0e982805bc9e0292604"
+      },
+      {
+        "path": "native-build/zayit-schema3-v42/native-query-01/ACTUAL_RUNNER.py",
+        "bytes": 8063,
+        "sha256": "44faa1ec6eaded7664ce8060ca174e9b14723cd441746acca3f00bb259dc75f3",
+        "gitBlob": "2a584377bc19d6ecdf03da9d10e5e9ec5a4f899c",
+        "source": "native-build/zayit-schema3-v42/native-query-01/ACTUAL_RUNNER.py",
+        "destination": "evidence/raw/zayit-schema3-v42/native-query-01/ACTUAL_RUNNER.py",
+        "readbackSHA256": "44faa1ec6eaded7664ce8060ca174e9b14723cd441746acca3f00bb259dc75f3"
+      },
+      {
+        "path": "native-build/zayit-schema3-v42/native-query-01/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "source": "native-build/zayit-schema3-v42/native-query-01/stderr.log",
+        "destination": "evidence/raw/zayit-schema3-v42/native-query-01/stderr.log",
+        "readbackSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "native-build/zayit-schema3-v42/query-supervision-20261212-tamar-01/RESULT.json",
+        "bytes": 897,
+        "sha256": "5150ce7f0841c207f690b7b2479c090769d37bad18224aacb9c634ef9e66cd02",
+        "gitBlob": "7e745eea95082f89867cdb0d02822ae1003898ad",
+        "source": "native-build/zayit-schema3-v42/query-supervision-20261212-tamar-01/RESULT.json",
+        "destination": "evidence/raw/zayit-schema3-v42/query-supervision-20261212-tamar-01/RESULT.json",
+        "readbackSHA256": "5150ce7f0841c207f690b7b2479c090769d37bad18224aacb9c634ef9e66cd02"
+      },
+      {
+        "path": "native-build/zayit-schema3-v42/query-supervision-20261212-tamar-01/ADMISSION.json",
+        "bytes": 1429,
+        "sha256": "8f17eb212b26aeb5dcba2094b48054dd91e60a6ffb06aa91bc35f29699e9b50c",
+        "gitBlob": "eb3a605105575d314a0a37f8a40e7404466c00fe",
+        "source": "native-build/zayit-schema3-v42/query-supervision-20261212-tamar-01/ADMISSION.json",
+        "destination": "evidence/raw/zayit-schema3-v42/query-supervision-20261212-tamar-01/ADMISSION.json",
+        "readbackSHA256": "8f17eb212b26aeb5dcba2094b48054dd91e60a6ffb06aa91bc35f29699e9b50c"
+      },
+      {
+        "path": "native-build/zayit-schema3-v42/query-supervision-20261212-tamar-01/RESOURCE-SAMPLES.json",
+        "bytes": 37524,
+        "sha256": "4f51ebf6c0bd8393627595fac4a007b79bd8609c9730df87b1639111f361b6f0",
+        "gitBlob": "f12aa498c1ed49507a2807d2922843994aab7c4e",
+        "source": "native-build/zayit-schema3-v42/query-supervision-20261212-tamar-01/RESOURCE-SAMPLES.json",
+        "destination": "evidence/raw/zayit-schema3-v42/query-supervision-20261212-tamar-01/RESOURCE-SAMPLES.json",
+        "readbackSHA256": "4f51ebf6c0bd8393627595fac4a007b79bd8609c9730df87b1639111f361b6f0"
+      },
+      {
+        "path": "native-build/zayit-schema3-v42/query-supervision-20261212-tamar-01/START.json",
+        "bytes": 332,
+        "sha256": "4615cdb7bae770baeb8a3e62846ce5267eb0b43d9f1b32167a446a9a30213eb3",
+        "gitBlob": "b4ce395c3d85344aad46ef8ced839b285972bf35",
+        "source": "native-build/zayit-schema3-v42/query-supervision-20261212-tamar-01/START.json",
+        "destination": "evidence/raw/zayit-schema3-v42/query-supervision-20261212-tamar-01/START.json",
+        "readbackSHA256": "4615cdb7bae770baeb8a3e62846ce5267eb0b43d9f1b32167a446a9a30213eb3"
+      },
+      {
+        "path": "native-build/zayit-schema3-v42/query-supervision-20261212-tamar-01/SUPERVISOR.py",
+        "bytes": 7825,
+        "sha256": "0702f02e6ae983b79c761d0e6eebdd663b5390b80eb1d59721013499eac51b43",
+        "gitBlob": "c826811ebbc6d9923566d1b2dbeb9a91a8c651c8",
+        "source": "native-build/zayit-schema3-v42/query-supervision-20261212-tamar-01/SUPERVISOR.py",
+        "destination": "evidence/raw/zayit-schema3-v42/query-supervision-20261212-tamar-01/SUPERVISOR.py",
+        "readbackSHA256": "0702f02e6ae983b79c761d0e6eebdd663b5390b80eb1d59721013499eac51b43"
+      },
+      {
+        "path": "native-build/zayit-schema3-v42/query-supervision-20261212-tamar-01/stdout.log",
+        "bytes": 2361,
+        "sha256": "cfb100415852acce8db9100b3e3b9563aea3a53cad61a53e9da88a5dfa31ba64",
+        "gitBlob": "5441a7eecfb031973ac109c60c800f189075dce6",
+        "source": "native-build/zayit-schema3-v42/query-supervision-20261212-tamar-01/stdout.log",
+        "destination": "evidence/raw/zayit-schema3-v42/query-supervision-20261212-tamar-01/stdout.log",
+        "readbackSHA256": "cfb100415852acce8db9100b3e3b9563aea3a53cad61a53e9da88a5dfa31ba64"
+      },
+      {
+        "path": "native-build/zayit-schema3-v42/query-supervision-20261212-tamar-01/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "source": "native-build/zayit-schema3-v42/query-supervision-20261212-tamar-01/stderr.log",
+        "destination": "evidence/raw/zayit-schema3-v42/query-supervision-20261212-tamar-01/stderr.log",
+        "readbackSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "search-zayit-publication/Tests/HQ/search/run_current_zayit_schema3_queries.py",
+        "bytes": 8063,
+        "sha256": "44faa1ec6eaded7664ce8060ca174e9b14723cd441746acca3f00bb259dc75f3",
+        "gitBlob": "2a584377bc19d6ecdf03da9d10e5e9ec5a4f899c",
+        "source": "search-zayit-publication/Tests/HQ/search/run_current_zayit_schema3_queries.py",
+        "destination": "evidence/original-source/Tests/HQ/search/run_current_zayit_schema3_queries.py",
+        "readbackSHA256": "44faa1ec6eaded7664ce8060ca174e9b14723cd441746acca3f00bb259dc75f3"
+      },
+      {
+        "source": "search-zayit-publication/Tests/HQ/search/CurrentZayitFFIQueryConsumer.c",
+        "destination": "evidence/original-source/Tests/HQ/search/CurrentZayitFFIQueryConsumer.c",
+        "bytes": 1649,
+        "sha256": "af8e19f26b8a1381b5e686bd4fbec37620deda41438c6fe8942d8fb8409034da",
+        "gitBlob": "3e10f0764f0bf2598dd1a31bd8d1defe57004ed8",
+        "readbackSHA256": "af8e19f26b8a1381b5e686bd4fbec37620deda41438c6fe8942d8fb8409034da"
+      }
+    ],
+    "count": 20,
+    "bytes": 622517,
+    "sourceHead": "3faf1eaa236deff7c24a3e76a51340c289089171",
+    "sourceStatus": ""
+  },
+  "transport": {
+    "verified": 20,
+    "totalPayloadBytes": 622517,
+    "transportBytes": 667048,
+    "transportSHA256": "e967325ad66d9888151b39cbf76c12cf2c3f513ea4aaa5ee7d2eb9abcf2eacec",
+    "allHashesExact": true,
+    "files": [
+      {
+        "path": "payload/Source/ZayitSearch/ZayitSearchDistribution.swift",
+        "bytes": 52653,
+        "sha256": "7f166bde31962fb9bba70e98be555dd53722db5a01c0a76af61ffe903ff371cf",
+        "gitBlob": "4a3078cc2061bf25aa110e6e5f59babeca8487d4"
+      },
+      {
+        "path": "payload/Source/ZayitSearch/ZayitSearchSessionController.swift",
+        "bytes": 31895,
+        "sha256": "fbadf97db872d979df9cdaf1e77519c900e4e93e916baf5a7b7945a0adc07ad3",
+        "gitBlob": "bad138411b12711fb0f195f539337358c2856e39"
+      },
+      {
+        "path": "payload/Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift",
+        "bytes": 2649,
+        "sha256": "2c0f9d7387d010ba150938cd7c129522c36fce64e7fa68e885edd8b78a075b1f",
+        "gitBlob": "0e999afa7a676f4f292b73a0a38c6d18c4737591"
+      },
+      {
+        "path": "evidence/raw/zayit-schema3-v42/INPUTS.json",
+        "bytes": 8468,
+        "sha256": "b2adf4c2367e604704d0b7af21e650628a014e4d2436f980ca164000de301c14",
+        "gitBlob": "a3dae37cc697472097023d01ef4ceee99f9a2dde"
+      },
+      {
+        "path": "evidence/raw/zayit-schema3-v42/RESULT.json",
+        "bytes": 13940,
+        "sha256": "5c0d96551ed5b962b7edcfeee2795180eb16f9a8cec6e6a9f1ce07c4e23208eb",
+        "gitBlob": "ebadbce17802e4ea01262d8a997f5def2fe791ac"
+      },
+      {
+        "path": "evidence/raw/zayit-schema3-v42/ACTUAL_RUNNER.py",
+        "bytes": 8549,
+        "sha256": "047999356f7e2aa85d5fc5a0f70789b899630eaf0de2875861459e558edda9e9",
+        "gitBlob": "6692f62035ee45cf6dae8692551a229daf27e805"
+      },
+      {
+        "path": "evidence/raw/zayit-schema3-v42/native-query-01/INPUTS.json",
+        "bytes": 15768,
+        "sha256": "355c9a3562b651345aa3d10831c166fce3d7de7d3f6d587d49a8f57fa597aeb1",
+        "gitBlob": "5e5b297953ac0157aab87c0956c68d2fa006aca6"
+      },
+      {
+        "path": "evidence/raw/zayit-schema3-v42/native-query-01/RESULT.json",
+        "bytes": 17025,
+        "sha256": "72e3c9df55d76738ffe205c2e0a921808830e08a158e6b538218c39d0ff39a26",
+        "gitBlob": "9cf3d8f6a2c9d1cf4db68542f3be52b340bef8b0"
+      },
+      {
+        "path": "evidence/raw/zayit-schema3-v42/native-query-01/FRAMES.json",
+        "bytes": 403427,
+        "sha256": "20f25c7c03056206220386f261a1f064720c2c7e6640d0e982805bc9e0292604",
+        "gitBlob": "b0f035509be4c03d732e03e400d710c6ac1ee502"
+      },
+      {
+        "path": "evidence/raw/zayit-schema3-v42/native-query-01/ACTUAL_RUNNER.py",
+        "bytes": 8063,
+        "sha256": "44faa1ec6eaded7664ce8060ca174e9b14723cd441746acca3f00bb259dc75f3",
+        "gitBlob": "2a584377bc19d6ecdf03da9d10e5e9ec5a4f899c"
+      },
+      {
+        "path": "evidence/raw/zayit-schema3-v42/native-query-01/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "evidence/raw/zayit-schema3-v42/query-supervision-20261212-tamar-01/RESULT.json",
+        "bytes": 897,
+        "sha256": "5150ce7f0841c207f690b7b2479c090769d37bad18224aacb9c634ef9e66cd02",
+        "gitBlob": "7e745eea95082f89867cdb0d02822ae1003898ad"
+      },
+      {
+        "path": "evidence/raw/zayit-schema3-v42/query-supervision-20261212-tamar-01/ADMISSION.json",
+        "bytes": 1429,
+        "sha256": "8f17eb212b26aeb5dcba2094b48054dd91e60a6ffb06aa91bc35f29699e9b50c",
+        "gitBlob": "eb3a605105575d314a0a37f8a40e7404466c00fe"
+      },
+      {
+        "path": "evidence/raw/zayit-schema3-v42/query-supervision-20261212-tamar-01/RESOURCE-SAMPLES.json",
+        "bytes": 37524,
+        "sha256": "4f51ebf6c0bd8393627595fac4a007b79bd8609c9730df87b1639111f361b6f0",
+        "gitBlob": "f12aa498c1ed49507a2807d2922843994aab7c4e"
+      },
+      {
+        "path": "evidence/raw/zayit-schema3-v42/query-supervision-20261212-tamar-01/START.json",
+        "bytes": 332,
+        "sha256": "4615cdb7bae770baeb8a3e62846ce5267eb0b43d9f1b32167a446a9a30213eb3",
+        "gitBlob": "b4ce395c3d85344aad46ef8ced839b285972bf35"
+      },
+      {
+        "path": "evidence/raw/zayit-schema3-v42/query-supervision-20261212-tamar-01/SUPERVISOR.py",
+        "bytes": 7825,
+        "sha256": "0702f02e6ae983b79c761d0e6eebdd663b5390b80eb1d59721013499eac51b43",
+        "gitBlob": "c826811ebbc6d9923566d1b2dbeb9a91a8c651c8"
+      },
+      {
+        "path": "evidence/raw/zayit-schema3-v42/query-supervision-20261212-tamar-01/stdout.log",
+        "bytes": 2361,
+        "sha256": "cfb100415852acce8db9100b3e3b9563aea3a53cad61a53e9da88a5dfa31ba64",
+        "gitBlob": "5441a7eecfb031973ac109c60c800f189075dce6"
+      },
+      {
+        "path": "evidence/raw/zayit-schema3-v42/query-supervision-20261212-tamar-01/stderr.log",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      {
+        "path": "evidence/original-source/Tests/HQ/search/run_current_zayit_schema3_queries.py",
+        "bytes": 8063,
+        "sha256": "44faa1ec6eaded7664ce8060ca174e9b14723cd441746acca3f00bb259dc75f3",
+        "gitBlob": "2a584377bc19d6ecdf03da9d10e5e9ec5a4f899c"
+      },
+      {
+        "path": "evidence/original-source/Tests/HQ/search/CurrentZayitFFIQueryConsumer.c",
+        "bytes": 1649,
+        "sha256": "af8e19f26b8a1381b5e686bd4fbec37620deda41438c6fe8942d8fb8409034da",
+        "gitBlob": "3e10f0764f0bf2598dd1a31bd8d1defe57004ed8"
+      }
+    ]
+  },
+  "authorities": {
+    "sourceRecoveryOnly": true,
+    "compile": false,
+    "testReplay": false,
+    "indexBuild": false,
+    "package": false,
+    "appleAcceptance": false,
+    "release": false
+  },
+  "storage": {
+    "maxNewStagingBytes": 2097152,
+    "packageReserveUnchangedBytes": 7516192768
+  },
+  "eightOriginalSourceCopies": [
+    {
+      "path": "Tests/HQ/search/ZayitNativeCancellationAcceptance.swift",
+      "destination": "evidence/original-source/Tests/HQ/search/ZayitNativeCancellationAcceptance.swift",
+      "bytes": 6464,
+      "sha256": "9c5a5bebc2003f5fe57e233ad445efbc0ec6a473c3970bd21a3c3cf172b66ff0",
+      "gitBlob": "eac05262f53e4ee9356a3c509f19c114ee9a1537"
+    },
+    {
+      "path": "Tests/HQ/search/ZayitNativeCreateObserver.c",
+      "destination": "evidence/original-source/Tests/HQ/search/ZayitNativeCreateObserver.c",
+      "bytes": 1887,
+      "sha256": "750ab0e675ac90eb66468f7348137a5cdac7b341509a431974a49ff278c0713a",
+      "gitBlob": "e49414c60805a1eb06b7f6e4568b36fc35f93b20"
+    },
+    {
+      "path": "Tests/HQ/search/ZayitNativeIndependentCancellationAcceptance.swift",
+      "destination": "evidence/original-source/Tests/HQ/search/ZayitNativeIndependentCancellationAcceptance.swift",
+      "bytes": 7331,
+      "sha256": "a6172e779802f82cf7ef5c187d1ee0e68f0214a982d460cbc4a5d1bcb71ceb1a",
+      "gitBlob": "872cf153f80ad8088399cde264c878160d15e69a"
+    },
+    {
+      "path": "Tests/HQ/search/run_current_zayit_schema3_full.py",
+      "destination": "evidence/original-source/Tests/HQ/search/run_current_zayit_schema3_full.py",
+      "bytes": 8549,
+      "sha256": "047999356f7e2aa85d5fc5a0f70789b899630eaf0de2875861459e558edda9e9",
+      "gitBlob": "6692f62035ee45cf6dae8692551a229daf27e805"
+    },
+    {
+      "path": "Tests/HQ/search/run_zayit_live_source_changes.py",
+      "destination": "evidence/original-source/Tests/HQ/search/run_zayit_live_source_changes.py",
+      "bytes": 4994,
+      "sha256": "c383e07b049e5cfb2853daf5540805c5971e46b22b275a456619cc3fba91e04f",
+      "gitBlob": "058b4f11a01bdd627b6756de9bfbd0521d03635d"
+    },
+    {
+      "path": "Tests/HQ/search/run_zayit_native_cancellation.py",
+      "destination": "evidence/original-source/Tests/HQ/search/run_zayit_native_cancellation.py",
+      "bytes": 4917,
+      "sha256": "b3ee3c05f072bef010961c1c43982656718c1838b93a2f18ffaa84472aa6bfde",
+      "gitBlob": "5c42912bea13027f6b9e829355ab21f1aff60e7c"
+    },
+    {
+      "path": "Tests/HQ/search/run_zayit_native_independent_cancellation.py",
+      "destination": "evidence/original-source/Tests/HQ/search/run_zayit_native_independent_cancellation.py",
+      "bytes": 4938,
+      "sha256": "7fab013a095d98f5467f85bfdd48ff702224ab631c16220f403b509ecfc7fa46",
+      "gitBlob": "495350e499d1d1af3dabcd15d65680ab4f2e30c9"
+    }
+  ],
+  "mechanicalJoinObservedAt": "2026-12-12T19:22:39.819781+00:00",
+  "mechanicalJoinSummary": {
+    "matched": 25,
+    "total": 25,
+    "allExact": true,
+    "composition": "61ef +14 exact product payloads + original C consumer"
+  },
+  "compiledBuildRawReceipts": [
+    {
+      "source": "native-build/zayit-source-admission/build-01/INPUTS.json",
+      "destination": "evidence/raw/zayit-source-admission/build-01/INPUTS.json",
+      "bytes": 5293,
+      "sha256": "fc24660436ee936ce11bd9bef793639df20ba901cd112c645ebf127edf38124a",
+      "gitBlob": "c975d22aefca068b08a3dd1b003c3ba89f0090d9"
+    },
+    {
+      "source": "native-build/zayit-source-admission/build-01/RESULT.json",
+      "destination": "evidence/raw/zayit-source-admission/build-01/RESULT.json",
+      "bytes": 4068,
+      "sha256": "93ad2057d5ef3b4fc83a2715328bf1c7540d1920062459530da7b249a01e1d27",
+      "gitBlob": "a1a3e81894681d89c885b324fe4502ab7ac872a3"
+    }
+  ],
+  "integrationReady": false,
+  "integrationStatus": "PENDING_EITAN"
+}

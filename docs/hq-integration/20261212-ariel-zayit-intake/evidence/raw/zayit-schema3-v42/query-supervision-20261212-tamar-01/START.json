@@ -1,0 +1,13 @@
+{
+  "command": [
+    "taskset",
+    "-c",
+    "2",
+    "/usr/bin/python3",
+    "/mnt/development/projects/otz-core-reader-study-04cf8e1a/search-zayit-publication/Tests/HQ/search/run_current_zayit_schema3_queries.py"
+  ],
+  "pgid": 1793327,
+  "pid": 1793327,
+  "supervisorPid": 1793275,
+  "utc": "2026-12-12T18:23:05.430764+00:00"
+}
