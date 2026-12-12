@@ -370,8 +370,10 @@ def main():
                           "hid-prepare.log", 360, interrupt_controller=controller):
                 raise RuntimeError("Isolated native HID tool preflight failed; comparison UI NOT_RUN")
             report["idb"] = "PINNED_JOB_LOCAL_HID_COMPARISON_ORIGINAL_XCTEST_CASE_RETAINED"
+        # Local Release validates and prepares three original SDK routes before Xcode runs.
+        build_timeout = 7200 if args.local_release else 4200
         if run_logged(original_build_command(args.local_engine_artifacts),
-                      "build-for-testing-driver.log", 4200, interrupt_controller=controller):
+                      "build-for-testing-driver.log", build_timeout, interrupt_controller=controller):
             raise RuntimeError("Real app/test build failed; UI cases NOT_RUN")
         if report["mode"] == "release":
             # Finish the genuine hosted plug-in/signature before freezing the
