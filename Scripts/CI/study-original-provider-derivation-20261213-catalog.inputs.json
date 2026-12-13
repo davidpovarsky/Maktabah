@@ -1,0 +1,126 @@
+{
+  "derivationSource": "d296e85d9a4f313d2a3b493a6038dbb66137deb8",
+  "historicalSource": "46ff01884809489a7f046f8c2c6ee712da23431b",
+  "kind": "REVIEWED_INDEPENDENT_SOURCE_INPUT_CONTRACT",
+  "nativeUIAcceptance": false,
+  "partialSHA256": "16dd91e196e44a39420978b580c0e375ec14a51acc6966c1ced385aad4f0824d",
+  "predecessor": {
+    "contract": "Scripts/CI/study-original-provider-derivation-20261213-release.inputs.json",
+    "contractDigest": {
+      "bytes": 5001,
+      "sha256": "57329b43f9efff456ebae61f335d8bc0f92923ae0b6dada95c7f3dcad01a8e1c"
+    },
+    "proofRoot": "docs/hq-integration/20261213-release-original-provider-derivation/"
+  },
+  "producerFiles": {
+    "ORIGINAL-CUSTODY.json": {
+      "bytes": 1737,
+      "sha256": "f1c02ccea5b4a5fe7f37c82aff51d6f91a944d8a60508aaa3161f5498a1525f2"
+    },
+    "prepare_original_recipe_review.py": {
+      "bytes": 9407,
+      "sha256": "955bd2dfb58386edac41ce5afdc089c833959cf7b7b3018b4e5634b7a5e01029"
+    },
+    "recipes/source-inputs/extended-final-flat-46ff0188/seal_final_original_provider_pack.py": {
+      "bytes": 12485,
+      "sha256": "a080b0b244d3efb1ad40543a68245fbdfc6fd6bfd3553794805de1ee2d8f09eb"
+    },
+    "recipes/source-inputs/extended-original/derive_original_extended_oracle.py": {
+      "bytes": 17226,
+      "sha256": "d0510c18818e6f2208937b00dac7c132f337979ce1f76851b31f69acb36396e7"
+    },
+    "recipes/source-inputs/extended-original/paired-mode/derive_original_paired_mode_oracle.py": {
+      "bytes": 6539,
+      "sha256": "a21d9366731c2c4dc216a405d476b93466648cd54fc88ddb1e5dee734dcdf873"
+    },
+    "run_original_provider_derivation.py": {
+      "bytes": 14423,
+      "sha256": "dfb56d67588909fb75861142b3cd7f13752e1d4ad0c6c388cf979de8ce99df19"
+    }
+  },
+  "proofs": {
+    "DERIVATION-ADMISSION.json": {
+      "bytes": 1871,
+      "sha256": "c5f440320e767a8bcebbd8b454dbcec2242b2b2952ac9ff02b42c73c04e3ba80"
+    },
+    "DERIVATION-COMMAND.json": {
+      "bytes": 1249,
+      "sha256": "41f42998dd73171ee7ebb0bd6cfbd62425f6c781d65aa3166b967875a1c60bc6"
+    },
+    "DERIVATION-LEASE-CLOSED.json": {
+      "bytes": 374,
+      "sha256": "596eeffe41a12ccf40b5248a5468a1e8b87a35d6eb31a887a0b4009a74c92860"
+    },
+    "DERIVATION-RESULT.json": {
+      "bytes": 35597,
+      "sha256": "42e183cb06f0f90c5f724fe5d75b55b7f8b3866faafc987f5f7cfc9391f6b251"
+    },
+    "ORIGINAL-CUSTODY-RECOVERY.json": {
+      "bytes": 35516,
+      "sha256": "5f6a760f73d0dc78b5267313c09a4af7c0248f71d5a4a839bb5faf6b5a1217c1"
+    },
+    "ORIGINAL-SEALER-AUDIT.json": {
+      "bytes": 8780,
+      "sha256": "fb7b698e301568a623361e908214b0efae279f1997d31436da162c2fd1e3602b"
+    },
+    "RAW-INPUT-APPLICABILITY.json": {
+      "bytes": 54403,
+      "sha256": "059cc43671f26c9c49e02a392473ad5f0ed00178a1cb3d8b44b7c60704d1b74d"
+    },
+    "RECIPE-REVIEW.json": {
+      "bytes": 11834,
+      "sha256": "728a8d7a29f03710b74ab19dc15eb5dbd9cef9aa806ee52df4fd94239739a31f"
+    },
+    "SOURCE-CONTRACT-AUDIT.json": {
+      "bytes": 20801,
+      "sha256": "10fef8af6633fda49b4410c9e5f4cd977084ae1a140aece6dfe005b2281d4a9a"
+    },
+    "STAGE-01-CONTEXT.json": {
+      "bytes": 1667,
+      "sha256": "b8a00361914880173abde81afaaaa5d01e7d8aaddf2903480809272e9c6f83e5"
+    },
+    "STAGE-01-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "STAGE-01-STDOUT.json": {
+      "bytes": 472,
+      "sha256": "9a26713d5d36bcabc2ed5d8df35a99d6f0502eca7382390b283129e984736d48"
+    },
+    "STAGE-02-CONTEXT.json": {
+      "bytes": 1680,
+      "sha256": "bcd5e77d8ca12bdd010304b66958559d2ca25149825d936934fae7e480dd328d"
+    },
+    "STAGE-02-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "STAGE-02-STDOUT.json": {
+      "bytes": 706,
+      "sha256": "7ba5f74dea7670a31d3ce0eb9d27b4a02e05e54553ef00fdfe91b152d7e4a914"
+    },
+    "STAGE-03-CONTEXT.json": {
+      "bytes": 1680,
+      "sha256": "a1cfe1a1d6b9a005c9b734d10548f0866d5a1cefe8ed1c9dc769a36d9ed32cc5"
+    },
+    "STAGE-03-STDERR.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "STAGE-03-STDOUT.json": {
+      "bytes": 2701,
+      "sha256": "e8d9f8a3f8289b6872dcc6134d537ad5d5f46000375ec61c1d7eb8d81d45941d"
+    }
+  },
+  "providerObjects": {
+    "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift": "887c4868b646de768a9e9d7108161db86b3604b9",
+    "Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift": "1f8e48c75023f40642ad087b1082aa836e6437f8",
+    "Source/LibraryBackend": "2701b6cc9eeb26adf4db99833b2a36ccff292718",
+    "Source/Otzaria": "98cedf816d3ca78687ad8cbcfebee3743645c1d1",
+    "Source/Sefaria": "52fbe2bc905ed61755bb46ba29ae86aed51f391a",
+    "Source/SefariaEmbedded": "970dd0423a3fab4eb1ed808ef73546fe08563ea5",
+    "Vendor/SefariaMobile/Upstream": "1e7db4c9ce517c89fbae294c4ce299b9822f2bdc"
+  },
+  "schema": 1,
+  "status": "BOUND_ORIGINAL_INPUT_DERIVATION"
+}
