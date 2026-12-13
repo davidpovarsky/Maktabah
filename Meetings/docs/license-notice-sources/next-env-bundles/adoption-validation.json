@@ -1,0 +1,99 @@
+{
+  "observedAtUTC": "2026-12-13T02:04:26.611296+00:00",
+  "scope": "Retain exact BSD-2-Clause notices for the two observed dependencies in hash-identified Next env bundle.",
+  "commandsObserved": [
+    {
+      "argv": [
+        "python3",
+        "scripts/license-notices.py"
+      ],
+      "exitCode": 0
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/license-notices.py",
+        "--check"
+      ],
+      "exitCode": 0
+    }
+  ],
+  "newAggregateSlicesVerified": [
+    {
+      "sha256": "74b629b24865e1e83c5277ee84590b7937644d6fd959d0c7bdce758676cd2ced",
+      "bytes": 1294,
+      "aggregateBodyOffset": 566542
+    },
+    {
+      "sha256": "3726b9470c3a6b54e1ebcc1d802d37089b5a5fc97273b52b2cee578a4421ec45",
+      "bytes": 1295,
+      "aggregateBodyOffset": 411987
+    }
+  ],
+  "summary": {
+    "npmComponents": 81,
+    "withObservedNoticeText": 71,
+    "primaryLicenseTextRetained": 7,
+    "partialPrimaryNoticeRetained": 2,
+    "metadataOnlyUnresolved": 1,
+    "componentsWithSomeNoticeText": 80,
+    "supplementalNoticeReferences": 20,
+    "artifactReviewComponents": 8,
+    "uniqueNoticeDocuments": 148,
+    "observedNoticeFiles": 213,
+    "usageClasses": {
+      "production-dependency-graph": 68,
+      "development-only": 13
+    },
+    "platformPackages": [
+      "@esbuild/linux-x64@0.28.2",
+      "@img/sharp-libvips-linux-x64@1.3.5",
+      "@img/sharp-libvips-linuxmusl-x64@1.3.5",
+      "@img/sharp-linux-x64@0.35.6",
+      "@img/sharp-linuxmusl-x64@0.35.6",
+      "@napi-rs/canvas-linux-x64-gnu@1.2.1",
+      "@napi-rs/canvas-linux-x64-musl@1.2.1",
+      "@next/swc-linux-x64-gnu@15.5.29",
+      "@next/swc-linux-x64-musl@15.5.29"
+    ],
+    "typeDefinitionPackages": [
+      "@types/dom-mediacapture-record@1.0.22",
+      "@types/node@24.12.4",
+      "@types/prop-types@15.7.15",
+      "@types/react-dom@18.3.7",
+      "@types/react@18.3.28",
+      "@types/sdp-transform@2.15.0",
+      "csstype@3.2.4",
+      "undici-types@7.16.0"
+    ]
+  },
+  "specificNextEnvBundledNoticeReview": "satisfied for the inspected bundle and two exact inputs; no reproducible-build or whole-distribution claim",
+  "clientOnly": "metadata-only-unresolved, unchanged",
+  "publicationGate": {
+    "status": "notice-and-artifact-review-required",
+    "note": "Preserve this aggregate with the applicable distribution. Resolve the retained metadata-only and partial entries for files that actually ship; review the explicit artifactReview items and all applicable bundled notices/source obligations. Primary-package license retention does not establish complete binary provenance or release inclusion. This inventory is not legal approval, license-compatibility approval or proof that every obligation is satisfied."
+  },
+  "files": [
+    {
+      "path": "scripts/license-notices.py",
+      "sha256": "7e8a7a60efad92a79469538b3e8fd74dc68ff04cda399f1528e23c809da31609",
+      "bytes": 26527
+    },
+    {
+      "path": "docs/THIRD_PARTY_NOTICES.txt",
+      "sha256": "f3886a2d08ab2829233e25004065938459215fa1021c19d2ff2cfa6d830dd0f7",
+      "bytes": 850978
+    },
+    {
+      "path": "docs/license-notice-manifest.json",
+      "sha256": "d4f23f66de0e42cb1f49dc66fd5b22a2f19b11c85a01786599706302644e10ca",
+      "bytes": 330217
+    },
+    {
+      "path": "docs/license-notice-sources/supplemental-manifest.json",
+      "sha256": "84ad36dd97ea8e93c5108a0fe4995bf48329d6cd5af118af2c083a6212feb7a7",
+      "bytes": 25353
+    }
+  ],
+  "buildArtifactsModified": false
+}

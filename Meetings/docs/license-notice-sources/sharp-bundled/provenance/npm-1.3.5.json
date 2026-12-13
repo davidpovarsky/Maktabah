@@ -1,0 +1,44 @@
+[
+  {
+    "component": "@img/sharp-libvips-linux-x64@1.3.5",
+    "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linux-x64/1.3.5",
+    "metadataSHA256": "a69c2a79bf903e757278cafdddbb1cc9ce53e1bbb7c63686898d7817cc7e5b13",
+    "name": "@img/sharp-libvips-linux-x64",
+    "version": "1.3.5",
+    "license": "LGPL-3.0-or-later",
+    "repository": {
+      "url": "git+https://github.com/lovell/sharp-libvips.git",
+      "type": "git",
+      "directory": "npm/linux-x64"
+    },
+    "gitHead": "2f980c03e4bdb18da89c4761bfd9828d6b4dd158",
+    "dist": {
+      "integrity": "sha512-3VGDsRGFGVidz6AIeLWYxNlo6yZizVkEr0O3dgex6rsNHtCm6jgIj6bseSfOamn8Nq/Hcw6JZ9TxTT5ASjy+Sg==",
+      "shasum": "eebee7f2026ab7d3e1f5bd7d3b78cdf871fb9542",
+      "tarball": "https://registry.npmjs.org/@img/sharp-libvips-linux-x64/-/sharp-libvips-linux-x64-1.3.5.tgz"
+    },
+    "lockIntegrity": "sha512-3VGDsRGFGVidz6AIeLWYxNlo6yZizVkEr0O3dgex6rsNHtCm6jgIj6bseSfOamn8Nq/Hcw6JZ9TxTT5ASjy+Sg==",
+    "integrityMatchesLock": true
+  },
+  {
+    "component": "@img/sharp-libvips-linuxmusl-x64@1.3.5",
+    "url": "https://registry.npmjs.org/@img%2Fsharp-libvips-linuxmusl-x64/1.3.5",
+    "metadataSHA256": "c0421bfef9376f659c7908337eea3c00326839a138459bf2043caff08b12c1b9",
+    "name": "@img/sharp-libvips-linuxmusl-x64",
+    "version": "1.3.5",
+    "license": "LGPL-3.0-or-later",
+    "repository": {
+      "url": "git+https://github.com/lovell/sharp-libvips.git",
+      "type": "git",
+      "directory": "npm/linuxmusl-x64"
+    },
+    "gitHead": "2f980c03e4bdb18da89c4761bfd9828d6b4dd158",
+    "dist": {
+      "integrity": "sha512-jqKulDPZucLJvnGhItA8h48eIiV8NbN5pPhYfv2KOYAA7JhuKSLIyrkhXcSoOpeTGpp6M9ALEPWR3WSD1lWTFg==",
+      "shasum": "c023b0405f012b439195dafa4a82ec213bb592c9",
+      "tarball": "https://registry.npmjs.org/@img/sharp-libvips-linuxmusl-x64/-/sharp-libvips-linuxmusl-x64-1.3.5.tgz"
+    },
+    "lockIntegrity": "sha512-jqKulDPZucLJvnGhItA8h48eIiV8NbN5pPhYfv2KOYAA7JhuKSLIyrkhXcSoOpeTGpp6M9ALEPWR3WSD1lWTFg==",
+    "integrityMatchesLock": true
+  }
+]

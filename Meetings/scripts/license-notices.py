@@ -10,10 +10,11 @@ import collections
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import platform
 import re
 import subprocess
+from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 STORE = ROOT / "node_modules/.pnpm"
@@ -81,6 +82,113 @@ def add_primary_supplement(packages, texts):
         if record["sourcePath"] in evidence:
             raise ValueError("Duplicate notice evidence path")
         evidence[record["sourcePath"]] = record
+
+    version_collections = {}
+
+    def version_collection(origin):
+        """Check a retained exact-version collection without claiming binary closure.
+
+        The collector retains version-tag URLs as tags. This validator binds their
+        observed bytes to reviewed provenance and installed versions; it does not
+        reinterpret a tag as an immutable commit or a top-level license as a full
+        transitive/source-availability audit.
+        """
+        key = (origin["evidencePath"], origin["packageBindingPath"])
+        if key in version_collections:
+            return version_collections[key]
+        if any(path not in evidence for path in key):
+            raise ValueError("Version collection lacks checksum-verified provenance")
+        collection = json.loads(read_source(evidence[key[0]]))
+        binding = json.loads(read_source(evidence[key[1]]))
+        base = (ROOT / key[0]).parent
+        if (collection.get("schemaVersion") != 1 or
+                collection.get("kind") != "exact-version-original-notice-source-collection" or
+                collection.get("publicDistributionApproved") is not False or
+                collection.get("coverage", {}).get("completeBundledNoticeCoverage") is not False or
+                collection.get("coverage", {}).get("completeCorrespondingSource") is not False):
+            raise ValueError("Version collection scope differs from the reviewed partial evidence")
+
+        def retained_source(item):
+            path = PurePosixPath(item["path"])
+            if path.is_absolute() or ".." in path.parts or "\\" in str(path):
+                raise ValueError("Version collection path escaped its evidence directory")
+            source = base / path
+            if source.is_symlink() or not source.resolve().is_relative_to(base.resolve()):
+                raise ValueError("Version collection source has an unreviewed link")
+            raw = source.read_bytes()
+            if len(raw) != item["bytes"] or sha(raw) != item["sha256"]:
+                raise ValueError("Version collection source bytes changed: " + str(path))
+            return raw
+
+        files = {}
+        inventory_raw = (json.dumps(collection["files"], ensure_ascii=False, sort_keys=True,
+                                    separators=(",", ":")) + "\n").encode("utf-8")
+        if sha(inventory_raw) != collection["fileInventorySHA256"]:
+            raise ValueError("Version collection inventory digest changed")
+        for item in collection["files"]:
+            if item["path"] in files:
+                raise ValueError("Duplicate version collection file")
+            retained_source(item)
+            files[item["path"]] = item
+        build = collection["buildBinding"]
+        if any(binding.get(field) != value for field, value in build.items()):
+            raise ValueError("Version collection package/artifact binding disagrees")
+        artifact = ROOT / build["artifactReceiptPath"]
+        if (artifact.is_symlink() or
+                not artifact.resolve().is_relative_to((ROOT / "docs/evidence/build").resolve()) or
+                sha(artifact.read_bytes()) != build["artifactReceiptSHA256"]):
+            raise ValueError("Version collection artifact receipt changed")
+        artifact_data = json.loads(artifact.read_bytes())
+        if (artifact_data.get("buildID") != build["buildID"] or
+                artifact_data.get("artifactBindingSHA256") != build["artifactBindingSHA256"]):
+            raise ValueError("Version collection build identity changed")
+        artifact_entries = {row["path"]: row for row in artifact_data["roots"]["standalone"]["entries"]}
+        declared = collection["declaredVersions"]
+        bound_packages = set()
+        for package in binding["packages"]:
+            package_key = package["name"] + "@" + package["version"]
+            if package_key in bound_packages or package_key not in packages:
+                raise ValueError("Version collection package missing or duplicated")
+            bound_packages.add(package_key)
+            metadata, versions = None, None
+            for item in package["files"]:
+                retained = retained_source(item)
+                source = (ROOT / item["observedInput"]).resolve()
+                if not source.is_relative_to(STORE.resolve()) or source.read_bytes() != retained:
+                    raise ValueError("Version collection no longer matches installed package metadata")
+                if source.name == "package.json":
+                    metadata = json.loads(retained)
+                elif source.name == "versions.json":
+                    versions = json.loads(retained)
+            if (not metadata or metadata.get("name") != package["name"] or
+                    metadata.get("version") != package["version"] or
+                    metadata.get("license") != "LGPL-3.0-or-later" or versions != declared):
+                raise ValueError("Version collection declared dependency versions changed")
+            for item in package["frozenArtifactFiles"]:
+                if artifact_entries.get(item["path"]) != item:
+                    raise ValueError("Version collection binary metadata lacks its captured artifact binding")
+        expected_packages = {p["name"] + "@" + p["version"] for p in collection["packages"]}
+        if bound_packages != expected_packages:
+            raise ValueError("Version collection package scope differs from provenance")
+        original = {}
+        for item in collection["originalTexts"]:
+            if item["path"] in original or not item["path"].startswith("licenses/"):
+                raise ValueError("Version collection original-text path is duplicate or outside licenses")
+            if (item.get("status") != "retrieved-exact-version-text" or
+                    item["path"] not in files or
+                    any(files[item["path"]][field] != item[field] for field in ("bytes", "sha256"))):
+                raise ValueError("Original text has no matching retained-file observation")
+            url = urlsplit(item["url"])
+            if (url.scheme != "https" or url.username or url.password or
+                    url.hostname not in {"raw.githubusercontent.com", "aomedia.googlesource.com",
+                                         "gitlab.freedesktop.org", "gitlab.gnome.org", "gitlab.com"}):
+                raise ValueError("Version text origin is outside the reviewed primary source hosts")
+            original[item["path"]] = item
+        if set(declared) - {item["component"] for item in original.values()}:
+            raise ValueError("Version collection is missing a declared component's original text")
+        version_collections[key] = (base, original)
+        return version_collections[key]
+
     documents = {}
     for record in supplement["documents"]:
         if record["id"] in documents:
@@ -101,6 +209,47 @@ def add_primary_supplement(packages, texts):
             revision = origin["revision"]
             if not re.fullmatch(r"[a-f0-9]{40}", revision) or not origin["url"].startswith("https://raw.githubusercontent.com/") or ("/" + revision + "/") not in origin["url"]:
                 raise ValueError("Upstream notice is not bound to its recorded commit")
+        elif origin["kind"] == "official-npm-archive-member":
+            evidence_path = origin["evidencePath"]
+            if evidence_path not in evidence:
+                raise ValueError("Npm archive source lacks checksum-verified provenance")
+            provenance = json.loads(read_source(evidence[evidence_path]))
+            matches = [item for item in provenance.get("packages", [])
+                       if item.get("name") == origin["packageName"] and item.get("version") == origin["packageVersion"]]
+            if len(matches) != 1:
+                raise ValueError("Npm archive version is not uniquely bound")
+            package = matches[0]
+            for key in ("registryURL", "tarballURL", "tarballSHA256", "tarballSHA1", "tarballIntegrity", "licenseTarMember"):
+                if origin.get(key) != package.get(key):
+                    raise ValueError("Npm archive provenance differs from the reviewed origin")
+            if (not origin["registryURL"].startswith("https://registry.npmjs.org/") or
+                    not origin["tarballURL"].startswith("https://registry.npmjs.org/") or
+                    not re.fullmatch(r"[a-f0-9]{64}", origin["tarballSHA256"]) or
+                    not re.fullmatch(r"[a-f0-9]{40}", origin["tarballSHA1"]) or
+                    not origin["tarballIntegrity"].startswith("sha512-") or
+                    origin["licenseTarMember"] != "package/LICENSE"):
+                raise ValueError("Npm source is outside the reviewed archive/member form")
+            if (package["licensePath"] != record["sourcePath"] or package["licenseSHA256"] != record["sha256"] or
+                    package["licenseBytes"] != len(data) or package.get("dependencies") != {}):
+                raise ValueError("Npm archive notice bytes or reviewed dependency scope changed")
+            container = provenance["container"]
+            metadata = (ROOT / container["metadataPath"]).resolve()
+            if not metadata.is_relative_to(STORE.resolve()):
+                raise ValueError("Bundled notice container escaped the installed package store")
+            metadata_raw = metadata.read_bytes()
+            installed = json.loads(metadata_raw)
+            if (sha(metadata_raw) != container["metadataSHA256"] or
+                    installed["name"] + "@" + installed["version"] != container["package"] or
+                    installed.get("devDependencies", {}).get(package["name"]) != package["version"] or
+                    sha((metadata.parent / "dist/index.js").read_bytes()) != container["bundleSHA256"]):
+                raise ValueError("Observed bundled implementation no longer matches its reviewed notices")
+        elif origin["kind"] == "version-scoped-primary-collection":
+            base, original = version_collection(origin)
+            item = original.get(origin["originalTextPath"])
+            if (not item or record["sourcePath"] != relative(base / item["path"]) or
+                    any(origin.get(field) != item.get(field) for field in ("component", "version", "url")) or
+                    record["sha256"] != item["sha256"] or len(data) != item["bytes"]):
+                raise ValueError("Version source text differs from its exact reviewed observation")
         elif origin["kind"] == "primary-license-publisher":
             if origin["url"] not in {"https://www.gnu.org/licenses/gpl-3.0.txt", "https://www.gnu.org/licenses/lgpl-3.0.txt"}:
                 raise ValueError("Unreviewed license-publisher source")
@@ -330,7 +479,7 @@ def collect():
     for entry in artifact_review:
         header.append("- " + entry["component"] + " | " + entry["usageClass"])
         header.extend("  " + action for action in entry["remainingGates"])
-    header += ["", "The texts below reproduce exact installed or pinned primary-source bytes. Supplemental origins and their limited roles are explicitly recorded. No missing copyright holder or license grant has been invented.", ""]
+    header += ["", "The texts below reproduce exact installed or checksum-recorded primary-source bytes. Supplemental origins distinguish immutable commit refs, version tags and their limited roles. No missing copyright holder or license grant has been invented.", ""]
     aggregate = ("\n".join(header) + "\n").encode("utf-8")
     documents = []
     for digest, doc in sorted(texts.items()):

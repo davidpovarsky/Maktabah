@@ -1,0 +1,116 @@
+{
+  "fetchedAtUTC": "2026-12-13T02:06:07.630451+00:00",
+  "purpose": "Public exact-version license-source collection only. No install, build, package mutation or release clearance.",
+  "files": [
+    {
+      "component": "aom",
+      "version": "3.15.3",
+      "path": "licenses/aom/LICENSE.txt",
+      "url": "https://aomedia.googlesource.com/aom/+/refs/tags/v3.15.3/LICENSE?format=TEXT",
+      "encoding": "base64",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 1316,
+      "sha256": "4764a286d8b2faeaf42f4418e7d7a28d58fc8fd4d00a3d0a7f44b0a4099de7f2",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "aom",
+      "version": "3.15.3",
+      "path": "licenses/aom/PATENTS.txt",
+      "url": "https://aomedia.googlesource.com/aom/+/refs/tags/v3.15.3/PATENTS?format=TEXT",
+      "encoding": "base64",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 5701,
+      "sha256": "661fb8e504744e95587b556b94a58343448300606a41bea8c7a9b97125696e61",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "archive",
+      "version": "3.8.11",
+      "path": "licenses/archive/COPYING.txt",
+      "url": "https://raw.githubusercontent.com/libarchive/libarchive/v3.8.11/COPYING",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 3089,
+      "sha256": "30e556b3959e3985d66efefec5eaac51d4995053caa1d3cffe6eb916f146f229",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "cairo",
+      "version": "1.18.6",
+      "path": "licenses/cairo/COPYING.txt",
+      "url": "https://gitlab.freedesktop.org/cairo/cairo/-/raw/1.18.6/COPYING",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 1576,
+      "sha256": "67228a9f7c5f9b67c58f556f1be178f62da4d9e2e6285318d8c74d567255abdf",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "cgif",
+      "version": "0.5.4",
+      "path": "licenses/cgif/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/dloebl/cgif/v0.5.4/LICENSE",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 1099,
+      "sha256": "7264dede477abab4ac3fe8236beb8153845c04ccd33b18f281085087e219fc6d",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "exif",
+      "version": "0.6.26",
+      "path": "licenses/exif/COPYING.txt",
+      "url": "https://raw.githubusercontent.com/libexif/libexif/v0.6.26/COPYING",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 26434,
+      "sha256": "36b6d3fa47916943fd5fec313c584784946047ec1337a78b440e5992cb595f89",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "expat",
+      "version": "2.11.0",
+      "path": "licenses/expat/COPYING.txt",
+      "url": "https://raw.githubusercontent.com/libexpat/libexpat/R_2_11_0/expat/COPYING",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 1144,
+      "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "ffi",
+      "version": "3.8.2",
+      "path": "licenses/ffi/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/libffi/libffi/v3.8.2/LICENSE",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 1132,
+      "sha256": "17b64dc60f3b6897a60f971e288b973f655c2edcdf08b25f3c3dd5549857881c",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "fontconfig",
+      "version": "2.18.4",
+      "path": "licenses/fontconfig/COPYING.txt",
+      "url": "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/raw/2.18.4/COPYING",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 8616,
+      "sha256": "51a51aa9823704fd90bccc616cdd17ebabb5b2b3e9cbde886ca02c7002288067",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "freetype",
+      "version": "2.15.0",
+      "path": "licenses/freetype/FTL.txt",
+      "url": "https://raw.githubusercontent.com/freetype/freetype/VER-2-15-0/docs/FTL.TXT",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 6743,
+      "sha256": "5a5ee54c5001bbad1cdc1a57cc3dd4c42199b2da09d39c7ee41fab002d02967f",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "freetype",
+      "version": "2.15.0",
+      "path": "freetype/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/freetype/freetype/VER-2-15-0/docs/LICENSE.TXT",
+      "status": "unretrieved",
+      "reason": "http_404"
+    }
+  ]
+}

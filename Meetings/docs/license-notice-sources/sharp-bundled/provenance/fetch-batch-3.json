@@ -1,0 +1,102 @@
+{
+  "fetchedAtUTC": "2026-12-13T02:06:35.029055+00:00",
+  "purpose": "Public exact-version license-source collection only. No install, build, package mutation or release clearance.",
+  "files": [
+    {
+      "component": "rsvg",
+      "version": "2.63.4",
+      "path": "licenses/rsvg/COPYING.LIB.txt",
+      "url": "https://raw.githubusercontent.com/GNOME/librsvg/2.63.4/COPYING.LIB",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 26530,
+      "sha256": "dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "rsvg",
+      "version": "2.63.4",
+      "path": "rsvg/COPYING.txt",
+      "url": "https://raw.githubusercontent.com/GNOME/librsvg/2.63.4/COPYING",
+      "status": "unretrieved",
+      "reason": "http_404"
+    },
+    {
+      "component": "tiff",
+      "version": "4.7.2",
+      "path": "licenses/tiff/LICENSE.md",
+      "url": "https://gitlab.com/libtiff/libtiff/-/raw/v4.7.2/LICENSE.md",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 2416,
+      "sha256": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "uhdr",
+      "version": "2.0.2",
+      "path": "licenses/uhdr/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/google/libultrahdr/v2.0.2/LICENSE",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 12566,
+      "sha256": "c9247b5cb07866938643cc238292434e6f2af8642e1fce10771c0e4cc7909316",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "vips",
+      "version": "8.18.8",
+      "path": "vips/COPYING.txt",
+      "url": "https://raw.githubusercontent.com/libvips/libvips/v8.18.8/COPYING",
+      "status": "unretrieved",
+      "reason": "http_404"
+    },
+    {
+      "component": "webp",
+      "version": "1.6.0",
+      "path": "licenses/webp/COPYING.txt",
+      "url": "https://raw.githubusercontent.com/webmproject/libwebp/v1.6.0/COPYING",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 1496,
+      "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "webp",
+      "version": "1.6.0",
+      "path": "licenses/webp/PATENTS.txt",
+      "url": "https://raw.githubusercontent.com/webmproject/libwebp/v1.6.0/PATENTS",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 1436,
+      "sha256": "cc3273e0694ea5896145e0677699b53471b03ea43021ddc50e7923fbb9f5023c",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "xml2",
+      "version": "2.15.4",
+      "path": "licenses/xml2/Copyright.txt",
+      "url": "https://raw.githubusercontent.com/GNOME/libxml2/v2.15.4/Copyright",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 1314,
+      "sha256": "5d4873884a890122a4b9b20ad56ac6f7da1d796a5bfcf04a427970ac96217626",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "zlib-ng",
+      "version": "2.3.3",
+      "path": "licenses/zlib-ng/LICENSE.md",
+      "url": "https://raw.githubusercontent.com/zlib-ng/zlib-ng/2.3.3/LICENSE.md",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 867,
+      "sha256": "6c9f0d975b41afaa34d22f55bb8986ce69e5cb7ad327cb2b28820cd425edf5ee",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "cairo",
+      "version": "1.18.6",
+      "path": "licenses/cairo/COPYING-MPL-1.1.txt",
+      "url": "https://gitlab.freedesktop.org/cairo/cairo/-/raw/1.18.6/COPYING-MPL-1.1",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 25755,
+      "sha256": "53692a2ed6c6a2c6ec9b32dd0b820dfae91e0a1fcdf625ca9ed0bdf8705fcc4f",
+      "status": "retrieved-exact-version-text"
+    }
+  ]
+}

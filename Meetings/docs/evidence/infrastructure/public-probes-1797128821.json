@@ -1,0 +1,46 @@
+{
+  "observedAt": "2026-12-13T02:27:01.265424+00:00",
+  "scope": "Read-only public HTTPS readiness at already-known endpoints; no candidate deployment or media/public-join acceptance",
+  "results": [
+    {
+      "url": "https://meetings.itorah.pp.ua/",
+      "method": "GET",
+      "authentication": "none",
+      "tlsValidation": "system-trust-default",
+      "httpStatus": 404,
+      "contentType": null,
+      "bodyBytes": 0,
+      "bodySHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tlsVerified": true,
+      "elapsedMs": 832.5
+    },
+    {
+      "url": "https://api.itorah.pp.ua/meetings/healthz",
+      "method": "GET",
+      "authentication": "none",
+      "tlsValidation": "system-trust-default",
+      "httpStatus": 200,
+      "contentType": "application/json",
+      "bodyBytes": 40,
+      "bodySHA256": "d3311353b79440ebacb37ed6b7bb3c5a61f2b091163192ad1cd6861ff5a63fde",
+      "tlsVerified": true,
+      "safeHealthFields": {
+        "status": "ok",
+        "mode": "private-staging"
+      },
+      "elapsedMs": 666.4
+    },
+    {
+      "url": "https://rtc.itorah.pp.ua/",
+      "method": "GET",
+      "authentication": "none",
+      "tlsValidation": "system-trust-default",
+      "httpStatus": 200,
+      "contentType": "text/plain; charset=utf-8",
+      "bodyBytes": 2,
+      "bodySHA256": "565339bc4d33d72817b583024112eb7f5cdf3e5eef0252d6ec1b9c9a94e12bb3",
+      "tlsVerified": true,
+      "elapsedMs": 826.5
+    }
+  ]
+}

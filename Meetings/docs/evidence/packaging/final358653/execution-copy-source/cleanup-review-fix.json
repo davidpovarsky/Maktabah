@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "preparedAtUTC": "2026-12-13T02:34:29.709223+00:00",
+  "beforeSHA256": "2a43e8378e699c69cb8be3d5f1517a2f4cdc1c228562248b896b8f0b46e40ac6",
+  "afterSHA256": "6a2851f2d63e30c4a8a8e928be00d09c9ef832b079365fbb27ef4e423c898583",
+  "bytes": 28131,
+  "pythonSyntax": "PASS",
+  "peerReviewFinding": "Catch cleanup log-close and port-diagnostic IO errors so strict sealed verify is still attempted; absent diagnostics never pass cleanup. Process identity inspection is inside the same cleanup error boundary.",
+  "thresholdsChanged": false,
+  "runtime": "NOT RUN",
+  "assembly": "NOT RUN",
+  "peerRereview": "PENDING"
+}

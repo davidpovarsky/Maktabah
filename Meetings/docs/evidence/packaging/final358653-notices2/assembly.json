@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "startedAtUTC": "2026-12-13T02:36:26.467833+00:00",
+  "buildID": "MjVIBoNvwi3t5QJLTngEJ",
+  "candidate": "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/.runtime/release-candidates/web-final358653-notices2-20261213",
+  "executionCopy": "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/.runtime/release-executions/web-final358653-notices2-20261213",
+  "frozenInputs": {
+    "deploy/package-candidate.py": "5a2a196ae72381ab116838a8236ec44bae779894c81ba9527ba9592cc1284810",
+    "deploy/accept-candidate.py": "6a2851f2d63e30c4a8a8e928be00d09c9ef832b079365fbb27ef4e423c898583",
+    "scripts/license-notices.py": "43931cffb52ac64a5a0ecc8141674339c6e17597950bcfb4ea2c74952e1aa4b1",
+    "docs/THIRD_PARTY_NOTICES.txt": "075b290e80798c08a98fc898f38b486cc892726b3a1e345bc583d43652143c0c",
+    "docs/license-notice-manifest.json": "7736f5362083df129e51bea9be01e4c7a671576d4f974d72a4bec5ef7a98ab7a",
+    "docs/license-notice-sources/supplemental-manifest.json": "b69463564ab253cdc32f3e14473d74f33c1675b29cc02ea635f235d735f9cde8",
+    "docs/evidence/build/final358653/build-artifact.json": "9c8dce0895e692c7f077e92844bb06776ac6365d87d812091c58819652f9196a",
+    "docs/evidence/packaging/final358653/runtime/result.json": "ee73e628be879863d183e3836929e3a4a4472df758d23d4338e63188d9d66acc",
+    "docs/evidence/packaging/final358653/runtime/post-runtime-diff.json": "5ea48673184ce347d6b3ecf1e4e8592e940f1d0261f5df23784aa00880d92081"
+  },
+  "commands": [
+    {
+      "arguments": [
+        "deploy/package-candidate.py",
+        "assemble",
+        "--expected-build-id",
+        "MjVIBoNvwi3t5QJLTngEJ",
+        "--build-evidence",
+        "docs/evidence/build/final358653",
+        "--candidate",
+        "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/.runtime/release-candidates/web-final358653-notices2-20261213"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"candidate\": \"/mnt/development/projects/itorah-meetings-f3696f61/Meetings/.runtime/release-candidates/web-final358653-notices2-20261213\", \"status\": \"verified-local-candidate-bytes\", \"buildID\": \"MjVIBoNvwi3t5QJLTngEJ\", \"manifestSHA256\": \"76e296d9fc596f75a50ff1526746ff81f97a7aca30657c3287812c56c2af3a1a\", \"payloadInventorySHA256\": \"1484d69c33e28e5de18c8e87a205f7fbde9aa5c0129476559f1897295edef019\", \"counts\": {\"regularFiles\": 2139, \"symlinks\": 26, \"regularFileBytes\": 90783062}, \"runtimeAcceptance\": \"NOT RUN\", \"publicDeploymentApproved\": false}\n",
+      "stderr": "",
+      "parsedOutput": {
+        "candidate": "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/.runtime/release-candidates/web-final358653-notices2-20261213",
+        "status": "verified-local-candidate-bytes",
+        "buildID": "MjVIBoNvwi3t5QJLTngEJ",
+        "manifestSHA256": "76e296d9fc596f75a50ff1526746ff81f97a7aca30657c3287812c56c2af3a1a",
+        "payloadInventorySHA256": "1484d69c33e28e5de18c8e87a205f7fbde9aa5c0129476559f1897295edef019",
+        "counts": {
+          "regularFiles": 2139,
+          "symlinks": 26,
+          "regularFileBytes": 90783062
+        },
+        "runtimeAcceptance": "NOT RUN",
+        "publicDeploymentApproved": false
+      }
+    },
+    {
+      "arguments": [
+        "deploy/package-candidate.py",
+        "verify",
+        "--candidate",
+        "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/.runtime/release-candidates/web-final358653-notices2-20261213"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"status\": \"verified-local-candidate-bytes\", \"buildID\": \"MjVIBoNvwi3t5QJLTngEJ\", \"manifestSHA256\": \"76e296d9fc596f75a50ff1526746ff81f97a7aca30657c3287812c56c2af3a1a\", \"payloadInventorySHA256\": \"1484d69c33e28e5de18c8e87a205f7fbde9aa5c0129476559f1897295edef019\", \"counts\": {\"regularFiles\": 2139, \"symlinks\": 26, \"regularFileBytes\": 90783062}, \"runtimeAcceptance\": \"NOT RUN\", \"publicDeploymentApproved\": false}\n",
+      "stderr": "",
+      "parsedOutput": {
+        "status": "verified-local-candidate-bytes",
+        "buildID": "MjVIBoNvwi3t5QJLTngEJ",
+        "manifestSHA256": "76e296d9fc596f75a50ff1526746ff81f97a7aca30657c3287812c56c2af3a1a",
+        "payloadInventorySHA256": "1484d69c33e28e5de18c8e87a205f7fbde9aa5c0129476559f1897295edef019",
+        "counts": {
+          "regularFiles": 2139,
+          "symlinks": 26,
+          "regularFileBytes": 90783062
+        },
+        "runtimeAcceptance": "NOT RUN",
+        "publicDeploymentApproved": false
+      }
+    }
+  ],
+  "status": "PASS",
+  "publicDeploymentApproved": false,
+  "manifestSHA256": "76e296d9fc596f75a50ff1526746ff81f97a7aca30657c3287812c56c2af3a1a",
+  "candidateResult": {
+    "status": "verified-local-candidate-bytes",
+    "buildID": "MjVIBoNvwi3t5QJLTngEJ",
+    "manifestSHA256": "76e296d9fc596f75a50ff1526746ff81f97a7aca30657c3287812c56c2af3a1a",
+    "payloadInventorySHA256": "1484d69c33e28e5de18c8e87a205f7fbde9aa5c0129476559f1897295edef019",
+    "counts": {
+      "regularFiles": 2139,
+      "symlinks": 26,
+      "regularFileBytes": 90783062
+    },
+    "runtimeAcceptance": "NOT RUN",
+    "publicDeploymentApproved": false
+  },
+  "finishedAtUTC": "2026-12-13T02:36:38.463830+00:00",
+  "durationSeconds": 11.996
+}

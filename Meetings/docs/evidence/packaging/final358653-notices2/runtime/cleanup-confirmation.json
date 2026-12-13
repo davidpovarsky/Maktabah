@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "observedAtUTC": "2026-12-13T02:38:01.239181+00:00",
+  "runtimeReceiptSHA256": "b4a8348322e16e7e8a45590e106792c6ddf731d54448ebf0e3e24a41f19cf87d",
+  "ownedPID": 380099,
+  "pidAbsent": true,
+  "tcpEntries": [
+    {
+      "table": "tcp",
+      "localAddress": "0100007F:10E6",
+      "stateCode": "06",
+      "inode": "0"
+    }
+  ],
+  "noListener": true,
+  "bindProbes": [
+    {
+      "reuseAddress": false,
+      "succeeded": false,
+      "errno": 98
+    },
+    {
+      "reuseAddress": true,
+      "succeeded": true
+    }
+  ],
+  "oldRawEvidenceUnchanged": true,
+  "oldRawEvidenceHashes": {
+    "docs/evidence/packaging/final358653/runtime/result.json": "ee73e628be879863d183e3836929e3a4a4472df758d23d4338e63188d9d66acc",
+    "docs/evidence/packaging/final358653/runtime/post-runtime-diff.json": "5ea48673184ce347d6b3ecf1e4e8592e940f1d0261f5df23784aa00880d92081",
+    "docs/evidence/packaging/final358653/runtime/cleanup-confirmation.json": "06b5a9dbd55e8ad102c280307a2549cb5eaa8c507ce9cf63e3708b41c6192e80"
+  },
+  "runtimeRecordedActualTimeWait": true,
+  "candidateStrictAfterRuntimeStatus": "verified-local-candidate-bytes",
+  "status": "PASS",
+  "noDeleteOrPortTakeover": true
+}

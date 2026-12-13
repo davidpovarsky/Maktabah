@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "checkedAtUTC": "2026-12-13T02:11:39.157443+00:00",
+  "status": "original-text-and-provenance-integrity-verified",
+  "collectionManifestSHA256": "920f52d1a28030b06f7792ae4a0994dd78d1b540bd32b6c04f7b52e09f144965",
+  "fileInventorySHA256": "81bc11461c67f11231e9061c9b354369ef2f02c38550960f644fef8af7372e24",
+  "retainedFileCount": 80,
+  "retainedBytes": 981004,
+  "fetchedOriginalTextCount": 36,
+  "declaredVersionRowsMatched": 28,
+  "bothInstalledReadmeTablesMatchPinnedNotice": true,
+  "recipeGitBlobHashesMatch": true,
+  "noInstallBuildOrBinaryExecution": true,
+  "completeBundledNoticeCoverage": false,
+  "completeCorrespondingSource": false,
+  "publicDistributionApproved": false
+}

@@ -1,0 +1,124 @@
+{
+  "fetchedAtUTC": "2026-12-13T02:06:20.253158+00:00",
+  "purpose": "Public exact-version license-source collection only. No install, build, package mutation or release clearance.",
+  "files": [
+    {
+      "component": "fribidi",
+      "version": "1.0.18",
+      "path": "licenses/fribidi/COPYING.txt",
+      "url": "https://raw.githubusercontent.com/fribidi/fribidi/v1.0.18/COPYING",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 26419,
+      "sha256": "20e50fe7aae3e56378ebf0417d9de904f55a0e61e4df315333e632a4d3555d95",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "glib",
+      "version": "2.91.0",
+      "path": "licenses/glib/COPYING.txt",
+      "url": "https://raw.githubusercontent.com/GNOME/glib/2.91.0/COPYING",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 30,
+      "sha256": "65986a89240f59896ce42a3779bbe5ed486a0bca7df636a8eef030fd2e1a0984",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "harfbuzz",
+      "version": "15.2.0",
+      "path": "licenses/harfbuzz/COPYING.txt",
+      "url": "https://raw.githubusercontent.com/harfbuzz/harfbuzz/15.2.0/COPYING",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 1971,
+      "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "heif",
+      "version": "1.23.7",
+      "path": "licenses/heif/COPYING.txt",
+      "url": "https://raw.githubusercontent.com/strukturag/libheif/v1.23.7/COPYING",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 44366,
+      "sha256": "fa81ce652315b013359d6e8e4744335f31a50c7c192907176d3632f78a3b4596",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "highway",
+      "version": "1.4.0",
+      "path": "licenses/highway/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/google/highway/1.4.0/LICENSE",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 20785,
+      "sha256": "e340270d4f64384569a91d546acb5b094d69ce47f0c015db77abb74dc6f815af",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "imagequant",
+      "version": "2.4.1",
+      "path": "licenses/imagequant/COPYRIGHT.txt",
+      "url": "https://raw.githubusercontent.com/lovell/libimagequant/v2.4.1/COPYRIGHT",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 1851,
+      "sha256": "7391bfbcde4404cefb9849553362c3ab436f929f5cc1abb57071ec045590ee99",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "lcms",
+      "version": "2.20",
+      "path": "lcms/COPYING.txt",
+      "url": "https://raw.githubusercontent.com/mm2/Little-CMS/lcms2.20/COPYING",
+      "status": "unretrieved",
+      "reason": "http_404"
+    },
+    {
+      "component": "mozjpeg",
+      "version": "0826579",
+      "path": "licenses/mozjpeg/LICENSE.md",
+      "url": "https://raw.githubusercontent.com/mozilla/mozjpeg/0826579/LICENSE.md",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 5620,
+      "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "pango",
+      "version": "1.58.2",
+      "path": "licenses/pango/COPYING.txt",
+      "url": "https://raw.githubusercontent.com/GNOME/pango/1.58.2/COPYING",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 25292,
+      "sha256": "d245807f90032872d1438d741ed21e2490e1175dc8aa3afa5ddb6c8e529b58e5",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "pixman",
+      "version": "0.46.4",
+      "path": "licenses/pixman/COPYING.txt",
+      "url": "https://gitlab.freedesktop.org/pixman/pixman/-/raw/pixman-0.46.4/COPYING",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 2087,
+      "sha256": "fac9270f0987b96ff4533fca3548c633e02083cbba4a0172a3b149b2e4019793",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "png",
+      "version": "1.6.59",
+      "path": "licenses/png/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/pnggroup/libpng/v1.6.59/LICENSE",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 5345,
+      "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "proxy-libintl",
+      "version": "0.5",
+      "path": "licenses/proxy-libintl/COPYING.txt",
+      "url": "https://raw.githubusercontent.com/frida/proxy-libintl/0.5/COPYING",
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 25292,
+      "sha256": "d245807f90032872d1438d741ed21e2490e1175dc8aa3afa5ddb6c8e529b58e5",
+      "status": "retrieved-exact-version-text"
+    }
+  ]
+}

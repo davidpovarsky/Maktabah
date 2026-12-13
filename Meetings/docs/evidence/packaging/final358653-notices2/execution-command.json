@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "startedAtUTC": "2026-12-13T02:37:09.767243+00:00",
+  "finishedAtUTC": "2026-12-13T02:37:18.809594+00:00",
+  "durationSeconds": 9.042,
+  "arguments": [
+    "deploy/accept-candidate.py",
+    "--candidate",
+    "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/.runtime/release-candidates/web-final358653-notices2-20261213",
+    "--manifest-sha256",
+    "76e296d9fc596f75a50ff1526746ff81f97a7aca30657c3287812c56c2af3a1a",
+    "--execution-copy",
+    "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/.runtime/release-executions/web-final358653-notices2-20261213",
+    "--port",
+    "4326",
+    "--receipt-directory",
+    "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/docs/evidence/packaging/final358653-notices2/runtime",
+    "--reuse-assets-receipt",
+    "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/docs/evidence/packaging/final358653/runtime/result.json",
+    "--reuse-assets-sha256",
+    "ee73e628be879863d183e3836929e3a4a4472df758d23d4338e63188d9d66acc",
+    "--cache-diff-receipt",
+    "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/docs/evidence/packaging/final358653/runtime/post-runtime-diff.json",
+    "--cache-diff-sha256",
+    "5ea48673184ce347d6b3ecf1e4e8592e940f1d0261f5df23784aa00880d92081"
+  ],
+  "exitCode": 0,
+  "stdout": "{\"status\": \"PASS\", \"receipt\": \"/mnt/development/projects/itorah-meetings-f3696f61/Meetings/docs/evidence/packaging/final358653-notices2/runtime/result.json\", \"receiptSHA256\": \"b4a8348322e16e7e8a45590e106792c6ddf731d54448ebf0e3e24a41f19cf87d\", \"summary\": {\"newHTTPRequests\": 3, \"newPDFWorkerHashVerifications\": 1, \"reusedHTTPResponses\": 42, \"reusedAssetHashVerifications\": 41, \"reusedFontResponses\": 16, \"brokerRequests\": 0, \"roomRequests\": 0, \"mediaRequests\": 0, \"sourceNote\": \"Local HTTP/cache/integrity acceptance only; no new static-asset/browser/UI/device/public-network test claim.\"}, \"cleanup\": {\"processStarted\": true, \"pid\": 380099, \"identityMatchedBeforeStop\": true, \"exitCode\": 0, \"ownedProcessStopped\": true, \"recordedProcessIdentityAbsent\": true, \"portAfterStop\": {\"observedAtUTC\": \"2026-12-13T02:37:16.543871+00:00\", \"tcpEntries\": [{\"table\": \"tcp\", \"localAddress\": \"0100007F:10E6\", \"stateCode\": \"06\", \"state\": \"TIME_WAIT\", \"inode\": \"0\"}], \"listenerPresent\": false, \"normalBind\": {\"succeeded\": false, \"reuseAddress\": false, \"errno\": 98}, \"reuseAddressBind\": {\"succeeded\": true, \"reuseAddress\": true}}, \"status\": \"PASS\", \"interpretation\": \"PASS requires the owned identity absent, no observed listener and a successful reusable bind. Both bind probes and actual TCP states are recorded separately; missing diagnostics cannot pass. TIME_WAIT is reported only if observed.\"}, \"executionIntegrity\": {\"allOriginalEntriesUnchanged\": true, \"exactReviewedSevenCacheEntriesOnly\": true, \"diffPath\": \"/mnt/development/projects/itorah-meetings-f3696f61/Meetings/docs/evidence/packaging/final358653-notices2/runtime/execution-post-runtime-diff.json\", \"diffSHA256\": \"5ea48673184ce347d6b3ecf1e4e8592e940f1d0261f5df23784aa00880d92081\", \"fullExecutionInventorySHA256\": \"f9ee5bfe36270ba9a666902cc0c7da3e6095d1255c73691f23f90e4073080e79\", \"status\": \"PASS\"}, \"sealedIntegrity\": {\"status\": \"verified-local-candidate-bytes\", \"buildID\": \"MjVIBoNvwi3t5QJLTngEJ\", \"manifestSHA256\": \"76e296d9fc596f75a50ff1526746ff81f97a7aca30657c3287812c56c2af3a1a\", \"payloadInventorySHA256\": \"1484d69c33e28e5de18c8e87a205f7fbde9aa5c0129476559f1897295edef019\", \"counts\": {\"regularFiles\": 2139, \"symlinks\": 26, \"regularFileBytes\": 90783062}, \"runtimeAcceptance\": \"NOT RUN\", \"publicDeploymentApproved\": false}}\n",
+  "stderr": "",
+  "publicDeploymentApproved": false
+}

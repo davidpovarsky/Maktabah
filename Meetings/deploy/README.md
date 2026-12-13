@@ -1,6 +1,6 @@
 # iTorah Meetings — scoped staging operations and release handoff
 
-This directory contains **documentation and inert configuration examples**. It does not install a service, change routing, create an account, start a scheduler or authorize a public deployment.
+This directory contains a strict local web-candidate packager, a finite execution-copy acceptance driver, configuration examples and operations guidance. These tools do not install a service, change routing, create an account, start a scheduler or authorize public deployment.
 
 The working system is the existing Maktabah integration, the original iTorahCommunicationKit invitation broker, pristine pinned LiveKit Meet, and separate iTorah packages. `private-staging` is a restricted development mode; it is **not canonical customer identity** and must not be presented as production authorization.
 
@@ -12,16 +12,16 @@ The working system is the existing Maktabah integration, the original iTorahComm
 | Contracts | 99 TypeScript contract/reducer/bridge tests PASS, including shared Swift/TypeScript fixtures. |
 | Media | Normal-mode LiveKit 2/5 participant waves PASS. One coordinated full Chromium 10-participant comparison also PASS, with 90 directed audio and 90 video paths. The earlier failed headless-shell run is retained. All are short loopback generated-media samples. |
 | Native SDK | Full compiled suite: 50 PASS / 4 deliberately skipped RTC fixture tests. After the explicit-self correction, all 14 affected chat tests passed again without warnings. |
-| Native SDK ↔ web | Seven actual browser gates and the matching native XCTest PASS against the private canonical broker and the same SFU; exact local file opened with zero content transfers. This is not full Otzaria or physical-device acceptance. |
-| Web interaction | Source/PDF/image/text, chat, lifecycle and hover/focus evidence retained. The later ShareDialog cancellation/focus and camera-off tile corrections are awaiting their new build and targeted acceptance. |
+| Native SDK ↔ web | Final source46df31d / Mac web yOSIiR_Cr5JoZ-zJ5pMiO: seven browser scenarios and one native XCTest PASS (10.674s); all 26 unchanged compiled native inputs verified. Exact local file opened with zero transfers. No full Otzaria, native SwiftUI rendering or physical-device acceptance. |
+| Web interaction | Source/PDF/image/text, durable chat, lifecycle and historical hover/focus receipts retained. Build358653 passed four focus/cancel/tile scenarios, 12 settled-color states and five selected-source scroll/pointer/tab/follow scenarios. The original 42 PASS / 66 FAIL baseline is preserved; there is no claim of a new 108/108 run. Full Firefox/WebKit room acceptance remains separate. |
 | Canonical identity | Services owner handoff for issuer, account/tenant mapping, consent, invitations and revocation remains open. |
 | RTC revocation | Immediate durable denial of already-issued self-hosted RTC JWTs is not accepted. |
 | Public/native | Internet/TURN, original Otzaria reader integration, physical iPad/iPhone and full release acceptance remain open. |
-| Web packaging | Historical worker HTTP/hash PASS and final339531 artifact inventory are retained. A complete exact-build candidate with static assets and notices is awaiting assembly/runtime acceptance. |
-| Included license obligations | Two sharp/libvips platform packages, bundled next/env attribution and client-only attribution remain explicit review items; copied notices do not close them. |
+| Web packaging | Build358653 candidate manifest76e296d9: assembly, strict verification, separate private execution-copy runtime and cleanup PASS. Three new HTTP requests; prior 42 HTTP / 41 hashes / 16 fonts reused only after exact equality of all 2,448 web entries. Original candidate/cache FAIL remains preserved. |
+| Included license obligations | 182 unique notice bodies retained. Exact bundled next/env attribution is resolved; two sharp/libvips source/transitive/per-file obligations and client-only attribution remain three included open distribution rows. |
 | Native distribution | Existing reader/SDK owners and Eitan/Codex retain build, signing, upload, Apple processing and TestFlight ownership. |
 
-See [the exact 50-test receipt](../tests/server/evidence/integrated-display-name-1797126181.json), [media evidence](../tests/server/media-acceptance-summary.md), [native/browser acceptance](../tests/native-web/evidence/20261213-native-browser/README.md), and [production authorization handoff](../server/PRODUCTION_AUTHORIZATION_GATE.md). Evidence records each exact source hash and build; results are not silently assigned to later source changes.
+See [the exact 50-test receipt](../tests/server/evidence/integrated-display-name-1797126181.json), [media evidence](../tests/server/media-acceptance-summary.md), [native/browser acceptance](../tests/native-web/evidence/20261213-final-ui/README.md), and [production authorization handoff](../server/PRODUCTION_AUTHORIZATION_GATE.md). Evidence records each exact source hash and build; results are not silently assigned to later source changes.
 
 Product gates remain in Asana: [A](https://app.asana.com/0/0/1221442247624761/f), [D](https://app.asana.com/0/0/1221442080223323/f), [F](https://app.asana.com/0/0/1221441994005179/f), [G](https://app.asana.com/0/0/1221441994007748/f). Canonical Services dependency: https://app.asana.com/0/1221005219811737/1221368123156115.
 
@@ -56,66 +56,45 @@ The web process uses:
 
 Use the browser origin that matches the configuration. `localhost` and `127.0.0.1` are different origins; do not silently relax the policy to accommodate a different address.
 
-## 4. Build and package an exact candidate
+## 4. Build binding and web candidate packaging
 
-The current manifest pins pnpm 10.18.2, Next 15.5.29, React 18.3.1, TypeScript 5.9.3, LiveKit client 2.25.0 and PDF.js 6.5.438. Node must meet the manifest's `>=22` requirement. Use the already-approved installed toolchain and record its actual versions. No toolchain installation or upgrade is authorized by these examples.
+Only the coordinated build owner selects dependency or build changes. Reuse accepted tests when their source, inputs and scope match. The build command runs the pristine-upstream verifier. The accepted Linux web artifact is build358653, BUILD_ID `MjVIBoNvwi3t5QJLTngEJ`; its immutable source/artifact receipts are in [final358653](../docs/evidence/build/final358653/). The final native/browser Mac build has its own ID and evidence, not the same compiled artifact.
 
-Only the integration/build owner should run the following in a coordinated candidate checkout, after checking available resources and existing work. These commands were not run as part of writing this runbook:
+Use [package-candidate.py and CANDIDATE.md](CANDIDATE.md) for the exact capture, assemble and verify commands. Capture binds the successful build's three JSON receipts to complete standalone/static/public inventories, including explicit absence of a public directory. Assembly preserves the full traced Next tree and internal relative symlinks, adds the same build's static assets and frozen notices, and refuses changed inputs or an existing destination.
 
-```sh
-pnpm --version
-node --version
-pnpm install --frozen-lockfile
-pnpm verify:upstream
-pnpm build
-```
+The current package is **web-only**. The broker remains a separately owned source/service artifact; the web packager does not package the broker's private configuration, database, content storage or an account system.
 
-The build script itself runs the pristine upstream verifier. Reuse accepted tests when source, inputs and scope are identical. Run only changed or unaccepted gates; relevant commands are `pnpm typecheck`, `pnpm test:contracts` and the backend unittest command in the server README. Do not duplicate native builds or the valid 2/5 media waves merely for packaging.
+The accepted local candidate is:
 
-The observed Next standalone tree is:
+- Manifest SHA-256: `76e296d9fc596f75a50ff1526746ff81f97a7aca30657c3287812c56c2af3a1a`.
+- Payload inventory SHA-256: `1484d69c33e28e5de18c8e87a205f7fbde9aa5c0129476559f1897295edef019`.
+- 2,139 regular files, 26 symbolic links, 90,783,062 regular-file bytes.
+- [Assembly and corrected runtime review](../docs/evidence/packaging/final358653-notices2/REVIEW.md).
 
-- `apps/meetings/.next/standalone/apps/meetings/server.js`
-- `apps/meetings/.next/standalone/node_modules/`
-- `apps/meetings/.next/standalone/node_modules/pdfjs-dist/build/pdf.worker.mjs`
+**Do not launch Next from the checksum-bound candidate.** An observed first run wrote seven legitimate home route-cache entries into its own directory and correctly failed strict post-verification. The failed candidate and raw result remain preserved. The corrected driver copies only the web subtree into a fresh private execution directory with distinct regular-file inodes, verifies every original byte/mode/link, and starts Next there. It verifies the unchanged original candidate again afterward. This is checksum binding, not digital signing or filesystem write-protection.
 
-Next's standalone output needs the application's static assets copied alongside it. Preserve the entire traced standalone tree, including pnpm dependency links. Use a new, owner-selected candidate directory; never overwrite an active release. Example packaging layout:
+The corrected acceptance made exactly three new requests: home twice and the fixed PDF worker once. The earlier 42 HTTP responses, 41 asset-body hashes and 16 font responses are marked REUSED_SCOPED_PASS only after equality of all 2,448 web inventory entries. Original FAIL is not relabeled. Exactly seven reviewed cache additions occurred in the execution copy; no original entry changed or disappeared. The owned process exited. Both normal and reusable bind results and actually observed TCP states are retained.
 
-```sh
-mkdir -m 700 "$MEETINGS_CANDIDATE"
-mkdir -m 700 "$MEETINGS_CANDIDATE/web"
-cp -a apps/meetings/.next/standalone/. "$MEETINGS_CANDIDATE/web/"
-mkdir -p "$MEETINGS_CANDIDATE/web/apps/meetings/.next"
-cp -a apps/meetings/.next/static "$MEETINGS_CANDIDATE/web/apps/meetings/.next/static"
-if test -d apps/meetings/public; then
-  cp -a apps/meetings/public "$MEETINGS_CANDIDATE/web/apps/meetings/public"
-fi
-cp -a server "$MEETINGS_CANDIDATE/server"
-```
+The embedded candidate manifest stays at its original `runtimeAcceptance: NOT RUN`; acceptance is an external, hash-bound receipt. Do not mutate a sealed receipt to insert a later result. Public deployment remains explicitly false.
 
-The operator must first verify that `MEETINGS_CANDIDATE` is a new absolute path within the approved release area. These placeholders are not environment defaults. Do not package `.runtime`, a database, content cache, test certificate or credentials with source/static artifacts. Preserve the lockfiles, license inventory and source/evidence manifest separately in the release receipt.
+### PDF worker
 
-### PDF worker packaging gate
-
-The expected worker for the currently pinned PDF.js is **2,248,830 bytes**, SHA-256:
-
-`43710009ea26bfbcb615524946e46e3aaf8ad927514f5e465e8ff6d18044ffe9`
-
-The web owner verified the rebuilt candidate (build149491, exit0, unchanged source and pristine upstream): normal Next on temporary port4325 and standalone on temporary port4326 both returned HTTP200, `text/javascript`, the exact size and SHA-256 above. Both owned temporary processes were stopped. Local receipt: `apps/meetings/.qa/worker-runtime-result.json`, SHA-256 `4024144f2aa2157e34df8bc01568337ba4db47a2b83ca843f1be4e1789c1a0a4`; integration owns preserving it in the release evidence. This is worker packaging acceptance, not proof of a shared PDF opening in the reader. A new package or changed source needs its relevant runtime check; reuse this receipt only for the same inputs. Fonts are self-hosted package assets emitted into `.next/static`; verify those emitted URLs under the relevant UI gate.
+The accepted fixed route `/pdf-worker` serves 2,248,830 bytes of JavaScript with SHA-256 `43710009ea26bfbcb615524946e46e3aaf8ad927514f5e465e8ff6d18044ffe9`. Its exact response was rechecked in the corrected execution-copy acceptance. Source-reader PDF rendering, search and navigation are separate [content acceptance](../docs/evidence/ui/content-acceptance.json), using a small two-page fixture.
 
 ## 5. Foreground staging launch examples
 
 Do not execute these alongside an already-owned instance. The integration owner coordinates stopping/replacing only their own process after preserving its receipt.
 
-Broker, using its protected existing state directory:
+Broker, from the exact separately accepted source checkout selected by its owner, using its protected existing state directory. MEETINGS_SERVER_SOURCE names that source directory; the web-only candidate has no server directory:
 
 ```sh
-python3 "$MEETINGS_CANDIDATE/server/broker.py"   --db "$MEETINGS_PRIVATE_STATE/meetings.sqlite3"   serve --config "$MEETINGS_PRIVATE_STATE/broker.json"   --storage "$MEETINGS_PRIVATE_STATE/content" --port 4318
+python3 "$MEETINGS_SERVER_SOURCE/server/broker.py"   --db "$MEETINGS_PRIVATE_STATE/meetings.sqlite3"   serve --config "$MEETINGS_PRIVATE_STATE/broker.json"   --storage "$MEETINGS_PRIVATE_STATE/content" --port 4318
 ```
 
-Standalone web, from `$MEETINGS_CANDIDATE/web`:
+Standalone web, only from the separately verified private execution copy:
 
 ```sh
-env NODE_ENV=production HOSTNAME=127.0.0.1 PORT=4317   MEETINGS_BROKER_ORIGIN=http://127.0.0.1:4318   MEETINGS_WEB_ORIGIN=http://127.0.0.1:4317   /usr/local/bin/node apps/meetings/server.js
+env NODE_ENV=production HOSTNAME=127.0.0.1 PORT=4317   MEETINGS_BROKER_ORIGIN=http://127.0.0.1:4318   MEETINGS_WEB_ORIGIN=http://127.0.0.1:4317   /usr/local/bin/node "$MEETINGS_EXECUTION_COPY/web/apps/meetings/server.js"
 ```
 
 The traced server changes its working directory to the app directory itself. The fixed worker lookup must still resolve within the packaged standalone roots.
@@ -159,7 +138,7 @@ Stored blobs are named `<upload-UUID>.part` even after completion. Completion ve
 The broker performs opportunistic cleanup on requests, no more often than once per 60 seconds. This does not promise physical deletion at an exact deadline during an idle period. An authorized operator can run the existing bounded cleanup command:
 
 ```sh
-python3 "$MEETINGS_CANDIDATE/server/broker.py"   --db "$MEETINGS_PRIVATE_STATE/meetings.sqlite3"   cleanup --config "$MEETINGS_PRIVATE_STATE/broker.json"   --storage "$MEETINGS_PRIVATE_STATE/content"
+python3 "$MEETINGS_SERVER_SOURCE/server/broker.py"   --db "$MEETINGS_PRIVATE_STATE/meetings.sqlite3"   cleanup --config "$MEETINGS_PRIVATE_STATE/broker.json"   --storage "$MEETINGS_PRIVATE_STATE/content"
 ```
 
 Cleanup removes expired/cancelled upload files and expired session/invitation state; expired-room content/history is removed and the closed room identity retained. It does not recursively purge unrelated directories. A production scheduled retention mechanism requires a separately owned policy and approval; none is created here.
@@ -209,7 +188,7 @@ The current pristine Meet pin is commit `489508e43b4a8fb6bce1137b48cd029e20d940b
 
 For an update, the integration owner selects an official released candidate in a separate coordinated checkout, reviews changelog/security notices and license changes, and updates the explicit pin/lock/inventory together. Preserve iTorah changes in downstream packages. Run compatibility gates for changed interfaces: build/runtime assets, prejoin/media consent, room/token APIs, chat/study contracts and relevant Swift/native behavior. Retain the previous pin and package for rollback. A genuine upstream fix is managed separately and explicitly.
 
-No Git operation, dependency update or upstream change was performed to create these files.
+The operations guidance does not authorize a Git operation, dependency update or upstream change. The exact source/evidence publications are recorded separately in the engineering handoff.
 
 ## 12. Release receipt
 

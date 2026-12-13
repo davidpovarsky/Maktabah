@@ -1,0 +1,23 @@
+{
+  "generatorSHA256": "1a84377c1e56f828e036e46f1f747cee15e3b2c38cc0be553ad47715f32f96fa",
+  "files": [
+    {
+      "sourcePath": "docs/THIRD_PARTY_NOTICES.txt",
+      "preservedPath": "docs/license-notice-sources/next-env-bundles/before-adoption/THIRD_PARTY_NOTICES.txt",
+      "sha256": "2bba3ce1cc00a1083ea0169b12a02da665779a4e56cc3edf7d72c81a2e22d84f",
+      "bytes": 846426
+    },
+    {
+      "sourcePath": "docs/license-notice-manifest.json",
+      "preservedPath": "docs/license-notice-sources/next-env-bundles/before-adoption/license-notice-manifest.json",
+      "sha256": "adb9632a59ea3ade5278e40c5b2eea949a77162a52e44bd7d192efc290a541e7",
+      "bytes": 324438
+    },
+    {
+      "sourcePath": "docs/license-notice-sources/supplemental-manifest.json",
+      "preservedPath": "docs/license-notice-sources/next-env-bundles/before-adoption/supplemental-manifest.json",
+      "sha256": "674abd3f04c7cdb6bb7825a5128d365c4b3fbf8118ea99351f36247ea64c765f",
+      "bytes": 21711
+    }
+  ]
+}

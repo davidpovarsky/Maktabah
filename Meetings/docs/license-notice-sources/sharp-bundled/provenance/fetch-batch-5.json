@@ -1,0 +1,54 @@
+{
+  "fetchedAtUTC": "2026-12-13T02:08:08.181118+00:00",
+  "purpose": "Public exact-version license-source collection only. No install, build, package mutation or release clearance.",
+  "files": [
+    {
+      "component": "glib",
+      "version": "2.91.0",
+      "category": "upstream-patches",
+      "path": "upstream-patches/glib-without-gregex.patch.txt",
+      "url": "https://gist.github.com/kleisauke/284d685efa00908da99ea6afbaaf39ae/raw/bdad5489a61c217850631571caf57f5db6ea8b2c/glib-without-gregex.patch",
+      "recipeLine": 155,
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 7759,
+      "sha256": "b1f2930a11292e529de137c7eb723850e0cc0969b1a2b0358196389312acd272",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "mozjpeg",
+      "version": "08265790774cd0714832c9e675522acbe5581437",
+      "category": "upstream-patches",
+      "path": "upstream-patches/mozjpeg-f90668e0.patch.txt",
+      "url": "https://github.com/mozilla/mozjpeg/commit/f90668e0e4fb79c81e1f24a0ccc0e2090af761bf.patch",
+      "recipeLine": 209,
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 8103,
+      "sha256": "a65f87cadf3a6052e44d6314c906f6e2891352f82646b8a6f0b8fcf2c1891e7c",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "uhdr",
+      "version": "2.0.2",
+      "category": "upstream-patches",
+      "path": "upstream-patches/uhdr-7ffee24f.patch.txt",
+      "url": "https://github.com/google/libultrahdr/commit/7ffee24f286b40109f73fb32c17d9d8775d6c90b.patch",
+      "recipeLine": 370,
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 6305,
+      "sha256": "03b30a16e5fc48152ef14110e04c01f34ae9cc87c66de0f60e0c5bd7b3a21cf2",
+      "status": "retrieved-exact-version-text"
+    },
+    {
+      "component": "vips",
+      "version": "8.18.8",
+      "category": "upstream-patches",
+      "path": "upstream-patches/libvips-cpp-soversion.patch.txt",
+      "url": "https://gist.githubusercontent.com/lovell/313a6901e9db1bf285f2a1f1180499e4/raw/3988223c7dfa4d22745d9392034b0117abef1446/libvips-cpp-soversion.patch",
+      "recipeLine": 382,
+      "contentType": "text/plain; charset=utf-8",
+      "bytes": 514,
+      "sha256": "256b7d6f8c973bb53b20cff5171c7117d6b35d3aa4e72d22cb906f4fe1e2c890",
+      "status": "retrieved-exact-version-text"
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+[
+  {
+    "component": "proxy-libintl",
+    "version": "0.5",
+    "recipeLine": 131,
+    "recipeTemplate": "https://github.com/frida/proxy-libintl/archive/${VERSION_PROXY_LIBINTL}.tar.gz",
+    "exactVersionSourceURL": "https://github.com/frida/proxy-libintl/archive/0.5.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "zlib-ng",
+    "version": "2.3.3",
+    "recipeLine": 138,
+    "recipeTemplate": "https://github.com/zlib-ng/zlib-ng/archive/${VERSION_ZLIB_NG}.tar.gz",
+    "exactVersionSourceURL": "https://github.com/zlib-ng/zlib-ng/archive/2.3.3.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "ffi",
+    "version": "3.8.2",
+    "recipeLine": 146,
+    "recipeTemplate": "https://github.com/libffi/libffi/releases/download/v${VERSION_FFI}/libffi-${VERSION_FFI}.tar.gz",
+    "exactVersionSourceURL": "https://github.com/libffi/libffi/releases/download/v3.8.2/libffi-3.8.2.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "glib",
+    "version": "2.91.0",
+    "recipeLine": 153,
+    "recipeTemplate": "https://download.gnome.org/sources/glib/$(without_patch $VERSION_GLIB)/glib-${VERSION_GLIB}.tar.xz",
+    "exactVersionSourceURL": "https://download.gnome.org/sources/glib/2.91/glib-2.91.0.tar.xz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "xml2",
+    "version": "2.15.4",
+    "recipeLine": 163,
+    "recipeTemplate": "https://download.gnome.org/sources/libxml2/$(without_patch $VERSION_XML2)/libxml2-${VERSION_XML2}.tar.xz",
+    "exactVersionSourceURL": "https://download.gnome.org/sources/libxml2/2.15/libxml2-2.15.4.tar.xz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "exif",
+    "version": "0.6.26",
+    "recipeLine": 170,
+    "recipeTemplate": "https://github.com/libexif/libexif/releases/download/v${VERSION_EXIF}/libexif-${VERSION_EXIF}.tar.xz",
+    "exactVersionSourceURL": "https://github.com/libexif/libexif/releases/download/v0.6.26/libexif-0.6.26.tar.xz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "lcms",
+    "version": "2.20",
+    "recipeLine": 178,
+    "recipeTemplate": "https://github.com/mm2/Little-CMS/releases/download/lcms${VERSION_LCMS}/lcms2-${VERSION_LCMS}.tar.gz",
+    "exactVersionSourceURL": "https://github.com/mm2/Little-CMS/releases/download/lcms2.20/lcms2-2.20.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "aom",
+    "version": "3.15.3",
+    "recipeLine": 185,
+    "recipeTemplate": "https://storage.googleapis.com/aom-releases/libaom-${VERSION_AOM}.tar.gz",
+    "exactVersionSourceURL": "https://storage.googleapis.com/aom-releases/libaom-3.15.3.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "heif",
+    "version": "1.23.7",
+    "recipeLine": 198,
+    "recipeTemplate": "https://github.com/strukturag/libheif/releases/download/v${VERSION_HEIF}/libheif-${VERSION_HEIF}.tar.gz",
+    "exactVersionSourceURL": "https://github.com/strukturag/libheif/releases/download/v1.23.7/libheif-1.23.7.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "mozjpeg",
+    "version": "0826579",
+    "recipeLine": 206,
+    "recipeTemplate": "https://github.com/mozilla/mozjpeg/archive/${VERSION_MOZJPEG}.tar.gz",
+    "exactVersionSourceURL": "https://github.com/mozilla/mozjpeg/archive/0826579.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "png",
+    "version": "1.6.59",
+    "recipeLine": 218,
+    "recipeTemplate": "https://github.com/pnggroup/libpng/archive/v${VERSION_PNG}.tar.gz",
+    "exactVersionSourceURL": "https://github.com/pnggroup/libpng/archive/v1.6.59.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "imagequant",
+    "version": "2.4.1",
+    "recipeLine": 225,
+    "recipeTemplate": "https://github.com/lovell/libimagequant/archive/v${VERSION_IMAGEQUANT}.tar.gz",
+    "exactVersionSourceURL": "https://github.com/lovell/libimagequant/archive/v2.4.1.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "webp",
+    "version": "1.6.0",
+    "recipeLine": 231,
+    "recipeTemplate": "https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-${VERSION_WEBP}.tar.gz",
+    "exactVersionSourceURL": "https://storage.googleapis.com/downloads.webmproject.org/releases/webp/libwebp-1.6.0.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "tiff",
+    "version": "4.7.2",
+    "recipeLine": 238,
+    "recipeTemplate": "https://gitlab.com/libtiff/libtiff/-/archive/v${VERSION_TIFF}/libtiff-v${VERSION_TIFF}.tar.gz",
+    "exactVersionSourceURL": "https://gitlab.com/libtiff/libtiff/-/archive/v4.7.2/libtiff-v4.7.2.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "highway",
+    "version": "1.4.0",
+    "recipeLine": 249,
+    "recipeTemplate": "https://github.com/google/highway/archive/${VERSION_HIGHWAY}.tar.gz",
+    "exactVersionSourceURL": "https://github.com/google/highway/archive/1.4.0.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "freetype",
+    "version": "2.15.0",
+    "recipeLine": 260,
+    "recipeTemplate": "https://github.com/freetype/freetype/archive/VER-${VERSION_FREETYPE//./-}.tar.gz",
+    "exactVersionSourceURL": "https://github.com/freetype/freetype/archive/VER-2-15-0.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "expat",
+    "version": "2.11.0",
+    "recipeLine": 269,
+    "recipeTemplate": "https://github.com/libexpat/libexpat/releases/download/R_${VERSION_EXPAT//./_}/expat-${VERSION_EXPAT}.tar.xz",
+    "exactVersionSourceURL": "https://github.com/libexpat/libexpat/releases/download/R_2_11_0/expat-2.11.0.tar.xz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "archive",
+    "version": "3.8.11",
+    "recipeLine": 277,
+    "recipeTemplate": "https://github.com/libarchive/libarchive/releases/download/v${VERSION_ARCHIVE}/libarchive-${VERSION_ARCHIVE}.tar.xz",
+    "exactVersionSourceURL": "https://github.com/libarchive/libarchive/releases/download/v3.8.11/libarchive-3.8.11.tar.xz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "fontconfig",
+    "version": "2.18.4",
+    "recipeLine": 286,
+    "recipeTemplate": "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/${VERSION_FONTCONFIG}/fontconfig-${VERSION_FONTCONFIG}.tar.gz",
+    "exactVersionSourceURL": "https://gitlab.freedesktop.org/fontconfig/fontconfig/-/archive/2.18.4/fontconfig-2.18.4.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "harfbuzz",
+    "version": "15.2.0",
+    "recipeLine": 299,
+    "recipeTemplate": "https://github.com/harfbuzz/harfbuzz/archive/${VERSION_HARFBUZZ}.tar.gz",
+    "exactVersionSourceURL": "https://github.com/harfbuzz/harfbuzz/archive/15.2.0.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "pixman",
+    "version": "0.46.4",
+    "recipeLine": 310,
+    "recipeTemplate": "https://cairographics.org/releases/pixman-${VERSION_PIXMAN}.tar.gz",
+    "exactVersionSourceURL": "https://cairographics.org/releases/pixman-0.46.4.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "cairo",
+    "version": "1.18.6",
+    "recipeLine": 318,
+    "recipeTemplate": "https://cairographics.org/releases/cairo-${VERSION_CAIRO}.tar.xz",
+    "exactVersionSourceURL": "https://cairographics.org/releases/cairo-1.18.6.tar.xz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "fribidi",
+    "version": "1.0.18",
+    "recipeLine": 326,
+    "recipeTemplate": "https://github.com/fribidi/fribidi/releases/download/v${VERSION_FRIBIDI}/fribidi-${VERSION_FRIBIDI}.tar.xz",
+    "exactVersionSourceURL": "https://github.com/fribidi/fribidi/releases/download/v1.0.18/fribidi-1.0.18.tar.xz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "pango",
+    "version": "1.58.2",
+    "recipeLine": 333,
+    "recipeTemplate": "https://download.gnome.org/sources/pango/$(without_patch $VERSION_PANGO)/pango-${VERSION_PANGO}.tar.xz",
+    "exactVersionSourceURL": "https://download.gnome.org/sources/pango/1.58/pango-1.58.2.tar.xz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "rsvg",
+    "version": "2.63.4",
+    "recipeLine": 342,
+    "recipeTemplate": "https://download.gnome.org/sources/librsvg/$(without_patch $VERSION_RSVG)/librsvg-${VERSION_RSVG}.tar.xz",
+    "exactVersionSourceURL": "https://download.gnome.org/sources/librsvg/2.63/librsvg-2.63.4.tar.xz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "cgif",
+    "version": "0.5.4",
+    "recipeLine": 360,
+    "recipeTemplate": "https://github.com/dloebl/cgif/archive/v${VERSION_CGIF}.tar.gz",
+    "exactVersionSourceURL": "https://github.com/dloebl/cgif/archive/v0.5.4.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "uhdr",
+    "version": "2.0.2",
+    "recipeLine": 367,
+    "recipeTemplate": "https://github.com/google/libultrahdr/archive/v${VERSION_UHDR}.tar.gz",
+    "exactVersionSourceURL": "https://github.com/google/libultrahdr/archive/v2.0.2.tar.gz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  },
+  {
+    "component": "vips",
+    "version": "8.18.8",
+    "recipeLine": 379,
+    "recipeTemplate": "https://github.com/libvips/libvips/releases/download/v${VERSION_VIPS}/vips-$(without_prerelease $VERSION_VIPS).tar.xz",
+    "exactVersionSourceURL": "https://github.com/libvips/libvips/releases/download/v8.18.8/vips-8.18.8.tar.xz",
+    "downloaded": false,
+    "sourceArchiveContentHash": null
+  }
+]

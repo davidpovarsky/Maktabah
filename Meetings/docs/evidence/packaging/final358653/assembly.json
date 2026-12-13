@@ -1,0 +1,41 @@
+{
+  "startedAtUTC": "2026-12-13T02:08:45.388444+00:00",
+  "finishedAtUTC": "2026-12-13T02:08:58.432644+00:00",
+  "buildID": "MjVIBoNvwi3t5QJLTngEJ",
+  "candidatePath": "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/.runtime/release-candidates/web-final358653-20261213",
+  "status": "PASS",
+  "scope": "Assembly and read-only integrity verification only; runtime acceptance not yet executed.",
+  "steps": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "deploy/package-candidate.py",
+        "assemble",
+        "--expected-build-id",
+        "MjVIBoNvwi3t5QJLTngEJ",
+        "--build-evidence",
+        "docs/evidence/build/final358653",
+        "--candidate",
+        "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/.runtime/release-candidates/web-final358653-20261213"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"candidate\": \"/mnt/development/projects/itorah-meetings-f3696f61/Meetings/.runtime/release-candidates/web-final358653-20261213\", \"status\": \"verified-local-candidate-bytes\", \"buildID\": \"MjVIBoNvwi3t5QJLTngEJ\", \"manifestSHA256\": \"7d6051ead8a0d100b2a8d8f112a875820a0ae1c4caf360480875fcd4de8c5994\", \"payloadInventorySHA256\": \"94cf3e7c21316ce2ade35e706228408aa50aefac5a553f011937d8371468d598\", \"counts\": {\"regularFiles\": 2050, \"symlinks\": 26, \"regularFileBytes\": 87906268}, \"runtimeAcceptance\": \"NOT RUN\", \"publicDeploymentApproved\": false}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "deploy/package-candidate.py",
+        "verify",
+        "--candidate",
+        "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/.runtime/release-candidates/web-final358653-20261213"
+      ],
+      "exitCode": 0,
+      "stdout": "{\"status\": \"verified-local-candidate-bytes\", \"buildID\": \"MjVIBoNvwi3t5QJLTngEJ\", \"manifestSHA256\": \"7d6051ead8a0d100b2a8d8f112a875820a0ae1c4caf360480875fcd4de8c5994\", \"payloadInventorySHA256\": \"94cf3e7c21316ce2ade35e706228408aa50aefac5a553f011937d8371468d598\", \"counts\": {\"regularFiles\": 2050, \"symlinks\": 26, \"regularFileBytes\": 87906268}, \"runtimeAcceptance\": \"NOT RUN\", \"publicDeploymentApproved\": false}\n",
+      "stderr": ""
+    }
+  ],
+  "packagerSHA256": "5a2a196ae72381ab116838a8236ec44bae779894c81ba9527ba9592cc1284810",
+  "buildArtifactReceiptSHA256": "9c8dce0895e692c7f077e92844bb06776ac6365d87d812091c58819652f9196a",
+  "publicDeploymentApproved": false
+}

@@ -1,0 +1,380 @@
+{
+  "schemaVersion": 1,
+  "scope": "Reviewed primary-source supplement for the ten installed npm packages without root notice text.",
+  "inputs": {
+    "package.json": "a7d0210ac2dd4115823180979a1d28a1cc52e1fc31b49a0ff9a18bc46936d166",
+    "pnpm-lock.yaml": "6a5e5abdc3a0246abb4f784b810c2d656e0d700c7ba4d0385e5ea22b73c509db",
+    "docs/dependency-inventory.json": "992b07ca48d25e164be2683b90c417a3c005d319129d9f9e87ab18a3a716a8cc"
+  },
+  "method": "Offline generator verifies exact source bytes, evidence checksums, installed package keys and pinned version-input hashes. Prior network observations use only official npm registry, upstream repositories and the GNU license publisher. Source/version binding is not a claim of reproducible binary builds.",
+  "evidence": [
+    {
+      "sourcePath": "docs/license-notice-sources/npm-version-provenance.json",
+      "sha256": "98ecfae921167c4a70fe47716438a036a25260bb50b4b5e9285c3cd0b015bd68",
+      "bytes": 9797,
+      "role": "Retained primary-source observation; not a substitute for a license grant or complete binary distribution proof."
+    },
+    {
+      "sourcePath": "docs/license-notice-sources/repository-notice-provenance.json",
+      "sha256": "ba49b49f3b53a49115b495d33d8f28782c938d88cf45470dd7f5e3d88f1dc4be",
+      "bytes": 1649,
+      "role": "Retained primary-source observation; not a substitute for a license grant or complete binary distribution proof."
+    },
+    {
+      "sourcePath": "docs/license-notice-sources/ref-provenance.json",
+      "sha256": "132f84ab1ea6f4829e24989056e5dda34fe7b6b9101708e1bdd7c9e54be9d0a8",
+      "bytes": 18394,
+      "role": "Retained primary-source observation; not a substitute for a license grant or complete binary distribution proof."
+    },
+    {
+      "sourcePath": "docs/license-notice-sources/additional-provenance.json",
+      "sha256": "8687d98ed50a8d19ad69e7c364196dd90b67fdf01f6409f2fec8cebb28acc613",
+      "bytes": 4424,
+      "role": "Retained primary-source observation; not a substitute for a license grant or complete binary distribution proof."
+    },
+    {
+      "sourcePath": "docs/license-notice-sources/source-version-bindings.json",
+      "sha256": "83dd3c0c2b772d19081101e11c61ef8fe3e78007a87f98ce50f70d4afccaec2f",
+      "bytes": 3669,
+      "role": "Retained primary-source observation; not a substitute for a license grant or complete binary distribution proof."
+    },
+    {
+      "sourcePath": "docs/license-notice-sources/client-only-provenance.json",
+      "sha256": "c2cfacbd786682140ce6ef67b72c9f444852de5b614e23a27e39b7b5f5106d15",
+      "bytes": 992,
+      "role": "Retained primary-source observation; not a substitute for a license grant or complete binary distribution proof."
+    },
+    {
+      "sourcePath": "docs/license-notice-sources/protobuf-header-provenance.json",
+      "sha256": "ccb68688172317e6a558e01cd82417d095024a95a37570ea13ecd28793665d12",
+      "bytes": 20850,
+      "role": "Retained primary-source observation; not a substitute for a license grant or complete binary distribution proof."
+    }
+  ],
+  "documents": [
+    {
+      "id": "protobuf-license",
+      "sourcePath": "docs/license-notice-sources/protobuf-license.txt",
+      "sha256": "6da19f017fad6716cbc9c938972ebee29957c295b8a4d51060dfb03da51d8502",
+      "bytes": 11357,
+      "role": "Apache-2.0 license terms from the package's npm gitHead; installed Buf and Google notices are retained separately.",
+      "origin": {
+        "kind": "pinned-upstream-repository",
+        "repository": "https://github.com/bufbuild/protobuf-es",
+        "revision": "e31c1b139cf1e7fea2fb914f650af3c28c42ec68",
+        "url": "https://raw.githubusercontent.com/bufbuild/protobuf-es/e31c1b139cf1e7fea2fb914f650af3c28c42ec68/LICENSE"
+      }
+    },
+    {
+      "id": "sharp-packaging-license",
+      "sourcePath": "docs/license-notice-sources/sharp-license.txt",
+      "sha256": "b40930bbcf80744c86c46a12bc9da056641d722716c378f5659b9e555ef833e1",
+      "bytes": 11357,
+      "role": "Apache-2.0 for sharp-libvips packaging scripts only. This is NOT the license of the bundled libvips binary.",
+      "origin": {
+        "kind": "pinned-upstream-repository",
+        "repository": "https://github.com/lovell/sharp-libvips",
+        "revision": "2f980c03e4bdb18da89c4761bfd9828d6b4dd158",
+        "url": "https://raw.githubusercontent.com/lovell/sharp-libvips/2f980c03e4bdb18da89c4761bfd9828d6b4dd158/LICENSE"
+      }
+    },
+    {
+      "id": "sharp-third-party",
+      "sourcePath": "docs/license-notice-sources/sharp-third-party-notices.txt",
+      "sha256": "6f0d5086e3bcbee12bcdacf5878b31d1104002aeecaeb241d3fff466108082fe",
+      "bytes": 4230,
+      "role": "Upstream bundled-library/license table. The table does not contain every library's full copyright notice or corresponding source.",
+      "origin": {
+        "kind": "pinned-upstream-repository",
+        "repository": "https://github.com/lovell/sharp-libvips",
+        "revision": "2f980c03e4bdb18da89c4761bfd9828d6b4dd158",
+        "url": "https://raw.githubusercontent.com/lovell/sharp-libvips/2f980c03e4bdb18da89c4761bfd9828d6b4dd158/THIRD-PARTY-NOTICES.md"
+      }
+    },
+    {
+      "id": "next-license",
+      "sourcePath": "docs/license-notice-sources/next-license.txt",
+      "sha256": "ee765244e2d59f5234d474f62e0766fa0c8b99af967fdd4c0cb8dcb0c76ea224",
+      "bytes": 1079,
+      "role": "Next.js MIT license and Vercel copyright from the verified v15.5.29 commit; bundled third-party obligations remain separate.",
+      "origin": {
+        "kind": "pinned-upstream-repository",
+        "repository": "https://github.com/vercel/next.js",
+        "revision": "17014e9cf7891cc353ebfd8fb4a407f9e4cbbf47",
+        "url": "https://raw.githubusercontent.com/vercel/next.js/17014e9cf7891cc353ebfd8fb4a407f9e4cbbf47/license.md"
+      }
+    },
+    {
+      "id": "esbuild-license",
+      "sourcePath": "docs/license-notice-sources/esbuild-license.txt",
+      "sha256": "b40ec5baec7bb34fa5b1c09521fa3cd52d5fad7adafed74932a2010d3612a681",
+      "bytes": 1069,
+      "role": "esbuild MIT license and copyright from the exact npm gitHead.",
+      "origin": {
+        "kind": "pinned-upstream-repository",
+        "repository": "https://github.com/evanw/esbuild",
+        "revision": "609683d892977362a0f99026cb74b96263d728a9",
+        "url": "https://raw.githubusercontent.com/evanw/esbuild/609683d892977362a0f99026cb74b96263d728a9/LICENSE.md"
+      }
+    },
+    {
+      "id": "esbuild-xxhash",
+      "sourcePath": "docs/license-notice-sources/esbuild-xxhash-license.txt",
+      "sha256": "f566a9f97bacdaf00d9f21dd991e81dc11201c4e016c86b470799429a1c9a79c",
+      "bytes": 1068,
+      "role": "The upstream xxhash MIT notice from the same esbuild revision.",
+      "origin": {
+        "kind": "pinned-upstream-repository",
+        "repository": "https://github.com/evanw/esbuild",
+        "revision": "609683d892977362a0f99026cb74b96263d728a9",
+        "url": "https://raw.githubusercontent.com/evanw/esbuild/609683d892977362a0f99026cb74b96263d728a9/internal/xxhash/LICENSE.txt"
+      }
+    },
+    {
+      "id": "canvas-license",
+      "sourcePath": "docs/license-notice-sources/canvas-license.txt",
+      "sha256": "0b8e3b4f0042f33677406344854c1dcce3a2878eb3a3f6baee58c6f5752655ce",
+      "bytes": 2705,
+      "role": "Canvas root MIT license plus its retained Chromium broken-image-icon BSD notice. Native SBOM components require separate distribution review.",
+      "origin": {
+        "kind": "pinned-upstream-repository",
+        "repository": "https://github.com/Brooooooklyn/canvas",
+        "revision": "040880ce4d72e7353319657d816536878fd478f8",
+        "url": "https://raw.githubusercontent.com/Brooooooklyn/canvas/040880ce4d72e7353319657d816536878fd478f8/LICENSE"
+      }
+    },
+    {
+      "id": "lgpl3-terms",
+      "sourcePath": "docs/license-notice-sources/lgpl3-terms.txt",
+      "sha256": "e3a994d82e644b03a792a930f574002658412f62407f5fee083f2555c5f23118",
+      "bytes": 7652,
+      "role": "GNU LGPL version 3 license terms; copying the terms alone does not satisfy library copyright/source/relinking obligations.",
+      "origin": {
+        "kind": "primary-license-publisher",
+        "url": "https://www.gnu.org/licenses/lgpl-3.0.txt",
+        "licenseVersion": "GNU LGPL version 3"
+      }
+    },
+    {
+      "id": "gpl3-terms",
+      "sourcePath": "docs/license-notice-sources/gpl3-terms.txt",
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "bytes": 35149,
+      "role": "GNU GPL version 3 terms referenced by LGPL version 3; no grant or binary-source completion is inferred.",
+      "origin": {
+        "kind": "primary-license-publisher",
+        "url": "https://www.gnu.org/licenses/gpl-3.0.txt",
+        "licenseVersion": "GNU GPL version 3"
+      }
+    },
+    {
+      "id": "protobuf-buf-notice",
+      "sourcePath": "docs/license-notice-sources/protobuf-buf-notice.txt",
+      "sha256": "2e3d677486a638eba6a11df63192f604b231418005fc84ba652a050539c98e1b",
+      "bytes": 605,
+      "role": "Exact installed Buf copyright/Apache notice prefix; full Apache terms are retained separately.",
+      "origin": {
+        "kind": "installed-source-prefix",
+        "sourcePath": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/message-type.js",
+        "sourceSHA256": "4915b7dc680c25d1f479742e60a8a4890ca0accd0d96f0e5cb1060227e6650dc",
+        "byteOffset": 0
+      }
+    },
+    {
+      "id": "protobuf-google-notice",
+      "sourcePath": "docs/license-notice-sources/protobuf-google-notice.txt",
+      "sha256": "0e952cb110ff6944789fbe47c25b38819a3866c04c7c5cbea8d0c0d8f3a92f0e",
+      "bytes": 1812,
+      "role": "Exact installed Google copyright, BSD-3-Clause terms and generated-code support notice prefix.",
+      "origin": {
+        "kind": "installed-source-prefix",
+        "sourcePath": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/google/varint.js",
+        "sourceSHA256": "603451abb911a4e89c58f0ddbbddce21ed95c8f0a726e26024469b677c5782a7",
+        "byteOffset": 0
+      }
+    }
+  ],
+  "components": [
+    {
+      "component": "@bufbuild/protobuf@1.10.1",
+      "status": "primary-license-text-retained",
+      "documents": [
+        "protobuf-license",
+        "protobuf-buf-notice",
+        "protobuf-google-notice"
+      ],
+      "sourceBinding": "Official npm 1.10.1 dist.integrity matched the lockfile; npm gitHead e31c1b139cf1e7fea2fb914f650af3c28c42ec68 pins the license. Copyright notices are copied from hash-verified installed files.",
+      "evidence": [
+        "docs/license-notice-sources/npm-version-provenance.json",
+        "docs/license-notice-sources/protobuf-header-provenance.json",
+        "docs/license-notice-sources/repository-notice-provenance.json"
+      ],
+      "coverage": "Primary-package notice text only; no blanket third-party, artifact-inclusion or license-compatibility clearance.",
+      "remainingGates": []
+    },
+    {
+      "component": "@esbuild/linux-x64@0.28.2",
+      "status": "primary-license-text-retained",
+      "documents": [
+        "esbuild-license",
+        "esbuild-xxhash"
+      ],
+      "sourceBinding": "Official npm 0.28.2 dist.integrity matched the lockfile and gitHead 609683d892977362a0f99026cb74b96263d728a9 pins both notices.",
+      "evidence": [
+        "docs/license-notice-sources/npm-version-provenance.json",
+        "docs/license-notice-sources/repository-notice-provenance.json"
+      ],
+      "coverage": "Primary-package notice text only; no blanket third-party, artifact-inclusion or license-compatibility clearance.",
+      "remainingGates": [
+        "A development-only dependency is not automatically part of the release. Document exact artifact exclusion, or review any bundled runtime/toolchain notices if distributing the executable."
+      ]
+    },
+    {
+      "component": "@img/sharp-libvips-linux-x64@1.3.5",
+      "status": "partial-primary-notice-retained",
+      "documents": [
+        "sharp-packaging-license",
+        "sharp-third-party",
+        "lgpl3-terms",
+        "gpl3-terms"
+      ],
+      "sourceBinding": "Official npm 1.3.5 dist.integrity matched the lockfile and gitHead 2f980c03e4bdb18da89c4761bfd9828d6b4dd158 pins the packaging LICENSE, README and third-party notice table. The README limits the Apache license to packaging scripts.",
+      "evidence": [
+        "docs/license-notice-sources/npm-version-provenance.json",
+        "docs/license-notice-sources/additional-provenance.json",
+        "docs/license-notice-sources/source-version-bindings.json"
+      ],
+      "coverage": "Primary-package notice text only; no blanket third-party, artifact-inclusion or license-compatibility clearance.",
+      "remainingGates": [
+        "The bundled binary is not covered by the packaging-script Apache license. Retain exact bundled-library copyright notices and license terms for the versions in installed versions.json.",
+        "If shipped, satisfy applicable LGPL/GPL corresponding-source, modification and relinking requirements for the actual distribution, or document artifact exclusion. The upstream notice table and license terms do not prove this is complete."
+      ]
+    },
+    {
+      "component": "@img/sharp-libvips-linuxmusl-x64@1.3.5",
+      "status": "partial-primary-notice-retained",
+      "documents": [
+        "sharp-packaging-license",
+        "sharp-third-party",
+        "lgpl3-terms",
+        "gpl3-terms"
+      ],
+      "sourceBinding": "Official npm 1.3.5 dist.integrity matched the lockfile and gitHead 2f980c03e4bdb18da89c4761bfd9828d6b4dd158 pins the packaging LICENSE, README and third-party notice table. The README limits the Apache license to packaging scripts.",
+      "evidence": [
+        "docs/license-notice-sources/npm-version-provenance.json",
+        "docs/license-notice-sources/additional-provenance.json",
+        "docs/license-notice-sources/source-version-bindings.json"
+      ],
+      "coverage": "Primary-package notice text only; no blanket third-party, artifact-inclusion or license-compatibility clearance.",
+      "remainingGates": [
+        "The bundled binary is not covered by the packaging-script Apache license. Retain exact bundled-library copyright notices and license terms for the versions in installed versions.json.",
+        "If shipped, satisfy applicable LGPL/GPL corresponding-source, modification and relinking requirements for the actual distribution, or document artifact exclusion. The upstream notice table and license terms do not prove this is complete."
+      ]
+    },
+    {
+      "component": "@napi-rs/canvas-linux-x64-gnu@1.2.1",
+      "status": "primary-license-text-retained",
+      "documents": [
+        "canvas-license"
+      ],
+      "sourceBinding": "Official npm platform-package 1.2.1 dist.integrity matched the lockfile. Verified annotated tag v1.2.1 resolves to commit 040880ce4d72e7353319657d816536878fd478f8; that commit's root package.json is version 1.2.1. This is a version/source attribution binding, not a reproducible binary-build proof.",
+      "evidence": [
+        "docs/license-notice-sources/npm-version-provenance.json",
+        "docs/license-notice-sources/additional-provenance.json",
+        "docs/license-notice-sources/source-version-bindings.json"
+      ],
+      "coverage": "Primary-package notice text only; no blanket third-party, artifact-inclusion or license-compatibility clearance.",
+      "remainingGates": [
+        "Each installed platform SBOM declares 144 bundled components. Retain applicable notices and source obligations for the exact shipped binary; the root MIT/Chromium notice alone does not clear those components. Document exclusion if the binary is not delivered."
+      ]
+    },
+    {
+      "component": "@napi-rs/canvas-linux-x64-musl@1.2.1",
+      "status": "primary-license-text-retained",
+      "documents": [
+        "canvas-license"
+      ],
+      "sourceBinding": "Official npm platform-package 1.2.1 dist.integrity matched the lockfile. Verified annotated tag v1.2.1 resolves to commit 040880ce4d72e7353319657d816536878fd478f8; that commit's root package.json is version 1.2.1. This is a version/source attribution binding, not a reproducible binary-build proof.",
+      "evidence": [
+        "docs/license-notice-sources/npm-version-provenance.json",
+        "docs/license-notice-sources/additional-provenance.json",
+        "docs/license-notice-sources/source-version-bindings.json"
+      ],
+      "coverage": "Primary-package notice text only; no blanket third-party, artifact-inclusion or license-compatibility clearance.",
+      "remainingGates": [
+        "Each installed platform SBOM declares 144 bundled components. Retain applicable notices and source obligations for the exact shipped binary; the root MIT/Chromium notice alone does not clear those components. Document exclusion if the binary is not delivered."
+      ]
+    },
+    {
+      "component": "@next/env@15.5.29",
+      "status": "primary-license-text-retained",
+      "documents": [
+        "next-license"
+      ],
+      "sourceBinding": "Official npm 15.5.29 dist.integrity matched the lockfile. Verified tag v15.5.29 resolves to commit 17014e9cf7891cc353ebfd8fb4a407f9e4cbbf47; packages/next-env/package.json at that commit declares 15.5.29.",
+      "evidence": [
+        "docs/license-notice-sources/npm-version-provenance.json",
+        "docs/license-notice-sources/ref-provenance.json",
+        "docs/license-notice-sources/source-version-bindings.json"
+      ],
+      "coverage": "Primary-package notice text only; no blanket third-party, artifact-inclusion or license-compatibility clearance.",
+      "remainingGates": [
+        "Review license notices for any dependencies bundled into the delivered compiled env code, including the version-pinned build inputs recorded in the source package metadata; root MIT text alone is not proof of every bundled notice."
+      ]
+    },
+    {
+      "component": "@next/swc-linux-x64-gnu@15.5.29",
+      "status": "primary-license-text-retained",
+      "documents": [
+        "next-license"
+      ],
+      "sourceBinding": "Official npm 15.5.29 dist.integrity matched the lockfile. The Next v15.5.29 release tag resolves to 17014e9cf7891cc353ebfd8fb4a407f9e4cbbf47. SWC platform source package metadata at that commit uses a 0.0.0 publication template; do not treat it as byte-for-byte binary provenance.",
+      "evidence": [
+        "docs/license-notice-sources/npm-version-provenance.json",
+        "docs/license-notice-sources/ref-provenance.json",
+        "docs/license-notice-sources/source-version-bindings.json"
+      ],
+      "coverage": "Primary-package notice text only; no blanket third-party, artifact-inclusion or license-compatibility clearance.",
+      "remainingGates": [
+        "If the native SWC binary ships, retain applicable bundled Rust/third-party notices and any corresponding-source obligations for that exact artifact, or document exclusion. The Next root MIT notice and release-tag binding do not establish complete binary provenance."
+      ]
+    },
+    {
+      "component": "@next/swc-linux-x64-musl@15.5.29",
+      "status": "primary-license-text-retained",
+      "documents": [
+        "next-license"
+      ],
+      "sourceBinding": "Official npm 15.5.29 dist.integrity matched the lockfile. The Next v15.5.29 release tag resolves to 17014e9cf7891cc353ebfd8fb4a407f9e4cbbf47. SWC platform source package metadata at that commit uses a 0.0.0 publication template; do not treat it as byte-for-byte binary provenance.",
+      "evidence": [
+        "docs/license-notice-sources/npm-version-provenance.json",
+        "docs/license-notice-sources/ref-provenance.json",
+        "docs/license-notice-sources/source-version-bindings.json"
+      ],
+      "coverage": "Primary-package notice text only; no blanket third-party, artifact-inclusion or license-compatibility clearance.",
+      "remainingGates": [
+        "If the native SWC binary ships, retain applicable bundled Rust/third-party notices and any corresponding-source obligations for that exact artifact, or document exclusion. The Next root MIT notice and release-tag binding do not establish complete binary provenance."
+      ]
+    },
+    {
+      "component": "client-only@0.0.1",
+      "status": "metadata-only-unresolved",
+      "documents": [],
+      "sourceBinding": "The official npm tarball matches both the lockfile SHA-512 integrity and npm SHA-1. Its three members match installed bytes; it contains no LICENSE, copyright holder or repository field. A React homepage/issue URL does not establish a copyright holder.",
+      "evidence": [
+        "docs/license-notice-sources/npm-version-provenance.json",
+        "docs/license-notice-sources/client-only-provenance.json",
+        "docs/license-notice-sources/additional-provenance.json"
+      ],
+      "coverage": "Primary-package notice text only; no blanket third-party, artifact-inclusion or license-compatibility clearance.",
+      "remainingGates": [
+        "Obtain an attributable primary-source MIT grant/copyright notice for the exact package, or document that the package is excluded from the actual release. Do not fabricate Meta, Vercel or another holder from package keywords, homepage links or forum answers."
+      ]
+    }
+  ],
+  "limitations": [
+    "Seven entries recover primary-package license text, two sharp-libvips entries remain partial and client-only remains metadata-only.",
+    "Platform packages and development tools remain classified by actual installed dependency reachability; release inclusion is a separate proof.",
+    "Bundled binary notices, source obligations and final-distribution compatibility are not cleared by this supplement."
+  ]
+}

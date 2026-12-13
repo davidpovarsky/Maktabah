@@ -1,0 +1,16 @@
+{
+  "observedAtUTC": "2026-12-13T02:43:44.252268+00:00",
+  "head": "732ffd1849b0a832c48d4c45427ae7cc0292a805",
+  "runID": 49056981463,
+  "jobID": 150899337932,
+  "workflow": "Jules PR Review",
+  "conclusion": "failure",
+  "failedStep": "Set up job",
+  "reason": "Unable to resolve action bismillah-100/jules-pr-reviewer, not found",
+  "applicationTestsExecuted": 0,
+  "reviewExecuted": false,
+  "workflowSHA256": "9286d2acbb5dc16cc5ef1cc1c116227a1eaead6793e0550387c2fbba31b4f88e",
+  "workflowUnchangedFromBase": true,
+  "rawLogSHA256": "4b4af4be870344a98d85d460151d94ba319b7f43737840539f0f043b918ecf4d",
+  "policy": "No rerun, workflow disablement/replacement, paid service, merge or public release performed."
+}
