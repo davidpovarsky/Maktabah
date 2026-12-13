@@ -24,6 +24,7 @@ SELECTION = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeReaderT
 OBSERVATION = "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift"
 WORKSPACE = "Source/Features/Reader/iOS/iOSReaderWorkspaceView.swift"
 MODELS = "Source/LibraryBackend/LibraryBackendModels.swift"
+PROTOCOLS = "Source/LibraryBackend/LibraryBackendProtocols.swift"
 COORDINATOR = "Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift"
 INITIAL = "Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift"
 PAGING = "Source/ChavrusaText/Navigation/ReaderBackendPagingCoordinator.swift"
@@ -37,6 +38,53 @@ IDENTITY = "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift"
 WINDOW = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWindowObservation.swift"
 ROOT_PUBLICATION = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSearchEntry.swift"
 WORKSPACE_OWNER = "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeWorkspaceOwner.swift"
+EXPECTED = [
+    "original_finish_handoff_retain_apply_setter_allows_live_selection",
+    "capture_requires_live_matching_non_nil_chat",
+    "capture_rejects_pending_initial_content",
+    "capture_rejects_selection_without_original_anchor",
+    "handoff_before_actual_dismissal_permanently_retires",
+    "premature_selection_validation_permanently_retires",
+    "duplicate_handoff_retires_the_existing_selection_fence",
+    "pre_handoff_chat_A_B_nil_cannot_revive_A",
+    "post_handoff_chat_nil_B_nil_cannot_revive_selection",
+    "selection_range_ABA_is_one_way_before_handoff",
+    "source_text_ABA_is_one_way_after_handoff",
+    "same_initial_content_start_and_cancel_retires_captured_source",
+    "initial_content_replacement_after_handoff_retires_source",
+    "detach_reattach_equal_owner_id_reader_before_handoff_rejected",
+    "detach_reattach_equal_owner_id_reader_after_handoff_rejected",
+    "manager_replacement_with_same_reader_and_tab_rejected",
+    "mounted_foreground_ABA_retires_lifetime",
+    "original_note_publication_ABA_before_handoff_rejected",
+    "owner_getter_reentry_retires_outer_handoff_even_when_caught",
+    "presentation_getter_reentry_retires_outer_handoff_even_when_caught",
+    "reader_getter_reentry_retires_selection_even_when_caught",
+    "original_root_settings_setter_ABA_before_handoff_rejected",
+    "original_root_selection_setter_ABA_before_handoff_rejected",
+    "original_window_source_detach_reattach_same_window_rejected",
+    "original_workspace_owner_replace_ABA_before_handoff_rejected",
+    "original_search_publication_restored_false_before_handoff_rejected",
+    "original_annotation_publication_restored_false_before_handoff_rejected",
+    "workspace_attachment_observation_ABA_before_handoff_rejected",
+    "original_history_is_captured_before_first_owner_getter",
+    "capture_requires_original_root_window_and_authoritative_workspace",
+    "final_annotation_callback_original_root_settings_ABA_during_capture_rejected",
+    "final_annotation_callback_original_root_settings_ABA_during_handoff_rejected",
+    "final_annotation_callback_original_window_history_during_handoff_rejected",
+    "final_annotation_callback_original_workspace_owner_ABA_during_handoff_rejected",
+    "final_annotation_callback_original_search_history_during_handoff_rejected",
+    "final_annotation_callback_own_annotation_history_during_handoff_rejected",
+    "cancelled_capture_never_returns_a_request",
+    "cancelled_handoff_cannot_be_retried_uncancelled",
+    "cancelled_selection_cannot_be_retried_uncancelled",
+    "canonical_anchor_without_rendered_segment_survives_original_full_note_path",
+    "canonical_rendered_selection_preserves_original_no_anchor_path",
+    "canonical_note_fallback_rejects_wrong_anchor_book_id",
+    "canonical_note_fallback_requires_exact_line_index",
+    "canonical_note_fallback_requires_exact_original_range",
+    "canonical_note_fallback_keeps_original_utf16_scalar_boundary_guard"
+]
 
 
 def digest(raw):
@@ -113,20 +161,21 @@ def main():
         return value
 
     paths = (SESSION, BINDINGS, COMPONENT, SELECTION, OBSERVATION, WORKSPACE,
-             MODELS, COORDINATOR, INITIAL, PAGING, DRAFT, REFS, JSON, REQUEST, PORTS, IDENTITY,
+             MODELS, PROTOCOLS, COORDINATOR, INITIAL, PAGING, DRAFT, REFS, JSON, REQUEST, PORTS, IDENTITY,
              WINDOW, ROOT_PUBLICATION, WORKSPACE_OWNER)
     texts = {path: read(path) for path in paths}
     if digest(raw_inputs[SESSION]) != args.expected_session_sha256:
         raise SystemExit("Producer differs from the reviewed exact source")
     fixture = (ROOT / FIXTURE).read_text(encoding="utf-8")
     expected = re.findall(r'check(?:Async)?\("([^\"]+)"', fixture)
-    if not expected or len(expected) != len(set(expected)):
+    if expected != EXPECTED or len(expected) != len(set(expected)):
         raise SystemExit("Declare distinct focused controls")
     units = ["import Foundation", "import Observation", "import Synchronization"]
     for marker in ("enum BackendID:", "struct BackendCapabilities:", "enum TextPosition:",
                    "struct TextLocator:", "struct LibraryReaderDestination:", "enum LibraryReaderTextMode:"):
         units.append(extract(MODELS, marker))
-    units += [extract(PAGING, "enum ReaderScrollTarget:"), texts[COORDINATOR], texts[INITIAL], texts[JSON]]
+    units += [extract(PROTOCOLS, "struct LibraryTextVersionSelection:"),
+              extract(PAGING, "enum ReaderScrollTarget:"), texts[COORDINATOR], texts[INITIAL], texts[JSON]]
     for path, marker in ((REQUEST, "public enum ActionBackendID:"),
                          (PORTS, "public enum ActionPortError:"),
                          (REFS, "public enum ActionTextPosition:"),

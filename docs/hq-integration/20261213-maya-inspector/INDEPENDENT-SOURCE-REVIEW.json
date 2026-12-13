@@ -1,0 +1,157 @@
+{
+  "schema": "otzaria.maya-v2.independent-native-inspector-source-review/1",
+  "reviewer": {
+    "name": "הדר",
+    "agentID": "agent-7c4c1fd73abb4cd1a3eb6ee9bcb0ce5c",
+    "conversationID": "conv-6302672b71f846e3b4fe23d66b29d1e9"
+  },
+  "task": "1220542361203468",
+  "request": "msg-feea5f6cf57c47bd846e2ac558929418",
+  "writer": "תהל",
+  "runnerAndPublisher": "מיה",
+  "linkedSourceOwner": "רעות / אריאל",
+  "source": {
+    "repository": "davidpovarsky/Maktabah",
+    "ref": "d6de9d1925533d11f1415f16d62af4cf42889778",
+    "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift",
+    "baselineBlob": "023ff5dcc028b22f5a647cad80af60f5182229cd",
+    "baselineSHA256": "761343a03db65b0a18ee4f0d3bede584390f0f25874b3394615c62e3b40add30",
+    "baselineBytes": 42595,
+    "candidateBlob": "b331b0692fb59d63780dfbd29a9c203c5cae388b",
+    "candidateSHA256": "514d957c98d7e6b9fb264d313ce02511e6a502ab4af5e353ac0b44e3facbc265",
+    "candidateBytes": 43577,
+    "localCandidate": "/workspace/scratch/bb89c17c878f/tahel-native-inspector-fix/candidate/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneBindings.swift"
+  },
+  "originalContracts": [
+    {
+      "path": "Source/Otzaria/App/OtzariaAppContainer.swift",
+      "blob": "593448c565430f402d52fe110c42f74ee9939483",
+      "finding": "Original catalog/fetchBook uses nonempty filePath as canonical workKey and book:id only as empty-path fallback. resolveBook trims the supplied stableKey, checks original filePath and its supported leading-slash handling or numeric/book:id identity; LIMIT2 rejects ambiguity and mismatched expectedBookId."
+    },
+    {
+      "path": "Source/LibraryBackend/MaktabahBackendAdapter.swift",
+      "blob": "92d69dceb72dc58ff2de64b1af312202bcbd56a3",
+      "finding": "resolveBook preserves the supplied locator in the returned BooksData while retaining resolved original book ID. A loaded canonical path must not be forced into book:id by the consumer."
+    },
+    {
+      "path": "Source/Features/Library/Models/BooksData.swift",
+      "blob": "18cf80a3bc21acd96f3d3c9053389c37ffd1c7ec",
+      "finding": "id is immutable. backendLocator is the qualified identity. Same ID plus exact backend/workKey can be checked without new DB lookup."
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "blob": "b9eead60e8290326858ba3604978aca3bba371c6",
+      "finding": "Original content invocation retains object identity. Separate fetchBookInfo may replace currentBook with the library object for the same ID; requiring tab/currentBook reference identity would be a stronger unrelated restriction."
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "blob": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+      "finding": "LibraryTextVersionSelection(title:language:) is Hashable/Codable/Sendable. An edition belongs to a text request rather than canonical locator. Intent preserve retains current; providerDefault resolves nil; exact resolves given selection."
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/ReaderViewModel.swift",
+      "blob": "be2c9e8320efd0bc39ac5e16873f15ee25367e3a",
+      "finding": "applyTextVersion returns without invalidation for an unchanged selection; every actual choice change calls original content coordinator.invalidate and clears retained content/token, including A-to-B-to-A."
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/ReaderContentLoadCoordinator.swift",
+      "blob": "f5a7f93103bfe70d82252bfeabd7c1944e41da12",
+      "finding": "Original initialContentSourceObservation captures owner/revision/pending ID under lock. invalidate and new requests retire the existing revision. This detects ABA even before a request token exists."
+    },
+    {
+      "path": "Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift",
+      "blob": "eb1b0339bd78e0d4115a9d211f758db13634c1fb",
+      "finding": "Loaded reader without pending work has stable read-only original observation. Observation grants no load/start/finish authority; isCurrent delegates to original coordinator."
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeReaderToolSource.swift",
+      "blob": "b74873e77d1b98250292ab6479e267e1fa0c59fa",
+      "finding": "Existing ReaderToolSelection already retains original initialContent observation and checks isCurrent. Direct InspectorBinding/NoteDraftBinding with nil sourceFence needs its own retained observation."
+    },
+    {
+      "path": "Source/Otzaria/Reading/ReaderViewModel+OtzariaLineSources.swift",
+      "blob": "750fe0c6ee8be61b547c283675fa121c3827940a",
+      "finding": "Historical fallback tap constructs selected book:id locator. Consumer must still reject a mismatch with canonical filePath section; this patch does not add cross-key aliases or change Reader-owned source production."
+    }
+  ],
+  "diffReview": {
+    "status": "CLEAR_SOURCE_ONLY",
+    "baselineGitBlobVerified": true,
+    "newDatabaseOrResolverCall": false,
+    "newAlias": false,
+    "newCounter": false,
+    "otherProductFilesChangedByReviewer": false,
+    "changes": [
+      "Retain selectedTextVersion and original ReaderInitialContentSourceObservation in InspectorBinding.",
+      "Reject pending or stale original observation at initialization; revalidate retained state after capture.",
+      "Replace forced book:id construction with currentBook.id equals tab.book.id and exact qualified backend/workKey equality.",
+      "Match optional line anchor book ID against the already-proven original book.",
+      "Preserve note fallback exact lineIndex and NSRange while comparing anchor book ID to original currentBook ID.",
+      "Recheck same version/observation during validation and after original before-effect callback."
+    ],
+    "preserved": [
+      "Active viewer/tab identity",
+      "Destination equals loaded section",
+      "Active backend",
+      "Tab qualified backend/workKey",
+      "Loaded state and nonempty text",
+      "Selected locator exact backend/workKey",
+      "Line index rather than physical line ID",
+      "Original renderer or DB anchor range",
+      "Original ActionNoteDraftSelection validation",
+      "Original visible-selection gate",
+      "Existing callback and error behavior"
+    ]
+  },
+  "acceptanceCases": {
+    "valid": [
+      "Canonical filePath with same qualified tab/currentBook/section and same original book ID.",
+      "Canonical selected locator plus same-book anchor, exact original lineIndex/range.",
+      "Already-qualified legacy book:id/numeric key kept exact.",
+      "Unchanged Sefaria path without an Otzaria line anchor.",
+      "Unchanged edition and original content invocation."
+    ],
+    "invalid": [
+      "CurrentBook ID differs from tab.book ID.",
+      "CurrentBook qualified backend/workKey differs from section.",
+      "Foreign line-anchor book ID.",
+      "Selected book:id against a canonical filePath section, even when numeric ID happens to match.",
+      "Missing qualified currentBook for Otzaria.",
+      "Existing inactive/loading/empty/foreign-backend conditions.",
+      "Note lineIndex or original range mismatch.",
+      "Retained source after edition A-to-B, even if visible text/range unchanged.",
+      "Retained source after edition A-to-B-to-A.",
+      "Retained source after same-work original begin/invalidate reload.",
+      "Pending original content request at binding construction."
+    ]
+  },
+  "testReview": {
+    "status": "CLEAR_SOURCE_ONLY",
+    "frozenManifestSHA256": "5f8aa45a14e6582b54fb6e3471e9bb2256d64bdeaa0bbceb7bdd08069f45de5d",
+    "independentlyVerifiedFiles": 25,
+    "independentlyVerifiedBytes": 695164,
+    "exactChangedPaths": 5,
+    "originalInspectorCaseBodiesPreserved": 17,
+    "originalNoteCaseBodiesPreserved": 39,
+    "expandedInspectorCases": 35,
+    "expandedNoteCases": 45,
+    "frozenExpectedNamesAndOrderVerified": true,
+    "subprocessWaitKillCallsASTUnchanged": true,
+    "originalCompileTimeoutSeconds": 120,
+    "originalExecutionTimeoutSeconds": 30,
+    "originalCoordinatorAndRequestBytesUnchanged": true,
+    "originalReaderEditionMutationBodiesExtracted": true,
+    "originalFullNoteDraftBindingAndSelectionExtracted": true,
+    "readerModelAndRendererRemainExplicitFixtures": true,
+    "rangeConsistencyRefusalIsDTOBoundaryControl": true,
+    "testsExecutedByReviewer": false,
+    "compilerExecutedByReviewer": false,
+    "nativeAcceptanceClaimed": false
+  },
+  "clarification": "ReaderSourceAnchor in the parent task refers to the actual selected Otzaria source anchor/reader witness, not an additional verified type.",
+  "coordination": {
+    "ownReviewStory": "1221443083288458",
+    "sourceVerdictSentDirectlyToParentAndWriter": true
+  },
+  "remaining": "Parent actual original Foundation harness acceptance, publication and native integration remain separate."
+}

@@ -113,6 +113,7 @@ struct RenderBoundary {
     var currentDestination: LibraryReaderDestination?
     var currentContentId = 7
     var currentReaderTextMode = LibraryReaderTextMode.source
+    var selectedTextVersion: LibraryTextVersionSelection?
     var contentText: String
     var backendSection: SectionBoundary?
     var backendRenderModel: RenderBoundary?
@@ -319,7 +320,7 @@ struct CommandBoundary {
     let chat = UUID()
     let ownerID = UUID()
     let selected = "שָׁלוֹם 😀"
-    let locator = TextLocator(backend: .otzaria, workKey: "book:1", position: .legacyLine(7))
+    let locator: TextLocator
     let reader: ReaderViewModel
     let book: BooksData
     let manager: iOSNavigationManager
@@ -333,7 +334,8 @@ struct CommandBoundary {
     let nativeWindowSource = MaktabahNativeWindowSource()
     let nativeWorkspaceOwner = MaktabahNativeWorkspaceOwner()
     let nativeWorkspace: StudyWorkspaceNavigationAdapter
-    init() throws {
+    init(workKey: String = "book:1") throws {
+        locator = TextLocator(backend: .otzaria, workKey: workKey, position: .legacyLine(7))
         let text = "ראש — שָׁלוֹם 😀 סוף"
         let range = (text as NSString).range(of: selected)
         book = BooksData(1, locator)
@@ -682,6 +684,52 @@ struct FixtureFailure: Error { let message: String }
                 do { try captured.validateSelection(); return false } catch is CancellationError { return true } catch { return false }
             }.value
             try require(rejected); try rejects(captured.validateSelection)
+        }
+        check("canonical_anchor_without_rendered_segment_survives_original_full_note_path") {
+            let w = try World(workKey: "תנך/תורה/בראשית.txt")
+            w.reader.backendRenderModel = nil
+            let selection = try MaktabahNativeNoteDraftBinding.sourceSelection(manager: w.manager, owner: w.owner)
+            try require(selection.0 === w.reader && selection.1 == w.locator)
+            try require(selection.2 == w.reader.otzariaSelectedLineAnchor?.range && selection.3 == w.reader.contentText)
+            let captured = try w.capture()
+            w.finish(); try captured.handOff()
+            let bound = try w.scene.retainNoteDraft(captured.request, sourceFence: captured.validateSelection)
+            try bound.apply(); try bound.validate(); try captured.validateSelection()
+            try require(bound.isApplied && w.workspace.editingAnnotation == bound.draft && bound.draft.id == nil)
+            try require(bound.draft.backendLocator == w.locator && bound.draft.context == w.selected)
+        }
+        check("canonical_rendered_selection_preserves_original_no_anchor_path") {
+            let w = try World(workKey: "תנך/תורה/בראשית.txt")
+            w.reader.otzariaSelectedLineAnchor = nil
+            let selection = try MaktabahNativeNoteDraftBinding.sourceSelection(manager: w.manager, owner: w.owner)
+            try require(selection.0 === w.reader && selection.1 == w.locator && selection.2 == w.reader.selectedSegmentRange)
+            let captured = try w.capture()
+            w.finish(); try captured.handOff(); try captured.validateSelection()
+        }
+        check("canonical_note_fallback_rejects_wrong_anchor_book_id") {
+            let w = try World(workKey: "תנך/תורה/בראשית.txt")
+            w.reader.backendRenderModel = nil
+            w.reader.otzariaSelectedLineAnchor = .init(bookId: 2, lineIndex: 7, range: w.reader.selectedSegmentRange!)
+            try rejects { _ = try MaktabahNativeNoteDraftBinding.sourceSelection(manager: w.manager, owner: w.owner) }
+        }
+        check("canonical_note_fallback_requires_exact_line_index") {
+            let w = try World(workKey: "תנך/תורה/בראשית.txt")
+            w.reader.backendRenderModel = nil
+            w.reader.otzariaSelectedLineAnchor = .init(bookId: w.book.id, lineIndex: 107, range: w.reader.selectedSegmentRange!)
+            try rejects { _ = try MaktabahNativeNoteDraftBinding.sourceSelection(manager: w.manager, owner: w.owner) }
+        }
+        check("canonical_note_fallback_requires_exact_original_range") {
+            let w = try World(workKey: "תנך/תורה/בראשית.txt")
+            w.reader.backendRenderModel = nil
+            w.reader.otzariaSelectedLineAnchor = .init(bookId: w.book.id, lineIndex: 7, range: NSRange(location: 0, length: 1))
+            try rejects { _ = try MaktabahNativeNoteDraftBinding.sourceSelection(manager: w.manager, owner: w.owner) }
+        }
+        check("canonical_note_fallback_keeps_original_utf16_scalar_boundary_guard") {
+            let w = try World(workKey: "תנך/תורה/בראשית.txt")
+            w.reader.backendRenderModel = nil; w.reader.contentText = "😀tail"
+            w.reader.selectedSegmentRange = NSRange(location: 1, length: 1)
+            w.reader.otzariaSelectedLineAnchor = .init(bookId: w.book.id, lineIndex: 7, range: w.reader.selectedSegmentRange!)
+            try rejects { _ = try MaktabahNativeNoteDraftBinding.sourceSelection(manager: w.manager, owner: w.owner) }
         }
         print("RESULT \(count - failures)/\(count) passed; portable original-source methods only")
         if failures != 0 { exit(1) }

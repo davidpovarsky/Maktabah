@@ -397,17 +397,23 @@ struct MaktabahNativeSceneBindings {
     private let lineAnchor: OtzariaLineAnchor?
     private let selectedRange: NSRange?
     private let textMode: LibraryReaderTextMode
+    private let textVersion: LibraryTextVersionSelection?
+    private let initialContent: ReaderInitialContentSourceObservation
     private let contentID: Int
 
     init(manager: iOSNavigationManager) throws {
         guard let reader = Self.currentReader(in: manager), let tabID = manager.activeTabId,
-              let destination = reader.currentDestination else {
+              let destination = reader.currentDestination,
+              let initialContent = reader.contentLoadCoordinator.initialContentSourceObservation(),
+              initialContent.pendingRequestID == nil, initialContent.isCurrent else {
             throw UIRouteError(.unavailable, "native_inspector_reader_unavailable")
         }
         self.manager = manager; self.reader = reader; self.tabID = tabID
         self.destination = destination; selectedLocator = reader.selectedSegmentLocator
         lineAnchor = reader.otzariaSelectedLineAnchor; selectedRange = reader.readerState.selectedRange
         textMode = reader.currentReaderTextMode; contentID = reader.currentContentId
+        textVersion = reader.selectedTextVersion; self.initialContent = initialContent
+        try validate()
     }
 
     static func currentReader(in manager: iOSNavigationManager) -> ReaderViewModel? {
@@ -425,9 +431,13 @@ struct MaktabahNativeSceneBindings {
         if let selected = reader.selectedSegmentLocator,
            selected.backend != section.backend || selected.workKey != section.workKey { return nil }
         if let anchor = reader.otzariaSelectedLineAnchor,
-           section.backend != .otzaria || section.workKey != "book:\(anchor.bookId)" { return nil }
+           section.backend != .otzaria || anchor.bookId != tab.book.id { return nil }
         if section.backend == .otzaria {
-            guard let book = reader.currentBook, section.workKey == "book:\(book.id)" else { return nil }
+            // The original loader resolves canonical file paths and legacy keys
+            // into this book while preserving the exact qualified work key.
+            guard let book = reader.currentBook, book.id == tab.book.id,
+                  book.backendLocator?.backend == section.backend,
+                  book.backendLocator?.workKey == section.workKey else { return nil }
         }
         return reader
     }
@@ -435,7 +445,8 @@ struct MaktabahNativeSceneBindings {
     func validate() throws {
         guard manager.activeTabId == tabID, Self.currentReader(in: manager) === reader,
               reader.currentDestination == destination, reader.currentContentId == contentID,
-              reader.currentReaderTextMode == textMode,
+              reader.currentReaderTextMode == textMode, reader.selectedTextVersion == textVersion,
+              initialContent.isCurrent,
               reader.selectedSegmentLocator == selectedLocator, reader.otzariaSelectedLineAnchor == lineAnchor,
               reader.readerState.selectedRange == selectedRange else {
             throw UIRouteError(.staleState, "native_inspector_reader_changed")
@@ -449,6 +460,8 @@ struct MaktabahNativeSceneBindings {
             + " destination=\(reader.currentDestination == destination)"
             + " contentID=\(reader.currentContentId == contentID)"
             + " textMode=\(reader.currentReaderTextMode == textMode)"
+            + " textVersion=\(reader.selectedTextVersion == textVersion)"
+            + " initialContent=\(initialContent.isCurrent)"
             + " selectedLocator=\(reader.selectedSegmentLocator == selectedLocator)"
             + " lineAnchor=\(reader.otzariaSelectedLineAnchor == lineAnchor)"
             + " selectedRange=\(reader.readerState.selectedRange == selectedRange)"
@@ -461,7 +474,8 @@ struct MaktabahNativeSceneBindings {
     func apply(beforeOriginalEffect: (@MainActor () throws -> Void)?) throws {
         try validate()
         try beforeOriginalEffect?()
-        // This original Reader identity validation is a pure field read.
+        // Recheck the same Reader and original content observation after the
+        // callback; no resolver, source recapture or replacement load runs here.
         if beforeOriginalEffect != nil { try validate() }
         reader.readerInspectorVisible = true
     }
@@ -543,7 +557,7 @@ struct MaktabahNativeSceneBindings {
         // first character, a title-derived position or a model-supplied range.
         let rendered = reader.backendRenderModel?.renderedSegment(for: locator)?.visualRange
         let anchorMatches = reader.otzariaSelectedLineAnchor.map {
-            locator.backend == .otzaria && locator.workKey == "book:\($0.bookId)"
+            locator.backend == .otzaria && $0.bookId == reader.currentBook?.id
                 && locator.position == .legacyLine($0.lineIndex) && $0.range == range
         } ?? false
         guard rendered == range || anchorMatches else { throw ActionPortError.staleState }
