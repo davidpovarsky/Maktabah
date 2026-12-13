@@ -1,13 +1,11 @@
 {
   "state": "PREPARED_NOT_ADMITTED",
+  "carrier_revision": "custody-fix-01",
   "root": "/Users/m1/builds/otz-reut-view-d4f84aac-20261213-attempt01",
   "operator_agent_id": "agent-e05932c2d32d4525bb21bfab0958aed7",
-  "files": 38,
-  "input_bytes": 506326,
-  "payload_bytes": 680837,
-  "payload_sha256": "82400d1bf889027bc849841ed3cddce79ad74f6410600e62a0e99179f71e3f28",
-  "entry_sha256": "801c7ace265842cadcf21868d2c84bf0abb34c09c57499c5b5abb09ecbc95f22",
-  "guard_sha256": "aefd2543b28f02b1b1f739e921d92b133c3f3b876e6044411b50682e8c987000",
+  "files": 41,
+  "input_bytes": 531920,
+  "payload_sha256": "fe2bb35a5649d9cfff50f1856600a0b7e773ce56b67164f365d3086dc9213419",
   "pins_sha256": "931de0ff77fdbe2311b83ed8f61108a87d0dc1ead5acca02a1b037dec2d715a4",
   "expected_cases": 55,
   "expected_baseline_unsafe_controls": 3,
@@ -15,17 +13,20 @@
     "rss_bytes": 536870912,
     "new_bytes": 134217728,
     "whole_seconds": 120,
+    "terminal_reserve_seconds": 15,
     "parse_seconds": 10,
     "compile_seconds": 45,
     "run_seconds": 10
   },
-  "changes_from_capture_carrier": [
-    "Fresh attempt name and exact 38-input allowlist",
-    "Explicit root operator in payload/admission/result",
-    "parse 10s plus original compile 45s/run 10s under same 120s outer deadline",
-    "Owned ps helper timeout 3s, kill and reap that exact helper on timeout only",
-    "Resource join intentionally empty and expired; requires current coordinator join before entry"
-  ],
+  "carrier_sha256": {
+    "entry.py": "a5367f15d83b957dd3bf6a6eff496c34251c7c3feceda57bd3f0d272ad4ebc86",
+    "mac_guard.py": "2932ca2a6fca8e2d4465b8ec99085ad007321be118ba89c05d8ff956c1fbfe45",
+    "process_custody.py": "0555ac173d83d46cfaf286d25c220dc55f1660675511d540eb971c23552c522c",
+    "phase_driver.py": "9d14741c1d66e1aee7f7e318e0b6f2148e6ae8c76a6f092c1ffea59467aa4a25",
+    "independent_closure.py": "9b67298d41771952b2254ddb9504d340520a8ead757a9d5d4359b6d5ffbdf14e",
+    "CLOSURE-EXPECTED.json": "f8ada66562c4981e4dcae8b0d72a001f3ba9bfa52b5865a213c902dd1756a51a"
+  },
   "runtime": "NOT_RUN",
-  "app_native_physical_testflight": "NOT_RUN"
+  "app_native_physical_testflight": "NOT_RUN",
+  "preimage_payload_sha256": "82400d1bf889027bc849841ed3cddce79ad74f6410600e62a0e99179f71e3f28"
 }
