@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 
 from study_layout_source_contract import (
-    RPCS, bounded_bytes, digest, excerpt, quotation, read_json,
+    RPCS, RPCS_V2, bounded_bytes, digest, excerpt, quotation, read_json,
     reader_plain, require, utf16, validate_case,
 )
 
@@ -16,10 +16,12 @@ def read_capture(directory):
     epoch = result.get("sessionEpoch")
     require(type(epoch) is int and epoch >= 0, "Missing original runtime generation")
     rows = result.get("artifacts", [])
-    require([row.get("label") for row in rows] == [x[0] for x in RPCS],
-            "All eleven original RPC observations, in original order, are mandatory")
+    labels = [row.get("label") for row in rows]
+    contract = RPCS if labels == [x[0] for x in RPCS] else RPCS_V2
+    require(labels == [x[0] for x in contract],
+            "A complete ordered original RPC capture is mandatory")
     captured, paths = {}, [directory / "RESULT.json"]
-    for row, (label, method, ref) in zip(rows, RPCS):
+    for row, (label, method, ref) in zip(rows, contract):
         request_path = directory / (label + "-request.json")
         response_path = directory / (label + "-response.json")
         payload_path = directory / (label + "-result.json")
@@ -148,13 +150,35 @@ def catalog_title(catalog, work):
     return matches[0]["heTitle"]
 
 
+def rashi_targets(captured, first, dense, later):
+    if "11-resource-after" in captured:
+        # Legacy captures must still prove coverage from the chapter response alone.
+        return {row["ref"]: row for row in segments(captured["03-target"], "Rashi on Genesis 1")}
+
+    targets = {}
+    for label, section, links in (
+        ("03-target", "Rashi on Genesis 1:1", first),
+        ("11-rashi-dense", "Rashi on Genesis 1:11", dense),
+        ("12-rashi-later", "Rashi on Genesis 1:16", later),
+    ):
+        payload = captured[label]
+        text = payload.get("textContent", payload)
+        require(text.get("sectionRef") == section, "Unexpected original commentary section: " + label)
+        rows = segments(payload, section)
+        refs = {row["ref"] for row in rows}
+        require(refs == {row_ref(link) for link in links}
+                and all(ref.rpartition(":")[0] == section for ref in refs),
+                "Original commentary texts and linked identities differ: " + section)
+        targets.update((row["ref"], row) for row in rows)
+    return targets
+
+
 def derive_embedded(result, captured):
     backend = "sefariaEmbedded"
     def locator(work, ref):
         return backend + "|" + work + "|ref:" + ref
     source_rows = segments(captured["02-source"], "Genesis 1")
     source = {row["ref"]: row for row in source_rows}
-    target = {row["ref"]: row for row in segments(captured["03-target"], "Rashi on Genesis 1")}
     secondary = {row["ref"]: row for row in segments(captured["10-second-target"], "Sforno on Genesis 1:11")}
     paired = {row["ref"]: row for row in segments(captured["05-ramban-text"], "Ramban on Genesis 1:1")}
     links = original_links(captured["04-links"])
@@ -167,6 +191,7 @@ def derive_embedded(result, captured):
     first = linked(links, "Rashi on Genesis", "Genesis 1:1")
     later = linked(links, "Rashi on Genesis", "Genesis 1:16")
     dense = linked(links, "Rashi on Genesis", "Genesis 1:11")
+    target = rashi_targets(captured, first, dense, later)
     second = linked(links, "Sforno on Genesis", "Genesis 1:11")
     long_links = linked(first_links, "Ramban on Genesis", "Genesis 1:1")
     long_ref = "Ramban on Genesis 1:1:1"

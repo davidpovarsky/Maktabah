@@ -86,7 +86,9 @@ RPCS = {
     "08-catalog": ("catalog.toc", {}),
     "09-source-toc": ("navigation.textToc", {"title": "Genesis"}),
     "10-second-target": ("text.load", {"ref": "Sforno on Genesis 1:11", "context": True, "fallbackOnDefaultVersions": True}),
-    "11-resource-after": ("runtime.actionContract", None),
+    "11-rashi-dense": ("text.load", {"ref": "Rashi on Genesis 1:11", "context": True, "fallbackOnDefaultVersions": True}),
+    "12-rashi-later": ("text.load", {"ref": "Rashi on Genesis 1:16", "context": True, "fallbackOnDefaultVersions": True}),
+    "13-resource-after": ("runtime.actionContract", None),
 }
 MAX_FILE = 20_000_000
 MAX_CORE_ARCHIVE = 512 * 1024**2
@@ -352,6 +354,8 @@ def verify_observation(root, result_name="RESULT.json", prefix=""):
     for key in ("sourceNonemptySegments", "targetNonemptySegments", "secondTargetNonemptySegments",
                 "originalRelationshipCount", "pairedOriginalRelationshipCount"):
         require(type(observed.get(key)) is int and observed[key] > 0, "Empty original provider response")
+    for key, minimum in (("denseTargetNonemptySegments", 4), ("laterTargetNonemptySegments", 1)):
+        require(type(observed.get(key)) is int and observed[key] >= minimum, "Missing original Rashi section content")
     require(isinstance(observed.get("secondWorkAnchoredOriginalTargets"), list)
             and observed["secondWorkAnchoredOriginalTargets"]
             and all(isinstance(ref, str) and ref for ref in observed["secondWorkAnchoredOriginalTargets"]),

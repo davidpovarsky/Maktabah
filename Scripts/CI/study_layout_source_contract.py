@@ -30,6 +30,11 @@ RPCS = (
     ("10-second-target", "text.load", "Sforno on Genesis 1:11"),
     ("11-resource-after", "runtime.actionContract", None),
 )
+RPCS_V2 = RPCS[:-1] + (
+    ("11-rashi-dense", "text.load", "Rashi on Genesis 1:11"),
+    ("12-rashi-later", "text.load", "Rashi on Genesis 1:16"),
+    ("13-resource-after", "runtime.actionContract", None),
+)
 
 
 def require(value, message):
