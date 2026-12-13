@@ -18,6 +18,8 @@ struct iOSReaderView: View {
     var textViewState = TextViewState.shared
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.chavrusaReaderSidebar) private var sidebarCoordinator
+    @Environment(\.readerSystemTabReveal) private var readerSystemTabReveal
+    @Environment(\.locale) private var readerLocale
     @Environment(iOSNavigationManager.self) var bManager
 
     var isRegularLayout: Bool {
@@ -125,7 +127,18 @@ struct iOSReaderView: View {
         .preferredColorScheme(isDarkMode ? .dark : .light)
         .navigationTitle(resolvedNavigationTitle)
         .navigationBarTitleDisplayMode(.inline)
-        .platformTabBarVisibility(hiddenOnPhone: isReading)
+        // A hosted tablet Reader inherits the native TabView's one policy
+        // owner. Do not publish a conflicting always-visible preference.
+        .if(readerSystemTabReveal == nil, transform: { view in
+            view.platformTabBarVisibility(hiddenOnPhone: isReading)
+        })
+        .if(readerSystemTabReveal != nil, transform: { view in
+            // Same native, transparent toolbar layering as Zmanim.
+            view.background(backgroundColor.ignoresSafeArea(.container, edges: .vertical))
+                .toolbarBackground(.hidden, for: .navigationBar)
+                .toolbarBackground(.hidden, for: .bottomBar)
+                .toolbarBackground(.hidden, for: .tabBar)
+        })
         .if(!MaktabahApp.isIpad, transform: { view in
             view.toolbarVisibility(
                 isReading ? .hidden : .visible,
@@ -133,6 +146,10 @@ struct iOSReaderView: View {
             )
         })
         .onTapGesture {
+            if let reveal = readerSystemTabReveal, reveal.wrappedValue {
+                reveal.wrappedValue = false
+                return
+            }
             guard viewModel.studyLayoutPreferences.mode == .book else { return }
             withAnimation(.easeInOut) {
                 isReading.toggle()
@@ -140,6 +157,23 @@ struct iOSReaderView: View {
         }
         .onChange(of: viewModel.studyLayoutPreferences.mode) { _, _ in isReading = false }
         .toolbar {
+            if let reveal = readerSystemTabReveal {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button {
+                        reveal.wrappedValue.toggle()
+                    } label: {
+                        Label(
+                            reveal.wrappedValue
+                                ? StudyWorkspaceText(locale: readerLocale)("Hide App Tabs", "הסתרת לשוניות האפליקציה")
+                                : StudyWorkspaceText(locale: readerLocale)("Show App Tabs", "הצגת לשוניות האפליקציה"),
+                            systemImage: reveal.wrappedValue ? "square.grid.2x2.fill" : "square.grid.2x2"
+                        )
+                        .labelStyle(.iconOnly)
+                    }
+                    .accessibilityIdentifier("reader-system-tabs-toggle")
+                    .accessibilityValue(Text(verbatim: reveal.wrappedValue ? "shown" : "hidden"))
+                }
+            }
             if shouldShowPrimarySidebarButton {
                 ToolbarItem(placement: .topBarLeading) {
                     Button {
