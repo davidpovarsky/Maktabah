@@ -124,21 +124,9 @@ enum MaktabahSystemMenuRegistry {
 
     static func focused() -> MaktabahSystemMenuContext? {
         let probe = MaktabahSystemMenuFocusProbe()
-        UIApplication.shared.sendAction(#selector(UIResponder.maktabahResolveSystemMenuWindow(_:)),
-                                        to: nil, from: probe, for: nil)
+        guard UIApplication.shared.sendAction(#selector(UIWindow.maktabahResolveSystemMenuWindow(_:)),
+                                              to: nil, from: probe, for: nil) else { return nil }
         return probe.window.flatMap { context(in: $0) }
-    }
-
-    static func window(from responder: UIResponder) -> UIWindow? {
-        var next: UIResponder? = responder
-        var visited: Set<ObjectIdentifier> = []
-        while let current = next, visited.insert(ObjectIdentifier(current)).inserted {
-            if let window = current as? UIWindow { return window }
-            if let view = current as? UIView, let window = view.window { return window }
-            if let controller = current as? UIViewController, let window = controller.viewIfLoaded?.window { return window }
-            next = current.next
-        }
-        return nil
     }
 }
 
@@ -147,11 +135,10 @@ final class MaktabahSystemMenuFocusProbe: NSObject {
     weak var window: UIWindow?
 }
 
-extension UIResponder {
-    /// A normal target/action probe, resolved by UIKit from the current
-    /// responder. No connectedScenes scan, first-window fallback or swizzle.
+extension UIWindow {
+    /// Only a window handles this probe as UIKit walks the active responder chain.
     @objc func maktabahResolveSystemMenuWindow(_ probe: MaktabahSystemMenuFocusProbe) {
-        probe.window = MaktabahSystemMenuRegistry.window(from: self)
+        probe.window = self
     }
 }
 
