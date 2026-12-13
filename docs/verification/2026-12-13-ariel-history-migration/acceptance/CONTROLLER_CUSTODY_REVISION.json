@@ -1,0 +1,39 @@
+{
+  "status": "SOURCE_PREPARATION_NOT_RUN_NO_GRANT",
+  "updated_at_utc": "2026-12-13T06:57:55.419891+00:00",
+  "parent_authorization": "Ariel direct owner message: fix only the two inherited custody gates; product46ad/Driver4c158/17cases112 and budgets unchanged",
+  "original_controller_sha256": "75af0330b0d593a8a0561614f3c6db0975389f98ab40a442c7da31c369144599",
+  "original_closure_sha256": "33a756c7194ecbb19cee5611885a7ba0184189a325dd616b1f56bc0d45ee395d",
+  "current_controller_sha256": "21c6326af80154eb2655369ad40c599949f9f4bd5db9d8ab49cd5be2b87902aa",
+  "current_closure_sha256": "030120ffe092d3d1e6dd83da936e745facc851bf760c8cf4d221c6e1a5d85df3",
+  "unchanged_stage_sha256": "d712b4985e9731947217a71b0f8bb43059092a7bf040df821824f993bf598640",
+  "unchanged_product_sha256": "d4944de216171cad63ec18cedfabd9054e13c82d8d952ded7f4da8414cafd73a",
+  "unchanged_driver_sha256": "4c15815a79a1bdf0d724ba7d9c45dcf0d009324b148665060d5cef719abbc903",
+  "source_inputs": 10,
+  "source_input_bytes": 129454,
+  "prepared_cases": 17,
+  "prepared_assertions": 112,
+  "own_rss_bytes": 536870912,
+  "own_new_bytes": 134217728,
+  "whole_seconds": 120,
+  "runtime_attempts": 0,
+  "retained_original_status": "Prepared only, never dispatched/compiled/run. Not valid runtime admission or closure evidence.",
+  "changes": [
+    "Refuse ownership-ambiguous recorded phase groups at entry, each sample, phase exit; no adoption or signal by PG alone",
+    "Refuse immutable closure write until terminal markers, original controller absence and both complete PID/birth/group observations closed"
+  ],
+  "source_review": "Shahar independently reviewed exact21c632/030120 against75af/33a and found no additional blocker in the two custody deltas. Local syntax and input pin checks passed. No Mac invocation.",
+  "payload_stage_pin_reconciliation": {
+    "at_utc": "2026-12-13T07:02:19.813702+00:00",
+    "prior_stale_payload_stage_sha256": "b8685f4b9a36286f1bc2486b44fa5ced4fcc74c5456c0d0157d317b4576f1634",
+    "actual_unchanged_stage_sha256": "d712b4985e9731947217a71b0f8bb43059092a7bf040df821824f993bf598640",
+    "discovery": "Packet exact-file assertion refused before writing tree; fixed metadata pin to original root-approved d712 file. No stage source or fixture input changed, no dispatch occurred."
+  },
+  "custody_peer_review": {
+    "reviewer": "Shahar / agent-ade3b7aacce14f4e92ed832ec572302e",
+    "received_at_utc": "2026-12-13T07:02:38.523876+00:00",
+    "controller_sha256": "21c6326af80154eb2655369ad40c599949f9f4bd5db9d8ab49cd5be2b87902aa",
+    "verifier_sha256": "030120ffe092d3d1e6dd83da936e745facc851bf760c8cf4d221c6e1a5d85df3",
+    "scope": "Independent read-only delta review against never-run75af/33a; two custody gates closed. Stage d712 and10inputs129454B unchanged. No runtime/allocation."
+  }
+}

@@ -145,26 +145,34 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
 
     func upsertEntries(_ entries: [ReadingEntry], trackPending: Bool = true) throws {
         guard let _db, !entries.isEmpty else { return }
-        let chunkSize = 50 // SQLite max params is 999. We have 8 params per entry. 50 * 8 = 400.
-
         try transaction {
-            for chunk in entries.chunked(into: chunkSize) {
-                let placeholders = String(repeating: "(?, ?, ?, ?, ?, ?, ?, ?),", count: chunk.count).dropLast()
-                let sql = "INSERT OR REPLACE INTO reading_entries (book_id, last_content_id, last_opened_at, favorited_at, position_updated_at, updated_at, is_favorite, ck_record_id) VALUES " + String(placeholders) + ";"
-
-                var params = [Any]()
-                for entry in chunk {
-                    params.append(contentsOf: entryParams(entry))
+            try writeEntries(entries, database: _db) { entry in
+                if trackPending, let ckId = entry.ckRecordId {
+                    try self.addPendingSync(ckRecordId: ckId, operation: "upload")
                 }
-                try _db.execute(query: sql, parameters: params)
+            }
+        }
+    }
 
-                if trackPending {
-                    for entry in chunk {
-                        if let ckId = entry.ckRecordId {
-                            try self.addPendingSync(ckRecordId: ckId, operation: "upload")
-                        }
-                    }
-                }
+    /// The caller owns the transaction and the pending-sync connection. Normal
+    /// writes retain their existing wrapper; migration pins both to one handle.
+    private func writeEntries(
+        _ entries: [ReadingEntry],
+        database: SQLiteDatabase,
+        trackPending: (ReadingEntry) throws -> Void
+    ) throws {
+        let chunkSize = 50 // SQLite max params is 999. We have 8 params per entry. 50 * 8 = 400.
+        for chunk in entries.chunked(into: chunkSize) {
+            let placeholders = String(repeating: "(?, ?, ?, ?, ?, ?, ?, ?),", count: chunk.count).dropLast()
+            let sql = "INSERT OR REPLACE INTO reading_entries (book_id, last_content_id, last_opened_at, favorited_at, position_updated_at, updated_at, is_favorite, ck_record_id) VALUES " + String(placeholders) + ";"
+
+            var params = [Any]()
+            for entry in chunk {
+                params.append(contentsOf: entryParams(entry))
+            }
+            try database.execute(query: sql, parameters: params)
+            for entry in chunk {
+                try trackPending(entry)
             }
         }
     }
@@ -275,69 +283,88 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     // MARK: - Migration: UserDefaults → SQLite
 
     func migrateFromUserDefaultsIfNeeded() {
-        guard !UserDefaults.standard.bool(forKey: migrationFlag) else { return }
-        guard _db != nil else { return }
-
-        guard migrateStoredReadingEntries() else { return }
-
-        migratePendingSyncList(key: legacyPendingUploadsKey, operation: "upload")
-        migratePendingSyncList(key: legacyPendingDeletesKey, operation: "delete")
-
-        // Mark migrated and delete old UserDefaults data
-        UserDefaults.standard.set(true, forKey: migrationFlag)
-        UserDefaults.standard.removeObject(forKey: legacyStorageKey)
-        UserDefaults.standard.removeObject(forKey: legacyPendingUploadsKey)
-        UserDefaults.standard.removeObject(forKey: legacyPendingDeletesKey)
-
-        Logger.history.debug("HistoryDatabaseManager: Successfully migrated from UserDefaults to SQLite")
-    }
-
-    private func migrateStoredReadingEntries() -> Bool {
-        guard let data = UserDefaults.standard.data(forKey: legacyStorageKey),
-              let stored = try? JSONDecoder().decode(StoredReadingEntries.self, from: data),
-              let _db else { return true }
+        let defaults = UserDefaults.standard
+        guard !defaults.bool(forKey: migrationFlag), let database = _db else { return }
 
         do {
-            try _db.transaction {
-                for entry in stored.entries {
-                    upsertEntry(entry)
+            // A missing key has nothing to migrate. Existing malformed values
+            // must stop the migration before any of the original data is lost.
+            let stored: StoredReadingEntries? = try legacyMigrationValue(forKey: legacyStorageKey, defaults: defaults)
+            let uploads: [String]? = try legacyMigrationValue(forKey: legacyPendingUploadsKey, defaults: defaults)
+            let deletes: [String]? = try legacyMigrationValue(forKey: legacyPendingDeletesKey, defaults: defaults)
+            let pendingStore = SyncPendingStore(database: database)
+
+            // Pin all writes and pending-sync work to this exact connection.
+            // A failure in any phase, including COMMIT, keeps every source key
+            // and leaves the migration flag unset for a later retry.
+            try database.transaction(commitGuard: { commit in
+                // SQLite owns its serialization lock before taking State, the
+                // same order as disconnect. Keep the handle check and COMMIT
+                // together so a replacement cannot publish between them. The
+                // original commitGuard API also refuses nested SAVEPOINTs.
+                try self.state.withLock { state in
+                    guard state.db === database else {
+                        throw SQLiteError.executionFailed("History database changed during legacy migration.")
+                    }
+                    try commit()
                 }
-                for (position, bookId) in stored.historyOrder.enumerated() {
-                    try exec("INSERT OR REPLACE INTO history_order (position, book_id) VALUES (?, ?);", parameters: [position, bookId])
+            }) {
+                // Decoding can outlive a retired connection. Refuse it before
+                // writing; the commit guard covers replacement during writes.
+                guard self.state.withLock({ $0.db === database }) else {
+                    throw SQLiteError.executionFailed("History database changed before legacy migration.")
                 }
+                if let stored {
+                    try writeEntries(stored.entries, database: database) { entry in
+                        if let ckId = entry.ckRecordId {
+                            try pendingStore.addPendingSync(ckRecordId: ckId, operation: "upload")
+                        }
+                    }
+                    for (position, bookId) in stored.historyOrder.enumerated() {
+                        try database.execute(
+                            query: "INSERT OR REPLACE INTO history_order (position, book_id) VALUES (?, ?);",
+                            parameters: [position, bookId]
+                        )
+                    }
+                }
+                try migratePendingSyncList(uploads ?? [], operation: "upload", database: database)
+                try migratePendingSyncList(deletes ?? [], operation: "delete", database: database)
             }
-            return true
+
+            defaults.set(true, forKey: migrationFlag)
+            defaults.removeObject(forKey: legacyStorageKey)
+            defaults.removeObject(forKey: legacyPendingUploadsKey)
+            defaults.removeObject(forKey: legacyPendingDeletesKey)
+            Logger.history.debug("HistoryDatabaseManager: Successfully migrated from UserDefaults to SQLite")
         } catch {
             Logger.history.error("HistoryDatabaseManager: Migration failed: \(error.localizedDescription, privacy: .public)")
-            return false
         }
     }
 
-    private func migratePendingSyncList(key: String, operation: String) {
-        guard let data = UserDefaults.standard.data(forKey: key),
-              let list = try? JSONDecoder().decode([String].self, from: data),
-              !list.isEmpty,
-              let _db else { return }
+    private func legacyMigrationValue<Value: Decodable>(forKey key: String, defaults: UserDefaults) throws -> Value? {
+        guard let value = defaults.object(forKey: key) else { return nil }
+        guard let data = value as? Data else {
+            throw DecodingError.dataCorrupted(.init(codingPath: [], debugDescription: "Legacy migration value \(key) is not JSON data"))
+        }
+        return try JSONDecoder().decode(Value.self, from: data)
+    }
 
+    private func migratePendingSyncList(_ list: [String], operation: String, database: SQLiteDatabase) throws {
+        guard !list.isEmpty else { return }
         let now = Int64(Date().timeIntervalSince1970)
-        do {
-            try transaction {
-                for chunk in list.chunked(into: 300) {
-                    let placeholders = String(repeating: "(?, '\(operation)', ?),", count: chunk.count).dropLast()
-                    var params = [Any]()
-                    for ckId in chunk {
-                        params.append(contentsOf: [ckId, now])
-                    }
-                    try _db.execute(
-                        query: "INSERT OR REPLACE INTO sync_pending (ck_record_id, operation, queued_at) VALUES " + String(placeholders) + ";",
-                        parameters: params
-                    )
-                }
+        for chunk in list.chunked(into: 300) {
+            let placeholders = String(repeating: "(?, '\(operation)', ?),", count: chunk.count).dropLast()
+            var params = [Any]()
+            for ckId in chunk {
+                params.append(contentsOf: [ckId, now])
             }
-        } catch {
-            Logger.history.error("HistoryDatabaseManager: \(key, privacy: .public) migration failed: \(error.localizedDescription, privacy: .public)")
+            try database.execute(
+                query: "INSERT OR REPLACE INTO sync_pending (ck_record_id, operation, queued_at) VALUES " + String(placeholders) + ";",
+                parameters: params
+            )
         }
     }
+
 }
 
 /// Legacy struct — used only for migration from UserDefaults

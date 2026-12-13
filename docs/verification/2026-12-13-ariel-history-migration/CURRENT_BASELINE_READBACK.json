@@ -1,0 +1,13 @@
+{
+  "read_at_utc": "2026-12-13T06:55:43.035Z",
+  "repository": "davidpovarsky/Maktabah",
+  "requested_ref": "a059e7e9",
+  "path": "Source/Features/History/Database/HistoryDatabaseManager.swift",
+  "git_blob": "9a81ee066a5776861bc8e8adef6279c37d638516",
+  "display_url": "https://github.com/davidpovarsky/Maktabah/blob/a059e7e9/Source/Features/History/Database/HistoryDatabaseManager.swift",
+  "exact_same_bytes_as_frozen_baseline": true,
+  "baseline_sha256": "9432fc626186e5d8f6f8e40f87ff0d6e9d9df2eacdfe65d5ab4517ed2a457ef6",
+  "baseline_bytes": 14158,
+  "ownership": "Avner sole source writer; Ariel sole publisher; Eitan/Codex owns app/native/release. Read-only existing PR138 source check; no checkout or build allocation.",
+  "qualification": "Exact unchanged source readback at published Share reference, not application typecheck or runtime acceptance."
+}
