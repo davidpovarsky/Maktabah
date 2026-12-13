@@ -1,0 +1,11 @@
+{
+  "kind": "REFERENCE_TO_RETAINED_SOURCE_PACKET",
+  "local_source_packet_bytes": 851225,
+  "local_source_packet_sha256": "3c8e0de8d3d7b016694946f20f407b41c8fa3553d39530f5897584c526cfe557",
+  "source_archive_bytes": 638248,
+  "source_archive_sha256": "c220e79843d54298f2ab9ff475bd15a29fd26f9d962eb49d39960e8d719cf222",
+  "retained_remote_archive": "/var/lib/sentinelx/uploads/otz-maya-v2-6302672b-inspector-source.tar.gz",
+  "source_commit": "d7c032f6000baca5e8e10e43968d4dca222bd231",
+  "input_manifest": "controllers/INPUT-SNAPSHOTS.json",
+  "boundary": "Original source already tracked in product repository; this reference avoids duplicating all source text inside evidence JSON."
+}

@@ -1,0 +1,134 @@
+{
+  "reviewed_at": "2026-12-13T05:37:28.780190+00:00",
+  "reviewer": "הדר / agent-7c4c1fd73abb4cd1a3eb6ee9bcb0ce5c",
+  "scope": "Preparation/static review only; no controller import, runner, compiler, toolchain acquisition or host dispatch",
+  "status": "PREPARED_FOR_ROOT_ENVIRONMENT_REVIEW",
+  "controller": {
+    "path": "/workspace/scratch/bb89c17c878f/maya-inspector-acceptance/run_component_pair_linux.py",
+    "bytes": 19331,
+    "sha256": "3241471d1e37081856d5ad9a92e85f9a9f882c96b05d762f2b266dbeaa59ef50"
+  },
+  "base_controller": {
+    "path": "/workspace/scratch/bb89c17c878f/maya-inspector-acceptance/run_component_pair.py",
+    "sha256": "6a4223ef222853d61ae40338bdc83f2154fbd487e0c385c2db76b8f361a43d97"
+  },
+  "byte_identical_core": {
+    "utc": true,
+    "sha": true,
+    "command": true,
+    "process_table": true,
+    "owned_group": true,
+    "retained_bytes": true,
+    "terminate_owned_group": true,
+    "verify_sources": true,
+    "save": true,
+    "complete_deadline_runner_gate_finalizer_tail": true
+  },
+  "source_files_unchanged": 50,
+  "snapshot_heads": {
+    "baseline": "92a39850e7731d47f2fad15fa0041198065d7e0b",
+    "candidate": "c419a7801fe2627878042f82f44f462e519a7fe8"
+  },
+  "original_runners": {
+    "baseline_inspector": {
+      "path": "tools/hq-native-inspector-ownership.py",
+      "bytes": 8215,
+      "sha256": "3bfeefcaf6b702480b5329b16544855ed204a6b2754a40687d8e1bab64e5af7e",
+      "exact_names": 35,
+      "ordered_names_sha256": "cbe24f67f53724dbf9a524c6309ad7d090ad44b2228b839d872f457579eb1361"
+    },
+    "baseline_note": {
+      "path": "tools/hq-hanlin-note-draft-selection.py",
+      "bytes": 18657,
+      "sha256": "d4f03b20e2c17f47eca6599143783454871a648fe2e8e3b4cda19a8d0543f33b",
+      "exact_names": 45,
+      "ordered_names_sha256": "edbcadccb6cb841f6b6e691647940247f9cd0f81804fadf2dd53e915281b06d5"
+    },
+    "candidate_inspector": {
+      "path": "tools/hq-native-inspector-ownership.py",
+      "bytes": 8215,
+      "sha256": "3bfeefcaf6b702480b5329b16544855ed204a6b2754a40687d8e1bab64e5af7e",
+      "exact_names": 35,
+      "ordered_names_sha256": "cbe24f67f53724dbf9a524c6309ad7d090ad44b2228b839d872f457579eb1361"
+    },
+    "candidate_note": {
+      "path": "tools/hq-hanlin-note-draft-selection.py",
+      "bytes": 18657,
+      "sha256": "d4f03b20e2c17f47eca6599143783454871a648fe2e8e3b4cda19a8d0543f33b",
+      "exact_names": 45,
+      "ordered_names_sha256": "edbcadccb6cb841f6b6e691647940247f9cd0f81804fadf2dd53e915281b06d5"
+    }
+  },
+  "original_compile_seconds": 120,
+  "original_case_run_seconds": 30,
+  "controller_work_deadline_seconds": 360,
+  "cleanup": "Original TERM grace10s then KILL grace10s, positive current identity before each signal; mandatory child reap; errors never imply return",
+  "owned_forecast": {
+    "ram_gib": 1,
+    "new_gib": 0.125,
+    "remaining_forecast_held_until_independent_root_closure": true
+  },
+  "environment_delta": {
+    "host": "development-server",
+    "real_effective_uid": 999,
+    "root": "/mnt/development/projects/otz-maya-v2-6302672b/inspector35-45-linux01",
+    "archive": "/var/lib/sentinelx/uploads/otz-maya-v2-6302672b-inspector-source.tar.gz",
+    "archive_sha256": "c220e79843d54298f2ab9ff475bd15a29fd26f9d962eb49d39960e8d719cf222",
+    "swift": "Absolute executable swift/swiftc directory from frozen acquisition receipt; no version command in controller",
+    "environment": "PATH prefix in child env only; inherited DEVELOPER_DIR removed; original private TMPDIR/CLANG_MODULE_CACHE_PATH",
+    "resources": "Fresh /proc/meminfo MemAvailable and statvfs(ROOT.parent); full named GCP forecast at preflight and each phase. While own child is running: required RAM = full forecast minus min(1GiB, current owned PG RSS); observed_owned_group_rss_bytes/full_forecast_ram_bytes/owned_ram_already_allocated_bytes/required_remaining_own_ram_bytes/required_ram_bytes retained. Every peer future forecast and full128MiB disk stay charged. Owner join <=60min. This Linux measurement avoids double counting already allocated own RAM, without lowering the original1GiB RSS/128MiB/360s limits.",
+    "mac_prerequisites_removed": "No Mac paths, peer forecasts, Core22 prerequisite or assumed Linux peer return",
+    "evidence": "Copies original forecast, runtime receipt and independent root closure bytes into evidence; records their hashes, swift_bin and owner join",
+    "toolchain_scope": "Outside suite ROOT, excluded from suite retained_bytes; its separate retained footprint remains a root-coordinated forecast question"
+  },
+  "required_cli": [
+    "suite:inspector|note",
+    "--swift-bin",
+    "--toolchain-receipt",
+    "--toolchain-receipt-sha256",
+    "--toolchain-closure",
+    "--toolchain-closure-sha256",
+    "--forecast-json",
+    "--forecast-sha256"
+  ],
+  "forecast_json_contract": {
+    "hostname": "development-server",
+    "owner": "agent-65fd71f2fada479eba99a2d312831a30",
+    "forecast": "Map of explicit named GCP scopes/margins to {ram_gib,new_gib,reference}; own exactly1/.125",
+    "returns": "Map of actual accepted return receipts/references, transparent only; not subtracted automatically",
+    "owner_join": {
+      "reviewer": "agent-65fd71f2fada479eba99a2d312831a30",
+      "reviewed_at": "Actual timezone-bearing ISO time at root review",
+      "reference": "Actual source reference for complete owner join"
+    }
+  },
+  "runtime_receipt_contract": {
+    "status": "ACQUIRED_VERIFIED_EXTRACTED",
+    "swift_bin": "Exact accepted directory",
+    "owner.agent_id": "agent-65fd71f2fada479eba99a2d312831a30",
+    "finalizer_errors": [],
+    "physical_process_return": "all_owned_children_reaped=true, all_owned_process_groups_absent_two_samples=true, root_lock_released=true, positive controller_pid/controller_start_ticks"
+  },
+  "runtime_closure_contract": {
+    "result_sha256": "Actual acquisition RESULT SHA",
+    "controller_pid": "Same positive PID as RESULT",
+    "controller_start_ticks": "Same Linux birth witness as RESULT",
+    "controller_identity_absent": true,
+    "owned_process_groups_absent": true,
+    "lock_free": true,
+    "observed_at": "Actual timezone-bearing root postflight observation"
+  },
+  "validation_limitations": [
+    "No Linux process-group/runtime behavior exercised",
+    "No acquisition receipt or closure fabricated",
+    "No host resource forecast invented",
+    "No BUILD/NATIVE/PHYSICAL/TestFlight qualification implied"
+  ],
+  "root_review_change": "Root requested measured remaining own RAM during child execution, rather than charging own full1GiB twice against MemAvailable. Full admission before dispatch remains unchanged. No peer credit.",
+  "acquisition_schema_confirmed": {
+    "preparation_script_sha256": "db14e1631c0191085ed0683e4fd81bd398329e1878d00ddc4617e8536f46e15c",
+    "provider": "Rut /root/rut_backlog",
+    "actual_receipt_available": false,
+    "receipt_fields": "Same owner/status/swift_bin/finalizer_errors and physical_process_return fields as Linux controller. Root closure external schema agreed. No archive/manifest SHA invented."
+  }
+}

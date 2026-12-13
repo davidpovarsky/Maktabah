@@ -1,0 +1,42 @@
+{
+  "owner": {
+    "agent_id": "agent-65fd71f2fada479eba99a2d312831a30",
+    "conversation_id": "conv-6302672b71f846e3b4fe23d66b29d1e9",
+    "run_id": "chat-fba7dcfbca754855b750cd4dea70d434"
+  },
+  "reviewed_at": "2026-12-13T05:54:17.745464+00:00",
+  "valid_until": "2026-12-13T06:01:17.745464+00:00",
+  "ownership_confirmed": true,
+  "os_ram_reserve_bytes": 1610612736,
+  "os_disk_reserve_bytes": 4294967296,
+  "peers": [
+    {
+      "owner": "agent-7bdd2869b5c746f98b3a6711a279d8f1",
+      "scope": "Nadav PR99 metadata registry next original full RSS/cache/tmp/source/evidence; no unobserved return",
+      "ram_bytes": 7012876288,
+      "remaining_new_bytes": 3791650816,
+      "evidence": "msg-ea31ecc0442f4f29b8b7b4bb1c9dd10d and msg-efd636884d374ead8046b34f0a987768; full next scope conservatively retained"
+    },
+    {
+      "owner": "Shortcuts original owner per msg-e791 reported by Nadav",
+      "scope": "Shortcuts returned per owner; retain conservative .5GiB/128MiB until original receipt intake",
+      "ram_bytes": 536870912,
+      "remaining_new_bytes": 134217728,
+      "evidence": "msg-ea31ecc0442f4f29b8b7b4bb1c9dd10d; explicit conservative allowance, not active claim"
+    },
+    {
+      "owner": "agent-fe57a108648b4a0da33c01a96a99d7a7",
+      "scope": "Tamar new separate BASELINE01 browser1GiB/128MiB retained until genuine return",
+      "ram_bytes": 1073741824,
+      "remaining_new_bytes": 134217728,
+      "evidence": "msg-46056362438a41268255d54e3429b3ca; prior deps01d86b returned separately"
+    },
+    {
+      "owner": "unknown shared-host work allowance",
+      "scope": "positive allowance for unreported lightweight work; not a grant or global idle claim",
+      "ram_bytes": 536870912,
+      "remaining_new_bytes": 134217728,
+      "evidence": "root live join 2026-12-13; known Matan hosted-Git scope msg-da306 and GSD semantic msg-a433 returned separately"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "result_sha256": "c132f18300c7918e492465354c04eaaa6f1d8ca39dc25a6ec9373d7a246a5014",
+  "controller_pid": 492497,
+  "controller_start_ticks": 3014296,
+  "controller_identity_absent": true,
+  "owned_process_groups_absent": true,
+  "lock_free": true,
+  "observed_at": "2026-12-13T05:48:39.022566+00:00",
+  "samples": [
+    {
+      "at": "2026-12-13T05:48:38.822056+00:00",
+      "controller_identity_absent": true,
+      "owned_groups_absent": true,
+      "lock_free": true
+    },
+    {
+      "at": "2026-12-13T05:48:39.022566+00:00",
+      "controller_identity_absent": true,
+      "owned_groups_absent": true,
+      "lock_free": true
+    }
+  ],
+  "future_ram_bytes": 0,
+  "future_new_bytes": 0,
+  "retained_files_not_deleted": true,
+  "scope": "acquisition runtime01 FAILED before extraction; download signature VALID; no compiler/test"
+}

@@ -1,0 +1,37 @@
+{
+  "owner": "agent-65fd71f2fada479eba99a2d312831a30",
+  "suite": "note",
+  "observed_at": "2026-12-13T06:15:10.893024+00:00",
+  "result_sha256": "59459b0e39942d9cea27869ac84b7e2dfa0712528186122ea058713b4ebb6c4c",
+  "controller_pid": 505803,
+  "controller_identity_absent": true,
+  "observed_child_identity_count": 4,
+  "owned_pgids": [
+    505813
+  ],
+  "owned_process_groups_absent": true,
+  "lock_free": true,
+  "samples": [
+    {
+      "observed_at": "2026-12-13T06:15:10.624662+00:00",
+      "controller_absent": true,
+      "original_child_identities_absent": true,
+      "owned_groups_absent": true,
+      "lock_free": true
+    },
+    {
+      "observed_at": "2026-12-13T06:15:10.891699+00:00",
+      "controller_absent": true,
+      "original_child_identities_absent": true,
+      "owned_groups_absent": true,
+      "lock_free": true
+    }
+  ],
+  "source_unchanged": true,
+  "source_input_count": 50,
+  "adopted_baseline_preserved": true,
+  "remaining_forecast_ram_bytes": 0,
+  "remaining_forecast_new_bytes": 0,
+  "retained_inputs_evidence_bytes": 59928957,
+  "boundary": "Actual source-component original45 PASS; no app/NATIVE/PHYSICAL-device/TestFlight claim"
+}

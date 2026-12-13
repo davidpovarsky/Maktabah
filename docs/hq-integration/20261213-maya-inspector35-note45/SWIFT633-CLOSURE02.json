@@ -1,0 +1,27 @@
+{
+  "result_sha256": "4fdd1329c224b4c340d0b67d7d88a3365a05447a216b540badaf2bfe7edb7f3b",
+  "controller_pid": 495687,
+  "controller_start_ticks": 3061515,
+  "controller_identity_absent": true,
+  "owned_process_groups_absent": true,
+  "lock_free": true,
+  "observed_at": "2026-12-13T05:57:35.173398+00:00",
+  "samples": [
+    {
+      "at": "2026-12-13T05:57:34.972868+00:00",
+      "controller_identity_absent": true,
+      "owned_groups_absent": true,
+      "lock_free": true
+    },
+    {
+      "at": "2026-12-13T05:57:35.173398+00:00",
+      "controller_identity_absent": true,
+      "owned_groups_absent": true,
+      "lock_free": true
+    }
+  ],
+  "future_ram_bytes": 0,
+  "future_new_bytes": 0,
+  "retained_files_not_deleted": true,
+  "scope": "runtime02 signed Swift acquisition/extraction only; no compiler or product test; original runtime01 preserved"
+}

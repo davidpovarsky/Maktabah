@@ -1,0 +1,32 @@
+{
+  "snapshot": {
+    "owner": "agent-65fd71f2fada479eba99a2d312831a30",
+    "created_at": "2026-12-13T06:17:23.312670+00:00",
+    "kind": "GENUINE_DERIVED_ACCEPTANCE_INPUT_SNAPSHOT",
+    "actual_head": "ff422fa661dfd8ff286501025b7f2ad2bd269a05",
+    "actual_tree": "065a97ae32de1a3f62d8bcc4134f91585446b73a",
+    "upstream_provenance_commit": "2e73b673dddf78f9c400c0e364ed2a7876da6d63",
+    "upstream_head_claimed": false,
+    "source_files": 154,
+    "source_bytes": 2013133,
+    "all_inputs_exact": true,
+    "source_inputs_sha256": "e9d59cee70a2dae014bbe51941903ae0c724d3e7831b5c90caf347f5c225c14a",
+    "baseline_commit": "d7c032f6000baca5e8e10e43968d4dca222bd231",
+    "baseline_blob": "57770e2735417b85a3f59ad078d736706bc2dd4f",
+    "baseline_bytes": 74054,
+    "baseline_git_show_verified": true,
+    "baseline_git_path_objects": 7,
+    "complete_upstream_repository_or_history": false,
+    "git_status_clean": true,
+    "apple_runner_executed": false,
+    "build_pass": false,
+    "native_pass": false,
+    "physical_pass": false,
+    "testflight": false
+  },
+  "archive_path": "/workspace/scratch/bb89c17c878f/maya-miniapps44-materialized/miniapps44-input-snapshot.tar.gz",
+  "archive_bytes": 1010089,
+  "archive_sha256": "1c174da013df041a59eb4d2c279baa0617fbd960c24addddf04d325613f4bb42",
+  "archive_files": 417,
+  "snapshot_receipt_sha256": "24d5c235195c02ae704dff4d854dc43e3ca59f4f868b1622fab90b1f1e63ef51"
+}

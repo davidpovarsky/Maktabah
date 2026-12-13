@@ -1,0 +1,52 @@
+{
+  "hostname": "development-server",
+  "owner": "agent-65fd71f2fada479eba99a2d312831a30",
+  "forecast": {
+    "own": {
+      "ram_gib": 1,
+      "new_gib": 0.125,
+      "reference": "one Inspector35 baseline/candidate original pair source d7c; controller3241471d; 360s finite"
+    },
+    "nadav_conservative": {
+      "ram_gib": 6.53125,
+      "new_gib": 3.53125,
+      "reference": "msg-f10508654648435db7d99ada249ba60b reports registry715c returned0/0; retaining full positive prior allowance without original receipt reread, not an active ownership claim"
+    },
+    "shortcuts_conservative": {
+      "ram_gib": 0.5,
+      "new_gib": 0.125,
+      "reference": "msg-ea31ecc0442f4f29b8b7b4bb1c9dd10d; returned per owner; conservative prior allowance retained"
+    },
+    "tamar_candidate": {
+      "ram_gib": 1,
+      "new_gib": 0.125,
+      "reference": "msg-fd904e772cad419db21077c3ab06fb7b; new candidate01 separate1GiB/128MiB; no return yet read"
+    },
+    "unknown": {
+      "ram_gib": 0.5,
+      "new_gib": 0.125,
+      "reference": "positive allowance for unreported lightweight shared-host work; no global idle inference"
+    },
+    "os_margin": {
+      "ram_gib": 1.5,
+      "new_gib": 4,
+      "reference": "explicit isolated Swift component safety margin, not GCP opening measurement40GiB"
+    }
+  },
+  "returns": {
+    "own_swift_acquisition": {
+      "result": "4fdd1329c224b4c340d0b67d7d88a3365a05447a216b540badaf2bfe7edb7f3b",
+      "closure": "9b130cb6af48736da0db67b15e06c96b16c3589a12cca7c13e14e9c553b41a06",
+      "future_ram_bytes": 0,
+      "future_new_bytes": 0,
+      "retained_allocated_bytes": 4598652928
+    },
+    "matan": "msg-da306fb669eb4bed8ce898548eff98d0: hosted GitHub, no GCP allocation",
+    "gsd": "msg-a4335ab2cc5a4153aea1486832ef0f27: exact semantic scope returned"
+  },
+  "owner_join": {
+    "reviewer": "agent-65fd71f2fada479eba99a2d312831a30",
+    "reviewed_at": "2026-12-13T05:58:24.122549+00:00",
+    "reference": "native0557 current owners checked; root sole one-pair entry until06:06UTC; no Mac grant"
+  }
+}

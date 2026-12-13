@@ -1,0 +1,66 @@
+{
+  "hostname": "development-server",
+  "owner": "agent-65fd71f2fada479eba99a2d312831a30",
+  "forecast": {
+    "own": {
+      "ram_gib": 1,
+      "new_gib": 0.125,
+      "reference": "One candidate-only original Note45 run, source d7c; controller d61be7cb; finite360s,1GiB/128MiB. Existing qualified baseline918a/outerbc49/closure786b preserved, no baseline rerun."
+    },
+    "nadav_conservative": {
+      "ram_gib": 6.53125,
+      "new_gib": 3.53125,
+      "reference": "msg-f10508654648435db7d99ada249ba60b reports registry715c returned0/0; retaining full positive prior allowance without original receipt reread, not an active ownership claim"
+    },
+    "shortcuts_conservative": {
+      "ram_gib": 0.5,
+      "new_gib": 0.25,
+      "reference": "msg-e57b8ecbc80841b69122cf1fead01913: NEW isolated PR71 source preparation .5GiB RAM/256MiB NEW at06:09; retained fully, earlier return not reused."
+    },
+    "tamar_candidate": {
+      "ram_gib": 1,
+      "new_gib": 0.125,
+      "reference": "Owner reports candidate47fe and original closurec14c0952/11120 returned05:56:39; full positive prior1GiB/128MiB allowance retained without new original receipt read, not an active ownership claim."
+    },
+    "unknown": {
+      "ram_gib": 0.5,
+      "new_gib": 0.125,
+      "reference": "positive allowance for unreported lightweight shared-host work; no global idle inference"
+    },
+    "os_margin": {
+      "ram_gib": 1.5,
+      "new_gib": 4,
+      "reference": "explicit isolated Swift component safety margin, not GCP opening measurement40GiB"
+    }
+  },
+  "returns": {
+    "own_swift_acquisition": {
+      "result": "4fdd1329c224b4c340d0b67d7d88a3365a05447a216b540badaf2bfe7edb7f3b",
+      "closure": "9b130cb6af48736da0db67b15e06c96b16c3589a12cca7c13e14e9c553b41a06",
+      "future_ram_bytes": 0,
+      "future_new_bytes": 0,
+      "retained_allocated_bytes": 4598652928
+    },
+    "matan": "msg-da306fb669eb4bed8ce898548eff98d0: hosted GitHub, no GCP allocation",
+    "gsd": "msg-a4335ab2cc5a4153aea1486832ef0f27: exact semantic scope returned",
+    "own_inspector35": {
+      "result_sha256": "9473b91dca7f29173ba71fb87f130991ad60c4829fcdc27b3befbab08ef427cd",
+      "future_ram_bytes": 0,
+      "future_new_bytes": 0,
+      "closure_sha256": "68472137eae5d619990987a8a0062a2bee26dabd61904372f26e72db832bb1da"
+    },
+    "own_note_baseline": {
+      "outer_result_sha256": "bc49b36eca55b4d15e90e3e669d3e5dd4c52606a38c2c05bbe2f31ac7b3e95fc",
+      "closure_sha256": "786b2192e5e961d24e453aecc49f06d54577ddd949ec8acec1e76d24d4b5b74e",
+      "adopted_baseline_sha256": "918a2138bc69105fa851f75fc8d729346d14324720c1e8c7d2be04705036bd0e",
+      "future_ram_bytes": 0,
+      "future_new_bytes": 0,
+      "retained_data_unchanged": true
+    }
+  },
+  "owner_join": {
+    "reviewer": "agent-65fd71f2fada479eba99a2d312831a30",
+    "reviewed_at": "2026-12-13T06:13:04.645902+00:00",
+    "reference": "Root read native inbox and all3Asana inboxes06:12UTC; live GCP memory12806392KiB,disk38483042304B,no observed compiler. Named full conservative allowances retained; latest Shortcuts new .5GiB/256MiB included. Entry expires06:22UTC; only note-pair02. No Mac allocation or foreign release."
+  }
+}

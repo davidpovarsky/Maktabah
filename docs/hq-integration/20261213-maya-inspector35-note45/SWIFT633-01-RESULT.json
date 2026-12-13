@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "status": "FAILED",
+  "started_at": "2026-12-13T05:46:37.502498+00:00",
+  "root": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime01",
+  "swift_bin": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime01/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin",
+  "owner": {
+    "agent_id": "agent-65fd71f2fada479eba99a2d312831a30",
+    "conversation_id": "conv-6302672b71f846e3b4fe23d66b29d1e9",
+    "run_id": "chat-fba7dcfbca754855b750cd4dea70d434"
+  },
+  "downloads": {
+    "release-key.asc": {
+      "url": "https://swift.org/keys/release-key-swift-6.x.asc",
+      "started_at": "2026-12-13T05:46:37.510695+00:00",
+      "complete": true,
+      "final_url": "https://www.swift.org/keys/release-key-swift-6.x.asc",
+      "content_length": [
+        "1690"
+      ],
+      "bytes_received": 1690,
+      "sha256_received": "2ada84351b77be3a832bfb612c64cf3e22399c933645c490bab1f9fe18f3c229",
+      "ended_at": "2026-12-13T05:46:37.853398+00:00"
+    },
+    "archive.sig": {
+      "url": "https://download.swift.org/swift-6.3.3-release/ubuntu2404/swift-6.3.3-RELEASE/swift-6.3.3-RELEASE-ubuntu24.04.tar.gz.sig",
+      "started_at": "2026-12-13T05:46:37.853504+00:00",
+      "complete": true,
+      "final_url": "https://download.swift.org/swift-6.3.3-release/ubuntu2404/swift-6.3.3-RELEASE/swift-6.3.3-RELEASE-ubuntu24.04.tar.gz.sig",
+      "content_length": [
+        "819"
+      ],
+      "bytes_received": 819,
+      "sha256_received": "46e20f6dc424b43703da03f8323145591d78bc9836ebf2662893a126b1e31fa4",
+      "ended_at": "2026-12-13T05:46:38.022631+00:00"
+    },
+    "swift-6.3.3-RELEASE-ubuntu24.04.tar.gz": {
+      "url": "https://download.swift.org/swift-6.3.3-release/ubuntu2404/swift-6.3.3-RELEASE/swift-6.3.3-RELEASE-ubuntu24.04.tar.gz",
+      "started_at": "2026-12-13T05:46:38.084223+00:00",
+      "complete": true,
+      "final_url": "https://download.swift.org/swift-6.3.3-release/ubuntu2404/swift-6.3.3-RELEASE/swift-6.3.3-RELEASE-ubuntu24.04.tar.gz",
+      "content_length": [
+        "1069589818"
+      ],
+      "bytes_received": 1069589818,
+      "sha256_received": "da8272a5fddccd65b1529ed0e52e04526e2eadd4237d58d6220efeb973c6cd19",
+      "ended_at": "2026-12-13T05:46:53.188549+00:00"
+    }
+  },
+  "gpg": [
+    {
+      "phase": "key-show",
+      "pid": 492500,
+      "pgid": 492500,
+      "identity": {
+        "pid": 492500,
+        "pgid": 492500,
+        "start_ticks": 3014364
+      },
+      "started_at": "2026-12-13T05:46:38.031037+00:00",
+      "exit_code": 0,
+      "ended_at": "2026-12-13T05:46:38.063173+00:00",
+      "reaped": true,
+      "group_absence_samples": [
+        true,
+        true
+      ]
+    },
+    {
+      "phase": "key-import",
+      "pid": 492501,
+      "pgid": 492501,
+      "identity": {
+        "pid": 492501,
+        "pgid": 492501,
+        "start_ticks": 3014368
+      },
+      "started_at": "2026-12-13T05:46:38.068115+00:00",
+      "exit_code": 0,
+      "ended_at": "2026-12-13T05:46:38.083824+00:00",
+      "reaped": true,
+      "group_absence_samples": [
+        true,
+        true
+      ]
+    },
+    {
+      "phase": "archive-verify",
+      "pid": 492607,
+      "pgid": 492607,
+      "identity": {
+        "pid": 492607,
+        "pgid": 492607,
+        "start_ticks": 3015881
+      },
+      "started_at": "2026-12-13T05:46:53.194420+00:00",
+      "exit_code": 0,
+      "ended_at": "2026-12-13T05:46:57.073512+00:00",
+      "reaped": true,
+      "group_absence_samples": [
+        true,
+        true
+      ]
+    }
+  ],
+  "finalizer_errors": [],
+  "budget": {
+    "ram_bytes": 536870912,
+    "new_bytes": 6442450944,
+    "whole_seconds": 450,
+    "work_seconds": 420,
+    "cleanup_seconds": 20,
+    "download_seconds": 240
+  },
+  "compiler_invoked": false,
+  "tests_run": false,
+  "entry": {
+    "observed_at": "2026-12-13T05:46:37.503902+00:00",
+    "uid": 999,
+    "mem_available_bytes": 13733466112,
+    "disk_free_bytes": 42519703552,
+    "required_ram_bytes": 11307843584,
+    "required_disk_bytes": 14931722240,
+    "forecast": {
+      "owner": {
+        "agent_id": "agent-65fd71f2fada479eba99a2d312831a30",
+        "conversation_id": "conv-6302672b71f846e3b4fe23d66b29d1e9",
+        "run_id": "chat-fba7dcfbca754855b750cd4dea70d434"
+      },
+      "reviewed_at": "2026-12-13T05:46:18.540205+00:00",
+      "valid_until": "2026-12-13T05:54:18.540205+00:00",
+      "ownership_confirmed": true,
+      "os_ram_reserve_bytes": 1610612736,
+      "os_disk_reserve_bytes": 4294967296,
+      "peers": [
+        {
+          "owner": "agent-7bdd2869b5c746f98b3a6711a279d8f1",
+          "scope": "Nadav Docs proposed full RSS/cache/tmp/source/evidence retained conservatively; Go PR97 returned separately",
+          "ram_bytes": 7012876288,
+          "remaining_new_bytes": 3791650816,
+          "evidence": "msg-eeeb657e23b04eb8bf8f489dfad7009b; no docs entry assumed"
+        },
+        {
+          "owner": "Shortcuts original owner per msg-e791 reported by Nadav",
+          "scope": "current serialized audits successor retained .5GiB/128MiB",
+          "ram_bytes": 536870912,
+          "remaining_new_bytes": 134217728,
+          "evidence": "msg-eeeb657e23b04eb8bf8f489dfad7009b; earlier msg-ef29e329be4b471f80a89c0ce3e623ef"
+        },
+        {
+          "owner": "agent-fe57a108648b4a0da33c01a96a99d7a7",
+          "scope": "Tamar browser deps conservatively held until root original-receipt intake; no browser entry inferred",
+          "ram_bytes": 1073741824,
+          "remaining_new_bytes": 134217728,
+          "evidence": "msg-5fa1dcb181aa401887a1b496365ea826 reports exact returned d86bdf3b; current join retains full prior scope"
+        },
+        {
+          "owner": "unknown shared-host work allowance",
+          "scope": "positive allowance for unreported lightweight work; not a grant or global idle claim",
+          "ram_bytes": 536870912,
+          "remaining_new_bytes": 134217728,
+          "evidence": "root live join 2026-12-13; known Matan hosted-Git scope msg-da306 and GSD semantic msg-a433 returned separately"
+        }
+      ]
+    },
+    "forecast_sha256": "ce64c06d84f05180a8b6e7b35cd415926a72a8f8b768ace561e48ac9aaccd5d9",
+    "script_sha256": "ec50cd82b70bcce20232ba834ea8996a0488349eb2962834df6e7e7e48d91279"
+  },
+  "verified_signature": {
+    "primary_fingerprint": "52BB7E3DE28A71BE22EC05FFEF80A866B47A981F",
+    "signer_fingerprint": "52BB7E3DE28A71BE22EC05FFEF80A866B47A981F",
+    "status": "VALIDSIG"
+  },
+  "error": "RuntimeError: Unexpected archive root",
+  "physical_process_return": {
+    "all_owned_children_reaped": true,
+    "all_owned_process_groups_absent_two_samples": true,
+    "root_lock_released": true,
+    "controller_pid": 492497,
+    "controller_start_ticks": 3014296,
+    "controller_absence": "ROOT_POSTFLIGHT_REQUIRED",
+    "future_resources_returned": false
+  },
+  "retained_allocated_bytes_before_result": 1069641728,
+  "ended_at": "2026-12-13T05:47:15.506954+00:00",
+  "elapsed_seconds": 38.00449572999787
+}

@@ -1,0 +1,36 @@
+PASS Creating a binding does not open the panel or change selection
+PASS Opening the existing panel preserves source, selection and original Reader identity
+PASS Repeated presentation stays on the same original panel and selection
+PASS Missing active identity cannot fall back to the first Reader
+PASS Non-Reader app mode cannot supply an inspector owner
+PASS Loading content cannot advertise a ready inspector
+PASS A section from another book cannot bind the active Reader
+PASS An unrelated retained line anchor cannot select another book
+PASS An unrelated selected locator cannot select another backend
+PASS Closing the retained tab before commit prevents the effect
+PASS Replacing a Reader under the same tab UUID prevents the effect
+PASS Switching the active tab before commit prevents the effect
+PASS A new content destination invalidates the old inspector request
+PASS A changed private selection invalidates the old inspector request
+PASS A changed source anchor invalidates the old inspector request
+PASS A changed reading mode invalidates the old inspector request
+PASS A changed backend invalidates the old inspector request
+FAIL Canonical file path without selection opens the original inspector
+FAIL Canonical selected line preserves the exact source key and anchor
+FAIL Original qualified numeric work key remains unchanged
+PASS Existing Sefaria qualified reader remains available
+PASS Current book ID must match the original tab book
+FAIL Current book must retain the exact canonical work key
+FAIL Current book must retain the exact backend
+PASS An Otzaria reader without its current book is unavailable
+FAIL An Otzaria current book without a qualified locator is unavailable
+PASS Canonical work cannot borrow an anchor from a different book ID
+PASS Numeric selected locator cannot alias a canonical file path
+PASS Unchanged text edition and original invocation preserve inspector ownership
+FAIL Changed text edition rejects an old inspector with identical visible fields
+FAIL Text edition A B A cannot revive the original inspector observation
+FAIL Original same-work reload retires an already retained inspector
+FAIL Pending original initial-content request prevents a fresh inspector binding
+FAIL Starting and cancelling original initial content cannot revive an old binding
+FAIL A text edition ABA inside the original effect callback prevents presentation
+TOTAL 35 PASS 23 FAIL 12

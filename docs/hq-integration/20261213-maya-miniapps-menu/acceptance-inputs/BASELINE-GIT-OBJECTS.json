@@ -1,0 +1,77 @@
+{
+  "source_repository": "davidpovarsky/Maktabah",
+  "baseline_commit": "d7c032f6000baca5e8e10e43968d4dca222bd231",
+  "baseline_path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+  "baseline_blob": "57770e2735417b85a3f59ad078d736706bc2dd4f",
+  "purpose": "Exact original object path closure for git show d7c032f6:path. This is not the complete upstream repository/history.",
+  "objects": [
+    {
+      "kind": "commit",
+      "git_object_sha": "d7c032f6000baca5e8e10e43968d4dca222bd231",
+      "raw_bytes": 913,
+      "raw_sha256": "200a2d1c8f6340b61367ddb8c85eb559bb6f3dccb6579d029add9c0fcfde9ad6",
+      "loose_bytes": 545,
+      "loose_sha256": "423e29f0a821ea69967d9df50d4d6eb48ccdc80cd84448eb25389c28a1ffd12f",
+      "relative_object_path": "d7/c032f6000baca5e8e10e43968d4dca222bd231"
+    },
+    {
+      "kind": "tree",
+      "git_object_sha": "b191271c539c5fd78aff57c2526cd6dbad54721f",
+      "raw_bytes": 1936,
+      "raw_sha256": "5c2d57321e74ccccd0de9dc6bf309d1e419b46b40b16ec58eabe6bcb98ef57c8",
+      "loose_bytes": 1543,
+      "loose_sha256": "57a7a7bae1ce0f509c351b001afcc4f058d2522c50c2efad4276069645f74f0d",
+      "relative_object_path": "b1/91271c539c5fd78aff57c2526cd6dbad54721f"
+    },
+    {
+      "kind": "tree",
+      "git_object_sha": "66bc58a661a90db655b262c1cb5569dec271a414",
+      "raw_bytes": 1068,
+      "raw_sha256": "031746b0e575676f2b2ddb84ea5c6b6eaa0708e03d8b8059531f64bef4b3bd7a",
+      "loose_bytes": 843,
+      "loose_sha256": "8a68899e0ea82ca463bdca6977a4f134b758ea0d923ac5eb4178f9da0474310b",
+      "relative_object_path": "66/bc58a661a90db655b262c1cb5569dec271a414"
+    },
+    {
+      "kind": "tree",
+      "git_object_sha": "7a0d991e6aec0d21b0e5d6e6514acee3d7a9221c",
+      "raw_bytes": 62,
+      "raw_sha256": "f6c3225d32eadb38709550eb49a00fe8de8e276f179597baf0e26a88032a91b4",
+      "loose_bytes": 73,
+      "loose_sha256": "19bd9f050e576d44453ae106d488e2be2e280b826d31d1a8a80b6c1e253f9a7f",
+      "relative_object_path": "7a/0d991e6aec0d21b0e5d6e6514acee3d7a9221c"
+    },
+    {
+      "kind": "tree",
+      "git_object_sha": "667da82014681e73e060267b5fd68385953bd2b7",
+      "raw_bytes": 230,
+      "raw_sha256": "f693cca48b59b01d579c4fcbf933919eaf60fb02723f2df275c1aedab205133c",
+      "loose_bytes": 231,
+      "loose_sha256": "69f0cbd17d5849d911220748b65d2440e141f05e2719dd9b85c2dec0fa51e63e",
+      "relative_object_path": "66/7da82014681e73e060267b5fd68385953bd2b7"
+    },
+    {
+      "kind": "tree",
+      "git_object_sha": "415e02e73e63c7acf3e71d524c34b5432a372ca2",
+      "raw_bytes": 156,
+      "raw_sha256": "d31e02f8903cc415f041e9bcdc2d6431a880afa96c89ba2be81e365b1833ea05",
+      "loose_bytes": 143,
+      "loose_sha256": "5669032718f35adc0057b5d1eb3cf36db805ed5a5f53cada32fbadace8baf44d",
+      "relative_object_path": "41/5e02e73e63c7acf3e71d524c34b5432a372ca2"
+    },
+    {
+      "kind": "blob",
+      "git_object_sha": "57770e2735417b85a3f59ad078d736706bc2dd4f",
+      "raw_bytes": 74054,
+      "raw_sha256": "a7c5969a9e601861f4e1cf2696eb74d553031fc9b617c307ca4c03683bf5695e",
+      "loose_bytes": 15399,
+      "loose_sha256": "0539ee4d0a5846d58983fcf51eb0ab02249ba7c4d61909ba37f851e782439d01",
+      "relative_object_path": "57/770e2735417b85a3f59ad078d736706bc2dd4f"
+    }
+  ],
+  "missing": [],
+  "complete_for_baseline_git_show": true,
+  "published_commit_sha": "2e73b673dddf78f9c400c0e364ed2a7876da6d63",
+  "new_commit_created": false,
+  "git_executed": false
+}

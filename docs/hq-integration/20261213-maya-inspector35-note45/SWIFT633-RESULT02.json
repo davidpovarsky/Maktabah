@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "status": "ACQUIRED_VERIFIED_EXTRACTED",
+  "started_at": "2026-12-13T05:54:29.777089+00:00",
+  "root": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02",
+  "swift_bin": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime02/expanded/swift-6.3.3-RELEASE-ubuntu24.04/usr/bin",
+  "owner": {
+    "agent_id": "agent-65fd71f2fada479eba99a2d312831a30",
+    "conversation_id": "conv-6302672b71f846e3b4fe23d66b29d1e9",
+    "run_id": "chat-fba7dcfbca754855b750cd4dea70d434"
+  },
+  "downloads": {},
+  "gpg": [
+    {
+      "phase": "key-show",
+      "pid": 496016,
+      "pgid": 496016,
+      "identity": {
+        "pid": 496016,
+        "pgid": 496016,
+        "start_ticks": 3062542
+      },
+      "started_at": "2026-12-13T05:54:39.808738+00:00",
+      "exit_code": 0,
+      "ended_at": "2026-12-13T05:54:39.816356+00:00",
+      "reaped": true,
+      "group_absence_samples": [
+        true,
+        true
+      ]
+    },
+    {
+      "phase": "key-import",
+      "pid": 496017,
+      "pgid": 496017,
+      "identity": {
+        "pid": 496017,
+        "pgid": 496017,
+        "start_ticks": 3062544
+      },
+      "started_at": "2026-12-13T05:54:39.820829+00:00",
+      "exit_code": 0,
+      "ended_at": "2026-12-13T05:54:39.828377+00:00",
+      "reaped": true,
+      "group_absence_samples": [
+        true,
+        true
+      ]
+    },
+    {
+      "phase": "archive-verify",
+      "pid": 496018,
+      "pgid": 496018,
+      "identity": {
+        "pid": 496018,
+        "pgid": 496018,
+        "start_ticks": 3062545
+      },
+      "started_at": "2026-12-13T05:54:39.833937+00:00",
+      "exit_code": 0,
+      "ended_at": "2026-12-13T05:54:44.576084+00:00",
+      "reaped": true,
+      "group_absence_samples": [
+        true,
+        true
+      ]
+    }
+  ],
+  "finalizer_errors": [],
+  "acquisition_mode": "REUSE_RUNTIME01_CUSTODY",
+  "network_requests_made": false,
+  "original_files_modified": false,
+  "budget": {
+    "ram_bytes": 536870912,
+    "new_bytes": 6442450944,
+    "whole_seconds": 450,
+    "work_seconds": 420,
+    "cleanup_seconds": 20,
+    "download_seconds": 0,
+    "retained_plus_expanded_bytes": 6442450944,
+    "existing_custody_allocated_bytes": 1069654016
+  },
+  "compiler_invoked": false,
+  "tests_run": false,
+  "source_custody": {
+    "root": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime01",
+    "checked_at": "2026-12-13T05:54:39.798206+00:00",
+    "inputs": {
+      "RESULT.json": {
+        "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime01/RESULT.json",
+        "sha256": "c132f18300c7918e492465354c04eaaa6f1d8ca39dc25a6ec9373d7a246a5014",
+        "bytes": 6968
+      },
+      "ROOT-CLOSURE.json": {
+        "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime01/ROOT-CLOSURE.json",
+        "sha256": "7fd742a3430c0660fa766ca95656dee95c05353bea6a292bc705255af9910ee1",
+        "bytes": 842
+      },
+      "swift-6.3.3-RELEASE-ubuntu24.04.tar.gz": {
+        "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime01/swift-6.3.3-RELEASE-ubuntu24.04.tar.gz",
+        "sha256": "da8272a5fddccd65b1529ed0e52e04526e2eadd4237d58d6220efeb973c6cd19",
+        "bytes": 1069589818
+      },
+      "release-key.asc": {
+        "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime01/release-key.asc",
+        "sha256": "2ada84351b77be3a832bfb612c64cf3e22399c933645c490bab1f9fe18f3c229",
+        "bytes": 1690
+      },
+      "archive.sig": {
+        "path": "/mnt/development/projects/otz-maya-v2-6302672b/swift633-runtime01/archive.sig",
+        "sha256": "46e20f6dc424b43703da03f8323145591d78bc9836ebf2662893a126b1e31fa4",
+        "bytes": 819
+      }
+    },
+    "original_controller_sha256": "ec50cd82b70bcce20232ba834ea8996a0488349eb2962834df6e7e7e48d91279",
+    "original_download_receipt": {
+      "url": "https://download.swift.org/swift-6.3.3-release/ubuntu2404/swift-6.3.3-RELEASE/swift-6.3.3-RELEASE-ubuntu24.04.tar.gz",
+      "started_at": "2026-12-13T05:46:38.084223+00:00",
+      "complete": true,
+      "final_url": "https://download.swift.org/swift-6.3.3-release/ubuntu2404/swift-6.3.3-RELEASE/swift-6.3.3-RELEASE-ubuntu24.04.tar.gz",
+      "content_length": [
+        "1069589818"
+      ],
+      "bytes_received": 1069589818,
+      "sha256_received": "da8272a5fddccd65b1529ed0e52e04526e2eadd4237d58d6220efeb973c6cd19",
+      "ended_at": "2026-12-13T05:46:53.188549+00:00"
+    },
+    "original_result_status": "FAILED",
+    "original_error": "RuntimeError: Unexpected archive root",
+    "independent_root_closure": {
+      "result_sha256": "c132f18300c7918e492465354c04eaaa6f1d8ca39dc25a6ec9373d7a246a5014",
+      "controller_pid": 492497,
+      "controller_start_ticks": 3014296,
+      "controller_identity_absent": true,
+      "owned_process_groups_absent": true,
+      "lock_free": true,
+      "observed_at": "2026-12-13T05:48:39.022566+00:00",
+      "samples": [
+        {
+          "at": "2026-12-13T05:48:38.822056+00:00",
+          "controller_identity_absent": true,
+          "owned_groups_absent": true,
+          "lock_free": true
+        },
+        {
+          "at": "2026-12-13T05:48:39.022566+00:00",
+          "controller_identity_absent": true,
+          "owned_groups_absent": true,
+          "lock_free": true
+        }
+      ],
+      "future_ram_bytes": 0,
+      "future_new_bytes": 0,
+      "retained_files_not_deleted": true,
+      "scope": "acquisition runtime01 FAILED before extraction; download signature VALID; no compiler/test"
+    },
+    "retained_allocated_bytes": 1069654016,
+    "read_only_inputs": true,
+    "new_http_download": false
+  },
+  "entry": {
+    "observed_at": "2026-12-13T05:54:39.798660+00:00",
+    "uid": 999,
+    "mem_available_bytes": 12920700928,
+    "disk_free_bytes": 41447755776,
+    "required_ram_bytes": 11307843584,
+    "required_disk_bytes": 13862068224,
+    "forecast": {
+      "owner": {
+        "agent_id": "agent-65fd71f2fada479eba99a2d312831a30",
+        "conversation_id": "conv-6302672b71f846e3b4fe23d66b29d1e9",
+        "run_id": "chat-fba7dcfbca754855b750cd4dea70d434"
+      },
+      "reviewed_at": "2026-12-13T05:54:17.745464+00:00",
+      "valid_until": "2026-12-13T06:01:17.745464+00:00",
+      "ownership_confirmed": true,
+      "os_ram_reserve_bytes": 1610612736,
+      "os_disk_reserve_bytes": 4294967296,
+      "peers": [
+        {
+          "owner": "agent-7bdd2869b5c746f98b3a6711a279d8f1",
+          "scope": "Nadav PR99 metadata registry next original full RSS/cache/tmp/source/evidence; no unobserved return",
+          "ram_bytes": 7012876288,
+          "remaining_new_bytes": 3791650816,
+          "evidence": "msg-ea31ecc0442f4f29b8b7b4bb1c9dd10d and msg-efd636884d374ead8046b34f0a987768; full next scope conservatively retained"
+        },
+        {
+          "owner": "Shortcuts original owner per msg-e791 reported by Nadav",
+          "scope": "Shortcuts returned per owner; retain conservative .5GiB/128MiB until original receipt intake",
+          "ram_bytes": 536870912,
+          "remaining_new_bytes": 134217728,
+          "evidence": "msg-ea31ecc0442f4f29b8b7b4bb1c9dd10d; explicit conservative allowance, not active claim"
+        },
+        {
+          "owner": "agent-fe57a108648b4a0da33c01a96a99d7a7",
+          "scope": "Tamar new separate BASELINE01 browser1GiB/128MiB retained until genuine return",
+          "ram_bytes": 1073741824,
+          "remaining_new_bytes": 134217728,
+          "evidence": "msg-46056362438a41268255d54e3429b3ca; prior deps01d86b returned separately"
+        },
+        {
+          "owner": "unknown shared-host work allowance",
+          "scope": "positive allowance for unreported lightweight work; not a grant or global idle claim",
+          "ram_bytes": 536870912,
+          "remaining_new_bytes": 134217728,
+          "evidence": "root live join 2026-12-13; known Matan hosted-Git scope msg-da306 and GSD semantic msg-a433 returned separately"
+        }
+      ]
+    },
+    "existing_custody_allocated_bytes": 1069654016,
+    "maximum_remaining_own_new_bytes": 5372796928,
+    "forecast_sha256": "eadcff99c3d0c1ff55f7df49e01ccfcb56b1404a9b5772327c1909e0a8d9f64e",
+    "script_sha256": "0fec3af1fe5ed6a24dbda41081e0531f06365bf247c6c44811c766e01a646b74"
+  },
+  "verified_signature": {
+    "primary_fingerprint": "52BB7E3DE28A71BE22EC05FFEF80A866B47A981F",
+    "signer_fingerprint": "52BB7E3DE28A71BE22EC05FFEF80A866B47A981F",
+    "status": "VALIDSIG"
+  },
+  "tar_plan": {
+    "members": 2266,
+    "original_signed_members": 2265,
+    "manifest_sha256": "0cebe8b25b1e94d792729703227e77a7139d6fb9f70830d910d9ce2569171abb",
+    "manifest_scope": "Original signed archive entries; synthetic TOP is excluded",
+    "synthetic_top_directory": {
+      "created": true,
+      "name": "swift-6.3.3-RELEASE-ubuntu24.04",
+      "mode": "0755",
+      "mtime": 0,
+      "reason": "Only the signed archive TOP directory entry is absent"
+    },
+    "existing_custody_allocated_bytes": 1069654016,
+    "projected_retained_plus_expanded_bytes": 4623765504
+  },
+  "retained_plus_expanded_allocated_bytes_before_result": 4598652928,
+  "physical_process_return": {
+    "all_owned_children_reaped": true,
+    "all_owned_process_groups_absent_two_samples": true,
+    "root_lock_released": true,
+    "controller_pid": 495687,
+    "controller_start_ticks": 3061515,
+    "controller_absence": "ROOT_POSTFLIGHT_REQUIRED",
+    "future_resources_returned": false
+  },
+  "retained_allocated_bytes_before_result": 3528998912,
+  "ended_at": "2026-12-13T05:56:04.832276+00:00",
+  "elapsed_seconds": 95.05523083200023
+}

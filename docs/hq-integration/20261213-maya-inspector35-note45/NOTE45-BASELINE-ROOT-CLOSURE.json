@@ -1,0 +1,38 @@
+{
+  "owner": "agent-65fd71f2fada479eba99a2d312831a30",
+  "suite": "note",
+  "result_sha256": "bc49b36eca55b4d15e90e3e669d3e5dd4c52606a38c2c05bbe2f31ac7b3e95fc",
+  "controller_pid": 499966,
+  "observed_child_identity_count": 3,
+  "owned_pgids": [
+    499976
+  ],
+  "samples": [
+    {
+      "observed_at": "2026-12-13T06:02:16.711078+00:00",
+      "controller_absent": true,
+      "original_child_identities_absent": true,
+      "owned_groups_absent": true,
+      "lock_free": true
+    },
+    {
+      "observed_at": "2026-12-13T06:02:16.940288+00:00",
+      "controller_absent": true,
+      "original_child_identities_absent": true,
+      "owned_groups_absent": true,
+      "lock_free": true
+    }
+  ],
+  "controller_identity_absent": true,
+  "owned_process_groups_absent": true,
+  "lock_free": true,
+  "source_input_count": 50,
+  "source_unchanged": true,
+  "observed_at": "2026-12-13T06:02:16.940288+00:00",
+  "future_ram_bytes": 0,
+  "future_new_bytes": 0,
+  "retained_inputs_evidence_bytes": 40020176,
+  "retained_files_not_deleted": true,
+  "physical_device_test": false,
+  "scope": "outer parser FAILED; only original baseline executed; candidate NOT_RUN"
+}
