@@ -1,49 +1,42 @@
 {
-  "application_source_sha": "71177b36ddd8abc3c873062fc0049cddd4f2673f",
+  "application_source_sha": "c13e6ded199588621edd155eaa2d077ef2b4eb49",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-    "Source": "135f62bab7a15e25d7e9da704c72fb46e930e918",
+    "Source": "040891a27e77e01aaa2b7d9b1428d71ba22b4a44",
     "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
   },
   "complete_product_delta_count": 658,
-  "manifest_sha256": "0bd00be5617c31211d8c9d43983f6cc8e6174b109e88ecfe89217d1f7c5fee93",
+  "manifest_sha256": "553cdef59cf6084ab51d2c89bef549a4bc2fe137c2ca4b88f67f752fb05e297e",
   "native_test_tree": "58d18517f6cbbd9a1fe5d30769dc408f62e5713f",
   "native_ui_executed": 0,
   "phase": "R6",
   "profiles": {
     "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
-      "added_provenance_inputs": [
-        "Scripts/CI/reviewed-sefaria-gesture-root.inputs.json",
-        "Vendor/SefariaMobile/Integration/Transformers/embedded-transformer.js"
-      ],
+      "added_provenance_inputs": [],
       "bytes": 71782,
       "execution_input_count": 312,
-      "sha256": "b3c4f1486f4c5b1cfb96e5fb18f589a1b5b881df5f2e2b785e9e5151db80f4f4"
+      "sha256": "b027ea378865b991fd146442be0cd5ff4aff0b16c6a596bac33b99607add9c68"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
-      "added_provenance_inputs": [
-        "Scripts/CI/reviewed-sefaria-gesture-root.inputs.json",
-        "Vendor/SefariaMobile/Integration/Transformers/embedded-transformer.js"
-      ],
+      "added_provenance_inputs": [],
       "bytes": 76228,
       "execution_input_count": 334,
-      "sha256": "5c378941baadb9681d3084e63925c01bb5413c0be7cf7c3b1783968b31f053f2"
+      "sha256": "051b3c65fba04c650b5cd65e5908eb99d1bbeaef9a7a38d7432b431bf818df19"
     }
   },
   "review": {
-    "application_source_sha": "71177b36ddd8abc3c873062fc0049cddd4f2673f",
+    "application_source_sha": "c13e6ded199588621edd155eaa2d077ef2b4eb49",
     "application_trees": {
       "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
       "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-      "Source": "135f62bab7a15e25d7e9da704c72fb46e930e918",
+      "Source": "040891a27e77e01aaa2b7d9b1428d71ba22b4a44",
       "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
     },
     "build_input_updates": {},
     "native_test_tree": "58d18517f6cbbd9a1fe5d30769dc408f62e5713f",
     "new_components": {
-      "native_menu_window_responder": "d55d76bced4f58799d718447223fb6d28248d1e6",
-      "sefaria_gesture_root_compatibility": "b65571d321cc4fd7b73c74451d95a4f4635c285b"
+      "native_menu_default_window_responder": "c13e6ded199588621edd155eaa2d077ef2b4eb49"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -97,7 +90,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "42cea7e7118fddd50b6f9c35a53b45d9776efa6090c8b8c4f60df13952ed3fdd",
+    "previous_manifest_sha256": "0bd00be5617c31211d8c9d43983f6cc8e6174b109e88ecfe89217d1f7c5fee93",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -336,48 +329,28 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Bind both narrow runtime compatibility fixes, preserving the original Xcode project, SDK routes, package constraints and native acceptance fixtures.",
+    "project_review_scope": "Bind the observed UIKit default-responder correction in the original app and retain the unchanged XCTest, SDK, package and Xcode project inputs.",
     "reviewed_native_test_delta": [],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
+          "bytes": 9583,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "2f92a9a1731def4893f7062cd288db90acf90b7a",
+          "sha256": "cadc3159d196ffb92221bc248aaa54449a089d01b32ce6f44f8c4bee9a176a36"
+        },
+        "before": {
           "bytes": 7930,
           "kind": "blob",
           "mode": "100644",
           "object": "a530755d5b5b10ca237c00fad0bd334155078e14",
           "sha256": "4c93a297a9dd2c0474d14a89f345ecc7824d011239d234f531b8a4ef2e6d91e5"
         },
-        "before": {
-          "bytes": 8606,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "80841f4caa24d90e9c1acb473907b5457e1186c0",
-          "sha256": "e3ca7cf6875aac830e87280bc06e5c6b6700fa4e05fcde5cbba83069d1c64cf9"
-        },
-        "component": "native_menu_window_responder",
+        "component": "native_menu_default_window_responder",
         "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuScene.swift",
-        "reason": "Keep UIKit responder-chain dispatch on the exact window and preserve the existing foreground scene ownership checks."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 2009,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "1299de931b6d857b1369374ffe58d79fe8b88ff1",
-          "sha256": "b76eed48b683c4b9c1c7952f2103c7c566aa6834245bf884b9856813d6aff48f"
-        },
-        "before": {
-          "bytes": 717,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a5ef893c60a6165d18bb679037c6d1dc309574d9",
-          "sha256": "24bc7188ee553d1bb3cca0db64dc79bbdc0ace36a12003c7643dc145e7d0e920"
-        },
-        "component": "sefaria_gesture_root_compatibility",
-        "path": "Vendor/SefariaMobile/Integration/Transformers/embedded-transformer.js",
-        "reason": "Transform only the two original iOS entrypoint wrappers to the installed GestureHandlerRootView while retaining all original storage patches and the Upstream Git revision."
+        "reason": "Give UIKit an attached default responder only when its active responder chain has no window, preserving focused controls and exact scene ownership."
       }
     ],
     "reviewed_vendor_source": {
@@ -387,7 +360,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "abca944abb8cd2ceec6cb388050b988722c1c0126f50ac782a78d8eb70bfbfef",
+  "separate_review_sha256": "cd664fb90a43a6ec339181a1f7c64a17609398f9a57317b6c7bdbb1ceb5e580c",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
