@@ -1,0 +1,44 @@
+--- a/Source/Core/Database/BookConnection.swift
++++ b/Source/Core/Database/BookConnection.swift
+@@ -558,6 +558,9 @@
+                 }
+             }
+         } else {
++            // The attachment pass starts above level1; preserve the legacy roots
++            // before it attaches their descendants and adds any higher orphans.
++            rootNodes = levelStacks[1] ?? []
+             let success = attachTOCNodesToParents(levelStacks: levelStacks, rootNodes: &rootNodes)
+             guard success else { return [] }
+         }
+@@ -580,20 +583,26 @@
+ 
+             for node in nodesAtCurrentLevel {
+                 if Task.isCancelled { return false }
+-                var foundParent = false
++                var selectedParent: TOCNode?
+ 
+                 for parentLevel in stride(from: currentLevel - 1, through: 1, by: -1) {
+                     if Task.isCancelled { return false }
+                     guard let candidateParents = levelStacks[parentLevel] else { continue }
+ 
+                     if let parent = candidateParents.last(where: { $0.id <= node.id }) {
+-                        parent.children.append(node)
+-                        foundParent = true
+-                        break
++                        // Legacy rows arrive in id order. A newer lower-level
++                        // heading closes an older branch, even if it is shallower.
++                        if let currentParent = selectedParent {
++                            if parent.id > currentParent.id { selectedParent = parent }
++                        } else {
++                            selectedParent = parent
++                        }
+                     }
+                 }
+ 
+-                if !foundParent {
++                if let selectedParent {
++                    selectedParent.children.append(node)
++                } else {
+                     rootNodes.append(node)
+                 }
+             }

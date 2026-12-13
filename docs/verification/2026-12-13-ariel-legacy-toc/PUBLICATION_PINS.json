@@ -1,0 +1,335 @@
+{
+  "status": "SOURCE_AND_ACTUAL_LINUX_COMPONENT",
+  "prepared_at_utc": "2026-12-13T07:11:18.801694+00:00",
+  "repository": "davidpovarsky/Maktabah",
+  "target": "Ariel isolated PR138; root alone selects current parent and publishes",
+  "source_task": "1219849919983208",
+  "source_actual_story": "1221444053453023",
+  "owner": "Avner / agent-51c41cf4128643779f6475bb5c7feb83",
+  "publisher": "Ariel / agent-e05932c2d32d4525bb21bfab0958aed7",
+  "release_owner": "Eitan/Codex",
+  "baseline_git_blob": "85015e1dd74b9b66e79b6eb3b9827df6012f6b0d",
+  "candidate_git_blob": "4cea3c986f76766709e3e81ba92eb736b800a984",
+  "original_inputs": 9,
+  "actual_baseline": "3/7 cases and17/30 assertions",
+  "actual_candidate": "7/7 cases and30/30 assertions",
+  "actual_result_sha256": "08941d0af5ec9b4cd2c8b0a67f39b9232681ee10f42f363a7bcc89a15cf53d13",
+  "independent_closure_sha256": "48f550aa9e4bbb55da8930615064fa10183aa4ba60125202b0d0c9636bf8d41b",
+  "first_transport_refusal_preserved": true,
+  "app_build": "NOT_RUN",
+  "native": "NOT_RUN",
+  "physical_device": "NOT_RUN",
+  "testflight": "NOT_RUN",
+  "file_count_before_manifest": 44,
+  "files": [
+    {
+      "source": "candidate/Source/Core/Database/BookConnection.swift",
+      "path": "Source/Core/Database/BookConnection.swift",
+      "bytes": 19327,
+      "sha256": "30fba2e85bf295621e8b10ed069f6c8eb79879ffa4610b1ca20ba82c2d31b563",
+      "git_blob": "4cea3c986f76766709e3e81ba92eb736b800a984"
+    },
+    {
+      "source": "README.md",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/README.md",
+      "bytes": 9551,
+      "sha256": "cadc1067bdb93a0a5297b082aee60193336f67dd61572698ef4133b79e8146d3",
+      "git_blob": "69d8c6cdc1abfa4996f186a37fd2978aeb630d9a"
+    },
+    {
+      "source": "TOCLegacyRoots.diff",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/TOCLegacyRoots.diff",
+      "bytes": 1926,
+      "sha256": "bdb1b366fbc869f89359ff625e32e289a370bec187cb6dd1470b78dfc0f87387",
+      "git_blob": "5d0e4c61b9de2094aac8aed0a96cf9399a1bfa38"
+    },
+    {
+      "source": "PRODUCT_PINS.json",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/PRODUCT_PINS.json",
+      "bytes": 1450,
+      "sha256": "eb339f63cdf8bc6f0283ce81d74f4e7f038a14e6f3c8bce2c7af30b66e5ec0a3",
+      "git_blob": "cbe4ab270433d51acd734723c917590c0d164928"
+    },
+    {
+      "source": "CURRENT_BASELINE_READBACK.json",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/CURRENT_BASELINE_READBACK.json",
+      "bytes": 486,
+      "sha256": "72a308b7f4578e6f44713b870b875bb6c2d134e20ec7d6b3b9e593db3551b303",
+      "git_blob": "fe3074ff550a3a8845fa80b2079bb9fc6c8f8269"
+    },
+    {
+      "source": "ACTUAL_RESULT.json",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/ACTUAL_RESULT.json",
+      "bytes": 5565,
+      "sha256": "d325e6c993ca963d95aa7db2a10039a805a8f312d2c5e13b09d98cb617aca767",
+      "git_blob": "dc5a21f48376249692ec8721bc8d41311c515daa"
+    },
+    {
+      "source": "baseline/Source/Core/Database/BookConnection.swift",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/baseline/Source/Core/Database/BookConnection.swift",
+      "bytes": 18726,
+      "sha256": "e17a2f9f5fccba5161ea64a20856b6badcbc521e9487ece4207d7034efc18a13",
+      "git_blob": "85015e1dd74b9b66e79b6eb3b9827df6012f6b0d"
+    },
+    {
+      "source": "candidate/Source/Core/Database/BookConnection.swift",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/candidate/Source/Core/Database/BookConnection.swift",
+      "bytes": 19327,
+      "sha256": "30fba2e85bf295621e8b10ed069f6c8eb79879ffa4610b1ca20ba82c2d31b563",
+      "git_blob": "4cea3c986f76766709e3e81ba92eb736b800a984"
+    },
+    {
+      "source": "prepared_root_only_65b936/Source/Core/Database/BookConnection.swift",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/prepared_root_only_65b936/Source/Core/Database/BookConnection.swift",
+      "bytes": 18934,
+      "sha256": "cfc1f9d52d2beb36aee64007498862bfe3f5d4590815319f0e5c49ac5fc5f017",
+      "git_blob": "65b936bc265d24af0be784be9c0d5d261f8e44c6"
+    },
+    {
+      "source": "acceptance/Driver.swift",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/Driver.swift",
+      "bytes": 11684,
+      "sha256": "780bc83329797a65297f8009bfa2ae63af91fee0746b88237f6a2c394c2b8b17",
+      "git_blob": "8217c376586711b5fab2ac374900f9865f458e03"
+    },
+    {
+      "source": "acceptance/assemble_fixture.py",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/assemble_fixture.py",
+      "bytes": 2865,
+      "sha256": "dbdff5abdf9590497b5af6482d903b724575904c50c233cf714fa85944bec340",
+      "git_blob": "826e24b1929aeca3f8445f11f307705682387293"
+    },
+    {
+      "source": "acceptance/ASSEMBLY.json",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/ASSEMBLY.json",
+      "bytes": 2950,
+      "sha256": "59603e9d3d80f6e02f7d374c551431a244b5a196c6ec8449c492829dfa020c27",
+      "git_blob": "383928c54ab58f6cba0f241970a36ef4fa17dda3"
+    },
+    {
+      "source": "acceptance/INPUTS.json",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/INPUTS.json",
+      "bytes": 5037,
+      "sha256": "4b006d1134698fd87f663cffc7af473b81b660b2b8cb270e84d4b1e4e87390fb",
+      "git_blob": "d50f0311506f8c9d0d755827c6207469ced7cc86"
+    },
+    {
+      "source": "acceptance/INPUT_PACKET.json",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/INPUT_PACKET.json",
+      "bytes": 102455,
+      "sha256": "85b33c978379cce9c828d8a59d9779ded0b48e73dcf396c8004bfd0e7053fe9b",
+      "git_blob": "9080eef61b2c74af6b385f497f32900f9aaad94e"
+    },
+    {
+      "source": "acceptance/ORIGINAL_INPUTS.json",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/ORIGINAL_INPUTS.json",
+      "bytes": 816,
+      "sha256": "05ec4b5f29b005d6a90fcdc2acc8fbdf2fdb112220478e3dfac1c444dfcf5d10",
+      "git_blob": "797b4d8bbf140348616e893c424b1ccce4ac5a21"
+    },
+    {
+      "source": "acceptance/generated/baseline/BookConnection.swift",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/generated/baseline/BookConnection.swift",
+      "bytes": 3579,
+      "sha256": "02d55be9f8775a9f2bbebe97177c4317767e71377ad3c0fbd6254506a9d55f40",
+      "git_blob": "5544f7c2d658177ca3d63f071d1fd03333ca2a91"
+    },
+    {
+      "source": "acceptance/generated/candidate/BookConnection.swift",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/generated/candidate/BookConnection.swift",
+      "bytes": 4180,
+      "sha256": "d7240944530d159af4b2204f4223617c55111f389d15994da904aa24d0963b91",
+      "git_blob": "117268a1e635b2ebbae7513023c74ddc649614cc"
+    },
+    {
+      "source": "acceptance/linux/PREPARATION.json",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/PREPARATION.json",
+      "bytes": 8502,
+      "sha256": "16aa64ba4362e9032424734ef0a6ec1d58f9cc09eb6ee500886e2e19b17267e0",
+      "git_blob": "f627d5238cf96b36d8483ee79d319413bcc2a291"
+    },
+    {
+      "source": "acceptance/linux/run_linux_component.py",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/run_linux_component.py",
+      "bytes": 32493,
+      "sha256": "fae43d5a27040510d5a09911b605a81b285873d00bc6968d23c8de59ea41cac9",
+      "git_blob": "227dba22e4fb922b4cc641b1e9c353bbfaa0b1e9"
+    },
+    {
+      "source": "acceptance/linux/independent_closure.py",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/independent_closure.py",
+      "bytes": 13016,
+      "sha256": "8c44d1a86e4dac28310fb2d47b90dd13d08e3b35b4efc1c05d9ff21f329e1863",
+      "git_blob": "5e434463f631a299630af2fda10108f2eb24f6f1"
+    },
+    {
+      "source": "acceptance/linux/closure_wrapper.py",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/closure_wrapper.py",
+      "bytes": 14212,
+      "sha256": "ffc91a728ace80619aab04c20cb268cec6d449039cd6a73416aac6702fbbf316",
+      "git_blob": "99e4a7a57afa2efe6b9deaa4711e597e82e882c6"
+    },
+    {
+      "source": "acceptance/linux/WRAPPER_IDENTITY.json",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/WRAPPER_IDENTITY.json",
+      "bytes": 296,
+      "sha256": "fbc696e9fcc2ec9972a73a18c49d4ed2b7a3a722ce90fb592de93bdd89e6376a",
+      "git_blob": "af5dea58b6cc88d2128c8d5a4213d7b3e602d2bd"
+    },
+    {
+      "source": "acceptance/linux/CLOSURE_EXPECTED.json",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/CLOSURE_EXPECTED.json",
+      "bytes": 2550,
+      "sha256": "6037c7006ecacfe6bae00378474efab672ad0da3848c94bb164d20be58baeb9a",
+      "git_blob": "22b16f499feca2c67c667c0c6e385841cfc994c3"
+    },
+    {
+      "source": "acceptance/linux/payload_PREPARED_NO_GRANT.json",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/payload_PREPARED_NO_GRANT.json",
+      "bytes": 102057,
+      "sha256": "8ec27eff759af3d09c5ec8a8bbbd603e66753b0e8b32461c59d564890e7a94fa",
+      "git_blob": "e204b162187b03a898ddb6c712d661449b9cd665"
+    },
+    {
+      "source": "acceptance/linux/RAW_READBACK.json",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/RAW_READBACK.json",
+      "bytes": 2013,
+      "sha256": "c10e68c016a85264affcdf965dc517e4418c94cbe6da61d6e17763adfce1cb59",
+      "git_blob": "555c4f53ee27ff338f65107a1ca2372ede9c0c27"
+    },
+    {
+      "source": "acceptance/linux/prepared_before_gid_fix/run_linux_component.py",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/prepared_before_gid_fix/run_linux_component.py",
+      "bytes": 31803,
+      "sha256": "a8becd9811e7c9a0523a5a4b66dfcf4a2d74476f787d4154652e571c190f152b",
+      "git_blob": "b723baf03ed57b72d2de205e30eb8afe92ce7868"
+    },
+    {
+      "source": "acceptance/linux/prepared_before_gid_fix/independent_closure.py",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/prepared_before_gid_fix/independent_closure.py",
+      "bytes": 12464,
+      "sha256": "2939cd8434dd267fab4aa24380bfc8786ae07d67b541590ee52069c464bc0845",
+      "git_blob": "df68b3070134326dbe6bffb3aafc985db22f150f"
+    },
+    {
+      "source": "acceptance/linux/prepared_before_gid_fix/REFUSED_BEFORE_STAGING.json",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/prepared_before_gid_fix/REFUSED_BEFORE_STAGING.json",
+      "bytes": 839,
+      "sha256": "fae7dd96f99356e492fd3f158435385c4992a1c79db7d2460a38eabfcb835534",
+      "git_blob": "19060ddaed1070df456d2ec7fc5bc672d7644cd4"
+    },
+    {
+      "source": "acceptance/original/LibraryBackendModels.swift",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/original/LibraryBackendModels.swift",
+      "bytes": 32908,
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+      "git_blob": "3c121c137f133fbeae5ef9548e2ad369a84273ff"
+    },
+    {
+      "source": "acceptance/original/String+ArabicDigits.swift",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/original/String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+      "git_blob": "5c5330f4b64a55e29a8d05ad200e1945653706d6"
+    },
+    {
+      "source": "acceptance/original/TOC.swift",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/original/TOC.swift",
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+      "git_blob": "142876f716f486643edb03e8c7cf46182bfe6a83"
+    },
+    {
+      "source": "acceptance/original/TOCNode.swift",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/original/TOCNode.swift",
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152",
+      "git_blob": "668ad222bef31e2c6cad0a87e6b92260c5cd44f4"
+    },
+    {
+      "source": "acceptance/linux/results/ADMISSION.json",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/results/ADMISSION.json",
+      "bytes": 11386,
+      "sha256": "f358cac300eb32486c9427ea80c4071524a7fd1ebdd54aaf87dc56e9d5e58745",
+      "git_blob": "34b77f213be4d44954c2d15303fefddea5425584"
+    },
+    {
+      "source": "acceptance/linux/results/INDEPENDENT_CLOSURE.json",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/results/INDEPENDENT_CLOSURE.json",
+      "bytes": 8182,
+      "sha256": "48f550aa9e4bbb55da8930615064fa10183aa4ba60125202b0d0c9636bf8d41b",
+      "git_blob": "ecfb204a48b28c23744ccbc234bdc90ddf0d32a2"
+    },
+    {
+      "source": "acceptance/linux/results/RESULT.json",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/results/RESULT.json",
+      "bytes": 28819,
+      "sha256": "08941d0af5ec9b4cd2c8b0a67f39b9232681ee10f42f363a7bcc89a15cf53d13",
+      "git_blob": "8f2b3bc87f23e92c9f9f2c993cd3cc1c5e717a42"
+    },
+    {
+      "source": "acceptance/linux/results/baseline-compile.stderr.log",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/results/baseline-compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "source": "acceptance/linux/results/baseline-compile.stdout.log",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/results/baseline-compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "source": "acceptance/linux/results/baseline-run.stderr.log",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/results/baseline-run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "source": "acceptance/linux/results/baseline-run.stdout.log",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/results/baseline-run.stdout.log",
+      "bytes": 4635,
+      "sha256": "f8fe27413d24593598973ed5b73eff204234a875cf414365aec69d92ac0b2d62",
+      "git_blob": "89fc05c5d68879baabf880144ad727a1ac3046e0"
+    },
+    {
+      "source": "acceptance/linux/results/candidate-compile.stderr.log",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/results/candidate-compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "source": "acceptance/linux/results/candidate-compile.stdout.log",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/results/candidate-compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "source": "acceptance/linux/results/candidate-run.stderr.log",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/results/candidate-run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "source": "acceptance/linux/results/candidate-run.stdout.log",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/results/candidate-run.stdout.log",
+      "bytes": 4621,
+      "sha256": "d4456d2f964cf911b6bf52f04502ed11620aefd08e0b9b0a8d5a682f7cd80a86",
+      "git_blob": "8afb83db25795c9d725c248b2027985e82578441"
+    },
+    {
+      "source": "acceptance/linux/results/run_linux_component.py",
+      "path": "docs/verification/2026-12-13-ariel-legacy-toc/acceptance/linux/results/run_linux_component.py",
+      "bytes": 32493,
+      "sha256": "fae43d5a27040510d5a09911b605a81b285873d00bc6968d23c8de59ea41cac9",
+      "git_blob": "227dba22e4fb922b4cc641b1e9c353bbfaa0b1e9"
+    }
+  ],
+  "qualification": "Exact full product plus original declarations/models/driver, actual Linux controls/logs/process closure and refused first transport. No cache/binary, shared toolchain mutation, foreign process arguments, rerun or native release claim. Prepared example payload remains unauthorized and is separate from actual ADMISSION."
+}

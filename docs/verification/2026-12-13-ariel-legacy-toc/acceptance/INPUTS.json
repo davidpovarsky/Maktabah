@@ -1,0 +1,108 @@
+{
+  "status": "PREPARED_NOT_COMPILED_NOT_RUN",
+  "owner_agent_id": "agent-51c41cf4128643779f6475bb5c7feb83",
+  "operator_agent_id": "agent-e05932c2d32d4525bb21bfab0958aed7",
+  "operator_run_id": "chat-e6c95c25d5424517b8777a2e9d3334a3",
+  "source_task": "1219849919983208",
+  "source_ref": "c3cabbb31a720868fe12a5182107c61112850159",
+  "native_ref": "f63536e4d3e58704626b5f9d6294ef3b27f45ada",
+  "cases": 7,
+  "assertions": 30,
+  "baseline_product_blob": "85015e1dd74b9b66e79b6eb3b9827df6012f6b0d",
+  "candidate_product_blob": "4cea3c986f76766709e3e81ba92eb736b800a984",
+  "prepared_previous_root_only": "65b936bc265d24af0be784be9c0d5d261f8e44c6 NOT_RUN preserved separately; source review revealed second defect",
+  "inputs": {
+    "book_product_baseline": {
+      "path": "baseline/Source/Core/Database/BookConnection.swift",
+      "target": "BookProduct_baseline.txt",
+      "bytes": 18726,
+      "sha256": "e17a2f9f5fccba5161ea64a20856b6badcbc521e9487ece4207d7034efc18a13",
+      "git_blob_sha": "85015e1dd74b9b66e79b6eb3b9827df6012f6b0d"
+    },
+    "book_product_candidate": {
+      "path": "candidate/Source/Core/Database/BookConnection.swift",
+      "target": "BookProduct_candidate.txt",
+      "bytes": 19327,
+      "sha256": "30fba2e85bf295621e8b10ed069f6c8eb79879ffa4610b1ca20ba82c2d31b563",
+      "git_blob_sha": "4cea3c986f76766709e3e81ba92eb736b800a984"
+    },
+    "book_baseline": {
+      "path": "acceptance/generated/baseline/BookConnection.swift",
+      "target": "BookConnection_baseline.swift",
+      "bytes": 3579,
+      "sha256": "02d55be9f8775a9f2bbebe97177c4317767e71377ad3c0fbd6254506a9d55f40",
+      "git_blob_sha": "5544f7c2d658177ca3d63f071d1fd03333ca2a91"
+    },
+    "book_candidate": {
+      "path": "acceptance/generated/candidate/BookConnection.swift",
+      "target": "BookConnection_candidate.swift",
+      "bytes": 4180,
+      "sha256": "d7240944530d159af4b2204f4223617c55111f389d15994da904aa24d0963b91",
+      "git_blob_sha": "117268a1e635b2ebbae7513023c74ddc649614cc"
+    },
+    "models": {
+      "path": "acceptance/original/LibraryBackendModels.swift",
+      "target": "LibraryBackendModels.swift",
+      "bytes": 32908,
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+      "git_blob_sha": "3c121c137f133fbeae5ef9548e2ad369a84273ff"
+    },
+    "toc": {
+      "path": "acceptance/original/TOC.swift",
+      "target": "TOC.swift",
+      "bytes": 519,
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+      "git_blob_sha": "142876f716f486643edb03e8c7cf46182bfe6a83"
+    },
+    "node": {
+      "path": "acceptance/original/TOCNode.swift",
+      "target": "TOCNode.swift",
+      "bytes": 1139,
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152",
+      "git_blob_sha": "668ad222bef31e2c6cad0a87e6b92260c5cd44f4"
+    },
+    "digits": {
+      "path": "acceptance/original/String+ArabicDigits.swift",
+      "target": "String+ArabicDigits.swift",
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+      "git_blob_sha": "5c5330f4b64a55e29a8d05ad200e1945653706d6"
+    },
+    "driver": {
+      "path": "acceptance/Driver.swift",
+      "target": "Driver.swift",
+      "bytes": 11684,
+      "sha256": "780bc83329797a65297f8009bfa2ae63af91fee0746b88237f6a2c394c2b8b17",
+      "git_blob_sha": "8217c376586711b5fab2ac374900f9865f458e03"
+    }
+  },
+  "input_count": 9,
+  "input_bytes": 94457,
+  "case_names": [
+    "single_level_one_root",
+    "multiple_roots_and_original_nested_parent_selection",
+    "higher_level_orphans_preserve_original_behavior",
+    "explicit_parent_authority_and_distinct_entry_ids",
+    "cache_identity_and_explicit_invalidation",
+    "zero_level_and_empty_input_policy_unchanged",
+    "later_sibling_closes_the_previous_deep_branch"
+  ],
+  "qualification": "Five original source-bound declarations, four complete unmodified models/digit conversion files; synthetic TOC input through actual buildTOCTree. No original archive SQLite loading, full class/app/SDK/UI/native/physical/TF acceptance; iOS-only endID branch retained but not active in macOS component. No historic69-case rerun.",
+  "peer_review": "Shahar independent read-only review approved scoped4cea/Driver780bc833/7cases30; no compile/run performed. Root independently found cross-root defect in first65b936 and approved extension.",
+  "prepared_at_utc": "2026-12-13T06:11:34.309428+00:00",
+  "prepared_controller": {
+    "controller_sha256": "4f65957dd218885630f68ff95e35753b1365a1d84b91778b95fbfb8f8bd8ce7c",
+    "stage_sha256": "7eafaeb821cfe7dab7ac3852c47a6d410c6aacac90ffe7a2e8b7de2abee846f4",
+    "payload_sha256": "4f4c6d6d7e3ea94ea306108b802a870e796f5d843ac43c4a10fdc27d2eeae682",
+    "status": "PREPARED_NO_GRANT_NOT_RUN",
+    "budgets": {
+      "ram": 536870912,
+      "new": 134217728,
+      "whole_seconds": 120,
+      "terminal_seconds_inside_whole": 15,
+      "compile_each": 45,
+      "run_each": 5,
+      "result_reserve_inside_new": 1048576
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "source_ref": "c3cabbb31a720868fe12a5182107c61112850159",
+  "native_ref": "f63536e4d3e58704626b5f9d6294ef3b27f45ada",
+  "source_task": "1219849919983208",
+  "claim_story": "1221443743834296",
+  "owner": "agent-51c41cf4128643779f6475bb5c7feb83",
+  "status": "SOURCE_COMPONENT_VERIFIED_LINUX",
+  "source_delta": "Seed level1 roots only in parentless branch; select most recent eligible lower-level predecessor across original level candidates. Explicit-parent/cache/level0/candidate tie order unchanged; no duplicate-ID/corpus assertion.",
+  "variants": [
+    {
+      "variant": "baseline",
+      "git_blob": "85015e1dd74b9b66e79b6eb3b9827df6012f6b0d",
+      "sha256": "e17a2f9f5fccba5161ea64a20856b6badcbc521e9487ece4207d7034efc18a13",
+      "bytes": 18726
+    },
+    {
+      "variant": "candidate",
+      "git_blob": "4cea3c986f76766709e3e81ba92eb736b800a984",
+      "sha256": "30fba2e85bf295621e8b10ed069f6c8eb79879ffa4610b1ca20ba82c2d31b563",
+      "bytes": 19327
+    }
+  ],
+  "prior_prepared_candidate": {
+    "git_blob": "65b936bc265d24af0be784be9c0d5d261f8e44c6",
+    "status": "NOT_RUN; source review proved cross-root parent defect remains; preserved unchanged",
+    "path": "prepared_root_only_65b936/Source/Core/Database/BookConnection.swift"
+  },
+  "prepared_status_before_execution": "SOURCE_PREPARED_NOT_COMPILED_NOT_RUN",
+  "actual_evidence": "ACTUAL_RESULT.json; acceptance/linux/results/RESULT.json and INDEPENDENT_CLOSURE.json"
+}

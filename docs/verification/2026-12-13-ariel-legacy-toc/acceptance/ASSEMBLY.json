@@ -1,0 +1,71 @@
+{
+  "qualification": "Five byte-exact original declarations in a minimal Foundation BookConnection receiver; full original TOC, TOCNode, LibraryBackendModels and Arabic digit conversion are separate unmodified inputs. Original SQLite/archive loader and full app/SDK/UI are not compiled or claimed. iOS-only endID declaration is retained but inactive on the planned macOS component.",
+  "variants": [
+    {
+      "variant": "baseline",
+      "original_sha256": "e17a2f9f5fccba5161ea64a20856b6badcbc521e9487ece4207d7034efc18a13",
+      "compiled_sha256": "02d55be9f8775a9f2bbebe97177c4317767e71377ad3c0fbd6254506a9d55f40",
+      "compiled_bytes": 3579,
+      "declarations": [
+        {
+          "selector": "    nonisolated(unsafe) static let tocTreeCache:",
+          "sha256": "594d7b8f83b9ed8e5f02af6a6e9f9eda4d6acfa013e0c40782964ec64257d7f2",
+          "bytes": 227
+        },
+        {
+          "selector": "    func buildTOCTree(from flatTOCs:",
+          "sha256": "3764a404ffa0c6c662ccc2c5c6006b4643b7c64c1ed7c685454524143312b2e3",
+          "bytes": 1702
+        },
+        {
+          "selector": "    private func attachTOCNodesToParents(",
+          "sha256": "f683172c0563064d57928c8b2f7358a2a4125e4c2f4771016b3adc5491f45db0",
+          "bytes": 1146
+        },
+        {
+          "selector": "    private func calculateTOCEndIDs(",
+          "sha256": "ab206f35b73b64b8acf3a73a4b5b1f596b52ace51b6ffc6d8810bdcd00002809",
+          "bytes": 287
+        },
+        {
+          "selector": "    static func invalidateTOC(",
+          "sha256": "bad9ed0de2de966f383af5e7de78308b1487ab9cee3b972c1fef0b8d5b0d7506",
+          "bytes": 121
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "original_sha256": "30fba2e85bf295621e8b10ed069f6c8eb79879ffa4610b1ca20ba82c2d31b563",
+      "compiled_sha256": "d7240944530d159af4b2204f4223617c55111f389d15994da904aa24d0963b91",
+      "compiled_bytes": 4180,
+      "declarations": [
+        {
+          "selector": "    nonisolated(unsafe) static let tocTreeCache:",
+          "sha256": "594d7b8f83b9ed8e5f02af6a6e9f9eda4d6acfa013e0c40782964ec64257d7f2",
+          "bytes": 227
+        },
+        {
+          "selector": "    func buildTOCTree(from flatTOCs:",
+          "sha256": "d467986afd80fd4a70b1c67698eac52fee8de9c2a998ab6beafe221a3b44f4bb",
+          "bytes": 1910
+        },
+        {
+          "selector": "    private func attachTOCNodesToParents(",
+          "sha256": "6587ef29f9779676c06abb24ec8a624fab24bafcdcad0174c17899c87a163048",
+          "bytes": 1539
+        },
+        {
+          "selector": "    private func calculateTOCEndIDs(",
+          "sha256": "ab206f35b73b64b8acf3a73a4b5b1f596b52ace51b6ffc6d8810bdcd00002809",
+          "bytes": 287
+        },
+        {
+          "selector": "    static func invalidateTOC(",
+          "sha256": "bad9ed0de2de966f383af5e7de78308b1487ab9cee3b972c1fef0b8d5b0d7506",
+          "bytes": 121
+        }
+      ]
+    }
+  ]
+}

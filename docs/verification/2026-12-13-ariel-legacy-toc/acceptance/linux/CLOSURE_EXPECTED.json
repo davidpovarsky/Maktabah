@@ -1,0 +1,56 @@
+{
+  "root": "/mnt/development/projects/otz-avner-toc-4cea3c98-linux01",
+  "owner_agent_id": "agent-51c41cf4128643779f6475bb5c7feb83",
+  "owner_run_id": "chat-50720875343d4dee9ec7252a0adb80b5",
+  "operator_agent_id": "agent-e05932c2d32d4525bb21bfab0958aed7",
+  "operator_run_id": "chat-e6c95c25d5424517b8777a2e9d3334a3",
+  "controller_sha256": "fae43d5a27040510d5a09911b605a81b285873d00bc6968d23c8de59ea41cac9",
+  "expected_files": {
+    "BookProduct_baseline.txt": {
+      "input_key": "book_product_baseline",
+      "sha256": "e17a2f9f5fccba5161ea64a20856b6badcbc521e9487ece4207d7034efc18a13",
+      "git_blob_sha": "85015e1dd74b9b66e79b6eb3b9827df6012f6b0d"
+    },
+    "BookProduct_candidate.txt": {
+      "input_key": "book_product_candidate",
+      "sha256": "30fba2e85bf295621e8b10ed069f6c8eb79879ffa4610b1ca20ba82c2d31b563",
+      "git_blob_sha": "4cea3c986f76766709e3e81ba92eb736b800a984"
+    },
+    "BookConnection_baseline.swift": {
+      "input_key": "book_baseline",
+      "sha256": "02d55be9f8775a9f2bbebe97177c4317767e71377ad3c0fbd6254506a9d55f40",
+      "git_blob_sha": "5544f7c2d658177ca3d63f071d1fd03333ca2a91"
+    },
+    "BookConnection_candidate.swift": {
+      "input_key": "book_candidate",
+      "sha256": "d7240944530d159af4b2204f4223617c55111f389d15994da904aa24d0963b91",
+      "git_blob_sha": "117268a1e635b2ebbae7513023c74ddc649614cc"
+    },
+    "LibraryBackendModels.swift": {
+      "input_key": "models",
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+      "git_blob_sha": "3c121c137f133fbeae5ef9548e2ad369a84273ff"
+    },
+    "TOC.swift": {
+      "input_key": "toc",
+      "sha256": "7aaf1e8185e7d72c230c0689ef0666dd6096894977f1d7d7f308873c0726dc50",
+      "git_blob_sha": "142876f716f486643edb03e8c7cf46182bfe6a83"
+    },
+    "TOCNode.swift": {
+      "input_key": "node",
+      "sha256": "42c28989766ad887946c01b69a2bebb0e46d0342de8ad63f78f67a1d795f8152",
+      "git_blob_sha": "668ad222bef31e2c6cad0a87e6b92260c5cd44f4"
+    },
+    "String+ArabicDigits.swift": {
+      "input_key": "digits",
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+      "git_blob_sha": "5c5330f4b64a55e29a8d05ad200e1945653706d6"
+    },
+    "Driver.swift": {
+      "input_key": "driver",
+      "sha256": "780bc83329797a65297f8009bfa2ae63af91fee0746b88237f6a2c394c2b8b17",
+      "git_blob_sha": "8217c376586711b5fab2ac374900f9865f458e03"
+    }
+  },
+  "qualification": "Prepared one-shot post-terminal verifier; not executed. No fixture rerun or automatic runtime entry."
+}

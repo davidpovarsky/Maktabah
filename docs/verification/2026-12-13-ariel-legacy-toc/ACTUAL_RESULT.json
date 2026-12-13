@@ -1,0 +1,133 @@
+{
+  "status": "ACTUAL_LINUX_COMPONENT_RED_GREEN",
+  "prepared_at_utc": "2026-12-13T07:09:59.131489+00:00",
+  "source_task": "1219849919983208",
+  "actual_story": "1221444053453023",
+  "actual_story_readback_verified": true,
+  "owner_agent_id": "agent-51c41cf4128643779f6475bb5c7feb83",
+  "operator_agent_id": "agent-e05932c2d32d4525bb21bfab0958aed7",
+  "operator_run_id": "chat-e6c95c25d5424517b8777a2e9d3334a3",
+  "source_ref": "f63536e4d3e58704626b5f9d6294ef3b27f45ada",
+  "integration_preimage_ref": "a059e7e9069097938a7b3a4c4b51ee51b50524e9",
+  "baseline_product_blob": "85015e1dd74b9b66e79b6eb3b9827df6012f6b0d",
+  "candidate_product_blob": "4cea3c986f76766709e3e81ba92eb736b800a984",
+  "compiler": "Original existing Swift6.3.3 Ubuntu24.04; Swift6 strict concurrency; no ports for model or algorithm",
+  "entry_utc": "2026-12-13T07:03:24.253885+00:00",
+  "completed_utc": "2026-12-13T07:03:40.059267+00:00",
+  "grant_ref": "msg-90ea6d57f540466d9b8b446b9beb5448",
+  "actual_controller_sha256": "fae43d5a27040510d5a09911b605a81b285873d00bc6968d23c8de59ea41cac9",
+  "actual_verifier_sha256": "8c44d1a86e4dac28310fb2d47b90dd13d08e3b35b4efc1c05d9ff21f329e1863",
+  "actual_closure_wrapper_sha256": "ffc91a728ace80619aab04c20cb268cec6d449039cd6a73416aac6702fbbf316",
+  "source_inputs": 9,
+  "source_input_bytes": 94457,
+  "variants": {
+    "baseline": {
+      "cases": 7,
+      "assertions": 30,
+      "passed": 3,
+      "failed": 4,
+      "passed_assertions": 17,
+      "failed_assertions": 13
+    },
+    "candidate": {
+      "cases": 7,
+      "assertions": 30,
+      "passed": 7,
+      "failed": 0,
+      "passed_assertions": 30,
+      "failed_assertions": 0
+    }
+  },
+  "cases": [
+    {
+      "name": "single_level_one_root",
+      "assertions": 3,
+      "baseline_passed_assertions": 0,
+      "candidate_passed_assertions": 3
+    },
+    {
+      "name": "multiple_roots_and_original_nested_parent_selection",
+      "assertions": 6,
+      "baseline_passed_assertions": 0,
+      "candidate_passed_assertions": 6
+    },
+    {
+      "name": "higher_level_orphans_preserve_original_behavior",
+      "assertions": 4,
+      "baseline_passed_assertions": 2,
+      "candidate_passed_assertions": 4
+    },
+    {
+      "name": "explicit_parent_authority_and_distinct_entry_ids",
+      "assertions": 5,
+      "baseline_passed_assertions": 5,
+      "candidate_passed_assertions": 5
+    },
+    {
+      "name": "cache_identity_and_explicit_invalidation",
+      "assertions": 3,
+      "baseline_passed_assertions": 3,
+      "candidate_passed_assertions": 3
+    },
+    {
+      "name": "zero_level_and_empty_input_policy_unchanged",
+      "assertions": 5,
+      "baseline_passed_assertions": 5,
+      "candidate_passed_assertions": 5
+    },
+    {
+      "name": "later_sibling_closes_the_previous_deep_branch",
+      "assertions": 4,
+      "baseline_passed_assertions": 2,
+      "candidate_passed_assertions": 4
+    }
+  ],
+  "linux_component_build": "PASS: both original variants compiled exit0, empty stdout/stderr",
+  "linux_component_candidate_tests": "PASS:7/7 cases and30/30 assertions",
+  "app_build": "NOT_RUN",
+  "native": "NOT_RUN",
+  "physical_device": "NOT_RUN",
+  "testflight": "NOT_RUN",
+  "independent_closure_sha256": "48f550aa9e4bbb55da8930615064fa10183aa4ba60125202b0d0c9636bf8d41b",
+  "result_sha256": "08941d0af5ec9b4cd2c8b0a67f39b9232681ee10f42f363a7bcc89a15cf53d13",
+  "admission_sha256": "f358cac300eb32486c9427ea80c4071524a7fd1ebdd54aaf87dc56e9d5e58745",
+  "all_nine_inputs_unchanged": true,
+  "controller_pid": 534099,
+  "controller_start_ticks": 3474894,
+  "known_pid_birth_count": 21,
+  "known_phase_group_count": 19,
+  "process_observations": [
+    {
+      "utc": "2026-12-13T07:05:37.213636+00:00",
+      "controller_pid_absent": true,
+      "controller_pid_birth_absent": true,
+      "all_known_pid_birth_absent": true,
+      "all_known_phase_groups_absent": true,
+      "remaining": []
+    },
+    {
+      "utc": "2026-12-13T07:05:37.233344+00:00",
+      "controller_pid_absent": true,
+      "controller_pid_birth_absent": true,
+      "all_known_pid_birth_absent": true,
+      "all_known_phase_groups_absent": true,
+      "remaining": []
+    }
+  ],
+  "sampled_peak_aggregate_rss_bytes": 369393664,
+  "maximum_budgeted_new_bytes": 21729280,
+  "resource_monitor_qualification": "100ms sampled observations, not hard quota or continuous-maximum measurement. Complete raw owner joins, actual UID/GID, per-sample gates and terminal errors are preserved.",
+  "own_forecast_text_qualification": "The own forecast source_ref text retains earlier review hashes a8bec/2939. The governing actual controller pin is fae43, existing group authority999/1003 and grant90ea; verifier8c44/wrapperffc91 are exact. Raw admission is not edited and no result is transferred from the earlier refused version.",
+  "own_future_ram_bytes": 0,
+  "own_future_new_bytes": 0,
+  "retained_workspace_before_independent_receipt_bytes": 20025344,
+  "raw_files_copied_exact": 12,
+  "raw_bytes_copied_exact": 90136,
+  "first_transport_refusal": {
+    "status": "REFUSED_BEFORE_STAGING",
+    "compiler_started": false,
+    "tests_started": false,
+    "receipt_sha256": "fae7dd96f99356e492fd3f158435385c4992a1c79db7d2460a38eabfcb835534"
+  },
+  "qualification": "Five complete original BookConnection declarations plus four full original model/helper files. Actual full database class, SQL/corpus load, active iOS end-ID branch, app UI and native/physical acceptance are outside this component. Historical69 UI checks were not rerun. No repeat on Mac is required for this same algorithm."
+}

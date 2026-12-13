@@ -1,0 +1,13 @@
+{
+  "attempt": "linux01-first-transport",
+  "controller_sha256": "a8becd9811e7c9a0523a5a4b66dfcf4a2d74476f787d4154652e571c190f152b",
+  "admission_notice": {
+    "ok": true,
+    "id": "msg-64ec4d8c1fe24458beb5cc1840f1b117",
+    "created_at": 1797145050,
+    "target": "all"
+  },
+  "returncode": 1,
+  "output": "{\"status\": \"REFUSED_BEFORE_STAGING\", \"error\": \"[Errno 13] Permission denied: '/mnt/development/projects/otz-avner-toc-4cea3c98-linux01'\", \"workspace_created\": false, \"root\": \"/mnt/development/projects/otz-avner-toc-4cea3c98-linux01\", \"compiler_started\": false, \"tests_started\": false, \"uid\": 999, \"gid\": 991, \"stage_pid\": 531646, \"stage_start_ticks\": 3440775}",
+  "interpretation": "REFUSED_BEFORE_STAGING; no compiler/test or namespace creation claimed. Do not overwrite or relabel as test failure."
+}
