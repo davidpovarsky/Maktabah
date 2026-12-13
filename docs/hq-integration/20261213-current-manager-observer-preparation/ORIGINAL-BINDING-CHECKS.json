@@ -1,0 +1,34 @@
+[
+  {
+    "path": "Source/Sefaria/Offline/SefariaExportModels.swift",
+    "line": 146,
+    "expected_prefix": "struct SefariaOfflineMetadataDTO:",
+    "actual": "struct SefariaOfflineMetadataDTO: Codable, Sendable {",
+    "pass": true
+  },
+  {
+    "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+    "line": 123,
+    "expected_prefix": "protocol OfflineLibraryProviding:",
+    "actual": "protocol OfflineLibraryProviding: Sendable {",
+    "pass": true
+  },
+  {
+    "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+    "line": 201,
+    "expected_prefix": "struct OfflinePackage:",
+    "actual": "struct OfflinePackage: Codable, Hashable, Identifiable, Sendable {",
+    "pass": true
+  },
+  {
+    "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+    "line": 889,
+    "expected_prefix": "enum LibraryBackendError:",
+    "actual": "enum LibraryBackendError: LocalizedError, Equatable, Sendable {",
+    "pass": true
+  },
+  {
+    "http_observation_count": 1,
+    "pass": true
+  }
+]

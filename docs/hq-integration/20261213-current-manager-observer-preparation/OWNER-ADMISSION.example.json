@@ -1,0 +1,48 @@
+{
+  "status": "EXAMPLE_ONLY_NOT_A_GRANT",
+  "coordination_approved": false,
+  "coordination_receipt": "REPLACE_WITH_ARIEL_ACTUAL_SLOT_AND_JOIN_RECEIPT",
+  "agent_id": "agent-ade3b7aacce14f4e92ed832ec572302e",
+  "run_id": "chat-32d247efd87847a5aa7d332560450cfb",
+  "conversation_id": "conv-1e6cdadff974452ebeaf152dab0f0728",
+  "root": "/Users/m1/builds/otz-shahar-current-manager-32d247ef-20261213-attempt01",
+  "controller_sha256": "105a741fe70e83b647709208c758168d81c3466b6f3f740fad7309cfc85e185b",
+  "entry_epoch": 0,
+  "entry_not_after_epoch": 0,
+  "deadline_epoch": 0,
+  "whole_seconds": 600,
+  "budget_rss_bytes": 1073741824,
+  "budget_new_bytes": 536870912,
+  "outer_os_ram_bytes": 2684354560,
+  "outer_os_disk_bytes": 7516192768,
+  "selectors": [
+    "snapshot-package",
+    "snapshot-work",
+    "successor-work",
+    "latecancel-package",
+    "latecancel-work"
+  ],
+  "foreign_forecasts": [
+    {
+      "label": "oldOTZ",
+      "ram_bytes": 0,
+      "disk_bytes": 6442450944,
+      "receipt": "REPLACE_WITH_CURRENT_ORIGINAL_HOLD_REFERENCE"
+    },
+    {
+      "label": "UNKNOWN",
+      "ram_bytes": 536870912,
+      "disk_bytes": 8388608,
+      "receipt": "REPLACE_WITH_CURRENT_UNRETURNED_UNKNOWN_JOIN"
+    },
+    {
+      "label": "EXAMPLE_IS_INCOMPLETE_ADD_ALL_ACTUAL_FOREIGN_AND_ORDINARY_FORECASTS",
+      "ram_bytes": 0,
+      "disk_bytes": 0,
+      "receipt": "NO_EXECUTION_AUTHORITY"
+    }
+  ],
+  "operator_agent_id": "agent-e05932c2d32d4525bb21bfab0958aed7",
+  "operator_run_id": "chat-e6c95c25d5424517b8777a2e9d3334a3",
+  "operator_conversation_id": "conv-1e6cdadff974452ebeaf152dab0f0728"
+}
