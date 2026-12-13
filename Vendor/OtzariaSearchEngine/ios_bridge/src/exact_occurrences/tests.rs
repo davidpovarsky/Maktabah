@@ -227,7 +227,7 @@ fn ffi_counts_two_positions_separately_from_one_matching_document() {
         value["value"]["proof"]["engineBranch"],
         env!("OTZARIA_ENGINE_BRANCH")
     );
-    assert_eq!(value["value"]["proof"]["indexSchemaVersion"], 4);
+    assert_eq!(value["value"]["proof"]["indexSchemaVersion"], 12);
     assert!(
         value["value"]["proof"]["searcherGeneration"]["segments"]
             .as_array()

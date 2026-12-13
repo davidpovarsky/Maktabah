@@ -8,6 +8,7 @@ mod exact_occurrences;
 use base64::{engine::general_purpose::STANDARD as BASE64, Engine as _};
 use libc::c_char;
 use search_engine::api::search_engine::{
+    BookOrderEntry, TextStorage, SemanticCancellationToken,
     check_index_compatibility, compute_book_fingerprint, generate_highlight_pattern,
     generate_literal_highlight_pattern, normalize_pdf_text_for_indexing,
     normalize_text_for_indexing, sanitize_query, split_query_words, IndexCompatibility,
@@ -55,6 +56,8 @@ fn clear_last_init_error() {
 
 pub struct EngineHandle {
     engine: Mutex<SearchEngine>,
+    // Access only under the engine lock. Keep uncommitted placements private.
+    pending_order: Mutex<HashMap<String, BookOrderEntry>>,
 }
 
 #[derive(Serialize)]
@@ -189,6 +192,10 @@ struct SemanticRequest {
     model_path: Option<String>,
     model_id: Option<String>,
     embedding_dim: Option<u32>,
+    pooling: Option<String>,
+    max_tokens: Option<u32>,
+    model_quantization: Option<String>,
+    embedding_text_version: Option<u32>,
     query: Option<String>,
     facets: Option<Vec<String>>,
     limit: Option<u32>,
@@ -369,6 +376,20 @@ where
     }
 }
 
+fn with_placement<T>(
+    handle: *mut EngineHandle,
+    placement: BookOrderEntry,
+    body: impl FnOnce(&mut SearchEngine) -> Result<T, String>,
+) -> Result<T, String> {
+    with_engine(handle, |engine| {
+        let mut pending = unsafe { &*handle }.pending_order.lock()
+            .map_err(|_| "pending order mutex is poisoned".to_string())?;
+        let result = body(engine)?;
+        pending.insert(placement.file_path.clone(), placement);
+        Ok(result)
+    })
+}
+
 fn with_engine<T>(
     handle: *mut EngineHandle,
     body: impl FnOnce(&mut SearchEngine) -> Result<T, String>,
@@ -504,6 +525,7 @@ fn run_search(
             request.match_nikud,
             request.match_taamim,
             selected_grouping,
+            None, None, None,
         ),
         "advanced" => engine.search_and_count_advanced(
             request.query,
@@ -527,6 +549,7 @@ fn run_search(
             selected_grouping,
             word_match(&request.word_match_mode)?,
             request.word_match_count,
+            None, None, None, None,
         ),
         "" | "exact" => engine.search_and_count_exact(
             request.query,
@@ -537,6 +560,7 @@ fn run_search(
             request.match_nikud,
             request.match_taamim,
             selected_grouping,
+            None, None, None,
         ),
         other => return Err(format!("unknown search mode '{other}'")),
     };
@@ -557,6 +581,7 @@ fn run_book_counts(
             request.distance.min(2) as u8,
             request.match_nikud,
             request.match_taamim,
+            None, None, None,
         ),
         "advanced" => engine.count_by_book_advanced_with_status(
             request.query,
@@ -576,12 +601,14 @@ fn run_book_counts(
             scope(&request.negative_scope)?,
             word_match(&request.word_match_mode)?,
             request.word_match_count,
+            None, None, None, None,
         ),
         "" | "exact" => engine.count_by_book_exact_with_status(
             request.query,
             request.facets,
             request.match_nikud,
             request.match_taamim,
+            None, None, None,
         ),
         other => return Err(format!("unknown search mode '{other}'")),
     }
@@ -602,6 +629,7 @@ fn run_facet_counts(
             request.distance.min(2) as u8,
             request.match_nikud,
             request.match_taamim,
+            None, None,
         ),
         "advanced" => engine.get_facet_counts_advanced_with_status(
             request.query,
@@ -622,6 +650,7 @@ fn run_facet_counts(
             scope(&request.negative_scope)?,
             word_match(&request.word_match_mode)?,
             request.word_match_count,
+            None, None, None,
         ),
         "" | "exact" => engine.get_facet_counts_exact_with_status(
             request.query,
@@ -629,6 +658,7 @@ fn run_facet_counts(
             facet_prefix,
             request.match_nikud,
             request.match_taamim,
+            None, None,
         ),
         other => return Err(format!("unknown search mode '{other}'")),
     }
@@ -780,6 +810,7 @@ fn otzaria_search_engine_new_internal(index_path: *const c_char) -> Result<*mut 
             clear_last_init_error();
             Ok(Box::into_raw(Box::new(EngineHandle {
                 engine: Mutex::new(engine),
+                pending_order: Mutex::new(HashMap::new()),
             })))
         }
         Err(payload) => {
@@ -905,27 +936,29 @@ pub extern "C" fn otzaria_search_engine_add_text_book_json(
 ) -> *mut c_char {
     boundary("add_text_book", || {
         let book: BridgeTextBook = parse_json(book_json)?;
-        with_engine(handle, |engine| {
+        with_placement(handle, BookOrderEntry {
+            file_path: book.file_path.clone(),
+            catalogue_order: book.catalogue_order,
+            generation_order: book.generation_order,
+        }, |engine| {
             if let Some(encoded) = book.text_base64 {
                 let bytes = BASE64.decode(encoded).map_err(|error| error.to_string())?;
                 engine.add_text_book_bytes(
                     book.title,
                     book.topics,
                     book.file_path,
-                    book.catalogue_order,
-                    book.generation_order,
                     bytes,
                     book.extra_facets,
+                    TextStorage::InIndex, None, None,
                 )
             } else {
                 engine.add_text_book(
                     book.title,
                     book.topics,
                     book.file_path,
-                    book.catalogue_order,
-                    book.generation_order,
                     book.text.unwrap_or_default(),
                     book.extra_facets,
+                    TextStorage::InIndex, None, None,
                 )
             }
             .map_err(|error| format!("{error:#}"))
@@ -949,14 +982,16 @@ pub extern "C" fn otzaria_search_engine_add_pdf_book_json(
                 page_index: page.page_index,
             })
             .collect();
-        with_engine(handle, |engine| {
+        with_placement(handle, BookOrderEntry {
+            file_path: book.file_path.clone(),
+            catalogue_order: book.catalogue_order,
+            generation_order: book.generation_order,
+        }, |engine| {
             engine
                 .add_pdf_book(
                     book.title,
                     book.topics,
                     book.file_path,
-                    book.catalogue_order,
-                    book.generation_order,
                     pages,
                     book.extra_facets,
                 )
@@ -986,10 +1021,17 @@ macro_rules! engine_command {
         pub extern "C" fn $name(handle: *mut EngineHandle) -> *mut c_char {
             boundary($operation, || {
                 with_engine(handle, |engine| {
-                    engine
-                        .$method()
-                        .map(|_| true)
-                        .map_err(|error| format!("{error:#}"))
+                    let mut pending = unsafe { &*handle }.pending_order.lock()
+                        .map_err(|_| "pending order mutex is poisoned".to_string())?;
+                    engine.$method().map_err(|error| format!("{error:#}"))?;
+                    if $operation == "commit" && !pending.is_empty() {
+                        engine.merge_book_order(pending.values().cloned().collect())
+                            .map_err(|error| format!("index committed, order update failed: {error:#}"))?;
+                    }
+                    if matches!($operation, "commit" | "rollback" | "clear") {
+                        pending.clear();
+                    }
+                    Ok(true)
                 })
             })
         }
@@ -1128,6 +1170,7 @@ pub extern "C" fn otzaria_search_engine_helper_json(request_json: *const c_char)
                     request.custom_spacing,
                     request.alternative_words,
                     request.search_options,
+                    None,
                 ) {
                     Some(pattern) => {
                         json!({ "combinedPattern": pattern.combined_pattern, "wordPatterns": pattern.word_patterns, "wordBoundaryEligible": pattern.word_boundary_eligible })
@@ -1139,8 +1182,6 @@ pub extern "C" fn otzaria_search_engine_helper_json(request_json: *const c_char)
                 request.input,
                 request.title,
                 request.topics,
-                request.catalogue_order,
-                request.generation_order,
                 request.extra_facets
             ))),
             other => Err(format!("unknown helper operation '{other}'")),
@@ -1162,6 +1203,13 @@ pub extern "C" fn otzaria_search_engine_semantic_json(
                 model_path: request.model_path.ok_or("missing modelPath")?,
                 model_id: request.model_id.ok_or("missing modelId")?,
                 embedding_dim: request.embedding_dim.ok_or("missing embeddingDim")?,
+                // Defaults for the original Meivin INT8 model. Alternate graphs
+                // can supply their own explicit identity through the JSON ABI.
+                pooling: request.pooling.unwrap_or_else(|| "in-graph".into()),
+                max_tokens: request.max_tokens.unwrap_or(256),
+                model_quantization: request.model_quantization.unwrap_or_else(|| "int8".into()),
+                embedding_text_version: request.embedding_text_version.unwrap_or(2),
+                onnx_runtime_path: None,
             }).map(semantic_status_json).map_err(|error| format!("{error:#}")),
             "disable" => { engine.disable_semantic(); Ok(semantic_status_json(engine.semantic_status())) }
             "status" => Ok(semantic_status_json(engine.semantic_status())),
@@ -1207,6 +1255,7 @@ pub extern "C" fn otzaria_search_engine_semantic_json(
                     lexical_mode, request.fuzzy_max_distance.unwrap_or_default().min(2), retrieval_mode,
                     semantic_grouping(request.grouping.as_deref())?, request.match_nikud.unwrap_or(false),
                     request.match_taamim.unwrap_or(false),
+                    None, &SemanticCancellationToken::new(), None,
                 ).map(semantic_response_json).map_err(|error| format!("{error:#}"))
             }
             other => Err(format!("unknown semantic operation '{other}'")),
@@ -1283,7 +1332,7 @@ mod tests {
             value["value"]["upstreamCommit"],
             env!("OTZARIA_UPSTREAM_COMMIT")
         );
-        assert_eq!(value["value"]["indexSchemaVersion"], 4);
+        assert_eq!(value["value"]["indexSchemaVersion"], 12);
         assert_eq!(value["value"]["defaultGenerationOrder"], 5);
     }
 
@@ -1351,6 +1400,57 @@ mod tests {
         .unwrap();
         assert_eq!(text.generation_order, 5);
         assert_eq!(pdf.generation_order, 5);
+    }
+
+    #[test]
+    fn schema_four_is_rejected_without_overwriting_metadata() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = CString::new(dir.path().to_string_lossy().as_bytes()).unwrap();
+        let handle = otzaria_search_engine_new(path.as_ptr());
+        assert!(!handle.is_null());
+        otzaria_search_engine_free(handle);
+        let file = dir.path().join("otzaria_index_meta.json");
+        let mut metadata: Value = serde_json::from_slice(&std::fs::read(&file).unwrap()).unwrap();
+        metadata["schema_version"] = json!(4);
+        let original = serde_json::to_vec(&metadata).unwrap();
+        std::fs::write(&file, &original).unwrap();
+        let result = decode_ffi(otzaria_search_engine_check_compatibility(path.as_ptr()));
+        assert_eq!(result["value"]["foundSchemaVersion"], 4, "{result}");
+        assert_eq!(result["value"]["compatible"], false);
+        assert!(otzaria_search_engine_new(path.as_ptr()).is_null());
+        assert_eq!(std::fs::read(file).unwrap(), original);
+    }
+
+    #[test]
+    fn incremental_catalogue_order_survives_rollback_and_reopen() {
+        let dir = tempfile::tempdir().unwrap();
+        let path = CString::new(dir.path().to_string_lossy().as_bytes()).unwrap();
+        let handle = otzaria_search_engine_new(path.as_ptr());
+        assert!(!handle.is_null());
+        for (id, rank) in [(1, 10), (2, 20), (3, 1)] {
+            let book = CString::new(json!({
+                "title": "fixture", "topics": "/fixtures", "text": "שלום",
+                "filePath": format!("book-{id}"), "catalogueOrder": rank
+            }).to_string()).unwrap();
+            let add = decode_ffi(otzaria_search_engine_add_text_book_json(handle, book.as_ptr()));
+            assert_eq!(add["ok"], true, "{add}");
+            let finish = if id == 3 { otzaria_search_engine_rollback(handle) }
+                else { otzaria_search_engine_commit(handle) };
+            assert_eq!(decode_ffi(finish)["ok"], true);
+        }
+        otzaria_search_engine_free(handle);
+        let reopened = otzaria_search_engine_new(path.as_ptr());
+        assert!(!reopened.is_null());
+        let query = CString::new(json!({
+            "query": "שלום", "mode": "exact", "facets": ["/"],
+            "limit": 20, "offset": 0, "order": "catalogue"
+        }).to_string()).unwrap();
+        let result = decode_ffi(otzaria_search_engine_search_json(reopened, query.as_ptr()));
+        otzaria_search_engine_free(reopened);
+        let hits = result["value"]["results"].as_array().unwrap();
+        assert_eq!(hits.len(), 2, "{result}");
+        assert_eq!(hits[0]["filePath"], "book-1");
+        assert_eq!(hits[1]["filePath"], "book-2");
     }
 
     #[test]
@@ -1623,7 +1723,7 @@ mod tests {
 
         let compatibility = decode_ffi(otzaria_search_engine_check_compatibility(path.as_ptr()));
         assert_eq!(compatibility["value"]["compatible"], true);
-        assert_eq!(compatibility["value"]["requiredSchemaVersion"], 4);
+        assert_eq!(compatibility["value"]["requiredSchemaVersion"], 12);
         std::fs::remove_dir_all(index).unwrap();
     }
 
