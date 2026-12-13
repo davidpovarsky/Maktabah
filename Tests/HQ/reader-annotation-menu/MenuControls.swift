@@ -340,6 +340,88 @@ struct MenuCaseResult: Codable {
         }
     }
 }
+extension MenuSuite {
+    // The original forty annotation cases and their unrelated-action assertion stay intact.
+    // These four controls intentionally dispatch the existing MiniApps presentation port.
+    private func runMiniApps(_ name: String, phase: String, _ work: () throws -> Void) {
+        let before = assertions
+        defer {
+            OtzariaMiniAppsCoordinator.shared.calls = 0
+            MaktabahNativeSavedResultsGeometry.onNextRead = nil
+            AnnotationStore.shared.disconnect()
+        }
+        do {
+            MaktabahNativeSavedResultsGeometry.onNextRead = nil
+            try verify(OtzariaMiniAppsCoordinator.shared.calls == 0, "MiniApps control inherited another invocation")
+            try work()
+            rows.append(.init(name: name, phase: phase, status: "PASS", assertions: assertions - before, failure: nil))
+        } catch {
+            rows.append(.init(name: name, phase: phase, status: "FAIL", assertions: assertions - before, failure: String(describing: error)))
+        }
+    }
+
+    private func miniAppsAction(_ rig: MenuRig) throws -> UIAction {
+        guard let menu = rig.harness.menu(),
+              let action = flattened(menu).first(where: {
+                  $0.identifier == UIAction.Identifier("otzaria-reader-miniapps")
+              }) else { throw LocalCheckFailure("original MiniApps action absent") }
+        return action
+    }
+
+    func miniAppsSuite(phase: String) throws {
+        runMiniApps("miniapps_unchanged_parent_dispatches_once", phase: phase) {
+            let rig = try MenuRig(root: root, name: "miniapps_unchanged_parent_dispatches_once", phase: phase)
+            let action = try miniAppsAction(rig)
+            try verify(rig.harness.reader === rig.reader, "positive requires the original Reader object")
+            let image = try rig.fixture.databaseImage()
+            action.invoke()
+            try verify(OtzariaMiniAppsCoordinator.shared.calls == 1, "current original MiniApps action did not dispatch exactly once")
+            try verify(rig.trace.adds.isEmpty && rig.trace.edits.isEmpty && rig.trace.portErrors.isEmpty,
+                       "MiniApps dispatch used an annotation callback")
+            try verify(try rig.fixture.databaseImage() == image, "opening MiniApps changed actual SQLite bytes")
+        }
+        runMiniApps("miniapps_replaced_reader_same_bytes_refused", phase: phase) {
+            let rig = try MenuRig(root: root, name: "miniapps_replaced_reader_same_bytes_refused", phase: phase)
+            let action = try miniAppsAction(rig)
+            rig.replaceParent()
+            try verify(rig.harness.reader !== rig.reader, "negative requires a different Reader object")
+            try verify(SourceTextIdentity.sameBytes(rig.harness.reader.contentText, rig.originalText),
+                       "replacement must retain exactly the original source bytes")
+            action.invoke()
+            try verify(OtzariaMiniAppsCoordinator.shared.calls == 0, "retained action dispatched to a replacement Reader with equal bytes")
+        }
+        runMiniApps("miniapps_parent_aba_refused", phase: phase) {
+            let rig = try MenuRig(root: root, name: "miniapps_parent_aba_refused", phase: phase)
+            let action = try miniAppsAction(rig)
+            rig.replaceParent()
+            try verify(rig.harness.reader !== rig.reader, "ABA control never left the original Reader")
+            rig.replaceCallbacksOnly()
+            try verify(rig.harness.reader === rig.reader, "ABA control did not return to the original Reader")
+            try verify(SourceTextIdentity.sameBytes(rig.harness.reader.contentText, rig.originalText),
+                       "ABA control changed the original source bytes")
+            action.invoke()
+            try verify(OtzariaMiniAppsCoordinator.shared.calls == 0, "retired MiniApps menu revived after parent A-to-B-to-A")
+        }
+        runMiniApps("miniapps_valid_reader_without_annotation_connection", phase: phase) {
+            let rig = try MenuRig(root: root, name: "miniapps_valid_reader_without_annotation_connection", phase: phase)
+            let profile = rig.fixture.repository.dbURL
+            try verify(profile != nil, "connection control requires an existing original profile")
+            rig.fixture.store.disconnect()
+            try verify(rig.fixture.repository.db == nil && rig.fixture.repository.syncPendingStore == nil,
+                       "original Repository connection was not disconnected")
+            try verify(rig.fixture.repository.dbURL == profile, "disconnect must preserve the original profile URL")
+            let action = try miniAppsAction(rig)
+            try verify(rig.harness.reader === rig.reader, "disconnected annotation Store changed the Reader owner")
+            action.invoke()
+            try verify(OtzariaMiniAppsCoordinator.shared.calls == 1, "valid MiniApps menu incorrectly required an annotation DB connection")
+            try verify(rig.fixture.repository.db == nil && rig.fixture.repository.syncPendingStore == nil,
+                       "MiniApps menu capture opened an annotation connection")
+            try verify(rig.trace.adds.isEmpty && rig.trace.edits.isEmpty && rig.trace.portErrors.isEmpty,
+                       "MiniApps dispatch attempted an annotation callback")
+        }
+    }
+}
+
 @main struct ReaderMenuMain {
     @MainActor static func main() throws {
         guard CommandLine.arguments.count == 2 else { throw LocalCheckFailure("owned root required") }
@@ -347,7 +429,9 @@ struct MenuCaseResult: Codable {
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
         let suite = MenuSuite(root: root)
         try suite.suite(phase: "baseline")
+        try suite.miniAppsSuite(phase: "baseline")
         try suite.suite(phase: "candidate")
+        try suite.miniAppsSuite(phase: "candidate")
         AnnotationStore.shared.disconnect()
         let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
         try encoder.encode(suite.rows).write(to: root.appendingPathComponent("CASES.json"))
