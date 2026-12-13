@@ -1,0 +1,63 @@
+{
+  "received_from": "agent-e05932c2d32d4525bb21bfab0958aed7",
+  "message": "msg-de6afff7101e46caaffbbf81dd393ee6",
+  "consumer_commit": "c8c24f139695e7368722f7e3840e22630aa1e191",
+  "producer_commit": "2e73b673dddf78f9c400c0e364ed2a7876da6d63",
+  "verified_by": "agent-65fd71f2fada479eba99a2d312831a30",
+  "verified_at": "2026-12-13T06:31:33.319Z",
+  "files": [
+    {
+      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "match": true,
+      "blob": "517ff7b0463edf01bf407c8d1de4c095c6286ebd"
+    },
+    {
+      "path": "Tests/HQ/reader-annotation-menu/CASE-ORACLE.json",
+      "match": true,
+      "blob": "14210e95ed1569a52008714fa6261c15ab91dc87"
+    },
+    {
+      "path": "Tests/HQ/reader-annotation-menu/MenuControls.swift",
+      "match": true,
+      "blob": "5f6191b8a2b15ea3881c48644f11d59ce6fb38b7"
+    },
+    {
+      "path": "Tests/HQ/reader-annotation-menu/README.md",
+      "match": true,
+      "blob": "85267bf342fc3915ce134152f0b70b591d7ee1f8"
+    },
+    {
+      "path": "Tests/HQ/reader-annotation-menu/run_native.py",
+      "match": true,
+      "blob": "5da354f901961f8d25888f0fb948f1bdf4f56bec"
+    },
+    {
+      "path": "Tests/HQ/reader-annotation-menu/source_shell.py",
+      "match": true,
+      "blob": "d4c722816895ce56ae64c8e841aa7a82683a7c49"
+    },
+    {
+      "path": "docs/hq-integration/20261213-maya-miniapps-menu/SOURCE-MANIFEST.json",
+      "match": true,
+      "blob": "01f5009da634256b9e8d56ab47ce1d2d8862c2ee"
+    },
+    {
+      "path": "docs/hq-integration/20261213-maya-miniapps-menu/STATIC-REVIEW.json",
+      "match": true,
+      "blob": "11c3f8c281536ab79282d81d864df5e3404f4de3"
+    },
+    {
+      "path": "docs/hq-integration/20261213-maya-miniapps-menu/PREPARED-HANDOFF.md",
+      "match": true,
+      "blob": "7657bfd9198c1cf28b4536406789c13cdbe0bf2f"
+    },
+    {
+      "path": "docs/hq-integration/20261213-maya-miniapps-menu/HADAR-REVIEW.json",
+      "match": true,
+      "blob": "edbbf16a4039a233c3a818c6c3f15afc813e686b"
+    }
+  ],
+  "all_10_files_readback_exact": true,
+  "boundary": "Source intake only; no NativeBindings d7 adoption or Apple44 runtime acceptance inferred."
+}
+

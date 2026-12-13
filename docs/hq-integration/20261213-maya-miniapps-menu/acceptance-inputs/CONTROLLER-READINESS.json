@@ -1,0 +1,111 @@
+{
+  "status": "PREPARED_NOT_ENTERED",
+  "prepared_at": "2026-12-13T06:28:01.823922+00:00",
+  "preparer": "הדר / agent-7c4c1fd73abb4cd1a3eb6ee9bcb0ce5c",
+  "owner_dispatcher": "מיה / agent-65fd71f2fada479eba99a2d312831a30",
+  "controller": {
+    "path": "/workspace/scratch/bb89c17c878f/maya-miniapps44-acceptance-inputs/run_original_miniapps44.py",
+    "bytes": 22297,
+    "sha256": "3d22ae630ef0c9bdf50ae1525b0b0946ed747e06a6d665e319bc9f7492a28311"
+  },
+  "execution_host": {
+    "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "real_effective_uid": 501,
+    "platform": "darwin"
+  },
+  "paths": {
+    "root": "/Users/m1/builds/otz-reader-menu-source-maya-v2-6302672b-44-01",
+    "source": "ROOT/source",
+    "original_output": "ROOT/original44",
+    "controller_evidence": "ROOT/controller44",
+    "lock": "ROOT/component44.lock"
+  },
+  "actual_source_snapshot": {
+    "head": "ff422fa661dfd8ff286501025b7f2ad2bd269a05",
+    "tree": "065a97ae32de1a3f62d8bcc4134f91585446b73a",
+    "upstream_provenance": "2e73b673dddf78f9c400c0e364ed2a7876da6d63",
+    "not_full_upstream_checkout": true,
+    "source_files": 154,
+    "source_bytes": 2013133,
+    "snapshot_receipt_sha256": "24d5c235195c02ae704dff4d854dc43e3ca59f4f868b1622fab90b1f1e63ef51",
+    "archive_bytes": 1010089,
+    "archive_sha256": "1c174da013df041a59eb4d2c279baa0617fbd960c24addddf04d325613f4bb42",
+    "source_inputs_sha256": "e9d59cee70a2dae014bbe51941903ae0c724d3e7831b5c90caf347f5c225c14a"
+  },
+  "original_runner": {
+    "path": "Tests/HQ/reader-annotation-menu/run_native.py",
+    "sha256": "077daebb76ce29a6d7b87ded892cb30f8c76ecbe683496d6e1410965d3dd0876",
+    "invocations": 1,
+    "contains_both_phases": true,
+    "baseline": "d7c032f6000baca5e8e10e43968d4dca222bd231",
+    "baseline_wrapper": "57770e2735417b85a3f59ad078d736706bc2dd4f",
+    "baseline_expected": "42PASS/2exactFAIL",
+    "candidate_required": "44PASS",
+    "original_40_preserved": true,
+    "timeouts_seconds": {
+      "compile": 600,
+      "binary_path": 30,
+      "cases": 150,
+      "git": 90
+    }
+  },
+  "gates": "Original Apple/cleanGit/local-package/source-custody/namespace/fixed-case-order/source-after/failure gates unchanged. Wrapper independently compares original154 input hashes, source HEAD and actual baseline Git bytes; original RESULT and88 named phase rows must agree.",
+  "original_mac_helpers_byte_exact": {
+    "utc": true,
+    "sha": true,
+    "command": true,
+    "observe_resources": true,
+    "admission": true,
+    "process_table": true,
+    "owned_group": true,
+    "retained_bytes": true,
+    "terminate_owned_group": true
+  },
+  "cleanup": "Original own-PG positive PID/birth identity, TERM10/KILL10 and mandatory reap preserved. Descendant witnesses additionally follow reparenting/new PGs. Any still-live known descendant blocks return; no extra-group or foreign signal. Finalizer errors preserved; own forecast never released before independent root closure.",
+  "environment": "Original DEVELOPER_DIR, private TMPDIR/clang cache; PYTHONDONTWRITEBYTECODE=1 prevents helper imports from dirtying frozen source. No global setting is changed.",
+  "resources": {
+    "allocation_created": false,
+    "ram_cap_default": null,
+    "new_cap_default": null,
+    "required_source": "Exact owner-supplied FORECAST.own ram_gib/new_gib/reference after current Mac ownership and resource join; old35/45 budgets are not reused.",
+    "known_workload": "One original SwiftPM -j1 build;35 explicit source inputs plus34 Actions Swift sources and13 UIRouting Swift sources, whole original model/Store/SQLite and scoped fixtures. No external package dependency downloads in the frozen graph.",
+    "known_storage": "154 sourcefiles2,013,133B; materialized archive1,010,089B; real Git objects/index, generated source, SwiftPM build products, logs and caches remain under owned scope.",
+    "measurement_missing": "No original40 RAM/NEW numerical gate or measured peak/build-footprint receipt was found in the verified runner/packet. Peak descendant RSS and SwiftPM retained bytes cannot be justified from source byte count alone.",
+    "runtime_checks": "Fresh full named forecast fit and pressure<4 before entry; retained inputs must fit approved NEW before Popen. Sample actual owned descendant RSS/retained bytes/pressure during work. Final retained overrun is FAILED. All peer forecasts stay full until root provides actual accepted returns.",
+    "finite_work_budget": "Owner supplies work_seconds in frozen forecast and CLI; must exceed the original600+30+150s sequence to include original metadata work. No default duration or runtime allocation is created. Original bounded teardown and source verification follow the work deadline; it is not a total-wall-time guarantee."
+  },
+  "required_cli": [
+    "--source-head",
+    "--input-archive",
+    "--input-archive-sha256",
+    "--source-inputs",
+    "--source-inputs-sha256",
+    "--forecast-json",
+    "--forecast-sha256",
+    "--work-seconds"
+  ],
+  "forecast_schema": {
+    "owner": "agent-65fd71f2fada479eba99a2d312831a30",
+    "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "source_root": "/Users/m1/builds/otz-reader-menu-source-maya-v2-6302672b-44-01/source",
+    "source_head": "ff422fa661dfd8ff286501025b7f2ad2bd269a05",
+    "work_seconds": "Actual owner-approved finite integer, same as CLI",
+    "forecast": "Named scopes/margins: {ram_gib,new_gib,reference}; own must be explicitly positive",
+    "returns": "Actual accepted receipts/references; no automatic subtraction",
+    "owner_join": {
+      "reviewer": "agent-65fd71f2fada479eba99a2d312831a30",
+      "reviewed_at": "Actual timezone-bearing review time within60min",
+      "reference": "Actual current original owner/peer join reference"
+    }
+  },
+  "runtime_claims": {
+    "controller_executed": false,
+    "host_inspected": false,
+    "runner_imported_or_executed": false,
+    "app_build": false,
+    "native": false,
+    "physical": false,
+    "testflight": false
+  },
+  "current_blocker": "Root reports actual Mac2 Main87/CodexRun44 scope and no original Mac1 Run43 return/remaining forecast. No admission is inferred; owner coordination remains with root."
+}

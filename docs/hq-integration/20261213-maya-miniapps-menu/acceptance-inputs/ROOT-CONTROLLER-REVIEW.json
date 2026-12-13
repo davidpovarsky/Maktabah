@@ -1,0 +1,33 @@
+{
+  "status": "SOURCE_REVIEW_CLEAR_PREPARED_NOT_ENTERED",
+  "reviewer": "agent-65fd71f2fada479eba99a2d312831a30",
+  "reviewed_at": "2026-12-13T06:31:33.319Z",
+  "controller_sha256": "3d22ae630ef0c9bdf50ae1525b0b0946ed747e06a6d665e319bc9f7492a28311",
+  "readiness_sha256": "cf0272b695544f05fdb30a44d96068db07bcfb382c076b501e03196c3a6f7da2",
+  "source_snapshot_head": "ff422fa661dfd8ff286501025b7f2ad2bd269a05",
+  "upstream_source_commit": "2e73b673dddf78f9c400c0e364ed2a7876da6d63",
+  "checked": [
+    "Entire controller and readiness read by root",
+    "Original single runner contains baseline and candidate; BASE d7c unchanged",
+    "154 exact source inputs and genuine clean Git snapshot, original 7 baseline objects",
+    "Original Apple gate and compile600/binary30/cases150/Git90 preserved",
+    "Exact original oracle expects baseline42/2 and candidate44; these are not actual results",
+    "Source helper imports have PYTHONDONTWRITEBYTECODE=1",
+    "Own PG cleanup requires original PID/birth identity, records reparented observed descendants and refuses false resource return",
+    "All finalizer failures preserved; independent root closure required",
+    "No RAM/NEW/work envelope default or allocation exists"
+  ],
+  "required_before_entry": [
+    "Original current Mac2 owner/peer join including Codex Run44 and Main scope; actual original returns if deducted",
+    "Explicit finite own RAM/NEW/work envelope covering inputs, package builds, caches and evidence; provider timeout must leave original cleanup/source verification time",
+    "Separate source archive staging/materialization under the same verified original resource gate",
+    "Live memory pressure/disk/process state and original allocation references; no inference from silence or no compiler",
+    "For a different Mac, a separately source-reviewed host binding and new owner join are required; this controller is Mac2-only"
+  ],
+  "runtime_executed": false,
+  "app_build_pass": false,
+  "native_pass": false,
+  "physical_pass": false,
+  "testflight": false
+}
+
