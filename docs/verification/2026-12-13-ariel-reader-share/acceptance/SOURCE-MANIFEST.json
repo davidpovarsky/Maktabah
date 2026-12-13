@@ -1,0 +1,98 @@
+{
+  "scope": "original read witness and exact Share presentation control flow; explicit Reader/backend/corpus/UIKit boundary ports",
+  "app_typecheck": "NOT_RUN",
+  "native": "NOT_RUN",
+  "fixture_execution": "NOT_RUN",
+  "product_sha256": "d4f84aac861a3a8bf4a4eb68b37d04c99f96096a47a8a56a87656c7f4b3dc462",
+  "product_guard_only_extraction": true,
+  "copied_sources": [
+    {
+      "source": "reut-study-descriptor/acceptance/original/LibraryBackendModelFragments.swift",
+      "path": "acceptance/original/LibraryBackendModelFragments.swift",
+      "git_blob": "4140063b739634d21101e72fbeb2ec46b6ba1a16",
+      "sha256": "bd23750876aaeb099e8c427474fd114c3e5310655d1bed441755dc7439569a9c"
+    },
+    {
+      "source": "reut-study-descriptor/acceptance/original/OtzariaReaderSourceAnchor.swift",
+      "path": "acceptance/original/OtzariaReaderSourceAnchor.swift",
+      "git_blob": "0feb8a1c2f8fff6d74982364afb6fdb2db564b9b",
+      "sha256": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703"
+    },
+    {
+      "source": "reut-study-descriptor/Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift",
+      "path": "acceptance/original/OtzariaReaderStudySnapshot.swift",
+      "git_blob": "0c20821759f278944b278460174390c52a5c0fdd",
+      "sha256": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63"
+    },
+    {
+      "source": "reut-study-descriptor/capture-acceptance/original/BooksData.swift",
+      "path": "acceptance/original/BooksData.swift",
+      "git_blob": "18cf80a3bc21acd96f3d3c9053389c37ffd1c7ec",
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    {
+      "source": "reut-study-descriptor/capture-acceptance/original/ReaderContentLoadCoordinator.swift",
+      "path": "acceptance/original/ReaderContentLoadCoordinator.swift",
+      "git_blob": "f5a7f93103bfe70d82252bfeabd7c1944e41da12",
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108"
+    },
+    {
+      "source": "reut-study-descriptor/capture-acceptance/original/ReaderInitialContentRequest.swift",
+      "path": "acceptance/original/ReaderInitialContentRequest.swift",
+      "git_blob": "eb1b0339bd78e0d4115a9d211f758db13634c1fb",
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+    },
+    {
+      "source": "reut-study-descriptor/capture-acceptance/generated/OriginalRenderModels.swift",
+      "path": "acceptance/original/OriginalRenderModels.swift",
+      "git_blob": "d3e17a103122346b17071beb9f6dd794741c290a",
+      "sha256": "d6bda98af678c7a4b14fcf08602dcc56f38dcc5d7b552aba91f64588e452cb22"
+    },
+    {
+      "source": "reut-study-descriptor/capture-acceptance/generated/OriginalRenderPreparation.swift",
+      "path": "acceptance/original/OriginalRenderPreparation.swift",
+      "git_blob": "082d34e618b43da743b95cce5bc1090be2e4ca74",
+      "sha256": "8b9a2e80b63f4421f6eff6a259079fc43f7b0ce4ed83afbbc937d4d8b64be888"
+    },
+    {
+      "source": "reut-study-descriptor/capture-acceptance/generated/OriginalCaptureBody.swift",
+      "path": "acceptance/original/OriginalCaptureBody.swift",
+      "git_blob": "4c797cdfa8741badb9cf6f2030e98dad65a1f195",
+      "sha256": "a58056bbff66bad797350f2a1c2a4e3782eb3479c4fd375520b1d0258f97a80c"
+    },
+    {
+      "source": "shahar-reader-view-witness/original/Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift",
+      "path": "acceptance/original/NativeComponentSourceObservation.swift",
+      "git_blob": "4354143983cece43b4ab0b2f2c6b0f07d3ab5954",
+      "sha256": "24ff00ddfc80351456bda7270ecb7a5bb48e2029fa9991721e3aa1d8d3a35e3f"
+    },
+    {
+      "source": "shahar-reader-view-witness/original/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeComponentBinding.swift",
+      "path": "acceptance/original/MaktabahNativeComponentBinding.swift",
+      "git_blob": "a8ba6a13c9fa65ba1128909e3e7e2334420acf2e",
+      "sha256": "67b734f8c1a5e2a28b95a5ee7a23625f565a23eee06449b41cd7834f47c47eaf"
+    },
+    {
+      "source": "shahar-reader-view-witness/original/Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+      "path": "acceptance/original/AnnotationLocalEditorModels.swift",
+      "git_blob": "bdc9a85bd818725162361e13660dd1da99e3dfe2",
+      "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+    },
+    {
+      "source": "reut-reader-view-witness/original/Source/Features/Reader/ViewModel/Extensions/Reader+Citation.swift",
+      "path": "acceptance/original/Reader+Citation.swift",
+      "git_blob": "97c07e4a9bbef0dc174d488b0c1ef48dbeaa29fb",
+      "sha256": "6a296369db0a6d8d487f32df65cd2d7c9e69c591691a56c0cd1a682145373987"
+    }
+  ],
+  "generated_sha256": {
+    "BaselineShareConsumer.swift": "9423693291c16e01b247ce69c3dea746c1a38362dec220aa37eecf0946ae1442",
+    "CandidateShareConsumer.swift": "5493970fbd08fb3b16a46140d25b9face37a0d21cc81988076585c918fbdbe35",
+    "OriginalComponentObservation.swift": "54dc8ee2713245fa645132549f0104c19d3ce8df2f5bf05588f12d45882aed38",
+    "OriginalLifetime.swift": "0cfecc542809b994a5eacc8a436a2e8c1cb913837bb7f20bbefd62e21257165d",
+    "OriginalNativeObservation.swift": "7ce5e90757311cc8fa7b625f8fc4f84a8cf0beb4be37ef819efa80d10903497e",
+    "OriginalReaderSelectionSetters.swift": "45f31ee7e84b3d35101d856476e7c569de58ce3e8b344f7dfe429848e830e85e",
+    "OriginalViewModelState.swift": "39f04511303364156b127e1773cc0d1df89b66dcc59e51cbe2b55b9eba45b002",
+    "OriginalViewWitnessBody.swift": "f3584d68c69b5f00ae1f1ae90b881a780b5ab6689274ca12a82adea7ac3a04e7"
+  }
+}

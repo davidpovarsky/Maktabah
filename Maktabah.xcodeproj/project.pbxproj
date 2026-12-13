@@ -5412,6 +5412,7 @@
 		A13E202612130000000000E0 /* OtzariaReaderStudyCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */; };
 		A13E202612130000000000E1 /* OtzariaReaderStudyCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */; };
 		A13E202612130000000000E2 /* OtzariaReaderStudyCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */; };
+		A13E20261213000000000101 /* OtzariaReaderStudyViewWitness.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000100 /* OtzariaReaderStudyViewWitness.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -7972,6 +7973,7 @@
 		6973DAE441A7FD98FCB582FA /* OtzariaReaderSourceAnchor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaReaderSourceAnchor.swift; path = Source/Otzaria/Reading/OtzariaReaderSourceAnchor.swift; sourceTree = SOURCE_ROOT; };
 		A13E20261213000000000064 /* OtzariaReaderStudySnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaReaderStudySnapshot.swift; path = Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift; sourceTree = SOURCE_ROOT; };
 		A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaReaderStudyCapture.swift; path = Source/Otzaria/Reading/OtzariaReaderStudyCapture.swift; sourceTree = SOURCE_ROOT; };
+		A13E20261213000000000100 /* OtzariaReaderStudyViewWitness.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaReaderStudyViewWitness.swift; path = Source/Otzaria/Reading/OtzariaReaderStudyViewWitness.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -8435,6 +8437,7 @@
 				0A7A0000000000000000001F /* OtzariaLineAnchor.swift */,
 				6973DAE441A7FD98FCB582FA /* OtzariaReaderSourceAnchor.swift */,
 				A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */,
+				A13E20261213000000000100 /* OtzariaReaderStudyViewWitness.swift */,
 				A13E20261213000000000064 /* OtzariaReaderStudySnapshot.swift */,
 				0A7A00000000000000000020 /* OtzariaMaktabahBridge+LineAnchors.swift */,
 				0A7A00000000000000000021 /* OtzariaLineSourcesService.swift */,
@@ -12151,6 +12154,7 @@
 				F363824E2FA6C6150006636C /* SettingsView.swift in Sources */,
 				F305778E2FA463B1005732C6 /* ViewOptionsView.swift in Sources */,
 				F305778F2FA463B1005732C6 /* iOSIbarotTextView.swift in Sources */,
+				A13E20261213000000000101 /* OtzariaReaderStudyViewWitness.swift in Sources */,
 				F30577902FA463B1005732C6 /* iOSNavigationManager.swift in Sources */,
 				F36D684D2FC5C76D0028F298 /* HistoryViewModel.swift in Sources */,
 				F321E02D2FC7059100CB37DD /* CloudKitSyncable.swift in Sources */,

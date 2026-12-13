@@ -119,12 +119,19 @@ class iOSNavigationManager: BackendSwitchParticipant {
     var authorViewModel = NarratorViewModel()
     var annotationViewModel = AnnotationViewModel()
 
+    @ObservationIgnored let readerSelectionReadPublication = NativeComponentSourcePublication()
     var openTabs: [ReaderTab] = [] {
-        willSet { StudyWorkspaceNavigationAdapter.nativeMappingTabsWillChange(self, to: newValue) }
+        willSet {
+            readerSelectionReadPublication.invalidateRetainedSources()
+            StudyWorkspaceNavigationAdapter.nativeMappingTabsWillChange(self, to: newValue)
+        }
         didSet { StudyWorkspaceNavigationAdapter.nativeMappingDidChange(self) }
     }
     var activeTabId: UUID? {
-        willSet { StudyWorkspaceNavigationAdapter.nativeMappingSelectionWillChange(self, to: newValue) }
+        willSet {
+            readerSelectionReadPublication.invalidateRetainedSources()
+            StudyWorkspaceNavigationAdapter.nativeMappingSelectionWillChange(self, to: newValue)
+        }
         didSet { StudyWorkspaceNavigationAdapter.nativeMappingDidChange(self) }
     }
     var showingTabsList: Bool = false {

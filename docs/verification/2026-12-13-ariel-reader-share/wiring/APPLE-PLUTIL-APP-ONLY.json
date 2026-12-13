@@ -1,0 +1,38 @@
+{
+  "at": "2026-12-13T06:35:25.615107+00:00",
+  "kind": "Apple plutil parse and original wrapper membership only",
+  "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "uid": 501,
+  "bytes": 1065088,
+  "sha256": "e87b7067d2319a13b382ea3a68eb3b24110438883fc4ffbe4556d96334d6dc99",
+  "git_blob": "b13c346187bac731b1a36e07d774f877fa9fbd33",
+  "plutil_returncode": 0,
+  "file_ref": "A13E20261213000000000100",
+  "groups": [
+    "0A7AF0000000000000000000"
+  ],
+  "phases": [
+    {
+      "phase": "F30576E22FA46222005732C6",
+      "targets": [
+        "Maktabah-iOS"
+      ],
+      "old_build": "F305778F2FA463B1005732C6",
+      "new_build": "A13E20261213000000000101"
+    }
+  ],
+  "only_new_file_lines": true,
+  "new_duplicate_ids": false,
+  "preexisting_duplicate_ids": {
+    "240682637A5169A63619E577": 2,
+    "FB254BD29A50C530E907662A": 2,
+    "FDB5242B5960EB1507BD74A6": 2,
+    "3373C7B02164CDBB77BFFF48": 2,
+    "C2CCE35AFE445BF8BEF37C5F": 2
+  },
+  "project_or_product_file_writes": false,
+  "transport_qualification": "Sentinel temporary script transport is outside the project-file statement; candidate PBX was parsed only from stdin",
+  "target_qualification": "Original UIKit representable is excluded by !MAKTABAH_EXTENSION; new source belongs only to the actual iOS app consumer",
+  "app_build": "NOT_RUN",
+  "native": "NOT_RUN"
+}
