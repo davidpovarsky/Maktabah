@@ -1,0 +1,17 @@
+[
+  {
+    "name" : "16MiB_plus_one_valid_JSON\/managed",
+    "observedAllowed" : false,
+    "passed" : true
+  },
+  {
+    "name" : "16MiB_plus_one_valid_JSON\/manual",
+    "observedAllowed" : false,
+    "passed" : true
+  },
+  {
+    "name" : "managed and generic schema3",
+    "observedAllowed" : true,
+    "passed" : true
+  }
+]

@@ -1,0 +1,224 @@
+{
+  "Vendor/ZayitSearchPort/Swift/ZayitSearchDataValidator.swift": {
+    "bytes": 3982,
+    "sha256": "dd076f0781af895c6f0193b57d6ab90bc3a08eb103a64826693e999fb013224a",
+    "git_blob_sha1": "67e68f9445f59b6cec7142a0c712b0eb1eafccbf",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/README.md": {
+    "bytes": 4176,
+    "sha256": "daa56197251a83b260db2107a6e43b4e252a3d5a5db2037fa098bd1a9bbca5e5",
+    "git_blob_sha1": "d3d36b8bf7f58c2a7bcfb938f3a686fc7560aa94",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/RESULT.json": {
+    "bytes": 30910,
+    "sha256": "6ddb6db437c6a8480dd703e5558d091439696e2658c8ccff425e73c5eb886974",
+    "git_blob_sha1": "6daec851f9c6615b6c45bf93f084c34192da4a1d",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/ADMISSION.json": {
+    "bytes": 1058,
+    "sha256": "72d138cce7f60044b3c47ab8754027adfaf202e5ab411b03a23e0b9377c4a51f",
+    "git_blob_sha1": "d61831391ac317cf2504bc23d813d20fc9395994",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/INDEPENDENT-CLOSURE.json": {
+    "bytes": 3507,
+    "sha256": "69b8272070762c3fb971fa4032675ea84407103f2c64e5f80a2477df249bd4aa",
+    "git_blob_sha1": "9aa1050c6dfbc708fe486a219a89698c1535ca5b",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/ADMISSION-REVIEW-NOTE.json": {
+    "bytes": 1118,
+    "sha256": "31f25ebf0374acfb2f4d5bbab43947612083c33b139e7cfbcbb32bf67f6d18cf",
+    "git_blob_sha1": "ec447c40804cdf1635cecdcef31df95c2de8b443",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/ENTRY-REFUSAL-20261213T042227.json": {
+    "bytes": 1941,
+    "sha256": "5036a4cdc71457057c9986d7b2e0af97e1bc53698e28f511093ad77ded9efae3",
+    "git_blob_sha1": "ff76ec0c072ece73733a7fd6856a455bec4f6383",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/PRE-EDIT-COMPARISON.json": {
+    "bytes": 9046,
+    "sha256": "31b98fdb2834a8bd59a9c7bf2b0d5e77bf32248737ae0eb861e2466561ccc5a7",
+    "git_blob_sha1": "b75be55d4bdc439514c89882236f92c353c0c235",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/PRODUCT.patch": {
+    "bytes": 2320,
+    "sha256": "ee571ef740d09e72f24ca12a4ea9ebea0ef327ad907f045c3549ee19a8d54eb5",
+    "git_blob_sha1": "20e1c7fcf85c6a6491523f83cf779bbc9c773d77",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/INPUTS.json": {
+    "bytes": 1596,
+    "sha256": "5f36206bebc3e4e828b634496abf0e4dd5e0b2ec9ac233fd3a8274fd34fe1332",
+    "git_blob_sha1": "7b418daa4f33d241ac011b459aba3a84ce0f0f9f",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/run_mac_metadata.py": {
+    "bytes": 16445,
+    "sha256": "ad7792a4b8f6f7289793bcfdc8ff420918d03a17c8e88dc0c0ea7eb81b72177f",
+    "git_blob_sha1": "1c442052bc867aa335f315a454db1c365ee75d1f",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/ZayitSearchModels.swift": {
+    "bytes": 5361,
+    "sha256": "91c9d4893ab6a5292e604e222db597cf7876b2932887e5e543b55c1a9a8296d9",
+    "git_blob_sha1": "cc11b810fd26e7fdd4181bbd129beaea026dd7d6",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/baseline-ZayitSearchDataValidator.swift": {
+    "bytes": 2649,
+    "sha256": "2c0f9d7387d010ba150938cd7c129522c36fce64e7fa68e885edd8b78a075b1f",
+    "git_blob_sha1": "0e999afa7a676f4f292b73a0a38c6d18c4737591",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/candidate-ZayitSearchDataValidator.swift": {
+    "bytes": 3982,
+    "sha256": "dd076f0781af895c6f0193b57d6ab90bc3a08eb103a64826693e999fb013224a",
+    "git_blob_sha1": "67e68f9445f59b6cec7142a0c712b0eb1eafccbf",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/ZayitIndexVersionAdmission.swift": {
+    "bytes": 1684,
+    "sha256": "358a89ff217132d3e045cc3a5c5d3f6f5d8b1d8af4223c4ef9ca46d3bccf4e36",
+    "git_blob_sha1": "def9c11e513dd146ef7b0416b69583ed33d0ca77",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/OriginalManifestDeclaration.swift": {
+    "bytes": 1951,
+    "sha256": "620a03525350574c1ea1b2f0096b72932ef37a9c2f29ea3c6b78a209cfe848cd",
+    "git_blob_sha1": "6648c0bbebb02253ecf5575342087bd485919bd6",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/OriginalIndexMetadata.json": {
+    "bytes": 966,
+    "sha256": "b0b43774029efe6d6da70b6837b2a85f7d4bbc6c096b0fb472b0a35736665a53",
+    "git_blob_sha1": "53021d00d57ada57313d8470a4b517eb9458ce30",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/baseline-at-limit-run.stdout.log": {
+    "bytes": 49,
+    "sha256": "0a6a8486e298a0d6006672ccc49db70a0cb3ecfb99e80aa11582e841db69e1d3",
+    "git_blob_sha1": "87d30b011d7b7428fcb667645c3faac09c1b9174",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/baseline-compile.stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/baseline-over-limit-run.stdout.log": {
+    "bytes": 48,
+    "sha256": "0eaa68e7c5d468b8476a1ccfa06b9df1e74834eeda59a9b4d2ffddcf3b443f98",
+    "git_blob_sha1": "3b93a38658b43feba8e3d9a144fa762fa2340a06",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/candidate-at-limit-run.stdout.log": {
+    "bytes": 49,
+    "sha256": "0a6a8486e298a0d6006672ccc49db70a0cb3ecfb99e80aa11582e841db69e1d3",
+    "git_blob_sha1": "87d30b011d7b7428fcb667645c3faac09c1b9174",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/candidate-compile.stdout.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/candidate-over-limit-run.stdout.log": {
+    "bytes": 48,
+    "sha256": "0eaa68e7c5d468b8476a1ccfa06b9df1e74834eeda59a9b4d2ffddcf3b443f98",
+    "git_blob_sha1": "3b93a38658b43feba8e3d9a144fa762fa2340a06",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/baseline-at-limit-run.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/baseline-compile.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/baseline-over-limit-run.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/candidate-at-limit-run.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/candidate-compile.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/candidate-over-limit-run.stderr.log": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "git_blob_sha1": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/baseline-at-limit-CHECKS.json": {
+    "bytes": 2899,
+    "sha256": "56c1efef4cc03c9cbe56a40aab89dfcdf77b344107bea912c9472a17722b16f0",
+    "git_blob_sha1": "2d97b1d11b7aec223ae5d33d9adcdc44be56a304",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/baseline-over-limit-CHECKS.json": {
+    "bytes": 324,
+    "sha256": "67b546d8389e0238f39e570689fda7e624c09c173b9d1dc77d67a2c1f79d714e",
+    "git_blob_sha1": "205e245674374281efd9b739b859ba3cf0ba9d5e",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/candidate-at-limit-CHECKS.json": {
+    "bytes": 2899,
+    "sha256": "56c1efef4cc03c9cbe56a40aab89dfcdf77b344107bea912c9472a17722b16f0",
+    "git_blob_sha1": "2d97b1d11b7aec223ae5d33d9adcdc44be56a304",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/candidate-over-limit-CHECKS.json": {
+    "bytes": 326,
+    "sha256": "728b30e6fdf61d244692a17542abd571d127f079293e48998f64ebed0f85e572",
+    "git_blob_sha1": "aeac9c938dc2e4e18bc8351463330dab4c9cecf4",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/baseline-at-limit-VARIANTS.json": {
+    "bytes": 2296,
+    "sha256": "f2f5d16916e10a933e99ca9ed717800f4dcf9d422353c50fa99dc8e40bc00470",
+    "git_blob_sha1": "e34171cbe8c6b9a4e8555df8e258ea804e9ee104",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/baseline-over-limit-VARIANTS.json": {
+    "bytes": 184,
+    "sha256": "d6482a9012a25a98ef044a9e2ba3901953a13040fb1f76856c93eeb557445d84",
+    "git_blob_sha1": "4b398e7b5877ea3111fe09526a552b79fb827438",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/candidate-at-limit-VARIANTS.json": {
+    "bytes": 2296,
+    "sha256": "f2f5d16916e10a933e99ca9ed717800f4dcf9d422353c50fa99dc8e40bc00470",
+    "git_blob_sha1": "e34171cbe8c6b9a4e8555df8e258ea804e9ee104",
+    "git_mode": "100644"
+  },
+  "docs/hq-integration/20261213-zayit-metadata-bounds/raw/candidate-over-limit-VARIANTS.json": {
+    "bytes": 185,
+    "sha256": "7243c85594cfa86394128eb7ed96c9ea81f3c809f4f4fe293030093f7b74c328",
+    "git_blob_sha1": "3a737858ad3b5f1a4f47d2a110e56f95add6592f",
+    "git_mode": "100644"
+  }
+}

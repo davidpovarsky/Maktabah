@@ -1,0 +1,72 @@
+[
+  {
+    "name": "schema3",
+    "folder": "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/fixtures/schema3",
+    "expected": true
+  },
+  {
+    "name": "schema2",
+    "folder": "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/fixtures/schema2",
+    "expected": false
+  },
+  {
+    "name": "missing_metadata",
+    "folder": "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/fixtures/missing_metadata",
+    "expected": false
+  },
+  {
+    "name": "malformed_metadata",
+    "folder": "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/fixtures/malformed_metadata",
+    "expected": false
+  },
+  {
+    "name": "missing_schema",
+    "folder": "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/fixtures/missing_schema",
+    "expected": false
+  },
+  {
+    "name": "schema4",
+    "folder": "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/fixtures/schema4",
+    "expected": false
+  },
+  {
+    "name": "string_schema3",
+    "folder": "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/fixtures/string_schema3",
+    "expected": false
+  },
+  {
+    "name": "boolean_schema",
+    "folder": "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/fixtures/boolean_schema",
+    "expected": false
+  },
+  {
+    "name": "empty_metadata",
+    "folder": "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/fixtures/empty_metadata",
+    "expected": false
+  },
+  {
+    "name": "metadata_directory",
+    "folder": "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/fixtures/metadata_directory",
+    "expected": false
+  },
+  {
+    "name": "regular_file_alias",
+    "folder": "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/fixtures/regular_file_alias",
+    "expected": true
+  },
+  {
+    "name": "directory_alias",
+    "folder": "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/fixtures/directory_alias",
+    "expected": false
+  },
+  {
+    "name": "unreadable_metadata",
+    "folder": "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/fixtures/unreadable_metadata",
+    "expected": false
+  },
+  {
+    "name": "exact_16MiB_valid_JSON",
+    "folder": "/Users/m1/builds/otz-shahar-zayit-metadata-32d247ef-20261213/fixtures/exact_16MiB_valid_JSON",
+    "expected": true
+  }
+]

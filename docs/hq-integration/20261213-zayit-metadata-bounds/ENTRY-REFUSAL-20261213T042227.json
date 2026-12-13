@@ -1,0 +1,36 @@
+{
+  "utc": "2026-12-13T04:22:27.879069+00:00",
+  "uid": 501,
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "pressure": 1,
+  "memory_pressure": "The system has 17179869184 (1048576 pages with a page size of 16384).\n\nStats: \nPages free: 10143 \nPages purgeable: 4373 \nPages purged: 15221339 \n\nSwap I/O:\nSwapins: 386756 \nSwapouts: 572837 \n\nPage Q counts:\nPages active: 298018 \nPages inactive: 296610 \nPages speculative: 594 \nPages throttled: 0 \nPages wired down: 237444 \n\nCompressor Stats:\nPages used by compressor: 172239 \nPages decompressed: 178294138 \nPages compressed: 266106986 \n\nFile I/O:\nPageins: 611464013 \nPageouts: 517892 \n\nSystem-wide memory free percentage: 59%",
+  "memsize": 17179869184,
+  "free_percent": 59,
+  "available_memory_estimate": 10136122818,
+  "disk_free": 52224061440,
+  "required_ram": 10200547328,
+  "required_disk": 27031450419,
+  "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "root_exists": false,
+  "reut_closure_sha256": "b510b858a9db58cdcaa5ccf6156cec36ca85b5e90bb8c16427b55526a5fb3412",
+  "status": "REFUSED_BEFORE_STAGING_RAM_GATE",
+  "tool_command": [
+    "python3",
+    "/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_b8d186f18f2f42ceb144015ff2eb0421/script.py"
+  ],
+  "tool_returncode": 0,
+  "tool_duration": 0.18,
+  "tool_truncation": {
+    "response_truncated": true,
+    "original_bytes": 392152,
+    "delivered_bytes": 124706,
+    "continuation_available": false,
+    "execution_status": "completed"
+  },
+  "staging_files": 0,
+  "compile_runs": 0,
+  "test_runs": 0,
+  "process_review": "NOT_COMPLETE_OUTPUT_TRUNCATED; no compiler-absence claim",
+  "parent_gate_source": "Root 04:19 plus Asana1221443301352085; newer messages1221443459477354/1221443301640400 not implicitly adopted"
+}
