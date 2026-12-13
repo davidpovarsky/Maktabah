@@ -383,9 +383,36 @@ final class MaktabahSystemMenuSavedLocations {
 
     static func capture(_ kind: Kind, source: MaktabahSystemMenuSource) async -> MaktabahSystemMenuSavedLocations? {
         guard source.owner() != nil, source.isAvailable(destination: "native.library") else { return nil }
-        let publication = await QualifiedLocatorStore.shared.entriesWithObservation()
-        guard source.owner() != nil, !Task.isCancelled,
-              let qualified = publication.observation, qualified.isCurrent else { return nil }
+        let nativeDataPath = BackendCoordinator.shared.usesNativeMaktabahDataPath
+        let databaseGeneration = OtzariaMaktabahBridge.shared.generationSnapshot()
+        // A concurrent history write may retire the store read before the menu
+        // can publish it. Only that read may be repeated, once, on the same source.
+        var unpublished: MaktabahSystemMenuSavedLocations?
+        func canRead() -> Bool {
+            !Task.isCancelled && source.owner() != nil && source.isAvailable(destination: "native.library")
+                && BackendCoordinator.shared.usesNativeMaktabahDataPath == nativeDataPath
+                && (!nativeDataPath || (source.backend == .otzaria && OtzariaBackendActivation.isActive))
+                && (source.backend != .otzaria || OtzariaMaktabahBridge.shared.generationSnapshot() == databaseGeneration)
+                && (unpublished?.originalSourcesAreCurrent() ?? true)
+        }
+        for _ in 0..<2 {
+            guard canRead() else { return nil }
+            let publication = await QualifiedLocatorStore.shared.entriesWithObservation()
+            guard canRead() else { return nil }
+            guard let qualified = publication.observation, qualified.isCurrent else { continue }
+            guard let result = assemble(kind, source: source, publication: publication, qualified: qualified,
+                                        nativeDataPath: nativeDataPath, databaseGeneration: databaseGeneration),
+                  result.originalSourcesAreCurrent(), canRead() else { return nil }
+            if qualified.isCurrent { return result }
+            unpublished = result
+        }
+        return nil
+    }
+
+    private static func assemble(_ kind: Kind, source: MaktabahSystemMenuSource,
+                                 publication: QualifiedLocatorStore.PublishedEntries,
+                                 qualified: QualifiedLocatorStore.PublicationSource.Observation,
+                                 nativeDataPath: Bool, databaseGeneration: UInt64) -> MaktabahSystemMenuSavedLocations? {
         let records = publication.entries.filter {
             $0.locator.backend == source.backend && (kind == .bookmarks ? $0.isFavorite : $0.lastOpened != .distantPast)
         }
@@ -393,8 +420,6 @@ final class MaktabahSystemMenuSavedLocations {
         var items = records.map { Item(locator: $0.locator, title: $0.title, date: $0.lastOpened) }
         var identities = Set(items.map { $0.locator.persistenceKey })
         let model = HistoryViewModel.shared
-        let nativeDataPath = BackendCoordinator.shared.usesNativeMaktabahDataPath
-        let databaseGeneration = OtzariaMaktabahBridge.shared.generationSnapshot()
         var legacy: [Legacy] = []
         var native: MaktabahNativeComponentSourceObservation?
         if nativeDataPath {
@@ -445,12 +470,15 @@ final class MaktabahSystemMenuSavedLocations {
         let result = MaktabahSystemMenuSavedLocations(source: source, kind: kind, items: items,
             qualified: qualified, native: native, nativeDataPath: nativeDataPath,
             databaseGeneration: databaseGeneration, legacy: legacy)
-        return result.isCurrent() ? result : nil
+        return result
     }
 
     func isCurrent() -> Bool {
-        guard source.owner() != nil, qualified.isCurrent,
-              BackendCoordinator.shared.usesNativeMaktabahDataPath == nativeDataPath else { return false }
+        source.owner() != nil && qualified.isCurrent && originalSourcesAreCurrent()
+    }
+
+    private func originalSourcesAreCurrent() -> Bool {
+        guard BackendCoordinator.shared.usesNativeMaktabahDataPath == nativeDataPath else { return false }
         if source.backend == .otzaria,
            OtzariaMaktabahBridge.shared.generationSnapshot() != databaseGeneration { return false }
         do { try native?.validate() } catch { return false }
