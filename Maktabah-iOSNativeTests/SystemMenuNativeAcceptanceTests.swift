@@ -94,6 +94,14 @@ final class SystemMenuNativeAcceptanceTests: XCTestCase {
         let window = try XCTUnwrap(context.window)
         let scene = try XCTUnwrap(window.windowScene)
         if #available(iOS 17.0, *) {
+            // Reactivating the focused scene can retire an in-flight menu action.
+            // Require the same UIKit responder and original owner before returning.
+            if window.isKeyWindow, scene.activationState == .foregroundActive,
+               context.session?.foreground == true,
+               MaktabahSystemMenuRegistry.focused() === context,
+               context.source()?.owner(requireFocus: true) != nil {
+                return
+            }
             UIApplication.shared.activateSceneSession(for: UISceneSessionActivationRequest(session: scene.session),
                                                        errorHandler: nil)
         } else {
