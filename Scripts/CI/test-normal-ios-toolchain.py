@@ -234,10 +234,16 @@ class WorkflowContract(unittest.TestCase):
                                "xcrun --sdk iphonesimulator --show-sdk-version"]:
                     self.assertIn(actual, code)
 
-    def test_original_workflow_inputs_permissions_and_sdk_are_unchanged(self):
-        self.assertEqual({k: v for k, v in self.current.items() if k != "jobs"},
-                         {k: v for k, v in self.before.items() if k != "jobs"})
-        self.assertEqual(self.current["env"]["HANLIN_SDK_SHA"], "e00498e33f106cc43be0476ffa2e09329c8ca300")
+    def test_only_the_reviewed_sdk_pin_changed_outside_jobs(self):
+        previous = "e00498e33f106cc43be0476ffa2e09329c8ca300"
+        candidate = "c19a83151f2773fef376580184e78410afe1eaca"
+        self.assertEqual(self.before["env"]["HANLIN_SDK_SHA"], previous)
+        expected = {k: v for k, v in self.before.items() if k != "jobs"}
+        expected["env"] = dict(expected["env"], HANLIN_SDK_SHA=candidate)
+        self.assertEqual({k: v for k, v in self.current.items() if k != "jobs"}, expected)
+        pin = subprocess.check_output(["git", "rev-parse", (SOURCE_REF or "HEAD") + ":Vendor/HanlinSDK"],
+                                      cwd=ROOT, text=True).strip()
+        self.assertEqual(pin, candidate)
 
     def test_all_other_original_steps_conditions_and_timeouts_are_exact(self):
         self.assertEqual(set(self.current["jobs"]), set(self.before["jobs"]))
@@ -263,11 +269,12 @@ class Result(unittest.TextTestResult):
         self.passed.append(test.id())
 
 def main():
-    global SCRIPT_TEXT, WORKFLOW_TEXT
+    global SCRIPT_TEXT, WORKFLOW_TEXT, SOURCE_REF
     parser = argparse.ArgumentParser()
     parser.add_argument("--source-ref", help="Execute source from this immutable baseline; default exact working candidate")
     parser.add_argument("--report", required=True, type=Path)
     args = parser.parse_args()
+    SOURCE_REF = args.source_ref
     SCRIPT_TEXT = git_text(args.source_ref, SHELL) if args.source_ref else (ROOT / SHELL).read_text(encoding="utf-8")
     WORKFLOW_TEXT = git_text(args.source_ref, WORKFLOW) if args.source_ref else (ROOT / WORKFLOW).read_text(encoding="utf-8")
     suite = unittest.defaultTestLoader.loadTestsFromModule(sys.modules[__name__])
