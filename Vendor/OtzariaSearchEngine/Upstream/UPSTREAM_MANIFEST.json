@@ -5,10 +5,11 @@
     "b757825b76ccfd556ce8dc8c170011439942df6e",
     "5b053d7728b085024f7f3ef9923d267717e68716",
     "850d0b243a5b9b149b9d36f030651fbd21e1e52d",
-    "b2a4019e65d4ef4dba75212ea1c6a626b5001360"
+    "b2a4019e65d4ef4dba75212ea1c6a626b5001360",
+    "31d7b34401115dc0f0fae2c4eb446caccead82c3"
   ],
   "branch": "sqc/engine-maktabah-20261213-4af3",
-  "commit": "b2a4019e65d4ef4dba75212ea1c6a626b5001360",
+  "commit": "31d7b34401115dc0f0fae2c4eb446caccead82c3",
   "default_generation_order": 5,
   "engine_package_version": "7.6.1",
   "extension_contract": "exact-single-analyzed-token-occurrences-v1",
@@ -20,5 +21,5 @@
     "manifest": "RESOURCE_MANIFEST.json"
   },
   "semantic_sidecar_revision": "e8b1af65b1d688a3a98787e3634e21f3807c0b9d",
-  "synced_at": "2026-12-13T16:06:56Z"
+  "synced_at": "2026-12-13T16:16:19Z"
 }

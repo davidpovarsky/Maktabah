@@ -124,6 +124,22 @@ fn input() -> Value {
     json!({ "version": 1, "mode": "exact", "query": "משה", "timeoutMs": 5000 })
 }
 
+#[test]
+fn ffi_quote_free_expansion_counts_positions_across_native_spellings() {
+    let fixture = Fixture::new();
+    fixture.add(1, r#"רמב"ם רמב״ם רמבם"#, &["/book/1"]);
+    fixture.add(2, "רמב״ם", &["/book/2"]);
+    fixture.commit();
+    for (query, expected) in [("רמבם", 4), ("רמב״ם", 3)] {
+        let mut args = input();
+        args["query"] = json!(query);
+        let result = fixture.count(&Token::new(args));
+        assert_eq!(result["ok"], true, "{result}");
+        assert_eq!(result["value"]["occurrences"], expected, "{result}");
+        assert_eq!(result["value"]["matchingLiveDocuments"], 2, "{result}");
+    }
+}
+
 fn rejected(input: Value, code: &str) {
     let bytes = serde_json::to_vec(&input).unwrap();
     rejected_bytes(bytes.as_ptr(), bytes.len(), code);
