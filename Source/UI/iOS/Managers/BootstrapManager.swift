@@ -20,6 +20,56 @@ extension OtzariaSearchError: OtzariaStorageCapacityError {
 
 // MARK: - Bootstrap
 
+/// Only the initial Otzaria library reload belongs to the process. Each window
+/// keeps its own manager, presentation state, retries and download controls.
+@MainActor private enum OtzariaWindowStartup {
+    struct Library: Equatable {
+        let backendGeneration: UInt64
+        let databaseGeneration: UInt64
+        let profile: String
+        let selection: OtzariaDatabaseAccessController.SelectionObservation
+        let inode: UInt64
+        let size: UInt64
+        let modified: Date
+    }
+
+    static var prepared: Library?
+    private static var restoring: Task<Bool, Error>?
+
+    static func restore() async throws -> Bool {
+        // A concurrent restore otherwise sees the adapter's installation-in-progress
+        // fallback. Let each window verify its own selection after recovery.
+        while let previous = restoring { _ = await previous.result }
+        let task = Task { @MainActor in
+            defer { restoring = nil }
+            return try await OtzariaBootstrapAdapter.restoreForAppLaunch()
+        }
+        restoring = task
+        return try await task.value
+    }
+
+    static func current(_ coordinator: BackendCoordinator) -> Library? {
+        let bridge = OtzariaMaktabahBridge.shared
+        let access = OtzariaDatabaseAccessController.shared
+        let selection = access.selectionObservation()
+        let generation = bridge.generationSnapshot()
+        let profile = OtzariaDataProfileRegistry.activeProfileID
+        guard coordinator === BackendCoordinator.shared, !coordinator.isTransitioning,
+              coordinator.pendingBackendID == nil, coordinator.activeBackendID == .otzaria,
+              coordinator.committedBackendID == .otzaria, coordinator.usesNativeMaktabahDataPath,
+              let url = selection.url, url == bridge.databaseURL,
+              let attributes = try? FileManager.default.attributesOfItem(atPath: url.path),
+              let inode = attributes[.systemFileNumber] as? NSNumber,
+              let size = attributes[.size] as? NSNumber,
+              let modified = attributes[.modificationDate] as? Date,
+              selection == access.selectionObservation(), generation == bridge.generationSnapshot(),
+              profile == OtzariaDataProfileRegistry.activeProfileID else { return nil }
+        return Library(backendGeneration: coordinator.generation, databaseGeneration: generation,
+                       profile: profile, selection: selection, inode: inode.uint64Value,
+                       size: size.uint64Value, modified: modified)
+    }
+}
+
 @MainActor
 @Observable
 final class iOSBootstrapManager {
@@ -37,6 +87,7 @@ final class iOSBootstrapManager {
 
     private let downloader = CoreDatabaseDownloader()
     private var didPrepare = false
+    private var explicitReload = false
     private var managedDownloadTask: Task<Void, Never>?
     private var managedDownloadGeneration = UUID()
     private let backendCoordinator: BackendCoordinator
@@ -62,6 +113,8 @@ final class iOSBootstrapManager {
     func prepareIfNeeded() async {
         guard !didPrepare else { return }
         didPrepare = true
+        let allowReuse = !explicitReload
+        explicitReload = false
 
         #if DEBUG
         if ProcessInfo.processInfo.arguments.contains("-smokeBypassBootstrap") {
@@ -101,8 +154,9 @@ final class iOSBootstrapManager {
 
         let restored: Bool
         do {
-            restored = try await OtzariaBootstrapAdapter.restoreForAppLaunch()
+            restored = try await OtzariaWindowStartup.restore()
         } catch {
+            OtzariaWindowStartup.prepared = nil
             presentError(
                 title: String(localized: "bootstrap.error.savedDatabase.title"),
                 detail: String(localized: "bootstrap.error.savedDatabase.detail")
@@ -111,11 +165,15 @@ final class iOSBootstrapManager {
         }
 
         switch backendCoordinator.resolveStartup(hasValidOtzariaInstallation: restored) {
+        case .ready(.otzaria) where restored && allowReuse:
+            finishSetup(windowStartup: OtzariaWindowStartup.current(backendCoordinator))
         case .ready:
             finishSetup()
         case .chooseSource:
+            OtzariaWindowStartup.prepared = nil
             showSourceSelection()
         case .configureOtzaria:
+            OtzariaWindowStartup.prepared = nil
             showOtzariaConfiguration()
         }
     }
@@ -400,14 +458,22 @@ final class iOSBootstrapManager {
         coreDownloadState.phase = .error(detail)
     }
 
-    private func finishSetup() {
+    private func finishSetup(windowStartup: OtzariaWindowStartup.Library? = nil) {
         if isInitialDownload {
             WelcomeScreenManager.suppressForFreshInstall()
         }
-        if backendCoordinator.usesNativeMaktabahDataPath {
-            DatabaseManager.shared.reloadConnectionAndLibrary()
-        } else {
-            LibraryDataManager.shared.resetState()
+        // Reload posts libraryFolderChanged to every reader. A second scene
+        // opening the same prepared library is not a change of library.
+        if windowStartup == nil || windowStartup != OtzariaWindowStartup.prepared {
+            OtzariaWindowStartup.prepared = nil
+            if backendCoordinator.usesNativeMaktabahDataPath {
+                DatabaseManager.shared.reloadConnectionAndLibrary()
+            } else {
+                LibraryDataManager.shared.resetState()
+            }
+            if let windowStartup, OtzariaWindowStartup.current(backendCoordinator) == windowStartup {
+                OtzariaWindowStartup.prepared = windowStartup
+            }
         }
         isChecking = false
         requiresSefariaConfirmation = false
@@ -492,6 +558,7 @@ final class iOSBootstrapManager {
 
     func reloadLibrary(isCancellable: Bool = false) {
         self.isCancellable = isCancellable
+        explicitReload = true
         didPrepare = false
         isInitialDownload = false
         isReady = false
