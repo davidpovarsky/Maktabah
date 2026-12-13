@@ -1,0 +1,2157 @@
+{
+  "gate": "MEDIA_LOOPBACK_10",
+  "startedAt": "2026-12-12T23:40:02.559Z",
+  "status": "FAIL",
+  "scope": "Isolated normal-mode LiveKit 1.14.0, Chromium loopback, generated media. No physical device or public network acceptance.",
+  "versions": {
+    "livekitServer": "1.14.0",
+    "livekitClient": "2.25.0",
+    "playwright": "1.66.0",
+    "chromium": "160.0.8195.19"
+  },
+  "conditions": {
+    "participants": 10,
+    "video": {
+      "width": 160,
+      "height": 90,
+      "fps": 5,
+      "codec": "vp8",
+      "maxBitrate": 80000,
+      "simulcast": false
+    },
+    "audio": {
+      "source": "oscillator",
+      "sampleRate": 48000,
+      "maxBitrate": 16000
+    },
+    "TLS": "self-signed loopback certificate ignored in isolated browser contexts only",
+    "tokenAuthority": "Original producer owner-ticket CLI and single-use v2 invitation redemption",
+    "normalServerMode": true,
+    "cpuScope": "Owned LiveKit process; concurrent app test activity may also contribute",
+    "reconnectTrigger": "Official SDK internal testing hook full-reconnect; actual reconnect and media forwarding measured",
+    "roomModeration": "Real LiveKit RoomService RemoveParticipant and DeleteRoom through authenticated broker",
+    "existingJWTRevocation": "NOT ACCEPTED: LiveKit documents that self-hosted removal does not invalidate already-issued JWTs; this test verifies disconnection and denial of new broker grants only"
+  },
+  "backendSourceHashes": {
+    "broker.py": "999b9a09b5f56b21e1f6a89a9eb8eae520ca6df8adac68adc577f1677ecadff5",
+    "store.py": "5fbc1e52a0a522093c920c839f2c285b8fbb0f42c9e14a9ca268954d9dd46213",
+    "upstream_broker.py": "0fd5faa7b52791f1f00ec39a3ca5464c43a8b45012fef0b8632ebeb956c98f55"
+  },
+  "assertions": {
+    "originalOwnerAuthority": true,
+    "waitingGuestHasNoMediaToken": true
+  },
+  "participants": [
+    {
+      "index": 0,
+      "joinMs": 308,
+      "publishMs": 486,
+      "startCallMs": 505
+    },
+    {
+      "index": 1,
+      "joinMs": 264,
+      "publishMs": 521,
+      "startCallMs": 533
+    },
+    {
+      "index": 2,
+      "joinMs": 303,
+      "publishMs": 584,
+      "startCallMs": 603
+    },
+    {
+      "index": 3,
+      "joinMs": 326,
+      "publishMs": 820,
+      "startCallMs": 840
+    },
+    {
+      "index": 4,
+      "joinMs": 557,
+      "publishMs": 1550,
+      "startCallMs": 1604
+    },
+    {
+      "index": 5,
+      "joinMs": 10223,
+      "publishMs": 20227,
+      "startCallMs": 20526
+    },
+    {
+      "index": 6,
+      "joinMs": 2162,
+      "publishMs": 4392,
+      "startCallMs": 4502
+    },
+    {
+      "index": 7,
+      "joinMs": 1925,
+      "publishMs": 5355,
+      "startCallMs": 5507
+    },
+    {
+      "index": 8,
+      "joinMs": 1436,
+      "publishMs": 5274,
+      "startCallMs": 5394
+    },
+    {
+      "index": 9,
+      "joinMs": 2498,
+      "publishMs": 7068,
+      "startCallMs": 7160
+    }
+  ],
+  "measurements": {
+    "beforeLateJoinReady": true
+  },
+  "failures": [
+    "Decoded full-mesh audio/video deadline exceeded for 10 participants"
+  ],
+  "phase": "waiting-full-mesh",
+  "lastMediaState": [
+    {
+      "state": "connected",
+      "remoteParticipants": 9,
+      "localPublications": 2,
+      "tracks": [
+        {
+          "kind": "video",
+          "packets": 425,
+          "bytes": 166688,
+          "framesDecoded": 414,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 349
+        },
+        {
+          "kind": "audio",
+          "packets": 1871,
+          "bytes": 76615,
+          "framesDecoded": 0,
+          "samples": 1927680,
+          "energy": 0,
+          "decodedAmplitude": 0.05243080109357834,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 411,
+          "bytes": 156068,
+          "framesDecoded": 400,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 336
+        },
+        {
+          "kind": "audio",
+          "packets": 1802,
+          "bytes": 73878,
+          "framesDecoded": 0,
+          "samples": 1845600,
+          "energy": 0.0000039766641433207625,
+          "decodedAmplitude": 0.04818872734904289,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 403,
+          "bytes": 158090,
+          "framesDecoded": 394,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 342
+        },
+        {
+          "kind": "audio",
+          "packets": 1763,
+          "bytes": 72216,
+          "framesDecoded": 0,
+          "samples": 1784160,
+          "energy": 0.00001645026548593172,
+          "decodedAmplitude": 0.051177978515625,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 389,
+          "bytes": 152840,
+          "framesDecoded": 382,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 325
+        },
+        {
+          "kind": "audio",
+          "packets": 1638,
+          "bytes": 67156,
+          "framesDecoded": 0,
+          "samples": 1670880,
+          "energy": 0,
+          "decodedAmplitude": 0.05093539133667946,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 310,
+          "bytes": 118423,
+          "framesDecoded": 304,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 259
+        },
+        {
+          "kind": "audio",
+          "packets": 1337,
+          "bytes": 54857,
+          "framesDecoded": 0,
+          "samples": 1380000,
+          "energy": 0.00015447129800591142,
+          "decodedAmplitude": 0.05047761648893356,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 240,
+          "bytes": 94854,
+          "framesDecoded": 234,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 196
+        },
+        {
+          "kind": "audio",
+          "packets": 1025,
+          "bytes": 42085,
+          "framesDecoded": 0,
+          "samples": 1047840,
+          "energy": 0.00022283908329841115,
+          "decodedAmplitude": 0.054656982421875,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 207,
+          "bytes": 76985,
+          "framesDecoded": 201,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 174
+        },
+        {
+          "kind": "audio",
+          "packets": 781,
+          "bytes": 32061,
+          "framesDecoded": 0,
+          "samples": 792000,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 167,
+          "bytes": 68246,
+          "framesDecoded": 162,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 138
+        },
+        {
+          "kind": "audio",
+          "packets": 604,
+          "bytes": 24804,
+          "framesDecoded": 0,
+          "samples": 601920,
+          "energy": 0,
+          "decodedAmplitude": 0.047944579273462296,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 111,
+          "bytes": 41113,
+          "framesDecoded": 108,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 87
+        },
+        {
+          "kind": "audio",
+          "packets": 330,
+          "bytes": 13570,
+          "framesDecoded": 0,
+          "samples": 318240,
+          "energy": 0.0001964840913051028,
+          "decodedAmplitude": 0.0553605780005455,
+          "displayedFrames": 0
+        }
+      ],
+      "joinMs": 308,
+      "publishMs": 486,
+      "firstAudioMs": 60383,
+      "firstVideoMs": 1748,
+      "events": [
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 16,
+          "value": "connecting"
+        },
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 308,
+          "value": "connected"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "state": "connected",
+      "remoteParticipants": 9,
+      "localPublications": 2,
+      "tracks": [
+        {
+          "kind": "video",
+          "packets": 441,
+          "bytes": 166554,
+          "framesDecoded": 428,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 370
+        },
+        {
+          "kind": "audio",
+          "packets": 1923,
+          "bytes": 78883,
+          "framesDecoded": 0,
+          "samples": 1856640,
+          "energy": 0,
+          "decodedAmplitude": 0.048095703125,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 411,
+          "bytes": 156068,
+          "framesDecoded": 400,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 342
+        },
+        {
+          "kind": "audio",
+          "packets": 1814,
+          "bytes": 74331,
+          "framesDecoded": 0,
+          "samples": 1769760,
+          "energy": 0.00033497793858796844,
+          "decodedAmplitude": 0.051179539412260056,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 403,
+          "bytes": 158090,
+          "framesDecoded": 394,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 346
+        },
+        {
+          "kind": "audio",
+          "packets": 1765,
+          "bytes": 72296,
+          "framesDecoded": 0,
+          "samples": 1698720,
+          "energy": 0.000013612045036043442,
+          "decodedAmplitude": 0.051055908203125,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 386,
+          "bytes": 151530,
+          "framesDecoded": 379,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 325
+        },
+        {
+          "kind": "audio",
+          "packets": 1629,
+          "bytes": 66829,
+          "framesDecoded": 0,
+          "samples": 1573440,
+          "energy": 0.00010794499346534416,
+          "decodedAmplitude": 0.051118504256010056,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 308,
+          "bytes": 117105,
+          "framesDecoded": 303,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 255
+        },
+        {
+          "kind": "audio",
+          "packets": 1336,
+          "bytes": 54816,
+          "framesDecoded": 0,
+          "samples": 1306080,
+          "energy": 0.0001367801370902773,
+          "decodedAmplitude": 0.051911983639001846,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 240,
+          "bytes": 94854,
+          "framesDecoded": 235,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 205
+        },
+        {
+          "kind": "audio",
+          "packets": 1027,
+          "bytes": 42169,
+          "framesDecoded": 0,
+          "samples": 988800,
+          "energy": 0.0006922853355477227,
+          "decodedAmplitude": 0.050445556640625,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 207,
+          "bytes": 76985,
+          "framesDecoded": 202,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 178
+        },
+        {
+          "kind": "audio",
+          "packets": 784,
+          "bytes": 32184,
+          "framesDecoded": 0,
+          "samples": 755040,
+          "energy": 0.00020092629613803473,
+          "decodedAmplitude": 0.05462646484375,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 167,
+          "bytes": 68061,
+          "framesDecoded": 163,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 139
+        },
+        {
+          "kind": "audio",
+          "packets": 602,
+          "bytes": 24722,
+          "framesDecoded": 0,
+          "samples": 572160,
+          "energy": 0.0001704599159682107,
+          "decodedAmplitude": 0.0494384765625,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 109,
+          "bytes": 39930,
+          "framesDecoded": 107,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 88
+        },
+        {
+          "kind": "audio",
+          "packets": 333,
+          "bytes": 13693,
+          "framesDecoded": 0,
+          "samples": 312960,
+          "energy": 0,
+          "decodedAmplitude": 0.05014191195368767,
+          "displayedFrames": 0
+        }
+      ],
+      "joinMs": 264,
+      "publishMs": 521,
+      "firstAudioMs": 59636,
+      "firstVideoMs": 476,
+      "events": [
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 10,
+          "value": "connecting"
+        },
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 254,
+          "value": "connected"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "state": "connected",
+      "remoteParticipants": 9,
+      "localPublications": 2,
+      "tracks": [
+        {
+          "kind": "video",
+          "packets": 432,
+          "bytes": 162372,
+          "framesDecoded": 420,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 349
+        },
+        {
+          "kind": "audio",
+          "packets": 1845,
+          "bytes": 75645,
+          "framesDecoded": 0,
+          "samples": 1829760,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 420,
+          "bytes": 164536,
+          "framesDecoded": 409,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 344
+        },
+        {
+          "kind": "audio",
+          "packets": 1817,
+          "bytes": 74518,
+          "framesDecoded": 0,
+          "samples": 1830240,
+          "energy": 0,
+          "decodedAmplitude": 0.04846339300274849,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 403,
+          "bytes": 158090,
+          "framesDecoded": 394,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 317
+        },
+        {
+          "kind": "audio",
+          "packets": 1764,
+          "bytes": 72257,
+          "framesDecoded": 0,
+          "samples": 1745280,
+          "energy": 0.00003010831135156043,
+          "decodedAmplitude": 0.048431396484375,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 386,
+          "bytes": 151530,
+          "framesDecoded": 379,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 322
+        },
+        {
+          "kind": "audio",
+          "packets": 1631,
+          "bytes": 66911,
+          "framesDecoded": 0,
+          "samples": 1621440,
+          "energy": 0.00032029383858359544,
+          "decodedAmplitude": 0.05175939202308655,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 310,
+          "bytes": 118423,
+          "framesDecoded": 304,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 246
+        },
+        {
+          "kind": "audio",
+          "packets": 1334,
+          "bytes": 54734,
+          "framesDecoded": 0,
+          "samples": 1346400,
+          "energy": 0,
+          "decodedAmplitude": 0.05236976221203804,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 237,
+          "bytes": 93322,
+          "framesDecoded": 232,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 200
+        },
+        {
+          "kind": "audio",
+          "packets": 1020,
+          "bytes": 41860,
+          "framesDecoded": 0,
+          "samples": 1027200,
+          "energy": 0.0003176464857183786,
+          "decodedAmplitude": 0.049346923828125,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 207,
+          "bytes": 76898,
+          "framesDecoded": 202,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 168
+        },
+        {
+          "kind": "audio",
+          "packets": 789,
+          "bytes": 32389,
+          "framesDecoded": 0,
+          "samples": 796800,
+          "energy": 0,
+          "decodedAmplitude": 0.052003540098667145,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 165,
+          "bytes": 66657,
+          "framesDecoded": 160,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 130
+        },
+        {
+          "kind": "audio",
+          "packets": 599,
+          "bytes": 24599,
+          "framesDecoded": 0,
+          "samples": 600960,
+          "energy": 0,
+          "decodedAmplitude": 0.050262451171875,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 110,
+          "bytes": 40208,
+          "framesDecoded": 108,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 88
+        },
+        {
+          "kind": "audio",
+          "packets": 338,
+          "bytes": 13898,
+          "framesDecoded": 0,
+          "samples": 324000,
+          "energy": 0.00014956252796600623,
+          "decodedAmplitude": 0.05325479805469513,
+          "displayedFrames": 0
+        }
+      ],
+      "joinMs": 303,
+      "publishMs": 584,
+      "firstAudioMs": 58138,
+      "firstVideoMs": 507,
+      "events": [
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 13,
+          "value": "connecting"
+        },
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 273,
+          "value": "connected"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "state": "connected",
+      "remoteParticipants": 9,
+      "localPublications": 2,
+      "tracks": [
+        {
+          "kind": "video",
+          "packets": 425,
+          "bytes": 158525,
+          "framesDecoded": 414,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 336
+        },
+        {
+          "kind": "audio",
+          "packets": 1787,
+          "bytes": 73267,
+          "framesDecoded": 0,
+          "samples": 1643520,
+          "energy": 0,
+          "decodedAmplitude": 0.0506591796875,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "audio",
+          "packets": 1760,
+          "bytes": 72162,
+          "framesDecoded": 0,
+          "samples": 1643520,
+          "energy": 0,
+          "decodedAmplitude": 0.050018310546875,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 414,
+          "bytes": 161625,
+          "framesDecoded": 403,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 339
+        },
+        {
+          "kind": "video",
+          "packets": 408,
+          "bytes": 154584,
+          "framesDecoded": 397,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 345
+        },
+        {
+          "kind": "audio",
+          "packets": 1776,
+          "bytes": 72856,
+          "framesDecoded": 0,
+          "samples": 1645440,
+          "energy": 0,
+          "decodedAmplitude": 0.048036135733127594,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 388,
+          "bytes": 151854,
+          "framesDecoded": 379,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 319
+        },
+        {
+          "kind": "audio",
+          "packets": 1632,
+          "bytes": 66990,
+          "framesDecoded": 0,
+          "samples": 1498080,
+          "energy": 0,
+          "decodedAmplitude": 0.05175939202308655,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 308,
+          "bytes": 117105,
+          "framesDecoded": 303,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 247
+        },
+        {
+          "kind": "audio",
+          "packets": 1339,
+          "bytes": 54939,
+          "framesDecoded": 0,
+          "samples": 1246080,
+          "energy": 0.0003206447357803202,
+          "decodedAmplitude": 0.049531541764736176,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 237,
+          "bytes": 93322,
+          "framesDecoded": 232,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 206
+        },
+        {
+          "kind": "audio",
+          "packets": 1023,
+          "bytes": 41983,
+          "framesDecoded": 0,
+          "samples": 936960,
+          "energy": 0,
+          "decodedAmplitude": 0.048919677734375,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 207,
+          "bytes": 76985,
+          "framesDecoded": 202,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 175
+        },
+        {
+          "kind": "audio",
+          "packets": 791,
+          "bytes": 32471,
+          "framesDecoded": 0,
+          "samples": 725760,
+          "energy": 0,
+          "decodedAmplitude": 0.05249183624982834,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 167,
+          "bytes": 68061,
+          "framesDecoded": 163,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 129
+        },
+        {
+          "kind": "audio",
+          "packets": 601,
+          "bytes": 24681,
+          "framesDecoded": 0,
+          "samples": 545760,
+          "energy": 0,
+          "decodedAmplitude": 0.05166783556342125,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 111,
+          "bytes": 41113,
+          "framesDecoded": 108,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 85
+        },
+        {
+          "kind": "audio",
+          "packets": 331,
+          "bytes": 13611,
+          "framesDecoded": 0,
+          "samples": 289920,
+          "energy": 0,
+          "decodedAmplitude": 0.052888575941324234,
+          "displayedFrames": 0
+        }
+      ],
+      "joinMs": 326,
+      "publishMs": 820,
+      "firstAudioMs": 56974,
+      "firstVideoMs": 632,
+      "events": [
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 12,
+          "value": "connecting"
+        },
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 299,
+          "value": "connected"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "state": "connected",
+      "remoteParticipants": 9,
+      "localPublications": 2,
+      "tracks": [
+        {
+          "kind": "video",
+          "packets": 398,
+          "bytes": 150281,
+          "framesDecoded": 388,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 335
+        },
+        {
+          "kind": "audio",
+          "packets": 1681,
+          "bytes": 68961,
+          "framesDecoded": 0,
+          "samples": 1589760,
+          "energy": 0,
+          "decodedAmplitude": 0.05087435618042946,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 395,
+          "bytes": 155403,
+          "framesDecoded": 387,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 326
+        },
+        {
+          "kind": "audio",
+          "packets": 1696,
+          "bytes": 69556,
+          "framesDecoded": 0,
+          "samples": 1588320,
+          "energy": 0.00017485437829204052,
+          "decodedAmplitude": 0.04998932033777237,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 415,
+          "bytes": 154813,
+          "framesDecoded": 405,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 333
+        },
+        {
+          "kind": "audio",
+          "packets": 1694,
+          "bytes": 69454,
+          "framesDecoded": 0,
+          "samples": 1591200,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 404,
+          "bytes": 157124,
+          "framesDecoded": 394,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 325
+        },
+        {
+          "kind": "audio",
+          "packets": 1665,
+          "bytes": 68265,
+          "framesDecoded": 0,
+          "samples": 1591680,
+          "energy": 0,
+          "decodedAmplitude": 0.05096591264009476,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 308,
+          "bytes": 117105,
+          "framesDecoded": 303,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 251
+        },
+        {
+          "kind": "audio",
+          "packets": 1336,
+          "bytes": 54816,
+          "framesDecoded": 0,
+          "samples": 1273920,
+          "energy": 0.0001367801370902773,
+          "decodedAmplitude": 0.051942504942417145,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 237,
+          "bytes": 93322,
+          "framesDecoded": 232,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 197
+        },
+        {
+          "kind": "audio",
+          "packets": 1023,
+          "bytes": 41983,
+          "framesDecoded": 0,
+          "samples": 961440,
+          "energy": 0.00020120424769853523,
+          "decodedAmplitude": 0.053375244140625,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 208,
+          "bytes": 77116,
+          "framesDecoded": 202,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 166
+        },
+        {
+          "kind": "audio",
+          "packets": 802,
+          "bytes": 32832,
+          "framesDecoded": 0,
+          "samples": 751680,
+          "energy": 0,
+          "decodedAmplitude": 0.05294961482286453,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 167,
+          "bytes": 68061,
+          "framesDecoded": 163,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 132
+        },
+        {
+          "kind": "audio",
+          "packets": 599,
+          "bytes": 24599,
+          "framesDecoded": 0,
+          "samples": 555360,
+          "energy": 0.00024850529226877585,
+          "decodedAmplitude": 0.05056916922330856,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 110,
+          "bytes": 40208,
+          "framesDecoded": 108,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 87
+        },
+        {
+          "kind": "audio",
+          "packets": 333,
+          "bytes": 13693,
+          "framesDecoded": 0,
+          "samples": 299520,
+          "energy": 0,
+          "decodedAmplitude": 0.04815673828125,
+          "displayedFrames": 0
+        }
+      ],
+      "joinMs": 557,
+      "publishMs": 1550,
+      "firstAudioMs": 55582,
+      "firstVideoMs": 889,
+      "events": [
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 44,
+          "value": "connecting"
+        },
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 526,
+          "value": "connected"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "state": "connected",
+      "remoteParticipants": 9,
+      "localPublications": 2,
+      "tracks": [
+        {
+          "kind": "video",
+          "packets": 352,
+          "bytes": 131871,
+          "framesDecoded": 344,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 268
+        },
+        {
+          "kind": "audio",
+          "packets": 1479,
+          "bytes": 60639,
+          "framesDecoded": 0,
+          "samples": 1440960,
+          "energy": 0,
+          "decodedAmplitude": 0.049041748046875,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 315,
+          "bytes": 122867,
+          "framesDecoded": 304,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 260
+        },
+        {
+          "kind": "audio",
+          "packets": 1417,
+          "bytes": 58097,
+          "framesDecoded": 0,
+          "samples": 1427040,
+          "energy": 0,
+          "decodedAmplitude": 0.05157470703125,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 311,
+          "bytes": 120263,
+          "framesDecoded": 301,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 257
+        },
+        {
+          "kind": "audio",
+          "packets": 1432,
+          "bytes": 58712,
+          "framesDecoded": 0,
+          "samples": 1427040,
+          "energy": 0,
+          "decodedAmplitude": 0.04766845703125,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 313,
+          "bytes": 121581,
+          "framesDecoded": 305,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 255
+        },
+        {
+          "kind": "audio",
+          "packets": 1488,
+          "bytes": 61008,
+          "framesDecoded": 0,
+          "samples": 1442400,
+          "energy": 0,
+          "decodedAmplitude": 0.05242919921875,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 333,
+          "bytes": 129368,
+          "framesDecoded": 326,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 261
+        },
+        {
+          "kind": "audio",
+          "packets": 1487,
+          "bytes": 61007,
+          "framesDecoded": 0,
+          "samples": 1443360,
+          "energy": 0,
+          "decodedAmplitude": 0.04843287542462349,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 237,
+          "bytes": 93322,
+          "framesDecoded": 232,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 207
+        },
+        {
+          "kind": "audio",
+          "packets": 1029,
+          "bytes": 42240,
+          "framesDecoded": 0,
+          "samples": 1025760,
+          "energy": 0.00000537738428160445,
+          "decodedAmplitude": 0.0517578125,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 209,
+          "bytes": 77349,
+          "framesDecoded": 202,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 167
+        },
+        {
+          "kind": "audio",
+          "packets": 794,
+          "bytes": 32618,
+          "framesDecoded": 0,
+          "samples": 802080,
+          "energy": 0,
+          "decodedAmplitude": 0.05236976221203804,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 167,
+          "bytes": 68061,
+          "framesDecoded": 163,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 133
+        },
+        {
+          "kind": "audio",
+          "packets": 607,
+          "bytes": 24949,
+          "framesDecoded": 0,
+          "samples": 609120,
+          "energy": 0.00013805812004850934,
+          "decodedAmplitude": 0.05319376289844513,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 109,
+          "bytes": 39930,
+          "framesDecoded": 107,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 84
+        },
+        {
+          "kind": "audio",
+          "packets": 335,
+          "bytes": 13775,
+          "framesDecoded": 0,
+          "samples": 324960,
+          "energy": 0.0003288848264767816,
+          "decodedAmplitude": 0,
+          "displayedFrames": 0
+        }
+      ],
+      "joinMs": 10223,
+      "publishMs": 20227,
+      "firstAudioMs": 51004,
+      "firstVideoMs": 13589,
+      "events": [
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 39,
+          "value": "connecting"
+        },
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 9462,
+          "value": "connected"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "state": "connected",
+      "remoteParticipants": 9,
+      "localPublications": 2,
+      "tracks": [
+        {
+          "kind": "video",
+          "packets": 252,
+          "bytes": 93573,
+          "framesDecoded": 247,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 211
+        },
+        {
+          "kind": "audio",
+          "packets": 1114,
+          "bytes": 45674,
+          "framesDecoded": 0,
+          "samples": 1055520,
+          "energy": 0,
+          "decodedAmplitude": 0.050416577607393265,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 254,
+          "bytes": 97440,
+          "framesDecoded": 248,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 207
+        },
+        {
+          "kind": "audio",
+          "packets": 1131,
+          "bytes": 46371,
+          "framesDecoded": 0,
+          "samples": 1056480,
+          "energy": 0,
+          "decodedAmplitude": 0.05059814453125,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 249,
+          "bytes": 95977,
+          "framesDecoded": 242,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 209
+        },
+        {
+          "kind": "audio",
+          "packets": 1105,
+          "bytes": 45305,
+          "framesDecoded": 0,
+          "samples": 1056480,
+          "energy": 0,
+          "decodedAmplitude": 0.05139316990971565,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "audio",
+          "packets": 1086,
+          "bytes": 44526,
+          "framesDecoded": 0,
+          "samples": 1053120,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 237,
+          "bytes": 92121,
+          "framesDecoded": 230,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 207
+        },
+        {
+          "kind": "audio",
+          "packets": 1121,
+          "bytes": 45961,
+          "framesDecoded": 0,
+          "samples": 1053600,
+          "energy": 0,
+          "decodedAmplitude": 0.051910400390625,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 247,
+          "bytes": 95494,
+          "framesDecoded": 242,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 204
+        },
+        {
+          "kind": "video",
+          "packets": 244,
+          "bytes": 93346,
+          "framesDecoded": 239,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 201
+        },
+        {
+          "kind": "audio",
+          "packets": 1105,
+          "bytes": 45305,
+          "framesDecoded": 0,
+          "samples": 1053600,
+          "energy": 0,
+          "decodedAmplitude": 0.050416577607393265,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 210,
+          "bytes": 78317,
+          "framesDecoded": 205,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 166
+        },
+        {
+          "kind": "audio",
+          "packets": 801,
+          "bytes": 32791,
+          "framesDecoded": 0,
+          "samples": 763680,
+          "energy": 0.000004727737821916264,
+          "decodedAmplitude": 0.05294961482286453,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 165,
+          "bytes": 66657,
+          "framesDecoded": 160,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 136
+        },
+        {
+          "kind": "audio",
+          "packets": 606,
+          "bytes": 24908,
+          "framesDecoded": 0,
+          "samples": 567840,
+          "energy": 0.00038786967195472813,
+          "decodedAmplitude": 0.04947050288319588,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 106,
+          "bytes": 38010,
+          "framesDecoded": 102,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 85
+        },
+        {
+          "kind": "audio",
+          "packets": 331,
+          "bytes": 13611,
+          "framesDecoded": 0,
+          "samples": 298560,
+          "energy": 0.0003288848264767816,
+          "decodedAmplitude": 0.052398681640625,
+          "displayedFrames": 0
+        }
+      ],
+      "joinMs": 2162,
+      "publishMs": 4392,
+      "firstAudioMs": 20868,
+      "firstVideoMs": 2862,
+      "events": [
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 89,
+          "value": "connecting"
+        },
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 2041,
+          "value": "connected"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "state": "connected",
+      "remoteParticipants": 9,
+      "localPublications": 2,
+      "tracks": [
+        {
+          "kind": "video",
+          "packets": 214,
+          "bytes": 84430,
+          "framesDecoded": 210,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 180
+        },
+        {
+          "kind": "audio",
+          "packets": 928,
+          "bytes": 38088,
+          "framesDecoded": 0,
+          "samples": 891840,
+          "energy": 0,
+          "decodedAmplitude": 0.04876708984375,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 222,
+          "bytes": 83801,
+          "framesDecoded": 217,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 183
+        },
+        {
+          "kind": "audio",
+          "packets": 930,
+          "bytes": 38130,
+          "framesDecoded": 0,
+          "samples": 892320,
+          "energy": 0,
+          "decodedAmplitude": 0.04913330078125,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 210,
+          "bytes": 79579,
+          "framesDecoded": 202,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 179
+        },
+        {
+          "kind": "audio",
+          "packets": 873,
+          "bytes": 35793,
+          "framesDecoded": 0,
+          "samples": 876480,
+          "energy": 0,
+          "decodedAmplitude": 0.05157470703125,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 204,
+          "bytes": 79675,
+          "framesDecoded": 196,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 173
+        },
+        {
+          "kind": "audio",
+          "packets": 877,
+          "bytes": 35957,
+          "framesDecoded": 0,
+          "samples": 876480,
+          "energy": 0,
+          "decodedAmplitude": 0.04837183654308319,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 211,
+          "bytes": 83078,
+          "framesDecoded": 206,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 178
+        },
+        {
+          "kind": "audio",
+          "packets": 898,
+          "bytes": 36818,
+          "framesDecoded": 0,
+          "samples": 877440,
+          "energy": 0,
+          "decodedAmplitude": 0.052642822265625,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 209,
+          "bytes": 80642,
+          "framesDecoded": 204,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 180
+        },
+        {
+          "kind": "audio",
+          "packets": 888,
+          "bytes": 36408,
+          "framesDecoded": 0,
+          "samples": 877440,
+          "energy": 0,
+          "decodedAmplitude": 0.04913479834794998,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 221,
+          "bytes": 81721,
+          "framesDecoded": 218,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 187
+        },
+        {
+          "kind": "audio",
+          "packets": 917,
+          "bytes": 37597,
+          "framesDecoded": 0,
+          "samples": 893760,
+          "energy": 0,
+          "decodedAmplitude": 0.05301064997911453,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 164,
+          "bytes": 66370,
+          "framesDecoded": 160,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 138
+        },
+        {
+          "kind": "audio",
+          "packets": 593,
+          "bytes": 24353,
+          "framesDecoded": 0,
+          "samples": 580800,
+          "energy": 0.0001326707979484867,
+          "decodedAmplitude": 0.048738058656454086,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 111,
+          "bytes": 41113,
+          "framesDecoded": 108,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 91
+        },
+        {
+          "kind": "audio",
+          "packets": 346,
+          "bytes": 14129,
+          "framesDecoded": 0,
+          "samples": 344160,
+          "energy": 0,
+          "decodedAmplitude": 0.04858546704053879,
+          "displayedFrames": 0
+        }
+      ],
+      "joinMs": 1925,
+      "publishMs": 5355,
+      "firstAudioMs": 14767,
+      "firstVideoMs": 2384,
+      "events": [
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 172,
+          "value": "connecting"
+        },
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 1687,
+          "value": "connected"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "state": "connected",
+      "remoteParticipants": 9,
+      "localPublications": 2,
+      "tracks": [
+        {
+          "kind": "video",
+          "packets": 177,
+          "bytes": 63971,
+          "framesDecoded": 170,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 145
+        },
+        {
+          "kind": "audio",
+          "packets": 690,
+          "bytes": 28290,
+          "framesDecoded": 0,
+          "samples": 657120,
+          "energy": 0.00036788564118137116,
+          "decodedAmplitude": 0.050384521484375,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 173,
+          "bytes": 63161,
+          "framesDecoded": 167,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 141
+        },
+        {
+          "kind": "audio",
+          "packets": 674,
+          "bytes": 27634,
+          "framesDecoded": 0,
+          "samples": 658560,
+          "energy": 0.0003919578035871107,
+          "decodedAmplitude": 0.050386060029268265,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 167,
+          "bytes": 61917,
+          "framesDecoded": 161,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 144
+        },
+        {
+          "kind": "audio",
+          "packets": 679,
+          "bytes": 27839,
+          "framesDecoded": 0,
+          "samples": 658080,
+          "energy": 0.0004313804120899235,
+          "decodedAmplitude": 0.05056916922330856,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 177,
+          "bytes": 66828,
+          "framesDecoded": 174,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 150
+        },
+        {
+          "kind": "audio",
+          "packets": 688,
+          "bytes": 28248,
+          "framesDecoded": 0,
+          "samples": 659040,
+          "energy": 0.0004686206961584487,
+          "decodedAmplitude": 0.05294961482286453,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "audio",
+          "packets": 719,
+          "bytes": 29479,
+          "framesDecoded": 0,
+          "samples": 670080,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 179,
+          "bytes": 67966,
+          "framesDecoded": 177,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 146
+        },
+        {
+          "kind": "video",
+          "packets": 175,
+          "bytes": 64585,
+          "framesDecoded": 173,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 146
+        },
+        {
+          "kind": "audio",
+          "packets": 714,
+          "bytes": 29274,
+          "framesDecoded": 0,
+          "samples": 671040,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 179,
+          "bytes": 63273,
+          "framesDecoded": 177,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 146
+        },
+        {
+          "kind": "audio",
+          "packets": 706,
+          "bytes": 28946,
+          "framesDecoded": 0,
+          "samples": 672000,
+          "energy": 0,
+          "decodedAmplitude": 0.05261391028761864,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 172,
+          "bytes": 66594,
+          "framesDecoded": 169,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 146
+        },
+        {
+          "kind": "audio",
+          "packets": 692,
+          "bytes": 28372,
+          "framesDecoded": 0,
+          "samples": 660480,
+          "energy": 0.00024617410546168804,
+          "decodedAmplitude": 0.05160680040717125,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 109,
+          "bytes": 39930,
+          "framesDecoded": 107,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 90
+        },
+        {
+          "kind": "audio",
+          "packets": 343,
+          "bytes": 14010,
+          "framesDecoded": 0,
+          "samples": 324480,
+          "energy": 0,
+          "decodedAmplitude": 0.04949951171875,
+          "displayedFrames": 0
+        }
+      ],
+      "joinMs": 1436,
+      "publishMs": 5274,
+      "firstAudioMs": 5528,
+      "firstVideoMs": 1833,
+      "events": [
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 90,
+          "value": "connecting"
+        },
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 1319,
+          "value": "connected"
+        }
+      ],
+      "errors": []
+    },
+    {
+      "state": "connected",
+      "remoteParticipants": 9,
+      "localPublications": 2,
+      "tracks": [
+        {
+          "kind": "video",
+          "packets": 122,
+          "bytes": 46337,
+          "framesDecoded": 121,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 99
+        },
+        {
+          "kind": "audio",
+          "packets": 438,
+          "bytes": 17958,
+          "framesDecoded": 0,
+          "samples": 417600,
+          "energy": 0,
+          "decodedAmplitude": 0.05014191195368767,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 120,
+          "bytes": 45132,
+          "framesDecoded": 118,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 103
+        },
+        {
+          "kind": "audio",
+          "packets": 436,
+          "bytes": 17876,
+          "framesDecoded": 0,
+          "samples": 419040,
+          "energy": 0,
+          "decodedAmplitude": 0.05175939202308655,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 123,
+          "bytes": 40678,
+          "framesDecoded": 122,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 99
+        },
+        {
+          "kind": "audio",
+          "packets": 433,
+          "bytes": 17753,
+          "framesDecoded": 0,
+          "samples": 420000,
+          "energy": 0,
+          "decodedAmplitude": 0.051210060715675354,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 113,
+          "bytes": 43915,
+          "framesDecoded": 110,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 93
+        },
+        {
+          "kind": "audio",
+          "packets": 424,
+          "bytes": 17384,
+          "framesDecoded": 0,
+          "samples": 412800,
+          "energy": 0,
+          "decodedAmplitude": 0.0489501953125,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 118,
+          "bytes": 41505,
+          "framesDecoded": 116,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 97
+        },
+        {
+          "kind": "audio",
+          "packets": 425,
+          "bytes": 17425,
+          "framesDecoded": 0,
+          "samples": 414240,
+          "energy": 0,
+          "decodedAmplitude": 0.050445556640625,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 117,
+          "bytes": 39587,
+          "framesDecoded": 114,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 93
+        },
+        {
+          "kind": "audio",
+          "packets": 411,
+          "bytes": 16851,
+          "framesDecoded": 0,
+          "samples": 415200,
+          "energy": 0,
+          "decodedAmplitude": 0.05307168886065483,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 115,
+          "bytes": 39815,
+          "framesDecoded": 112,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 91
+        },
+        {
+          "kind": "audio",
+          "packets": 419,
+          "bytes": 17179,
+          "framesDecoded": 0,
+          "samples": 416160,
+          "energy": 0,
+          "decodedAmplitude": 0.04855494946241379,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 122,
+          "bytes": 44131,
+          "framesDecoded": 119,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 96
+        },
+        {
+          "kind": "audio",
+          "packets": 422,
+          "bytes": 17302,
+          "framesDecoded": 0,
+          "samples": 416640,
+          "energy": 0,
+          "decodedAmplitude": 0.05294961482286453,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "audio",
+          "packets": 427,
+          "bytes": 17507,
+          "framesDecoded": 0,
+          "samples": 416640,
+          "energy": 0,
+          "decodedAmplitude": 0.050323486328125,
+          "displayedFrames": 0
+        },
+        {
+          "kind": "video",
+          "packets": 120,
+          "bytes": 47135,
+          "framesDecoded": 117,
+          "samples": 0,
+          "energy": 0,
+          "decodedAmplitude": 0,
+          "displayedFrames": 97
+        }
+      ],
+      "joinMs": 2498,
+      "publishMs": 7068,
+      "firstAudioMs": 7307,
+      "firstVideoMs": 3363,
+      "events": [
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 190,
+          "value": "connecting"
+        },
+        {
+          "type": "ConnectionStateChanged",
+          "atMs": 2361,
+          "value": "connected"
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "cleanupRoomEnded": true,
+  "finishedAt": "2026-12-12T23:41:39.620Z"
+}

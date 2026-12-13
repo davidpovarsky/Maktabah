@@ -1,0 +1,59 @@
+{
+  "status": "NOT_RUN",
+  "approvedOwner": null,
+  "source": {
+    "repository": "davidpovarsky/Maktabah",
+    "commit": null,
+    "tree": null,
+    "packageSHA256": null,
+    "brokerSHA256": null,
+    "storeSHA256": null,
+    "upstreamPin": "489508e43b4a8fb6bce1137b48cd029e20d940b8"
+  },
+  "runtime": {
+    "node": null,
+    "pnpm": null,
+    "next": "15.5.29",
+    "livekitServer": null,
+    "livekitClient": "2.25.0",
+    "pdfjs": "6.5.438"
+  },
+  "gates": {
+    "exactOriginBrowserRedemption": "NOT_RUN",
+    "standaloneStaticAssets": "NOT_RUN",
+    "pdfWorkerHTTPHash": "NOT_RUN",
+    "readerWithRealSharedPDF": "NOT_RUN",
+    "canonicalIdentity": "OPEN",
+    "durableRTCRevocation": "OPEN",
+    "publicJoin": "NOT_RUN",
+    "nativeWebContentSharing": "NOT_RUN",
+    "physicalDevices": "NOT_RUN",
+    "backupRestore": "NOT_RUN",
+    "rollback": "NOT_RUN"
+  },
+  "measurements": {
+    "windowSeconds": null,
+    "concurrentWork": null,
+    "joinMs": null,
+    "firstAudioMs": null,
+    "firstVideoMs": null,
+    "cpuPercent": null,
+    "rssKiB": null,
+    "networkBytes": null,
+    "battery": null,
+    "cost": null
+  },
+  "evidencePaths": [],
+  "backup": {
+    "manifestSHA256": null,
+    "restoreReceipt": null
+  },
+  "rollback": {
+    "previousPackageSHA256": null,
+    "result": null
+  },
+  "notes": [
+    "Populate only measured and reviewed values.",
+    "An example file does not satisfy a release gate."
+  ]
+}

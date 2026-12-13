@@ -1,0 +1,364 @@
+#!/usr/bin/env python3
+"""Private-staging HTTP adapter for the pristine iTorah invitation broker.
+
+Production startup intentionally fails until the canonical identity handoff is
+implemented and accepted. No user accounts or scheduler are created here.
+"""
+from __future__ import annotations
+import argparse
+import base64
+import collections
+import hashlib
+import hmac
+import json
+import os
+import pathlib
+import re
+import threading
+import time
+import urllib.error
+import urllib.request
+from http.server import HTTPServer
+from socketserver import ThreadingMixIn
+from urllib.parse import parse_qs, quote, unquote, urlsplit
+try:
+    from . import upstream_broker as authority
+    from .store import APIError, Store, compact, exact_keys, reject
+except ImportError:
+    import upstream_broker as authority
+    from store import APIError, Store, compact, exact_keys, reject
+
+class LiveKitModerator:
+    """Server-to-server adapter: target comes only from protected configuration."""
+    def __init__(self, settings):
+        self.settings=settings
+        self.base=settings.get("adminURL","").rstrip("/")
+        u=urlsplit(self.base)
+        reject(bool(u.hostname) and not u.username and not u.password and not u.query
+               and not u.fragment and not u.path,503,"invalid_admin_configuration")
+        reject(u.scheme=="https" or (u.scheme=="http" and u.hostname in {"127.0.0.1","::1","localhost"}
+               and settings.get("allowLocalhost") is True),503,"invalid_admin_configuration")
+
+    def __call__(self, action, room, identity):
+        method={"remove":"RemoveParticipant","end":"DeleteRoom"}.get(action)
+        reject(method is not None)
+        t=int(time.time())
+        # Official RoomService contract: DeleteRoom needs roomCreate, while
+        # RemoveParticipant needs roomAdmin scoped to this room. Service grants
+        # never leave this adapter and are not participant join permissions.
+        grant={"roomCreate":True} if action=="end" else {"roomAdmin":True,"room":room}
+        claims={"iss":self.settings["key"],"sub":"itorah-meetings-broker","nbf":t-5,"exp":t+30,
+                "video":grant}
+        head=authority.b64(b'{"alg":"HS256","typ":"JWT"}')
+        encoded=authority.b64(compact(claims).encode())
+        unsigned=head+"."+encoded
+        token=unsigned+"."+authority.b64(hmac.new(self.settings["secret"].encode(),unsigned.encode(),hashlib.sha256).digest())
+        data={"room":room}
+        if identity is not None:data["identity"]=identity
+        req=urllib.request.Request(self.base+"/twirp/livekit.RoomService/"+method,
+                data=compact(data).encode(),headers={"Authorization":"Bearer "+token,"Content-Type":"application/json"},
+                method="POST")
+        class NoRedirect(urllib.request.HTTPRedirectHandler):
+            def redirect_request(self,*args,**kwargs):return None
+        try:
+            with urllib.request.build_opener(NoRedirect).open(req,timeout=5) as response:
+                reject(response.status==200,503,"media_moderation_failed")
+                reject(len(response.read(65537))<=65536,503,"media_moderation_failed")
+        except (urllib.error.URLError,TimeoutError,OSError):
+            raise APIError(503,"media_moderation_failed") from None
+
+class Server(ThreadingMixIn,authority.Server):
+    daemon_threads=True
+    block_on_close=True
+    allow_reuse_address=True
+    def __init__(self,addr,settings,dbpath,storage_path,clock=None,moderator=None):
+        self.settings=settings
+        self.dbpath=dbpath
+        self.origins=set(settings.get("origins",[]))
+        reject(len(self.origins)<=8,503,"invalid_origins")
+        for origin in self.origins:
+            u=urlsplit(origin)
+            reject(bool(u.hostname) and not u.username and not u.password and not u.query and not u.fragment
+                   and not u.path,503,"invalid_origin")
+            reject(u.scheme=="https" or (u.scheme=="http" and u.hostname in {"localhost","127.0.0.1","::1"}
+                   and settings.get("allowLocalhost") is True),503,"invalid_origin")
+        self.path_prefix=settings.get("pathPrefix","")
+        reject(self.path_prefix in {"","/meetings"},503,"invalid_path_prefix")
+        self.rate_lock=threading.Lock()
+        self.rate_buckets={}
+        self.cleanup_lock=threading.Lock()
+        self.last_cleanup=0.0
+        self.slots=threading.BoundedSemaphore(32)
+        if moderator is None and settings.get("adminURL"):
+            moderator=LiveKitModerator(settings)
+        self.store=Store(dbpath,storage_path,settings,clock=clock,moderator=moderator)
+        HTTPServer.__init__(self,addr,Handler)
+
+    def process_request(self,request,client_address):
+        if not self.slots.acquire(blocking=False):
+            request.close()
+            return
+        try:super().process_request(request,client_address)
+        except BaseException:
+            self.slots.release()
+            raise
+
+    def process_request_thread(self,request,client_address):
+        try:super().process_request_thread(request,client_address)
+        finally:self.slots.release()
+
+    def rate_limit(self,key,limit):
+        now=time.monotonic()
+        with self.rate_lock:
+            if key not in self.rate_buckets and len(self.rate_buckets)>=4096:
+                self.rate_buckets={k:v for k,v in self.rate_buckets.items() if v and v[-1]>=now-60}
+                reject(len(self.rate_buckets)<4096,429,"try_later")
+            bucket=self.rate_buckets.setdefault(key,collections.deque())
+            while bucket and bucket[0]<now-60:bucket.popleft()
+            reject(len(bucket)<limit,429,"try_later")
+            bucket.append(now)
+
+    def cleanup_if_due(self):
+        if time.monotonic()-self.last_cleanup<60:return
+        if not self.cleanup_lock.acquire(blocking=False):return
+        try:
+            if time.monotonic()-self.last_cleanup>=60:
+                self.store.cleanup()
+                self.last_cleanup=time.monotonic()
+        finally:self.cleanup_lock.release()
+
+class Handler(authority.Handler):
+    server_version="iTorahMeetings"
+    sys_version=""
+    def log_message(self,*args):
+        # Paths, authorization codes, private message bodies and tokens are never logged.
+        pass
+
+    def _origin(self):
+        values=self.headers.get_all("Origin",[])
+        reject(len(values)<=1,400,"invalid_origin")
+        origin=values[0] if values else None
+        reject(origin is None or origin in self.server.origins,403,"origin_forbidden")
+        return origin
+
+    def _security_headers(self):
+        self.send_header("Cache-Control","no-store")
+        self.send_header("X-Content-Type-Options","nosniff")
+        self.send_header("Referrer-Policy","no-referrer")
+        self.send_header("Vary","Origin")
+        origin=self.headers.get("Origin")
+        if origin in self.server.origins:
+            self.send_header("Access-Control-Allow-Origin",origin)
+            self.send_header("Access-Control-Expose-Headers","X-Content-SHA256,Content-Range,Accept-Ranges")
+
+    def reply(self,status,payload):
+        body=compact(payload).encode()
+        self.send_response(status)
+        self.send_header("Content-Type","application/json; charset=utf-8")
+        self._security_headers()
+        self.send_header("Content-Length",str(len(body)))
+        self.end_headers()
+        if self.command!="HEAD":self.wfile.write(body)
+
+    def _token(self):
+        values=self.headers.get_all("Authorization",[])
+        reject(len(values)==1 and values[0].startswith("Bearer "),401,"session_required")
+        return values[0][7:]
+
+    def _body(self,maximum=512*1024):
+        reject(not self.headers.get("Transfer-Encoding"),400,"invalid_request")
+        reject(self.headers.get_content_type()=="application/json",415,"json_required")
+        lengths=self.headers.get_all("Content-Length",[])
+        reject(len(lengths)==1 and lengths[0].isdigit(),400,"invalid_length")
+        length=int(lengths[0]);reject(0<length<=maximum,413,"body_too_large")
+        raw=self.rfile.read(length);reject(len(raw)==length,400,"incomplete_body")
+        def unique(pairs):
+            result={}
+            for key,value in pairs:
+                reject(key not in result,400,"duplicate_field")
+                result[key]=value
+            return result
+        def constant(value):raise APIError(400,"invalid_number")
+        value=json.loads(raw,object_pairs_hook=unique,parse_constant=constant)
+        reject(isinstance(value,dict))
+        return value
+
+    def _route(self):
+        self._origin()
+        parsed=urlsplit(self.path)
+        reject(len(self.path)<=4096 and not parsed.scheme and not parsed.netloc,400,"invalid_path")
+        path=unquote(parsed.path)
+        reject("%" not in path and "//" not in path and not any(p in {".",".."} for p in path.split("/")),
+               400,"invalid_path")
+        prefix=self.server.path_prefix
+        if prefix:
+            reject(path.startswith(prefix+"/"),404,"not_found")
+            path=path[len(prefix):]
+        query=parse_qs(parsed.query,keep_blank_values=True,strict_parsing=True)
+        reject(all(len(v)==1 for v in query.values()))
+        self.server.cleanup_if_due()
+        method="GET" if self.command=="HEAD" else self.command
+        if path=="/healthz" and method=="GET":
+            return {"status":"ok","mode":"private-staging","apiVersion":2,
+                    "recordingEnabled":False,"canonicalIssuerAccepted":False}
+        if path in {"/v1/rooms","/v1/join","/v2/redeem"} and method=="POST":
+            reject(not query)
+            self.server.rate_limit("redeem:"+self.client_address[0],40)
+            body=self._body(1024 if path.startswith("/v1/") else 2048)
+            if path.startswith("/v1/"):
+                exact_keys(body,{"code"})
+                return self.server.store.redeem(body["code"],"host" if path=="/v1/rooms" else "guest",legacy=True)
+            exact_keys(body,{"code","role","displayName"},{"title","admission"})
+            return self.server.store.redeem(body["code"],body["role"],body["displayName"],
+                       body.get("title","בית המדרש"),body.get("admission","hostApproval"))
+        token=self._token()
+        self.server.rate_limit("session:"+hashlib.sha256(token.encode()).hexdigest(),360)
+        store=self.server.store
+        if path=="/v2/session" and method=="GET":
+            reject(not query);return store.session(token)
+        if path=="/v2/media-token" and method=="POST":
+            exact_keys(self._body(),set());return store.media_token(token)
+        parts=path.strip("/").split("/")
+        reject(len(parts)>=4 and parts[:2]==["v2","rooms"],404,"not_found")
+        room,resource=parts[2],parts[3]
+        tail=parts[4:]
+        body=self._body(17408 if resource=="study" else 512*1024) if method in {"POST","PATCH"} else {}
+        if resource=="state" and not tail and method=="GET":return store.state(token,room)
+        if resource=="members":
+            if not tail and method=="GET":return store.members(token,room)
+            if len(tail)==2 and method=="POST":
+                if tail[1]!="role":exact_keys(body,set())
+                return store.member_action(token,room,tail[0],tail[1],body)
+        if resource=="presenter" and not tail and method=="POST":
+            exact_keys(body,{"identity","expectedEpoch"})
+            return store.presenter(token,room,body["identity"],body["expectedEpoch"])
+        if resource=="invites" and not tail and method=="POST":
+            exact_keys(body,set(),{"expiresIn"})
+            return store.invite(token,room,body.get("expiresIn",900))
+        if resource=="end" and not tail and method=="POST":
+            exact_keys(body,set());return store.end_room(token,room)
+        if resource=="leave" and not tail and method=="POST":
+            exact_keys(body,set());return store.leave(token,room)
+        if resource=="chat":
+            if not tail and method=="GET":
+                reject(set(query)<={"before","limit","query","afterRevision"})
+                q=lambda k,d=None:query.get(k,[d])[0]
+                return store.chat(token,room,int(q("before")) if q("before") else None,
+                    int(q("limit",50)),q("query"),int(q("afterRevision")) if q("afterRevision") else None)
+            if not tail and method=="POST":return store.send_message(token,room,body)
+            if tail==["read"] and method=="POST":
+                exact_keys(body,{"messageID"});return store.read_receipt(token,room,body["messageID"])
+            if len(tail)==2 and method=="POST":
+                if tail[1]=="delete":exact_keys(body,set())
+                return store.message_action(token,room,tail[0],tail[1],body)
+        if resource=="typing" and not tail:
+            if method=="GET":return store.typing(token,room)
+            if method=="POST":
+                exact_keys(body,{"active"});return store.typing(token,room,body["active"])
+        if resource=="shares":
+            if not tail and method=="GET":return store.shares(token,room)
+            if not tail and method=="POST":return store.publish_share(token,room,body)
+            if len(tail)==1 and method=="DELETE":return store.delete_share(token,room,tail[0])
+            if len(tail)>=2 and tail[1]=="notes":
+                if len(tail)==2 and method=="GET":return store.notes(token,room,tail[0])
+                if len(tail)==2 and method=="POST":return store.write_note(token,room,tail[0],body)
+                if len(tail)==3 and method=="PATCH":return store.write_note(token,room,tail[0],body,tail[2])
+        if resource=="study" and not tail and method=="POST":return store.study(token,room,body)
+        if resource=="uploads":
+            if not tail and method=="POST":return store.create_upload(token,room,body)
+            if len(tail)==1 and method=="GET":return store.upload_status(token,room,tail[0])
+            if len(tail)==1 and method=="DELETE":return store.cancel_upload(token,room,tail[0])
+            if len(tail)==2 and method=="POST":
+                if tail[1]=="chunks":return store.upload_chunk(token,room,tail[0],body)
+                exact_keys(body,set())
+                if tail[1]=="complete":return store.complete_upload(token,room,tail[0])
+                if tail[1]=="retry":return store.retry_upload(token,room,tail[0])
+        if resource=="files" and len(tail)==1 and method=="GET":
+            self._download(*store.download(token,room,tail[0]));return None
+        raise APIError(404,"not_found")
+
+    def _download(self,path,info):
+        start,end=0,info["size"]-1
+        status=200
+        requested=self.headers.get("Range")
+        if requested:
+            match=re.fullmatch(r"bytes=(\d+)-(\d*)",requested)
+            reject(match is not None,416,"invalid_range")
+            start=int(match.group(1));end=int(match.group(2)) if match.group(2) else end
+            reject(0<=start<=end<info["size"],416,"invalid_range");status=206
+        self.send_response(status)
+        self._security_headers()
+        self.send_header("Content-Type",info["mimeType"])
+        self.send_header("Content-Security-Policy","sandbox; default-src 'none'")
+        self.send_header("Content-Disposition","attachment; filename*=UTF-8''"+quote(info["filename"],safe=""))
+        self.send_header("Content-Length",str(end-start+1))
+        self.send_header("Accept-Ranges","bytes")
+        self.send_header("X-Content-SHA256",info["sha256"])
+        if status==206:self.send_header("Content-Range",f"bytes {start}-{end}/{info['size']}")
+        self.end_headers()
+        if self.command=="HEAD":return
+        with path.open("rb") as f:
+            f.seek(start);remaining=end-start+1
+            while remaining:
+                chunk=f.read(min(65536,remaining))
+                if not chunk:break
+                self.wfile.write(chunk);remaining-=len(chunk)
+
+    def _execute(self):
+        try:
+            result=self._route()
+            if result is not None:self.reply(200,result)
+        except APIError as exc:self.reply(exc.status,{"error":exc.code})
+        except (ValueError,TypeError,UnicodeError,KeyError,OverflowError):
+            self.reply(400,{"error":"invalid_request"})
+        except (BrokenPipeError,ConnectionResetError):
+            pass
+        except Exception:
+            self.reply(503,{"error":"service_unavailable"})
+
+    def do_GET(self):self._execute()
+    def do_HEAD(self):self._execute()
+    def do_POST(self):self._execute()
+    def do_PATCH(self):self._execute()
+    def do_DELETE(self):self._execute()
+    def do_OPTIONS(self):
+        try:
+            self._origin()
+            self.send_response(204)
+            self._security_headers()
+            self.send_header("Access-Control-Allow-Methods","GET, HEAD, POST, PATCH, DELETE, OPTIONS")
+            self.send_header("Access-Control-Allow-Headers","Authorization, Content-Type, Range")
+            self.send_header("Content-Length","0")
+            self.end_headers()
+        except APIError as exc:self.reply(exc.status,{"error":exc.code})
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--db",required=True)
+    sub=parser.add_subparsers(dest="action",required=True)
+    serve=sub.add_parser("serve")
+    serve.add_argument("--config",required=True)
+    serve.add_argument("--storage",required=True)
+    serve.add_argument("--port",type=int,default=18487)
+    issue=sub.add_parser("issue-owner")
+    issue.add_argument("--output",required=True)
+    cleanup=sub.add_parser("cleanup")
+    cleanup.add_argument("--config",required=True)
+    cleanup.add_argument("--storage",required=True)
+    args=parser.parse_args()
+    os.umask(0o077)
+    if args.action=="issue-owner":
+        output=pathlib.Path(args.output)
+        fd=os.open(output,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600)
+        with os.fdopen(fd,"w") as stream, authority.connect(args.db) as db:
+            stream.write(authority.issue_owner(db)+"\n")
+        print("Owner ticket written to protected file.")
+        return
+    settings=json.loads(pathlib.Path(args.config).read_text())
+    if args.action=="cleanup":
+        result=Store(args.db,args.storage,settings).cleanup()
+        print(compact(result));return
+    server=Server(("127.0.0.1",args.port),settings,args.db,args.storage)
+    try:server.serve_forever()
+    finally:server.server_close()
+if __name__=="__main__":main()

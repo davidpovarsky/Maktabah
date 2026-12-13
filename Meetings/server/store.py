@@ -1,0 +1,806 @@
+"""Durable room data layered over the original invitation authority.
+
+All identities originate from upstream_broker.redeem. This implementation is an
+explicit private-staging extension until the canonical issuer handoff is accepted.
+"""
+from __future__ import annotations
+import base64
+import contextlib
+import hashlib
+import json
+import math
+import os
+import re
+import secrets
+import sqlite3
+import time
+import uuid
+from pathlib import Path
+from urllib.parse import urlsplit
+try:
+    from . import upstream_broker as authority
+except ImportError:
+    import upstream_broker as authority
+
+ROLES = {"host", "cohost", "presenter", "participant"}
+MAX_FILE = 25 * 1024 * 1024
+MAX_CHUNK = 256 * 1024
+SHA256 = re.compile(r"^[a-f0-9]{64}$")
+DECIMAL = re.compile(r"^(0|[1-9][0-9]{0,19})$")
+MIME_TYPES = {"application/pdf", "image/png", "image/jpeg", "image/webp",
+              "image/gif", "text/plain", "application/json",
+              "application/vnd.openxmlformats-officedocument.wordprocessingml.document"}
+SCHEMA = """
+CREATE TABLE IF NOT EXISTS m_rooms (
+ id TEXT PRIMARY KEY, host TEXT NOT NULL, title TEXT NOT NULL, admission TEXT NOT NULL,
+ presenter TEXT NOT NULL, epoch INTEGER NOT NULL DEFAULT 1, study_seq TEXT NOT NULL DEFAULT '0',
+ snapshot TEXT, created INTEGER NOT NULL, expires INTEGER NOT NULL, ended INTEGER NOT NULL DEFAULT 0);
+CREATE TABLE IF NOT EXISTS m_members (
+ room TEXT NOT NULL, identity TEXT NOT NULL, name TEXT NOT NULL, role TEXT NOT NULL,
+ status TEXT NOT NULL, created INTEGER NOT NULL, read_seq INTEGER NOT NULL DEFAULT 0,
+ typing_until INTEGER NOT NULL DEFAULT 0, PRIMARY KEY(room, identity),
+ FOREIGN KEY(room) REFERENCES m_rooms(id));
+CREATE TABLE IF NOT EXISTS m_sessions (
+ hash TEXT PRIMARY KEY, room TEXT NOT NULL, identity TEXT NOT NULL, expires INTEGER NOT NULL,
+ FOREIGN KEY(room,identity) REFERENCES m_members(room,identity));
+CREATE TABLE IF NOT EXISTS m_messages (
+ id TEXT PRIMARY KEY, room TEXT NOT NULL, sender TEXT NOT NULL, recipient TEXT,
+ client_id TEXT NOT NULL, payload_hash TEXT NOT NULL, text TEXT NOT NULL, reply_to TEXT,
+ attachments TEXT NOT NULL, source TEXT, seq INTEGER NOT NULL, revision INTEGER NOT NULL,
+ created INTEGER NOT NULL, updated INTEGER NOT NULL, deleted INTEGER NOT NULL DEFAULT 0,
+ pinned INTEGER NOT NULL DEFAULT 0, UNIQUE(room,sender,client_id));
+CREATE INDEX IF NOT EXISTS m_messages_room_seq ON m_messages(room,seq);
+CREATE INDEX IF NOT EXISTS m_messages_room_revision ON m_messages(room,revision);
+CREATE TABLE IF NOT EXISTS m_reactions (
+ message TEXT NOT NULL, actor TEXT NOT NULL, emoji TEXT NOT NULL,
+ PRIMARY KEY(message,actor,emoji), FOREIGN KEY(message) REFERENCES m_messages(id));
+CREATE TABLE IF NOT EXISTS m_events (
+ revision INTEGER PRIMARY KEY AUTOINCREMENT, room TEXT NOT NULL, kind TEXT NOT NULL,
+ entity TEXT NOT NULL, actor TEXT NOT NULL, recipient TEXT, created INTEGER NOT NULL);
+CREATE INDEX IF NOT EXISTS m_events_room_revision ON m_events(room,revision);
+CREATE TABLE IF NOT EXISTS m_study_events (
+ room TEXT NOT NULL, event_id TEXT NOT NULL, payload_hash TEXT NOT NULL,
+ payload TEXT NOT NULL, created INTEGER NOT NULL, PRIMARY KEY(room,event_id));
+CREATE TABLE IF NOT EXISTS m_uploads (
+ id TEXT PRIMARY KEY, room TEXT NOT NULL, owner TEXT NOT NULL, client_id TEXT NOT NULL,
+ filename TEXT NOT NULL, mime TEXT NOT NULL, size INTEGER NOT NULL, sha256 TEXT NOT NULL,
+ received INTEGER NOT NULL DEFAULT 0, state TEXT NOT NULL, rights TEXT NOT NULL,
+ created INTEGER NOT NULL, expires INTEGER NOT NULL, UNIQUE(room,owner,client_id));
+CREATE TABLE IF NOT EXISTS m_shares (
+ id TEXT PRIMARY KEY, room TEXT NOT NULL, owner TEXT NOT NULL, client_id TEXT NOT NULL,
+ payload_hash TEXT NOT NULL, manifest TEXT NOT NULL, file_id TEXT, created INTEGER NOT NULL,
+ expires INTEGER NOT NULL, deleted INTEGER NOT NULL DEFAULT 0, UNIQUE(room,owner,client_id));
+CREATE TABLE IF NOT EXISTS m_notes (
+ id TEXT PRIMARY KEY, room TEXT NOT NULL, share_id TEXT NOT NULL, author TEXT NOT NULL,
+ body TEXT NOT NULL, version INTEGER NOT NULL, created INTEGER NOT NULL, updated INTEGER NOT NULL,
+ deleted INTEGER NOT NULL DEFAULT 0);
+"""
+class APIError(Exception):
+    def __init__(self, status, code):
+        self.status, self.code = status, code
+        super().__init__(code)
+
+def reject(condition, status=400, code="invalid_request"):
+    if not condition:
+        raise APIError(status, code)
+
+def compact(value):
+    return json.dumps(value, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+
+def payload_hash(value):
+    return hashlib.sha256(json.dumps(value, sort_keys=True, separators=(",", ":"),
+                                    ensure_ascii=False, allow_nan=False).encode()).hexdigest()
+
+def text(value, limit, empty=False):
+    reject(isinstance(value, str) and (empty or bool(value.strip())))
+    reject(len(value.encode("utf-8")) <= limit)
+    reject(not any(ord(c) < 32 and c not in "\n\t" for c in value))
+    return value
+
+def ident(value, limit=128):
+    text(value, limit)
+    reject(not any(ord(c) < 32 or ord(c) == 127 for c in value))
+    return value
+
+def exact_keys(obj, required, optional=()):
+    reject(isinstance(obj, dict))
+    reject(set(required) <= set(obj) <= set(required) | set(optional))
+
+def number(value, low, high):
+    reject(type(value) is int and low <= value <= high)
+    return value
+
+def uint64(value):
+    reject(isinstance(value, str) and DECIMAL.fullmatch(value) is not None)
+    reject(int(value) <= 18446744073709551615)
+    return int(value)
+
+def fraction(value):
+    reject(type(value) in (int, float) and math.isfinite(value) and 0 <= value <= 1)
+
+def validate_anchor(anchor):
+    required = {"contentEngineID", "bookID", "editionID", "sourceVersion", "contentHash",
+                "locationID", "contentType"}
+    optional = {"documentID", "fileID", "page", "selection", "commentaryIDs", "layoutID",
+                "tabID", "scroll", "pointer"}
+    exact_keys(anchor, required, optional)
+    for name, limit in {"contentEngineID":64, "bookID":256, "editionID":128,
+                        "sourceVersion":128, "locationID":512}.items():
+        ident(anchor[name], limit)
+    reject(isinstance(anchor["contentHash"], str) and SHA256.fullmatch(anchor["contentHash"]) is not None)
+    reject(anchor["contentType"] in {"text","pdf","image","document"})
+    for name in ("documentID","fileID","layoutID","tabID"):
+        if name in anchor: ident(anchor[name], 256)
+    if "page" in anchor: number(anchor["page"],1,1_000_000)
+    if "selection" in anchor:
+        s=anchor["selection"];exact_keys(s,{"startUTF16","endUTF16"},{"quoteHash"})
+        number(s["startUTF16"],0,10_000_000);number(s["endUTF16"],s["startUTF16"],10_000_000)
+        if "quoteHash" in s: reject(isinstance(s["quoteHash"],str) and SHA256.fullmatch(s["quoteHash"]) is not None)
+    if "commentaryIDs" in anchor:
+        c=anchor["commentaryIDs"];reject(isinstance(c,list) and len(c)<=16)
+        for item in c: ident(item,256)
+        reject(len(set(c))==len(c))
+    for name in ("scroll","pointer"):
+        if name in anchor:
+            item=anchor[name]
+            exact_keys(item, {"elementID","fraction"} if name=="scroll" else {"elementID","x","y"})
+            ident(item["elementID"],512)
+            for key in (["fraction"] if name=="scroll" else ["x","y"]): fraction(item[key])
+    reject(len(compact(anchor).encode())<=8192)
+    return anchor
+
+def validate_event(event):
+    exact_keys(event, {"protocolVersion","eventID","roomID","presenterID","presenterEpoch",
+                       "sequence","kind","anchor"})
+    reject(type(event["protocolVersion"]) is int and event["protocolVersion"]==2)
+    for key in ("eventID","roomID","presenterID"): ident(event[key])
+    uint64(event["presenterEpoch"]);uint64(event["sequence"])
+    reject(event["kind"] in {"anchor","snapshot"})
+    validate_anchor(event["anchor"])
+    reject(len(compact(event).encode())<=16384)
+    return event
+
+def parse_event(raw):
+    """Validate the same byte-limited wire envelope as Swift and TypeScript."""
+    try:
+        encoded=raw.encode("utf-8") if isinstance(raw,str) else raw
+        reject(isinstance(encoded,bytes) and len(encoded)<=16384)
+        return validate_event(json.loads(encoded))
+    except (ValueError,TypeError,UnicodeError,KeyError,OverflowError):
+        raise APIError(400,"invalid_request") from None
+
+def validate_rights(value):
+    exact_keys(value, {"canShare","canCopy","license"}, {"sourceURL"})
+    reject(value["canShare"] is True,403,"sharing_not_permitted")
+    reject(type(value["canCopy"]) is bool)
+    ident(value["license"],256)
+    if "sourceURL" in value:
+        text(value["sourceURL"],2048)
+        u=urlsplit(value["sourceURL"])
+        reject(u.scheme=="https" and bool(u.hostname) and u.username is None and u.password is None and not u.query and not u.fragment)
+    return value
+
+class Store:
+    def __init__(self, db_path, storage_path, settings, clock=None, moderator=None):
+        reject(settings.get("mode")=="private-staging",503,"canonical_issuer_not_configured")
+        u=urlsplit(settings.get("url",""))
+        reject(u.scheme=="wss" and bool(u.hostname) and not u.username and not u.password
+               and not u.query and not u.fragment,503,"invalid_configuration")
+        reject(isinstance(settings.get("key"),str) and bool(settings["key"])
+               and isinstance(settings.get("secret"),str) and len(settings["secret"])>=32,
+               503,"invalid_configuration")
+        self.settings=settings
+        self.db_path=Path(db_path)
+        self.storage=Path(storage_path)
+        self.storage.mkdir(parents=True,exist_ok=True,mode=0o700)
+        reject(not self.storage.is_symlink(),503,"invalid_storage")
+        self.clock=clock or (lambda:int(time.time()))
+        self.moderator=moderator
+        self.max_file=min(int(settings.get("maxFileBytes",20*1024*1024)),MAX_FILE)
+        self.max_room=min(int(settings.get("maxRoomBytes",100*1024*1024)),250*1024*1024)
+        self.room_ttl=min(int(settings.get("roomTTL",86400)),86400)
+        reject(self.max_file>0 and self.max_room>=self.max_file and self.room_ttl>=600,
+               503,"invalid_configuration")
+        with self.db() as db:
+            db.execute("PRAGMA journal_mode=WAL")
+            db.executescript(SCHEMA)
+        os.chmod(self.db_path,0o600)
+
+    def db(self):
+        db=authority.connect(self.db_path)
+        db.row_factory=sqlite3.Row
+        db.execute("PRAGMA foreign_keys=ON")
+        return contextlib.closing(db)
+
+    @contextlib.contextmanager
+    def transaction(self):
+        with self.db() as db:
+            db.execute("BEGIN IMMEDIATE")
+            try:
+                yield db
+                db.execute("COMMIT")
+            except Exception:
+                db.execute("ROLLBACK")
+                raise
+
+    def _auth(self, db, token, room_id=None, waiting=False, ended=False):
+        reject(isinstance(token,str) and authority.CODE.fullmatch(token) is not None,401,"session_required")
+        s=db.execute("SELECT * FROM m_sessions WHERE hash=? AND expires>?",
+                     (authority.digest(token),self.clock())).fetchone()
+        reject(s is not None,401,"session_expired")
+        reject(room_id is None or room_id==s["room"],403,"room_forbidden")
+        m=db.execute("SELECT * FROM m_members WHERE room=? AND identity=?",
+                     (s["room"],s["identity"])).fetchone()
+        r=db.execute("SELECT * FROM m_rooms WHERE id=?",(s["room"],)).fetchone()
+        reject(m is not None and r is not None and m["status"] not in {"removed","left"},
+               403,"membership_revoked")
+        reject(r["expires"]>self.clock(),410,"room_expired")
+        reject(ended or not r["ended"],410,"room_ended")
+        reject(waiting or m["status"]=="admitted",403,"admission_required")
+        return m,r,s
+
+    def _moderator(self, m):
+        reject(m["role"] in {"host","cohost"},403,"moderator_required")
+
+    def _event(self, db, room, kind, entity, actor, recipient=None):
+        return db.execute("INSERT INTO m_events(room,kind,entity,actor,recipient,created) VALUES(?,?,?,?,?,?)",
+                          (room,kind,entity,actor,recipient,self.clock())).lastrowid
+
+    def _member(self, m):
+        return {"identity":m["identity"],"displayName":m["name"],"role":m["role"],
+                "admission":m["status"],"joinedAt":m["created"]*1000}
+
+    def _room(self, r):
+        return {"roomID":r["id"],"title":r["title"],"hostIdentity":r["host"],
+                "admissionPolicy":r["admission"],"presenterIdentity":r["presenter"],
+                "presenterEpoch":str(r["epoch"]),"studySequence":r["study_seq"],
+                "study":json.loads(r["snapshot"]) if r["snapshot"] else None,
+                "ended":bool(r["ended"]),"expiresAt":r["expires"]*1000,
+                "recordingEnabled":False}
+
+    def redeem(self, code, role, display_name="", title="בית המדרש", admission="hostApproval", legacy=False):
+        reject(role in {"host","guest"})
+        name=text(display_name,120,empty=True).strip() or ("מארח" if role=="host" else "אורח")
+        title=text(title,240)
+        reject(admission in {"hostApproval","open"})
+        # Original authority owns code syntax, one-time consumption and identities.
+        with self.db() as db:
+            if role=="guest" and isinstance(code,str) and authority.CODE.fullmatch(code):
+                row=db.execute("SELECT room FROM codes WHERE hash=?",(authority.digest(code),)).fetchone()
+                if row:
+                    r=db.execute("SELECT * FROM m_rooms WHERE id=?",(row["room"],)).fetchone()
+                    reject(r is not None and not r["ended"] and r["expires"]>self.clock(),403,"room_unavailable")
+                    reject(not legacy or r["admission"]=="open",409,"client_upgrade_required")
+            try:
+                grant=authority.redeem(db,self.settings,code,"owner" if role=="host" else "guest",self.clock)
+            except authority.Refusal as exc:
+                raise APIError(exc.status,"invalid_or_expired_invitation") from None
+        session=authority.fresh()
+        now=self.clock()
+        with self.transaction() as db:
+            if role=="host":
+                db.execute("INSERT INTO m_rooms(id,host,title,admission,presenter,created,expires) VALUES(?,?,?,?,?,?,?)",
+                           (grant["roomID"],grant["identity"],title,"open" if legacy else admission,
+                            grant["identity"],now,now+self.room_ttl))
+            r=db.execute("SELECT * FROM m_rooms WHERE id=?",(grant["roomID"],)).fetchone()
+            reject(r is not None and not r["ended"] and r["expires"]>now,403,"room_unavailable")
+            status="admitted" if role=="host" or r["admission"]=="open" else "waiting"
+            assigned="host" if role=="host" else "participant"
+            db.execute("INSERT INTO m_members(room,identity,name,role,status,created) VALUES(?,?,?,?,?,?)",
+                       (r["id"],grant["identity"],name,assigned,status,now))
+            db.execute("INSERT INTO m_sessions VALUES(?,?,?,?)",
+                       (authority.digest(session),r["id"],grant["identity"],r["expires"]))
+            self._event(db,r["id"],"member",grant["identity"],grant["identity"])
+        grant.update({"apiVersion":2,"sessionToken":session,"sessionExpiresAt":r["expires"]*1000,
+                      "admission":status,"role":assigned})
+        if status!="admitted": grant["token"]=None
+        return grant
+
+    def session(self, token):
+        with self.db() as db:
+            m,r,s=self._auth(db,token,waiting=True,ended=True)
+            room=self._room(r)
+            if m["status"]=="waiting": room["study"]=None
+            return {"apiVersion":2,"room":room,"member":self._member(m),
+                    "sessionExpiresAt":s["expires"]*1000,"serverURL":self.settings["url"]}
+
+    def media_token(self, token, room_id=None):
+        with self.db() as db:
+            m,r,_=self._auth(db,token,room_id)
+            return {"serverURL":self.settings["url"],"token":authority.jwt(self.settings,r["id"],m["identity"],self.clock),
+                    "expiresIn":authority.TTL,"roomID":r["id"],"identity":m["identity"],
+                    "hostIdentity":r["host"]}
+
+    def state(self, token, room_id):
+        with self.db() as db:
+            m,r,_=self._auth(db,token,room_id,waiting=True,ended=True)
+            result=self._room(r)
+            if m["status"]=="waiting": result["study"]=None
+            result["self"]=self._member(m)
+            return result
+
+    def members(self, token, room_id):
+        with self.db() as db:
+            m,_,_=self._auth(db,token,room_id,waiting=True)
+            rows=db.execute("SELECT * FROM m_members WHERE room=? ORDER BY created,identity",(room_id,)).fetchall()
+            return {"members":[self._member(x) for x in rows if x["identity"]==m["identity"] or (m["status"]=="admitted" and (x["status"]=="admitted" or m["role"] in {"host","cohost"}))]}
+
+    def invite(self, token, room_id, expires_in=900):
+        number(expires_in,60,900)
+        with self.transaction() as db:
+            m,r,_=self._auth(db,token,room_id);self._moderator(m)
+            db.execute("DELETE FROM codes WHERE expires<=?",(self.clock(),))
+            count=db.execute("SELECT count(*) FROM codes WHERE room=?",(room_id,)).fetchone()[0]
+            reject(count<32,429,"invite_limit")
+            code=authority.fresh()
+            expires=min(self.clock()+expires_in,r["expires"])
+            db.execute("INSERT INTO codes VALUES(?,'guest',?,?,?)",
+                       (authority.digest(code),room_id,r["host"],expires))
+            return {"inviteCode":code,"expiresAt":expires*1000,"singleUse":True}
+
+    def member_action(self, token, room_id, target, action, body):
+        ident(target)
+        with self.transaction() as db:
+            m,r,_=self._auth(db,token,room_id);self._moderator(m)
+            t=db.execute("SELECT * FROM m_members WHERE room=? AND identity=?",(room_id,target)).fetchone()
+            reject(t is not None,404,"member_not_found")
+            reject(target!=r["host"],403,"host_protected")
+            if action=="admit":
+                reject(t["status"] in {"waiting","admitted"},409,"member_unavailable")
+                db.execute("UPDATE m_members SET status='admitted' WHERE room=? AND identity=?",(room_id,target))
+            elif action=="role":
+                exact_keys(body,{"role"});role=body["role"]
+                reject(role in {"cohost","participant"})
+                reject(m["role"]=="host",403,"host_required")
+                reject(t["status"]=="admitted",409,"member_unavailable")
+                db.execute("UPDATE m_members SET role=? WHERE room=? AND identity=?",(role,room_id,target))
+            elif action=="remove":
+                reject(m["role"]=="host" or t["role"] not in {"host","cohost"},403,"host_required")
+                if t["status"]=="admitted":
+                    reject(self.moderator is not None,503,"media_moderation_unavailable")
+                    self.moderator("remove",room_id,target)
+                db.execute("UPDATE m_members SET status='removed' WHERE room=? AND identity=?",(room_id,target))
+                db.execute("DELETE FROM m_sessions WHERE room=? AND identity=?",(room_id,target))
+                if r["presenter"]==target:
+                    db.execute("UPDATE m_rooms SET presenter=host,epoch=epoch+1,study_seq='0' WHERE id=?",(room_id,))
+            else: raise APIError(404,"not_found")
+            self._event(db,room_id,"member",target,m["identity"])
+            return {"member":self._member(db.execute("SELECT * FROM m_members WHERE room=? AND identity=?",(room_id,target)).fetchone())}
+
+    def presenter(self, token, room_id, target, expected_epoch):
+        ident(target);uint64(expected_epoch)
+        with self.transaction() as db:
+            m,r,_=self._auth(db,token,room_id);self._moderator(m)
+            reject(int(expected_epoch)==r["epoch"],409,"presenter_epoch_conflict")
+            t=db.execute("SELECT * FROM m_members WHERE room=? AND identity=? AND status='admitted'",(room_id,target)).fetchone()
+            reject(t is not None,404,"member_not_found")
+            db.execute("UPDATE m_members SET role='participant' WHERE room=? AND role='presenter'",(room_id,))
+            if t["role"] not in {"host","cohost"}:
+                db.execute("UPDATE m_members SET role='presenter' WHERE room=? AND identity=?",(room_id,target))
+            snapshot=json.loads(r["snapshot"]) if r["snapshot"] else None
+            if snapshot:
+                snapshot["event"].update({"eventID":str(uuid.uuid4()),"presenterID":target,"presenterEpoch":str(r["epoch"]+1),"sequence":"0","kind":"snapshot"})
+            db.execute("UPDATE m_rooms SET presenter=?,epoch=epoch+1,study_seq='0',snapshot=? WHERE id=?",(target,compact(snapshot) if snapshot else None,room_id))
+            self._event(db,room_id,"presenter",target,m["identity"])
+            return self._room(db.execute("SELECT * FROM m_rooms WHERE id=?",(room_id,)).fetchone())
+
+    def end_room(self, token, room_id):
+        with self.transaction() as db:
+            m,r,_=self._auth(db,token,room_id);reject(m["role"]=="host",403,"host_required")
+            reject(self.moderator is not None,503,"media_moderation_unavailable")
+            self.moderator("end",room_id,None)
+            db.execute("UPDATE m_rooms SET ended=1 WHERE id=?",(room_id,))
+            db.execute("DELETE FROM codes WHERE room=?",(room_id,))
+            self._event(db,room_id,"ended",room_id,m["identity"])
+            return {"ended":True}
+
+    def leave(self, token, room_id):
+        with self.transaction() as db:
+            m,r,_=self._auth(db,token,room_id,waiting=True,ended=True)
+            db.execute("UPDATE m_members SET status='left' WHERE room=? AND identity=?",(room_id,m["identity"]))
+            db.execute("DELETE FROM m_sessions WHERE room=? AND identity=?",(room_id,m["identity"]))
+            self._event(db,room_id,"member",m["identity"],m["identity"])
+            return {"left":True}
+
+    def _message(self, db, row, viewer):
+        reject(row is not None,404,"message_not_found")
+        reject(row["recipient"] is None or viewer in {row["sender"],row["recipient"]},404,"message_not_found")
+        reactions={}
+        for item in db.execute("SELECT emoji,actor FROM m_reactions WHERE message=? ORDER BY emoji,actor",(row["id"],)):
+            reactions.setdefault(item["emoji"],[]).append(item["actor"])
+        return {"id":row["id"],"clientID":row["client_id"],"roomID":row["room"],"senderIdentity":row["sender"],
+                "recipientIdentity":row["recipient"],"text":row["text"],"replyTo":row["reply_to"],
+                "attachments":json.loads(row["attachments"]),"source":json.loads(row["source"]) if row["source"] else None,
+                "sequence":row["seq"],"revision":row["revision"],"createdAt":row["created"]*1000,
+                "updatedAt":row["updated"]*1000,"deleted":bool(row["deleted"]),"pinned":bool(row["pinned"]),
+                "reactions":[{"emoji":e,"identities":ids} for e,ids in reactions.items()]}
+
+    def chat(self, token, room_id, before=None, limit=50, query=None, after_revision=None):
+        number(limit,1,100)
+        if before is not None:number(before,1,2**63-1)
+        if after_revision is not None:number(after_revision,0,2**63-1)
+        if query is not None:text(query,256)
+        reject(after_revision is None or (before is None and query is None),
+               400,"invalid_change_cursor")
+        with self.db() as db:
+            # Rows and initial mutation high-water share one read snapshot.
+            # Edits concurrent with the initial response remain observable.
+            db.execute("BEGIN")
+            m,_,_=self._auth(db,token,room_id)
+            visible="room=? AND (recipient IS NULL OR sender=? OR recipient=?)"
+            identity_args=[room_id,m["identity"],m["identity"]]
+            sql="SELECT * FROM m_messages WHERE "+visible
+            args=list(identity_args)
+            if before is not None:sql+=" AND seq<?";args.append(before)
+            if after_revision is not None:sql+=" AND revision>?";args.append(after_revision)
+            if query is not None:
+                sql+=" AND deleted=0 AND instr(lower(text),lower(?))>0";args.append(query)
+            # Mutation order differs from a message's position in history.
+            sql+=" ORDER BY "+("revision ASC" if after_revision is not None else "seq DESC")+" LIMIT ?"
+            args.append(limit+1)
+            rows=db.execute(sql,args).fetchall()
+            more=len(rows)>limit;rows=rows[:limit]
+            unread=db.execute("SELECT count(*) FROM m_messages WHERE room=? AND seq>? AND sender<>? AND deleted=0 AND (recipient IS NULL OR recipient=?)",
+                              (room_id,m["read_seq"],m["identity"],m["identity"])).fetchone()[0]
+            if after_revision is not None:
+                return {"messages":[self._message(db,x,m["identity"]) for x in rows],
+                        "nextCursor":None,"unread":unread,
+                        "nextRevision":rows[-1]["revision"] if rows else after_revision,"hasMore":more}
+            revision_cursor=db.execute("SELECT coalesce(max(revision),0) FROM m_messages WHERE "+visible,
+                                       identity_args).fetchone()[0]
+            return {"messages":[self._message(db,x,m["identity"]) for x in reversed(rows)],
+                    "nextCursor":str(rows[-1]["seq"]) if more and rows else None,
+                    "unread":unread,"revisionCursor":revision_cursor}
+
+    def send_message(self, token, room_id, body):
+        exact_keys(body,{"clientID","text"},{"recipientIdentity","replyTo","attachments","source"})
+        ident(body["clientID"]);text(body["text"],8000,empty=True)
+        attachments=body.get("attachments",[])
+        reject(isinstance(attachments,list) and len(attachments)<=8)
+        for a in attachments:ident(a)
+        reject(bool(body["text"].strip()) or bool(attachments) or body.get("source") is not None)
+        recipient=body.get("recipientIdentity")
+        if recipient is not None:ident(recipient)
+        reply=body.get("replyTo")
+        if reply is not None:ident(reply)
+        source=body.get("source")
+        if source is not None:
+            exact_keys(source,{"shareID","anchor"});ident(source["shareID"]);validate_anchor(source["anchor"])
+        digest=payload_hash(body)
+        with self.transaction() as db:
+            m,_,_=self._auth(db,token,room_id);actor=m["identity"]
+            old=db.execute("SELECT * FROM m_messages WHERE room=? AND sender=? AND client_id=?",(room_id,actor,body["clientID"])).fetchone()
+            if old:
+                reject(old["payload_hash"]==digest,409,"idempotency_conflict")
+                return self._message(db,old,actor)
+            if recipient:
+                reject(recipient!=actor)
+                reject(db.execute("SELECT 1 FROM m_members WHERE room=? AND identity=? AND status='admitted'",(room_id,recipient)).fetchone() is not None,404,"recipient_unavailable")
+            if reply:
+                parent=db.execute("SELECT * FROM m_messages WHERE id=? AND room=?",(reply,room_id)).fetchone()
+                self._message(db,parent,actor)
+                # A private reply cannot quote a message into a different audience.
+                reject(parent["recipient"] is None or {parent["sender"],parent["recipient"]}=={actor,recipient},
+                       403,"reply_audience_mismatch")
+            for item in attachments:
+                self._shared_upload(db,room_id,item,actor)
+                if recipient: self._shared_upload(db,room_id,item,recipient)
+                else: self._shared_upload(db,room_id,item,None)
+            if source:
+                shared=self._share(db,room_id,source["shareID"],actor)
+                self._share(db,room_id,source["shareID"],recipient)
+                self._same_content(json.loads(shared["manifest"])["anchor"],source["anchor"])
+            message_id=str(uuid.uuid4())
+            seq=db.execute("SELECT coalesce(max(seq),0)+1 FROM m_messages WHERE room=?",(room_id,)).fetchone()[0]
+            revision=self._event(db,room_id,"message",message_id,actor,recipient)
+            db.execute("INSERT INTO m_messages(id,room,sender,recipient,client_id,payload_hash,text,reply_to,attachments,source,seq,revision,created,updated) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+                       (message_id,room_id,actor,recipient,body["clientID"],digest,body["text"],reply,
+                        compact(attachments),compact(source) if source else None,seq,revision,self.clock(),self.clock()))
+            return self._message(db,db.execute("SELECT * FROM m_messages WHERE id=?",(message_id,)).fetchone(),actor)
+
+    def message_action(self, token, room_id, message_id, action, body):
+        ident(message_id)
+        with self.transaction() as db:
+            m,_,_=self._auth(db,token,room_id);actor=m["identity"]
+            row=db.execute("SELECT * FROM m_messages WHERE id=? AND room=?",(message_id,room_id)).fetchone()
+            self._message(db,row,actor)
+            if action=="edit":
+                exact_keys(body,{"text","expectedRevision"});text(body["text"],8000)
+                number(body["expectedRevision"],1,2**63-1)
+                reject(row["sender"]==actor,403,"author_required")
+                reject(not row["deleted"],409,"message_deleted")
+                reject(row["revision"]==body["expectedRevision"],409,"revision_conflict")
+                db.execute("UPDATE m_messages SET text=? WHERE id=?",(body["text"],message_id))
+            elif action=="delete":
+                reject(row["sender"]==actor or (row["recipient"] is None and m["role"] in {"host","cohost"}),403,"author_required")
+                db.execute("UPDATE m_messages SET text='',attachments='[]',source=NULL,deleted=1,pinned=0 WHERE id=?",(message_id,))
+                db.execute("DELETE FROM m_reactions WHERE message=?",(message_id,))
+            elif action=="reaction":
+                exact_keys(body,{"emoji","active"});text(body["emoji"],32);reject(type(body["active"]) is bool)
+                reject(not row["deleted"],409,"message_deleted")
+                count=db.execute("SELECT count(*) FROM m_reactions WHERE message=? AND actor=?",(message_id,actor)).fetchone()[0]
+                existing=db.execute("SELECT 1 FROM m_reactions WHERE message=? AND actor=? AND emoji=?",(message_id,actor,body["emoji"])).fetchone()
+                reject(not body["active"] or existing is not None or count<8,429,"reaction_limit")
+                if body["active"]:db.execute("INSERT OR IGNORE INTO m_reactions VALUES(?,?,?)",(message_id,actor,body["emoji"]))
+                else:db.execute("DELETE FROM m_reactions WHERE message=? AND actor=? AND emoji=?",(message_id,actor,body["emoji"]))
+            elif action=="pin":
+                exact_keys(body,{"pinned"});reject(type(body["pinned"]) is bool);self._moderator(m)
+                reject(row["recipient"] is None,403,"private_pin_not_supported")
+                reject(not row["deleted"],409,"message_deleted")
+                db.execute("UPDATE m_messages SET pinned=? WHERE id=?",(int(body["pinned"]),message_id))
+            else:raise APIError(404,"not_found")
+            revision=self._event(db,room_id,"message",message_id,actor,row["recipient"])
+            db.execute("UPDATE m_messages SET revision=?,updated=? WHERE id=?",(revision,self.clock(),message_id))
+            return self._message(db,db.execute("SELECT * FROM m_messages WHERE id=?",(message_id,)).fetchone(),actor)
+
+    def read_receipt(self, token, room_id, message_id):
+        ident(message_id)
+        with self.transaction() as db:
+            m,_,_=self._auth(db,token,room_id)
+            row=db.execute("SELECT * FROM m_messages WHERE id=? AND room=?",(message_id,room_id)).fetchone()
+            self._message(db,row,m["identity"])
+            db.execute("UPDATE m_members SET read_seq=max(read_seq,?) WHERE room=? AND identity=?",(row["seq"],room_id,m["identity"]))
+            return {"readThrough":row["seq"]}
+
+    def typing(self, token, room_id, active=None):
+        with self.transaction() as db:
+            m,_,_=self._auth(db,token,room_id)
+            if active is not None:
+                reject(type(active) is bool)
+                db.execute("UPDATE m_members SET typing_until=? WHERE room=? AND identity=?",
+                           (self.clock()+5 if active else 0,room_id,m["identity"]))
+            rows=db.execute("SELECT identity FROM m_members WHERE room=? AND status='admitted' AND typing_until>? AND identity<>?",
+                            (room_id,self.clock(),m["identity"]))
+            return {"identities":[x["identity"] for x in rows]}
+
+    def _same_content(self, original, candidate):
+        fields=("contentEngineID","bookID","editionID","sourceVersion","contentHash","contentType")
+        reject(all(original.get(x)==candidate.get(x) for x in fields),409,"source_identity_mismatch")
+
+    def _share(self, db, room_id, share_id, viewer=None):
+        row=db.execute("SELECT * FROM m_shares WHERE id=? AND room=? AND deleted=0 AND expires>?",(share_id,room_id,self.clock())).fetchone()
+        reject(row is not None,404,"shared_content_unavailable")
+        recipient=json.loads(row["manifest"]).get("recipientIdentity")
+        reject(recipient is None or viewer in {recipient,row["owner"]},404,"shared_content_unavailable")
+        return row
+
+    def shares(self, token, room_id):
+        with self.db() as db:
+            m,_,_=self._auth(db,token,room_id)
+            rows=db.execute("SELECT * FROM m_shares WHERE room=? AND deleted=0 AND expires>? ORDER BY created,id",(room_id,self.clock()))
+            return {"shares":[self._share_view(x) for x in rows if json.loads(x["manifest"]).get("recipientIdentity") is None or m["identity"] in {x["owner"],json.loads(x["manifest"]).get("recipientIdentity")}]}
+
+    def _share_view(self,row):
+        return {**json.loads(row["manifest"]),"id":row["id"],"ownerIdentity":row["owner"],
+                "createdAt":row["created"]*1000,"expiresAt":row["expires"]*1000}
+
+    def publish_share(self, token, room_id, body):
+        exact_keys(body,{"clientID","title","anchor","rights"},{"fileID","text","segments","expiresIn","payloadHash","recipientIdentity"})
+        ident(body["clientID"]);text(body["title"],240);validate_anchor(body["anchor"]);validate_rights(body["rights"])
+        if "payloadHash" in body: reject(isinstance(body["payloadHash"],str) and SHA256.fullmatch(body["payloadHash"]) is not None)
+        if "recipientIdentity" in body: ident(body["recipientIdentity"])
+        if "text" in body:
+            text(body["text"],256*1024)
+            reject(hashlib.sha256(body["text"].encode()).hexdigest()==body.get("payloadHash",body["anchor"]["contentHash"]),409,"content_hash_mismatch")
+        if "segments" in body:
+            segments=body["segments"];reject(isinstance(segments,list) and len(segments)<=500)
+            for segment in segments:
+                exact_keys(segment,{"locationID","text"});ident(segment["locationID"],512);text(segment["text"],16384)
+            reject(len(compact(segments).encode())<=256*1024)
+            reject(hashlib.sha256(compact(segments).encode()).hexdigest()==body.get("payloadHash",body["anchor"]["contentHash"]),409,"content_hash_mismatch")
+        reject(not ("text" in body and "segments" in body))
+        file_id=body.get("fileID")
+        if file_id:ident(file_id)
+        ttl=body.get("expiresIn",3600);number(ttl,60,86400)
+        digest=payload_hash(body)
+        with self.transaction() as db:
+            m,r,_=self._auth(db,token,room_id)
+            if body.get("recipientIdentity"):
+                reject(body["recipientIdentity"]!=m["identity"] and db.execute("SELECT 1 FROM m_members WHERE room=? AND identity=? AND status='admitted'",(room_id,body["recipientIdentity"])).fetchone() is not None,404,"recipient_unavailable")
+            old=db.execute("SELECT * FROM m_shares WHERE room=? AND owner=? AND client_id=?",(room_id,m["identity"],body["clientID"])).fetchone()
+            if old:
+                reject(old["payload_hash"]==digest,409,"idempotency_conflict")
+                return self._share_view(old)
+            reject(db.execute("SELECT count(*) FROM m_shares WHERE room=? AND deleted=0 AND expires>?",(room_id,self.clock())).fetchone()[0]<100,429,"share_limit")
+            if file_id:
+                upload=self._upload(db,room_id,file_id)
+                reject(upload["owner"]==m["identity"] and upload["state"]=="complete",403,"file_unavailable")
+                reject(upload["sha256"]==body.get("payloadHash",body["anchor"]["contentHash"]),409,"content_hash_mismatch")
+                reject(json.loads(upload["rights"])==body["rights"],409,"rights_mismatch")
+                ttl=min(ttl,upload["expires"]-self.clock())
+            share_id=str(uuid.uuid4())
+            db.execute("INSERT INTO m_shares VALUES(?,?,?,?,?,?,?,?,?,0)",
+                       (share_id,room_id,m["identity"],body["clientID"],digest,compact(body),file_id,self.clock(),min(self.clock()+ttl,r["expires"])))
+            self._event(db,room_id,"share",share_id,m["identity"])
+            return self._share_view(db.execute("SELECT * FROM m_shares WHERE id=?",(share_id,)).fetchone())
+
+    def delete_share(self,token,room_id,share_id):
+        with self.transaction() as db:
+            m,_,_=self._auth(db,token,room_id)
+            row=self._share(db,room_id,share_id,m["identity"])
+            reject(row["owner"]==m["identity"] or m["role"] in {"host","cohost"},403,"author_required")
+            db.execute("UPDATE m_shares SET deleted=1 WHERE id=?",(share_id,))
+            self._event(db,room_id,"share",share_id,m["identity"])
+            return {"deleted":True}
+
+    def study(self, token, room_id, body):
+        exact_keys(body,{"event","shareID"});event=validate_event(body["event"]);ident(body["shareID"])
+        reject(event["roomID"]==room_id,403,"room_forbidden")
+        digest=payload_hash(body)
+        with self.transaction() as db:
+            m,r,_=self._auth(db,token,room_id)
+            reject(m["identity"]==r["presenter"]==event["presenterID"],403,"presenter_required")
+            reject(uint64(event["presenterEpoch"])==r["epoch"],409,"presenter_epoch_conflict")
+            old=db.execute("SELECT * FROM m_study_events WHERE room=? AND event_id=?",(room_id,event["eventID"])).fetchone()
+            if old:
+                reject(old["payload_hash"]==digest,409,"idempotency_conflict")
+                return json.loads(old["payload"])
+            reject(uint64(event["sequence"])>int(r["study_seq"]),409,"stale_study_event")
+            shared=self._share(db,room_id,body["shareID"])
+            self._same_content(json.loads(shared["manifest"])["anchor"],event["anchor"])
+            db.execute("INSERT INTO m_study_events VALUES(?,?,?,?,?)",(room_id,event["eventID"],digest,compact(body),self.clock()))
+            db.execute("UPDATE m_rooms SET study_seq=?,snapshot=? WHERE id=?",(event["sequence"],compact(body),room_id))
+            # Bound the durable deduplication log; sequence guards older replay as well.
+            db.execute("DELETE FROM m_study_events WHERE room=? AND rowid NOT IN (SELECT rowid FROM m_study_events WHERE room=? ORDER BY rowid DESC LIMIT 1000)",(room_id,room_id))
+            self._event(db,room_id,"study",event["eventID"],m["identity"])
+            return body
+
+    def _upload(self,db,room_id,upload_id):
+        row=db.execute("SELECT * FROM m_uploads WHERE id=? AND room=? AND expires>?",(upload_id,room_id,self.clock())).fetchone()
+        reject(row is not None,404,"file_unavailable")
+        return row
+
+    def _file_path(self,upload_id):
+        reject(str(uuid.UUID(upload_id))==upload_id)
+        return self.storage/(upload_id+".part")
+
+    def _upload_view(self,row):
+        return {"id":row["id"],"filename":row["filename"],"mimeType":row["mime"],"size":row["size"],
+                "sha256":row["sha256"],"received":row["received"],"state":row["state"],
+                "expiresAt":row["expires"]*1000,"maxChunkBytes":MAX_CHUNK}
+
+    def create_upload(self,token,room_id,body):
+        exact_keys(body,{"clientID","filename","mimeType","size","sha256","rights"},{"expiresIn"})
+        ident(body["clientID"]);text(body["filename"],240);reject("/" not in body["filename"] and "\\" not in body["filename"])
+        reject(body["mimeType"] in MIME_TYPES);number(body["size"],1,self.max_file)
+        reject(isinstance(body["sha256"],str) and SHA256.fullmatch(body["sha256"]) is not None)
+        validate_rights(body["rights"]);ttl=body.get("expiresIn",3600);number(ttl,60,86400)
+        with self.transaction() as db:
+            m,r,_=self._auth(db,token,room_id)
+            old=db.execute("SELECT * FROM m_uploads WHERE room=? AND owner=? AND client_id=?",(room_id,m["identity"],body["clientID"])).fetchone()
+            if old:
+                reject(all(old[k]==body[v] for k,v in [("filename","filename"),("mime","mimeType"),("size","size"),("sha256","sha256")])
+                       and old["rights"]==compact(body["rights"]),409,"idempotency_conflict")
+                reject(old["expires"]>self.clock(),410,"upload_expired")
+                return self._upload_view(old)
+            used=db.execute("SELECT coalesce(sum(size),0) FROM m_uploads WHERE room=? AND state<>'cancelled' AND expires>?",(room_id,self.clock())).fetchone()[0]
+            reject(used+body["size"]<=self.max_room,413,"room_storage_limit")
+            active=db.execute("SELECT count(*) FROM m_uploads WHERE room=? AND owner=? AND state='uploading' AND expires>?",(room_id,m["identity"],self.clock())).fetchone()[0]
+            reject(active<4,429,"upload_limit")
+            upload_id=str(uuid.uuid4());path=self._file_path(upload_id)
+            fd=os.open(path,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);os.close(fd)
+            db.execute("INSERT INTO m_uploads VALUES(?,?,?,?,?,?,?,?,0,'uploading',?,?,?)",
+                       (upload_id,room_id,m["identity"],body["clientID"],body["filename"],body["mimeType"],body["size"],
+                        body["sha256"],compact(body["rights"]),self.clock(),min(self.clock()+ttl,r["expires"])))
+            return self._upload_view(db.execute("SELECT * FROM m_uploads WHERE id=?",(upload_id,)).fetchone())
+
+    def upload_status(self,token,room_id,upload_id):
+        with self.db() as db:
+            m,_,_=self._auth(db,token,room_id);row=self._upload(db,room_id,upload_id)
+            reject(row["owner"]==m["identity"],403,"author_required")
+            return self._upload_view(row)
+
+    def upload_chunk(self,token,room_id,upload_id,body):
+        exact_keys(body,{"offset","bytesBase64"});number(body["offset"],0,self.max_file)
+        reject(isinstance(body["bytesBase64"],str) and len(body["bytesBase64"])<=4*((MAX_CHUNK+2)//3))
+        try:data=base64.b64decode(body["bytesBase64"],validate=True)
+        except (ValueError,TypeError):raise APIError(400,"invalid_chunk") from None
+        reject(0<len(data)<=MAX_CHUNK)
+        with self.transaction() as db:
+            m,_,_=self._auth(db,token,room_id);row=self._upload(db,room_id,upload_id)
+            reject(row["owner"]==m["identity"],403,"author_required")
+            reject(row["state"]=="uploading",409,"upload_not_active")
+            offset=body["offset"];path=self._file_path(upload_id)
+            reject(offset+len(data)<=row["size"],413,"file_size_exceeded")
+            reject(offset<=row["received"],409,"offset_conflict")
+            with path.open("r+b") as f:
+                if offset<row["received"]:
+                    reject(offset+len(data)<=row["received"],409,"offset_conflict")
+                    f.seek(offset);reject(f.read(len(data))==data,409,"chunk_conflict")
+                    return self._upload_view(row)
+                reject(path.stat().st_size>=row["received"],409,"storage_incomplete")
+                f.truncate(row["received"]);f.seek(offset);f.write(data);f.flush();os.fsync(f.fileno())
+            db.execute("UPDATE m_uploads SET received=received+? WHERE id=?",(len(data),upload_id))
+            return self._upload_view(db.execute("SELECT * FROM m_uploads WHERE id=?",(upload_id,)).fetchone())
+
+    def complete_upload(self,token,room_id,upload_id):
+        with self.transaction() as db:
+            m,_,_=self._auth(db,token,room_id);row=self._upload(db,room_id,upload_id)
+            reject(row["owner"]==m["identity"],403,"author_required")
+            reject(row["state"] in {"uploading","complete"},409,"upload_not_active")
+            reject(row["received"]==row["size"],409,"upload_incomplete")
+            path=self._file_path(upload_id)
+            reject(path.stat().st_size==row["size"],409,"file_size_mismatch")
+            with path.open("rb") as source:
+                reject(hashlib.file_digest(source,"sha256").hexdigest()==row["sha256"],409,"content_hash_mismatch")
+            db.execute("UPDATE m_uploads SET state='complete' WHERE id=?",(upload_id,))
+            return self._upload_view(db.execute("SELECT * FROM m_uploads WHERE id=?",(upload_id,)).fetchone())
+
+    def cancel_upload(self,token,room_id,upload_id):
+        with self.transaction() as db:
+            m,_,_=self._auth(db,token,room_id);row=self._upload(db,room_id,upload_id)
+            reject(row["owner"]==m["identity"] or m["role"] in {"host","cohost"},403,"author_required")
+            db.execute("UPDATE m_uploads SET state='cancelled',received=0 WHERE id=?",(upload_id,))
+            db.execute("UPDATE m_shares SET deleted=1 WHERE file_id=?",(upload_id,))
+            self._file_path(upload_id).unlink(missing_ok=True)
+            return {"cancelled":True}
+
+    def retry_upload(self,token,room_id,upload_id):
+        with self.transaction() as db:
+            m,_,_=self._auth(db,token,room_id);row=self._upload(db,room_id,upload_id)
+            reject(row["owner"]==m["identity"],403,"author_required")
+            reject(row["state"]=="cancelled",409,"upload_not_cancelled")
+            used=db.execute("SELECT coalesce(sum(size),0) FROM m_uploads WHERE room=? AND state<>'cancelled' AND expires>?",(room_id,self.clock())).fetchone()[0]
+            reject(used+row["size"]<=self.max_room,413,"room_storage_limit")
+            fd=os.open(self._file_path(upload_id),os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600);os.close(fd)
+            db.execute("UPDATE m_uploads SET state='uploading',received=0 WHERE id=?",(upload_id,))
+            return self._upload_view(db.execute("SELECT * FROM m_uploads WHERE id=?",(upload_id,)).fetchone())
+
+    def _shared_upload(self,db,room_id,upload_id,viewer=None):
+        row=self._upload(db,room_id,upload_id)
+        reject(row["state"]=="complete",404,"file_unavailable")
+        shares=db.execute("SELECT owner,manifest FROM m_shares WHERE room=? AND file_id=? AND deleted=0 AND expires>?",(room_id,upload_id,self.clock())).fetchall()
+        reject(any(json.loads(item["manifest"]).get("recipientIdentity") is None or viewer in {item["owner"],json.loads(item["manifest"]).get("recipientIdentity")} for item in shares),404,"file_not_shared")
+        return row
+
+    def download(self,token,room_id,upload_id):
+        with self.db() as db:
+            m,_,_=self._auth(db,token,room_id);row=self._shared_upload(db,room_id,upload_id,m["identity"])
+            path=self._file_path(upload_id)
+            reject(path.exists() and not path.is_symlink(),404,"file_unavailable")
+            with path.open("rb") as f:
+                reject(path.stat().st_size==row["size"] and hashlib.file_digest(f,"sha256").hexdigest()==row["sha256"],
+                       409,"content_hash_mismatch")
+            return path,self._upload_view(row)
+
+    def notes(self,token,room_id,share_id):
+        with self.db() as db:
+            m,_,_=self._auth(db,token,room_id);self._share(db,room_id,share_id,m["identity"])
+            rows=db.execute("SELECT * FROM m_notes WHERE room=? AND share_id=? ORDER BY created,id",(room_id,share_id))
+            return {"notes":[dict(x) for x in rows]}
+
+    def write_note(self,token,room_id,share_id,body,note_id=None):
+        exact_keys(body,{"text"}, {"expectedVersion"});text(body["text"],16000,empty=True)
+        with self.transaction() as db:
+            m,_,_=self._auth(db,token,room_id);self._share(db,room_id,share_id,m["identity"])
+            if note_id:
+                number(body.get("expectedVersion"),1,2**31-1)
+                row=db.execute("SELECT * FROM m_notes WHERE id=? AND room=? AND share_id=?",(note_id,room_id,share_id)).fetchone()
+                reject(row is not None,404,"note_not_found");reject(row["author"]==m["identity"],403,"author_required")
+                reject(row["version"]==body["expectedVersion"],409,"revision_conflict")
+                db.execute("UPDATE m_notes SET body=?,version=version+1,updated=?,deleted=? WHERE id=?",
+                           (body["text"],self.clock(),int(not body["text"].strip()),note_id))
+            else:
+                reject(bool(body["text"].strip()))
+                note_id=str(uuid.uuid4())
+                db.execute("INSERT INTO m_notes VALUES(?,?,?,?,?,1,?,?,0)",(note_id,room_id,share_id,m["identity"],body["text"],self.clock(),self.clock()))
+            self._event(db,room_id,"note",note_id,m["identity"])
+            return dict(db.execute("SELECT * FROM m_notes WHERE id=?",(note_id,)).fetchone())
+
+    def cleanup(self):
+        with self.transaction() as db:
+            now=self.clock()
+            rows=db.execute("SELECT id FROM m_uploads WHERE expires<=? OR state='cancelled'",(now,)).fetchall()
+            for row in rows:self._file_path(row["id"]).unlink(missing_ok=True)
+            db.execute("UPDATE m_shares SET deleted=1 WHERE expires<=?",(now,))
+            db.execute("UPDATE m_uploads SET state='expired',received=0 WHERE expires<=?",(now,))
+            db.execute("DELETE FROM m_sessions WHERE expires<=?",(now,))
+            db.execute("DELETE FROM codes WHERE expires<=?",(now,))
+            # Delete all retained content of expired rooms, preserving only their closed identity.
+            for room in db.execute("SELECT id FROM m_rooms WHERE expires<=?",(now,)).fetchall():
+                rid=room["id"]
+                db.execute("DELETE FROM m_reactions WHERE message IN (SELECT id FROM m_messages WHERE room=?)",(rid,))
+                for table in ("m_messages","m_notes","m_study_events","m_events","m_shares","m_uploads","m_sessions","m_members"):
+                    db.execute("DELETE FROM "+table+" WHERE room=?",(rid,))
+                db.execute("UPDATE m_rooms SET snapshot=NULL,ended=1 WHERE id=?",(rid,))
+            return {"removedFiles":len(rows)}

@@ -1,0 +1,49 @@
+{
+  "lane": "A/D backend and bounded media acceptance",
+  "worker": "יונתן · Meetings Backend & Media",
+  "recordedAt": "2026-12-12T23:47:26Z",
+  "branch": "feature/itorah-meetings-study-20261213",
+  "baseHEAD": "86588c64e5df5e9893c5c229d505f861aacdf9e6",
+  "commitCreatedByLane": false,
+  "files": {
+    "server/broker.py": "999b9a09b5f56b21e1f6a89a9eb8eae520ca6df8adac68adc577f1677ecadff5",
+    "server/store.py": "cf5f9cf19598f188a19b475453aa083054b50b6eb1c2b8635f87926a8c74d9e7",
+    "server/upstream_broker.py": "0fd5faa7b52791f1f00ec39a3ca5464c43a8b45012fef0b8632ebeb956c98f55",
+    "server/README.md": "98d09560b7b7e864df0437484967cc832805e6d9899d78c394ce59b5f6c9290d",
+    "server/PRODUCTION_AUTHORIZATION_GATE.md": "4574142d049d2766fc284441fcaf6d8a12c2e29a5f8fe47165b922bc0f9ca13d",
+    "server/UPSTREAM.json": "aba13cf3c0d81b84155da775604385b4ff2689379421776a304b00f0ddc458b2",
+    "tests/server/test_meetings_server.py": "4310ef9c6c33f06007b76ff59d294e4116f160d3aa5403bde4a863dcfeb0b32d",
+    "tests/server/test_media_moderation.py": "4f098972f04a2a4503abe9d44fb25dc3cd303306186356ca733333af393e371a",
+    "tests/server/test_chat_delta.py": "27b5db520c35f81d35ed916a9075285ee1bcba0a030489752e024e42f38bac0e",
+    "tests/server/media-acceptance.mjs": "eaf9a595c6569b7891a17513736a2b0c6cae156a06f4f0c753bfd493a588a046",
+    "tests/server/media-acceptance-browser.js": "243514d00b34f62e9348311b7b636ad65d21891fe85ba69e609f31c5a28c8ea0",
+    "tests/server/media-acceptance-summary.md": "fc8a808006a48f19036645031ccb77daea23dfd3a790ff8bff5757c7f0ce1e5b",
+    "tests/server/latest_result.json": "ab112649a8f0d690e9ff1b9a3ec1c2f5784f59c9ab99b1c4cb87efe9cf1324a3",
+    "tests/server/chat_delta_result.json": "6f64c47907e696d4e59684810ac4eb87bc6e9f8efdb51353bacd85f27c0827c6",
+    "tests/server/wire_compatibility.json": "c3a7b4a57583a2e4107d636236a9856c39e3eb9f7e7f26ba774a6a7fb0f95d6c",
+    "tests/server/upstream_result.json": "4fd989cd2475eb49a1528d8516211d84185ee634be82c8da3e5b2a77a585014b"
+  },
+  "gates": {
+    "backendMethods": {
+      "status": "PASS",
+      "count": 42,
+      "includesSharedWireVectors": 33
+    },
+    "unchangedProducerMethods": {
+      "status": "PASS",
+      "count": 7
+    },
+    "media2": "PASS",
+    "media5": "PASS",
+    "media10": "FAIL",
+    "publicNetwork": "NOT RUN",
+    "physicalDevices": "NOT RUN",
+    "canonicalProductionIssuer": "BLOCKED",
+    "immediateDurableRTCRevocation": "NOT ACCEPTED"
+  },
+  "notes": [
+    "Media source hash precedes independent chat delta correction; see individual receipts.",
+    "All changes remain in authorized server and tests/server lane; root owns integration and commits.",
+    "No production, DNS, firewall, billing, accounts, scheduled automation or upstream source change."
+  ]
+}

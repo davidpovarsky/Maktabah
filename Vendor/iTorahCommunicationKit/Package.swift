@@ -13,7 +13,8 @@ let package = Package(
             .product(name: "LiveKit", package: "client-sdk-swift"),
             .product(name: "LiveKitComponents", package: "components-swift")
         ]),
-        .testTarget(name: "iTorahCommunicationKitTests", dependencies: ["iTorahCommunicationKit"])
+        .testTarget(name: "iTorahCommunicationKitTests", dependencies: ["iTorahCommunicationKit"],
+                    resources: [.copy("Fixtures/vectors.json")])
     ],
     swiftLanguageModes: [.v5]
 )

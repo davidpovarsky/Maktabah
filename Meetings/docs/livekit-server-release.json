@@ -1,0 +1,11 @@
+{
+  "component": "livekit/livekit",
+  "tag": "v1.14.0",
+  "commit": "d9e5f945b954786e9885ae439c4ce7da3eac1185",
+  "archiveURL": "https://github.com/livekit/livekit/releases/download/v1.14.0/livekit_1.14.0_linux_amd64.tar.gz",
+  "archiveSHA256": "9e1e8fccab70d0b5c0c9a507e94d0935fa8aead7aeef9bb4140a1127a1af793b",
+  "archiveBytes": 21028376,
+  "binarySHA256": "5d8ed93ce31a93b8bb27c9f84a299844c59f85ec47bed3b685332943c6b6eed9",
+  "versionOutput": "livekit-server version 1.14.0",
+  "scope": "Isolated GCP acceptance; existing public services unchanged"
+}
