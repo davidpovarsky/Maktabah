@@ -1,6 +1,13 @@
 import Foundation
 
 enum ZayitSearchDataValidator {
+    static let currentIndexSchemaVersion = 3
+
+    private struct IndexMetadata: Decodable {
+        let schemaVersion: Int
+        enum CodingKeys: String, CodingKey { case schemaVersion = "schema_version" }
+    }
+
     static func managedPaths(
         seforimDB: URL,
         lexicalDB: URL,
@@ -29,16 +36,24 @@ enum ZayitSearchDataValidator {
         guard fm.fileExists(atPath: metadata.path) else {
             throw Error.missing("zayit-search-index/zayit-index-metadata.json")
         }
+        let metadataData = try Data(contentsOf: metadata)
+        guard let decoded = try? JSONDecoder().decode(IndexMetadata.self, from: metadataData),
+              decoded.schemaVersion == currentIndexSchemaVersion else {
+            throw Error.incompatibleIndex
+        }
         return .init(seforimDb: seforim.path, lexicalDb: lexical.path, indexDir: index.path)
     }
 
     enum Error: LocalizedError {
         case missing(String)
+        case incompatibleIndex
         var errorDescription: String? {
-            if case let .missing(value) = self {
+            switch self {
+            case let .missing(value):
                 return "Missing required item: \(value)"
+            case .incompatibleIndex:
+                return NSLocalizedString("This search index is out of date. Download the latest index or import an updated package.", comment: "Search index requires the current normalization contract")
             }
-            return nil
         }
     }
 }

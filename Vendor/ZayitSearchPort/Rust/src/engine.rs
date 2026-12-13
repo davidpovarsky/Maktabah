@@ -1,4 +1,6 @@
 use crate::{
+    database_identity::AdmittedDatabase,
+    index_schema::INDEX_SCHEMA_VERSION,
     line_decoder::LineDecoder,
     magic_dictionary_index::MagicDictionaryIndex,
     models::*,
@@ -16,7 +18,7 @@ use tantivy::{
 };
 
 pub struct ZayitSearchEngine {
-    paths: DataPaths,
+    source: AdmittedDatabase,
     index: Index,
     reader: tantivy::IndexReader,
     dictionary: Arc<MagicDictionaryIndex>,
@@ -25,12 +27,14 @@ pub struct ZayitSearchEngine {
 
 impl ZayitSearchEngine {
     pub fn open(paths: DataPaths) -> Result<Self> {
-        let report = validate_paths(&paths)?;
+        let (report, source) = validate_paths_and_admit(&paths)?;
         anyhow::ensure!(
             report.valid,
-            "invalid Zayit data folder: {:?}",
-            report.missing
+            "invalid Zayit data folder: missing={:?}, errors={:?}",
+            report.missing,
+            report.errors
         );
+        let source = source.context("validated library identity is missing")?;
         let index =
             Index::open_in_dir(&paths.index_dir).context("open prebuilt Zayit search index")?;
         let reader = index
@@ -39,10 +43,11 @@ impl ZayitSearchEngine {
             .try_into()?;
         let dictionary = Arc::new(MagicDictionaryIndex::open(&paths.lexical_db)?);
         let conn =
-            Connection::open_with_flags(&paths.seforim_db, OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+            Connection::open_with_flags(source.path(), OpenFlags::SQLITE_OPEN_READ_ONLY)?;
         let line_decoder = Arc::new(LineDecoder::new(&conn)?);
+        source.validate()?;
         Ok(Self {
-            paths,
+            source,
             index,
             reader,
             dictionary,
@@ -51,6 +56,7 @@ impl ZayitSearchEngine {
     }
 
     pub fn search(&self, request: &SearchRequest) -> Result<SearchPage> {
+        self.source.validate()?;
         let plan = build_query_plan(&request.query, request.near, &self.dictionary)?;
         anyhow::ensure!(
             !plan.tokens.is_empty() || !plan.exact_phrases.is_empty(),
@@ -64,7 +70,7 @@ impl ZayitSearchEngine {
         let take = request.offset.saturating_add(request.limit.max(1));
         let top = searcher.search(query.as_ref(), &TopDocs::with_limit(take))?;
         let conn =
-            Connection::open_with_flags(&self.paths.seforim_db, OpenFlags::SQLITE_OPEN_READ_ONLY)?;
+            Connection::open_with_flags(self.source.path(), OpenFlags::SQLITE_OPEN_READ_ONLY)?;
         conn.pragma_update(None, "query_only", "ON")?;
 
         let mut highlight_terms = plan.tokens.clone();
@@ -121,6 +127,7 @@ impl ZayitSearchEngine {
             });
         }
         hits.sort_by(|a, b| b.score.total_cmp(&a.score));
+        self.source.validate()?;
         Ok(SearchPage {
             is_last_page: request.offset + hits.len() >= total_hits as usize,
             hits,
@@ -313,7 +320,19 @@ fn numeric_set_query(field: Field, values: &[i64]) -> Box<dyn Query> {
     ))
 }
 
+#[derive(serde::Deserialize)]
+struct IndexMetadataAdmission {
+    schema_version: u32,
+    database_sha256: String,
+    source_db_size: u64,
+}
+
 pub fn validate_paths(paths: &DataPaths) -> Result<ValidationReport> {
+    Ok(validate_paths_and_admit(paths)?.0)
+}
+
+fn validate_paths_and_admit(paths: &DataPaths) -> Result<(ValidationReport, Option<AdmittedDatabase>)> {
+    let mut source = None;
     let mut missing = Vec::new();
     let mut errors = Vec::new();
     for (name, p, is_dir) in [
@@ -330,13 +349,33 @@ pub fn validate_paths(paths: &DataPaths) -> Result<ValidationReport> {
         let metadata = Path::new(&paths.index_dir).join("zayit-index-metadata.json");
         if !metadata.is_file() {
             errors.push("zayit-index-metadata.json is missing; rebuild the prebuilt index".into());
+        } else {
+            let admitted = std::fs::File::open(&metadata)
+                .context("read Zayit index metadata")
+                .and_then(|file| {
+                    serde_json::from_reader::<_, IndexMetadataAdmission>(file)
+                        .context("decode Zayit index metadata")
+                });
+            match admitted {
+                Ok(value) if value.schema_version == INDEX_SCHEMA_VERSION => {
+                    match AdmittedDatabase::admit(&paths.seforim_db, &value.database_sha256, value.source_db_size) {
+                        Ok(admitted) => source = Some(admitted),
+                        Err(error) => errors.push(error.to_string()),
+                    }
+                }
+                Ok(value) => errors.push(format!(
+                    "Zayit index schema {} is incompatible with required schema {}; install an updated search package",
+                    value.schema_version, INDEX_SCHEMA_VERSION
+                )),
+                Err(error) => errors.push(format!("invalid Zayit index metadata: {error}")),
+            }
         }
     }
-    Ok(ValidationReport {
+    Ok((ValidationReport {
         valid: missing.is_empty() && errors.is_empty(),
         missing,
         errors,
-    })
+    }, source))
 }
 
 struct Fields {

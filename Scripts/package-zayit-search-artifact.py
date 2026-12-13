@@ -26,11 +26,11 @@ def canonical_digest(value: dict) -> str:
     return hashlib.sha256(encoded).hexdigest()
 
 
-def compress_range(source: Path, offset: int, length: int, output: Path) -> None:
+def compress_range(source: Path, offset: int, length: int, output: Path, threads: int = 0) -> None:
     with source.open("rb") as input_handle, output.open("wb") as output_handle:
         input_handle.seek(offset)
         process = subprocess.Popen(
-            ["zstd", "-19", "--threads=0", "--no-progress", "-q", "-c"],
+            ["zstd", "-19", f"--threads={threads}", "--no-progress", "-q", "-c"],
             stdin=subprocess.PIPE,
             stdout=output_handle,
         )
@@ -46,6 +46,32 @@ def compress_range(source: Path, offset: int, length: int, output: Path) -> None
         process.stdin.close()
         if process.wait() != 0:
             raise RuntimeError(f"zstd failed for {source}")
+
+
+def verify_existing_range(source: Path, offset: int, length: int, packaged: Path) -> bool:
+    """Reuse only a complete frame whose decoded bytes equal this exact source range."""
+    if not packaged.is_file() or packaged.is_symlink():
+        return False
+    process = subprocess.Popen(
+        ["zstd", "--decompress", "--stdout", "--quiet", str(packaged)],
+        stdout=subprocess.PIPE,
+        stderr=subprocess.DEVNULL,
+    )
+    assert process.stdout is not None
+    try:
+        with source.open("rb") as input_handle:
+            input_handle.seek(offset)
+            decoded = 0
+            while chunk := process.stdout.read(8 * 1024 * 1024):
+                decoded += len(chunk)
+                if decoded > length or chunk != input_handle.read(len(chunk)):
+                    return False
+        return process.wait() == 0 and decoded == length
+    finally:
+        if process.poll() is None:
+            process.kill()
+            process.wait()
+        process.stdout.close()
 
 
 FORBIDDEN_MANAGED_FILENAMES = {".managed.json"}
@@ -75,11 +101,17 @@ def main() -> None:
     parser.add_argument("--peak-build-bytes", required=True, type=int)
     parser.add_argument("--data-profile", default="production")
     parser.add_argument("--data-profile-version", type=int, default=1)
+    parser.add_argument("--compression-threads", type=int, default=0,
+                        help="zstd worker count; 0 retains automatic selection")
+    parser.add_argument("--reuse-verified-parts", action="store_true",
+                        help="reuse existing complete parts only after exact source-range verification; reject invalid existing parts")
     args = parser.parse_args()
+    if args.compression_threads < 0:
+        parser.error("--compression-threads must be zero or positive")
 
     metadata = json.loads((args.index / "zayit-index-metadata.json").read_text())
-    if metadata["schema_version"] != 2:
-        raise RuntimeError("only Zayit index schema 2 can be published")
+    if metadata["schema_version"] != 3:
+        raise RuntimeError("only Zayit index schema 3 can be published")
     files = packageable_files(args.index)
 
     args.output.mkdir(parents=True, exist_ok=True)
@@ -93,7 +125,12 @@ def main() -> None:
             length = min(CHUNK_BYTES, size - offset)
             name = f"zayit-index-{len(parts):04d}.zst"
             destination = args.output / name
-            compress_range(source, offset, length, destination)
+            if args.reuse_verified_parts and (destination.exists() or destination.is_symlink()):
+                if not verify_existing_range(source, offset, length, destination):
+                    raise RuntimeError(f"existing part does not match its exact source range: {name}")
+                print(f"Reused verified part: {name}", flush=True)
+            else:
+                compress_range(source, offset, length, destination, args.compression_threads)
             packaged = destination.stat().st_size
             if packaged >= MAX_ASSET_BYTES:
                 raise RuntimeError(f"asset exceeds 1.9 GiB: {name}")
