@@ -12,13 +12,15 @@ enum MaktabahSystemMenuActions {
         source.perform { source in
             do {
                 let request = try ReaderRequest(source: source)
-                let locator = try await initialLocator(for: work, request: request)
-                let content = try await request.content(for: ReaderDestinationResolver.resolve(locator: locator))
-                let intent = PublicNavigationSpecV2(
-                    destination: UIDestinationID(rawValue: "native.reader")!,
-                    backend: ActionAppIdentityBridge.actionBackend(source.backend),
-                    content: content, presentation: .newTab)
-                try await request.navigate(intent)
+                try await ActionLiveBackendBridge.shared.withMenuReaderCatalog(request.invocation) {
+                    let locator = try await initialLocator(for: work, request: request)
+                    let content = try await request.content(for: ReaderDestinationResolver.resolve(locator: locator))
+                    let intent = PublicNavigationSpecV2(
+                        destination: UIDestinationID(rawValue: "native.reader")!,
+                        backend: ActionAppIdentityBridge.actionBackend(source.backend),
+                        content: content, presentation: .newTab)
+                    try await request.navigate(intent)
+                }
             } catch { report(error, source: source) }
         }
     }
@@ -34,17 +36,19 @@ enum MaktabahSystemMenuActions {
         source.perform { source in
             do {
                 let request = try ReaderRequest(source: source, isCurrent: isCurrent)
-                var target = locator
-                if LibraryReadingUnitPolicy.requiresBoundedResolution(target, hasExplicitLocator: hasExplicitLocator) {
-                    let work = LibraryWork(locator: target, title: title, heTitle: nil, categories: [], description: nil)
-                    target = try await firstLocator(for: work, request: request)
+                try await ActionLiveBackendBridge.shared.withMenuReaderCatalog(request.invocation) {
+                    var target = locator
+                    if LibraryReadingUnitPolicy.requiresBoundedResolution(target, hasExplicitLocator: hasExplicitLocator) {
+                        let work = LibraryWork(locator: target, title: title, heTitle: nil, categories: [], description: nil)
+                        target = try await firstLocator(for: work, request: request)
+                    }
+                    let content = try await request.content(for: ReaderDestinationResolver.resolve(locator: target))
+                    let intent = PublicNavigationSpecV2(
+                        destination: UIDestinationID(rawValue: "native.reader")!,
+                        backend: ActionAppIdentityBridge.actionBackend(source.backend),
+                        content: content, presentation: .newTab)
+                    try await request.navigate(intent)
                 }
-                let content = try await request.content(for: ReaderDestinationResolver.resolve(locator: target))
-                let intent = PublicNavigationSpecV2(
-                    destination: UIDestinationID(rawValue: "native.reader")!,
-                    backend: ActionAppIdentityBridge.actionBackend(source.backend),
-                    content: content, presentation: .newTab)
-                try await request.navigate(intent)
             } catch { report(error, source: source) }
         }
     }

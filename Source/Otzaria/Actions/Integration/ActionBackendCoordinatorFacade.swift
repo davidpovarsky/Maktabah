@@ -215,7 +215,56 @@ final class ActionBackendCoordinatorFacade: ActionBackendStatePort, ActionResolv
         return result
     }
 
+    // Children inherit this binding through the reader plan. Clear the projection
+    // on exit even if a cancelled Core worker is still unwinding.
+    @MainActor private final class ReaderCatalog {
+        let owner: ActionBackendCoordinatorFacade
+        let original: ActionPortInvocation
+        var projection: ActionPublicCatalogSnapshot?
+        var active = true
+
+        init(owner: ActionBackendCoordinatorFacade, original: ActionPortInvocation) {
+            self.owner = owner
+            self.original = original
+        }
+    }
+
+    @TaskLocal private static var readerCatalog: ReaderCatalog?
+
+    func withMenuReaderCatalog(_ invocation: ActionPortInvocation,
+                               operation: @MainActor () async throws -> Void) async rethrows {
+        guard invocation.snapshot.backend == .otzaria, resourceWitness != nil else {
+            return try await operation()
+        }
+        let scope = ReaderCatalog(owner: self, original: invocation)
+        defer { scope.active = false; scope.projection = nil }
+        try await Self.$readerCatalog.withValue(scope, operation: operation)
+    }
+
     private func catalogWorks(backend: ActionBackendID, invocation: ActionPortInvocation) async throws -> ActionPublicCatalogSnapshot {
+        guard backend == .otzaria, let scope = Self.readerCatalog, scope.owner === self,
+              invocation.requestId == scope.original.requestId, invocation.snapshot == scope.original.snapshot else {
+            return try await loadCatalogWorks(backend: backend, invocation: invocation)
+        }
+        // Core projects the remaining budget into milliseconds. Check both
+        // deadlines against the live resource-backed snapshot on every reuse.
+        guard scope.active else { throw CancellationError() }
+        let projection: ActionPublicCatalogSnapshot
+        if let existing = scope.projection {
+            try await require("catalog.resolveWork", backend: backend, invocation: invocation)
+            projection = existing
+        } else {
+            projection = try await loadCatalogWorks(backend: backend, invocation: invocation)
+        }
+        let current = try await snapshot()
+        try ActionBackendInvocationGuard.check(invocation, current: current, target: backend)
+        try ActionBackendInvocationGuard.check(scope.original, current: current, target: backend)
+        guard scope.active else { throw CancellationError() }
+        if scope.projection == nil { scope.projection = projection }
+        return projection
+    }
+
+    private func loadCatalogWorks(backend: ActionBackendID, invocation: ActionPortInvocation) async throws -> ActionPublicCatalogSnapshot {
         let source = try await sourceCatalogWorks(backend: backend, invocation: invocation)
         guard backend == .otzaria else {
             return .init(sourceWorks: source.works, works: source.works, workKeys: source.workKeys,
