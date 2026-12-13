@@ -64,6 +64,30 @@ class LiveKitModerator:
             with urllib.request.build_opener(NoRedirect).open(req,timeout=5) as response:
                 reject(response.status==200,503,"media_moderation_failed")
                 reject(len(response.read(65537))<=65536,503,"media_moderation_failed")
+        except urllib.error.HTTPError as error:
+            # DeleteRoom reports a missing room as a typed Twirp 404. For an
+            # authorized canonical end, the media-side result is already met.
+            # A generic 404 (including bad_route), or any remove failure, is not.
+            try:
+                with error:
+                    if action=="end" and error.code==404:
+                        raw=error.read(65537)
+                        if len(raw)<=65536:
+                            def unique_object(items):
+                                result={}
+                                for key,value in items:
+                                    if key in result:
+                                        raise ValueError("duplicate_json_key")
+                                    result[key]=value
+                                return result
+                            def no_constant(_):
+                                raise ValueError("invalid_json_constant")
+                            body=json.loads(raw,object_pairs_hook=unique_object,parse_constant=no_constant)
+                            if isinstance(body,dict) and body.get("code")=="not_found":
+                                return
+            except (ValueError,UnicodeError,RecursionError,urllib.error.URLError,TimeoutError,OSError):
+                pass
+            raise APIError(503,"media_moderation_failed") from None
         except (urllib.error.URLError,TimeoutError,OSError):
             raise APIError(503,"media_moderation_failed") from None
 

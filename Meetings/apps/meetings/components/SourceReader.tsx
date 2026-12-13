@@ -6,11 +6,46 @@ import {SharedContentMemoryCache} from '@itorah/content';
 import {type Locale,type Session,type Share,type Note,request,roomPath,safeMessage,digest} from '@itorah/web/api';
 import {tr} from '../../../packages/design-system/i18n';
 import type {PDFDocumentProxy,RenderTask} from 'pdfjs-dist';
-export type ReaderProps={share:Share;anchor:StudyAnchorV2;session:Session;locale:Locale;cache:SharedContentMemoryCache;onAnchor:(anchor:StudyAnchorV2)=>void;onPDFPages?:(sourceHash:string,payloadHash:string,pages:number)=>void};
-export default function SourceReader({share,anchor,session,locale,cache,onAnchor,onPDFPages}:ReaderProps){
+export type ReaderProps={share:Share;anchor:StudyAnchorV2;navigationRevision:number;session:Session;locale:Locale;cache:SharedContentMemoryCache;onAnchor:(anchor:StudyAnchorV2)=>void;onPDFPages?:(sourceHash:string,payloadHash:string,pages:number)=>void};
+export default function SourceReader({share,anchor,navigationRevision,session,locale,cache,onAnchor,onPDFPages}:ReaderProps){
  const t=(key:Parameters<typeof tr>[1])=>tr(locale,key);
  const [bytes,setBytes]=useState<Uint8Array|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(false),[progress,setProgress]=useState(0),[fontSize,setFontSize]=useState(23),[leading,setLeading]=useState(1.9),[query,setQuery]=useState(''),[showContents,setShowContents]=useState(false),[showNotes,setShowNotes]=useState(false),[imageURL,setImageURL]=useState(''),[pdf,setPDF]=useState<PDFDocumentProxy|null>(null),[pages,setPages]=useState(0),[zoom,setZoom]=useState(1.2),[searchPages,setSearchPages]=useState<number[]>([]),[searching,setSearching]=useState(false),[pointing,setPointing]=useState(false);
  const canvas=useRef<HTMLCanvasElement>(null),textLayer=useRef<HTMLDivElement>(null),scroller=useRef<HTMLDivElement>(null),article=useRef<HTMLElement>(null),lastScroll=useRef(0),lastPointer=useRef(0),remoteScroll=useRef(false);
+ const readerState=useRef({anchor,onAnchor});
+ const trailingScroll=useRef<ReturnType<typeof setTimeout>|null>(null);
+ const lastPublishedScroll=useRef<{scope:string;fraction:number}|null>(null);
+ readerState.current={anchor,onAnchor};
+ function scrollScope(value:StudyAnchorV2){
+  return JSON.stringify([value.contentHash,value.locationID,value.page??null]);
+ }
+ function cancelPendingScroll(){
+  if(trailingScroll.current!==null)clearTimeout(trailingScroll.current);
+  trailingScroll.current=null;
+ }
+ function publishScroll(scope:string){
+  const el=scroller.current,current=readerState.current;
+  if(!el||remoteScroll.current||scope!==scrollScope(current.anchor))return;
+  const fraction=Math.max(0,Math.min(1,el.scrollTop/Math.max(1,el.scrollHeight-el.clientHeight)));
+  if(lastPublishedScroll.current?.scope===scope&&lastPublishedScroll.current.fraction===fraction)return;
+  lastScroll.current=Date.now();
+  lastPublishedScroll.current={scope,fraction};
+  current.onAnchor({...current.anchor,scroll:{elementID:current.anchor.locationID,fraction}});
+ }
+ function scrolled(){
+  if(remoteScroll.current||!scroller.current)return;
+  const scope=scrollScope(readerState.current.anchor);
+  const delay=350-(Date.now()-lastScroll.current);
+  if(delay<=0){
+   cancelPendingScroll();publishScroll(scope);
+  }else if(trailingScroll.current===null){
+   // Keep one trailing sample so a short animated wheel gesture reaches its final place.
+   trailingScroll.current=setTimeout(()=>{trailingScroll.current=null;publishScroll(scope);},delay);
+  }
+ }
+ useEffect(()=>{
+  cancelPendingScroll();lastPublishedScroll.current=null;lastScroll.current=0;
+  return cancelPendingScroll;
+ },[anchor.contentHash,anchor.locationID,anchor.page]);
  useEffect(()=>{
   const controller=new AbortController();setBytes(null);setError('');setProgress(0);
   const load=async()=>{if(!share.fileID)return;setLoading(true);try{
@@ -52,8 +87,16 @@ export default function SourceReader({share,anchor,session,locale,cache,onAnchor
   return()=>{cancelled=true;render?.cancel();layer?.cancel();};
  },[pdf,anchor.page,zoom,share.rights.canCopy,locale]);
  useEffect(()=>{
-  if(!anchor.scroll||!scroller.current)return;remoteScroll.current=true;const el=scroller.current;el.scrollTop=anchor.scroll.fraction*Math.max(0,el.scrollHeight-el.clientHeight);const timer=setTimeout(()=>{remoteScroll.current=false;},200);return()=>clearTimeout(timer);
- },[anchor.scroll?.fraction,anchor.scroll?.elementID]);
+  // The parent advances this revision only for explicit navigation or an accepted
+  // remote view. Local scroll echoes and late acknowledgements must not stop a gesture.
+  cancelPendingScroll();lastPublishedScroll.current=null;remoteScroll.current=false;
+  const current=readerState.current.anchor,el=scroller.current;
+  if(!current.scroll||!el||(share.fileID&&!bytes))return;
+  remoteScroll.current=true;
+  el.scrollTop=current.scroll.fraction*Math.max(0,el.scrollHeight-el.clientHeight);
+  const timer=setTimeout(()=>{remoteScroll.current=false;},200);
+  return()=>{clearTimeout(timer);remoteScroll.current=false;};
+ },[navigationRevision,bytes,share.fileID]);
  const text=share.text??share.segments?.map(s=>s.text).join('\n\n')??(bytes&&share.anchor.contentType==='text'?new TextDecoder().decode(bytes):'');
  function marked(value:string,locationID:string){
   const marks:{start:number;end:number;kind:'search'|'selection'}[]=[];
@@ -88,7 +131,7 @@ export default function SourceReader({share,anchor,session,locale,cache,onAnchor
   {searchPages.length>0&&<div className="search-results">{searchPages.map(page=><button key={page} onClick={()=>onAnchor({...anchor,page,locationID:'page:'+page})}>{t('page')} {page}</button>)}</div>}
   <div className="reader-body">
    {showContents&&<nav className="contents" aria-label={t('section')}><h3>{t('section')}</h3>{pdf?Array.from({length:Math.min(pages,1000)},(_,i)=><button key={i} className={anchor.page===i+1?'selected':''} onClick={()=>onAnchor({...anchor,page:i+1,locationID:'page:'+(i+1)})}>{t('page')} {i+1}</button>):share.segments?.map(segment=><button key={segment.locationID} onClick={()=>{document.getElementById('segment-'+segment.locationID)?.scrollIntoView({block:'start',behavior:'smooth'});onAnchor({...anchor,locationID:segment.locationID});}}>{segment.locationID}</button>)??<p>{share.title}</p>}</nav>}
-   <div className="reader-scroll" ref={scroller} onPointerMove={point} onCopy={e=>{if(!share.rights.canCopy)e.preventDefault();}} onScroll={()=>{if(remoteScroll.current||!scroller.current||Date.now()-lastScroll.current<350)return;lastScroll.current=Date.now();const el=scroller.current;onAnchor({...anchor,scroll:{elementID:anchor.locationID,fraction:el.scrollTop/Math.max(1,el.scrollHeight-el.clientHeight)}});}}>
+   <div className="reader-scroll" ref={scroller} onPointerMove={point} onCopy={e=>{if(!share.rights.canCopy)e.preventDefault();}} onScroll={scrolled}>
     {loading&&<div className="reader-loading"><LoaderCircle className="spin" size={26}/><p>{t('loading')} {progress>0&&progress+'%'}</p></div>}
     {error&&<p className="inline-error" role="alert">{error}</p>}
     {pdf?<div className="pdf-page" data-pointer-surface style={{direction:'ltr'}}><canvas ref={canvas} aria-label={t('page')+' '+(anchor.page??1)}/><div ref={textLayer} className="textLayer"/>{pointer}</div>:imageURL?<div className="shared-image-wrap" data-pointer-surface><img className="shared-image" src={imageURL} alt={share.title}/>{pointer}</div>:text?<article ref={article} data-pointer-surface className={'source-text '+(!share.rights.canCopy?'no-copy':'')} dir="auto" style={{fontSize,lineHeight:leading}} onMouseUp={selection} onTouchEnd={selection}>{share.segments?share.segments.map(segment=><section key={segment.locationID} id={'segment-'+segment.locationID}><small className="segment-label">{segment.locationID}</small><p data-source-location={segment.locationID}>{marked(segment.text,segment.locationID)}</p></section>):<p data-source-location={share.anchor.locationID}>{marked(text,share.anchor.locationID)}</p>}{pointer}</article>:!loading&&!error&&<div className="panel-empty"><BookOpen size={40}/><p>{t('noSource')}</p></div>}
