@@ -415,6 +415,7 @@ final class OtzariaSearchIndexManager: @unchecked Sendable {
             options: [.skipsHiddenFiles]
         ) { candidates += children }
         for candidate in candidates {
+            guard !candidate.lastPathComponent.contains(".retained-") else { continue }
             guard ![".building", ".installing", ".previous"].contains(where: { candidate.lastPathComponent.hasSuffix($0) }) else { continue }
             let url = candidate.appendingPathComponent("otzaria_prebuilt_installation.json")
             guard let data = try? Data(contentsOf: url),
@@ -589,6 +590,7 @@ final class OtzariaSearchIndexManager: @unchecked Sendable {
                         && !candidate.lastPathComponent.hasSuffix(".building")
                         && !candidate.lastPathComponent.hasSuffix(".installing")
                         && !candidate.lastPathComponent.hasSuffix(".previous")
+                        && !candidate.lastPathComponent.contains(".retained-")
                         && fileManager.fileExists(
                             atPath: candidate.appendingPathComponent("otzaria_prebuilt_installation.json").path
                         )

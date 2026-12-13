@@ -11,6 +11,10 @@ import argparse, datetime, hashlib, json, os, subprocess, tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "7e777509d486a17bec5b4bd437a9ac7f51d3a43a"
+LEGACY = "3b315352ad21325c6e8e6e0d368e928435bc3f1d"
+# Only the reviewed schema migration may change preparation. Identity and seed
+# eligibility must still match the original exact-writer implementation.
+PREPARE_SHA256 = "ad8386c33638746d538f962605c6b79dba8eedea1aed482f1330ab24398c03b4"
 POLICY = "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactPolicy.swift"
 INSTALLER = "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactInstaller.swift"
 MANAGER = "Source/Otzaria/Search/OtzariaSearchIndexManager.swift"
@@ -38,7 +42,9 @@ def digest(data):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--artifacts-dir", required=True, type=Path)
-    parser.add_argument("--baseline-flows", action="store_true")
+    flows = parser.add_mutually_exclusive_group()
+    flows.add_argument("--baseline-flows", action="store_true")
+    flows.add_argument("--legacy-flows", action="store_true", help="Run pre-migration schema 4 flows")
     parser.add_argument("--swiftc", default="swiftc")
     parser.add_argument("--compile-timeout-seconds", type=int, default=120)
     parser.add_argument("--compiler-jobs", type=int, default=1)
@@ -64,7 +70,11 @@ def main():
     manifest = (ROOT / "Source/Otzaria/Search/Distribution/OtzariaSearchArtifactManifest.swift").read_text(encoding="utf-8-sig")
     model_source += "\n" + manifest.split("extension OtzariaSearchArtifactError:", 1)[0]
     (owned / "Models.swift").write_text(model_source, encoding="utf-8")
-    subject = original if options.baseline_flows else current
+    legacy_manager = subprocess.check_output(["git", "show", LEGACY + ":" + MANAGER], cwd=ROOT)
+    modern = not (options.baseline_flows or options.legacy_flows)
+    subject = original if options.baseline_flows else current.copy()
+    if options.legacy_flows:
+        subject[MANAGER] = legacy_manager
     installer = subject[INSTALLER].decode("utf-8-sig")
     manager = subject[MANAGER].decode("utf-8-sig")
     install_methods = ["    func install(", "    func installStreaming(", "    func recover(",
@@ -80,10 +90,14 @@ def main():
                        "    func recoverTrustedManagedIndex(", "    private func canSeedBuildingIndex("]
     if "    func trustedManagedReadManifest(" in manager:
         manager_methods.append("    func trustedManagedReadManifest(")
-    for marker in ("    func validateCurrentIndexSource(", "    private func readValidationMetadata("):
+    for marker in ("    private func recoverTrustedManagedIndexUnderDatabaseLock(", "    func validateCurrentIndexSource(", "    private func readValidationMetadata("):
         if marker in manager:
             manager_methods.append(marker)
-    source = "import Foundation\nfinal class OtzariaSearchIndexManager: @unchecked Sendable {\n"
+    source = "import Foundation\n"
+    if modern:
+        manager_methods.append("    func trustedManagedArtifactIdentity(")
+        source += block(manager, "enum OtzariaSourceIndexGeneration ") + "\n"
+    source += "final class OtzariaSearchIndexManager: @unchecked Sendable {\n"
     source += (ROOT / "Tests/HQ/search/IndexReadCompatibilityManagerBoundary.swift").read_text(encoding="utf-8")
     source += "\n".join(block(manager, name) for name in manager_methods)
     if "    func trustedManagedReadManifest(" not in manager:
@@ -92,25 +106,34 @@ def main():
     (owned / "Manager.swift").write_text(source, encoding="utf-8")
     writer_markers = ["    func makeIdentity(", "    func prepareOrResumeBuildingIndex(",
                       "    private func canSeedBuildingIndex("]
-    writer_parity = {marker.strip(): block(current[MANAGER].decode("utf-8-sig"), marker)
+    writer_parity = {marker.strip(): block(legacy_manager.decode("utf-8-sig"), marker)
         == block(original[MANAGER].decode("utf-8-sig"), marker) for marker in writer_markers}
     if not all(writer_parity.values()):
-        raise RuntimeError("An exact-writer method changed")
+        raise RuntimeError("A historical exact-writer method changed")
+    for marker in writer_markers:
+        candidate = block(current[MANAGER].decode("utf-8-sig"), marker)
+        if "prepareOrResumeBuildingIndex" in marker:
+            if digest(candidate.encode()) != PREPARE_SHA256:
+                raise RuntimeError("Unreviewed change to generation preparation")
+        elif candidate != block(original[MANAGER].decode("utf-8-sig"), marker):
+            raise RuntimeError("An exact-writer method changed: " + marker)
     exe = owned / ("read-compat.exe" if os.name == "nt" else "read-compat")
     fixtures = [ROOT / "Tests/HQ/search/IndexReadCompatibilityBoundary.swift",
                 ROOT / "Tests/HQ/search/IndexReadCompatibilityFixtures.swift"]
     command = [options.swiftc, "-parse-as-library", "-swift-version", "6", "-strict-concurrency=complete",
-               "-j", str(options.compiler_jobs),
+               "-j", str(options.compiler_jobs), *(["-D", "SCHEMA12"] if modern else []),
                *map(str, owned.glob("*.swift")), *map(str, fixtures), "-o", str(exe)]
     report = dict(observed_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),
-        base=BASE, flow_source="baseline" if options.baseline_flows else "working_tree",
+        base=BASE, flow_source="baseline" if options.baseline_flows else ("working_tree" if modern else LEGACY),
+        reviewed_generation_prepare_sha256=PREPARE_SHA256,
         source_sha256={p:digest(b) for p,b in subject.items()},
-        candidate_policy_sha256=digest(current[POLICY]), exact_writer_methods_unchanged=writer_parity,
+        candidate_policy_sha256=digest(current[POLICY]), legacy_exact_writer_methods_unchanged=writer_parity,
         fixture_sha256={str(p.relative_to(ROOT)):digest(p.read_bytes()) for p in fixtures},
         manager_boundary_sha256=digest((ROOT / "Tests/HQ/search/IndexReadCompatibilityManagerBoundary.swift").read_bytes()),
         runner_sha256=digest(Path(__file__).read_bytes()),
         manifest_sha256={name:digest((ROOT/name).read_bytes()) for name in [
             "Tests/HQ/search/Fixtures/otzaria-miniTest10-v6-manifest.json",
+            "Tests/HQ/search/Fixtures/actual-schema12-build-info.json",
             "Tests/HQ/search/Fixtures/actual-265-d5-build-info-20261120.json",
             "docs/hq-search/manifests/otzaria-search-manifest.json"]},
         generated_swift_sha256={p.name:digest(p.read_bytes()) for p in owned.glob("*.swift")},

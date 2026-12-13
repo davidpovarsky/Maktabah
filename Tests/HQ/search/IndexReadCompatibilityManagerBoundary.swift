@@ -1,6 +1,11 @@
 // Included inside the fixture manager; actual methods are extracted separately.
 static let shared = OtzariaSearchIndexManager()
-var indexRootURL: URL { FixtureWorld.root.appendingPathComponent("indexes") }
+var profileSearchRoot: URL { FixtureWorld.root.appendingPathComponent("indexes", isDirectory: true) }
+#if SCHEMA12
+var indexRootURL: URL { OtzariaSourceIndexGeneration.root(in: profileSearchRoot) }
+#else
+var indexRootURL: URL { profileSearchRoot }
+#endif
 func indexURL(for path: String) -> URL { indexRootURL.appendingPathComponent("managed-library") }
 func buildingIndexURL(for path: String) -> URL { indexURL(for: path).appendingPathExtension("building") }
 func previousIndexURL(for path: String) -> URL { indexURL(for: path).appendingPathExtension("previous") }

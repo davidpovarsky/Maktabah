@@ -443,12 +443,52 @@ import Foundation
             try require(!manager.fixtureCanSeed(from: final, identity: identity), "old producer seeded a different writer")
             try require(try finalSnapshot(final) == before, "seed eligibility mutated final")
         }
+        #if SCHEMA12
+        let response = try JSONDecoder().decode(ActualBuildInfoFixture.Response.self,
+            from: Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1])
+                .appendingPathComponent("Tests/HQ/search/Fixtures/actual-schema12-build-info.json")))
+        try require(response.ok && response.value.indexSchemaVersion == OtzariaSourceIndexGeneration.schema,
+                    "missing real schema 12 C buildInfo")
+        await run("schema12_never_rediscovers_retained_staging_or_backup") {
+            let (artifact, path) = try reset("retained")
+            for candidate in [manager.buildingIndexURL(for: path), manager.previousIndexURL(for: path)] {
+                let location = candidate.appendingPathExtension("retained-test")
+                _ = try trustedIndex(artifact, path: path, url: location)
+                let before = try finalSnapshot(location)
+                try require(manager.trustedManagedArtifactIdentity(databasePath: path) == nil,
+                            "retained artifact was advertised as active")
+                try require(try manager.recoverTrustedManagedIndex(databasePath: path) == nil,
+                            "retained artifact was promoted without validation")
+                try require(try finalSnapshot(location) == before, "retained files changed")
+            }
+        }
+        await run("schema12_rejects_legacy_artifact_and_writer") {
+            let (_, path) = try reset("legacy-rejected")
+            try require(rejects { try probe(mini, build: response.value) }, "unqualified producer admitted")
+            let legacy = try manager.makeIdentity(databasePath: path, catalogueHash: "old")
+            try require(rejects {
+                _ = try manager.prepareOrResumeBuildingIndex(databasePath: path, identity: legacy)
+            }, "schema 4 writer admitted into schema 12")
+        }
+        await run("schema12_rejects_changed_source_before_staging") {
+            let (_, path) = try reset("changed-source")
+            FixtureWorld.build = response.value
+            let identity = try manager.makeIdentity(databasePath: path, catalogueHash: "source")
+            try Data("replacement".utf8).write(to: URL(fileURLWithPath: path))
+            try require(rejects {
+                _ = try manager.prepareOrResumeBuildingIndex(databasePath: path, identity: identity)
+            }, "changed database admitted")
+        }
+        #endif
         for sameWriter in [false, true] {
             await run("checkpoint_\(sameWriter ? "same_writer_resumes" : "cross_writer_does_not_resume_or_seed")") {
                 let (artifact, path) = try reset(sameWriter ? "resume-exact" : "resume-cross")
                 let final = try trustedIndex(artifact, path: path); let before = try finalSnapshot(final)
                 let building = manager.buildingIndexURL(for: path)
                 try FileManager.default.createDirectory(at: building, withIntermediateDirectories: true)
+                #if SCHEMA12
+                FixtureWorld.build = response.value
+                #endif
                 let current = try manager.makeIdentity(databasePath: path, catalogueHash: artifact.manifest.lexicalArtifact.catalogueHash)
                 let previous = sameWriter ? current : try SubjectArtifactPolicy.artifactProducerIdentity(manifest: artifact.manifest,
                     database: manager.currentFingerprint(databasePath: path), requiredResourceNames: Set(consumer.resourceHashes.keys))
@@ -461,6 +501,15 @@ import Foundation
                 let resumed = try manager.prepareOrResumeBuildingIndex(databasePath: path, identity: current)
                 try require((resumed.checkpoint != nil) == sameWriter, "checkpoint exact-writer comparison changed")
                 try require(FileManager.default.fileExists(atPath: marker.path) == sameWriter, "partial generation ownership changed")
+                #if SCHEMA12
+                if !sameWriter {
+                    let retained = try FileManager.default.contentsOfDirectory(at: manager.indexRootURL,
+                        includingPropertiesForKeys: nil).filter { $0.lastPathComponent.contains(".retained-") }
+                    try require(retained.count == 1, "interrupted generation not retained")
+                    let bytes = try Data(contentsOf: retained[0].appendingPathComponent("committed-pages"))
+                    try require(bytes == Data("old-partial".utf8), "interrupted generation was modified")
+                }
+                #endif
                 try require(try finalSnapshot(final) == before, "resume touched committed final")
             }
         }
