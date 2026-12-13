@@ -16,8 +16,8 @@ enum MaktabahSystemDefaults {
         publish()
         guard observation == nil else { return }
         observation = NotificationCenter.default.addObserver(
-            forName: UserDefaults.didChangeNotification, object: nil, queue: .main
-        ) { _ in
+            forName: UserDefaults.didChangeNotification, object: nil, queue: nil
+        ) { @Sendable _ in
             Task { @MainActor in publish() }
         }
     }
