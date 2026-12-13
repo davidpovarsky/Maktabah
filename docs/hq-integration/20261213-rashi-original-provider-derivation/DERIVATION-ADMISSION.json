@@ -1,0 +1,36 @@
+{
+  "actualOutputWorkspace": "/Users/m1/builds/otz-study-original-provider-derivation-21fd93d5-01",
+  "at": "2026-12-13T17:30:32.112533+00:00",
+  "authorization": "Re-execute original independent source derivation for the authorized exact iOS release.",
+  "compiler_before": [],
+  "free_bytes": 26960613376,
+  "non_compiling_xcode_processes": [
+    {
+      "executable": "xcodebuild",
+      "phase": {
+        "action": "XCTest diagnostics after completed build",
+        "buildEndUTC": "2026-12-13T17:23:02.514586+00:00",
+        "buildLogSHA256": "4776c9360f08196a6f637baf735726d29917d036b6febb1b0b33e9f0134d8676",
+        "completedBuildLog": "/Users/m1/caches/managed/derived/0900194aacc313e8c021dd1c/Logs/Build/BEA74DD0-B19D-44C7-A292-3FEF11829EEC.xcactivitylog",
+        "scheme": "App",
+        "testManagerLog": "/Users/m1/caches/managed/derived/0900194aacc313e8c021dd1c/Logs/Test/Test-App-2026.12.13_18-19-26-+0100.xcresult/Staging/1_Test/Diagnostics/iPhone 17_F12541A7-A323-4481-8B3C-83682EED0F1E/testmanagerd.log",
+        "testManagerSHA256": "a54b947d2b56776deafd2447c96d20023845fefec554ac68e0d1123f1de4dff4",
+        "testProject": "OBAKit",
+        "xcodebuildDiagnostic": "18:24:00.815 xcodebuild[77006:117626577] Requesting crash report collection"
+      },
+      "pid": 77006
+    }
+  ],
+  "own_incremental_bytes": 536870912,
+  "peers": [
+    {
+      "estimate_incremental_bytes": 3221225472,
+      "lease_id": "0900194aacc313e8c021dd1c"
+    }
+  ],
+  "reclaimable_ram_bytes": 4597350400,
+  "required_bytes": 8053063680,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "sourceCommit": "21fd93d5ef9004ff680444ccd4e49f6c6dfddb64",
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5306.\nPages active:                                 276562.\nPages inactive:                               271816.\nPages speculative:                              3478.\nPages throttled:                                   0.\nPages wired down:                             248661.\nPages purgeable:                                2028.\n\"Translation faults\":                    70551516624.\nPages copy-on-write:                      2549099567.\nPages zero filled:                       33833303529.\nPages reactivated:                        3829320006.\nPages purged:                              207638232.\nFile-backed pages:                            210282.\nAnonymous pages:                              341574.\nPages stored in compressor:                   584667.\nPages occupied by compressor:                 209223.\nDecompressions:                           3406934605.\nCompressions:                             4964905574.\nPageins:                                  4459921395.\nPageouts:                                   12021082.\nSwapins:                                    44082961.\nSwapouts:                                   53244051.\n"
+}
