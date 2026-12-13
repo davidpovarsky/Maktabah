@@ -1,0 +1,76 @@
+{
+  "startedAtUnix": 1797131536.5581121,
+  "scope": "Restart only root-owned local fixture broker; preserve database, settings, limits and three other processes",
+  "brokerSourceSHA256": "536c76b92d8bf9d8d367ab9cb95f11fce7fbb048c2e8c5429f7766245c4b17fd",
+  "before": [
+    {
+      "name": "livekit",
+      "pid": 322799,
+      "start": "1125461"
+    },
+    {
+      "name": "tls",
+      "pid": 322806,
+      "start": "1125471"
+    },
+    {
+      "name": "broker",
+      "pid": 358583,
+      "start": "1612827"
+    },
+    {
+      "name": "web",
+      "pid": 363373,
+      "start": "1673455"
+    }
+  ],
+  "roomCountBefore": 11,
+  "settingsSHA256": "cfb47e94e16454b482a8712190e97dc95fa64347eb9a954089724cc9a2f56341",
+  "runtimeDBReset": false,
+  "authorityOrCapChanged": false,
+  "publicServicesChanged": false,
+  "helperExitCode": 0,
+  "helper": {
+    "brokerRestarted": true,
+    "otherOwnedProcessesUnchanged": true,
+    "productionChanged": false
+  },
+  "after": [
+    {
+      "name": "livekit",
+      "pid": 322799,
+      "start": "1125461"
+    },
+    {
+      "name": "tls",
+      "pid": 322806,
+      "start": "1125471"
+    },
+    {
+      "name": "broker",
+      "pid": 395441,
+      "start": "2088234"
+    },
+    {
+      "name": "web",
+      "pid": 363373,
+      "start": "1673455"
+    }
+  ],
+  "newBroker": {
+    "name": "broker",
+    "pid": 395441,
+    "start": "2088234"
+  },
+  "otherOwnedProcessesUnchanged": true,
+  "oldBrokerGone": true,
+  "allCurrentProcessesAlive": true,
+  "roomCountAfter": 11,
+  "health": {
+    "status": 200,
+    "mode": "private-staging",
+    "canonicalIssuerAccepted": false
+  },
+  "status": "PASS",
+  "finishedAtUnix": 1797131536.9883926
+}

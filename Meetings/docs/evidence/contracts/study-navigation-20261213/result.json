@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "kind": "itorah-study-navigation-focused-tests",
+  "status": "PASS",
+  "executionCount": 1,
+  "rerunForPreservation": false,
+  "preservedAtUTC": "2026-12-13T03:34:21.474300+00:00",
+  "originalProcessReceipt": {
+    "command": [
+      "/usr/local/bin/node",
+      "node_modules/tsx/dist/cli.mjs",
+      "--test",
+      "tests/contracts/study-navigation.test.ts"
+    ],
+    "cwd": "/mnt/development/projects/itorah-meetings-f3696f61/Meetings",
+    "startedAtUTC": "2026-12-13T03:30:59.098405+00:00",
+    "processID": 404826,
+    "elapsedSeconds": 0.764,
+    "exitCode": 0,
+    "stdout": "✔ late canonical ACK preserves newer local scroll, pointer and selection while advancing shared state (4.629127ms)\n✔ ACK for a shared source preserves an explicitly selected private source (0.761313ms)\n✔ fresh canonical restore without a visible anchor still requests reader navigation (0.512465ms)\n✔ ACK preserves an existing follow choice instead of interpreting it as a new navigation (0.653331ms)\n✔ successive acknowledgements advance replay barriers without replacing a private view (0.582143ms)\n✔ canonical ACK helper retains core rejection for duplicate event (0.646686ms)\n✔ canonical ACK helper retains core rejection for stale sequence (0.543706ms)\n✔ canonical ACK helper retains core rejection for equal sequence (0.703681ms)\n✔ canonical ACK helper retains core rejection for another room (0.639215ms)\n✔ canonical ACK helper retains core rejection for another presenter (0.88535ms)\n✔ canonical ACK helper retains core rejection for ungranted presenter epoch (0.475067ms)\n✔ canonical ACK helper retains core rejection for unknown wire field (0.294392ms)\nℹ tests 12\nℹ suites 0\nℹ pass 12\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 516.54574\n",
+    "stderr": "",
+    "before": {
+      "apps/meetings/components/MeetingsApp.tsx": "075d50394275ba3db2388a9a915d7646da9668fe7d2d64988387243ab5b3b3ed",
+      "packages/communication-web/studyNavigation.ts": "9486bd93172ad7f0879eedd3e8c3b6177366ecaa1dd1ba8f8cd66ecb7e22b5f5",
+      "tests/contracts/study-navigation.test.ts": "1e4ef7ad95dc8c66edfe3cf70d77d895766caf7d1bff852ad9a4330ccfbdf7d1",
+      "packages/communication-core/index.ts": "efaa7dc37e3bbe015fa4699f8ff218a4dcbccfb5115d5bde131d0e38709dccae"
+    },
+    "after": {
+      "apps/meetings/components/MeetingsApp.tsx": "075d50394275ba3db2388a9a915d7646da9668fe7d2d64988387243ab5b3b3ed",
+      "packages/communication-web/studyNavigation.ts": "9486bd93172ad7f0879eedd3e8c3b6177366ecaa1dd1ba8f8cd66ecb7e22b5f5",
+      "tests/contracts/study-navigation.test.ts": "1e4ef7ad95dc8c66edfe3cf70d77d895766caf7d1bff852ad9a4330ccfbdf7d1",
+      "packages/communication-core/index.ts": "efaa7dc37e3bbe015fa4699f8ff218a4dcbccfb5115d5bde131d0e38709dccae"
+    },
+    "sourceUnchanged": true
+  },
+  "sentinelReceipt": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": false,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7be5ebfe03984b46af0baaf6a4eab443/script.py"
+    ],
+    "duration": 0.83,
+    "returncode": 0,
+    "scriptJobReference": "script_job_7be5ebfe03984b46af0baaf6a4eab443",
+    "separateJobIDReturned": false,
+    "scriptReferenceSource": "retained structured tool command path"
+  },
+  "summaryParsedFromRetainedStdout": {
+    "tests": 12,
+    "suites": 0,
+    "pass": 12,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0,
+    "duration_ms": 516.54574
+  },
+  "rawStdout": {
+    "path": "stdout.log",
+    "sha256": "9c933604af9fc85014d38ae047664c3c9a68e5953d0d8d955ff3ec6f4819524e",
+    "retainedFromOriginalToolResult": true,
+    "reconstructed": false,
+    "format": "Original human-readable Node test reporter output; not TAP"
+  },
+  "sourceReview": {
+    "path": "source-review.md",
+    "sha256": "53d55d04c4e265bfab6c41657387aefdc9cf5f0213e64eee73e1032b76e331ca",
+    "readerSHA256": "3f0e057078c4ca650426ea87c4cb490322734e422b4ecdde966363c7bd11b1f4",
+    "scope": "source-only review; no browser, RTC or build execution"
+  },
+  "openAcceptance": [
+    "PDF and image scroll restoration after asynchronous layout",
+    "Coordinated application build and browser scroll/follow/private/source-jump acceptance"
+  ],
+  "sourceHashesAtPreservation": {
+    "apps/meetings/components/MeetingsApp.tsx": "075d50394275ba3db2388a9a915d7646da9668fe7d2d64988387243ab5b3b3ed",
+    "packages/communication-web/studyNavigation.ts": "9486bd93172ad7f0879eedd3e8c3b6177366ecaa1dd1ba8f8cd66ecb7e22b5f5",
+    "tests/contracts/study-navigation.test.ts": "1e4ef7ad95dc8c66edfe3cf70d77d895766caf7d1bff852ad9a4330ccfbdf7d1",
+    "packages/communication-core/index.ts": "efaa7dc37e3bbe015fa4699f8ff218a4dcbccfb5115d5bde131d0e38709dccae"
+  }
+}

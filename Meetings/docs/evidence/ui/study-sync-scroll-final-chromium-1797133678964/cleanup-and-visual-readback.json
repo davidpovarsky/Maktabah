@@ -1,0 +1,30 @@
+{
+  "observedAt": "2026-12-13T03:50:46.265427+00:00",
+  "rawResultSHA256": "a6cdc9452108721ba9743a12a31686d7f8f548d087ab9fce1fcf7bbe11f0d729",
+  "rawStatus": "PASS",
+  "gateCount": 7,
+  "createdContexts": 2,
+  "allCreatedContextsClosed": true,
+  "fullTwoContextCleanupGate": true,
+  "browserDisconnected": true,
+  "runnerAndDriverAbsent": {
+    "416114": true,
+    "416115": true
+  },
+  "remainingOwnedDescendants": [],
+  "endStatus": 200,
+  "canonicalEnded": true,
+  "capacityReadOnly": {
+    "observedUnix": 1797133846,
+    "cap": 16,
+    "used": 16,
+    "remaining": 0
+  },
+  "noFurtherRoomAuthorizedInThisWave": true,
+  "visualRead": {
+    "screenshot": "06-chat-source-card.png",
+    "sha256": "42e3682a8045d08c5fdb9f1695ee02863f87056b582e9fd94469a9f3917a7276",
+    "lightAudienceAndLineHeightSelectTextReadable": true,
+    "numericContrastNotMeasuredInThisRead": true
+  }
+}

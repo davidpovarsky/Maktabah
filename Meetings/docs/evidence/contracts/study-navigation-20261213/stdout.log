@@ -1,0 +1,20 @@
+✔ late canonical ACK preserves newer local scroll, pointer and selection while advancing shared state (4.629127ms)
+✔ ACK for a shared source preserves an explicitly selected private source (0.761313ms)
+✔ fresh canonical restore without a visible anchor still requests reader navigation (0.512465ms)
+✔ ACK preserves an existing follow choice instead of interpreting it as a new navigation (0.653331ms)
+✔ successive acknowledgements advance replay barriers without replacing a private view (0.582143ms)
+✔ canonical ACK helper retains core rejection for duplicate event (0.646686ms)
+✔ canonical ACK helper retains core rejection for stale sequence (0.543706ms)
+✔ canonical ACK helper retains core rejection for equal sequence (0.703681ms)
+✔ canonical ACK helper retains core rejection for another room (0.639215ms)
+✔ canonical ACK helper retains core rejection for another presenter (0.88535ms)
+✔ canonical ACK helper retains core rejection for ungranted presenter epoch (0.475067ms)
+✔ canonical ACK helper retains core rejection for unknown wire field (0.294392ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 516.54574

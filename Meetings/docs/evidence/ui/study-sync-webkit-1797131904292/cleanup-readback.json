@@ -1,0 +1,23 @@
+{
+  "observedAt": "2026-12-13T03:20:28.091508+00:00",
+  "rawResultSHA256": "56bbbfed550f47585d637d99e4703802071ed6e4bea61be9a91abbfef8c92d03",
+  "rawStatus": "FAIL",
+  "createdContexts": 2,
+  "allCreatedContextsClosed": true,
+  "fullTwoContextCleanupGate": true,
+  "browserDisconnected": true,
+  "runnerAndDriverAbsent": {
+    "398776": true,
+    "398777": true
+  },
+  "remainingOwnedDescendants": [],
+  "endStatus": 200,
+  "canonicalEnded": true,
+  "capacityReadOnly": {
+    "observedUnix": 1797132028,
+    "cap": 16,
+    "used": 14,
+    "remaining": 2
+  },
+  "automaticRetry": false
+}

@@ -4,7 +4,9 @@
 
 בוצעו פיתוח, בנייה, בדיקות ופרסום מקור בפועל במסגרת Maktabah ו־iTorahCommunicationKit המקוריים. המסירה נמצאת ב־[PR137](https://github.com/davidpovarsky/Maktabah/pull/137), טיוטה על בסיס PR130. זו מסירת מועמד שנבדק ב־private-staging. **המוצר המלא טרם התקבל להפצה ציבורית או בתוך אפליקציית אוצריא.**
 
-מקור המוצר האחרון שנבנה ונבדק: **46df31dbb738a7fd2bafabb385d1a755e51ba41b**. ראיות ה־SDK↔Web הסופיות פורסמו בנפרד ב־**732ffd1849b0a832c48d4c45427ae7cc0292a805**. קוד האריזה, notices, מסמכי המסירה וראיות מאוחרות אינם שינוי בממשק שנבנה. כל קבלה קשורה ל־source/build המפורטים בה.
+מקור האתר והשרת האחרון שנבנה ונבדק: **a789ec61873b3dd610510779d64c23de2fc6526f**. בניית האתר **410485**, מזהה `1FesgjSldpo35fyoQir3y`, עברה במשך 72.874 שניות; 39 קלטי מקור ו־20 קלטי תלויות נשארו זהים ו־upstream נשאר נקי. קבלות WebKit ו־Chromium המאוחרות שייכות לבנייה זו.
+
+קבלת **SDK↔Web** עדיין שייכת למקור **46df31dbb738a7fd2bafabb385d1a755e51ba41b** ולבנייה הנפרדת במק; ראיותיה פורסמו ב־**732ffd1849b0a832c48d4c45427ae7cc0292a805**. מקור ה־SDK הנייטיבי לא השתנה בתיקון האתר האחרון, אך אין להעביר את קבלת ה־interop אוטומטית לארטיפקט Web חדש. כל תוצאה משויכת למקור, לבנייה ולתנאי ההרצה שלה.
 
 השחזור שימר את producer90eb26c9, consumer86588c64, PR126 ו־PR130. מקור Meet הרשמי נשמר כ־submodule נקי ומקובע ב־489508e43b4a8fb6bce1137b48cd029e20d940b8. הרחבות iTorah נפרדות. נעשה שימוש ברכיבי המדיה וב־LiveKitRoom הרשמיים, ובכלי KeyboardShortcuts/useLowCPUOptimizer מתוך Meet. אין טענה שכל PageClient המקורי הורכב ללא שינוי: סמכות החדרים וההפעלה המפורשת של מדיה מסופקות בשכבת iTorah.
 
@@ -13,6 +15,8 @@
 ### חדרים ושיחה
 
 השרת ממשיך את broker ההזמנות המקורי ומוסיף מצב חדר מתמשך, אורח והמתנה, תפקידי host/co-host/presenter/member, החלפת מציג, סיום, הסרה וחידוש מצב. שמות משתתפים נלקחים מהרשומה הקנונית ונכללים במענק המדיה. הממשק משתמש ב־SDK וברכיבי LiveKit להפעלת מדיה, מכשירים, גלריה, דובר ואיכות חיבור. מצלמה ומיקרופון דורשים פעולה מפורשת; הקלטה כבויה.
+
+נמצא ותוקן גם סיום חדר קנוני שטרם נוצר בו חדר מדיה: רק `DeleteRoom` שהחזיר HTTP404 עם גוף Twirp תקין ומדויק `not_found` נחשב שכבר הסתיים. שגיאות הרשאה, נתיב שגוי, גוף לא תקין ופעולת הסרת משתתף נשארות שגיאות. בדיקת API רגילה עברה עם `ended=true`, ללא יצירת RTC. הכשל הראשון בבדיקת יחידה היה הנחה שגויה של ה־fixture על מספר ההזמנות; הוא נשמר, התוקן השווה את כל הרשומות, והבדיקה הממוקדת עברה.
 
 קבלת הרשאות staging אינה מפעילה חשבונות לקוח קנוניים. הסרת משתתף וסיום חדר באמצעות RoomService נבדקו; ביטול מתמשך של JWT שכבר הונפק נשאר שער פתוח. אין ניסיון לשחזר עקיפת הרשאה כתנאי למסירה.
 
@@ -23,6 +27,10 @@ StudyAnchor v2 שומר תאימות ל־v1 ומגדיר מקור, מהדורה,
 בירור היכולות ב־LiveKit RPC מתייחס למקור שנבחר בלבד ובהסכמה; אין שיתוף רשימת ספרים או קבצים. בהוכחת Swift↔Web נפתח קובץ StudyAnchor.swift אמיתי שכבר היה מקומי, ללא העברת התוכן. זו אינה הוכחה לפתיחת ספר אמיתי דרך מנוע אוצריא.
 
 הקורא באתר מציג טקסט UTF-8, PDF.js ותמונות אמיתיות. נבדקו upload, ביטול, retry, בדיקת hash, מטמון, מצטרף מאוחר, ניווט וחיפוש PDF, מקור מתוך צ׳אט, בחירת טקסט, קריאה עצמאית וחזרה למציג. בגל הקבלה המאוחר נבדקו גם גלילה, מצביע והחלפה מפורשת של מקור/לשונית. שינוי לשונית פרטי אינו משדר לחדר.
+
+קבלת WebKit חשפה החזרה לא רצויה של גלילה מקומית בזמן עיבוד עוגן, וקבלת Light חשפה פקדי select שירשו ערכת צבע כהה. תוקנו הפרדה בין ניווט משותף לבין echo מקומי, שמירת המיקום החדש כשמגיע ACK מאוחר, שליחת דגימת הגלילה האחרונה וירושת ערכת הצבע מהאפליקציה. לאחר הבנייה החדשה עברו שבעה שערים ב־WebKit ושבעה ב־Chromium. בשניהם נמדדו 800 פיקסלים אצל המציג והעוקב, שמירת מיקום פרטי 1350 וחזרה למיקום משותף 1200; לא נשלחו אירועי echo מהמקבל. המקורות בתרחיש הם קובצי רישיון Apache אמיתיים שנבחרו במפורש, ולא ספרי אוצריא.
+
+קבלה זו מכסה גלילה של טקסט. שחזור מיקום לאחר השלמת layout אסינכרוני של PDF/תמונה נשאר **PENDING** ואינו נחשב מוכח מהגעת הבתים בלבד.
 
 ### צ׳אט והערות
 
@@ -40,37 +48,39 @@ StudyAnchor v2 שומר תאימות ל־v1 ומגדיר מקור, מהדורה,
 
 | תחום | תוצאה בפועל | גבול |
 |---|---|---|
-| שרת | 50/50 בבדיקה המשולבת לאחר displayName; suite המקור נבדקה בנפרד | private-staging, לא זהות production |
-| חוזי TS | 99/99, כולל reducer/bridge ו־vectors משותפים | אינם מתאם קטלוג אמיתי |
+| שרת | כיסוי של 58 מתודות ייחודיות: 57 עברו בהרצה המלאה, ומתודת fixture אחת עברה בהרצה ממוקדת אחרי תיקון; API סיום ללא RTC עבר | ה־FAIL המקורי נשמר; זו אינה הרצה מלאה חדשה של 58 PASS. private-staging בלבד |
+| חוזי TS | 99/99 קודמים למקור core שלא השתנה; 12/12 בדיקות חדשות ל־ACK ולניווט מקומי | הרצות נפרדות, לא suite אחת של 111; אינם מתאם קטלוג אמיתי |
 | Swift SDK | 50 PASS ו־4 SKIP; אחרי תיקון capture, 14 בדיקות chat ממוקדות עברו | 14 אינן תוספת אוטומטית ל־50; אין full-app/device |
 | SDK↔Web סופי | 7 צעדי דפדפן + XCTest אחד, 10.674s, אפס page errors, zero local-source transfers | מקור46df31d, Mac web yOSIiR_Cr5JoZ-zJ5pMiO; SFU1.13.11 |
-| UI אחרון | 4 תרחישי focus/cancel/tiles; 12 מצבי צבע שהתייצבו | scopes נפרדים, לא 16 תרחישי מוצר |
-| Study sync | 5/5; גלילה, מצביע, source tabs, opt-out/return, no echo | שני Chromium contexts, tabID עצמאי לא נבדק |
+| UI | build358653: ארבעה תרחישי focus/cancel/tiles ו־12 מצבי צבע; build410485: select בהיר נבדק בצילומי חדר אמיתיים | מדידת ניגודיות מספרית לא הורצה שוב לבנייה החדשה |
+| Study sync / chat | build410485: 7/7 ב־WebKit ו־7/7 ב־Chromium; RTC, מקור/לשונית, גלילה, מצביע, opt-out/return, no echo, reply וכרטיס מקור | חדר מקומי אחד ושני contexts בכל מנוע, מדיה כבויה; tabID עצמאי ו־PDF/image layout אינם כלולים |
 | קבצים/קורא | 9 שערי תוכן עברו | PDF קטן בן 2 עמודים; לא baseline לקבצים גדולים |
 | lifecycle | 6 שערים עברו | מדיה/רשת מבוקרות, לא רשת סלולרית אמיתית |
 | מדיה | 2/5 משתתפים עברו; ריצת 10 מאוחרת עברה 90 נתיבי שמע ו־90 וידאו | חלון forwarding של כ־5s; FAIL10 המקורי נשמר, אין causal diagnosis |
-| אריזה | assembly/verify/execution-copy/cleanup עברו | אתר בלבד, private; publicDeploymentApproved=false |
+| אריזה חדשה | build410485: assembly/verify וקבלה מתוקנת בעותק פרטי עברו. 3 HTTP חדשים; 43 תגובות/41 hashes/16 fonts מההרצה הראשונה נרשמו כ־REUSED בלבד | raw FAIL ראשון נשמר; בדיוק7 תוספות cache, אפס שינוי במקור, cleanup PASS. אתר פרטי בלבד |
 
 קבלת 10 המשתתפים מדדה max join של 1,108ms, reconnect+restore של 4,812ms, ו־SFU peak RSS של 213,600KiB. אלה תצפיות loopback קצרות; אין מדידת סוללה, עלות שימוש, קיבולת ממושכת או SLO ציבורי מוסכם.
 
 ראיות עיקריות:
 
 - [מפת הדרישות המלאה והפערים](REQUIREMENTS_STATUS_20261213.md)
-- [שרת50](../tests/server/evidence/integrated-display-name-1797126181.json) ו־[חוזים99](evidence/contracts/integrated-final-source.json)
+- [סיום חדר והכיסוי המדויק](evidence/backend/END_ROOM_REVIEW_20261213.md), [חוזים99](evidence/contracts/integrated-final-source.json) ו־[12 בדיקות ACK](evidence/contracts/study-navigation-20261213/result.json)
 - [SDK↔Web סופי](../tests/native-web/evidence/20261213-final-ui/README.md)
 - [Focus/Share/tiles](evidence/ui/focus-share-ui-1797127460486/result.json) ו־[צבעים](evidence/ui/room-control-contrast-1797127750243/result.json)
-- [גלילה/מצביע/לשוניות](evidence/ui/study-sync-ui-1797129062529/REVIEW.md)
+- [קבלת המנועים, הכשלים והתיקון](evidence/ui/ENGINE_ROOM_ACCEPTANCE_20261213.md), [WebKit7](evidence/ui/study-sync-scroll-final-webkit-1797133549988/result.json), [Chromium7](evidence/ui/study-sync-scroll-final-chromium-1797133678964/result.json)
 - [תוכן](evidence/ui/content-acceptance.json), [lifecycle](evidence/ui/lifecycle-acceptance.json), [מדיה ומגבלותיה](../tests/server/media-acceptance-summary.md)
 
 ## חבילת האתר, תחזוקה ו־Rollback
 
-החבילה על build358653 מכילה 2,139 קבצים רגילים, 26 symlinks ו־90,783,062 בתים. manifest SHA76e296d9fc596f75a50ff1526746ff81f97a7aca30657c3287812c56c2af3a1a. היא נשמרת מקומית תחת הנתיב הפרטי המתועד בראיות, ולא הופצה.
+החבילה החדשה על build410485 מכילה **2,139 קבצים רגילים, 26 symlinks ו־90,785,729 בתים**. manifest SHA-256: `a5e3b4e73ee110c1cc64cbdd74b544bc79ed01febb568dd88a06fc76a7a941fb`; inventory SHA-256: `41489d3108fbdf67122325c7a89822f84c9c5fb766864c8f87ee7d406c0fc69d`. היא נשמרת בנתיב הפרטי המתועד בראיות ולא הופצה.
 
-הניסיון הראשון שירת 42 תגובות HTTP והוכיח 41 גופי קבצים ו־16 גופנים, אבל נשאר FAIL לאחר ש־Next הוסיף cache לתיקיית החבילה. התיקון אינו מוחק את הראיה או מחליש את verifier: Node רץ בעותק פרטי בעל inodes נפרדים. כל 2,448 רשומות web הושוו לחבילה הקודמת, ורק כך התקבל reuse של בדיקות הקבצים. בהרצה החדשה בוצעו שלוש בקשות בלבד. כל רשומות המקור נשארו זהות; שבע תוספות cache מדויקות נשמרו בעותק בלבד.
+ההרצה הראשונה של חבילה זו אימתה 43 תגובות HTTP חדשות, 41 גיבובי קבצים ו־16 גופנים, עם אפס reuse. בדיוק שבע רשומות cache נוספו בעותק הריצה, וכל גדלי הקבצים והגיבובים תאמו; אין שינוי או הסרה של רשומה מקורית. התוצאה הכוללת נשמרה **FAIL** משום שהנהג חזה mode מתוך umask בלבד, בעוד default ACL קיים מכתיב את mode שנוצר. המטא־נתונים נקראו ואומתו ללא שינוי הרשאות. [raw FAIL](evidence/packaging/final410485/runtime/result.json), [אבחנה](evidence/packaging/final410485/cache-mode-diagnosis.json). תיקון החיזוי עבר סקירה עצמאית ו־21 בדיקות חישוב מבודדות. לאחר מכן הרצה ממוקדת אחת, מקור נהג `d3e9c34cc2e9aeb3151db9277018225d0626c369509d6b86f6c21bb31c5bfdd9`, עברה בפועל: **3 HTTP חדשים**, ובהם worker אחד שאומת שוב; **43 תגובות/41 hashes/16 fonts** נרשמו כ־REUSED בלבד אחרי זהות מלאה של 2,448 רשומות web. תוכנית שבע הרשומות נגזרה מראש מן המקור וה־ACL והתאימה לדלתא בפועל. החבילה המקורית אומתה לפני ההעתקה, אחריה ואחרי הריצה, ללא שינוי. [raw PASS מתוקן](evidence/packaging/final410485/runtime-reuse/result.json), SHA-256 `e52afce13c69458ab542a084bcb459b52517c4307d7b73df224cd5820ea0455b`. תהליכי הנהג והשרת נעלמו; לא נצפה listener או TIME_WAIT בהרצה זו ושני bind probes הצליחו. אין העברה של קבלה זו למכשיר, UI או רשת ציבורית.
+
+**היסטוריה נשמרת:** חבילת build358653 הקודמת עברה קבלה מתוקנת, בנפרד מהחבילה החדשה. הניסיון הראשון שלה שירת 42 תגובות HTTP והוכיח 41 גופי קבצים ו־16 גופנים, אבל נשאר FAIL לאחר ש־Next הוסיף cache לתיקיית החבילה. התיקון אינו מוחק את הראיה או מחליש את verifier: Node רץ בעותק פרטי בעל inodes נפרדים. כל 2,448 רשומות web הושוו לחבילה הקודמת, ורק כך התקבל reuse של בדיקות הקבצים. בהרצה החדשה בוצעו שלוש בקשות בלבד. כל רשומות המקור נשארו זהות; שבע תוספות cache מדויקות נשמרו בעותק בלבד.
 
 ה־manifest המקורי שומר NOT RUN, והקבלה המאוחרת נמצאת ב־receipt חיצוני הקשור ל־hash שלו. מדובר באימות שלמות, לא חתימה דיגיטלית. אין שינוי DNS, Firewall, reverse proxy או שירות production. חבילת web אינה כוללת מצב פרטי או את ה־broker.
 
-[כלי האריזה והוראות](../deploy/CANDIDATE.md), [הקבלה](evidence/packaging/final358653-notices2/REVIEW.md), ו־[הוראות הפעלה/backup/restore/rollback](../deploy/README.md). בדיקת snapshot→restore קטנה עם WAL עברה בנפרד; rollback של שירות ציבורי לא בוצע. החלטות הרשאה שניתנו לאחר snapshot חייבות להיבדק מחדש דרך הבעלים הקנוני.
+[כלי האריזה והוראות](../deploy/CANDIDATE.md), [סקירת החבילה החדשה](evidence/packaging/final410485/REVIEW.md) ו־[הקבלה הגולמית](evidence/packaging/final410485/runtime-reuse/result.json), [הקבלה ההיסטורית](evidence/packaging/final358653-notices2/REVIEW.md), ו־[הוראות הפעלה/backup/restore/rollback](../deploy/README.md). בדיקת snapshot→restore קטנה עם WAL עברה בנפרד; rollback של שירות ציבורי לא בוצע. החלטות הרשאה שניתנו לאחר snapshot חייבות להיבדק מחדש דרך הבעלים הקנוני.
 
 ## שערים שנשארו פתוחים
 
@@ -78,13 +88,17 @@ StudyAnchor v2 שומר תאימות ל־v1 ומגדיר מקור, מהדורה,
 2. **מנועי התוכן והקורא:** stable book/edition/hash, זכויות, mapping ו־provider/exporter אמיתיים. מקרים של אוצריא↔אוצריא, ספר חסר ושתי מהדורות אמיתיות טרם התקבלו.
 3. **יכולות תוכן שטרם מומשו:** UI מלא למפרשים, מקור/תרגום, צורת דף מבנית ועורך מסמך משותף. נדרש חוזה הבעלים, בלי לשכפל מנוע/עורך.
 4. **האפליקציה המקורית:** קליטה אצל אריאל/מיה ואיתן/Codex, שמירת הקורא וה־UI, והשלמת חתימה/TestFlight אצל בעל ההפצה. גרסת אוצריא הפעילה אינה תלויה במועמד זה.
-5. **רשת ומכשירים:** Internet/TURN, iPhone/iPad/Android פיזיים, Safari ו־Edge ממותגים, VoiceOver/TalkBack, רשת חלשה ומדידות ממושכות. Firefox/WebKit מלאים בחדר הם קבלה נפרדת ממסכי הכניסה.
+5. **רשת ומכשירים:** Firefox נכשל בחיבור ICE מקומי אף שה־signaling נפתח; הגורם הנוסף אינו מוכח והכשל נשמר. WebKit ו־Chromium עברו את שבעת השערים המצומצמים לעיל. Internet/TURN, iPhone/iPad/Android פיזיים, Safari ו־Edge ממותגים, VoiceOver/TalkBack, רשת חלשה ומדידות ממושכות נשארים פתוחים.
 6. **רישוי:** 182 גופי notices נשמרו. שתי חבילות sharp/libvips מחייבות השלמת transitive/per-file/corresponding-source; client-only attribution פתוח. שלוש הרשומות נכללות בחבילה. אין אישור הפצה ציבורית.
-7. **CI קיים:** Jules PR Review נכשל ב־Set up job משום שה־Action bismillah-100/jules-pr-reviewer אינו זמין. לא רץ review או test של המוצר. ה־workflow זהה לבסיס ולא הושבת/הוחלף בשירות אחר.
+7. **CI קיים:** Jules PR Review נכשל ב־Set up job משום שה־Action bismillah-100/jules-pr-reviewer אינו זמין. לא רץ review או test של המוצר. ה־workflow זהה לבסיס ולא הושבת/הוחלף בשירות אחר. הכשל נצפה שוב על source a789 בריצה49062217906, עם אפס צעדי בדיקת מוצר. [קבלת CI](evidence/ci/pr137-jules-49062217906.json).
 
-ב־13.12.2026 02:27 UTC, HTTPS מאומת החזיר 404 באתר meetings, 200 בבריאות /meetings עם private-staging, ו־200 ב־RTC root. אלה בדיקות GET בלבד. [קבלת הנתיבים](evidence/infrastructure/public-probes-1797128821.json).
+ב־13.12.2026 **06:04 Asia/Hebron** ‏(04:04 UTC), HTTPS מאומת החזיר **404 באתר meetings**, ‏200 בבריאות /meetings עם private-staging, ו־200 ב־RTC root. אלה בדיקות GET בלבד; האתר עדיין אינו מוצר ציבורי זמין. [קבלת הנתיבים העדכנית](evidence/infrastructure/public-probes-final-20261213.json).
 
-ב־02:37 UTC נקראו שוב תיבות הבעלים והתלות. לא נמצאה בהן מסירת חוזה/ACK חדשה ל־Meetings מאז בקשות התיאום; הערת תיאום משאבים ל־VReader אצל איתן אינה אישור קליטה שלנו. נשמרת הבעלות המקורית. לא נוצרים חשבון חלופי, build מתחרה או פעילות מתוזמנת מחוץ לשיחה.
+ב־05:55 Asia/Hebron נקראו המסירות החדשות: מפת Reader של רעות/אריאל מ־05:44 ומפת source/document/consent של מיה מ־05:52. נשלחו ACK ב־05:57. המפות מזהות את workKey=filePath, resolver המקורי, SourceAnchor, הניווט, טקסט UTF-8 וטווחי UTF-16, ואת גבולות הסמכות למסמך משותף. editionID/exporter מוסכמים, זכויות תוכן ו־shared writer עדיין אינם מסירה קבילה. Services עדיין ללא issuer מאושר. נשמרות הבעלויות החדשות של אריאל ומיה וההפצה אצל איתן/Codex; אין account/editor/reader חלופיים או build מתחרה.
+
+[קליטת חוזי Reader ו־Unified Documents](evidence/owners/READER_DOCUMENT_CONTRACT_INTAKE_20261213.md) כוללת אימות של 21 קובצי מקור מקובעים. במסגרתה נמצא guard במתאם Inspector/Note Draft שדורש `book:<id>` גם למקור `filePath`; אותו blob אומת ב־3b6, ב־d6de וב־PR138/3b9. הממצא הועבר למיה ולאריאל ב־06:09 Asia/Hebron כתיקון בתחום בעלותם. זו ראיית מקור בלבד, ללא Native PASS או FAIL; תיקון LinkedSource נשאר אצל רעות.
+
+ארבעת תהליכי GCP שבבעלות אורלי נעצרו ב־05:55 Asia/Hebron ‏(03:55 UTC). קריאה נפרדת מאשרת שכל ארבעת ה־PIDs נעלמו וכל ששת הפורטים נקיים; מסד ה־QA ומכסת 16/16 לא אופסו. תהליכי המק נסגרו קודם בקבלה נפרדת. [ניקוי GCP](evidence/infrastructure/owned-gcp-cleanup-20261213.json), [קריאה נפרדת](evidence/infrastructure/owned-gcp-cleanup-readback-20261213.json). אין פעילות מתוזמנת או עבודה עצמאית מחוץ לשיחה.
 
 ## המשך מתואם
 

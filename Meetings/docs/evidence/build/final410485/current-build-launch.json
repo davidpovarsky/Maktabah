@@ -1,0 +1,16 @@
+{
+  "pid": 410485,
+  "processStartTicks": "2253548",
+  "startedAt": "2026-12-13T03:39:49.859463+00:00",
+  "command": [
+    "/usr/local/bin/node",
+    "node_modules/next/dist/bin/next",
+    "build",
+    "apps/meetings"
+  ],
+  "sourceCommit": "a789ec61873b3dd610510779d64c23de2fc6526f",
+  "priorBuild": "final358653",
+  "telemetryDisabled": true,
+  "originalBrokerAndSFUUnchanged": true,
+  "productionChanged": false
+}

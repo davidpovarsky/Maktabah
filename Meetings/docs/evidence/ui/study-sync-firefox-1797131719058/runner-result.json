@@ -1,0 +1,31 @@
+{
+  "engine": "firefox",
+  "startedAt": "2026-12-13T03:15:18.341686+00:00",
+  "timeoutSeconds": 180,
+  "driverSHA256": "edefd645f43ce2d2f20cef78ee791bac4cdbd014f44d18aabb7d9441923e1395",
+  "timedOut": false,
+  "explicitProfileOptions": [
+    "--firefox-loopback-fixture"
+  ],
+  "loadedBrokerReceipt": {
+    "path": "docs/evidence/backend/end-before-rtc-1797131536557811862/broker-restart.json",
+    "sha256": "4dde32067eed37cf5e4d0f9f1113b86db7d05edb905de431d4cc414bf5554334",
+    "process": {
+      "name": "broker",
+      "pid": 395441,
+      "start": "2088234"
+    },
+    "brokerSourceSHA256": "536c76b92d8bf9d8d367ab9cb95f11fce7fbb048c2e8c5429f7766245c4b17fd"
+  },
+  "driverPID": 397174,
+  "returncode": 1,
+  "remainingObservedOwnedDescendants": [],
+  "finishedAt": "2026-12-13T03:15:46.172288+00:00",
+  "resultFiles": [
+    "docs/evidence/ui/study-sync-firefox-1797131719058/result.json"
+  ],
+  "loadedBrokerUnchanged": true,
+  "resultHashes": {
+    "docs/evidence/ui/study-sync-firefox-1797131719058/result.json": "5228f39ac630703a0077b1d7b8d9883d4a97d8138338413a6c9037fd15557786"
+  }
+}

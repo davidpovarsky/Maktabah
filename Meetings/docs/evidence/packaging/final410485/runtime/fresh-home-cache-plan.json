@@ -1,0 +1,87 @@
+{
+  "status": "DERIVED_BEFORE_LAUNCH",
+  "implementation": [
+    {
+      "path": "web/node_modules/.pnpm/next@15.5.29_@playwright+test@1.66.0_@types+node@24.12.4_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/server/lib/route-cache-key.js",
+      "sha256": "9887ca766b6bf1a85567c963a76e8cc7f682f66347079f1c00893d9c623d9dc8"
+    },
+    {
+      "path": "web/node_modules/.pnpm/next@15.5.29_@playwright+test@1.66.0_@types+node@24.12.4_react-dom@18.3.1_react@18.3.1__react@18.3.1/node_modules/next/dist/server/lib/incremental-cache/file-system-cache.js",
+      "sha256": "f7be72e07d20ba3e347196e4fed7d4c7de5a0d338dfee598112241186092eac1"
+    }
+  ],
+  "seedFiles": [
+    {
+      "path": "web/apps/meetings/.next/server/app/index.html",
+      "type": "file",
+      "mode": 436,
+      "bytes": 12100,
+      "sha256": "9cc6d672fce8cfa28a71f001749596f146f1eaf74396a29b2c0c47298d8018b1"
+    },
+    {
+      "path": "web/apps/meetings/.next/server/app/index.meta",
+      "type": "file",
+      "mode": 436,
+      "bytes": 378,
+      "sha256": "c3ea1068779d21979fb58a7499afda103d1553c459f20c93ce7369449c24ce46"
+    },
+    {
+      "path": "web/apps/meetings/.next/server/app/index.rsc",
+      "type": "file",
+      "mode": 436,
+      "bytes": 3473,
+      "sha256": "77d20cbec7eb25e97b3c6f7d0bd796987b0cd998b0bb897c9f4b098ad5458ddf"
+    }
+  ],
+  "seedHTMLMtimeNs": "1797133262413286647",
+  "approvedNodeVersion": "v24.22.0",
+  "routeCacheLastModified": 1797133262413,
+  "sourceRoute": "/page",
+  "routeCacheKey": "/route-cache/APP_PAGE/c6377dd9ce6a1c2cd100eb4344e843eb4639b9ed26f84643f77680e9eb454c4b/$/index",
+  "inheritedUmask": "0o22",
+  "serverDirectoryMode": 1533,
+  "timestampAndSerialization": "Approved Node fs.stat(seed).mtime.getTime() and JSON.stringify; no Python rounding assumption.",
+  "expectedAdded": [
+    {
+      "path": "web/apps/meetings/.next/server/route-cache",
+      "type": "directory",
+      "mode": 1517
+    },
+    {
+      "path": "web/apps/meetings/.next/server/route-cache/APP_PAGE",
+      "type": "directory",
+      "mode": 1517
+    },
+    {
+      "path": "web/apps/meetings/.next/server/route-cache/APP_PAGE/c6377dd9ce6a1c2cd100eb4344e843eb4639b9ed26f84643f77680e9eb454c4b",
+      "type": "directory",
+      "mode": 1517
+    },
+    {
+      "path": "web/apps/meetings/.next/server/route-cache/APP_PAGE/c6377dd9ce6a1c2cd100eb4344e843eb4639b9ed26f84643f77680e9eb454c4b/$",
+      "type": "directory",
+      "mode": 1517
+    },
+    {
+      "path": "web/apps/meetings/.next/server/route-cache/APP_PAGE/c6377dd9ce6a1c2cd100eb4344e843eb4639b9ed26f84643f77680e9eb454c4b/$/index.html",
+      "type": "file",
+      "mode": 420,
+      "bytes": 12100,
+      "sha256": "9cc6d672fce8cfa28a71f001749596f146f1eaf74396a29b2c0c47298d8018b1"
+    },
+    {
+      "path": "web/apps/meetings/.next/server/route-cache/APP_PAGE/c6377dd9ce6a1c2cd100eb4344e843eb4639b9ed26f84643f77680e9eb454c4b/$/index.meta",
+      "type": "file",
+      "mode": 420,
+      "bytes": 345,
+      "sha256": "e65744ed269d01f93c5bfb83ab88b281790483f78cbfdf0b10f6664f51259a4b"
+    },
+    {
+      "path": "web/apps/meetings/.next/server/route-cache/APP_PAGE/c6377dd9ce6a1c2cd100eb4344e843eb4639b9ed26f84643f77680e9eb454c4b/$/index.rsc",
+      "type": "file",
+      "mode": 420,
+      "bytes": 3473,
+      "sha256": "77d20cbec7eb25e97b3c6f7d0bd796987b0cd998b0bb897c9f4b098ad5458ddf"
+    }
+  ]
+}

@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "kind": "source-only-engine-readiness",
+  "preparedAt": "2026-12-13T02:48:37.748626+00:00",
+  "driver": {
+    "path": "tests/e2e/study-sync-engines.mjs",
+    "sha256": "6ef714f9a2eb6da3c73847a08ee83bb042a8d06693f39126cebb167d7542b63b",
+    "syntaxExit": 0
+  },
+  "originalDriver": {
+    "path": "tests/e2e/study-sync-ui.mjs",
+    "sha256": "3318d975d1720e6e921c4383ebc68c491405a88f2793d63be4bb59eb1d1db047",
+    "unchanged": true,
+    "preservation": "Original file kept unchanged and published by integration owner; no duplicate source snapshot requested."
+  },
+  "originalFiveGates": {
+    "byteIdentical": true,
+    "sha256": "ae2c8103d7cdeb7562805464dd5a9a23bec3d17d9370044244b47f0ef55fc1db",
+    "thresholdChanges": false
+  },
+  "build": {
+    "invocation": 358653,
+    "buildID": "MjVIBoNvwi3t5QJLTngEJ",
+    "sourceReceiptSHA256": "a5ff29154f6c52430a16871d6b0960730d0535799ed5f55328417e23d472aa7f",
+    "artifactReceiptSHA256": "9c8dce0895e692c7f077e92844bb06776ac6365d87d812091c58819652f9196a",
+    "sourceCount": 38,
+    "sourceMismatches": [],
+    "compiledPageSHA256": "7f8d6dc4ac55606479e401a8a9f8d0a6a3388e64f30a8e9573a2f99679fd3063",
+    "compiledPageMatchesCapturedArtifact": true,
+    "currentHEAD": "9bd53ea62b62cceaa1cb2f1ce55b95e26538dd29",
+    "productSourceCommit": "46df31dbb738a7fd2bafabb385d1a755e51ba41b",
+    "headNotUsedAsProductBinding": true
+  },
+  "engineMetadata": [
+    {
+      "name": "firefox",
+      "revision": "1586",
+      "browserVersion": "162.0"
+    },
+    {
+      "name": "webkit",
+      "revision": "2405",
+      "browserVersion": "27.2"
+    }
+  ],
+  "playwright": "1.66.0",
+  "capacity": {
+    "observedUnix": 1797130117,
+    "cap": 16,
+    "windowSeconds": 86400,
+    "used": 10,
+    "remaining": 6,
+    "activeRooms": 1,
+    "readOnly": true
+  },
+  "requestedScope": {
+    "roomsPerEngineMaximum": 1,
+    "contextsPerEngine": 2,
+    "devicesOff": true,
+    "engines": [
+      "firefox",
+      "webkit"
+    ],
+    "additionalGates": [
+      "real RTC connected with devices off",
+      "public chat/reply and exact source-card UI open"
+    ],
+    "existingFiveStudyGatesUnchanged": true
+  },
+  "execution": {
+    "browserLaunched": false,
+    "ticketIssued": false,
+    "roomCreated": false,
+    "productSourceChanged": false,
+    "rebuildPerformed": false,
+    "awaitingRootLaunchApproval": true
+  },
+  "supersedesSourceReadiness": {
+    "path": "docs/evidence/ui/study-sync-engines-preflight.json",
+    "sha256": "4ac4834e78decdb3b23c2ce8d2785bf753dacc009f6a3d9ffc0a0aab221b045c",
+    "reason": "Reviewer found device-measurement failure masking and unverified browser cleanup; only new driver reporting was corrected."
+  },
+  "reviewFixes": {
+    "unknownDeviceMeasurementIsNotZero": true,
+    "browserAndContextCloseReceiptsRequiredForPASS": true,
+    "canonicalCleanupFetchTimeoutMs": 5000,
+    "originalFiveGatesUnchanged": true,
+    "awaitingReviewerReadback": true
+  }
+}

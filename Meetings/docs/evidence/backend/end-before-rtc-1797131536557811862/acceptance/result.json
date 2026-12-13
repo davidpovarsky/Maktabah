@@ -1,0 +1,40 @@
+{
+  "scope": "One authorized loopback host room, no RTC client or media acquisition",
+  "startedAtUnix": 1797131651.24074,
+  "driverSHA256": "ca9aefb78f28ea6c8cfc9a5651fa364f08152ad331143fbe4330dfbe6a6f6145",
+  "brokerSourceSHA256": "536c76b92d8bf9d8d367ab9cb95f11fce7fbb048c2e8c5429f7766245c4b17fd",
+  "restartReceiptSHA256": "4dde32067eed37cf5e4d0f9f1113b86db7d05edb905de431d4cc414bf5554334",
+  "publicInternet": false,
+  "physicalDevice": false,
+  "canonicalProductionIdentity": false,
+  "roomCreationAttempts": 1,
+  "rtcJoinAttempts": 0,
+  "apiCalls": [
+    {
+      "operation": "hostRedemption",
+      "status": 200,
+      "safeError": null
+    },
+    {
+      "operation": "stateBefore",
+      "status": 200,
+      "ended": false
+    },
+    {
+      "operation": "endWithoutRTCJoin",
+      "status": 200,
+      "safeError": null
+    },
+    {
+      "operation": "stateAfter",
+      "status": 200,
+      "ended": true
+    }
+  ],
+  "capOrAuthorityChanged": false,
+  "roomFingerprint": "a0ea8e347ed6309d183d0b7912382301fc7c42323e93fb6f993e27f4e34c6306",
+  "canonicalEnded": true,
+  "status": "PASS",
+  "sourceUnchanged": true,
+  "finishedAtUnix": 1797131651.7295933
+}

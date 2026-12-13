@@ -1,0 +1,197 @@
+--- accept-candidate-73ab9392.py
++++ accept-candidate-current.py
+@@ -14,6 +14,7 @@
+ import argparse
+ from collections import deque
+ import datetime
++import errno
+ import hashlib
+ from html.parser import HTMLParser
+ import json
+@@ -24,6 +25,7 @@
+ import signal
+ import socket
+ import stat
++import struct
+ import subprocess
+ import sys
+ import time
+@@ -176,6 +178,64 @@
+ 
+ def web_entries(manifest: dict) -> list[dict]:
+     return [row for row in manifest["payload"] if row["path"] == "web" or row["path"].startswith("web/")]
++
++
++def parse_default_acl_bytes(raw: bytes) -> dict:
++    """Read Linux POSIX ACL xattr v2; unsupported or malformed ACLs fail closed.
++
++    acl(5): group permission bits are MASK, or GROUP_OBJ when no mask exists.
++    Named entries require a mask. Qualifiers are defined only for named entries.
++    The Linux xattr representation is a little-endian version then 8-byte rows.
++    """
++    require(isinstance(raw, bytes) and 28 <= len(raw) <= 65536 and (len(raw) - 4) % 8 == 0,
++            "default_acl_length_invalid")
++    require(struct.unpack_from("<I", raw)[0] == 2, "default_acl_version_unsupported")
++    entries = [struct.unpack_from("<HHI", raw, offset) for offset in range(4, len(raw), 8)]
++    order = {1: 0, 2: 1, 4: 2, 8: 3, 16: 4, 32: 5}
++    counts = {tag: sum(entry[0] == tag for entry in entries) for tag in order}
++    require(all(tag in order and 0 <= permissions <= 7 for tag, permissions, _ in entries),
++            "default_acl_tag_or_permission_invalid")
++    require(all(counts[tag] == 1 for tag in (1, 4, 32)) and counts[16] <= 1,
++            "default_acl_singleton_invalid")
++    require(not (counts[2] or counts[8]) or counts[16] == 1, "default_acl_named_entries_require_mask")
++    require(all((qualifier != 0xFFFFFFFF) if tag in (2, 8) else (qualifier == 0xFFFFFFFF)
++                for tag, _, qualifier in entries), "default_acl_qualifier_invalid")
++    named = [(tag, qualifier) for tag, _, qualifier in entries if tag in (2, 8)]
++    require(len(named) == len(set(named)), "default_acl_named_qualifier_duplicate")
++    require(entries == sorted(entries, key=lambda row: (order[row[0]], row[2])),
++            "default_acl_entry_order_invalid")
++    permissions = {tag: value for tag, value, _ in entries if tag in (1, 4, 16, 32)}
++    return {"format": "linux-posix-acl-xattr-v2", "bytes": len(raw), "sha256": sha(raw),
++            "owner": permissions[1], "groupClass": permissions.get(16, permissions[4]),
++            "groupClassSource": "MASK" if 16 in permissions else "GROUP_OBJ", "other": permissions[32],
++            "entries": [{"tag": tag, "permissions": value,
++                         "qualifier": qualifier if tag in (2, 8) else None}
++                        for tag, value, qualifier in entries]}
++
++
++def read_default_acl(path: Path) -> tuple[bytes | None, dict | None]:
++    require(stat.S_ISDIR(path.lstat().st_mode), "default_acl_parent_must_be_real_directory")
++    try:
++        raw = os.getxattr(path, "system.posix_acl_default", follow_symlinks=False)
++    except OSError as error:
++        if error.errno == errno.ENODATA:
++            return None, None
++        raise AcceptanceError("default_acl_read_failed_or_unsupported") from None
++    return raw, parse_default_acl_bytes(raw)
++
++
++def projected_creation_mode(requested: int, umask: int, acl: dict | None,
++                            parent_mode: int, *, directory: bool) -> int:
++    require(requested == (0o777 if directory else 0o666) and 0 <= umask <= 0o777,
++            "creation_mode_outside_reviewed_scope")
++    if acl is None:
++        permissions = requested & ~umask
++    else:
++        # With a default ACL, requested mode restricts the inherited entries;
++        # umask does not replace the ACL. Named entries remain bounded by MASK.
++        permissions = requested & ((acl["owner"] << 6) | (acl["groupClass"] << 3) | acl["other"])
++    # Parent setgid is inherited only by the newly created directories here.
++    return permissions | ((parent_mode & stat.S_ISGID) if directory else 0)
+ 
+ 
+ def fresh_home_cache_plan(candidate: Path, execution: Path, manifest: dict,
+@@ -254,8 +314,14 @@
+     require(umask_match is not None, "execution_umask_unavailable")
+     umask = int(umask_match.group(1), 8)
+     parent_mode = stat.S_IMODE((execution / prefix).stat().st_mode)
+-    directory_mode = (0o777 & ~umask) | (parent_mode & stat.S_ISGID)
+-    file_mode = 0o666 & ~umask
++    candidate_acl_raw, candidate_acl = read_default_acl(candidate / prefix)
++    execution_acl_raw, execution_acl = read_default_acl(execution / prefix)
++    require(candidate_acl_raw == execution_acl_raw and candidate_acl == execution_acl,
++            "candidate_and_execution_default_acl_differ")
++    require(parent_mode == stat.S_IMODE((candidate / prefix).stat().st_mode),
++            "candidate_and_execution_server_mode_differ")
++    directory_mode = projected_creation_mode(0o777, umask, candidate_acl, parent_mode, directory=True)
++    file_mode = projected_creation_mode(0o666, umask, candidate_acl, parent_mode, directory=False)
+     root = prefix + "/route-cache"
+     namespace = root + "/APP_PAGE/" + sha(source_route.encode("utf-8"))
+     leaf = namespace + "/$"
+@@ -272,6 +338,8 @@
+              "seedHTMLMtimeNs": str(seed_mtime_ns), "approvedNodeVersion": evidence["nodeVersion"],
+              "routeCacheLastModified": evidence["lastModified"], "sourceRoute": source_route,
+              "routeCacheKey": key, "inheritedUmask": oct(umask), "serverDirectoryMode": parent_mode,
++             "candidateAndCopyDefaultACLBytesEqual": True, "inheritedDefaultACL": candidate_acl,
++             "modeDerivation": "Default ACL owner/MASK-or-GROUP_OBJ/other intersect requested mode; umask only if ACL absent; parent setgid only on directories.",
+              "timestampAndSerialization": "Approved Node fs.stat(seed).mtime.getTime() and JSON.stringify; no Python rounding assumption.",
+              "expectedAdded": expected}
+     return expected, seed["html"][1], proof
+@@ -373,13 +441,28 @@
+             manifest["pdfWorker"] == old_manifest["pdfWorker"], "complete_web_payload_not_identical_for_reuse")
+     files = {row["path"]: row for row in current_web if row["type"] == "file"}
+     requests = receipt["requests"]
+-    home_rows = [row for row in requests if row.get("source") == "home"]
+-    require(len(home_rows) == 1 and home_rows[0]["path"] == "/" and home_rows[0]["status"] == 200,
+-            "prior_home_receipt_missing")
++    legacy_shape = receipt.get("schemaVersion") == 1 and receipt.get("assetMode") is None and len(requests) == 42
++    fresh_shape = receipt.get("schemaVersion") == 3 and receipt.get("assetMode") == "fresh" and len(requests) == 43
++    require(legacy_shape or fresh_shape, "prior_receipt_shape_not_legacy42_or_fresh43")
++    home_sources = ["home"] if legacy_shape else ["home-first-request", "home-repeat-request"]
++    home_rows = [row for row in requests if row.get("source") in home_sources]
++    require(len(home_rows) == len(home_sources) and [row.get("source") for row in home_rows] == home_sources and
++            requests[:len(home_sources)] == home_rows and
++            all(row["path"] == "/" and row["status"] == 200 and
++                row.get("contentType", "").startswith("text/html") and row.get("hashMatches") is not True
++                for row in home_rows), "prior_home_receipt_missing_or_out_of_shape")
+     home = (receipt_path.parent / "home.html").read_bytes()
+-    require(sha(home) == home_rows[0]["sha256"] and len(home) == home_rows[0]["bytes"], "prior_home_evidence_changed")
++    require(all(sha(home) == row["sha256"] and len(home) == row["bytes"] for row in home_rows),
++            "prior_home_evidence_changed")
++    if fresh_shape:
++        require(home_rows[0].get("matchesSealedHomeSeed") is True and
++                home_rows[0].get("assetReferencesMatchSealedSeed") is True and
++                home_rows[1].get("matchesFirstHome") is True and
++                receipt.get("freshStaticInventoryCoverage") == {"expected": 40, "verified": 40, "status": "PASS"},
++                "fresh43_home_or_static_coverage_not_verified")
+     verified = [row for row in requests if row.get("hashMatches") is True]
+-    require(len(verified) == len(requests) - 1, "prior_http_receipt_has_unverified_asset")
++    require(len(verified) == 41 and len(verified) == len(requests) - len(home_sources),
++            "prior_http_receipt_has_unverified_asset")
+     require(len({row["candidatePath"] for row in verified}) == len(verified), "prior_http_asset_duplicate")
+     for row in verified:
+         expected = files.get(row["candidatePath"])
+@@ -389,7 +472,7 @@
+     served = {row["candidatePath"] for row in verified}
+     require(static and static <= served and manifest["pdfWorker"]["path"] in served,
+             "prior_asset_receipt_does_not_cover_all_static_and_worker")
+-    require(len(requests) == 42 and len(verified) == 41 and len(static) == 40 and
++    require(len(requests) == (42 if legacy_shape else 43) and len(verified) == 41 and len(static) == 40 and
+             sum("font" in row.get("contentType", "") or "woff" in row.get("contentType", "") for row in requests) == 16,
+             "prior_accepted_asset_scope_changed")
+     require(diff.get("changed") == [] and diff.get("removed") == [] and len(diff.get("added", [])) == 7,
+@@ -406,13 +489,14 @@
+             "prior_cache_delta_paths_outside_reviewed_home_seed")
+     require(not any(row["path"] in {entry["path"] for entry in current_web} for row in cache), "cache_entries_already_in_sealed_payload")
+     return {"status": "REUSED_SCOPED_PASS", "originalOverallStatus": "FAIL-preserved",
++            "recognizedReceiptShape": "legacy42" if legacy_shape else "fresh43",
+             "receiptPath": str(receipt_path), "receiptSHA256": args.reuse_assets_sha256,
+             "cacheDiffPath": str(diff_path), "cacheDiffSHA256": args.cache_diff_sha256,
+             "originalCandidateManifestSHA256": receipt["manifestSHA256"],
+             "completeWebPayloadEqual": True, "webPayloadInventorySHA256": sha(canonical(current_web)),
+-            "webPayloadEntries": len(current_web), "httpResponsesReused": 42,
++            "webPayloadEntries": len(current_web), "httpResponsesReused": 42 if legacy_shape else 43,
+             "assetHashesReused": 41, "fontResponsesReused": 16,
+-            "scopeNote": "Prior actual HTTP/hash results; none is counted as a new request. Prior overall failure and candidate mutation remain preserved."}, cache, home
++            "scopeNote": "Prior actual HTTP/hash results; none is counted as a new request. Prior overall failure and original receipts remain preserved. No prior candidate or failed execution is modified."}, cache, home
+ 
+ 
+ def accept(args: argparse.Namespace) -> int:
+@@ -507,13 +591,20 @@
+         environment = {"PATH": "/usr/local/bin:/usr/bin:/bin", "LANG": "C.UTF-8", "NODE_ENV": "production",
+                        "HOSTNAME": "127.0.0.1", "PORT": str(args.port), "MEETINGS_WEB_ORIGIN": origin,
+                        "MEETINGS_BROKER_ORIGIN": "http://127.0.0.1:4318"}
+-        if args.asset_mode == "fresh":
+-            expected_cache, expected_home, cache_proof = fresh_home_cache_plan(
+-                candidate, execution, manifest, node, environment)
+-            cache_plan_path = out / "fresh-home-cache-plan.json"
+-            write_json(cache_plan_path, cache_proof)
+-            result["freshHomeCachePlan"] = {"path": str(cache_plan_path),
+-                "sha256": sha(cache_plan_path.read_bytes()), "status": "DERIVED_BEFORE_LAUNCH"}
++        # Both modes recompute the exact current seed/ACL plan before launch.
++        # Reuse cannot turn historical observed modes into an unverified allowlist.
++        derived_cache, derived_home, cache_proof = fresh_home_cache_plan(
++            candidate, execution, manifest, node, environment)
++        if args.asset_mode == "reuse":
++            require(expected_cache == derived_cache and expected_home == derived_home,
++                    "reused_home_or_cache_differs_from_current_seed_acl_plan")
++            cache_proof["matchesPriorExactCacheAndHome"] = True
++        else:
++            expected_cache, expected_home = derived_cache, derived_home
++        cache_plan_path = out / (args.asset_mode + "-home-cache-plan.json")
++        write_json(cache_plan_path, cache_proof)
++        result[args.asset_mode + "HomeCachePlan"] = {"path": str(cache_plan_path),
++            "sha256": sha(cache_plan_path.read_bytes()), "status": "DERIVED_BEFORE_LAUNCH"}
+         server_log = (out / "standalone.log").open("xb")
+         process = subprocess.Popen([str(node), "apps/meetings/server.js"], cwd=execution / "web", env=environment,
+                                    stdin=subprocess.DEVNULL, stdout=server_log, stderr=subprocess.STDOUT, start_new_session=True)

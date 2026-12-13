@@ -1,0 +1,108 @@
+test_isolated_wal_snapshot_restore_preserves_state_files_and_expiry (test_backup_restore.BackupRestoreTests.test_isolated_wal_snapshot_restore_preserves_state_files_and_expiry) ... ok
+test_delta_cannot_be_combined_with_search_or_history_cursor (test_chat_delta.ChatDeltaTests.test_delta_cannot_be_combined_with_search_or_history_cursor) ... ok
+test_initial_history_and_revision_cursor_use_one_read_snapshot (test_chat_delta.ChatDeltaTests.test_initial_history_and_revision_cursor_use_one_read_snapshot) ... ok
+test_mutation_between_delta_pages_is_not_lost (test_chat_delta.ChatDeltaTests.test_mutation_between_delta_pages_is_not_lost) ... ok
+test_old_edits_deletes_reactions_pins_beyond_fifty_and_private_isolation (test_chat_delta.ChatDeltaTests.test_old_edits_deletes_reactions_pins_beyond_fifty_and_private_isolation) ... ok
+test_host_initial_and_renewed_tokens_use_stored_unicode_name_without_policy_change (test_media_display_name.MediaDisplayNameTests.test_host_initial_and_renewed_tokens_use_stored_unicode_name_without_policy_change) ... ok
+test_http_refresh_rejects_caller_name_and_identity_claims (test_media_display_name.MediaDisplayNameTests.test_http_refresh_rejects_caller_name_and_identity_claims) ... ok
+test_open_room_and_legacy_initial_grants_also_use_their_own_persisted_name (test_media_display_name.MediaDisplayNameTests.test_open_room_and_legacy_initial_grants_also_use_their_own_persisted_name) ... ok
+test_waiting_guest_receives_name_only_in_a_grant_after_authorized_admission (test_media_display_name.MediaDisplayNameTests.test_waiting_guest_receives_name_only_in_a_grant_after_authorized_admission) ... ok
+test_exact_65536_byte_json_is_accepted (test_media_end_absent.AbsentRoomAdapterTests.test_exact_65536_byte_json_is_accepted) ... ok
+test_malformed_nonobject_and_oversized_bodies_remain_failures (test_media_end_absent.AbsentRoomAdapterTests.test_malformed_nonobject_and_oversized_bodies_remain_failures) ... ok
+test_network_and_body_read_failures_remain_failures (test_media_end_absent.AbsentRoomAdapterTests.test_network_and_body_read_failures_remain_failures) ... ok
+test_only_typed_missing_delete_succeeds_and_closes_bounded_body (test_media_end_absent.AbsentRoomAdapterTests.test_only_typed_missing_delete_succeeds_and_closes_bounded_body) ... ok
+test_remove_other_statuses_and_other_codes_remain_failures (test_media_end_absent.AbsentRoomAdapterTests.test_remove_other_statuses_and_other_codes_remain_failures) ... ok
+test_authorized_host_ends_canonical_room_and_removes_unused_invites (test_media_end_absent.CanonicalEndAbsentTests.test_authorized_host_ends_canonical_room_and_removes_unused_invites) ... ok
+test_nonhost_and_wrong_room_sessions_never_reach_media_adapter (test_media_end_absent.CanonicalEndAbsentTests.test_nonhost_and_wrong_room_sessions_never_reach_media_adapter) ... ok
+test_real_service_failures_keep_room_and_invitation_open (test_media_end_absent.CanonicalEndAbsentTests.test_real_service_failures_keep_room_and_invitation_open) ... 
+  test_real_service_failures_keep_room_and_invitation_open (test_media_end_absent.CanonicalEndAbsentTests.test_real_service_failures_keep_room_and_invitation_open) (status=401, body=b'{"code":"not_found","msg":"requested room does not exist"}') ... FAIL
+  test_real_service_failures_keep_room_and_invitation_open (test_media_end_absent.CanonicalEndAbsentTests.test_real_service_failures_keep_room_and_invitation_open) (status=403, body=b'{"code":"not_found","msg":"requested room does not exist"}') ... FAIL
+  test_real_service_failures_keep_room_and_invitation_open (test_media_end_absent.CanonicalEndAbsentTests.test_real_service_failures_keep_room_and_invitation_open) (status=503, body=b'{"code":"not_found","msg":"requested room does not exist"}') ... FAIL
+  test_real_service_failures_keep_room_and_invitation_open (test_media_end_absent.CanonicalEndAbsentTests.test_real_service_failures_keep_room_and_invitation_open) (status=404, body=b'{"code":"bad_route"}') ... FAIL
+  test_real_service_failures_keep_room_and_invitation_open (test_media_end_absent.CanonicalEndAbsentTests.test_real_service_failures_keep_room_and_invitation_open) (status=404, body=b'<html>missing route</html>') ... FAIL
+test_method_specific_server_grants_and_bounded_expiry (test_media_moderation.MediaModerationGrantTests.test_method_specific_server_grants_and_bounded_expiry) ... ok
+test_http_admission_and_session_flow (test_meetings_server.HTTPTests.test_http_admission_and_session_flow) ... ok
+test_http_chat_and_notes_endpoints (test_meetings_server.HTTPTests.test_http_chat_and_notes_endpoints) ... ok
+test_http_file_range_is_authorized_and_exact (test_meetings_server.HTTPTests.test_http_file_range_is_authorized_and_exact) ... ok
+test_http_origin_and_identity_inputs_rejected (test_meetings_server.HTTPTests.test_http_origin_and_identity_inputs_rejected) ... ok
+test_cancel_waiting_revokes_session (test_meetings_server.StoreTests.test_cancel_waiting_revokes_session) ... ok
+test_chat_cursor_unread_and_reaction_retry (test_meetings_server.StoreTests.test_chat_cursor_unread_and_reaction_retry) ... ok
+test_chat_idempotency_and_conflict (test_meetings_server.StoreTests.test_chat_idempotency_and_conflict) ... ok
+test_chat_revision_author_edit_delete_and_pins (test_meetings_server.StoreTests.test_chat_revision_author_edit_delete_and_pins) ... ok
+test_corrupt_file_cannot_complete_or_download (test_meetings_server.StoreTests.test_corrupt_file_cannot_complete_or_download) ... ok
+test_direct_message_isolation_in_history_search_and_actions (test_meetings_server.StoreTests.test_direct_message_isolation_in_history_search_and_actions) ... ok
+test_excerpt_payload_hash_keeps_canonical_content_identity (test_meetings_server.StoreTests.test_excerpt_payload_hash_keeps_canonical_content_identity) ... ok
+test_expired_invitation (test_meetings_server.StoreTests.test_expired_invitation) ... ok
+test_host_only_role_and_protected_host (test_meetings_server.StoreTests.test_host_only_role_and_protected_host) ... ok
+test_legacy_cannot_bypass_waiting (test_meetings_server.StoreTests.test_legacy_cannot_bypass_waiting) ... ok
+test_legacy_grant_stays_small_and_open (test_meetings_server.StoreTests.test_legacy_grant_stays_small_and_open) ... ok
+test_moderation_has_real_adapter_gate (test_meetings_server.StoreTests.test_moderation_has_real_adapter_gate) ... ok
+test_original_identity_and_token_grants_remain_authoritative (test_meetings_server.StoreTests.test_original_identity_and_token_grants_remain_authoritative) ... ok
+test_presenter_transfer_rejects_stale_epoch (test_meetings_server.StoreTests.test_presenter_transfer_rejects_stale_epoch) ... ok
+test_pristine_authority_hash (test_meetings_server.StoreTests.test_pristine_authority_hash) ... ok
+test_private_file_visibility_matches_chat_audience (test_meetings_server.StoreTests.test_private_file_visibility_matches_chat_audience) ... ok
+test_production_startup_fails_closed (test_meetings_server.StoreTests.test_production_startup_fails_closed) ... ok
+test_restart_preserves_session_history_and_snapshot (test_meetings_server.StoreTests.test_restart_preserves_session_history_and_snapshot) ... ok
+test_room_retention_cleans_history_and_files (test_meetings_server.StoreTests.test_room_retention_cleans_history_and_files) ... ok
+test_shared_notes_do_not_mutate_source (test_meetings_server.StoreTests.test_shared_notes_do_not_mutate_source) ... ok
+test_shared_text_integrity_and_explicit_rights (test_meetings_server.StoreTests.test_shared_text_integrity_and_explicit_rights) ... ok
+test_single_use_invitation_and_parallel_redemption (test_meetings_server.StoreTests.test_single_use_invitation_and_parallel_redemption) ... ok
+test_source_card_requires_visible_published_source (test_meetings_server.StoreTests.test_source_card_requires_visible_published_source) ... ok
+test_study_replay_sequence_and_source_identity (test_meetings_server.StoreTests.test_study_replay_sequence_and_source_identity) ... ok
+test_study_strict_wire_validation (test_meetings_server.StoreTests.test_study_strict_wire_validation) ... ok
+test_typing_expires (test_meetings_server.StoreTests.test_typing_expires) ... ok
+test_unknown_and_cross_room_sessions_rejected (test_meetings_server.StoreTests.test_unknown_and_cross_room_sessions_rejected) ... ok
+test_upload_cancel_retry_and_cleanup (test_meetings_server.StoreTests.test_upload_cancel_retry_and_cleanup) ... ok
+test_upload_resume_retry_integrity_and_explicit_publish (test_meetings_server.StoreTests.test_upload_resume_retry_integrity_and_explicit_publish) ... ok
+test_upload_size_and_room_limits (test_meetings_server.StoreTests.test_upload_size_and_room_limits) ... ok
+test_waiting_has_no_media_token_or_shared_content (test_meetings_server.StoreTests.test_waiting_has_no_media_token_or_shared_content) ... ok
+test_waiting_roster_and_epoch_snapshot_are_scoped (test_meetings_server.StoreTests.test_waiting_roster_and_epoch_snapshot_are_scoped) ... ok
+test_shared_swift_typescript_vectors (test_meetings_server.WireCompatibilityTests.test_shared_swift_typescript_vectors) ... ok
+test_deleted_selected_source_is_hidden_without_ending_room_or_history (test_share_revocation.ShareRevocationTests.test_deleted_selected_source_is_hidden_without_ending_room_or_history) ... ok
+test_expired_selected_source_is_hidden_before_cleanup_runs (test_share_revocation.ShareRevocationTests.test_expired_selected_source_is_hidden_before_cleanup_runs) ... ok
+test_presenter_change_cannot_revive_revoked_source_and_new_selection_works (test_share_revocation.ShareRevocationTests.test_presenter_change_cannot_revive_revoked_source_and_new_selection_works) ... ok
+
+======================================================================
+FAIL: test_real_service_failures_keep_room_and_invitation_open (test_media_end_absent.CanonicalEndAbsentTests.test_real_service_failures_keep_room_and_invitation_open) (status=401, body=b'{"code":"not_found","msg":"requested room does not exist"}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/tests/server/test_media_end_absent.py", line 164, in test_real_service_failures_keep_room_and_invitation_open
+    self.assertEqual(db.execute("SELECT count(*) FROM codes WHERE room=?",(self.room,)).fetchone()[0],1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_real_service_failures_keep_room_and_invitation_open (test_media_end_absent.CanonicalEndAbsentTests.test_real_service_failures_keep_room_and_invitation_open) (status=403, body=b'{"code":"not_found","msg":"requested room does not exist"}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/tests/server/test_media_end_absent.py", line 164, in test_real_service_failures_keep_room_and_invitation_open
+    self.assertEqual(db.execute("SELECT count(*) FROM codes WHERE room=?",(self.room,)).fetchone()[0],1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_real_service_failures_keep_room_and_invitation_open (test_media_end_absent.CanonicalEndAbsentTests.test_real_service_failures_keep_room_and_invitation_open) (status=503, body=b'{"code":"not_found","msg":"requested room does not exist"}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/tests/server/test_media_end_absent.py", line 164, in test_real_service_failures_keep_room_and_invitation_open
+    self.assertEqual(db.execute("SELECT count(*) FROM codes WHERE room=?",(self.room,)).fetchone()[0],1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_real_service_failures_keep_room_and_invitation_open (test_media_end_absent.CanonicalEndAbsentTests.test_real_service_failures_keep_room_and_invitation_open) (status=404, body=b'{"code":"bad_route"}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/tests/server/test_media_end_absent.py", line 164, in test_real_service_failures_keep_room_and_invitation_open
+    self.assertEqual(db.execute("SELECT count(*) FROM codes WHERE room=?",(self.room,)).fetchone()[0],1)
+AssertionError: 2 != 1
+
+======================================================================
+FAIL: test_real_service_failures_keep_room_and_invitation_open (test_media_end_absent.CanonicalEndAbsentTests.test_real_service_failures_keep_room_and_invitation_open) (status=404, body=b'<html>missing route</html>')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/tests/server/test_media_end_absent.py", line 164, in test_real_service_failures_keep_room_and_invitation_open
+    self.assertEqual(db.execute("SELECT count(*) FROM codes WHERE room=?",(self.room,)).fetchone()[0],1)
+AssertionError: 2 != 1
+
+----------------------------------------------------------------------
+Ran 58 tests in 11.026s
+
+FAILED (failures=5)

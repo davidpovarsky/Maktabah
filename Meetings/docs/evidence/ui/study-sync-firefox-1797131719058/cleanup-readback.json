@@ -1,0 +1,24 @@
+{
+  "readBackAt": "2026-12-13T03:18:10.362107+00:00",
+  "kind": "actual-created-browser-cleanup-not-test-pass",
+  "rawResultSHA256": "5228f39ac630703a0077b1d7b8d9883d4a97d8138338413a6c9037fd15557786",
+  "rawStatus": "FAIL",
+  "expectedTwoContextGateRemainsFalse": true,
+  "createdContextCount": 1,
+  "allCreatedContextsClosed": true,
+  "browserDisconnected": true,
+  "runnerAndDriverAbsent": {
+    "397173": true,
+    "397174": true
+  },
+  "remainingOwnedDescendants": [],
+  "endStatus": 200,
+  "canonicalEnded": true,
+  "capacityReadOnly": {
+    "observedUnix": 1797131890,
+    "cap": 16,
+    "used": 13,
+    "remaining": 3
+  },
+  "independentWebKitAttemptAuthorizedByRoot": true
+}

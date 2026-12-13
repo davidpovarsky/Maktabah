@@ -1,0 +1,44 @@
+{
+  "startedAtUTC": "2026-12-13T03:47:47.543141+00:00",
+  "mode": "fresh",
+  "outerDeadlineSeconds": 180,
+  "driverBudgetSeconds": 150,
+  "cleanupReserveSeconds": 30,
+  "sourceHEAD": "a789ec61873b3dd610510779d64c23de2fc6526f",
+  "driverSHA256": "73ab939203c02a347ed8e15e1f48a138b405f6cbd6bbea35d0dcecd3d9ddf3ae",
+  "manifestSHA256": "a5e3b4e73ee110c1cc64cbdd74b544bc79ed01febb568dd88a06fc76a7a941fb",
+  "packagerSHA256": "5a2a196ae72381ab116838a8236ec44bae779894c81ba9527ba9592cc1284810",
+  "runnerSHA256": "593790c092fe3588ffc1c98ce34414701bdc677786a06d906cd46bd051dbec85",
+  "command": [
+    "/usr/bin/python3",
+    "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/deploy/accept-candidate.py",
+    "--candidate",
+    "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/.runtime/release-candidates/web-final410485-20261213",
+    "--manifest-sha256",
+    "a5e3b4e73ee110c1cc64cbdd74b544bc79ed01febb568dd88a06fc76a7a941fb",
+    "--execution-copy",
+    "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/.runtime/release-executions/web-final410485-20261213",
+    "--port",
+    "4327",
+    "--receipt-directory",
+    "/mnt/development/projects/itorah-meetings-f3696f61/Meetings/docs/evidence/packaging/final410485/runtime",
+    "--asset-mode",
+    "fresh",
+    "--node",
+    "/usr/local/bin/node"
+  ],
+  "portBefore": {
+    "tcpEntries": [],
+    "normalBind": {
+      "succeeded": true,
+      "reuseAddress": false
+    }
+  },
+  "automaticRetry": false,
+  "publicDeploymentApproved": false,
+  "ownedCleanupActions": [],
+  "driver": {
+    "pid": 416030,
+    "start": "2301316"
+  }
+}

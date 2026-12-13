@@ -1,0 +1,237 @@
+{
+  "observedAtUTC": "2026-12-13T03:50:22.521580+00:00",
+  "scope": "Read-only diagnosis after the one authorized fresh run; raw FAIL is preserved.",
+  "rawResultSHA256": "9eb07edab4ec30f271eab0b0ab7c07e9ab68453809a9e45404cc5572a31d12f5",
+  "rawStatus": "FAIL",
+  "expectedPlanSHA256": "6d02b295861b844fbefb3dce36b94a1784524ef95bf93c153992bdf793ed661d",
+  "actualDiffSHA256": "aad425c15e6ab4208201bf1f22642eb726f311a666625aa7b74defd58ce61b5e",
+  "exactlySevenExpectedPathsAndTypes": true,
+  "allNonModeFieldsMatch": true,
+  "originalEntriesChanged": 0,
+  "originalEntriesRemoved": 0,
+  "predictedDirectoryMode": "02755",
+  "observedDirectoryMode": "02775",
+  "predictedFileMode": "0644",
+  "observedFileMode": "0664",
+  "recordedUmask": "0o22",
+  "aclMetadata": [
+    {
+      "path": ".runtime/release-candidates/web-final410485-20261213/web/apps/meetings/.next/server",
+      "attribute": "system.posix_acl_default",
+      "bytes": 44,
+      "sha256": "5ae627899dc243cf329adde38aef563d3f41479b0ec244a296a9f6c2946f2022",
+      "version": 2,
+      "entries": [
+        {
+          "tag": 1,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 4,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 8,
+          "permissions": 7,
+          "qualifier": 1003
+        },
+        {
+          "tag": 16,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 32,
+          "permissions": 5,
+          "qualifier": null
+        }
+      ]
+    },
+    {
+      "path": ".runtime/release-candidates/web-final410485-20261213/web/apps/meetings/.next/server",
+      "attribute": "system.posix_acl_access",
+      "bytes": 44,
+      "sha256": "5ae627899dc243cf329adde38aef563d3f41479b0ec244a296a9f6c2946f2022",
+      "version": 2,
+      "entries": [
+        {
+          "tag": 1,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 4,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 8,
+          "permissions": 7,
+          "qualifier": 1003
+        },
+        {
+          "tag": 16,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 32,
+          "permissions": 5,
+          "qualifier": null
+        }
+      ]
+    },
+    {
+      "path": ".runtime/release-executions/web-final410485-20261213/web/apps/meetings/.next/server",
+      "attribute": "system.posix_acl_default",
+      "bytes": 44,
+      "sha256": "5ae627899dc243cf329adde38aef563d3f41479b0ec244a296a9f6c2946f2022",
+      "version": 2,
+      "entries": [
+        {
+          "tag": 1,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 4,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 8,
+          "permissions": 7,
+          "qualifier": 1003
+        },
+        {
+          "tag": 16,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 32,
+          "permissions": 5,
+          "qualifier": null
+        }
+      ]
+    },
+    {
+      "path": ".runtime/release-executions/web-final410485-20261213/web/apps/meetings/.next/server",
+      "attribute": "system.posix_acl_access",
+      "bytes": 44,
+      "sha256": "5ae627899dc243cf329adde38aef563d3f41479b0ec244a296a9f6c2946f2022",
+      "version": 2,
+      "entries": [
+        {
+          "tag": 1,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 4,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 8,
+          "permissions": 7,
+          "qualifier": 1003
+        },
+        {
+          "tag": 16,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 32,
+          "permissions": 5,
+          "qualifier": null
+        }
+      ]
+    },
+    {
+      "path": ".runtime/release-executions/web-final410485-20261213/web/apps/meetings/.next/server/route-cache",
+      "attribute": "system.posix_acl_default",
+      "bytes": 44,
+      "sha256": "5ae627899dc243cf329adde38aef563d3f41479b0ec244a296a9f6c2946f2022",
+      "version": 2,
+      "entries": [
+        {
+          "tag": 1,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 4,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 8,
+          "permissions": 7,
+          "qualifier": 1003
+        },
+        {
+          "tag": 16,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 32,
+          "permissions": 5,
+          "qualifier": null
+        }
+      ]
+    },
+    {
+      "path": ".runtime/release-executions/web-final410485-20261213/web/apps/meetings/.next/server/route-cache",
+      "attribute": "system.posix_acl_access",
+      "bytes": 44,
+      "sha256": "5ae627899dc243cf329adde38aef563d3f41479b0ec244a296a9f6c2946f2022",
+      "version": 2,
+      "entries": [
+        {
+          "tag": 1,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 4,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 8,
+          "permissions": 7,
+          "qualifier": 1003
+        },
+        {
+          "tag": 16,
+          "permissions": 7,
+          "qualifier": null
+        },
+        {
+          "tag": 32,
+          "permissions": 5,
+          "qualifier": null
+        }
+      ]
+    }
+  ],
+  "allReadACLBytesIdentical": true,
+  "conclusion": "The driver predicted creation modes from umask alone. The parent has an inherited default POSIX ACL, which determines new-object access permissions together with the requested creation mode. Exact content/path expectations passed; this mode prediction did not account for the observed ACL.",
+  "primaryReference": {
+    "url": "https://man7.org/linux/man-pages/man5/acl.5.html",
+    "sections": [
+      "CORRESPONDENCE BETWEEN ACL ENTRIES AND FILE PERMISSION BITS",
+      "OBJECT CREATION AND DEFAULT ACLs"
+    ]
+  },
+  "sourceCorrectionApplied": false,
+  "retryPerformed": false,
+  "filePermissionsChanged": false,
+  "candidateChanged": false,
+  "publicDeploymentApproved": false
+}

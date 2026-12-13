@@ -1,0 +1,551 @@
+{
+  "kind": "DOM-only-wheel-isolation",
+  "actualApplicationInvoked": false,
+  "reactRuntimeInvoked": false,
+  "brokerRoomRTCAndMediaUsed": false,
+  "profileOverrides": [],
+  "driverSHA256": "9c97ee4d9b3446270b7e87d7f20ff6731af6c1993fe54940af343e252c6306e3",
+  "sourceBinding": {
+    "apps/meetings/components/SourceReader.tsx": "7bbdf19a97da55ba0fcbe45f9b15f6cb346c080fb5cc3ef522179e796b7cdc1e",
+    "apps/meetings/components/MeetingsApp.tsx": "529638eff62d550a7c3986f538ccc94f21c2945cc909c7e897cb260a48c2a00a",
+    "apps/meetings/app/globals.css": "0e32614140f463e626fd4ec5cfaa150194b3b7718215eb7ea790ab6cddac6ad7"
+  },
+  "startedAt": "2026-12-13T03:22:42.547Z",
+  "cases": [
+    {
+      "mode": "native-control",
+      "deltaY": 800,
+      "initial": {
+        "top": 0,
+        "height": 13357,
+        "client": 603
+      },
+      "final": 800,
+      "displacement": 800,
+      "settledLastFiveSamples": true,
+      "unchangedRoomMovementThresholdSatisfied": true,
+      "samples": [
+        {
+          "atMs": 116,
+          "top": 661
+        },
+        {
+          "atMs": 234,
+          "top": 800
+        },
+        {
+          "atMs": 363,
+          "top": 800
+        },
+        {
+          "atMs": 477,
+          "top": 800
+        },
+        {
+          "atMs": 590,
+          "top": 800
+        },
+        {
+          "atMs": 703,
+          "top": 800
+        },
+        {
+          "atMs": 816,
+          "top": 800
+        },
+        {
+          "atMs": 928,
+          "top": 800
+        },
+        {
+          "atMs": 1041,
+          "top": 800
+        },
+        {
+          "atMs": 1154,
+          "top": 800
+        },
+        {
+          "atMs": 1268,
+          "top": 800
+        },
+        {
+          "atMs": 1380,
+          "top": 800
+        },
+        {
+          "atMs": 1492,
+          "top": 800
+        },
+        {
+          "atMs": 1604,
+          "top": 800
+        },
+        {
+          "atMs": 1718,
+          "top": 800
+        },
+        {
+          "atMs": 1832,
+          "top": 800
+        },
+        {
+          "atMs": 1945,
+          "top": 800
+        },
+        {
+          "atMs": 2057,
+          "top": 800
+        },
+        {
+          "atMs": 2169,
+          "top": 800
+        },
+        {
+          "atMs": 2282,
+          "top": 800
+        }
+      ],
+      "scrollEvents": [
+        {
+          "atMs": 162,
+          "top": 45
+        },
+        {
+          "atMs": 184,
+          "top": 204
+        },
+        {
+          "atMs": 206,
+          "top": 396
+        },
+        {
+          "atMs": 223,
+          "top": 519
+        },
+        {
+          "atMs": 237,
+          "top": 593
+        },
+        {
+          "atMs": 253,
+          "top": 661
+        },
+        {
+          "atMs": 268,
+          "top": 708
+        },
+        {
+          "atMs": 281,
+          "top": 739
+        },
+        {
+          "atMs": 296,
+          "top": 765
+        },
+        {
+          "atMs": 309,
+          "top": 781
+        },
+        {
+          "atMs": 324,
+          "top": 793
+        },
+        {
+          "atMs": 340,
+          "top": 799
+        },
+        {
+          "atMs": 356,
+          "top": 800
+        }
+      ],
+      "effects": []
+    },
+    {
+      "mode": "local-echo",
+      "deltaY": 800,
+      "initial": {
+        "top": 0,
+        "height": 13357,
+        "client": 603
+      },
+      "final": 38,
+      "displacement": 38,
+      "settledLastFiveSamples": true,
+      "unchangedRoomMovementThresholdSatisfied": false,
+      "samples": [
+        {
+          "atMs": 117,
+          "top": 38
+        },
+        {
+          "atMs": 229,
+          "top": 38
+        },
+        {
+          "atMs": 340,
+          "top": 38
+        },
+        {
+          "atMs": 451,
+          "top": 38
+        },
+        {
+          "atMs": 563,
+          "top": 38
+        },
+        {
+          "atMs": 675,
+          "top": 38
+        },
+        {
+          "atMs": 786,
+          "top": 38
+        },
+        {
+          "atMs": 899,
+          "top": 38
+        },
+        {
+          "atMs": 1011,
+          "top": 38
+        },
+        {
+          "atMs": 1121,
+          "top": 38
+        },
+        {
+          "atMs": 1233,
+          "top": 38
+        },
+        {
+          "atMs": 1345,
+          "top": 38
+        },
+        {
+          "atMs": 1457,
+          "top": 38
+        },
+        {
+          "atMs": 1568,
+          "top": 38
+        },
+        {
+          "atMs": 1680,
+          "top": 38
+        },
+        {
+          "atMs": 1793,
+          "top": 38
+        },
+        {
+          "atMs": 1905,
+          "top": 38
+        },
+        {
+          "atMs": 2017,
+          "top": 38
+        },
+        {
+          "atMs": 2130,
+          "top": 38
+        },
+        {
+          "atMs": 2242,
+          "top": 38
+        }
+      ],
+      "scrollEvents": [
+        {
+          "atMs": 117,
+          "top": 38
+        }
+      ],
+      "effects": [
+        {
+          "atMs": 118,
+          "before": 38,
+          "requested": 38,
+          "after": 38
+        }
+      ]
+    },
+    {
+      "mode": "native-control",
+      "deltaY": 550,
+      "initial": {
+        "top": 0,
+        "height": 13357,
+        "client": 603
+      },
+      "final": 550,
+      "displacement": 550,
+      "settledLastFiveSamples": true,
+      "unchangedRoomMovementThresholdSatisfied": true,
+      "samples": [
+        {
+          "atMs": 116,
+          "top": 428
+        },
+        {
+          "atMs": 228,
+          "top": 550
+        },
+        {
+          "atMs": 340,
+          "top": 550
+        },
+        {
+          "atMs": 452,
+          "top": 550
+        },
+        {
+          "atMs": 565,
+          "top": 550
+        },
+        {
+          "atMs": 678,
+          "top": 550
+        },
+        {
+          "atMs": 789,
+          "top": 550
+        },
+        {
+          "atMs": 900,
+          "top": 550
+        },
+        {
+          "atMs": 1011,
+          "top": 550
+        },
+        {
+          "atMs": 1123,
+          "top": 550
+        },
+        {
+          "atMs": 1233,
+          "top": 550
+        },
+        {
+          "atMs": 1346,
+          "top": 550
+        },
+        {
+          "atMs": 1459,
+          "top": 550
+        },
+        {
+          "atMs": 1572,
+          "top": 550
+        },
+        {
+          "atMs": 1684,
+          "top": 550
+        },
+        {
+          "atMs": 1802,
+          "top": 550
+        },
+        {
+          "atMs": 1919,
+          "top": 550
+        },
+        {
+          "atMs": 2035,
+          "top": 550
+        },
+        {
+          "atMs": 2148,
+          "top": 550
+        },
+        {
+          "atMs": 2258,
+          "top": 550
+        }
+      ],
+      "scrollEvents": [
+        {
+          "atMs": 106,
+          "top": 31
+        },
+        {
+          "atMs": 122,
+          "top": 106
+        },
+        {
+          "atMs": 138,
+          "top": 206
+        },
+        {
+          "atMs": 154,
+          "top": 299
+        },
+        {
+          "atMs": 170,
+          "top": 372
+        },
+        {
+          "atMs": 186,
+          "top": 428
+        },
+        {
+          "atMs": 202,
+          "top": 469
+        },
+        {
+          "atMs": 219,
+          "top": 500
+        },
+        {
+          "atMs": 235,
+          "top": 521
+        },
+        {
+          "atMs": 251,
+          "top": 536
+        },
+        {
+          "atMs": 267,
+          "top": 545
+        },
+        {
+          "atMs": 283,
+          "top": 549
+        },
+        {
+          "atMs": 299,
+          "top": 550
+        }
+      ],
+      "effects": []
+    },
+    {
+      "mode": "local-echo",
+      "deltaY": 550,
+      "initial": {
+        "top": 0,
+        "height": 13357,
+        "client": 603
+      },
+      "final": 34,
+      "displacement": 34,
+      "settledLastFiveSamples": true,
+      "unchangedRoomMovementThresholdSatisfied": false,
+      "samples": [
+        {
+          "atMs": 115,
+          "top": 34
+        },
+        {
+          "atMs": 228,
+          "top": 34
+        },
+        {
+          "atMs": 339,
+          "top": 34
+        },
+        {
+          "atMs": 478,
+          "top": 34
+        },
+        {
+          "atMs": 640,
+          "top": 34
+        },
+        {
+          "atMs": 808,
+          "top": 34
+        },
+        {
+          "atMs": 953,
+          "top": 34
+        },
+        {
+          "atMs": 1068,
+          "top": 34
+        },
+        {
+          "atMs": 1183,
+          "top": 34
+        },
+        {
+          "atMs": 1316,
+          "top": 34
+        },
+        {
+          "atMs": 1449,
+          "top": 34
+        },
+        {
+          "atMs": 1578,
+          "top": 34
+        },
+        {
+          "atMs": 1707,
+          "top": 34
+        },
+        {
+          "atMs": 1822,
+          "top": 34
+        },
+        {
+          "atMs": 1935,
+          "top": 34
+        },
+        {
+          "atMs": 2049,
+          "top": 34
+        },
+        {
+          "atMs": 2171,
+          "top": 34
+        },
+        {
+          "atMs": 2293,
+          "top": 34
+        },
+        {
+          "atMs": 2414,
+          "top": 34
+        },
+        {
+          "atMs": 2524,
+          "top": 34
+        }
+      ],
+      "scrollEvents": [
+        {
+          "atMs": 122,
+          "top": 34
+        }
+      ],
+      "effects": [
+        {
+          "atMs": 123,
+          "before": 34,
+          "requested": 34,
+          "after": 34
+        }
+      ]
+    }
+  ],
+  "unexpectedDocumentRequests": 0,
+  "pageErrors": [],
+  "cleanup": {
+    "contextClosed": true,
+    "browserDisconnected": true
+  },
+  "textFixture": {
+    "path": "node_modules/livekit-client/LICENSE",
+    "bytes": 10142,
+    "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b"
+  },
+  "browser": "27.2",
+  "mechanismSupported": true,
+  "observationComplete": true,
+  "sourceUnchanged": true,
+  "finishedAt": "2026-12-13T03:22:52.978Z",
+  "status": "COMPLETED"
+}

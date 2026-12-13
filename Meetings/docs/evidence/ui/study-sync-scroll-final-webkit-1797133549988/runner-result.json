@@ -1,0 +1,54 @@
+{
+  "engine": "webkit",
+  "startedAt": "2026-12-13T03:45:49.272646+00:00",
+  "timeoutSeconds": 180,
+  "driverSHA256": "1ed432675114685d415161c4032990bff44f941006e0e8a8e465c6718587a9af",
+  "timedOut": false,
+  "bindingPath": "docs/evidence/build/final410485/scroll-final-binding.json",
+  "bindingSHA256": "b9d5ba5152c188a804a338389065d906e8e80ed70c6850de852bb1fa557d29a6",
+  "loadedWeb": {
+    "path": "docs/evidence/build/final410485/loaded-web.json",
+    "sha256": "5b0012b8678163b25f23be2077cf8780be10c9510c1466b221bb6a24b4ac47d7",
+    "process": {
+      "name": "web",
+      "pid": 412298,
+      "start": "2271237"
+    }
+  },
+  "loadedBroker": {
+    "path": "docs/evidence/backend/end-before-rtc-1797131536557811862/broker-restart.json",
+    "sha256": "4dde32067eed37cf5e4d0f9f1113b86db7d05edb905de431d4cc414bf5554334",
+    "process": {
+      "name": "broker",
+      "pid": 395441,
+      "start": "2088234"
+    }
+  },
+  "capacityBefore": {
+    "observedUnix": 1797133549,
+    "used": 14,
+    "limit": 16,
+    "remaining": 2,
+    "readOnly": true
+  },
+  "noAutomaticRetry": true,
+  "driverPID": 414283,
+  "returncode": 0,
+  "remainingObservedOwnedDescendants": [],
+  "finishedAt": "2026-12-13T03:46:20.972507+00:00",
+  "resultFiles": [
+    "docs/evidence/ui/study-sync-scroll-final-webkit-1797133549988/result.json"
+  ],
+  "resultHashes": {
+    "docs/evidence/ui/study-sync-scroll-final-webkit-1797133549988/result.json": "a5c505924a4fb67fe5b474535304a89e4918f57f909f89cba79c3aed474ad298"
+  },
+  "loadedWebUnchanged": true,
+  "loadedBrokerUnchanged": true,
+  "capacityAfter": {
+    "observedUnix": 1797133580,
+    "used": 15,
+    "limit": 16,
+    "remaining": 1,
+    "readOnly": true
+  }
+}

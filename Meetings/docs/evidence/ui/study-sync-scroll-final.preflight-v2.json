@@ -1,0 +1,50 @@
+{
+  "kind": "final-scroll-driver-source-only-ready",
+  "preparedAt": "2026-12-13T03:35:40.658260+00:00",
+  "driver": {
+    "path": "tests/e2e/study-sync-scroll-final.mjs",
+    "sha256": "1ed432675114685d415161c4032990bff44f941006e0e8a8e465c6718587a9af",
+    "bytes": 41128
+  },
+  "parentDriver": {
+    "path": "tests/e2e/study-sync-engines.mjs",
+    "sha256": "edefd645f43ce2d2f20cef78ee791bac4cdbd014f44d18aabb7d9441923e1395"
+  },
+  "sevenGateBodiesAndControlBlockByteIdentical": true,
+  "gateBlockSHA256": "59a047acd84456085d9fc1eef5d370332d7c6477b7fe602c8fe5df054cb6a914",
+  "gateCount": 7,
+  "helperChanges": [
+    "wheel still requires >100px within original5s, then <=0.5px plateau for >=500ms within additional bounded5s, and final displacement>100px",
+    "canonicalScroll still requires positive fraction and now waits for <=2px match to settled host within existing10s"
+  ],
+  "engineScope": [
+    "webkit",
+    "chromium"
+  ],
+  "firefoxAllowed": false,
+  "existingChromiumLaunchPreserved": true,
+  "nodeSyntaxExit": 0,
+  "diff": {
+    "path": "docs/evidence/ui/study-sync-scroll-final.preflight-v2.diff",
+    "sha256": "95c4f44c1cd0dceec00da815daa03f5420347df8bdaed660d329bb797073bbd9"
+  },
+  "requiredBindingSchema": {
+    "schemaVersion": 1,
+    "kind": "itorah-meetings-final-scroll-binding",
+    "evidenceDirectory": "docs/evidence/build/REQUIRES_ROOT_NEW_BUILD",
+    "expectedBuildInvocation": "REQUIRES_INTEGER_PID",
+    "expectedBuildID": "REQUIRES_NEW_BUILD_ID",
+    "expectedProductSourceCommit": "REQUIRES_40_HEX_COMMIT",
+    "expectedBuildSourceSHA256": "REQUIRES_64_HEX_FROM_RECEIPT",
+    "expectedBuildArtifactSHA256": "REQUIRES_64_HEX_FROM_RECEIPT",
+    "expectedCompiledPageSHA256": "REQUIRES_64_HEX_FROM_ARTIFACT",
+    "expectedSourceInputCount": "REQUIRES_EXACT_INTEGER_OVER_38",
+    "requiredStudyNavigationPath": "REQUIRES_EXACT_INVENTORIED_PATH_ENDING_IN_/studyNavigation.ts"
+  },
+  "bindingProvided": false,
+  "browserLaunched": false,
+  "roomCreated": false,
+  "syntaxOnlyNotAcceptance": true,
+  "supersedesUnexecutedPreflight": "docs/evidence/ui/study-sync-scroll-final.preflight.json",
+  "timingRefinement": "The 500ms stable interval begins after the first plateau measurement, excluding earlier WebDriver latency."
+}

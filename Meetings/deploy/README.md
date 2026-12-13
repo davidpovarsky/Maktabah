@@ -8,20 +8,20 @@ The working system is the existing Maktabah integration, the original iTorahComm
 
 | Area | Current evidence / open gate |
 | --- | --- |
-| Backend | 50 relevant server methods PASS after the canonical display-name fix; unchanged producer suite separately 7 PASS. Exact source and raw results are retained. |
-| Contracts | 99 TypeScript contract/reducer/bridge tests PASS, including shared Swift/TypeScript fixtures. |
+| Backend | 58 unique methods covered: 57 passed in the full run; the remaining fixture method passed after correcting its invitation-count assumption. No claim of a single 58-PASS rerun. Normal canonical end-before-RTC passed against the corrected broker. All raw failures remain retained. |
+| Contracts | Prior 99 TypeScript contract/reducer/bridge tests PASS on unchanged core; 12 new local-ACK/navigation tests PASS in a separate run. Shared Swift/TypeScript fixtures remain unchanged. |
 | Media | Normal-mode LiveKit 2/5 participant waves PASS. One coordinated full Chromium 10-participant comparison also PASS, with 90 directed audio and 90 video paths. The earlier failed headless-shell run is retained. All are short loopback generated-media samples. |
 | Native SDK | Full compiled suite: 50 PASS / 4 deliberately skipped RTC fixture tests. After the explicit-self correction, all 14 affected chat tests passed again without warnings. |
 | Native SDK ↔ web | Final source46df31d / Mac web yOSIiR_Cr5JoZ-zJ5pMiO: seven browser scenarios and one native XCTest PASS (10.674s); all 26 unchanged compiled native inputs verified. Exact local file opened with zero transfers. No full Otzaria, native SwiftUI rendering or physical-device acceptance. |
-| Web interaction | Source/PDF/image/text, durable chat, lifecycle and historical hover/focus receipts retained. Build358653 passed four focus/cancel/tile scenarios, 12 settled-color states and five selected-source scroll/pointer/tab/follow scenarios. The original 42 PASS / 66 FAIL baseline is preserved; there is no claim of a new 108/108 run. Full Firefox/WebKit room acceptance remains separate. |
+| Web interaction | Build410485 passed seven scoped room/study/chat gates in WebKit and seven in Chromium after the local-scroll/late-ACK/theme fixes. No receiver echo or media permission requests. Firefox local ICE remains FAIL. Earlier content/lifecycle/focus/color evidence retains its build scope; original 42 PASS / 66 FAIL baseline is preserved, not relabeled 108/108. PDF/image asynchronous-layout scroll restoration remains pending. |
 | Canonical identity | Services owner handoff for issuer, account/tenant mapping, consent, invitations and revocation remains open. |
 | RTC revocation | Immediate durable denial of already-issued self-hosted RTC JWTs is not accepted. |
 | Public/native | Internet/TURN, original Otzaria reader integration, physical iPad/iPhone and full release acceptance remain open. |
-| Web packaging | Build358653 candidate manifest76e296d9: assembly, strict verification, separate private execution-copy runtime and cleanup PASS. Three new HTTP requests; prior 42 HTTP / 41 hashes / 16 fonts reused only after exact equality of all 2,448 web entries. Original candidate/cache FAIL remains preserved. |
+| Web packaging | Build410485 candidate manifesta5e3b4e7: assembly/strict verification and corrected execution-copy acceptance PASS. Three new HTTP requests;43 HTTP/41 hashes/16 fonts from the first fresh run marked REUSED only after equality of2,448 web entries. Exact seven derived cache additions, no original changes/removals, candidate unchanged and cleanup PASS. Initial ACL-mode FAIL and all older results remain historical. |
 | Included license obligations | 182 unique notice bodies retained. Exact bundled next/env attribution is resolved; two sharp/libvips source/transitive/per-file obligations and client-only attribution remain three included open distribution rows. |
 | Native distribution | Existing reader/SDK owners and Eitan/Codex retain build, signing, upload, Apple processing and TestFlight ownership. |
 
-See [the exact 50-test receipt](../tests/server/evidence/integrated-display-name-1797126181.json), [media evidence](../tests/server/media-acceptance-summary.md), [native/browser acceptance](../tests/native-web/evidence/20261213-final-ui/README.md), and [production authorization handoff](../server/PRODUCTION_AUTHORIZATION_GATE.md). Evidence records each exact source hash and build; results are not silently assigned to later source changes.
+See [the exact end-room/58-method review](../docs/evidence/backend/END_ROOM_REVIEW_20261213.md), [media evidence](../tests/server/media-acceptance-summary.md), [native/browser acceptance](../tests/native-web/evidence/20261213-final-ui/README.md), and [production authorization handoff](../server/PRODUCTION_AUTHORIZATION_GATE.md). Evidence records each exact source hash and build; results are not silently assigned to later source changes.
 
 Product gates remain in Asana: [A](https://app.asana.com/0/0/1221442247624761/f), [D](https://app.asana.com/0/0/1221442080223323/f), [F](https://app.asana.com/0/0/1221441994005179/f), [G](https://app.asana.com/0/0/1221441994007748/f). Canonical Services dependency: https://app.asana.com/0/1221005219811737/1221368123156115.
 
@@ -37,7 +37,7 @@ These are the parent-owned isolated acceptance ports, not public DNS or firewall
 | LiveKit signaling/admin | 127.0.0.1:18497 | Official 1.14.0 binary, normal mode; server-only admin access |
 | LiveKit RTC TCP / UDP | Existing recorded bindings on 18498 / 18499 | Clients exercised loopback; preflight also observed wider private/wildcard RTC bindings. No firewall or isolation acceptance is inferred. |
 
-The already-owned finite stack is described in `tests/e2e/local-stack.py` and its private `.runtime/acceptance/processes.json` receipt. Its owner alone starts, stops or restarts those PIDs after checking the recorded PID/start-time binding. Do not start another stack on these ports or infer ownership from a process name.
+The finite stack is described in `tests/e2e/local-stack.py`. All four owned processes were stopped on 2026-12-13 at 03:55 UTC; independent readback found all PIDs absent and all six listed ports free. The process receipt is retained privately as `.runtime/acceptance/closed-processes.json`. The existing room authority/database was preserved at16/16 issued rooms in its current window; this is not permission to reset or replace that authority. See [cleanup](../docs/evidence/infrastructure/owned-gcp-cleanup-20261213.json) and [independent readback](../docs/evidence/infrastructure/owned-gcp-cleanup-readback-20261213.json). A future owned launch requires coordinated capacity and source gates; never infer ownership from a process name.
 
 The production LiveKit service was not upgraded by this work. `meetings.itorah.pp.ua`, the existing canonical `/meetings` route, trusted public TLS, TURN and public reachability require infrastructure-owner acceptance. This runbook makes no DNS, firewall, reverse-proxy or shared-service change.
 
@@ -58,22 +58,26 @@ Use the browser origin that matches the configuration. `localhost` and `127.0.0.
 
 ## 4. Build binding and web candidate packaging
 
-Only the coordinated build owner selects dependency or build changes. Reuse accepted tests when their source, inputs and scope match. The build command runs the pristine-upstream verifier. The accepted Linux web artifact is build358653, BUILD_ID `MjVIBoNvwi3t5QJLTngEJ`; its immutable source/artifact receipts are in [final358653](../docs/evidence/build/final358653/). The final native/browser Mac build has its own ID and evidence, not the same compiled artifact.
+Only the coordinated build owner selects dependency or build changes. Reuse accepted tests when their source, inputs and scope match. The build command runs the pristine-upstream verifier. The accepted Linux web build is source `a789ec61873b3dd610510779d64c23de2fc6526f`, build410485, BUILD_ID `1FesgjSldpo35fyoQir3y`; its immutable source/artifact receipts are in [final410485](../docs/evidence/build/final410485/). The final native/browser Mac build has its own ID and evidence, not the same compiled artifact.
 
 Use [package-candidate.py and CANDIDATE.md](CANDIDATE.md) for the exact capture, assemble and verify commands. Capture binds the successful build's three JSON receipts to complete standalone/static/public inventories, including explicit absence of a public directory. Assembly preserves the full traced Next tree and internal relative symlinks, adds the same build's static assets and frozen notices, and refuses changed inputs or an existing destination.
 
 The current package is **web-only**. The broker remains a separately owned source/service artifact; the web packager does not package the broker's private configuration, database, content storage or an account system.
 
-The accepted local candidate is:
+The latest assembled local candidate is:
 
-- Manifest SHA-256: `76e296d9fc596f75a50ff1526746ff81f97a7aca30657c3287812c56c2af3a1a`.
-- Payload inventory SHA-256: `1484d69c33e28e5de18c8e87a205f7fbde9aa5c0129476559f1897295edef019`.
-- 2,139 regular files, 26 symbolic links, 90,783,062 regular-file bytes.
-- [Assembly and corrected runtime review](../docs/evidence/packaging/final358653-notices2/REVIEW.md).
+- Manifest SHA-256: `a5e3b4e73ee110c1cc64cbdd74b544bc79ed01febb568dd88a06fc76a7a941fb`.
+- Payload inventory SHA-256: `41489d3108fbdf67122325c7a89822f84c9c5fb766864c8f87ee7d406c0fc69d`.
+- 2,139 regular files, 26 symbolic links, 90,785,729 regular-file bytes.
+- [Assembly](../docs/evidence/packaging/final410485/assembly.json), [fresh raw runtime FAIL](../docs/evidence/packaging/final410485/runtime/result.json) and [exact ACL-mode diagnosis](../docs/evidence/packaging/final410485/cache-mode-diagnosis.json). One corrected targeted run passed: [raw PASS](../docs/evidence/packaging/final410485/runtime-reuse/result.json), SHA-256 `e52afce13c69458ab542a084bcb459b52517c4307d7b73df224cd5820ea0455b`.
 
 **Do not launch Next from the checksum-bound candidate.** An observed first run wrote seven legitimate home route-cache entries into its own directory and correctly failed strict post-verification. The failed candidate and raw result remain preserved. The corrected driver copies only the web subtree into a fresh private execution directory with distinct regular-file inodes, verifies every original byte/mode/link, and starts Next there. It verifies the unchanged original candidate again afterward. This is checksum binding, not digital signing or filesystem write-protection.
 
-The corrected acceptance made exactly three new requests: home twice and the fixed PDF worker once. The earlier 42 HTTP responses, 41 asset-body hashes and 16 font responses are marked REUSED_SCOPED_PASS only after equality of all 2,448 web inventory entries. Original FAIL is not relabeled. Exactly seven reviewed cache additions occurred in the execution copy; no original entry changed or disappeared. The owned process exited. Both normal and reusable bind results and actually observed TCP states are retained.
+Historical build358653 acceptance made exactly three new requests: home twice and the fixed PDF worker once. The earlier 42 HTTP responses, 41 asset-body hashes and 16 font responses are marked REUSED_SCOPED_PASS only after equality of all 2,448 web inventory entries. Original FAIL is not relabeled. Exactly seven reviewed cache additions occurred in the execution copy; no original entry changed or disappeared. The owned process exited. Both normal and reusable bind results and actually observed TCP states are retained.
+
+The new410485 first fresh run made43 HTTP requests, with41 asset hashes and16 font responses verified. Its only overall failure was the harness's cache-mode prediction: all seven paths/types/body hashes matched, while inherited default ACL produced modes02775/0664 instead of the umask-only prediction02755/0644. The exact raw result and private failed execution are retained. The reviewed correction derives the seed, serialized metadata and ACL-based modes before launch, in both fresh and strict-reuse modes; no candidate/permission repair is allowed.
+
+The corrected410485 run made exactly three new HTTP requests, with one newly rechecked PDF-worker hash and zero new font requests.43 prior HTTP responses,41 asset hashes and16 font responses were explicitly REUSED, not counted anew. The prelaunch ACL/seed plan matched the exact seven post-run additions; no original entry changed or disappeared. Candidate verification and owned cleanup passed. Neither TCP rows nor TIME_WAIT were observed in that final run; both immediate bind probes succeeded. The acceptance driver is `d3e9c34cc2e9aeb3151db9277018225d0626c369509d6b86f6c21bb31c5bfdd9`.
 
 The embedded candidate manifest stays at its original `runtimeAcceptance: NOT RUN`; acceptance is an external, hash-bound receipt. Do not mutate a sealed receipt to insert a later result. Public deployment remains explicitly false.
 
@@ -195,3 +199,9 @@ The operations guidance does not authorize a Git operation, dependency update or
 Use `release-evidence.example.json` as an empty record structure, not as proof. Fill exact source/tree/package hashes, runtime versions, each gate's real status/evidence, approved owner, resource observations, state backup and rollback results. Leave unavailable measurements null and unfinished gates open.
 
 Release requires the canonical identity and revocation decisions, approved public entrypoint, representative public/native acceptance, required physical-device evidence, and distribution-owner handoff. Local staging success alone cannot close those gates.
+
+## 13. Canonical reader/document source intake
+
+At03:44 and03:52 UTC, Ariel/Reut and Maya delivered the original Reader and document/consent source maps in the existing Meetings Asana task. Orly acknowledged both at03:57. The received map identifies filePath-based work keys, resolveBook, SourceAnchor provenance and current-observation checks, original navigation/scene fences, and exact UTF-8/UTF-16 representation. Source title or sourceName must not stand in for an edition identifier. The document bridge retains original metadata and live consent; it does not grant a shared writer.
+
+Canonical edition/exporter/version and rights decisions, the actual native follow/private-state adapter, a coherent shared document writer/receipt and production identity remain open. These maps are source intake, not full-app/native/physical acceptance. LinkedSource changes stay with Reut/Ariel; document/annotation integration stays with Maya; Eitan/Codex retain app build and release ownership. Meetings must not delay their existing app candidate.

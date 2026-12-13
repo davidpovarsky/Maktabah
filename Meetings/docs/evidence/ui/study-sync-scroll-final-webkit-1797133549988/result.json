@@ -1,0 +1,1277 @@
+{
+  "run": "study-sync-scroll-final-webkit-1797133549988",
+  "startedAt": "2026-12-13T03:45:49.988Z",
+  "environment": "isolated-loopback",
+  "physicalDevice": false,
+  "publicInternet": false,
+  "syntheticIdentities": true,
+  "mediaEnabled": false,
+  "buildID": "1FesgjSldpo35fyoQir3y",
+  "commit": "a789ec61873b3dd610510779d64c23de2fc6526f",
+  "driverSHA256": "1ed432675114685d415161c4032990bff44f941006e0e8a8e465c6718587a9af",
+  "steps": [
+    {
+      "name": "authorized two-client join establishes real RTC with both devices off",
+      "status": "PASS",
+      "durationMs": 6015,
+      "evidence": {
+        "redeemedClients": 2,
+        "admittedMembers": 2,
+        "deviceRequests": 0,
+        "transports": {
+          "host": {
+            "observerIntegrity": {
+              "nativePeerConnectionAvailable": true,
+              "nativeWebSocketAvailable": true,
+              "peerConnectionPrototypePreserved": true,
+              "peerConnectionStaticPreserved": true,
+              "webSocketPrototypePreserved": true,
+              "webSocketConstantsPreserved": true
+            },
+            "peerConnections": 1,
+            "states": [
+              {
+                "connection": "connected",
+                "ice": "connected",
+                "signalling": "stable",
+                "gathering": "complete",
+                "events": [
+                  {
+                    "atMs": 1858,
+                    "kind": "created",
+                    "connection": "new",
+                    "ice": "new",
+                    "signalling": "stable",
+                    "gathering": "new"
+                  },
+                  {
+                    "atMs": 2306,
+                    "kind": "signalingstatechange",
+                    "connection": "new",
+                    "ice": "new",
+                    "signalling": "have-local-offer",
+                    "gathering": "new"
+                  },
+                  {
+                    "atMs": 2326,
+                    "kind": "icegatheringstatechange",
+                    "connection": "new",
+                    "ice": "new",
+                    "signalling": "have-local-offer",
+                    "gathering": "gathering"
+                  },
+                  {
+                    "atMs": 2352,
+                    "kind": "signalingstatechange",
+                    "connection": "new",
+                    "ice": "new",
+                    "signalling": "stable",
+                    "gathering": "gathering"
+                  },
+                  {
+                    "atMs": 2368,
+                    "kind": "iceconnectionstatechange",
+                    "connection": "connecting",
+                    "ice": "checking",
+                    "signalling": "stable",
+                    "gathering": "gathering"
+                  },
+                  {
+                    "atMs": 2369,
+                    "kind": "connectionstatechange",
+                    "connection": "connecting",
+                    "ice": "checking",
+                    "signalling": "stable",
+                    "gathering": "gathering"
+                  },
+                  {
+                    "atMs": 2392,
+                    "kind": "iceconnectionstatechange",
+                    "connection": "connecting",
+                    "ice": "connected",
+                    "signalling": "stable",
+                    "gathering": "gathering"
+                  },
+                  {
+                    "atMs": 2401,
+                    "kind": "candidate-gathering-complete"
+                  },
+                  {
+                    "atMs": 2401,
+                    "kind": "icegatheringstatechange",
+                    "connection": "connecting",
+                    "ice": "connected",
+                    "signalling": "stable",
+                    "gathering": "complete"
+                  },
+                  {
+                    "atMs": 2405,
+                    "kind": "signalingstatechange",
+                    "connection": "connecting",
+                    "ice": "connected",
+                    "signalling": "have-local-offer",
+                    "gathering": "complete"
+                  },
+                  {
+                    "atMs": 2426,
+                    "kind": "connectionstatechange",
+                    "connection": "connected",
+                    "ice": "connected",
+                    "signalling": "have-local-offer",
+                    "gathering": "complete"
+                  },
+                  {
+                    "atMs": 2459,
+                    "kind": "signalingstatechange",
+                    "connection": "connected",
+                    "ice": "connected",
+                    "signalling": "stable",
+                    "gathering": "complete"
+                  }
+                ],
+                "candidates": [
+                  {
+                    "atMs": 2370,
+                    "type": "host",
+                    "protocol": "udp",
+                    "tcpType": null,
+                    "addressClass": "mdns"
+                  },
+                  {
+                    "atMs": 2381,
+                    "type": "srflx",
+                    "protocol": "udp",
+                    "tcpType": null,
+                    "addressClass": "other"
+                  }
+                ],
+                "errors": []
+              }
+            ],
+            "liveConnectedPeers": 1,
+            "signalConnections": 1,
+            "signalStates": [
+              {
+                "route": "/rtc/v1",
+                "readyState": 1,
+                "events": [
+                  {
+                    "atMs": 2142,
+                    "kind": "created"
+                  },
+                  {
+                    "atMs": 2265,
+                    "kind": "open"
+                  }
+                ]
+              }
+            ],
+            "openSignals": 1
+          },
+          "guest": {
+            "observerIntegrity": {
+              "nativePeerConnectionAvailable": true,
+              "nativeWebSocketAvailable": true,
+              "peerConnectionPrototypePreserved": true,
+              "peerConnectionStaticPreserved": true,
+              "webSocketPrototypePreserved": true,
+              "webSocketConstantsPreserved": true
+            },
+            "peerConnections": 1,
+            "states": [
+              {
+                "connection": "connected",
+                "ice": "connected",
+                "signalling": "have-local-offer",
+                "gathering": "complete",
+                "events": [
+                  {
+                    "atMs": 1010,
+                    "kind": "created",
+                    "connection": "new",
+                    "ice": "new",
+                    "signalling": "stable",
+                    "gathering": "new"
+                  },
+                  {
+                    "atMs": 1244,
+                    "kind": "signalingstatechange",
+                    "connection": "new",
+                    "ice": "new",
+                    "signalling": "have-local-offer",
+                    "gathering": "new"
+                  },
+                  {
+                    "atMs": 1255,
+                    "kind": "icegatheringstatechange",
+                    "connection": "new",
+                    "ice": "new",
+                    "signalling": "have-local-offer",
+                    "gathering": "gathering"
+                  },
+                  {
+                    "atMs": 1267,
+                    "kind": "signalingstatechange",
+                    "connection": "new",
+                    "ice": "new",
+                    "signalling": "stable",
+                    "gathering": "gathering"
+                  },
+                  {
+                    "atMs": 1273,
+                    "kind": "iceconnectionstatechange",
+                    "connection": "connecting",
+                    "ice": "checking",
+                    "signalling": "stable",
+                    "gathering": "gathering"
+                  },
+                  {
+                    "atMs": 1274,
+                    "kind": "connectionstatechange",
+                    "connection": "connecting",
+                    "ice": "checking",
+                    "signalling": "stable",
+                    "gathering": "gathering"
+                  },
+                  {
+                    "atMs": 1281,
+                    "kind": "iceconnectionstatechange",
+                    "connection": "connecting",
+                    "ice": "connected",
+                    "signalling": "stable",
+                    "gathering": "gathering"
+                  },
+                  {
+                    "atMs": 1282,
+                    "kind": "candidate-gathering-complete"
+                  },
+                  {
+                    "atMs": 1282,
+                    "kind": "icegatheringstatechange",
+                    "connection": "connected",
+                    "ice": "connected",
+                    "signalling": "stable",
+                    "gathering": "complete"
+                  },
+                  {
+                    "atMs": 1282,
+                    "kind": "connectionstatechange",
+                    "connection": "connected",
+                    "ice": "connected",
+                    "signalling": "stable",
+                    "gathering": "complete"
+                  },
+                  {
+                    "atMs": 1729,
+                    "kind": "signalingstatechange",
+                    "connection": "connected",
+                    "ice": "connected",
+                    "signalling": "have-local-offer",
+                    "gathering": "complete"
+                  }
+                ],
+                "candidates": [
+                  {
+                    "atMs": 1276,
+                    "type": "host",
+                    "protocol": "udp",
+                    "tcpType": null,
+                    "addressClass": "mdns"
+                  },
+                  {
+                    "atMs": 1281,
+                    "type": "srflx",
+                    "protocol": "udp",
+                    "tcpType": null,
+                    "addressClass": "other"
+                  }
+                ],
+                "errors": []
+              }
+            ],
+            "liveConnectedPeers": 1,
+            "signalConnections": 1,
+            "signalStates": [
+              {
+                "route": "/rtc/v1",
+                "readyState": 1,
+                "events": [
+                  {
+                    "atMs": 1150,
+                    "kind": "created"
+                  },
+                  {
+                    "atMs": 1209,
+                    "kind": "open"
+                  }
+                ]
+              }
+            ],
+            "openSignals": 1
+          }
+        }
+      }
+    },
+    {
+      "name": "selected file sources and explicitly presented tabs reach the following reader",
+      "status": "PASS",
+      "durationMs": 6631,
+      "evidence": {
+        "realFiles": [
+          {
+            "path": "upstream/livekit-meet/LICENSE",
+            "filename": "LiveKit-Meet-LICENSE.txt",
+            "title": "LiveKit Meet · Apache license",
+            "license": "Apache-2.0",
+            "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+            "bytes": 11358,
+            "contentModified": false
+          },
+          {
+            "path": "node_modules/livekit-client/LICENSE",
+            "filename": "LiveKit-Client-LICENSE.txt",
+            "title": "LiveKit Client · Apache license",
+            "license": "Apache-2.0",
+            "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+            "bytes": 10142,
+            "contentModified": false
+          }
+        ],
+        "privateTabPosts": 0,
+        "explicitSourceSwitches": 2,
+        "guestSourceTabs": [
+          "LiveKit Meet · Apache license",
+          "LiveKit Client · Apache license"
+        ],
+        "guestStudyPosts": 0
+      }
+    },
+    {
+      "name": "presenter scroll is applied to the following source without a receiver echo",
+      "status": "PASS",
+      "durationMs": 1197,
+      "evidence": {
+        "wheelInput": 800,
+        "host": {
+          "before": {
+            "top": 0,
+            "height": 11900,
+            "client": 603,
+            "fraction": 0
+          },
+          "after": {
+            "top": 800,
+            "height": 11900,
+            "client": 603,
+            "fraction": 0.07081526068867841
+          },
+          "settled": {
+            "requiredStableMs": 500,
+            "observedStableMs": 540,
+            "positionTolerancePx": 0.5,
+            "samples": [
+              {
+                "elapsedMs": 57,
+                "top": 800
+              },
+              {
+                "elapsedMs": 128,
+                "top": 800
+              },
+              {
+                "elapsedMs": 205,
+                "top": 800
+              },
+              {
+                "elapsedMs": 280,
+                "top": 800
+              },
+              {
+                "elapsedMs": 344,
+                "top": 800
+              },
+              {
+                "elapsedMs": 406,
+                "top": 800
+              },
+              {
+                "elapsedMs": 469,
+                "top": 800
+              },
+              {
+                "elapsedMs": 534,
+                "top": 800
+              },
+              {
+                "elapsedMs": 597,
+                "top": 800
+              }
+            ]
+          }
+        },
+        "canonical": {
+          "elementID": "document",
+          "fraction": 0.07081526068867841
+        },
+        "hostFinal": {
+          "top": 800,
+          "height": 11900,
+          "client": 603,
+          "fraction": 0.07081526068867841
+        },
+        "guestFinal": {
+          "top": 800,
+          "height": 11900,
+          "client": 603,
+          "fraction": 0.07081526068867841
+        },
+        "hostStudyPosts": 2,
+        "guestStudyPosts": 0
+      }
+    },
+    {
+      "name": "an explicit study pointer appears at the canonical location for the follower",
+      "status": "PASS",
+      "durationMs": 638,
+      "evidence": {
+        "canonical": {
+          "elementID": "document",
+          "x": 0.419959979989995,
+          "y": 0.07801996386987882
+        },
+        "painted": {
+          "x": 0.41995998,
+          "y": 0.07801996,
+          "bounds": {
+            "left": 610,
+            "top": 417
+          }
+        },
+        "hostStudyPosts": 1,
+        "guestStudyPosts": 0
+      }
+    },
+    {
+      "name": "opt-out preserves private scrolling and returns to the latest presented source and place",
+      "status": "PASS",
+      "durationMs": 5406,
+      "evidence": {
+        "privateMove": {
+          "before": {
+            "top": 800,
+            "height": 11900,
+            "client": 603,
+            "fraction": 0.07081526068867841
+          },
+          "after": {
+            "top": 1350,
+            "height": 11900,
+            "client": 603,
+            "fraction": 0.11950075241214482
+          },
+          "settled": {
+            "requiredStableMs": 500,
+            "observedStableMs": 513,
+            "positionTolerancePx": 0.5,
+            "samples": [
+              {
+                "elapsedMs": 44,
+                "top": 1343
+              },
+              {
+                "elapsedMs": 109,
+                "top": 1350
+              },
+              {
+                "elapsedMs": 175,
+                "top": 1350
+              },
+              {
+                "elapsedMs": 244,
+                "top": 1350
+              },
+              {
+                "elapsedMs": 311,
+                "top": 1350
+              },
+              {
+                "elapsedMs": 374,
+                "top": 1350
+              },
+              {
+                "elapsedMs": 437,
+                "top": 1350
+              },
+              {
+                "elapsedMs": 499,
+                "top": 1350
+              },
+              {
+                "elapsedMs": 560,
+                "top": 1350
+              },
+              {
+                "elapsedMs": 622,
+                "top": 1350
+              }
+            ]
+          }
+        },
+        "privatePosition": {
+          "top": 1350,
+          "height": 11900,
+          "client": 603,
+          "fraction": 0.11950075241214482
+        },
+        "returnSourceHash": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "returnTarget": {
+          "elementID": "document",
+          "fraction": 0.09324733856554511
+        },
+        "returned": {
+          "top": 1200,
+          "height": 13472,
+          "client": 603,
+          "fraction": 0.09324733856554511
+        },
+        "guestStudyPosts": 0
+      }
+    },
+    {
+      "name": "quiet canonical polling does not echo events or run away the sequence",
+      "status": "PASS",
+      "durationMs": 8415,
+      "evidence": {
+        "idleObservationMs": 7800,
+        "quietSamples": [
+          {
+            "atMs": 23472,
+            "sequence": "12",
+            "hostPosts": 12,
+            "guestPosts": 0
+          },
+          {
+            "atMs": 26080,
+            "sequence": "12",
+            "hostPosts": 12,
+            "guestPosts": 0
+          },
+          {
+            "atMs": 28685,
+            "sequence": "12",
+            "hostPosts": 12,
+            "guestPosts": 0
+          }
+        ],
+        "uniqueEventIDs": 12,
+        "totalStudyPosts": 12,
+        "receiverEchoPosts": 0,
+        "sequencesMonotonic": true
+      }
+    },
+    {
+      "name": "public chat round-trip and an exact source card open through the UI",
+      "status": "PASS",
+      "durationMs": 1611,
+      "evidence": {
+        "sentStatus": 200,
+        "replyStatus": 200,
+        "messageHash": "856c02cf51652b48ed2a42c9864c6768ef779c4c14f281940a84e00883465a4c",
+        "replyHash": "97314d0e26a3d8e5a900ce987ce0f75cfa4ead6cf0d646be7558c92581fb69c4",
+        "replyLinked": true,
+        "durableMessageCount": 2,
+        "sourceHash": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+        "sourceCardOpened": true,
+        "studyPostsAdded": 0
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/evidence/ui/study-sync-scroll-final-webkit-1797133549988/01-followed-second-source-tab.png",
+      "sha256": "bc7dccdc765812d3a5f16adbab75da336ee1c85c6cb64571b5ec1a263eb8c2ba"
+    },
+    {
+      "path": "docs/evidence/ui/study-sync-scroll-final-webkit-1797133549988/02-followed-scroll.png",
+      "sha256": "bf2945b01e2eff79ec5d8d7c508b7d6c4dc889b9b7b259bab0c0445a6bd9c7ea"
+    },
+    {
+      "path": "docs/evidence/ui/study-sync-scroll-final-webkit-1797133549988/03-shared-study-pointer.png",
+      "sha256": "10e9555a3f462449db3ecef32fcedae22038f756a69b23eb2dc8d709de1fd2d4"
+    },
+    {
+      "path": "docs/evidence/ui/study-sync-scroll-final-webkit-1797133549988/04-independent-source-preserved.png",
+      "sha256": "7b368289d190c1814a8a9baee9df0d2d91d4031fa17d994550a052454ed8ecac"
+    },
+    {
+      "path": "docs/evidence/ui/study-sync-scroll-final-webkit-1797133549988/04-returned-to-shared-place.png",
+      "sha256": "33aafb6562b2354ae58af6899a44ddeeb73028437430e14961516690f2a49371"
+    },
+    {
+      "path": "docs/evidence/ui/study-sync-scroll-final-webkit-1797133549988/06-chat-source-card.png",
+      "sha256": "ae031bea1b52c79c0b66f271c7f826bd6895c589b9c6b43041ec407f2c4458a3"
+    }
+  ],
+  "pageErrors": [],
+  "studyEvents": [
+    {
+      "actor": "host",
+      "atMs": 8999,
+      "eventHash": "94a77f3e57fc1d6260828435ed921b0060132642827f9834f32e475e55832c67",
+      "sequence": "1",
+      "presenterEpoch": "1",
+      "kind": "anchor",
+      "contentHash": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "locationID": "document",
+      "scroll": null,
+      "pointer": null,
+      "tabID": null,
+      "status": 200
+    },
+    {
+      "actor": "host",
+      "atMs": 11389,
+      "eventHash": "9424334a231062d608a7373343c39a73316eb7c6b33d1aaa3d873938e8af8cec",
+      "sequence": "2",
+      "presenterEpoch": "1",
+      "kind": "anchor",
+      "contentHash": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "locationID": "document",
+      "scroll": null,
+      "pointer": null,
+      "tabID": null,
+      "status": 200
+    },
+    {
+      "actor": "host",
+      "atMs": 12218,
+      "eventHash": "80dbf54d6fa99abd1378422d558db6ec358b04cd7b12636af613a694ed681b80",
+      "sequence": "3",
+      "presenterEpoch": "1",
+      "kind": "anchor",
+      "contentHash": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "locationID": "document",
+      "scroll": null,
+      "pointer": null,
+      "tabID": null,
+      "status": 200
+    },
+    {
+      "actor": "host",
+      "atMs": 12560,
+      "eventHash": "4789e737dcf48d9e0ceaf4d03696e4646fc05b557819ee0bd32a27484572e044",
+      "sequence": "4",
+      "presenterEpoch": "1",
+      "kind": "anchor",
+      "contentHash": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "locationID": "document",
+      "scroll": null,
+      "pointer": null,
+      "tabID": null,
+      "status": 200
+    },
+    {
+      "actor": "host",
+      "atMs": 13155,
+      "eventHash": "c61b5ee4b4c67b9a80ff494cb349d95fb1e882bde0a5e526810f0409f2579825",
+      "sequence": "5",
+      "presenterEpoch": "1",
+      "kind": "anchor",
+      "contentHash": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "locationID": "document",
+      "scroll": {
+        "elementID": "document",
+        "fraction": 0.0030096485792688323
+      },
+      "pointer": null,
+      "tabID": null,
+      "status": 200
+    },
+    {
+      "actor": "host",
+      "atMs": 13504,
+      "eventHash": "d2bad3791637ad719839bc913d87481898e4bb6961b763e3c1bce74b068f3a08",
+      "sequence": "6",
+      "presenterEpoch": "1",
+      "kind": "anchor",
+      "contentHash": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "locationID": "document",
+      "scroll": {
+        "elementID": "document",
+        "fraction": 0.07081526068867841
+      },
+      "pointer": null,
+      "tabID": null,
+      "status": 200
+    },
+    {
+      "actor": "host",
+      "atMs": 14317,
+      "eventHash": "3545998fc68df4f2b5f6dbb040690b462d3724e0f4b166a0da333651de061231",
+      "sequence": "7",
+      "presenterEpoch": "1",
+      "kind": "anchor",
+      "contentHash": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "locationID": "document",
+      "scroll": {
+        "elementID": "document",
+        "fraction": 0.07081526068867841
+      },
+      "pointer": {
+        "elementID": "document",
+        "x": 0.419959979989995,
+        "y": 0.07801996386987882
+      },
+      "tabID": null,
+      "status": 200
+    },
+    {
+      "actor": "host",
+      "atMs": 16466,
+      "eventHash": "816ea42d116db06d3a09104af0e64605db9b7479d8b62c87a5dbf74578cbd7bf",
+      "sequence": "8",
+      "presenterEpoch": "1",
+      "kind": "anchor",
+      "contentHash": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "locationID": "document",
+      "scroll": {
+        "elementID": "document",
+        "fraction": 0.07417898557139063
+      },
+      "pointer": {
+        "elementID": "document",
+        "x": 0.419959979989995,
+        "y": 0.07801996386987882
+      },
+      "tabID": null,
+      "status": 200
+    },
+    {
+      "actor": "host",
+      "atMs": 16814,
+      "eventHash": "00770bfe4f37add911d013c77190a597e609cd8129a608fc6021343aa4fc8e6b",
+      "sequence": "9",
+      "presenterEpoch": "1",
+      "kind": "anchor",
+      "contentHash": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "locationID": "document",
+      "scroll": {
+        "elementID": "document",
+        "fraction": 0.132778613791272
+      },
+      "pointer": {
+        "elementID": "document",
+        "x": 0.419959979989995,
+        "y": 0.07801996386987882
+      },
+      "tabID": null,
+      "status": 200
+    },
+    {
+      "actor": "host",
+      "atMs": 18179,
+      "eventHash": "f5cfb6565370048291b1358e5c3470ba61dc352c70af4d4685386e0bb2b82370",
+      "sequence": "10",
+      "presenterEpoch": "1",
+      "kind": "anchor",
+      "contentHash": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "locationID": "document",
+      "scroll": null,
+      "pointer": null,
+      "tabID": null,
+      "status": 200
+    },
+    {
+      "actor": "host",
+      "atMs": 18419,
+      "eventHash": "c85b66def7152b0bcee8ba69edd4ad19eb28f2aecebbda6a86fa48816bb75518",
+      "sequence": "11",
+      "presenterEpoch": "1",
+      "kind": "anchor",
+      "contentHash": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "locationID": "document",
+      "scroll": {
+        "elementID": "document",
+        "fraction": 0.004429248581863393
+      },
+      "pointer": null,
+      "tabID": null,
+      "status": 200
+    },
+    {
+      "actor": "host",
+      "atMs": 18776,
+      "eventHash": "db31f776e9762a74fa07c26bb9b9fc08361f6acd98a1f6f3ed1b685176a670fe",
+      "sequence": "12",
+      "presenterEpoch": "1",
+      "kind": "anchor",
+      "contentHash": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "locationID": "document",
+      "scroll": {
+        "elementID": "document",
+        "fraction": 0.09324733856554511
+      },
+      "pointer": null,
+      "tabID": null,
+      "status": 200
+    }
+  ],
+  "engine": "webkit",
+  "originalDriver": {
+    "path": "tests/e2e/study-sync-ui.mjs",
+    "sha256": "3318d975d1720e6e921c4383ebc68c491405a88f2793d63be4bb59eb1d1db047"
+  },
+  "buildBinding": {
+    "evidenceDirectory": "docs/evidence/build/final410485",
+    "buildInvocation": 410485,
+    "productSourceCommit": "a789ec61873b3dd610510779d64c23de2fc6526f",
+    "buildSourceSHA256": "9604ddd8f1afe128130112213354936f9967a2a6a8ab3f3188360213424a6851",
+    "buildArtifactSHA256": "4e59b040e45b75d40e2c485ffd93a1e234fe311806314ad100b7b6458e3b0b72",
+    "compiledPageSHA256": "836d9aca7c873120ff5ea198da1eadf954cd0499a497806dfda42fc8c1cbccf1",
+    "headIsNotProductBinding": true,
+    "bindingFile": "docs/evidence/build/final410485/scroll-final-binding.json",
+    "bindingFileSHA256": "b9d5ba5152c188a804a338389065d906e8e80ed70c6850de852bb1fa557d29a6",
+    "requiredStudyNavigationPath": "packages/communication-web/studyNavigation.ts",
+    "sourceInputCount": 39
+  },
+  "sourceInputs": {
+    "../.gitmodules": "e07227abfb17613395d8192455bae7f4bf6aeecf38050b18f08ab971ae3578bc",
+    ".env.example": "e7ed1ae940edc8bb5e32d730678afe25304a53cfa284a30189d16fb478ef4ae6",
+    "adapters/otzaria/native-chat-integration.md": "6874246d2bd47c999ee2f78fef85ffd9ed580171c8b7de3469977376c9019729",
+    "adapters/otzaria/native-integration.md": "c791899fa8b965eb28680f736964b0d5f2e94eb5bf439e90f39ff6d8f901732a",
+    "apps/meetings/.gitignore": "c3cf2e8555f18d6865694f3170731e16d51499918830902fdadbcb32cc93ebbb",
+    "apps/meetings/IMPLEMENTATION.md": "9b0615b3c91109eab56e07816ce5ca507c6a17ffd85574ad23998cafd96446e5",
+    "apps/meetings/app/api/meetings/v2/[...path]/route.ts": "6d88263bd752f5953e945db169480ab4c4a0648f60b03da4ca66ba0fec7e8b14",
+    "apps/meetings/app/error.tsx": "8835acb9937883a51a283de0d8c72b7cbc9cd88ab36b778b105d36ea493e6739",
+    "apps/meetings/app/globals.css": "64f39c8ad2d245386bc804d89decbf3baafd0b4a765c79076c6486d1ad06daf1",
+    "apps/meetings/app/layout.tsx": "1402c83278416341da6c0679f77f4b68bb854daf5a7b221ba56e35b9b6222ee2",
+    "apps/meetings/app/page.tsx": "d34fd40c317f88f1da84f9c7597303cbebb3c57728016e7420f04f4dfa42c86d",
+    "apps/meetings/app/pdf-worker/route.ts": "beb3f1d237ba18b81faeb9f0e77dd37ac94c5780d8dc35780da3aae2e4f71d11",
+    "apps/meetings/components/AccessiblePreJoin.tsx": "bf2e80d96e5844faf1d424bcad20a0e34cf8e84e691b4f379bcf7fc881c246d5",
+    "apps/meetings/components/MeetingsApp.tsx": "075d50394275ba3db2388a9a915d7646da9668fe7d2d64988387243ab5b3b3ed",
+    "apps/meetings/components/ShareDialog.tsx": "95c8e63818192f71e7523a342b733213687ce6c05b89556bcc17c8eb28c343d1",
+    "apps/meetings/components/SourceReader.tsx": "3f0e057078c4ca650426ea87c4cb490322734e422b4ecdde966363c7bd11b1f4",
+    "apps/meetings/components/StudyParticipantTile.tsx": "b3d857426233e3d996f2eb0ce753b3b9c70e5ad93c0730007c170dfeebf77e29",
+    "apps/meetings/next-env.d.ts": "85ae5aee75f011967cf2d25cbc342f62d69314e9d925f7f4aa3456fc2cffcca6",
+    "apps/meetings/next.config.mjs": "41d59421e693ffd8f3f9ba1a53d5e879f0e37d8242de432969cec96926016ad5",
+    "apps/meetings/tsconfig.json": "f850a3da89f9e4db7b8ed2d4ad4e36fca1a0798adc6a719651361c3ba26eddb3",
+    "package.json": "a7d0210ac2dd4115823180979a1d28a1cc52e1fc31b49a0ff9a18bc46936d166",
+    "packages/chat/ChatPanel.tsx": "7d4323a1e7d0d741e5c026be35fda6ce429089c68b3825df540055ba2effe7b2",
+    "packages/chat/ChatStreamHints.ts": "1dd2ba808525fba9753aed158d7ab7dd9505e3e106ffd55c6aea00501b1d2fd8",
+    "packages/communication-core/README.md": "da80aa1d4a3cdba02adb27ea48bf4fe1fc45bea88508a460d2d274e55a012b9e",
+    "packages/communication-core/index.ts": "efaa7dc37e3bbe015fa4699f8ff218a4dcbccfb5115d5bde131d0e38709dccae",
+    "packages/communication-web/SourceCapabilityBridge.ts": "dcf2cc23529d2abf8caf4b9d75f613af52d9beba09dfa21068fffdffb3675958",
+    "packages/communication-web/api.ts": "744ac314d61ec63c93e4f4bdbf2e6310680934d66935b6d01d9769e6a1db329d",
+    "packages/communication-web/studyNavigation.ts": "9486bd93172ad7f0879eedd3e8c3b6177366ecaa1dd1ba8f8cd66ecb7e22b5f5",
+    "packages/content-sharing/README.md": "4ab4c75ec6732189d99b22c06584efab0e9c7ce913204e316388d5c83c6fac4b",
+    "packages/content-sharing/index.ts": "32f1aa47b09c915390c0fbc899aba969a80fe393e1872f346aaa0bd88b12239a",
+    "packages/content-sharing/transfer.ts": "761a68844d9bfd03150f7ed8999973c1d00eb1fc29be371940dccdb27f3698e9",
+    "packages/design-system/i18n.ts": "2624bc3392f0b1946ee39e5fd42205bda2c0d1687893067e92cfb0d7930988f8",
+    "pnpm-lock.yaml": "6a5e5abdc3a0246abb4f784b810c2d656e0d700c7ba4d0385e5ea22b73c509db",
+    "pnpm-workspace.yaml": "79b080ee5415f9897915bbe8ef9ea3d8e321ef57e55aee5edc81a076e1de6ee3",
+    "scripts/verify-upstream.mjs": "640ccafa49c06af49ae3a3e9584362a97f67a712bbf259d2912ed282871201ec",
+    "upstream.lock.json": "64badc65c38582b08c2692bbd7e0badb26741d5a711b834dd0ce0d04b26122cb",
+    "upstream/livekit-meet/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "upstream/livekit-meet/package.json": "3cd1bc23fd46ef55bc3daca77e7dc6e622e9f24f5d9e15961b5e69fda591b9ec",
+    "upstream/livekit-meet/pnpm-lock.yaml": "26b485fe429dfa630b1ef2baa638de3e9323be002a4c36d4447f9a48662a1ddb"
+  },
+  "transports": {
+    "host": {
+      "observerIntegrity": {
+        "nativePeerConnectionAvailable": true,
+        "nativeWebSocketAvailable": true,
+        "peerConnectionPrototypePreserved": true,
+        "peerConnectionStaticPreserved": true,
+        "webSocketPrototypePreserved": true,
+        "webSocketConstantsPreserved": true
+      },
+      "peerConnections": 1,
+      "states": [
+        {
+          "connection": "connected",
+          "ice": "connected",
+          "signalling": "stable",
+          "gathering": "complete",
+          "events": [
+            {
+              "atMs": 1858,
+              "kind": "created",
+              "connection": "new",
+              "ice": "new",
+              "signalling": "stable",
+              "gathering": "new"
+            },
+            {
+              "atMs": 2306,
+              "kind": "signalingstatechange",
+              "connection": "new",
+              "ice": "new",
+              "signalling": "have-local-offer",
+              "gathering": "new"
+            },
+            {
+              "atMs": 2326,
+              "kind": "icegatheringstatechange",
+              "connection": "new",
+              "ice": "new",
+              "signalling": "have-local-offer",
+              "gathering": "gathering"
+            },
+            {
+              "atMs": 2352,
+              "kind": "signalingstatechange",
+              "connection": "new",
+              "ice": "new",
+              "signalling": "stable",
+              "gathering": "gathering"
+            },
+            {
+              "atMs": 2368,
+              "kind": "iceconnectionstatechange",
+              "connection": "connecting",
+              "ice": "checking",
+              "signalling": "stable",
+              "gathering": "gathering"
+            },
+            {
+              "atMs": 2369,
+              "kind": "connectionstatechange",
+              "connection": "connecting",
+              "ice": "checking",
+              "signalling": "stable",
+              "gathering": "gathering"
+            },
+            {
+              "atMs": 2392,
+              "kind": "iceconnectionstatechange",
+              "connection": "connecting",
+              "ice": "connected",
+              "signalling": "stable",
+              "gathering": "gathering"
+            },
+            {
+              "atMs": 2401,
+              "kind": "candidate-gathering-complete"
+            },
+            {
+              "atMs": 2401,
+              "kind": "icegatheringstatechange",
+              "connection": "connecting",
+              "ice": "connected",
+              "signalling": "stable",
+              "gathering": "complete"
+            },
+            {
+              "atMs": 2405,
+              "kind": "signalingstatechange",
+              "connection": "connecting",
+              "ice": "connected",
+              "signalling": "have-local-offer",
+              "gathering": "complete"
+            },
+            {
+              "atMs": 2426,
+              "kind": "connectionstatechange",
+              "connection": "connected",
+              "ice": "connected",
+              "signalling": "have-local-offer",
+              "gathering": "complete"
+            },
+            {
+              "atMs": 2459,
+              "kind": "signalingstatechange",
+              "connection": "connected",
+              "ice": "connected",
+              "signalling": "stable",
+              "gathering": "complete"
+            }
+          ],
+          "candidates": [
+            {
+              "atMs": 2370,
+              "type": "host",
+              "protocol": "udp",
+              "tcpType": null,
+              "addressClass": "mdns"
+            },
+            {
+              "atMs": 2381,
+              "type": "srflx",
+              "protocol": "udp",
+              "tcpType": null,
+              "addressClass": "other"
+            }
+          ],
+          "errors": []
+        }
+      ],
+      "liveConnectedPeers": 1,
+      "signalConnections": 1,
+      "signalStates": [
+        {
+          "route": "/rtc/v1",
+          "readyState": 1,
+          "events": [
+            {
+              "atMs": 2142,
+              "kind": "created"
+            },
+            {
+              "atMs": 2265,
+              "kind": "open"
+            }
+          ]
+        }
+      ],
+      "openSignals": 1
+    },
+    "guest": {
+      "observerIntegrity": {
+        "nativePeerConnectionAvailable": true,
+        "nativeWebSocketAvailable": true,
+        "peerConnectionPrototypePreserved": true,
+        "peerConnectionStaticPreserved": true,
+        "webSocketPrototypePreserved": true,
+        "webSocketConstantsPreserved": true
+      },
+      "peerConnections": 1,
+      "states": [
+        {
+          "connection": "connected",
+          "ice": "connected",
+          "signalling": "have-local-offer",
+          "gathering": "complete",
+          "events": [
+            {
+              "atMs": 1010,
+              "kind": "created",
+              "connection": "new",
+              "ice": "new",
+              "signalling": "stable",
+              "gathering": "new"
+            },
+            {
+              "atMs": 1244,
+              "kind": "signalingstatechange",
+              "connection": "new",
+              "ice": "new",
+              "signalling": "have-local-offer",
+              "gathering": "new"
+            },
+            {
+              "atMs": 1255,
+              "kind": "icegatheringstatechange",
+              "connection": "new",
+              "ice": "new",
+              "signalling": "have-local-offer",
+              "gathering": "gathering"
+            },
+            {
+              "atMs": 1267,
+              "kind": "signalingstatechange",
+              "connection": "new",
+              "ice": "new",
+              "signalling": "stable",
+              "gathering": "gathering"
+            },
+            {
+              "atMs": 1273,
+              "kind": "iceconnectionstatechange",
+              "connection": "connecting",
+              "ice": "checking",
+              "signalling": "stable",
+              "gathering": "gathering"
+            },
+            {
+              "atMs": 1274,
+              "kind": "connectionstatechange",
+              "connection": "connecting",
+              "ice": "checking",
+              "signalling": "stable",
+              "gathering": "gathering"
+            },
+            {
+              "atMs": 1281,
+              "kind": "iceconnectionstatechange",
+              "connection": "connecting",
+              "ice": "connected",
+              "signalling": "stable",
+              "gathering": "gathering"
+            },
+            {
+              "atMs": 1282,
+              "kind": "candidate-gathering-complete"
+            },
+            {
+              "atMs": 1282,
+              "kind": "icegatheringstatechange",
+              "connection": "connected",
+              "ice": "connected",
+              "signalling": "stable",
+              "gathering": "complete"
+            },
+            {
+              "atMs": 1282,
+              "kind": "connectionstatechange",
+              "connection": "connected",
+              "ice": "connected",
+              "signalling": "stable",
+              "gathering": "complete"
+            },
+            {
+              "atMs": 1729,
+              "kind": "signalingstatechange",
+              "connection": "connected",
+              "ice": "connected",
+              "signalling": "have-local-offer",
+              "gathering": "complete"
+            }
+          ],
+          "candidates": [
+            {
+              "atMs": 1276,
+              "type": "host",
+              "protocol": "udp",
+              "tcpType": null,
+              "addressClass": "mdns"
+            },
+            {
+              "atMs": 1281,
+              "type": "srflx",
+              "protocol": "udp",
+              "tcpType": null,
+              "addressClass": "other"
+            }
+          ],
+          "errors": []
+        }
+      ],
+      "liveConnectedPeers": 1,
+      "signalConnections": 1,
+      "signalStates": [
+        {
+          "route": "/rtc/v1",
+          "readyState": 1,
+          "events": [
+            {
+              "atMs": 1150,
+              "kind": "created"
+            },
+            {
+              "atMs": 1209,
+              "kind": "open"
+            }
+          ]
+        }
+      ],
+      "openSignals": 1
+    }
+  },
+  "ownerTicketRequests": 1,
+  "backendSource": {
+    "server/store.py": "a033da0441f1cc1fa8d071024509023aed25a506707028f000b93edf736f0a9e",
+    "server/broker.py": "536c76b92d8bf9d8d367ab9cb95f11fce7fbb048c2e8c5429f7766245c4b17fd"
+  },
+  "browserProfile": {
+    "temporaryPlaywrightProfile": true,
+    "firefoxPreferences": {},
+    "loopbackFixtureOverride": false,
+    "defaultBrowserAcceptanceClaimed": false,
+    "chromiumChannel": null,
+    "chromiumLocalCertificateFixtureFlag": false,
+    "sameChromiumLaunchAsOriginal3318": false
+  },
+  "diagnosticsPolicy": {
+    "console": "type, recognized category and error-code metadata only",
+    "network": "known endpoint templates, scheme and status only",
+    "ice": "state, candidate type/protocol/address class only",
+    "excluded": [
+      "raw console text",
+      "query strings",
+      "tokens",
+      "SDP",
+      "WebSocket frames",
+      "complete IP addresses",
+      "candidate strings"
+    ]
+  },
+  "consoleMetadata": [],
+  "networkMetadata": [],
+  "selectedFiles": [
+    {
+      "path": "upstream/livekit-meet/LICENSE",
+      "filename": "LiveKit-Meet-LICENSE.txt",
+      "title": "LiveKit Meet · Apache license",
+      "license": "Apache-2.0",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "bytes": 11358,
+      "contentModified": false
+    },
+    {
+      "path": "node_modules/livekit-client/LICENSE",
+      "filename": "LiveKit-Client-LICENSE.txt",
+      "title": "LiveKit Client · Apache license",
+      "license": "Apache-2.0",
+      "sha256": "09e8a9bcec8067104652c168685ab0931e7868f9c8284b66f5ae6edae5f1130b",
+      "bytes": 10142,
+      "contentModified": false
+    }
+  ],
+  "capacityAtStart": {
+    "observedUnix": 1797133550,
+    "cap": 16,
+    "windowSeconds": 86400,
+    "used": 14,
+    "remaining": 2,
+    "readOnly": true
+  },
+  "browser": "27.2",
+  "capacityBeforeIssue": {
+    "observedUnix": 1797133551,
+    "cap": 16,
+    "windowSeconds": 86400,
+    "used": 14,
+    "remaining": 2,
+    "readOnly": true
+  },
+  "deviceRequests": 0,
+  "deviceRequestsBeforeCleanup": 0,
+  "deviceMeasurements": [
+    {
+      "actor": "host",
+      "count": 0
+    },
+    {
+      "actor": "guest",
+      "count": 0
+    }
+  ],
+  "deviceMeasurementComplete": true,
+  "cleanup": {
+    "endStatus": 200,
+    "endCode": null,
+    "canonicalEnded": true
+  },
+  "browserCleanup": {
+    "contexts": [
+      {
+        "index": 0,
+        "closeResolved": true,
+        "pagesClosed": true
+      },
+      {
+        "index": 1,
+        "closeResolved": true,
+        "pagesClosed": true
+      }
+    ],
+    "browserCloseResolved": true,
+    "browserDisconnected": true,
+    "verified": true
+  },
+  "finishedAt": "2026-12-13T03:46:20.554Z",
+  "buildUnchanged": true,
+  "sourceUnchanged": true,
+  "backendSourceUnchanged": true,
+  "status": "PASS"
+}

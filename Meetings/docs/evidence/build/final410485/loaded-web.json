@@ -1,0 +1,57 @@
+{
+  "atUTC": "2026-12-13T03:42:47Z",
+  "status": "PASS",
+  "before": [
+    {
+      "name": "livekit",
+      "pid": 322799,
+      "start": "1125461"
+    },
+    {
+      "name": "tls",
+      "pid": 322806,
+      "start": "1125471"
+    },
+    {
+      "name": "broker",
+      "pid": 395441,
+      "start": "2088234"
+    }
+  ],
+  "after": [
+    {
+      "name": "livekit",
+      "pid": 322799,
+      "start": "1125461"
+    },
+    {
+      "name": "tls",
+      "pid": 322806,
+      "start": "1125471"
+    },
+    {
+      "name": "broker",
+      "pid": 395441,
+      "start": "2088234"
+    },
+    {
+      "name": "web",
+      "pid": 412298,
+      "start": "2271237"
+    }
+  ],
+  "helper": {
+    "frontendReady": true,
+    "httpStatus": 200,
+    "productionChanged": false
+  },
+  "sourceCommit": "a789ec61873b3dd610510779d64c23de2fc6526f",
+  "buildID": "1FesgjSldpo35fyoQir3y",
+  "buildArtifactSHA256": "4e59b040e45b75d40e2c485ffd93a1e234fe311806314ad100b7b6458e3b0b72",
+  "buildSourceSHA256": "9604ddd8f1afe128130112213354936f9967a2a6a8ab3f3188360213424a6851",
+  "servedCompiledPageSHA256": "836d9aca7c873120ff5ea198da1eadf954cd0499a497806dfda42fc8c1cbccf1",
+  "roomCount": 14,
+  "originalRoomLimit": 16,
+  "databaseReset": false,
+  "productionChanged": false
+}
