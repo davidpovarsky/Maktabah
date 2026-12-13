@@ -13,6 +13,7 @@ import time
 
 CHUNK_BYTES = 512 * 1024 * 1024
 EXCLUDED_PREFIXES = ("otzaria_", ".otzaria_")
+ENGINE_SIDECARS = {"otzaria_index_meta.json", "otzaria_book_order.json", "otzaria_book_numbers.json"}
 RUNTIME_LOCK_FILENAMES = {".tantivy-meta.lock", ".tantivy-writer.lock"}
 FORBIDDEN_MANAGED_FILENAMES = {".managed.json"}
 
@@ -30,8 +31,8 @@ def canonical_digest(value: dict) -> str:
     return hashlib.sha256(encoded).hexdigest()
 
 
-def compress_chunk(source: Path, offset: int, length: int, output: Path) -> None:
-    command = ["zstd", "-19", "--threads=0", "--no-progress", "-q", "-c"]
+def compress_chunk(source: Path, offset: int, length: int, output: Path, level: int = 19) -> None:
+    command = ["zstd", f"-{level}", "--threads=0", "--no-progress", "-q", "-c"]
     with source.open("rb") as input_handle, output.open("wb") as output_handle:
         input_handle.seek(offset)
         process = subprocess.Popen(command, stdin=subprocess.PIPE, stdout=output_handle)
@@ -74,7 +75,7 @@ def packageable_files(index: Path) -> tuple[list[Path], list[Path]]:
             raise RuntimeError(f"forbidden runtime management file present in index: {path.name}")
     candidates = sorted(
         path for path in all_files
-        if not path.name.startswith(EXCLUDED_PREFIXES)
+        if not path.name.startswith(EXCLUDED_PREFIXES) or path.relative_to(index).as_posix() in ENGINE_SIDECARS
     )
     empty_files = [path for path in candidates if path.stat().st_size == 0]
     unexpected_empty_files = [
@@ -92,6 +93,22 @@ def packageable_files(index: Path) -> tuple[list[Path], list[Path]]:
     return files, empty_files
 
 
+def engine_metadata(index: Path, upstream: dict, identity: dict) -> dict:
+    for name in ENGINE_SIDECARS:
+        path = index / name
+        if not path.is_file() or path.is_symlink() or not path.stat().st_size:
+            raise RuntimeError(f"missing or invalid engine sidecar: {name}")
+    metadata = json.loads((index / "otzaria_index_meta.json").read_text())
+    if not (metadata.get("format") == "otzaria-search-index"
+            and metadata.get("schema_version") == upstream["index_schema_version"] == identity.get("indexSchemaVersion")
+            and metadata.get("engine_version") == upstream["engine_package_version"] == identity.get("engineVersion")
+            and identity.get("upstreamCommit") == upstream["commit"]
+            and identity.get("defaultGenerationOrder") == upstream["default_generation_order"]
+            and metadata.get("tantivy_version") and identity.get("adapterVersion")):
+        raise RuntimeError("index metadata differs from pinned writer")
+    return metadata
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--index", type=Path, required=True)
@@ -105,6 +122,7 @@ def main() -> None:
     parser.add_argument("--data-profile", default="production")
     parser.add_argument("--data-profile-version", type=int, default=1)
     parser.add_argument("--database-asset-name", default="seforim.db.zst")
+    parser.add_argument("--compression-level", type=int, choices=range(1, 20), default=19)
     args = parser.parse_args()
 
     args.output.mkdir(parents=True, exist_ok=True)
@@ -116,6 +134,10 @@ def main() -> None:
     db_asset = selected_asset(release, args.database_asset_name)
     magic_asset = selected_asset(magic_release, "lexical.db")
     identity = json.loads((args.index / "otzaria_search_identity.json").read_text())
+    metadata = engine_metadata(args.index, upstream, identity)
+    if not (0 < acceptance["indexedSourcePaths"] == acceptance["expectedBooks"]
+            and acceptance["indexedDocuments"] > 0):
+        raise RuntimeError("incomplete source index")
     optimize_path = args.index / "otzaria_lexical_build_metrics.json"
     optimize = json.loads(optimize_path.read_text()) if optimize_path.exists() else {}
 
@@ -132,7 +154,7 @@ def main() -> None:
             length = min(CHUNK_BYTES, file_bytes - offset)
             asset_name = f"otzaria-lexical-{part_number:04d}.zst"
             output = args.output / asset_name
-            compress_chunk(source, offset, length, output)
+            compress_chunk(source, offset, length, output, args.compression_level)
             packaged = output.stat().st_size
             if packaged >= 2_000_000_000:
                 raise RuntimeError(f"release part exceeds GitHub's 2 GB limit: {asset_name}")
@@ -153,6 +175,8 @@ def main() -> None:
         digest = resource.get("sha256")
         if destination and digest:
             local = Path(destination)
+            if sha256(local) != digest or identity["resourceHashes"].get(destination) != digest:
+                raise RuntimeError(f"resource differs from pinned writer: {destination}")
             resources[destination] = {
                 "version": resource.get("source_commit"),
                 "bytes": local.stat().st_size,
@@ -187,8 +211,8 @@ def main() -> None:
             "engineVersion": upstream["engine_package_version"],
             "indexSchemaVersion": upstream["index_schema_version"],
             "defaultGenerationOrder": upstream["default_generation_order"],
-            "tantivyVersion": "0.26.1",
-            "adapterVersion": "0.1.0",
+            "tantivyVersion": metadata["tantivy_version"],
+            "adapterVersion": identity["adapterVersion"],
             "semanticSidecarRevision": upstream["semantic_sidecar_revision"],
         },
         "resources": resources,

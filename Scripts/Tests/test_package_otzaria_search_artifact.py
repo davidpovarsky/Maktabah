@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 import tempfile
 import unittest
@@ -22,6 +23,34 @@ ZAYIT_SPEC.loader.exec_module(ZAYIT_PACKAGER)
 
 
 class PackageableFilesTests(unittest.TestCase):
+    def test_schema12_bundles_only_engine_sidecars(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            index = Path(temporary)
+            for name in PACKAGER.ENGINE_SIDECARS | {"otzaria_book_order.lock", "otzaria_search_identity.json",
+                                                    "otzaria_prebuilt_installation.json", "otzaria_checkpoint.json"}:
+                (index / name).write_bytes(b"{}")
+            files, _ = PACKAGER.packageable_files(index)
+            self.assertEqual({f.name for f in files}, PACKAGER.ENGINE_SIDECARS)
+
+    def test_schema12_requires_matching_metadata_and_all_sidecars(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            index = Path(temporary)
+            for name in PACKAGER.ENGINE_SIDECARS:
+                (index / name).write_bytes(b"{}")
+            metadata = dict(format="otzaria-search-index", schema_version=12,
+                            engine_version="7.6.1", tantivy_version="0.27.0")
+            (index / "otzaria_index_meta.json").write_text(json.dumps(metadata))
+            upstream = dict(index_schema_version=12, engine_package_version="7.6.1",
+                            commit="a" * 40, default_generation_order=5)
+            identity = dict(indexSchemaVersion=12, engineVersion="7.6.1", upstreamCommit="a" * 40,
+                            defaultGenerationOrder=5, adapterVersion="0.1.0")
+            self.assertEqual(PACKAGER.engine_metadata(index, upstream, identity), metadata)
+            with self.assertRaisesRegex(RuntimeError, "differs"):
+                PACKAGER.engine_metadata(index, upstream, dict(identity, indexSchemaVersion=4))
+            (index / "otzaria_book_order.json").write_bytes(b"")
+            with self.assertRaisesRegex(RuntimeError, "sidecar"):
+                PACKAGER.engine_metadata(index, upstream, identity)
+
     def test_runtime_locks_are_not_counted_as_extracted_files(self):
         with tempfile.TemporaryDirectory() as temporary:
             index = Path(temporary)
