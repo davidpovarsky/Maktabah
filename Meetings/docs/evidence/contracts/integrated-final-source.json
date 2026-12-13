@@ -1,0 +1,19 @@
+{
+  "exitCode": 0,
+  "elapsedSeconds": 1.155,
+  "scope": "Combined contract regression after shared-state revocation reducer, capability RPC and chat hint wiring",
+  "logSHA256": "a0942071b917e27c0a1b9350a58fc65059848c0390b4d182c92f61de723b88cb",
+  "command": [
+    "/usr/local/bin/node",
+    "node_modules/tsx/dist/cli.mjs",
+    "--test",
+    "tests/contracts/chat-stream-hints.test.ts",
+    "tests/contracts/content-resolution.test.ts",
+    "tests/contracts/native-fixture-parity.test.ts",
+    "tests/contracts/source-capability-bridge.test.ts",
+    "tests/contracts/study-contract.test.ts",
+    "tests/contracts/study-revocation.test.ts",
+    "tests/contracts/transfer.test.ts"
+  ],
+  "priorHarnessAttempt": "pnpm executable absent; no tests executed in that attempt; using same locked tsx entrypoint directly"
+}

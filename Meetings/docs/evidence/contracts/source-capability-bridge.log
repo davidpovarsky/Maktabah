@@ -1,0 +1,21 @@
+✔ default refusal reveals no availability and does not inspect content (8.785602ms)
+✔ consented exact selected source uses the shared Swift-compatible wire shape (1.440664ms)
+✔ another source cannot trigger a private content lookup (1.261891ms)
+✔ a connected participant who is not the current presenter cannot query (0.863552ms)
+✔ ended, expired and revoked sessions refuse disclosure (1.565019ms)
+✔ changing the authoritative selection during lookup refuses a stale answer (1.146463ms)
+✔ withdrawing consent during lookup returns a zero-disclosure refusal (1.023154ms)
+✔ only the current presenter can request a selected source from a connected peer (1.658142ms)
+✔ response nonce mismatch and oversized payload are refused (1.21324ms)
+✔ a presenter change during an outgoing request invalidates its response (1.386096ms)
+✔ stop removes only its RPC handler and invalidates an in-flight request (0.767483ms)
+✔ incoming duplicate bursts are bounded before another canonical read (1.179474ms)
+✔ a cancelled generation cannot release a newer request slot after restart (1.439819ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 517.950042

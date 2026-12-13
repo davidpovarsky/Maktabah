@@ -1,0 +1,24 @@
+{
+  "checks": [
+    {
+      "runtime": "normal",
+      "httpStatus": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "bytes": 2248830,
+      "sha256": "43710009ea26bfbcb615524946e46e3aaf8ad927514f5e465e8ff6d18044ffe9",
+      "passed": true,
+      "ownedProcessStopped": true
+    },
+    {
+      "runtime": "standalone",
+      "httpStatus": 200,
+      "contentType": "text/javascript; charset=utf-8",
+      "bytes": 2248830,
+      "sha256": "43710009ea26bfbcb615524946e46e3aaf8ad927514f5e465e8ff6d18044ffe9",
+      "passed": true,
+      "ownedProcessStopped": true
+    }
+  ],
+  "allPassed": true,
+  "sourceChanged": false
+}

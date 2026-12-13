@@ -250,11 +250,19 @@ class Store:
         return {"identity":m["identity"],"displayName":m["name"],"role":m["role"],
                 "admission":m["status"],"joinedAt":m["created"]*1000}
 
-    def _room(self, r):
+    def _room(self, db, r):
+        snapshot=json.loads(r["snapshot"]) if r["snapshot"] else None
+        if snapshot is not None:
+            # A persisted anchor never extends a selected public share's lifetime.
+            # Keep the room/sequence intact while canonical responses revoke access.
+            try:self._share(db,r["id"],snapshot["shareID"])
+            except APIError as error:
+                if error.code!="shared_content_unavailable":raise
+                snapshot=None
         return {"roomID":r["id"],"title":r["title"],"hostIdentity":r["host"],
                 "admissionPolicy":r["admission"],"presenterIdentity":r["presenter"],
                 "presenterEpoch":str(r["epoch"]),"studySequence":r["study_seq"],
-                "study":json.loads(r["snapshot"]) if r["snapshot"] else None,
+                "study":snapshot,
                 "ended":bool(r["ended"]),"expiresAt":r["expires"]*1000,
                 "recordingEnabled":False}
 
@@ -299,7 +307,7 @@ class Store:
     def session(self, token):
         with self.db() as db:
             m,r,s=self._auth(db,token,waiting=True,ended=True)
-            room=self._room(r)
+            room=self._room(db,r)
             if m["status"]=="waiting": room["study"]=None
             return {"apiVersion":2,"room":room,"member":self._member(m),
                     "sessionExpiresAt":s["expires"]*1000,"serverURL":self.settings["url"]}
@@ -314,7 +322,7 @@ class Store:
     def state(self, token, room_id):
         with self.db() as db:
             m,r,_=self._auth(db,token,room_id,waiting=True,ended=True)
-            result=self._room(r)
+            result=self._room(db,r)
             if m["status"]=="waiting": result["study"]=None
             result["self"]=self._member(m)
             return result
@@ -382,7 +390,7 @@ class Store:
                 snapshot["event"].update({"eventID":str(uuid.uuid4()),"presenterID":target,"presenterEpoch":str(r["epoch"]+1),"sequence":"0","kind":"snapshot"})
             db.execute("UPDATE m_rooms SET presenter=?,epoch=epoch+1,study_seq='0',snapshot=? WHERE id=?",(target,compact(snapshot) if snapshot else None,room_id))
             self._event(db,room_id,"presenter",target,m["identity"])
-            return self._room(db.execute("SELECT * FROM m_rooms WHERE id=?",(room_id,)).fetchone())
+            return self._room(db,db.execute("SELECT * FROM m_rooms WHERE id=?",(room_id,)).fetchone())
 
     def end_room(self, token, room_id):
         with self.transaction() as db:

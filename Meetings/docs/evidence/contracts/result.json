@@ -1,0 +1,48 @@
+{
+  "scope": "Foundation source contract only; no SwiftUI/app/device claim",
+  "compileRC": 0,
+  "compileSeconds": 7.064,
+  "command": [
+    "xcrun",
+    "swiftc",
+    "-swift-version",
+    "5",
+    "-module-cache-path",
+    "/Users/m1/builds/itorah-meetings-contract-f3696f61/.module-cache",
+    "/Users/m1/builds/itorah-meetings-contract-f3696f61/StudyAnchor.swift",
+    "/Users/m1/builds/itorah-meetings-contract-f3696f61/StudyShareContract.swift",
+    "/Users/m1/builds/itorah-meetings-contract-f3696f61/SwiftContractProbe.swift",
+    "-o",
+    "/Users/m1/builds/itorah-meetings-contract-f3696f61/contract-probe"
+  ],
+  "sourceReceipt": [
+    {
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyAnchor.swift",
+      "name": "StudyAnchor.swift",
+      "sha256": "6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a",
+      "bytes": 878
+    },
+    {
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyShareContract.swift",
+      "name": "StudyShareContract.swift",
+      "sha256": "2aa3f38a43566ffd59f423a1be0adf55c4a0296a5e174ad1e1d17cb27c4535e4",
+      "bytes": 16818
+    },
+    {
+      "path": "Meetings/tests/contracts/SwiftContractProbe.swift",
+      "name": "SwiftContractProbe.swift",
+      "sha256": "ef6729bef361030ff15f4ca4cd605eca70e06de3583e01da874bf86cce3fef06",
+      "bytes": 4978
+    },
+    {
+      "path": "Meetings/tests/contracts/fixtures/vectors.json",
+      "name": "vectors.json",
+      "sha256": "d88f5dbe7352137ad53f98828b098c00d8bbb98d99d3d9e4d24403bff86edde7",
+      "bytes": 49164
+    }
+  ],
+  "probeRC": 0,
+  "probeSHA256": "759702fb5bbf0b11358a83cd69810b2798e22069adf7698a58ca16f1763c6e04",
+  "probeOutput": "{\"acceptedVectors\":3,\"encoded\":[{\"json\":\"{\\\"anchor\\\":{\\\"bookID\\\":\\\"git:davidpovarsky\\/Maktabah:Vendor\\/iTorahCommunicationKit\\/Sources\\/iTorahCommunicationKit\\/StudyAnchor.swift\\\",\\\"contentEngineID\\\":\\\"itorah.document\\\",\\\"contentHash\\\":\\\"6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a\\\",\\\"contentType\\\":\\\"document\\\",\\\"documentID\\\":\\\"StudyAnchor.swift\\\",\\\"editionID\\\":\\\"git:86588c64e5df5e9893c5c229d505f861aacdf9e6\\\",\\\"fileID\\\":\\\"6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a\\\",\\\"layoutID\\\":\\\"source\\\",\\\"locationID\\\":\\\"line:1\\\",\\\"selection\\\":{\\\"endUTF16\\\":17,\\\"startUTF16\\\":0},\\\"sourceVersion\\\":\\\"86588c64e5df5e9893c5c229d505f861aacdf9e6\\\",\\\"tabID\\\":\\\"shared-source\\\"},\\\"eventID\\\":\\\"contract-event-1\\\",\\\"kind\\\":\\\"anchor\\\",\\\"presenterEpoch\\\":\\\"1\\\",\\\"presenterID\\\":\\\"contract-presenter\\\",\\\"protocolVersion\\\":2,\\\"roomID\\\":\\\"contract-room\\\",\\\"sequence\\\":\\\"18446744073709551615\\\"}\",\"name\":\"uint64-max\"},{\"json\":\"{\\\"anchor\\\":{\\\"bookID\\\":\\\"git:davidpovarsky\\/Maktabah:Vendor\\/iTorahCommunicationKit\\/Sources\\/iTorahCommunicationKit\\/StudyAnchor.swift\\\",\\\"contentEngineID\\\":\\\"itorah.document\\\",\\\"contentHash\\\":\\\"6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a\\\",\\\"contentType\\\":\\\"document\\\",\\\"documentID\\\":\\\"StudyAnchor.swift\\\",\\\"editionID\\\":\\\"git:86588c64e5df5e9893c5c229d505f861aacdf9e6\\\",\\\"fileID\\\":\\\"6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a\\\",\\\"layoutID\\\":\\\"source\\\",\\\"locationID\\\":\\\"\u05e4\u05e8\u05e7:\u05d0\\\",\\\"pointer\\\":{\\\"elementID\\\":\\\"\u05e4\u05e1\u05e7\u05d4:\u05d0\\\",\\\"x\\\":0.5,\\\"y\\\":1},\\\"scroll\\\":{\\\"elementID\\\":\\\"\u05e4\u05e1\u05e7\u05d4:\u05d0\\\",\\\"fraction\\\":0.25},\\\"selection\\\":{\\\"endUTF16\\\":17,\\\"startUTF16\\\":0},\\\"sourceVersion\\\":\\\"86588c64e5df5e9893c5c229d505f861aacdf9e6\\\",\\\"tabID\\\":\\\"shared-source\\\"},\\\"eventID\\\":\\\"contract-event-1\\\",\\\"kind\\\":\\\"snapshot\\\",\\\"presenterEpoch\\\":\\\"1\\\",\\\"presenterID\\\":\\\"contract-presenter\\\",\\\"protocolVersion\\\":2,\\\"roomID\\\":\\\"contract-room\\\",\\\"sequence\\\":\\\"9007199254740993\\\"}\",\"name\":\"mixed-hebrew-snapshot\"},{\"json\":\"{\\\"anchor\\\":{\\\"bookID\\\":\\\"git:davidpovarsky\\/Maktabah:Vendor\\/iTorahCommunicationKit\\/Sources\\/iTorahCommunicationKit\\/StudyAnchor.swift\\\",\\\"contentEngineID\\\":\\\"itorah.document\\\",\\\"contentHash\\\":\\\"6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a\\\",\\\"contentType\\\":\\\"pdf\\\",\\\"documentID\\\":\\\"StudyAnchor.swift\\\",\\\"editionID\\\":\\\"git:86588c64e5df5e9893c5c229d505f861aacdf9e6\\\",\\\"fileID\\\":\\\"6197935028c8e0e3bb4d02689f6feecf91715505db67e7f795d5b3c93d025d1a\\\",\\\"layoutID\\\":\\\"source\\\",\\\"locationID\\\":\\\"line:1\\\",\\\"page\\\":1,\\\"selection\\\":{\\\"endUTF16\\\":17,\\\"startUTF16\\\":0},\\\"sourceVersion\\\":\\\"86588c64e5df5e9893c5c229d505f861aacdf9e6\\\",\\\"tabID\\\":\\\"shared-source\\\"},\\\"eventID\\\":\\\"contract-event-1\\\",\\\"kind\\\":\\\"anchor\\\",\\\"presenterEpoch\\\":\\\"0\\\",\\\"presenterID\\\":\\\"contract-presenter\\\",\\\"protocolVersion\\\":2,\\\"roomID\\\":\\\"contract-room\\\",\\\"sequence\\\":\\\"0\\\"}\",\"name\":\"zero-sequence-pdf\"}],\"reducerCases\":9,\"v1Roundtrip\":true,\"verdicts\":[{\"accepted\":true,\"name\":\"uint64-max\"},{\"accepted\":true,\"name\":\"mixed-hebrew-snapshot\"},{\"accepted\"",
+  "probeError": ""
+}

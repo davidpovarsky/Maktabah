@@ -128,7 +128,7 @@ public actor StudyCanonicalAPIClient: StudyCanonicalService {
         let (data, response) = try await session.data(for: request)
         try Task.checkCancellation()
         guard let http = response as? HTTPURLResponse else { throw StudySharingFailure.invalidResponse }
-        if http.statusCode == 401 || http.statusCode == 403 { throw StudySharingFailure.refused }
+        if http.statusCode == 401 || http.statusCode == 403 || http.statusCode == 410 { throw StudySharingFailure.refused }
         guard http.statusCode == 200 else { throw StudySharingFailure.serviceUnavailable }
         guard data.count <= 65_536 else { throw StudySharingFailure.invalidResponse }
         return data
@@ -183,6 +183,7 @@ public final class StudySharingTransport: ObservableObject {
     private var generation: UUID?
     private var relay: StudySharingRelay?
     private var eventTask: Task<Void, Never>?
+    private var canonicalPollTask: Task<Void, Never>?
     private var startTask: Task<Void, Error>?
     private var refreshTask: Task<Void, Error>?
     private var publicationTask: Task<StudyPublicationReceipt, Error>?
@@ -195,7 +196,7 @@ public final class StudySharingTransport: ObservableObject {
         self.supportedContentTypes = Array(Set(supportedContentTypes.map(\.rawValue))).sorted().compactMap(StudyShareContentType.init(rawValue:))
     }
     deinit {
-        eventTask?.cancel(); startTask?.cancel(); refreshTask?.cancel(); publicationTask?.cancel()
+        canonicalPollTask?.cancel(); eventTask?.cancel(); startTask?.cancel(); refreshTask?.cancel(); publicationTask?.cancel()
         if let relay { relay.finish(); room.remove(delegate: relay) }
         if rpcRegistered {
             let retainedRoom = room
@@ -231,12 +232,30 @@ public final class StudySharingTransport: ObservableObject {
                     }
                 }
                 try await self.applyCanonical(authoritative, generation: id)
+                try self.ensureCurrent(id)
+                // Canonical presenter grants and terminal state need not emit RTC.
+                // This task belongs only to the active SDK adapter; it never owns
+                // the Room lifecycle and is cancelled without awaiting itself.
+                self.canonicalPollTask = Task { @MainActor [weak self] in
+                    while !Task.isCancelled {
+                        do { try await Task.sleep(nanoseconds: 2_500_000_000) }
+                        catch { return }
+                        guard let current = self, current.active, current.generation == id else { return }
+                        do { try await current.refreshFromCanonicalState() }
+                        catch is CancellationError { return }
+                        catch {
+                            guard current.active, current.generation == id else { return }
+                            current.failure = error as? StudySharingFailure ?? .serviceUnavailable
+                        }
+                    }
+                }
             } catch {
                 if self.rpcRegistered {
                     await self.room.unregisterRpcMethod(Self.capabilityMethod)
                     self.rpcRegistered = false
                 }
                 if let relay = self.relay { relay.finish(); self.room.remove(delegate: relay); self.relay = nil }
+                self.canonicalPollTask?.cancel(); self.canonicalPollTask = nil
                 self.eventTask?.cancel(); self.eventTask = nil; self.active = false
                 if self.generation == id { self.failure = error as? StudySharingFailure ?? .serviceUnavailable }
                 throw error
@@ -252,6 +271,7 @@ public final class StudySharingTransport: ObservableObject {
         stopping = true
         defer { stopping = false }
         generation = nil; active = false; sharingEnabled = false; capabilityConsent = false
+        canonicalPollTask?.cancel(); canonicalPollTask = nil
         startTask?.cancel(); refreshTask?.cancel(); publicationTask?.cancel(); eventTask?.cancel()
         if let relay { relay.finish(); room.remove(delegate: relay); self.relay = nil }
         eventTask = nil; state = nil; canonical = nil; failure = nil
@@ -407,6 +427,7 @@ public final class StudySharingTransport: ObservableObject {
     }
     private func applyCanonical(_ authoritative: StudyCanonicalRoomState, generation id: UUID) async throws {
         try ensureCurrent(id); try validate(authoritative)
+        let previouslySelected = canonical?.study != nil || state?.sharedAnchor != nil
         let identity = room.localParticipant.identity!.stringValue
         var next: StudyShareSyncState
         if let previous = state {
@@ -438,8 +459,16 @@ public final class StudySharingTransport: ObservableObject {
             } else {
                 navigate = next.receive(study.event, authenticatedSenderID: authoritative.presenterIdentity).applied
             }
+        } else {
+            // Only the authenticated canonical response may revoke a selected
+            // share. Preserve private reading and replay/sequence barriers.
+            next.clearSharedStatePreservingPrivateAnchor()
         }
         state = next
+        if authoritative.study == nil && previouslySelected {
+            await onClearSharedContent?()
+            try ensureCurrent(id)
+        }
         if navigate, let anchor = next.visibleAnchor { try await resolveForReader(anchor, generation: id) }
     }
     private func resolveForReader(_ anchor: StudyShareAnchor, generation id: UUID) async throws {

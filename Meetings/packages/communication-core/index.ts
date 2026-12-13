@@ -301,6 +301,16 @@ export function recordLocalStudyEvent(state:StudySyncState,event:unknown): Study
 export function setFollowing(state:StudySyncState,following:boolean): StudySyncState {
   return {...state,following,...(following && state.sharedAnchor ? {visibleAnchor:state.sharedAnchor} : {})};
 }
+/**
+ * Authenticated canonical study=null revokes the shared view without resetting
+ * replay barriers or the user's private study location. Never call from peer RTC.
+ */
+export function clearSharedAnchor(state:StudySyncState): StudySyncState {
+  const next={...state};
+  delete next.sharedAnchor;
+  if (state.following) delete next.visibleAnchor;
+  return next;
+}
 export function setPrivateAnchor(state:StudySyncState,anchor:StudyAnchorV2): StudySyncState {
   const parsed=parseStudyAnchor(anchor);
   if (!parsed.ok) throw new TypeError(parsed.reason);

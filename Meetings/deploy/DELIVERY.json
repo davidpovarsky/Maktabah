@@ -3,7 +3,7 @@
   "worker": "יונתן · Meetings Backend & Media",
   "recordedAt": "2026-12-12T23:58:09.956633+00:00",
   "files": {
-    "README.md": "44e72aeb7cfdb7f9fb1fcc5fd324d8372cc5915cc20453dbe8116db13fed9d81",
+    "README.md": "8b9634b141534e1d79d269156207dc99fb160cce94a23a3c4280ce0568d2a086",
     "broker.staging.example.json": "502ebc9f0030af0e3562032be6a75167da4707228f8d92e5b954a32d4ce6aa4d",
     "web.staging.example.env": "0da948d537fecfac85ef093a6b30004f1b24c1e2b2c17d762f62eb8d6655d7da",
     "release-evidence.example.json": "263d55e46bceb7ce4b0cd59528aa79b6a066eeefd6eecd2d869629b48d918110"
@@ -76,5 +76,20 @@
     "physical device acceptance",
     "ten participant acceptance",
     "candidate backup/restore and rollback acceptance"
+  ],
+  "updatedAt": "2026-12-13T00:17:08.638768+00:00",
+  "addenda": [
+    {
+      "scope": "isolated synthetic snapshot/restore evidence and authorization caveat only",
+      "previousReadmeSHA256": "44e72aeb7cfdb7f9fb1fcc5fd324d8372cc5915cc20453dbe8116db13fed9d81",
+      "test": "tests/server/test_backup_restore.py",
+      "testSHA256": "9aa99c2cf6396a5eec245915789ea6889a5e82d9e656ab72f33a5adf22e77fbe",
+      "receipt": "tests/server/evidence/backup-restore-1797120955984464214.json",
+      "receiptSHA256": "07d55a7beb607ef088f8efee7af9bd0b01dd79c45d94c633a6b30afa4d5c76d9",
+      "status": "PASS",
+      "activeDatabaseAccess": false,
+      "productionBackup": false,
+      "postSnapshotRevocationRecovery": false
+    }
   ]
 }

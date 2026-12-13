@@ -281,6 +281,12 @@ public struct StudyShareSyncState: Sendable {
         self.following = following
         if following, let sharedAnchor { visibleAnchor = sharedAnchor }
     }
+    /// Invoke only for authenticated canonical study=nil. Shared-content caches are
+    /// cleared by the adapter; replay barriers and an independent private anchor survive.
+    public mutating func clearSharedStatePreservingPrivateAnchor() {
+        sharedAnchor = nil
+        if following { visibleAnchor = nil }
+    }
     @discardableResult
     public mutating func setPrivateAnchor(_ anchor: StudyShareAnchor) -> Bool {
         guard anchor.isValid else { return false }

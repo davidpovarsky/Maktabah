@@ -70,4 +70,34 @@ final class StudyShareContractTests: XCTestCase {
         XCTAssertEqual(StudyShareContract.decodeCapabilityResponse(bytes, requestID: "request-1"), declined)
         XCTAssertNil(StudyShareContract.decodeCapabilityResponse(bytes, requestID: "another-request"))
     }
+    func testCanonicalRevocationPreservesPrivateStudyAndReplayBarriers() throws {
+        let original = try base()
+        func event(_ id: String, _ sequence: String) -> StudyShareEvent {
+            StudyShareEvent(eventID: id, roomID: original.roomID, presenterID: original.presenterID,
+                presenterEpoch: "1", sequence: sequence, anchor: original.anchor)
+        }
+        var followed = try XCTUnwrap(StudyShareSyncState(roomID: original.roomID, localIdentity: "viewer",
+            presenterID: original.presenterID, presenterEpoch: "1", following: true))
+        let initial = event("revocable-event", "100")
+        XCTAssertTrue(followed.receive(initial, authenticatedSenderID: original.presenterID).applied)
+        var independent = followed
+        let privateAnchor = StudyShareAnchor(source: original.anchor.source, locationID: "line:2",
+                                            contentType: original.anchor.contentType)
+        XCTAssertTrue(independent.setPrivateAnchor(privateAnchor))
+        followed.clearSharedStatePreservingPrivateAnchor()
+        XCTAssertNil(followed.sharedAnchor); XCTAssertNil(followed.visibleAnchor)
+        XCTAssertTrue(followed.following); XCTAssertEqual(followed.lastSequence, "100")
+        XCTAssertEqual(followed.presenterID, original.presenterID); XCTAssertEqual(followed.presenterEpoch, "1")
+        followed.clearSharedStatePreservingPrivateAnchor()
+        XCTAssertNil(followed.sharedAnchor); XCTAssertNil(followed.visibleAnchor)
+        XCTAssertEqual(followed.receive(initial, authenticatedSenderID: original.presenterID).reason, "duplicate-event")
+        XCTAssertEqual(followed.receive(event("old-replay", "100"),
+            authenticatedSenderID: original.presenterID).reason, "stale-sequence")
+        XCTAssertTrue(followed.receive(event("next-authorized", "101"),
+            authenticatedSenderID: original.presenterID).applied)
+        XCTAssertEqual(followed.visibleAnchor, original.anchor)
+        independent.clearSharedStatePreservingPrivateAnchor()
+        XCTAssertNil(independent.sharedAnchor); XCTAssertEqual(independent.visibleAnchor, privateAnchor)
+        XCTAssertFalse(independent.following); XCTAssertEqual(independent.lastSequence, "100")
+    }
 }

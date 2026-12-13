@@ -172,6 +172,11 @@ Restore into a new isolated state directory. Verify integrity, file hashes, sour
 
 The earlier backend restart/durability tests are valid within their stated scope. A packaged deployment backup/restore drill for the final candidate remains **NOT RUN** until the integration owner performs and records it.
 
+An additional **isolated fixture snapshot → restore test passed** on 2026-12-13 UTC: see [the exact receipt](../tests/server/evidence/backup-restore-1797120955984464214.json) and [test source](../tests/server/test_backup_restore.py). It used a 135,168-byte SQLite database with a 32,992-byte WAL and matching synthetic blobs; the observed entire fixture footprint stayed below 1 MiB. It verified that the WAL commit was included, integrity/foreign keys/schema and copy hashes matched, scoped membership/presenter/chat/notes survived, complete blobs retained integrity, a partial upload resumed, unshared content remained private, and current-clock expiry/cleanup applied after restore. The temporary fixture was removed. No active broker, real account, production database, network port or archive provider was used. This test does not close the packaged deployment/rollback gate above.
+
+**Authorization after an old restore remains a separate gate.** An older snapshot can contain a session, invitation or membership state that was revoked or consumed after that snapshot was captured. Database integrity and expiry checks cannot reconstruct those newer decisions. Before any restored state serves users, the canonical identity owner must provide the current authorization state or approve explicit invalidation and reauthorization of restored sessions/invitations. Clearing API sessions also does not revoke already issued self-hosted LiveKit JWTs. No production revocation recovery mechanism is implemented or validated by this fixture test.
+
+
 ## 9. Observability and measured baselines
 
 No metrics collector or new port is installed by this directory. Use existing authorized observation tools against recorded owned PIDs.
