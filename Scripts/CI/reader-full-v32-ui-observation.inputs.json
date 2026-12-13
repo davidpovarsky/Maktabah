@@ -1,10 +1,10 @@
 {
-  "application_source_sha": "c6c515e6a37a741884009b15d9ef58f57ccf7133",
+  "application_source_sha": "71177b36ddd8abc3c873062fc0049cddd4f2673f",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-    "Source": "2080847566c5de351d6a61194af4858dc64af1e3",
-    "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
+    "Source": "135f62bab7a15e25d7e9da704c72fb46e930e918",
+    "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
   },
   "catalog_compiled_sources": [
     "Source/Core/Database/SQLiteDatabase.swift",
@@ -347,7 +347,9 @@
     "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-02-STDOUT.json",
     "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-03-CONTEXT.json",
     "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-03-STDERR.txt",
-    "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-03-STDOUT.json"
+    "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-03-STDOUT.json",
+    "Scripts/CI/reviewed-sefaria-gesture-root.inputs.json",
+    "Vendor/SefariaMobile/Integration/Transformers/embedded-transformer.js"
   ],
   "input_sha256": {
     ".github/workflows/otzaria-reader-groups-full-v32.yml": "5a2725cdd632a182669719cd0410a8d120a4fd9168882a73041e5a7d8312723c",
@@ -368,7 +370,7 @@
     "Scripts/CI/hanlin-application-source.inputs.json": "70b9e94c108645bf8a647b8cf23099b46dc4bb544327c56ca93d84cd2c06d422",
     "Scripts/CI/hanlin_application_source.py": "b69f3515e4ef47e9e83294d9e83f571cb9e1f60b9d9f69d83298f0a05c29f0a0",
     "Scripts/CI/hq-original-editor-distribution.py": "7d3c98a67fbf154a83788d910a8e061b8b78f2eb380e33ed25ddf932113a8b4d",
-    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "b030f953deaa38d86cee7a8c949af175eb74d94f8a0a16d811856fac709fbbf4",
+    "Scripts/CI/hq-stage2-focused-apple.inputs.json": "0f3c946432414bf79a88218bce1160fb4702949fec13deeca7ec01f063a7dcc6",
     "Scripts/CI/hq-stage2-focused-apple.py": "d0536a82db09d84ab3f4b39d6b555073cf2a1fa9d8901e8a2d545e4ce76d091f",
     "Scripts/CI/library-morph-focused-native.inputs.json": "2e61c9a97a7cb3862fdf1c716575541d322b3ca0d0dbe381da43f32ca4071e4d",
     "Scripts/CI/library-morph-focused-native.py": "13d9c4dbb24591b6406e6a3da5c0d619c5785c726d894182383d899ce9373fc3",
@@ -430,6 +432,7 @@
     "Scripts/CI/reviewed-integration-release-vendor.inputs.json": "1ae26528beb123a65f7874d11d254d24632ad656c250a15cc90707cfad922f6c",
     "Scripts/CI/reviewed-local-engine-artifacts.inputs.json": "d9a63ce9c1be1c6a11ca88ec72eebf307cd045a95fe71331f4d117f10f409801",
     "Scripts/CI/reviewed-notebook-editor.inputs.json": "832438e4c9203ebcde15527f21fc47b48754eb000fc5c8187335da06e4b79182",
+    "Scripts/CI/reviewed-sefaria-gesture-root.inputs.json": "40ca3e5ed6faecefc4cac2bb3e7b53d9df2099d5a1bcbf760480d88d96d14487",
     "Scripts/CI/reviewed-sefaria-native-lock-equivalence.inputs.json": "d69740997fa27893192450dc48a9c916b2fd6e26876ab65eafb84096b54fd1ec",
     "Scripts/CI/reviewed-sefaria-sanitizer-resources.inputs.json": "1393391e8ede32ba0c2aabcbd2a39625636b2f3c69950624a64e4111f4e14b0f",
     "Scripts/CI/reviewed-sefaria-sanitizer.inputs.json": "6960b650aa28ab847df520980711b7f869cec985d04720395ffc23cf3cc46ce0",
@@ -439,7 +442,7 @@
     "Scripts/CI/reviewed_composed_notebook_vendor.py": "067609bb010d9ec668faab121465cc54f7c1e503494dd442d92b4d0b21e4c2fd",
     "Scripts/CI/reviewed_current_native15_vendor.py": "b7b7a2ee99d717e04ae0aaa9924ed9450ca5ab685cc49408cb5993c0ef2c6e9e",
     "Scripts/CI/reviewed_integration_release_vendor.py": "591d9a3a69901c8ae14aea546cf4c320276c4826039c3c1ddb7e4348ca9293ed",
-    "Scripts/CI/reviewed_sefaria_sanitizer.py": "d990b1d2d6834361ecbf80aa762603879dec00ed494901b0cd0c339b9e57c49d",
+    "Scripts/CI/reviewed_sefaria_sanitizer.py": "7256e5f836604b3ba5414b944a8c30dc49a67046db7d644065d25a4cfd739526",
     "Scripts/CI/reviewed_selected15_overlay.py": "9a1bd39481e06349b9f0b545a6145f7ddac082af363dbfa4759216f691431319",
     "Scripts/CI/reviewed_selected15_vendor.py": "e27ac3d9e1bb2ebc12864f4eb65f62ef82acd20cea5deb0ca48f7c299337e9f3",
     "Scripts/CI/reviewed_system_vendor.py": "e814101c0bee93a66618bc42c7a27543f22162e4d057326153e405d84b4d0f00",
@@ -509,6 +512,7 @@
     "Tests/HQ/system-integration/runtime/run_phase.py": "8fc5130bf1573a6b34d5c1c3cd6c62a959bd1569ec925c9ef00d8b3723c7dfde",
     "Tests/HQ/system-integration/runtime/runtime_policy.py": "0f67a130e661f7c0c20631c8fab79b01fbbb99da13abf8ddf38fcd9e128db964",
     "Tests/HQ/system-integration/runtime/selected-methods.json": "d5e527ef620337eed078a2b3cc160367f6d6c91fddfacd46a6d0ac0e90d7ab11",
+    "Vendor/SefariaMobile/Integration/Transformers/embedded-transformer.js": "b76eed48b683c4b9c1c7952f2103c7c566aa6834245bf884b9856813d6aff48f",
     "docs/hq-integration/20261205-local-runtime27-release/CLI-CONTROLS.json": "581d44bf17e1cfed7c399ee9edbe786b85170e4be6cd13bdf82cbadbf0443f66",
     "docs/hq-integration/20261205-local-runtime27-release/HANDOFF.md": "e140ed53d36293c709a9c1b3bbd35fc4043dfd4924d288f5193c1011e74054ae",
     "docs/hq-integration/20261205-local-runtime27-release/SOURCE-INPUTS.json": "0f6a755a55e112f3d22e9ff392444b0bd6926d29d7e873b6c2267fc32e1a262a",
