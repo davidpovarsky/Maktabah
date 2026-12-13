@@ -11,7 +11,7 @@ enum MaktabahSystemMenuActions {
         guard work.locator.backend == source.backend else { return }
         source.perform { source in
             do {
-                let request = try ReaderRequest(source: source)
+                let request = try ReaderRequest(source: source, openingReader: true)
                 try await ActionLiveBackendBridge.shared.withMenuReaderCatalog(request.invocation) {
                     let locator = try await initialLocator(for: work, request: request)
                     let content = try await request.content(for: ReaderDestinationResolver.resolve(locator: locator))
@@ -35,7 +35,7 @@ enum MaktabahSystemMenuActions {
         guard locator.backend == source.backend, isCurrent() else { return }
         source.perform { source in
             do {
-                let request = try ReaderRequest(source: source, isCurrent: isCurrent)
+                let request = try ReaderRequest(source: source, openingReader: true, isCurrent: isCurrent)
                 try await ActionLiveBackendBridge.shared.withMenuReaderCatalog(request.invocation) {
                     var target = locator
                     if LibraryReadingUnitPolicy.requiresBoundedResolution(target, hasExplicitLocator: hasExplicitLocator) {
@@ -158,10 +158,13 @@ enum MaktabahSystemMenuActions {
         let invocation: ActionPortInvocation
         let isCurrent: @MainActor () -> Bool
 
-        init(source: MaktabahSystemMenuSource, isCurrent: @escaping @MainActor () -> Bool = { true }) throws {
+        init(source: MaktabahSystemMenuSource, openingReader: Bool = false,
+             isCurrent: @escaping @MainActor () -> Bool = { true }) throws {
             guard let manager = source.owner(requireFocus: true), isCurrent() else { throw CancellationError() }
             let snapshot = try MaktabahNativeRoutingComposition.shared.systemNavigationSnapshot()
-            let (end, overflow) = SystemActionClock().now().addingReportingOverflow(5_000_000_000)
+            // Opening an Otzaria reader validates the live catalog before routing.
+            let budget: UInt64 = openingReader && source.backend == .otzaria ? 15_000_000_000 : 5_000_000_000
+            let (end, overflow) = SystemActionClock().now().addingReportingOverflow(budget)
             self.source = source; self.manager = manager; self.isCurrent = isCurrent
             invocation = .init(requestId: UUID(), snapshot: snapshot,
                                deadlineUptimeNanoseconds: overflow ? UInt64.max : end)
