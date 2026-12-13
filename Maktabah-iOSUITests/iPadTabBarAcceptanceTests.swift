@@ -108,21 +108,33 @@ final class iPadTabBarAcceptanceTests: MaktabahUITestBase {
         waitHidden(history)
         let study = app.buttons["reader-study-toggle"]
         waitVisible(study)
+        // Establish that the actual native destinations are visible before
+        // opening the Inspector; starting hidden cannot prove dismissal.
+        toggle.tap()
+        waitVisible(history)
         study.tap()
         waitHidden(history)
+        capture("reader-system-tabs-dismissed-by-inspector")
+        waitVisible(study)
         study.tap()
         waitHidden(history)
 
         let more = app.buttons["reader-more-menu"]
         waitVisible(more)
+        // Exercise the original More -> TOC path from the revealed state.
+        // The menu itself may dismiss the bar; opening TOC must never restore it.
+        toggle.tap()
+        waitVisible(history)
         more.tap()
         let toc = app.buttons["reader-toc-toggle"]
         waitVisible(toc)
         toc.tap()
         waitHidden(history)
+        capture("reader-system-tabs-dismissed-by-toc")
         let close = app.buttons["toc-close"]
         if close.exists && close.isHittable { close.tap() }
         waitVisible(toggle)
+        waitHidden(history)
         toggle.tap()
         waitVisible(history)
         toggle.tap()
