@@ -910,7 +910,7 @@ public final class MeetingChatController: ObservableObject {
         guard active, let room, room.connectionState == .connected, room.name == roomID,
               room.localParticipant.identity?.stringValue == identity,
               room.remoteParticipants.values.contains(where: { $0.identity?.stringValue == sender }),
-              Date().timeIntervalSince(lastHintAccepted) >= .5 else { return false }
+              Date().timeIntervalSince(lastHintAccepted) >= 0.5 else { return false }
         lastHintAccepted = Date(); return true
     }
     private func receiveHint(_ data: Data, sender: String) {

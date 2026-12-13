@@ -49,6 +49,21 @@ def main():
     version = subprocess.check_output([str(SERVER), '--version'], text=True).strip()
     assert '1.13.11' in version
     assert (ROOT / 'apps/meetings/.next/BUILD_ID').exists(), 'Build the exact reviewed web source first'
+    native_receipt_path = NATIVE / 'chat-source-receipt.json'
+    compiled_receipt_path = NATIVE / 'chat-test-result.json'
+    native_sources = json.loads(native_receipt_path.read_text())
+    compiled_receipt = json.loads(compiled_receipt_path.read_text())
+    assert compiled_receipt['exitCode'] == 0 and compiled_receipt['sourceUnchanged']
+    compile_log = Path(compiled_receipt['log'])
+    assert hashlib.sha256(compile_log.read_bytes()).hexdigest() == compiled_receipt['logSHA256']
+    sdk_source = ROOT.parent / 'Vendor/iTorahCommunicationKit'
+    for source in native_sources:
+        for base in [NATIVE, sdk_source]:
+            assert hashlib.sha256((base / source['name']).read_bytes()).hexdigest() == source['sha256'], 'Native source differs from the compiled receipt'
+    required_native = {'Sources/iTorahCommunicationKit/MeetingChat.swift',
+        'Sources/iTorahCommunicationKit/MeetingChatPanel.swift',
+        'Tests/iTorahCommunicationKitTests/NativeWebInteropTests.swift'}
+    assert required_native.issubset({item['name'] for item in native_sources})
     for port in [4317, 4318, 18497, 18498]:
         port_free(port)
     port_free(18499, socket.SOCK_DGRAM)
@@ -72,6 +87,9 @@ def main():
     report = {'scope':'Finite localhost Swift SDK and actual browser application', 'startedAtUnix':time.time(),
         'physicalDevice':False, 'fullOtzariaApp':False, 'publicInternet':False, 'productionChanged':False,
         'serverVersion':version, 'serverSHA256':SERVER_SHA,
+        'nativeCompileCommit':compiled_receipt['commit'],
+        'nativeSourceReceiptSHA256':hashlib.sha256(native_receipt_path.read_bytes()).hexdigest(),
+        'nativeCompileLogSHA256':compiled_receipt['logSHA256'],
         'webBuildID':(ROOT / 'apps/meetings/.next/BUILD_ID').read_text().strip(),
         'candidateCommit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         'status':'RUNNING', 'resourceSamples':[], 'cleanup':{}, 'runDirectory':run.name}
