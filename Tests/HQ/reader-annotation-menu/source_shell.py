@@ -29,14 +29,17 @@ def make_shell(wrapper, annotation, binding_source, output, manifest, phase):
         bindings.append({"origin": origin, "marker": marker, "sha256": digest(value.encode()),
                          "bytes": len(value.encode()), "exact_bytes": True})
         return value
-    candidate = "private var annotationMenuSource:" in coordinator
-    if candidate != (phase == "candidate"):
+    has_annotation_owner = "private var annotationMenuSource:" in coordinator
+    if phase not in ("baseline", "candidate") or not has_annotation_owner:
+        raise RuntimeError("Current original annotation owner required")
+    has_miniapps_lifetime = "private var miniAppsMenuLifetime:" in coordinator
+    if has_miniapps_lifetime != (phase == "candidate"):
         raise RuntimeError("Phase/source mismatch")
-    parent = take(coordinator, "        var parent: iOSIbarotTextView {", "wrapper") if candidate else "        var parent: iOSIbarotTextView"
-    if not candidate and parent + "\n" not in coordinator:
+    parent = take(coordinator, "        var parent: iOSIbarotTextView {", "wrapper") if has_annotation_owner else "        var parent: iOSIbarotTextView"
+    if not has_annotation_owner and parent + "\n" not in coordinator:
         raise RuntimeError("Original baseline parent declaration changed")
-    generation = take(coordinator, "        var renderGeneration: Int = 0 {", "wrapper") if candidate else "        var renderGeneration: Int = 0"
-    if not candidate and generation + "\n" not in coordinator:
+    generation = take(coordinator, "        var renderGeneration: Int = 0 {", "wrapper") if has_annotation_owner else "        var renderGeneration: Int = 0"
+    if not has_annotation_owner and generation + "\n" not in coordinator:
         raise RuntimeError("Original baseline render generation changed")
     pieces = [parent, "        var currentRenderResult: ArabicRenderResult?", generation,
               "        private var lastSelectionChangeDate: Date?",
@@ -44,9 +47,17 @@ def make_shell(wrapper, annotation, binding_source, output, manifest, phase):
               take(coordinator, "        func textViewDidChangeSelection(", "wrapper"),
               take(coordinator, "        func textView(\n            _ textView: UITextView,\n            primaryActionFor", "wrapper"),
               take(coordinator, "        func textView(\n            _ textView: UITextView,\n            editMenuForTextIn", "wrapper")]
-    if candidate:
+    if has_annotation_owner:
         pieces += ["        private var annotationMenuSource: ReaderAnnotationMenuSource?",
                    "        private var annotationMenuSelection: NSRange?"]
+        if has_miniapps_lifetime:
+            lifetime_marker = "        private var miniAppsMenuLifetime: AnnotationLocalEditorLifetime?"
+            if coordinator.count(lifetime_marker + "\n") != 1:
+                raise RuntimeError("Original MiniApps menu lifetime declaration required")
+            lifetime_field = coordinator[coordinator.index(lifetime_marker):].split("\n", 1)[0]
+            pieces.append(lifetime_field)
+            bindings.append({"origin": "wrapper", "marker": lifetime_marker, "sha256": digest(lifetime_field.encode()),
+                             "bytes": len(lifetime_field.encode()), "exact_bytes": True})
         for marker in ["        fileprivate func retireAnnotationMenu(",
                        "        private func captureAnnotationMenu(",
                        "        private static func performAnnotationMenuAction("]:
@@ -56,13 +67,13 @@ def make_shell(wrapper, annotation, binding_source, output, manifest, phase):
         pieces.append(take(coordinator, marker, "wrapper"))
     custom = "        var currentRenderResult: ArabicRenderResult?\n"
     wire = ""
-    if candidate:
+    if has_annotation_owner:
         custom += "        var invalidateAnnotationMenu: (() -> Void)?\n"
         custom += take(text[:start], "    override func didMoveToWindow()", "wrapper") + "\n"
         hook_marker = "        textView.invalidateAnnotationMenu = {"
         hook = take(text[:start], hook_marker, "wrapper")
         wire = "        let context = MenuContext(coordinator: coordinator)\n" + hook + "\n"
-    name = "CandidateMenu" if candidate else "BaselineMenu"
+    name = "CandidateMenu" if phase == "candidate" else "BaselineMenu"
     source = """import Foundation
 // All lifecycle/UI/model calls are headless ports, never Apple UI acceptance.
 @MainActor enum NAMESPACE {

@@ -1218,6 +1218,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
         }
         private var annotationMenuSource: ReaderAnnotationMenuSource?
         private var annotationMenuSelection: NSRange?
+        private var miniAppsMenuLifetime: AnnotationLocalEditorLifetime?
         private var lastSelectionChangeDate: Date?
         private var manualDragStartOffset: CGFloat?
         private var didClearSearchForCurrentDrag = false
@@ -1484,6 +1485,9 @@ struct iOSIbarotTextView: UIViewRepresentable {
             let existing = originalParent.viewModel.findBestAnnotation(for: sourceRange)
             let source = try? captureAnnotationMenu(textView: textView, sourceText: sourceText,
                 existing: existing, reader: originalParent.viewModel)
+            let miniAppsLifetime = AnnotationLocalEditorLifetime()
+            miniAppsMenuLifetime = miniAppsLifetime
+            annotationMenuSelection = textView.selectedRange
             let menuChildren: [UIMenuElement]
             if let source, let existing {
                 menuChildren = buildExistingAnnotationMenuChildren(for: existing, source: source,
@@ -1501,9 +1505,11 @@ struct iOSIbarotTextView: UIViewRepresentable {
                 image: UIImage(systemName: "square.grid.2x2"),
                 identifier: UIAction.Identifier("otzaria-reader-miniapps")
             ) { [weak self, weak textView] _ in
-                guard let self, let textView else { return }
+                guard let self, let textView,
+                      self.miniAppsMenuLifetime === miniAppsLifetime, miniAppsLifetime.isCurrent,
+                      self.parent.viewModel === originalParent.viewModel else { return }
                 OtzariaMiniAppsCoordinator.shared.showReader(sourceText: sourceText,
-                    range: sourceRange, reader: self.parent.viewModel, textView: textView)
+                    range: sourceRange, reader: originalParent.viewModel, textView: textView)
             }
             actions.insert(miniAppsAction, at: min(1, actions.count))
             if let shareContent = shareContent(sourceText: sourceText, sourceRange: sourceRange) {
@@ -1531,6 +1537,8 @@ struct iOSIbarotTextView: UIViewRepresentable {
             annotationMenuSource?.retire()
             annotationMenuSource = nil
             annotationMenuSelection = nil
+            miniAppsMenuLifetime?.retire()
+            miniAppsMenuLifetime = nil
         }
 
         private func captureAnnotationMenu(

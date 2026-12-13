@@ -1,0 +1,37 @@
+{
+  "status": "STATIC_SOURCE_ONLY",
+  "original_40_controls_byte_exact": true,
+  "original_control_file_reconstructed_byte_exact": true,
+  "original_commands_timeouts_and_subprocess_calls_byte_exact": true,
+  "runner_inverse_metadata_count_and_baseline_binding_changes_byte_exact": true,
+  "original_source_extraction_restored_byte_exact_after_reversing_field_and_phase_bindings": true,
+  "new_types_or_ui_doubles": 0,
+  "original_lifetime_whole_file_byte_exact": true,
+  "ports_byte_exact": true,
+  "scoped_environment_byte_exact": true,
+  "new_cases": [
+    "miniapps_unchanged_parent_dispatches_once",
+    "miniapps_replaced_reader_same_bytes_refused",
+    "miniapps_parent_aba_refused",
+    "miniapps_valid_reader_without_annotation_connection"
+  ],
+  "total_candidate_required": 44,
+  "expected_current_baseline_pass": 42,
+  "expected_current_baseline_fail": 2,
+  "current_baseline_commit": "d7c032f6000baca5e8e10e43968d4dca222bd231",
+  "historical_reference_only": {
+    "commit": "72a11731c222f971bcaab29d75892924459401a9",
+    "expected_pass": 10,
+    "expected_fail": 34,
+    "executed": false
+  },
+  "compile_timeout_seconds": 600,
+  "binary_path_timeout_seconds": 30,
+  "execution_timeout_seconds": 150,
+  "git_timeout_seconds": 90,
+  "runner_imported_or_executed": false,
+  "swift_or_host_executed": false,
+  "native_ui_executed": false,
+  "miniapps_sdk_executed": false,
+  "frozen_35_45_modified": false
+}

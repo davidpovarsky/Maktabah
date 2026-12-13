@@ -1,0 +1,148 @@
+{
+  "schema": 1,
+  "repository": "davidpovarsky/Maktabah",
+  "source_base": "d7c032f6000baca5e8e10e43968d4dca222bd231",
+  "product_baseline_blob": "57770e2735417b85a3f59ad078d736706bc2dd4f",
+  "regression_baseline_commit": "d7c032f6000baca5e8e10e43968d4dca222bd231",
+  "regression_baseline_wrapper_git_blob": "57770e2735417b85a3f59ad078d736706bc2dd4f",
+  "baseline_historical_commit": "72a11731c222f971bcaab29d75892924459401a9",
+  "baseline_historical_blob": "69b164ab3e38863f8ff13b3002f1a9cf2651e1b6",
+  "full_runner_input_graph_materialized": false,
+  "packet_kind": "isolated changed-source and immutable boundary inputs; not a full checkout",
+  "files": [
+    {
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+      "baseline": {
+        "bytes": 9791,
+        "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521",
+        "gitBlob": "bdc9a85bd818725162361e13660dd1da99e3dfe2"
+      },
+      "candidate": {
+        "bytes": 9791,
+        "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521",
+        "gitBlob": "bdc9a85bd818725162361e13660dd1da99e3dfe2"
+      },
+      "changed": false
+    },
+    {
+      "path": "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+      "baseline": {
+        "bytes": 74054,
+        "sha256": "a7c5969a9e601861f4e1cf2696eb74d553031fc9b617c307ca4c03683bf5695e",
+        "gitBlob": "57770e2735417b85a3f59ad078d736706bc2dd4f"
+      },
+      "candidate": {
+        "bytes": 74564,
+        "sha256": "f435e8f85667b761cc0f5d72a976bd04b8d92f2ab68bcff0f335ad7e2121c58b",
+        "gitBlob": "517ff7b0463edf01bf407c8d1de4c095c6286ebd"
+      },
+      "changed": true
+    },
+    {
+      "path": "Tests/HQ/reader-annotation-menu/CASE-ORACLE.json",
+      "baseline": {
+        "bytes": 3361,
+        "sha256": "889b179fc6f79ac3da008e20b9512bc3c1349522dcb09ab5d995f1cef0180a61",
+        "gitBlob": "beffd290ff0d775bf5d1c2e90feb3573409eef1d"
+      },
+      "candidate": {
+        "bytes": 3897,
+        "sha256": "bbeb8158a07c8947ab5881d57044ba93fb827b661650744fe7ad0bcad74df50d",
+        "gitBlob": "14210e95ed1569a52008714fa6261c15ab91dc87"
+      },
+      "changed": true
+    },
+    {
+      "path": "Tests/HQ/reader-annotation-menu/MenuControls.swift",
+      "baseline": {
+        "bytes": 22098,
+        "sha256": "bb6baf2fd881557f10109be067acb43fff99e15a6a2544e2c1262f0dec44fcaf",
+        "gitBlob": "c8bb95f5439325cd9d07e4f9781c4bf5238c37b2"
+      },
+      "candidate": {
+        "bytes": 27539,
+        "sha256": "648b392c30289328d89477d16fa4f1601e0afaad416ef5c243376383f8796f56",
+        "gitBlob": "5f6191b8a2b15ea3881c48644f11d59ce6fb38b7"
+      },
+      "changed": true
+    },
+    {
+      "path": "Tests/HQ/reader-annotation-menu/MenuPorts.swift",
+      "baseline": {
+        "bytes": 8143,
+        "sha256": "57b24b15f74d6b205eb603a24b3914ed73c48732ee5e379242ab2e0d617dd8b8",
+        "gitBlob": "a5a0090e89eb5c64f85a2853aaef0312995df862"
+      },
+      "candidate": {
+        "bytes": 8143,
+        "sha256": "57b24b15f74d6b205eb603a24b3914ed73c48732ee5e379242ab2e0d617dd8b8",
+        "gitBlob": "a5a0090e89eb5c64f85a2853aaef0312995df862"
+      },
+      "changed": false
+    },
+    {
+      "path": "Tests/HQ/reader-annotation-menu/README.md",
+      "baseline": {
+        "bytes": 2491,
+        "sha256": "807cb7571dc3c3a187744097704d3587451062ab1961eac94e84596791bef8b2",
+        "gitBlob": "15b8bd360948e47c94c11c839310ea8150207aed"
+      },
+      "candidate": {
+        "bytes": 4280,
+        "sha256": "46352194af865dcf2fb3d335a4e491042d89287851f03ffaded667dd066a36b5",
+        "gitBlob": "85267bf342fc3915ce134152f0b70b591d7ee1f8"
+      },
+      "changed": true
+    },
+    {
+      "path": "Tests/HQ/reader-annotation-menu/run_native.py",
+      "baseline": {
+        "bytes": 14106,
+        "sha256": "20d42b2c0bd12d518705338a07b9350c73b269b467d0bb8bfa5101f8a6884532",
+        "gitBlob": "fbefc7fc81cc83b965111ac47e5c9767f6be416c"
+      },
+      "candidate": {
+        "bytes": 14190,
+        "sha256": "077daebb76ce29a6d7b87ded892cb30f8c76ecbe683496d6e1410965d3dd0876",
+        "gitBlob": "5da354f901961f8d25888f0fb948f1bdf4f56bec"
+      },
+      "changed": true
+    },
+    {
+      "path": "Tests/HQ/reader-annotation-menu/scoped_environment.py",
+      "baseline": {
+        "bytes": 2929,
+        "sha256": "43a69e54a7d04c017faf9a7c758d51ee95c62380a042da54894092144817d965",
+        "gitBlob": "aa3590e7f08dd9292d56a99d244044480da4529d"
+      },
+      "candidate": {
+        "bytes": 2929,
+        "sha256": "43a69e54a7d04c017faf9a7c758d51ee95c62380a042da54894092144817d965",
+        "gitBlob": "aa3590e7f08dd9292d56a99d244044480da4529d"
+      },
+      "changed": false
+    },
+    {
+      "path": "Tests/HQ/reader-annotation-menu/source_shell.py",
+      "baseline": {
+        "bytes": 8989,
+        "sha256": "a88e891eaa868f18a502d5ae2c3a0ef43af42f140dd994643bd57a81c0819353",
+        "gitBlob": "19614f3e454198eb509ac7f750644c4c48c339b5"
+      },
+      "candidate": {
+        "bytes": 9957,
+        "sha256": "66b17184deb3c53ee19eee8134c0b86bc339147426f0417cb4de95178fd19616",
+        "gitBlob": "d4c722816895ce56ae64c8e841aa7a82683a7c49"
+      },
+      "changed": true
+    }
+  ],
+  "changed_paths": [
+    "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift",
+    "Tests/HQ/reader-annotation-menu/CASE-ORACLE.json",
+    "Tests/HQ/reader-annotation-menu/MenuControls.swift",
+    "Tests/HQ/reader-annotation-menu/README.md",
+    "Tests/HQ/reader-annotation-menu/run_native.py",
+    "Tests/HQ/reader-annotation-menu/source_shell.py"
+  ]
+}
