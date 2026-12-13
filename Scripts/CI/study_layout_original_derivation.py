@@ -36,6 +36,19 @@ RELEASE_PROVIDER_OBJECTS = {
     'Vendor/SefariaMobile/Upstream': '1e7db4c9ce517c89fbae294c4ce299b9822f2bdc',
 }
 
+CORRECTED_RELEASE_CONTRACT = 'Scripts/CI/study-original-provider-derivation-20261213-release.inputs.json'
+CORRECTED_RELEASE_PROOF_ROOT = 'docs/hq-integration/20261213-release-original-provider-derivation/'
+CORRECTED_RELEASE_PREDECESSOR = {'bytes': 4995, 'sha256': 'c99b5a27932e0aafbaf4972be31f3c84fabd3ac4b3ad5e7d0582c386ec7da5ba'}
+CORRECTED_RELEASE_PROVIDER_OBJECTS = {
+    'Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift': '887c4868b646de768a9e9d7108161db86b3604b9',
+    'Maktabah-iOSUITests/StudyLayoutAcceptanceTests.swift': '1f8e48c75023f40642ad087b1082aa836e6437f8',
+    'Source/LibraryBackend': '2701b6cc9eeb26adf4db99833b2a36ccff292718',
+    'Source/Otzaria': 'ea339ba46ec4e90440ee48c8206526542960ef7e',
+    'Source/Sefaria': '52fbe2bc905ed61755bb46ba29ae86aed51f391a',
+    'Source/SefariaEmbedded': '970dd0423a3fab4eb1ed808ef73546fe08563ea5',
+    'Vendor/SefariaMobile/Upstream': '1e7db4c9ce517c89fbae294c4ce299b9822f2bdc',
+}
+
 PRODUCER_ROOT = "Tests/HQ/study-layout/original-provider-derivation/"
 ARCHIVE_SHA = "0f32327615302fa46d357205a4df246a2c2fdd344851ac9035dcf06c48ced156"
 RECIPES = (
@@ -110,7 +123,8 @@ def selected_committed_derivation(root, current):
         tracked_bytes(root, PROOF_ROOT + name, historical["proofs"][name])
     if historical.get("providerObjects") == current:
         return historical, PROOF_ROOT
-    is_release = current == RELEASE_PROVIDER_OBJECTS
+    is_corrected_release = current == CORRECTED_RELEASE_PROVIDER_OBJECTS
+    is_release = current == RELEASE_PROVIDER_OBJECTS or is_corrected_release
     is_expo = current == EXPO_PROVIDER_OBJECTS
     successor = json.loads(tracked_bytes(
         root, CURRENT_CONTRACT, EXPO_PREDECESSOR if is_expo or is_release else None
@@ -137,12 +151,25 @@ def selected_committed_derivation(root, current):
                 "Expo derivation proof closure changed")
         for name in PROOF_NAMES:
             tracked_bytes(root, EXPO_PROOF_ROOT + name, expo["proofs"][name])
-        release = json.loads(tracked_bytes(root, RELEASE_CONTRACT))
+        release = json.loads(tracked_bytes(
+            root, RELEASE_CONTRACT, CORRECTED_RELEASE_PREDECESSOR if is_corrected_release else None
+        ))
         require(release.get("predecessor") == {
                     "contract": EXPO_CONTRACT, "contractDigest": RELEASE_PREDECESSOR,
                     "proofRoot": EXPO_PROOF_ROOT,
                 }, "Release derivation lost its immutable Expo predecessor")
-        return release, RELEASE_PROOF_ROOT
+        if not is_corrected_release:
+            return release, RELEASE_PROOF_ROOT
+        require(set(release.get("proofs", {})) == set(PROOF_NAMES),
+                "Previous release derivation proof closure changed")
+        for name in PROOF_NAMES:
+            tracked_bytes(root, RELEASE_PROOF_ROOT + name, release["proofs"][name])
+        corrected = json.loads(tracked_bytes(root, CORRECTED_RELEASE_CONTRACT))
+        require(corrected.get("predecessor") == {
+                    "contract": RELEASE_CONTRACT, "contractDigest": CORRECTED_RELEASE_PREDECESSOR,
+                    "proofRoot": RELEASE_PROOF_ROOT,
+                }, "Corrected release derivation lost its immutable predecessor")
+        return corrected, CORRECTED_RELEASE_PROOF_ROOT
     return successor, CURRENT_PROOF_ROOT
 
 def verify_rederived_original(partial, root, current):

@@ -1,0 +1,20 @@
+{
+  "actualOutputWorkspace": "/Users/m1/builds/otz-study-original-provider-derivation-be762f5c-03",
+  "at": "2026-12-13T00:10:49.665794+00:00",
+  "authorization": "Re-execute original independent source derivation for the authorized exact iOS release.",
+  "compiler_before": [],
+  "free_bytes": 44309680128,
+  "non_compiling_xcode_processes": [
+    {
+      "executable": "xcodebuild",
+      "pid": 53857
+    }
+  ],
+  "own_incremental_bytes": 536870912,
+  "peers": [],
+  "reclaimable_ram_bytes": 4966432768,
+  "required_bytes": 4831838208,
+  "required_reclaimable_ram_bytes": 1073741824,
+  "sourceCommit": "be762f5c1211e7d31c717cc3deeebee8b97b1557",
+  "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    59244.\nPages active:                                 244574.\nPages inactive:                               233056.\nPages speculative:                             10827.\nPages throttled:                                   0.\nPages wired down:                             303343.\nPages purgeable:                                 975.\n\"Translation faults\":                    67074383948.\nPages copy-on-write:                      2391727460.\nPages zero filled:                       30724270194.\nPages reactivated:                        3566496419.\nPages purged:                              201984967.\nFile-backed pages:                            287393.\nAnonymous pages:                              201064.\nPages stored in compressor:                   535788.\nPages occupied by compressor:                 164004.\nDecompressions:                           3206128649.\nCompressions:                             4682651547.\nPageins:                                  3752636308.\nPageouts:                                   11793121.\nSwapins:                                    43530092.\nSwapouts:                                   52577927.\n"
+}
