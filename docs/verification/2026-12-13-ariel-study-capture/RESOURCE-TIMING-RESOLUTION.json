@@ -1,0 +1,64 @@
+{
+  "status": "ORIGINAL_ENTRY_TIMING_RECONCILED_NO_RETROSPECTIVE_SHARED_GRANT",
+  "reviewed_by": "Ariel / agent-e05932c2d32d4525bb21bfab0958aed7",
+  "capture_finished_utc": "2026-12-13T05:30:25.979595+00:00",
+  "main_original_entry_receipt": {
+    "path": "/Users/m1/sentinelx/uploads/hanlin-ui-sdk-release-f0c3921f/original-mainc929-mac2-bound-native55-v1/ENTRY.Main55.build.attempt1.json",
+    "sha256": "4e95e7517069d8df25f2bed6e1a97afd2aa427800c8b439dea8e74545100770f",
+    "bytes": 1209,
+    "data": {
+      "argv": [
+        "/opt/homebrew/bin/python3.12",
+        "-B",
+        "/Users/m1/sentinelx/uploads/hanlin-ui-sdk-release-f0c3921f/original-mainc929-mac2-bound-native55-v1/original_selected_composer_current.py",
+        "--phase",
+        "build",
+        "--execute",
+        "--repository",
+        "/Users/m1/builds/hanlin-ui-sdk-native-f0c3921f/source",
+        "--source-sha",
+        "c929acc54ad7700ed8429a23d4106ff3d2a23c10",
+        "--run-id",
+        "composer55-c929acc5-mac2-20261213-f0c3921f",
+        "--attempt",
+        "1",
+        "--need-gib",
+        "12",
+        "--margin-gib",
+        "6",
+        "--max-seconds",
+        "3300"
+      ],
+      "at": "2026-12-13T05:30:36.240302+00:00",
+      "historical3eecAttemptsRemainFailed": true,
+      "launcherSourceSHA256": "0c19901cd3480576aface17886dc7422495b69e811b5947b4a874a3dd56017f5",
+      "pgid": 71651,
+      "pid": 71651,
+      "ppid": 363,
+      "preservesOriginalControllerBytes": true,
+      "schemaVersion": 1,
+      "scope": {
+        "bytes": 9654,
+        "path": "/Users/m1/sentinelx/uploads/hanlin-ui-sdk-release-f0c3921f/original-mainc929-mac2-bound-native55-v1/ADMISSION.Main55-53640cd3.A.json",
+        "sha256": "3432594062ef2774ad528324cab962674783b2566b08c6791eb19c1888a491a9"
+      },
+      "status": "ABOUT_TO_EXEC_UNCHANGED_ORIGINAL_CONTROLLER"
+    }
+  },
+  "seconds_between_capture_completion_and_main_recorded_entry": 10.260707,
+  "native2_return": {
+    "path": "/Users/m1/builds/cherri-tamar-a49175c8/qa/cold-native-37020c43/evidence/native2-session-acceptance37001/physical-closure.json",
+    "sha256": "d48f0b9e070bc76c83fd427c85e93db32ac57c27e6752d9112311d02e2f9f6dc",
+    "bytes": 9242,
+    "finished_at": "2026-12-13T05:18:50.668394+00:00",
+    "observations_read": 2,
+    "recorded_pids_absent_each": 95,
+    "recorded_groups_absent_each": 94,
+    "lock_free": true,
+    "device_shutdown": true,
+    "lease_future_ram_bytes": 0,
+    "lease_future_new_bytes": 0,
+    "native_outcome": "FAIL"
+  },
+  "limits": "This resolves the relative timing of Capture payload completion and Main's original-controller entry. It does not retroactively rewrite either admission, prove no preparatory helper existed before Main's recorded entry, or authorize a successor. Original Capture sources, admission, test logs and closure are unchanged."
+}

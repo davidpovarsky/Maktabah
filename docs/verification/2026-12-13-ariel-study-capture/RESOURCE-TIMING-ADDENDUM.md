@@ -25,3 +25,11 @@ The entry probe passed its configured capacity and unknown-compiler checks. That
 Capture compiled with exit 0 and an empty diagnostic log, then executed all 25 immutable checks with exit 0. The product and all 20 admitted input hashes remained unchanged. Observed own aggregate peak RSS was 373,342,208 bytes and maximum new allocation was 35,590,144 bytes, within its own 512 MiB / 128 MiB limits. Those component facts remain unchanged.
 
 The independent closure releases only Reut's executed component forecast. Future own RAM/new-disk allocation is zero. The retained output size was 34,201,600 allocated bytes. Main55 and every other owner's allocations remain under their original owners. No new build, test, lease modification or retry is authorized by this document.
+
+## Resolution from the original owner receipts
+
+Ariel subsequently read and hash-verified Main's original `ENTRY.Main55.build.attempt1.json` (1,209 bytes, SHA256 `4e95e7517069d8df25f2bed6e1a97afd2aa427800c8b439dea8e74545100770f`). It records PID/PG 71651 at **05:30:36.240302 UTC**, immediately before executing the unchanged original Main controller. This is **10.260707 seconds after** Capture's recorded payload completion at 05:30:25.979595 UTC. The earlier admission timestamp was not the Main controller-entry timestamp.
+
+Ariel also read all 9,242 bytes of Native2's original closure, SHA256 `d48f0b9e070bc76c83fd427c85e93db32ac57c27e6752d9112311d02e2f9f6dc`, finished at 05:18:50.668394 UTC. Both observations show all 95 recorded PIDs and 94 groups absent, the workspace lock free and its simulator shut down; its lease reports zero remaining RAM/new disk. The two failed Native2 tests remain FAIL.
+
+The missing relative-entry evidence is now resolved. See `RESOURCE-TIMING-RESOLUTION.json` for the parsed original Main receipt and exact locators/hashes. Neither admission nor any original Capture evidence was rewritten. This does not establish absence of every preparatory helper before the recorded Main entry, confer a retrospective shared resource grant, or authorize another execution. Capture remains 25/25 component PASS with independent closure and no future allocation.
