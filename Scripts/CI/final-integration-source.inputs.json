@@ -199,6 +199,7 @@
     "original_prebuilt_native_test_inputs_20261211": "c8986e2f90b3432ec9a22059e60287c19bbe7510",
     "original_prebuilt_react_helper_05536079": "01283d1c38a00d01e900fe4ec3dfeb064a7942f0",
     "original_r5_public_source_identity_05536079": "153fd22d87f2ea6107b00c89588ac35373642f35",
+    "original_rashi_section_observations": "f88a5e19525816caa8b1f2fbdb13d801415c0d2c",
     "original_rich_miniapps": "3d9d0452e7e1337b96343597c92c9af75197bbda",
     "original_sefaria_versions": "823fa496304369675f7505b93fd5bef27376d135",
     "original_study_provider_derivation_20261211": "3bece2ae20ae0b746bbd1e2aa1168520ea21f460",
@@ -368,7 +369,7 @@
     "xcode_code_free_image_and_sdk_module_ownership_20261211": "f5715f8d71e2d5522121c671a6577b81ddb121d7",
     "xctest_unsigned_app_state_diagnostic_20261211": "cdd6e49ecf123a2b3859f928769713aba2b9878f"
   },
-  "application_source_sha": "6f6ff08dd20a17391d05d35f2f3a101415faa372",
+  "application_source_sha": "f88a5e19525816caa8b1f2fbdb13d801415c0d2c",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
@@ -387,18 +388,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "dcdb685ac4471b3954d5da664969b3ea269f27c0",
+    "application_source_sha": "6f6ff08dd20a17391d05d35f2f3a101415faa372",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 652837,
+      "bytes": 653603,
       "kind": "blob",
       "mode": "100644",
-      "object": "11b4dbd2d14831814cd340b7d88ec2a3c2a9b7c2",
-      "sha256": "502e25da3f1dac26b0843ce01324c8cd8ac8cef6273d77e217669ad21890ac2e"
+      "object": "8f8551e9a78f098f9f9614dc96320dade081a3f5",
+      "sha256": "110f681dfbc451a6407d8064c4f551f8d77896462fb260ba8b9cbb07c9d45d1f"
     },
-    "manifest_source": "6f6ff08dd20a17391d05d35f2f3a101415faa372",
+    "manifest_source": "f88a5e19525816caa8b1f2fbdb13d801415c0d2c",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "502e25da3f1dac26b0843ce01324c8cd8ac8cef6273d77e217669ad21890ac2e"
+    "sha256": "110f681dfbc451a6407d8064c4f551f8d77896462fb260ba8b9cbb07c9d45d1f"
   },
   "product_delta": [
     {
@@ -7649,6 +7650,13 @@
           "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
           "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
         },
+        "original_rashi_section_observations": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
         "original_rich_miniapps": {
           "bytes": 6351,
           "kind": "blob",
@@ -11827,6 +11835,13 @@
           "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
         },
         "original_r5_public_source_identity_05536079": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "original_rashi_section_observations": {
           "bytes": 9146,
           "kind": "blob",
           "mode": "100644",

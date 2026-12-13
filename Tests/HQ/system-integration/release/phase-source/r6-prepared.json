@@ -1,5 +1,5 @@
 {
-  "application_source_sha": "6f6ff08dd20a17391d05d35f2f3a101415faa372",
+  "application_source_sha": "f88a5e19525816caa8b1f2fbdb13d801415c0d2c",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
@@ -7,26 +7,66 @@
     "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
   },
   "complete_product_delta_count": 658,
-  "manifest_sha256": "110f681dfbc451a6407d8064c4f551f8d77896462fb260ba8b9cbb07c9d45d1f",
-  "native_test_tree": "952b136c0b6a754ba799ac49de0fc81cea416558",
+  "manifest_sha256": "b607b25394b87171a623ce31771abf6b9a4b4ec60374f469db8ba89963bdef49",
+  "native_test_tree": "13054246f091bd0defc75374d1182dff901c47f2",
   "native_ui_executed": 0,
   "phase": "R6",
   "profiles": {
     "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
-      "added_provenance_inputs": [],
-      "bytes": 76714,
-      "execution_input_count": 331,
-      "sha256": "7e69e6ca25193c31540ececb4af5aeb58690331e474b1b33e9184e437708a8f5"
+      "added_provenance_inputs": [
+        "Scripts/CI/study-original-provider-derivation-20261213-rashi.inputs.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/DERIVATION-ADMISSION.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/DERIVATION-COMMAND.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/DERIVATION-RESULT.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/RECIPE-REVIEW.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-01-CONTEXT.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-01-STDERR.txt",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-01-STDOUT.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-02-CONTEXT.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-02-STDERR.txt",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-02-STDOUT.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-03-CONTEXT.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-03-STDERR.txt",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-03-STDOUT.json"
+      ],
+      "bytes": 81570,
+      "execution_input_count": 350,
+      "sha256": "de2bb632c457c8ce47c708838cfc7294405e70fb6b355175df5b13a7cef713c3"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
-      "added_provenance_inputs": [],
-      "bytes": 81160,
-      "execution_input_count": 353,
-      "sha256": "257ed24b551910d4a0ee698db7eb018b195e4774f935df596032f7d256d02e1e"
+      "added_provenance_inputs": [
+        "Scripts/CI/study-original-provider-derivation-20261213-rashi.inputs.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/DERIVATION-ADMISSION.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/DERIVATION-COMMAND.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/DERIVATION-RESULT.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/RECIPE-REVIEW.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-01-CONTEXT.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-01-STDERR.txt",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-01-STDOUT.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-02-CONTEXT.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-02-STDERR.txt",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-02-STDOUT.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-03-CONTEXT.json",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-03-STDERR.txt",
+        "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-03-STDOUT.json"
+      ],
+      "bytes": 86016,
+      "execution_input_count": 372,
+      "sha256": "4ccabab1b6e2af64de30f252a459bd4a7a13bde7e024d45dacf6686ef90a4714"
     }
   },
   "review": {
-    "application_source_sha": "6f6ff08dd20a17391d05d35f2f3a101415faa372",
+    "application_source_sha": "f88a5e19525816caa8b1f2fbdb13d801415c0d2c",
     "application_trees": {
       "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
       "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
@@ -34,9 +74,9 @@
       "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
     },
     "build_input_updates": {},
-    "native_test_tree": "952b136c0b6a754ba799ac49de0fc81cea416558",
+    "native_test_tree": "13054246f091bd0defc75374d1182dff901c47f2",
     "new_components": {
-      "native_reader_retirement_and_unpublished_saved_read": "6f6ff08dd20a17391d05d35f2f3a101415faa372"
+      "original_rashi_section_observations": "f88a5e19525816caa8b1f2fbdb13d801415c0d2c"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -90,7 +130,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "502e25da3f1dac26b0843ce01324c8cd8ac8cef6273d77e217669ad21890ac2e",
+    "previous_manifest_sha256": "110f681dfbc451a6407d8064c4f551f8d77896462fb260ba8b9cbb07c9d45d1f",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -343,75 +383,54 @@
       "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-03-CONTEXT.json",
       "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-03-STDERR.txt",
       "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-03-STDOUT.json",
+      "Scripts/CI/study-original-provider-derivation-20261213-rashi.inputs.json",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/DERIVATION-ADMISSION.json",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/DERIVATION-COMMAND.json",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/DERIVATION-RESULT.json",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/RECIPE-REVIEW.json",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-01-CONTEXT.json",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-01-STDERR.txt",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-01-STDOUT.json",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-02-CONTEXT.json",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-02-STDERR.txt",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-02-STDOUT.json",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-03-CONTEXT.json",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-03-STDERR.txt",
+      "docs/hq-integration/20261213-rashi-original-provider-derivation/STAGE-03-STDOUT.json",
       "Scripts/CI/reviewed-sefaria-gesture-root.inputs.json",
       "Vendor/SefariaMobile/Integration/Transformers/embedded-transformer.js",
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Bind the observed native retirement and unpublished menu snapshot corrections with all native tests, SDK, package, project, Study and release contracts unchanged.",
-    "reviewed_native_test_delta": [],
-    "reviewed_product_delta": [
+    "project_review_scope": "Collect missing original commentary sections without changing the application, SDK, project, layout expectations or release workflow.",
+    "reviewed_native_test_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 17837,
+          "bytes": 17054,
           "kind": "blob",
           "mode": "100644",
-          "object": "bd4be145b8355d3e8a9a2d593a85df3e443ab9fb",
-          "sha256": "06e1a7c3cc40799bf127963f531e891db1244ea5f896b099ab361324e7e44006"
+          "object": "46b4bce0cf5c12558814c4b20883da099e32c825",
+          "sha256": "23f2e7231d5728b6b994092ba9d0b1d81e1366971f0b0e5fc6c93366992793aa"
         },
         "before": {
-          "bytes": 17266,
+          "bytes": 15771,
           "kind": "blob",
           "mode": "100644",
-          "object": "8631b40800b47ad971c2d96162c7d6cd323e1d3f",
-          "sha256": "49a16d225a25de6d398739e74ef6da196499c5e70d9cd9cedd3a619b844b6cab"
+          "object": "887c4868b646de768a9e9d7108161db86b3604b9",
+          "sha256": "2b9f53d3884490244794bd6ab8182c310ee0c7485f7b999af4d73c0d5f4e2402"
         },
-        "component": "native_reader_retirement_and_unpublished_saved_read",
-        "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
-        "reason": "Carry only a verified stale or cancelled native reader acknowledgement to its initiating menu while preserving the original negative Core result. Avoid obsolete error alerts from retired publications and allow one fresh qualified store read before publishing if the first observation retired."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 27858,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "ae9cb0537047af5ebd13827eca82f68c7f12e7e3",
-          "sha256": "9741e349b3ec7635c7dd800fadf583f963efe9dcc46bfdff9f6d9b0c842429f4"
-        },
-        "before": {
-          "bytes": 26147,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "d64582f9d5579c16dc6d943bda3f46ecc2283282",
-          "sha256": "cd2df17dae1563c2be70c5b545692af7786b28627e3403864597559b1dda0dd8"
-        },
-        "component": "native_reader_retirement_and_unpublished_saved_read",
-        "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuContent.swift",
-        "reason": "Carry only a verified stale or cancelled native reader acknowledgement to its initiating menu while preserving the original negative Core result. Avoid obsolete error alerts from retired publications and allow one fresh qualified store read before publishing if the first observation retired."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 371705,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "e1fc0755916f4182ce117ff8c1d7d8e0667585a3",
-          "sha256": "43a13f1e954088ba07d13d1ab6109c4659c316b9d3ad5faca7d17d8f00183b91"
-        },
-        "before": {
-          "bytes": 370556,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "338fd31c8f182b1a6c38a38fc148704005708474",
-          "sha256": "f0ef848e1bc294165c2faca1231622183d46455489668b9fc7315ddcc0062453"
-        },
-        "component": "native_reader_retirement_and_unpublished_saved_read",
-        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
-        "reason": "Carry only a verified stale or cancelled native reader acknowledgement to its initiating menu while preserving the original negative Core result. Avoid obsolete error alerts from retired publications and allow one fresh qualified store read before publishing if the first observation retired."
+        "component": "original_rashi_section_observations",
+        "path": "Maktabah-iOSNativeTests/StudyLayoutEmbeddedOracleTests.swift",
+        "reason": "Observe the two additional original Rashi sections from the same session and check all three against their linked references, because the chapter load returns only the first section."
       }
     ],
+    "reviewed_product_delta": [],
     "reviewed_vendor_source": {
       "manifest": "Scripts/CI/reviewed-current-native15-vendor.inputs.json",
       "sha256": "3c919a8bbe465a78fd8cdd930ad9cd08d5018d8f513915ac915a222eb5025885"
@@ -419,7 +438,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "0f761fac08f19d75e68024cf6ed4331a670760b1b448ac894068f17b0919f253",
+  "separate_review_sha256": "236aad1eb480f8dfb79e393c9a3ba7e4954de87ce488dd01fc056eeb767d6a5c",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
