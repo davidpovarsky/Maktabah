@@ -1,0 +1,274 @@
+{
+  "owner": "agent-990c0444b34b44ecadac47683823483d",
+  "entry_utc": "2026-12-13T05:05:53.120428+00:00",
+  "controller_pid": 64058,
+  "status": "COMPONENT_FAILED",
+  "observed_peak_rss_bytes": 366903296,
+  "maximum_new_allocated_bytes": 32645120,
+  "samples": 14,
+  "capacity": {
+    "utc": "2026-12-13T05:05:53.176767+00:00",
+    "pressure": 1,
+    "memory_free_percent": 59,
+    "available_memory_estimate_bytes": 10136122818,
+    "required_memory_bytes": 9126805504,
+    "disk_free_bytes": 51819675648,
+    "required_disk_bytes": 17759731712
+  },
+  "driver_pid": 64068,
+  "driver_exit": 1,
+  "component": {
+    "scope": "pure original SourceAnchor and local DTO/selection validation",
+    "result": "INCOMPLETE",
+    "original_source": "3b6f6051ee515c215afccb0bf22b55b0ead8a8d3",
+    "input_sha256": {
+      "acceptance/original/LibraryBackendModelFragments.swift": "bd23750876aaeb099e8c427474fd114c3e5310655d1bed441755dc7439569a9c",
+      "acceptance/original/OtzariaReaderSourceAnchor.swift": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703",
+      "Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63",
+      "acceptance/Fixture.swift": "89743c7c2a4514b4de49f4977f55bdf95ddf1ffe1042374554accca01270f744",
+      "acceptance/run_checks.py": "8881f11e7f501527848e25ccbe5c40c8341fb0e1bd5c136a806702db38f4402f"
+    },
+    "language_mode": "Swift 5",
+    "commands": [
+      {
+        "command": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+          "-swift-version",
+          "5",
+          "-parse-as-library",
+          "-j",
+          "1",
+          "-module-cache-path",
+          "/Users/m1/builds/otz-reut-snapshot-0c208217-20261213-attempt01/evidence/module-cache",
+          "/Users/m1/builds/otz-reut-snapshot-0c208217-20261213-attempt01/acceptance/original/LibraryBackendModelFragments.swift",
+          "/Users/m1/builds/otz-reut-snapshot-0c208217-20261213-attempt01/acceptance/original/OtzariaReaderSourceAnchor.swift",
+          "/Users/m1/builds/otz-reut-snapshot-0c208217-20261213-attempt01/Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift",
+          "/Users/m1/builds/otz-reut-snapshot-0c208217-20261213-attempt01/acceptance/Fixture.swift",
+          "-o",
+          "/Users/m1/builds/otz-reut-snapshot-0c208217-20261213-attempt01/evidence/snapshot-fixture",
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk"
+        ],
+        "pid": 64070,
+        "exit": 1,
+        "timeout": false,
+        "seconds": 2.97,
+        "log": "/Users/m1/builds/otz-reut-snapshot-0c208217-20261213-attempt01/evidence/compile.log",
+        "sha256": "4aa691e158332c1c3399056ecf772fbffa535bbcb76966a308a8bbfd8a251373"
+      }
+    ],
+    "app_build": "NOT_RUN",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "testflight": "NOT_RUN",
+    "live_capture": "NOT_IMPLEMENTED",
+    "wire_framing": "PENDING_OWNER_ACK",
+    "started_utc": "2026-12-13T05:05:53.309443+00:00",
+    "completed_utc": "2026-12-13T05:05:56.280046+00:00"
+  },
+  "closure1": {
+    "utc": "2026-12-13T05:05:56.388531+00:00",
+    "remaining": []
+  },
+  "closure2": {
+    "utc": "2026-12-13T05:05:56.463626+00:00",
+    "remaining": []
+  },
+  "seen_identities": [
+    {
+      "pid": 64058,
+      "ppid": 363,
+      "pgid": 64058,
+      "rss": 14876672,
+      "birth": "Sun Dec 13 06:05:52 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python"
+    },
+    {
+      "pid": 64068,
+      "ppid": 64058,
+      "pgid": 64068,
+      "rss": 1949696,
+      "birth": "Sun Dec 13 06:05:53 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python"
+    },
+    {
+      "pid": 64070,
+      "ppid": 64068,
+      "pgid": 64070,
+      "rss": 35684352,
+      "birth": "Sun Dec 13 06:05:53 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver"
+    },
+    {
+      "pid": 64071,
+      "ppid": 64070,
+      "pgid": 64071,
+      "rss": 35880960,
+      "birth": "Sun Dec 13 06:05:53 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 64085,
+      "ppid": 64070,
+      "pgid": 64085,
+      "rss": 3293184,
+      "birth": "Sun Dec 13 06:05:56 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    }
+  ],
+  "reaped_observation_identities": [
+    {
+      "pid": 64067,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:05:53 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 64069,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:05:53 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 64072,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:05:53 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 64073,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:05:53 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 64074,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:05:53 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 64075,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2310144,
+      "birth": "Sun Dec 13 06:05:54 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 64076,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:05:54 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 64077,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:05:54 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 64078,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:05:54 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 64079,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:05:55 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 64080,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:05:55 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 64081,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:05:55 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 64082,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:05:55 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 64083,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:05:55 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 64086,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:05:56 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 64088,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:05:56 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 64089,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:05:56 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 64090,
+      "ppid": 64058,
+      "pgid": 64058,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:05:56 2026",
+      "comm": "/bin/ps"
+    }
+  ],
+  "known_process_groups": [
+    64068,
+    64070,
+    64071,
+    64085
+  ],
+  "final_allocated_bytes": 32509952,
+  "completed_utc": "2026-12-13T05:05:56.536900+00:00",
+  "source_unchanged": true
+}

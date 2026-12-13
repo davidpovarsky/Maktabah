@@ -1,0 +1,639 @@
+{
+  "owner": "agent-990c0444b34b44ecadac47683823483d",
+  "entry_utc": "2026-12-13T05:30:16.579017+00:00",
+  "controller_pid": 71461,
+  "status": "COMPONENT_PASS",
+  "observed_peak_rss_bytes": 373342208,
+  "maximum_new_allocated_bytes": 35590144,
+  "samples": 37,
+  "capacity": {
+    "utc": "2026-12-13T05:30:16.635715+00:00",
+    "pressure": 1,
+    "memory_free_percent": 58,
+    "available_memory_estimate_bytes": 9964324126,
+    "required_memory_bytes": 8858370048,
+    "disk_free_bytes": 47605174272,
+    "required_disk_bytes": 17490247680
+  },
+  "driver_pid": 71489,
+  "driver_exit": 0,
+  "component": {
+    "scope": "original capture control flow + original load lifetime/renderer; explicit backend/corpus/Reader-shell ports",
+    "result": "COMPONENT_PASS",
+    "source_capture_sha256": "670e481e798ec70a1973ae93e9019bfc2b26d937d0ce537050c13b0e79f649d0",
+    "input_sha256": {
+      "acceptance/original/LibraryBackendModelFragments.swift": "bd23750876aaeb099e8c427474fd114c3e5310655d1bed441755dc7439569a9c",
+      "acceptance/original/OtzariaReaderSourceAnchor.swift": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703",
+      "Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63",
+      "capture-acceptance/original/BooksData.swift": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+      "capture-acceptance/original/ReaderContentLoadCoordinator.swift": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108",
+      "capture-acceptance/original/ReaderInitialContentRequest.swift": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a",
+      "capture-acceptance/generated/OriginalRenderModels.swift": "d6bda98af678c7a4b14fcf08602dcc56f38dcc5d7b552aba91f64588e452cb22",
+      "capture-acceptance/generated/OriginalRenderPreparation.swift": "8b9a2e80b63f4421f6eff6a259079fc43f7b0ce4ed83afbbc937d4d8b64be888",
+      "capture-acceptance/generated/ReaderPort.swift": "5a8325b0b1a0ea248f04a5140c99deaa08d84b18b99beda4b336b2afa2ca2950",
+      "capture-acceptance/generated/OriginalCaptureBody.swift": "a58056bbff66bad797350f2a1c2a4e3782eb3479c4fd375520b1d0258f97a80c",
+      "capture-acceptance/FixturePorts.swift": "8dfaa6aa6d68b382c0151d1b736108b8328aa93277a347d652d7832f65053891",
+      "capture-acceptance/Fixture.swift": "c443da4506b4a8d06977e7147db79bd6b26985413fbf086d584ce28ba15a5998",
+      "Source/Otzaria/Reading/OtzariaReaderStudyCapture.swift": "670e481e798ec70a1973ae93e9019bfc2b26d937d0ce537050c13b0e79f649d0",
+      "capture-acceptance/run_checks.py": "7616c4fdbc8690682eb3b7a32f8ff00f6375007290a648ec657130e723a27740",
+      "capture-acceptance/prepare_inputs.py": "48f8ccf02a30a3928f98a2f0a396f19e2ff7b817313ec57a253d1a0cbcbcaead",
+      "capture-acceptance/ReaderPort.template": "2a86601775c438f69eced768643cb0d106e7f3a830ddb8e271fd53500d00c61b",
+      "capture-acceptance/SOURCE-MANIFEST.json": "d3347b45d9434667ae71e9dce20d05c53693ab035c7ebd2c1cb47fd40851ca98"
+    },
+    "language_mode": "Swift 5",
+    "commands": [
+      {
+        "command": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+          "-swift-version",
+          "5",
+          "-parse-as-library",
+          "-j",
+          "1",
+          "-module-name",
+          "OtzariaPublicationCaptureFixture",
+          "-module-cache-path",
+          "/Users/m1/builds/otz-reut-capture-670e481e-20261213-attempt01/evidence/module-cache",
+          "/Users/m1/builds/otz-reut-capture-670e481e-20261213-attempt01/acceptance/original/LibraryBackendModelFragments.swift",
+          "/Users/m1/builds/otz-reut-capture-670e481e-20261213-attempt01/acceptance/original/OtzariaReaderSourceAnchor.swift",
+          "/Users/m1/builds/otz-reut-capture-670e481e-20261213-attempt01/Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift",
+          "/Users/m1/builds/otz-reut-capture-670e481e-20261213-attempt01/capture-acceptance/original/BooksData.swift",
+          "/Users/m1/builds/otz-reut-capture-670e481e-20261213-attempt01/capture-acceptance/original/ReaderContentLoadCoordinator.swift",
+          "/Users/m1/builds/otz-reut-capture-670e481e-20261213-attempt01/capture-acceptance/original/ReaderInitialContentRequest.swift",
+          "/Users/m1/builds/otz-reut-capture-670e481e-20261213-attempt01/capture-acceptance/generated/OriginalRenderModels.swift",
+          "/Users/m1/builds/otz-reut-capture-670e481e-20261213-attempt01/capture-acceptance/generated/OriginalRenderPreparation.swift",
+          "/Users/m1/builds/otz-reut-capture-670e481e-20261213-attempt01/capture-acceptance/generated/ReaderPort.swift",
+          "/Users/m1/builds/otz-reut-capture-670e481e-20261213-attempt01/capture-acceptance/generated/OriginalCaptureBody.swift",
+          "/Users/m1/builds/otz-reut-capture-670e481e-20261213-attempt01/capture-acceptance/FixturePorts.swift",
+          "/Users/m1/builds/otz-reut-capture-670e481e-20261213-attempt01/capture-acceptance/Fixture.swift",
+          "-o",
+          "/Users/m1/builds/otz-reut-capture-670e481e-20261213-attempt01/evidence/capture-fixture",
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk"
+        ],
+        "pid": 71491,
+        "exit": 0,
+        "timeout": false,
+        "seconds": 8.536,
+        "log": "/Users/m1/builds/otz-reut-capture-670e481e-20261213-attempt01/evidence/compile.log",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "command": [
+          "/Users/m1/builds/otz-reut-capture-670e481e-20261213-attempt01/evidence/capture-fixture"
+        ],
+        "pid": 71571,
+        "exit": 0,
+        "timeout": false,
+        "seconds": 0.227,
+        "log": "/Users/m1/builds/otz-reut-capture-670e481e-20261213-attempt01/evidence/run.log",
+        "sha256": "1f9076bebcff8bcc730d478695b05b2a3fb6a6c4a409f666b07fc9c84cfe1cc9"
+      }
+    ],
+    "app_typecheck": "NOT_RUN",
+    "app_build": "NOT_RUN",
+    "managed_corpus_acceptance": "NOT_RUN",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "testflight": "NOT_RUN",
+    "started_utc": "2026-12-13T05:30:16.806794+00:00",
+    "completed_utc": "2026-12-13T05:30:25.571936+00:00"
+  },
+  "closure1": {
+    "utc": "2026-12-13T05:30:25.790320+00:00",
+    "remaining": []
+  },
+  "closure2": {
+    "utc": "2026-12-13T05:30:25.883364+00:00",
+    "remaining": []
+  },
+  "seen_identities": [
+    {
+      "pid": 71461,
+      "ppid": 363,
+      "pgid": 71461,
+      "rss": 14909440,
+      "birth": "Sun Dec 13 06:30:15 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python"
+    },
+    {
+      "pid": 71489,
+      "ppid": 71461,
+      "pgid": 71489,
+      "rss": 1949696,
+      "birth": "Sun Dec 13 06:30:16 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python"
+    },
+    {
+      "pid": 71491,
+      "ppid": 71489,
+      "pgid": 71491,
+      "rss": 35897344,
+      "birth": "Sun Dec 13 06:30:16 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver"
+    },
+    {
+      "pid": 71492,
+      "ppid": 71491,
+      "pgid": 71492,
+      "rss": 39763968,
+      "birth": "Sun Dec 13 06:30:16 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 71513,
+      "ppid": 71491,
+      "pgid": 71513,
+      "rss": 65798144,
+      "birth": "Sun Dec 13 06:30:20 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 71516,
+      "ppid": 71491,
+      "pgid": 71516,
+      "rss": 96616448,
+      "birth": "Sun Dec 13 06:30:21 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 71519,
+      "ppid": 71491,
+      "pgid": 71519,
+      "rss": 74924032,
+      "birth": "Sun Dec 13 06:30:21 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 71521,
+      "ppid": 71491,
+      "pgid": 71521,
+      "rss": 66174976,
+      "birth": "Sun Dec 13 06:30:21 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 71524,
+      "ppid": 71491,
+      "pgid": 71524,
+      "rss": 393216,
+      "birth": "Sun Dec 13 06:30:22 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 71529,
+      "ppid": 71491,
+      "pgid": 71529,
+      "rss": 109543424,
+      "birth": "Sun Dec 13 06:30:22 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 71534,
+      "ppid": 71491,
+      "pgid": 71534,
+      "rss": 99385344,
+      "birth": "Sun Dec 13 06:30:22 2026",
+      "comm": "(swift-frontend)"
+    },
+    {
+      "pid": 71535,
+      "ppid": 71534,
+      "pgid": 71534,
+      "rss": 10846208,
+      "birth": "Sun Dec 13 06:30:23 2026",
+      "comm": "(swift-plugin-ser)"
+    },
+    {
+      "pid": 71537,
+      "ppid": 71491,
+      "pgid": 71537,
+      "rss": 102596608,
+      "birth": "Sun Dec 13 06:30:23 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 71541,
+      "ppid": 71537,
+      "pgid": 71537,
+      "rss": 10829824,
+      "birth": "Sun Dec 13 06:30:23 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server"
+    },
+    {
+      "pid": 71543,
+      "ppid": 71491,
+      "pgid": 71543,
+      "rss": 1425408,
+      "birth": "Sun Dec 13 06:30:23 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 71546,
+      "ppid": 71543,
+      "pgid": 71543,
+      "rss": 3981312,
+      "birth": "Sun Dec 13 06:30:23 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server"
+    },
+    {
+      "pid": 71549,
+      "ppid": 71491,
+      "pgid": 71549,
+      "rss": 124256256,
+      "birth": "Sun Dec 13 06:30:24 2026",
+      "comm": "(swift-frontend)"
+    },
+    {
+      "pid": 71552,
+      "ppid": 71491,
+      "pgid": 71552,
+      "rss": 109428736,
+      "birth": "Sun Dec 13 06:30:24 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    },
+    {
+      "pid": 71553,
+      "ppid": 71552,
+      "pgid": 71552,
+      "rss": 11206656,
+      "birth": "Sun Dec 13 06:30:24 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/usr/bin/swift-plugin-server"
+    },
+    {
+      "pid": 71558,
+      "ppid": 71491,
+      "pgid": 71558,
+      "rss": 15400960,
+      "birth": "Sun Dec 13 06:30:24 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/clang"
+    },
+    {
+      "pid": 71559,
+      "ppid": 71558,
+      "pgid": 71558,
+      "rss": 3997696,
+      "birth": "Sun Dec 13 06:30:25 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/ld"
+    },
+    {
+      "pid": 71571,
+      "ppid": 71489,
+      "pgid": 71571,
+      "rss": 32768,
+      "birth": "Sun Dec 13 06:30:25 2026",
+      "comm": "(capture-fixture)"
+    }
+  ],
+  "reaped_observation_identities": [
+    {
+      "pid": 71488,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:16 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71490,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:16 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71493,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:16 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71494,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:17 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71495,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:17 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71496,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:17 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71497,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:17 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71498,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:17 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71499,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:18 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71502,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:18 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71503,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:18 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71505,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:18 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71506,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:19 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71507,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:19 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71508,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:19 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71511,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:20 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71512,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:20 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71514,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:20 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71515,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:21 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71517,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:21 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71520,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:21 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71522,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:21 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71525,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:22 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71528,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:22 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71531,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:22 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71532,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:22 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71533,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:22 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71536,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:23 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71542,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:23 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71544,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:23 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71547,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:23 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71548,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:24 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71551,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:24 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71554,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:24 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71556,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:24 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71560,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:25 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71570,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:25 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71572,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:25 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71574,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 06:30:25 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71575,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:25 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 71577,
+      "ppid": 71461,
+      "pgid": 71461,
+      "rss": 2293760,
+      "birth": "Sun Dec 13 06:30:25 2026",
+      "comm": "/bin/ps"
+    }
+  ],
+  "known_process_groups": [
+    71489,
+    71491,
+    71492,
+    71513,
+    71516,
+    71519,
+    71521,
+    71524,
+    71529,
+    71534,
+    71537,
+    71543,
+    71549,
+    71552,
+    71558,
+    71571
+  ],
+  "final_allocated_bytes": 35074048,
+  "completed_utc": "2026-12-13T05:30:25.979595+00:00",
+  "source_unchanged": true
+}

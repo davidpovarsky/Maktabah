@@ -1,0 +1,197 @@
+{
+  "owner": "agent-990c0444b34b44ecadac47683823483d",
+  "parent_conversation": "conv-1e6cdadff974452ebeaf152dab0f0728",
+  "original_reference": "ab9cd74cd4d4fc37e4333110427c751adf93c022",
+  "product_sha256": "670e481e798ec70a1973ae93e9019bfc2b26d937d0ce537050c13b0e79f649d0",
+  "product_git_blob": "507c6377e53c7fbf96541e2c897828cdf3a763de",
+  "component": "PASS 25/25; Apple Swift 6.4 in explicit Swift 5 language mode",
+  "app_typecheck": "NOT_RUN",
+  "app_build": "NOT_RUN",
+  "managed_corpus_acceptance": "NOT_RUN",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "testflight": "NOT_RUN",
+  "snapshot_dependency": {
+    "path": "Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift",
+    "sha256": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63",
+    "publication": "separate Snapshot packet, same coordinated root commit"
+  },
+  "files": {
+    "Source/Otzaria/Reading/OtzariaReaderStudyCapture.swift": {
+      "bytes": 15419,
+      "sha256": "670e481e798ec70a1973ae93e9019bfc2b26d937d0ce537050c13b0e79f649d0",
+      "git_blob": "507c6377e53c7fbf96541e2c897828cdf3a763de"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/README.md": {
+      "bytes": 6563,
+      "sha256": "431898155214b4555137c6a2680cb806f7ba3c2d36f78d4c5a13b82793402e04",
+      "git_blob": "5f11b08920c338ef68819c4c61b87b14fe72f312"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/CAPTURE-RESULT.md": {
+      "bytes": 4733,
+      "sha256": "d91985b1ef0385e1e48af6856d359c3a4adb19fa658801a13214744ff9816c1b",
+      "git_blob": "d86c44d6dba16988df1cd20cfe388c14cfefb91b"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/Fixture.swift": {
+      "bytes": 13594,
+      "sha256": "c443da4506b4a8d06977e7147db79bd6b26985413fbf086d584ce28ba15a5998",
+      "git_blob": "b006b04e62ea3391b78fb32949ac435ee2b13088"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/FixturePorts.swift": {
+      "bytes": 7200,
+      "sha256": "8dfaa6aa6d68b382c0151d1b736108b8328aa93277a347d652d7832f65053891",
+      "git_blob": "b7641e9cfba2fddb0ed90836b63ea6b3210f0824"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/PINS.json": {
+      "bytes": 3076,
+      "sha256": "fcc3e6d8bf788850c514a1e30a482ff84480f53e6b35ce3e4474a58c14e17b63",
+      "git_blob": "3618a5e2e6ded43c88c9e554ca937e57ec0760cd"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/ReaderPort.template": {
+      "bytes": 2862,
+      "sha256": "2a86601775c438f69eced768643cb0d106e7f3a830ddb8e271fd53500d00c61b",
+      "git_blob": "1e8913c712bd06f5e883edb94ed998f631f2ab17"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/SOURCE-MANIFEST.json": {
+      "bytes": 1703,
+      "sha256": "d3347b45d9434667ae71e9dce20d05c53693ab035c7ebd2c1cb47fd40851ca98",
+      "git_blob": "7db19325ae05e58d1034fb3660d7fef78486b418"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/entry.py": {
+      "bytes": 7099,
+      "sha256": "09346a4e7c55a8504b6e1cba1857407a7fb642882af9e74b7cf40d1899917f5c",
+      "git_blob": "733d7d57d7b741606cf9a3ad6bbba1480d6889fd"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/generated/OriginalCaptureBody.swift": {
+      "bytes": 15377,
+      "sha256": "a58056bbff66bad797350f2a1c2a4e3782eb3479c4fd375520b1d0258f97a80c",
+      "git_blob": "4c797cdfa8741badb9cf6f2030e98dad65a1f195"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/generated/OriginalRenderModels.swift": {
+      "bytes": 13578,
+      "sha256": "d6bda98af678c7a4b14fcf08602dcc56f38dcc5d7b552aba91f64588e452cb22",
+      "git_blob": "d3e17a103122346b17071beb9f6dd794741c290a"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/generated/OriginalRenderPreparation.swift": {
+      "bytes": 497,
+      "sha256": "8b9a2e80b63f4421f6eff6a259079fc43f7b0ce4ed83afbbc937d4d8b64be888",
+      "git_blob": "082d34e618b43da743b95cce5bc1090be2e4ca74"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/generated/ReaderPort.swift": {
+      "bytes": 4077,
+      "sha256": "5a8325b0b1a0ea248f04a5140c99deaa08d84b18b99beda4b336b2afa2ca2950",
+      "git_blob": "85af79ae904d48e36b0bc5709708ab7fabf3b580"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/mac_guard.py": {
+      "bytes": 7559,
+      "sha256": "3b5dade7002a8b4feb368bb7c81e392a34618353ccdd1a29f50519ce55f47cfe",
+      "git_blob": "98f77fb945af83a83f9e3b4d26995dcf0d2d6b06"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/original/BooksData.swift": {
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+      "git_blob": "18cf80a3bc21acd96f3d3c9053389c37ffd1c7ec"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/original/LibraryBackendModels.swift": {
+      "bytes": 32908,
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+      "git_blob": "3c121c137f133fbeae5ef9548e2ad369a84273ff"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/original/MaktabahBackendAdapter.swift": {
+      "bytes": 16723,
+      "sha256": "daf836211e166d1aa9584eade9a7ff60fe2ef7b3b9a75256b6acf2e9b9f22b5a",
+      "git_blob": "92d69dceb72dc58ff2de64b1af312202bcbd56a3"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/original/OtzariaReadingUnit.swift": {
+      "bytes": 4821,
+      "sha256": "74c910a3ca6592d40cc2cdb0246efec295a8369a8d0c6e44bc5dfe1d4485f07a",
+      "git_blob": "4962daae3a863c36f5e8eb4c774f7193635d3046"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/original/ReaderBackendPagingCoordinator.swift": {
+      "bytes": 4616,
+      "sha256": "bdfd4e1f6786da17afeae806e90810c185048648025c9adb8bf02e1aa040902d",
+      "git_blob": "b3e1ccb2254b3904218354b221affd207b5e5c6d"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/original/ReaderContentLoadCoordinator.swift": {
+      "bytes": 12268,
+      "sha256": "1ce79e9b4fe86a35c1a3d786cffb4b3878097965a6c9e473287bcd3e79700108",
+      "git_blob": "f5a7f93103bfe70d82252bfeabd7c1944e41da12"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/original/ReaderInitialContentRequest.swift": {
+      "bytes": 2841,
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a",
+      "git_blob": "eb1b0339bd78e0d4115a9d211f758db13634c1fb"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/original/ReaderViewModel.swift": {
+      "bytes": 21798,
+      "sha256": "3827ddd2457cfbc768dedc53977f9cc58fb4f042f15138e4deac39cb8baf2e12",
+      "git_blob": "be2c9e8320efd0bc39ac5e16873f15ee25367e3a"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/prepare_inputs.py": {
+      "bytes": 5232,
+      "sha256": "48f8ccf02a30a3928f98a2f0a396f19e2ff7b817313ec57a253d1a0cbcbcaead",
+      "git_blob": "d71e368a3131332c2c31e410da3120bdb457579c"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/capture-acceptance/run_checks.py": {
+      "bytes": 4419,
+      "sha256": "7616c4fdbc8690682eb3b7a32f8ff00f6375007290a648ec657130e723a27740",
+      "git_blob": "4a3450e604b4e23495119e440df48434482892c6"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/acceptance/original/LibraryBackendModelFragments.swift": {
+      "bytes": 3233,
+      "sha256": "bd23750876aaeb099e8c427474fd114c3e5310655d1bed441755dc7439569a9c",
+      "git_blob": "4140063b739634d21101e72fbeb2ec46b6ba1a16"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/acceptance/original/OtzariaReaderSourceAnchor.swift": {
+      "bytes": 12755,
+      "sha256": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703",
+      "git_blob": "0feb8a1c2f8fff6d74982364afb6fdb2db564b9b"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/raw/capture-attempt01-tool.json": {
+      "bytes": 38093,
+      "sha256": "a2b920c8e4ccb0f32d3c8d7930c1624ae622d08e03d86adeb1357009eec1b99e",
+      "git_blob": "45164120b140b36cb21491b16722c54fba5225a9"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/raw/capture-attempt01/ADMISSION.json": {
+      "bytes": 6501,
+      "sha256": "98cfc378c9e8dfa0353956e600b63202242320a97946bf2f7b03b15a8cfb06cd",
+      "git_blob": "11c507156e365da9b99aaae7dfba9c248d829c53"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/raw/capture-attempt01/INDEPENDENT-CLOSURE.json": {
+      "bytes": 686,
+      "sha256": "e8385fe325dd53b546734b4960809df94345a11ab80a0f19354faf06959a7eb9",
+      "git_blob": "5154630ed04690564ca9bd1c9a41637ac8ea7543"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/raw/capture-attempt01/RESULT.json": {
+      "bytes": 19021,
+      "sha256": "e031ad7fcfe437136b326a92d3425b7700e1e4c5688f0b4668319a349a3497fc",
+      "git_blob": "37c2454928c5f418f1081aef5253e51eed79c734"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/raw/capture-attempt01/driver.log": {
+      "bytes": 5099,
+      "sha256": "dd253d40f417519dd90101cc80ba132896d3b84f0126cc4c4fca3fda3f899910",
+      "git_blob": "b207e92bce5750f8aa058fe2777a304fc9d9ebf0"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/raw/capture-attempt01/evidence/compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/raw/capture-attempt01/evidence/result.json": {
+      "bytes": 5541,
+      "sha256": "086cad1324b1c8fb16c44dd45e9e5efd6eb6b157c59858dabb6f3a9adc17aff2",
+      "git_blob": "51563308efcd501b92912e2b84af9a2eb97f7805"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/raw/capture-attempt01/evidence/run.log": {
+      "bytes": 1708,
+      "sha256": "1f9076bebcff8bcc730d478695b05b2a3fb6a6c4a409f666b07fc9c84cfe1cc9",
+      "git_blob": "3ac909106339a44856b915762f04c55c9c4fbd76"
+    },
+    "docs/verification/2026-12-13-ariel-study-capture/RESOURCE-TIMING-ADDENDUM.md": {
+      "bytes": 3311,
+      "sha256": "cec0bf30c7eabcbe74c65e7bb22034e98a444656656a771e6848abddd8800cb6",
+      "git_blob": "c290de92b7d17bd83bc1816e098c326a60372c7e"
+    }
+  },
+  "resource_admission": "OWNER_TIMING_RECONCILIATION_PENDING; no retrospective RESOURCE ADMISSION PASS"
+}

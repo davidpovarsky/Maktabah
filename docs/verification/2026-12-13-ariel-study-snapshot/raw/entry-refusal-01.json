@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_db21910b9e07",
+    "type": "job_result",
+    "source": "script_run@host_a7a5c99a2800101b",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_a7a5c99a2800101b",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1797137724.271873,
+    "started_at": "2026-12-13T04:55:24.326781+00:00",
+    "finished_at": "2026-12-13T04:55:24.521870+00:00",
+    "duration_s": 0.2,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 130,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"event\": \"FRESH_GATE\", \"capacity\": {\"utc\": \"2026-12-13T04:55:24.417564+00:00\", \"pressure\": 1, \"memory_free_percent\": 57, \"available_memory_estimate_bytes\": 9792525434, \"required_memory_bytes\": 9395240960, \"disk_free_bytes\": 52222259200, \"required_disk_bytes\": 19906166784}, \"unknown_compilers\": [{\"pid\": 60395, \"ppid\": 60366, \"pgid\": 60395, \"rss\": 131710976, \"birth\": \"Sun Dec 13 05:54:37 2026\", \"comm\": \"/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild\"}, {\"pid\": 60892, \"ppid\": 60434, \"pgid\": 60892, \"rss\": 232800256, \"birth\": \"Sun Dec 13 05:55:23 2026\", \"comm\": \"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\"}, {\"pid\": 60893, \"ppid\": 60434, \"pgid\": 60893, \"rss\": 236535808, \"birth\": \"Sun Dec 13 05:55:23 2026\", \"comm\": \"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\"}], \"observed_compilers\": [{\"pid\": 60395, \"ppid\": 60366, \"pgid\": 60395, \"rss\": 131710976, \"birth\": \"Sun Dec 13 05:54:37 2026\", \"comm\": \"/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild\"}, {\"pid\": 60892, \"ppid\": 60434, \"pgid\": 60892, \"rss\": 232800256, \"birth\": \"Sun Dec 13 05:55:23 2026\", \"comm\": \"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\"}, {\"pid\": 60893, \"ppid\": 60434, \"pgid\": 60893, \"rss\": 236535808, \"birth\": \"Sun Dec 13 05:55:23 2026\", \"comm\": \"/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend\"}]}\nTraceback (most recent call last):\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_6906a290e10a4e579194c45ebfdf780b/script.py\", line 109, in <module>\n    if __name__==\"__main__\": main()\n  File \"/Users/m1/sentinelx/uploads/.sentinelx_uploads/script_job_6906a290e10a4e579194c45ebfdf780b/script.py\", line 82, in main\n    if unknown:raise RuntimeError(\"unknown compiler requires an actual new owner join\")\nRuntimeError: unknown compiler requires an actual new owner join"
+  }
+}

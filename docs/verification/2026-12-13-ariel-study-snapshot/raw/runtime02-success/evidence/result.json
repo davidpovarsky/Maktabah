@@ -1,0 +1,60 @@
+{
+  "scope": "pure original SourceAnchor and local DTO/selection validation",
+  "result": "COMPONENT_PASS",
+  "original_source": "3b6f6051ee515c215afccb0bf22b55b0ead8a8d3",
+  "input_sha256": {
+    "acceptance/original/LibraryBackendModelFragments.swift": "bd23750876aaeb099e8c427474fd114c3e5310655d1bed441755dc7439569a9c",
+    "acceptance/original/OtzariaReaderSourceAnchor.swift": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703",
+    "Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63",
+    "acceptance/Fixture.swift": "8c86a004e4e5f54ec5f9bb0fdd481834dddd46af75f434b2e50f97fbcc1b34b1",
+    "acceptance/run_checks.py": "8881f11e7f501527848e25ccbe5c40c8341fb0e1bd5c136a806702db38f4402f"
+  },
+  "language_mode": "Swift 5",
+  "commands": [
+    {
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "5",
+        "-parse-as-library",
+        "-j",
+        "1",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-reut-snapshot-0c208217-20261213-attempt02/evidence/module-cache",
+        "/Users/m1/builds/otz-reut-snapshot-0c208217-20261213-attempt02/acceptance/original/LibraryBackendModelFragments.swift",
+        "/Users/m1/builds/otz-reut-snapshot-0c208217-20261213-attempt02/acceptance/original/OtzariaReaderSourceAnchor.swift",
+        "/Users/m1/builds/otz-reut-snapshot-0c208217-20261213-attempt02/Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift",
+        "/Users/m1/builds/otz-reut-snapshot-0c208217-20261213-attempt02/acceptance/Fixture.swift",
+        "-o",
+        "/Users/m1/builds/otz-reut-snapshot-0c208217-20261213-attempt02/evidence/snapshot-fixture",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk"
+      ],
+      "pid": 69185,
+      "exit": 0,
+      "timeout": false,
+      "seconds": 3.945,
+      "log": "/Users/m1/builds/otz-reut-snapshot-0c208217-20261213-attempt02/evidence/compile.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "command": [
+        "/Users/m1/builds/otz-reut-snapshot-0c208217-20261213-attempt02/evidence/snapshot-fixture"
+      ],
+      "pid": 69224,
+      "exit": 0,
+      "timeout": false,
+      "seconds": 1.374,
+      "log": "/Users/m1/builds/otz-reut-snapshot-0c208217-20261213-attempt02/evidence/run.log",
+      "sha256": "f4b56adb51081c894e0749291f14bc14f9b880c88956b34efcbad004bc15b6ea"
+    }
+  ],
+  "app_build": "NOT_RUN",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "testflight": "NOT_RUN",
+  "live_capture": "NOT_IMPLEMENTED",
+  "wire_framing": "PENDING_OWNER_ACK",
+  "started_utc": "2026-12-13T05:23:10.766330+00:00",
+  "completed_utc": "2026-12-13T05:23:16.087008+00:00"
+}

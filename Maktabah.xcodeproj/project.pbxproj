@@ -5398,6 +5398,20 @@
 		9D0E66D134280E048FCB3013 /* OtzariaReaderSourceAnchor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6973DAE441A7FD98FCB582FA /* OtzariaReaderSourceAnchor.swift */; };
 		9B12B08ACA379E06409B4AF7 /* OtzariaReaderSourceAnchor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6973DAE441A7FD98FCB582FA /* OtzariaReaderSourceAnchor.swift */; };
 		F8DCE44DFC178714604FA652 /* OtzariaReaderSourceAnchor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6973DAE441A7FD98FCB582FA /* OtzariaReaderSourceAnchor.swift */; };
+		A13E202612130000000000C8 /* OtzariaReaderStudySnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000064 /* OtzariaReaderStudySnapshot.swift */; };
+		A13E202612130000000000C9 /* OtzariaReaderStudySnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000064 /* OtzariaReaderStudySnapshot.swift */; };
+		A13E202612130000000000CA /* OtzariaReaderStudySnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000064 /* OtzariaReaderStudySnapshot.swift */; };
+		A13E202612130000000000CB /* OtzariaReaderStudySnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000064 /* OtzariaReaderStudySnapshot.swift */; };
+		A13E202612130000000000CC /* OtzariaReaderStudySnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000064 /* OtzariaReaderStudySnapshot.swift */; };
+		A13E202612130000000000CD /* OtzariaReaderStudySnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000064 /* OtzariaReaderStudySnapshot.swift */; };
+		A13E202612130000000000CE /* OtzariaReaderStudySnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000064 /* OtzariaReaderStudySnapshot.swift */; };
+		A13E202612130000000000DC /* OtzariaReaderStudyCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */; };
+		A13E202612130000000000DD /* OtzariaReaderStudyCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */; };
+		A13E202612130000000000DE /* OtzariaReaderStudyCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */; };
+		A13E202612130000000000DF /* OtzariaReaderStudyCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */; };
+		A13E202612130000000000E0 /* OtzariaReaderStudyCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */; };
+		A13E202612130000000000E1 /* OtzariaReaderStudyCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */; };
+		A13E202612130000000000E2 /* OtzariaReaderStudyCapture.swift in Sources */ = {isa = PBXBuildFile; fileRef = A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -7956,6 +7970,8 @@
 			sourceTree = SOURCE_ROOT;
 		};
 		6973DAE441A7FD98FCB582FA /* OtzariaReaderSourceAnchor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaReaderSourceAnchor.swift; path = Source/Otzaria/Reading/OtzariaReaderSourceAnchor.swift; sourceTree = SOURCE_ROOT; };
+		A13E20261213000000000064 /* OtzariaReaderStudySnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaReaderStudySnapshot.swift; path = Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift; sourceTree = SOURCE_ROOT; };
+		A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = OtzariaReaderStudyCapture.swift; path = Source/Otzaria/Reading/OtzariaReaderStudyCapture.swift; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -8418,6 +8434,8 @@
 				0A7A0000000000000000001C /* OtzariaReadingUnitService.swift */,
 				0A7A0000000000000000001F /* OtzariaLineAnchor.swift */,
 				6973DAE441A7FD98FCB582FA /* OtzariaReaderSourceAnchor.swift */,
+				A13E20261213000000000065 /* OtzariaReaderStudyCapture.swift */,
+				A13E20261213000000000064 /* OtzariaReaderStudySnapshot.swift */,
 				0A7A00000000000000000020 /* OtzariaMaktabahBridge+LineAnchors.swift */,
 				0A7A00000000000000000021 /* OtzariaLineSourcesService.swift */,
 				0A7A00000000000000000022 /* ReaderViewModel+OtzariaLineSources.swift */,
@@ -11141,6 +11159,8 @@
 				4B32023D2EDB0F76003B95D1 /* WindowController.swift in Sources */,
 				4B03D9D12F42DB5B004E0FDB /* ReaderState.swift in Sources */,
 				8F8E881C318358DB6857FEB9 /* OtzariaReaderSourceAnchor.swift in Sources */,
+				A13E202612130000000000DC /* OtzariaReaderStudyCapture.swift in Sources */,
+				A13E202612130000000000C8 /* OtzariaReaderStudySnapshot.swift in Sources */,
 				F30C50A0303FA19800627AF8 /* ResultsViewDrag.swift in Sources */,
 				4B5DF93B2EDC43FB0082DE7F /* UserDefaults.swift in Sources */,
 				F3FBF233303F1C6F00A7EB6C /* OptionSearchPopover.swift in Sources */,
@@ -11547,6 +11567,8 @@
 				F3AE62E7304C5C43002569BB /* Reader+Navigation.swift in Sources */,
 				4B7C90C82F83494200454BE1 /* ReaderState.swift in Sources */,
 				7300541688E748543B7498DC /* OtzariaReaderSourceAnchor.swift in Sources */,
+				A13E202612130000000000DD /* OtzariaReaderStudyCapture.swift in Sources */,
+				A13E202612130000000000C9 /* OtzariaReaderStudySnapshot.swift in Sources */,
 				4B7C90C92F83494200454BE1 /* UserDefaults.swift in Sources */,
 				F36E80AF307154FD00AF8179 /* EnhancedUnderlineRenderer.swift in Sources */,
 				F3DE7C7F30680A5E00E0FBBF /* BulkDownloadProgressTracker.swift in Sources */,
@@ -12165,6 +12187,8 @@
 				F34B708C2FC87BFF00BBE904 /* UserFontManager.swift in Sources */,
 				F30577052FA46222005732C6 /* ReaderState.swift in Sources */,
 				D1E001DC25E3560385961670 /* OtzariaReaderSourceAnchor.swift in Sources */,
+				A13E202612130000000000DE /* OtzariaReaderStudyCapture.swift in Sources */,
+				A13E202612130000000000CA /* OtzariaReaderStudySnapshot.swift in Sources */,
 				F30577062FA46222005732C6 /* UserDefaults.swift in Sources */,
 				F3F3FEAF30360EC700507E9A /* DonationManager.swift in Sources */,
 				F374C00C2FDD69A2009D6807 /* SearchComponents.swift in Sources */,
@@ -12553,6 +12577,8 @@
 				F8889269A12FB6ABF50A1270 /* ProcessedArabicContent.swift in Sources */,
 				BAA99A831D776BE0EF10F607 /* ReaderState.swift in Sources */,
 				F8DCE44DFC178714604FA652 /* OtzariaReaderSourceAnchor.swift in Sources */,
+				A13E202612130000000000E2 /* OtzariaReaderStudyCapture.swift in Sources */,
+				A13E202612130000000000CE /* OtzariaReaderStudySnapshot.swift in Sources */,
 				5DE016A79093654392F44CFE /* TOC.swift in Sources */,
 				308E1AE94F8ECAED9AA89B13 /* TOCNode.swift in Sources */,
 				558D54104BDB40344A143680 /* CopyableResult.swift in Sources */,
@@ -12741,6 +12767,8 @@
 				CB7770348573BDD17961864C /* ProcessedArabicContent.swift in Sources */,
 				1E981991C90B1DE3AECB8256 /* ReaderState.swift in Sources */,
 				E14F408DDB36CAF416AB81AA /* OtzariaReaderSourceAnchor.swift in Sources */,
+				A13E202612130000000000DF /* OtzariaReaderStudyCapture.swift in Sources */,
+				A13E202612130000000000CB /* OtzariaReaderStudySnapshot.swift in Sources */,
 				0BEDF5E1E3C4209261EDB3AC /* TOC.swift in Sources */,
 				8AEAE0AEBA4677BB934F1A70 /* TOCNode.swift in Sources */,
 				5486497AB3F6347624B26E03 /* CopyableResult.swift in Sources */,
@@ -12919,6 +12947,8 @@
 				488583B7375761DD1FF0162E /* ProcessedArabicContent.swift in Sources */,
 				EDB212EBC13606106F0D1113 /* ReaderState.swift in Sources */,
 				9B12B08ACA379E06409B4AF7 /* OtzariaReaderSourceAnchor.swift in Sources */,
+				A13E202612130000000000E1 /* OtzariaReaderStudyCapture.swift in Sources */,
+				A13E202612130000000000CD /* OtzariaReaderStudySnapshot.swift in Sources */,
 				9B6DB25BB72E264175538A45 /* TOC.swift in Sources */,
 				0090C70AD89C0C8E6B0C25F1 /* TOCNode.swift in Sources */,
 				B02C3B869A7A92465705CBE1 /* CopyableResult.swift in Sources */,
@@ -13130,6 +13160,8 @@
 				E87032960A0DCFE48ED1EBD0 /* ProcessedArabicContent.swift in Sources */,
 				A45F4B28694BBCB5C8EAB430 /* ReaderState.swift in Sources */,
 				9D0E66D134280E048FCB3013 /* OtzariaReaderSourceAnchor.swift in Sources */,
+				A13E202612130000000000E0 /* OtzariaReaderStudyCapture.swift in Sources */,
+				A13E202612130000000000CC /* OtzariaReaderStudySnapshot.swift in Sources */,
 				E5B1C9E73B8CE30B7A9DDACF /* TOC.swift in Sources */,
 				F2A52D2C26ADDFC59AE7C652 /* TOCNode.swift in Sources */,
 				F3F192C0FCF626D0AC407769 /* iOSAnnotationEditorSheet.swift in Sources */,

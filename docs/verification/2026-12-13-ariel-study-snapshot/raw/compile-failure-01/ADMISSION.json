@@ -1,0 +1,102 @@
+{
+  "agent_id": "agent-990c0444b34b44ecadac47683823483d",
+  "conversation_id": "conv-1e6cdadff974452ebeaf152dab0f0728",
+  "resource_join": {
+    "reference": "https://app.asana.com/0/0/1221440469347633/f",
+    "story_id": "1221443180010345",
+    "coordinator": "agent-e05932c2d32d4525bb21bfab0958aed7",
+    "entry_before_epoch": 1797138480,
+    "forecasts": [
+      {
+        "owner": "P2",
+        "ram_bytes": 268435456,
+        "disk_bytes": 167772160,
+        "source_ref": "https://app.asana.com/0/0/1221440469347633/f (story 1221443179824647)"
+      },
+      {
+        "owner": "Unknown reserve",
+        "ram_bytes": 536870912,
+        "disk_bytes": 8388608,
+        "source_ref": "https://app.asana.com/0/0/1221440469347633/f (story 1221443179824647)"
+      },
+      {
+        "owner": "ordinary",
+        "ram_bytes": 536870912,
+        "disk_bytes": 1073741824,
+        "source_ref": "https://app.asana.com/0/0/1221440469347633/f (story 1221443179824647)"
+      },
+      {
+        "owner": "Maya",
+        "ram_bytes": 1073741824,
+        "disk_bytes": 268435456,
+        "source_ref": "https://app.asana.com/0/0/1221440469347633/f (story 1221443179824647)"
+      },
+      {
+        "owner": "OS",
+        "ram_bytes": 2684354560,
+        "disk_bytes": 7516192768,
+        "source_ref": "https://app.asana.com/0/0/1221440469347633/f (story 1221443179824647)"
+      },
+      {
+        "owner": "old OTZ",
+        "ram_bytes": 0,
+        "disk_bytes": 6442450944,
+        "source_ref": "https://app.asana.com/0/0/1221440469347633/f (story 1221443179824647)"
+      },
+      {
+        "owner": "agent-990c0444b34b44ecadac47683823483d",
+        "ram_bytes": 536870912,
+        "disk_bytes": 134217728,
+        "source_ref": "https://app.asana.com/0/0/1221440469347633/f (story 1221443179824647)"
+      },
+      {
+        "owner": "Cherri_creator_61867",
+        "ram_bytes": 3221225472,
+        "disk_bytes": 2147483648,
+        "source_ref": "native msg-7405bc5d41ce41ef9a39ae96b8712b04; actual04:59:50.114989; owner agent-fe57a108648b4a0da33c01a96a99d7a7"
+      },
+      {
+        "owner": "Pinkha_PDF_private_cache",
+        "ram_bytes": 268435456,
+        "disk_bytes": 1048576,
+        "source_ref": "native msg-382e6a51593a46b8ad4b8fe211dd4e0c; Asana1221443359323218; granted05:02:26"
+      }
+    ],
+    "compiler_roots": [],
+    "compiler_join_note": "Unknown compilers still refuse. Updated current noncompiler Cherri creator3/2 and PDF cache.25/1MiB explicitly budgeted. Main actual6/12 and diagnostic2/4 physically returned, no current grant. P2 retained conservatively; ordinary .5/1; unknown .5/8MiB; Maya1/.25; oldOTZ6disk.",
+    "operator_agent_id": "agent-e05932c2d32d4525bb21bfab0958aed7",
+    "operator_note": "Root dispatch on behalf of actual source/test owner Reut, explicit operator transfer in collaboration at05:04; previous05:03 preparation never dispatched. Actual Cherri creator3/2 and PDF cache.25/1MiB added before this entry. No code or assertions changed."
+  },
+  "entry_utc": "2026-12-13T05:05:53.120428+00:00",
+  "deadline_epoch": 1797138472.477178,
+  "capacity": {
+    "utc": "2026-12-13T05:05:52.486842+00:00",
+    "pressure": 1,
+    "memory_free_percent": 59,
+    "available_memory_estimate_bytes": 10136122818,
+    "required_memory_bytes": 9126805504,
+    "disk_free_bytes": 51820187648,
+    "required_disk_bytes": 17759731712
+  },
+  "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "language_mode": "Swift 5",
+  "input_sha256": {
+    "Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63",
+    "acceptance/Fixture.swift": "89743c7c2a4514b4de49f4977f55bdf95ddf1ffe1042374554accca01270f744",
+    "acceptance/original/LibraryBackendModelFragments.swift": "bd23750876aaeb099e8c427474fd114c3e5310655d1bed441755dc7439569a9c",
+    "acceptance/original/OtzariaReaderSourceAnchor.swift": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703",
+    "acceptance/PINS.json": "e44e880a42c87afab2301988f1e04e7f9a8f737c415abc7c8f3841cc59301153",
+    "acceptance/run_checks.py": "8881f11e7f501527848e25ccbe5c40c8341fb0e1bd5c136a806702db38f4402f",
+    "acceptance/mac_guard.py": "768e1cdf7c90e7ccd84cb479c01441fed65a9a062700132446c9acb89c7eb1d4",
+    "acceptance/entry.py": "b07a8f992747501001eb609162272fa8d9a1ef8a7d9ddd243615449ed7a9a164"
+  },
+  "limits": {
+    "rss_bytes": 536870912,
+    "new_bytes": 134217728,
+    "whole_seconds": 120,
+    "compile_seconds": 45,
+    "run_seconds": 10
+  }
+}

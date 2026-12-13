@@ -1,0 +1,54 @@
+import Foundation
+import Observation
+
+// Controlled app shell only. The three predicates below are extracted without
+// edits from the original ReaderViewModel. The load coordinator is original.
+enum ViewModelState { case idle, loading, loaded }
+struct BookContent {
+    let id: Int
+    let nash: String
+    let backendLocator: TextLocator?
+}
+
+@MainActor @Observable final class ReaderViewModel {
+    var currentBook: BooksData?
+    var currentContentId = 0
+    var contentText = ""
+    var state = ViewModelState.idle
+    var backendSection: LibraryTextSection?
+    var currentDestination: LibraryReaderDestination?
+    var backendRenderModel: LibraryReaderRenderModel?
+    var selectedTextVersion: LibraryTextVersionSelection?
+    var loadedBackendTextVersion: LibraryTextVersionSelection?
+    var loadedBackendContentToken: ReaderContentRequestToken?
+    @ObservationIgnored private var loadedBackendBookContent: BookContent?
+    let contentLoadCoordinator = ReaderContentLoadCoordinator()
+
+// ORIGINAL_PUBLICATION_PREDICATES
+
+    // A declared publication boundary, not a claim to exercise Reader+Content.
+    func fixturePublish(book: BooksData, section: LibraryTextSection,
+                        destination: LibraryReaderDestination?, tokenLocator: TextLocator,
+                        version: LibraryTextVersionSelection? = nil) {
+        currentBook = book
+        let model = LibraryReaderRenderModel(section: section, preferredMode: TextViewState.shared.readerTextMode)
+        currentDestination = destination; backendSection = section; backendRenderModel = model
+        selectedTextVersion = version; loadedBackendTextVersion = version
+        let token = contentLoadCoordinator.beginRequest(backend: tokenLocator.backend,
+            workKey: tokenLocator.workKey, sectionLocator: tokenLocator)
+        loadedBackendContentToken = token
+        guard case .legacyLine(let index) = section.locator.position else { preconditionFailure("fixture locator") }
+        currentContentId = index; contentText = model.text
+        loadedBackendBookContent = BookContent(id: index, nash: model.text, backendLocator: section.locator)
+        state = .loaded
+    }
+
+    func fixtureBeginPendingInitialRequest() throws -> ReaderInitialContentRequest {
+        guard let book = currentBook, let locator = book.backendLocator else { throw FixtureError.invalidSetup }
+        let source = ReaderInitialContentRequest.Source(reader: ObjectIdentifier(self), book: ObjectIdentifier(book),
+            bookID: book.id, bookLocator: locator, input: .initial(nil), backend: locator.backend,
+            backendGeneration: BackendCoordinator.shared.generation, originalDestination: currentDestination)
+        guard let request = contentLoadCoordinator.beginInitialContentRequest(source: source) else { throw FixtureError.invalidSetup }
+        return request
+    }
+}

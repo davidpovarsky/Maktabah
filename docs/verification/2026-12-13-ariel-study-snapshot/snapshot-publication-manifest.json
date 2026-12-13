@@ -1,0 +1,159 @@
+{
+  "scope": "Snapshot36 only; Capture25 intentionally excluded",
+  "product_git_blob": "0c20821759f278944b278460174390c52a5c0fdd",
+  "result": "SOURCE_COMPONENT_PASS_36_OF_36",
+  "app_build": "NOT_RUN",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "testflight": "NOT_RUN",
+  "files": {
+    "Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift": {
+      "bytes": 6440,
+      "sha256": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63"
+    },
+    "README.md": {
+      "bytes": 6552,
+      "sha256": "e1f7110252c91fef26177034d71aa89949fb96fe3941a99c0bd62c6c6e3c1a2d"
+    },
+    "SNAPSHOT-RESULT.md": {
+      "bytes": 5378,
+      "sha256": "25fb47a8831874df752b50033ed3a77f99cd13f07c4dfa7c129b9a73541b8089"
+    },
+    "acceptance/Fixture.swift": {
+      "bytes": 12822,
+      "sha256": "8c86a004e4e5f54ec5f9bb0fdd481834dddd46af75f434b2e50f97fbcc1b34b1"
+    },
+    "acceptance/run_checks.py": {
+      "bytes": 3899,
+      "sha256": "8881f11e7f501527848e25ccbe5c40c8341fb0e1bd5c136a806702db38f4402f"
+    },
+    "acceptance/PINS.json": {
+      "bytes": 916,
+      "sha256": "2ad24519a19b6e92004bbe51beb034ff31159858936ae62facb6ecb5087756a3"
+    },
+    "acceptance/entry.py": {
+      "bytes": 6423,
+      "sha256": "715ed7d339231abbe1dc2af9576fcebe5a0f414e167f355f4197fc85c0b8ede9"
+    },
+    "acceptance/mac_guard.py": {
+      "bytes": 7552,
+      "sha256": "aacf348284637fa1133c5943e6d8182acfe9a818e9bc744625f98246dd0c0471"
+    },
+    "acceptance/original/LibraryBackendModelFragments.swift": {
+      "bytes": 3233,
+      "sha256": "bd23750876aaeb099e8c427474fd114c3e5310655d1bed441755dc7439569a9c"
+    },
+    "acceptance/original/OtzariaReaderSourceAnchor.swift": {
+      "bytes": 12755,
+      "sha256": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703"
+    },
+    "raw/entry-refusal-01.json": {
+      "bytes": 2788,
+      "sha256": "520d6c666cea713d86efabdf0386b93c9e7143db811f793c161478c419424edc"
+    },
+    "raw/entry-refusal-01-closure.json": {
+      "bytes": 480,
+      "sha256": "509a79b7e78681bbe02e6dabfe49b2c09c49556e6d7f316e35bf1bc79a2a7b8d"
+    },
+    "raw/coregraphics-overlay.json": {
+      "bytes": 1634,
+      "sha256": "3918f22d41c1d2455bfe9bff01a7fa5c13ccecf24a3e3192ae100f4897a768a6"
+    },
+    "raw/runtime02-capacity-refusal.json": {
+      "bytes": 154219,
+      "sha256": "e4447b6bbf554dddb2ded50a859589da0005d4a9017369eb8caf852a9e3465db"
+    },
+    "raw/runtime02-capacity-refusal-closure.json": {
+      "bytes": 1404,
+      "sha256": "5eb25449b3bd727f87a23cc3eca6be768733efea6fc6ee154e63918b30679532"
+    },
+    "raw/runtime02-success-tool.json": {
+      "bytes": 174543,
+      "sha256": "8a6a12c2d6997c3521745cd4b82a2d657a55ec55b701b4e76f763588c67be810"
+    },
+    "raw/compile-failure-01/ADMISSION.json": {
+      "bytes": 4797,
+      "sha256": "2cac253a2f4f92a55219c4f36cffa28434a455532ad9f233bccd95e601d2ec0b"
+    },
+    "raw/compile-failure-01/INDEPENDENT-CLOSURE.json": {
+      "bytes": 608,
+      "sha256": "b046c2b68bdc58129ef4e7b5fcf12adc33a2b83fc0f8777dfcf82672e75df74e"
+    },
+    "raw/compile-failure-01/RESULT.json": {
+      "bytes": 7930,
+      "sha256": "20d8530df0785469b32eb38ed9c1a947e79e29a2888f54fc81bd32417ce74cf2"
+    },
+    "raw/compile-failure-01/driver.log": {
+      "bytes": 2670,
+      "sha256": "0865109ce9814197a6e3865caa7fad6b418159449261de4990bf3be0e20d8987"
+    },
+    "raw/compile-failure-01/evidence/compile.log": {
+      "bytes": 6989,
+      "sha256": "4aa691e158332c1c3399056ecf772fbffa535bbcb76966a308a8bbfd8a251373"
+    },
+    "raw/compile-failure-01/evidence/result.json": {
+      "bytes": 2474,
+      "sha256": "b085342169bc3ca152a7dacb94264bd21ebc57898080ca049dc48c8f6655bfd7"
+    },
+    "raw/compile-failure-01/inputs/Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift": {
+      "bytes": 6440,
+      "sha256": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63"
+    },
+    "raw/compile-failure-01/inputs/acceptance/Fixture.swift": {
+      "bytes": 12802,
+      "sha256": "89743c7c2a4514b4de49f4977f55bdf95ddf1ffe1042374554accca01270f744"
+    },
+    "raw/compile-failure-01/inputs/acceptance/PINS.json": {
+      "bytes": 916,
+      "sha256": "e44e880a42c87afab2301988f1e04e7f9a8f737c415abc7c8f3841cc59301153"
+    },
+    "raw/compile-failure-01/inputs/acceptance/entry.py": {
+      "bytes": 6423,
+      "sha256": "b07a8f992747501001eb609162272fa8d9a1ef8a7d9ddd243615449ed7a9a164"
+    },
+    "raw/compile-failure-01/inputs/acceptance/mac_guard.py": {
+      "bytes": 7552,
+      "sha256": "768e1cdf7c90e7ccd84cb479c01441fed65a9a062700132446c9acb89c7eb1d4"
+    },
+    "raw/compile-failure-01/inputs/acceptance/original/LibraryBackendModelFragments.swift": {
+      "bytes": 3233,
+      "sha256": "bd23750876aaeb099e8c427474fd114c3e5310655d1bed441755dc7439569a9c"
+    },
+    "raw/compile-failure-01/inputs/acceptance/original/OtzariaReaderSourceAnchor.swift": {
+      "bytes": 12755,
+      "sha256": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703"
+    },
+    "raw/compile-failure-01/inputs/acceptance/run_checks.py": {
+      "bytes": 3899,
+      "sha256": "8881f11e7f501527848e25ccbe5c40c8341fb0e1bd5c136a806702db38f4402f"
+    },
+    "raw/runtime02-success/ADMISSION.json": {
+      "bytes": 4812,
+      "sha256": "d9c79ce62f6408a64207c33c2c68b1cbd1c4d442afb2994468ee12783f7d84b1"
+    },
+    "raw/runtime02-success/INDEPENDENT-CLOSURE.json": {
+      "bytes": 686,
+      "sha256": "aa4175558253de8f12ef9d1dbb7c7b063f6e7bef1789fd6733b2576288690834"
+    },
+    "raw/runtime02-success/RESULT.json": {
+      "bytes": 10863,
+      "sha256": "0e3cb30913334901822f60826652a725e2571ec6ed0dce6cf2345c858c37354b"
+    },
+    "raw/runtime02-success/driver.log": {
+      "bytes": 2569,
+      "sha256": "d92d776354cc251c10986f38f4f2d3b02b1d9a33f57ecd4cbe830286d1184ccc"
+    },
+    "raw/runtime02-success/evidence/compile.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "raw/runtime02-success/evidence/result.json": {
+      "bytes": 2883,
+      "sha256": "c34254406dff6f90cb0c6c237e132dc7ee09d5c80282a63a6070aeb680fd70c1"
+    },
+    "raw/runtime02-success/evidence/run.log": {
+      "bytes": 1800,
+      "sha256": "f4b56adb51081c894e0749291f14bc14f9b880c88956b34efcbad004bc15b6ea"
+    }
+  }
+}

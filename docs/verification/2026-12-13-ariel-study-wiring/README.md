@@ -1,0 +1,9 @@
+# Study source registration
+
+Both new product files are registered beside OtzariaReaderSourceAnchor in its existing group and all seven existing source phases. Capture retains its iOS/non-extension platform guard; this registration does not claim an app typecheck.
+
+Apple plutil parsed the exact candidate at 2026-12-13T05:39:58.648339Z. The structural checker verified every new build ID resolves to the intended file reference, group, phase and target. Removing only the new file lines restores original PBX blob 7d409fe67f0691a3d2cf835448dbe2054b795dba byte-for-byte. Candidate blob 839f47aa1a072cf2da30be4f5d4e6c1db7138f14, SHA256 d6a5e1e53e56a93860653307115d0b3ca3cca946f6b49e3ad6ff29a74e306ccf.
+
+The first checker expected basename paths, but the original project uses Source/Otzaria/Reading paths with SOURCE_ROOT; its assertion failed after plutil succeeded. The corrected path check passed. A subsequent global uniqueness assertion exposed five preexisting duplicated object IDs. Their repeated definitions are byte-identical and unchanged from the base. The final checker explicitly preserves and reports those preexisting duplicates, requires each new ID to be unique and absent from the base, and proves the entire old project text is unchanged. No build gate was bypassed and no product bytes changed between these checks. The preexisting duplication is an integration-owner observation, not a claim of globally unique project IDs.
+
+Component runtime proofs are in sibling study-snapshot and study-capture directories. Snapshot: 36/36. Capture: 25/25. Capture owner timing reconciliation remains documented separately; no retrospective resource-admission PASS. App BUILD, NATIVE, PHYSICAL and TestFlight: NOT_RUN by Ariel. Native UI hook and release intake remain owned by Maya/Tahel and Eitan/Codex respectively.

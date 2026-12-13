@@ -1,0 +1,103 @@
+{
+  "agent_id": "agent-990c0444b34b44ecadac47683823483d",
+  "conversation_id": "conv-1e6cdadff974452ebeaf152dab0f0728",
+  "resource_join": {
+    "reference": "https://app.asana.com/0/0/1221440469347633/f",
+    "coordinator": "agent-e05932c2d32d4525bb21bfab0958aed7",
+    "entry_before_epoch": 1797139500,
+    "forecasts": [
+      {
+        "owner": "P2",
+        "ram_bytes": 268435456,
+        "disk_bytes": 167772160,
+        "source_ref": "Conservative prior qualifier .25/160MiB pending original root read; no new grant inferred"
+      },
+      {
+        "owner": "Unknown reserve",
+        "ram_bytes": 536870912,
+        "disk_bytes": 8388608,
+        "source_ref": "Two historical unknown .25/4MiB scopes retained"
+      },
+      {
+        "owner": "ordinary",
+        "ram_bytes": 536870912,
+        "disk_bytes": 1073741824,
+        "source_ref": "Existing ordinary .5GiB RAM/1GiB NEW reserve"
+      },
+      {
+        "owner": "Cherri Native2",
+        "ram_bytes": 4294967296,
+        "disk_bytes": 2147483648,
+        "source_ref": "msg-cf5ba41027d54bb88fe56798454a9b1b actual67316/4GiB RAM/2GiB NEW; warm979e original returned"
+      },
+      {
+        "owner": "OS",
+        "ram_bytes": 2684354560,
+        "disk_bytes": 7516192768,
+        "source_ref": "Original shared OS reserve"
+      },
+      {
+        "owner": "old OTZ",
+        "ram_bytes": 0,
+        "disk_bytes": 6442450944,
+        "source_ref": "66505ff9 legacy running record; RAM unspecified, disk6 retained; numeric RAM contribution is known-sum placeholder, not a zero RAM claim; exact owner question forwarded msg8c980",
+        "ram_unknown": true
+      },
+      {
+        "owner": "agent-990c0444b34b44ecadac47683823483d",
+        "ram_bytes": 536870912,
+        "disk_bytes": 134217728,
+        "source_ref": "New root dispatch for original36 component only"
+      }
+    ],
+    "compiler_roots": [],
+    "operator_agent_id": "agent-e05932c2d32d4525bb21bfab0958aed7",
+    "closed_scope_evidence": {
+      "Main_c929": "78d8c582182c2fb492f937b948c3301a5623bbd6c953ef79b1531323f635537a",
+      "Main_d659": "edcb825e5ca1075a08443de9caeb37ab001b11cefd3fd960128d3146a4491eb5",
+      "Main_diagnostic": "9b29e46e9183a80cb88d2d6bef16225a49c819d272ac327ce93ec6989eae36f2",
+      "Cherri_creator": "7f7da63d6585472b6b7bc6077229bec8698021fc978b8f2fb71d370c259b3b25",
+      "Maya": "msg-cf454244e83d40f9873eb339d4543cfa",
+      "PDF": {
+        "result": "fb86214895f25af869601a90d7e229fdda10df3b2a7869de59d3736560aec4ab",
+        "lease": "3e8e803b87c30033d2aac400d97db90763873b62a4983c43819223373b3716e5",
+        "owner_return": "1221443359528378"
+      },
+      "Cherri_warm": "979e56137315b460ce247f6abea798e95fb5dd7e9f69d6ebfc4a1da1c5fd0c11"
+    },
+    "compiler_join_note": "No compiler owner presumed. Unknown compiler refuses before staging; no Main build or Native successor allocated. Original36 cases unchanged; CoreGraphics SDK overlay import added after preserved compile failure.",
+    "story_id": "1221443462067968"
+  },
+  "entry_utc": "2026-12-13T05:23:10.590259+00:00",
+  "deadline_epoch": 1797139509.963609,
+  "capacity": {
+    "utc": "2026-12-13T05:23:09.973116+00:00",
+    "pressure": 1,
+    "memory_free_percent": 58,
+    "available_memory_estimate_bytes": 9964324126,
+    "required_memory_bytes": 8858370048,
+    "disk_free_bytes": 48380903424,
+    "required_disk_bytes": 17490247680
+  },
+  "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0",
+  "language_mode": "Swift 5",
+  "input_sha256": {
+    "Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63",
+    "acceptance/Fixture.swift": "8c86a004e4e5f54ec5f9bb0fdd481834dddd46af75f434b2e50f97fbcc1b34b1",
+    "acceptance/original/LibraryBackendModelFragments.swift": "bd23750876aaeb099e8c427474fd114c3e5310655d1bed441755dc7439569a9c",
+    "acceptance/original/OtzariaReaderSourceAnchor.swift": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703",
+    "acceptance/PINS.json": "2ad24519a19b6e92004bbe51beb034ff31159858936ae62facb6ecb5087756a3",
+    "acceptance/run_checks.py": "8881f11e7f501527848e25ccbe5c40c8341fb0e1bd5c136a806702db38f4402f",
+    "acceptance/mac_guard.py": "aacf348284637fa1133c5943e6d8182acfe9a818e9bc744625f98246dd0c0471",
+    "acceptance/entry.py": "715ed7d339231abbe1dc2af9576fcebe5a0f414e167f355f4197fc85c0b8ede9"
+  },
+  "limits": {
+    "rss_bytes": 536870912,
+    "new_bytes": 134217728,
+    "whole_seconds": 120,
+    "compile_seconds": 45,
+    "run_seconds": 10
+  }
+}

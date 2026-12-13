@@ -1,0 +1,26 @@
+PASS stable original publication returns value without selection
+PASS original renderer transforms markup and preserves UTF8 publication
+PASS no destination reads retained original token locator
+PASS root0 destination survives render-mode token reissue at actual unit
+PASS focused nonzero line belongs to original resolved section
+PASS focus outside fresh section is rejected before anchor capture
+PASS root0 focus without original root read is rejected
+PASS fresh provider result must equal currently published unit
+PASS canonical-equivalent content bytes cannot impersonate rendered text
+PASS canonical-equivalent edition bytes remain different identities
+PASS same-work initial request before loaded-token publication invalidates capture
+PASS capture never claims or finishes an original pending request
+PASS content ABA while source observation suspends is rejected
+PASS same-ID book object ABA while provider suspends is rejected
+PASS render-preference ABA while renderer suspends is rejected
+PASS new same-work original token while anchor capture suspends is rejected
+PASS backend generation changes during final source validation are rejected
+PASS cancellation during original offMain boundary cannot return a handle
+PASS nonobservable book locator is compared after suspension
+PASS changed unit mode cannot reuse the older publication
+PASS source epoch ABA cannot be blessed by equal rendered text
+PASS retained publication handle stays retired after content ABA
+PASS retained handle reuses observation instead of renewing source authority
+PASS concurrent validation refuses contender without stealing owner phase
+PASS backend failure propagates without creating an anchor
+SUMMARY passed=25 failed=0
