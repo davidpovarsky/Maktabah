@@ -2718,8 +2718,29 @@ final class FaithfulReaderUIAcceptanceTests: FaithfulReaderUIBase {
         XCTAssertTrue(!globalHistory.exists || !globalHistory.isHittable,
                       "Restoring the document strip must not reveal the system tab bar")
         let systemToggle = app.buttons["reader-system-tabs-toggle"]
+        let beforeReveal = try viewport()
+        let frameBeforeReveal = text.frame
         tap(systemToggle)
         XCTAssertTrue(globalHistory.waitForExistence(timeout: 15))
+        XCTAssertTrue(globalHistory.isHittable)
+        let afterReveal = try viewport()
+        XCTAssertEqual(afterReveal.object, beforeReveal.object,
+                       "Revealing native tabs must retain the original TextKit instance")
+        XCTAssertEqual(afterReveal.source, beforeReveal.source)
+        XCTAssertEqual(afterReveal.offset, beforeReveal.offset, accuracy: 1)
+        XCTAssertEqual(text.frame.minY, frameBeforeReveal.minY, accuracy: 2)
+        XCTAssertEqual(text.frame.height, frameBeforeReveal.height, accuracy: 2)
+        tap(systemToggle)
+        XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
+            predicate: NSPredicate { _, _ in !globalHistory.exists || !globalHistory.isHittable },
+            object: globalHistory)], timeout: 15), .completed)
+        let afterHide = try viewport()
+        XCTAssertEqual(afterHide.object, beforeReveal.object)
+        XCTAssertEqual(afterHide.source, beforeReveal.source)
+        XCTAssertEqual(afterHide.offset, beforeReveal.offset, accuracy: 1)
+        XCTAssertEqual(text.frame.minY, frameBeforeReveal.minY, accuracy: 2)
+        XCTAssertEqual(text.frame.height, frameBeforeReveal.height, accuracy: 2)
+        tap(systemToggle)
         XCTAssertTrue(globalHistory.isHittable)
 
         text.swipeUp()

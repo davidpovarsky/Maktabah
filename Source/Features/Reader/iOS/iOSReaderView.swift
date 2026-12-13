@@ -317,6 +317,7 @@ private struct _ReaderTextContentView: View {
     var annotationRevision: UInt64 = 0
     @Binding var tappedAnnotationId: Int64?
     @Binding var showingAnnotationActionSheet: Bool
+    @Environment(\.readerSystemTabReveal) private var readerSystemTabReveal
 
     var body: some View {
         @Bindable var viewModel = viewModel
@@ -346,6 +347,11 @@ private struct _ReaderTextContentView: View {
                 showingAnnotationActionSheet = true
             },
             onTapTextCharacterIndex: { index in
+                // Use the original TextKit tap callback as well as the host's
+                // gesture; preserve text selection and all reader actions.
+                if let reveal = readerSystemTabReveal, reveal.wrappedValue {
+                    reveal.wrappedValue = false
+                }
                 viewModel.didTapReaderText(at: index)
             },
             onManualScrollAwayFromSearchResult: {

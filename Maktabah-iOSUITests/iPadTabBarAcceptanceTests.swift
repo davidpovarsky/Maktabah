@@ -14,12 +14,6 @@ final class iPadTabBarAcceptanceTests: MaktabahUITestBase {
     private var history: XCUIElement {
         app.buttons.matching(NSPredicate(format: "label == %@ OR label == %@", "היסטוריה", "History")).firstMatch
     }
-    private var search: XCUIElement {
-        app.buttons.matching(NSPredicate(format: "label == %@ OR label == %@", "חיפוש", "Search")).allElementsBoundByIndex.first {
-            $0.exists && $0.isHittable && $0.frame.intersects(app.windows.firstMatch.frame)
-        } ?? app.buttons.matching(NSPredicate(format: "label == %@ OR label == %@", "חיפוש", "Search")).firstMatch
-    }
-
     private func waitHidden(_ element: XCUIElement, file: StaticString = #file, line: UInt = #line) {
         XCTAssertEqual(XCTWaiter.wait(for: [XCTNSPredicateExpectation(
             predicate: NSPredicate { _, _ in !element.exists || !element.isHittable }, object: element
@@ -49,7 +43,11 @@ final class iPadTabBarAcceptanceTests: MaktabahUITestBase {
         let reader = app.textViews["reader-text"]
         XCTAssertTrue(reader.waitForExistence(timeout: 30))
         guard isPad else {
-            // Original compact-phone behavior is deliberately outside this tablet change.
+            // Preserve the original compact-phone acceptance, unchanged.
+            let tabBar = app.tabBars.firstMatch
+            if tabBar.exists {
+                XCTAssertFalse(tabBar.isHittable, "Tab bar must not be hittable in full-screen reader on iPhone")
+            }
             return
         }
         waitVisible(toggle)
@@ -84,6 +82,10 @@ final class iPadTabBarAcceptanceTests: MaktabahUITestBase {
         reader.swipeDown()
         waitHidden(history) // scroll reversal must never reveal system tabs
 
+        // Manual overscroll may navigate to an adjacent unit. Prove the
+        // round trip preserves the unit actually visible just before leaving.
+        let returnLocator = app.staticTexts["reader-current-locator"].label
+        XCTAssertFalse(returnLocator.isEmpty)
         toggle.tap()
         waitVisible(history)
         history.tap()
@@ -93,7 +95,7 @@ final class iPadTabBarAcceptanceTests: MaktabahUITestBase {
         library.tap()
         XCTAssertTrue(reader.waitForExistence(timeout: 30))
         waitHidden(history)
-        XCTAssertEqual(app.staticTexts["reader-current-locator"].label, locator)
+        XCTAssertEqual(app.staticTexts["reader-current-locator"].label, returnLocator)
         capture("reader-system-tabs-return")
     }
 
