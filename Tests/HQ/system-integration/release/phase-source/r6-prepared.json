@@ -1,83 +1,42 @@
 {
-  "application_source_sha": "bcc8664fc5fce8ced537c6ba7d11e2c87f4a4cef",
+  "application_source_sha": "f56659babb161c76b66cc7107e2b3a0bc6ef5f3b",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-    "Source": "cbe8831ef8aa05d96f067a974213d232963d83c1",
+    "Source": "92ff41cdca1a7aafe7405f14fe1180ee24b558d5",
     "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
   },
   "complete_product_delta_count": 658,
-  "manifest_sha256": "26a9efd569ed056755b543d56bbf4275caecdb225ea012fba3d03d8d523f6266",
+  "manifest_sha256": "40171b2379c933b8d320cc661ae370da20b30b131d00d9b6ef2beb12d7116ecd",
   "native_test_tree": "58d18517f6cbbd9a1fe5d30769dc408f62e5713f",
   "native_ui_executed": 0,
   "phase": "R6",
   "profiles": {
     "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
-      "added_provenance_inputs": [
-        "Scripts/CI/study-original-provider-derivation-20261213-catalog.inputs.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/DERIVATION-ADMISSION.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/DERIVATION-COMMAND.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/DERIVATION-RESULT.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/RECIPE-REVIEW.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-01-CONTEXT.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-01-STDERR.txt",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-01-STDOUT.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-02-CONTEXT.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-02-STDERR.txt",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-02-STDOUT.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-03-CONTEXT.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-03-STDERR.txt",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-03-STDOUT.json"
-      ],
+      "added_provenance_inputs": [],
       "bytes": 76714,
       "execution_input_count": 331,
-      "sha256": "daaed7293d9a2b5fbd24eb16557567b0d226fe2ee63954cce04e951d70d80de7"
+      "sha256": "e3a5c9519e3a45c649920399733e23d3de9788fafe9deecdb75b0531a4f6298f"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
-      "added_provenance_inputs": [
-        "Scripts/CI/study-original-provider-derivation-20261213-catalog.inputs.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/DERIVATION-ADMISSION.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/DERIVATION-COMMAND.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/DERIVATION-RESULT.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/RECIPE-REVIEW.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-01-CONTEXT.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-01-STDERR.txt",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-01-STDOUT.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-02-CONTEXT.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-02-STDERR.txt",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-02-STDOUT.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-03-CONTEXT.json",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-03-STDERR.txt",
-        "docs/hq-integration/20261213-catalog-original-provider-derivation/STAGE-03-STDOUT.json"
-      ],
+      "added_provenance_inputs": [],
       "bytes": 81160,
       "execution_input_count": 353,
-      "sha256": "239201dd5517212d515276352770745c011d4e2952db2080e1666b5fa4e62aad"
+      "sha256": "1f21fac31b610646c233338ba0f92ebc05916ffa3d281a473ba09c8fd694c4e0"
     }
   },
   "review": {
-    "application_source_sha": "bcc8664fc5fce8ced537c6ba7d11e2c87f4a4cef",
+    "application_source_sha": "f56659babb161c76b66cc7107e2b3a0bc6ef5f3b",
     "application_trees": {
       "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
       "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-      "Source": "cbe8831ef8aa05d96f067a974213d232963d83c1",
+      "Source": "92ff41cdca1a7aafe7405f14fe1180ee24b558d5",
       "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
     },
     "build_input_updates": {},
     "native_test_tree": "58d18517f6cbbd9a1fe5d30769dc408f62e5713f",
     "new_components": {
-      "menu_reader_catalog_reuse": "d296e85d9a4f313d2a3b493a6038dbb66137deb8",
-      "reader_catalog_study_source_evidence": "b7dc7ea9637f6ff9a3dfc304ff52dcbc21c0cb93"
+      "otzaria_confirmed_reader_open_budget": "f56659babb161c76b66cc7107e2b3a0bc6ef5f3b"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -131,7 +90,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "14a7424a0ada6e7b990a8c625317d6242e13d8647020ed064a30c9febf4fa4e6",
+    "previous_manifest_sha256": "26a9efd569ed056755b543d56bbf4275caecdb225ea012fba3d03d8d523f6266",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -389,48 +348,28 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Bind the confirmed original reader deadline fix and the independently derived Study proof while retaining the original Xcode project, SDK, and XCTest inputs.",
+    "project_review_scope": "Bind the measured full-catalog Otzaria reader-open timeout correction to the original app with unchanged XCTest, SDK, package and project inputs.",
     "reviewed_native_test_delta": [],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
+          "bytes": 17230,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "f17fc972cdffadd073c75badf5cb1382aadeab6e",
+          "sha256": "36f8653de55d6aad677a5e83036a08dfc10a4ce6d12d5140dfd5a0c370beab37"
+        },
+        "before": {
           "bytes": 16959,
           "kind": "blob",
           "mode": "100644",
           "object": "a24ef3bcd68e59709220398e4ed42bed12c6ecc6",
           "sha256": "5a79813ceead42cec258d3b3963350605871d2367e93294f2cb1e885a7664901"
         },
-        "before": {
-          "bytes": 16510,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "4159730aa0bbcfe9952da906596e3637b736f512",
-          "sha256": "c9abd098f962dfd7ec26d6dd3bc9bb3b0828ebbc6e22276a6b89d0780224514b"
-        },
-        "component": "menu_reader_catalog_reuse",
+        "component": "otzaria_confirmed_reader_open_budget",
         "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
-        "reason": "Reuse the already verified original identity catalog only within the same native reader operation and retain deadlines, current source identity and authorization."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 74000,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "7444ff27afcc839211d72b6571be7b1314a2a049",
-          "sha256": "183e5e8c54be12e019bbd39eaa56d6bc3bf7142691ba4f21c432a3b9d046b4d3"
-        },
-        "before": {
-          "bytes": 71468,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "f6d2ce7116721193e7f29096e0ea30dc6ac7c36a",
-          "sha256": "2e4d238ac73508a80b5bd50b053037649382507ec75ae6393f43defba8688fbb"
-        },
-        "component": "menu_reader_catalog_reuse",
-        "path": "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift",
-        "reason": "Reuse the already verified original identity catalog only within the same native reader operation and retain deadlines, current source identity and authorization."
+        "reason": "Give only Otzaria book and locator opens one 15 second monotonic budget for the full catalog identity preparation and exact native reader routing, preserving deadline enforcement."
       }
     ],
     "reviewed_vendor_source": {
@@ -440,7 +379,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "f839f1542c3055c01711ff6e9ec2e5e6ee131e0daa2e40477b9bfdf5a9e16831",
+  "separate_review_sha256": "f03186f836d191c4f1349c5f933d9c459620390696cf64f720bb95b7f04bb0e6",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }

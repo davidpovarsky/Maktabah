@@ -233,6 +233,7 @@
     "otz_pro03_sqlite_final_handle_close_8d662522": "8d662522dfae04c4ee6d39c844ee74d6593eae6e",
     "otz_pro03_study22_e4982e89": "e4982e89c08ac558dea43d34b2ff733715e50916",
     "otz_pro03_study_index_56213b19": "56213b1928c447652dd55c4fc04dc06c71ae66d0",
+    "otzaria_confirmed_reader_open_budget": "f56659babb161c76b66cc7107e2b3a0bc6ef5f3b",
     "palette_localized_title": "2d8b09a08ba826988626f001317bf985923ca162",
     "pro02_reviewed_reader_label": "8a6813be46d3b1c1ce3be1b09d3ae4728c1443ee",
     "pro02_reviewed_source_wave2": "0cb4df3279140cda95a4b22e4f06c7c502917833",
@@ -363,11 +364,11 @@
     "xcode_code_free_image_and_sdk_module_ownership_20261211": "f5715f8d71e2d5522121c671a6577b81ddb121d7",
     "xctest_unsigned_app_state_diagnostic_20261211": "cdd6e49ecf123a2b3859f928769713aba2b9878f"
   },
-  "application_source_sha": "bcc8664fc5fce8ced537c6ba7d11e2c87f4a4cef",
+  "application_source_sha": "f56659babb161c76b66cc7107e2b3a0bc6ef5f3b",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-    "Source": "cbe8831ef8aa05d96f067a974213d232963d83c1",
+    "Source": "92ff41cdca1a7aafe7405f14fe1180ee24b558d5",
     "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
   },
   "hanlin_source": "284b54803ab9708526cb19afcd5b89f36b72b141",
@@ -382,18 +383,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "a789b2407b1cd9fae736b9cfd62bfe29995a83e0",
+    "application_source_sha": "bcc8664fc5fce8ced537c6ba7d11e2c87f4a4cef",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 648800,
+      "bytes": 650087,
       "kind": "blob",
       "mode": "100644",
-      "object": "9c2cb3a29ef757a23f929a24ddaca1b9a3bc487b",
-      "sha256": "14a7424a0ada6e7b990a8c625317d6242e13d8647020ed064a30c9febf4fa4e6"
+      "object": "72af1a998e53192b7ccb00a9e3d0a9f34aac2667",
+      "sha256": "26a9efd569ed056755b543d56bbf4275caecdb225ea012fba3d03d8d523f6266"
     },
-    "manifest_source": "bcc8664fc5fce8ced537c6ba7d11e2c87f4a4cef",
+    "manifest_source": "f56659babb161c76b66cc7107e2b3a0bc6ef5f3b",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "14a7424a0ada6e7b990a8c625317d6242e13d8647020ed064a30c9febf4fa4e6"
+    "sha256": "26a9efd569ed056755b543d56bbf4275caecdb225ea012fba3d03d8d523f6266"
   },
   "product_delta": [
     {
@@ -3468,14 +3469,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 16959,
+        "bytes": 17230,
         "kind": "blob",
         "mode": "100644",
-        "object": "a24ef3bcd68e59709220398e4ed42bed12c6ecc6",
-        "sha256": "5a79813ceead42cec258d3b3963350605871d2367e93294f2cb1e885a7664901"
+        "object": "f17fc972cdffadd073c75badf5cb1382aadeab6e",
+        "sha256": "36f8653de55d6aad677a5e83036a08dfc10a4ce6d12d5140dfd5a0c370beab37"
       },
       "before": null,
-      "component": "menu_reader_catalog_reuse",
+      "component": "otzaria_confirmed_reader_open_budget",
       "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift"
     },
     {
@@ -7882,6 +7883,13 @@
           "object": "e88cffe612ba294d9b818fbb09fc05d5b86a3991",
           "sha256": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d"
         },
+        "otzaria_confirmed_reader_open_budget": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
         "palette_localized_title": {
           "bytes": 6351,
           "kind": "blob",
@@ -12030,6 +12038,13 @@
           "mode": "100644",
           "object": "c303ba82bb82c5596a2fa923ed77756551fc4203",
           "sha256": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279"
+        },
+        "otzaria_confirmed_reader_open_budget": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
         },
         "palette_localized_title": {
           "bytes": 6741,
