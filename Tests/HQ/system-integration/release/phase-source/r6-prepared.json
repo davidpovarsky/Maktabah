@@ -1,14 +1,14 @@
 {
-  "application_source_sha": "f56659babb161c76b66cc7107e2b3a0bc6ef5f3b",
+  "application_source_sha": "e1f740dc8d4d55b91605134a8f6a8d6889ef3a57",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-    "Source": "92ff41cdca1a7aafe7405f14fe1180ee24b558d5",
+    "Source": "ec1cc4e6b00de60992d6a83658709ba11bde7be3",
     "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
   },
   "complete_product_delta_count": 658,
-  "manifest_sha256": "40171b2379c933b8d320cc661ae370da20b30b131d00d9b6ef2beb12d7116ecd",
-  "native_test_tree": "58d18517f6cbbd9a1fe5d30769dc408f62e5713f",
+  "manifest_sha256": "5d5c9cd9d169583f45df1cb4d205a38dfacfb873ae08ca23fe24eff4f72e3e18",
+  "native_test_tree": "952b136c0b6a754ba799ac49de0fc81cea416558",
   "native_ui_executed": 0,
   "phase": "R6",
   "profiles": {
@@ -16,27 +16,28 @@
       "added_provenance_inputs": [],
       "bytes": 76714,
       "execution_input_count": 331,
-      "sha256": "e3a5c9519e3a45c649920399733e23d3de9788fafe9deecdb75b0531a4f6298f"
+      "sha256": "9687494c73207ab25088554c9638ce988cd3605ae5311c17308f806ee3615319"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
       "bytes": 81160,
       "execution_input_count": 353,
-      "sha256": "1f21fac31b610646c233338ba0f92ebc05916ffa3d281a473ba09c8fd694c4e0"
+      "sha256": "71f7ce7a026408270ef91212eefe9072497efaf48c93807a11577080a5fd50ba"
     }
   },
   "review": {
-    "application_source_sha": "f56659babb161c76b66cc7107e2b3a0bc6ef5f3b",
+    "application_source_sha": "e1f740dc8d4d55b91605134a8f6a8d6889ef3a57",
     "application_trees": {
       "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
       "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-      "Source": "92ff41cdca1a7aafe7405f14fe1180ee24b558d5",
+      "Source": "ec1cc4e6b00de60992d6a83658709ba11bde7be3",
       "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
     },
     "build_input_updates": {},
-    "native_test_tree": "58d18517f6cbbd9a1fe5d30769dc408f62e5713f",
+    "native_test_tree": "952b136c0b6a754ba799ac49de0fc81cea416558",
     "new_components": {
-      "otzaria_confirmed_reader_open_budget": "f56659babb161c76b66cc7107e2b3a0bc6ef5f3b"
+      "native_test_current_window_focus_reuse": "e1f740dc8d4d55b91605134a8f6a8d6889ef3a57",
+      "otzaria_process_library_bootstrap_on_new_window": "c70b957a6eaa47a482e962e2c1e88aca33e986af"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -90,7 +91,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "26a9efd569ed056755b543d56bbf4275caecdb225ea012fba3d03d8d523f6266",
+    "previous_manifest_sha256": "40171b2379c933b8d320cc661ae370da20b30b131d00d9b6ef2beb12d7116ecd",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -348,28 +349,48 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Bind the measured full-catalog Otzaria reader-open timeout correction to the original app with unchanged XCTest, SDK, package and project inputs.",
-    "reviewed_native_test_delta": [],
+    "project_review_scope": "Bind the narrowly scoped window startup and native test focus corrections to the original app and six original test cases. Preserve full release procedure, SDK, package, Xcode project and Study data inputs.",
+    "reviewed_native_test_delta": [
+      {
+        "after": {
+          "bytes": 32591,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "38b820aaab2213ee214a77243599171eebbab6cb",
+          "sha256": "2a8646b48f1c609a53493f661151b48d871db5f75bff5c04d985af1ff709169d"
+        },
+        "before": {
+          "bytes": 32122,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "cf5c08dd036d0e13a9acc7560dc01b66c50d3b83",
+          "sha256": "cd39fa74b84547b4da8ede1e93566e57596f1fe9a99f44b2b440a5b75bc90609"
+        },
+        "component": "native_test_current_window_focus_reuse",
+        "path": "Maktabah-iOSNativeTests/SystemMenuNativeAcceptanceTests.swift",
+        "reason": "Preserve native activation for every real focus change and avoid redundant activation only when the existing exact live native window and responder already pass the same focus requirements, leaving every test case and assertion intact."
+      }
+    ],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 17230,
+          "bytes": 25074,
           "kind": "blob",
           "mode": "100644",
-          "object": "f17fc972cdffadd073c75badf5cb1382aadeab6e",
-          "sha256": "36f8653de55d6aad677a5e83036a08dfc10a4ce6d12d5140dfd5a0c370beab37"
+          "object": "70293b720632e212860b5ba607b36f0e995b4818",
+          "sha256": "942e5dd554735fd2f37f8ef548c0776898238eccd94267ae3199209d51027f4c"
         },
         "before": {
-          "bytes": 16959,
+          "bytes": 21573,
           "kind": "blob",
           "mode": "100644",
-          "object": "a24ef3bcd68e59709220398e4ed42bed12c6ecc6",
-          "sha256": "5a79813ceead42cec258d3b3963350605871d2367e93294f2cb1e885a7664901"
+          "object": "037615eee21ed382bd2990be34b55c1b710a7d42",
+          "sha256": "4b3970fef94f04d6f42e99b1510017191b9f1d11ecf5eba9e33ee8898907a536"
         },
-        "component": "otzaria_confirmed_reader_open_budget",
-        "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
-        "reason": "Give only Otzaria book and locator opens one 15 second monotonic budget for the full catalog identity preparation and exact native reader routing, preserving deadline enforcement."
+        "component": "otzaria_process_library_bootstrap_on_new_window",
+        "path": "Source/UI/iOS/Managers/BootstrapManager.swift",
+        "reason": "Serialize original Otzaria startup and reuse successful native library preparation for additional windows only after proving the same live library identity, retaining all explicit reload and recovery behavior."
       }
     ],
     "reviewed_vendor_source": {
@@ -379,7 +400,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "f03186f836d191c4f1349c5f933d9c459620390696cf64f720bb95b7f04bb0e6",
+  "separate_review_sha256": "8b593e90024b22c6d8e0e675bd005d75776346d3995702c4305f02056ba1fc95",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }

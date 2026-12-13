@@ -176,6 +176,7 @@
     "native_menu_window_responder": "d55d76bced4f58799d718447223fb6d28248d1e6",
     "native_reader_menu_label": "b15fd08ca475d9fbcb1be0f1e465da96496fd9d6",
     "native_share": "82c1bc16e49b76fd1e8cb16b5be9e0d643db8b57",
+    "native_test_current_window_focus_reuse": "e1f740dc8d4d55b91605134a8f6a8d6889ef3a57",
     "navigation_items": "cff0a5fd58333b071b5e19a77d32c470e92accc9",
     "navigation_structures": "b5852451ccbd3bd3ad14c8381e7a99f04d7596e0",
     "normal_editor": "08f50a5646b7669d15f8c53cb13c84ac504a02bd",
@@ -234,6 +235,7 @@
     "otz_pro03_study22_e4982e89": "e4982e89c08ac558dea43d34b2ff733715e50916",
     "otz_pro03_study_index_56213b19": "56213b1928c447652dd55c4fc04dc06c71ae66d0",
     "otzaria_confirmed_reader_open_budget": "f56659babb161c76b66cc7107e2b3a0bc6ef5f3b",
+    "otzaria_process_library_bootstrap_on_new_window": "c70b957a6eaa47a482e962e2c1e88aca33e986af",
     "palette_localized_title": "2d8b09a08ba826988626f001317bf985923ca162",
     "pro02_reviewed_reader_label": "8a6813be46d3b1c1ce3be1b09d3ae4728c1443ee",
     "pro02_reviewed_source_wave2": "0cb4df3279140cda95a4b22e4f06c7c502917833",
@@ -364,11 +366,11 @@
     "xcode_code_free_image_and_sdk_module_ownership_20261211": "f5715f8d71e2d5522121c671a6577b81ddb121d7",
     "xctest_unsigned_app_state_diagnostic_20261211": "cdd6e49ecf123a2b3859f928769713aba2b9878f"
   },
-  "application_source_sha": "f56659babb161c76b66cc7107e2b3a0bc6ef5f3b",
+  "application_source_sha": "e1f740dc8d4d55b91605134a8f6a8d6889ef3a57",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-    "Source": "92ff41cdca1a7aafe7405f14fe1180ee24b558d5",
+    "Source": "ec1cc4e6b00de60992d6a83658709ba11bde7be3",
     "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
   },
   "hanlin_source": "284b54803ab9708526cb19afcd5b89f36b72b141",
@@ -383,18 +385,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "bcc8664fc5fce8ced537c6ba7d11e2c87f4a4cef",
+    "application_source_sha": "f56659babb161c76b66cc7107e2b3a0bc6ef5f3b",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 650087,
+      "bytes": 650768,
       "kind": "blob",
       "mode": "100644",
-      "object": "72af1a998e53192b7ccb00a9e3d0a9f34aac2667",
-      "sha256": "26a9efd569ed056755b543d56bbf4275caecdb225ea012fba3d03d8d523f6266"
+      "object": "a9adcf7a5cad6006fda14ebb9b3499c01a5c82ec",
+      "sha256": "40171b2379c933b8d320cc661ae370da20b30b131d00d9b6ef2beb12d7116ecd"
     },
-    "manifest_source": "f56659babb161c76b66cc7107e2b3a0bc6ef5f3b",
+    "manifest_source": "e1f740dc8d4d55b91605134a8f6a8d6889ef3a57",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "26a9efd569ed056755b543d56bbf4275caecdb225ea012fba3d03d8d523f6266"
+    "sha256": "40171b2379c933b8d320cc661ae370da20b30b131d00d9b6ef2beb12d7116ecd"
   },
   "product_delta": [
     {
@@ -7484,6 +7486,13 @@
           "object": "e88cffe612ba294d9b818fbb09fc05d5b86a3991",
           "sha256": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d"
         },
+        "native_test_current_window_focus_reuse": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
         "navigation_items": {
           "bytes": 6351,
           "kind": "blob",
@@ -7884,6 +7893,13 @@
           "sha256": "6065e6a842016a982aec22cbf8f35600e2493ed2e1df09e379a3294ba6fe345d"
         },
         "otzaria_confirmed_reader_open_budget": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
+        "otzaria_process_library_bootstrap_on_new_window": {
           "bytes": 1580,
           "kind": "blob",
           "mode": "100644",
@@ -11640,6 +11656,13 @@
           "object": "50b61805c18e574fa7d1339a01ee93e7d17cea40",
           "sha256": "de28cf7350e82b3766b6a5404e2f7e9271c48723a124d752e02e244f6de4e674"
         },
+        "native_test_current_window_focus_reuse": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
         "navigation_items": {
           "bytes": 6741,
           "kind": "blob",
@@ -12040,6 +12063,13 @@
           "sha256": "3bb0953ddde8c9b3fae14c65ae05bf53c84b2335dd7a1bf0a4fccf063ddce279"
         },
         "otzaria_confirmed_reader_open_budget": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "otzaria_process_library_bootstrap_on_new_window": {
           "bytes": 9146,
           "kind": "blob",
           "mode": "100644",
@@ -15259,11 +15289,11 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 21573,
+        "bytes": 25074,
         "kind": "blob",
         "mode": "100644",
-        "object": "037615eee21ed382bd2990be34b55c1b710a7d42",
-        "sha256": "4b3970fef94f04d6f42e99b1510017191b9f1d11ecf5eba9e33ee8898907a536"
+        "object": "70293b720632e212860b5ba607b36f0e995b4818",
+        "sha256": "942e5dd554735fd2f37f8ef548c0776898238eccd94267ae3199209d51027f4c"
       },
       "before": {
         "bytes": 21323,
@@ -15272,7 +15302,7 @@
         "object": "d205d7c234fdc2cafd4a6c22f5a6fe21c05ea1a2",
         "sha256": "e6f3ba69a6cb003d58bb40360eb73b591a5a1cdde6193d1df2107c5780cac187"
       },
-      "component": "resume_next_20261206_8e7f12845a38",
+      "component": "otzaria_process_library_bootstrap_on_new_window",
       "path": "Source/UI/iOS/Managers/BootstrapManager.swift"
     },
     {
