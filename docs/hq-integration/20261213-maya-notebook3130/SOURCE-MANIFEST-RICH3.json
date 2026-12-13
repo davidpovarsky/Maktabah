@@ -1,0 +1,3054 @@
+{
+  "schema": 1,
+  "notebookSHA": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+  "providerSHA": null,
+  "harnessSHA": "b8b10bafcfd68a5f8003a26c9d2c1fad9fd8cb96",
+  "files": [
+    {
+      "path": "source/Config/notebookkit-resources.sh",
+      "gitMode": "100755",
+      "gitBlob": "77da01acd4d37eb49bd0f7d1f0564127a38be10e",
+      "bytes": 3566,
+      "sha256": "fa8b698d3df63e2a63b871c5634fcc79e74e87730d6f2ff70e736ff6a7042971"
+    },
+    {
+      "path": "source/Packages/NotebookKit/NativeTests/iOS/EditorSDKUIKitHostIdentityTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "188d74c7d5b63b80cd4ee69eb7ddac43b3e5abfe",
+      "bytes": 22336,
+      "sha256": "c7b6367c0754e15cac018448b20a9873c36968b9dfb9957b4b674f3a8825b79b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/NativeTests/iOS/Historical-UIKit2/INPUTS.json",
+      "gitMode": "100644",
+      "gitBlob": "cd3ec38fbfd35d3149040aa8478f2e241a6a9037",
+      "bytes": 2319,
+      "sha256": "5baeb5fd2ffe05f03933eea438d54a99f7c7c131747ded49904b713f714007d1"
+    },
+    {
+      "path": "source/Packages/NotebookKit/NativeTests/iOS/Historical-UIKit2/README.md",
+      "gitMode": "100644",
+      "gitBlob": "7fd7f61b195df8e99699e896b6832064d51861d1",
+      "bytes": 3596,
+      "sha256": "43dfe8dbf3d02d7cce5557520691e6105046be8d53e219ffa70c38a0022072c2"
+    },
+    {
+      "path": "source/Packages/NotebookKit/NativeTests/iOS/Historical-UIKit2/SOURCE-REVIEW.json",
+      "gitMode": "100644",
+      "gitBlob": "bfc6526c75ed15ccb14baf329f413ed0a0571b3a",
+      "bytes": 3514,
+      "sha256": "b90eeea9dc414649371f4d8ff4df8e6c911adbddda057e8aeba341e029d2a02d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/NativeTests/iOS/INPUTS.json",
+      "gitMode": "100644",
+      "gitBlob": "bf4ed26b5548a9453890a972ec7dfc395a62b168",
+      "bytes": 3341,
+      "sha256": "c087e99dfb4c3c3180b49f893167295a0a816b977c7967c61d6f16cb73ddbffb"
+    },
+    {
+      "path": "source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.swift",
+      "gitMode": "100644",
+      "gitBlob": "b9348721fdd7722cdc404452da43f148dfd8092f",
+      "bytes": 390,
+      "sha256": "efad1f35e7760a8712eb36582f50d3326930c4a56f5dd89631853702cdea83b5"
+    },
+    {
+      "path": "source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/project.pbxproj",
+      "gitMode": "100644",
+      "gitBlob": "4dc4b7d5744cbc3913b376ebec7c5461016cb749",
+      "bytes": 12417,
+      "sha256": "196edabc6957c5da33d6ecf391838e1dde7fd947947a8372cd4de051a566ee2b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "gitMode": "100644",
+      "gitBlob": "6654dd6f0833ac4973586af0843e9b899c9b305f",
+      "bytes": 1203,
+      "sha256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660"
+    },
+    {
+      "path": "source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj/xcshareddata/xcschemes/NotebookEditorSDKNativeHost.xcscheme",
+      "gitMode": "100644",
+      "gitBlob": "974b6534665ffb11f5d40a4b51f66f16b0c4e686",
+      "bytes": 2871,
+      "sha256": "675da2977a2527db7675e73b964089f40e2a51e34b734eae34870321d0ef9cc3"
+    },
+    {
+      "path": "source/Packages/NotebookKit/NativeTests/iOS/README.md",
+      "gitMode": "100644",
+      "gitBlob": "250cd5e00ea28f3f8ec3d8efe6323fc0070dcbe5",
+      "bytes": 2854,
+      "sha256": "a5b0a9f49ce111b84ee901bc62af10e383ce8164680c3d42c5731bf6e683ae4d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/NativeTests/iOS/SOURCE-REVIEW.json",
+      "gitMode": "100644",
+      "gitBlob": "a74897fc2366658194bda0e580007e0c9edaa974",
+      "bytes": 1557,
+      "sha256": "a8ffa8af8b2d46699f033c4e852608ad05c93ec0e8fe1571db3990cfc0edc7e0"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Package.resolved",
+      "gitMode": "100644",
+      "gitBlob": "6654dd6f0833ac4973586af0843e9b899c9b305f",
+      "bytes": 1203,
+      "sha256": "35b29641565c16aaffddf1e853ae6ef3ac79b467fb17123c548b9f8498476660"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Package.swift",
+      "gitMode": "100644",
+      "gitBlob": "c663e6ecdeb953977a0f785400b19a6a674d61e1",
+      "bytes": 2885,
+      "sha256": "89b15635e5c066fb348fcb7ff489329e1aabf9cfd8f0778c94c56acf89c7706b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/PrivacyInfo.xcprivacy",
+      "gitMode": "100644",
+      "gitBlob": "fd2b611d079ae14c5958205fa7d3b85ad6ffec62",
+      "bytes": 1856,
+      "sha256": "a2261559c2817caee802976285c6a3951e239ee2130ebabe237f2ba3591e54cd"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookCapture/AppGroup.swift",
+      "gitMode": "100644",
+      "gitBlob": "5fda3268f31693ce6a31c5f59b4a005e1faf1f64",
+      "bytes": 1029,
+      "sha256": "1bad8dde06dd4df0b7fd82c630483300f1479855bcb8d4b290054b756ab53f80"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookCapture/NewNoteIntent.swift",
+      "gitMode": "100644",
+      "gitBlob": "32357a3cec12f1abc5cd3dddfa9c76d36e1fcae4",
+      "bytes": 2522,
+      "sha256": "bcfab66ea3ebe3347b7713e83c049933e42e0d0a90739a20d24a752d8f52b1f6"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookCapture/NotesSyncActivity.swift",
+      "gitMode": "100644",
+      "gitBlob": "1816e95b6425da621ac8254f4ae4a6badad34f10",
+      "bytes": 8311,
+      "sha256": "ddfbc04aef4f842f6a4aed0fa4c0ac8311d9d2f59ed1072f1a3164c0ac8c18e9"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookCapture/Resources/Localization/en.lproj/Localizable.strings",
+      "gitMode": "100644",
+      "gitBlob": "540d3c6f261222b8ae675df8dd92186aa2600bed",
+      "bytes": 277482,
+      "sha256": "585ab73ec9e63496b88b99b918eb80922681bbfe6152879069533387b67853c9"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookCapture/Resources/Localization/he.lproj/Localizable.strings",
+      "gitMode": "100644",
+      "gitBlob": "524a168912cd7c16b1a6ca928512a887ee46dee0",
+      "bytes": 398054,
+      "sha256": "97bb0c3a22249171253b19c97bf8433a7f38f3a678eca25d72e76e240a15fd70"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookCapture/SharedNotes.swift",
+      "gitMode": "100644",
+      "gitBlob": "1192ae280ff5895679fd917283704939dca6d208",
+      "bytes": 7948,
+      "sha256": "8952b7b237aef18fbf9eb1197f59065f170538572165b7be5c0f5249d6f0e73d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookCapture/WidgetData.swift",
+      "gitMode": "100644",
+      "gitBlob": "b2111d940e6dc30732a956a9e15849e81c8fd991",
+      "bytes": 14159,
+      "sha256": "a305e837d9eaa3ac23b08a414ed0586b3aa34b324a27beba76ceb21631893c89"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookCapture/WidgetIntents.swift",
+      "gitMode": "100644",
+      "gitBlob": "5c0b1baa0a4e33410b8b6eb8bd6357f8971943ca",
+      "bytes": 6829,
+      "sha256": "e25dacf734286585d458a266f2f77f611d96a53784738d7be90f419c269e54a7"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugFolderIcons.swift",
+      "gitMode": "100644",
+      "gitBlob": "03ca092d20593088d0e2a9fa211cc2ae5fe03769",
+      "bytes": 4760,
+      "sha256": "cb7d7e4f2bb0812501c2b60aff8ddef18d3959fe3febe2728e87b052490618f0"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugMenus.swift",
+      "gitMode": "100644",
+      "gitBlob": "923b4387fa0623850dc5b720b2dd19ce0471de2e",
+      "bytes": 8230,
+      "sha256": "0e54ff44762bc4e81d8faa86037505bd35c96329da6ac47e2a649437bf302ee5"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugNotesSyncFixture.swift",
+      "gitMode": "100644",
+      "gitBlob": "f8680337704b170ffcd7e79022139957a9220a5f",
+      "bytes": 5252,
+      "sha256": "fa4f1e3649f29f83dcb29d4cf47e15189115b45632496d24d2d9005b7e8d4ade"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugReminders.swift",
+      "gitMode": "100644",
+      "gitBlob": "25aec188eadcc19edd6a2b7c2f3b282f9778d663",
+      "bytes": 9902,
+      "sha256": "46de3fbed9847afc338719e80fc6b553912825e530c5de975c031d35dd4ca6c5"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote+Dragging.swift",
+      "gitMode": "100644",
+      "gitBlob": "e530f603610646032b3457bc297e26a9cd253854",
+      "bytes": 7413,
+      "sha256": "f6f9c3644ed3577a37ab6f75b79a6906553b850e73a78e8d8de60afb6a1fdaa4"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote+Drawing.swift",
+      "gitMode": "100644",
+      "gitBlob": "3d35ba006b6b8720b8c1394dff25dd4f6592c95b",
+      "bytes": 5784,
+      "sha256": "0a73572073a07319746d18efe1bb496592dade3bfef6509dcacb18f97c625322"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote+Scribble.swift",
+      "gitMode": "100644",
+      "gitBlob": "5766a224eca3bbdd4c93036adf98f67bcf477a7a",
+      "bytes": 4976,
+      "sha256": "2ebe10ed65ce015021aa73b211d2061a2c32d9c66d7c4177293ccd7e4a307443"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote+UIKit.swift",
+      "gitMode": "100644",
+      "gitBlob": "fc15dd3ca6bbd97bcdaa783838ed8cd2d41df62e",
+      "bytes": 67667,
+      "sha256": "960a43e1fc76a9d1a03d37792e2d0452a70a05b08d8c7a4960fd7ee8d17bb45d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugRemote.swift",
+      "gitMode": "100644",
+      "gitBlob": "6706cbea38d5a5522378bf4de436e3cc1facf12b",
+      "bytes": 108359,
+      "sha256": "f5ce23ee419b95e92cc60e68a2c5ff7f9039cc279c1f33015dd79744144558bd"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugTodos.swift",
+      "gitMode": "100644",
+      "gitBlob": "bd6d6f7438a88d8d63f494d2fca95e92180858a6",
+      "bytes": 17961,
+      "sha256": "4ede9de6a591d4e391914c73da583e266690a8b47ddbb28bd63aa2fd54fb22e7"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Debug/DebugVersions.swift",
+      "gitMode": "100644",
+      "gitBlob": "7e0a6e0eabbb19f0e1e2e5430897729118271604",
+      "bytes": 3375,
+      "sha256": "193320afce0ea0b647d06911c654b767d77c45931774e0bdf0a5320d9f20467a"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Drawing/DrawingFile.swift",
+      "gitMode": "100644",
+      "gitBlob": "d5f4c72332a4e443a10a544526ed2ccf649b814b",
+      "bytes": 7887,
+      "sha256": "6ca3882afaefb81d796083ff99c16d0837995a4c0fdd3ab7489497ecff77acea"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Drawing/DrawingStore.swift",
+      "gitMode": "100644",
+      "gitBlob": "177e5cacd428c7b37bc58e651071a4d46f326d56",
+      "bytes": 7883,
+      "sha256": "4bbe6834b5ab7fe78845ff19428240f02aa38c2440184225f98612ccb42162d1"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/DrawingCanvas+AppKit.swift",
+      "gitMode": "100644",
+      "gitBlob": "fd6c3aeca4ec27f45f1771d8630e22e87aafb32d",
+      "bytes": 19803,
+      "sha256": "e4d4742f149d5a18064985395003f1140c179bf1f28d0c5bf491348c36393058"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/DrawingCanvas+UIKit.swift",
+      "gitMode": "100644",
+      "gitBlob": "1b26826e69e01305ba87dd34674e0719020377ed",
+      "bytes": 15522,
+      "sha256": "bb217b3e4a6c62abd334ce69113fafb1d3d0d31dea7381717be53773846f0729"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+AppKit.swift",
+      "gitMode": "100644",
+      "gitBlob": "0961b86b0185c60b43ab84b3c5bced6251e04778",
+      "bytes": 18482,
+      "sha256": "be2819c30f5899ca26b02499b5c05f8610f6f3b2db5d1a8b657bdf5d9e11271a"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+CodeCopy.swift",
+      "gitMode": "100644",
+      "gitBlob": "451def4d6e4527c1b2f9802fc812932dfe5b9178",
+      "bytes": 5777,
+      "sha256": "a798b2d702da163941b1d8de4af8fdc933055d354093676366d41e0335619d89"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Dragging.swift",
+      "gitMode": "100644",
+      "gitBlob": "abcc0ad2c4357208bbefd5e6c4924502ebc27534",
+      "bytes": 20262,
+      "sha256": "e8062674d1432ecb25fde522a03194fd5aca28a4d62882e678c08450ccc52e05"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Drawing.swift",
+      "gitMode": "100644",
+      "gitBlob": "4f4d67b08c1afa06b3a6d9e8414c82ef25b937db",
+      "bytes": 25774,
+      "sha256": "3259d56946d2573638421357d3c85a1eb55f80b2148fdec4e17c56f34b47f2e3"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Editing.swift",
+      "gitMode": "100644",
+      "gitBlob": "0fb53ce4d0b07698dd799061f1d2db13148c6dae",
+      "bytes": 68243,
+      "sha256": "d6fa5fb5ad3312a92baff85cc3dbe32ecd5d1a30450bfe8a71c9a62c78e0222c"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+EmbeddedContent.swift",
+      "gitMode": "100644",
+      "gitBlob": "ca7dedea314927f744d7c90869462ef6ba3d43d7",
+      "bytes": 45844,
+      "sha256": "4de4347797b9809373acf5bf03659d89307a369c015c7eb14f4e90054ddd870d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Find.swift",
+      "gitMode": "100644",
+      "gitBlob": "2112dab585f133819990250711bfdc93aab3e44d",
+      "bytes": 4617,
+      "sha256": "6745b3f041026d371681f2aa72593a8140b29140f7aea208a7cea36c6b1ebe3c"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Links.swift",
+      "gitMode": "100644",
+      "gitBlob": "8ed9a191d4ee11c2dae9e458c6fffa96a22eadbe",
+      "bytes": 10816,
+      "sha256": "840809672e1a6b427421d878381e461c6fd50038cf7ea38a3c21b47ea5a42de5"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Mouse.swift",
+      "gitMode": "100644",
+      "gitBlob": "8162d78113832a51004da66c2da64d0c63378991",
+      "bytes": 22174,
+      "sha256": "4634802ef77872b0ce0b8a6cf0b92f86e118fdd04152d7078f5de3a333e88626"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+NativeUndo.swift",
+      "gitMode": "100644",
+      "gitBlob": "6065da1db53f6baaa8547e47c30f9bf7869cdac4",
+      "bytes": 5909,
+      "sha256": "dbae61109a04d4a34c66840f7b7381e2e20b0adda8619d15fb706402951eeb8b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Outline.swift",
+      "gitMode": "100644",
+      "gitBlob": "671f624e884ed84c17a253748a8439d79adcb1f9",
+      "bytes": 7414,
+      "sha256": "0462497fee1001a1bd4db1864f6d4efcedaee7373cbfc55187e3c9dd7ba30a67"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Pasteboard.swift",
+      "gitMode": "100644",
+      "gitBlob": "c64c251b63a71a723aaad8a4cea919be70bf1482",
+      "bytes": 27920,
+      "sha256": "08fb3ee26cfd121aa2ec61a2b11bb293667213197183fff04c179a3cc1054df0"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Pictures+UIKit.swift",
+      "gitMode": "100644",
+      "gitBlob": "d6f038085f0adfa380ff56972cf881aec7c61ffc",
+      "bytes": 8825,
+      "sha256": "8c8c36aedfba89d6e29593d6bca173ef7c5a16e67d3ae6c156184bd319a9e0a1"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Reading.swift",
+      "gitMode": "100644",
+      "gitBlob": "8c73f8c5d7b7a4a33ce2f8aa0ffbd6ebe3e930ae",
+      "bytes": 25929,
+      "sha256": "9d23282702c6ec022ddf173a9e68bd305086d158f445c814fe93cbc3442acc3d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Selection.swift",
+      "gitMode": "100644",
+      "gitBlob": "8cb2335dee6495ab4557f69ffb7abbc09c24facf",
+      "bytes": 7881,
+      "sha256": "a34350c07728cfcc3df73226e447b219ad714602737975b2b0f187f0b030f806"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+ShownText.swift",
+      "gitMode": "100644",
+      "gitBlob": "427eb9a0083ab79c7d29eb1bca66aed56077637d",
+      "bytes": 5857,
+      "sha256": "1665a90f73ca9a50418ed23c08b44bb536f7201a9c8071992b49c4d1946a64cd"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Tables.swift",
+      "gitMode": "100644",
+      "gitBlob": "7fc8bbfeec92058b8a4806d4c0e9823cfdcd4615",
+      "bytes": 54301,
+      "sha256": "9ef5ff1c5a3ef3e3d3d11941b051bf0684d35d05940d4cc5d2dc85fcae4528d5"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Todos.swift",
+      "gitMode": "100644",
+      "gitBlob": "aeb7266b140c3975e75f69caf42ddf2a6186e9b1",
+      "bytes": 11129,
+      "sha256": "08bac3c15b1013f1434a844f494f2ae7c73a421631fdae0466f40ff4778d35f2"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+Typing.swift",
+      "gitMode": "100644",
+      "gitBlob": "d48b4e76163167c7f87c33c48b6d1e9ec9a3f725",
+      "bytes": 7121,
+      "sha256": "0310ab0ea226a536e54395107c23656ace90f8745e1af9c293927b0a85783ba9"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController+UIKit.swift",
+      "gitMode": "100644",
+      "gitBlob": "0476de11797678460d7ff5207e4e16e09a2014b9",
+      "bytes": 46440,
+      "sha256": "f10875065743c2d231bbc0c838b38115506818bbc0c0c092aba4b644d8499e56"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorController.swift",
+      "gitMode": "100644",
+      "gitBlob": "fc2d15bdd9aa3426926fdb429954177dc4ee839c",
+      "bytes": 72581,
+      "sha256": "e95412423903a70fa4c9b222cfebfc9faec83e2f0a7c3f053ebead962a9f446d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorObject.swift",
+      "gitMode": "100644",
+      "gitBlob": "a241c7319b2e8012e1163604e64fac8aef3f150a",
+      "bytes": 13016,
+      "sha256": "788b18c5ed4ff78081a7bc86a1de674128ba0ffc882cab6b89e4859d2ecc9df8"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorStyle.swift",
+      "gitMode": "100644",
+      "gitBlob": "9ab5c2e370c39b3cd1b68fc404133fc812f61f59",
+      "bytes": 11112,
+      "sha256": "d9da6388d7e9aa58ccccf4b97f0e4468e44b90b7afc8c62320ab16d39825cf15"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/EditorUndo+UIKit.swift",
+      "gitMode": "100644",
+      "gitBlob": "dd664293293691a196669379cd889511139457d6",
+      "bytes": 9874,
+      "sha256": "21aadaf42fe9e4272ba502c597c212ceb9f3755646a4301846065ff7373e3d74"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/FormatCommand.swift",
+      "gitMode": "100644",
+      "gitBlob": "8361f6d2784e9c8a3e6d76784a0968fdb0a4ff07",
+      "bytes": 8028,
+      "sha256": "14b41970d05d521b7814384ecfc53f4c3cadb691ebfb88c082ccd8c1d591f8d3"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/FormatPanel.swift",
+      "gitMode": "100644",
+      "gitBlob": "0d152d67bd82da96a419b775f2365adb2795c154",
+      "bytes": 9781,
+      "sha256": "d6e48a729c9e0d557c79966785e1e66d93e57bc4cd641eea084bfe89a1613f6b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/HardwareKeyboard+UIKit.swift",
+      "gitMode": "100644",
+      "gitBlob": "ac755fc2011f58aa8e8731173c4b3321c87d8658",
+      "bytes": 2609,
+      "sha256": "95113e8cf5fbc40ac16188115ba25279c437a5cb1f65d0954b34fda6652b92a4"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/HardwareKeyboard.swift",
+      "gitMode": "100644",
+      "gitBlob": "b32515941bb58638965df295399b8907823b0e17",
+      "bytes": 1210,
+      "sha256": "91ad0e4cc28d8ddb85e84dba307952d2c2f469aacf1e74f26ff8e0f93a76a040"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/LinkSuggestionPanel+UIKit.swift",
+      "gitMode": "100644",
+      "gitBlob": "1f8c9e211bd3f3d417ffba272f0f4d66e5ac54b6",
+      "bytes": 5241,
+      "sha256": "07618fc2c6ed893029521c7e3898f3b95f73b54bab2158b5577a92632ea400b7"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/LinkSuggestionPanel.swift",
+      "gitMode": "100644",
+      "gitBlob": "ed2e6f4d2bea1a40373fdc81cedee92b94ceb901",
+      "bytes": 9930,
+      "sha256": "f38d113a17dcbfa4897e95d5376e2111d1e60142baabe95f2ef53c9d1ea918fb"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownEditing.swift",
+      "gitMode": "100644",
+      "gitBlob": "a369674ff21375684ad90d1ef37c036e1882dd96",
+      "bytes": 55618,
+      "sha256": "a64899d0a235c5b3ed3dc90c015b9e250551c76ee028c0cec6b31a8cd8f88b3b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownRevealAnimator.swift",
+      "gitMode": "100644",
+      "gitBlob": "5912dcfe47a7f260f300c83e6a2638e821466925",
+      "bytes": 7746,
+      "sha256": "fe34f51fe6593e735f43b3ffef4197bc9f413057404f95b303a4560a4431dda6"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownStyleAnimator.swift",
+      "gitMode": "100644",
+      "gitBlob": "f712eb41815d995cce56a402f7fd029ac21d9de5",
+      "bytes": 14488,
+      "sha256": "469cb339a87347db12ca1d45c920fbb66d3da96c6635bb2ccd4774bfff1a1452"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownStyler.swift",
+      "gitMode": "100644",
+      "gitBlob": "5fe2bcb349ee1f022e423097677b33b375882b55",
+      "bytes": 57619,
+      "sha256": "958b3644c8a23cb4cb57bbcfc393e6c46a369bf768283fa3f89cdd91fc24ee06"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownSyntax.swift",
+      "gitMode": "100644",
+      "gitBlob": "42531391b9a8227c62f84390f60766fb62c84155",
+      "bytes": 13763,
+      "sha256": "bb114cbbb0cae5fc9801958b9ea4b3c4c171ada8a1ae2b4905a95e1b2818f988"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView+UIKit.swift",
+      "gitMode": "100644",
+      "gitBlob": "00a2a1a42370518b81fa6755f646c8e98dec5231",
+      "bytes": 30146,
+      "sha256": "8980d1338b169e92467ce52b9b9fe23abb8ba1b82abff2e20e0c31539ca09eda"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/MarkdownTextView.swift",
+      "gitMode": "100644",
+      "gitBlob": "7fe96144aa56ebc8f1b83516bc346193f6f69031",
+      "bytes": 22313,
+      "sha256": "f81a0eacba7f8f1d227378f88f5269c3053690cb25e62c5997920c6072cd8e88"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/NoteAccessibility+UIKit.swift",
+      "gitMode": "100644",
+      "gitBlob": "4d6b26f0dc2cca916ad3fba2785001c097516f73",
+      "bytes": 17973,
+      "sha256": "8fae6994c992efe6810af60c918df9299b1105f8515c07512ac4813be82e655d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/NoteExporter+UIKit.swift",
+      "gitMode": "100644",
+      "gitBlob": "c29427096e15cc2fd644eb1cfb5c1050efd3b551",
+      "bytes": 10815,
+      "sha256": "2dd60554e35bbf39a3afba60934c07b803c6da5639e0f6b81df48d45ca3868ca"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/NoteExporter.swift",
+      "gitMode": "100644",
+      "gitBlob": "54beaa1e2a5c933d53bcce51b6a448ad51518302",
+      "bytes": 9288,
+      "sha256": "29f6f774aaae9de4462a707bf04e491ded7aba8222235a9ae6ef8a276650eb7a"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/NoteTextDirection.swift",
+      "gitMode": "100644",
+      "gitBlob": "8cb8d3f09829413a9548609dbfd4f5632b88a4b6",
+      "bytes": 3445,
+      "sha256": "910ad79041d54686b479084dd50202b7809ae4828ee365e6ca6037af52336911"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookEmbeddedContent+Duplicate.swift",
+      "gitMode": "100644",
+      "gitBlob": "7782b4e0cefd20497a1370c9f58991fc3a7cee44",
+      "bytes": 3480,
+      "sha256": "438ce6baa8e3ba2fa57bfd174fbde5ecfe9b1f97cf9b6129825acfc9bd9a85b6"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookEmbeddedContent.swift",
+      "gitMode": "100644",
+      "gitBlob": "dcdc009dffc49d302ed3ed8bdbeb9949710a4ed7",
+      "bytes": 19923,
+      "sha256": "866a45b40d8ee1c121a40d243bf176bf639d0b3c4264b1f97e201b10f4c888c0"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/NotebookLayoutManager.swift",
+      "gitMode": "100644",
+      "gitBlob": "0ba81ae2e4180ba7ee8723a1b6e0346f5df1c9d8",
+      "bytes": 66745,
+      "sha256": "001498d7a3f7c5cf7b7a091450e32daeb380917516634e1aa2cfaaeaa6992253"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/PencilWriting+UIKit.swift",
+      "gitMode": "100644",
+      "gitBlob": "b4494b41b9fd3a1037152aaad5f81e61e69b8063",
+      "bytes": 11112,
+      "sha256": "54354f240ea7e22da377e96d24abe435d3761c8281be39fbedf56f12f7ddc172"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/RichStyleRenderer.swift",
+      "gitMode": "100644",
+      "gitBlob": "ecdfc1a7896918af4db6c80abca550cfb6190428",
+      "bytes": 5736,
+      "sha256": "4188c1c2f70a470c5fa39913e6a7dd7e74c94360fcd1ad45f53238adf8a0b331"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Editor/WritingBar.swift",
+      "gitMode": "100644",
+      "gitBlob": "245a621f9975a93e1a463f948a9267ca77799d4b",
+      "bytes": 24332,
+      "sha256": "19d2cfe6a34eb54501fd76c128a17782c314aef312481805f8c08189c3dde3fb"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/EditorController+Embedding.swift",
+      "gitMode": "100644",
+      "gitBlob": "e8f05677c31c8579bc2e5eec95fb41ee0a92d5bb",
+      "bytes": 675,
+      "sha256": "e033afc1ca3e0a24a88d8abfa2a7babb62cbaf5e3b2219c81236724d5c8e5619"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorCheckpoint.swift",
+      "gitMode": "100644",
+      "gitBlob": "8ed9a59078e0ac5699e94ddd03d467026d5099d3",
+      "bytes": 1988,
+      "sha256": "c206f0a9b470a78b4d214ae5b4cb0e79f22661206750f4b878cef23d44f36ae5"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraft.swift",
+      "gitMode": "100644",
+      "gitBlob": "f9b7423f06f2ee04e0b93e1beb61445f8ee66dab",
+      "bytes": 4404,
+      "sha256": "a8312624d130d0509305e845db9a45e199c7b32645ba2fbc65bd23e5ddc3b466"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorDraftExport.swift",
+      "gitMode": "100644",
+      "gitBlob": "83dcf0e0da8614eefeee224e48fa1c336a56be09",
+      "bytes": 9036,
+      "sha256": "fe85695faa70c597113df2bb5852ca1e0f5c892d238c3373f9efc9ef09478ade"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorSession.swift",
+      "gitMode": "100644",
+      "gitBlob": "0befd8915891038cccfbf4996b8840d5e68a4c90",
+      "bytes": 68635,
+      "sha256": "81c383d8e00f03c98ab15711e42da178cfd3f824fa1aa383f44d8f7645244419"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorStorage.swift",
+      "gitMode": "100644",
+      "gitBlob": "272fc9343a5f9ebf666817737d14bcb805977f4c",
+      "bytes": 5515,
+      "sha256": "83b2d84562d994fb68ab50974753475b380fd9bac58a10048f300f4f3c897453"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookEditorView.swift",
+      "gitMode": "100644",
+      "gitBlob": "85ad069dfb420cdc5ca9d1b9ed16307bd3ed2b0c",
+      "bytes": 7244,
+      "sha256": "867ece2cb2b708fda47ef8aeac848c886c4760b5da61f99042fb1d2985bb2351"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/EditorSDK/NotebookWorkspaceEditBinding.swift",
+      "gitMode": "100644",
+      "gitBlob": "7ec48e00af43a74c64d7b712419de30eeb8f6d99",
+      "bytes": 6335,
+      "sha256": "99c887f8e87a0a947f8cb49c10bf01a7a3d62a25e2f619381a222c61d236c64c"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesImport.swift",
+      "gitMode": "100644",
+      "gitBlob": "871d3b6036420c0fc09394cd7682769ce546b925",
+      "bytes": 39545,
+      "sha256": "f8c119fcc050e63254b46d06c7985767cc1870b471fbcd06b4611ad23c9c1e47"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncEngine.swift",
+      "gitMode": "100644",
+      "gitBlob": "1738b6040163dd7b732cbe306f5f9b912dbea856",
+      "bytes": 17579,
+      "sha256": "e620540a3a8eaab7ced1798cc89bb11d4eef5add6891f2a984d94e192f4b60c9"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncIntent.swift",
+      "gitMode": "100644",
+      "gitBlob": "1850c5c3e1f2521bbe2059bb62237d4804dfb9a2",
+      "bytes": 6695,
+      "sha256": "ade29e27d6b2c1de2a4c40893a01d1accecb1af48bd3e802045f06405b723bd5"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/AppleNotesSyncService.swift",
+      "gitMode": "100644",
+      "gitBlob": "6db3e86a0c18d4a941001ed61ec14a4335ff8774",
+      "bytes": 43981,
+      "sha256": "501d4667d2c0b23e58d67ad808ea350edb0f9761f52c19cbc6f79c2820ac68f6"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/ContextNotePreviewPolicy.swift",
+      "gitMode": "100644",
+      "gitBlob": "cb6d50b8e4ad5eb8c03bb4ed5108fbff7530170f",
+      "bytes": 2780,
+      "sha256": "cbcb9a6128f9a92527f90454eb157846f54ad209f2177cda3d8bce57079c3c39"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/DemoHandwriting.swift",
+      "gitMode": "100644",
+      "gitBlob": "17136a7cb70a6d0baf785207630a8e9a9e89302c",
+      "bytes": 24197,
+      "sha256": "0dfed4e605a0d3102e9073b99cea75e7571a8b73e8599908a1fcac9dd183cfd8"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/DemoLibrary.swift",
+      "gitMode": "100644",
+      "gitBlob": "d798a2a922b2a2136a57e0465fb3fc1e650e0d8d",
+      "bytes": 39289,
+      "sha256": "941c0447051300ae94593cdbd1f8418a13bc99b051ef9c2c04c9b1e81885b709"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/Diff3.swift",
+      "gitMode": "100644",
+      "gitBlob": "4ad43f9cdedfb83f7e290ccff3aa771664f6a3f5",
+      "bytes": 4461,
+      "sha256": "20010de3c9b0ecadb77b76a4e18f412ac510568438b3d59333afeae8aa6a9b4f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/FileNode.swift",
+      "gitMode": "100644",
+      "gitBlob": "da90f7492c2454fcf35be7382d693f253a1d7e0c",
+      "bytes": 19763,
+      "sha256": "4f57c3020551ac98007b33cb726b18c2e35c6c996599d615618b5864845d7d1f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/FileOperations.swift",
+      "gitMode": "100644",
+      "gitBlob": "a265e1d9aca9d675ccdc54017271eef4abbfd484",
+      "bytes": 34764,
+      "sha256": "08f70e2e9a6b3ca9fe5a23568ed2052cedf4ec7c7e93a3fcb4db2bc6e8c8a1de"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/FileOrder.swift",
+      "gitMode": "100644",
+      "gitBlob": "feabcdcf7c974a61ce014ca45a87a3dff52d2675",
+      "bytes": 1800,
+      "sha256": "662b2e3d70b4661635a57edf208833a51b5e30906622db81bce8143e941d1c04"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/FileSnapshot.swift",
+      "gitMode": "100644",
+      "gitBlob": "0b1c475927166029034a52347c45059943f859e3",
+      "bytes": 2620,
+      "sha256": "04715fe3c9f626939ad6926df2e2b5e5ed0778a42e416bf18a90e465c2a3942c"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/FileWatcher.swift",
+      "gitMode": "100644",
+      "gitBlob": "f7e3f4ffbca6a6c3b9d5b77e092d17181fc0359d",
+      "bytes": 5484,
+      "sha256": "05fed4ae21377062becce6e5c0faf5b7aff8148cb3c29f692e4a81d36535c934"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/FolderAccess.swift",
+      "gitMode": "100644",
+      "gitBlob": "91c7d03296afd660c1e039a4a160cf88e318ff47",
+      "bytes": 12934,
+      "sha256": "7dce0cea1d3ba9ddb85bb1f4efda0cb68f6e09f884f9a29d583dc5ededd9111c"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/FolderIcon.swift",
+      "gitMode": "100644",
+      "gitBlob": "8f6fec670832900f17abc4496e88e555e9e50a67",
+      "bytes": 7629,
+      "sha256": "238cf1377e4a994345f4347fa8aa52d3eba913dd6516ebaaf7c6645112f328d7"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/FolderReader.swift",
+      "gitMode": "100644",
+      "gitBlob": "9673b9444c80d7eb1b9ed9d116e8915db2e2340d",
+      "bytes": 4681,
+      "sha256": "519fce3d8f67b282fe0549bbb02d2cd4d6af77f1aaee6202b3f0cb63d6df881f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/HebrewDemoLibrary.swift",
+      "gitMode": "100644",
+      "gitBlob": "59da924cad5dc8b26a5357e80db98ad321f62530",
+      "bytes": 4504,
+      "sha256": "2d23d9977fd22ebaedc28a3f3b8a55e5b0fd3df59988f7f4fade375233d71637"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/HiddenFolders.swift",
+      "gitMode": "100644",
+      "gitBlob": "14cbf15f5808a9b34d4ed37222c7794077b3a2f0",
+      "bytes": 5260,
+      "sha256": "4548aaa50363a8aa93a44809fa8fdb9a71a0832c1b11c715441ba26584e5c4ff"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/ICloudDownloads.swift",
+      "gitMode": "100644",
+      "gitBlob": "4f0aa594d158a505c086c27d6d2fb75e4bf21f78",
+      "bytes": 7144,
+      "sha256": "06045891df869367dab779249081b9a318c098178af8c9aba433b7d600e061bf"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/KeptFiles.swift",
+      "gitMode": "100644",
+      "gitBlob": "fe266068a78687a8f8318017bcc39965a49cff0c",
+      "bytes": 2046,
+      "sha256": "a89324880453204679235bfbc9f4d9f64857365914010e479b84a703f04e979a"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/Location.swift",
+      "gitMode": "100644",
+      "gitBlob": "b8723a76498b28772ea3346843251f65ce7e9c41",
+      "bytes": 17999,
+      "sha256": "61ee5c7b489e634fe0e1493565bc40a379d9bab909d46208797dfd11b0cf9860"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/LocationSurvey.swift",
+      "gitMode": "100644",
+      "gitBlob": "1556fcc1b89a61bd80ad60954221f4a546a7eea1",
+      "bytes": 4340,
+      "sha256": "8b0591e02f1d2426241e08a9bcb123ea145be26cfc8ba053443c9e5fc4ba83b8"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/LooseTodos.swift",
+      "gitMode": "100644",
+      "gitBlob": "3355a290ab724f0beda4ed3c43ec21697f0cb9a3",
+      "bytes": 16857,
+      "sha256": "56b8c1c48ab02f9afdc9565ed0ac34754eea6e383c158deb2775f433e414480d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/MoveFolders.swift",
+      "gitMode": "100644",
+      "gitBlob": "dfd1f39b3bc00507627a1d49cc72d6d06dae463c",
+      "bytes": 2381,
+      "sha256": "c657a806cb14d2dd3cd0bc7258a6f8279d4171090e0c6d1317a5de9b95365a90"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/NextcloudSyncEngine.swift",
+      "gitMode": "100644",
+      "gitBlob": "922bda26121b6ff677866fe5319e48343fde2312",
+      "bytes": 20122,
+      "sha256": "fcf82214d3533a014fa4e1a26cfeedc8dd7477450366f9eb5aae70d53f958388"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/NextcloudSyncManager.swift",
+      "gitMode": "100644",
+      "gitBlob": "dac5f0dabe3b4d4e997eded918acae779edb4705",
+      "bytes": 11262,
+      "sha256": "8e36be5481bc16db99a042ead2ed3091458bf6b0c7e7a4d9eb34294ca0252b20"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/NoteContents.swift",
+      "gitMode": "100644",
+      "gitBlob": "969aff9065b2f34e8d46bed7a98a44e783439e24",
+      "bytes": 2133,
+      "sha256": "441fcf17c32914e5b3604f187938c6a12c34c9677c3bb99d696fda2b54403a86"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/NoteDocument.swift",
+      "gitMode": "100644",
+      "gitBlob": "3c00b6bceaeb871b340b009a178ac09bb0389c3f",
+      "bytes": 54053,
+      "sha256": "23ef0b2d08b44606ea6fe9b03145f098f21094aac72630540df8fa45a9f8bc95"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/NoteHistory.swift",
+      "gitMode": "100644",
+      "gitBlob": "362cf1a6498c9b3729e38acdb384165178cb7b70",
+      "bytes": 51381,
+      "sha256": "b630628370d3ff6b4085498f5d1b6823045fe0017efdee7783a62d11c9136247"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/NotebookPaper.swift",
+      "gitMode": "100644",
+      "gitBlob": "fc27ce548459ec6db954dc6f761f22d6dbb22ddf",
+      "bytes": 11283,
+      "sha256": "0533a9395e2f07d2e47c09839067ff0c000b2c4397fccbc5978748c510fe7fe4"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/NotebookShortcutDistribution.swift",
+      "gitMode": "100644",
+      "gitBlob": "095c1e73bdd1523cf536fd2bcb43541bc54a1e18",
+      "bytes": 9562,
+      "sha256": "f9a2ff2427f23dddcc2abd7d1b9eff08fcd4e7b416592c17ca8f41ea02039147"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/NotesSyncTriggerBudget.swift",
+      "gitMode": "100644",
+      "gitBlob": "0225d6d6ae4842c055124a9472ffaf305c905e77",
+      "bytes": 2641,
+      "sha256": "c2c5516759815abdb2c1f6a4c571908d7967d73c9a20383fe084d5eab66d546e"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/PDFInkLook.swift",
+      "gitMode": "100644",
+      "gitBlob": "a1e7b1b189ae020a4406361767be317ce5480e36",
+      "bytes": 16945,
+      "sha256": "9d238b104117ab012759687f8fd82eab281683eeee9f69e840533264e2bd359b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/PDFMarkupEntries.swift",
+      "gitMode": "100644",
+      "gitBlob": "765b33b7543418f912f726bfc68da0d323f94d5d",
+      "bytes": 21985,
+      "sha256": "1172bbf88db4d8e2fdf682831f4e99c961c44c577af39f572acdd76e44206b2b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/PDFPageOrigins.swift",
+      "gitMode": "100644",
+      "gitBlob": "5cf0351ea4df225459cad35e951a70ac8d696b19",
+      "bytes": 5234,
+      "sha256": "531b3ebbac7eea290365289f3057afd0ede920ce967a3340a81130863ff715e0"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/PDFPageWriter.swift",
+      "gitMode": "100644",
+      "gitBlob": "2d59e597110d5abc01252ca56a94d467b0c78e2f",
+      "bytes": 19721,
+      "sha256": "142cc464242ebfed376f03e718949166bfef1f78b31ff0ca12197f9a56cf61bc"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/PDFPictures.swift",
+      "gitMode": "100644",
+      "gitBlob": "1c8f4e41eb25a1c150e7003f574a2ccf2bb2ae87",
+      "bytes": 20975,
+      "sha256": "eefa355e5c9da7475c2b87b9fbd173aa2d87d9b7cbd6b18630203fcb0fb6abda"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/QuickLookAccess.swift",
+      "gitMode": "100644",
+      "gitBlob": "c75d711f1bd519c9d6c53d870b48361b97956e0b",
+      "bytes": 3366,
+      "sha256": "c9473bf47b1d08caa5add94820f63befaa86f12e7ea18ab2386401a80a01e59f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/Reminders.swift",
+      "gitMode": "100644",
+      "gitBlob": "f974db1c4cf50db524bd814b50f3bc3ef83f919c",
+      "bytes": 7726,
+      "sha256": "e389c63710a71a99d8149ec862cd82ea174e489fa66bb4e45e21a009b0a5242d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/UnsavedNotes.swift",
+      "gitMode": "100644",
+      "gitBlob": "f847ba5a75fffb49299df1b6be9779a40fdb77b8",
+      "bytes": 5222,
+      "sha256": "5642156ff42fd9c2c50d9413374c38d7be6531ac6716a7256eb91ea0992304ae"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/VersionChanges.swift",
+      "gitMode": "100644",
+      "gitBlob": "70c4a188991c3a76e12319fdc3e7dbb1ebc51149",
+      "bytes": 14027,
+      "sha256": "173ad31d8f80cc92f15a62b245c8e69ba22746deaaf51b7ed9ba9f90f32baebc"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Files/WebDAVClient.swift",
+      "gitMode": "100644",
+      "gitBlob": "d1b7dc0fdd613edf42625b8d39bd43b9d4789f63",
+      "bytes": 15925,
+      "sha256": "e3a6292bfeec75575c878eaa7ec1d438884b361c6cd95eccc0781a999dfabb98"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Index/CalendarMonth.swift",
+      "gitMode": "100644",
+      "gitBlob": "cd23a5c230cc0de7181b92936a12f5168af88be6",
+      "bytes": 4138,
+      "sha256": "0cc9f5e19e6285d88c61887d3d40b395236b1f71270388fbc3fc3d3959c8314f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Index/FuzzyMatch.swift",
+      "gitMode": "100644",
+      "gitBlob": "e46770511fa3d148a21ace000c8924a9f645b079",
+      "bytes": 17671,
+      "sha256": "d3411e801852279b97db024d98132334b53b7298c546661fb8ecf5ede0f8f68e"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Index/KeptIndex.swift",
+      "gitMode": "100644",
+      "gitBlob": "cc1d3fa76d8977981f2a754bf2245f38dc0bc035",
+      "bytes": 15815,
+      "sha256": "5e88f72b500ca6adbe2af971b195110a8dd449d77217fb195ecee83a29c3da02"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Index/LinkUpdate.swift",
+      "gitMode": "100644",
+      "gitBlob": "ea0f8809a6c001b0d791395dba28563e09c03e19",
+      "bytes": 27453,
+      "sha256": "18377d2bb39e8943cfd433806f26d25296610506af0f2ebcebc3d572d61cafaa"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Index/SearchCorpus.swift",
+      "gitMode": "100644",
+      "gitBlob": "d831ee52c9aacd7e82f420b6810d43b847a1d7a1",
+      "bytes": 37039,
+      "sha256": "b9eed51c6fc942c52f619f2896a6d4eaae976e9fa39c0f71c376c149ad2fba72"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Index/SearchIndex.swift",
+      "gitMode": "100644",
+      "gitBlob": "ad72a7f9440b862ce2d1ee8b6b3ee9e5fb2a1385",
+      "bytes": 64743,
+      "sha256": "f224ca315b0b9680838ee461034173ab6a3b6c0c24822a8cb3dc531cf230f995"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Index/SpotlightIndex.swift",
+      "gitMode": "100644",
+      "gitBlob": "b0f44bd0fe6fba7bc685f595c97159bd34a43363",
+      "bytes": 22579,
+      "sha256": "e01eb4f9250e6f8bfe32de6572cf82ab8bc9b676cfa12ad37d35cde9819cb12d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Index/TextRecognizer.swift",
+      "gitMode": "100644",
+      "gitBlob": "982268de1913c249d0f8ce32d45b86d2abde18d7",
+      "bytes": 17061,
+      "sha256": "5c9f42c20dc0e6107feb76a65e37ca9ef38a8eeba6d27fce3c27d844d34fb21c"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Index/TodoList.swift",
+      "gitMode": "100644",
+      "gitBlob": "4c41daeca870b3d13bd902402cabf0338a4ba6d7",
+      "bytes": 21319,
+      "sha256": "5dfb0dd2d011fc517c93766eaca6ab381ab28edb8fe5bd7ce8a5d92ceac02612"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Markdown/AsciiDocInlineParser.swift",
+      "gitMode": "100644",
+      "gitBlob": "63d269aaa837261e46c6926b4fa6bb283281f213",
+      "bytes": 25951,
+      "sha256": "bbe54ef07f3a7389e131058892fb8480853a764f7568e0a74656b5e503db03ea"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Markdown/AsciiDocParser.swift",
+      "gitMode": "100644",
+      "gitBlob": "efdeb2ebac1797e3355daab8ad24d592ec2147d7",
+      "bytes": 52092,
+      "sha256": "b7a9d66650aa4ef6cb4246ca0ad23cc95663e65463579908927b78e1e45b864e"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Markdown/InlineParser.swift",
+      "gitMode": "100644",
+      "gitBlob": "ba25c1603a11085a694101b6c2b359593c223303",
+      "bytes": 25782,
+      "sha256": "816deb8fadadea2c92fe9d3e37a8062cc1aa512b419b19f53c070c80d2c4e98f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Markdown/MarkdownDocument.swift",
+      "gitMode": "100644",
+      "gitBlob": "2dca685168c85f17ff6cddb417093fec0dc69212",
+      "bytes": 15764,
+      "sha256": "a4a63c195c936e8ab3b8727ef1d8c2d462fc4a8e72d47c464437cb87fdd2a299"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Markdown/MarkdownParser+Update.swift",
+      "gitMode": "100644",
+      "gitBlob": "be70c0937d9230baa1b1dd010e58b174bbdd0991",
+      "bytes": 9172,
+      "sha256": "ea189f58301fa42420bb3a310500238818039878efe0cd58a1e36c8890012cf2"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Markdown/MarkdownParser.swift",
+      "gitMode": "100644",
+      "gitBlob": "7d20b62ff00b0b765c841f18fc9108967195e051",
+      "bytes": 23236,
+      "sha256": "29ddede82baeae4f5cb4b1062deef7f47b3809b6489d398ea26f4cf5fa5cfe2a"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Markdown/NotePoints.swift",
+      "gitMode": "100644",
+      "gitBlob": "ceaed29be5ab7ea22c114c0eb2c101c7cf9c1a40",
+      "bytes": 4811,
+      "sha256": "2c3fe544abfaf03bca3a7e833be16b2d36a914dff3d67f9a450699ec8954b8d7"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Markdown/NoteSyntax.swift",
+      "gitMode": "100644",
+      "gitBlob": "29a745c40278ba15a27be2c52e7842824ab9868f",
+      "bytes": 3863,
+      "sha256": "4c6fee3eb7184aef9768ad05049f7496a7b7e74268dc3a57f956072fe0de7fb1"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Markdown/PastedNote.swift",
+      "gitMode": "100644",
+      "gitBlob": "5753c8e33be8a6b3527aca4f3f5bfd9da68f3184",
+      "bytes": 3035,
+      "sha256": "f5172989d3630a62df7f7c06df1a0553e4148bb3dfe4807b83554666e155c7be"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Markdown/TodoRepeat.swift",
+      "gitMode": "100644",
+      "gitBlob": "adc63ed80c6c525c60f951a40f1e2e6952b8f648",
+      "bytes": 25382,
+      "sha256": "2d61c005e8a3fe29e41b5f93cb77ea6e744008f6871e035ab7ae87e6ac515f27"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Markdown/Todos.swift",
+      "gitMode": "100644",
+      "gitBlob": "2c97779e512226eec59fa4d2e7fd80215663004f",
+      "bytes": 59345,
+      "sha256": "79a50278ea6d9019ae9db53839bd5a7e6c0f2d0992f39a7fbc6e28937ba924af"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Platform/NotebookLocalization.swift",
+      "gitMode": "100644",
+      "gitBlob": "412c346cc7f0eaa13b83b03939bd6da7b9ac1a51",
+      "bytes": 690,
+      "sha256": "4c00bb7ba3a2872bd6d780a7615ed1adf993b9d60b62eeee9bea7812c28bf820"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Platform/Platform.swift",
+      "gitMode": "100644",
+      "gitBlob": "b3d7b9295b1e412d237aabe57ebcb4a1f37431d9",
+      "bytes": 5539,
+      "sha256": "417fcaf535cbb1e967c07f48e7d1fe076fd77df7257952bb3322e1e22485bc8e"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Platform/Testing.swift",
+      "gitMode": "100644",
+      "gitBlob": "fcb5c663c7feb8b7f24f5c61a57a7837a03e15ff",
+      "bytes": 688,
+      "sha256": "f91948befda05fb254194c4c3c6b04ee760d417c1df5715d33bd129e86dc166c"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Render/CodeHighlighter.swift",
+      "gitMode": "100644",
+      "gitBlob": "62d5f767ce5d70d6b92925a0b96dbc0ca0ee1edc",
+      "bytes": 7535,
+      "sha256": "1ad83bdb817c8426b7507eae42457ecb0bd8aae38b1db886486afdd47088708e"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Render/InlineRenderer.swift",
+      "gitMode": "100644",
+      "gitBlob": "74680f69a39a0efc14cc9609b0b218e25555b011",
+      "bytes": 8452,
+      "sha256": "0978cf34d4e2c4c15a27f275071494af6ff14dfc587e13e44aaaaa3bd51d7290"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Render/RenderStores.swift",
+      "gitMode": "100644",
+      "gitBlob": "2cb67122dad0832bd622435ef142e1fbe8b1d957",
+      "bytes": 11172,
+      "sha256": "81bebed2b081bed1d3a02917cb94a6624b0c4238ce4a65c15b0112493fbc4644"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Render/SignShape.swift",
+      "gitMode": "100644",
+      "gitBlob": "37e6debd49e07b81bcaa8bc1a5b45a51de8a87ba",
+      "bytes": 7342,
+      "sha256": "d07487f4b9aff620786fdfd767d58ab2dd239fccc01ee5c39d847e031ad28de4"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Render/TableModel.swift",
+      "gitMode": "100644",
+      "gitBlob": "1b3cb757ab0322cf841ff13a265097c3630588c4",
+      "bytes": 39897,
+      "sha256": "3886161ca7a720c756def907d844d383e654211fab03492fc3e34b081f027279"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/en.lproj/Localizable.strings",
+      "gitMode": "100644",
+      "gitBlob": "e51459c527fafd2d616078fc0e3fe8e11a719d56",
+      "bytes": 279428,
+      "sha256": "6e00aa4fbb0695a3fe59cc89d5727712d4ead4c328ecd869dd8b0afbacaeb0bd"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Resources/Localization/he.lproj/Localizable.strings",
+      "gitMode": "100644",
+      "gitBlob": "603199d567f194af637c117294625aa78f938645",
+      "bytes": 400440,
+      "sha256": "f8290579c21f1af4e871d9f8fd9a637e527724523bc7bb516fb339a005cda599"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Resources/NotebookIcon/dark-band.png",
+      "gitMode": "100644",
+      "gitBlob": "1d4d3fa9ffe4d04a1f283f39e62650da6c379c4f",
+      "bytes": 18813,
+      "sha256": "b112f89af284ff80c9be3e5db8e5f58da83071b854edb44e66bb76620e41506f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Resources/NotebookIcon/dark-base.png",
+      "gitMode": "100644",
+      "gitBlob": "e74288d25053066c6724e47f8c240fc65cd20cde",
+      "bytes": 55127,
+      "sha256": "2db50cbb704ff5a9044cded8b29f7bf43a0d442d5ea2b0572a2eb106d6db929d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Resources/NotebookIcon/dark-cover.png",
+      "gitMode": "100644",
+      "gitBlob": "6379b1badd32cb96680e4cc1560957e1d674a96f",
+      "bytes": 465411,
+      "sha256": "66cfff4e78bb8512a0bc9a1cfbd91b4b16ff16564424fd4657d4d0f86f2ae864"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Resources/NotebookIcon/dark-ribbon.png",
+      "gitMode": "100644",
+      "gitBlob": "366918548c0dcb4a1e228ce177436e83189ae42b",
+      "bytes": 18689,
+      "sha256": "e535609537f54bde697fffa858b09a7a240894bd3217db8590f1f4a4d509f70d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Resources/NotebookIcon/light-band.png",
+      "gitMode": "100644",
+      "gitBlob": "1d4d3fa9ffe4d04a1f283f39e62650da6c379c4f",
+      "bytes": 18813,
+      "sha256": "b112f89af284ff80c9be3e5db8e5f58da83071b854edb44e66bb76620e41506f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Resources/NotebookIcon/light-base.png",
+      "gitMode": "100644",
+      "gitBlob": "e74288d25053066c6724e47f8c240fc65cd20cde",
+      "bytes": 55127,
+      "sha256": "2db50cbb704ff5a9044cded8b29f7bf43a0d442d5ea2b0572a2eb106d6db929d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Resources/NotebookIcon/light-cover.png",
+      "gitMode": "100644",
+      "gitBlob": "a137f4a5f446346067251a946576da68fe1a7337",
+      "bytes": 465574,
+      "sha256": "2d4532364fda95ae1fc1a1b4cb66d22ab18836b6563118c2cec3d72379559988"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/Resources/NotebookIcon/light-ribbon.png",
+      "gitMode": "100644",
+      "gitBlob": "366918548c0dcb4a1e228ce177436e83189ae42b",
+      "bytes": 18689,
+      "sha256": "e535609537f54bde697fffa858b09a7a240894bd3217db8590f1f4a4d509f70d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Acknowledgements.swift",
+      "gitMode": "100644",
+      "gitBlob": "032bf66f785d9e42519f52889c2a9633163fe256",
+      "bytes": 9736,
+      "sha256": "0ef695c774a01d041838d7ac84a25c7b29ef66b560e6d1ae4b42e15f22819ec1"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/AppIconSettings.swift",
+      "gitMode": "100644",
+      "gitBlob": "8c1d945a49493561b2b352d3675d3e7f6ab59e2b",
+      "bytes": 5414,
+      "sha256": "cb02ca0fc609de1a2afdd8b2ab27802ade39c7a04de93625dc432499caf945eb"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/AppReview.swift",
+      "gitMode": "100644",
+      "gitBlob": "5d3837d7336b1ce6e1a17fe52d13027e33fe4d83",
+      "bytes": 7806,
+      "sha256": "c2884981d91041eb7dd68ab1880c8f7feb163330724cce506be618c911f3aaa8"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesNoteCommands.swift",
+      "gitMode": "100644",
+      "gitBlob": "e0a14b5f0e42760bb5da63b24542b4bf98b0029c",
+      "bytes": 4161,
+      "sha256": "a48f86b9f6056ad9fc8d6cb1efecd1400bf9a5c73297dd6956b99dac00e0f49d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/AppleNotesSyncSettings.swift",
+      "gitMode": "100644",
+      "gitBlob": "56072d485c067463c2a45d4d0c8b5d171108f5a7",
+      "bytes": 33460,
+      "sha256": "c1603db217e7b4df3c4218eb0e2c80fd2d3c8c84cf9ddd1933b0241994ddf3b8"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/CalendarPanel.swift",
+      "gitMode": "100644",
+      "gitBlob": "71923181dd19c68170150876b05feaa50f67850b",
+      "bytes": 11913,
+      "sha256": "007c50380fb59f996ae3cacd5fcc1e2eb73b420c97653ecf2786f919834e6b5f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/CommandPalette.swift",
+      "gitMode": "100644",
+      "gitBlob": "f5c825d9379bee059c6f288711cf73f768451d24",
+      "bytes": 27163,
+      "sha256": "5130b51af7845bbe7e580be54dd4274f0a554724d8a0e2332e11f6972fc37ac6"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/CopiedCapsule.swift",
+      "gitMode": "100644",
+      "gitBlob": "ee4089dd2d94582b35ab679d73fe51265a8b4ab3",
+      "bytes": 5226,
+      "sha256": "21db83e0054fb36d73c682176bd81413201accb73994637e22b3539c7ce09106"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/DefaultFolderPopUp.swift",
+      "gitMode": "100644",
+      "gitBlob": "6414c53cd11f633f6615fdfc419005ac5b8f3812",
+      "bytes": 4214,
+      "sha256": "4cd2f5e6d9a8de90b484cf128bed58beee2b28877e7bc65871415141ec611477"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/DeleteQuestions.swift",
+      "gitMode": "100644",
+      "gitBlob": "1a51a1e5304a65b572b4490e0a59e27f20afb90d",
+      "bytes": 1734,
+      "sha256": "7cfdc46e38c9e9f3dc60b1df41db8d0a9afee4b742a5f04b255a19d330253f38"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/DocumentPanels.swift",
+      "gitMode": "100644",
+      "gitBlob": "7378b2536767b9bc4b866b61add9de87dac0359c",
+      "bytes": 11731,
+      "sha256": "5dcaed7deb6e14313c7edb2c131665b4638d00a2278e50a84ac73a49b08b9a43"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/DrawingPalette.swift",
+      "gitMode": "100644",
+      "gitBlob": "e118bc16734d48db93a2c4901f72f9edf39a3a6d",
+      "bytes": 4478,
+      "sha256": "59d92030f954baa99ecd04f1db2f31fb98cb97aa5b10148684f933cc367e7961"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Dropdown.swift",
+      "gitMode": "100644",
+      "gitBlob": "355b47a2704f7ef6b2eb900cb29bb39a7929489c",
+      "bytes": 21486,
+      "sha256": "3186166a0f8f061a6ec74590f7421f0926e5548ab3157473036fc0c4311f6d53"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/FavoritesPage.swift",
+      "gitMode": "100644",
+      "gitBlob": "f7b51d0db35a7deb51116aacb719059cfca45cb2",
+      "bytes": 2521,
+      "sha256": "10055e5e9609acda0e7a7a9afbbf6b360cc9999b901a2c0c7874bd03b247f1a8"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/FileLoadingView.swift",
+      "gitMode": "100644",
+      "gitBlob": "8c50e18f6352b6516bbfc1bae68fdf9a740a2a9f",
+      "bytes": 9336,
+      "sha256": "6c51d63e51966048c178ce980fe1ebd2d0560be3f37564a51754e229cf14a987"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/FileViews+UIKit.swift",
+      "gitMode": "100644",
+      "gitBlob": "4a9b9a04fccbbba3d2b76527acd9e0ea3041aefe",
+      "bytes": 8219,
+      "sha256": "3e0d80dfe8fdb5aa1c6819c98c36c78ff064141d0c15d25de03063101b769c5f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/FileWindow.swift",
+      "gitMode": "100644",
+      "gitBlob": "a506230955ba829f270cf2b4337dfa4764a7ff51",
+      "bytes": 25166,
+      "sha256": "4697733f5239936610b5e3fe20ec0ccbbb94e1931db0b0c646ff9c5d0dbe83d8"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/FocusOnAppear.swift",
+      "gitMode": "100644",
+      "gitBlob": "a5e5f690e6db9764d70ea86f23b1fd2d92e5a37e",
+      "bytes": 2838,
+      "sha256": "f160f17306d38e061f8bc72ce4e1146082234bc364a8fc518104c28c17134834"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/FolderIconCatalog.swift",
+      "gitMode": "100644",
+      "gitBlob": "0e7ff5be8ebde1e3145d989a69669fed4c233a1f",
+      "bytes": 26779,
+      "sha256": "08e85abca639b4d77c52080f53ea83de779d4c68c730eb9c04ab97c36d86cb63"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/FolderIconEditor.swift",
+      "gitMode": "100644",
+      "gitBlob": "328ca408150198240bdd09a933f4589acb514179",
+      "bytes": 13140,
+      "sha256": "a60111a37e638db641e45420f4c9a545d3a19c59768148d24d0cfa92cf31039c"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/HomeSections.swift",
+      "gitMode": "100644",
+      "gitBlob": "f35b51791b14a119b306b3bab56951d82a6d99e3",
+      "bytes": 24213,
+      "sha256": "7d23d6dea8ae42a90c3d9cb5cb0551198e982f77c3ad1db55b7bb2178568a372"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/MainView.swift",
+      "gitMode": "100644",
+      "gitBlob": "b61ff388bb5ef53df950782a886d013f18b98a94",
+      "bytes": 20103,
+      "sha256": "b6da680daa9e3a0ad3b1ce01d010f0abb7b136e13fcc59dc421ae4fae0baee96"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/MarkupInkArchive.swift",
+      "gitMode": "100644",
+      "gitBlob": "d4f298adf7eee3dcc40c5f57924ec7fe144b5ad1",
+      "bytes": 7949,
+      "sha256": "dcac594e4fdc42852970387dbac0d13d12497a4714d422c070ad31ff9307dfdd"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Menus/GlassMenu+AppKit.swift",
+      "gitMode": "100644",
+      "gitBlob": "40c0e8a85564c8a2f1b06b925b28ff8f6cd093a1",
+      "bytes": 30081,
+      "sha256": "da0218dcc318f20be802314882bf7ba93044f5fb0f4de928a4eaba3c436c5ff8"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Menus/MenuCursor.swift",
+      "gitMode": "100644",
+      "gitBlob": "f20036dcd41e0dae63fdff5c45608040eaad3671",
+      "bytes": 3387,
+      "sha256": "3d98b3a2107b82b7ad98509340b4ccc40b42ae46f6974f6c8e2916464817d9c8"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Menus/MenuEntry.swift",
+      "gitMode": "100644",
+      "gitBlob": "2622925dbc6d813d0cb22499f0052946477a7684",
+      "bytes": 17119,
+      "sha256": "211f05a409cc29e42210108dbe09bd912c0566189b4e1d44cebd3137f5e92f30"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Menus/SharedMenus.swift",
+      "gitMode": "100644",
+      "gitBlob": "95d24beb7b8b4333b75cb2cd9b0af22465088981",
+      "bytes": 5601,
+      "sha256": "f9e2679d568bc56ac71ce9fba0293da45ee4e2305322a1894ef9b569207a70dc"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Menus/SystemMenus+UIKit.swift",
+      "gitMode": "100644",
+      "gitBlob": "0948f814a794504a978ece6d45f56cd4c902043d",
+      "bytes": 26514,
+      "sha256": "7c75cbeff0f4b8bb7b6f6006381236c14ef46404b620d7c22c840db3501ee420"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/MoveToSubmenu.swift",
+      "gitMode": "100644",
+      "gitBlob": "34e64bbacd468f1d2fb5777e8b94cfcc1c94a12d",
+      "bytes": 5828,
+      "sha256": "94232dadc0ef814c95ae91456e678d7e44ba665d24a9c9ea41b280c24d70c30d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/NextcloudSettingsView.swift",
+      "gitMode": "100644",
+      "gitBlob": "5b31991a42db466bb91e8fcc06d8870c317ba1ff",
+      "bytes": 11706,
+      "sha256": "ebedee9061a6c3bb1b9675f9058d430ac9a52e0bdc42814839e8841592f68aaa"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/NotePreview.swift",
+      "gitMode": "100644",
+      "gitBlob": "0f74abaad4df97e797fdaa8cf082f02d54d5bb9b",
+      "bytes": 10691,
+      "sha256": "1d6c45a434382165e598f9378da9f4348e89ada28da7186fa2075daec166b00d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/NoteThumbnail.swift",
+      "gitMode": "100644",
+      "gitBlob": "6e268cf00ad397a93d69bd3bff7f5743fea592c2",
+      "bytes": 3209,
+      "sha256": "7f6ed7de8329ea7a6506162e2574aa9e44941d294473b07cdd7023d74cb77804"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/NotebookIcon.swift",
+      "gitMode": "100644",
+      "gitBlob": "2b5b935670d2a8835f895c3dc4dbff40224c5cce",
+      "bytes": 18609,
+      "sha256": "f624880c38bdb5ed6936ae70a891f744dd95b9715576be4ab585f40d97ae920a"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/NotebookScene.swift",
+      "gitMode": "100644",
+      "gitBlob": "ae0d77ce3fd76b4afe0c56c0a8832f3df2f1ef27",
+      "bytes": 28716,
+      "sha256": "503fd7ce9de362fe9f12f9106ebbd8d9241952ef1e113b0fe96ce7dcdf14157d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/NotebookSettings.swift",
+      "gitMode": "100644",
+      "gitBlob": "95bc79e51b8ee27e79a915842e0766661edd4fe0",
+      "bytes": 16772,
+      "sha256": "2aa87e2c769026c54e4b8c915799c2ae82c0ae6c5819624b53a4112da3142103"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/NotebookWorkspaceExtension.swift",
+      "gitMode": "100644",
+      "gitBlob": "57a1b43656933fd1fa443dcd4f6d957bad6a9ac2",
+      "bytes": 8657,
+      "sha256": "ee9b93821ec0ede89ea52b5a5f03aedb1eeb48e365ccfd80a623e1f088e39c4a"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/NotesSyncPresentation.swift",
+      "gitMode": "100644",
+      "gitBlob": "400619254aeabbba9fbac5e23d41100ad169e51f",
+      "bytes": 10994,
+      "sha256": "022a09490ded4be7177986de44b8f39832d6d27f925bfc3e94cc783149513875"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/OutlineTextDirection.swift",
+      "gitMode": "100644",
+      "gitBlob": "4192333dc46f6c1ec08b192f4a5e7a2b8f6984dc",
+      "bytes": 606,
+      "sha256": "03c278eefd34d9834748244b3be3978edd96d5c2517aee5632bc4510cc99bf08"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/PDFDrawing+AppKit.swift",
+      "gitMode": "100644",
+      "gitBlob": "2f8bc825555a2c129cc79ea70a231b8745a8a2aa",
+      "bytes": 13011,
+      "sha256": "94e36d67c719267fce1a04a9f3f585b54d27c734d88625d44aab0a5c6e2e67c6"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/PDFFileView.swift",
+      "gitMode": "100644",
+      "gitBlob": "33d5d8f59a93650c884771cfb2273bd7c28a3938",
+      "bytes": 17820,
+      "sha256": "eb43713c12bb181426b70f39ed18404eaba6146a7d34dcbcb6203f8b8f3d51ce"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/PDFHighlights.swift",
+      "gitMode": "100644",
+      "gitBlob": "ed31f62cd840e66b4de03158255851e881c1b524",
+      "bytes": 17325,
+      "sha256": "53dcfdd47eb703afba016e1a44c2232c9bf7859576ff61cf034c11de71d8e5c3"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/PDFInk.swift",
+      "gitMode": "100644",
+      "gitBlob": "86413d4fe8572252f9981cf6c39f56ffff5fe895",
+      "bytes": 13161,
+      "sha256": "caeb82867456993fc18d2dbec5eb1d8d804032c89104e7b987ff3319758b900e"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/PDFMarkupDrawings.swift",
+      "gitMode": "100644",
+      "gitBlob": "5e49b6e681b1f46a503953d2c2a0b6b7c7fbab30",
+      "bytes": 19380,
+      "sha256": "fbbc715da4830a828d535445ac4554965b289007619d8514d79ccb354d606805"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/PaletteCommands.swift",
+      "gitMode": "100644",
+      "gitBlob": "e72bbd90dfb5cc8f362fede86876bdc5681c7da9",
+      "bytes": 16839,
+      "sha256": "2e51e21c624be016619d481106c5a31e97d6543dc7e46b498d9370145053eef2"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/PictureFileView.swift",
+      "gitMode": "100644",
+      "gitBlob": "a6176cad86f95f3915c28b1f7b76842a1eafba64",
+      "bytes": 10866,
+      "sha256": "e29ab3ed16f78194a56095ffb98507ee8bdad8659abb3a54a462e91ae4e46ac6"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/PlacePicker.swift",
+      "gitMode": "100644",
+      "gitBlob": "eee4c23bc74d3a6a3ebbad98da97cfc44d7079ab",
+      "bytes": 13382,
+      "sha256": "95cfcd06ffc9b4cef9eb86df5366601e46409f6267371934e373bf7020ce7e3d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/QuickCapture.swift",
+      "gitMode": "100644",
+      "gitBlob": "4971a4d6e0d6ece8fee1e61e5b110d3ecde637eb",
+      "bytes": 4647,
+      "sha256": "6092b68ce66a51c136939ef84011e370fe7dfed2b95c34354b08266f0ffa78a0"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/QuickLook.swift",
+      "gitMode": "100644",
+      "gitBlob": "5ed53af3addce4f5d7b1528b486776c2ac78c3fb",
+      "bytes": 1508,
+      "sha256": "b3a8090d1ea93e753aec9fe8e900e676f7bb9f8d108d2a242999f282aafd0320"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/ReminderNotifications.swift",
+      "gitMode": "100644",
+      "gitBlob": "d6457bacb71882d56d79fa53d7a5e6d8bf88ccb8",
+      "bytes": 25360,
+      "sha256": "77afd57534b44b2ef505d2250c1316092380db5a394254af3133d249127fc1be"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/ReminderPicker.swift",
+      "gitMode": "100644",
+      "gitBlob": "38673b3589b46965f400f5e75080a8b46d4a40d0",
+      "bytes": 16460,
+      "sha256": "d701b26d379689f9e0e238f1d535d2ebd67e67d7e5add4ec80818d839d0c03dd"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/ReminderTimeParser.swift",
+      "gitMode": "100644",
+      "gitBlob": "ded478ca7385598265eea1181c4d2f7d9e69bd72",
+      "bytes": 38875,
+      "sha256": "01db709f19fb97f4e6a264f2121903d6d78ea029ffb27f74d2ba5db20f369671"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/RowChanges.swift",
+      "gitMode": "100644",
+      "gitBlob": "0f062db954ef0ba1fdeb444ab39988871a6daf9c",
+      "bytes": 4229,
+      "sha256": "6ddc8dd234969b87078e5b3721b905dbd00824cfe2c8d2c6101f813580f9288d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/SavedPlaces.swift",
+      "gitMode": "100644",
+      "gitBlob": "a6cf4bb50fcbc010765a399cf7edd1001ae1b417",
+      "bytes": 7605,
+      "sha256": "ff2bfa14f38cd85930faa8aa35420a551638737879361a19ed78e8ce38da153b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/SearchResults.swift",
+      "gitMode": "100644",
+      "gitBlob": "99208ad82186d5ebeb2eabf996f819e3275f8baf",
+      "bytes": 12055,
+      "sha256": "afdf23230c5413d9d7a22ee063886ab34c4f71981de4b6a4d99dfd9ee549bc8b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/SettingsForms.swift",
+      "gitMode": "100644",
+      "gitBlob": "68e9a4347fa0b8a5670f3cca9c366b6b3aeb2bda",
+      "bytes": 10134,
+      "sha256": "44d5d583c2c80a3eab749436dae3095fcdcec19d4ed5bfc65479b6e36d72c4dd"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/SidebarController.swift",
+      "gitMode": "100644",
+      "gitBlob": "752e7c7cab2337a48abf8f5742c715a3fa81ddf1",
+      "bytes": 97055,
+      "sha256": "df48b145202102640b55625bdff0dfcf7d2da46385ac66e6f30f5d8f6382afe7"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/SidebarTips.swift",
+      "gitMode": "100644",
+      "gitBlob": "8bfd07623c6ea912388d3f0ca5013341b86ba12a",
+      "bytes": 2873,
+      "sha256": "1d20c85662a0e215b00da61ab7f38c06fb15c8058207e2ac64d1ef54a1720595"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/SortByPicker.swift",
+      "gitMode": "100644",
+      "gitBlob": "93788f8bbe4840815c6ba2a163a04d35c988247b",
+      "bytes": 1821,
+      "sha256": "a3ca1af7ea0a08be8d684b5a481e00157ec60a535c34cc278e9da6b0a89b1628"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/SwipeNavigation.swift",
+      "gitMode": "100644",
+      "gitBlob": "6abe03ee3510fcabd251c24069435f01d09edeac",
+      "bytes": 23506,
+      "sha256": "490e8ec1ca4c434d1854e1bef87ab0d8dc3b31e3a0633253e840cc45a27d866f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/TableButton.swift",
+      "gitMode": "100644",
+      "gitBlob": "dbcaf2d85a9adba7265718bb02386d901f31ada9",
+      "bytes": 967,
+      "sha256": "262ae324dbae0e5b8812aead8c2cf52cd8465e07852931db37d726c395d84079"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Theme.swift",
+      "gitMode": "100644",
+      "gitBlob": "1607e4af1ea1b9faf8367691ed8d082be04d4301",
+      "bytes": 7200,
+      "sha256": "1cc035638ef14c7ed361b8ed0099fa0de9bd5d1a33bcc6dce81434a8138a99ac"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/TodoEditing.swift",
+      "gitMode": "100644",
+      "gitBlob": "9471c40a423636c0f7b6c1faacbef448441faa08",
+      "bytes": 22642,
+      "sha256": "1f8f0990f23fc044210ad7be7f15c3cd9318ac27d26181c438176e12859bf10f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/TodoEditor.swift",
+      "gitMode": "100644",
+      "gitBlob": "8a3ce856f9483cb3b56b6aaec55bef14052b2bec",
+      "bytes": 24709,
+      "sha256": "4b2690464c2b1920d050f680a7a2d27bba04b941cc0265ef1a169c39ebb85f92"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/TodoSchedulePickers.swift",
+      "gitMode": "100644",
+      "gitBlob": "0c14ff05322a484eca816370628d7d4d9d4f9c58",
+      "bytes": 44099,
+      "sha256": "129ba536b27eba0f7eafcfedc00cfa488ec8c919ad27c6631caf4abc823e7cc3"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/TodosView.swift",
+      "gitMode": "100644",
+      "gitBlob": "18a904087722867c90561b8c3432bc7b348a3b1d",
+      "bytes": 69075,
+      "sha256": "52771cbbf1fb2db9f1821f3053462d197e963e0fc8fe6ba13b5997d03c05aed2"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/VersionBrowser.swift",
+      "gitMode": "100644",
+      "gitBlob": "fdac5a0114fbc2f6b41bad646c605b9640da6704",
+      "bytes": 5736,
+      "sha256": "1c2f3f30ce331885b1aa970d446ddeffcd8f96e52bbf87415c92c5238302d787"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/VersionViews.swift",
+      "gitMode": "100644",
+      "gitBlob": "fac6dfe7a44dca882b4ca02a339872042b4a6ae4",
+      "bytes": 15679,
+      "sha256": "91bd02f63460d372b45ff7f82e53b578dffe9053c3d10cb1d138cd8f255bdf08"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/VideoFileView.swift",
+      "gitMode": "100644",
+      "gitBlob": "6cc8dac91fc48f677da771b5586b1af6344352e9",
+      "bytes": 2393,
+      "sha256": "d3ad5a9ba79f555703d64ff5a0d819566243a34f3d317c60962726b94cd6c308"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+AskBeforeTrash.swift",
+      "gitMode": "100644",
+      "gitBlob": "327063e21333fe533c23c2ba29da3a76305cd0de",
+      "bytes": 3205,
+      "sha256": "ed5730d1ff9bf195e34e10a0adc2a632fe9beba1120f014629ca1dfe63fc65f1"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+CopyFile.swift",
+      "gitMode": "100644",
+      "gitBlob": "199eaa9a511578f3015c285dcad3d7dacca54701",
+      "bytes": 7358,
+      "sha256": "e224e3652611cc3cf68b250e6737659db86fdaf166ee5d53db3ccb5d16f80509"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EditMenu.swift",
+      "gitMode": "100644",
+      "gitBlob": "9815132a03eb9781db665320e17c4024a1ef61d2",
+      "bytes": 3510,
+      "sha256": "2437a0152908e005c6739453fce90dbf17447e58de730806238a386a4b42776c"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+EmbeddedContent.swift",
+      "gitMode": "100644",
+      "gitBlob": "e6f7be8449bb47b8b34546c5c9a0282ccc6b25e5",
+      "bytes": 22087,
+      "sha256": "f2d3e645ea2ec41e7685337595ea7798bf5ea8ecd20beb202e23d047f9b07302"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+FolderIcons.swift",
+      "gitMode": "100644",
+      "gitBlob": "68866a1da789a1f2cedc4cb41589e7db4b14c438",
+      "bytes": 4457,
+      "sha256": "478776b38278f8d30a445dd9c6436b07d91043a0c9988e12f094f93fd6faa3bc"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+FolderTodos.swift",
+      "gitMode": "100644",
+      "gitBlob": "6f2e1ec98ad2005edeab8a17a1fe450d920b38e3",
+      "bytes": 6333,
+      "sha256": "29c061eabf6695194455ea337825e51c915ffd7f4ddee443bac42d0036e73193"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+HiddenFolders.swift",
+      "gitMode": "100644",
+      "gitBlob": "6fa40dc194ab4ec7b8365b2ab92d1ce6851f5726",
+      "bytes": 4882,
+      "sha256": "3ae30ff90a8a65291d832b0b4947b37401c14b656a0ae768534f0c311ece1a1b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Import.swift",
+      "gitMode": "100644",
+      "gitBlob": "d2db696a92762359ef6fafefc98db22a0cdc8a1a",
+      "bytes": 5796,
+      "sha256": "7e2cffb692f1ccec7e2e2c85b4c033f1cb23868dbb745b74a352f40e4279324a"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+KeptFiles.swift",
+      "gitMode": "100644",
+      "gitBlob": "f26ae56ca1f1ffa829126395bb1645ba35cedb32",
+      "bytes": 5806,
+      "sha256": "2fcb80ae4d67b3b8ff371ef22c23a7397ac6f1fe92112f2b40bff98258f21d8b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Links.swift",
+      "gitMode": "100644",
+      "gitBlob": "f27b801aad0afaa47e9e719e774435f4e6fad605",
+      "bytes": 12629,
+      "sha256": "0c3521dc248ff6311177a0eee2e361a10f83cfaa6ad0cabb10c82b1a703d6f4b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+LooseTodos.swift",
+      "gitMode": "100644",
+      "gitBlob": "608cf321c38fde525a12803667894f4fb9a445c6",
+      "bytes": 12095,
+      "sha256": "c413ac489e57853df5e28bff92b655b2fdc5daaf53f197de786cb0648dee4e9e"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+PDFMarkup.swift",
+      "gitMode": "100644",
+      "gitBlob": "a884b55cdf7de1ba8043aefdcaec6c1bbb2bef58",
+      "bytes": 1861,
+      "sha256": "70cb569b9d9a34fecad098ae578eb14cdcf0798a0452f85066576dc252c7d632"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Paste.swift",
+      "gitMode": "100644",
+      "gitBlob": "ceeb709aa6cf9e9a75b858f01b977bfd9d33da07",
+      "bytes": 2205,
+      "sha256": "c01b51d24bfa806d6ac3dc8398c9c8eae973f37773d2bf995aa598b1c7d83b28"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Reminders.swift",
+      "gitMode": "100644",
+      "gitBlob": "17b602aa43dd65d4ef6c5e707368b2fd955980fd",
+      "bytes": 15782,
+      "sha256": "8b1498d345b4a87ee1515590fe554af68eb4d52b529a5fe8d2f792e2d60f9c2d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Sharing.swift",
+      "gitMode": "100644",
+      "gitBlob": "92399de1e117dd9ba1361fb38134588b002f9c4f",
+      "bytes": 10303,
+      "sha256": "744dac95b20c2222d9465e18eda38dcb30b087257cc3ebb989d619a48865513c"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Spotlight.swift",
+      "gitMode": "100644",
+      "gitBlob": "9e28ef7a05adad387c339c0b5634651761ebf406",
+      "bytes": 10144,
+      "sha256": "335695280ec149d6317980c8214e5ea882b08fed02f4d2fe74a927dc25a17d62"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Todos.swift",
+      "gitMode": "100644",
+      "gitBlob": "d6e506c298ed1416937fbabb65413a841f8c2f91",
+      "bytes": 45494,
+      "sha256": "5e5260a69478d82ec738cad2bebfe28d62e8a685559b6f77fe5424638f46e335"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Undo.swift",
+      "gitMode": "100644",
+      "gitBlob": "06a39bd50b9adc57434da5a02743a39dcdd69718",
+      "bytes": 20986,
+      "sha256": "f7475b3d4a1a0efc9201c868b361f0f0a25560c979b2313557376870ad71257f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+UnsavedNotes.swift",
+      "gitMode": "100644",
+      "gitBlob": "e47c869579009d8e65eb3b0385c85cd5eca29a89",
+      "bytes": 7143,
+      "sha256": "8a318c81def785fe22f60889690bff83f8641f3abb97571c63e92252d20d5026"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Versions.swift",
+      "gitMode": "100644",
+      "gitBlob": "07a31c8c699aafd53875beaa35c88401dbc8fb99",
+      "bytes": 4465,
+      "sha256": "3b0f64e1a3fb9b3ed09db090c080d6a3b463de3725d90d6f1e2a73e48aec7a50"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace+Widgets.swift",
+      "gitMode": "100644",
+      "gitBlob": "2b97b4261109b52e64b21f0a8049f3f15c542d90",
+      "bytes": 27969,
+      "sha256": "50601e27ac5177efb884dbb84e735418ad40293499a22cbed9faf31477543460"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/Workspace.swift",
+      "gitMode": "100644",
+      "gitBlob": "9ad7846b4568ee4c15ccc0d1ccee69f6207cb36b",
+      "bytes": 173201,
+      "sha256": "e7dcb9e4bcc7a985f46e562ba2a13073d1dc8d7812590b98c518c40021c21940"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/Attachments.swift",
+      "gitMode": "100644",
+      "gitBlob": "a48dd9dcb4cb42e0119a4f59f5e24023234705fd",
+      "bytes": 7165,
+      "sha256": "c52902dcd0372bac1031db28131b77f8d8f6a9098b32ef144775de483b865713"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/DefaultFolderList.swift",
+      "gitMode": "100644",
+      "gitBlob": "6de97819d3b1a9779f0efd2a73f7cbe82cc496c0",
+      "bytes": 2182,
+      "sha256": "6a493d8ba28eb73f62056231e4f7329501db5e04f198ae956e765a549219a4d9"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/DocumentScreen.swift",
+      "gitMode": "100644",
+      "gitBlob": "d6aa4aa0365f3046bf6d4165c45313321a97565e",
+      "bytes": 29770,
+      "sha256": "d0628badce84bd2ecc8d57d404a5746931330a0030efd8be1071699f2a5e41ff"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/FileOpener.swift",
+      "gitMode": "100644",
+      "gitBlob": "e44c47dc14c9de435463d6e87c74f646f81c6d5b",
+      "bytes": 1547,
+      "sha256": "68af01917de43db8cd7b5baa91ade4ca87e35ca5b554e9c5ec0cb7a98d645d49"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/FileRows.swift",
+      "gitMode": "100644",
+      "gitBlob": "5ef28ca401fdf7c72c9d78b5e89c49c7e3d078a3",
+      "bytes": 35058,
+      "sha256": "42dd15e87489f55b363515a46b0e5a2f000bdd269a497dfa17542d1fd8fa6e5f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/FileUndoFocus.swift",
+      "gitMode": "100644",
+      "gitBlob": "32263f05b4f9bb9ce22e55fef875f291769fde85",
+      "bytes": 5516,
+      "sha256": "43f5f56e58d87bb95d02d61ac0125afcd9b0f99782d60801c5ba6581ec5cb9d2"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/HiddenFolderControls.swift",
+      "gitMode": "100644",
+      "gitBlob": "044f2e43112f70998e68511622ce6f423d15e6db",
+      "bytes": 4490,
+      "sha256": "f8e8d4b63ea8aadcff162830037a27eba1f71b23344deee3990dfda6356404cd"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/Markup.swift",
+      "gitMode": "100644",
+      "gitBlob": "78cddcc4cac807748e2bbc3e201ab4e0e1a607db",
+      "bytes": 4908,
+      "sha256": "c5dc1d4fb806b9691533e838ca7776a185f6cb925ae4bd86b7e69cfc57370808"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/NewNoteChooser.swift",
+      "gitMode": "100644",
+      "gitBlob": "7b73f97cdcd09f6361551b43cf45f8a3c2c5170f",
+      "bytes": 13040,
+      "sha256": "6a94b4376b9713ce175b54ae3b64a6c5c5cd4159abf73f3c964d209e8a219b77"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/NoteContextPreview.swift",
+      "gitMode": "100644",
+      "gitBlob": "ebc3f459a5845317d4807ecfbcdac859ab3e872e",
+      "bytes": 7340,
+      "sha256": "8ca19b3a661fc03285ac3527e1b9721363b2723084d18901feddc83fb3607148"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/PDFDrawing.swift",
+      "gitMode": "100644",
+      "gitBlob": "c1bf098b49489c80f4a048280c9b4db137f92920",
+      "bytes": 63289,
+      "sha256": "d4bf985f7802899bb4b17f6d6f0dab3fab09ec61895be5a0f22099b61a18b8a9"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/PadBrowser.swift",
+      "gitMode": "100644",
+      "gitBlob": "96df574d0b741841fbc7b60e76a8c9b134cfdbab",
+      "bytes": 20756,
+      "sha256": "f5509d5b003102a81b98b97517d29722b00152bed9a5c70ebfffcb2887c53d9f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/PageOverview.swift",
+      "gitMode": "100644",
+      "gitBlob": "0b50c4d1217d509f3b6b2359ca7024355a0f4cc9",
+      "bytes": 19865,
+      "sha256": "ab359c4be2728a49e72614d79f2f2e4267028d95389d36f8ecad1123db97517c"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/PagePictures.swift",
+      "gitMode": "100644",
+      "gitBlob": "cbdfbbcd6bd99150474a01c35d8c91d3b447b394",
+      "bytes": 4539,
+      "sha256": "fb76bdd7de396825e49051e5438fa63bff7a240702be702f422ab2da918d2bbd"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/PhoneBrowser.swift",
+      "gitMode": "100644",
+      "gitBlob": "b33a91d116433be761d7bf20414aa5cc00a8a513",
+      "bytes": 24210,
+      "sha256": "363f2431f8d4ada21dac17c01cfc8639dcb52b151d528cc579c58065f0b29980"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/PhoneHome.swift",
+      "gitMode": "100644",
+      "gitBlob": "e406fede493ce29d4ee5997f6a11ef28c915fcb1",
+      "bytes": 12052,
+      "sha256": "dbf34ffb3adc301cb2db649dc77893a8071d387e66d2591002cdb0b0ebf3bb47"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/TodoSwipe.swift",
+      "gitMode": "100644",
+      "gitBlob": "4192086c9a9d685e0fe28e4a894738bdbf71f22b",
+      "bytes": 10341,
+      "sha256": "1864a427e4e72267f894eca57250e7eb40edb95793840584461aa78e1ee6654b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Sources/NotebookKit/UI/iOS/TouchScene.swift",
+      "gitMode": "100644",
+      "gitBlob": "526c17088d5d819ddb2fb77319c866bbd190f84d",
+      "bytes": 31018,
+      "sha256": "27281f5d97a35fe8834dc093db02ef87e5601708c54497e3b9a76666acc0ca61"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/AppReviewTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "9e3a06ec98d153190439ab75da53a6b61bdfa868",
+      "bytes": 9793,
+      "sha256": "3cf18ceda28eb8e62596874d3baa890360c6749422371a0f0422818003f620f7"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesAutomaticDestinationTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "03194330a4f5fd38ba7973f4275edd595b7fdb1f",
+      "bytes": 16354,
+      "sha256": "4e72383032dd5c823191af71c5858386712dbbdd684620e80bdb239f06c52bf0"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesImportTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "b7c3202761e4365f8bc6ce9711a5cb3a1e55c886",
+      "bytes": 33598,
+      "sha256": "0f3f6082c28d80f4f3a2ebae982b5da821c1b70a96616b1a7cae37dd79d9a016"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesSyncCancellationTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "68ab2d9afe7a64ca6afe7a85af3a3cdb3b560b5b",
+      "bytes": 6326,
+      "sha256": "a040185e554c43189c080d22d5de97cde3a90abfeeca99289996b56996e586af"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesSyncCheckpointBridgeTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "7f9c2a592966f2207c38042c38241e230be2f93b",
+      "bytes": 11765,
+      "sha256": "94d22ea666951ddb332ee8d6419c2d6840757426233fc5c8e4bd87db2c087c9b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesSyncConfigurationTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "95585a395492658eb3deb5ba72f1f82402fe00c0",
+      "bytes": 2366,
+      "sha256": "aeb90b5163e3a3aaeb73215e2d7399440d04af7ce34bdde3ccb6928323a4eeef"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesSyncExportsTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "1e2543262d9a649431f60ab3c275e8efc4f4e342",
+      "bytes": 2304,
+      "sha256": "38835d817940b9f25b3010fc5b7b6766e987f8283ce06bc22e41fbf3255dc1a0"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesSyncServiceTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "c491539e0923fc8255dd7d0e4a631eb8f27f24b1",
+      "bytes": 9421,
+      "sha256": "8d465e707517e16e8de7badc9b80279f43e32b2d81d9e33b11e29b655e544edf"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesSyncTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "b4e7a45b83c826095cd431316526f8b2704d966e",
+      "bytes": 16547,
+      "sha256": "f48e960d876b5e3abffba5a159e66dc80b3bf48ee3980fcb5ed1471d5ae0d004"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/AppleNotesSyncWebArchiveTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "347d5c1a4ea0d2413bc938c4d7b9f967754e80b8",
+      "bytes": 10599,
+      "sha256": "852488f17bf1b2bd4bc74963f47c3bfc2d6685fc1cc544156f9171e432846ce6"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/AsciiDocEditingTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "e3e343ccf8daf3512c4ec97be08d8b448f6f86d4",
+      "bytes": 17863,
+      "sha256": "2deb7b834fec78fc7c955bb723bd4a61ee4bd97450bed12a966fafb25a5e53db"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/AsciiDocParserTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "4153942e7fb9963181ffb44d7173c11af9f38918",
+      "bytes": 15454,
+      "sha256": "78ddcf43393fafbf31e94997cad0e63fad511203c083b9dbbd65a0b7f053f6e1"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/AskBeforeDeletingTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "09b1bdb54b27c09570540c7de5bae7444b2c30db",
+      "bytes": 12946,
+      "sha256": "f41428dc16ca6e7c4df040451fa56bc09951d45d09271dffe6a52369f770e669"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/CalendarTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "3a53237ea9e06e032ddf464010cf1916bc0f512e",
+      "bytes": 10570,
+      "sha256": "d39948fd8c17dbf86de977d69a55a1e068bd6e8683e41ad98b8df502196d4ce4"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/CaretPlacedTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "785d8bfc99623f46d2f00900feb1c0ae6eac9153",
+      "bytes": 1535,
+      "sha256": "9a16225f99bc98e34d91a5ac03a27f0fdce9ef03cdbfc2b58a07fa02ccb6fa7a"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/CodeBlockTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "095ce77385ce9999d616fec110bbd9502d296d40",
+      "bytes": 8291,
+      "sha256": "109aa7d7b99ba96a28c804d83a277d999fab035e85fe32699bd03d8b7d1dc517"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/ContextNotePreviewPolicyTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "b81aa814088be4c9c7478c2f0d399f3e05cc5031",
+      "bytes": 3570,
+      "sha256": "52bb106c8ce0f2f4c729332f6700022bd0b02118a765327c5932becdddb09fb2"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/CopyFileTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "62c554758d0358bb82c0cd24d307a10c29e104d7",
+      "bytes": 26711,
+      "sha256": "0a04792aa0b612d2ae41eb1963100450619156083e0fa16e24379aa48d9fee0d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/DragAndDropTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "49a59d722b08cf832a6315b9cbeb505236058760",
+      "bytes": 24756,
+      "sha256": "c3b71c3fc14818f8d89d884366124b4c848d5e9547e2adc33cc2df770b2b21de"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/DrawingTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "fd01843405e2441a8936faa8e5398f8afd7350f6",
+      "bytes": 29060,
+      "sha256": "60b71f31da71b51e85205a0aef3f72370e53e226c5a6276c893cb818b742e619"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/EditorBehaviorTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "907bc945c0be67d7a0cc09688816ca1eabf32527",
+      "bytes": 36874,
+      "sha256": "298b41d530288a7f0e291d7aa598cc6617c004816d8bc840f3b4a6fc20acf089"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/EditorFeatureTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "8b96c550d426bf5a021d691f8c819c1356624958",
+      "bytes": 9028,
+      "sha256": "6b3b9505011fa0eba562936ff513f140f6d4f947f84cc4544139c0ce8b031a65"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/EditorHarness.swift",
+      "gitMode": "100644",
+      "gitBlob": "2b408f6e44926996fffe93faf8bb07629fed5443",
+      "bytes": 9778,
+      "sha256": "e78f524c6763cb920cc5111b276dcca84addb542f57be2731d45ca9a65a823b5"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKAuthorityRetirementTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "41926ddc3d49bd998c43c11ed56b7c8fca04bd55",
+      "bytes": 18256,
+      "sha256": "c96cf50adf04a136767d760f1517cc073262ceb912845d9c48753121e29775f9"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKCheckpointTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "8ba0202d11a7d509f473e866d6a03cda8756658a",
+      "bytes": 47691,
+      "sha256": "5169c403a32a2ece9a5974ea8bc7552461edbadf5ba473bdd186f819ddde0b7f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKDraftLifecycleTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "79cfd8a634781b672cc0ee7f55da7dab7694edab",
+      "bytes": 29071,
+      "sha256": "a49cf43b41ed81c8307360cd8425920ed5b3978edd88794e26f11ccb23d1e65c"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKHostIdentityTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "d54b1961625ce384457a54ada8a10691d67edcf7",
+      "bytes": 18905,
+      "sha256": "9ab080f12504865c413bbbd07ba681ba0c07d864c1947c4d6430484faf78a4ec"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKPresentationRetirementTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "cdaf5b80cdca866a5c55727a437b5ddc1eb0cfe9",
+      "bytes": 24019,
+      "sha256": "9dce8f918f4a3784ea8d300e77ca4ca80d00fd96eaa6fcd7d815f70e5a9f8a69"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/EditorSDKTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "adf737a05e5c6d3488112167a5283b5c188ed94c",
+      "bytes": 28427,
+      "sha256": "28b128e103aecfb7ffaeedaa7ba007819b8bcdef74394a93c37ed02a02e4c08c"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/EditorSmoothnessTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "4be3e59006d48096da92b84ab96b233dcf631f82",
+      "bytes": 11870,
+      "sha256": "e1eceb37bcfae86ea8077cc51e64c4d24f622a67b6d2a654cb22c57fafb464f3"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/EditorSnapshotTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "a5eb623e889c8a24498eb3444930a631f2b4a3c3",
+      "bytes": 2938,
+      "sha256": "b13e6054c95fdef4fb91adf3110a68f3a2bc972a319b7e5ae01ef92bfd49b82a"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/EmptyNoteTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "a70a9ba35cf9fb2e2faa5dd6b5f821c14f9bf4f0",
+      "bytes": 13844,
+      "sha256": "90d3a7c9e40b03ce412fb51bb301e4408ce21735ab9a6430e2d0fcfa5f030f12"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/FileAttributeTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "ce832b7dd15628da2c3dba85511130057e31a502",
+      "bytes": 3627,
+      "sha256": "a9e222a0fedb26f7953820841fb1fd0330baf153b626c75db01893a86d2ce2df"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/FileChangeTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "389eb161add845453bb164084b97b7a43a7ddbe8",
+      "bytes": 38776,
+      "sha256": "8907fb3354d349ca62964abc0a5af4ec1c49aaa5785aec0af14219064f408693"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/FileOrderTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "17aad73de1f2a11f3d61aae5698f233acd40b6cb",
+      "bytes": 21850,
+      "sha256": "e2618abfd09b0ed89c8e46b08e4e71d0f962d3f54baf90505a59584ac29a775c"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/FileUndoTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "5eef929ddf627b830bf22f4de0c1c3afffaaa278",
+      "bytes": 18124,
+      "sha256": "b90b5f07e937f291b4a9dd3f1607b3b620b7e689cb260572bd6ee0b3f29a476f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/FolderIconTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "333969e26b1f36a1df12de1e51e3121152bafa8d",
+      "bytes": 13912,
+      "sha256": "1749f69a232a654ef50a6b249736d26efb04c9e7086e99cce0c3611d5649ab53"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/FolderTodosTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "601b0d0dc8a94d308320d9b2e854f55625f581c0",
+      "bytes": 14738,
+      "sha256": "3ae59aa12917b87c73286ed38199cd8a2514a6ab1a79c094d90b1f50a800e15c"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/HandwrittenNoteTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "ea11c17e67acc572be6c040fb084920ae3399044",
+      "bytes": 51830,
+      "sha256": "25761acbd1283321462b4f041602f4658c74d4e0b755c39e99d62712b4623ee8"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/HebrewCoreLocalizationTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "c385c66a31878325d0127d8a6ce01495232bf1e0",
+      "bytes": 1992,
+      "sha256": "e80aef2bef1d7933478d53bc6c56a7d14c0585f63abd8cb9721ed9e9ecd80b5e"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/HebrewEditorTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "6ccdc13e09f92bde541165f8ac64e8abc28b7b37",
+      "bytes": 8780,
+      "sha256": "dcfd1582959e72129be7949f9a6ed9d9b1cd9050a32758a38ba3365ded4d4e96"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/HebrewReminderTimeParserTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "3a717e562bc3e94d9878cb00a7a5991c27affe8d",
+      "bytes": 3154,
+      "sha256": "eccee9642f158b83c5f20e060c50ef279e13ae98ed4c1a0d3280d508cb1991dd"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/HiddenFolderTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "d7a4557041ce2cfeff4a4ca535c2245e236f8e8e",
+      "bytes": 10835,
+      "sha256": "5c1c64833a95c44e696fd366cf10dede7a705a68d79efc9f11c54c36c2e6d361"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/ICloudDownloadTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "3fcd964b710479ffc692c39f57397580bee41411",
+      "bytes": 1647,
+      "sha256": "cc17843dcc8ec092f84486917692e04a830173fb6074b8a3287c7576b02e1639"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/IncrementalParsingTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "a196fa1e248e8d3cd55aca3416dea72561129a81",
+      "bytes": 16808,
+      "sha256": "2ce45bd1080b24c84b644387a33d3c41b1afc568e7c7e403c59e0d6d8bf83246"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/KeptFileSearchTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "e3ee2f65089322c31fd8e958c20a8cc673bce374",
+      "bytes": 7892,
+      "sha256": "27c006a196cef46b7ba5a485d9988eb5222de9491c15fb8c2cbca24cc1305888"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/KeptFilesTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "591d0bfdcfc5e95e4f6aa2ea8fb9e2e1c3089dad",
+      "bytes": 6670,
+      "sha256": "edcc8ad5d93f4cf3a2db37a5a723bc41e6eff28929426bd9b3ca18c37bbc44e6"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/KeptIndexTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "eec344b97b1fbf381e22c9248dbedb1b98aa8eb8",
+      "bytes": 10454,
+      "sha256": "868caca3df524b3f33aa83897ecd84a4955eb800dd98f5d25d74601ce69ba207"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/KeyboardFrameTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "9b65c396824e2ca8daadc22e43b2786a05c41a39",
+      "bytes": 2856,
+      "sha256": "6124b928ad46ed7922c69edceab2302423a968f89dc27b4f9134f7bc52a38709"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/LinkFollowingTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "04b3b0b9e57bc0b54fcbda5590a3b6a0e3491626",
+      "bytes": 23555,
+      "sha256": "288327b49b00717348ab507f18a3a9963eabc65bfe0fd616ad31f1ada848dfd5"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/LinkUpdateTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "f8a5511781c6a5ea99ce8e17c3572461cdfc9863",
+      "bytes": 22763,
+      "sha256": "2d22b1e0e4cad00fe662c376514968e2eaab006f8809654f342063cd813f7048"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/LocationTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "26445567e521fbae99dd3f1af95e3981ad9919e5",
+      "bytes": 38637,
+      "sha256": "75af3f447aed9abbbbc89e4740701c0978d77d5cca4adc7d8a5862245097e04b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/LooseTodosTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "d129d63c2d7c205969e2e0e677f6c7599363c931",
+      "bytes": 24343,
+      "sha256": "bc3561f0b47b2e978d1577e711b9ea31b3d7c6ffed4580593d353aa967e0094b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/MarkdownEditingTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "83af5e7ccc19a0627e6df776761ffd7d3a2f572c",
+      "bytes": 18645,
+      "sha256": "ebf182d4722dcb9af4e444d0a7444f0b78916e44f71c5e1f9fcbb61a88746ccb"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/MarkdownParserTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "6fa8f380de5978944595a47a76cc8e98a7f89896",
+      "bytes": 4532,
+      "sha256": "641c68410d4ed4153708867c5c28bca241f9c197b153443ca74bc0c21384e5c5"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/MarkupInkTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "64e0318c374ae450324c764337e54da173bf4642",
+      "bytes": 40570,
+      "sha256": "a5ee1733fcfdd7609ab15d75bfbec6cad2c754c5a831d535e3beb9ffe1c74841"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/MenuEntryTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "fd009ab192214be97daa50d32414a679d0a78eb9",
+      "bytes": 3010,
+      "sha256": "db68fb94a36db22c09db2dbb3987926134febef16805e326b455de2dea2f0810"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/MovedFolderTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "77f1751a7d5d35f72439f2ab69995e5fc3de61a0",
+      "bytes": 5521,
+      "sha256": "98b83bb3c11e18959b91a4d18aa0a752860f4da4b10869f5cb157901dedcb504"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NewFolderTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "ba69f5318865ded194f0b143b04dcdad46e108de",
+      "bytes": 18772,
+      "sha256": "1f370120bd264eda12a85b6a3db2f35e3543b6860a2ad86014f15fc2a702d91a"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NewNoteIntentTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "f652f05054c4886cccb5bd9b59670209a85144c8",
+      "bytes": 6037,
+      "sha256": "5b232cef95c11e74e977166637b7fdc641aa2ac14106e89b7a99c890acec9233"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NewNoteTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "b98ab697fac8f9fa0e2c60796e6ad72fd6e41544",
+      "bytes": 14994,
+      "sha256": "ed18ea37904677e963e69d6795c1ff33da682177894461e30a6dc04b8ff3bd4d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NextcloudSyncManagerTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "d5bb51d4b004f8d9d20fc4464d8a0e2a654e3aaa",
+      "bytes": 3355,
+      "sha256": "3ff2ee0e33c22c37794d47f79d21da9be252648c3e7f808861a7f9238c920dff"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NextcloudSyncTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "6b9efdabcba5f0c56a68885ca107a2fc88e0cbd2",
+      "bytes": 13999,
+      "sha256": "ff2bec6d131013006883c17c5ed75adbe03b87383dcfe4ba9dcec152f6f6d49d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NoteCreationTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "fa2a048dd817c69bd53e9e3370537c98f957e302",
+      "bytes": 6956,
+      "sha256": "547de46581333666dd24e245ef9dceb1fd830e4ed1bc620d22999a121555a1a7"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NoteDocumentTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "c88b8913cfb3bcc2cb17dfab8dce889098a9d487",
+      "bytes": 50625,
+      "sha256": "85b82a58634f74b093e8da6ec83cc498062546a9a21fae19e691de4745adc5f6"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NoteHistoryTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "955068e899d256424eaff747fbc7a90af760c92c",
+      "bytes": 35662,
+      "sha256": "672cfadf82e9252898280e2c7adc17e85580113fcd1a9ddd8b8df69bbdc723ff"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NoteLoadingTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "484282c7b69a2e6c4262b2f802eae078ac187154",
+      "bytes": 8549,
+      "sha256": "c5d566e5b6d13f0ed2b22f82be71a14146d577f8c3c189421705ed8197111ae8"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentCloseTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "f254b241a84f7a5993c5342d005937f17f2703aa",
+      "bytes": 23975,
+      "sha256": "416e118632892cb0a5583568d4de6ef31763cbb5cc42c188485e45f975b6684f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentDuplicateTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "0430ca1bb0cfaa616398c28f364ab5a8d11d9233",
+      "bytes": 4631,
+      "sha256": "7061f593a8b4e958da0107414577426a26eca8b4c9a33c42ef6c046a96baa8a5"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentLifecycleTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "cc91f3d33832b546a2279c02806dcb29b7afeb13",
+      "bytes": 29747,
+      "sha256": "64d8e83d71d31f3e3034f8817c2ed65f25195eb9915b61952058093eb8416193"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentPayloadFormatTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "2a8be50dcbe753ed65db14e2f8d92c72fdf1f16e",
+      "bytes": 12684,
+      "sha256": "31d2d7b7564a98e237758af7d60f4708166f3869348e38a1ae02153bcf4977d9"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentPendingInputTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "1f4b03aadd8af03c8160efd4ce22a8c7f4e9f365",
+      "bytes": 3405,
+      "sha256": "97ba2f9ebe6235c00d3e5ef8d8f848e697f905eebf7d2064fdfeb35289567bcc"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentStagingTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "c9921821d2a6c9a9c569c233773504e59e943686",
+      "bytes": 26141,
+      "sha256": "0a40591898d254aa02dfbc66047f0b881feb91df841951d47ecff55e9ba22be6"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "dcbfa46ae6a180d5ee09779f0c0ff22d21620353",
+      "bytes": 17488,
+      "sha256": "863315b8d28d5039f5634eb9fdceefad12c09ae1eec952176dcd4858ea9d1b96"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NotebookEmbeddedContentTransitionTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "0170bc8b2e8056d4c6326ffa404983fdf2ffba9e",
+      "bytes": 31483,
+      "sha256": "8d71092bd4cc5f48194e5ea3c04c7022cee41df1564aa9e09672408d8c503a99"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NotebookIconTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "057a9ae6541d7fc070ca52c3de90e665f45a38a0",
+      "bytes": 4803,
+      "sha256": "ff3ea6681ec642bb68b2cd2e2308663588d332965d15af1a55de33c21149bca7"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NotebookShortcutDistributionTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "bea5a3532c63e2efcabc3ff6efb5a0ff41673544",
+      "bytes": 7400,
+      "sha256": "1b03a77696b91e1370c8c664871250f5fb2dc64b80d1ed9c952c8007a98f9d4b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NotesSyncActivityPublicationTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "69c2f1b9fef12fe0099b644ce16ef370254413f2",
+      "bytes": 2721,
+      "sha256": "72254f5374360e97952a5ece1eb22ffca4243012da930e4acf1dcda8fcdfafe9"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NotesSyncConnectionTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "e81e75a17dc0c36f5fdf58dd563afc1f683b9c77",
+      "bytes": 1840,
+      "sha256": "67d89c70ae0362b3f3ece97d9052b1003d910ec51a9d36cad0684bbda3018e85"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NotesSyncLiveControlTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "b1b9601045f0f0417469fa5657b5da443fe4f560",
+      "bytes": 6662,
+      "sha256": "4f0350c9e15055f92d35a1c5ff5b8902af7e3fd6dc01eecc87dc2c195a3a3c13"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NotesSyncTransportReceiptTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "c3acd509f9b5e027da0ded4c4bd41936098533ec",
+      "bytes": 2017,
+      "sha256": "465dd1c952fe7c6df667911bd6953798b6b335f8d92e3071f854ee048fccb6eb"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/NotesSyncTriggerBudgetTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "740b20c91eb679bf25b4120f2373808994ee71e3",
+      "bytes": 4480,
+      "sha256": "ca82f61922c0c03d93397803bc82415fb7f241840def520d4d6db1bcb40c413d"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/OutlineTextDirectionTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "948ad574ca3b571d844c56760ab9ecdeb6ea74dd",
+      "bytes": 756,
+      "sha256": "7cb62e3fd962c8603763645d16a55d250116af937b374dc6a1101128b646e9f0"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/PDFMarkupTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "cb3f3df8e7d7cf86f669c95a95e3b90e4b8a0281",
+      "bytes": 17810,
+      "sha256": "7687669408c8cf4ed1edc5a4109e09a57ee82a88be0f349b48afcb55835d85f7"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/PastedNoteTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "a22caa12f005d48689654ff00ef00a037c0dda2a",
+      "bytes": 8024,
+      "sha256": "21eff2053d565d0ba313a21eb976062b9f959f85a795ec8463ff3757e4592cd0"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/QuickLookTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "19e34b5027a64db5cd8e23621ec783248dba542b",
+      "bytes": 20605,
+      "sha256": "16bde521e5a00805784e381fd2756d31b5e55ae1f835ba27cd56aef67924942e"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/ReadingTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "ea053a7ec7e0fc3428346023c64f9850a94d9c7a",
+      "bytes": 17624,
+      "sha256": "075defad494b220102a3f5da5ab08415e21bedbc730cbbe6d3e911c828b97244"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/RecentFilesTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "2e650b184a55ce2725d61e060de94ffe190c5b8a",
+      "bytes": 6784,
+      "sha256": "524277b3fc2f22e3dfab61eae160e386c819d7cee309033069017aa94add78e6"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/ReminderTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "b818f66ccf1cd6428ba80550662ac2261d224093",
+      "bytes": 10896,
+      "sha256": "3f5649ac850a4035798e825e47febc885bdf3b5d770e790e0523fb0012ff90cd"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/ReminderTimeParserTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "ecdba68742421c819c503309de0f6c5a1e189cc1",
+      "bytes": 12459,
+      "sha256": "fe042d603ce305bf9eba61a245564b4c33a5a9320ab41427f8681e2547bad0ce"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/RichNotesImportTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "eddba3e47e53ac80fe754a88fdfb3032e8d86e1f",
+      "bytes": 7868,
+      "sha256": "298fdc80e5dfb86b44cb1b687b2865590f97860d9ef8a66437e5301bcfaeeece"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/SearchBenchmarkTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "3e0da75c9b06e1513840f5dd69cf804be40c43cb",
+      "bytes": 7897,
+      "sha256": "605580e5977ee3628485b592b14df4d3e97852aca5701e1500e1ab6ffcf2efc8"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/SearchIndexTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "c2eff400221a60846d81d59d4b2a84438ce1fb62",
+      "bytes": 8504,
+      "sha256": "75ab2c2f3fb535fa79d36b28a3b921bb2d3e74da0d8c9cd7031a4d4f4bc4adbe"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/SearchTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "ae6e4b5fb953002ffb0833004e118c0496e49064",
+      "bytes": 24453,
+      "sha256": "1c2e93a6e4972dfb5e92f7c713e4abb977fa7d53100f23392c7d40d6df68fa3f"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/SharedNotesTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "b21563896c191e9a18b171100bb565f3cec01ed9",
+      "bytes": 18984,
+      "sha256": "140bd9d785b518d23eb25e60e9e92e7288f64492edc325b6ec5240481749b8dc"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/ShownTextTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "0359be5b6f62e75aa40472e5bb5df072f3a6adbd",
+      "bytes": 4358,
+      "sha256": "5f90ac309e16cd2af50c48195f3bdf7627376a738bcd7823db143a8cf673f6bd"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/SidebarLayoutTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "22338bc5d369fd2336bbcee695311a3cbe62b248",
+      "bytes": 7359,
+      "sha256": "886c3dea4220b5275ef590ec1a5391ff7e4c7971d839f7f1d75ca689a2d8c09a"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/SpellingSettingsTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "cfc03e8f8fddfa088fc0570531da17e03f75ddf3",
+      "bytes": 1540,
+      "sha256": "a9dd85dc91ba6a22ec9cb26f4579b90402c5862d05172b4744b5945055cf77a0"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/SpotlightTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "5da35095910da229f6a1e9b2616a0a2a3b134754",
+      "bytes": 22023,
+      "sha256": "03288eb08e4d8dcfd631840e1e576565037c02cc279361c6bce7e9e176359fcf"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/TableDeletingTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "fa0f766846f2b70a4b1801643ca3bc598e83582c",
+      "bytes": 10306,
+      "sha256": "7e24a71b17feff1eb89eb96ce3f35dee014952be9a69f4df134f7e864ca2f0ef"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/TableGridTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "62ad2a23099ead751096cba60ec6c2940be20cd2",
+      "bytes": 14722,
+      "sha256": "6e197ebd09619fbd9fd000a28c265e156437c80b21932d85ee504f352449b685"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/TestRun.swift",
+      "gitMode": "100644",
+      "gitBlob": "f18c637f40ca68ff0b508b016533cae364dfeb61",
+      "bytes": 6380,
+      "sha256": "cff042f6f3e3716aa13766e8ea349d7906996cb022cd2c27ed49e4bc8483d699"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/TestRunTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "c8656436e4d1e62968f2ed87f0070f55b1ecac2c",
+      "bytes": 1642,
+      "sha256": "88ad1ec25a6df8fac94c01c0da63e7824fa487ae8e73d9c69f7c1c1b128717e7"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/TitleAndMarksTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "c4bce0ab24c5aabc09fba36bd5ae2258669ac5ba",
+      "bytes": 8589,
+      "sha256": "609c7d4200d1eae45d4d856f4301772d4ca77e753e07eb17613c737f24e00b06"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/TodoEditorTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "b403d26e86c401cef87056b304da28be827eacf8",
+      "bytes": 9231,
+      "sha256": "673a5339a44ba9939a82108382b530f6db6dd4b2b8ab1a3db77feeadd3d5e886"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/TodoListTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "6c124a158281f0db6d3289771bf2daf05368bd0b",
+      "bytes": 38294,
+      "sha256": "ce98d091f1b11194a38b77e3d761453a508a92b40e4227d2b0f1e564c203698b"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/TodoRepeatTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "62f91dd829db653493aad0021e1033b1c6002596",
+      "bytes": 23424,
+      "sha256": "ed2444eca4baa793a0f312b805554cd42ab22e32e6876142f0b16737a7e15ac1"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/TodoTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "ecd36f75434b546bc2deb8dec475971129afce0b",
+      "bytes": 24540,
+      "sha256": "9ad61f50981aff716a423e3e5979da7f15738124910099664312de720b0abb80"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/TypingRulesTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "ee1c747bc1dd7071e07a30416502c450b2837552",
+      "bytes": 7729,
+      "sha256": "c47798c0a9480d304239f3c3ad7ae2c9e4caf06e2445ced7c4234a3ecff8da13"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/TypingScrollTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "212892b0a27201e0361b6933c97caa91aa53209f",
+      "bytes": 6297,
+      "sha256": "51722d75b453a25fb1409ed17a89e5dab05a29fa7ed7b1b8e65620c1014d1168"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/TypographicSignsTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "da2b4293da3145c7fffd506e667121f51cedc638",
+      "bytes": 6052,
+      "sha256": "529ae672f673bade47613a7b2a35413f66f8109a9229aa16c01f3b6ba0b108eb"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/VersionChangesTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "a48121fcdad2157ead8905f91643e8fe975db042",
+      "bytes": 6872,
+      "sha256": "7d0b85bc14161567aa8825a3675130ca9e701d9ee485e3fb9fe062391a15bdb5"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/VersionHistoryTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "b82c5a4a7706cbcf43bc75254e6155a29783d255",
+      "bytes": 29289,
+      "sha256": "8d68acb46de711395d20a73f48ea3b8a723bc6b1ec46524b6de14157e9f8abc7"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/WebDAVClientTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "065cb29f0b927334ed2f23f69c8358b899828a2f",
+      "bytes": 6940,
+      "sha256": "f34b48de3d2a0f93773304c62ff31728da8a963e811fa0d90a6db1d7316e8c37"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/WidgetDataTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "9d62014414c8365f665aace07b1e473485e4ab5d",
+      "bytes": 28460,
+      "sha256": "8b94b90b7bdd6b501fc840953e16599210a79181981d73817e4ac8f26874cd28"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/WindowInFrontTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "0b2f1d44e236d66ddb8d787ec8254221a46e6603",
+      "bytes": 7334,
+      "sha256": "8fd63a07e6f0b3fd2c2ef7f831442c25375d01fda4835c3522af8f0f7d8748c0"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookKitTests/WritingBarTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "d8da3fb66c8badbac04faef7e7e0e138127b5b36",
+      "bytes": 4025,
+      "sha256": "eae1a3302b0677483589cda90eb0de7f76fc7c763306508cea1a5b727998453c"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookTestSupport/TestRun.m",
+      "gitMode": "100644",
+      "gitBlob": "9f666c99c5f1c83e8ff47b4d027e32cb23debf42",
+      "bytes": 2937,
+      "sha256": "d267528ec85d86cbcf2c0446aaa322cbd620aabc2db2abbf5f245a97e4457654"
+    },
+    {
+      "path": "source/Packages/NotebookKit/Tests/NotebookTestSupport/include/NotebookTestSupport.h",
+      "gitMode": "100644",
+      "gitBlob": "712d7cf0fa48a24c5e5d75eee33b0e310b5bd50d",
+      "bytes": 416,
+      "sha256": "4c0f23b6d2c6da1f652ec7970ebf696a4e9e1778f0697147aad8cde1410a4410"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Evidence/sdk-stress-10000-r1-sources.json",
+      "gitMode": "100644",
+      "gitBlob": "cd88cd42228da7104a0acbbc924088b1a59ad2e8",
+      "bytes": 930,
+      "sha256": "c2b6436feaa6d2e8e12ab3ef79c06b57c0faadb5af1633a0f61838a8f2a20014"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Evidence/sdk-stress-10000-r1-timeout.json",
+      "gitMode": "100644",
+      "gitBlob": "004525cc9d0e189b06e7204e224ac63f1989343a",
+      "bytes": 1029,
+      "sha256": "5a83637c3aba8536a12ff5c65a1a05a1b7e21a13eefa1bde65aafff0e536457e"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Evidence/sdk-stress-10000-r1.exit",
+      "gitMode": "100644",
+      "gitBlob": "a09fd8ad47268facfe50ea952d980dc5627594a2",
+      "bytes": 3,
+      "sha256": "6affdae3b3c1aa6aa7689e9b6a7b3225a636aa1ac0025f490cca1285ceaf1487"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Evidence/sdk-stress-10000-r1.log",
+      "gitMode": "100644",
+      "gitBlob": "aa9415f2ecfbd63286f129f100897c0788c49336",
+      "bytes": 284,
+      "sha256": "0ed23c1682de64f0f37a74fae0f5e7f37242e1794d317dfa5235100da8637ed5"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Evidence/sdk-stress-10000-verification-r1-metrics.json",
+      "gitMode": "100644",
+      "gitBlob": "281857e2c4edea05169946a21a3b6fc1fdf03f89",
+      "bytes": 746,
+      "sha256": "cceb6bce6ef56d59f8995997b17daf3db3944b331cfcffaa08fc5dc69ac96af2"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Evidence/sdk-stress-10000-verification-r1-receipt.json",
+      "gitMode": "100644",
+      "gitBlob": "d62d797d2254cb00df615305192cc545215738fc",
+      "bytes": 1977,
+      "sha256": "0b8d123e539b35c9b8b62a73a04db64d05f3a5c3b43320312eec7d4f73caf6ec"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Evidence/sdk-stress-10000-verification-r1.exit",
+      "gitMode": "100644",
+      "gitBlob": "c227083464fb9af8955c90d2924774ee50abb547",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Evidence/sdk-stress-10000-verification-r1.log",
+      "gitMode": "100644",
+      "gitBlob": "89d0eb9dbfad484821c0e504266f73c6594c9b8a",
+      "bytes": 2019,
+      "sha256": "35f67f5715ec0ad44f127d8fbe8e00e3baa0b21d7114cf2a1275b25e8b00bab9"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Evidence/sdk-tests-r1.log",
+      "gitMode": "100644",
+      "gitBlob": "f5550d8c34280ae9f63450eb707f3b8470cc06e7",
+      "bytes": 5150,
+      "sha256": "70f866c7918f4915fd2712b53184116e90718a9d066cb79d7087e4f6d12354ac"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Evidence/sdk-tests-r2.log",
+      "gitMode": "100644",
+      "gitBlob": "2ff33649024a25621656d0211eb5241a6cf3dd78",
+      "bytes": 6096,
+      "sha256": "c00eb631dbcc1945ccb4418a0fd6a713f29a47d223d75d235b15fbc8c39ac526"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Evidence/sdk-tests-r3-receipt.json",
+      "gitMode": "100644",
+      "gitBlob": "b46f2bddd2af0f4b2868a552bcdc628cc115a958",
+      "bytes": 1504,
+      "sha256": "6168fe38b84423b3bf2fdddc99ecf0e738bb46a1736aa5b7710603c36fe38511"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Evidence/sdk-tests-r3.log",
+      "gitMode": "100644",
+      "gitBlob": "6d61149bdd96eab4820a878e733de97b0d30544f",
+      "bytes": 6499,
+      "sha256": "94f67f8319bdf5f4cb2c94024ff1172e728b9e9d6677658eaa685bc3622b6477"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/LICENSE",
+      "gitMode": "100644",
+      "gitBlob": "f288702d2fa16d3cdf0035b15a9fcbc552cd88e7",
+      "bytes": 35149,
+      "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/NOTICE",
+      "gitMode": "100644",
+      "gitBlob": "8fccbee7f0374577f764c8e7682c76a0a3a43bbc",
+      "bytes": 1717,
+      "sha256": "09ef6347dff4fc657738e2ee08e24543a398ad64b06c1c9e8ef65db1c3bd1506"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Package.resolved",
+      "gitMode": "100644",
+      "gitBlob": "e2c583a0bca964ef26a95ae8af445e13d6494c0d",
+      "bytes": 387,
+      "sha256": "521ee438e82c44c1862f5be51d3b106c0188478dfb7ef235e6843abfb57a1e77"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Package.swift",
+      "gitMode": "100644",
+      "gitBlob": "aec65feb2c750999919962eecd6b2d220ba9f6cd",
+      "bytes": 940,
+      "sha256": "3b07255faf3ba5d34ac3ff10b7997a085e69513388ab4e8b4cdd76095b2a6483"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/README.md",
+      "gitMode": "100644",
+      "gitBlob": "d71e6e0eb9a101961504b4128f8b878b0836d248",
+      "bytes": 9133,
+      "sha256": "254568ebfde59cdc7cc3953819b6733b3421076e207c41f7a21b028d71f11273"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Sources/NotesRichImport/NotesRichArchive.swift",
+      "gitMode": "100644",
+      "gitBlob": "77906deb66609e5544b174ce7a4e110e6abf40a2",
+      "bytes": 31269,
+      "sha256": "2a4438d9cec2d03a5d35bc67e4afba5eee3ec260d5ec161cb7babd241e6f22f0"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Sources/NotesRichImport/RichMarkdownStyle.swift",
+      "gitMode": "100644",
+      "gitBlob": "883b8447c48cee18d12d9b33d9d7ccff4d4e2d47",
+      "bytes": 6794,
+      "sha256": "18b661afa3f924aecb640c55c677004cbec3f922b3b8b0cbbd9f854a2024d114"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncBatches.swift",
+      "gitMode": "100644",
+      "gitBlob": "12510bb3be580ee62874a3cd5e318343bf6f0c36",
+      "bytes": 30583,
+      "sha256": "e537b2979c5bab22dcff069fddb27ccc0f4f13d2c304d2d9a32dd2a74911d970"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncEngine.swift",
+      "gitMode": "100644",
+      "gitBlob": "420b82be32e4417adcd0211063c037fabf583bf4",
+      "bytes": 38182,
+      "sha256": "352de45ef28ba1add98841fddc96bacd6575caf8baf0a9493324963eed659086"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncModels.swift",
+      "gitMode": "100644",
+      "gitBlob": "4fc2cb9bf14440144041823b4a9497dd7b95e351",
+      "bytes": 12102,
+      "sha256": "4d3da63ff45374dcd2715b5f6f5bc45d83850d524b451205897868d9a95b18e5"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncStorage.swift",
+      "gitMode": "100644",
+      "gitBlob": "f4eea3e573b9abefd5a7538b0f26442972e85509",
+      "bytes": 1200,
+      "sha256": "ad2d741ba9e7e3bd0d70f18071f85e4292cfbc322479c85d1c2c35c0ff05c6fa"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncTimestamp.swift",
+      "gitMode": "100644",
+      "gitBlob": "33c46550bc9b0de8af45cda69d87cde70011af58",
+      "bytes": 1719,
+      "sha256": "120b0e7ba232bf29deaac45745fbcaaefb10d4271afefb6ab8f03625bc7369d2"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Sources/NotesSyncKit/NotesSyncWebArchive.swift",
+      "gitMode": "100644",
+      "gitBlob": "fefbd2095053cf7b0a48196bea11cd867fc7a30c",
+      "bytes": 6135,
+      "sha256": "781d6e6e309f9837beecb426e52a192623ed9e5cf54531436211277b72f6ac5e"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTableTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "aa4a5f0f3ba87f8102eaad25513ad23ae96ff7b5",
+      "bytes": 3647,
+      "sha256": "097f1d2d5b20186d45237b4fcb898ee9ee05f79a509057595d2d72a63d1c85ef"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Tests/NotesRichImportTests/NotesRichArchiveTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "0e161ecb2900a347ea935ddf2b61bd95c4c167a0",
+      "bytes": 5569,
+      "sha256": "e2225235bc3b592d83df722bf20ca59f54d79d7e922254fa0400ca31b0cf4401"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Tests/NotesSyncKitTests/Fixtures/Captured-Exact-PDF-Note.webarchive",
+      "gitMode": "100644",
+      "gitBlob": "f74d190be36e0af845b50f8d7969b43c9c78f72d",
+      "bytes": 6517,
+      "sha256": "d850b98167ff06f1fbeeaffb855dc7de8cfa9705a7fdc1c9028a871150480b58"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncBatchTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "876a4f9f9b024431ad0b8e0e369e53e4a21de6ec",
+      "bytes": 27903,
+      "sha256": "ae148a38f072403ed99ba68e8e4b849176835221ef9a3fe6289aebfea0b186f1"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncCancellationTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "cb3f7905811a9b48281fb90e361bc9a5d49d3a17",
+      "bytes": 15586,
+      "sha256": "66682c41a69f6c7409b739d8cd084debf975b78b94a795cd24cafbd479f52e15"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncControlTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "99a26ece147ba1caea3e23b985a4cf05736dbdc0",
+      "bytes": 5783,
+      "sha256": "aff93cb55643ff6e64c61e50e0a471944ae12c5cfb1e92759dea6a41f260d42b"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncEntryWindowTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "38fdddacc469033c783deb0572f746a3df3dbc64",
+      "bytes": 6712,
+      "sha256": "cc2d091e7889e867fb4b0686fb101fa9de892163ffa6cb2d49664bbef7990169"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncLargeInventoryTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "5413606a6d9cb0a5072cbf94732a0c12b06cd2fe",
+      "bytes": 6356,
+      "sha256": "959c2a4ca44d7f0dec129d7657e01dad74806521bf6b55e568185e8df8563036"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncStressVerificationTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "1ebacb292f346c15b4638a4daaf20a03beb444a9",
+      "bytes": 5415,
+      "sha256": "e787bc3ebc610f5a861ed0844648af924c0c59cd26a696a6511b4d4f873199e7"
+    },
+    {
+      "path": "source/Packages/NotesSyncKit/Tests/NotesSyncKitTests/NotesSyncWebArchiveTests.swift",
+      "gitMode": "100644",
+      "gitBlob": "e3d6d721e40d5d30c6a3d90ac2409f77b59008a8",
+      "bytes": 7131,
+      "sha256": "63c4728b9216f88affb885428e78905557b7a8355bfa4f26ed70feacd970fef9"
+    }
+  ]
+}
+

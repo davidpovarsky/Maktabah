@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "sourceSHA": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+  "providerSHA": null,
+  "phase": "test",
+  "attempt": 1,
+  "startedAt": "2026-12-13T04:03:16.679505+00:00",
+  "status": "NATIVE3_PASS_AWAITING_ROOT_PHYSICAL_CLOSURE",
+  "oldSixAcceptanceClaim": false,
+  "globalPhysicalClosure": "NOT_CLAIMED; root postflight required",
+  "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "runnerIdentity": {
+    "pid": 30202,
+    "ppid": 30201,
+    "pgid": 30198,
+    "birth": [
+      1797134596,
+      557852
+    ]
+  },
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "plan": {
+    "workspace": "/Users/m1/builds/otz-maya-v2-6302672b/notebook3130-ios01/source",
+    "workspace_lock_key": "03dcc1a834f0387005e3e03a.workspace.lock",
+    "project": "NotebookEditorSDK",
+    "profile": "ios27-Debug-OTZMaya3130-6302672b",
+    "job_key": "91834fed9472cab9a048308a",
+    "package_key": "e4c21eb7ee12213e52f381db",
+    "derived": "/Users/m1/caches/managed/derived/91834fed9472cab9a048308a",
+    "sources": "/Users/m1/caches/managed/sources/91834fed9472cab9a048308a",
+    "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+  },
+  "executedCases": 3,
+  "simulator": "60DB8DCB-EB9F-486D-AEFE-15E170806186",
+  "exitCode": 0,
+  "ownTestPhaseClosure": {
+    "at": "2026-12-13T04:05:14.329916+00:00",
+    "phase": "test",
+    "identity": {
+      "pid": 30602,
+      "ppid": 30202,
+      "pgid": 30602,
+      "birth": [
+        1797134630,
+        284293
+      ]
+    },
+    "pid": 30602,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 84.046744416,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "7b6ba72d8282c9a530cbc7e5bce45cb83255daf69e1bb708aa12158c95f22cc4"
+  },
+  "extract-summary-exit": 0,
+  "extract-tests-exit": 0,
+  "qualification": {
+    "exactCaseCount": 3,
+    "cases": [
+      {
+        "identity": "EditorSDKUIKitHostIdentityTests/testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft()",
+        "method": "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft",
+        "result": "Passed"
+      },
+      {
+        "identity": "EditorSDKUIKitHostIdentityTests/testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo()",
+        "method": "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+        "result": "Passed"
+      },
+      {
+        "identity": "EditorSDKUIKitHostIdentityTests/testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo()",
+        "method": "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+        "result": "Passed"
+      }
+    ],
+    "startedExactlyOnce": true,
+    "passedExactlyOnce": true,
+    "skipped": 0,
+    "unexpectedCases": [],
+    "testCaseLines": [
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft]' passed (2.314 seconds).",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo]' passed (0.537 seconds).",
+      "2026-12-13 05:05:11.315275+0100 NotebookEditorSDKNativeHost[30878:14067897] [UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x1057b9e00>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201chapticpatternlibrary.plist\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/LTest Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo]' started.",
+      "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo]' passed (0.642 seconds)."
+    ]
+  },
+  "testLogSHA256": "7b6ba72d8282c9a530cbc7e5bce45cb83255daf69e1bb708aa12158c95f22cc4",
+  "shutdownExitCode": 0,
+  "shutdownPhaseClosure": {
+    "at": "2026-12-13T04:05:24.754429+00:00",
+    "phase": "shutdown",
+    "identity": {
+      "pid": 30951,
+      "ppid": 30202,
+      "pgid": 30951,
+      "birth": [
+        1797134718,
+        70434
+      ]
+    },
+    "pid": 30951,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 6.685608624999986,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "inputsUnchanged": true,
+  "endedAt": "2026-12-13T04:05:25.266522+00:00"
+}

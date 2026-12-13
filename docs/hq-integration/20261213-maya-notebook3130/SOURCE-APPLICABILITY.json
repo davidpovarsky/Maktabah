@@ -1,0 +1,14 @@
+{
+  "status": "EXACT_CURRENT_SOURCE_PATCH_APPLICABILITY",
+  "baseline_sha": "d6de9d1925533d11f1415f16d62af4cf42889778",
+  "baseline_blob": "56329fcbb71e11f6588b4ab25ce30b8388b63f3c",
+  "packet_sha": "9ce086e970e736b5293b5afefa167d4ad23f677a",
+  "patch_sha256": "5b98e746483857288780d0d0175083892ff99c9b4d02d26b670525137a4e70b2",
+  "postimage_blob": "953399b97fb4489ce71f0fa658244a0ba835b10d",
+  "postimage_sha256": "3c997fdf65b4948ab3a27378d3957d8d3a0f9f2fe919012d30f73dc9dfa9507a",
+  "patch_check_exit": 0,
+  "apply_exit": 0,
+  "sdk_compile": "NOT_RUN",
+  "consumer_compile": "NOT_RUN",
+  "native": "NOT_RUN"
+}

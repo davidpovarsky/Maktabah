@@ -1,0 +1,89 @@
+{
+  "source": "84fa76fe64e7446f57fb56c2c261183282813d63",
+  "check": "Apple Swift parse only; no typecheck or app/native acceptance",
+  "started": "2026-12-13T03:39:54.362745+00:00",
+  "disk_free_before": 55123349504,
+  "available_ram_observed": 5858492416,
+  "pressure": 1,
+  "forecast_disk": 8388608,
+  "forecast_ram": 536870912,
+  "timeout_seconds": 30,
+  "rows": [
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift",
+      "git_blob": "de88f432040a19ea0059df9f882c8ce4fd5d2255",
+      "sha256": "bf99a0a6ba9a5f9684b551b72c16cf2d8cfff8bb42c71a36afbc0ed4e20124ec",
+      "bytes": 50332,
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "/Users/m1/builds/otz-maya-v2-6302672b/hanlin84fa-parse01/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift"
+      ],
+      "returncode": 0,
+      "log": "/Users/m1/builds/otz-maya-v2-6302672b/hanlin84fa-parse01/OtzariaHanlinChatView.log",
+      "diagnostics": "<unknown>:0: warning: using sysroot for 'macOS 27.0' but targeting 'arm64-apple-ios27.0.0-simulator'\n"
+    },
+    {
+      "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinExternalBridgeOwner.swift",
+      "git_blob": "f24829425f19e8d7bfca8a44e54488a29d979eaa",
+      "sha256": "c578aaa9ec141e4ca83fd5863015ef966c9e768d578aabaee3db210d6c95d90d",
+      "bytes": 18630,
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "/Users/m1/builds/otz-maya-v2-6302672b/hanlin84fa-parse01/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinExternalBridgeOwner.swift"
+      ],
+      "returncode": 0,
+      "log": "/Users/m1/builds/otz-maya-v2-6302672b/hanlin84fa-parse01/OtzariaHanlinExternalBridgeOwner.log",
+      "diagnostics": "<unknown>:0: warning: using sysroot for 'macOS 27.0' but targeting 'arm64-apple-ios27.0.0-simulator'\n"
+    },
+    {
+      "path": "Source/Features/Setting/SettingsView.swift",
+      "git_blob": "8462c01bdc854f9487a214c88b9210726c5185d9",
+      "sha256": "4bdd0795815cb296b2564937a723edac6a27901dfdb7fa9e4acd9dfca984949d",
+      "bytes": 23040,
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "/Users/m1/builds/otz-maya-v2-6302672b/hanlin84fa-parse01/Source/Features/Setting/SettingsView.swift"
+      ],
+      "returncode": 0,
+      "log": "/Users/m1/builds/otz-maya-v2-6302672b/hanlin84fa-parse01/SettingsView.log",
+      "diagnostics": "<unknown>:0: warning: using sysroot for 'macOS 27.0' but targeting 'arm64-apple-ios27.0.0-simulator'\n"
+    },
+    {
+      "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift",
+      "git_blob": "f152487863bd2c1b1ccaeac5e1641e78f5f9854b",
+      "sha256": "850262ae5254933c8aa27f578e682a953dbe33e13ccc2a24ddda41f22ab930c3",
+      "bytes": 29271,
+      "command": [
+        "/usr/bin/xcrun",
+        "swiftc",
+        "-frontend",
+        "-parse",
+        "-target",
+        "arm64-apple-ios27.0-simulator",
+        "/Users/m1/builds/otz-maya-v2-6302672b/hanlin84fa-parse01/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift"
+      ],
+      "returncode": 0,
+      "log": "/Users/m1/builds/otz-maya-v2-6302672b/hanlin84fa-parse01/MaktabahNativeRoutingHost.log",
+      "diagnostics": "<unknown>:0: warning: using sysroot for 'macOS 27.0' but targeting 'arm64-apple-ios27.0.0-simulator'\n"
+    }
+  ],
+  "finished": "2026-12-13T03:39:54.754534+00:00",
+  "result": "PASS",
+  "disk_free_after": 55123091456,
+  "process_max_rss_bytes": 45350912
+}

@@ -1,0 +1,112 @@
+{
+  "closed": true,
+  "rootAgentID": "agent-65fd71f2fada479eba99a2d312831a30",
+  "sourceSHA": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+  "phase": "test",
+  "resultSHA256": "4f464af4f68044c754a0b2e00a113e7e52e10789899f0d18331fca8c92960ba9",
+  "atEpoch": 1797134802.408353,
+  "observations": [
+    {
+      "phase": "boot",
+      "original": {
+        "pid": 30256,
+        "ppid": 30202,
+        "pgid": 30256,
+        "birth": [
+          1797134598,
+          323873
+        ]
+      },
+      "now": null,
+      "groupExists": false
+    },
+    {
+      "phase": "bootstatus",
+      "original": {
+        "pid": 30315,
+        "ppid": 30202,
+        "pgid": 30315,
+        "birth": [
+          1797134599,
+          453699
+        ]
+      },
+      "now": null,
+      "groupExists": false
+    },
+    {
+      "phase": "extract-summary",
+      "original": {
+        "pid": 30935,
+        "ppid": 30202,
+        "pgid": 30935,
+        "birth": [
+          1797134714,
+          364946
+        ]
+      },
+      "now": null,
+      "groupExists": false
+    },
+    {
+      "phase": "extract-tests",
+      "original": {
+        "pid": 30947,
+        "ppid": 30202,
+        "pgid": 30947,
+        "birth": [
+          1797134717,
+          337050
+        ]
+      },
+      "now": null,
+      "groupExists": false
+    },
+    {
+      "phase": "shutdown",
+      "original": {
+        "pid": 30951,
+        "ppid": 30202,
+        "pgid": 30951,
+        "birth": [
+          1797134718,
+          70434
+        ]
+      },
+      "now": null,
+      "groupExists": false
+    },
+    {
+      "phase": "test",
+      "original": {
+        "pid": 30602,
+        "ppid": 30202,
+        "pgid": 30602,
+        "birth": [
+          1797134630,
+          284293
+        ]
+      },
+      "now": null,
+      "groupExists": false
+    }
+  ],
+  "runnerAfter": null,
+  "nativeOperationLockAcquired": true,
+  "sourceEntriesUnchanged": 435,
+  "matchingWorkspaceProcesses": [],
+  "simulator": {
+    "dataPath": "/Users/m1/Library/Developer/CoreSimulator/Devices/60DB8DCB-EB9F-486D-AEFE-15E170806186/data",
+    "dataPathSize": 1764433920,
+    "logPath": "/Users/m1/Library/Logs/CoreSimulator/60DB8DCB-EB9F-486D-AEFE-15E170806186",
+    "udid": "60DB8DCB-EB9F-486D-AEFE-15E170806186",
+    "lastUsedAt": "2026-12-13T04:03:18Z",
+    "isAvailable": true,
+    "logPathSize": 237568,
+    "deviceTypeIdentifier": "com.apple.CoreSimulator.SimDeviceType.iPad-Air-11-inch-M3",
+    "state": "Shutdown",
+    "name": "Otzaria Maya Notebook3130 6302672b"
+  },
+  "nativeResult": "PASS3/3, 0fail, 0skip, eachstartedandpassedonce",
+  "scope": "Original Notebook3130 UIKit SDK host; physical-device/whole Otzaria app acceptance NOT_CLAIMED"
+}

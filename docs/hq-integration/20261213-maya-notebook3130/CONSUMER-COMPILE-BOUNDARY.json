@@ -1,0 +1,147 @@
+{
+  "schema": "otzaria.notebook-consumer-compilation-boundary/1",
+  "consumer_head": "d6de9d1925533d11f1415f16d62af4cf42889778",
+  "packet": "9ce086e970e736b5293b5afefa167d4ad23f677a",
+  "module_gate": "#if os(iOS) && canImport(NotebookKit) && canImport(AnytypeOriginalEditor) && !MAKTABAH_EXTENSION",
+  "required_original_module": "AnytypeOriginalEditor",
+  "original_native_host_links": [
+    "NotebookKit"
+  ],
+  "minimum_direct_source_map": [
+    {
+      "role": "consumerUI",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationEditorUI.swift",
+      "blob": "56329fcbb71e11f6588b4ab25ce30b8388b63f3c",
+      "bytes": 26455
+    },
+    {
+      "role": "consumerStorage",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationStorage.swift",
+      "blob": "9f0a927439afc7afc6c0774a54fe4a8784fc8d9d",
+      "bytes": 28025
+    },
+    {
+      "role": "consumerProjection",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/Notebook/NotebookAnnotationProjection.swift",
+      "blob": "12cae8e87307332f30738a2b290323688790a783",
+      "bytes": 4689
+    },
+    {
+      "role": "consumerDraftSwitch",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorDraftSwitch.swift",
+      "blob": "5cfabf281f41fa282c0f792b8cd87ead8df1e961",
+      "bytes": 11827
+    },
+    {
+      "role": "consumerChoice",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorChoiceUI.swift",
+      "blob": "7954eeedd18428bc0d0cffcfc95e94298010c10f",
+      "bytes": 27296
+    },
+    {
+      "role": "consumerPresentation",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPresentationHost.swift",
+      "blob": "8671c46ebed98a440e1849af96abd19660b4aa31",
+      "bytes": 23384
+    },
+    {
+      "role": "sourceObservation",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorSourceObservation.swift",
+      "blob": "45836c8b9e741a291beefe7117937d2ff6131cae",
+      "bytes": 12757
+    },
+    {
+      "role": "transitive-original-host-source",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorPreferences.swift",
+      "blob": "9ddc5c1cf03627a325587048cadc067648b0efa7",
+      "bytes": 5424
+    },
+    {
+      "role": "transitive-original-host-source",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/AnnotationEditorAvailability.swift",
+      "blob": "6208285aa5c2eaac8b025e6974bb2b17e7a8c2ba",
+      "bytes": 2484
+    },
+    {
+      "role": "transitive-original-host-source",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSaveSession.swift",
+      "blob": "9d46bcf251000c913b3bdc6bf8b4e43d375d2134",
+      "bytes": 7724
+    },
+    {
+      "role": "transitive-original-host-source",
+      "path": "Source/ChavrusaText/Annotations/UnifiedEditors/FirstSave/AnnotationFirstSavePersistence.swift",
+      "blob": "33df024f676b012028497f4485643a3344c53ec0",
+      "bytes": 12785
+    },
+    {
+      "role": "transitive-original-host-source",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift",
+      "blob": "bdc9a85bd818725162361e13660dd1da99e3dfe2",
+      "bytes": 9791
+    },
+    {
+      "role": "transitive-original-host-source",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorSession.swift",
+      "blob": "9413755cb5b0347e7775656086a89a2d75f65a0d",
+      "bytes": 25291
+    },
+    {
+      "role": "transitive-original-host-source",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift",
+      "blob": "28651b5a809fe35f9df2a6771c7fee82a996b320",
+      "bytes": 94272
+    },
+    {
+      "role": "transitive-original-host-source",
+      "path": "Source/ChavrusaText/Annotations/LocalEditor/AnnotationOriginalEditorProductionUI.swift",
+      "blob": "1dbbf1e56781df0e90833f3c22d9073d8db437ae",
+      "bytes": 70910
+    },
+    {
+      "role": "transitive-original-host-source",
+      "path": "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift",
+      "blob": "30d65e436e53d7520953eba3dfa87129581a5e7c",
+      "bytes": 10075
+    },
+    {
+      "role": "transitive-original-host-source",
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceMappingOwnership.swift",
+      "blob": "99d267d3968f160b641a7f8138ffaefbd8ce6517",
+      "bytes": 16626
+    },
+    {
+      "role": "transitive-original-host-source",
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "blob": "d6db592699d24c14fdea9f98cfa82c97b530e36b",
+      "bytes": 85561
+    }
+  ],
+  "source_map_is_complete_build_closure": false,
+  "exact_boundary": "The original saved/first-save adapter depends on AnnotationStore, original SQLite/CloudKit sessions, live StudyWorkspace mapping ownership and original Anytype lifetimes. ChoiceUI registers the original Pinkha view factory and requires its production presentation. Copying only Notebook files into the SDK host without the genuine Anytype module would preprocess them out; extracting declarations or fixture replacements would not satisfy the requested unmodified-consumer acceptance.",
+  "proven_api_compatibility": {
+    "kind": "source signature review only",
+    "export_blob": "83dcf0e0da8614eefeee224e48fa1c336a56be09",
+    "checkpoint_blob": "8ed9a59078e0ac5699e94ddd03d467026d5099d3",
+    "session_blob": "0befd8915891038cccfbf4996b8840d5e68a4c90",
+    "missing_symbols_found": [],
+    "compiler_status": "NOT_RUN"
+  },
+  "next_actual_phase": {
+    "owner": "מיה / root Apple runner",
+    "target": "NotebookEditorSDKNativeHost (original b8b10 project, unmodified behavior) linked to complete3130 original packages",
+    "required_inputs": "NOTEBOOK-IOS-INPUTS.json",
+    "claim_limit": "Original UIKit SDK module/host build only. No consumer, native, physical or TestFlight claim."
+  },
+  "later_consumer_phase": {
+    "owner": "מיה + Eitan/Codex original application intake",
+    "required": "Actual original AnytypeOriginalEditor iOS module plus its coherent app dependency cohort; existing original Maktabah-iOS target with exact current9ce patch, then real consumer behavior acceptance.",
+    "not_authorized_by_this_packet": [
+      "modify live app pins",
+      "change original SDK/harness behavior",
+      "disable conditional source gates",
+      "manufacture NotebookKit/Anytype modules",
+      "rerun141macOS producer cases"
+    ]
+  }
+}

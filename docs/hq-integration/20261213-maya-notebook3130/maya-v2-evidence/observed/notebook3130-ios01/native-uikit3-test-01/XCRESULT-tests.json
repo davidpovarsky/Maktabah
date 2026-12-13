@@ -1,0 +1,71 @@
+{
+  "devices" : [
+    {
+      "architecture" : "arm64",
+      "deviceId" : "60DB8DCB-EB9F-486D-AEFE-15E170806186",
+      "deviceName" : "Otzaria Maya Notebook3130 6302672b",
+      "modelName" : "iPad Air 11-inch (M3)",
+      "osBuildNumber" : "24A434",
+      "osVersion" : "27.0",
+      "platform" : "iOS Simulator"
+    }
+  ],
+  "testNodes" : [
+    {
+      "children" : [
+        {
+          "children" : [
+            {
+              "children" : [
+                {
+                  "duration" : "2s",
+                  "durationInSeconds" : 2.3137130737304688,
+                  "name" : "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft()",
+                  "nodeIdentifier" : "EditorSDKUIKitHostIdentityTests/testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotebookEditorSDKNativeHost/NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,54s",
+                  "durationInSeconds" : 0.5371849536895752,
+                  "name" : "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo()",
+                  "nodeIdentifier" : "EditorSDKUIKitHostIdentityTests/testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotebookEditorSDKNativeHost/NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                },
+                {
+                  "duration" : "0,64s",
+                  "durationInSeconds" : 0.641792893409729,
+                  "name" : "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo()",
+                  "nodeIdentifier" : "EditorSDKUIKitHostIdentityTests/testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo()",
+                  "nodeIdentifierURL" : "test://com.apple.xcode/NotebookEditorSDKNativeHost/NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+                  "nodeType" : "Test Case",
+                  "result" : "Passed"
+                }
+              ],
+              "name" : "EditorSDKUIKitHostIdentityTests",
+              "nodeIdentifierURL" : "test://com.apple.xcode/NotebookEditorSDKNativeHost/NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests",
+              "nodeType" : "Test Suite",
+              "result" : "Passed"
+            }
+          ],
+          "name" : "NotebookEditorSDKNativeTests",
+          "nodeIdentifierURL" : "test://com.apple.xcode/NotebookEditorSDKNativeHost/NotebookEditorSDKNativeTests",
+          "nodeType" : "Unit test bundle",
+          "result" : "Passed"
+        }
+      ],
+      "name" : "NotebookEditorSDKNativeHost",
+      "nodeType" : "Test Plan",
+      "result" : "Passed"
+    }
+  ],
+  "testPlanConfigurations" : [
+    {
+      "configurationId" : "1",
+      "configurationName" : "Test Scheme Action"
+    }
+  ]
+}

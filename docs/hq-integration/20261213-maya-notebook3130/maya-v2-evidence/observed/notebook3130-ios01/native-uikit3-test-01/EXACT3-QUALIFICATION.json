@@ -1,0 +1,32 @@
+{
+  "exactCaseCount": 3,
+  "cases": [
+    {
+      "identity": "EditorSDKUIKitHostIdentityTests/testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft()",
+      "method": "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft",
+      "result": "Passed"
+    },
+    {
+      "identity": "EditorSDKUIKitHostIdentityTests/testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo()",
+      "method": "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+      "result": "Passed"
+    },
+    {
+      "identity": "EditorSDKUIKitHostIdentityTests/testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo()",
+      "method": "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+      "result": "Passed"
+    }
+  ],
+  "startedExactlyOnce": true,
+  "passedExactlyOnce": true,
+  "skipped": 0,
+  "unexpectedCases": [],
+  "testCaseLines": [
+    "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft]' started.",
+    "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft]' passed (2.314 seconds).",
+    "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo]' started.",
+    "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo]' passed (0.537 seconds).",
+    "2026-12-13 05:05:11.315275+0100 NotebookEditorSDKNativeHost[30878:14067897] [UIKBFeedbackGenerator] <_UIKBFeedbackGenerator: 0x1057b9e00>: Error creating CHHapticPattern: Error Domain=NSCocoaErrorDomain Code=260 \"The file \u201chapticpatternlibrary.plist\u201d couldn\u2019t be opened because there is no such file.\" UserInfo={NSFilePath=/LTest Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo]' started.",
+    "Test Case '-[NotebookEditorSDKNativeTests.EditorSDKUIKitHostIdentityTests testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo]' passed (0.642 seconds)."
+  ]
+}

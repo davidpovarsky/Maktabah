@@ -1,0 +1,77 @@
+{
+  "schema": "otzaria.notebook-session-delta-review/1",
+  "at": "2026-12-13T03:50:18.522666+00:00",
+  "reviewer": "תהל",
+  "original_commit": "49242d1e686dcbbac8c66f11ff94db9f5a34ece6",
+  "original_blob": "a254387984b1123b527ee089aa96dfb2a30ddc47",
+  "current_commit": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+  "current_blob": "0befd8915891038cccfbf4996b8840d5e68a4c90",
+  "exact_diff_hunks": 2,
+  "changed_semantics": [
+    "Initialization captures original nativeController.loadCount into new internal private(set) observed embeddedContentLoadCount.",
+    "New editorDocumentDidLoad callback updates that mirror only for the session own controller."
+  ],
+  "relevant_unchanged_methods": [
+    {
+      "method": "prepareDraftCheckpoint",
+      "byte_identical": true,
+      "bytes": 1520,
+      "sha256": "44580efef019b2fae619afc7fb84e90745559d94c42a1498605952910c9162f3"
+    },
+    {
+      "method": "validateDraftCheckpoint",
+      "byte_identical": true,
+      "bytes": 934,
+      "sha256": "c194fdcd35047bafffd09fe91c87f722d74abb91a583450e9432e22098e1c2a5"
+    },
+    {
+      "method": "cancelDraftCheckpoint",
+      "byte_identical": true,
+      "bytes": 465,
+      "sha256": "6a46785c54e9d1e3cd57cd4fef214cfec810209685c5dc9555d9d75da099c309"
+    },
+    {
+      "method": "retainDraftCheckpoint",
+      "byte_identical": true,
+      "bytes": 3644,
+      "sha256": "a6e4e90731bbe223f91fb285a85d53915a208ebc069d9c6f15edf619dcc265b9"
+    },
+    {
+      "method": "exportDraftCheckpoint",
+      "byte_identical": true,
+      "bytes": 243,
+      "sha256": "d1fed32ab6404bea26da3c58b932aca3c1bb65f847aa34743dc30dfdd1f2cb27"
+    },
+    {
+      "method": "validateDraftExport",
+      "byte_identical": true,
+      "bytes": 502,
+      "sha256": "c0e023fedb0f1a3752aa3ddce57a64e69d62e0c3bb23a8d722b96d416945e8fe"
+    },
+    {
+      "method": "retainDraftExport",
+      "byte_identical": true,
+      "bytes": 2983,
+      "sha256": "0408953fbe424ad77cdd3c11559ace39c33544d28d3d6eac7e6f006e066123a9"
+    },
+    {
+      "method": "revokeEditingAuthority",
+      "byte_identical": true,
+      "bytes": 218,
+      "sha256": "b128c09bb4ce7bd55be0dcb479a19201f06ad161b25e75e566830cf90e6d7a2a"
+    },
+    {
+      "method": "applyConfiguration",
+      "byte_identical": true,
+      "bytes": 1169,
+      "sha256": "6de14c138e7c275db646eb09270e289fd725606e63ec330c99b298606fa30894"
+    }
+  ],
+  "consumer_result": "NO_ADDITIONAL_CONSUMER_DELTA_REQUIRED_FOR_THIS_SESSION_DIFF",
+  "reason": "The existing9ce consumer does not reference the new load-count mirror. Original checkpoint/revocation/retention calls and their configuration machinery are byte-identical. New complete UIKit source still needs original build/native qualification.",
+  "consumer_packet": "9ce086e970e736b5293b5afefa167d4ad23f677a",
+  "compile": "NOT_RUN",
+  "native": "NOT_RUN",
+  "physical": "NOT_RUN",
+  "testflight": "NOT_RUN"
+}

@@ -1,0 +1,40 @@
+{
+  "sourceSHA": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+  "rootAgent": "agent-65fd71f2fada479eba99a2d312831a30",
+  "at": 1797135029.856292,
+  "freeBefore": 52094304256,
+  "freeAfter": 51763236864,
+  "archives": [
+    {
+      "path": "/Users/m1/builds/otz-maya-v2-6302672b/retained/Notebook3130_UIKit_Products_6302672b.zip",
+      "bytes": 79197324,
+      "sha256": "43321fcf662d6f7352431ece26f9ea617d1cd3fe516bed1df00aa54f5a222d33"
+    },
+    {
+      "path": "/Users/m1/builds/otz-maya-v2-6302672b/retained/Otzaria_Maya_V2_Apple_Evidence_6302672b.tar.gz",
+      "bytes": 605400,
+      "sha256": "92cb6ae0958b8119e24be0ca7df7d489ed31c466feee6a47dfc78fbf174101f5"
+    }
+  ],
+  "steps": [
+    {
+      "name": "productsArchive",
+      "rc": 0,
+      "error": ""
+    },
+    {
+      "name": "evidenceArchive",
+      "rc": 0,
+      "error": ""
+    },
+    {
+      "name": "restore",
+      "rc": 0,
+      "error": ""
+    }
+  ],
+  "restoredAppManifestExact": true,
+  "restoredDeepStrictSignaturePASS": true,
+  "originalAppManifestSHA256": "7a3ddd021504449b37cfa7fd0faf10a8270541ec787e58e86acaf4747954de9d",
+  "remoteArchiveStatus": "NOT_UPLOADED; shared Google quota/HF permission blockers unchanged; local originals retained"
+}

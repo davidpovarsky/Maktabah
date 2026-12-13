@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "sourceSHA": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+  "providerSHA": null,
+  "phase": "resolve",
+  "attempt": 1,
+  "startedAt": "2026-12-13T03:56:46.403398+00:00",
+  "status": "PASS_STRICT_GRAPH",
+  "oldSixAcceptanceClaim": false,
+  "globalPhysicalClosure": "NOT_CLAIMED; root postflight required",
+  "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "runnerIdentity": {
+    "pid": 28254,
+    "ppid": 28253,
+    "pgid": 28250,
+    "birth": [
+      1797134206,
+      299124
+    ]
+  },
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "plan": {
+    "workspace": "/Users/m1/builds/otz-maya-v2-6302672b/notebook3130-ios01/source",
+    "workspace_lock_key": "03dcc1a834f0387005e3e03a.workspace.lock",
+    "project": "NotebookEditorSDK",
+    "profile": "ios27-Debug-OTZMaya3130-6302672b",
+    "job_key": "91834fed9472cab9a048308a",
+    "package_key": "e4c21eb7ee12213e52f381db",
+    "derived": "/Users/m1/caches/managed/derived/91834fed9472cab9a048308a",
+    "sources": "/Users/m1/caches/managed/sources/91834fed9472cab9a048308a",
+    "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+  },
+  "command": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/otz-maya-v2-6302672b/notebook3130-ios01/source",
+    "--project",
+    "NotebookEditorSDK",
+    "--profile",
+    "ios27-Debug-OTZMaya3130-6302672b",
+    "--dependency-file",
+    "/Users/m1/builds/otz-maya-v2-6302672b/notebook3130-ios01/source/Packages/NotebookKit/Package.resolved",
+    "--need-gib",
+    "0.5",
+    "--margin-gib",
+    "10",
+    "--",
+    "/usr/bin/xcodebuild",
+    "-resolvePackageDependencies",
+    "-project",
+    "/Users/m1/builds/otz-maya-v2-6302672b/notebook3130-ios01/source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj",
+    "-scheme",
+    "NotebookEditorSDKNativeHost",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "generic/platform=iOS Simulator",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-skipPackageUpdates"
+  ],
+  "exitCode": 0,
+  "ownedPhaseClosure": {
+    "at": "2026-12-13T03:56:54.699870+00:00",
+    "phase": "resolve",
+    "identity": {
+      "pid": 28279,
+      "ppid": 28254,
+      "pgid": 28279,
+      "birth": [
+        1797134207,
+        81546
+      ]
+    },
+    "pid": 28279,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 7.618510959000001,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "01a270ed24bcbe58c2223743941a6fa1b3fa61a65bb54946417c34eaf21c8ecb"
+  },
+  "inputsUnchanged": true,
+  "endedAt": "2026-12-13T03:56:54.964054+00:00"
+}

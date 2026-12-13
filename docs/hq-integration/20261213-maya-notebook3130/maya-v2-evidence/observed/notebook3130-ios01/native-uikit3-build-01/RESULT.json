@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "sourceSHA": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+  "providerSHA": null,
+  "phase": "build",
+  "attempt": 1,
+  "startedAt": "2026-12-13T03:58:20.147899+00:00",
+  "status": "PASS_BFT_SIGNATURES_RESOURCES",
+  "oldSixAcceptanceClaim": false,
+  "globalPhysicalClosure": "NOT_CLAIMED; root postflight required",
+  "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "runnerIdentity": {
+    "pid": 28735,
+    "ppid": 28734,
+    "pgid": 28732,
+    "birth": [
+      1797134300,
+      21525
+    ]
+  },
+  "xcode": "Xcode 27.0\nBuild version 27A266a",
+  "plan": {
+    "workspace": "/Users/m1/builds/otz-maya-v2-6302672b/notebook3130-ios01/source",
+    "workspace_lock_key": "03dcc1a834f0387005e3e03a.workspace.lock",
+    "project": "NotebookEditorSDK",
+    "profile": "ios27-Debug-OTZMaya3130-6302672b",
+    "job_key": "91834fed9472cab9a048308a",
+    "package_key": "e4c21eb7ee12213e52f381db",
+    "derived": "/Users/m1/caches/managed/derived/91834fed9472cab9a048308a",
+    "sources": "/Users/m1/caches/managed/sources/91834fed9472cab9a048308a",
+    "packages": "/Users/m1/caches/managed/packages/e4c21eb7ee12213e52f381db"
+  },
+  "command": [
+    "/Users/m1/.local/bin/mac-storage",
+    "build",
+    "--workspace",
+    "/Users/m1/builds/otz-maya-v2-6302672b/notebook3130-ios01/source",
+    "--project",
+    "NotebookEditorSDK",
+    "--profile",
+    "ios27-Debug-OTZMaya3130-6302672b",
+    "--dependency-file",
+    "/Users/m1/builds/otz-maya-v2-6302672b/notebook3130-ios01/source/Packages/NotebookKit/Package.resolved",
+    "--need-gib",
+    "6",
+    "--margin-gib",
+    "10",
+    "--",
+    "/usr/bin/xcodebuild",
+    "-project",
+    "/Users/m1/builds/otz-maya-v2-6302672b/notebook3130-ios01/source/Packages/NotebookKit/NativeTests/iOS/NotebookEditorSDKNativeHost.xcodeproj",
+    "-scheme",
+    "NotebookEditorSDKNativeHost",
+    "-configuration",
+    "Debug",
+    "-destination",
+    "generic/platform=iOS Simulator",
+    "ARCHS=arm64",
+    "-jobs",
+    "2",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-skipPackageUpdates",
+    "-parallel-testing-enabled",
+    "NO",
+    "-resultBundlePath",
+    "/Users/m1/builds/otz-maya-v2-6302672b/notebook3130-ios01/native-uikit3-build-01/Build.xcresult",
+    "build-for-testing"
+  ],
+  "exitCode": 0,
+  "ownedPhaseClosure": {
+    "at": "2026-12-13T04:00:29.548594+00:00",
+    "phase": "build",
+    "identity": {
+      "pid": 28767,
+      "ppid": 28735,
+      "pgid": 28767,
+      "birth": [
+        1797134301,
+        1226
+      ]
+    },
+    "pid": 28767,
+    "returncode": 0,
+    "timedOut": false,
+    "childReaped": true,
+    "cleanupActions": [],
+    "seconds": 128.547926459,
+    "globalPhysicalClosure": "NOT_CLAIMED; root verifies the host",
+    "ownedGroupStillExists": false,
+    "leaderIdentityAfter": null,
+    "ownedGroupClosed": true,
+    "logSHA256": "6f9340583394ef0ad33efd4d77ab153dede71c4e0c6f7957a155fedc1b8e045e"
+  },
+  "artifacts": [
+    {
+      "path": "/Users/m1/caches/managed/derived/91834fed9472cab9a048308a/Build/Products/Debug-iphonesimulator/NotebookEditorSDKNativeHost.app",
+      "bundleID": "com.itorah.notebook.editor-sdk-native-host-ios.5d1c1ec6",
+      "executable": "/Users/m1/caches/managed/derived/91834fed9472cab9a048308a/Build/Products/Debug-iphonesimulator/NotebookEditorSDKNativeHost.app/NotebookEditorSDKNativeHost",
+      "executableSHA256": "1bde4c580551c0a4dc7c15e73e85c7b8d3ad1968c31448264b537a54f0fc0810",
+      "infoSHA256": "ac90a8ec56c5c6693d88e11de84a2949659990fad87ca1ad5e175b3682e8fb51",
+      "architecture": "arm64"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/91834fed9472cab9a048308a/Build/Products/Debug-iphonesimulator/NotebookEditorSDKNativeHost.app/Frameworks/NotebookKit.framework",
+      "bundleID": "notebookkit.NotebookKit",
+      "executable": "/Users/m1/caches/managed/derived/91834fed9472cab9a048308a/Build/Products/Debug-iphonesimulator/NotebookEditorSDKNativeHost.app/Frameworks/NotebookKit.framework/NotebookKit",
+      "executableSHA256": "615d497bfede80b3e4fe849aca49bd2bda4b1316133dce50ad8d14dbc3b4f6bf",
+      "infoSHA256": "d2acf3589d6027599ab163752026a10329ce08071a0a4222fab2cfca215f4e8c",
+      "architecture": "arm64"
+    },
+    {
+      "path": "/Users/m1/caches/managed/derived/91834fed9472cab9a048308a/Build/Products/Debug-iphonesimulator/NotebookEditorSDKNativeHost.app/PlugIns/NotebookEditorSDKNativeTests.xctest",
+      "bundleID": "com.itorah.notebook.editor-sdk-native-host-ios.5d1c1ec6.tests",
+      "executable": "/Users/m1/caches/managed/derived/91834fed9472cab9a048308a/Build/Products/Debug-iphonesimulator/NotebookEditorSDKNativeHost.app/PlugIns/NotebookEditorSDKNativeTests.xctest/NotebookEditorSDKNativeTests",
+      "executableSHA256": "f8feea3bee80031e4d18bdf19e87aa22f34e23838843c7c07c1fa5f56548bf24",
+      "infoSHA256": "b9bfb51ac62676a66465b4121d72c9d82e3a2408343a64b06b88ef90d7d5e57b",
+      "architecture": "arm64"
+    }
+  ],
+  "descriptor": {
+    "path": "/Users/m1/caches/managed/derived/91834fed9472cab9a048308a/Build/Products/NotebookEditorSDKNativeHost_iphonesimulator27.0-arm64.xctestrun",
+    "sha256": "511d9646acc26a29f5435ef3eb4fba0db622a6eac839e1b8a7be0de1adac01d5",
+    "format": {
+      "ContainerInfo": {
+        "ContainerName": "NotebookEditorSDKNativeHost",
+        "SchemeName": "NotebookEditorSDKNativeHost"
+      },
+      "FormatVersion": 1
+    },
+    "targets": [
+      {
+        "BlueprintName": "NotebookEditorSDKNativeTests",
+        "BlueprintProviderName": "NotebookEditorSDKNativeHost",
+        "BlueprintProviderRelativePath": "NotebookEditorSDKNativeHost.xcodeproj",
+        "BundleIdentifiersForCrashReportEmphasis": [
+          "com.itorah.notebook.editor-sdk-native-host-ios.5d1c1ec6",
+          "com.itorah.notebook.editor-sdk-native-host-ios.5d1c1ec6.tests"
+        ],
+        "CommandLineArguments": [],
+        "DefaultTestExecutionTimeAllowance": 600,
+        "DependentProductPaths": [
+          "__TESTROOT__/Debug-iphonesimulator/NotebookEditorSDKNativeHost.app",
+          "__TESTROOT__/Debug-iphonesimulator/NotebookEditorSDKNativeHost.app/PlugIns/NotebookEditorSDKNativeTests.xctest"
+        ],
+        "DiagnosticCollectionPolicy": 1,
+        "EnvironmentVariables": {
+          "APP_DISTRIBUTOR_ID_OVERRIDE": "com.apple.AppStore",
+          "DYLD_INSERT_LIBRARIES": "/usr/lib/libRPAC.dylib",
+          "IDE_CHOSEN_LOGGING_METHOD": "1",
+          "OS_ACTIVITY_DT_MODE": "YES",
+          "PERFC_ENABLE_EXTENDED_DIAGNOSTIC_FORMAT": "1",
+          "PERFC_ENABLE_PROFILE_MODE": "1",
+          "PERFC_RESET_INSERT_LIBRARIES": "1",
+          "PERFC_SUPPRESS_SYSTEM_REPORTS": "1",
+          "SQLITE_ENABLE_THREAD_ASSERTIONS": "1",
+          "TERM": "dumb"
+        },
+        "InProcessParallelizationEnabled": false,
+        "IsAppHostedTestBundle": true,
+        "IsMemoryTaggingAddressSanitizerEnabled": false,
+        "PreferredScreenCaptureFormat": "screenRecording",
+        "ProcessNamesForCrashReportCollection": [
+          "NotebookEditorSDKNativeHost"
+        ],
+        "ProductModuleName": "NotebookEditorSDKNativeTests",
+        "RunOrder": 0,
+        "SystemAttachmentLifetime": "deleteOnSuccess",
+        "TestBundlePath": "__TESTHOST__/PlugIns/NotebookEditorSDKNativeTests.xctest",
+        "TestHostBundleIdentifier": "com.itorah.notebook.editor-sdk-native-host-ios.5d1c1ec6",
+        "TestHostPath": "__TESTROOT__/Debug-iphonesimulator/NotebookEditorSDKNativeHost.app",
+        "TestInteropMode": "complete",
+        "TestLanguage": "",
+        "TestRegion": "",
+        "TestTimeoutsEnabled": false,
+        "TestingEnvironmentVariables": {
+          "DYLD_FRAMEWORK_PATH": "__TESTROOT__/Debug-iphonesimulator:__TESTROOT__/Debug-iphonesimulator/PackageFrameworks:__PLATFORMS__/iPhoneSimulator.platform/Developer/Library/Frameworks",
+          "DYLD_INSERT_LIBRARIES": "__TESTHOST__/Frameworks/libXCTestBundleInject.dylib:/usr/lib/libRPAC.dylib",
+          "DYLD_LIBRARY_PATH": "__TESTROOT__/Debug-iphonesimulator:__PLATFORMS__/iPhoneSimulator.platform/Developer/usr/lib",
+          "PERFC_SUPPRESS_SYSTEM_REPORTS": "1",
+          "XCInjectBundleInto": "unused",
+          "XCODE_SCHEME_NAME": "NotebookEditorSDKNativeHost",
+          "__XCODE_BUILT_PRODUCTS_DIR_PATHS": "__TESTROOT__/Debug-iphonesimulator",
+          "__XPC_DYLD_FRAMEWORK_PATH": "__TESTROOT__/Debug-iphonesimulator",
+          "__XPC_DYLD_LIBRARY_PATH": "__TESTROOT__/Debug-iphonesimulator"
+        },
+        "ToolchainsSettingValue": [],
+        "UserAttachmentLifetime": "deleteOnSuccess"
+      }
+    ],
+    "modified": false
+  },
+  "app": "/Users/m1/caches/managed/derived/91834fed9472cab9a048308a/Build/Products/Debug-iphonesimulator/NotebookEditorSDKNativeHost.app",
+  "appBundleManifestSHA256": "7a3ddd021504449b37cfa7fd0faf10a8270541ec787e58e86acaf4747954de9d",
+  "signatureCount": 4,
+  "frameworkResourcesVerified": true,
+  "inputsUnchanged": true,
+  "endedAt": "2026-12-13T04:00:30.217852+00:00"
+}

@@ -1,0 +1,39 @@
+{
+  "closed": true,
+  "rootAgentID": "agent-65fd71f2fada479eba99a2d312831a30",
+  "sourceSHA": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+  "phase": "resolve",
+  "resultSHA256": "07810cc225c4790692459fb8403ded49cee473ada13a27557f4d34c15b884ca0",
+  "atEpoch": 1797134268.9679759,
+  "originalProcessObservations": [
+    {
+      "original": {
+        "pid": 28254,
+        "ppid": 28253,
+        "pgid": 28250,
+        "birth": [
+          1797134206,
+          299124
+        ]
+      },
+      "now": null
+    },
+    {
+      "original": {
+        "pid": 28279,
+        "ppid": 28254,
+        "pgid": 28279,
+        "birth": [
+          1797134207,
+          81546
+        ]
+      },
+      "now": null
+    }
+  ],
+  "ownedGroupExists": false,
+  "nativeOperationLockAcquired": true,
+  "sourceEntriesUnchanged": 435,
+  "matchingWorkspaceProcesses": [],
+  "scope": "Owned process/workspace closure only; no physical-device acceptance"
+}

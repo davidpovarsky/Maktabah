@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "sourceSHA": "3130f9acb75985f906a9e5a495938e96f7527c5c",
+  "target": "NotebookEditorSDKNativeTests",
+  "class": "EditorSDKUIKitHostIdentityTests",
+  "count": 3,
+  "methods": [
+    "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+    "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+    "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft"
+  ],
+  "invocations": [
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+    "NotebookEditorSDKNativeTests/EditorSDKUIKitHostIdentityTests/testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft"
+  ],
+  "testSourceSHA256": "c7b6367c0754e15cac018448b20a9873c36968b9dfb9957b4b674f3a8825b79b",
+  "preservedAcceptedMethods": [
+    "testSamePositionReplacementMountsNewOriginalUIKitEditor",
+    "testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo"
+  ],
+  "allDeclaredMethods": [
+    "testSamePositionReplacementMountsNewOriginalUIKitEditor",
+    "testRetainedUIKitSessionReturnsWithOwnDraftSelectionAndUndoRedo",
+    "testSerializedRichDraftMountsWithExactBytesSelectionAndIndependentUIKitUndo",
+    "testSerializedPublicationRollbackKeepsMountedUIKitDraftSelectionAndUndoRedo",
+    "testSameTextUIKitReloadInvalidatesExportReceiptWithoutDiscardingEitherDraft"
+  ],
+  "historicalAcceptedResultSHA256": "09268129cf111b45c0a3389c8fd867aae54084a339691d08b02f8700815f6121",
+  "nativeStatus": "NOT_RUN"
+}

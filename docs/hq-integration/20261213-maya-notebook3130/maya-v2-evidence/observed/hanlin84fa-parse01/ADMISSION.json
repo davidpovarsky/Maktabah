@@ -1,0 +1,12 @@
+{
+  "source": "84fa76fe64e7446f57fb56c2c261183282813d63",
+  "check": "Apple Swift parse only; no typecheck or app/native acceptance",
+  "started": "2026-12-13T03:39:54.362745+00:00",
+  "disk_free_before": 55123349504,
+  "available_ram_observed": 5858492416,
+  "pressure": 1,
+  "forecast_disk": 8388608,
+  "forecast_ram": 536870912,
+  "timeout_seconds": 30,
+  "rows": []
+}
