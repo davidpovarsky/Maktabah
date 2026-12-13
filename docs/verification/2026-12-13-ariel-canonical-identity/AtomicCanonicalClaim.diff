@@ -1,0 +1,32 @@
+--- a/Source/LibraryBackend/LegacyIdentityRegistry.swift
++++ b/Source/LibraryBackend/LegacyIdentityRegistry.swift
+@@ -248,10 +248,10 @@
+     }
+ 
+     func canonicalID(for work: LibraryWork) -> Int? {
+-        if let existing = canonicalID(for: work.locator) { return existing }
+         let key = Self.workKey(work.locator.backend, work.locator.workKey)
+         let candidates = Set([work.heTitle, work.title].compactMap { $0 }.map(Self.normalizedTitle))
+-        let matched: Int? = lock.synchronized {
++        return lock.synchronized {
++            if let existing = canonicalIDsByWork[key] { return existing }
+             guard !preparedCatalogWorkKeys.contains(key) else { return nil }
+             let matchedIDs = Set(candidates.compactMap { otzariaIDsByTitle[$0] })
+             guard matchedIDs.count == 1, let candidate = matchedIDs.first else { return nil }
+@@ -260,10 +260,12 @@
+                     && existingKey.hasPrefix("\(work.locator.backend.rawValue)|")
+                     && existingKey != key
+             }
+-            return alreadyClaimed ? nil : candidate
+-        }
+-        if let matched { register(work, canonicalID: matched) }
+-        return matched
++            guard !alreadyClaimed else { return nil }
++            // Admit and publish the claim together. A competing work from the
++            // same backend must observe this identity before it can claim it.
++            canonicalIDsByWork[key] = candidate
++            return candidate
++        }
+     }
+ 
+     func canonicalID(for locator: TextLocator) -> Int? {

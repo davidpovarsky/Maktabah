@@ -1,0 +1,137 @@
+{
+  "assertionFailures" : 1,
+  "assertions" : 19,
+  "cases" : 6,
+  "duplicateClaimSamples" : [
+    {
+      "backend" : "sefaria",
+      "canonicalID" : "10000",
+      "publishedClaims" : "3",
+      "returnedClaims" : "3",
+      "round" : "0"
+    },
+    {
+      "backend" : "sefariaEmbedded",
+      "canonicalID" : "10003",
+      "publishedClaims" : "3",
+      "returnedClaims" : "3",
+      "round" : "3"
+    },
+    {
+      "backend" : "sefaria",
+      "canonicalID" : "10012",
+      "publishedClaims" : "2",
+      "returnedClaims" : "2",
+      "round" : "12"
+    },
+    {
+      "backend" : "sefaria",
+      "canonicalID" : "10028",
+      "publishedClaims" : "6",
+      "returnedClaims" : "6",
+      "round" : "28"
+    },
+    {
+      "backend" : "sefaria",
+      "canonicalID" : "10032",
+      "publishedClaims" : "2",
+      "returnedClaims" : "2",
+      "round" : "32"
+    },
+    {
+      "backend" : "sefariaEmbedded",
+      "canonicalID" : "10037",
+      "publishedClaims" : "3",
+      "returnedClaims" : "3",
+      "round" : "37"
+    },
+    {
+      "backend" : "sefaria",
+      "canonicalID" : "10046",
+      "publishedClaims" : "2",
+      "returnedClaims" : "2",
+      "round" : "46"
+    },
+    {
+      "backend" : "sefaria",
+      "canonicalID" : "10048",
+      "publishedClaims" : "2",
+      "returnedClaims" : "2",
+      "round" : "48"
+    }
+  ],
+  "fail" : 1,
+  "pass" : 5,
+  "results" : [
+    {
+      "assertions" : 5,
+      "failures" : [
+        "Two distinct work keys from one backend must never claim the same canonical ID"
+      ],
+      "metrics" : {
+        "collisionRounds" : 21,
+        "completedCalls" : 2048,
+        "missingWinnerRounds" : 0,
+        "requestedCalls" : 2048,
+        "returnPublicationMismatchRounds" : 0,
+        "rounds" : 128,
+        "workers" : 16
+      },
+      "name" : "parallel_distinct_works_cannot_share_one_same_backend_claim"
+    },
+    {
+      "assertions" : 2,
+      "failures" : [
+
+      ],
+      "metrics" : {
+        "completedCalls" : 256,
+        "wrongResults" : 0
+      },
+      "name" : "parallel_repeated_same_work_returns_existing_claim"
+    },
+    {
+      "assertions" : 2,
+      "failures" : [
+
+      ],
+      "metrics" : {
+
+      },
+      "name" : "parallel_independent_titles_do_not_block_one_another"
+    },
+    {
+      "assertions" : 4,
+      "failures" : [
+
+      ],
+      "metrics" : {
+
+      },
+      "name" : "different_backends_may_share_authoritative_identity"
+    },
+    {
+      "assertions" : 3,
+      "failures" : [
+
+      ],
+      "metrics" : {
+
+      },
+      "name" : "prepared_catalog_order_and_explicit_registration_unchanged"
+    },
+    {
+      "assertions" : 3,
+      "failures" : [
+
+      ],
+      "metrics" : {
+
+      },
+      "name" : "ambiguous_and_unmatched_titles_remain_unclaimed"
+    }
+  ],
+  "schemaVersion" : 1,
+  "scope" : "Full original Swift product; actual threads, public methods and source-qualified locators; Foundation component, not app Native",
+  "suite" : "CrossBackendBookIdentityIndex original public concurrent claims"
+}

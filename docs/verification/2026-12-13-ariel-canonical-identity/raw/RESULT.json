@@ -1,0 +1,380 @@
+{
+  "owner": "agent-51c41cf4128643779f6475bb5c7feb83",
+  "entry_utc": "2026-12-13T04:40:30.552048+00:00",
+  "runner_pid": 56764,
+  "phases": [
+    {
+      "name": "baseline-compile",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-j",
+        "1",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-avner-canonical-4d29fff1-20261213/cache",
+        "LibraryBackendModels.swift",
+        "CompileOnlyPorts.swift",
+        "RegistryCombined_baseline.swift",
+        "-o",
+        "/Users/m1/builds/otz-avner-canonical-4d29fff1-20261213/baseline-registry"
+      ],
+      "started_utc": "2026-12-13T04:40:41.204376+00:00",
+      "capacity": {
+        "utc": "2026-12-13T04:40:41.204314+00:00",
+        "pressure": 1,
+        "memory_free_percent": 59,
+        "available_memory_estimate_bytes": 10136122818,
+        "required_memory_bytes": 7784628224,
+        "disk_free_bytes": 49628581888,
+        "required_disk_bytes": 20174602240
+      },
+      "max_seconds": 45,
+      "pid": 56773,
+      "pgid": 56773,
+      "maximum_observed_owned_process_count": 5,
+      "returncode": 0,
+      "elapsed_seconds": 4.680461958,
+      "completed_utc": "2026-12-13T04:40:45.884834+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline-run",
+      "command": [
+        "/Users/m1/builds/otz-avner-canonical-4d29fff1-20261213/baseline-registry"
+      ],
+      "started_utc": "2026-12-13T04:40:45.971072+00:00",
+      "capacity": {
+        "utc": "2026-12-13T04:40:45.970999+00:00",
+        "pressure": 1,
+        "memory_free_percent": 58,
+        "available_memory_estimate_bytes": 9964324126,
+        "required_memory_bytes": 7784628224,
+        "disk_free_bytes": 49595158528,
+        "required_disk_bytes": 20174602240
+      },
+      "max_seconds": 5,
+      "pid": 56827,
+      "pgid": 56827,
+      "maximum_observed_owned_process_count": 3,
+      "returncode": 1,
+      "elapsed_seconds": 0.4490264169999998,
+      "completed_utc": "2026-12-13T04:40:46.420110+00:00",
+      "stdout_sha256": "535ab42e3421140d2dcc53bcc273e94ca53cd92a3c668bde98fcc6998ce25902",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "case_result": {
+        "assertionFailures": 1,
+        "assertions": 19,
+        "cases": 6,
+        "duplicateClaimSamples": [
+          {
+            "backend": "sefaria",
+            "canonicalID": "10000",
+            "publishedClaims": "3",
+            "returnedClaims": "3",
+            "round": "0"
+          },
+          {
+            "backend": "sefariaEmbedded",
+            "canonicalID": "10003",
+            "publishedClaims": "3",
+            "returnedClaims": "3",
+            "round": "3"
+          },
+          {
+            "backend": "sefaria",
+            "canonicalID": "10012",
+            "publishedClaims": "2",
+            "returnedClaims": "2",
+            "round": "12"
+          },
+          {
+            "backend": "sefaria",
+            "canonicalID": "10028",
+            "publishedClaims": "6",
+            "returnedClaims": "6",
+            "round": "28"
+          },
+          {
+            "backend": "sefaria",
+            "canonicalID": "10032",
+            "publishedClaims": "2",
+            "returnedClaims": "2",
+            "round": "32"
+          },
+          {
+            "backend": "sefariaEmbedded",
+            "canonicalID": "10037",
+            "publishedClaims": "3",
+            "returnedClaims": "3",
+            "round": "37"
+          },
+          {
+            "backend": "sefaria",
+            "canonicalID": "10046",
+            "publishedClaims": "2",
+            "returnedClaims": "2",
+            "round": "46"
+          },
+          {
+            "backend": "sefaria",
+            "canonicalID": "10048",
+            "publishedClaims": "2",
+            "returnedClaims": "2",
+            "round": "48"
+          }
+        ],
+        "fail": 1,
+        "pass": 5,
+        "results": [
+          {
+            "assertions": 5,
+            "failures": [
+              "Two distinct work keys from one backend must never claim the same canonical ID"
+            ],
+            "metrics": {
+              "collisionRounds": 21,
+              "completedCalls": 2048,
+              "missingWinnerRounds": 0,
+              "requestedCalls": 2048,
+              "returnPublicationMismatchRounds": 0,
+              "rounds": 128,
+              "workers": 16
+            },
+            "name": "parallel_distinct_works_cannot_share_one_same_backend_claim"
+          },
+          {
+            "assertions": 2,
+            "failures": [],
+            "metrics": {
+              "completedCalls": 256,
+              "wrongResults": 0
+            },
+            "name": "parallel_repeated_same_work_returns_existing_claim"
+          },
+          {
+            "assertions": 2,
+            "failures": [],
+            "metrics": {},
+            "name": "parallel_independent_titles_do_not_block_one_another"
+          },
+          {
+            "assertions": 4,
+            "failures": [],
+            "metrics": {},
+            "name": "different_backends_may_share_authoritative_identity"
+          },
+          {
+            "assertions": 3,
+            "failures": [],
+            "metrics": {},
+            "name": "prepared_catalog_order_and_explicit_registration_unchanged"
+          },
+          {
+            "assertions": 3,
+            "failures": [],
+            "metrics": {},
+            "name": "ambiguous_and_unmatched_titles_remain_unclaimed"
+          }
+        ],
+        "schemaVersion": 1,
+        "scope": "Full original Swift product; actual threads, public methods and source-qualified locators; Foundation component, not app Native",
+        "suite": "CrossBackendBookIdentityIndex original public concurrent claims"
+      }
+    },
+    {
+      "name": "candidate-compile",
+      "command": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-j",
+        "1",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-avner-canonical-4d29fff1-20261213/cache",
+        "LibraryBackendModels.swift",
+        "CompileOnlyPorts.swift",
+        "RegistryCombined_candidate.swift",
+        "-o",
+        "/Users/m1/builds/otz-avner-canonical-4d29fff1-20261213/candidate-registry"
+      ],
+      "started_utc": "2026-12-13T04:40:46.520629+00:00",
+      "capacity": {
+        "utc": "2026-12-13T04:40:46.520558+00:00",
+        "pressure": 1,
+        "memory_free_percent": 58,
+        "available_memory_estimate_bytes": 9964324126,
+        "required_memory_bytes": 7784628224,
+        "disk_free_bytes": 49594081280,
+        "required_disk_bytes": 20174602240
+      },
+      "max_seconds": 45,
+      "pid": 56835,
+      "pgid": 56835,
+      "maximum_observed_owned_process_count": 5,
+      "returncode": 0,
+      "elapsed_seconds": 2.2471755,
+      "completed_utc": "2026-12-13T04:40:48.767805+00:00",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate-run",
+      "command": [
+        "/Users/m1/builds/otz-avner-canonical-4d29fff1-20261213/candidate-registry"
+      ],
+      "started_utc": "2026-12-13T04:40:48.862254+00:00",
+      "capacity": {
+        "utc": "2026-12-13T04:40:48.862193+00:00",
+        "pressure": 1,
+        "memory_free_percent": 58,
+        "available_memory_estimate_bytes": 9964324126,
+        "required_memory_bytes": 7784628224,
+        "disk_free_bytes": 49592954880,
+        "required_disk_bytes": 20174602240
+      },
+      "max_seconds": 5,
+      "pid": 56861,
+      "pgid": 56861,
+      "maximum_observed_owned_process_count": 3,
+      "returncode": 0,
+      "elapsed_seconds": 0.20398195799999908,
+      "completed_utc": "2026-12-13T04:40:49.066242+00:00",
+      "stdout_sha256": "e8920710dbb4a7c4a2aa6b4db5ee7e16246c013bb54ed4186fedc91e9ea00840",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "case_result": {
+        "assertionFailures": 0,
+        "assertions": 19,
+        "cases": 6,
+        "duplicateClaimSamples": [],
+        "fail": 0,
+        "pass": 6,
+        "results": [
+          {
+            "assertions": 5,
+            "failures": [],
+            "metrics": {
+              "collisionRounds": 0,
+              "completedCalls": 2048,
+              "missingWinnerRounds": 0,
+              "requestedCalls": 2048,
+              "returnPublicationMismatchRounds": 0,
+              "rounds": 128,
+              "workers": 16
+            },
+            "name": "parallel_distinct_works_cannot_share_one_same_backend_claim"
+          },
+          {
+            "assertions": 2,
+            "failures": [],
+            "metrics": {
+              "completedCalls": 256,
+              "wrongResults": 0
+            },
+            "name": "parallel_repeated_same_work_returns_existing_claim"
+          },
+          {
+            "assertions": 2,
+            "failures": [],
+            "metrics": {},
+            "name": "parallel_independent_titles_do_not_block_one_another"
+          },
+          {
+            "assertions": 4,
+            "failures": [],
+            "metrics": {},
+            "name": "different_backends_may_share_authoritative_identity"
+          },
+          {
+            "assertions": 3,
+            "failures": [],
+            "metrics": {},
+            "name": "prepared_catalog_order_and_explicit_registration_unchanged"
+          },
+          {
+            "assertions": 3,
+            "failures": [],
+            "metrics": {},
+            "name": "ambiguous_and_unmatched_titles_remain_unclaimed"
+          }
+        ],
+        "schemaVersion": 1,
+        "scope": "Full original Swift product; actual threads, public methods and source-qualified locators; Foundation component, not app Native",
+        "suite": "CrossBackendBookIdentityIndex original public concurrent claims"
+      }
+    }
+  ],
+  "observed_peak_aggregate_rss_bytes": 372719616,
+  "maximum_new_allocated_bytes": 33955840,
+  "status": "RED_GREEN",
+  "runner_capacity": {
+    "utc": "2026-12-13T04:40:41.032293+00:00",
+    "pressure": 1,
+    "memory_free_percent": 59,
+    "available_memory_estimate_bytes": 10136122818,
+    "required_memory_bytes": 7784628224,
+    "disk_free_bytes": 49628647424,
+    "required_disk_bytes": 20174602240
+  },
+  "foreign_compiler_join_at_start": [],
+  "closure_observation_1": {
+    "utc": "2026-12-13T04:40:49.147590+00:00",
+    "remaining": []
+  },
+  "final_allocated_bytes": 33935360,
+  "disk_free_after_bytes": 49592938496,
+  "completed_utc": "2026-12-13T04:40:49.226454+00:00",
+  "rss_monitor_scope": "100ms samples of controller, transitive descendants and known phase groups with PID/start identity; sampled peak is not continuous hardware maximum",
+  "known_owned_pid_start": {
+    "56773": "Sun Dec 13 05:40:41 2026",
+    "56776": "Sun Dec 13 05:40:41 2026",
+    "56808": "Sun Dec 13 05:40:44 2026",
+    "56814": "Sun Dec 13 05:40:45 2026",
+    "56820": "Sun Dec 13 05:40:45 2026",
+    "56821": "Sun Dec 13 05:40:45 2026",
+    "56827": "Sun Dec 13 05:40:45 2026",
+    "56835": "Sun Dec 13 05:40:46 2026",
+    "56837": "Sun Dec 13 05:40:46 2026",
+    "56847": "Sun Dec 13 05:40:47 2026",
+    "56850": "Sun Dec 13 05:40:48 2026",
+    "56853": "Sun Dec 13 05:40:48 2026",
+    "56854": "Sun Dec 13 05:40:48 2026",
+    "56861": "Sun Dec 13 05:40:48 2026"
+  },
+  "owned_phase_groups": [
+    56773,
+    56776,
+    56808,
+    56814,
+    56820,
+    56827,
+    56835,
+    56837,
+    56847,
+    56850,
+    56853,
+    56861
+  ],
+  "source_input_sha256": {
+    "RegistryCombined_baseline.swift": "1a0250428014cd11c0fc97f63345fd4cb37c12742fab98d463347b0ceb83dcc5",
+    "RegistryCandidate.swift": "13ed8bf0ae8e9ffc87adf4f7393b987fcf1bfbe34624023151031201946d55cc",
+    "CompileOnlyPorts.swift": "7070bd2e573e201e6e4e108daeb75725356496ac294e1bdef3b823430480dde2",
+    "RegistryCombined_candidate.swift": "ae36bef2bc0c1246dc8dbf2942e8c4bbe3a809b9a5b582efe761358f605d2d20",
+    "LibraryBackendModels.swift": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+    "Driver.swift": "b7c2965c3b0ec5e5b54885699d977dcfb300eef03a9a181250d8c1cc09750d3c",
+    "RegistryBaseline.swift": "e43029f7847d7f59bcd635a9da22812affd997b210c13d8475018d3c205b7264"
+  },
+  "closure_observation_2": {
+    "utc": "2026-12-13T04:40:49.228464+00:00",
+    "remaining": []
+  }
+}

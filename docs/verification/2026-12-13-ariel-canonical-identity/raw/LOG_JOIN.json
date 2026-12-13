@@ -1,0 +1,62 @@
+{
+  "utc": "2026-12-13T04:42:11.962309+00:00",
+  "all_exact": true,
+  "remote_root": "/Users/m1/builds/otz-avner-canonical-4d29fff1-20261213",
+  "files": [
+    {
+      "name": "ADMISSION.json",
+      "bytes": 3471,
+      "sha256": "3f175af34e78b84cd1e5223d2d5f8537df71a856719e95af3605b345477553d9"
+    },
+    {
+      "name": "RESULT.json",
+      "bytes": 13165,
+      "sha256": "7ee0704354245533d9b31dbc1a152a1b7067b3330e18f21ce0b5b95fbd755197"
+    },
+    {
+      "name": "INDEPENDENT_CLOSURE.json",
+      "bytes": 1994,
+      "sha256": "669797cf5210eb003f63ace2f7562d8e76f91a255210ea26b84a82102f8e234e"
+    },
+    {
+      "name": "baseline-compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline-compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "baseline-run.stdout.log",
+      "bytes": 3032,
+      "sha256": "535ab42e3421140d2dcc53bcc273e94ca53cd92a3c668bde98fcc6998ce25902"
+    },
+    {
+      "name": "baseline-run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate-compile.stdout.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate-compile.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "candidate-run.stdout.log",
+      "bytes": 1691,
+      "sha256": "e8920710dbb4a7c4a2aa6b4db5ee7e16246c013bb54ed4186fedc91e9ea00840"
+    },
+    {
+      "name": "candidate-run.stderr.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

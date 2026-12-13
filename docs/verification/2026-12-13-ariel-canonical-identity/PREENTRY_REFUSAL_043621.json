@@ -1,0 +1,14 @@
+{
+  "utc": "2026-12-13T04:36:21.006462+00:00",
+  "status": "REFUSED_BEFORE_STAGING",
+  "free_percent": 59,
+  "estimated_available_ram": 10136122818,
+  "required_ram": 11005853696,
+  "pressure": 1,
+  "disk_free": 51694313472,
+  "required_disk": 22322085888,
+  "join_note": "Conservative additive VReader v003 .5RAM/1NEW retained until root resolves whether ordinary .5RAM already names it. No omitted known forecast, no source/test write.",
+  "workspace_exists": false,
+  "test_executions": 0,
+  "staged": false
+}
