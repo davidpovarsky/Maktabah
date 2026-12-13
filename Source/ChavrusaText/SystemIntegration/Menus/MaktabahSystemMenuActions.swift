@@ -209,10 +209,17 @@ enum MaktabahSystemMenuActions {
 
         func navigate(_ intent: PublicNavigationSpecV2) async throws {
             try validate()
+            let openingReader = intent.destination.rawValue == "native.reader" && intent.content != nil
             let outcome = try await MaktabahNativeRoutingComposition.shared.open(
                 public: intent, manager: manager, invocation: invocation, origin: .inApp,
-                validateSource: { try validatePublication() })
+                forwardReaderRetirement: openingReader, validateSource: { try validatePublication() })
             try Task.checkCancellation()
+            if openingReader {
+                switch outcome {
+                case .staleState, .cancelled: throw CancellationError()
+                default: break
+                }
+            }
             try NativeIntentOutcome.requireVisibleAcknowledgement(outcome)
             // The original receiver validates its retained scene/window and the
             // actual post-commit observation. Correlate that returned result;

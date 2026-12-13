@@ -151,6 +151,7 @@ final class MaktabahNativeRoutingComposition: UIDestinationEligibilityPort, Otza
         let sceneID: UIStableID
         var receipt: UISceneReceipt?
         var observedReceipt: UISceneReceipt?
+        var retirement: UISceneAcknowledgement?
         weak var commentary: CommentaryInvocation?
         init(route: UIValidatedRoute, context: ActionExecutionContext, sceneID: UIStableID,
              commentary: CommentaryInvocation? = nil) {
@@ -2222,6 +2223,7 @@ extension MaktabahNativeRoutingComposition {
     /// not navigate, renew authority or reconstruct a new source observation.
     func open(public intent: PublicNavigationSpecV2, manager: iOSNavigationManager,
               invocation: ActionPortInvocation, origin: ActionOrigin = .deepLink,
+              forwardReaderRetirement: Bool = false,
               validateSource: @escaping @MainActor () throws -> Void) async throws -> UISceneAcknowledgement {
         // Capture weak lifetime bindings in one synchronous turn. The temporary
         // Registration copy dies before activation; no wrapper retains a scene.
@@ -2276,7 +2278,7 @@ extension MaktabahNativeRoutingComposition {
         return try await open(public: intent, sceneID: captured.sceneID, managerID: managerID,
             expectedSnapshot: invocation.snapshot, origin: origin,
             until: invocation.deadlineUptimeNanoseconds, requestID: invocation.requestId,
-            publicInvocation: captured.source)
+            publicInvocation: captured.source, forwardReaderRetirement: forwardReaderRetirement)
     }
 
     /// Stage 12 opens the exact live search result through the original
@@ -2396,6 +2398,7 @@ extension MaktabahNativeRoutingComposition {
                       until end: UInt64, requestID: UUID = UUID(),
                       historySource: MaktabahNativeHistoryReaderSource? = nil,
                       publicInvocation: MaktabahNativePublicInvocation? = nil,
+                      forwardReaderRetirement: Bool = false,
                       didObserveReader: (@MainActor (ActionResult?, UISceneReceipt?) -> Void)? = nil) async throws -> UISceneAcknowledgement {
         try publicInvocation?.validate()
         guard let entry = scenes[sceneID], entry.managerID == managerID,
@@ -2521,6 +2524,15 @@ extension MaktabahNativeRoutingComposition {
             let coreResult = try await orchestrator.executeReaderPlan(route, originalInvocation: invocation, admitted: admitted)
             observedCoreResult = coreResult
             guard coreResult.status == .completed, let receipt = pending.receipt else {
+                // The sink reports unavailable to Core even when the original
+                // reader was retired. Only the initiating menu needs that
+                // negative acknowledgement. Never infer or issue a receipt.
+                if forwardReaderRetirement, publicInvocation != nil, origin == .inApp,
+                   coreResult.requestId == requestID, coreResult.status == .unavailable,
+                   pending.observedReceipt == nil, let retirement = pending.retirement,
+                   SystemActionClock().now() < end {
+                    return retirement
+                }
                 throw UIRouteError(.failed, "canonical_reader_not_completed")
             }
             result = .acknowledged(receipt)
@@ -3477,6 +3489,13 @@ extension MaktabahNativeRoutingComposition {
         }
         guard case .acknowledged(let receipt) = result, let coreReceipt = receipt.coreReceipt else {
             if case .requiresForeground = result { return .requiresForeground }
+            if readerInvocations[reader.invocation.requestId] === pending,
+               SystemActionClock().now() < reader.invocation.deadlineUptimeNanoseconds {
+                switch result {
+                case .staleState, .cancelled: pending.retirement = result
+                default: break
+                }
+            }
             throw ActionPortError.unavailable
         }
         pending.receipt = receipt
