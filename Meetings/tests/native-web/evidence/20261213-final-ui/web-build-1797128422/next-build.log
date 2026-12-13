@@ -1,0 +1,31 @@
+   ▲ Next.js 15.5.29
+   - Experiments (use with caution):
+     · cpus: 2
+     ✓ externalDir
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully in 4.8s
+   Linting and checking validity of types ...
+   Collecting page data ...
+   Generating static pages (0/5) ...
+   Generating static pages (1/5) 
+   Generating static pages (2/5) 
+   Generating static pages (3/5) 
+ ✓ Generating static pages (5/5)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                 Size  First Load JS
+┌ ○ /                                     255 kB         357 kB
+├ ○ /_not-found                            992 B         103 kB
+├ ƒ /api/meetings/v2/[...path]             124 B         102 kB
+└ ƒ /pdf-worker                            124 B         102 kB
++ First Load JS shared by all             102 kB
+  ├ chunks/704-5d4c84902ac4b0ed.js         46 kB
+  ├ chunks/9e7661d1-8ab44ef176d01758.js  54.2 kB
+  └ other shared chunks (total)          1.98 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
