@@ -1,0 +1,649 @@
+{
+  "scope": "Only six original EN390 prejoin hover failures: three browser engines, light/dark; hover/keyboard focus",
+  "expectedBuild": "LCMKa2cujcI1HZzPDaN42",
+  "startedAt": "2026-12-13T01:10:42.663Z",
+  "artifactStart": {
+    "apps/meetings/.next/BUILD_ID": "LCMKa2cujcI1HZzPDaN42",
+    "apps/meetings/.next/server/app/page.js": "5b1fc67aa1afc61b6fd071079af01957384806a49d262ff189e7d7da5ae8cc2e",
+    "apps/meetings/app/globals.css": "2bb4347b0f6ce11a014db2344a72e80a80a34d2301c63d64b523453d97612ddd"
+  },
+  "cases": [
+    {
+      "engine": "chromium",
+      "version": "160.0.8195.19",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "states": [
+        {
+          "state": "hover",
+          "hover": true,
+          "focused": false,
+          "focusVisible": false,
+          "disabled": false,
+          "color": "rgb(255, 254, 250)",
+          "background": "rgb(33, 83, 65)",
+          "effectiveBackground": [
+            33,
+            83,
+            65,
+            1
+          ],
+          "contrast": 8.749590058640953,
+          "hoverVariable": "#215341",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(255, 254, 250)",
+          "boxShadow": "none",
+          "rect": {
+            "x": 47,
+            "y": 699,
+            "width": 296,
+            "height": 46
+          },
+          "text": "Enter session",
+          "screenshot": "chromium-light-hover.png",
+          "screenshotSHA256": "de40e16728900cd40a39ef15f5ca535fef854032a5c1580e67335c1c90a48dab",
+          "failures": [],
+          "status": "pass"
+        },
+        {
+          "state": "keyboard-focus",
+          "hover": false,
+          "focused": true,
+          "focusVisible": true,
+          "disabled": false,
+          "color": "rgb(255, 254, 250)",
+          "background": "rgb(46, 104, 85)",
+          "effectiveBackground": [
+            46,
+            104,
+            85,
+            1
+          ],
+          "contrast": 6.447512125304572,
+          "hoverVariable": "#215341",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(46, 104, 85)",
+          "boxShadow": "none",
+          "rect": {
+            "x": 47,
+            "y": 699,
+            "width": 296,
+            "height": 46
+          },
+          "text": "Enter session",
+          "screenshot": "chromium-light-keyboard-focus.png",
+          "screenshotSHA256": "5bbb4e857885a2733c58b04459e3fbfa3a05a788047d85bb8862eba3d84fec27",
+          "failures": [],
+          "status": "pass"
+        }
+      ],
+      "errors": [],
+      "requests": [],
+      "status": "pass",
+      "afterNavigation": {
+        "hover": true,
+        "focused": false,
+        "focusVisible": false,
+        "disabled": false,
+        "color": "rgb(255, 254, 250)",
+        "background": "rgb(33, 83, 65)",
+        "effectiveBackground": [
+          33,
+          83,
+          65,
+          1
+        ],
+        "contrast": 8.749590058640953,
+        "hoverVariable": "#215341",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(255, 254, 250)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 47,
+          "y": 699,
+          "width": 296,
+          "height": 46
+        },
+        "text": "Enter session"
+      }
+    },
+    {
+      "engine": "chromium",
+      "version": "160.0.8195.19",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "states": [
+        {
+          "state": "hover",
+          "hover": true,
+          "focused": false,
+          "focusVisible": false,
+          "disabled": false,
+          "color": "rgb(27, 38, 32)",
+          "background": "rgb(200, 228, 208)",
+          "effectiveBackground": [
+            200,
+            228,
+            208,
+            1
+          ],
+          "contrast": 11.499958620608416,
+          "hoverVariable": "#c8e4d0",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(27, 38, 32)",
+          "boxShadow": "none",
+          "rect": {
+            "x": 47,
+            "y": 699,
+            "width": 296,
+            "height": 46
+          },
+          "text": "Enter session",
+          "screenshot": "chromium-dark-hover.png",
+          "screenshotSHA256": "40e2ef8298a49de7110b51309b11de4f58a7e7b4b47f77662494f2f46ff7d614",
+          "failures": [],
+          "status": "pass"
+        },
+        {
+          "state": "keyboard-focus",
+          "hover": false,
+          "focused": true,
+          "focusVisible": true,
+          "disabled": false,
+          "color": "rgb(27, 38, 32)",
+          "background": "rgb(166, 210, 182)",
+          "effectiveBackground": [
+            166,
+            210,
+            182,
+            1
+          ],
+          "contrast": 9.30726057485919,
+          "hoverVariable": "#c8e4d0",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(166, 210, 182)",
+          "boxShadow": "none",
+          "rect": {
+            "x": 47,
+            "y": 699,
+            "width": 296,
+            "height": 46
+          },
+          "text": "Enter session",
+          "screenshot": "chromium-dark-keyboard-focus.png",
+          "screenshotSHA256": "a76db856c2644c1e82e07f7e9156832a07a37011c9c4fb361bcdde1d9548bc27",
+          "failures": [],
+          "status": "pass"
+        }
+      ],
+      "errors": [],
+      "requests": [],
+      "status": "pass",
+      "afterNavigation": {
+        "hover": true,
+        "focused": false,
+        "focusVisible": false,
+        "disabled": false,
+        "color": "rgb(27, 38, 32)",
+        "background": "rgb(200, 228, 208)",
+        "effectiveBackground": [
+          200,
+          228,
+          208,
+          1
+        ],
+        "contrast": 11.499958620608416,
+        "hoverVariable": "#c8e4d0",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(27, 38, 32)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 47,
+          "y": 699,
+          "width": 296,
+          "height": 46
+        },
+        "text": "Enter session"
+      }
+    },
+    {
+      "engine": "firefox",
+      "version": "162.0",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "states": [
+        {
+          "state": "hover",
+          "hover": true,
+          "focused": false,
+          "focusVisible": false,
+          "disabled": false,
+          "color": "rgb(255, 254, 250)",
+          "background": "rgb(33, 83, 65)",
+          "effectiveBackground": [
+            33,
+            83,
+            65,
+            1
+          ],
+          "contrast": 8.749590058640953,
+          "hoverVariable": "#215341",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(255, 254, 250)",
+          "boxShadow": "none",
+          "rect": {
+            "x": 47,
+            "y": 700,
+            "width": 296,
+            "height": 46
+          },
+          "text": "Enter session",
+          "screenshot": "firefox-light-hover.png",
+          "screenshotSHA256": "ded973bfef1ac0e123307bc3a022b1e1ea1608ae2d4a1683ae6f08cac65c5e9a",
+          "failures": [],
+          "status": "pass"
+        },
+        {
+          "state": "keyboard-focus",
+          "hover": false,
+          "focused": true,
+          "focusVisible": true,
+          "disabled": false,
+          "color": "rgb(255, 254, 250)",
+          "background": "rgb(46, 104, 85)",
+          "effectiveBackground": [
+            46,
+            104,
+            85,
+            1
+          ],
+          "contrast": 6.447512125304572,
+          "hoverVariable": "#215341",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(46, 104, 85)",
+          "boxShadow": "none",
+          "rect": {
+            "x": 47,
+            "y": 700,
+            "width": 296,
+            "height": 46
+          },
+          "text": "Enter session",
+          "screenshot": "firefox-light-keyboard-focus.png",
+          "screenshotSHA256": "1a3936184ee775764d60150a7950063435f8ada3ede024a8e1ee8eca554a2aed",
+          "failures": [],
+          "status": "pass"
+        }
+      ],
+      "errors": [],
+      "requests": [],
+      "status": "pass",
+      "afterNavigation": {
+        "hover": true,
+        "focused": false,
+        "focusVisible": false,
+        "disabled": false,
+        "color": "rgb(255, 254, 250)",
+        "background": "rgb(33, 83, 65)",
+        "effectiveBackground": [
+          33,
+          83,
+          65,
+          1
+        ],
+        "contrast": 8.749590058640953,
+        "hoverVariable": "#215341",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(255, 254, 250)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 47,
+          "y": 700,
+          "width": 296,
+          "height": 46
+        },
+        "text": "Enter session"
+      }
+    },
+    {
+      "engine": "firefox",
+      "version": "162.0",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "states": [
+        {
+          "state": "hover",
+          "hover": true,
+          "focused": false,
+          "focusVisible": false,
+          "disabled": false,
+          "color": "rgb(27, 38, 32)",
+          "background": "rgb(200, 228, 208)",
+          "effectiveBackground": [
+            200,
+            228,
+            208,
+            1
+          ],
+          "contrast": 11.499958620608416,
+          "hoverVariable": "#c8e4d0",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(27, 38, 32)",
+          "boxShadow": "none",
+          "rect": {
+            "x": 47,
+            "y": 700,
+            "width": 296,
+            "height": 46
+          },
+          "text": "Enter session",
+          "screenshot": "firefox-dark-hover.png",
+          "screenshotSHA256": "cfbeed9206b26ed862c0508b10184e278f969d640b80e02a65e6f3ca1ce910c0",
+          "failures": [],
+          "status": "pass"
+        },
+        {
+          "state": "keyboard-focus",
+          "hover": false,
+          "focused": true,
+          "focusVisible": true,
+          "disabled": false,
+          "color": "rgb(27, 38, 32)",
+          "background": "rgb(166, 210, 182)",
+          "effectiveBackground": [
+            166,
+            210,
+            182,
+            1
+          ],
+          "contrast": 9.30726057485919,
+          "hoverVariable": "#c8e4d0",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(166, 210, 182)",
+          "boxShadow": "none",
+          "rect": {
+            "x": 47,
+            "y": 700,
+            "width": 296,
+            "height": 46
+          },
+          "text": "Enter session",
+          "screenshot": "firefox-dark-keyboard-focus.png",
+          "screenshotSHA256": "b61db0ffdac2b51491c8ba2d2d9fa3c6c97c6682f6a1d7e2a2befcad00f3678e",
+          "failures": [],
+          "status": "pass"
+        }
+      ],
+      "errors": [],
+      "requests": [],
+      "status": "pass",
+      "afterNavigation": {
+        "hover": true,
+        "focused": false,
+        "focusVisible": false,
+        "disabled": false,
+        "color": "rgb(27, 38, 32)",
+        "background": "rgb(200, 228, 208)",
+        "effectiveBackground": [
+          200,
+          228,
+          208,
+          1
+        ],
+        "contrast": 11.499958620608416,
+        "hoverVariable": "#c8e4d0",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(27, 38, 32)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 47,
+          "y": 700,
+          "width": 296,
+          "height": 46
+        },
+        "text": "Enter session"
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "states": [
+        {
+          "state": "hover",
+          "hover": true,
+          "focused": false,
+          "focusVisible": false,
+          "disabled": false,
+          "color": "rgb(255, 254, 250)",
+          "background": "rgb(33, 83, 65)",
+          "effectiveBackground": [
+            33,
+            83,
+            65,
+            1
+          ],
+          "contrast": 8.749590058640953,
+          "hoverVariable": "#215341",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(255, 254, 250)",
+          "boxShadow": "none",
+          "rect": {
+            "x": 47,
+            "y": 700,
+            "width": 296,
+            "height": 46
+          },
+          "text": "Enter session",
+          "screenshot": "webkit-light-hover.png",
+          "screenshotSHA256": "541216aeab1da368699ff809c40695c1ccf71b1a37535fb425d002b7d3f2d778",
+          "failures": [],
+          "status": "pass"
+        },
+        {
+          "state": "keyboard-focus",
+          "hover": false,
+          "focused": true,
+          "focusVisible": true,
+          "disabled": false,
+          "color": "rgb(255, 254, 250)",
+          "background": "rgb(46, 104, 85)",
+          "effectiveBackground": [
+            46,
+            104,
+            85,
+            1
+          ],
+          "contrast": 6.447512125304572,
+          "hoverVariable": "#215341",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(46, 104, 85)",
+          "boxShadow": "none",
+          "rect": {
+            "x": 47,
+            "y": 700,
+            "width": 296,
+            "height": 46
+          },
+          "text": "Enter session",
+          "screenshot": "webkit-light-keyboard-focus.png",
+          "screenshotSHA256": "954a802eeac0433286f404011e59364eda155ab52be9aa35b463d5a4b0f853f9",
+          "failures": [],
+          "status": "pass"
+        }
+      ],
+      "errors": [],
+      "requests": [],
+      "status": "pass",
+      "afterNavigation": {
+        "hover": true,
+        "focused": false,
+        "focusVisible": false,
+        "disabled": false,
+        "color": "rgb(255, 254, 250)",
+        "background": "rgb(33, 83, 65)",
+        "effectiveBackground": [
+          33,
+          83,
+          65,
+          1
+        ],
+        "contrast": 8.749590058640953,
+        "hoverVariable": "#215341",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(255, 254, 250)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 47,
+          "y": 700,
+          "width": 296,
+          "height": 46
+        },
+        "text": "Enter session"
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "states": [
+        {
+          "state": "hover",
+          "hover": true,
+          "focused": false,
+          "focusVisible": false,
+          "disabled": false,
+          "color": "rgb(27, 38, 32)",
+          "background": "rgb(200, 228, 208)",
+          "effectiveBackground": [
+            200,
+            228,
+            208,
+            1
+          ],
+          "contrast": 11.499958620608416,
+          "hoverVariable": "#c8e4d0",
+          "outlineStyle": "none",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(27, 38, 32)",
+          "boxShadow": "none",
+          "rect": {
+            "x": 47,
+            "y": 700,
+            "width": 296,
+            "height": 46
+          },
+          "text": "Enter session",
+          "screenshot": "webkit-dark-hover.png",
+          "screenshotSHA256": "2b8bc0c00ec4c1669203c2062fce44e12f1c35ad876cc55bba0b67a7fa6469fd",
+          "failures": [],
+          "status": "pass"
+        },
+        {
+          "state": "keyboard-focus",
+          "hover": false,
+          "focused": true,
+          "focusVisible": true,
+          "disabled": false,
+          "color": "rgb(27, 38, 32)",
+          "background": "rgb(166, 210, 182)",
+          "effectiveBackground": [
+            166,
+            210,
+            182,
+            1
+          ],
+          "contrast": 9.30726057485919,
+          "hoverVariable": "#c8e4d0",
+          "outlineStyle": "solid",
+          "outlineWidth": "3px",
+          "outlineColor": "rgb(166, 210, 182)",
+          "boxShadow": "none",
+          "rect": {
+            "x": 47,
+            "y": 700,
+            "width": 296,
+            "height": 46
+          },
+          "text": "Enter session",
+          "screenshot": "webkit-dark-keyboard-focus.png",
+          "screenshotSHA256": "52fa268eff93d033dc254222d883af0efbbc0bdfae9ea3870220b638094e554f",
+          "failures": [],
+          "status": "pass"
+        }
+      ],
+      "errors": [],
+      "requests": [],
+      "status": "pass",
+      "afterNavigation": {
+        "hover": true,
+        "focused": false,
+        "focusVisible": false,
+        "disabled": false,
+        "color": "rgb(27, 38, 32)",
+        "background": "rgb(200, 228, 208)",
+        "effectiveBackground": [
+          200,
+          228,
+          208,
+          1
+        ],
+        "contrast": 11.499958620608416,
+        "hoverVariable": "#c8e4d0",
+        "outlineStyle": "none",
+        "outlineWidth": "3px",
+        "outlineColor": "rgb(27, 38, 32)",
+        "boxShadow": "none",
+        "rect": {
+          "x": 47,
+          "y": 700,
+          "width": 296,
+          "height": 46
+        },
+        "text": "Enter session"
+      }
+    }
+  ],
+  "limitations": [
+    "No repeat of 24 label cases or 108 baseline layout cases.",
+    "Browser engines are not branded Chrome/Edge or physical Safari/iPhone/iPad.",
+    "No room redemption, media activation, functional room or performance acceptance."
+  ],
+  "artifactEnd": {
+    "apps/meetings/.next/BUILD_ID": "LCMKa2cujcI1HZzPDaN42",
+    "apps/meetings/.next/server/app/page.js": "5b1fc67aa1afc61b6fd071079af01957384806a49d262ff189e7d7da5ae8cc2e",
+    "apps/meetings/app/globals.css": "2bb4347b0f6ce11a014db2344a72e80a80a34d2301c63d64b523453d97612ddd"
+  },
+  "artifactStable": true,
+  "finishedAt": "2026-12-13T01:10:55.870Z",
+  "summary": {
+    "cases": 6,
+    "passed": 6,
+    "failed": 0,
+    "states": 12,
+    "artifactStable": true
+  }
+}

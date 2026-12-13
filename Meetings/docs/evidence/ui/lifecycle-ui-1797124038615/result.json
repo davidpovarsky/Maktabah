@@ -1,0 +1,171 @@
+{
+  "run": "lifecycle-ui-1797124038615",
+  "startedAt": "2026-12-13T01:07:18.615Z",
+  "environment": "isolated-loopback",
+  "physicalDevice": false,
+  "publicInternet": false,
+  "syntheticIdentities": true,
+  "syntheticMedia": true,
+  "mediaSource": "Chromium fake device; real LiveKit RTC transport",
+  "ephemeralTestCertificateOnly": true,
+  "buildID": "cs4hQ39elNJpy4OI3dSMV",
+  "driverSHA256": "3b055a5ed09d818842d07feec0865d8126b14288bf08617dd8679180e6e9e286",
+  "cases": [
+    "audio"
+  ],
+  "steps": [
+    {
+      "name": "explicit audio-only choice sends real RTC audio without camera capture",
+      "status": "PASS",
+      "durationMs": 1818,
+      "evidence": {
+        "explicitAudioCaptureRequests": 3,
+        "cameraCaptureRequests": 0,
+        "remoteInboundAudioBytes": 1677,
+        "remoteRawVideoTrackEvents": 3,
+        "actualVideoPublications": 0,
+        "localVideoSenders": 0,
+        "inboundVideoBytes": 0,
+        "videoFramesDecoded": 0,
+        "inboundAudioDeltaBytes": 12125,
+        "measurementWindowMs": 1763,
+        "samples": [
+          {
+            "offsetMs": 51,
+            "host": {
+              "outboundAudioBytes": 3202,
+              "outboundVideoBytes": 0,
+              "inboundAudioBytes": 0,
+              "inboundVideoBytes": 0,
+              "videoFramesEncoded": 0,
+              "videoFramesDecoded": 0,
+              "liveAudioSenders": 1,
+              "liveVideoSenders": 0
+            },
+            "guest": {
+              "outboundAudioBytes": 0,
+              "outboundVideoBytes": 0,
+              "inboundAudioBytes": 2056,
+              "inboundVideoBytes": 0,
+              "videoFramesEncoded": 0,
+              "videoFramesDecoded": 0,
+              "liveAudioSenders": 0,
+              "liveVideoSenders": 0
+            },
+            "publications": [
+              {
+                "type": "AUDIO",
+                "source": "MICROPHONE",
+                "muted": false
+              }
+            ]
+          },
+          {
+            "offsetMs": 566,
+            "host": {
+              "outboundAudioBytes": 6041,
+              "outboundVideoBytes": 0,
+              "inboundAudioBytes": 0,
+              "inboundVideoBytes": 0,
+              "videoFramesEncoded": 0,
+              "videoFramesDecoded": 0,
+              "liveAudioSenders": 1,
+              "liveVideoSenders": 0
+            },
+            "guest": {
+              "outboundAudioBytes": 0,
+              "outboundVideoBytes": 0,
+              "inboundAudioBytes": 4895,
+              "inboundVideoBytes": 0,
+              "videoFramesEncoded": 0,
+              "videoFramesDecoded": 0,
+              "liveAudioSenders": 0,
+              "liveVideoSenders": 0
+            },
+            "publications": [
+              {
+                "type": "AUDIO",
+                "source": "MICROPHONE",
+                "muted": false
+              }
+            ]
+          },
+          {
+            "offsetMs": 1079,
+            "host": {
+              "outboundAudioBytes": 10619,
+              "outboundVideoBytes": 0,
+              "inboundAudioBytes": 0,
+              "inboundVideoBytes": 0,
+              "videoFramesEncoded": 0,
+              "videoFramesDecoded": 0,
+              "liveAudioSenders": 1,
+              "liveVideoSenders": 0
+            },
+            "guest": {
+              "outboundAudioBytes": 0,
+              "outboundVideoBytes": 0,
+              "inboundAudioBytes": 9473,
+              "inboundVideoBytes": 0,
+              "videoFramesEncoded": 0,
+              "videoFramesDecoded": 0,
+              "liveAudioSenders": 0,
+              "liveVideoSenders": 0
+            },
+            "publications": [
+              {
+                "type": "AUDIO",
+                "source": "MICROPHONE",
+                "muted": false
+              }
+            ]
+          },
+          {
+            "offsetMs": 1592,
+            "host": {
+              "outboundAudioBytes": 15327,
+              "outboundVideoBytes": 0,
+              "inboundAudioBytes": 0,
+              "inboundVideoBytes": 0,
+              "videoFramesEncoded": 0,
+              "videoFramesDecoded": 0,
+              "liveAudioSenders": 1,
+              "liveVideoSenders": 0
+            },
+            "guest": {
+              "outboundAudioBytes": 0,
+              "outboundVideoBytes": 0,
+              "inboundAudioBytes": 14181,
+              "inboundVideoBytes": 0,
+              "videoFramesEncoded": 0,
+              "videoFramesDecoded": 0,
+              "liveAudioSenders": 0,
+              "liveVideoSenders": 0
+            },
+            "publications": [
+              {
+                "type": "AUDIO",
+                "source": "MICROPHONE",
+                "muted": false
+              }
+            ]
+          }
+        ],
+        "physicalMicrophoneTest": false
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/evidence/ui/lifecycle-ui-1797124038615/04-audio-only.png",
+      "sha256": "afa21a49ef776251764cfb19d520464da26c8753fd548c3f616c3d58a6fa4808"
+    }
+  ],
+  "metrics": {},
+  "pageErrors": [],
+  "browser": "Chromium 160.0.8195.19",
+  "browserChannel": "chromium (full Chromium new-headless; headless-shell cannot capture media in this environment)",
+  "finishedAt": "2026-12-13T01:07:23.947Z",
+  "buildUnchanged": true,
+  "status": "PASS"
+}

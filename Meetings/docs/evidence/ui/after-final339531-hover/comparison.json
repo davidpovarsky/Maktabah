@@ -1,0 +1,256 @@
+{
+  "scope": "Only six original EN390 prejoin hover failures: three browser engines, light/dark; hover/keyboard focus",
+  "verifiedScreenshotPairs": 12,
+  "cases": [
+    {
+      "engine": "chromium",
+      "version": "160.0.8195.19",
+      "theme": "light",
+      "state": "hover",
+      "before": {
+        "build": "cs4hQ39elNJpy4OI3dSMV",
+        "status": "fail",
+        "contrast": 1,
+        "image": "docs/evidence/ui/after-final333773-hover/chromium-light-hover.png",
+        "sha256": "0e91fd185efd9e2a852afce4ad08e2c2756cd644c498afa05666ea4ccb10d27f"
+      },
+      "after": {
+        "build": "LCMKa2cujcI1HZzPDaN42",
+        "status": "pass",
+        "contrast": 8.749590058640953,
+        "image": "docs/evidence/ui/after-final339531-hover/chromium-light-hover.png",
+        "sha256": "de40e16728900cd40a39ef15f5ca535fef854032a5c1580e67335c1c90a48dab"
+      }
+    },
+    {
+      "engine": "chromium",
+      "version": "160.0.8195.19",
+      "theme": "light",
+      "state": "keyboard-focus",
+      "before": {
+        "build": "cs4hQ39elNJpy4OI3dSMV",
+        "status": "pass",
+        "contrast": 6.447512125304572,
+        "image": "docs/evidence/ui/after-final333773-hover/chromium-light-keyboard-focus.png",
+        "sha256": "5bbb4e857885a2733c58b04459e3fbfa3a05a788047d85bb8862eba3d84fec27"
+      },
+      "after": {
+        "build": "LCMKa2cujcI1HZzPDaN42",
+        "status": "pass",
+        "contrast": 6.447512125304572,
+        "image": "docs/evidence/ui/after-final339531-hover/chromium-light-keyboard-focus.png",
+        "sha256": "5bbb4e857885a2733c58b04459e3fbfa3a05a788047d85bb8862eba3d84fec27"
+      }
+    },
+    {
+      "engine": "chromium",
+      "version": "160.0.8195.19",
+      "theme": "dark",
+      "state": "hover",
+      "before": {
+        "build": "cs4hQ39elNJpy4OI3dSMV",
+        "status": "fail",
+        "contrast": 1,
+        "image": "docs/evidence/ui/after-final333773-hover/chromium-dark-hover.png",
+        "sha256": "46d9ee8f3d75c063b59a44d910a5f1b27d41d13f3a6b09f5249c3b73233a4fce"
+      },
+      "after": {
+        "build": "LCMKa2cujcI1HZzPDaN42",
+        "status": "pass",
+        "contrast": 11.499958620608416,
+        "image": "docs/evidence/ui/after-final339531-hover/chromium-dark-hover.png",
+        "sha256": "40e2ef8298a49de7110b51309b11de4f58a7e7b4b47f77662494f2f46ff7d614"
+      }
+    },
+    {
+      "engine": "chromium",
+      "version": "160.0.8195.19",
+      "theme": "dark",
+      "state": "keyboard-focus",
+      "before": {
+        "build": "cs4hQ39elNJpy4OI3dSMV",
+        "status": "pass",
+        "contrast": 9.30726057485919,
+        "image": "docs/evidence/ui/after-final333773-hover/chromium-dark-keyboard-focus.png",
+        "sha256": "a76db856c2644c1e82e07f7e9156832a07a37011c9c4fb361bcdde1d9548bc27"
+      },
+      "after": {
+        "build": "LCMKa2cujcI1HZzPDaN42",
+        "status": "pass",
+        "contrast": 9.30726057485919,
+        "image": "docs/evidence/ui/after-final339531-hover/chromium-dark-keyboard-focus.png",
+        "sha256": "a76db856c2644c1e82e07f7e9156832a07a37011c9c4fb361bcdde1d9548bc27"
+      }
+    },
+    {
+      "engine": "firefox",
+      "version": "162.0",
+      "theme": "light",
+      "state": "hover",
+      "before": {
+        "build": "cs4hQ39elNJpy4OI3dSMV",
+        "status": "fail",
+        "contrast": 1,
+        "image": "docs/evidence/ui/after-final333773-hover/firefox-light-hover.png",
+        "sha256": "08387124b6b4245c03f870849274b2c81d5f00236325a6238b8945be062f6d7c"
+      },
+      "after": {
+        "build": "LCMKa2cujcI1HZzPDaN42",
+        "status": "pass",
+        "contrast": 8.749590058640953,
+        "image": "docs/evidence/ui/after-final339531-hover/firefox-light-hover.png",
+        "sha256": "ded973bfef1ac0e123307bc3a022b1e1ea1608ae2d4a1683ae6f08cac65c5e9a"
+      }
+    },
+    {
+      "engine": "firefox",
+      "version": "162.0",
+      "theme": "light",
+      "state": "keyboard-focus",
+      "before": {
+        "build": "cs4hQ39elNJpy4OI3dSMV",
+        "status": "pass",
+        "contrast": 6.447512125304572,
+        "image": "docs/evidence/ui/after-final333773-hover/firefox-light-keyboard-focus.png",
+        "sha256": "1a3936184ee775764d60150a7950063435f8ada3ede024a8e1ee8eca554a2aed"
+      },
+      "after": {
+        "build": "LCMKa2cujcI1HZzPDaN42",
+        "status": "pass",
+        "contrast": 6.447512125304572,
+        "image": "docs/evidence/ui/after-final339531-hover/firefox-light-keyboard-focus.png",
+        "sha256": "1a3936184ee775764d60150a7950063435f8ada3ede024a8e1ee8eca554a2aed"
+      }
+    },
+    {
+      "engine": "firefox",
+      "version": "162.0",
+      "theme": "dark",
+      "state": "hover",
+      "before": {
+        "build": "cs4hQ39elNJpy4OI3dSMV",
+        "status": "fail",
+        "contrast": 1,
+        "image": "docs/evidence/ui/after-final333773-hover/firefox-dark-hover.png",
+        "sha256": "fef36fb031b3046a58ab7e8cc85c3450318a02062a1d1b46c6930fbf65f967d8"
+      },
+      "after": {
+        "build": "LCMKa2cujcI1HZzPDaN42",
+        "status": "pass",
+        "contrast": 11.499958620608416,
+        "image": "docs/evidence/ui/after-final339531-hover/firefox-dark-hover.png",
+        "sha256": "cfbeed9206b26ed862c0508b10184e278f969d640b80e02a65e6f3ca1ce910c0"
+      }
+    },
+    {
+      "engine": "firefox",
+      "version": "162.0",
+      "theme": "dark",
+      "state": "keyboard-focus",
+      "before": {
+        "build": "cs4hQ39elNJpy4OI3dSMV",
+        "status": "pass",
+        "contrast": 9.30726057485919,
+        "image": "docs/evidence/ui/after-final333773-hover/firefox-dark-keyboard-focus.png",
+        "sha256": "b61db0ffdac2b51491c8ba2d2d9fa3c6c97c6682f6a1d7e2a2befcad00f3678e"
+      },
+      "after": {
+        "build": "LCMKa2cujcI1HZzPDaN42",
+        "status": "pass",
+        "contrast": 9.30726057485919,
+        "image": "docs/evidence/ui/after-final339531-hover/firefox-dark-keyboard-focus.png",
+        "sha256": "b61db0ffdac2b51491c8ba2d2d9fa3c6c97c6682f6a1d7e2a2befcad00f3678e"
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "theme": "light",
+      "state": "hover",
+      "before": {
+        "build": "cs4hQ39elNJpy4OI3dSMV",
+        "status": "fail",
+        "contrast": 1,
+        "image": "docs/evidence/ui/after-final333773-hover/webkit-light-hover.png",
+        "sha256": "ba3c0f1fbb6f19f876be695a09ebd8fc6212579ccbbd12f543bc83ce6a748fa4"
+      },
+      "after": {
+        "build": "LCMKa2cujcI1HZzPDaN42",
+        "status": "pass",
+        "contrast": 8.749590058640953,
+        "image": "docs/evidence/ui/after-final339531-hover/webkit-light-hover.png",
+        "sha256": "541216aeab1da368699ff809c40695c1ccf71b1a37535fb425d002b7d3f2d778"
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "theme": "light",
+      "state": "keyboard-focus",
+      "before": {
+        "build": "cs4hQ39elNJpy4OI3dSMV",
+        "status": "pass",
+        "contrast": 6.447512125304572,
+        "image": "docs/evidence/ui/after-final333773-hover/webkit-light-keyboard-focus.png",
+        "sha256": "954a802eeac0433286f404011e59364eda155ab52be9aa35b463d5a4b0f853f9"
+      },
+      "after": {
+        "build": "LCMKa2cujcI1HZzPDaN42",
+        "status": "pass",
+        "contrast": 6.447512125304572,
+        "image": "docs/evidence/ui/after-final339531-hover/webkit-light-keyboard-focus.png",
+        "sha256": "954a802eeac0433286f404011e59364eda155ab52be9aa35b463d5a4b0f853f9"
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "theme": "dark",
+      "state": "hover",
+      "before": {
+        "build": "cs4hQ39elNJpy4OI3dSMV",
+        "status": "fail",
+        "contrast": 1,
+        "image": "docs/evidence/ui/after-final333773-hover/webkit-dark-hover.png",
+        "sha256": "17d8f76176bd9991b0f5b24511dc7f0d6f072d0dc8e645ce4b1f1cfea71314d4"
+      },
+      "after": {
+        "build": "LCMKa2cujcI1HZzPDaN42",
+        "status": "pass",
+        "contrast": 11.499958620608416,
+        "image": "docs/evidence/ui/after-final339531-hover/webkit-dark-hover.png",
+        "sha256": "2b8bc0c00ec4c1669203c2062fce44e12f1c35ad876cc55bba0b67a7fa6469fd"
+      }
+    },
+    {
+      "engine": "webkit",
+      "version": "27.2",
+      "theme": "dark",
+      "state": "keyboard-focus",
+      "before": {
+        "build": "cs4hQ39elNJpy4OI3dSMV",
+        "status": "pass",
+        "contrast": 9.30726057485919,
+        "image": "docs/evidence/ui/after-final333773-hover/webkit-dark-keyboard-focus.png",
+        "sha256": "52fa268eff93d033dc254222d883af0efbbc0bdfae9ea3870220b638094e554f"
+      },
+      "after": {
+        "build": "LCMKa2cujcI1HZzPDaN42",
+        "status": "pass",
+        "contrast": 9.30726057485919,
+        "image": "docs/evidence/ui/after-final339531-hover/webkit-dark-keyboard-focus.png",
+        "sha256": "52fa268eff93d033dc254222d883af0efbbc0bdfae9ea3870220b638094e554f"
+      }
+    }
+  ],
+  "visuallyInspectedAfter": [
+    "chromium-light-hover.png",
+    "webkit-dark-hover.png",
+    "firefox-light-keyboard-focus.png"
+  ],
+  "reviewNotes": [
+    "Join button is visibly filled and its text is legible under pointer hover in light and dark representatives.",
+    "Actual Tab focus has a visible enclosing outline in Firefox light representative.",
+    "The earlier raw failure report and screenshots remain unchanged."
+  ]
+}

@@ -7,6 +7,7 @@ from __future__ import annotations
 import base64
 import contextlib
 import hashlib
+import hmac
 import json
 import math
 import os
@@ -250,6 +251,17 @@ class Store:
         return {"identity":m["identity"],"displayName":m["name"],"role":m["role"],
                 "admission":m["status"],"joinedAt":m["created"]*1000}
 
+    def _named_media_token(self, token, member):
+        # Only decorate a freshly minted producer JWT with the persisted member name.
+        # Keep the original header, issuer, subject, grants and time claims unchanged.
+        header, body, _ = token.split(".")
+        claims=json.loads(base64.urlsafe_b64decode(body+"="*(-len(body)%4)))
+        claims["name"]=member["displayName"]
+        encoded=authority.b64(compact(claims).encode())
+        unsigned=header+"."+encoded
+        return unsigned+"."+authority.b64(hmac.new(self.settings["secret"].encode(),
+                    unsigned.encode(),hashlib.sha256).digest())
+
     def _room(self, db, r):
         snapshot=json.loads(r["snapshot"]) if r["snapshot"] else None
         if snapshot is not None:
@@ -299,6 +311,10 @@ class Store:
             db.execute("INSERT INTO m_sessions VALUES(?,?,?,?)",
                        (authority.digest(session),r["id"],grant["identity"],r["expires"]))
             self._event(db,r["id"],"member",grant["identity"],grant["identity"])
+            if status=="admitted":
+                member=db.execute("SELECT * FROM m_members WHERE room=? AND identity=?",
+                                  (r["id"],grant["identity"])).fetchone()
+                grant["token"]=self._named_media_token(grant["token"],self._member(member))
         grant.update({"apiVersion":2,"sessionToken":session,"sessionExpiresAt":r["expires"]*1000,
                       "admission":status,"role":assigned})
         if status!="admitted": grant["token"]=None
@@ -315,7 +331,8 @@ class Store:
     def media_token(self, token, room_id=None):
         with self.db() as db:
             m,r,_=self._auth(db,token,room_id)
-            return {"serverURL":self.settings["url"],"token":authority.jwt(self.settings,r["id"],m["identity"],self.clock),
+            return {"serverURL":self.settings["url"],"token":self._named_media_token(
+                        authority.jwt(self.settings,r["id"],m["identity"],self.clock),self._member(m)),
                     "expiresIn":authority.TTL,"roomID":r["id"],"identity":m["identity"],
                     "hostIdentity":r["host"]}
 

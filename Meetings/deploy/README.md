@@ -8,16 +8,20 @@ The working system is the existing Maktabah integration, the original iTorahComm
 
 | Area | Current evidence / open gate |
 | --- | --- |
-| Backend | 42 local methods PASS, including one method consuming all 33 shared Swift/TypeScript wire vectors; unchanged producer suite separately 7 PASS |
-| Media | Actual normal-mode LiveKit loopback waves at 2 and 5 participants PASS; short forwarding samples of approximately 5 seconds |
-| Ten participants | FAIL retained: all 90 video paths decoded/displayed, 90 audio paths received samples, but simultaneous waveform check did not pass; join/publication slowdown recorded |
-| Canonical identity | Services owner handoff for issuer, account/tenant mapping, consent, invitations and revocation remains open |
-| RTC revocation | Immediate durable denial of already-issued self-hosted RTC JWTs is not accepted |
-| Public/native | Internet join, native ↔ web interoperability, physical iPad/iPhone, and full release acceptance remain open |
-| Web packaging | Rebuilt candidate worker HTTP/hash PASS on normal Next and standalone; browser host-redemption and real-reader acceptance remain separately gated |
-| Native distribution | Existing reader/SDK owners and Eitan/Codex retain build, signing, upload, Apple processing and TestFlight ownership |
+| Backend | 50 relevant server methods PASS after the canonical display-name fix; unchanged producer suite separately 7 PASS. Exact source and raw results are retained. |
+| Contracts | 99 TypeScript contract/reducer/bridge tests PASS, including shared Swift/TypeScript fixtures. |
+| Media | Normal-mode LiveKit 2/5 participant waves PASS. One coordinated full Chromium 10-participant comparison also PASS, with 90 directed audio and 90 video paths. The earlier failed headless-shell run is retained. All are short loopback generated-media samples. |
+| Native SDK | Full compiled suite: 50 PASS / 4 deliberately skipped RTC fixture tests. After the explicit-self correction, all 14 affected chat tests passed again without warnings. |
+| Native SDK ↔ web | Seven actual browser gates and the matching native XCTest PASS against the private canonical broker and the same SFU; exact local file opened with zero content transfers. This is not full Otzaria or physical-device acceptance. |
+| Web interaction | Source/PDF/image/text, chat, lifecycle and hover/focus evidence retained. The later ShareDialog cancellation/focus and camera-off tile corrections are awaiting their new build and targeted acceptance. |
+| Canonical identity | Services owner handoff for issuer, account/tenant mapping, consent, invitations and revocation remains open. |
+| RTC revocation | Immediate durable denial of already-issued self-hosted RTC JWTs is not accepted. |
+| Public/native | Internet/TURN, original Otzaria reader integration, physical iPad/iPhone and full release acceptance remain open. |
+| Web packaging | Historical worker HTTP/hash PASS and final339531 artifact inventory are retained. A complete exact-build candidate with static assets and notices is awaiting assembly/runtime acceptance. |
+| Included license obligations | Two sharp/libvips platform packages, bundled next/env attribution and client-only attribution remain explicit review items; copied notices do not close them. |
+| Native distribution | Existing reader/SDK owners and Eitan/Codex retain build, signing, upload, Apple processing and TestFlight ownership. |
 
-See [backend delivery](../server/DELIVERY.json), [media evidence](../tests/server/media-acceptance-summary.md), and [production authorization handoff](../server/PRODUCTION_AUTHORIZATION_GATE.md). The media receipts precede the independent historical-chat cursor change; their exact source hashes are recorded separately.
+See [the exact 50-test receipt](../tests/server/evidence/integrated-display-name-1797126181.json), [media evidence](../tests/server/media-acceptance-summary.md), [native/browser acceptance](../tests/native-web/evidence/20261213-native-browser/README.md), and [production authorization handoff](../server/PRODUCTION_AUTHORIZATION_GATE.md). Evidence records each exact source hash and build; results are not silently assigned to later source changes.
 
 Product gates remain in Asana: [A](https://app.asana.com/0/0/1221442247624761/f), [D](https://app.asana.com/0/0/1221442080223323/f), [F](https://app.asana.com/0/0/1221441994005179/f), [G](https://app.asana.com/0/0/1221441994007748/f). Canonical Services dependency: https://app.asana.com/0/1221005219811737/1221368123156115.
 
@@ -31,7 +35,7 @@ These are the parent-owned isolated acceptance ports, not public DNS or firewall
 | v2 broker | 127.0.0.1:4318 | Fixed upstream of the same-origin Next API proxy |
 | Test TLS relay | localhost:18496 | Ephemeral test certificate; no production trust claim |
 | LiveKit signaling/admin | 127.0.0.1:18497 | Official 1.14.0 binary, normal mode; server-only admin access |
-| LiveKit RTC TCP / UDP | 127.0.0.1:18498 / 18499 | Loopback-only load acceptance |
+| LiveKit RTC TCP / UDP | Existing recorded bindings on 18498 / 18499 | Clients exercised loopback; preflight also observed wider private/wildcard RTC bindings. No firewall or isolation acceptance is inferred. |
 
 The already-owned finite stack is described in `tests/e2e/local-stack.py` and its private `.runtime/acceptance/processes.json` receipt. Its owner alone starts, stops or restarts those PIDs after checking the recorded PID/start-time binding. Do not start another stack on these ports or infer ownership from a process name.
 
@@ -185,7 +189,7 @@ Capture request latency and safe error classes, room/member counts in aggregate,
 
 Record server CPU/RSS, available disk, blob/SQLite size, network bytes and concurrent work with timestamps. Separate browser-driver resource use from SFU use. An idle point, a short successful sample or process-wide CPU does not establish sustained room capacity.
 
-The current 2/5 waves are approximately five-second forwarding samples. The ten-person gate failed and its failure-path CPU/RSS data is absent. Preserve these limits. Establish product SLOs and alerts only from a representative measured baseline and approved capacity; do not invent latency, battery, traffic, cost or capacity values.
+The accepted 2/5 waves and the later full Chromium ten-person wave are approximately five-second forwarding samples. The ten-person comparison passed 90 directed audio and 90 video paths; its 5.336-second sample received 1,694,212 bytes, decoded 2,482 video frames and received 18,293,760 audio samples. Maximum join was 1,108 ms and full reconnect plus restoration was 4,812 ms. LiveKit consumed 9.57 CPU-seconds over the 37.502-second observation, with peak RSS 213,600 KiB. Browser lifetime CPU is a lower bound and summed RSS includes shared pages. The original headless-shell ten-person failure remains unresolved as a causal diagnosis, and its missing failure-path CPU/RSS was not reconstructed. These are measured local observations, not sustained room capacity or production SLOs. Public networks, mobile radio, battery, cost and physical devices remain unmeasured. See the media summary for exact conditions and all limits.
 
 The current broker health endpoint is not a Prometheus endpoint. Enabling any LiveKit metrics listener, dashboard or external alert delivery is a separate owner-approved infrastructure action.
 

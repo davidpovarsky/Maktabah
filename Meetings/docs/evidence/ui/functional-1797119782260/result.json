@@ -1,0 +1,56 @@
+{
+  "run": "functional-1797119782260",
+  "startedAt": "2026-12-12T23:56:22.260Z",
+  "environment": "isolated-loopback",
+  "browser": "Chromium",
+  "physicalDevice": false,
+  "publicInternet": false,
+  "ephemeralTestCertificateOnly": true,
+  "syntheticContent": true,
+  "steps": [
+    {
+      "name": "authorized host UI join with camera and microphone off",
+      "status": "PASS",
+      "durationMs": 2084
+    },
+    {
+      "name": "guest waiting requires host admission before media token",
+      "status": "PASS",
+      "durationMs": 3315
+    },
+    {
+      "name": "chosen Hebrew and mixed text arrives in the real reader",
+      "status": "FAIL",
+      "durationMs": 16115,
+      "error": "expect(locator).toContainText(expected) failed\n\nLocator: locator('.source-text')\nExpected substring: \"UTF-16\"\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toContainText\" locator('.source-text') with timeout 15000ms\n  - waiting for locator('.source-text')\n"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "docs/evidence/ui/functional-1797119782260/01-room-before-content.png",
+      "sha256": "8898a9517d00344365ad44d5d223c33ac081783d1d3ed86bc10f2920d9c708d4"
+    },
+    {
+      "name": "docs/evidence/ui/functional-1797119782260/02-waiting-room.png",
+      "sha256": "688c6e065c2d345e675f3ea6bcc05da51861ff45db818425301420e64e8e2674"
+    },
+    {
+      "name": "docs/evidence/ui/functional-1797119782260/failure-host.png",
+      "sha256": "d84dad6aa739b0ae0cf38d7485746eae10bcbdf978c872b9a2a8605e2bc80266"
+    },
+    {
+      "name": "docs/evidence/ui/functional-1797119782260/failure-guest.png",
+      "sha256": "e9195e2a5b10a1a570aad003c34081e4e5d5e7d4662fdbc114b6367e1648774a"
+    }
+  ],
+  "metrics": {
+    "hostUIJoinMs": 607
+  },
+  "errors": [],
+  "status": "FAIL",
+  "failure": {
+    "step": "chosen Hebrew and mixed text arrives in the real reader",
+    "error": "expect(locator).toContainText(expected) failed\n\nLocator: locator('.source-text')\nExpected substring: \"UTF-16\"\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toContainText\" locator('.source-text') with timeout 15000ms\n  - waiting for locator('.source-text')\n"
+  },
+  "finishedAt": "2026-12-12T23:56:44.431Z"
+}

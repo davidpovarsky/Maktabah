@@ -1,0 +1,130 @@
+{
+  "dependencies": {
+    "@fontsource/heebo": {
+      "metadataSHA256": "396bc10d523ba786fffedbf01e1a1156c8521fa20995d01d4e071cc3692f27c7",
+      "version": "5.3.1"
+    },
+    "@fontsource/noto-serif-hebrew": {
+      "metadataSHA256": "f33d56ab9cca385b32e61037ba6066793134dcf6ff0d98aa95cc65ecf82c5241",
+      "version": "5.3.1"
+    },
+    "@livekit/components-react": {
+      "metadataSHA256": "6cd64a7fc1e35e2b6029f80e1e0d1f6a1b228b18222f5159707ad74bbcd6b821",
+      "version": "2.9.25"
+    },
+    "@livekit/components-styles": {
+      "metadataSHA256": "1e6fff929291b5bd2145c18e40c7a9a443a2888215dad343abed7bf5ab481985",
+      "version": "1.2.0"
+    },
+    "@playwright/test": {
+      "metadataSHA256": "2ea5eab6a594fb044ebedca1c3773ad5c17f7e58efebabdceda95cb7fdcf628a",
+      "version": "1.66.0"
+    },
+    "@types/dom-mediacapture-record": {
+      "metadataSHA256": "a088f18843b59d0e4c17a01c64a644dba59c980bc0163fbc896a4426745c1751",
+      "version": "1.0.22"
+    },
+    "@types/node": {
+      "metadataSHA256": "456b1366f1966515c4dfec48446c82275502a2d5ea7cfbc74874323b39e3776f",
+      "version": "24.12.4"
+    },
+    "@types/react": {
+      "metadataSHA256": "be92045d849a5cadcdae48f1cd53c094a6645359380b3aea911a23a9e83c77e7",
+      "version": "18.3.28"
+    },
+    "@types/react-dom": {
+      "metadataSHA256": "7e3ee716354deebd531059c294716eed6ab402bdf37721b5b011ea093f978f70",
+      "version": "18.3.7"
+    },
+    "livekit-client": {
+      "metadataSHA256": "ed540dfbfe7a6124029d1a15752ad0e4213570fa37ff8e1c6ffdc06ddc0a64a7",
+      "version": "2.25.0"
+    },
+    "lucide-react": {
+      "metadataSHA256": "97caa5a7e2918c7a99c28ab08bd4e9c617db349d4f5199f12fc5635debaf5424",
+      "version": "1.91.0"
+    },
+    "next": {
+      "metadataSHA256": "5803a3f8844baddf9304b67a98ee5a9049e4e8c4f9527b51243a4643503cebab",
+      "version": "15.5.29"
+    },
+    "pdfjs-dist": {
+      "metadataSHA256": "bf96384ed16c41f33b30f8d7461c3da61c971c17438b6f81e95a225af794db45",
+      "version": "6.5.438"
+    },
+    "react": {
+      "metadataSHA256": "d4e68a5c96babb20cad1daafea8b78822eae45b341552cf5418d06a5304fa64c",
+      "version": "18.3.1"
+    },
+    "react-aria-components": {
+      "metadataSHA256": "5521d2b4b318aa31d635e88c64459d1c245bea8cc4db9435096e97b2b84431c8",
+      "version": "1.23.0"
+    },
+    "react-dom": {
+      "metadataSHA256": "d2f29e31bd48b833e48cd7bbf41f192e8ee4ff8da249fdbe10d4ac4114b8b12e",
+      "version": "18.3.1"
+    },
+    "react-virtuoso": {
+      "metadataSHA256": "ad94d43856d1252d80c15e6d5ec1be9fdeaf2e22dc6f3b6bb5b58528aa2219ec",
+      "version": "4.18.26"
+    },
+    "tslib": {
+      "metadataSHA256": "f02b4851df316f29bdfcd404aa1eb41e4e216b5859015f81fcd3e91caf8be931",
+      "version": "2.8.1"
+    },
+    "tsx": {
+      "metadataSHA256": "4f6b12053e06aa09dacf9130630fde9bfb46b059cf9b6b332a71eb8ba603d4b9",
+      "version": "4.23.16"
+    },
+    "typescript": {
+      "metadataSHA256": "822ef7ca6452205657b6288b066481ecf508bfbf43455d715cf7d3ec457561e6",
+      "version": "5.9.3"
+    }
+  },
+  "nodeVersion": "v24.22.0",
+  "pdfWorkerSHA256": "43710009ea26bfbcb615524946e46e3aaf8ad927514f5e465e8ff6d18044ffe9",
+  "source": {
+    "../.gitmodules": "e07227abfb17613395d8192455bae7f4bf6aeecf38050b18f08ab971ae3578bc",
+    ".env.example": "e7ed1ae940edc8bb5e32d730678afe25304a53cfa284a30189d16fb478ef4ae6",
+    "adapters/otzaria/native-chat-integration.md": "6874246d2bd47c999ee2f78fef85ffd9ed580171c8b7de3469977376c9019729",
+    "adapters/otzaria/native-integration.md": "c791899fa8b965eb28680f736964b0d5f2e94eb5bf439e90f39ff6d8f901732a",
+    "apps/meetings/.gitignore": "c3cf2e8555f18d6865694f3170731e16d51499918830902fdadbcb32cc93ebbb",
+    "apps/meetings/IMPLEMENTATION.md": "283c61b695217953f67d459fcc3d70f04445c5bad3c8a78486de28d47375406c",
+    "apps/meetings/app/api/meetings/v2/[...path]/route.ts": "6d88263bd752f5953e945db169480ab4c4a0648f60b03da4ca66ba0fec7e8b14",
+    "apps/meetings/app/error.tsx": "8835acb9937883a51a283de0d8c72b7cbc9cd88ab36b778b105d36ea493e6739",
+    "apps/meetings/app/globals.css": "2bb4347b0f6ce11a014db2344a72e80a80a34d2301c63d64b523453d97612ddd",
+    "apps/meetings/app/layout.tsx": "1402c83278416341da6c0679f77f4b68bb854daf5a7b221ba56e35b9b6222ee2",
+    "apps/meetings/app/page.tsx": "d34fd40c317f88f1da84f9c7597303cbebb3c57728016e7420f04f4dfa42c86d",
+    "apps/meetings/app/pdf-worker/route.ts": "beb3f1d237ba18b81faeb9f0e77dd37ac94c5780d8dc35780da3aae2e4f71d11",
+    "apps/meetings/components/AccessiblePreJoin.tsx": "bf2e80d96e5844faf1d424bcad20a0e34cf8e84e691b4f379bcf7fc881c246d5",
+    "apps/meetings/components/MeetingsApp.tsx": "1e7320fc41f912a19e171e44580a22a5ded168803b2046654ab1d0cc313d08e7",
+    "apps/meetings/components/ShareDialog.tsx": "cb430d8f0ca5fc03e22e2189b50737f51388b9f911bcc6b101d68c1bf3b0f9e7",
+    "apps/meetings/components/SourceReader.tsx": "59bc779a4b40b8d6c5340cdfc46432b24dd43c567a1b24e1cbcbe8224e9db8fe",
+    "apps/meetings/next-env.d.ts": "85ae5aee75f011967cf2d25cbc342f62d69314e9d925f7f4aa3456fc2cffcca6",
+    "apps/meetings/next.config.mjs": "41d59421e693ffd8f3f9ba1a53d5e879f0e37d8242de432969cec96926016ad5",
+    "apps/meetings/tsconfig.json": "f850a3da89f9e4db7b8ed2d4ad4e36fca1a0798adc6a719651361c3ba26eddb3",
+    "package.json": "a7d0210ac2dd4115823180979a1d28a1cc52e1fc31b49a0ff9a18bc46936d166",
+    "packages/chat/ChatPanel.tsx": "7d4323a1e7d0d741e5c026be35fda6ce429089c68b3825df540055ba2effe7b2",
+    "packages/chat/ChatStreamHints.ts": "1dd2ba808525fba9753aed158d7ab7dd9505e3e106ffd55c6aea00501b1d2fd8",
+    "packages/communication-core/README.md": "da80aa1d4a3cdba02adb27ea48bf4fe1fc45bea88508a460d2d274e55a012b9e",
+    "packages/communication-core/index.ts": "efaa7dc37e3bbe015fa4699f8ff218a4dcbccfb5115d5bde131d0e38709dccae",
+    "packages/communication-web/SourceCapabilityBridge.ts": "dcf2cc23529d2abf8caf4b9d75f613af52d9beba09dfa21068fffdffb3675958",
+    "packages/communication-web/api.ts": "744ac314d61ec63c93e4f4bdbf2e6310680934d66935b6d01d9769e6a1db329d",
+    "packages/content-sharing/README.md": "4ab4c75ec6732189d99b22c06584efab0e9c7ce913204e316388d5c83c6fac4b",
+    "packages/content-sharing/index.ts": "32f1aa47b09c915390c0fbc899aba969a80fe393e1872f346aaa0bd88b12239a",
+    "packages/content-sharing/transfer.ts": "761a68844d9bfd03150f7ed8999973c1d00eb1fc29be371940dccdb27f3698e9",
+    "packages/design-system/i18n.ts": "2624bc3392f0b1946ee39e5fd42205bda2c0d1687893067e92cfb0d7930988f8",
+    "pnpm-lock.yaml": "6a5e5abdc3a0246abb4f784b810c2d656e0d700c7ba4d0385e5ea22b73c509db",
+    "pnpm-workspace.yaml": "79b080ee5415f9897915bbe8ef9ea3d8e321ef57e55aee5edc81a076e1de6ee3",
+    "scripts/verify-upstream.mjs": "640ccafa49c06af49ae3a3e9584362a97f67a712bbf259d2912ed282871201ec",
+    "upstream.lock.json": "64badc65c38582b08c2692bbd7e0badb26741d5a711b834dd0ce0d04b26122cb",
+    "upstream/livekit-meet/LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+    "upstream/livekit-meet/package.json": "3cd1bc23fd46ef55bc3daca77e7dc6e622e9f24f5d9e15961b5e69fda591b9ec",
+    "upstream/livekit-meet/pnpm-lock.yaml": "26b485fe429dfa630b1ef2baa638de3e9323be002a4c36d4447f9a48662a1ddb"
+  },
+  "upstream": {
+    "commit": "489508e43b4a8fb6bce1137b48cd029e20d940b8",
+    "pristine": true,
+    "tree": "a22afb6589fa6a1de0ac8920b01638aaeac51114"
+  }
+}

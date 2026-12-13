@@ -1,0 +1,177 @@
+{
+  "buildID": "pIDvknSfB4Dqyxif8-msH",
+  "observations": [
+    {
+      "theme": "light",
+      "state": "after-navigation",
+      "hover": true,
+      "focus": false,
+      "disabled": false,
+      "color": "rgb(255, 254, 250)",
+      "background": "rgba(0, 0, 0, 0)",
+      "outline": "3px none rgb(255, 254, 250)",
+      "rect": {
+        "x": 47,
+        "y": 699,
+        "width": 296,
+        "height": 46
+      },
+      "rules": [
+        ".lk-button, .lk-chat-toggle, .lk-disconnect-button, .lk-start-audio-button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.625rem 1rem; color: var(--lk-control-fg); background-image: none; background-color: var(--lk-control-bg); border: 0px; border-radius: var(--lk-border-radius); cursor: pointer; white-space: nowrap; font-size: inherit; line-height: inherit; user-select: none; }",
+        ".lk-button:not(:disabled):hover, .lk-chat-toggle:not(:disabled):hover, .lk-disconnect-button:not(:disabled):hover, .lk-start-audio-button:not(:disabled):hover { background-color: var(--lk-control-hover-bg); }",
+        ".prejoin-wrap .lk-button, .prejoin-wrap .lk-join-button { background: var(--accent); color: var(--paper); border-radius: 10px; padding: 11px 15px; }"
+      ],
+      "screenshot": "hover-probe-light-after-navigation.png"
+    },
+    {
+      "theme": "light",
+      "state": "pointer-away",
+      "hover": false,
+      "focus": false,
+      "disabled": false,
+      "color": "rgb(255, 254, 250)",
+      "background": "rgb(46, 104, 85)",
+      "outline": "3px none rgb(255, 254, 250)",
+      "rect": {
+        "x": 47,
+        "y": 699,
+        "width": 296,
+        "height": 46
+      },
+      "rules": [
+        ".lk-button, .lk-chat-toggle, .lk-disconnect-button, .lk-start-audio-button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.625rem 1rem; color: var(--lk-control-fg); background-image: none; background-color: var(--lk-control-bg); border: 0px; border-radius: var(--lk-border-radius); cursor: pointer; white-space: nowrap; font-size: inherit; line-height: inherit; user-select: none; }",
+        ".prejoin-wrap .lk-button, .prejoin-wrap .lk-join-button { background: var(--accent); color: var(--paper); border-radius: 10px; padding: 11px 15px; }"
+      ],
+      "screenshot": "hover-probe-light-pointer-away.png"
+    },
+    {
+      "theme": "light",
+      "state": "explicit-hover",
+      "hover": true,
+      "focus": false,
+      "disabled": false,
+      "color": "rgb(255, 254, 250)",
+      "background": "rgba(0, 0, 0, 0)",
+      "outline": "3px none rgb(255, 254, 250)",
+      "rect": {
+        "x": 47,
+        "y": 699,
+        "width": 296,
+        "height": 46
+      },
+      "rules": [
+        ".lk-button, .lk-chat-toggle, .lk-disconnect-button, .lk-start-audio-button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.625rem 1rem; color: var(--lk-control-fg); background-image: none; background-color: var(--lk-control-bg); border: 0px; border-radius: var(--lk-border-radius); cursor: pointer; white-space: nowrap; font-size: inherit; line-height: inherit; user-select: none; }",
+        ".lk-button:not(:disabled):hover, .lk-chat-toggle:not(:disabled):hover, .lk-disconnect-button:not(:disabled):hover, .lk-start-audio-button:not(:disabled):hover { background-color: var(--lk-control-hover-bg); }",
+        ".prejoin-wrap .lk-button, .prejoin-wrap .lk-join-button { background: var(--accent); color: var(--paper); border-radius: 10px; padding: 11px 15px; }"
+      ],
+      "screenshot": "hover-probe-light-explicit-hover.png"
+    },
+    {
+      "theme": "light",
+      "state": "keyboard-focus",
+      "hover": false,
+      "focus": true,
+      "disabled": false,
+      "color": "rgb(255, 254, 250)",
+      "background": "rgb(46, 104, 85)",
+      "outline": "3px none rgb(255, 254, 250)",
+      "rect": {
+        "x": 47,
+        "y": 699,
+        "width": 296,
+        "height": 46
+      },
+      "rules": [
+        ".lk-button, .lk-chat-toggle, .lk-disconnect-button, .lk-start-audio-button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.625rem 1rem; color: var(--lk-control-fg); background-image: none; background-color: var(--lk-control-bg); border: 0px; border-radius: var(--lk-border-radius); cursor: pointer; white-space: nowrap; font-size: inherit; line-height: inherit; user-select: none; }",
+        ".prejoin-wrap .lk-button, .prejoin-wrap .lk-join-button { background: var(--accent); color: var(--paper); border-radius: 10px; padding: 11px 15px; }"
+      ],
+      "screenshot": "hover-probe-light-keyboard-focus.png"
+    },
+    {
+      "theme": "dark",
+      "state": "after-navigation",
+      "hover": true,
+      "focus": false,
+      "disabled": false,
+      "color": "rgb(27, 38, 32)",
+      "background": "rgba(0, 0, 0, 0)",
+      "outline": "3px none rgb(27, 38, 32)",
+      "rect": {
+        "x": 47,
+        "y": 699,
+        "width": 296,
+        "height": 46
+      },
+      "rules": [
+        ".lk-button, .lk-chat-toggle, .lk-disconnect-button, .lk-start-audio-button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.625rem 1rem; color: var(--lk-control-fg); background-image: none; background-color: var(--lk-control-bg); border: 0px; border-radius: var(--lk-border-radius); cursor: pointer; white-space: nowrap; font-size: inherit; line-height: inherit; user-select: none; }",
+        ".lk-button:not(:disabled):hover, .lk-chat-toggle:not(:disabled):hover, .lk-disconnect-button:not(:disabled):hover, .lk-start-audio-button:not(:disabled):hover { background-color: var(--lk-control-hover-bg); }",
+        ".prejoin-wrap .lk-button, .prejoin-wrap .lk-join-button { background: var(--accent); color: var(--paper); border-radius: 10px; padding: 11px 15px; }"
+      ],
+      "screenshot": "hover-probe-dark-after-navigation.png"
+    },
+    {
+      "theme": "dark",
+      "state": "pointer-away",
+      "hover": false,
+      "focus": false,
+      "disabled": false,
+      "color": "rgb(27, 38, 32)",
+      "background": "rgb(166, 210, 182)",
+      "outline": "3px none rgb(27, 38, 32)",
+      "rect": {
+        "x": 47,
+        "y": 699,
+        "width": 296,
+        "height": 46
+      },
+      "rules": [
+        ".lk-button, .lk-chat-toggle, .lk-disconnect-button, .lk-start-audio-button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.625rem 1rem; color: var(--lk-control-fg); background-image: none; background-color: var(--lk-control-bg); border: 0px; border-radius: var(--lk-border-radius); cursor: pointer; white-space: nowrap; font-size: inherit; line-height: inherit; user-select: none; }",
+        ".prejoin-wrap .lk-button, .prejoin-wrap .lk-join-button { background: var(--accent); color: var(--paper); border-radius: 10px; padding: 11px 15px; }"
+      ],
+      "screenshot": "hover-probe-dark-pointer-away.png"
+    },
+    {
+      "theme": "dark",
+      "state": "explicit-hover",
+      "hover": true,
+      "focus": false,
+      "disabled": false,
+      "color": "rgb(27, 38, 32)",
+      "background": "rgba(0, 0, 0, 0)",
+      "outline": "3px none rgb(27, 38, 32)",
+      "rect": {
+        "x": 47,
+        "y": 699,
+        "width": 296,
+        "height": 46
+      },
+      "rules": [
+        ".lk-button, .lk-chat-toggle, .lk-disconnect-button, .lk-start-audio-button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.625rem 1rem; color: var(--lk-control-fg); background-image: none; background-color: var(--lk-control-bg); border: 0px; border-radius: var(--lk-border-radius); cursor: pointer; white-space: nowrap; font-size: inherit; line-height: inherit; user-select: none; }",
+        ".lk-button:not(:disabled):hover, .lk-chat-toggle:not(:disabled):hover, .lk-disconnect-button:not(:disabled):hover, .lk-start-audio-button:not(:disabled):hover { background-color: var(--lk-control-hover-bg); }",
+        ".prejoin-wrap .lk-button, .prejoin-wrap .lk-join-button { background: var(--accent); color: var(--paper); border-radius: 10px; padding: 11px 15px; }"
+      ],
+      "screenshot": "hover-probe-dark-explicit-hover.png"
+    },
+    {
+      "theme": "dark",
+      "state": "keyboard-focus",
+      "hover": false,
+      "focus": true,
+      "disabled": false,
+      "color": "rgb(27, 38, 32)",
+      "background": "rgb(166, 210, 182)",
+      "outline": "3px none rgb(27, 38, 32)",
+      "rect": {
+        "x": 47,
+        "y": 699,
+        "width": 296,
+        "height": 46
+      },
+      "rules": [
+        ".lk-button, .lk-chat-toggle, .lk-disconnect-button, .lk-start-audio-button { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; padding: 0.625rem 1rem; color: var(--lk-control-fg); background-image: none; background-color: var(--lk-control-bg); border: 0px; border-radius: var(--lk-border-radius); cursor: pointer; white-space: nowrap; font-size: inherit; line-height: inherit; user-select: none; }",
+        ".prejoin-wrap .lk-button, .prejoin-wrap .lk-join-button { background: var(--accent); color: var(--paper); border-radius: 10px; padding: 11px 15px; }"
+      ],
+      "screenshot": "hover-probe-dark-keyboard-focus.png"
+    }
+  ]
+}

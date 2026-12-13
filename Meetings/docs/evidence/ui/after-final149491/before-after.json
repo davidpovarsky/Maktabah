@@ -1,0 +1,34 @@
+[
+  {
+    "file": "chromium-he-light-390-home.png",
+    "before": "docs/evidence/ui/baseline-finalbuild94232/chromium-he-light-390-home.png",
+    "after": "docs/evidence/ui/after-final149491/chromium-he-light-390-home.png",
+    "beforeSHA256": "52ed7a054b93169520fc7b81d3a643d22e65e2240a1eaebc8faa5b6473f0e246",
+    "afterSHA256": "35d2d6899832e96f227f9eb3b14cec3446cd1ad2785b2ecd66a0e2d3521e17b7",
+    "identicalBytes": false
+  },
+  {
+    "file": "chromium-en-dark-390-prejoin.png",
+    "before": "docs/evidence/ui/baseline-finalbuild94232/chromium-en-dark-390-prejoin.png",
+    "after": "docs/evidence/ui/after-final149491/chromium-en-dark-390-prejoin.png",
+    "beforeSHA256": "b44ab29858b114d30ec1b2877b437b27024f8382e05a409800a544a9a36e404c",
+    "afterSHA256": "b44ab29858b114d30ec1b2877b437b27024f8382e05a409800a544a9a36e404c",
+    "identicalBytes": true
+  },
+  {
+    "file": "chromium-he-light-390-prejoin.png",
+    "before": "docs/evidence/ui/baseline-finalbuild94232/chromium-he-light-390-prejoin.png",
+    "after": "docs/evidence/ui/after-final149491/chromium-he-light-390-prejoin.png",
+    "beforeSHA256": "8900f7356ccc87fc2b1f922576c287c412d066c7537f6a9ee9f575b588458e65",
+    "afterSHA256": "031f7d7645b0b109e8731360053721afa5eff5ee75b6a451027b5d611918f377",
+    "identicalBytes": false
+  },
+  {
+    "file": "firefox-he-light-1440-home.png",
+    "before": "docs/evidence/ui/baseline-finalbuild94232/firefox-he-light-1440-home.png",
+    "after": "docs/evidence/ui/after-final149491/firefox-he-light-1440-home.png",
+    "beforeSHA256": "0de953f0a6cea1e4fa377780d1599b08020f2fe6a6991414e8fa864bce0ca4a9",
+    "afterSHA256": "14e90833128e64b67a451a23d0953256d5b31c40094e2050f08f0babbe90584d",
+    "identicalBytes": false
+  }
+]

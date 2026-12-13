@@ -1,0 +1,27 @@
+- banner:
+  - link "iTorah Meetings":
+    - /url: /
+  - navigation "Display preferences":
+    - button "עברית"
+    - button "Dark mode"
+- main:
+  - button "Back"
+  - paragraph: Study together. Stay connected.
+  - heading "Before you join" [level=1]
+  - paragraph: You can join with audio only, or keep your microphone off too.
+  - img
+  - button "Microphone":
+    - img
+    - text: Microphone
+  - button [disabled]
+  - button "Camera":
+    - img
+    - text: Camera
+  - button [disabled]
+  - textbox "Your name": בדיקת תצוגה · Layout acceptance
+  - button "Enter session"
+  - paragraph: Your camera and microphone stay off until you choose to turn them on.
+- contentinfo:
+  - text: iTorah Meetings
+  - paragraph: Authorized entry · Deliberate sharing · Recording off by default
+- alert

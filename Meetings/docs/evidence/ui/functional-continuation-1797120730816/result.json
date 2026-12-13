@@ -1,0 +1,51 @@
+{
+  "run": "functional-continuation-1797120730816",
+  "startedAt": "2026-12-13T00:12:10.816Z",
+  "environment": "isolated-loopback",
+  "browser": "Chromium",
+  "physicalDevice": false,
+  "publicInternet": false,
+  "ephemeralTestCertificateOnly": true,
+  "syntheticContent": true,
+  "steps": [
+    {
+      "name": "shared note is separate from original source",
+      "status": "PASS",
+      "durationMs": 384
+    },
+    {
+      "name": "presenter transfer is authoritative and retains shared state",
+      "status": "PASS",
+      "durationMs": 1066
+    },
+    {
+      "name": "explicit host end closes the actual room",
+      "status": "FAIL",
+      "durationMs": 15214,
+      "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Your session has ended', exact: true })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'Your session has ended', exact: true }) with timeout 15000ms\n  - waiting for getByRole('heading', { name: 'Your session has ended', exact: true })\n"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "docs/evidence/ui/functional-continuation-1797120730816/04-reader-chat-and-notes.png",
+      "sha256": "af2808609e6407d43e644739dd8166e036b76bdb2c2bd08e340a9e0fa8714519"
+    },
+    {
+      "name": "docs/evidence/ui/functional-continuation-1797120730816/failure-host.png",
+      "sha256": "fb30eddd7834382170420fad69dcc93803a67fac48fc0de71f1002643a99564e"
+    },
+    {
+      "name": "docs/evidence/ui/functional-continuation-1797120730816/failure-guest.png",
+      "sha256": "8610612d588d840794b2c635afd1b23bc97b4fd6eb76a3e94bb815e0321e7773"
+    }
+  ],
+  "metrics": {},
+  "errors": [],
+  "setup": "Fresh authorized two-participant room and selected source; setup is not counted as additional product acceptance.",
+  "status": "FAIL",
+  "failure": {
+    "step": "explicit host end closes the actual room",
+    "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('heading', { name: 'Your session has ended', exact: true })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('heading', { name: 'Your session has ended', exact: true }) with timeout 15000ms\n  - waiting for getByRole('heading', { name: 'Your session has ended', exact: true })\n"
+  },
+  "finishedAt": "2026-12-13T00:12:35.921Z"
+}

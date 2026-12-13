@@ -1,0 +1,323 @@
+{
+  "run": "lifecycle-ui-1797123794341",
+  "startedAt": "2026-12-13T01:03:14.342Z",
+  "environment": "isolated-loopback",
+  "physicalDevice": false,
+  "publicInternet": false,
+  "syntheticIdentities": true,
+  "syntheticMedia": true,
+  "mediaSource": "Chromium fake device; real LiveKit RTC transport",
+  "ephemeralTestCertificateOnly": true,
+  "buildID": "cs4hQ39elNJpy4OI3dSMV",
+  "driverSHA256": "be16c98fbb3943d35c3ac2899571e307b400568d33b6bdb39318f647fc9db532",
+  "cases": [
+    "cancel",
+    "denied",
+    "waiting",
+    "audio",
+    "reconnect",
+    "end"
+  ],
+  "steps": [
+    {
+      "name": "cancel a committed redemption, immediately join fresh, then drain old response",
+      "status": "PASS",
+      "durationMs": 2449,
+      "evidence": {
+        "cancelUIms": 48,
+        "lateSessionLeaveStatus": 200,
+        "oldSessionStatus": 401,
+        "signalConnectionsAfterFreshJoin": 1,
+        "mediaRequests": 0
+      }
+    },
+    {
+      "name": "browser permission denial is handled and user can join with both devices off",
+      "status": "PASS",
+      "durationMs": 1272,
+      "evidence": {
+        "permissionState": {
+          "microphone": "denied",
+          "camera": "denied"
+        },
+        "explicitDeniedRequests": 3,
+        "deviceConstraintFallbacks": 1,
+        "implicitJoinDeviceRequests": 0
+      }
+    },
+    {
+      "name": "ending a room terminates a guest still waiting for admission",
+      "status": "PASS",
+      "durationMs": 3104,
+      "evidence": {
+        "sessionStatus": 200,
+        "canonicalEnded": true,
+        "protectedRoomStatus": 410,
+        "protectedRoomCode": "room_ended",
+        "waitingMediaRequests": 0,
+        "waitingSignalConnections": 0
+      }
+    },
+    {
+      "name": "explicit audio-only choice sends real RTC audio without camera capture",
+      "status": "FAIL",
+      "durationMs": 145,
+      "error": "Expected values to be strictly equal:\n\n3 !== 0\n",
+      "diagnostics": [
+        {
+          "media": {
+            "media": [
+              {
+                "audio": true,
+                "video": false,
+                "outcome": "granted",
+                "kinds": [
+                  "audio"
+                ]
+              },
+              {
+                "audio": true,
+                "video": false,
+                "outcome": "granted",
+                "kinds": [
+                  "audio"
+                ]
+              },
+              {
+                "audio": true,
+                "video": false,
+                "outcome": "granted",
+                "kinds": [
+                  "audio"
+                ]
+              }
+            ],
+            "signalCreated": 1,
+            "signalOpened": 1,
+            "signalClosed": 0,
+            "sessionRefreshes": 0,
+            "tracks": [
+              "audio",
+              "audio",
+              "audio",
+              "video",
+              "video",
+              "video"
+            ]
+          },
+          "ui": {
+            "permissions": {
+              "camera": "denied",
+              "microphone": "granted"
+            },
+            "buttons": [
+              {
+                "text": "Microphone",
+                "disabled": false,
+                "enabled": "true",
+                "source": "microphone",
+                "type": "submit"
+              },
+              {
+                "text": "",
+                "disabled": false,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              },
+              {
+                "text": "Fake Default Audio Input",
+                "disabled": false,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              },
+              {
+                "text": "Fake Audio Input 1",
+                "disabled": false,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              },
+              {
+                "text": "Fake Audio Input 2",
+                "disabled": false,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              },
+              {
+                "text": "Camera",
+                "disabled": false,
+                "enabled": "false",
+                "source": "camera",
+                "type": "submit"
+              },
+              {
+                "text": "",
+                "disabled": false,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              },
+              {
+                "text": "",
+                "disabled": false,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              },
+              {
+                "text": "Share a source",
+                "disabled": false,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              }
+            ],
+            "alerts": []
+          }
+        },
+        {
+          "media": {
+            "media": [],
+            "signalCreated": 1,
+            "signalOpened": 1,
+            "signalClosed": 0,
+            "sessionRefreshes": 0,
+            "tracks": [
+              "audio",
+              "audio",
+              "audio",
+              "video",
+              "video",
+              "video",
+              "audio"
+            ]
+          },
+          "ui": {
+            "permissions": {
+              "camera": "denied",
+              "microphone": "denied"
+            },
+            "buttons": [
+              {
+                "text": "Microphone",
+                "disabled": false,
+                "enabled": "false",
+                "source": "microphone",
+                "type": "submit"
+              },
+              {
+                "text": "",
+                "disabled": false,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              },
+              {
+                "text": "",
+                "disabled": false,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              },
+              {
+                "text": "Camera",
+                "disabled": false,
+                "enabled": "false",
+                "source": "camera",
+                "type": "submit"
+              },
+              {
+                "text": "",
+                "disabled": false,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              },
+              {
+                "text": "",
+                "disabled": false,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              },
+              {
+                "text": "Share a source",
+                "disabled": false,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              }
+            ],
+            "alerts": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "real signal loss reconnects, refetches canonical session and preserves explicit mute",
+      "status": "PASS",
+      "durationMs": 3502,
+      "evidence": {
+        "transport": "real signalling WebSocket closed and reopened; not a physical network test",
+        "forcedSocketClosures": 1,
+        "closedDelta": 2,
+        "openedDelta": 1,
+        "canonicalSessionRefreshDelta": 1,
+        "newDeviceRequests": 0,
+        "reconnectMs": 3438
+      }
+    },
+    {
+      "name": "host end after presenter transfer terminates both active clients",
+      "status": "PASS",
+      "durationMs": 967,
+      "evidence": {
+        "endStatus": 200,
+        "guestCleanupStatus": 200,
+        "deletedSessionStatus": 401,
+        "bothClientsEnded": true,
+        "endToGuestUIMs": 726
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/evidence/ui/lifecycle-ui-1797123794341/01-replacement-after-cancel-drain.png",
+      "sha256": "8f79ab07670cdc6f044365cb51e3eac57ff289668a946b98e1fb2c0f7b12f60a"
+    },
+    {
+      "path": "docs/evidence/ui/lifecycle-ui-1797123794341/02-denied-devices-room.png",
+      "sha256": "0f255e386394299d8cc4d4eeba299021113036c150b3f3b6d2ed3720ae735d09"
+    },
+    {
+      "path": "docs/evidence/ui/lifecycle-ui-1797123794341/03-waiting-room-ended.png",
+      "sha256": "1e7755ab0d8ccba3614432c4c71e2aa800aae064368f666cece598366a3e850c"
+    },
+    {
+      "path": "docs/evidence/ui/lifecycle-ui-1797123794341/failure-4-0.png",
+      "sha256": "9d96e352b0893c65d99a0c281e57091d9ed0be19e0dfa64a4c0aea1ad796b195"
+    },
+    {
+      "path": "docs/evidence/ui/lifecycle-ui-1797123794341/failure-4-1.png",
+      "sha256": "6bd0a274ad3d26d1bd2ad29090c96445b77a41afe9f2cd39ed16e27945e2d3be"
+    },
+    {
+      "path": "docs/evidence/ui/lifecycle-ui-1797123794341/05-reconnected-muted.png",
+      "sha256": "b9b095b212c43e1d0581887dab0c3e2cd40ba7e177d2b059425ed89f4b434083"
+    },
+    {
+      "path": "docs/evidence/ui/lifecycle-ui-1797123794341/06-transferred-presenter-room-ended.png",
+      "sha256": "1e7755ab0d8ccba3614432c4c71e2aa800aae064368f666cece598366a3e850c"
+    }
+  ],
+  "metrics": {},
+  "pageErrors": [],
+  "browser": "Chromium 160.0.8195.19",
+  "browserChannel": "chromium (full Chromium new-headless; headless-shell cannot capture media in this environment)",
+  "finishedAt": "2026-12-13T01:03:33.770Z",
+  "buildUnchanged": true,
+  "status": "FAIL"
+}

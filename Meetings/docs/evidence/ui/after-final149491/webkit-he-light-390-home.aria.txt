@@ -1,0 +1,35 @@
+- banner:
+  - link "iTorah Meetings":
+    - /url: /
+  - navigation "העדפות תצוגה":
+    - button "English"
+    - button "מצב כהה"
+- main:
+  - text: ללמוד יחד. להיות קרובים.
+  - heading "בית מדרש, בכל מקום." [level=1]
+  - paragraph: המקור במרכז. האנשים סביבו. שיחה, ספר וצ׳אט — במרחב לימוד אחד.
+  - region "הצטרפות ללימוד":
+    - button "הצטרפות ללימוד" [pressed]
+    - button "פתיחת חדר"
+    - heading "הצטרפות ללימוד" [level=2]
+    - paragraph: הדביקו הזמנה שקיבלתם מהמארח. אין צורך בהתקנה.
+    - text: קישור או קוד הזמנה
+    - textbox "קישור או קוד הזמנה" [required]:
+      - /placeholder: הדבקת ההזמנה כאן
+    - text: איך קוראים לך?
+    - textbox "איך קוראים לך?" [required]
+    - button "בדיקת התקנים והמשך" [disabled]
+    - paragraph: המצלמה והמיקרופון כבויים עד שתבחרו להפעיל אותם.
+  - article:
+    - heading "המקור במרכז" [level=3]
+    - paragraph: קוראים טקסט ו־PDF אמיתיים, בוחרים קטע וחוזרים למקום הלימוד.
+  - article:
+    - heading "יחד, בקצב שלך" [level=3]
+    - paragraph: עוקבים אחרי המציג או ממשיכים לקרוא לבד. ההגדרות האישיות נשארות שלך.
+  - article:
+    - heading "נפגשים מכל מכשיר" [level=3]
+    - paragraph: הזמנה מורשית, הצטרפות מהדפדפן, ללא חשבון חדש.
+- contentinfo:
+  - text: iTorah Meetings
+  - paragraph: הצטרפות בהרשאה · שיתוף מבחירה · ללא הקלטה כברירת מחדל
+- alert

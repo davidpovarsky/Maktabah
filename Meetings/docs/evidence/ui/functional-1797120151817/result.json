@@ -1,0 +1,95 @@
+{
+  "run": "functional-1797120151817",
+  "startedAt": "2026-12-13T00:02:31.817Z",
+  "environment": "isolated-loopback",
+  "browser": "Chromium",
+  "physicalDevice": false,
+  "publicInternet": false,
+  "ephemeralTestCertificateOnly": true,
+  "syntheticContent": true,
+  "steps": [
+    {
+      "name": "authorized host UI join with camera and microphone off",
+      "status": "PASS",
+      "durationMs": 3315
+    },
+    {
+      "name": "guest waiting requires host admission before media token",
+      "status": "PASS",
+      "durationMs": 3488
+    },
+    {
+      "name": "explicit follow opens chosen Hebrew and mixed text in the real reader",
+      "status": "PASS",
+      "durationMs": 1623
+    },
+    {
+      "name": "UTF-16 selection synchronizes without replacing content",
+      "status": "PASS",
+      "durationMs": 140
+    },
+    {
+      "name": "follow opt-out and explicit return preserve personal reading",
+      "status": "PASS",
+      "durationMs": 1683
+    },
+    {
+      "name": "durable room chat, reply and source card",
+      "status": "PASS",
+      "durationMs": 2613
+    },
+    {
+      "name": "message edits, reactions and pin are reconciled",
+      "status": "PASS",
+      "durationMs": 4133
+    },
+    {
+      "name": "failed send retries the same message without duplication",
+      "status": "PASS",
+      "durationMs": 2093
+    },
+    {
+      "name": "private conversation stays out of group chat",
+      "status": "PASS",
+      "durationMs": 2158
+    },
+    {
+      "name": "historical loaded message edit refreshes beyond latest50",
+      "status": "FAIL",
+      "durationMs": 16081,
+      "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('article', { name: 'Acceptance host', exact: true }).filter({ hasText: 'Historic row edited after sixty messages' })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('article', { name: 'Acceptance host', exact: true }).filter({ hasText: 'Historic row edited after sixty messages' }) with timeout 15000ms\n  - waiting for getByRole('article', { name: 'Acceptance host', exact: true }).filter({ hasText: 'Historic row edited after sixty messages' })\n"
+    }
+  ],
+  "screenshots": [
+    {
+      "name": "docs/evidence/ui/functional-1797120151817/01-room-before-content.png",
+      "sha256": "941c635980d79fd3c9f5b8f7d46900cb3d10e2a363d630dc0f6cb16672ff307e"
+    },
+    {
+      "name": "docs/evidence/ui/functional-1797120151817/02-waiting-room.png",
+      "sha256": "6a60cd351310cd809b76dae701aa08dc025f9747c4a53f6fdd04aee396052992"
+    },
+    {
+      "name": "docs/evidence/ui/functional-1797120151817/03-shared-hebrew-reader.png",
+      "sha256": "74f1ff190450a819eb7be0ad2f836ae28ebd509f57fbc2d0bf948b3929525103"
+    },
+    {
+      "name": "docs/evidence/ui/functional-1797120151817/failure-host.png",
+      "sha256": "9309af2166618b2370ab998142552dd7cd2c040a5333c6573dec41028b89ddc1"
+    },
+    {
+      "name": "docs/evidence/ui/functional-1797120151817/failure-guest.png",
+      "sha256": "faaaf662099c1758c3748edf84fd86f23d9b252048b0184e0812146e9ffbd7ec"
+    }
+  ],
+  "metrics": {
+    "hostUIJoinMs": 853
+  },
+  "errors": [],
+  "status": "FAIL",
+  "failure": {
+    "step": "historical loaded message edit refreshes beyond latest50",
+    "error": "expect(locator).toBeVisible() failed\n\nLocator: getByRole('article', { name: 'Acceptance host', exact: true }).filter({ hasText: 'Historic row edited after sixty messages' })\nExpected: visible\nTimeout: 15000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('article', { name: 'Acceptance host', exact: true }).filter({ hasText: 'Historic row edited after sixty messages' }) with timeout 15000ms\n  - waiting for getByRole('article', { name: 'Acceptance host', exact: true }).filter({ hasText: 'Historic row edited after sixty messages' })\n"
+  },
+  "finishedAt": "2026-12-13T00:03:10.014Z"
+}

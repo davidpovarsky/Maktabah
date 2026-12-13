@@ -1,0 +1,272 @@
+{
+  "2e3d677486a638eba6a11df63192f604b231418005fc84ba652a050539c98e1b": {
+    "header": "// Copyright 2021-2024 Buf Technologies, Inc.\n//\n// Licensed under the Apache License, Version 2.0 (the \"License\");\n// you may not use this file except in compliance with the License.\n// You may obtain a copy of the License at\n//\n//      http://www.apache.org/licenses/LICENSE-2.0\n//\n// Unless required by applicable law or agreed to in writing, software\n// distributed under the License is distributed on an \"AS IS\" BASIS,\n// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n// See the License for the specific language governing permissions and\n// limitations under the License.\n",
+    "files": [
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/message-type.js",
+        "sha256": "4915b7dc680c25d1f479742e60a8a4890ca0accd0d96f0e5cb1060227e6650dc"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/proto2.js",
+        "sha256": "f7eb0364e5703f5ab5d8bb4e04733a4c433785c2f375381ddda9b502c591f88e"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/field-list.js",
+        "sha256": "4915b7dc680c25d1f479742e60a8a4890ca0accd0d96f0e5cb1060227e6650dc"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/scalar.js",
+        "sha256": "2a0ba089d1d375001694dcd55b9070391b0c5ede27187fbd2a24532554580390"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/proto-delimited.js",
+        "sha256": "508ad374b1b314bdff2288a98b5d28b4961fdb97c613cd5521fe4e845122fded"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/extension.js",
+        "sha256": "4915b7dc680c25d1f479742e60a8a4890ca0accd0d96f0e5cb1060227e6650dc"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/index.js",
+        "sha256": "a236739c7462a7179b44ca350293bdc98e33d7f29daee933a73da1c4bd97b26c"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/codegen-info.js",
+        "sha256": "5ddcdb68d07c58bf5eceac21c5460861a2f8735103de12b1eb98c62dd925610e"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/is-message.js",
+        "sha256": "8830f3676157af532cbdd69e311991feab4470654c6dbe1e9f1d25d9d40b51b3"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/descriptor-set.js",
+        "sha256": "cacdf3ff7bb0fce34cd6268c4bbd3e333bfd72f084b2b5925c9b7950a60385a9"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/proto-int64.js",
+        "sha256": "f33fcc6cf4fcae8a7234b1b8eff41e59b96cfd5a22fb5a5b73ff14e2a107d924"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/service-type.js",
+        "sha256": "a3e6c7d1a21860977a5c3b3f0609b3a5d704f03e8f3fc0e2b32694132e3b5444"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/binary-format.js",
+        "sha256": "4915b7dc680c25d1f479742e60a8a4890ca0accd0d96f0e5cb1060227e6650dc"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/proto3.js",
+        "sha256": "355a737b7246f8be675be2e23fbd7dde742da72bd3629a60abd3bbb1fddfb076"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/create-registry-from-desc.js",
+        "sha256": "aed7548d79b0aaee91ab7d7450003bd5c912a5b71d0a03de37f4d2705e4dfc80"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/type-registry.js",
+        "sha256": "4915b7dc680c25d1f479742e60a8a4890ca0accd0d96f0e5cb1060227e6650dc"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/field.js",
+        "sha256": "4915b7dc680c25d1f479742e60a8a4890ca0accd0d96f0e5cb1060227e6650dc"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/json-format.js",
+        "sha256": "4915b7dc680c25d1f479742e60a8a4890ca0accd0d96f0e5cb1060227e6650dc"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/message.js",
+        "sha256": "28737788c75838451401342ef4e9da3165cd990e5d71cb87883d63bd512c8f9e"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/binary-encoding.js",
+        "sha256": "911d681128f3dbf5a7a81f3c347f129c51b5a53a71069feb06e5c5c4c007b25e"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/to-plain-message.js",
+        "sha256": "31cbdf3c6d2dead35d07dbccbf772933bd914736fb6ab2aaa38c302c9a201e45"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/create-descriptor-set.js",
+        "sha256": "bc6c27c6b3d55d7f461f0ee9e3b2d3a1d5847859c2c976bf16868d8bf8f0a55d"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/create-registry.js",
+        "sha256": "ebfece21d84d2fdd9b38a5894f25580bbf6505677fc2069965cb3a99b529dadb"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/enum.js",
+        "sha256": "4915b7dc680c25d1f479742e60a8a4890ca0accd0d96f0e5cb1060227e6650dc"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/proto-base64.js",
+        "sha256": "c0be8790f91ea9216570211d974e057a55cfbb2858a070274ba32c3bd111f2bb"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/extension-accessor.js",
+        "sha256": "342dcfa7927b776928719fb9555409f55cbdc5f156389aab39b1d4599bb7d673"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/message-type.js",
+        "sha256": "bb5f9903eedbbba24bcdaa8d02fa48167c157d021ba3086941d38bfa06c290cc"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/proto-runtime.js",
+        "sha256": "418d162c12605460b33ce70066ece0b472c18a37b71f388ae9d91074bb757f6d"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/field-list.js",
+        "sha256": "ca4639ab853f2a76a67080ff7757d41e5562148c69a7a3c819bdf94f08ea60ac"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/util.js",
+        "sha256": "4915b7dc680c25d1f479742e60a8a4890ca0accd0d96f0e5cb1060227e6650dc"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/options-map.js",
+        "sha256": "4915b7dc680c25d1f479742e60a8a4890ca0accd0d96f0e5cb1060227e6650dc"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/text-format.js",
+        "sha256": "b8851ba2fed6e6b77a02a61b44278cdafa0ab94e5d24faf2b1a0063f425b3da2"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/extensions.js",
+        "sha256": "d2d323676d6bb615f5fa06425303013d4ff0dba4cec4be7104dfd4599f76f66a"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/reflect.js",
+        "sha256": "49fa4ddf2cdd0bda1e9b366256e327bdc6943788db25114958bd285a5721da90"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/field-normalize.js",
+        "sha256": "d55ea4a36badd8afa3082f8a075bb3849388caf11bf3ebb2c8afe186197a0e1c"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/binary-format.js",
+        "sha256": "0c96914cea52b2e24e0196edd05068e02a1a59609abecb794cc51905a367f5c5"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/reify-wkt.js",
+        "sha256": "4bc07647658b02dcd5f2461f00db7a76a6a46d7fdbf8396e4ef393c2402b0360"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/assert.js",
+        "sha256": "9bac7db693c141906c25a27920f7b79100c3b8cc200348a1390d0dbc82c38089"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/field.js",
+        "sha256": "612a5b35c6b8b6eccedd0fef715da4b887ef59b606538d46dd28c3a4e146b694"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/json-format.js",
+        "sha256": "e6b8bd3ec1ad9434a9df4f66477b0cad8f534d2c19270bcac1f13761aa2c19d5"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/util-common.js",
+        "sha256": "7b0b390312ce9b62ef22ce2c4a37e18b7ac3ff18a307a683b9346c9a10ebce79"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/enum.js",
+        "sha256": "a237758ea304d0bdddaff2de458a7eeb0fc5867be19e2a14eee4682a3ef02f18"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/scalars.js",
+        "sha256": "3c9b2ee9af7022e005fa7eaf7f2f4d238287f3420f5e0570d8190eb9cedd31ed"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/feature-set.js",
+        "sha256": "eb31aa4c7d727f9a27ca60b2b060184c499501e4d3e904816abe24393cb5eee0"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/field-wrapper.js",
+        "sha256": "4dd9c9e3ddb75d28c084c862f462d141c10c0890d8e5cb1a60e903d4b695ea3b"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/private/names.js",
+        "sha256": "863125ad1ceb22d1a045b3c68697ddb7b4c161726ab4b56f7139f8c607d1c2b4"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/google/protobuf/source_context_pb.js",
+        "sha256": "a7497eab6111125bbbc0d98a29a7dff163b77b968f99bc437a6e5c5ced2fb3b1"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/google/protobuf/any_pb.js",
+        "sha256": "6dc374008baa10be528db88ac4f0bf308b96605b43b8c9e84cf6850d2ec00d94"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/google/protobuf/api_pb.js",
+        "sha256": "8fdf35a2bcc63bbcbdf0af2c0bc26d0f59c571522152926d057eae99147a1bb5"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/google/protobuf/duration_pb.js",
+        "sha256": "1ac233529cd78d50abf329fefba10014c6e319d8d6f6d953f1bb043cb96a5c01"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/google/protobuf/empty_pb.js",
+        "sha256": "aef5b7a110008e1c0d2505eb4237ae75dd98ce7b6dc771102fc662b102eab4f0"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/google/protobuf/field_mask_pb.js",
+        "sha256": "b5ada92377002da3b7bb23714e3f8a84bfa8e38570a5b9a8f15de2e3f599a0aa"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/google/protobuf/timestamp_pb.js",
+        "sha256": "8dd2c0de2a298f71e8e9b191fda6e58496b1de496ec1217f485eb0957b9b71b6"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/google/protobuf/wrappers_pb.js",
+        "sha256": "8b1d0ef69c197654d95eb7c5a0960f9cd5657283c085400fb72bef056e1cb7e0"
+      },
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/google/protobuf/compiler/plugin_pb.js",
+        "sha256": "7503becf4d4ad736efbe8e69bc407fd946d7ea92d1a07e8b71d3853e86ce9004"
+      }
+    ]
+  },
+  "38fa613b7a860dadd3780384ee0ab2fb3a168eeccd1c05b682a0fa2d9c2c8c2d": {
+    "header": "// Copyright 2021-2024 Buf Technologies, Inc.\n//\n// Licensed under the Apache License, Version 2.0 (the \"License\");\n// you may not use this file except in compliance with the License.\n// You may obtain a copy of the License at\n//\n//      http://www.apache.org/licenses/LICENSE-2.0\n//\n// Unless required by applicable law or agreed to in writing, software\n// distributed under the License is distributed on an \"AS IS\" BASIS,\n// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n// See the License for the specific language governing permissions and\n// limitations under the License.\n// Export global Number constants. This is done so that we can safely use\n// these global constants when generating code and be assured we're using\n// the correct values. We cannot rely on globalThis since we support ES2017\n// and globalThis was introduced in ES2020. We also don't want to explicitly\n// generate code using, for example, Number.NaN, since this could clash with\n// a message name of Number. Instead we can export them here since this will\n// be in a different scope as the generated code and we are guaranteed to use\n// the intended global values.\n",
+    "files": [
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/proto-double.js",
+        "sha256": "8db975e94047a675093f23d4425f771870392b97d2cb7cda4ab472b41bcf216b"
+      }
+    ]
+  },
+  "0e952cb110ff6944789fbe47c25b38819a3866c04c7c5cbea8d0c0d8f3a92f0e": {
+    "header": "// Copyright 2008 Google Inc.  All rights reserved.\n//\n// Redistribution and use in source and binary forms, with or without\n// modification, are permitted provided that the following conditions are\n// met:\n//\n// * Redistributions of source code must retain the above copyright\n// notice, this list of conditions and the following disclaimer.\n// * Redistributions in binary form must reproduce the above\n// copyright notice, this list of conditions and the following disclaimer\n// in the documentation and/or other materials provided with the\n// distribution.\n// * Neither the name of Google Inc. nor the names of its\n// contributors may be used to endorse or promote products derived from\n// this software without specific prior written permission.\n//\n// THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS\n// \"AS IS\" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT\n// LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR\n// A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT\n// OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,\n// SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT\n// LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,\n// DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY\n// THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT\n// (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE\n// OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.\n//\n// Code generated by the Protocol Buffer compiler is owned by the owner\n// of the input file used when generating it.  This code is not\n// standalone and requires a support library to be linked with it.  This\n// support library is itself covered by the above license.\n",
+    "files": [
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/google/varint.js",
+        "sha256": "603451abb911a4e89c58f0ddbbddce21ed95c8f0a726e26024469b677c5782a7"
+      }
+    ]
+  },
+  "171ec2074bc5f3977fddde472ba938b6d8c233be2c5b703b228336232b61d746": {
+    "header": "// Copyright 2021-2024 Buf Technologies, Inc.\n//\n// Licensed under the Apache License, Version 2.0 (the \"License\");\n// you may not use this file except in compliance with the License.\n// You may obtain a copy of the License at\n//\n//      http://www.apache.org/licenses/LICENSE-2.0\n//\n// Unless required by applicable law or agreed to in writing, software\n// distributed under the License is distributed on an \"AS IS\" BASIS,\n// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n// See the License for the specific language governing permissions and\n// limitations under the License.\n// @generated by protoc-gen-es v1.10.1 with parameter \"bootstrap_wkt=true,ts_nocheck=false,target=ts\"\n// @generated from file google/protobuf/type.proto (package google.protobuf, syntax proto3)\n",
+    "files": [
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/google/protobuf/type_pb.js",
+        "sha256": "ee740cb35e654d5eda4811e3a91a0e693471e73ae0acea038c2c1e2cec3b0769"
+      }
+    ]
+  },
+  "f8f94288a663491a90cd0797a91a993100cc1729ee13111c6126ad30eb64a8fa": {
+    "header": "// Copyright 2021-2024 Buf Technologies, Inc.\n//\n// Licensed under the Apache License, Version 2.0 (the \"License\");\n// you may not use this file except in compliance with the License.\n// You may obtain a copy of the License at\n//\n//      http://www.apache.org/licenses/LICENSE-2.0\n//\n// Unless required by applicable law or agreed to in writing, software\n// distributed under the License is distributed on an \"AS IS\" BASIS,\n// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n// See the License for the specific language governing permissions and\n// limitations under the License.\n// @generated by protoc-gen-es v1.10.1 with parameter \"bootstrap_wkt=true,ts_nocheck=false,target=ts\"\n// @generated from file google/protobuf/struct.proto (package google.protobuf, syntax proto3)\n",
+    "files": [
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/google/protobuf/struct_pb.js",
+        "sha256": "22eb8984fdf9ae4937327165ff91b14ad1840c95dcf7934d9c9fe2270df7abac"
+      }
+    ]
+  },
+  "57723aec9d0636c6376b2f25fd3715a386ec6dce7215b0ef733299ff9e9c27c6": {
+    "header": "// Copyright 2021-2024 Buf Technologies, Inc.\n//\n// Licensed under the Apache License, Version 2.0 (the \"License\");\n// you may not use this file except in compliance with the License.\n// You may obtain a copy of the License at\n//\n//      http://www.apache.org/licenses/LICENSE-2.0\n//\n// Unless required by applicable law or agreed to in writing, software\n// distributed under the License is distributed on an \"AS IS\" BASIS,\n// WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n// See the License for the specific language governing permissions and\n// limitations under the License.\n// Author: kenton@google.com (Kenton Varda)\n//  Based on original Protocol Buffers design by\n//  Sanjay Ghemawat, Jeff Dean, and others.\n//\n// The messages in this file describe the definitions found in .proto files.\n// A valid .proto file can be translated directly to a FileDescriptorProto\n// without any other information (e.g. without reading its imports).\n// @generated by protoc-gen-es v1.10.1 with parameter \"bootstrap_wkt=true,ts_nocheck=false,target=ts\"\n// @generated from file google/protobuf/descriptor.proto (package google.protobuf, syntax proto2)\n",
+    "files": [
+      {
+        "path": "node_modules/.pnpm/@bufbuild+protobuf@1.10.1/node_modules/@bufbuild/protobuf/dist/esm/google/protobuf/descriptor_pb.js",
+        "sha256": "a4b2227df0d3ec808c61d95244396b255cb9f0a0584deaded7c114db61859a66"
+      }
+    ]
+  }
+}

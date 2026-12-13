@@ -1,0 +1,28 @@
+- banner:
+  - link "iTorah Meetings":
+    - /url: /
+  - navigation "העדפות תצוגה":
+    - button "English"
+    - button "מצב כהה"
+- main:
+  - button "חזרה"
+  - paragraph: ללמוד יחד. להיות קרובים.
+  - heading "לפני שנכנסים" [level=1]
+  - paragraph: אפשר להצטרף בשמע בלבד, או להשאיר גם את המיקרופון כבוי.
+  - text: איך קוראים לך?
+  - img
+  - button "מיקרופון":
+    - img
+    - text: מיקרופון
+  - button "כניסת שמע" [disabled]
+  - button "מצלמה":
+    - img
+    - text: מצלמה
+  - button "מצלמה" [disabled]
+  - textbox "איך קוראים לך?": בדיקת תצוגה · Layout acceptance
+  - button "כניסה לחדר"
+  - paragraph: המצלמה והמיקרופון כבויים עד שתבחרו להפעיל אותם.
+- contentinfo:
+  - text: iTorah Meetings
+  - paragraph: הצטרפות בהרשאה · שיתוף מבחירה · ללא הקלטה כברירת מחדל
+- alert

@@ -1,0 +1,372 @@
+{
+  "run": "lifecycle-ui-1797121776238",
+  "startedAt": "2026-12-13T00:29:36.238Z",
+  "environment": "isolated-loopback",
+  "physicalDevice": false,
+  "publicInternet": false,
+  "syntheticIdentities": true,
+  "syntheticMedia": true,
+  "mediaSource": "Chromium fake device; real LiveKit RTC transport",
+  "ephemeralTestCertificateOnly": true,
+  "buildID": "pIDvknSfB4Dqyxif8-msH",
+  "driverSHA256": "0d1be382b3d7e04050c3668b2cd8e8a59511f6a820238274042eea78d0da9e96",
+  "cases": [
+    "cancel",
+    "denied",
+    "waiting",
+    "audio",
+    "reconnect",
+    "end"
+  ],
+  "steps": [
+    {
+      "name": "cancel a committed redemption, immediately join fresh, then drain old response",
+      "status": "FAIL",
+      "durationMs": 1270,
+      "error": "Authorized redemption failed: invalid_or_expired_invitation\n\n429 !== 200\n",
+      "diagnostics": [
+        {
+          "media": {
+            "media": [],
+            "signalCreated": 0,
+            "signalOpened": 0,
+            "signalClosed": 0,
+            "sessionRefreshes": 0,
+            "tracks": []
+          },
+          "ui": {
+            "permissions": {
+              "camera": "denied",
+              "microphone": "denied"
+            },
+            "buttons": [
+              {
+                "text": "Microphone",
+                "disabled": false,
+                "enabled": "false",
+                "source": "microphone",
+                "type": "submit"
+              },
+              {
+                "text": "",
+                "disabled": true,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              },
+              {
+                "text": "Camera",
+                "disabled": false,
+                "enabled": "false",
+                "source": "camera",
+                "type": "submit"
+              },
+              {
+                "text": "",
+                "disabled": true,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              },
+              {
+                "text": "Enter session",
+                "disabled": false,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              }
+            ],
+            "alerts": [
+              "The action did not complete. Check your connection and try again."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "browser permission denial is handled and user can join with both devices off",
+      "status": "FAIL",
+      "durationMs": 607,
+      "error": "expect(locator).toContainText(expected) failed\n\nLocator: getByRole('alert')\nExpected substring: \"Device access was not granted\"\nError: strict mode violation: getByRole('alert') resolved to 2 elements:\n    1) <p role=\"alert\" class=\"inline-error\">Device access was not granted. You can continue w…</p> aka getByText('Device access was not granted')\n    2) <div role=\"alert\" aria-live=\"assertive\" id=\"__next-route-announcer__\"></div> aka locator('[id=\"__next-route-announcer__\"]')\n\nCall log:\n  - Expect \"toContainText\" getByRole('alert') with timeout 5000ms\n  - waiting for getByRole('alert')\n",
+      "diagnostics": [
+        {
+          "media": {
+            "media": [
+              {
+                "audio": false,
+                "video": true,
+                "outcome": "OverconstrainedError"
+              },
+              {
+                "audio": false,
+                "video": true,
+                "outcome": "NotAllowedError"
+              }
+            ],
+            "signalCreated": 0,
+            "signalOpened": 0,
+            "signalClosed": 0,
+            "sessionRefreshes": 0,
+            "tracks": []
+          },
+          "ui": {
+            "permissions": {
+              "camera": "denied",
+              "microphone": "denied"
+            },
+            "buttons": [
+              {
+                "text": "Microphone",
+                "disabled": false,
+                "enabled": "false",
+                "source": "microphone",
+                "type": "submit"
+              },
+              {
+                "text": "",
+                "disabled": true,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              },
+              {
+                "text": "Camera",
+                "disabled": false,
+                "enabled": "true",
+                "source": "camera",
+                "type": "submit"
+              },
+              {
+                "text": "",
+                "disabled": true,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              },
+              {
+                "text": "Enter session",
+                "disabled": false,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              }
+            ],
+            "alerts": [
+              "Device access was not granted. You can continue with it off."
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "ending a room terminates a guest still waiting for admission",
+      "status": "FAIL",
+      "durationMs": 521,
+      "error": "Authorized redemption failed: invalid_or_expired_invitation\n\n429 !== 200\n",
+      "diagnostics": [
+        {
+          "media": {
+            "media": [],
+            "signalCreated": 0,
+            "signalOpened": 0,
+            "signalClosed": 0,
+            "sessionRefreshes": 0,
+            "tracks": []
+          },
+          "ui": {
+            "permissions": {
+              "camera": "denied",
+              "microphone": "denied"
+            },
+            "buttons": [
+              {
+                "text": "Microphone",
+                "disabled": false,
+                "enabled": "false",
+                "source": "microphone",
+                "type": "submit"
+              },
+              {
+                "text": "",
+                "disabled": true,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              },
+              {
+                "text": "Camera",
+                "disabled": false,
+                "enabled": "false",
+                "source": "camera",
+                "type": "submit"
+              },
+              {
+                "text": "",
+                "disabled": true,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              },
+              {
+                "text": "Enter session",
+                "disabled": false,
+                "enabled": null,
+                "source": null,
+                "type": "submit"
+              }
+            ],
+            "alerts": [
+              "The action did not complete. Check your connection and try again."
+            ]
+          }
+        },
+        {
+          "media": {
+            "media": [],
+            "signalCreated": 0,
+            "signalOpened": 0,
+            "signalClosed": 0,
+            "sessionRefreshes": 0,
+            "tracks": []
+          },
+          "ui": {
+            "permissions": {
+              "camera": "denied",
+              "microphone": "denied"
+            },
+            "buttons": [],
+            "alerts": []
+          }
+        }
+      ]
+    },
+    {
+      "name": "authorized setup for media/reconnect/terminal regression",
+      "status": "FAIL",
+      "error": "Authorized redemption failed: invalid_or_expired_invitation\n\n429 !== 200\n",
+      "diagnostics": {
+        "media": {
+          "media": [
+            {
+              "audio": true,
+              "video": false,
+              "outcome": "granted",
+              "kinds": [
+                "audio"
+              ]
+            },
+            {
+              "audio": true,
+              "video": false,
+              "outcome": "granted",
+              "kinds": [
+                "audio"
+              ]
+            }
+          ],
+          "signalCreated": 0,
+          "signalOpened": 0,
+          "signalClosed": 0,
+          "sessionRefreshes": 0,
+          "tracks": []
+        },
+        "ui": {
+          "permissions": {
+            "camera": "denied",
+            "microphone": "granted"
+          },
+          "buttons": [
+            {
+              "text": "Microphone",
+              "disabled": false,
+              "enabled": "true",
+              "source": "microphone",
+              "type": "submit"
+            },
+            {
+              "text": "",
+              "disabled": false,
+              "enabled": null,
+              "source": null,
+              "type": "submit"
+            },
+            {
+              "text": "Fake Default Audio Input",
+              "disabled": false,
+              "enabled": null,
+              "source": null,
+              "type": "submit"
+            },
+            {
+              "text": "Fake Audio Input 1",
+              "disabled": false,
+              "enabled": null,
+              "source": null,
+              "type": "submit"
+            },
+            {
+              "text": "Fake Audio Input 2",
+              "disabled": false,
+              "enabled": null,
+              "source": null,
+              "type": "submit"
+            },
+            {
+              "text": "Camera",
+              "disabled": false,
+              "enabled": "false",
+              "source": "camera",
+              "type": "submit"
+            },
+            {
+              "text": "",
+              "disabled": true,
+              "enabled": null,
+              "source": null,
+              "type": "submit"
+            },
+            {
+              "text": "Enter session",
+              "disabled": false,
+              "enabled": null,
+              "source": null,
+              "type": "submit"
+            }
+          ],
+          "alerts": [
+            "The action did not complete. Check your connection and try again."
+          ]
+        }
+      }
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "docs/evidence/ui/lifecycle-ui-1797121776238/failure-1-0.png",
+      "sha256": "bf78c73eecd2ff43535c5ee74ef338933a6f7f5f8f3bac68a167a31c27ff70ae"
+    },
+    {
+      "path": "docs/evidence/ui/lifecycle-ui-1797121776238/failure-2-0.png",
+      "sha256": "90a1c9bfe1c1affe9b2bec2beaa90c31379aa0e5390b4acfae5488fa7488ff93"
+    },
+    {
+      "path": "docs/evidence/ui/lifecycle-ui-1797121776238/failure-3-0.png",
+      "sha256": "622f439c7083efde4b37d81edb738e91f3fce6c101d69790b228a1a8be9e8ef4"
+    },
+    {
+      "path": "docs/evidence/ui/lifecycle-ui-1797121776238/failure-3-1.png",
+      "sha256": "595e153aebf4e991f07335ff87bc3b8b254b9f18859d50799eda080a6630e6d4"
+    },
+    {
+      "path": "docs/evidence/ui/lifecycle-ui-1797121776238/failure-media-setup.png",
+      "sha256": "e448ec227b305557f0ee9504679041cbc69278d13d59a02ea03b919bab25a0f9"
+    }
+  ],
+  "metrics": {},
+  "pageErrors": [],
+  "browser": "Chromium 160.0.8195.19",
+  "browserChannel": "chromium (full Chromium new-headless; headless-shell cannot capture media in this environment)",
+  "finishedAt": "2026-12-13T00:29:45.714Z",
+  "buildUnchanged": true,
+  "status": "FAIL"
+}

@@ -1,0 +1,2274 @@
+{
+  "schemaVersion": 1,
+  "startedAt": "2026-12-12T23:57:38.120Z",
+  "baseURL": "http://127.0.0.1:4317",
+  "scope": "Changed-area acceptance: home390/1440 and prejoin390/1024, with pressed-state roundtrip",
+  "limitations": [
+    "Browser engine results are not physical Safari/iPhone/iPad, branded Chrome/Edge, screen-reader, media, room or production acceptance.",
+    "Contrast measurement covers visible text on solid opaque backgrounds; automated structural checks are not a complete accessibility audit.",
+    "Layout-only invitation/name strings are unredeemed test inputs, never production content."
+  ],
+  "engines": [
+    {
+      "name": "chromium",
+      "version": "160.0.8195.19",
+      "status": "completed",
+      "errors": [],
+      "pressedStateRoundtrip": true,
+      "prejoinMenuNames": true,
+      "preferences": {
+        "keyboardToggle": true,
+        "reloadPersistence": true
+      }
+    },
+    {
+      "name": "firefox",
+      "version": "162.0",
+      "status": "completed",
+      "errors": [],
+      "pressedStateRoundtrip": true,
+      "prejoinMenuNames": true,
+      "preferences": {
+        "keyboardToggle": true,
+        "reloadPersistence": true
+      }
+    },
+    {
+      "name": "webkit",
+      "version": "27.2",
+      "status": "completed",
+      "errors": [],
+      "pressedStateRoundtrip": true,
+      "prejoinMenuNames": true,
+      "preferences": {
+        "keyboardToggle": true,
+        "reloadPersistence": true
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "chromium-he-light-390-home",
+      "engine": "chromium",
+      "locale": "he",
+      "theme": "light",
+      "width": 390,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 1139
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "chromium-he-light-390-home.png",
+      "status": "pass",
+      "keyboard": {
+        "status": "pass",
+        "steps": [
+          {
+            "name": "English",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "מצב כהה",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "הצטרפות ללימוד",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "rgba(0, 0, 0, 0.067) 0px 1px 3px 0px",
+            "withinViewport": true
+          },
+          {
+            "name": "פתיחת חדר",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "invitation",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "boxShadow": "rgb(230, 238, 231) 0px 0px 0px 3px",
+            "withinViewport": true
+          },
+          {
+            "name": "displayName",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "boxShadow": "rgb(230, 238, 231) 0px 0px 0px 3px",
+            "withinViewport": true
+          }
+        ],
+        "reverseTab": true,
+        "screenshot": "chromium-he-light-390-home-keyboard.png"
+      }
+    },
+    {
+      "id": "chromium-he-light-1440-home",
+      "engine": "chromium",
+      "locale": "he",
+      "theme": "light",
+      "width": 1440,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1440,
+          "scrollWidth": 1440,
+          "scrollHeight": 983
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "chromium-he-light-1440-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "chromium-he-light-390-prejoin",
+      "engine": "chromium",
+      "locale": "he",
+      "theme": "light",
+      "width": 390,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 923
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "איך קוראים לך?",
+            "programmaticLabels": [
+              {
+                "text": "איך קוראים לך?",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "chromium-he-light-390-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "chromium-he-light-1024-prejoin",
+      "engine": "chromium",
+      "locale": "he",
+      "theme": "light",
+      "width": 1024,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 1024,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1024,
+          "scrollWidth": 1024,
+          "scrollHeight": 1182
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "איך קוראים לך?",
+            "programmaticLabels": [
+              {
+                "text": "איך קוראים לך?",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "chromium-he-light-1024-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "chromium-he-dark-390-home",
+      "engine": "chromium",
+      "locale": "he",
+      "theme": "dark",
+      "width": 390,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 1139
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "chromium-he-dark-390-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "chromium-he-dark-1440-home",
+      "engine": "chromium",
+      "locale": "he",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1440,
+          "scrollWidth": 1440,
+          "scrollHeight": 983
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "chromium-he-dark-1440-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "chromium-he-dark-390-prejoin",
+      "engine": "chromium",
+      "locale": "he",
+      "theme": "dark",
+      "width": 390,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 923
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "איך קוראים לך?",
+            "programmaticLabels": [
+              {
+                "text": "איך קוראים לך?",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "chromium-he-dark-390-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "chromium-he-dark-1024-prejoin",
+      "engine": "chromium",
+      "locale": "he",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 1024,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1024,
+          "scrollWidth": 1024,
+          "scrollHeight": 1182
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "איך קוראים לך?",
+            "programmaticLabels": [
+              {
+                "text": "איך קוראים לך?",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "chromium-he-dark-1024-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "chromium-en-light-390-home",
+      "engine": "chromium",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 1257
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "chromium-en-light-390-home.png",
+      "status": "pass",
+      "keyboard": {
+        "status": "pass",
+        "steps": [
+          {
+            "name": "עברית",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "Dark mode",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "Join a study session",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "rgba(0, 0, 0, 0.067) 0px 1px 3px 0px",
+            "withinViewport": true
+          },
+          {
+            "name": "Start a session",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "invitation",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "boxShadow": "rgb(230, 238, 231) 0px 0px 0px 3px",
+            "withinViewport": true
+          },
+          {
+            "name": "displayName",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "boxShadow": "rgb(230, 238, 231) 0px 0px 0px 3px",
+            "withinViewport": true
+          }
+        ],
+        "reverseTab": true,
+        "screenshot": "chromium-en-light-390-home-keyboard.png"
+      }
+    },
+    {
+      "id": "chromium-en-light-1440-home",
+      "engine": "chromium",
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1440,
+          "scrollWidth": 1440,
+          "scrollHeight": 1002
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "chromium-en-light-1440-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "chromium-en-light-390-prejoin",
+      "engine": "chromium",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 941
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "Your name",
+            "programmaticLabels": [
+              {
+                "text": "Your name",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "chromium-en-light-390-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "chromium-en-light-1024-prejoin",
+      "engine": "chromium",
+      "locale": "en",
+      "theme": "light",
+      "width": 1024,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 1024,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1024,
+          "scrollWidth": 1024,
+          "scrollHeight": 1183
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "Your name",
+            "programmaticLabels": [
+              {
+                "text": "Your name",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "chromium-en-light-1024-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "chromium-en-dark-390-home",
+      "engine": "chromium",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 1257
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "chromium-en-dark-390-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "chromium-en-dark-1440-home",
+      "engine": "chromium",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1440,
+          "scrollWidth": 1440,
+          "scrollHeight": 1002
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "chromium-en-dark-1440-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "chromium-en-dark-390-prejoin",
+      "engine": "chromium",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 941
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "Your name",
+            "programmaticLabels": [
+              {
+                "text": "Your name",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "chromium-en-dark-390-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "chromium-en-dark-1024-prejoin",
+      "engine": "chromium",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 1024,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1024,
+          "scrollWidth": 1024,
+          "scrollHeight": 1183
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "Your name",
+            "programmaticLabels": [
+              {
+                "text": "Your name",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "chromium-en-dark-1024-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "firefox-he-light-390-home",
+      "engine": "firefox",
+      "locale": "he",
+      "theme": "light",
+      "width": 390,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 1140
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "firefox-he-light-390-home.png",
+      "status": "pass",
+      "keyboard": {
+        "status": "pass",
+        "steps": [
+          {
+            "name": "English",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "מצב כהה",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "הצטרפות ללימוד",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "rgba(0, 0, 0, 0.067) 0px 1px 3px 0px",
+            "withinViewport": true
+          },
+          {
+            "name": "פתיחת חדר",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "invitation",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "boxShadow": "rgb(230, 238, 231) 0px 0px 0px 3px",
+            "withinViewport": true
+          },
+          {
+            "name": "displayName",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "boxShadow": "rgb(230, 238, 231) 0px 0px 0px 3px",
+            "withinViewport": true
+          }
+        ],
+        "reverseTab": true,
+        "screenshot": "firefox-he-light-390-home-keyboard.png"
+      }
+    },
+    {
+      "id": "firefox-he-light-1440-home",
+      "engine": "firefox",
+      "locale": "he",
+      "theme": "light",
+      "width": 1440,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1440,
+          "scrollWidth": 1440,
+          "scrollHeight": 984
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "firefox-he-light-1440-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "firefox-he-light-390-prejoin",
+      "engine": "firefox",
+      "locale": "he",
+      "theme": "light",
+      "width": 390,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 923
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "איך קוראים לך?",
+            "programmaticLabels": [
+              {
+                "text": "איך קוראים לך?",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "firefox-he-light-390-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "firefox-he-light-1024-prejoin",
+      "engine": "firefox",
+      "locale": "he",
+      "theme": "light",
+      "width": 1024,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 1024,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1024,
+          "scrollWidth": 1024,
+          "scrollHeight": 1182
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "איך קוראים לך?",
+            "programmaticLabels": [
+              {
+                "text": "איך קוראים לך?",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "firefox-he-light-1024-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "firefox-he-dark-390-home",
+      "engine": "firefox",
+      "locale": "he",
+      "theme": "dark",
+      "width": 390,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 1140
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "firefox-he-dark-390-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "firefox-he-dark-1440-home",
+      "engine": "firefox",
+      "locale": "he",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1440,
+          "scrollWidth": 1440,
+          "scrollHeight": 984
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "firefox-he-dark-1440-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "firefox-he-dark-390-prejoin",
+      "engine": "firefox",
+      "locale": "he",
+      "theme": "dark",
+      "width": 390,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 923
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "איך קוראים לך?",
+            "programmaticLabels": [
+              {
+                "text": "איך קוראים לך?",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "firefox-he-dark-390-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "firefox-he-dark-1024-prejoin",
+      "engine": "firefox",
+      "locale": "he",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 1024,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1024,
+          "scrollWidth": 1024,
+          "scrollHeight": 1182
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "איך קוראים לך?",
+            "programmaticLabels": [
+              {
+                "text": "איך קוראים לך?",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "firefox-he-dark-1024-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "firefox-en-light-390-home",
+      "engine": "firefox",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 1258
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "firefox-en-light-390-home.png",
+      "status": "pass",
+      "keyboard": {
+        "status": "pass",
+        "steps": [
+          {
+            "name": "עברית",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "Dark mode",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "Join a study session",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "rgba(0, 0, 0, 0.067) 0px 1px 3px 0px",
+            "withinViewport": true
+          },
+          {
+            "name": "Start a session",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "invitation",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "boxShadow": "rgb(230, 238, 231) 0px 0px 0px 3px",
+            "withinViewport": true
+          },
+          {
+            "name": "displayName",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "boxShadow": "rgb(230, 238, 231) 0px 0px 0px 3px",
+            "withinViewport": true
+          }
+        ],
+        "reverseTab": true,
+        "screenshot": "firefox-en-light-390-home-keyboard.png"
+      }
+    },
+    {
+      "id": "firefox-en-light-1440-home",
+      "engine": "firefox",
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1440,
+          "scrollWidth": 1440,
+          "scrollHeight": 1064
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "firefox-en-light-1440-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "firefox-en-light-390-prejoin",
+      "engine": "firefox",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 942
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "Your name",
+            "programmaticLabels": [
+              {
+                "text": "Your name",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "firefox-en-light-390-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "firefox-en-light-1024-prejoin",
+      "engine": "firefox",
+      "locale": "en",
+      "theme": "light",
+      "width": 1024,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 1024,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1024,
+          "scrollWidth": 1024,
+          "scrollHeight": 1184
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "Your name",
+            "programmaticLabels": [
+              {
+                "text": "Your name",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "firefox-en-light-1024-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "firefox-en-dark-390-home",
+      "engine": "firefox",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 1258
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "firefox-en-dark-390-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "firefox-en-dark-1440-home",
+      "engine": "firefox",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1440,
+          "scrollWidth": 1440,
+          "scrollHeight": 1064
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "firefox-en-dark-1440-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "firefox-en-dark-390-prejoin",
+      "engine": "firefox",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 942
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "Your name",
+            "programmaticLabels": [
+              {
+                "text": "Your name",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "firefox-en-dark-390-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "firefox-en-dark-1024-prejoin",
+      "engine": "firefox",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 1024,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1024,
+          "scrollWidth": 1024,
+          "scrollHeight": 1184
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "Your name",
+            "programmaticLabels": [
+              {
+                "text": "Your name",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "firefox-en-dark-1024-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "webkit-he-light-390-home",
+      "engine": "webkit",
+      "locale": "he",
+      "theme": "light",
+      "width": 390,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 1139
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "webkit-he-light-390-home.png",
+      "status": "pass",
+      "keyboard": {
+        "status": "pass",
+        "steps": [
+          {
+            "name": "English",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "מצב כהה",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "הצטרפות ללימוד",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "rgba(0, 0, 0, 0.067) 0px 1px 3px 0px",
+            "withinViewport": true
+          },
+          {
+            "name": "פתיחת חדר",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "invitation",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "boxShadow": "rgb(230, 238, 231) 0px 0px 0px 3px",
+            "withinViewport": true
+          },
+          {
+            "name": "displayName",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "boxShadow": "rgb(230, 238, 231) 0px 0px 0px 3px",
+            "withinViewport": true
+          }
+        ],
+        "reverseTab": true,
+        "screenshot": "webkit-he-light-390-home-keyboard.png"
+      }
+    },
+    {
+      "id": "webkit-he-light-1440-home",
+      "engine": "webkit",
+      "locale": "he",
+      "theme": "light",
+      "width": 1440,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1440,
+          "scrollWidth": 1440,
+          "scrollHeight": 983
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "webkit-he-light-1440-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "webkit-he-light-390-prejoin",
+      "engine": "webkit",
+      "locale": "he",
+      "theme": "light",
+      "width": 390,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 923
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "איך קוראים לך?",
+            "programmaticLabels": [
+              {
+                "text": "איך קוראים לך?",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "webkit-he-light-390-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "webkit-he-light-1024-prejoin",
+      "engine": "webkit",
+      "locale": "he",
+      "theme": "light",
+      "width": 1024,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 1024,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1024,
+          "scrollWidth": 1024,
+          "scrollHeight": 1182
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "איך קוראים לך?",
+            "programmaticLabels": [
+              {
+                "text": "איך קוראים לך?",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "webkit-he-light-1024-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "webkit-he-dark-390-home",
+      "engine": "webkit",
+      "locale": "he",
+      "theme": "dark",
+      "width": 390,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 1139
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "webkit-he-dark-390-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "webkit-he-dark-1440-home",
+      "engine": "webkit",
+      "locale": "he",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1440,
+          "scrollWidth": 1440,
+          "scrollHeight": 983
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "webkit-he-dark-1440-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "webkit-he-dark-390-prejoin",
+      "engine": "webkit",
+      "locale": "he",
+      "theme": "dark",
+      "width": 390,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 923
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "איך קוראים לך?",
+            "programmaticLabels": [
+              {
+                "text": "איך קוראים לך?",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "webkit-he-dark-390-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "webkit-he-dark-1024-prejoin",
+      "engine": "webkit",
+      "locale": "he",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 1024,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1024,
+          "scrollWidth": 1024,
+          "scrollHeight": 1182
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "איך קוראים לך?",
+            "programmaticLabels": [
+              {
+                "text": "איך קוראים לך?",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "rtl"
+      },
+      "screenshot": "webkit-he-dark-1024-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "webkit-en-light-390-home",
+      "engine": "webkit",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 1257
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "webkit-en-light-390-home.png",
+      "status": "pass",
+      "keyboard": {
+        "status": "pass",
+        "steps": [
+          {
+            "name": "עברית",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "Dark mode",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "Join a study session",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "rgba(0, 0, 0, 0.067) 0px 1px 3px 0px",
+            "withinViewport": true
+          },
+          {
+            "name": "Start a session",
+            "outlineStyle": "solid",
+            "outlineWidth": "3px",
+            "boxShadow": "none",
+            "withinViewport": true
+          },
+          {
+            "name": "invitation",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "boxShadow": "rgb(230, 238, 231) 0px 0px 0px 3px",
+            "withinViewport": true
+          },
+          {
+            "name": "displayName",
+            "outlineStyle": "none",
+            "outlineWidth": "3px",
+            "boxShadow": "rgb(230, 238, 231) 0px 0px 0px 3px",
+            "withinViewport": true
+          }
+        ],
+        "reverseTab": true,
+        "screenshot": "webkit-en-light-390-home-keyboard.png"
+      }
+    },
+    {
+      "id": "webkit-en-light-1440-home",
+      "engine": "webkit",
+      "locale": "en",
+      "theme": "light",
+      "width": 1440,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1440,
+          "scrollWidth": 1440,
+          "scrollHeight": 1064
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "webkit-en-light-1440-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "webkit-en-light-390-prejoin",
+      "engine": "webkit",
+      "locale": "en",
+      "theme": "light",
+      "width": 390,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 942
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "Your name",
+            "programmaticLabels": [
+              {
+                "text": "Your name",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "webkit-en-light-390-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "webkit-en-light-1024-prejoin",
+      "engine": "webkit",
+      "locale": "en",
+      "theme": "light",
+      "width": 1024,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 1024,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1024,
+          "scrollWidth": 1024,
+          "scrollHeight": 1183
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "Your name",
+            "programmaticLabels": [
+              {
+                "text": "Your name",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "webkit-en-light-1024-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "webkit-en-dark-390-home",
+      "engine": "webkit",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 1257
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "webkit-en-dark-390-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "webkit-en-dark-1440-home",
+      "engine": "webkit",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1440,
+      "screen": "home",
+      "measurements": {
+        "viewport": {
+          "width": 1440,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1440,
+          "scrollWidth": 1440,
+          "scrollHeight": 1064
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "webkit-en-dark-1440-home.png",
+      "status": "pass"
+    },
+    {
+      "id": "webkit-en-dark-390-prejoin",
+      "engine": "webkit",
+      "locale": "en",
+      "theme": "dark",
+      "width": 390,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 390,
+          "height": 844
+        },
+        "document": {
+          "clientWidth": 390,
+          "scrollWidth": 390,
+          "scrollHeight": 942
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "Your name",
+            "programmaticLabels": [
+              {
+                "text": "Your name",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "webkit-en-dark-390-prejoin.png",
+      "status": "fail"
+    },
+    {
+      "id": "webkit-en-dark-1024-prejoin",
+      "engine": "webkit",
+      "locale": "en",
+      "theme": "dark",
+      "width": 1024,
+      "screen": "prejoin",
+      "measurements": {
+        "viewport": {
+          "width": 1024,
+          "height": 900
+        },
+        "document": {
+          "clientWidth": 1024,
+          "scrollWidth": 1024,
+          "scrollHeight": 1183
+        },
+        "overflow": [],
+        "clipped": [],
+        "unnamed": [],
+        "placeholderOnly": [
+          {
+            "selector": "#username",
+            "placeholder": "Your name",
+            "programmaticLabels": [
+              {
+                "text": "Your name",
+                "className": "sr-only",
+                "width": 1,
+                "height": 1
+              }
+            ]
+          }
+        ],
+        "duplicateIDs": [],
+        "contrast": [],
+        "mainCount": 1,
+        "h1Count": 1,
+        "fontsReady": true,
+        "heeboAvailable": true,
+        "direction": "ltr"
+      },
+      "screenshot": "webkit-en-dark-1024-prejoin.png",
+      "status": "fail"
+    }
+  ],
+  "findings": [
+    {
+      "selector": "#username",
+      "placeholder": "איך קוראים לך?",
+      "programmaticLabels": [
+        {
+          "text": "איך קוראים לך?",
+          "className": "sr-only",
+          "width": 1,
+          "height": 1
+        }
+      ],
+      "type": "persistent-label",
+      "severity": "error",
+      "message": "Form control has no visible persistent label; its placeholder disappears when filled",
+      "cases": [
+        "chromium-he-light-390-prejoin",
+        "chromium-he-light-1024-prejoin",
+        "chromium-he-dark-390-prejoin",
+        "chromium-he-dark-1024-prejoin",
+        "chromium-en-light-390-prejoin",
+        "chromium-en-light-1024-prejoin",
+        "chromium-en-dark-390-prejoin",
+        "chromium-en-dark-1024-prejoin",
+        "firefox-he-light-390-prejoin",
+        "firefox-he-light-1024-prejoin",
+        "firefox-he-dark-390-prejoin",
+        "firefox-he-dark-1024-prejoin",
+        "firefox-en-light-390-prejoin",
+        "firefox-en-light-1024-prejoin",
+        "firefox-en-dark-390-prejoin",
+        "firefox-en-dark-1024-prejoin",
+        "webkit-he-light-390-prejoin",
+        "webkit-he-light-1024-prejoin",
+        "webkit-he-dark-390-prejoin",
+        "webkit-he-dark-1024-prejoin",
+        "webkit-en-light-390-prejoin",
+        "webkit-en-light-1024-prejoin",
+        "webkit-en-dark-390-prejoin",
+        "webkit-en-dark-1024-prejoin"
+      ]
+    }
+  ],
+  "artifactStart": {
+    "apps/meetings/.next/BUILD_ID": "8E-Qbs_zpVWEAim7IIoqO",
+    "apps/meetings/.next/server/app/page.js": "641e9cceb71b64215c217e5428ec14af64ff355efc924e63c41167ee1099a0de",
+    "apps/meetings/components/MeetingsApp.tsx": "2b6d02c49b33eecfdfc8d4cb0db4f493fe48fcf41a03ed7d68b604cad7638727",
+    "apps/meetings/app/globals.css": "70355222f9a73ac11d883a6109182f04486b35002f1c53def3ff5a087bf9e1bf",
+    "packages/design-system/i18n.ts": "2624bc3392f0b1946ee39e5fd42205bda2c0d1687893067e92cfb0d7930988f8"
+  },
+  "artifactEnd": {
+    "apps/meetings/.next/BUILD_ID": "8E-Qbs_zpVWEAim7IIoqO",
+    "apps/meetings/.next/server/app/page.js": "641e9cceb71b64215c217e5428ec14af64ff355efc924e63c41167ee1099a0de",
+    "apps/meetings/components/MeetingsApp.tsx": "2b6d02c49b33eecfdfc8d4cb0db4f493fe48fcf41a03ed7d68b604cad7638727",
+    "apps/meetings/app/globals.css": "70355222f9a73ac11d883a6109182f04486b35002f1c53def3ff5a087bf9e1bf",
+    "packages/design-system/i18n.ts": "2624bc3392f0b1946ee39e5fd42205bda2c0d1687893067e92cfb0d7930988f8"
+  },
+  "summary": {
+    "cases": 48,
+    "passed": 24,
+    "failed": 24,
+    "uniqueFindings": 1,
+    "engines": [
+      {
+        "name": "chromium",
+        "version": "160.0.8195.19",
+        "status": "completed"
+      },
+      {
+        "name": "firefox",
+        "version": "162.0",
+        "status": "completed"
+      },
+      {
+        "name": "webkit",
+        "version": "27.2",
+        "status": "completed"
+      }
+    ]
+  },
+  "finishedAt": "2026-12-12T23:58:30.591Z"
+}

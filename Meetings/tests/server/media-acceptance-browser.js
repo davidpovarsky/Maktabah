@@ -5,7 +5,17 @@
   L.setLogLevel('error');
   const state = {room:null, startedAt:0, joinedMs:null, publishedMs:null,
     events:[], videoFrames:{}, firstVideoMs:null, firstAudioMs:null,
-    timer:null, stream:null, audio:null, oscillator:null, receiverAudio:null, analysers:{}, errors:[]};
+    timer:null, stream:null, audio:null, oscillator:null, receiverAudio:null, analysers:{}, errors:[],
+    receiverAudioResumeFailures:0};
+  const contextInfo=context=>context?{state:context.state,currentTimeSeconds:context.currentTime,
+    sampleRate:context.sampleRate,baseLatencySeconds:context.baseLatency??null,
+    outputLatencySeconds:context.outputLatency??null}:null;
+  const peak=analyser=>{
+    const values=new Float32Array(analyser.fftSize);
+    analyser.getFloatTimeDomainData(values);
+    let value=0;for(const sample of values)value=Math.max(value,Math.abs(sample));
+    return value;
+  };
   const event = (type, value) => state.events.push({type, atMs:Math.round(performance.now()-state.startedAt), value});
   window.mediaAcceptance = {
     async start({url, token, index}) {
@@ -23,7 +33,7 @@
         element.muted=true;
         if (track.kind==='audio') {
           if(!state.receiverAudio)state.receiverAudio=new AudioContext({sampleRate:48000});
-          state.receiverAudio.resume();
+          state.receiverAudio.resume().catch(()=>{state.receiverAudioResumeFailures++;});
           const input=state.receiverAudio.createMediaStreamSource(new MediaStream([track.mediaStreamTrack]));
           const analyser=state.receiverAudio.createAnalyser(), silence=state.receiverAudio.createGain();
           analyser.fftSize=1024; silence.gain.value=0;
@@ -72,17 +82,25 @@
       return {joinMs:state.joinedMs,publishMs:state.publishedMs};
     },
     async snapshot(){
-      const room=state.room, tracks=[];
+      const snapshotStarted=performance.now(), room=state.room, tracks=[];
       for(const participant of room.remoteParticipants.values()){
         for(const publication of participant.trackPublications.values()){
           if(!publication.track)continue;
           const report=await publication.track.getRTCStatsReport();
           let packets=0,bytes=0,frames=0,samples=0,energy=0;
+          const inboundDiagnostics={};
           if(report)for(const item of report.values()){
             if(item.type!=='inbound-rtp'||item.isRemote)continue;
             packets+=item.packetsReceived||0;bytes+=item.bytesReceived||0;
             frames+=item.framesDecoded||0;samples+=item.totalSamplesReceived||0;
             energy+=item.totalAudioEnergy||0;
+            for(const key of ['concealedSamples','silentConcealedSamples','concealmentEvents',
+              'packetsDiscarded','packetsLost','jitterBufferDelay','jitterBufferEmittedCount','totalSamplesDuration'])
+              if(Number.isFinite(item[key]))inboundDiagnostics[key]=(inboundDiagnostics[key]??0)+item[key];
+            if(Number.isFinite(item.jitter))inboundDiagnostics.maximumReportedJitterSeconds=
+              Math.max(inboundDiagnostics.maximumReportedJitterSeconds??0,item.jitter);
+            if(Number.isFinite(item.timestamp))inboundDiagnostics.latestStatsTimestampMs=
+              Math.max(inboundDiagnostics.latestStatsTimestampMs??0,item.timestamp);
           }
           let decodedAmplitude=0;
           const analyzer=state.analysers[publication.trackSid];
@@ -93,15 +111,58 @@
           }
           if(publication.kind==='audio'&&packets>0&&decodedAmplitude>0.0001&&state.firstAudioMs===null)
             state.firstAudioMs=Math.round(performance.now()-state.startedAt);
-          tracks.push({kind:publication.kind,packets,bytes,framesDecoded:frames,
-            samples,energy,decodedAmplitude,displayedFrames:state.videoFrames[publication.trackSid]||0});
+          tracks.push({kind:publication.kind,trackSid:publication.trackSid,participantIdentity:participant.identity,
+            packets,bytes,framesDecoded:frames,samples,energy,decodedAmplitude,
+            waveformSampleAtMs:Math.round(performance.now()-state.startedAt),inboundDiagnostics,
+            mediaStreamTrack:{readyState:publication.track.mediaStreamTrack.readyState,
+              muted:publication.track.mediaStreamTrack.muted,enabled:publication.track.mediaStreamTrack.enabled},
+            displayedFrames:state.videoFrames[publication.trackSid]||0});
         }
       }
       return {state:room.state,remoteParticipants:room.remoteParticipants.size,
         localPublications:room.localParticipant.trackPublications.size,tracks,
         joinMs:state.joinedMs,publishMs:state.publishedMs,
         firstAudioMs:state.firstAudioMs,firstVideoMs:state.firstVideoMs,
+        snapshotStartedAtMs:Math.round(snapshotStarted-state.startedAt),
+        snapshotCollectionMs:Math.round(performance.now()-snapshotStarted),
+        publisherAudioContext:contextInfo(state.audio),receiverAudioContext:contextInfo(state.receiverAudio),
+        receiverAudioResumeFailures:state.receiverAudioResumeFailures,
         events:[...state.events],errors:[...state.errors]};
+    },
+    // Diagnostics only, after an acceptance failure. Never supplies decodedAmplitude to the gate.
+    // A peak observed anywhere in this window must not turn a failed instantaneous check into PASS.
+    async sampleAmplitudeWindow(durationMs){
+      if(durationMs!==1000)throw new Error('Only the fixed one-second diagnostic window is allowed');
+      const selected=[];
+      for(const participant of state.room.remoteParticipants.values())
+        for(const publication of participant.trackPublications.values())
+          if(publication.kind==='audio'&&publication.track)
+            selected.push({trackSid:publication.trackSid,participantIdentity:participant.identity,
+              analyser:state.analysers[publication.trackSid]?.analyser,track:publication.track.mediaStreamTrack});
+      const began=performance.now(), windows=[], contextStates=[];
+      let prior=began, maximumObserverGapMs=0;
+      while(windows.length<80){
+        const now=performance.now();
+        maximumObserverGapMs=Math.max(maximumObserverGapMs,now-prior);prior=now;
+        contextStates.push(state.receiverAudio?.state??'missing');
+        windows.push([Math.round((now-began)*1000)/1000,state.receiverAudio?.currentTime??null,
+          ...selected.map(item=>item.analyser?peak(item.analyser):null)]);
+        if(now-began>=durationMs)break;
+        await new Promise(resolve=>setTimeout(resolve,Math.min(25,durationMs-(now-began))));
+      }
+      const tracks=selected.map((item,index)=>{
+        const observed=windows.map(row=>row[index+2]).filter(value=>value!==null);
+        return {trackSid:item.trackSid,participantIdentity:item.participantIdentity,
+          observedWindows:observed.length,nonzeroWindows:observed.filter(value=>value>0.0001).length,
+          maximumAmplitude:Math.max(0,...observed),minimumAmplitude:observed.length?Math.min(...observed):null,
+          mediaStreamTrack:{readyState:item.track.readyState,muted:item.track.muted,enabled:item.track.enabled}};
+      });
+      return {durationMs:Math.round(performance.now()-began),requestedDurationMs:durationMs,
+        thresholdExclusiveMinimum:0.0001,analyserFrames:1024,requestedSamplingIntervalMs:25,
+        maximumObserverGapMs:Math.round(maximumObserverGapMs*1000)/1000,
+        receiverAudioContext:contextInfo(state.receiverAudio),contextStates,tracks,
+        windowColumns:['elapsedMs','receiverContextCurrentTimeSeconds',...selected.map(item=>item.trackSid)],
+        windows};
     },
     async reconnect(){await state.room.simulateScenario('full-reconnect');},
     async stop(){
