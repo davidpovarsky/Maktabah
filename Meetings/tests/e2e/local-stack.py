@@ -1,5 +1,6 @@
 """Explicit finite test stack. Starts no scheduled tasks and touches no production services.
-Only 127.0.0.1 ports are opened. Generated credentials remain in ignored mode-0700 storage.
+HTTP/signaling uses loopback; actual RTC private/wildcard bindings are recorded separately.
+Generated credentials remain in ignored mode-0700 storage. This fixture does not prove network isolation.
 Run stop when the active test phase ends. No tokens or owner tickets are printed.
 """
 import argparse, hashlib, json, os, pathlib, secrets, signal, socket, subprocess, sys, time

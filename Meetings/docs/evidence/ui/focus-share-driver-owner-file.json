@@ -1,0 +1,8 @@
+{
+  "observedAt": "2026-12-13T02:04:19.791474+00:00",
+  "beforeSHA256": "f9c6934fd055c93b0fe724c2849978bf25702f30f57dcbe2f765fa5d90763de7",
+  "afterSHA256": "4d2ee0dd21c4b5dd5f6510359c6f5df69cef8110ff3abdb8524a24afe6385271",
+  "reason": "Parent supplied an existing private owner-code file; consume it in memory instead of issuing another ticket",
+  "productSourceChanged": false,
+  "syntaxExit": 0
+}

@@ -66,3 +66,28 @@ physical device, public deployment, or native application acceptance claim.
 The official PreJoin hover background is supplied by the downstream CSS variable
 `--lk-control-hover-bg`. Official LiveKit source remains untouched. The previous runtime
 label/terminal build receipt is retained under `docs/evidence/build/final315923`.
+
+## Modal cancellation and participant composition
+
+React Aria owns the Settings and Share modal focus scopes. The downstream Share adapter
+blocks keyboard dismissal while a share is busy, matching its disabled Close button, while
+keeping the explicit Cancel action reachable. Cancel and unmount abort the current request
+and advance a generation fence. Late upload progress, responses, cache completion and
+callbacks cannot reopen content or update a newer operation. Cleanup of a known incomplete
+upload is bounded and best effort. An already committed canonical POST is not rolled back
+by cancelling its client response; the UI explains this and leaves normal source removal
+under server authorization.
+
+Closing a side panel by its Close action or Escape returns focus to that panel's rail action.
+Share preserves React Aria's connected opener when possible. If the opener was replaced,
+a successful share falls back to the new reader heading and a cancelled share falls back to
+the Share rail. Targets must still belong to the mounted room and the same session.
+
+StudyParticipantTile composes the official ParticipantTile, VideoTrack, TrackMutedIndicator,
+ConnectionQualityIndicator and participant placeholder. LiveKit still owns track rendering,
+mute state, speaker state and quality; the adapter supplies the canonical room display name
+with a public-name fallback, camera-off initials and readable metadata. Opaque participant
+identities are never used as a caption. Tile backgrounds and foregrounds are explicit in both
+themes so media overlays do not inherit low-contrast page text colors. No upstream source
+or media engine is edited. Focus, delayed-response cancellation and two-participant visual
+acceptance for this change are recorded separately by tests/e2e/focus-share-ui.mjs.

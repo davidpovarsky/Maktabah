@@ -1,0 +1,22 @@
+{
+  "kind": "actual-screenshot-comparison",
+  "before": {
+    "path": "docs/evidence/ui/lifecycle-ui-1797123794341/05-reconnected-muted.png",
+    "sha256": "b9b095b212c43e1d0581887dab0c3e2cd40ba7e177d2b059425ed89f4b434083",
+    "buildID": "cs4hQ39elNJpy4OI3dSMV"
+  },
+  "after": [
+    {
+      "path": "docs/evidence/ui/focus-share-ui-1797127460486/tiles-light.png",
+      "sha256": "2cab228fa6bb81275f14b6fae5eebf31c9c7972b5b0d61f30e37ca35e7cca20d",
+      "buildID": "MjVIBoNvwi3t5QJLTngEJ"
+    },
+    {
+      "path": "docs/evidence/ui/focus-share-ui-1797127460486/tiles-dark.png",
+      "sha256": "c0dba2864e18305535e31640de5e9a2fb25c80e9160d1743ee5c927c8b7c83a0",
+      "buildID": "MjVIBoNvwi3t5QJLTngEJ"
+    }
+  ],
+  "visualReview": "Participant placeholders and public names are now visible and readable; scenes are contextual comparison, not a pixel-equality claim",
+  "scope": "camera-off participant tiles; immediate theme transition observation recorded separately"
+}
