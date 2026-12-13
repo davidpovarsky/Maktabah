@@ -1,13 +1,13 @@
 {
-  "application_source_sha": "e1f740dc8d4d55b91605134a8f6a8d6889ef3a57",
+  "application_source_sha": "dcdb685ac4471b3954d5da664969b3ea269f27c0",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-    "Source": "ec1cc4e6b00de60992d6a83658709ba11bde7be3",
+    "Source": "7d1de36e8e1557c36318a06595458d559f186f11",
     "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
   },
   "complete_product_delta_count": 658,
-  "manifest_sha256": "5d5c9cd9d169583f45df1cb4d205a38dfacfb873ae08ca23fe24eff4f72e3e18",
+  "manifest_sha256": "502e25da3f1dac26b0843ce01324c8cd8ac8cef6273d77e217669ad21890ac2e",
   "native_test_tree": "952b136c0b6a754ba799ac49de0fc81cea416558",
   "native_ui_executed": 0,
   "phase": "R6",
@@ -16,28 +16,27 @@
       "added_provenance_inputs": [],
       "bytes": 76714,
       "execution_input_count": 331,
-      "sha256": "9687494c73207ab25088554c9638ce988cd3605ae5311c17308f806ee3615319"
+      "sha256": "366d6a8f7b4cbceef2bc18865e0e8fdadd8be800f075dfae6e4ef755acdc073a"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
       "bytes": 81160,
       "execution_input_count": 353,
-      "sha256": "71f7ce7a026408270ef91212eefe9072497efaf48c93807a11577080a5fd50ba"
+      "sha256": "d625a581051278e4aa5fc18276c393855e89b85316d4bb6540cfe2dfaf8ce85f"
     }
   },
   "review": {
-    "application_source_sha": "e1f740dc8d4d55b91605134a8f6a8d6889ef3a57",
+    "application_source_sha": "dcdb685ac4471b3954d5da664969b3ea269f27c0",
     "application_trees": {
       "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
       "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-      "Source": "ec1cc4e6b00de60992d6a83658709ba11bde7be3",
+      "Source": "7d1de36e8e1557c36318a06595458d559f186f11",
       "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
     },
     "build_input_updates": {},
     "native_test_tree": "952b136c0b6a754ba799ac49de0fc81cea416558",
     "new_components": {
-      "native_test_current_window_focus_reuse": "e1f740dc8d4d55b91605134a8f6a8d6889ef3a57",
-      "otzaria_process_library_bootstrap_on_new_window": "c70b957a6eaa47a482e962e2c1e88aca33e986af"
+      "scene_scoped_actual_reader_open_order": "dcdb685ac4471b3954d5da664969b3ea269f27c0"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -91,7 +90,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "40171b2379c933b8d320cc661ae370da20b30b131d00d9b6ef2beb12d7116ecd",
+    "previous_manifest_sha256": "5d5c9cd9d169583f45df1cb4d205a38dfacfb873ae08ca23fe24eff4f72e3e18",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -349,48 +348,48 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Bind the narrowly scoped window startup and native test focus corrections to the original app and six original test cases. Preserve full release procedure, SDK, package, Xcode project and Study data inputs.",
-    "reviewed_native_test_delta": [
-      {
-        "after": {
-          "bytes": 32591,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "38b820aaab2213ee214a77243599171eebbab6cb",
-          "sha256": "2a8646b48f1c609a53493f661151b48d871db5f75bff5c04d985af1ff709169d"
-        },
-        "before": {
-          "bytes": 32122,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "cf5c08dd036d0e13a9acc7560dc01b66c50d3b83",
-          "sha256": "cd39fa74b84547b4da8ede1e93566e57596f1fe9a99f44b2b440a5b75bc90609"
-        },
-        "component": "native_test_current_window_focus_reuse",
-        "path": "Maktabah-iOSNativeTests/SystemMenuNativeAcceptanceTests.swift",
-        "reason": "Preserve native activation for every real focus change and avoid redundant activation only when the existing exact live native window and responder already pass the same focus requirements, leaving every test case and assertion intact."
-      }
-    ],
+    "project_review_scope": "Bind the validated same-window reader sequencing to the original app with unchanged native tests, SDK, SwiftPM, project, Study and release contracts.",
+    "reviewed_native_test_delta": [],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 25074,
+          "bytes": 17266,
           "kind": "blob",
           "mode": "100644",
-          "object": "70293b720632e212860b5ba607b36f0e995b4818",
-          "sha256": "942e5dd554735fd2f37f8ef548c0776898238eccd94267ae3199209d51027f4c"
+          "object": "8631b40800b47ad971c2d96162c7d6cd323e1d3f",
+          "sha256": "49a16d225a25de6d398739e74ef6da196499c5e70d9cd9cedd3a619b844b6cab"
         },
         "before": {
-          "bytes": 21573,
+          "bytes": 17230,
           "kind": "blob",
           "mode": "100644",
-          "object": "037615eee21ed382bd2990be34b55c1b710a7d42",
-          "sha256": "4b3970fef94f04d6f42e99b1510017191b9f1d11ecf5eba9e33ee8898907a536"
+          "object": "f17fc972cdffadd073c75badf5cb1382aadeab6e",
+          "sha256": "36f8653de55d6aad677a5e83036a08dfc10a4ce6d12d5140dfd5a0c370beab37"
         },
-        "component": "otzaria_process_library_bootstrap_on_new_window",
-        "path": "Source/UI/iOS/Managers/BootstrapManager.swift",
-        "reason": "Serialize original Otzaria startup and reuse successful native library preparation for additional windows only after proving the same live library identity, retaining all explicit reload and recovery behavior."
+        "component": "scene_scoped_actual_reader_open_order",
+        "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuActions.swift",
+        "reason": "Order actual reader opens within the same retained native menu context until the previous route releases it. Give each action its original fresh lifetime, focus, identity, freshness and deadline checks, with no replay or receipt relaxation."
+      },
+      {
+        "adoption": "UNCHANGED_COMPONENT_OBJECT",
+        "after": {
+          "bytes": 10233,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "2e4c7b1ed0f68e19b64c61eeb033d389134493bc",
+          "sha256": "b8ecbbe8da4a8f183f1084d6ce35f761bf70c072a9bc51dafde2dde91db5b031"
+        },
+        "before": {
+          "bytes": 9583,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "2f92a9a1731def4893f7062cd288db90acf90b7a",
+          "sha256": "cadc3159d196ffb92221bc248aaa54449a089d01b32ce6f44f8c4bee9a176a36"
+        },
+        "component": "scene_scoped_actual_reader_open_order",
+        "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuScene.swift",
+        "reason": "Order actual reader opens within the same retained native menu context until the previous route releases it. Give each action its original fresh lifetime, focus, identity, freshness and deadline checks, with no replay or receipt relaxation."
       }
     ],
     "reviewed_vendor_source": {
@@ -400,7 +399,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "8b593e90024b22c6d8e0e675bd005d75776346d3995702c4305f02056ba1fc95",
+  "separate_review_sha256": "fa1413b8e0d206f8709ab836dd329d30e220930567436537cfb0ec43521b5c5c",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
