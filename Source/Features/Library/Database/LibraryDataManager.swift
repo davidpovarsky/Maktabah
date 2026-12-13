@@ -863,7 +863,11 @@ extension LibraryDataManager {
 
     /// Filter hierarchy untuk search (category mode)
     func filterCategory(_ category: CategoryData, searchText: String) -> CategoryData? {
-        let normalizedSearch = searchText.normalizeArabic(false)
+        let normalizedSearch = searchText.normalizeArabic()
+        return filterCategoryNormalized(category, normalizedSearch: normalizedSearch)
+    }
+
+    private func filterCategoryNormalized(_ category: CategoryData, normalizedSearch: String) -> CategoryData? {
         let categoryMatches = category.normalizedName.contains(normalizedSearch)
 
         // Jika kategori sendiri cocok, tampilkan semua children-nya tanpa filter
@@ -877,7 +881,7 @@ extension LibraryDataManager {
         // Jika kategori tidak cocok, filter children secara rekursif
         let filteredChildren = category.children.compactMap { child -> Any? in
             if let childCategory = child as? CategoryData {
-                return filterCategory(childCategory, searchText: normalizedSearch)
+                return filterCategoryNormalized(childCategory, normalizedSearch: normalizedSearch)
             } else if let book = child as? BooksData {
                 if book.normalizedBook.contains(normalizedSearch) {
                     return book
@@ -898,7 +902,8 @@ extension LibraryDataManager {
 
     /// Filter author hierarchy untuk search (author mode) - optimized version
     func filterAuthorHierarchy(_ categories: [CategoryData], searchText: String) -> [CategoryData] {
-        let normalizedSearch = searchText.normalizeArabic(false)
+        let trimmed = searchText.trimmingCharacters(in: .whitespaces)
+        let normalizedSearch = trimmed.normalizeArabic()
 
         // First: find exact author name matches (fast path)
         var matchedAuthors: [CategoryData] = []
@@ -1090,31 +1095,50 @@ extension LibraryDataManager {
         db.fetchBooksInfo(for: book)
     }
 
-    /// Cek apakah Book ID memenuhi syarat untuk dihapus berdasarkan versi core
+    static func isCoreBook(id: Int) -> Bool {
+        if AppConfig.isUsingBundleMode {
+            return BookDownloadIndexCache.shared.coreIndexIds?.books.contains(id) ?? true
+        }
+        return shared.booksById[id]?.oNum != nil
+    }
+
     static func shouldRemoveBook(id: Int) -> Bool {
-        let coreVersion = AppConfig.cachedCoreVersionDouble ?? 0.1
-        return coreVersion >= 1.0 ? id > 151_203 : id > 32792
+        !isCoreBook(id: id)
     }
 
-    /// Cek apakah Author ID memenuhi syarat untuk dihapus berdasarkan versi core
+    #if DEBUG
+    func setBookForTesting(_ book: BooksData?, forId id: Int) {
+        state.withLock { $0.booksById[id] = book }
+    }
+    #endif
+
     static func shouldRemoveAuthor(muallifId: Int) -> Bool {
-        let coreVersion = AppConfig.cachedCoreVersionDouble ?? 0.1
-        return coreVersion >= 1.0 ? muallifId > 3169 : muallifId > 2515
+        if AppConfig.isUsingBundleMode {
+            guard let authors = BookDownloadIndexCache.shared.coreIndexIds?.authors else { return false }
+            return !authors.contains(muallifId)
+        }
+        return DatabaseManager.shared.isAddedAuthor(authorId: muallifId)
     }
 
-    func removeBookFromMemory(id: Int, muallifId: Int) {
+    func removeBookFromMemory(
+        id: Int,
+        muallifId: Int,
+        removeBookFromCatalog: Bool? = nil,
+        removeAuthorFromCache: Bool? = nil
+    ) {
+        let shouldDropBook = removeBookFromCatalog ?? Self.shouldRemoveBook(id: id)
+        let shouldDropAuthor = removeAuthorFromCache ?? Self.shouldRemoveAuthor(muallifId: muallifId)
+        let isAuthorUnused = shouldDropAuthor && !db.isAuthorUsed(authorId: muallifId)
+
         state.withLock { state in
-            if Self.shouldRemoveBook(id: id) {
+            if shouldDropBook {
                 state.booksById.removeValue(forKey: id)
                 for root in state.allRootCategories {
                     removeBookFromHierarchy(root, bookId: id)
                 }
             }
-
-            if Self.shouldRemoveAuthor(muallifId: muallifId) {
-                if !db.isAuthorUsed(authorId: muallifId) {
-                    state.authorsCache.removeValue(forKey: muallifId)
-                }
+            if isAuthorUnused {
+                state.authorsCache.removeValue(forKey: muallifId)
             }
         }
     }

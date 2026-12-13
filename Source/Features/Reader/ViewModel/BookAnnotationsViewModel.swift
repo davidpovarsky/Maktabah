@@ -74,13 +74,15 @@ final class BookAnnotationsViewModel {
         let repository = AnnotationStore.shared.repository
         guard let connection = try? repository.captureLocalEditorConnection() else { return }
         let anns: [Annotation] = await Task.detached(priority: .userInitiated) {
-            if let bookNode = AnnotationTreeBuilder.shared.currentRootNode()?.children.first(where: {
-                $0.kind == .book && $0.children.first?.annotation?.bkId == bookId
-            }) {
+            let treeAnns: [Annotation]? = AnnotationTreeBuilder.shared.withRootNode { root in
+                guard let bookNode = root?.children.first(where: {
+                    $0.kind == .book && ($0.bookId == bookId || $0.children.first?.annotation?.bkId == bookId)
+                }) else {
+                    return nil
+                }
                 return bookNode.children.compactMap(\.annotation)
-            } else {
-                return AnnotationStore.shared.loadAnnotations(bkId: bookId)
             }
+            return treeAnns ?? AnnotationStore.shared.loadAnnotations(bkId: bookId)
         }.value
 
         // A read belongs to its original request and annotation connection,

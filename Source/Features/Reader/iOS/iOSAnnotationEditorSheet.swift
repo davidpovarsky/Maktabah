@@ -63,14 +63,16 @@ struct iOSAnnotationEditorSheet: View {
             var colors = UserDefaults.standard.recentUnderlineColors
             if selectedColorHex != "#000000",
                let current = UIColor(hex: selectedColorHex),
-               !colors.contains(where: { $0.hexString() == current.hexString() }) {
+               !colors.contains(where: { $0.hexString() == current.hexString() })
+            {
                 colors.append(current)
             }
             return colors
         } else {
             var colors = UserDefaults.standard.recentHighlightColors
             if let current = UIColor(hex: selectedColorHex),
-               !colors.contains(where: { $0.hexString() == current.hexString() }) {
+               !colors.contains(where: { $0.hexString() == current.hexString() })
+            {
                 colors.append(current)
             }
             return colors
@@ -477,7 +479,7 @@ struct iOSAnnotationEditorSheet: View {
         if isUnderline && (selectedColorHex.isEmpty || selectedColorHex == "#000000" || selectedColorHex.caseInsensitiveCompare(UIColor.label.hexString()) == .orderedSame) {
             finalHex = "#000000"
         } else {
-            finalHex = selectedColorHex
+            selectedColorHex
         }
         updated.colorHex = finalHex
         updated.type = isUnderline ? .underline : .highlight
@@ -697,6 +699,7 @@ struct iOSAutoDirectionTextView: UIViewRepresentable {
         textView.accessibilityLabel = "Note text"
         textView.delegate = context.coordinator
         textView.font = UIFont.preferredFont(forTextStyle: .body)
+        textView.adjustsFontForContentSizeCategory = true
         textView.backgroundColor = .clear
         textView.textColor = .label
         textView.isScrollEnabled = true
@@ -723,12 +726,17 @@ struct iOSAutoDirectionTextView: UIViewRepresentable {
 
     func updateUIView(_ uiView: AccessibleAutoDirectionTextView, context: Context) {
         context.coordinator.parent = self
+        guard !context.coordinator.isUpdating, uiView.markedTextRange == nil else { return }
         if uiView.text != text {
+            let selectedRange = uiView.selectedRange
             uiView.text = text
             context.coordinator.updateParagraphAlignments(in: uiView)
+            let clampedLocation = min(selectedRange.location, (uiView.text as NSString).length)
+            uiView.selectedRange = NSRange(location: clampedLocation, length: 0)
         }
     }
 
+    @MainActor
     class Coordinator: NSObject, UITextViewDelegate {
         var parent: iOSAutoDirectionTextView
         var isUpdating = false
@@ -739,14 +747,19 @@ struct iOSAutoDirectionTextView: UIViewRepresentable {
 
         func textDidChange(_ newText: String, in textView: UITextView) {
             guard !isUpdating else { return }
+            parent.text = newText
+            guard textView.markedTextRange == nil else { return }
             isUpdating = true
+            defer { isUpdating = false }
 
             let selectedRange = textView.selectedRange
             updateParagraphAlignments(in: textView)
             textView.selectedRange = selectedRange
+        }
 
-            parent.text = newText
-            isUpdating = false
+        func textViewDidChangeSelection(_ textView: UITextView) {
+            guard !isUpdating, textView.markedTextRange == nil else { return }
+            updateTypingAttributes(in: textView)
         }
 
         @objc func handleTextDidChangeNotification(_ note: Notification) {
@@ -760,8 +773,18 @@ struct iOSAutoDirectionTextView: UIViewRepresentable {
 
         func updateParagraphAlignments(in textView: UITextView) {
             let font = textView.font ?? UIFont.preferredFont(forTextStyle: .body)
+            textView.textStorage.applyAutoDirectionAlignments(font: font, color: .label)
+            updateTypingAttributes(in: textView)
+        }
+
+        private func updateTypingAttributes(in textView: UITextView) {
+            let font = textView.font ?? UIFont.preferredFont(forTextStyle: .body)
             textView.typingAttributes[.font] = font
-            textView.textStorage.applyAutoDirectionAlignments(font: font)
+            textView.typingAttributes[.foregroundColor] = UIColor.label
+            textView.typingAttributes[.paragraphStyle] = NSParagraphStyle.autoDirection(
+                for: textView.text ?? "",
+                at: textView.selectedRange.location
+            )
         }
     }
 }

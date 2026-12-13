@@ -71,13 +71,12 @@ class AnnotationContentView: UIView, UIContentView {
 
     private func setupLabels() {
         contextLabel.numberOfLines = 2
-        contextLabel.textAlignment = .right
+        contextLabel.textAlignment = .natural
         contextLabel.lineBreakMode = .byTruncatingTail
 
         noteLabel.numberOfLines = 4
         noteLabel.textColor = .secondaryLabel
         noteLabel.font = .preferredFont(forTextStyle: .caption1)
-        noteLabel.textAlignment = .right
 
         secondaryLabel.font = .preferredFont(forTextStyle: .caption2)
         secondaryLabel.textColor = .secondaryLabel
@@ -98,9 +97,17 @@ class AnnotationContentView: UIView, UIContentView {
         contextLabel.attributedText = buildAttributedContext(for: ann, font: arabicFont)
 
         if let note = ann.note, !note.isEmpty {
-            noteLabel.text = note
+            let noteFont = noteLabel.font ?? .preferredFont(forTextStyle: .caption1)
+            let displayNote = note.truncatedForCellDisplay(maxCharacters: 350, maxNewlines: 5)
+            noteLabel.attributedText = NSAttributedString.autoDirectionString(
+                displayNote,
+                font: noteFont,
+                color: .secondaryLabel,
+                lineBreakMode: .byTruncatingTail
+            )
             noteLabel.isHidden = false
         } else {
+            noteLabel.attributedText = nil
             noteLabel.isHidden = true
         }
 
@@ -124,24 +131,19 @@ class AnnotationContentView: UIView, UIContentView {
     }
 
     private func buildAttributedContext(for ann: Annotation, font: UIFont) -> NSAttributedString {
-        let attrContext = NSMutableAttributedString(
-            string: ann.context.readerPlainText,
-            attributes: [.font: font, .foregroundColor: UIColor.label]
-        )
-        let fullRg = NSRange(location: 0, length: attrContext.length)
+        let displayContext = ann.context.readerPlainText.truncatedForCellDisplay(maxCharacters: 200, maxNewlines: 3)
         let color = PlatformColor.effectiveAnnotationColor(
             hex: ann.colorHex,
             isUnderline: ann.type == .underline,
             defaultHighlight: .systemYellow
         )
-
-        if ann.type == .highlight {
-            attrContext.addAttribute(.backgroundColor, value: color.withAlphaComponent(0.3), range: fullRg)
-        } else if ann.type == .underline {
-            attrContext.addAttribute(.underlineStyle, value: NSUnderlineStyle.single.rawValue, range: fullRg)
-            attrContext.addAttribute(.underlineColor, value: color, range: fullRg)
-        }
-        return attrContext
+        return NSAttributedString.autoDirectionContextString(
+            displayContext,
+            font: font,
+            mode: ann.type,
+            effectiveColor: color,
+            lineBreakMode: .byTruncatingTail
+        )
     }
 
     private func resolveSecondaryInfo(

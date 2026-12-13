@@ -339,7 +339,7 @@ class AppDelegate: MaktabahAppDelegateBase {
     override func applicationWillTerminate(_ application: UIApplication) {
         super.applicationWillTerminate(application)
         OtzariaTantivySearchRepository.shared.closeAllEngines()
-        WidgetUpdateCoordinator.shared.flushPendingUpdatesTask(forceCloudKit: true)
+        WidgetUpdateCoordinator.shared.flushPendingUpdatesSync()
         CloudKitCoreManager.shared.syncWorker()
     }
 }

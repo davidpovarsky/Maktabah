@@ -177,6 +177,7 @@ struct iOSMainView: View {
         .sheet(isPresented: CompactStudyWorkspaceHostModifier.legacyTabsPresentation($bManager.showingTabsList)) {
             iOSReaderTabsPopoverView(bManager: bManager, isPresented: $bManager.showingTabsList)
                 .environment(navigationManager)
+                .tint(Color.iosTint)
         }
         .alert(item: $navigationManager.alertMessage) { item in
             Alert(

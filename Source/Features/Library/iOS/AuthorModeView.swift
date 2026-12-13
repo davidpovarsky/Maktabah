@@ -34,7 +34,7 @@ struct AuthorModeView: View {
             } else {
                 iOSRowiSidebarView(viewModel: viewModel, searchQuery: viewModel.lastSearchQuery)
                     .themeTint()
-                    .ignoresSafeArea(edges: [.vertical])
+                    .ignoresSafeArea()
                     .onChange(of: viewModel.currentRowi) { _, newRowi in
                         if newRowi != nil {
                             navigateToReader = true

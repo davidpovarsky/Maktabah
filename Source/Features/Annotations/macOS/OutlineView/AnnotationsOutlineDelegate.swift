@@ -69,33 +69,45 @@ extension AnnotationOutlineDataSource: NSOutlineViewDelegate, NSTableViewDelegat
         cell.applyLineLimits()
         cell.context.attributedStringValue = makeContextAttributedString(for: annotation, color: color)
 
-        if let note = annotation.note {
+        if let note = annotation.note, !note.isEmpty {
             cell.note.isHidden = false
-            cell.note.stringValue = note
+            cell.note.attributedStringValue = makeNoteAttributedString(for: note)
         } else {
             cell.note.isHidden = true
         }
 
-        cell.date.stringValue = formatAnnotationDate(annotation.createdAt)
+        cell.setDateVisibility(showDate: showDate)
+        if showDate {
+            cell.date.stringValue = formatAnnotationDate(annotation.createdAt)
+        } else {
+            cell.date.stringValue = ""
+        }
         cell.setTimelineInset(groupingMode == .timeline)
     }
 
     private func makeContextAttributedString(for annotation: Annotation, color: NSColor) -> NSAttributedString {
-        let attributedString = NSMutableAttributedString(string: annotation.context.readerPlainText)
-        let fullRg = NSRange(location: 0, length: attributedString.length)
+        let displayContext = AnnotationRowHeightCalculator.displayContext(annotation.context.readerPlainText)
+        let effectiveColor = annotation.type == .underline
+            ? NSColor.effectiveAnnotationColor(hex: annotation.colorHex, isUnderline: true)
+            : color
 
-        attributedString.addAttribute(.paragraphStyle, value: paragraphStyle, range: fullRg)
-        attributedString.addAttribute(.font, value: ReusableFunc.bundledArabicFont(ofSize: 17), range: fullRg)
+        return NSAttributedString.autoDirectionContextString(
+            displayContext,
+            font: ReusableFunc.bundledArabicFont(ofSize: 17),
+            mode: annotation.type,
+            effectiveColor: effectiveColor,
+            lineBreakMode: .byWordWrapping
+        )
+    }
 
-        switch annotation.type {
-        case .highlight:
-            attributedString.addAttribute(.backgroundColor, value: color.withAlphaComponent(0.5), range: fullRg)
-        case .underline:
-            let effectiveColor = NSColor.effectiveAnnotationColor(hex: annotation.colorHex, isUnderline: true)
-            attributedString.addAttribute(.underlineStyle, value: NSUnderlineStyle.single.rawValue, range: fullRg)
-            attributedString.addAttribute(.underlineColor, value: effectiveColor, range: fullRg)
-        }
-        return attributedString
+    private func makeNoteAttributedString(for note: String) -> NSAttributedString {
+        let displayNote = AnnotationRowHeightCalculator.displayNote(note)
+        return NSAttributedString.autoDirectionString(
+            displayNote,
+            font: ReusableFunc.bundledArabicFont(ofSize: 15),
+            color: .labelColor,
+            lineBreakMode: .byWordWrapping
+        )
     }
 
     private func buildPageAndTagsString(for annotation: Annotation) -> String {
@@ -103,15 +115,24 @@ extension AnnotationOutlineDataSource: NSOutlineViewDelegate, NSTableViewDelegat
     }
 
     private func formatAnnotationDate(_ timestampInt64: Int64) -> String {
-        let targetDate = Date(timeIntervalSince1970: TimeInterval(timestampInt64))
-        if calendar.isDateInToday(targetDate) {
-            return RelativeDateTimeFormatter.shared.localizedString(for: targetDate, relativeTo: Date())
-        }
-        return DateFormatter.mediumDateShortTime.string(from: targetDate)
+        AnnotationRowHeightCalculator.formatDate(timestampInt64)
     }
 
     func outlineView(_ outlineView: NSOutlineView, heightOfRowByItem item: Any) -> CGFloat {
-        AnnotationRowHeightCalculator.height(for: item, in: outlineView, groupingMode: groupingMode, paragraphStyle: paragraphStyle)
+        AnnotationRowHeightCalculator.height(
+            for: item,
+            in: outlineView,
+            groupingMode: groupingMode,
+            paragraphStyle: paragraphStyle,
+            showDate: showDate
+        )
+    }
+
+    func outlineViewColumnDidResize(_ notification: Notification) {
+        guard let outlineView else { return }
+        let range = outlineView.rows(in: outlineView.visibleRect)
+        guard range.location != NSNotFound, range.length > 0 else { return }
+        outlineView.noteHeightOfRows(withIndexesChanged: IndexSet(integersIn: range.location ..< range.location + range.length))
     }
 
     func outlineViewSelectionDidChange(_ notification: Notification) {
@@ -120,7 +141,8 @@ extension AnnotationOutlineDataSource: NSOutlineViewDelegate, NSTableViewDelegat
         let row = outlineView.selectedRow
         onSelectItem?(row)
 
-        guard let item = outlineView.item(atRow: row) as? AnnotationNode,
+        guard outlineView.selectedRowIndexes.count == 1,
+              let item = outlineView.item(atRow: row) as? AnnotationNode,
               let annotation = item.annotation
         else {
             Logger.annotations.debug("outlineView item not as Annotations")

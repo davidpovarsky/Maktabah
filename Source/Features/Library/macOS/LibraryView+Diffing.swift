@@ -33,7 +33,7 @@ extension LibraryViewManager {
             .store(in: &cancellables)
     }
 
-    private func updateFlatList(
+    func updateFlatList(
         for mode: LibraryFilterMode,
         newBooks: [BooksData],
         categoryId: Int,
@@ -50,7 +50,7 @@ extension LibraryViewManager {
         if query.isEmpty {
             booksToDisplay = newBooks
         } else {
-            let normalizedQuery = query.normalizeArabic(false)
+            let normalizedQuery = query.normalizeArabic()
             booksToDisplay = newBooks.filter { book in
                 book.normalizedBook.contains(normalizedQuery)
             }
@@ -63,11 +63,12 @@ extension LibraryViewManager {
         )
     }
 
-    private func updateFlatListIncrementally(
+    func updateFlatListIncrementally(
         newBooks: [BooksData],
         fallbackCategoryId: Int,
         fallbackCategoryName: String
     ) {
+        applyOutlineIndentation()
         guard let firstCat = viewModel.displayedCategories.first else {
             viewModel.displayedCategories = newBooks.isEmpty ? [] : [{
                 let cat = CategoryData(id: fallbackCategoryId, name: fallbackCategoryName, level: 1, order: 0)
@@ -105,7 +106,7 @@ extension LibraryViewManager {
                     firstCat.children = currentBooks
                 }
 
-                if currentBooks[newIndex] !== newBook {
+                if currentBooks[newIndex] !== newBook, currentBooks[newIndex].book != newBook.book {
                     outlineView.removeItems(at: IndexSet(integer: newIndex), inParent: nil, withAnimation: [])
                     currentBooks[newIndex] = newBook
                     firstCat.children = currentBooks
@@ -254,7 +255,7 @@ extension LibraryViewManager {
         if BookArchiveIntegrator.shared.isBookIntegrated(book) {
             let query = viewModel.searchQuery.trimmingCharacters(in: .whitespaces)
             if !query.isEmpty {
-                let normalizedQuery = query.normalizeArabic(false)
+                let normalizedQuery = query.normalizeArabic()
                 guard book.normalizedBook.contains(normalizedQuery) else { return }
             }
             insertIntegratedBookIntoDisplayed(book)

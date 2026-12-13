@@ -1538,7 +1538,22 @@
         }
       }
     },
-    "Application Will Terminate because Folder Location Not Found on %@": {},
+    "Application Will Terminate because Folder Location Not Found on %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "سيتم إنهاء التطبيق لأن موقع المجلد غير موجود على %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplikasi akan ditutup karena lokasi folder tidak ditemukan di %@"
+          }
+        }
+      }
+    },
     "appNeedAccess": {
       "localizations": {
         "ar": {
@@ -1662,7 +1677,22 @@
         }
       }
     },
-    "Author with ID %lld not found.": {},
+    "Author with ID %lld not found.": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "لم يتم العثور على المؤلف مع بطاقة الهوية %lld."
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Author dengan ID %lld tidak ditemukan."
+          }
+        }
+      }
+    },
     "Background": {
       "localizations": {
         "ar": {
@@ -2637,7 +2667,22 @@
         }
       }
     },
-    "Database error: %@": {},
+    "Database error: %@": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "خطأ في قاعدة البيانات: %@"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Basis data error: %@"
+          }
+        }
+      }
+    },
     "Date Created": {
       "extractionState": "manual",
       "localizations": {
@@ -16974,6 +17019,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "אינדקס החיפוש אינו מעודכן. הורידו אינדקס עדכני או ייבאו חבילה מעודכנת."
+          }
+        }
+      }
+    },
+    "Clear": {
+      "localizations": {
+        "ar": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "مسح"
+          }
+        },
+        "id": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bersihkan"
           }
         }
       }

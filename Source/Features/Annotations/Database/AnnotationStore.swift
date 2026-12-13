@@ -230,6 +230,16 @@ final class AnnotationStore: Sendable {
     }
 
     func updateAnnotation(_ annotation: Annotation) throws {
+        if let id = annotation.id,
+           let cached = cache.withLock({ $0.cacheById[id] }),
+           cached.colorHex == annotation.colorHex,
+           cached.type == annotation.type,
+           cached.note == annotation.note,
+           repository.tagsEqual(cached.tags, annotation.tags)
+        {
+            return
+        }
+
         let updated = try repository.updateAnnotationRow(annotation)
 
         updateCacheAfterUpdate(updated)
@@ -253,6 +263,20 @@ final class AnnotationStore: Sendable {
         }
 
         emit(.deleted(id: id, annotation: deleted))
+    }
+
+    func deleteAnnotations(ids: [Int64]) throws {
+        guard !ids.isEmpty else { return }
+        let deleted = try repository.deleteAnnotationRows(ids: ids)
+
+        updateCacheAfterBatchDelete(ids: ids, annotations: deleted)
+
+        let ckRecordIds = deleted.compactMap(\.ckRecordId)
+        if !ckRecordIds.isEmpty {
+            CloudKitSyncManager.shared.delete(ckRecordIds: ckRecordIds, target: .annotation, trackPending: false)
+        }
+
+        emit(.batchDeleted(ids: ids, annotations: deleted))
     }
 
     @discardableResult
@@ -357,16 +381,23 @@ final class AnnotationStore: Sendable {
                     deleted: deletedAnnotations
                 )
 
-                for ann in deletedAnnotations {
-                    if let id = ann.id {
-                        emit(.deleted(id: id, annotation: ann))
-                    }
+                if deletedAnnotations.count == 1, let id = deletedAnnotations.first?.id {
+                    emit(.deleted(id: id, annotation: deletedAnnotations.first))
+                } else if deletedAnnotations.count > 1 {
+                    let deletedIds = deletedAnnotations.compactMap(\.id)
+                    emit(.batchDeleted(ids: deletedIds, annotations: deletedAnnotations))
                 }
-                for ann in addedAnnotations {
-                    emit(.added(ann))
-                }
-                for ann in updatedAnnotations {
+
+                if updatedAnnotations.count == 1, let ann = updatedAnnotations.first {
                     emit(.updated(ann))
+                } else if updatedAnnotations.count > 1 {
+                    emit(.batchUpdated(updatedAnnotations))
+                }
+
+                if addedAnnotations.count == 1, let ann = addedAnnotations.first {
+                    emit(.added(ann))
+                } else if addedAnnotations.count > 1 {
+                    emit(.batchAdded(addedAnnotations))
                 }
             } else if totalChanges >= 100 {
                 clearAllCaches()
@@ -447,6 +478,26 @@ final class AnnotationStore: Sendable {
                     copy.remove(at: idx)
                     state.cacheByContent[key] = copy
                 }
+            }
+        }
+    }
+
+    private func updateCacheAfterBatchDelete(ids: [Int64], annotations: [Annotation]) {
+        let idSet = Set(ids)
+        let affectedBookIds = Set(annotations.map(\.bkId))
+        let affectedContentKeys = Set(annotations.map { ContentKey(bkId: $0.bkId, contentId: $0.contentId) })
+
+        cache.withLock { state in
+            state.cachedAllTagNames = nil
+            for id in idSet {
+                state.cacheById.removeValue(forKey: id)
+                state.cacheTagsByAnnotationId.removeValue(forKey: id)
+            }
+            for bkId in affectedBookIds {
+                state.cacheByBook[bkId]?.removeAll { $0.id.map(idSet.contains) ?? false }
+            }
+            for key in affectedContentKeys {
+                state.cacheByContent[key]?.removeAll { $0.id.map(idSet.contains) ?? false }
             }
         }
     }

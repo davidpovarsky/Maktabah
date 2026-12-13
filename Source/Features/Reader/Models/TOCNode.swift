@@ -17,8 +17,6 @@ final class TOCNode: Identifiable, @unchecked Sendable {
     /// navigation should use this directly instead of the legacy integer ``id``.
     var backendLocator: TextLocator?
 
-    var endID: Int = .max
-
     init(from toc: TOC) {
         bab = toc.bab.convertToArabicDigits()
         level = toc.level

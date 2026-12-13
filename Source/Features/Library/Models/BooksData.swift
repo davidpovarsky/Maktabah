@@ -24,6 +24,7 @@ final class BooksData: Codable, Identifiable, @unchecked Sendable {
     var pdfCs: Int?
     var orderIndex: Int?
     var totalLines: Int?
+    var oNum: Int?
     var isMultiLanguage: Bool {
         pdfCs == 3
     }
@@ -58,7 +59,7 @@ final class BooksData: Codable, Identifiable, @unchecked Sendable {
     ) {
         self.id = id
         self.book = StringInterner.shared.intern(book)
-        normalizedBook = book.normalizeArabic(false)
+        normalizedBook = book.normalizeArabic()
         self.archive = archive
         self.muallif = muallif
         self.backendLocator = backendLocator

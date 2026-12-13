@@ -2,7 +2,7 @@
 
 ---
 
-## PART I: CODE & INFRASTRUCTURE REVIEW RULES
+## CODE & INFRASTRUCTURE REVIEW RULES
 
 ### Mandatory Execution Protocol
 Do NOT evaluate the git diff in isolation line-by-line. You MUST perform active code tracing using codebase search tools:
@@ -23,9 +23,10 @@ Do NOT evaluate the git diff in isolation line-by-line. You MUST perform active 
    - Trace state variables when early returns, flags, or short-circuits are introduced. Identify variables left stale and their downstream impact.
    - For changes in initialization or setup sequences, trace subsequent lifecycle methods to ensure earlier configured state is not accidentally wiped or overwritten.
 
-5. THREAD SAFETY & MAIN-THREAD BLOCKING
-   - Trace I/O operations, database queries (SQLite/FTS), and heavy computations (zstd/LZString decompression).
-   - Flag any synchronous execution of heavy tasks on the Main/UI thread.
+5. THREAD SAFETY, I/O & MAIN-THREAD BLOCKING (REALITY USE)
+   - Evaluate I/O, disk operations, and database queries based on real-world necessity (*reality use*), NOT a dogmatic "always async" rule:
+     * Synchronous operations (reads/writes/flushes) that are genuinely needed—such as small atomic state writes, deterministic local persistence, lifecycle saves, or preventing data races/loss—are completely valid and must NOT be flagged as warnings or blocking.
+     * Only flag synchronous execution on the Main thread when it performs heavy, unbounded tasks (e.g., large-scale FTS searches, heavy zstd/LZString bulk decompression, huge batch migrations) that genuinely freeze user interactions.
    - Flag UI updates (AppKit/UIKit/SwiftUI state mutations) executed off the Main thread without `@MainActor` or `DispatchQueue.main`.
 
 6. RESOURCE LEAK & TRANSACTION INTEGRITY
@@ -42,7 +43,7 @@ Do NOT evaluate the git diff in isolation line-by-line. You MUST perform active 
 
 ---
 
-## PART II: TECHNICAL DOCUMENTATION CONSISTENCY RULES
+## TECHNICAL DOCUMENTATION CONSISTENCY RULES
 *(Enforced whenever a diff touches `docs/**`, `mkdocs.yml`, or documentation markdown files)*
 
 1. STANDARISASI KONSTRUK SWIFT (Swift Constructs)
@@ -87,7 +88,7 @@ Do NOT evaluate the git diff in isolation line-by-line. You MUST perform active 
 ## SEVERITY CLASSIFICATION FOR FINDINGS
 
 - **`### [BLOCKING]`**:
-  * Code: Data corruption, memory leaks without cleanup, main-thread blocking I/O, insecure secrets/scripts.
+  * Code: Data corruption, memory leaks without cleanup, heavy unbounded main-thread blocking without necessity, insecure secrets/scripts.
   * Docs: Menerjemahkan konstruk Swift ("kelas", "struktur", "protokol"), mendistorsi istilah concurrency (`Task` -> "tugas", `thread` -> "utas"), heading komponen salah, diagram Mermaid rusak.
 - **`### [WARN]`**:
   * Code: Sub-optimal virtualization, stale lifecycle states, missing edge-case handling.

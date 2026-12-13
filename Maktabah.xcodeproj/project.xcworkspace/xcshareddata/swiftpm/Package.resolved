@@ -194,8 +194,8 @@
       "kind": "remoteSourceControl",
       "location": "https://github.com/sparkle-project/Sparkle",
       "state": {
-        "revision": "066e75a8b3e99962685d6a90cdd5293ebffd9261",
-        "version": "2.9.1"
+        "revision": "ab7d71291238df6e0492143b120c9b696a35f603",
+        "version": "2.10.1"
       }
     },
     {
@@ -428,8 +428,8 @@
       "kind": "remoteSourceControl",
       "location": "https://github.com/facebook/zstd.git",
       "state": {
-        "revision": "f8745da6ff1ad1e7bab384bd1f9d742439278e99",
-        "version": "1.5.7"
+        "revision": "916e8e70b33317d469a41ee837e47317807815c8",
+        "version": "1.6.0"
       }
     }
   ],

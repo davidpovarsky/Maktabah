@@ -28,6 +28,7 @@ class AnnotationOutlineDataSource: NSObject, NSOutlineViewDataSource {
     let viewModel = AnnotationViewModel()
     let calendar = Calendar.current
     var onSelectItem: ((Int) -> Void)?
+    var showDate: Bool = UserDefaults.standard.showAnnotationDate
 
     var groupingMode: AnnotationGroupingMode {
         viewModel.groupingMode
@@ -112,18 +113,31 @@ class AnnotationOutlineDataSource: NSObject, NSOutlineViewDataSource {
             return
         }
 
-        guard let annotationId = diff.annotationId else {
-            outlineView?.reloadData()
-            return
-        }
-
         switch diff.changeType {
         case .added:
-            handleAddedAnnotation(annotationId: annotationId, oldParentIndex: diff.oldParentIndex, newParentIndex: diff.newParentIndex)
+            if let bookDiff = diff.bookAdditionDiff, let outlineView {
+                applyBookModeAdditions(diff: bookDiff, in: outlineView)
+            } else if let annotationId = diff.annotationId {
+                handleAddedAnnotation(annotationId: annotationId, oldParentIndex: diff.oldParentIndex, newParentIndex: diff.newParentIndex)
+            } else {
+                outlineView?.reloadData()
+            }
         case .updated:
-            handleUpdatedAnnotation(annotationId: annotationId)
+            if !diff.updatedAnnotations.isEmpty {
+                handleUpdatedAnnotations(diff.updatedAnnotations)
+            } else if let annotationId = diff.annotationId {
+                handleUpdatedAnnotation(annotationId: annotationId)
+            } else {
+                outlineView?.reloadData()
+            }
         case .deleted:
-            handleDeletedAnnotation(annotationId: annotationId, oldParentIndex: diff.oldParentIndex, newParentIndex: diff.newParentIndex)
+            if let bookDiff = diff.bookDeletionDiff, let outlineView {
+                applyBookModeDeletions(diff: bookDiff, in: outlineView)
+            } else if let annotationId = diff.annotationId {
+                handleDeletedAnnotation(annotationId: annotationId, oldParentIndex: diff.oldParentIndex, newParentIndex: diff.newParentIndex)
+            } else {
+                outlineView?.reloadData()
+            }
         }
     }
 
@@ -158,8 +172,18 @@ class AnnotationOutlineDataSource: NSObject, NSOutlineViewDataSource {
             return
         }
 
-        let columns = IndexSet(integersIn: 0 ..< outlineView.numberOfColumns)
-        outlineView.reloadData(forRowIndexes: IndexSet(integer: row), columnIndexes: columns)
+        reloadDataForRowIndexes(IndexSet(integer: row))
+    }
+
+    private func handleUpdatedAnnotations(_ annotations: [Annotation]) {
+        var rowsToReload = IndexSet()
+        for ann in annotations {
+            if let id = ann.id, let row = rowIndex(forAnnotationId: id) {
+                rowsToReload.insert(row)
+            }
+        }
+        guard !rowsToReload.isEmpty else { return }
+        reloadDataForRowIndexes(rowsToReload)
     }
 
     private func handleTagModeUpdate(diff: TagUpdateDiff?) {
@@ -175,54 +199,223 @@ class AnnotationOutlineDataSource: NSObject, NSOutlineViewDataSource {
             return
         }
 
+        let rootCount = outlineView.numberOfChildren(ofItem: nil)
+        let hasInvalidRootRemoval = diff.removed.contains { entry in
+            entry.tagNodeBecomesEmpty && (entry.oldIndex < 0 || entry.oldIndex >= rootCount)
+        }
+        if hasInvalidRootRemoval {
+            outlineView.reloadData()
+            return
+        }
+
         outlineView.beginUpdates()
-        let columns = IndexSet(integersIn: 0 ..< outlineView.numberOfColumns)
 
         for annNode in diff.updated {
             let row = outlineView.row(forItem: annNode)
             if row != -1 {
-                outlineView.reloadData(forRowIndexes: IndexSet(integer: row), columnIndexes: columns)
+                reloadDataForRowIndexes(IndexSet(integer: row))
             }
         }
 
-        applyTagModeRemovals(entries: diff.removed, in: outlineView)
-        applyTagModeAdditions(entries: diff.added, in: outlineView)
+        let parentsToReloadFromRemovals = applyTagModeRemovals(entries: diff.removed, in: outlineView)
+        let (parentsToReloadFromAdditions, nodesToExpand) = applyTagModeAdditions(entries: diff.added, in: outlineView)
+
+        outlineView.endUpdates()
+
+        var seenReload = Set<ObjectIdentifier>()
+        for parent in parentsToReloadFromRemovals + parentsToReloadFromAdditions {
+            if seenReload.insert(ObjectIdentifier(parent)).inserted,
+               outlineView.row(forItem: parent) != -1
+            {
+                outlineView.reloadItem(parent, reloadChildren: false)
+            }
+        }
+
+        for node in nodesToExpand {
+            outlineView.expandItem(node, expandChildren: true)
+        }
+    }
+
+    private func reloadDataForRowIndexes(_ indexSet: IndexSet) {
+        guard let outlineView else { return }
+        let columns = IndexSet(integersIn: 0 ..< outlineView.numberOfColumns)
+        outlineView.reloadData(forRowIndexes: indexSet, columnIndexes: columns)
+        outlineView.noteHeightOfRows(withIndexesChanged: indexSet)
+    }
+
+    private func applyTagModeRemovals(
+        entries: [TagUpdateDiff.RemovedEntry],
+        in outlineView: NSOutlineView
+    ) -> [AnnotationNode] {
+        let emptiedTagNodeIDs = Set(
+            entries.filter(\.tagNodeBecomesEmpty).map { ObjectIdentifier($0.tagNode) }
+        )
+
+        var rootIndicesToRemove = IndexSet()
+        var childRemovalsByParent: [AnnotationNode: [Int]] = [:]
+
+        for entry in entries {
+            if entry.tagNodeBecomesEmpty {
+                if entry.oldIndex != -1 {
+                    rootIndicesToRemove.insert(entry.oldIndex)
+                }
+            } else if !emptiedTagNodeIDs.contains(ObjectIdentifier(entry.tagNode)) {
+                childRemovalsByParent[entry.tagNode, default: []].append(entry.oldIndex)
+            }
+        }
+
+        var collapsedParentsToReload: [AnnotationNode] = []
+
+        for (parent, indices) in childRemovalsByParent {
+            if outlineView.isItemExpanded(parent) {
+                removeItems(at: indices, inParent: parent, in: outlineView)
+            } else {
+                collapsedParentsToReload.append(parent)
+            }
+        }
+
+        if !rootIndicesToRemove.isEmpty {
+            outlineView.removeItems(at: rootIndicesToRemove, inParent: nil, withAnimation: .slideUp)
+        }
+
+        return collapsedParentsToReload
+    }
+
+    private func removeItems(
+        at indices: [Int],
+        inParent parent: AnnotationNode?,
+        in outlineView: NSOutlineView
+    ) {
+        let indexSet = IndexSet(indices.filter { $0 != -1 })
+        guard !indexSet.isEmpty else { return }
+        outlineView.removeItems(at: indexSet, inParent: parent, withAnimation: .slideUp)
+    }
+
+    private func applyRemovals(
+        _ removalsByParent: [AnnotationNode?: [Int]],
+        in outlineView: NSOutlineView
+    ) {
+        for (parent, indices) in removalsByParent {
+            if parent == nil || outlineView.isItemExpanded(parent) {
+                removeItems(at: indices, inParent: parent, in: outlineView)
+            } else {
+                outlineView.reloadItem(parent, reloadChildren: false)
+            }
+        }
+    }
+
+    private func applyTagModeAdditions(
+        entries: [TagUpdateDiff.AddedEntry],
+        in outlineView: NSOutlineView
+    ) -> (parentsToReload: [AnnotationNode], nodesToExpand: [AnnotationNode]) {
+        guard let root = treeBuilder.currentRootNode(), !entries.isEmpty else { return ([], []) }
+
+        var insertedNewTagNodes = Set<ObjectIdentifier>()
+        var childrenByTagNode: [AnnotationNode: [Int]] = [:]
+        var nodesToExpand: [AnnotationNode] = []
+        var rootIndicesToInsert = IndexSet()
+
+        for entry in entries {
+            let tagId = ObjectIdentifier(entry.tagNode)
+            if entry.tagNodeIsNew {
+                if insertedNewTagNodes.insert(tagId).inserted,
+                   let rootIdx = root.children.firstIndex(where: { $0 === entry.tagNode })
+                {
+                    rootIndicesToInsert.insert(rootIdx)
+                    if groupingMode == .timeline {
+                        nodesToExpand.append(entry.tagNode)
+                    }
+                }
+            } else if !insertedNewTagNodes.contains(tagId),
+                      let annIdx = entry.tagNode.children.firstIndex(where: { $0 === entry.annotationNode })
+            {
+                childrenByTagNode[entry.tagNode, default: []].append(annIdx)
+            }
+        }
+
+        if !rootIndicesToInsert.isEmpty {
+            outlineView.insertItems(at: rootIndicesToInsert, inParent: nil, withAnimation: .slideDown)
+        }
+
+        var collapsedParentsToReload: [AnnotationNode] = []
+        for (tagNode, indices) in childrenByTagNode {
+            if outlineView.isItemExpanded(tagNode) {
+                outlineView.insertItems(at: IndexSet(indices.sorted()), inParent: tagNode, withAnimation: .slideDown)
+            } else {
+                collapsedParentsToReload.append(tagNode)
+            }
+        }
+
+        return (collapsedParentsToReload, nodesToExpand)
+    }
+
+    private func applyBookModeAdditions(diff: BookAdditionDiff, in outlineView: NSOutlineView) {
+        guard !diff.isEmpty else { return }
+        if diff.requiresFullReload {
+            outlineView.reloadData()
+            return
+        }
+
+        outlineView.beginUpdates()
+
+        // 1. Insert new parents into root
+        let parentIndices = IndexSet(diff.addedParents.map(\.newRootIndex))
+        if !parentIndices.isEmpty {
+            outlineView.insertItems(at: parentIndices, inParent: nil, withAnimation: .slideDown)
+        }
+
+        // 2. Insert children into existing parents
+        var childrenByParent: [AnnotationNode: [Int]] = [:]
+        for childEntry in diff.addedChildren {
+            childrenByParent[childEntry.parentNode, default: []].append(childEntry.newChildIndex)
+        }
+
+        for (parent, indices) in childrenByParent {
+            if outlineView.isItemExpanded(parent) {
+                let sortedIndices = indices.sorted()
+                outlineView.insertItems(at: IndexSet(sortedIndices), inParent: parent, withAnimation: .slideDown)
+            } else {
+                outlineView.reloadItem(parent, reloadChildren: false)
+            }
+        }
+
         outlineView.endUpdates()
     }
 
-    private func applyTagModeRemovals(entries: [TagUpdateDiff.RemovedEntry], in outlineView: NSOutlineView) {
+    private func applyBookModeDeletions(diff: BookDeletionDiff, in outlineView: NSOutlineView) {
+        if diff.removedChildren.isEmpty, diff.removedParents.isEmpty, diff.movedParents.isEmpty {
+            return
+        }
+
+        let totalChanges = diff.removedChildren.count + diff.removedParents.count
+        if totalChanges > 100 {
+            outlineView.reloadData()
+            return
+        }
+
+        outlineView.beginUpdates()
+
+        let removedParentIdentifiers = Set(diff.removedParents.map { ObjectIdentifier($0.parentNode) })
+
+        // 1. Group removed children by parent (only for parents that aren't themselves removed)
         var removalsByParent: [AnnotationNode?: [Int]] = [:]
-        for entry in entries {
-            let parent = entry.tagNodeBecomesEmpty ? nil : entry.tagNode
-            removalsByParent[parent, default: []].append(entry.oldIndex)
+        for removed in diff.removedChildren where !removedParentIdentifiers.contains(ObjectIdentifier(removed.parentNode)) {
+            removalsByParent[removed.parentNode, default: []].append(removed.oldChildIndex)
+        }
+        applyRemovals(removalsByParent, in: outlineView)
+
+        // 2. Remove empty parents from root (sorted descending by oldRootIndex to keep indices valid)
+        let sortedParents = diff.removedParents.sorted { $0.oldRootIndex > $1.oldRootIndex }
+        for parentEntry in sortedParents where parentEntry.oldRootIndex >= 0 {
+            outlineView.removeItems(at: IndexSet(integer: parentEntry.oldRootIndex), inParent: nil, withAnimation: .slideUp)
         }
 
-        for (parent, indices) in removalsByParent {
-            let indexSet = IndexSet(indices.filter { $0 != -1 })
-            if !indexSet.isEmpty {
-                outlineView.removeItems(at: indexSet, inParent: parent, withAnimation: .slideUp)
-            }
+        // 3. Move parents whose position changed
+        for moved in diff.movedParents where moved.oldIndex != moved.newIndex {
+            outlineView.moveItem(at: moved.oldIndex, inParent: nil, to: moved.newIndex, inParent: nil)
         }
-    }
 
-    private func applyTagModeAdditions(entries: [TagUpdateDiff.AddedEntry], in outlineView: NSOutlineView) {
-        let root = treeBuilder.currentRootNode()
-        for entry in entries {
-            if entry.tagNodeIsNew {
-                if let rootIdx = root?.children.firstIndex(where: { $0 === entry.tagNode }) {
-                    outlineView.insertItems(at: IndexSet(integer: rootIdx), inParent: nil, withAnimation: .slideDown)
-                    if groupingMode == .timeline {
-                        outlineView.expandItem(entry.tagNode, expandChildren: true)
-                    }
-                }
-            } else if outlineView.isItemExpanded(entry.tagNode) {
-                if let annIdx = entry.tagNode.children.firstIndex(where: { $0 === entry.annotationNode }) {
-                    outlineView.insertItems(at: IndexSet(integer: annIdx), inParent: entry.tagNode, withAnimation: .slideDown)
-                }
-            } else {
-                outlineView.reloadItem(entry.tagNode, reloadChildren: false)
-            }
-        }
+        outlineView.endUpdates()
     }
 
     private func handleDeletedAnnotation(annotationId: Int64, oldParentIndex: Int?, newParentIndex: Int?) {
@@ -255,7 +448,16 @@ class AnnotationOutlineDataSource: NSObject, NSOutlineViewDataSource {
               !(treeBuilder.currentRootNode()?.children.contains { $0 === parentNode } ?? false)
         else { return }
 
-        let parentIndex = outlineView.childIndex(forItem: parentNode)
+        var parentIndex = outlineView.childIndex(forItem: parentNode)
+        if parentIndex == -1 {
+            let row = outlineView.row(forItem: parentNode)
+            if row != -1 {
+                parentIndex = (0 ..< row).reduce(0) { count, r in
+                    let it = outlineView.item(atRow: r)
+                    return outlineView.parent(forItem: it) == nil ? count + 1 : count
+                }
+            }
+        }
         if parentIndex != -1 {
             outlineView.removeItems(at: IndexSet(integer: parentIndex), inParent: nil, withAnimation: .slideUp)
         }

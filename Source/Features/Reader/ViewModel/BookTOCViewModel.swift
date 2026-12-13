@@ -235,7 +235,6 @@ class BookTOCViewModel {
                 // Heavy calculation in background detached task
                 let (ranges, cache) = await Task.detached {
                     let allNodes = Self.flattenNodes(tree)
-                    Self.computeEndIDs(for: allNodes)
                     let ranges = Self.buildRanges(from: allNodes)
                     let cache = Self.buildNodeIdCache(allNodes)
                     return (ranges, cache)
@@ -330,19 +329,10 @@ class BookTOCViewModel {
         return result
     }
 
-    nonisolated private static func computeEndIDs(for allNodes: [TOCNode]) {
-        for (i, node) in allNodes.enumerated() {
-            if let nextDiffNode = allNodes[(i + 1)...].first(where: { $0.id > node.id }) {
-                node.endID = nextDiffNode.id - 1
-            } else {
-                node.endID = Int.max
-            }
-        }
-    }
-
-    nonisolated private static func buildRanges(from nodes: [TOCNode]) -> [TOCRange] {
-        nodes.map { node in
-            TOCRange(start: node.id, end: node.endID, node: node)
+    private nonisolated static func buildRanges(from nodes: [TOCNode]) -> [TOCRange] {
+        nodes.enumerated().map { i, node in
+            let end = nodes[(i + 1)...].first(where: { $0.id > node.id }).map { $0.id - 1 } ?? .max
+            return TOCRange(start: node.id, end: end, node: node)
         }
     }
 
