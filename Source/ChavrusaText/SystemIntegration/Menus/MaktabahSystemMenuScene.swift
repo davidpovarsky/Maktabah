@@ -83,6 +83,7 @@ final class MaktabahSystemMenuContext {
     private(set) weak var manager: iOSNavigationManager?
     private(set) weak var session: MaktabahNativeSceneSession?
     private var actions: [UUID: Task<Void, Never>] = [:]
+    private var lastReaderOpenID: UUID?
 
     func update(view: UIView, manager: iOSNavigationManager, session: MaktabahNativeSceneSession?) {
         if self.view !== view || self.manager !== manager || self.session !== session {
@@ -106,6 +107,7 @@ final class MaktabahSystemMenuContext {
     private func retire() {
         actions.values.forEach { $0.cancel() }
         actions.removeAll()
+        lastReaderOpenID = nil
         lifetime = UUID()
     }
 
@@ -124,10 +126,18 @@ final class MaktabahSystemMenuContext {
 
     /// Tasks belong to this concrete mounted source and are cancelled when it
     /// detaches or the original routing session is replaced.
-    func perform(_ operation: @escaping @MainActor () async -> Void) {
+    func perform(readerOpen: Bool = false, _ operation: @escaping @MainActor () async -> Void) {
         let id = UUID()
+        // A tab can become visible before its route releases the scene. Wait
+        // for the previous reader action, without blocking other menu commands.
+        let previous = readerOpen ? lastReaderOpenID.flatMap { actions[$0] } : nil
+        if readerOpen { lastReaderOpenID = id }
         actions[id] = Task { @MainActor [weak self] in
-            defer { self?.actions.removeValue(forKey: id) }
+            defer {
+                self?.actions.removeValue(forKey: id)
+                if self?.lastReaderOpenID == id { self?.lastReaderOpenID = nil }
+            }
+            if let previous { await previous.value }
             guard !Task.isCancelled else { return }
             await operation()
         }
@@ -223,9 +233,10 @@ final class MaktabahSystemMenuSource {
             && session.isPresentationReady(for: id)
     }
 
-    func perform(_ operation: @escaping @MainActor (MaktabahSystemMenuSource) async -> Void) {
-        guard owner(requireFocus: true) != nil, let context else { return }
-        context.perform { [self] in
+    func perform(readerOpen: Bool = false,
+                 _ operation: @escaping @MainActor (MaktabahSystemMenuSource) async -> Void) {
+        guard !readerOpen || !Task.isCancelled, owner(requireFocus: true) != nil, let context else { return }
+        context.perform(readerOpen: readerOpen) { [self] in
             guard self.owner(requireFocus: true) != nil else { return }
             await operation(self)
         }

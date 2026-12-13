@@ -9,7 +9,7 @@ import ChavrusaUIRoutingHost
 enum MaktabahSystemMenuActions {
     static func open(_ work: LibraryWork, source: MaktabahSystemMenuSource) {
         guard work.locator.backend == source.backend else { return }
-        source.perform { source in
+        source.perform(readerOpen: true) { source in
             do {
                 let request = try ReaderRequest(source: source, openingReader: true)
                 try await ActionLiveBackendBridge.shared.withMenuReaderCatalog(request.invocation) {
@@ -33,7 +33,7 @@ enum MaktabahSystemMenuActions {
     static func open(_ locator: TextLocator, title: String, source: MaktabahSystemMenuSource, hasExplicitLocator: Bool = true,
                      isCurrent: @escaping @MainActor () -> Bool) {
         guard locator.backend == source.backend, isCurrent() else { return }
-        source.perform { source in
+        source.perform(readerOpen: true) { source in
             do {
                 let request = try ReaderRequest(source: source, openingReader: true, isCurrent: isCurrent)
                 try await ActionLiveBackendBridge.shared.withMenuReaderCatalog(request.invocation) {
