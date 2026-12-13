@@ -17,8 +17,17 @@ const report = {scope: 'Actual original Swift SDK and browser UI; isolated local
   driverSHA256: crypto.createHash('sha256').update(fs.readFileSync(new URL(import.meta.url))).digest('hex'),
   steps: [], screenshots: [], errors: [], status: 'RUNNING'};
 let browser, page, session, nativeSession, shared, current = 'setup';
-const clean = value => String(value).replace(/eyJ[A-Za-z0-9_.-]{30,}/g, '[redacted]')
-  .replace(/(Bearer\s+)[^\s"'<>]+/gi, '$1[redacted]').slice(0,2000);
+const privateValues = new Set();
+function rememberSecret(value) { if (typeof value === 'string' && value.length >= 8) privateValues.add(value); }
+function rememberSession(value) {
+  for (const key of ['sessionToken', 'inviteCode', 'token', 'mediaToken']) rememberSecret(value?.[key]);
+}
+const clean = value => {
+  let text = String(value);
+  for (const secret of [...privateValues].sort((a,b)=>b.length-a.length)) text = text.replaceAll(secret, '[redacted]');
+  return text.replace(/eyJ[A-Za-z0-9_.-]{30,}/g, '[redacted]')
+    .replace(/(Bearer\s+)[^\s"'<>]+/gi, '$1[redacted]').slice(0,2000);
+};
 function save() { fs.writeFileSync(path.join(directory, 'browser-result.json'), JSON.stringify(report, null, 2)); }
 function signal(name) { fs.writeFileSync(path.join(directory, name + '.json'), '{"ready":true}'); }
 async function phase(name, seconds = 35) {
@@ -73,7 +82,7 @@ try {
   page = await context.newPage(); page.on('pageerror', error=>report.errors.push(clean(error.message)));
   const ownerFile = path.join(directory,'owner-code.txt');
   execFileSync('python3',['server/broker.py','--db',path.join(directory,'state.sqlite3'),'issue-owner','--output',ownerFile],{cwd:root,stdio:['ignore','pipe','pipe']});
-  const code = fs.readFileSync(ownerFile,'utf8').trim(); fs.unlinkSync(ownerFile);
+  const code = fs.readFileSync(ownerFile,'utf8').trim(); rememberSecret(code); fs.unlinkSync(ownerFile);
   await page.goto(origin); await page.getByRole('button',{name:'English',exact:true}).click();
   await page.getByRole('button',{name:'Start a session',exact:true}).click();
   await page.getByTestId('invitation-code').fill(code); await page.locator('input[name=displayName]').fill('Browser acceptance');
@@ -81,7 +90,7 @@ try {
   await page.getByRole('button',{name:'Check devices and continue',exact:true}).click();
   const redeemed = page.waitForResponse(r=>new URL(r.url()).pathname==='/api/meetings/v2/redeem'&&r.request().method()==='POST');
   await page.getByRole('button',{name:'Enter session',exact:true}).click(); const redemption=await redeemed;
-  assert.equal(redemption.status(),200); session=await redemption.json();
+  assert.equal(redemption.status(),200); session=await redemption.json(); rememberSession(session);
   await expect(page.locator('.room-shell')).toBeVisible({timeout:20000});
   await expect(page.getByText('Connected',{exact:true})).toBeVisible({timeout:20000});
   assert.equal(await page.evaluate(()=>window.__mediaCalls),0);
@@ -96,12 +105,12 @@ try {
   await expect(page.locator('.source-text')).toContainText('import Foundation');
   const nativeRedemption=await fetch('http://127.0.0.1:4318/v2/redeem',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({code:session.inviteCode,role:'guest',displayName:'Native acceptance'})});
-  assert.equal(nativeRedemption.status,200); nativeSession=await nativeRedemption.json();
+  assert.equal(nativeRedemption.status,200); nativeSession=await nativeRedemption.json(); rememberSession(nativeSession);
   assert.equal(nativeSession.admission,'waiting'); assert.equal(nativeSession.token,null);
   await people(); await page.locator('.people-list article').filter({hasText:'Native acceptance'}).getByRole('button',{name:'Admit',exact:true}).click();
   await expect.poll(async()=>{try{return (await api(nativeSession,'state')).self?.admission;}catch{return 'waiting';}},{timeout:15000}).toBe('admitted');
   const mediaResponse=await fetch('http://127.0.0.1:4318/v2/media-token',{method:'POST',headers:{Authorization:'Bearer '+nativeSession.sessionToken,'Content-Type':'application/json'},body:'{}'});
-  assert.equal(mediaResponse.status,200); const media=await mediaResponse.json();
+  assert.equal(mediaResponse.status,200); const media=await mediaResponse.json(); rememberSession(media);
   fs.writeFileSync(path.join(directory,'native-config.json'),JSON.stringify({roomID:session.roomID,identity:nativeSession.identity,
     hostIdentity:session.identity,sessionToken:nativeSession.sessionToken,mediaToken:media.token,serverURL:media.serverURL,
     shareID:shared.id,anchor:shared.anchor,localSourcePath:sourcePath}),{mode:0o600});
@@ -158,11 +167,16 @@ try {
     const native=await phase('native-complete');assert.equal(native.studyRevoked,true);assert.equal(native.chatRevoked,true);assert.equal(native.roomDisconnected,true);
     assert.equal(await page.evaluate(()=>window.__mediaCalls),0);await capture('native-browser-clean-end');
   });
+  assert.equal(report.errors.length,0,'Browser page errors prevent acceptance');
   report.status='PASS';
 }catch(error){report.status='FAIL';report.failure={step:current,error:clean(error.message)};if(page)await capture('failure-browser').catch(()=>{});}
 finally{
   if(session&&report.status!=='PASS')await api(session,'end',{}).catch(()=>{});
-  await browser?.close().catch(()=>{});report.finishedAt=new Date().toISOString();save();
+  await browser?.close().catch(()=>{});
+  if(report.errors.length && report.status==='PASS') {
+    report.status='FAIL';report.failure={step:'browser runtime',error:'Browser page errors prevent acceptance'};
+  }
+  report.finishedAt=new Date().toISOString();save();
   console.log(JSON.stringify({status:report.status,stepCount:report.steps.length,report:'browser-result.json',failure:report.failure}));
 }
 process.exitCode=report.status==='PASS'?0:1;

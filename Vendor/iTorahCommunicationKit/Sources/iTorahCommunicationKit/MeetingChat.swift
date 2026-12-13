@@ -593,7 +593,7 @@ public final class MeetingChatController: ObservableObject {
             let typing = try await service.typing(roomID: roomID, active: nil)
             try ensure(id)
             guard typing.count <= 1000, typing.allSatisfy(ChatBounds.id) else { throw MeetingChatFailure.invalidResponse }
-            typingIdentities = recipientIdentity == nil ? typing.filter { $0 != identity } : []
+            typingIdentities = recipientIdentity == nil ? typing.filter { $0 != self.identity } : []
             lastRefresh = Date(); failure = nil
         }
         refreshTask = task

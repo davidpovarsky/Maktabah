@@ -50,12 +50,10 @@ def main():
     assert '1.13.11' in version
     assert (ROOT / 'apps/meetings/.next/BUILD_ID').exists(), 'Build the exact reviewed web source first'
     native_receipt_path = NATIVE / 'chat-source-receipt.json'
-    compiled_receipt_path = NATIVE / 'chat-test-result.json'
+    compiled_receipt = json.loads((NATIVE / 'chat-test-result.json').read_text())
     native_sources = json.loads(native_receipt_path.read_text())
-    compiled_receipt = json.loads(compiled_receipt_path.read_text())
     assert compiled_receipt['exitCode'] == 0 and compiled_receipt['sourceUnchanged']
-    compile_log = Path(compiled_receipt['log'])
-    assert hashlib.sha256(compile_log.read_bytes()).hexdigest() == compiled_receipt['logSHA256']
+    assert hashlib.sha256(Path(compiled_receipt['log']).read_bytes()).hexdigest() == compiled_receipt['logSHA256']
     sdk_source = ROOT.parent / 'Vendor/iTorahCommunicationKit'
     for source in native_sources:
         for base in [NATIVE, sdk_source]:
@@ -64,6 +62,20 @@ def main():
         'Sources/iTorahCommunicationKit/MeetingChatPanel.swift',
         'Tests/iTorahCommunicationKitTests/NativeWebInteropTests.swift'}
     assert required_native.issubset({item['name'] for item in native_sources})
+    compiled_swift_files = {item['name'] for item in native_sources if item['name'].endswith('.swift')}
+    actual_swift_files = {str(item.relative_to(NATIVE)) for folder in ['Sources', 'Tests'] for item in (NATIVE / folder).rglob('*.swift')}
+    assert compiled_swift_files - {'Package.swift'} == actual_swift_files
+    web_receipt = json.loads((WORK / 'native-web/web-build-result.json').read_text())
+    assert web_receipt['exitCode'] == 0 and web_receipt['sourceUnchanged']
+    assert web_receipt['buildID'] == (ROOT / 'apps/meetings/.next/BUILD_ID').read_text().strip()
+    web_sources = json.loads((Path(web_receipt['log']).parent / 'source-receipt.json').read_text())
+    web_inputs = {name:digest for name,digest in web_sources.items()
+        if name.startswith(('Meetings/apps/', 'Meetings/packages/'))
+        or (len(Path(name).parts) == 2 and Path(name).suffix in {'.json', '.yaml', '.yml', '.mjs'})}
+    assert len(web_inputs) > 20
+    for name, digest in web_inputs.items():
+        assert hashlib.sha256((ROOT.parent / name).read_bytes()).hexdigest() == digest, 'Web input differs from the built receipt'
+    subprocess.run([NODE, 'scripts/verify-upstream.mjs'], cwd=ROOT, check=True, capture_output=True)
     for port in [4317, 4318, 18497, 18498]:
         port_free(port)
     port_free(18499, socket.SOCK_DGRAM)
@@ -90,6 +102,7 @@ def main():
         'nativeCompileCommit':compiled_receipt['commit'],
         'nativeSourceReceiptSHA256':hashlib.sha256(native_receipt_path.read_bytes()).hexdigest(),
         'nativeCompileLogSHA256':compiled_receipt['logSHA256'],
+        'webCompileCommit':web_receipt['commit'], 'verifiedWebInputCount':len(web_inputs),
         'webBuildID':(ROOT / 'apps/meetings/.next/BUILD_ID').read_text().strip(),
         'candidateCommit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=ROOT,text=True).strip(),
         'status':'RUNNING', 'resourceSamples':[], 'cleanup':{}, 'runDirectory':run.name}
@@ -148,6 +161,7 @@ def main():
         assert not re.search(r'\b1 test skipped\b|\b1 test,.*1 test skipped', native_text)
         browser_result = json.loads((run/'browser-result.json').read_text())
         assert browser_result['status'] == 'PASS' and len(browser_result['steps']) == 7
+        assert browser_result['errors'] == [] and all(step['status'] == 'PASS' for step in browser_result['steps'])
         assert (run/'native-complete.json').exists()
         report['status'] = 'PASS'
     except Exception as error:
@@ -167,10 +181,18 @@ def main():
         report['finishedAtUnix'] = time.time()
         if not report['cleanup']['allOwnedProcessesExited'] or not all(released.values()): report['status'] = 'FAIL'
         (run/'runner-result.json').write_text(json.dumps(report,indent=2))
+        known_private_values = []
+        config_file = run / 'native-config.json'
+        if config_file.exists():
+            config = json.loads(config_file.read_text())
+            known_private_values = [config[key] for key in ['sessionToken', 'mediaToken'] if isinstance(config.get(key), str)]
         for name in ['native','browser']:
             source = run/(name+'.private.log')
             if source.exists():
-                text = re.sub(r'eyJ[A-Za-z0-9_.-]{30,}', '[redacted token]', source.read_text(errors='replace'))
+                text = source.read_text(errors='replace')
+                for private_value in sorted(known_private_values, key=len, reverse=True):
+                    text = text.replace(private_value, '[redacted token]')
+                text = re.sub(r'eyJ[A-Za-z0-9_.-]{30,}', '[redacted token]', text)
                 text = re.sub(r'(Bearer\s+)[^\s"\'<>]+', r'\1[redacted]', text, flags=re.I)
                 (run/(name+'.log')).write_text(text)
         signal.signal(signal.SIGTERM, previous_term)
