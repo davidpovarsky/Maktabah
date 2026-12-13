@@ -1,0 +1,87 @@
+[
+  {
+    "path": "Meetings/tests/native/evidence/native-chat-20261213/focused-14/result.json",
+    "bytes": 1280,
+    "sha256": "fedf4cbf952156c5df626835cf394d3ff13c4f55516dd5bfc888210e7da2f7f4"
+  },
+  {
+    "path": "Meetings/tests/native/evidence/native-chat-20261213/focused-14/source-receipt.json",
+    "bytes": 4675,
+    "sha256": "dccdeb12afb9ecdcb6aa4b1e4e4de1d6dda8b4e60efc8783b0b54e5949498b2e"
+  },
+  {
+    "path": "Meetings/tests/native/evidence/native-chat-20261213/focused-14/swift-test.log",
+    "bytes": 4792,
+    "sha256": "fb2e85f8ea336917def742dbf8a1a8605b0261012b2c5ea4c97e955fd89785c6"
+  },
+  {
+    "path": "Meetings/tests/native-web/evidence/20261213-native-browser/README.md",
+    "bytes": 2302,
+    "sha256": "7aee68d502cb21e67fda4010c7a1cdcea916c1d87d042ad861eed740e47e7982"
+  },
+  {
+    "path": "Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/browser-result.json",
+    "bytes": 2143,
+    "sha256": "78ebb27e8b794b449baede682bac72013c5ccd8473dbf0db65b3885c27257104"
+  },
+  {
+    "path": "Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/browser.log",
+    "bytes": 63,
+    "sha256": "a8fec81a7608640657c4c22b83efdc7314cd3f4167afeb47161fe5472cee913a"
+  },
+  {
+    "path": "Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/native-browser-clean-end.png",
+    "bytes": 40128,
+    "sha256": "49122be161f5076d968548845a7114fce136d1056737c6e586f4979984efcb7c"
+  },
+  {
+    "path": "Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/native-browser-rich-chat.png",
+    "bytes": 167425,
+    "sha256": "d1fa6f7e6f22a1673cfb29ebaf31ecbf5c202f095627c20ce06d8fa90de013e4"
+  },
+  {
+    "path": "Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/native-complete.json",
+    "bytes": 316,
+    "sha256": "22f3527e89782120d8b176aaf2ddc228abdfd53f67bf2f5458cb5ba6738cc0d7"
+  },
+  {
+    "path": "Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/native-presenter-and-shared-source.png",
+    "bytes": 151010,
+    "sha256": "37246905006d97ebe8dd4eca571390a140efcee1268e4f12d570dafaf122be1c"
+  },
+  {
+    "path": "Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/native-ready.json",
+    "bytes": 215,
+    "sha256": "734e8acadb5e8a8590900cf162e6cecc5235db2f40129c77bc9db62b2c8a9a2c"
+  },
+  {
+    "path": "Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/native-share-revoked.json",
+    "bytes": 113,
+    "sha256": "67409e389e8795dfa67ef04b4776d64f120c73ba80ad14df9b9a593835b338f3"
+  },
+  {
+    "path": "Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/native.log",
+    "bytes": 923,
+    "sha256": "669c26bc035b9967299b78a6936a2a06ba0a26965f2fdc5c2ed853209268afa2"
+  },
+  {
+    "path": "Meetings/tests/native-web/evidence/20261213-native-browser/accepted-1797125530479/runner-result.json",
+    "bytes": 4197,
+    "sha256": "dc718c909a4489b162ca0c09a554a4d6415f32a673589cc5e0abc70b03bc77c0"
+  },
+  {
+    "path": "Meetings/tests/native-web/evidence/20261213-native-browser/cleanup-postcheck.json",
+    "bytes": 243,
+    "sha256": "9c0fd92f5655e7aae4ea270dc33512c40b46681ea874a6efeb0657e841ff2b76"
+  },
+  {
+    "path": "Meetings/tests/native-web/evidence/20261213-native-browser/first-fixture-rejection-1797125175276/broker-redacted.log",
+    "bytes": 1023,
+    "sha256": "b99cef4215354702c41bf0537243218622c279b69e14e129bffdd2ca8d1777bd"
+  },
+  {
+    "path": "Meetings/tests/native-web/evidence/20261213-native-browser/first-fixture-rejection-1797125175276/runner-result.json",
+    "bytes": 1195,
+    "sha256": "65511e41a6439324966c82aa024fd414aca3c6fe9d75ea13e8f98d57d7ee2922"
+  }
+]

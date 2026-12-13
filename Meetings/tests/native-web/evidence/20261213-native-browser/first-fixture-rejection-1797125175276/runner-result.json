@@ -1,0 +1,32 @@
+{
+  "scope": "Finite localhost Swift SDK and actual browser application",
+  "startedAtUnix": 1797125175.278461,
+  "physicalDevice": false,
+  "fullOtzariaApp": false,
+  "publicInternet": false,
+  "productionChanged": false,
+  "serverVersion": "livekit-server version 1.13.11",
+  "serverSHA256": "e206308e6b2743e176fb1709c87aaad719684cfcaab5e698f1a20f15c3b1a9d4",
+  "nativeCompileCommit": "6c7dcddb6822288a2ca8653f8197e7f90130fbd9",
+  "nativeSourceReceiptSHA256": "dccdeb12afb9ecdcb6aa4b1e4e4de1d6dda8b4e60efc8783b0b54e5949498b2e",
+  "nativeCompileLogSHA256": "fb2e85f8ea336917def742dbf8a1a8605b0261012b2c5ea4c97e955fd89785c6",
+  "webCompileCommit": "c5ee7c53658e80267d7abd64dbb31a0faa131686",
+  "verifiedWebInputCount": 29,
+  "webBuildID": "w7DvnGWtoDp0cUCwnd5kQ",
+  "candidateCommit": "6c7dcddb6822288a2ca8653f8197e7f90130fbd9",
+  "status": "FAIL",
+  "resourceSamples": [],
+  "cleanup": {
+    "allOwnedProcessesExited": true,
+    "portsReleased": {
+      "4317": true,
+      "4318": true,
+      "18497": true,
+      "18498": true,
+      "18499": true
+    }
+  },
+  "runDirectory": "1797125175276",
+  "failure": "Owned test service exited before readiness",
+  "finishedAtUnix": 1797125176.621669
+}

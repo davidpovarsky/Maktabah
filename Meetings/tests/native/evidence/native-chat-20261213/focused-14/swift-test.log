@@ -1,0 +1,52 @@
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[1 / 1]
+[1 / 8] LiveKitNanopb
+[1 / 29] LiveKitNanopb
+[1 / 17] LiveKit
+[2 / 15] iTorahCommunicationKit
+[4 / 17] iTorahCommunicationKit
+[7 / 20] iTorahCommunicationKit
+[9 / 20] iTorahCommunicationKit
+[11 / 12] iTorahCommunicationKit-product
+[11 / 12] iTorahCommunicationKitTests-product
+[13 / 15] iTorahCommunicationKitTests-product
+Build complete! (6,61 secs)
+Test Suite 'Selected tests' started at 2026-12-13 02:23:15.794.
+Test Suite 'iTorahCommunicationKitTests.xctest' started at 2026-12-13 02:23:15.795.
+Test Suite 'MeetingChatTests' started at 2026-12-13 02:23:15.795.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testCanonicalOriginCannotBeReplacedAndMediaJWTIsNotAnAPISession]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testCanonicalOriginCannotBeReplacedAndMediaJWTIsNotAnAPISession]' passed (0.009 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testContentFreeHintRequiresExactRoomShapeAndByteLimit]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testContentFreeHintRequiresExactRoomShapeAndByteLimit]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testDraftPersistenceIsScopedAndClearedWithoutTouchingAnotherRoom]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testDraftPersistenceIsScopedAndClearedWithoutTouchingAnotherRoom]' passed (0.007 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testForeignPrivateResponseFailsClosed]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testForeignPrivateResponseFailsClosed]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testHistoryPagesDoNotAdvanceDeltaCursorAndOldEditsDeleteInPlace]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testHistoryPagesDoNotAdvanceDeltaCursorAndOldEditsDeleteInPlace]' passed (0.003 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testHTTP410IsTerminalButMessagePermissionRefusalIsNot]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testHTTP410IsTerminalButMessagePermissionRefusalIsNot]' passed (0.003 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testLateResponseAfterRevokeCannotResurrectMessages]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testLateResponseAfterRevokeCannotResurrectMessages]' passed (0.019 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testLostSendResponseRetriesSameIDAndPayloadWithoutDuplicating]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testLostSendResponseRetriesSameIDAndPayloadWithoutDuplicating]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testOlderPageCannotRacePastAMutationAndLoseIt]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testOlderPageCannotRacePastAMutationAndLoseIt]' passed (0.082 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testOutgoingWireAndEditRevisionMatchCanonicalAPI]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testOutgoingWireAndEditRevisionMatchCanonicalAPI]' passed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testOversizedHTTPBodyIsRejectedBeforeDecode]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testOversizedHTTPBodyIsRejectedBeforeDecode]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testPermissionFailurePreservesAuthorizedHistoryAndDraft]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testPermissionFailurePreservesAuthorizedHistoryAndDraft]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testPrivateAudienceAndReplyNeverLeakIntoGroup]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testPrivateAudienceAndReplyNeverLeakIntoGroup]' passed (0.000 seconds).
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testRevocationClearsAllRoomDraftsPendingAndVisiblePrivateState]' started.
+Test Case '-[iTorahCommunicationKitTests.MeetingChatTests testRevocationClearsAllRoomDraftsPendingAndVisiblePrivateState]' passed (0.000 seconds).
+Test Suite 'MeetingChatTests' passed at 2026-12-13 02:23:15.926.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.130 (0.131) seconds
+Test Suite 'iTorahCommunicationKitTests.xctest' passed at 2026-12-13 02:23:15.926.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.130 (0.131) seconds
+Test Suite 'Selected tests' passed at 2026-12-13 02:23:15.926.
+	 Executed 14 tests, with 0 failures (0 unexpected) in 0.130 (0.132) seconds
