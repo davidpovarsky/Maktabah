@@ -32,7 +32,7 @@ env:
   SCHEME: Maktabah-iOS
   PRODUCT_NAME: Maktabah
   CARGO_TERM_COLOR: always
-  HANLIN_SDK_SHA: c19a83151f2773fef376580184e78410afe1eaca
+  HANLIN_SDK_SHA: bdc17019e18225d69256884455bfba97a048ef2d
 
 jobs:
   otzaria-framework:

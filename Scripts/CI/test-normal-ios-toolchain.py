@@ -223,7 +223,7 @@ class WorkflowContract(unittest.TestCase):
         old_pin = "HANLIN_SDK_SHA: e00498e33f106cc43be0476ffa2e09329c8ca300"
         self.assertEqual(reviewed.count(old_pin), 1)
         self.assertEqual(WORKFLOW_TEXT, reviewed.replace(old_pin,
-                         "HANLIN_SDK_SHA: c19a83151f2773fef376580184e78410afe1eaca"))
+                         "HANLIN_SDK_SHA: bdc17019e18225d69256884455bfba97a048ef2d"))
 
     def test_each_job_selects_actual_installed_pair(self):
         for name in self.apple:
@@ -252,7 +252,7 @@ class WorkflowContract(unittest.TestCase):
 
     def test_only_the_reviewed_sdk_pin_changed_outside_jobs(self):
         previous = "e00498e33f106cc43be0476ffa2e09329c8ca300"
-        candidate = "c19a83151f2773fef376580184e78410afe1eaca"
+        candidate = "bdc17019e18225d69256884455bfba97a048ef2d"
         self.assertEqual(self.before["env"]["HANLIN_SDK_SHA"], previous)
         expected = {k: v for k, v in self.before.items() if k != "jobs"}
         expected["env"] = dict(expected["env"], HANLIN_SDK_SHA=candidate)

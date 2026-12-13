@@ -9,6 +9,7 @@ from pathlib import Path
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 
@@ -32,6 +33,24 @@ def canonical(value):
 def require(value, message):
     if not value:
         raise ValueError(message)
+
+
+def source_blobs(checkout, pin, paths):
+    """Verify every selected tracked input before native resource installation."""
+    rows = git(checkout, "ls-tree", "-r", "-z", pin, "--", *paths).split(b"\0")
+    require(rows[-1] == b"" and len(rows) > 1, "empty SDK source inventory")
+    for row in rows[:-1]:
+        metadata, name = row.split(b"\t", 1)
+        mode, kind, expected = metadata.split()
+        path = checkout / os.fsdecode(name)
+        require(kind == b"blob" and path.is_symlink() == (mode == b"120000"),
+                "source file kind differs: " + str(path))
+        content = os.fsencode(os.readlink(path)) if path.is_symlink() else path.read_bytes()
+        header = f"blob {len(content)}\0".encode()
+        require(hashlib.sha1(header + content).hexdigest().encode() == expected,
+                "source blob differs: " + str(path))
+    require(not git(checkout, "status", "--porcelain", "--", *paths), "unexpected SDK source edits")
+    return len(rows) - 1
 
 
 def verify(root, checkout):
@@ -59,13 +78,17 @@ def verify(root, checkout):
     for path, expected in data["inputs"].items():
         require(lock["originalInputs"][path] == expected, "generator input differs: " + path)
     require(all((checkout / name).exists() for name in profile["sourcePaths"]), "incomplete source checkout")
+    # The native installer can replace managed resources. Its --check owns those
+    # paths after installation, while a source-only profile must still be pristine.
+    checked = source_blobs(checkout, pin, profile["sourcePaths"]) if profile["state"] == "profile-ready" else None
     catalog = json.loads((checkout / "docs/native-artifacts.json").read_bytes())
     mismatches = {}
     for path, expected in catalog["inputSHA256"].items():
         actual = digest(git(checkout, "show", pin + ":" + path))
         if actual != expected:
             mismatches[path] = {"required": expected, "actual": actual}
-    return dict(revision=pin, sourceGraph="verified", productCount=len(profile["products"]),
+    return dict(revision=pin, sourceGraph="verified", sourceBlobsVerified=checked,
+                productCount=len(profile["products"]),
                 targetCount=data["targets"], moduleCount=len(profile["targetOwners"]),
                 applicationSourceCount=data["applicationSourceCount"], manifestInputs=len(data["inputs"]),
                 binaryTargets=len(profile["binaryTargets"]), localPackages=len(profile["filesystemPackages"]),
