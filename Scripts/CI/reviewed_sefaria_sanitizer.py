@@ -22,7 +22,13 @@ RESOURCE_SHA256 = "1393391e8ede32ba0c2aabcbd2a39625636b2f3c69950624a64e4111f4e14
 BASE = "5cf3521ad13dfd80679193f0d0174aa783a06dc2"
 COMPONENT = "2a5e9705428e2e1da9a9af7059a697d57e56155e"
 BASE_TREE = "a77571dbbdb24b9fb2ca0856e0e8f1e3f0325888"
-TREE = "07c5575a782572fb037ff4e9353a134068c14802"
+SANITIZER_TREE = "07c5575a782572fb037ff4e9353a134068c14802"
+TREE = "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
+GESTURE_BASE = "e71eaaed92466d0f6fad86285740611a1831d91b"
+GESTURE_COMPONENT = "b65571d321cc4fd7b73c74451d95a4f4635c285b"
+GESTURE_TRANSFORMER = "Vendor/SefariaMobile/Integration/Transformers/embedded-transformer.js"
+GESTURE_REVIEW = "Scripts/CI/reviewed-sefaria-gesture-root.inputs.json"
+GESTURE_REVIEW_SHA256 = "40ca3e5ed6faecefc4cac2bb3e7b53d9df2099d5a1bcbf760480d88d96d14487"
 BEFORE = "cb649ccd31a1a61a1ee30cb82dafaad3e42aa96f"
 AFTER = "1e7db4c9ce517c89fbae294c4ce299b9822f2bdc"
 GITLINK = "Vendor/SefariaMobile/Upstream"
@@ -111,7 +117,7 @@ def load_review(root, gate):
     require(review["schema"] == "otzaria.reviewed-sefaria-sanitizer-source/1"
             and review["scope"] == "EXACT_ORIGINAL_SANITIZER_SOURCE_AND_IDENTITY_PINS_ONLY"
             and review["base_source"] == BASE and review["source"] == COMPONENT
-            and review["base_vendor_tree"] == BASE_TREE and review["vendor_tree"] == TREE
+            and review["base_vendor_tree"] == BASE_TREE and review["vendor_tree"] == SANITIZER_TREE
             and review["historical_review"] == original["REFERENCE"]
             and review["historical_guard"] == {
                 "path": ORIGINAL_MODULE, "sha256": ORIGINAL_MODULE_SHA256}
@@ -128,17 +134,50 @@ def load_review(root, gate):
     return review
 
 
+def gesture_transition_active(root, source, gate):
+    return gate["source_is_ancestor"](root, GESTURE_COMPONENT, source)
+
+
+def gesture_review(root, source, head, gate):
+    require, text = gate["require"], gate["text"]
+    raw = gate["committed_bytes"](root, GESTURE_REVIEW)
+    require(gate["sha"](raw) == GESTURE_REVIEW_SHA256
+            and all(gate["git"](root, "show", revision + ":" + GESTURE_REVIEW) == raw
+                    for revision in (source, head)), "Exact gesture root review changed")
+    review = gate["strict_json"](raw)
+    require(review["schema"] == "otzaria.sefaria-gesture-root-transition/1"
+            and review["base"] == GESTURE_BASE and review["component"] == GESTURE_COMPONENT
+            and review["before_vendor_tree"] == SANITIZER_TREE and review["after_vendor_tree"] == TREE
+            and review["path"] == GESTURE_TRANSFORMER and review["upstream_gitlink"] == AFTER,
+            "Unexpected original Sefaria gesture root review")
+    require(text(root, "rev-parse", GESTURE_COMPONENT + "^") == GESTURE_BASE
+            and text(root, "rev-parse", GESTURE_BASE + ":Vendor") == SANITIZER_TREE
+            and text(root, "rev-parse", GESTURE_COMPONENT + ":Vendor") == TREE
+            and text(root, "diff", "--name-only", GESTURE_BASE, GESTURE_COMPONENT).splitlines()
+                == [GESTURE_TRANSFORMER],
+            "Gesture root component changed another source")
+    require(gate["source_object"](root, GESTURE_BASE, GESTURE_TRANSFORMER) == review["before"]
+            and all(gate["source_object"](root, revision, GESTURE_TRANSFORMER) == review["after"]
+                    for revision in (GESTURE_COMPONENT, source, head))
+            and gate["vendor_patch"](root, GESTURE_BASE, GESTURE_COMPONENT, GESTURE_TRANSFORMER)
+                == review["patch"], "Exact gesture root source or patch changed")
+    return review
+
+
 def verify_current_vendor(root, source, head, gate):
     require, text = gate["require"], gate["text"]
     review = load_review(root, gate)
+    gestures = gesture_transition_active(root, source, gate)
+    current_tree = TREE if gestures else SANITIZER_TREE
     require(head == text(root, "rev-parse", "HEAD")
             and gate["source_is_ancestor"](root, BASE, COMPONENT)
             and gate["source_is_ancestor"](root, COMPONENT, source)
             and gate["source_is_ancestor"](root, source, head)
             and text(root, "rev-parse", COMPONENT + "^") == BASE
             and text(root, "rev-parse", BASE + ":Vendor") == BASE_TREE
-            and all(text(root, "rev-parse", rev + ":Vendor") == TREE
-                    for rev in (COMPONENT, source, head)),
+            and text(root, "rev-parse", COMPONENT + ":Vendor") == SANITIZER_TREE
+            and all(text(root, "rev-parse", rev + ":Vendor") == current_tree
+                    for rev in (source, head)),
             "The exact sanitizer source ancestry or whole Vendor tree differs")
     for name in (MODULE_PATH, REVIEW_PATH, RESOURCE_PATH, ORIGINAL_MODULE):
         committed = gate["committed_bytes"](root, name)
@@ -146,9 +185,16 @@ def verify_current_vendor(root, source, head, gate):
                     for rev in (source, head)),
                 "The sanitizer helper or review is not bound to the actual source: " + name)
     before = gate["vendor_entries"](root, BASE)
-    after = gate["vendor_entries"](root, source)
+    observed = gate["vendor_entries"](root, source)
     current = gate["vendor_entries"](root, head)
-    require(after == current, "Current sanitizer Vendor source changed after binding")
+    require(observed == current, "Current sanitizer Vendor source changed after binding")
+    after = observed
+    if gestures:
+        gesture_review(root, source, head, gate)
+        original_vendor = gate["vendor_entries"](root, COMPONENT)
+        after = dict(observed)
+        after[GESTURE_TRANSFORMER] = original_vendor[GESTURE_TRANSFORMER]
+        require(after == original_vendor, "Gesture root change exceeds its single-file Vendor inverse")
     changed = sorted(p for p in before.keys() | after.keys() if before.get(p) != after.get(p))
     require(changed == VENDOR_PATHS, "Vendor source changed outside the five admitted Sefaria leaves")
     inverse = dict(after)
@@ -180,7 +226,7 @@ def verify_current_vendor(root, source, head, gate):
                         for rev in (source, head))
                 and gate["committed_bytes"](root, name) == accepted,
                 "A current identity pin changed beyond the single reviewed replacement: " + name)
-    return review, after
+    return review, observed
 
 
 @contextmanager
@@ -241,21 +287,38 @@ def verify_source_objects(root, source, historical_review, gate, composed, previ
                         and actual["entries"] == gate["vendor_entries"](root, BASE),
                         "The unchanged original native15 source replay did not close")
     scopes = dict(actual["producer_scopes"])
-    scopes["sefaria"] = gate["verify_vendor_scope"](root, source, review["producer_scope"])
+    sefaria = review["producer_scope"]
+    tree = gate["text"](root, "rev-parse", source + ":Vendor")
+    if tree == TREE:
+        gesture = gesture_review(root, source, head, gate)
+        sefaria = copy.deepcopy(sefaria)
+        sefaria["accepted_tree"] = gate["text"](root, "rev-parse", GESTURE_COMPONENT + ":" + sefaria["root"])
+        transformer = next(row for row in sefaria["changes"] if row["path"] == GESTURE_TRANSFORMER)
+        transformer["after"] = gesture["after"]
+        transformer["patch"] = gate["vendor_patch"](
+            root, sefaria["producer"], GESTURE_COMPONENT, GESTURE_TRANSFORMER)
+        gate["require"](gate["canonical"](sefaria) == gesture["producer_scope_sha256"],
+                        "Original Sefaria producer scope changed beyond the reviewed gesture root")
+    scopes["sefaria"] = gate["verify_vendor_scope"](root, source, sefaria)
     # The old native-test adaptation and all original non-Sefaria scopes are
     # preserved by the complete five-leaf inverse, not newly qualified here.
     return dict(actual, observed_head=head, entries=after, producer_scopes=scopes,
-                vendor_tree=TREE)
+                vendor_tree=tree)
 
 
-def transition_record():
-    return {"scope": "EXACT_ORIGINAL_SANITIZER_SOURCE_AND_IDENTITY_PINS_ONLY",
+def transition_record(tree=SANITIZER_TREE):
+    if tree not in (SANITIZER_TREE, TREE):
+        raise ValueError("Unexpected Sefaria transition tree")
+    result = {"scope": "EXACT_ORIGINAL_SANITIZER_SOURCE_AND_IDENTITY_PINS_ONLY",
             "review": dict(REFERENCE), "base_source": BASE, "component": COMPONENT,
             "before": BEFORE, "after": AFTER, "before_vendor_tree": BASE_TREE,
-            "after_vendor_tree": TREE,
+            "after_vendor_tree": tree,
             "resource_proof": {"path": RESOURCE_PATH, "sha256": RESOURCE_SHA256},
             "native_acceptance": False, "new_app_build_required": True,
             "new_metro_bundle_required": True}
+    if tree == TREE:
+        result["gesture_root_review"] = {"path": GESTURE_REVIEW, "sha256": GESTURE_REVIEW_SHA256}
+    return result
 
 
 def resource_observation(root, gate):
@@ -290,7 +353,8 @@ def sefaria_build_transition(root, source, historical_review, gate):
         prior = original["sefaria_build_transition"](snapshot, BASE, historical_review, gate)
     resources = resource_observation(root, gate)
     gate["require"](prior["resources"] == resources, "The sanitizer changed an original resource contract")
-    return dict(prior, after=AFTER, sanitizer_source_transition=transition_record(),
+    tree = gate["text"](root, "rev-parse", source + ":Vendor")
+    return dict(prior, after=AFTER, sanitizer_source_transition=transition_record(tree),
                 original_sefaria_build_transition=prior)
 
 
@@ -299,19 +363,23 @@ def observation_vendor_tree(observation, gate):
     root = Path(__file__).resolve().parents[2]
     expected_native_test = original_module(root, gate)["native_test_review"]()
     # No arbitrary caller-supplied tree, source, pin or acceptance assertion is admitted.
-    gate["require"](observation.get("vendor_tree") == TREE
+    tree = observation.get("vendor_tree")
+    gate["require"](tree in (SANITIZER_TREE, TREE)
                     and observation.get("native_test_api_transition") == expected_native_test
                     and transition.get("after") == AFTER
-                    and transition.get("sanitizer_source_transition") == transition_record(),
+                    and transition.get("sanitizer_source_transition") == transition_record(tree),
                     "The exact sanitizer transition is absent from the current consumer plan")
-    return TREE
+    return tree
 
 
 def verify_build_transition(before, after, transition, gate):
     require = gate["require"]
+    observed = transition.get("sanitizer_source_transition", {})
+    tree = observed.get("after_vendor_tree")
     require(set(transition) == {"field", "before", "after", "review", "resource_proof", "resources",
                                "sanitizer_source_transition", "original_sefaria_build_transition"}
-            and transition["sanitizer_source_transition"] == transition_record()
+            and tree in (SANITIZER_TREE, TREE)
+            and observed == transition_record(tree)
             and transition["after"] == after.get("sefaria_gitlink") == AFTER,
             "The build inputs do not carry the exact sanitizer source transition")
     prior = transition["original_sefaria_build_transition"]
@@ -423,4 +491,6 @@ def profile_input_paths(root, source, gate):
                 'docs/hq-integration/20261213-release-original-provider-derivation/STAGE-03-STDOUT.json',
             ] if gate["source_is_ancestor"](root,
                 '702f5b2c483063357952ffad57171b3a72a6ccae', source) else []),
+            *([GESTURE_REVIEW, GESTURE_TRANSFORMER]
+              if gesture_transition_active(root, source, gate) else []),
             ] if active(root, source, gate) else []

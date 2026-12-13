@@ -1,0 +1,28 @@
+{
+  "after": {
+    "bytes": 2009,
+    "kind": "blob",
+    "mode": "100644",
+    "object": "1299de931b6d857b1369374ffe58d79fe8b88ff1",
+    "sha256": "b76eed48b683c4b9c1c7952f2103c7c566aa6834245bf884b9856813d6aff48f"
+  },
+  "after_vendor_tree": "a54972b7e3b4a2008d331c640057ec4bc46d75c2",
+  "base": "e71eaaed92466d0f6fad86285740611a1831d91b",
+  "before": {
+    "bytes": 717,
+    "kind": "blob",
+    "mode": "100644",
+    "object": "a5ef893c60a6165d18bb679037c6d1dc309574d9",
+    "sha256": "24bc7188ee553d1bb3cca0db64dc79bbdc0ace36a12003c7643dc145e7d0e920"
+  },
+  "before_vendor_tree": "07c5575a782572fb037ff4e9353a134068c14802",
+  "component": "b65571d321cc4fd7b73c74451d95a4f4635c285b",
+  "patch": {
+    "bytes": 2689,
+    "sha256": "c60be2527c61ff140b578df80ada0e7fd521ab486537ff95dc97fe533ea45510"
+  },
+  "path": "Vendor/SefariaMobile/Integration/Transformers/embedded-transformer.js",
+  "producer_scope_sha256": "ff27ef708fbdbcdb3f971fdd813d817be7f7fd768a81bbc3f7f635047aedbebe",
+  "schema": "otzaria.sefaria-gesture-root-transition/1",
+  "upstream_gitlink": "1e7db4c9ce517c89fbae294c4ce299b9822f2bdc"
+}
