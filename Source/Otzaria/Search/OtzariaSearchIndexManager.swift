@@ -1,5 +1,61 @@
 import Foundation
 
+/// Schema four lives directly under the profile search root. No object in
+/// that tree (including .building, .previous, the semantic cache or their
+/// sentinels) is a staging area or a seed for this generation.
+enum OtzariaSourceIndexGeneration {
+    static let schema: UInt32 = 12
+
+    static func root(in profileRoot: URL) -> URL {
+        profileRoot.appendingPathComponent("schema-\(schema)", isDirectory: true)
+    }
+
+    static func validateLocation(_ url: URL, within profileRoot: URL) throws {
+        let expected = profileRoot.resolvingSymlinksInPath().standardizedFileURL
+            .appendingPathComponent("schema-\(schema)", isDirectory: true)
+        let folder = url.deletingLastPathComponent().resolvingSymlinksInPath().standardizedFileURL
+        guard folder.path == expected.path,
+              url.resolvingSymlinksInPath().standardizedFileURL.path ==
+                expected.appendingPathComponent(url.lastPathComponent).path,
+              (try? FileManager.default.destinationOfSymbolicLink(atPath: url.path)) == nil else {
+            throw OtzariaSearchError.invalidEngineResponse("Unsafe or changed index generation directory")
+        }
+    }
+
+    static func requireCompleteMigration(
+        expected: Set<String>, indexed: Set<String>, quarantined: Set<String>,
+        completed: Int?, planned: Int, documents: UInt64
+    ) throws {
+        guard planned > 0, completed == planned, !expected.isEmpty,
+              quarantined.isEmpty, expected.isSubset(of: indexed),
+              documents >= UInt64(expected.count) else {
+            throw OtzariaSearchError.invalidEngineResponse(
+                "Incomplete source rebuild; staging retained and previous index untouched."
+            )
+        }
+    }
+
+    /// Caller holds the profile, database and search mutation locks.
+    static func install(buildingURL: URL, finalURL: URL, previousURL: URL) throws {
+        let files = FileManager.default
+        let hadFinal = files.fileExists(atPath: finalURL.path)
+        if hadFinal {
+            if files.fileExists(atPath: previousURL.path) {
+                try files.moveItem(at: previousURL, to: previousURL.appendingPathExtension("retained-\(UUID().uuidString)"))
+            }
+            try files.moveItem(at: finalURL, to: previousURL)
+        }
+        do {
+            try files.moveItem(at: buildingURL, to: finalURL)
+        } catch {
+            if hadFinal && !files.fileExists(atPath: finalURL.path) {
+                try files.moveItem(at: previousURL, to: finalURL)
+            }
+            throw error
+        }
+    }
+}
+
 final class OtzariaSearchIndexManager: @unchecked Sendable {
     static let shared = OtzariaSearchIndexManager()
 
@@ -12,8 +68,17 @@ final class OtzariaSearchIndexManager: @unchecked Sendable {
 
     private init() {}
 
-    var indexRootURL: URL {
+    private var profileSearchRoot: URL {
         OtzariaProfileStorage.applicationSupportRoot(base: ITorahSharedContainer.sharedRootURL, component: .otzariaSearch)
+    }
+
+    var indexRootURL: URL { OtzariaSourceIndexGeneration.root(in: profileSearchRoot) }
+
+    func isFirstLegacyRebuild(databasePath: String) -> Bool {
+        let current = indexURL(for: databasePath)
+        let old = profileSearchRoot.appendingPathComponent(current.lastPathComponent, isDirectory: true)
+        return FileManager.default.fileExists(atPath: old.path)
+            && !FileManager.default.fileExists(atPath: current.path)
     }
 
     func indexURL(for databasePath: String) -> URL {
@@ -147,7 +212,13 @@ final class OtzariaSearchIndexManager: @unchecked Sendable {
     ) throws -> (url: URL, checkpoint: OtzariaIndexCheckpoint?) {
         let fileManager = FileManager.default
         let buildingURL = buildingIndexURL(for: databasePath)
+        guard identity.indexSchemaVersion == OtzariaSourceIndexGeneration.schema,
+              identity.database == (try currentFingerprint(databasePath: databasePath)) else {
+            throw OtzariaSearchError.invalidEngineResponse("Source or engine changed before index preparation")
+        }
         try fileManager.createDirectory(at: indexRootURL, withIntermediateDirectories: true)
+        try OtzariaSourceIndexGeneration.validateLocation(buildingURL, within: profileSearchRoot)
+        try OtzariaSourceIndexGeneration.validateLocation(indexURL(for: databasePath), within: profileSearchRoot)
 
         if fileManager.fileExists(atPath: buildingURL.path) {
             let checkpoint = checkpoint(indexURL: buildingURL)
@@ -162,9 +233,9 @@ final class OtzariaSearchIndexManager: @unchecked Sendable {
                 return (buildingURL, checkpoint)
             }
 
-            // Exact targets were resolved above: only an incompatible or
-            // identity-mismatched replacement build is discarded.
-            try fileManager.removeItem(at: buildingURL)
+            // Never discard a previous interrupted build during a version change.
+            let retained = buildingURL.appendingPathExtension("retained-\(UUID().uuidString)")
+            try fileManager.moveItem(at: buildingURL, to: retained)
         }
 
         try preflightStorage(databasePath: databasePath)
@@ -357,37 +428,49 @@ final class OtzariaSearchIndexManager: @unchecked Sendable {
         return nil
     }
 
-    func promoteBuildingIndex(databasePath: String) throws {
+    func promoteBuildingIndex(
+        databasePath: String, validatedURL: URL, identity: OtzariaIndexBuildIdentity,
+        documentCount: UInt64
+    ) throws {
         OtzariaTantivySearchRepository.shared.invalidate(databasePath: databasePath)
         defer { OtzariaTantivySearchRepository.shared.invalidate(databasePath: databasePath) }
         let profileID = OtzariaDataProfileRegistry.activeProfileID
-        try ITorahStorageLock.withLock(name: "otzaria-search-mutation-\(profileID)") {
-            let fileManager = FileManager.default
-            let finalURL = indexURL(for: databasePath)
-            let buildingURL = buildingIndexURL(for: databasePath)
-            let previousURL = previousIndexURL(for: databasePath)
-
-            guard fileManager.fileExists(atPath: buildingURL.path) else {
-                throw OtzariaSearchError.invalidEngineResponse("No validated building index exists to promote")
-            }
-            if fileManager.fileExists(atPath: previousURL.path) {
-                OtzariaIndexFileLogger.log("promotion deleting previous index retained from the prior successful promotion")
-                try fileManager.removeItem(at: previousURL)
-            }
-            if fileManager.fileExists(atPath: finalURL.path) {
-                try fileManager.moveItem(at: finalURL, to: previousURL)
-            }
-            do {
-                try fileManager.moveItem(at: buildingURL, to: finalURL)
-                try? fileManager.removeItem(at: sentinelURL(for: databasePath))
-            } catch {
-                if fileManager.fileExists(atPath: finalURL.path) {
-                    try? fileManager.removeItem(at: finalURL)
+        try ITorahStorageLock.withLock(name: "migration-\(profileID)") {
+            try ITorahStorageLock.withLock(name: "database-mutation-\(profileID)") {
+                try ITorahStorageLock.withLock(name: "otzaria-search-mutation-\(profileID)") {
+                    try Task.checkCancellation()
+                    let finalURL = indexURL(for: databasePath)
+                    let buildingURL = buildingIndexURL(for: databasePath)
+                    let previousURL = previousIndexURL(for: databasePath)
+                    guard profileID == OtzariaDataProfileRegistry.activeProfileID,
+                          validatedURL == buildingURL,
+                          storedIdentity(indexURL: buildingURL) == identity,
+                          identity.indexSchemaVersion == OtzariaSourceIndexGeneration.schema,
+                          identity.database == (try currentFingerprint(databasePath: databasePath)) else {
+                        throw OtzariaSearchError.invalidEngineResponse("Source or index changed during validation")
+                    }
+                    for url in [buildingURL, finalURL, previousURL] {
+                        try OtzariaSourceIndexGeneration.validateLocation(url, within: profileSearchRoot)
+                    }
+                    let status = try OtzariaSearchEngineBridge.checkCompatibility(indexURL: buildingURL)
+                    guard status.compatible, status.status == "compatible",
+                          status.foundSchemaVersion == identity.indexSchemaVersion,
+                          status.requiredSchemaVersion == identity.indexSchemaVersion else {
+                        throw OtzariaSearchError.invalidEngineResponse("Staged index schema mismatch")
+                    }
+                    let reopened = try OtzariaSearchEngineBridge(indexURL: buildingURL)
+                    do {
+                        defer { reopened.close() }
+                        guard try reopened.documentCount() == documentCount else {
+                            throw OtzariaSearchError.invalidEngineResponse("Staged document count changed on reopen")
+                        }
+                    }
+                    try Task.checkCancellation()
+                    try OtzariaSourceIndexGeneration.install(
+                        buildingURL: buildingURL, finalURL: finalURL, previousURL: previousURL
+                    )
+                    try? FileManager.default.removeItem(at: sentinelURL(for: databasePath))
                 }
-                if fileManager.fileExists(atPath: previousURL.path) {
-                    try? fileManager.moveItem(at: previousURL, to: finalURL)
-                }
-                throw error
             }
         }
     }

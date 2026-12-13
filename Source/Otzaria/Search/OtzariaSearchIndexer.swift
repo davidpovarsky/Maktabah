@@ -40,6 +40,9 @@ actor OtzariaSearchIndexingService {
         do {
             while true {
                 try Task.checkCancellation()
+                guard manager.buildingIndexURL(for: databasePath) == prepared.url else {
+                    throw OtzariaSearchError.invalidEngineResponse("Data profile changed during index rebuild")
+                }
                 let outcome: OtzariaSearchIndexer.BatchOutcome
                 do {
                     outcome = try autoreleasepool {
@@ -530,7 +533,18 @@ final class OtzariaSearchIndexer: @unchecked Sendable {
         guard documentCount > 0 || expectedBooks == 0 else {
             throw OtzariaSearchError.invalidEngineResponse("Completed index contains zero documents")
         }
-        let unexpectedPaths = Set(try engine.indexedFilePaths()).subtracting(currentPaths)
+        let indexedPaths = Set(try engine.indexedFilePaths())
+        let manager = OtzariaSearchIndexManager.shared
+        if manager.isFirstLegacyRebuild(databasePath: databasePath) {
+            let expected = Set(finalPlan.books.lazy.filter { $0.totalLines > 0 }
+                .map { Self.filePath(forBookId: $0.id) })
+            try OtzariaSourceIndexGeneration.requireCompleteMigration(
+                expected: expected, indexed: indexedPaths, quarantined: quarantinedPaths,
+                completed: manager.checkpoint(indexURL: buildingURL)?.committedBooks,
+                planned: expectedBooks, documents: documentCount
+            )
+        }
+        let unexpectedPaths = indexedPaths.subtracting(currentPaths)
         guard unexpectedPaths.isEmpty else {
             throw OtzariaSearchError.invalidEngineResponse(
                 "Completed index still contains \(unexpectedPaths.count) stale source paths"
@@ -554,7 +568,10 @@ final class OtzariaSearchIndexer: @unchecked Sendable {
 
         let repository = OtzariaTantivySearchRepository.shared
         repository.invalidate(databasePath: databasePath)
-        try OtzariaSearchIndexManager.shared.promoteBuildingIndex(databasePath: databasePath)
+        try manager.promoteBuildingIndex(
+            databasePath: databasePath, validatedURL: buildingURL, identity: identity,
+            documentCount: documentCount
+        )
         repository.invalidate(databasePath: databasePath)
         return documentCount
     }
