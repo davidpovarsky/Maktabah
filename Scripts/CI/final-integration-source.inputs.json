@@ -171,6 +171,7 @@
     "miniapps_original_expanded_editor": "85e7d09e694bf828dd4e9e1283eab873538e6e7b",
     "miniapps_save_confirmation": "5010787a974b9fc825f2746ae1fa1bfbc6f3f132",
     "native_menu_default_window_responder": "c13e6ded199588621edd155eaa2d077ef2b4eb49",
+    "native_menu_defaults_notification_delivery": "a789b2407b1cd9fae736b9cfd62bfe29995a83e0",
     "native_menu_window_responder": "d55d76bced4f58799d718447223fb6d28248d1e6",
     "native_reader_menu_label": "b15fd08ca475d9fbcb1be0f1e465da96496fd9d6",
     "native_share": "82c1bc16e49b76fd1e8cb16b5be9e0d643db8b57",
@@ -360,11 +361,11 @@
     "xcode_code_free_image_and_sdk_module_ownership_20261211": "f5715f8d71e2d5522121c671a6577b81ddb121d7",
     "xctest_unsigned_app_state_diagnostic_20261211": "cdd6e49ecf123a2b3859f928769713aba2b9878f"
   },
-  "application_source_sha": "c13e6ded199588621edd155eaa2d077ef2b4eb49",
+  "application_source_sha": "a789b2407b1cd9fae736b9cfd62bfe29995a83e0",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-    "Source": "040891a27e77e01aaa2b7d9b1428d71ba22b4a44",
+    "Source": "c22c3a64f45d3fa4ad286c7fa012fa093b808641",
     "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
   },
   "hanlin_source": "284b54803ab9708526cb19afcd5b89f36b72b141",
@@ -379,18 +380,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "71177b36ddd8abc3c873062fc0049cddd4f2673f",
+    "application_source_sha": "c13e6ded199588621edd155eaa2d077ef2b4eb49",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 647438,
+      "bytes": 648116,
       "kind": "blob",
       "mode": "100644",
-      "object": "00d82bd32e873e4b56ef548709484b648dd72b95",
-      "sha256": "0bd00be5617c31211d8c9d43983f6cc8e6174b109e88ecfe89217d1f7c5fee93"
+      "object": "d8e37296557200fc78a60f5c73118acb2e42bc65",
+      "sha256": "553cdef59cf6084ab51d2c89bef549a4bc2fe137c2ca4b88f67f752fb05e297e"
     },
-    "manifest_source": "c13e6ded199588621edd155eaa2d077ef2b4eb49",
+    "manifest_source": "a789b2407b1cd9fae736b9cfd62bfe29995a83e0",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "0bd00be5617c31211d8c9d43983f6cc8e6174b109e88ecfe89217d1f7c5fee93"
+    "sha256": "553cdef59cf6084ab51d2c89bef549a4bc2fe137c2ca4b88f67f752fb05e297e"
   },
   "product_delta": [
     {
@@ -3231,14 +3232,14 @@
     {
       "adoption": "UNCHANGED_COMPONENT_OBJECT",
       "after": {
-        "bytes": 2744,
+        "bytes": 2752,
         "kind": "blob",
         "mode": "100644",
-        "object": "3c21ebc3e1a2af39345ea2e9102fa990a1577c3a",
-        "sha256": "e66ba68f347b17a6684b5c651568431e6dc429f068a2f0a5ab6bea6c89af4d9f"
+        "object": "35f226086f1401bde82c8f995727f48bd81d54fb",
+        "sha256": "335ce09d1a8236e0cfb1c3c84e34fe57361f38560b8e722e036228fbe849397e"
       },
       "before": null,
-      "component": "system_r2_retained_original_component_a23a45e8",
+      "component": "native_menu_defaults_notification_delivery",
       "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemDefaults.swift"
     },
     {
@@ -7445,6 +7446,13 @@
           "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
           "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
         },
+        "native_menu_defaults_notification_delivery": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
         "native_menu_window_responder": {
           "bytes": 1580,
           "kind": "blob",
@@ -11567,6 +11575,13 @@
           "sha256": "de28cf7350e82b3766b6a5404e2f7e9271c48723a124d752e02e244f6de4e674"
         },
         "native_menu_default_window_responder": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "native_menu_defaults_notification_delivery": {
           "bytes": 9146,
           "kind": "blob",
           "mode": "100644",

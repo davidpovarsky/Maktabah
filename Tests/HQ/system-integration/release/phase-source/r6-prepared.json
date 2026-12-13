@@ -1,13 +1,13 @@
 {
-  "application_source_sha": "c13e6ded199588621edd155eaa2d077ef2b4eb49",
+  "application_source_sha": "a789b2407b1cd9fae736b9cfd62bfe29995a83e0",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-    "Source": "040891a27e77e01aaa2b7d9b1428d71ba22b4a44",
+    "Source": "c22c3a64f45d3fa4ad286c7fa012fa093b808641",
     "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
   },
   "complete_product_delta_count": 658,
-  "manifest_sha256": "553cdef59cf6084ab51d2c89bef549a4bc2fe137c2ca4b88f67f752fb05e297e",
+  "manifest_sha256": "14a7424a0ada6e7b990a8c625317d6242e13d8647020ed064a30c9febf4fa4e6",
   "native_test_tree": "58d18517f6cbbd9a1fe5d30769dc408f62e5713f",
   "native_ui_executed": 0,
   "phase": "R6",
@@ -16,27 +16,27 @@
       "added_provenance_inputs": [],
       "bytes": 71782,
       "execution_input_count": 312,
-      "sha256": "b027ea378865b991fd146442be0cd5ff4aff0b16c6a596bac33b99607add9c68"
+      "sha256": "180b12ae47c03151ca365096877f3274775bf02ddf6cdc7974dd8de962754443"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
       "added_provenance_inputs": [],
       "bytes": 76228,
       "execution_input_count": 334,
-      "sha256": "051b3c65fba04c650b5cd65e5908eb99d1bbeaef9a7a38d7432b431bf818df19"
+      "sha256": "c0ae62bade2bb5fed442d564b08d51190c2306ec52a5ea8fef26fabfb160c11e"
     }
   },
   "review": {
-    "application_source_sha": "c13e6ded199588621edd155eaa2d077ef2b4eb49",
+    "application_source_sha": "a789b2407b1cd9fae736b9cfd62bfe29995a83e0",
     "application_trees": {
       "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
       "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
-      "Source": "040891a27e77e01aaa2b7d9b1428d71ba22b4a44",
+      "Source": "c22c3a64f45d3fa4ad286c7fa012fa093b808641",
       "Vendor": "a54972b7e3b4a2008d331c640057ec4bc46d75c2"
     },
     "build_input_updates": {},
     "native_test_tree": "58d18517f6cbbd9a1fe5d30769dc408f62e5713f",
     "new_components": {
-      "native_menu_default_window_responder": "c13e6ded199588621edd155eaa2d077ef2b4eb49"
+      "native_menu_defaults_notification_delivery": "a789b2407b1cd9fae736b9cfd62bfe29995a83e0"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -90,7 +90,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "0bd00be5617c31211d8c9d43983f6cc8e6174b109e88ecfe89217d1f7c5fee93",
+    "previous_manifest_sha256": "553cdef59cf6084ab51d2c89bef549a4bc2fe137c2ca4b88f67f752fb05e297e",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -329,28 +329,28 @@
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Bind the observed UIKit default-responder correction in the original app and retain the unchanged XCTest, SDK, package and Xcode project inputs.",
+    "project_review_scope": "Bind the sampled storage and navigation deadlock correction in the original app with unchanged XCTest, SDK, package and Xcode project inputs.",
     "reviewed_native_test_delta": [],
     "reviewed_product_delta": [
       {
         "adoption": "UNCHANGED_COMPONENT_OBJECT",
         "after": {
-          "bytes": 9583,
+          "bytes": 2752,
           "kind": "blob",
           "mode": "100644",
-          "object": "2f92a9a1731def4893f7062cd288db90acf90b7a",
-          "sha256": "cadc3159d196ffb92221bc248aaa54449a089d01b32ce6f44f8c4bee9a176a36"
+          "object": "35f226086f1401bde82c8f995727f48bd81d54fb",
+          "sha256": "335ce09d1a8236e0cfb1c3c84e34fe57361f38560b8e722e036228fbe849397e"
         },
         "before": {
-          "bytes": 7930,
+          "bytes": 2744,
           "kind": "blob",
           "mode": "100644",
-          "object": "a530755d5b5b10ca237c00fad0bd334155078e14",
-          "sha256": "4c93a297a9dd2c0474d14a89f345ecc7824d011239d234f531b8a4ef2e6d91e5"
+          "object": "3c21ebc3e1a2af39345ea2e9102fa990a1577c3a",
+          "sha256": "e66ba68f347b17a6684b5c651568431e6dc429f068a2f0a5ab6bea6c89af4d9f"
         },
-        "component": "native_menu_default_window_responder",
-        "path": "Source/ChavrusaText/SystemIntegration/Menus/MaktabahSystemMenuScene.swift",
-        "reason": "Give UIKit an attached default responder only when its active responder chain has no window, preserving focused controls and exact scene ownership."
+        "component": "native_menu_defaults_notification_delivery",
+        "path": "Source/ChavrusaText/SystemIntegration/Common/MaktabahSystemDefaults.swift",
+        "reason": "Enqueue main-actor defaults invalidation without synchronously making a background storage operation wait for the main actor, preserving locking and notification behavior."
       }
     ],
     "reviewed_vendor_source": {
@@ -360,7 +360,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "cd664fb90a43a6ec339181a1f7c64a17609398f9a57317b6c7bdbb1ceb5e580c",
+  "separate_review_sha256": "f4f81db2579f363e0b9028668bf4997acd4f73801c1d268bc9713086974ab1ce",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
