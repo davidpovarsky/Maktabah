@@ -4,7 +4,7 @@ import UIKit
 import OtzariaUIRouting
 
 /// Attach inside the ORIGINAL routing host's environment. This background view
-/// observes its own window; it neither reparents SwiftUI nor takes focus.
+/// observes its window and supplies a default responder when UIKit has no active responder.
 @MainActor
 struct MaktabahSystemMenuSceneRegistration: UIViewRepresentable {
     @Environment(\.maktabahNativeRoutingSession) private var session
@@ -30,14 +30,48 @@ struct MaktabahSystemMenuSceneRegistration: UIViewRepresentable {
 @MainActor
 final class MaktabahSystemMenuRegistrationView: UIView {
     let menuContext = MaktabahSystemMenuContext()
+    private var defaultFocusPending = false
+
+    override var canBecomeFirstResponder: Bool { true }
 
     func update(manager: iOSNavigationManager, session: MaktabahNativeSceneSession?) {
         menuContext.update(view: self, manager: manager, session: session)
+        scheduleDefaultFocus()
     }
 
     override func didMoveToWindow() {
         super.didMoveToWindow()
         menuContext.windowDidChange(self)
+
+        let center = NotificationCenter.default
+        center.removeObserver(self, name: UIWindow.didBecomeKeyNotification, object: nil)
+        center.removeObserver(self, name: UIScene.didActivateNotification, object: nil)
+        guard let window else { return }
+        center.addObserver(self, selector: #selector(windowBecameActive(_:)),
+                           name: UIWindow.didBecomeKeyNotification, object: window)
+        if let scene = window.windowScene {
+            center.addObserver(self, selector: #selector(windowBecameActive(_:)),
+                               name: UIScene.didActivateNotification, object: scene)
+        }
+        scheduleDefaultFocus()
+    }
+
+    @objc private func windowBecameActive(_ notification: Notification) {
+        scheduleDefaultFocus()
+    }
+
+    private func scheduleDefaultFocus() {
+        guard !defaultFocusPending, window != nil else { return }
+        defaultFocusPending = true
+        Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer { defaultFocusPending = false }
+            guard let window, window.isKeyWindow,
+                  window.windowScene?.activationState == .foregroundActive,
+                  MaktabahSystemMenuRegistry.context(in: window) === menuContext,
+                  MaktabahSystemMenuRegistry.responderWindow() == nil else { return }
+            _ = becomeFirstResponder()
+        }
     }
 }
 
@@ -123,10 +157,14 @@ enum MaktabahSystemMenuRegistry {
     }
 
     static func focused() -> MaktabahSystemMenuContext? {
+        responderWindow().flatMap { context(in: $0) }
+    }
+
+    static func responderWindow() -> UIWindow? {
         let probe = MaktabahSystemMenuFocusProbe()
         guard UIApplication.shared.sendAction(#selector(UIWindow.maktabahResolveSystemMenuWindow(_:)),
                                               to: nil, from: probe, for: nil) else { return nil }
-        return probe.window.flatMap { context(in: $0) }
+        return probe.window
     }
 }
 
