@@ -23,6 +23,10 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 BASELINE = "2f74d05b1cf75597b3a38fa64d0939b45caa44c2"
+# Keep the original selector-only regression separate from later producer
+# changes (React workspace, Apple55, multipart evidence and Mac routing).
+SELECTOR_CHANGE = "563f554934fcc7f765f98d82df76b6769d44b2c1"
+REVIEWED_WORKFLOW = "491449000046b9e881b843c1883c60d919f2e5fe"
 SHELL = "Scripts/run-ipad-simulator-acceptance.sh"
 WORKFLOW = ".github/workflows/ios-build.yml"
 SELECTOR = "Scripts/CI/select-runtime27-toolchain.py"
@@ -200,6 +204,7 @@ class RuntimeSelectionContract(unittest.TestCase):
 class WorkflowContract(unittest.TestCase):
     def setUp(self):
         self.before = yaml.load(git_text(BASELINE, WORKFLOW), Loader=yaml.BaseLoader)
+        self.selector_only = yaml.load(git_text(SELECTOR_CHANGE, WORKFLOW), Loader=yaml.BaseLoader)
         self.current = yaml.load(WORKFLOW_TEXT, Loader=yaml.BaseLoader)
         self.apple = ["otzaria-framework", "zayit-framework", "swiftpm",
                       "simulator-build", "device-build", "native-bootstrap-heavy"]
@@ -207,7 +212,18 @@ class WorkflowContract(unittest.TestCase):
     def test_all_original_apple_jobs_use_reviewed_runner(self):
         for name in self.apple:
             with self.subTest(job=name):
-                self.assertEqual(self.current["jobs"][name]["runs-on"], "xcode-27")
+                self.assertEqual(self.selector_only["jobs"][name]["runs-on"], "xcode-27")
+                self.assertEqual(self.current["jobs"][name]["runs-on"],
+                                 ["self-hosted", "macOS", "ARM64", "otzaria-final-20261124", "xcode-27"])
+
+    def test_current_workflow_is_exact_reviewed_producer_including_all_steps(self):
+        reviewed = git_text(REVIEWED_WORKFLOW, WORKFLOW)
+        self.assertEqual(hashlib.sha256(reviewed.encode()).hexdigest(),
+                         "f6fec099024eaa4436ab493ddbd36ee298a20b350b75a78eba0815244560f792")
+        old_pin = "HANLIN_SDK_SHA: e00498e33f106cc43be0476ffa2e09329c8ca300"
+        self.assertEqual(reviewed.count(old_pin), 1)
+        self.assertEqual(WORKFLOW_TEXT, reviewed.replace(old_pin,
+                         "HANLIN_SDK_SHA: c19a83151f2773fef376580184e78410afe1eaca"))
 
     def test_each_job_selects_actual_installed_pair(self):
         for name in self.apple:
@@ -258,7 +274,8 @@ class WorkflowContract(unittest.TestCase):
                                  {k: v for k, v in original.items() if k not in {"steps", "runs-on"}})
                 if name not in self.apple:
                     self.assertEqual(current["runs-on"], original["runs-on"])
-                self.assertEqual(without_selection(current["steps"]), without_selection(original["steps"]))
+                self.assertEqual(without_selection(self.selector_only["jobs"][name]["steps"]),
+                                 without_selection(original["steps"]))
 
 class Result(unittest.TextTestResult):
     def __init__(self, *args, **kwargs):
