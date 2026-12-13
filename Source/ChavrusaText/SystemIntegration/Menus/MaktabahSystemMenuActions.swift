@@ -185,7 +185,11 @@ enum MaktabahSystemMenuActions {
             try validate()
             let focus: ActionTextRef?
             if let locator = resolved.focusLocator {
-                focus = try await ActionLiveBackendBridge.publicReference(for: locator, invocation: invocation)
+                if locator == resolved.sectionLocator {
+                    focus = section
+                } else {
+                    focus = try await ActionLiveBackendBridge.publicReference(for: locator, invocation: invocation)
+                }
                 try validate()
             } else { focus = nil }
             return ActionReaderDestination(sectionLocator: section, focusLocator: focus, presentationMode: .newTab)
