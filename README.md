@@ -116,3 +116,6 @@ This project is licensed under the [GNU General Public License v3.0](LICENSE).
 ---
 
 *Created with the hope of it being an amal jariyah.*
+
+
+[מפת הקוד · Project code atlas](CODE_ATLAS.md)
