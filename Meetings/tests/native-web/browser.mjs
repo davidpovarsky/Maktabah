@@ -76,12 +76,12 @@ async function people() {
 }
 try {
   browser = await chromium.launch({headless:true,args:['--autoplay-policy=no-user-gesture-required']});
-  const context = await browser.newContext({viewport:{width:1440,height:1000}});
+  const context = await browser.newContext({viewport:{width:1440,height:1000},ignoreHTTPSErrors:true});
   await context.addInitScript(() => {window.__mediaCalls=0;const original=navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
     navigator.mediaDevices.getUserMedia=(...args)=>{window.__mediaCalls++;return original(...args);};});
   page = await context.newPage(); page.on('pageerror', error=>report.errors.push(clean(error.message)));
   const ownerFile = path.join(directory,'owner-code.txt');
-  execFileSync('python3',['server/broker.py','--db',path.join(directory,'state.sqlite3'),'issue-owner','--output',ownerFile],{cwd:root,stdio:['ignore','pipe','pipe']});
+  execFileSync(process.env.ITC_NATIVE_WEB_PYTHON ?? 'python3',['server/broker.py','--db',path.join(directory,'state.sqlite3'),'issue-owner','--output',ownerFile],{cwd:root,stdio:['ignore','pipe','pipe']});
   const code = fs.readFileSync(ownerFile,'utf8').trim(); rememberSecret(code); fs.unlinkSync(ownerFile);
   await page.goto(origin); await page.getByRole('button',{name:'English',exact:true}).click();
   await page.getByRole('button',{name:'Start a session',exact:true}).click();
@@ -111,8 +111,10 @@ try {
   await expect.poll(async()=>{try{return (await api(nativeSession,'state')).self?.admission;}catch{return 'waiting';}},{timeout:15000}).toBe('admitted');
   const mediaResponse=await fetch('http://127.0.0.1:4318/v2/media-token',{method:'POST',headers:{Authorization:'Bearer '+nativeSession.sessionToken,'Content-Type':'application/json'},body:'{}'});
   assert.equal(mediaResponse.status,200); const media=await mediaResponse.json(); rememberSession(media);
+  assert.equal(media.serverURL,'wss://localhost:18496');
   fs.writeFileSync(path.join(directory,'native-config.json'),JSON.stringify({roomID:session.roomID,identity:nativeSession.identity,
-    hostIdentity:session.identity,sessionToken:nativeSession.sessionToken,mediaToken:media.token,serverURL:media.serverURL,
+    hostIdentity:session.identity,sessionToken:nativeSession.sessionToken,mediaToken:media.token,
+    serverURL:'ws://127.0.0.1:18497',canonicalServerURL:media.serverURL,
     shareID:shared.id,anchor:shared.anchor,localSourcePath:sourcePath}),{mode:0o600});
   report.setup='One authorized browser host and one admitted native SDK client; camera and microphone remain off.';save();
 

@@ -76,28 +76,38 @@ def main():
     for name, digest in web_inputs.items():
         assert hashlib.sha256((ROOT.parent / name).read_bytes()).hexdigest() == digest, 'Web input differs from the built receipt'
     subprocess.run([NODE, 'scripts/verify-upstream.mjs'], cwd=ROOT, check=True, capture_output=True)
-    for port in [4317, 4318, 18497, 18498]:
+    for port in [4317, 4318, 18496, 18497, 18498]:
         port_free(port)
     port_free(18499, socket.SOCK_DGRAM)
     run = WORK / 'native-web/runs' / str(int(time.time() * 1000))
     run.mkdir(mode=0o700, parents=True)
+    certificate_config = run / 'fixture-certificate.cnf'
+    certificate_config.write_text('[req]\ndistinguished_name=dn\nx509_extensions=extensions\nprompt=no\n'
+        '[dn]\nCN=localhost\n[extensions]\nsubjectAltName=DNS:localhost,IP:127.0.0.1\n'
+        'basicConstraints=CA:FALSE\nkeyUsage=digitalSignature,keyEncipherment\nextendedKeyUsage=serverAuth\n')
+    subprocess.run(['openssl','req','-x509','-newkey','rsa:2048','-nodes','-days','1',
+        '-config',str(certificate_config),'-keyout',str(run/'tls-key.pem'),'-out',str(run/'tls-cert.pem')],
+        check=True, capture_output=True, timeout=15)
     key, secret = 'fixture_' + secrets.token_hex(12), secrets.token_urlsafe(36)
     (run / 'livekit.yaml').write_text(
         'port: 18497\nbind_addresses:\n  - 127.0.0.1\nrtc:\n  tcp_port: 18498\n'
         '  udp_port: 18499\n  use_external_ip: false\n  node_ip: 127.0.0.1\n'
         '  enable_loopback_candidate: true\nkeys:\n  ' + key + ': ' + secret + '\nlogging:\n  level: error\n')
     (run / 'broker.json').write_text(json.dumps({'mode':'private-staging', 'key':key, 'secret':secret,
-        'url':'ws://127.0.0.1:18497', 'adminURL':'http://127.0.0.1:18497', 'allowLocalhost':True,
+        'url':'wss://localhost:18496', 'adminURL':'http://127.0.0.1:18497', 'allowLocalhost':True,
         'origins':['http://127.0.0.1:4317'], 'pathPrefix':'', 'maxFileBytes':20971520,
         'maxRoomBytes':104857600, 'roomTTL':3600}))
     env = os.environ.copy()
     env.update({'ITC_NATIVE_WEB_RUN_DIRECTORY':str(run),
+        'ITC_NATIVE_WEB_PYTHON':sys.executable,
         'PLAYWRIGHT_BROWSERS_PATH':str(WORK / 'native-web/browsers'),
         'MEETINGS_BROKER_ORIGIN':'http://127.0.0.1:4318',
         'MEETINGS_WEB_ORIGIN':'http://127.0.0.1:4317', 'MEETINGS_DEPLOYMENT':'staging'})
     processes, logs = [], []
     report = {'scope':'Finite localhost Swift SDK and actual browser application', 'startedAtUnix':time.time(),
         'physicalDevice':False, 'fullOtzariaApp':False, 'publicInternet':False, 'productionChanged':False,
+        'pythonVersion':sys.version.split()[0],
+        'tlsScope':'Self-signed loopback browser fixture; native SDK uses the same SFU through loopback ws; public TLS is not accepted here',
         'serverVersion':version, 'serverSHA256':SERVER_SHA,
         'nativeCompileCommit':compiled_receipt['commit'],
         'nativeSourceReceiptSHA256':hashlib.sha256(native_receipt_path.read_bytes()).hexdigest(),
@@ -129,6 +139,8 @@ def main():
     try:
         sfu = spawn('livekit', [str(SERVER),'--config',str(run/'livekit.yaml')])
         readiness(18497, sfu)
+        tls = spawn('tls', [sys.executable,'tests/e2e/tls-proxy.py',str(run/'tls-cert.pem'),str(run/'tls-key.pem')])
+        readiness(18496, tls)
         broker = spawn('broker', [sys.executable,'server/broker.py','--db',str(run/'state.sqlite3'),
             'serve','--config',str(run/'broker.json'),'--storage',str(run/'content'),'--port','4318'])
         readiness(4318, broker)
@@ -173,7 +185,7 @@ def main():
         for log in logs: log.close()
         report['cleanup']['allOwnedProcessesExited'] = all(p.poll() is not None for _,p in processes)
         released = {}
-        for port, kind in [(4317,socket.SOCK_STREAM),(4318,socket.SOCK_STREAM),(18497,socket.SOCK_STREAM),
+        for port, kind in [(4317,socket.SOCK_STREAM),(4318,socket.SOCK_STREAM),(18496,socket.SOCK_STREAM),(18497,socket.SOCK_STREAM),
                            (18498,socket.SOCK_STREAM),(18499,socket.SOCK_DGRAM)]:
             try: port_free(port,kind); released[str(port)] = True
             except OSError: released[str(port)] = False
