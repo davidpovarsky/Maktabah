@@ -15,6 +15,7 @@
     "continue_reading_unit_ef952485": "ef952485b073b9d63bc5b130371be6a952d62b1b",
     "continue_shared_reader_toc_b1f6b740": "b1f6b740a861ebe2b1e6cb860225af67776f820f",
     "continue_visible_hydration_fffbc616": "fffbc616efb7032da896d9fe952802c6d6be0af4",
+    "corrected_release_original_study_proof": "702f5b2c483063357952ffad57171b3a72a6ccae",
     "current_sefaria_build_source_binding": "29fe0982a1c2976b2456b0ad603d11053d63fc26",
     "downstream_storage_and_routing_pr132": "984ec78fe6b884ab541087e21b14da92ff70e9c5",
     "empty_note": "6b330a2964adf30932cfb7e86fc984068c7c5d10",
@@ -356,7 +357,7 @@
     "xcode_code_free_image_and_sdk_module_ownership_20261211": "f5715f8d71e2d5522121c671a6577b81ddb121d7",
     "xctest_unsigned_app_state_diagnostic_20261211": "cdd6e49ecf123a2b3859f928769713aba2b9878f"
   },
-  "application_source_sha": "e9c15408516bef72148d7342dbb4a262a81608c3",
+  "application_source_sha": "c6c515e6a37a741884009b15d9ef58f57ccf7133",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
@@ -375,18 +376,18 @@
     "docs/hq-integration/mac-execution-20261124/SHARED_SOURCE.json": "ca09fffa74dfe026d36a424acc83f0287e12ee3f2697c4a5b2b67537f707d1ea"
   },
   "previous_source_binding": {
-    "application_source_sha": "a75c448e4618e59e8530068819091cb54bcee7d1",
+    "application_source_sha": "e9c15408516bef72148d7342dbb4a262a81608c3",
     "manifest": "Scripts/CI/final-integration-source.inputs.json",
     "manifest_object": {
-      "bytes": 644620,
+      "bytes": 645285,
       "kind": "blob",
       "mode": "100644",
-      "object": "627e4de30fed5eb049e365f9469dc511953747d8",
-      "sha256": "9c76ab8f3270fcacfaed87ec1538014394b5486009a8059e15a06b0a44258913"
+      "object": "ca3c4485cea0d695dbd927284fceeec161cb5c25",
+      "sha256": "f1c5b4a5046f2cbee1f04b5635622341a9ca5b5ba368305398320778f471d08c"
     },
-    "manifest_source": "e9c15408516bef72148d7342dbb4a262a81608c3",
+    "manifest_source": "c6c515e6a37a741884009b15d9ef58f57ccf7133",
     "purpose": "Retain the complete preceding source review; no historical runtime credit.",
-    "sha256": "9c76ab8f3270fcacfaed87ec1538014394b5486009a8059e15a06b0a44258913"
+    "sha256": "f1c5b4a5046f2cbee1f04b5635622341a9ca5b5ba368305398320778f471d08c"
   },
   "product_delta": [
     {
@@ -6349,6 +6350,13 @@
           "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
           "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
         },
+        "corrected_release_original_study_proof": {
+          "bytes": 1580,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+          "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+        },
         "current_sefaria_build_source_binding": {
           "bytes": 1580,
           "kind": "blob",
@@ -10443,6 +10451,13 @@
           "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
         },
         "continue_visible_hydration_fffbc616": {
+          "bytes": 9146,
+          "kind": "blob",
+          "mode": "100644",
+          "object": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+          "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d"
+        },
+        "corrected_release_original_study_proof": {
           "bytes": 9146,
           "kind": "blob",
           "mode": "100644",

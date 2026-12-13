@@ -1,5 +1,5 @@
 {
-  "application_source_sha": "e9c15408516bef72148d7342dbb4a262a81608c3",
+  "application_source_sha": "c6c515e6a37a741884009b15d9ef58f57ccf7133",
   "application_trees": {
     "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
     "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
@@ -7,26 +7,66 @@
     "Vendor": "07c5575a782572fb037ff4e9353a134068c14802"
   },
   "complete_product_delta_count": 658,
-  "manifest_sha256": "f1c5b4a5046f2cbee1f04b5635622341a9ca5b5ba368305398320778f471d08c",
+  "manifest_sha256": "42cea7e7118fddd50b6f9c35a53b45d9776efa6090c8b8c4f60df13952ed3fdd",
   "native_test_tree": "58d18517f6cbbd9a1fe5d30769dc408f62e5713f",
   "native_ui_executed": 0,
   "phase": "R6",
   "profiles": {
     "Scripts/CI/reader-full-v32-ui-observation.inputs.json": {
-      "added_provenance_inputs": [],
-      "bytes": 66440,
-      "execution_input_count": 291,
-      "sha256": "295faf4427cff0cc25169e3877e1c3aafe71b24f6d663b67282a31324f40d016"
+      "added_provenance_inputs": [
+        "Scripts/CI/study-original-provider-derivation-20261213-release.inputs.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/DERIVATION-ADMISSION.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/DERIVATION-COMMAND.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/DERIVATION-RESULT.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/RECIPE-REVIEW.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-01-CONTEXT.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-01-STDERR.txt",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-01-STDOUT.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-02-CONTEXT.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-02-STDERR.txt",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-02-STDOUT.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-03-CONTEXT.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-03-STDERR.txt",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-03-STDOUT.json"
+      ],
+      "bytes": 71372,
+      "execution_input_count": 310,
+      "sha256": "2b8423301ee1919cb0197a4db35c5f7de58f8736ee029f47ff4124f88039a661"
     },
     "Scripts/CI/reader-full-v40-ui-observation.inputs.json": {
-      "added_provenance_inputs": [],
-      "bytes": 70886,
-      "execution_input_count": 313,
-      "sha256": "6ce70c67818c595a91ecffc4ff23bac8b25148c019dc8fca00e530f22e95ba3c"
+      "added_provenance_inputs": [
+        "Scripts/CI/study-original-provider-derivation-20261213-release.inputs.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/DERIVATION-ADMISSION.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/DERIVATION-COMMAND.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/DERIVATION-RESULT.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/RECIPE-REVIEW.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-01-CONTEXT.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-01-STDERR.txt",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-01-STDOUT.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-02-CONTEXT.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-02-STDERR.txt",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-02-STDOUT.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-03-CONTEXT.json",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-03-STDERR.txt",
+        "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-03-STDOUT.json"
+      ],
+      "bytes": 75818,
+      "execution_input_count": 332,
+      "sha256": "4d7ee2b58a2b3028d222de8c0f91ef3219b04f749b42f414653bf885552321bd"
     }
   },
   "review": {
-    "application_source_sha": "e9c15408516bef72148d7342dbb4a262a81608c3",
+    "application_source_sha": "c6c515e6a37a741884009b15d9ef58f57ccf7133",
     "application_trees": {
       "Maktabah-iOSUITests": "c3613215b34e2039d0a6498e8b238262841c892e",
       "Maktabah.xcodeproj": "b4631a565e26f1b94bdcf5daaec16888d5c6874b",
@@ -36,7 +76,7 @@
     "build_input_updates": {},
     "native_test_tree": "58d18517f6cbbd9a1fe5d30769dc408f62e5713f",
     "new_components": {
-      "downstream_storage_and_routing_pr132": "984ec78fe6b884ab541087e21b14da92ff70e9c5"
+      "corrected_release_original_study_proof": "702f5b2c483063357952ffad57171b3a72a6ccae"
     },
     "phase": "R6",
     "preparation_controller": {
@@ -90,7 +130,7 @@
       "schema": "otzaria.current-sefaria-source-preparer/1",
       "scope": "ONE_REVIEWED_SEFARIA_GITLINK_SETTER_AND_ORIGINAL_R6_PHASE_WITH_ORIGINAL_PREDICATES"
     },
-    "previous_manifest_sha256": "9c76ab8f3270fcacfaed87ec1538014394b5486009a8059e15a06b0a44258913",
+    "previous_manifest_sha256": "f1c5b4a5046f2cbee1f04b5635622341a9ca5b5ba368305398320778f471d08c",
     "profile_input_additions": [
       "Scripts/CI/final_integration_source.py",
       "Scripts/CI/reviewed_system_vendor.py",
@@ -305,93 +345,31 @@
       "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-03-CONTEXT.json",
       "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-03-STDERR.txt",
       "docs/hq-integration/20261211-release-original-provider-derivation/STAGE-03-STDOUT.json",
+      "Scripts/CI/study-original-provider-derivation-20261213-release.inputs.json",
+      "docs/hq-integration/20261213-release-original-provider-derivation/DERIVATION-ADMISSION.json",
+      "docs/hq-integration/20261213-release-original-provider-derivation/DERIVATION-COMMAND.json",
+      "docs/hq-integration/20261213-release-original-provider-derivation/DERIVATION-LEASE-CLOSED.json",
+      "docs/hq-integration/20261213-release-original-provider-derivation/DERIVATION-RESULT.json",
+      "docs/hq-integration/20261213-release-original-provider-derivation/ORIGINAL-CUSTODY-RECOVERY.json",
+      "docs/hq-integration/20261213-release-original-provider-derivation/ORIGINAL-SEALER-AUDIT.json",
+      "docs/hq-integration/20261213-release-original-provider-derivation/RAW-INPUT-APPLICABILITY.json",
+      "docs/hq-integration/20261213-release-original-provider-derivation/RECIPE-REVIEW.json",
+      "docs/hq-integration/20261213-release-original-provider-derivation/SOURCE-CONTRACT-AUDIT.json",
+      "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-01-CONTEXT.json",
+      "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-01-STDERR.txt",
+      "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-01-STDOUT.json",
+      "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-02-CONTEXT.json",
+      "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-02-STDERR.txt",
+      "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-02-STDOUT.json",
+      "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-03-CONTEXT.json",
+      "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-03-STDERR.txt",
+      "docs/hq-integration/20261213-release-original-provider-derivation/STAGE-03-STDOUT.json",
       "Scripts/CI/current-sefaria-source-preparer.inputs.json",
       "docs/hq-integration/20261208-current-sefaria-build/RESOURCE-OBSERVATION.json"
     ],
-    "project_review_scope": "Integrate the merged downstream storage and routing changes with the Sefaria headless correction. The Xcode project, both XCTest trees, SDK routes and dependencies retain their reviewed Git objects.",
+    "project_review_scope": "Bind the freshly re-executed independent original Study input derivation to the same application, Xcode project, SDK routes and original XCTest trees. No native cases are claimed.",
     "reviewed_native_test_delta": [],
-    "reviewed_product_delta": [
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 111350,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "07287bb782c88f02d717f7e4cd6a938f6cebbca3",
-          "sha256": "4dffbd154dfab9ca8c59b54ddf541cbd84a8ecde24c138a4b7c5e8b9e27b023a"
-        },
-        "before": {
-          "bytes": 111173,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "499a7c73b6b6e1b157fa13f6d1e424227adf492e",
-          "sha256": "c9cdc5a33ffe823b79e4b04fff0776e5fe79bb933b1cbc9f498525ce9a1a226c"
-        },
-        "component": "downstream_storage_and_routing_pr132",
-        "path": "Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatSession.swift",
-        "reason": "Preserve the merged PR's chat session operations grouped by their original owner, with the existing connection policy."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 370556,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "338fd31c8f182b1a6c38a38fc148704005708474",
-          "sha256": "f0ef848e1bc294165c2faca1231622183d46455489668b9fc7315ddcc0062453"
-        },
-        "before": {
-          "bytes": 369041,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "935cf469ce3adc39c96d4e01c9c7cb2e88d1e990",
-          "sha256": "e6c71c1d8567c111e484ffadb970a2010381558b8aff9a3dcc602fbd3513bcee"
-        },
-        "component": "downstream_storage_and_routing_pr132",
-        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingComposition.swift",
-        "reason": "Preserve the merged PR's downstream navigation responsibilities including the current native library intents."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 332745,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "aadf7f2766eb60516af35f45281b0ee426b6bdd3",
-          "sha256": "dd9d49a26d98ce2ad3c6d5747ae55891356807de410b9afcd5894b0777b9ec95"
-        },
-        "before": {
-          "bytes": 331636,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "b5ab970d25d8260b169ef556e0df4c66cdd01c63",
-          "sha256": "17cff397e7b94c2f8d01c9536ed342baf24f58b3856fbe018736206be2049692"
-        },
-        "component": "downstream_storage_and_routing_pr132",
-        "path": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeSceneSession.swift",
-        "reason": "Preserve the merged PR's scene session groups and routing behavior."
-      },
-      {
-        "adoption": "UNCHANGED_COMPONENT_OBJECT",
-        "after": {
-          "bytes": 115004,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "a413369da647b24031988361169b781c9894315a",
-          "sha256": "19b3d95e1cf093b0e5cd7a62a6f0c0798b3968e0801a03f2cb98b53bccfa79d8"
-        },
-        "before": {
-          "bytes": 114324,
-          "kind": "blob",
-          "mode": "100644",
-          "object": "882536d42befec8bf85974be42a66ac11b59e719",
-          "sha256": "d337c4da68078dacf0ca155fd0ab89925694d9e43fdb363ff1e5e31e44be3aa7"
-        },
-        "component": "downstream_storage_and_routing_pr132",
-        "path": "Source/Otzaria/Storage/ITorahSharedContainer.swift",
-        "reason": "Preserve the merged PR's downstream storage groups for validation, migration, journal recovery and publication."
-      }
-    ],
+    "reviewed_product_delta": [],
     "reviewed_vendor_source": {
       "manifest": "Scripts/CI/reviewed-current-native15-vendor.inputs.json",
       "sha256": "3c919a8bbe465a78fd8cdd930ad9cd08d5018d8f513915ac915a222eb5025885"
@@ -399,7 +377,7 @@
     "schema": "otzaria.system-phase-source-review/1"
   },
   "schema": "otzaria.system-phase-source-preparation/1",
-  "separate_review_sha256": "6d64948f12dfb9ce9bfcf8a32be03bde5e4427f5eb806876b62705ab48a3d6b3",
+  "separate_review_sha256": "c4c851d34db1ceadb08c1838799c11b1dfa4a25bec342e93b7bede658c6490c0",
   "status": "SOURCE_BOUND_NATIVE_NOT_RUN",
   "testflight_uploaded": false
 }
