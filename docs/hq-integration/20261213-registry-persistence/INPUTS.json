@@ -1,0 +1,40 @@
+{
+  "source_head": "d6de9d1925533d11f1415f16d62af4cf42889778",
+  "inputs": {
+    "registry_baseline": {
+      "local_path": "/workspace/scratch/da9be22f7c5f/avner_work/source_audit_d6de/Source/LibraryBackend/LegacyIdentityRegistry.swift",
+      "bytes": 12151,
+      "sha256": "a4f9904516b93b1f0135c458fd6c537e123f91b5bb3d589e56ce6604d1a31025",
+      "git_blob_sha": "e10c5af8654ce64b7a382323e993f4b373fb46e6"
+    },
+    "registry_candidate": {
+      "local_path": "/workspace/scratch/da9be22f7c5f/avner_work/registry_fix/Source/LibraryBackend/LegacyIdentityRegistry.swift",
+      "bytes": 12597,
+      "sha256": "e43029f7847d7f59bcd635a9da22812affd997b210c13d8475018d3c205b7264",
+      "git_blob_sha": "4d29fff1a26c4aea3f3ec9258d4a1e655944fd2f"
+    },
+    "models": {
+      "local_path": "/workspace/scratch/da9be22f7c5f/avner_work/source_audit_d6de/Source/LibraryBackend/LibraryBackendModels.swift",
+      "bytes": 32908,
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+      "git_blob_sha": "3c121c137f133fbeae5ef9548e2ad369a84273ff"
+    },
+    "driver": {
+      "local_path": "/workspace/scratch/da9be22f7c5f/avner_work/registry_fix/acceptance/Driver.swift",
+      "bytes": 11807,
+      "sha256": "fc92c6301c8cd103e9472318730eb9c5fbf1a2b6c285ebbcaf3338ec73fe2358",
+      "git_blob_sha": "e92d2ccfffcf483f3b22de86940863fbb105d6bc"
+    },
+    "ports": {
+      "local_path": "/workspace/scratch/da9be22f7c5f/avner_work/registry_fix/acceptance/CompileOnlyPorts.swift",
+      "bytes": 1074,
+      "sha256": "7070bd2e573e201e6e4e108daeb75725356496ac294e1bdef3b823430480dde2",
+      "git_blob_sha": "0ff4cc7982f2a2eb441e1311398737aa05cff1e3"
+    }
+  },
+  "product_files_changed": 1,
+  "cross_backend_suffix_unchanged": true,
+  "expected_cases": 7,
+  "execution_status": "NOT_RUN",
+  "fixture_scope": "Full original Registry and models; real UserDefaults; controlled delivery to private persist/callback; compile-only fail-fast ports for unused shared database"
+}

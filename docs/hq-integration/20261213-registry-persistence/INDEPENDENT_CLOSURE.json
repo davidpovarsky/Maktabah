@@ -1,0 +1,13 @@
+{
+  "utc": "2026-12-13T03:53:28.731747+00:00",
+  "owned_ids": [
+    27390,
+    27398,
+    27434,
+    27441,
+    27472
+  ],
+  "owned_or_compiler_processes": [],
+  "result_sha256": "278cbeb7bdf3f2a0bae638c78db5d5236929d7cf177ff3d32a5334422593dd74",
+  "rss_scope_caveat": "The original monitor sampled owned PG plus controller; it did not accumulate arbitrary child PG changes. No aggregate-peak acceptance is claimed."
+}

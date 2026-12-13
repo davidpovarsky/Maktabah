@@ -1,0 +1,61 @@
+{
+  "assertionFailures" : 0,
+  "assertions" : 29,
+  "cases" : 7,
+  "fail" : 0,
+  "pass" : 7,
+  "results" : [
+    {
+      "assertions" : 6,
+      "failures" : [
+
+      ],
+      "name" : "public_flush_roundtrip_and_noop"
+    },
+    {
+      "assertions" : 5,
+      "failures" : [
+
+      ],
+      "name" : "older_queued_snapshot_after_newer_public_flush"
+    },
+    {
+      "assertions" : 4,
+      "failures" : [
+
+      ],
+      "name" : "generation_acknowledged_inside_persist_boundary"
+    },
+    {
+      "assertions" : 4,
+      "failures" : [
+
+      ],
+      "name" : "title_mutation_during_flush_keeps_pending_callback"
+    },
+    {
+      "assertions" : 5,
+      "failures" : [
+
+      ],
+      "name" : "identity_mutation_during_flush_keeps_pending_callback"
+    },
+    {
+      "assertions" : 2,
+      "failures" : [
+
+      ],
+      "name" : "duplicate_generation_does_not_rewrite"
+    },
+    {
+      "assertions" : 3,
+      "failures" : [
+
+      ],
+      "name" : "ordinary_pending_callback_coalesces_latest_state"
+    }
+  ],
+  "schemaVersion" : 1,
+  "scope" : "Foundation component; controlled private scheduling boundary; real UserDefaults; no Native UI or shared SQLite acceptance",
+  "suite" : "LegacyIdentityRegistry original-source persistence ordering"
+}
