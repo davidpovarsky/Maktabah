@@ -1,0 +1,27 @@
+{
+  "ref": "c02b16f3a19feb6ddb34e33805ccd6e5a871f026",
+  "product": {
+    "Source/LibraryBackend/QualifiedLocatorStore.swift": {
+      "git_blob": "3ea34f2be8a2acc1ef1c1d9a6373a4f490fa6bfd",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/c02b16f3a19feb6ddb34e33805ccd6e5a871f026/Source/LibraryBackend/QualifiedLocatorStore.swift"
+    },
+    "Source/Features/History/ViewModel/Extensions/History+Database.swift": {
+      "git_blob": "a85c5ce333dd72a81a42ba93c7c9e54928591557",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/c02b16f3a19feb6ddb34e33805ccd6e5a871f026/Source/Features/History/ViewModel/Extensions/History%2BDatabase.swift"
+    },
+    "Source/Features/History/ViewModel/Extensions/History+Core.swift": {
+      "git_blob": "a617b1334cfaebab087b43178874cf49597b6509",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/c02b16f3a19feb6ddb34e33805ccd6e5a871f026/Source/Features/History/ViewModel/Extensions/History%2BCore.swift"
+    },
+    "Source/Features/History/ViewModel/HistoryViewModel.swift": {
+      "git_blob": "5c0d31feaeff2f89427fcf0decddd767f693f854",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/c02b16f3a19feb6ddb34e33805ccd6e5a871f026/Source/Features/History/ViewModel/HistoryViewModel.swift"
+    }
+  },
+  "dependencies": {
+    "lease": "ee63c0fc68ad265429260da900f7a9f4117fcec4",
+    "models": "3c121c137f133fbeae5ef9548e2ad369a84273ff"
+  },
+  "status": "ACTUAL_INPUT_BASELINE_PRESERVED",
+  "ownership": "Ariel source review and fresh Codex Run41/f635 exact four-blob comparison; original native/release checkout untouched. Isolated component operated by Ariel."
+}

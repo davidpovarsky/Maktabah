@@ -1,0 +1,50 @@
+{
+  "RESULT.json": {
+    "sha256": "a0f35c31195a5881257dddf4b218af050dada93b34e0eec0351325b57c526eda",
+    "bytes": 25263
+  },
+  "ADMISSION.json": {
+    "sha256": "c43072b40add457d4bca701ccb21b80f1f514a0c22c550a487004df28ef10435",
+    "bytes": 6503
+  },
+  "INDEPENDENT_CLOSURE.json": {
+    "sha256": "8276e013ec6e7bacc81f5a19e8515f60e3c45157b6f6308a89e47d743d4b4819",
+    "bytes": 4695
+  },
+  "baseline-compile.stdout.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "baseline-compile.stderr.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "baseline-run.stdout.log": {
+    "sha256": "ec46971792acc31789c2cd2077f9170ca414aae6ad8cdce4e1582f42bd4f92a0",
+    "bytes": 6427
+  },
+  "baseline-run.stderr.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "candidate-compile.stdout.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "candidate-compile.stderr.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "candidate-run.stdout.log": {
+    "sha256": "946e506a2a9531dfd12fc04a2024f0aa6b654b1fb5797e01e58e94c8dd58e9d1",
+    "bytes": 6487
+  },
+  "candidate-run.stderr.log": {
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "run_mac_component.py": {
+    "sha256": "0c55eafc62bc7bffededfc9db5a10eb0005e4991b9eef1022f2d030548cb2b09",
+    "bytes": 11616
+  }
+}

@@ -1,0 +1,151 @@
+{
+  "agent_id": "agent-51c41cf4128643779f6475bb5c7feb83",
+  "run_id": "chat-50720875343d4dee9ec7252a0adb80b5",
+  "conversation_id": "conv-1e6cdadff974452ebeaf152dab0f0728",
+  "entry_utc": "2026-12-13T05:25:30.886932+00:00",
+  "deadline_epoch": 1797139650.886932,
+  "gate": {
+    "pressure": 1,
+    "free_percent": 58,
+    "estimated_available_ram": 9964324126,
+    "required_ram": 8858370048,
+    "disk_free": 48336920576,
+    "required_disk": 17490247680,
+    "compilers": [],
+    "unknown_compilers": []
+  },
+  "source_head": "c02b16f3a19feb6ddb34e33805ccd6e5a871f026",
+  "integrated_head": "ab1d7287573c56aa36e80fe7297a20d5c5dc07e8",
+  "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+  "swift_version": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "sqlite_header": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/sqlite3.h",
+  "sqlite_header_sha256": "08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa",
+  "inputs": {
+    "models": {
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+      "git_blob_sha": "3c121c137f133fbeae5ef9548e2ad369a84273ff"
+    },
+    "lease": {
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6",
+      "git_blob_sha": "ee63c0fc68ad265429260da900f7a9f4117fcec4"
+    },
+    "books": {
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea",
+      "git_blob_sha": "18cf80a3bc21acd96f3d3c9053389c37ffd1c7ec"
+    },
+    "reading": {
+      "sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "git_blob_sha": "59ce78b7657d77e917d0caa659e6bcf242cfeb54"
+    },
+    "arabic": {
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+      "git_blob_sha": "ba55408aea3d36c1b181d6de05cca449d924afc5"
+    },
+    "digits": {
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363",
+      "git_blob_sha": "5c5330f4b64a55e29a8d05ad200e1945653706d6"
+    },
+    "interner": {
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935",
+      "git_blob_sha": "b7f691eebaa1e5f6660f55cf1c4dee3a4e64bd29"
+    },
+    "store_baseline": {
+      "sha256": "31ad859705bf42d86c7eaac232f1807ab1233d61a279c62e5362d082443a4f82",
+      "git_blob_sha": "3ea34f2be8a2acc1ef1c1d9a6373a4f490fa6bfd"
+    },
+    "store_candidate": {
+      "sha256": "e0b5d63663fc9345a5bd81f33f72d24ece1a0ebdf3b760f6a38d9fd511dc99eb",
+      "git_blob_sha": "1a65c408547f3ba024f72ae3e906faed6e8415d0"
+    },
+    "members_baseline": {
+      "sha256": "66478441c1fbb2994b7eafd3feae130a2e1694aa849cb2246489fbcdd03c5f9b",
+      "git_blob_sha": "6a1838e9b42b6347d926071a4325564fbb5d2cc3"
+    },
+    "members_candidate": {
+      "sha256": "ba86d64437aa1cb41dd6f7f836f2e584973e3865ae83612b7a00bf580a82e66d",
+      "git_blob_sha": "40d4c949a44a30b7f5dc9ccad7a30d8417fa771d"
+    },
+    "ports": {
+      "sha256": "d1a1bde2c174626ae82111ec0d6c9aec04245ef03226ef997df11121e38d2556",
+      "git_blob_sha": "9882fa7d14291bde95fcbf9d7e1730e901d5f10e"
+    },
+    "driver": {
+      "sha256": "076f5308e7d93d5f9ab402da1907185502f8b9c1077be40e2065374d01f8538e",
+      "git_blob_sha": "1943cf46f8fc4dc0f2a80eb28265694de09b6312"
+    }
+  },
+  "root": "/Users/m1/builds/otz-avner-favorites-1a65c408-20261213",
+  "new_bytes_budget": 134217728,
+  "aggregate_rss_budget": 536870912,
+  "whole_seconds_budget": 120,
+  "compiler_owner": "Ariel operator for Avner favorites component; no app/simulator/release",
+  "operator_agent_id": "agent-e05932c2d32d4525bb21bfab0958aed7",
+  "grant_ref": {
+    "task": "1221440469347633",
+    "story": "1221443304599380"
+  },
+  "joined_forecasts": {
+    "owners": [
+      {
+        "owner": "P2",
+        "ram_bytes": 268435456,
+        "disk_bytes": 167772160,
+        "source_ref": "Conservative prior qualifier .25/160MiB pending original root read; no new grant inferred"
+      },
+      {
+        "owner": "Unknown reserve",
+        "ram_bytes": 536870912,
+        "disk_bytes": 8388608,
+        "source_ref": "Two historical unknown .25/4MiB scopes retained"
+      },
+      {
+        "owner": "ordinary",
+        "ram_bytes": 536870912,
+        "disk_bytes": 1073741824,
+        "source_ref": "Existing ordinary .5GiB RAM/1GiB NEW reserve"
+      },
+      {
+        "owner": "Cherri Native2",
+        "ram_bytes": 4294967296,
+        "disk_bytes": 2147483648,
+        "source_ref": "msg-cf5ba41027d54bb88fe56798454a9b1b actual67316/4GiB RAM/2GiB NEW; warm979e original returned"
+      },
+      {
+        "owner": "OS",
+        "ram_bytes": 2684354560,
+        "disk_bytes": 7516192768,
+        "source_ref": "Original shared OS reserve"
+      },
+      {
+        "owner": "old OTZ",
+        "ram_bytes": 0,
+        "disk_bytes": 6442450944,
+        "source_ref": "66505ff9 legacy running record; RAM unspecified, disk6 retained; numeric RAM contribution is known-sum placeholder, not a zero RAM claim; exact owner question forwarded msg8c980",
+        "ram_unknown": true
+      },
+      {
+        "owner": "agent-51c41cf4128643779f6475bb5c7feb83",
+        "ram_bytes": 536870912,
+        "disk_bytes": 134217728,
+        "source_ref": "Ariel single dispatch for Favorites original6 cases/27assertions after Snapshotaa417555 return"
+      }
+    ],
+    "prior_closures": {
+      "Main_c929": "78d8c582182c2fb492f937b948c3301a5623bbd6c953ef79b1531323f635537a",
+      "Main_d659": "edcb825e5ca1075a08443de9caeb37ab001b11cefd3fd960128d3146a4491eb5",
+      "Main_diagnostic": "9b29e46e9183a80cb88d2d6bef16225a49c819d272ac327ce93ec6989eae36f2",
+      "Cherri_creator": "7f7da63d6585472b6b7bc6077229bec8698021fc978b8f2fb71d370c259b3b25",
+      "Maya": "msg-cf454244e83d40f9873eb339d4543cfa",
+      "PDF": {
+        "result": "fb86214895f25af869601a90d7e229fdda10df3b2a7869de59d3736560aec4ab",
+        "lease": "3e8e803b87c30033d2aac400d97db90763873b62a4983c43819223373b3716e5",
+        "owner_return": "1221443359528378"
+      },
+      "Cherri_warm": "979e56137315b460ce247f6abea798e95fb5dd7e9f69d6ebfc4a1da1c5fd0c11"
+    }
+  },
+  "joined_compilers": [],
+  "joined_foreign_ancestors": [],
+  "controller_sha256": "0c55eafc62bc7bffededfc9db5a10eb0005e4991b9eef1022f2d030548cb2b09"
+}

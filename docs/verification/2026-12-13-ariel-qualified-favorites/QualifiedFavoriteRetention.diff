@@ -1,0 +1,141 @@
+--- a/Source/LibraryBackend/QualifiedLocatorStore.swift
++++ b/Source/LibraryBackend/QualifiedLocatorStore.swift
+@@ -73,6 +73,7 @@
+ 
+     struct PublishedEntries: Sendable {
+         let entries: [HistoryEntry]
++        let favoriteLocators: [TextLocator]
+         let observation: PublicationSource.Observation?
+     }
+     nonisolated private let storage: Storage
+@@ -85,6 +86,16 @@
+         // Optional keeps the original v1 JSON readable without a migration of
+         // history/favorites. This is replay metadata in the same original file.
+         var nativeFavoriteRequests: [String: String]?
++
++        /// Favorites outlive the bounded history. Keep visible history order,
++        /// then append retained favorites in a stable order without inventing
++        /// a history timestamp or a title for entries that were evicted.
++        var orderedFavoriteLocators: [TextLocator] {
++            let historyIDs = Set(history.map(\.id))
++            return history.compactMap { favorites[$0.id] }
++                + favorites.keys.sorted().filter { !historyIDs.contains($0) }
++                    .compactMap { favorites[$0] }
++        }
+     }
+ 
+     struct HistoryEntry: Codable, Hashable, Identifiable, Sendable {
+@@ -148,6 +159,13 @@
+         }
+     }
+ 
++    func toggleFavorite(_ locator: TextLocator, title: String) async throws {
++        try storage.mutate { state in
++            let favorite = state.favorites[locator.persistenceKey] == nil
++            Self.applyFavorite(favorite, locator: locator, title: title, state: &state)
++        }
++    }
++
+     func entries() -> [HistoryEntry] { storage.read { $0.history } }
+ 
+     func entriesWithObservation() -> PublishedEntries {
+@@ -170,6 +188,7 @@
+             state.history[index].isFavorite = favorite
+         } else if favorite {
+             state.history.insert(.init(locator: locator, title: title, lastOpened: Date(), isFavorite: true), at: 0)
++            state.history = Array(state.history.prefix(500))
+         }
+     }
+ 
+@@ -231,13 +250,13 @@
+         func readPublishedEntries() -> PublishedEntries {
+             lock.lock(); defer { lock.unlock() }
+             guard let lease = try? MaktabahUserDataFileLease(url: fileURL.appendingPathExtension("lock"), exclusive: false) else {
+-                return .init(entries: state.history, observation: nil)
++                return .init(entries: state.history, favoriteLocators: state.orderedFavoriteLocators, observation: nil)
+             }
+             defer { withExtendedLifetime(lease) {} }
+             do {
+                 try reload()
+-                return .init(entries: state.history, observation: publicationSource.capture())
+-            } catch { return .init(entries: state.history, observation: nil) }
++                return .init(entries: state.history, favoriteLocators: state.orderedFavoriteLocators, observation: publicationSource.capture())
++            } catch { return .init(entries: state.history, favoriteLocators: state.orderedFavoriteLocators, observation: nil) }
+         }
+ 
+         func mutate<Value>(_ body: (inout State) throws -> Value) throws -> Value {
+--- a/Source/Features/History/ViewModel/Extensions/History+Database.swift
++++ b/Source/Features/History/ViewModel/Extensions/History+Database.swift
+@@ -75,9 +75,10 @@
+                 self.historyBooks = relevant.filter { $0.lastOpened != .distantPast }.compactMap { entry in
+                     MaktabahBackendAdapter.resolveBook(for: entry.locator, in: LibraryDataManager.shared)
+                 }
+-                self.favoriteBooks = relevant.filter(\.isFavorite).compactMap { entry in
+-                    MaktabahBackendAdapter.resolveBook(for: entry.locator, in: LibraryDataManager.shared)
+-                }
++                self.favoriteBooks = publicationEntries.favoriteLocators
++                    .filter { $0.backend == active }.compactMap { locator in
++                        MaktabahBackendAdapter.resolveBook(for: locator, in: LibraryDataManager.shared)
++                    }
+                 self.completeQualifiedPublication(publicationLoad, entries: publicationEntries)
+             }
+         }
+--- a/Source/Features/History/ViewModel/Extensions/History+Core.swift
++++ b/Source/Features/History/ViewModel/Extensions/History+Core.swift
+@@ -175,9 +175,7 @@
+     func toggleFavorite(_ book: BooksData) {
+         guard let locator = book.backendLocator else { toggleFavorite(book.id); return }
+         Task { [weak self] in
+-            let current = await QualifiedLocatorStore.shared.entries()
+-                .first(where: { $0.locator.persistenceKey == locator.persistenceKey })?.isFavorite ?? false
+-            try? await QualifiedLocatorStore.shared.setFavorite(!current, locator: locator, title: book.book)
++            try? await QualifiedLocatorStore.shared.toggleFavorite(locator, title: book.book)
+             await MainActor.run { self?.loadBooksData() }
+         }
+     }
+--- a/Source/Features/History/ViewModel/HistoryViewModel.swift
++++ b/Source/Features/History/ViewModel/HistoryViewModel.swift
+@@ -36,7 +36,8 @@
+         guard let revision = load.revision, qualifiedLoadRevision == revision,
+               load.isCurrent, let observation = entries.observation, observation.isCurrent,
+               let publication = HistoryQualifiedPublication(
+-                model: self, load: load, entries: entries.entries, observation: observation) else { return }
++                model: self, load: load, entries: entries.entries,
++                favoriteLocators: entries.favoriteLocators, observation: observation) else { return }
+         qualifiedPublication = publication
+     }
+ 
+@@ -232,21 +233,29 @@
+ 
+     init?(model: HistoryViewModel, load: Load,
+           entries: [QualifiedLocatorStore.HistoryEntry],
++          favoriteLocators: [TextLocator],
+           observation: QualifiedLocatorStore.PublicationSource.Observation) {
+         guard load.isCurrent, observation.isCurrent else { return nil }
+         let relevant = entries.filter { $0.locator.backend == load.backend }
+         guard Set(relevant.map(\.id)).count == relevant.count else { return nil }
+         let byID = Dictionary(uniqueKeysWithValues: relevant.map { ($0.id, $0) })
++        let relevantFavorites = favoriteLocators.filter { $0.backend == load.backend }
++        guard Set(relevantFavorites.map(\.persistenceKey)).count == relevantFavorites.count else { return nil }
++        let favoritesByID = Dictionary(uniqueKeysWithValues: relevantFavorites.map { ($0.persistenceKey, $0) })
+         func cards(_ books: [BooksData], favorite: Bool) -> [Card]? {
+             // The original ForEach uses numeric work IDs. Two positions of the
+             // same work cannot be distinguished by that original row identity.
+             guard Set(books.map(\.id)).count == books.count else { return nil }
+             var result: [Card] = []
+             for book in books {
+-                guard let locator = book.backendLocator, locator.backend == load.backend,
+-                      let entry = byID[locator.persistenceKey], entry.locator == locator,
+-                      favorite ? entry.isFavorite : entry.lastOpened != .distantPast else { return nil }
+-                result.append(Card(book: book, locator: locator, recordID: entry.id))
++                guard let locator = book.backendLocator, locator.backend == load.backend else { return nil }
++                if favorite {
++                    guard favoritesByID[locator.persistenceKey] == locator else { return nil }
++                } else {
++                    guard let entry = byID[locator.persistenceKey], entry.locator == locator,
++                          entry.lastOpened != .distantPast else { return nil }
++                }
++                result.append(Card(book: book, locator: locator, recordID: locator.persistenceKey))
+             }
+             return result
+         }

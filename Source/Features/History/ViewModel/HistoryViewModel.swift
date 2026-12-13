@@ -36,7 +36,8 @@ class HistoryViewModel: ViewModelBase, ObservableObject {
         guard let revision = load.revision, qualifiedLoadRevision == revision,
               load.isCurrent, let observation = entries.observation, observation.isCurrent,
               let publication = HistoryQualifiedPublication(
-                model: self, load: load, entries: entries.entries, observation: observation) else { return }
+                model: self, load: load, entries: entries.entries,
+                favoriteLocators: entries.favoriteLocators, observation: observation) else { return }
         qualifiedPublication = publication
     }
 
@@ -232,21 +233,29 @@ final class HistoryQualifiedPublication {
 
     init?(model: HistoryViewModel, load: Load,
           entries: [QualifiedLocatorStore.HistoryEntry],
+          favoriteLocators: [TextLocator],
           observation: QualifiedLocatorStore.PublicationSource.Observation) {
         guard load.isCurrent, observation.isCurrent else { return nil }
         let relevant = entries.filter { $0.locator.backend == load.backend }
         guard Set(relevant.map(\.id)).count == relevant.count else { return nil }
         let byID = Dictionary(uniqueKeysWithValues: relevant.map { ($0.id, $0) })
+        let relevantFavorites = favoriteLocators.filter { $0.backend == load.backend }
+        guard Set(relevantFavorites.map(\.persistenceKey)).count == relevantFavorites.count else { return nil }
+        let favoritesByID = Dictionary(uniqueKeysWithValues: relevantFavorites.map { ($0.persistenceKey, $0) })
         func cards(_ books: [BooksData], favorite: Bool) -> [Card]? {
             // The original ForEach uses numeric work IDs. Two positions of the
             // same work cannot be distinguished by that original row identity.
             guard Set(books.map(\.id)).count == books.count else { return nil }
             var result: [Card] = []
             for book in books {
-                guard let locator = book.backendLocator, locator.backend == load.backend,
-                      let entry = byID[locator.persistenceKey], entry.locator == locator,
-                      favorite ? entry.isFavorite : entry.lastOpened != .distantPast else { return nil }
-                result.append(Card(book: book, locator: locator, recordID: entry.id))
+                guard let locator = book.backendLocator, locator.backend == load.backend else { return nil }
+                if favorite {
+                    guard favoritesByID[locator.persistenceKey] == locator else { return nil }
+                } else {
+                    guard let entry = byID[locator.persistenceKey], entry.locator == locator,
+                          entry.lastOpened != .distantPast else { return nil }
+                }
+                result.append(Card(book: book, locator: locator, recordID: locator.persistenceKey))
             }
             return result
         }

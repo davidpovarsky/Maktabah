@@ -1,0 +1,96 @@
+{
+  "status": "ACTUAL_RED_GREEN",
+  "cases": 6,
+  "assertion_sites": 27,
+  "original_receiver_toggle_calls": 33,
+  "shared_store_isolation": "refuse before touching shared singleton if default file exists; activate already-prepared private file with mayMigrate=false",
+  "source_deletion_detection": "NOT_CLAIMED; actual original resolver cold fallback is retained",
+  "scope": "Whole storage/model files and verbatim complete original members; explicit catalog/context/identity ports and test-only MainActor receiver, not app init or native acceptance",
+  "files": {
+    "acceptance/Driver.swift": {
+      "bytes": 14591,
+      "sha256": "076f5308e7d93d5f9ab402da1907185502f8b9c1077be40e2065374d01f8538e"
+    },
+    "acceptance/FixturePorts.swift": {
+      "bytes": 2309,
+      "sha256": "d1a1bde2c174626ae82111ec0d6c9aec04245ef03226ef997df11121e38d2556"
+    },
+    "acceptance/assemble_fixture.py": {
+      "bytes": 4723,
+      "sha256": "3c6ea32978b0b051abe1f1979854537b5edf2591be13aec34a6e93fdba1ed9c0"
+    },
+    "acceptance/EXTRACTION.json": {
+      "bytes": 6484,
+      "sha256": "9ad9ca90111b6e00ed801c61f6cef3e109a7f11256463cb6997795059137295a"
+    },
+    "acceptance/original/LibraryBackendModels.swift": {
+      "bytes": 32908,
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5"
+    },
+    "acceptance/original/MaktabahUserDataFileLease.swift": {
+      "bytes": 3628,
+      "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+    },
+    "acceptance/original/Source/Features/Library/Models/BooksData.swift": {
+      "bytes": 1899,
+      "sha256": "633d14df658cf63db9f85cf672f541237247b9599d365d0a6c3efea85148b8ea"
+    },
+    "acceptance/original/Source/Features/History/Models/ReadingEntry.swift": {
+      "bytes": 1340,
+      "sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f"
+    },
+    "acceptance/original/Source/Core/TextProcessing/String+Arabic.swift": {
+      "bytes": 12083,
+      "sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9"
+    },
+    "acceptance/original/Source/ChavrusaText/SharedOriginal/TextProcessing/String+ArabicDigits.swift": {
+      "bytes": 2395,
+      "sha256": "618ca5f29f1e482e13d1f5dd6ac9613d6ef0a84a7a3dd59b8d727b31a19e6363"
+    },
+    "acceptance/original/Source/Core/TextProcessing/StringInterner.swift": {
+      "bytes": 1386,
+      "sha256": "614a51ca959684237265497adca629a952339367adf63c67d57432db91b11935"
+    },
+    "acceptance/generated/baseline/OriginalHistoryMembers.swift": {
+      "bytes": 12059,
+      "sha256": "66478441c1fbb2994b7eafd3feae130a2e1694aa849cb2246489fbcdd03c5f9b"
+    },
+    "acceptance/generated/candidate/OriginalHistoryMembers.swift": {
+      "bytes": 12520,
+      "sha256": "ba86d64437aa1cb41dd6f7f836f2e584973e3865ae83612b7a00bf580a82e66d"
+    }
+  },
+  "controller_sha256": "0c55eafc62bc7bffededfc9db5a10eb0005e4991b9eef1022f2d030548cb2b09",
+  "runtime_status": "ACTUAL_BASELINE_2_OF_6_CANDIDATE_6_OF_6",
+  "resource_join": "Actual current named forecasts and fresh gate are preserved in results/ADMISSION.json; independent closure returned only this exact component allocation.",
+  "peer_review": "Reut source-only review; removed early iteration exhaustion while retaining1s deadline and27assertions; wait diagnostics added",
+  "compatibility_test_blob": "0ae4c53082e8a4f72b404ca6e82fa02e60661594",
+  "stage_sha256": "7b10bdef25dba380781e6e6692904877abd3b493a91dfabbb693add3bbaa072c",
+  "actual": {
+    "operator": "Ariel agent-e05932c2d32d4525bb21bfab0958aed7",
+    "independent_closure_verifier": "Avner agent-51c41cf4128643779f6475bb5c7feb83",
+    "baseline_cases": {
+      "pass": 2,
+      "fail": 4
+    },
+    "candidate_cases": {
+      "pass": 6,
+      "fail": 0
+    },
+    "baseline_assertions": {
+      "pass": 17,
+      "fail": 10
+    },
+    "candidate_assertions": {
+      "pass": 27,
+      "fail": 0
+    },
+    "entry_utc": "2026-12-13T05:25:30.886932+00:00",
+    "completed_utc": "2026-12-13T05:25:43.712091+00:00",
+    "result_sha256": "a0f35c31195a5881257dddf4b218af050dada93b34e0eec0351325b57c526eda",
+    "closure_sha256": "8276e013ec6e7bacc81f5a19e8515f60e3c45157b6f6308a89e47d743d4b4819",
+    "all_13_inputs_unchanged": true,
+    "future_ram_bytes": 0,
+    "future_new_bytes": 0
+  }
+}

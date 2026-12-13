@@ -1,0 +1,115 @@
+{
+  "boundary": "Assemble exact original members, without translating their implementation.\n\nWhole Store/Models/FileLease/BooksData/ReadingEntry/string sources are compiled.\nOriginal History methods and the entire HistoryQualifiedPublication class are\nextracted verbatim into an explicitly test-only MainActor receiver; no app init,\nobservers, persistence singleton setup or real UI lifecycle is claimed. Catalog,\nbackend context and identity providers are explicit fixture ports. The original\nresolveBook method itself executes unchanged, including cold-catalog fallback.\n",
+  "variants": {
+    "baseline": {
+      "source_sha256": {
+        "Source/Features/History/ViewModel/HistoryViewModel.swift": "1c9c6427d22e6785c37b238d2ee9024290b37cc73b48d3f61da0319b03a107df",
+        "Source/Features/History/ViewModel/Extensions/History+Database.swift": "4a07073a687e31a8d929d1483a6bad73020adcaaea65f536ae4df4afc2d208ac",
+        "Source/Features/History/ViewModel/Extensions/History+Core.swift": "506fe3b6df53924d83793988b4be4390a75eac40882fa252ae80f341ec14a161"
+      },
+      "members": [
+        {
+          "path": "Source/Features/History/ViewModel/HistoryViewModel.swift",
+          "signature": "    func beginQualifiedPublication()",
+          "sha256": "da67eb53ea1ed954db58c7e99cb0886e92c2cf3362047e5de44355d468597586"
+        },
+        {
+          "path": "Source/Features/History/ViewModel/HistoryViewModel.swift",
+          "signature": "    func invalidateQualifiedPublication()",
+          "sha256": "a885942a50c43aac3d2e0443c8ea7ce8bdb8abb6a7570f4feef6541b4a582497"
+        },
+        {
+          "path": "Source/Features/History/ViewModel/HistoryViewModel.swift",
+          "signature": "    func completeQualifiedPublication(",
+          "sha256": "d07f092199abab3d345538826076649cb10aaf1a0b711721b1d0be491156b202"
+        },
+        {
+          "path": "Source/Features/History/ViewModel/HistoryViewModel.swift",
+          "signature": "    func isCurrentQualifiedLoad(",
+          "sha256": "09c753444bfef25d4139a586496cb55b99ad4081f50ca02d71e5003f5691398d"
+        },
+        {
+          "path": "Source/Features/History/ViewModel/HistoryViewModel.swift",
+          "signature": "    var favoriteBookIds: [Int]",
+          "sha256": "59368e893f416ad69bb7c652b2fb3f8fcabb134c0d51d8e0aa0a0acc4332a5c7"
+        },
+        {
+          "path": "Source/Features/History/ViewModel/Extensions/History+Database.swift",
+          "signature": "    func loadBooksData()",
+          "sha256": "9dd33fe3849d2418d7fe9f87debbaaae62554951392287692b8f8948f7ce08c0"
+        },
+        {
+          "path": "Source/Features/History/ViewModel/Extensions/History+Core.swift",
+          "signature": "    func toggleFavorite(_ book: BooksData)",
+          "sha256": "8d8ec5a8fbccb8b072296db469577813faf25b7a18278b96871a8b0baf701997"
+        }
+      ],
+      "publication_class_sha256": "1b77552a2553a885097f5a2aaf154f57750c52398f839b69c4e435e92e32f039",
+      "receiver_sha256": "66478441c1fbb2994b7eafd3feae130a2e1694aa849cb2246489fbcdd03c5f9b",
+      "declarations": [
+        "    var entriesByBookId: [Int: ReadingEntry] = [:]",
+        "    var historyOrder: [Int] = []",
+        "    var historyBooks: [BooksData] = []",
+        "    var favoriteBooks: [BooksData] = []",
+        "    private(set) var qualifiedPublication: HistoryQualifiedPublication?",
+        "    private var qualifiedLoadRevision: UInt64? = 0"
+      ]
+    },
+    "candidate": {
+      "source_sha256": {
+        "Source/Features/History/ViewModel/HistoryViewModel.swift": "287b3a3f3867ac5a74e7b6976d5fcef114b3b919ffbfa4068eac18007794b0f9",
+        "Source/Features/History/ViewModel/Extensions/History+Database.swift": "40aed9fa727f1b596cdce342cb264e7420d33add4aa134c1fa9b9a111d7e140d",
+        "Source/Features/History/ViewModel/Extensions/History+Core.swift": "0817a8eaf8eb3a2d48ff587e2454e05745a8c0a8da327cbfc11fa96c60abaf0a"
+      },
+      "members": [
+        {
+          "path": "Source/Features/History/ViewModel/HistoryViewModel.swift",
+          "signature": "    func beginQualifiedPublication()",
+          "sha256": "da67eb53ea1ed954db58c7e99cb0886e92c2cf3362047e5de44355d468597586"
+        },
+        {
+          "path": "Source/Features/History/ViewModel/HistoryViewModel.swift",
+          "signature": "    func invalidateQualifiedPublication()",
+          "sha256": "a885942a50c43aac3d2e0443c8ea7ce8bdb8abb6a7570f4feef6541b4a582497"
+        },
+        {
+          "path": "Source/Features/History/ViewModel/HistoryViewModel.swift",
+          "signature": "    func completeQualifiedPublication(",
+          "sha256": "be2a9854c45fd7407b82615dd1aa2266c53f5fe540505ab036f5a6f6b381362d"
+        },
+        {
+          "path": "Source/Features/History/ViewModel/HistoryViewModel.swift",
+          "signature": "    func isCurrentQualifiedLoad(",
+          "sha256": "09c753444bfef25d4139a586496cb55b99ad4081f50ca02d71e5003f5691398d"
+        },
+        {
+          "path": "Source/Features/History/ViewModel/HistoryViewModel.swift",
+          "signature": "    var favoriteBookIds: [Int]",
+          "sha256": "59368e893f416ad69bb7c652b2fb3f8fcabb134c0d51d8e0aa0a0acc4332a5c7"
+        },
+        {
+          "path": "Source/Features/History/ViewModel/Extensions/History+Database.swift",
+          "signature": "    func loadBooksData()",
+          "sha256": "a919ed029bfb268d57bad5d5d20e87377f20388db09698faf209d32a078309d2"
+        },
+        {
+          "path": "Source/Features/History/ViewModel/Extensions/History+Core.swift",
+          "signature": "    func toggleFavorite(_ book: BooksData)",
+          "sha256": "03b9fc0a6e36c4e377e96e1de896b47d4b78abdc148d463b8a6848bce0ce009d"
+        }
+      ],
+      "publication_class_sha256": "94be1065d25a2b942247681bde1add9dabe8fdb2bc4362dc80b15ad355c9af05",
+      "receiver_sha256": "ba86d64437aa1cb41dd6f7f836f2e584973e3865ae83612b7a00bf580a82e66d",
+      "declarations": [
+        "    var entriesByBookId: [Int: ReadingEntry] = [:]",
+        "    var historyOrder: [Int] = []",
+        "    var historyBooks: [BooksData] = []",
+        "    var favoriteBooks: [BooksData] = []",
+        "    private(set) var qualifiedPublication: HistoryQualifiedPublication?",
+        "    private var qualifiedLoadRevision: UInt64? = 0"
+      ]
+    }
+  },
+  "original_resolver_sha256": "72d6d386a6e78c950fb3c9e23ba9d72cd3346dcd9f50326a9eb5335c00e9d8eb",
+  "normalizer_member_sha256": "594bf463652a4109e367052c147c503dd87d3469eb0463409283492e4186baaa"
+}

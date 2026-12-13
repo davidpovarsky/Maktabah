@@ -1,0 +1,17 @@
+{
+  "utc": "2026-12-13T04:44:10.968318+00:00",
+  "sha": "c02b16f3a19feb6ddb34e33805ccd6e5a871f026",
+  "read_only": true,
+  "candidate_paths": [
+    "Scripts/CI/SDKPrivateMirror/mirror_qualified_sdk.py"
+  ],
+  "tool_roots": [
+    "Scripts",
+    "tools"
+  ],
+  "grep": {
+    "returncode": 0,
+    "stdout": "c02b16f3a19feb6ddb34e33805ccd6e5a871f026:Scripts/CI/final-integration-source.inputs.json:13015:      \"path\": \"Source/LibraryBackend/QualifiedLocatorStore.swift\"\n",
+    "stderr": ""
+  }
+}
