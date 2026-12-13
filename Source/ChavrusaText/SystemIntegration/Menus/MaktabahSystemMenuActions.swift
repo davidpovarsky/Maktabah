@@ -49,7 +49,12 @@ enum MaktabahSystemMenuActions {
                         content: content, presentation: .newTab)
                     try await request.navigate(intent)
                 }
-            } catch { report(error, source: source) }
+            } catch {
+                // A later selection may have retired this menu publication
+                // while its original route was waiting for the renderer.
+                guard isCurrent() else { return }
+                report(error, source: source)
+            }
         }
     }
 
