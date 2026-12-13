@@ -1,0 +1,65 @@
+{
+  "job": "job_55341b0c0089",
+  "component_status": "COMPONENT_FAILED",
+  "controller": 32444,
+  "seen_identities": [
+    {
+      "pid": 32444,
+      "ppid": 363,
+      "pgid": 32444,
+      "rss": 13467648,
+      "birth": "Sun Dec 13 05:11:25 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python"
+    },
+    {
+      "pid": 32468,
+      "ppid": 32444,
+      "pgid": 32468,
+      "rss": 2539520,
+      "birth": "Sun Dec 13 05:11:26 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python"
+    },
+    {
+      "pid": 32470,
+      "ppid": 32468,
+      "pgid": 32470,
+      "rss": 35586048,
+      "birth": "Sun Dec 13 05:11:26 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver"
+    },
+    {
+      "pid": 32478,
+      "ppid": 32470,
+      "pgid": 32478,
+      "rss": 36356096,
+      "birth": "Sun Dec 13 05:11:26 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    }
+  ],
+  "known_groups": [
+    32468,
+    32470,
+    32478
+  ],
+  "checks": [
+    {
+      "utc": "2026-12-13T04:12:38.486723+00:00",
+      "remaining": []
+    },
+    {
+      "utc": "2026-12-13T04:12:38.557560+00:00",
+      "remaining": []
+    }
+  ],
+  "inputs_unchanged": {
+    "baseline.swift": true,
+    "iOSNavigationManager+OtzariaLinkedSource.swift": true,
+    "OriginalBookResolver.swift": true,
+    "Fixture.swift": true,
+    "run_checks.py": true,
+    "mac_guard.py": true
+  },
+  "remaining_allocation_bytes": 11628544,
+  "future_RAM_NEW_returned": true,
+  "result_sha256": "56dc2a1ade1bc8dcfcbf7f1aa93e2c0d52d651461a290a46ee7ffa0021ddb458"
+}

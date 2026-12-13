@@ -1,0 +1,230 @@
+{
+  "owner": "agent-990c0444b34b44ecadac47683823483d",
+  "entry_utc": "2026-12-13T04:11:26.473289+00:00",
+  "controller_pid": 32444,
+  "status": "COMPONENT_FAILED",
+  "observed_peak_rss_bytes": 268091392,
+  "maximum_new_allocated_bytes": 11628544,
+  "samples": 10,
+  "capacity": {
+    "utc": "2026-12-13T04:11:26.515690+00:00",
+    "pressure": 1,
+    "memory_free_percent": 60,
+    "available_memory_estimate_bytes": 10307921510,
+    "required_memory_bytes": 9663676416,
+    "disk_free_bytes": 51748737024,
+    "required_disk_bytes": 26977763328
+  },
+  "driver_pid": 32468,
+  "driver_exit": 1,
+  "component": {
+    "scope": "Swift/SQLite component with deterministic app boundaries",
+    "source_base": "d6de9d1925533d11f1415f16d62af4cf42889778",
+    "integrated_base": "3b9b45798795ccfcaac4bb50532a5d9752b01105",
+    "preimage_git_blob": "26fed7db27d9e7a2adc884e266111b9835542b31",
+    "postimage_git_blob": "e852e51e3d19e424c275c509f59dbaa8378edac3",
+    "inputs": {
+      "baseline.swift": "b7c90a0c3820f16cb406c9a758deaccba365377a6ce0ff4429ca27c218c04b1a",
+      "iOSNavigationManager+OtzariaLinkedSource.swift": "bc9cc817c36d265c604763d54a7a1411dbe96e370afb84816cdc1c062ac74256",
+      "OriginalBookResolver.swift": "4f1f8df07cc81217286bbdf49f4333b8fbd7551b7366ed4da18d5611fe2b41e9",
+      "Fixture.swift": "6a50047490668d5ce43d5ac86b36c68ab5d5dbb7a7c8e21bd33ab930849a8575",
+      "run_checks.py": "757bf56b0e524d0cfadb9ab2d984ff2296682204d930bc7ed2a1e7fdbbbe8719"
+    },
+    "commands": [
+      {
+        "command": [
+          "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+          "-swift-version",
+          "5",
+          "-parse-as-library",
+          "-j",
+          "1",
+          "-module-cache-path",
+          "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213/evidence/module-cache",
+          "-I",
+          "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213/evidence/SQLite3",
+          "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213/evidence/baseline.swift",
+          "-o",
+          "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213/evidence/baseline",
+          "-sdk",
+          "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk"
+        ],
+        "pid": 32470,
+        "exit": 1,
+        "timeout": false,
+        "seconds": 2.04,
+        "log": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213/evidence/baseline-compile.log",
+        "sha256": "c142bcdafd594bb0c51c2f41e758c1462321904d81f963562d15279eda3e09e6"
+      }
+    ],
+    "result": "INCOMPLETE",
+    "app_build": "NOT_RUN",
+    "native": "NOT_RUN",
+    "physical": "NOT_RUN",
+    "testflight": "NOT_RUN"
+  },
+  "closure1": {
+    "utc": "2026-12-13T04:11:28.878381+00:00",
+    "remaining": []
+  },
+  "closure2": {
+    "utc": "2026-12-13T04:11:28.949882+00:00",
+    "remaining": []
+  },
+  "seen_identities": [
+    {
+      "pid": 32444,
+      "ppid": 363,
+      "pgid": 32444,
+      "rss": 13467648,
+      "birth": "Sun Dec 13 05:11:25 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python"
+    },
+    {
+      "pid": 32468,
+      "ppid": 32444,
+      "pgid": 32468,
+      "rss": 2539520,
+      "birth": "Sun Dec 13 05:11:26 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python"
+    },
+    {
+      "pid": 32470,
+      "ppid": 32468,
+      "pgid": 32470,
+      "rss": 35586048,
+      "birth": "Sun Dec 13 05:11:26 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-driver"
+    },
+    {
+      "pid": 32478,
+      "ppid": 32470,
+      "pgid": 32478,
+      "rss": 36356096,
+      "birth": "Sun Dec 13 05:11:26 2026",
+      "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-frontend"
+    }
+  ],
+  "reaped_observation_identities": [
+    {
+      "pid": 32467,
+      "ppid": 32444,
+      "pgid": 32444,
+      "rss": 2260992,
+      "birth": "Sun Dec 13 05:11:26 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 32469,
+      "ppid": 32444,
+      "pgid": 32444,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:11:26 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 32479,
+      "ppid": 32444,
+      "pgid": 32444,
+      "rss": 2260992,
+      "birth": "Sun Dec 13 05:11:26 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 32483,
+      "ppid": 32444,
+      "pgid": 32444,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:11:27 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 32502,
+      "ppid": 32444,
+      "pgid": 32444,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:11:27 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 32520,
+      "ppid": 32444,
+      "pgid": 32444,
+      "rss": 2260992,
+      "birth": "Sun Dec 13 05:11:27 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 32536,
+      "ppid": 32444,
+      "pgid": 32444,
+      "rss": 2260992,
+      "birth": "Sun Dec 13 05:11:27 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 32537,
+      "ppid": 32444,
+      "pgid": 32444,
+      "rss": 2260992,
+      "birth": "Sun Dec 13 05:11:27 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 32538,
+      "ppid": 32444,
+      "pgid": 32444,
+      "rss": 2260992,
+      "birth": "Sun Dec 13 05:11:28 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 32539,
+      "ppid": 32444,
+      "pgid": 32444,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:11:28 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 32540,
+      "ppid": 32444,
+      "pgid": 32444,
+      "rss": 2260992,
+      "birth": "Sun Dec 13 05:11:28 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 32541,
+      "ppid": 32444,
+      "pgid": 32444,
+      "rss": 2277376,
+      "birth": "Sun Dec 13 05:11:28 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 32542,
+      "ppid": 32444,
+      "pgid": 32444,
+      "rss": 2260992,
+      "birth": "Sun Dec 13 05:11:28 2026",
+      "comm": "/bin/ps"
+    },
+    {
+      "pid": 32543,
+      "ppid": 32444,
+      "pgid": 32444,
+      "rss": 2310144,
+      "birth": "Sun Dec 13 05:11:28 2026",
+      "comm": "/bin/ps"
+    }
+  ],
+  "known_process_groups": [
+    32468,
+    32470,
+    32478
+  ],
+  "final_allocated_bytes": 11628544,
+  "completed_utc": "2026-12-13T04:11:29.023175+00:00",
+  "source_unchanged": true
+}

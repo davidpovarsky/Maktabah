@@ -1,0 +1,78 @@
+{
+  "attempt01/ADMISSION.json": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213/ADMISSION.json",
+    "sha256": "067a556c8753de247ee20d6ac10435fc38c5c48d3218c4e1db0b30aeb1b078ba"
+  },
+  "attempt01/RESULT.json": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213/RESULT.json",
+    "sha256": "56dc2a1ade1bc8dcfcbf7f1aa93e2c0d52d651461a290a46ee7ffa0021ddb458"
+  },
+  "attempt01/INDEPENDENT-CLOSURE.json": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213/INDEPENDENT-CLOSURE.json",
+    "sha256": "8fd94f8846d63d8294ff3b9c3c3fccceb529bca9adfb92da432896e6c931d4ab"
+  },
+  "attempt01/driver.log": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213/driver.log",
+    "sha256": "37dfbb446769972856ab05e6a9f439f3a425f2db52743914b89f1b00671a98e5"
+  },
+  "attempt01/run_checks.py": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213/run_checks.py",
+    "sha256": "757bf56b0e524d0cfadb9ab2d984ff2296682204d930bc7ed2a1e7fdbbbe8719"
+  },
+  "attempt01/mac_guard.py": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213/mac_guard.py",
+    "sha256": "ee62236afa2d9d9f8849a753c42a8f01c7daeced1d6a11ab5659836b5f07616a"
+  },
+  "attempt01/evidence/result.json": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213/evidence/result.json",
+    "sha256": "b9e3878c5cd10dfb48da437654f1495be0e052caeed7dd7849a5029c55dd6278"
+  },
+  "attempt01/evidence/baseline-compile.log": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213/evidence/baseline-compile.log",
+    "sha256": "c142bcdafd594bb0c51c2f41e758c1462321904d81f963562d15279eda3e09e6"
+  },
+  "attempt02/ADMISSION.json": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213-attempt02/ADMISSION.json",
+    "sha256": "bc2cf2a8948ee5cc1c477250aa8a3ccfd6fb9997471b6c048476664426a77cc4"
+  },
+  "attempt02/RESULT.json": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213-attempt02/RESULT.json",
+    "sha256": "31db2c9e3dc6a85d1961aae6c5d6605be231e63b4f504604ed65c60e9ec9bff1"
+  },
+  "attempt02/INDEPENDENT-CLOSURE.json": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213-attempt02/INDEPENDENT-CLOSURE.json",
+    "sha256": "b510b858a9db58cdcaa5ccf6156cec36ca85b5e90bb8c16427b55526a5fb3412"
+  },
+  "attempt02/driver.log": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213-attempt02/driver.log",
+    "sha256": "523b39734b12c5d929fd85b55cca5bb96f89e3fce57c158fb162badfd3cb7de7"
+  },
+  "attempt02/run_checks.py": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213-attempt02/run_checks.py",
+    "sha256": "d6062b572149ea5aabe5c83528ef6555141fa6c43fe10d57fb1df61cf6e4c9d5"
+  },
+  "attempt02/mac_guard.py": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213-attempt02/mac_guard.py",
+    "sha256": "a3e6b16f8e480731b8d177eee8f30b540a1d3bb737fdf697f7eeeb15d42802ff"
+  },
+  "attempt02/evidence/result.json": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213-attempt02/evidence/result.json",
+    "sha256": "1a407cb3059e01c4948d813c321141de1dd4a16b40a670223d13d77878255fd4"
+  },
+  "attempt02/evidence/baseline-compile.log": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213-attempt02/evidence/baseline-compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "attempt02/evidence/baseline-run.log": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213-attempt02/evidence/baseline-run.log",
+    "sha256": "e15853f3bd5dd032e4ebc0deadd86b0c528a93a74b3760c519c5d92893de2962"
+  },
+  "attempt02/evidence/candidate-compile.log": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213-attempt02/evidence/candidate-compile.log",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "attempt02/evidence/candidate-run.log": {
+    "remote_path": "/Users/m1/builds/otz-reut-linkedsource-e852e51e-20261213-attempt02/evidence/candidate-run.log",
+    "sha256": "c05504ec21afc092601680d26a4b4d652b8ec631c26882079909db5bb865f5ea"
+  }
+}
