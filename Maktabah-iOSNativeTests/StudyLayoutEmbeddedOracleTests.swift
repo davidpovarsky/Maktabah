@@ -113,9 +113,20 @@ final class StudyLayoutEmbeddedOracleTests: XCTestCase {
             let secondTarget = try await capture("10-second-target", method: "text.load", parameters: [
                 "ref": "Sforno on Genesis 1:11", "context": true,
                 "fallbackOnDefaultVersions": true], epoch: epoch)
-            try await fence("11-resource-after", epoch: epoch)
+            // The chapter request resolves to the first verse's commentary section.
+            // Capture the other two sections inside the same generation and resource fences.
+            let denseTarget = try await capture("11-rashi-dense", method: "text.load", parameters: [
+                "ref": "Rashi on Genesis 1:11", "context": true,
+                "fallbackOnDefaultVersions": true], epoch: epoch)
+            let laterTarget = try await capture("12-rashi-later", method: "text.load", parameters: [
+                "ref": "Rashi on Genesis 1:16", "context": true,
+                "fallbackOnDefaultVersions": true], epoch: epoch)
+            try await fence("13-resource-after", epoch: epoch)
             let sourceCount = try Self.nonemptySegments(source)
-            let targetCount = try Self.nonemptySegments(target)
+            let targetCount = try Self.nonemptySegments(target, section: "Rashi on Genesis 1:1")
+            let denseCount = try Self.nonemptySegments(denseTarget, section: "Rashi on Genesis 1:11")
+            let laterCount = try Self.nonemptySegments(laterTarget, section: "Rashi on Genesis 1:16")
+            try Self.require(denseCount > 3 && laterCount > 0, "original-rashi-targets-incomplete")
             try Self.require(sourceCount > 0 && targetCount > 0, "original-text-payload-empty")
             let secondTargetCount = try Self.nonemptySegments(secondTarget)
             try Self.require(secondTargetCount > 0, "original-second-work-text-payload-empty")
@@ -145,6 +156,8 @@ final class StudyLayoutEmbeddedOracleTests: XCTestCase {
             try Self.require(!anchoredRambanRows.isEmpty, "original-ramban-first-verse-relationship-unavailable")
             observation["sourceNonemptySegments"] = sourceCount
             observation["targetNonemptySegments"] = targetCount
+            observation["denseTargetNonemptySegments"] = denseCount
+            observation["laterTargetNonemptySegments"] = laterCount
             observation["secondTargetNonemptySegments"] = secondTargetCount
             observation["secondWorkAnchoredOriginalTargets"] = anchoredSecondRows.compactMap {
                 ($0["sourceRef"] as? String) ?? ($0["ref"] as? String)
@@ -176,9 +189,12 @@ final class StudyLayoutEmbeddedOracleTests: XCTestCase {
     private static func digest(_ bytes: Data) -> String {
         SHA256.hash(data: bytes).map { String(format: "%02x", $0) }.joined()
     }
-    private static func nonemptySegments(_ raw: Data) throws -> Int {
+    private static func nonemptySegments(_ raw: Data, section: String? = nil) throws -> Int {
         guard let envelope = try JSONSerialization.jsonObject(with: raw) as? [String: Any] else { return 0 }
         let text = (envelope["textContent"] as? [String: Any]) ?? envelope
+        if let section {
+            try require((text["sectionRef"] as? String) == section, "original-section-mismatch-" + section)
+        }
         if let content = text["content"] as? [[String: Any]] {
             return content.filter { row in
                 [row["he"] as? String, row["text"] as? String].contains { value in
