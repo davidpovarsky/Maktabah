@@ -19,6 +19,9 @@ struct ReaderState: Codable {
     var currentBook: BooksData?
     /// Non-legacy backends: canonical locator for the currently displayed text unit.
     var currentLocator: TextLocator?
+    var otzariaSourceAnchor: OtzariaReaderSourceAnchor?
+    /// Runtime only: keep the saved fields until the original verified load publishes.
+    var otzariaRestorationPosition: OtzariaReaderRestorationPosition?
     /// nil retains the provider default in existing snapshots.
     var selectedTextVersion: LibraryTextVersionSelection?
     var currentPage: Int?
@@ -94,7 +97,7 @@ struct ReaderState: Codable {
 
     enum CodingKeys: String, CodingKey {
         case currentBook, currentLocator, currentPage, currentID, currentPart, currentRowi
-        case selectedTextVersion
+        case selectedTextVersion, otzariaSourceAnchor
         case isSidebarCollapsed, expandedNodeIDs, sidebarScrollPosition, selectedTOCStructure
         case authorDisplayMode, scrollPosition, selectedRange, studyLayout
         case authorTarjamahResults, authorRowiMode, authorSearchQuery
@@ -105,6 +108,7 @@ struct ReaderState: Codable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         currentBook = try container.decodeIfPresent(BooksData.self, forKey: .currentBook)
         currentLocator = try container.decodeIfPresent(TextLocator.self, forKey: .currentLocator)
+        otzariaSourceAnchor = try container.decodeIfPresent(OtzariaReaderSourceAnchor.self, forKey: .otzariaSourceAnchor)
         selectedTextVersion = try container.decodeIfPresent(LibraryTextVersionSelection.self, forKey: .selectedTextVersion)
         currentPage = try container.decodeIfPresent(Int.self, forKey: .currentPage)
         currentID = try container.decodeIfPresent(Int.self, forKey: .currentID)
@@ -142,6 +146,8 @@ extension ReaderState: Equatable {
     static func == (lhs: ReaderState, rhs: ReaderState) -> Bool {
         lhs.currentBook?.id == rhs.currentBook?.id
             && lhs.currentLocator == rhs.currentLocator
+            && lhs.otzariaSourceAnchor == rhs.otzariaSourceAnchor
+            && lhs.otzariaRestorationPosition == rhs.otzariaRestorationPosition
             && lhs.selectedTextVersion == rhs.selectedTextVersion
             && lhs.currentID == rhs.currentID
             && lhs.currentPage == rhs.currentPage

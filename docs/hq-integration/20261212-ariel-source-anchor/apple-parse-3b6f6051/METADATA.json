@@ -1,0 +1,51 @@
+{
+  "schema": "otz.source-anchor-apple-parse-git-retention/1",
+  "recordedAt": "2026-12-12T18:46:08.688114+00:00",
+  "sourceCommit": "3b6f6051ee515c215afccb0bf22b55b0ead8a8d3",
+  "sourcePBXPath": "Maktabah.xcodeproj/project.pbxproj",
+  "sourcePBXGitBlob": "7d409fe67f0691a3d2cf835448dbe2054b795dba",
+  "sourcePBXSHA256": "709bcca33eca970b0280fd556e77c6cfa804b6d3f682d3efd1aeb5ea295038e5",
+  "rawFiles": [
+    {
+      "file": "RESULT.json",
+      "bytes": 3910,
+      "sha256": "920c1247e5a140f505dd21e03210320b11f47ebde0e98578aa4e05aaa46e7ef1",
+      "gitBlob": "f87a92d520d421960591de14abfa26e22c2b8d6c"
+    },
+    {
+      "file": "COMMAND.json",
+      "bytes": 1400,
+      "sha256": "cec924674bc45991fcf10e216011ad0c7695912f1a7821fb0d067315fc20f104",
+      "gitBlob": "72e16ad4ddd468625d26717bc922c6d87aad1cd4"
+    },
+    {
+      "file": "plutil.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "file": "plutil.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "file": "parsed-project.json",
+      "bytes": 613004,
+      "sha256": "5e086ab3378ea752cb18a56afea6f04dcc1412af9fe0f5f0f6933e317bd38aef",
+      "gitBlob": "192f1bd1f343abda301f8f5c355bc06762d69a65"
+    }
+  ],
+  "originalArgvRecovered": false,
+  "note": "This is a new explicitly authorized standard Apple plutil JSON parse. The historical argv was not recoverable and is not claimed to be reproduced literally. Input bytes before/after match. Seven memberships are structure checks only; no target compilation or app/UI acceptance.",
+  "nativeTargetCompilation": false,
+  "productEdits": false,
+  "parentHistoricalReceiptUnchanged": true,
+  "reviewer": {
+    "name": "ליאור",
+    "agent_id": "agent-a5a380d958ea49588128e2b9d847077c",
+    "run_id": "chat-ed2bce3a4b3c4e108962615723d51720"
+  },
+  "archive17MB": "BLOCKED_ORIGINAL_GCP_SOURCE_UNREACHABLE; no archive put/get claimed"
+}

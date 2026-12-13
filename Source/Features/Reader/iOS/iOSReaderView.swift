@@ -125,7 +125,17 @@ struct iOSReaderView: View {
         .preferredColorScheme(isDarkMode ? .dark : .light)
         .navigationTitle(resolvedNavigationTitle)
         .navigationBarTitleDisplayMode(.inline)
-        .platformTabBarVisibility(hiddenOnPhone: isReading)
+        // The selected iPadLayout destination is the sole global tab-bar
+        // owner. A pushed compact reader hides its tab bar for the entire
+        // presentation, independently of the local reading-chrome gesture.
+        .if(!(isRegularLayout || (ipad && ChavrusaTextReaderUI.isEnabled)), transform: { view in
+            view.toolbarVisibility(.hidden, for: .tabBar)
+        })
+        .background(backgroundColor.ignoresSafeArea(.container, edges: .vertical))
+        // Match the existing Zmanim native floating-toolbar composition:
+        // the reader backdrop continues beneath system navigation chrome.
+        .toolbarBackground(.hidden, for: .navigationBar)
+        .toolbarBackground(.hidden, for: .bottomBar)
         .if(!MaktabahApp.isIpad, transform: { view in
             view.toolbarVisibility(
                 isReading ? .hidden : .visible,
@@ -190,7 +200,10 @@ struct iOSReaderView: View {
                     viewModel: viewModel,
                     onShowTableOfContents: toggleTableOfContents,
                     tableOfContentsIsPresented: tableOfContentsIsPresented,
-                    showingAnnotationsList: $showingBookAnnotations
+                    showingAnnotationsList: $showingBookAnnotations,
+                    onNavigateToGlobalDestination: { destination in
+                        bManager.switchToMode(destination.appMode)
+                    }
                 )
             }
         }
@@ -320,10 +333,9 @@ private struct _ReaderTextContentView: View {
             onNavigateNext: { viewModel.goToNextPage() },
             onNavigatePrev: { viewModel.goToPrevPage() }
         )
-        .background(textViewState.backgroundColor.color)
-        .ignoresSafeArea(edges: .vertical)
-        .legacyVisibleToolbarBackgrounds()
         .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(textViewState.backgroundColor.color.ignoresSafeArea(.container, edges: .vertical))
+        .ignoresSafeArea(.container, edges: .vertical)
     }
 }
 
@@ -349,14 +361,3 @@ extension _ReaderTextContentView: @MainActor Equatable {
     }
 }
 
-private extension View {
-    @ViewBuilder
-    func legacyVisibleToolbarBackgrounds() -> some View {
-        if #unavailable(iOS 26) {
-            toolbarBackground(.visible, for: .navigationBar)
-                .toolbarBackground(.visible, for: .bottomBar)
-        } else {
-            self
-        }
-    }
-}

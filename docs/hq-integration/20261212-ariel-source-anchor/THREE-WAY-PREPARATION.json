@@ -1,0 +1,151 @@
+{
+  "schema": "otzaria.ariel-anchor-three-way-preparation/1",
+  "at": "2026-12-12T18:23:46.316118+00:00",
+  "baseRelease": "61ef2a4e1e7f235116618cf432e9756ec60ccea4",
+  "sourceBaseline": "686e4db03038aa92c7329e3c95d84014660e4301",
+  "sourceDonor": "00b18f78d5c783987e26f6d56069ddce26b4ccf3",
+  "files": [
+    {
+      "path": "Source/ChavrusaText/Navigation/BackendSessionIntegrityRepair.swift",
+      "baseSHA256": "04ca3305a2dcc1520d17125a470167c3c48ec9dad4659e125c43e3b503d3fdfe",
+      "releaseSHA256": "04ca3305a2dcc1520d17125a470167c3c48ec9dad4659e125c43e3b503d3fdfe",
+      "donorSHA256": "d4b67c124909f0a845779b187505e650b5ea6939175d9600203a6ecb1d39adab",
+      "baseRef": "686e4db03038aa92c7329e3c95d84014660e4301",
+      "status": "PREPARED",
+      "method": "base-unchanged",
+      "mergedSHA256": "d4b67c124909f0a845779b187505e650b5ea6939175d9600203a6ecb1d39adab",
+      "mergedBytes": 7566,
+      "mergedEqualsDonor": true
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceModels.swift",
+      "baseSHA256": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887",
+      "releaseSHA256": "d4ea9de8be673e83f1b50017a33947259d545d441d0eebac715f9b976c122887",
+      "donorSHA256": "25c5944830d06ecddca15d0e97c0d205a132ef23aba3741f68498c53e321c545",
+      "baseRef": "686e4db03038aa92c7329e3c95d84014660e4301",
+      "status": "PREPARED",
+      "method": "base-unchanged",
+      "mergedSHA256": "25c5944830d06ecddca15d0e97c0d205a132ef23aba3741f68498c53e321c545",
+      "mergedBytes": 7787,
+      "mergedEqualsDonor": true
+    },
+    {
+      "path": "Source/ChavrusaText/StudyWorkspace/StudyWorkspaceNavigationAdapter.swift",
+      "baseSHA256": "95dba7ae71b73f30a2f54a1113a89270e78f6dac266cc3eb34fec8a3bd0af86e",
+      "releaseSHA256": "95dba7ae71b73f30a2f54a1113a89270e78f6dac266cc3eb34fec8a3bd0af86e",
+      "donorSHA256": "205f548c11a22bef0c0957fea8f9c73c873ad3950b3f4ff88f209feba6150425",
+      "baseRef": "686e4db03038aa92c7329e3c95d84014660e4301",
+      "status": "PREPARED",
+      "method": "base-unchanged",
+      "mergedSHA256": "205f548c11a22bef0c0957fea8f9c73c873ad3950b3f4ff88f209feba6150425",
+      "mergedBytes": 86256,
+      "mergedEqualsDonor": true
+    },
+    {
+      "path": "Source/Features/Reader/Models/ReaderState.swift",
+      "baseSHA256": "97e1c88b8bd8083be9d24be5c716cbcb78d7247b51fc2d83caa58d5d5adc7456",
+      "releaseSHA256": "97e1c88b8bd8083be9d24be5c716cbcb78d7247b51fc2d83caa58d5d5adc7456",
+      "donorSHA256": "45158628b07a8a76a4487a6e8f923f8d74eea2d4ed9d848e0450646a41044809",
+      "baseRef": "686e4db03038aa92c7329e3c95d84014660e4301",
+      "status": "PREPARED",
+      "method": "base-unchanged",
+      "mergedSHA256": "45158628b07a8a76a4487a6e8f923f8d74eea2d4ed9d848e0450646a41044809",
+      "mergedBytes": 8306,
+      "mergedEqualsDonor": true
+    },
+    {
+      "path": "Source/Features/Reader/ViewModel/Extensions/Reader+Content.swift",
+      "baseSHA256": "f54e3f3ea7d3d2af2ac8527cbc285ca55fbe1dbceaaf0541dcd2220934d93891",
+      "releaseSHA256": "f54e3f3ea7d3d2af2ac8527cbc285ca55fbe1dbceaaf0541dcd2220934d93891",
+      "donorSHA256": "bfc54dbf8002900c98bc5b3d3dcec4da64764fa4d1f024caebfbdfc938f6d48f",
+      "baseRef": "686e4db03038aa92c7329e3c95d84014660e4301",
+      "status": "PREPARED",
+      "method": "base-unchanged",
+      "mergedSHA256": "bfc54dbf8002900c98bc5b3d3dcec4da64764fa4d1f024caebfbdfc938f6d48f",
+      "mergedBytes": 31969,
+      "mergedEqualsDonor": true
+    },
+    {
+      "path": "Source/Localizable.xcstrings",
+      "baseSHA256": "4e3b7b95a1578251b385b65bcc73a31eaf280cbab3bf5391b0bd85e717b73e4d",
+      "releaseSHA256": "4e3b7b95a1578251b385b65bcc73a31eaf280cbab3bf5391b0bd85e717b73e4d",
+      "donorSHA256": "0d6d2a1aaacb7384b5b923de4875cbc36f6cad330802ce88903b951235dd2602",
+      "baseRef": "686e4db03038aa92c7329e3c95d84014660e4301",
+      "status": "PREPARED",
+      "method": "base-unchanged",
+      "mergedSHA256": "0d6d2a1aaacb7384b5b923de4875cbc36f6cad330802ce88903b951235dd2602",
+      "mergedBytes": 433595,
+      "mergedEqualsDonor": true
+    },
+    {
+      "path": "Source/Otzaria/Features/Settings/OtzariaLibraryUpdateView.swift",
+      "baseSHA256": "c74c2d2ab01321f0bbfcb2fefe61a07b370637ab50a7fa782c537e5648d61a41",
+      "releaseSHA256": "c74c2d2ab01321f0bbfcb2fefe61a07b370637ab50a7fa782c537e5648d61a41",
+      "donorSHA256": "cece90f58d062de5c66ee1012af65bcc55fa7758eb1bc9f0bf730ea58b25cfe4",
+      "baseRef": "686e4db03038aa92c7329e3c95d84014660e4301",
+      "status": "PREPARED",
+      "method": "base-unchanged",
+      "mergedSHA256": "cece90f58d062de5c66ee1012af65bcc55fa7758eb1bc9f0bf730ea58b25cfe4",
+      "mergedBytes": 14858,
+      "mergedEqualsDonor": true
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaReaderSourceAnchor.swift",
+      "baseSHA256": null,
+      "releaseSHA256": null,
+      "donorSHA256": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703",
+      "baseRef": "686e4db03038aa92c7329e3c95d84014660e4301",
+      "status": "PREPARED",
+      "method": "new-file",
+      "mergedSHA256": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703",
+      "mergedBytes": 12755,
+      "mergedEqualsDonor": true
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSNavigationManager.swift",
+      "baseSHA256": "573323315d28cced2d0eca5efeff402fb485c45ea4040911297355e289f5ae4e",
+      "releaseSHA256": "573323315d28cced2d0eca5efeff402fb485c45ea4040911297355e289f5ae4e",
+      "donorSHA256": "c146beb8848fe2555db35598e23ad8fdae4d104d54d4512c885a47fe01371ef8",
+      "baseRef": "686e4db03038aa92c7329e3c95d84014660e4301",
+      "status": "PREPARED",
+      "method": "base-unchanged",
+      "mergedSHA256": "c146beb8848fe2555db35598e23ad8fdae4d104d54d4512c885a47fe01371ef8",
+      "mergedBytes": 59622,
+      "mergedEqualsDonor": true
+    },
+    {
+      "path": "Source/UI/iOS/Managers/iOSReaderSessionManager.swift",
+      "baseSHA256": "76edad50b8a384ecd0cdd3223232edebe51dddc259aa58983c3052cdd7e85482",
+      "releaseSHA256": "76edad50b8a384ecd0cdd3223232edebe51dddc259aa58983c3052cdd7e85482",
+      "donorSHA256": "bd2f5237c34a5cc29ccaae291cbff1965544c49a35151d9f4266fd35a1079a82",
+      "baseRef": "686e4db03038aa92c7329e3c95d84014660e4301",
+      "status": "PREPARED",
+      "method": "base-unchanged",
+      "mergedSHA256": "bd2f5237c34a5cc29ccaae291cbff1965544c49a35151d9f4266fd35a1079a82",
+      "mergedBytes": 7410,
+      "mergedEqualsDonor": true
+    },
+    {
+      "path": "Maktabah.xcodeproj/project.pbxproj",
+      "baseSHA256": "24366d1145b29c13c86ef0559ae48058902a45d26a5acf66affa1e8e904c093d",
+      "releaseSHA256": "c2f148c43d12e43a1b6636e90f92d11294a5b8a05d9ce617a0b75d5beaeaf97b",
+      "donorSHA256": "658b25cd5c3cc5e2cd46b76670e0ae91c81dfb4767c35637c63af5a8dd1eac6f",
+      "baseRef": "07864b830dc0b41fc8bf3d8c2436b11456ddfbb5",
+      "mergeExit": 0,
+      "mergeStderr": "",
+      "status": "PREPARED",
+      "method": "git-merge-file-three-way",
+      "mergedSHA256": "709bcca33eca970b0280fd556e77c6cfa804b6d3f682d3efd1aeb5ea295038e5",
+      "mergedBytes": 1060220,
+      "mergedEqualsDonor": false
+    }
+  ],
+  "branchPlanned": "otz/ariel-source-anchor-20261212",
+  "published": false,
+  "disk": {
+    "total": 258906374144,
+    "used": 257630633984,
+    "free": 1258962944
+  },
+  "bytesWritten": 4906554
+}

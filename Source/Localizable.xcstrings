@@ -1,6 +1,22 @@
 {
   "sourceLanguage": "en",
   "strings": {
+    "otzaria.reader.sourceUnresolved": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Your saved location could not be verified in this library. Your reading state is preserved. Choose a location from the table of contents to continue."
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ניתן לאמת את המיקום השמור בספרייה זו. מצב הקריאה נשמר. בחרו מיקום מתוכן העניינים כדי להמשיך."
+          }
+        }
+      }
+    },
     "Books": {
       "localizations": {
         "he": {

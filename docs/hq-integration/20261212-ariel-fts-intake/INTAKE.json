@@ -1,0 +1,339 @@
+{
+  "schema": "otz-ariel-fts-source-intake-v1",
+  "preparedAt": "2026-12-12T18:31:56.243Z",
+  "owner": {
+    "name": "אריאל",
+    "conversation_id": "conv-58f13cb2966d45e2b6ec953a516bda90",
+    "agent_id": "agent-8abd3ae1aee7454f897789948ffbdcc6",
+    "run_id": "chat-4bb94abf6c4e42a09372ec689fbb853a"
+  },
+  "status": "PREPARED_EXACT_COMPONENT_SOURCE_INTAKE_FULL_APP_NATIVE_NOT_RUN",
+  "base": "61ef2a4e1e7f235116618cf432e9756ec60ccea4",
+  "baseTree": "394a5ee6c11463031d154035ea8562eb0036af3f",
+  "plannedBranch": "otz/ariel-fts-intake-20261212",
+  "donor": {
+    "head": "1c3e3fbe6d2d26285f33e02970017e25623ca809",
+    "testedSource": "443b6d73c92bf4593fe3ca42b00cb5c9a4c948a7",
+    "fixtureSource": "e74dfaa99067924290658bb267d8aeaf0e084c46",
+    "productFix": "72ffcb0311e2e154be55aeaef35bb3783bc7c021",
+    "branch": "otz/fts-readonly-publication-05536079",
+    "sourceDirectory": "/Users/m1/builds/otz-fts-readonly-publication-05536079/source"
+  },
+  "scope": {
+    "productPaths": [
+      "Source/Core/Database/FtsMigrationManager.swift"
+    ],
+    "preservedOtherBasePaths": true,
+    "testRunnerChanged": false,
+    "gateChanged": false,
+    "sdkChanged": false,
+    "releaseRefChanged": false,
+    "prCreated": false
+  },
+  "behavior": [
+    "Rollback protects the old derived FTS tables because DROP statements run within the original transaction and failures propagate.",
+    "Read-only derived index replacement restores original mode and creation date on the staged regular file after verifying owner/group, then atomically publishes using Darwin.rename. Original source permissions are never changed."
+  ],
+  "sourceBinding": {
+    "supportingRuntimeInputsIdenticalToRelease": 9,
+    "all13IntegratedInputsEqualRecordedNativeCandidate": true,
+    "comparison": [
+      {
+        "path": "Source/Core/Database/FtsMigrationManager.swift",
+        "current_blob": "ae4f31f616207687a3d788b0fc9fbe682981564b",
+        "donor_blob": "a0616e1c619c2547cb90bd49b68f473cbf8ad117",
+        "equal": false,
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+        "current_blob": "32363588936f66d26c8d44eadfcfd538e1cb5270",
+        "donor_blob": "32363588936f66d26c8d44eadfcfd538e1cb5270",
+        "equal": true,
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Source/Core/Database/SQLiteDatabase.swift",
+        "current_blob": "ede7b0ba1553ddf7a68791a96dad27c43c91a5cd",
+        "donor_blob": "ede7b0ba1553ddf7a68791a96dad27c43c91a5cd",
+        "equal": true,
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Source/Core/Database/ZstdDecompressor.swift",
+        "current_blob": "208f91ecea7f9bc86e8a00f8f7eff8a50cb5c069",
+        "donor_blob": "208f91ecea7f9bc86e8a00f8f7eff8a50cb5c069",
+        "equal": true,
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Source/Core/Database/ZSTDContextWrapper.swift",
+        "current_blob": "dd0b62d6a0a7cfd49b3b692d01bb0db9abe95a8e",
+        "donor_blob": "dd0b62d6a0a7cfd49b3b692d01bb0db9abe95a8e",
+        "equal": true,
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Source/Core/Database/ZstdShim.swift",
+        "current_blob": "7020b603661ce81cb7c91616741b395d2aec60da",
+        "donor_blob": "7020b603661ce81cb7c91616741b395d2aec60da",
+        "equal": true,
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Source/Core/Configuration/AppLogger.swift",
+        "current_blob": "64a597b7d900c8f2c7c80eadf7850f1dcece685f",
+        "donor_blob": "64a597b7d900c8f2c7c80eadf7850f1dcece685f",
+        "equal": true,
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Source/Core/TextProcessing/String+Arabic.swift",
+        "current_blob": "ba55408aea3d36c1b181d6de05cca449d924afc5",
+        "donor_blob": "ba55408aea3d36c1b181d6de05cca449d924afc5",
+        "equal": true,
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Tests/FTSMigrationRecovery/FixtureBoundaries.swift",
+        "current_blob": null,
+        "donor_blob": "f1ab49a4b4f53147c98275643a21b4a29187a411",
+        "equal": false,
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Tests/FTSMigrationRecovery/main.swift",
+        "current_blob": null,
+        "donor_blob": "1acd8009966a7a3bb30a1cfdd3ba78fbc3fd0d76",
+        "equal": false,
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Tests/FTSMigrationRecovery/PublicationCases.swift",
+        "current_blob": null,
+        "donor_blob": "56b1a1b4bc3917752702599d5be543c05162b7aa",
+        "equal": false,
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+        "current_blob": "850fd24b71185ae4c91f444ea274cbbe6fe1f16d",
+        "donor_blob": "850fd24b71185ae4c91f444ea274cbbe6fe1f16d",
+        "equal": true,
+        "selection": "COMPLETE_ORIGINAL_MEMBERS_NAMESPACE_ONLY"
+      },
+      {
+        "path": "Source/Core/Configuration/AppConfig.swift",
+        "current_blob": "3b2493803dc08048d06146c9505c164fba23e14a",
+        "donor_blob": "3b2493803dc08048d06146c9505c164fba23e14a",
+        "equal": true,
+        "selection": "COMPLETE_ORIGINAL_MEMBERS_NAMESPACE_ONLY"
+      }
+    ],
+    "recordedAndRecoveredInputs": [
+      {
+        "path": "Source/Core/Database/FtsMigrationManager.swift",
+        "recorded_sha256": "6768cc2dd51629dac8d7961c3018f81e5e26dc1ad69a08efdc05f4645b863bdf",
+        "actual_sha256": "6768cc2dd51629dac8d7961c3018f81e5e26dc1ad69a08efdc05f4645b863bdf",
+        "blob": "a0616e1c619c2547cb90bd49b68f473cbf8ad117",
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Source/Core/Database/ArchiveDatabaseTools.swift",
+        "recorded_sha256": "b9918e1821a9d59b81a556ccafa20c6de22b5650cf6a605599680fcb29d19500",
+        "actual_sha256": "b9918e1821a9d59b81a556ccafa20c6de22b5650cf6a605599680fcb29d19500",
+        "blob": "32363588936f66d26c8d44eadfcfd538e1cb5270",
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Source/Core/Database/SQLiteDatabase.swift",
+        "recorded_sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+        "actual_sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+        "blob": "ede7b0ba1553ddf7a68791a96dad27c43c91a5cd",
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Source/Core/Database/ZstdDecompressor.swift",
+        "recorded_sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c",
+        "actual_sha256": "628261e8c41cee3db3eb87c90da7f3b25d2f3e1cc180599b8456a635507ea09c",
+        "blob": "208f91ecea7f9bc86e8a00f8f7eff8a50cb5c069",
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Source/Core/Database/ZSTDContextWrapper.swift",
+        "recorded_sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd",
+        "actual_sha256": "3401e17dddb255c66065806016bf858728c4f5a4928cbfce485334c2d17a77bd",
+        "blob": "dd0b62d6a0a7cfd49b3b692d01bb0db9abe95a8e",
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Source/Core/Database/ZstdShim.swift",
+        "recorded_sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+        "actual_sha256": "bfc512481130211dc1865f2334204f730512058c90e6f8706869c5965142c999",
+        "blob": "7020b603661ce81cb7c91616741b395d2aec60da",
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Source/Core/Configuration/AppLogger.swift",
+        "recorded_sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+        "actual_sha256": "ef0aa1dd4836c46fbd2306111e3795a8228ddfeb7b2663d88019640546460436",
+        "blob": "64a597b7d900c8f2c7c80eadf7850f1dcece685f",
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Source/Core/TextProcessing/String+Arabic.swift",
+        "recorded_sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+        "actual_sha256": "1018121259539f7aef4c53b4325a8ce4b8521641c7ee5e3a7be1d329b52bcec9",
+        "blob": "ba55408aea3d36c1b181d6de05cca449d924afc5",
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Tests/FTSMigrationRecovery/FixtureBoundaries.swift",
+        "recorded_sha256": "012f160ff632c0345007090cf4bf0443e2bacc56ec3bcc96d3a92bbb9597bc70",
+        "actual_sha256": "012f160ff632c0345007090cf4bf0443e2bacc56ec3bcc96d3a92bbb9597bc70",
+        "blob": "f1ab49a4b4f53147c98275643a21b4a29187a411",
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Tests/FTSMigrationRecovery/main.swift",
+        "recorded_sha256": "5d073041179df76aa5556c9f6a6a308afcc389e8348bcbc4da94ab1594aec668",
+        "actual_sha256": "5d073041179df76aa5556c9f6a6a308afcc389e8348bcbc4da94ab1594aec668",
+        "blob": "1acd8009966a7a3bb30a1cfdd3ba78fbc3fd0d76",
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Tests/FTSMigrationRecovery/PublicationCases.swift",
+        "recorded_sha256": "09c116c1a05b67705bf94d9dc4e400c85c1f86755fd45a2fc3498e71de4534bf",
+        "actual_sha256": "09c116c1a05b67705bf94d9dc4e400c85c1f86755fd45a2fc3498e71de4534bf",
+        "blob": "56b1a1b4bc3917752702599d5be543c05162b7aa",
+        "selection": "WHOLE_FILE"
+      },
+      {
+        "path": "Source/Core/TextProcessing/String+TextCleaning.swift",
+        "recorded_sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+        "actual_sha256": "dcbe10e5674006c54848a3275a710a3f74a95d946cfb2b160ee6330c6b5f604d",
+        "blob": "850fd24b71185ae4c91f444ea274cbbe6fe1f16d",
+        "selection": "COMPLETE_ORIGINAL_MEMBERS_NAMESPACE_ONLY"
+      },
+      {
+        "path": "Source/Core/Configuration/AppConfig.swift",
+        "recorded_sha256": "76eb7485cab2bea3d1e9e3888db7c6d5f0d17d4f3f5330d98cfb0026b8a40204",
+        "actual_sha256": "76eb7485cab2bea3d1e9e3888db7c6d5f0d17d4f3f5330d98cfb0026b8a40204",
+        "blob": "3b2493803dc08048d06146c9505c164fba23e14a",
+        "selection": "COMPLETE_ORIGINAL_MEMBERS_NAMESPACE_ONLY"
+      }
+    ]
+  },
+  "originalAcceptance": {
+    "date": "2026-12-09",
+    "platform": "Apple Darwin arm64 macOS15.8",
+    "swift": "6.4.2",
+    "xcode": "27.2",
+    "SQLite": "3.54.0",
+    "result": "PASS",
+    "candidateCasesPassed": 11,
+    "candidateCasesFailed": 0,
+    "assertions": 100,
+    "baselineCasesPassed": 9,
+    "baselineCasesFailed": 2,
+    "compilerExit": 0,
+    "runtimeExit": 0,
+    "resultSHA256": "35bd91d2a376fdca782b7168fe206e94824705e21f48a96362461223422100c1",
+    "baselineResultSHA256": "09a3e2f7dda4bc0630a763cf05967c97f5ce999ab4f638350c5a4e5ef4de5160",
+    "physicalClosureSHA256": "f139328e9f5f19018576ac39b9c7f1059c84d2fbffdc041dcb72f864c0f31783",
+    "rerunDuringRecovery": false
+  },
+  "evidence": [
+    {
+      "path": "Source/Core/Database/FtsMigrationManager.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0616e1c619c2547cb90bd49b68f473cbf8ad117",
+      "bytes": 28544,
+      "sha256": "6768cc2dd51629dac8d7961c3018f81e5e26dc1ad69a08efdc05f4645b863bdf"
+    },
+    {
+      "path": "Tests/FTSMigrationRecovery/FixtureBoundaries.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f1ab49a4b4f53147c98275643a21b4a29187a411",
+      "bytes": 1229,
+      "sha256": "012f160ff632c0345007090cf4bf0443e2bacc56ec3bcc96d3a92bbb9597bc70"
+    },
+    {
+      "path": "Tests/FTSMigrationRecovery/PublicationCases.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "56b1a1b4bc3917752702599d5be543c05162b7aa",
+      "bytes": 8811,
+      "sha256": "09c116c1a05b67705bf94d9dc4e400c85c1f86755fd45a2fc3498e71de4534bf"
+    },
+    {
+      "path": "Tests/FTSMigrationRecovery/main.swift",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1acd8009966a7a3bb30a1cfdd3ba78fbc3fd0d76",
+      "bytes": 15450,
+      "sha256": "5d073041179df76aa5556c9f6a6a308afcc389e8348bcbc4da94ab1594aec668"
+    },
+    {
+      "path": "Tests/FTSMigrationRecovery/run.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9d710e50abe1ad9b6d88c5d003617f09faa404da",
+      "bytes": 9190,
+      "sha256": "0f0e9a48ef37621c0269105edcd841eca7328116441a2463b6c20506780a28cc"
+    },
+    {
+      "path": "docs/hq-integration/20261209-fts-readonly-publication/HANDOFF.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6f3b02cbff83603460d108efc95313eb8a00208d",
+      "bytes": 2575,
+      "sha256": "94c0247942cefe15e11aa10c86d1161686f5d1d2b1e12c5107a0fd5902c87d35"
+    },
+    {
+      "path": "docs/hq-integration/20261209-fts-readonly-publication/INDEPENDENT-PEER.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "47b4b416f34f0a13b94b1613bc3c747dc5e9cd19",
+      "bytes": 16504,
+      "sha256": "eeacd074caa1f22b17ee1553e2e631853d62bd4112e3c03a740e42f9f59a1ce4"
+    },
+    {
+      "path": "docs/hq-integration/20261209-fts-readonly-publication/PACKET-MANIFEST.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7ea648f5ac337422b30fd37ad9c467d7e6f73930",
+      "bytes": 25762,
+      "sha256": "9a5f690f696ddcf212c21d5364813e8f43d65180c046810db9da84b85b71688d"
+    },
+    {
+      "path": "docs/hq-integration/20261209-fts-readonly-publication/README.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4fb901c64162091fcf625eb3ec20756019dad21d",
+      "bytes": 2758,
+      "sha256": "9246e70f8f3071c8563d8d42cfa58a51b91ae15e5cd1d8442c052ecf39cfe466"
+    },
+    {
+      "path": "docs/hq-integration/20261209-fts-readonly-publication/raw-pair01.tar.gz",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "60c073ba263b4c4105c90bb58a804006e862aecc",
+      "bytes": 1238590,
+      "sha256": "2916ec18783a407c5f2983e7bbf05da0d3b0bd40c4e65a9b41edb5ad5f46373e"
+    }
+  ],
+  "limitations": [
+    "This is reuse of exact native component source evidence from Dec9, not a new compile or full application acceptance on release61ef.",
+    "Original fixtures use complete selected members for two support files, exactly as recorded; this is not an unrestricted full-file/app runtime claim.",
+    "The unwritable-directory case rejects before publication. Rename-time denial, power-loss durability and actual iOS data protection are not newly proved.",
+    "Final integration and native/signing/release remain with Eitan and active Codex owner; protected source owner attestations must bind the actual final candidate.",
+    "No product task is closed solely by this source intake."
+  ],
+  "sourceTasks": [
+    "1219613714507780"
+  ],
+  "next": "Eitan reviews exact branch tree, integrates under single ownership, obtains authentic final-source attestations and runs only remaining original native/app gates."
+}
