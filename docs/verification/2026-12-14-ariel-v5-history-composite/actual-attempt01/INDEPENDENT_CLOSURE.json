@@ -1,0 +1,196 @@
+{
+  "owner_agent_id": "agent-6027374d897d47c5aa75e0999c9d0177",
+  "operator_agent_id": "agent-6027374d897d47c5aa75e0999c9d0177",
+  "verifier_agent_id": "agent-6027374d897d47c5aa75e0999c9d0177",
+  "root": "/Users/m1/builds/otz-ariel-history-composite-v5-7f1757a3-attempt01-mac1",
+  "independent_verification_utc": "2026-12-14T16:46:55.567813+00:00",
+  "controller_sha256": "5391bde3a32a906264c2577ea47993175fc87e0d5f8b0a752d731fe9ecc5dab4",
+  "admission_sha256": "27e63314207630411b99fe3c268352f75ed009c6d27c6044205da2aad5115ae6",
+  "result_sha256": "1c2bc1271713b75d509eafe39790be71146d77176668e8d8adcaf638ee1fdd44",
+  "actual_status": "RED_GREEN",
+  "component_execution_status": "RED_GREEN",
+  "variants": {
+    "baseline": {
+      "cases": 17,
+      "assertions": 82,
+      "passed": 9,
+      "failed": 8,
+      "pid": 15217
+    },
+    "candidate": {
+      "cases": 17,
+      "assertions": 82,
+      "passed": 17,
+      "failed": 0,
+      "pid": 15253
+    }
+  },
+  "source_input_readback": [
+    {
+      "path": "SQLiteDatabase.swift",
+      "bytes": 30263,
+      "expected_sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "admission_sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "terminal_sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "observed_sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "expected_git_blob": "ede7b0ba1553ddf7a68791a96dad27c43c91a5cd",
+      "observed_git_blob": "ede7b0ba1553ddf7a68791a96dad27c43c91a5cd",
+      "exact": true
+    },
+    {
+      "path": "SyncPendingStore.swift",
+      "bytes": 3534,
+      "expected_sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "admission_sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "terminal_sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "observed_sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "expected_git_blob": "52f4039c55aac40b8cccb9cf01441cecda1ef3a8",
+      "observed_git_blob": "52f4039c55aac40b8cccb9cf01441cecda1ef3a8",
+      "exact": true
+    },
+    {
+      "path": "ReadingEntry.swift",
+      "bytes": 1340,
+      "expected_sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "admission_sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "terminal_sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "observed_sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "expected_git_blob": "59ce78b7657d77e917d0caa659e6bcf242cfeb54",
+      "observed_git_blob": "59ce78b7657d77e917d0caa659e6bcf242cfeb54",
+      "exact": true
+    },
+    {
+      "path": "Array+Chunked.swift",
+      "bytes": 324,
+      "expected_sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+      "admission_sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+      "terminal_sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+      "observed_sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+      "expected_git_blob": "38c69e03f863999fa937609fb0c478ddb38be953",
+      "observed_git_blob": "38c69e03f863999fa937609fb0c478ddb38be953",
+      "exact": true
+    },
+    {
+      "path": "HistoryProduct_baseline.txt",
+      "bytes": 16412,
+      "expected_sha256": "baa35dc98dca4f4e9acc3c1762ed09bc5bd556cb62b2e15c6105fcdcd7065cb4",
+      "admission_sha256": "baa35dc98dca4f4e9acc3c1762ed09bc5bd556cb62b2e15c6105fcdcd7065cb4",
+      "terminal_sha256": "baa35dc98dca4f4e9acc3c1762ed09bc5bd556cb62b2e15c6105fcdcd7065cb4",
+      "observed_sha256": "baa35dc98dca4f4e9acc3c1762ed09bc5bd556cb62b2e15c6105fcdcd7065cb4",
+      "expected_git_blob": "2fe70866deb7eb4b7b0334186bcc6849ac990c0d",
+      "observed_git_blob": "2fe70866deb7eb4b7b0334186bcc6849ac990c0d",
+      "exact": true
+    },
+    {
+      "path": "HistoryProduct_candidate.txt",
+      "bytes": 18022,
+      "expected_sha256": "fa8a3f25468a5b74c4a0cc5ef8893735aee349ef120e1fa088e1880577710771",
+      "admission_sha256": "fa8a3f25468a5b74c4a0cc5ef8893735aee349ef120e1fa088e1880577710771",
+      "terminal_sha256": "fa8a3f25468a5b74c4a0cc5ef8893735aee349ef120e1fa088e1880577710771",
+      "observed_sha256": "fa8a3f25468a5b74c4a0cc5ef8893735aee349ef120e1fa088e1880577710771",
+      "expected_git_blob": "b7dbe27ae9e1e72586e4dfb8998454ad2c1298a5",
+      "observed_git_blob": "b7dbe27ae9e1e72586e4dfb8998454ad2c1298a5",
+      "exact": true
+    },
+    {
+      "path": "HistoryDatabaseManager_baseline.swift",
+      "bytes": 17223,
+      "expected_sha256": "1e9a58ac668d4e377d29dd92bc40fd4a1ebf0b3562e66fa69ed0c44da3318158",
+      "admission_sha256": "1e9a58ac668d4e377d29dd92bc40fd4a1ebf0b3562e66fa69ed0c44da3318158",
+      "terminal_sha256": "1e9a58ac668d4e377d29dd92bc40fd4a1ebf0b3562e66fa69ed0c44da3318158",
+      "observed_sha256": "1e9a58ac668d4e377d29dd92bc40fd4a1ebf0b3562e66fa69ed0c44da3318158",
+      "expected_git_blob": "52990f42589b9f50e552ac59b1725cd9104d7870",
+      "observed_git_blob": "52990f42589b9f50e552ac59b1725cd9104d7870",
+      "exact": true
+    },
+    {
+      "path": "HistoryDatabaseManager_candidate.swift",
+      "bytes": 18696,
+      "expected_sha256": "d714d51cebb7f551c9f7cee3a9c47628ee7dc5201d20fda9249fc3f9c37c9ba6",
+      "admission_sha256": "d714d51cebb7f551c9f7cee3a9c47628ee7dc5201d20fda9249fc3f9c37c9ba6",
+      "terminal_sha256": "d714d51cebb7f551c9f7cee3a9c47628ee7dc5201d20fda9249fc3f9c37c9ba6",
+      "observed_sha256": "d714d51cebb7f551c9f7cee3a9c47628ee7dc5201d20fda9249fc3f9c37c9ba6",
+      "expected_git_blob": "1baa91be4096df09d79700f6376513dc830ef1b5",
+      "observed_git_blob": "1baa91be4096df09d79700f6376513dc830ef1b5",
+      "exact": true
+    },
+    {
+      "path": "FixturePorts.swift",
+      "bytes": 4955,
+      "expected_sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1",
+      "admission_sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1",
+      "terminal_sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1",
+      "observed_sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1",
+      "expected_git_blob": "3198a0487c928f938ec22678e781558f9352e52b",
+      "observed_git_blob": "3198a0487c928f938ec22678e781558f9352e52b",
+      "exact": true
+    },
+    {
+      "path": "Driver.swift",
+      "bytes": 24880,
+      "expected_sha256": "a6b68b7ae9b5d0c24e511e9e3d886f7b629a60438e2763938ec544e71c543510",
+      "admission_sha256": "a6b68b7ae9b5d0c24e511e9e3d886f7b629a60438e2763938ec544e71c543510",
+      "terminal_sha256": "a6b68b7ae9b5d0c24e511e9e3d886f7b629a60438e2763938ec544e71c543510",
+      "observed_sha256": "a6b68b7ae9b5d0c24e511e9e3d886f7b629a60438e2763938ec544e71c543510",
+      "expected_git_blob": "24d76701e65170b94cce5342d239469c337e28df",
+      "observed_git_blob": "24d76701e65170b94cce5342d239469c337e28df",
+      "exact": true
+    },
+    {
+      "path": "HistoryCore_baseline.txt",
+      "bytes": 6725,
+      "expected_sha256": "0817a8eaf8eb3a2d48ff587e2454e05745a8c0a8da327cbfc11fa96c60abaf0a",
+      "admission_sha256": "0817a8eaf8eb3a2d48ff587e2454e05745a8c0a8da327cbfc11fa96c60abaf0a",
+      "terminal_sha256": "0817a8eaf8eb3a2d48ff587e2454e05745a8c0a8da327cbfc11fa96c60abaf0a",
+      "observed_sha256": "0817a8eaf8eb3a2d48ff587e2454e05745a8c0a8da327cbfc11fa96c60abaf0a",
+      "expected_git_blob": "49c264d9ba6948e00d589cdaf585378884ba2c15",
+      "observed_git_blob": "49c264d9ba6948e00d589cdaf585378884ba2c15",
+      "exact": true
+    },
+    {
+      "path": "HistoryCore_candidate.txt",
+      "bytes": 6588,
+      "expected_sha256": "dd93d9e8ea3b3ecfbeb516662bb6957829c8c0fcab28ff09972c829217d7bd41",
+      "admission_sha256": "dd93d9e8ea3b3ecfbeb516662bb6957829c8c0fcab28ff09972c829217d7bd41",
+      "terminal_sha256": "dd93d9e8ea3b3ecfbeb516662bb6957829c8c0fcab28ff09972c829217d7bd41",
+      "observed_sha256": "dd93d9e8ea3b3ecfbeb516662bb6957829c8c0fcab28ff09972c829217d7bd41",
+      "expected_git_blob": "b1150e9c9092b8a1851e52e86e14b3667f183de4",
+      "observed_git_blob": "b1150e9c9092b8a1851e52e86e14b3667f183de4",
+      "exact": true
+    }
+  ],
+  "all_inputs_exact": true,
+  "controller_pid": 15162,
+  "known_pid_birth_count": 18,
+  "known_phase_group_count": 17,
+  "process_observations": [
+    {
+      "utc": "2026-12-14T16:46:55.547102+00:00",
+      "controller_pid_absent": true,
+      "all_known_pid_birth_absent": true,
+      "all_known_phase_groups_absent": true,
+      "remaining": []
+    },
+    {
+      "utc": "2026-12-14T16:46:55.567650+00:00",
+      "controller_pid_absent": true,
+      "all_known_pid_birth_absent": true,
+      "all_known_phase_groups_absent": true,
+      "remaining": []
+    }
+  ],
+  "allocation_before_receipt": {
+    "workspace_allocated_bytes": 37052416,
+    "private_preferences_allocated_bytes": 0,
+    "actual_allocated_bytes": 37052416,
+    "private_preferences": []
+  },
+  "allocation_allowances_retained_bytes": 2097152,
+  "budgeted_new_before_receipt_bytes": 39149568,
+  "physical_process_closure_proven": true,
+  "own_future_ram_bytes": 0,
+  "own_future_new_bytes": 0,
+  "foreign_resources_released": false,
+  "fixture_runs_started_by_verifier": 0,
+  "qualification": "Independent process/input/evidence closure only, not physical-device or native UI acceptance. Controller PID checked absent conservatively without a saved birth stamp; observed child identities include births. Synthetic private Foundation preferences are only read and retained, never synchronized or removed here. Resource admission is not inferred from functional tests."
+}

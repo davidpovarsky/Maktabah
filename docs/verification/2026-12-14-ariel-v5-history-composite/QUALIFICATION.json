@@ -1,0 +1,32 @@
+{
+  "recorded_utc": "2026-12-14T16:48:35.890659+00:00",
+  "baseline": "64ce67d7df3d448a235f6d6be78d5f4569b6b389",
+  "candidate": "aff5222b2ac577cd3337db892a0c119737a0d79b",
+  "git_integrated_source": "127dafd7a2e0b29ce04f06d826ef92dede431297",
+  "source_files": [
+    "Source/Features/History/Database/HistoryDatabaseManager.swift",
+    "Source/Features/History/ViewModel/Extensions/History+Core.swift"
+  ],
+  "result": {
+    "baseline": {
+      "cases": 17,
+      "assertions": 82,
+      "passed": 9,
+      "failed": 8,
+      "pid": 15217
+    },
+    "candidate": {
+      "cases": 17,
+      "assertions": 82,
+      "passed": 17,
+      "failed": 0,
+      "pid": 15253
+    }
+  },
+  "result_sha256": "1c2bc1271713b75d509eafe39790be71146d77176668e8d8adcaf638ee1fdd44",
+  "independent_closure_sha256": "2f87bcc270ae0f8c36917d7043e4f8e230871989b59bbc8dbda3d473a0e4bd47",
+  "scope": "Original9CRUD plus8SQLite order/composite controls,82assertions. Actual Apple Foundation/SQLite source component. No legacy migration17, Share55, nativeApp, device, release acceptance inferred.",
+  "provider_job": "job_92fd295d2b94",
+  "host_id": "host_ad3ff7114858ff16",
+  "controller_sha256": "5391bde3a32a906264c2577ea47993175fc87e0d5f8b0a752d731fe9ecc5dab4"
+}
