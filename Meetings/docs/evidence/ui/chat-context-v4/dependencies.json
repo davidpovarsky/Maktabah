@@ -1,0 +1,106 @@
+{
+  "exitCode": 0,
+  "seconds": 5.56,
+  "bytes": 52755968,
+  "freeBytes": 7234424832,
+  "output": "\nadded 24 packages in 5s\nnpm notice\nnpm notice New major version of npm available! 11.19.1 -> 12.2.3\nnpm notice Changelog: https://github.com/npm/cli/releases/tag/v12.2.3\nnpm notice To update run: npm install -g npm@12.2.3\nnpm notice\n",
+  "packages": [
+    {
+      "name": "jose",
+      "version": "6.3.1"
+    },
+    {
+      "name": "machina",
+      "version": "7.0.1"
+    },
+    {
+      "name": "events",
+      "version": "3.3.0"
+    },
+    {
+      "name": "react-virtuoso",
+      "version": "4.18.26"
+    },
+    {
+      "name": "usehooks-ts",
+      "version": "3.1.1"
+    },
+    {
+      "name": "rxjs",
+      "version": "7.8.2"
+    },
+    {
+      "name": "typed-emitter",
+      "version": "2.1.0"
+    },
+    {
+      "name": "livekit-client",
+      "version": "2.25.0"
+    },
+    {
+      "name": "webrtc-adapter",
+      "version": "9.0.6"
+    },
+    {
+      "name": "tslib",
+      "version": "2.8.1"
+    },
+    {
+      "name": "sdp",
+      "version": "3.2.3"
+    },
+    {
+      "name": "lodash.debounce",
+      "version": "4.0.8"
+    },
+    {
+      "name": "sdp-transform",
+      "version": "2.15.0"
+    },
+    {
+      "name": "clsx",
+      "version": "2.1.1"
+    },
+    {
+      "name": "loglevel",
+      "version": "1.9.2"
+    },
+    {
+      "name": "@floating-ui/utils",
+      "version": "0.2.12"
+    },
+    {
+      "name": "@floating-ui/core",
+      "version": "1.8.0"
+    },
+    {
+      "name": "@floating-ui/dom",
+      "version": "1.8.0"
+    },
+    {
+      "name": "@types/sdp-transform",
+      "version": "2.15.0"
+    },
+    {
+      "name": "@livekit/mutex",
+      "version": "1.1.1"
+    },
+    {
+      "name": "@livekit/protocol",
+      "version": "1.53.0"
+    },
+    {
+      "name": "@livekit/components-core",
+      "version": "0.12.16"
+    },
+    {
+      "name": "@livekit/components-react",
+      "version": "2.9.25"
+    },
+    {
+      "name": "@bufbuild/protobuf",
+      "version": "1.10.1"
+    }
+  ],
+  "notPresentInOriginalLock": []
+}
