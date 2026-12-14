@@ -1,0 +1,136 @@
+{
+  "allocation_returned": {
+    "future_new": 0,
+    "ram": 0
+  },
+  "binary": {
+    "bytes": 191640,
+    "sha256": "72f1c25342137191af439f97bae2158653fb0dcd0467d740a938af2cf5663bdf"
+  },
+  "files": {
+    "CLOSURE01.json": {
+      "bytes": 166,
+      "sha256": "9495ce2869362202ff58e1630fae452ab86ea723815414af1a25ee7d6766b802"
+    },
+    "CLOSURE02-first.json": {
+      "bytes": 196,
+      "sha256": "188c15562a1c85a15f3e0f26f93deb51abb201dde46d3b230215264f5875d457"
+    },
+    "CLOSURE02-second.json": {
+      "bytes": 196,
+      "sha256": "777fbdedb414b6359a6820a04996f00eed186b0471054add0f7479652d9b8b00"
+    },
+    "OWNER.json": {
+      "bytes": 499,
+      "sha256": "a9eb5456f657448d0291bbefcb5c02933122b8c2e3a1f5dcff3fe56364c22dc5"
+    },
+    "OWNER02.json": {
+      "bytes": 362,
+      "sha256": "4b151583bff0708b9b8dec183917104a975ee13a93bef0ff508e35d0a7ac2f62"
+    },
+    "inputs/Baseline.swift": {
+      "bytes": 2438,
+      "sha256": "1fd202c37c15d765d069640c4ac7d2f7adbb70148b05207d9ec294708fcf8b12"
+    },
+    "inputs/Candidate.swift": {
+      "bytes": 3652,
+      "sha256": "ec55647ce370ad0a8f3b0a4cad2a7e780c5f3e893f5bfd89c2ad8955a134e61f"
+    },
+    "inputs/Lifetime.swift": {
+      "bytes": 5573,
+      "sha256": "68fc748b6cfff3d40e9bb2a79569d309c5ab23aac0b3b47af1571b16bf3ab323"
+    },
+    "inputs/MANIFEST.json": {
+      "bytes": 6476,
+      "sha256": "ec880b6ae21e81fba46569258962074162fb5a893785fee22335a15ab4bd861a"
+    },
+    "preflight01.json": {
+      "bytes": 418975,
+      "sha256": "bbf9af3d9df1f8ac2b9a3c1c7a80338c701424bebfda10c897ccdb48fc9a52c2"
+    },
+    "result01/PHASES.json": {
+      "bytes": 565,
+      "sha256": "bea39446783b42d49b7757afff377d3d8a926c45fac371f242461af3115d8203"
+    },
+    "result01/ios-source-parse-ADMISSION.json": {
+      "bytes": 477871,
+      "sha256": "dc36a6d60f15616627e8127b7b01f1613a770712e5baa17a92ba25ff10b98895"
+    },
+    "result01/swift-version.stderr.log": {
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    "result01/swift-version.stdout.log": {
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    "result01/toolchain.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "result01/toolchain.stdout.log": {
+      "bytes": 94,
+      "sha256": "d7169a86b1252865dcd21df69011451b7e64416aac297516eb7b717d58af7c89"
+    },
+    "result02/PHASES.json": {
+      "bytes": 2395,
+      "sha256": "a828479952ec674545ead9517e6d46e134ba15d4ec622039a04e9dfb2baa8f3c"
+    },
+    "result02/RESULT.json": {
+      "bytes": 5658,
+      "sha256": "284c4adb99cd5291a2aa6885529eb42320027a389fbcf3ecc322cffab7bbb828"
+    },
+    "result02/compile-ADMISSION.json": {
+      "bytes": 419328,
+      "sha256": "65a59325c35a628e61de106a8f45bac1fa3d74af531c187396db3ddf24e32235"
+    },
+    "result02/compile.stderr.log": {
+      "bytes": 777,
+      "sha256": "862c3c10a4d1f47891981853808f887c6a7f8ca81d4c7de8f49b2664baf86e81"
+    },
+    "result02/compile.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "result02/component-ADMISSION.json": {
+      "bytes": 419330,
+      "sha256": "957c5188a96f608b6e2c3f342d5d2753a5cfd2e90822c3b9f6bf2e6e758d17b5"
+    },
+    "result02/component.stderr.log": {
+      "bytes": 777,
+      "sha256": "d34d1019ad7c1800f051ac2d1478293b0188e02f3b8a305a6d30fc2857fa5f37"
+    },
+    "result02/component.stdout.log": {
+      "bytes": 2449,
+      "sha256": "328688b7bb2e3601c94c47298e76b0e7572e0ad775720457aba442ef99cc2e00"
+    },
+    "result02/ios-source-parse-ADMISSION.json": {
+      "bytes": 419395,
+      "sha256": "8f710093c2c205b1603b6a65828f648444e563eec9efdb01fcaa546287cf9bcc"
+    },
+    "result02/ios-source-parse.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "result02/ios-source-parse.stdout.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "result02/swift-version.stderr.log": {
+      "bytes": 30,
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    "result02/swift-version.stdout.log": {
+      "bytes": 98,
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    "result02/toolchain.stderr.log": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "result02/toolchain.stdout.log": {
+      "bytes": 94,
+      "sha256": "d7169a86b1252865dcd21df69011451b7e64416aac297516eb7b717d58af7c89"
+    }
+  }
+}

@@ -1,0 +1,201 @@
+{
+  "schema": "OTZ-V4-TAMAR-MEET-D-CONTRACT-DELTA/1",
+  "recorded_at_utc": "2026-12-14T02:44:22.350955+00:00",
+  "instruction": {
+    "task_id": "1221442080223323",
+    "name": "[MEET-D] צ׳אט עשיר, היסטוריה קנונית ומסמכים משותפים",
+    "modified_at": "2026-12-14T02:00:03.365Z",
+    "story_id": "1221452103763195",
+    "story_created_at": "2026-12-14T02:00:03.364Z",
+    "producer_sha": "74af11991e595e39188e835d03ab8c62fec77bf7",
+    "consumer_sha": "9cb2532c2677ed72777c5168750c655ff82df680",
+    "raw_story_not_published": true
+  },
+  "status": "ORIGINAL_APIS_PRESENT_TARGET_BINDING_AND_NATIVE_QUALIFICATION_OPEN",
+  "otzaria_source_commit": "93639f34ff11bebf8ea6f892835edfadd9a83b3c",
+  "producer_source_commit": "74af11991e595e39188e835d03ab8c62fec77bf7",
+  "consumer_source_commit": "9cb2532c2677ed72777c5168750c655ff82df680",
+  "sources": [
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "74af11991e595e39188e835d03ab8c62fec77bf7",
+      "path": "Modules/UnifiedDocumentsSDK/Sources/UnifiedDocumentsSDK/NativeRichDocument.swift",
+      "blob": "5f744b6aa733889577c9555e2eab6193e5dcd6e0",
+      "sha256": "4006c9a25f0faa431985dcbd8918294c484483082fe5605ed0c907d92336d21a",
+      "bytes": 4575,
+      "read_scope": "Full file read; original scope/capability admission and borrowed native store/journal.",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/74af11991e595e39188e835d03ab8c62fec77bf7/Modules/UnifiedDocumentsSDK/Sources/UnifiedDocumentsSDK/NativeRichDocument.swift"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "74af11991e595e39188e835d03ab8c62fec77bf7",
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralDocumentStore.swift",
+      "blob": "f4c68adfcc79bb38d02307a89eae28fcda0ca9a9",
+      "sha256": "46201a7f87251035f969af743d6bdb12cce6cffdd6850a07de468f9b9f589efc",
+      "bytes": 167225,
+      "read_scope": "Full file retrieved; targeted quote prepare/commit/status/retained, admission, send and receipt decoding bodies read.",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/74af11991e595e39188e835d03ab8c62fec77bf7/Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralDocumentStore.swift"
+    },
+    {
+      "repository": "davidpovarsky/anytype-swift",
+      "commit": "74af11991e595e39188e835d03ab8c62fec77bf7",
+      "path": "Modules/UnifiedDocumentsSDK/CONTRACT.md",
+      "blob": "e8bf5d38c8a55faec30e93ed275dc0d5e29632b4",
+      "sha256": "605d912d74299445e8e912e1314ce69d247a5ef78007ea731baca469e53727f7",
+      "bytes": 11798,
+      "read_scope": "Original rich-operation, production activation/qualification and ownership sections read.",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/74af11991e595e39188e835d03ab8c62fec77bf7/Modules/UnifiedDocumentsSDK/CONTRACT.md"
+    },
+    {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "commit": "9cb2532c2677ed72777c5168750c655ff82df680",
+      "path": "Packages/NotebookUnifiedNativeHost/Sources/NotebookUnifiedNativeHost/NotebookNativeRichDocument.swift",
+      "blob": "fbee46a3b5c33f16222fba062e9f2a36cbd40ff1",
+      "sha256": "034eab64815bfd93913439da0c6eb1b06032d269e9028ec9e60fa3773ee1db27",
+      "bytes": 6326,
+      "read_scope": "Full original consumer facade and operation/revoke fence read.",
+      "url": "https://github.com/davidpovarsky/notebook-hebrew/blob/9cb2532c2677ed72777c5168750c655ff82df680/Packages/NotebookUnifiedNativeHost/Sources/NotebookUnifiedNativeHost/NotebookNativeRichDocument.swift"
+    },
+    {
+      "repository": "davidpovarsky/notebook-hebrew",
+      "commit": "9cb2532c2677ed72777c5168750c655ff82df680",
+      "path": "Packages/NotebookUnifiedNativeHost/Validation/RichOperations/ACCEPTANCE.md",
+      "blob": "3d68e579d9ae2256378e59a79cb1d7e5c6167eae",
+      "sha256": "38e05c2dc55ec0e24bf1fa8fd31bcbd95eb53684855be0165180863bb0733f85",
+      "bytes": 5612,
+      "read_scope": "Full original acceptance boundary and six outstanding Apple/native/UI groups read.",
+      "url": "https://github.com/davidpovarsky/notebook-hebrew/blob/9cb2532c2677ed72777c5168750c655ff82df680/Packages/NotebookUnifiedNativeHost/Validation/RichOperations/ACCEPTANCE.md"
+    },
+    {
+      "repository": "davidpovarsky/Maktabah",
+      "commit": "93639f34ff11bebf8ea6f892835edfadd9a83b3c",
+      "path": "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsLedger.swift",
+      "blob": "e29ba57042b79f40df3264e80f6be2619ef548e1",
+      "sha256": "d2105545bd83f66c22a3a1094948d46a3b1045440a3d4b647bdcb2930ce7e3fa",
+      "bytes": 36991,
+      "read_scope": "Original public operation bodies through requireSharedAuthorityEnforcement read; schema helpers inventoried.",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/93639f34ff11bebf8ea6f892835edfadd9a83b3c/Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsLedger.swift"
+    },
+    {
+      "repository": "davidpovarsky/Maktabah",
+      "commit": "93639f34ff11bebf8ea6f892835edfadd9a83b3c",
+      "path": "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaNotebookUnifiedDocuments.swift",
+      "blob": "8af398c667b6dfc87babc845a5b8174232cad3ae",
+      "sha256": "53764e18194a225bf7fd57a3f2619807bed7f66a2eec399e605864c6b77fa8f3",
+      "bytes": 5273,
+      "read_scope": "Full unavailable original review route and read-only create/save refusal read.",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/93639f34ff11bebf8ea6f892835edfadd9a83b3c/Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaNotebookUnifiedDocuments.swift"
+    },
+    {
+      "repository": "davidpovarsky/Maktabah",
+      "commit": "93639f34ff11bebf8ea6f892835edfadd9a83b3c",
+      "path": "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift",
+      "blob": "6fa0f391f2360340fcc38c56b4faa931f7ac9913",
+      "sha256": "3f4f731bb67a86c24f78fea4dbe5b911b33721a95e0116bde2e79a1d80d086b8",
+      "bytes": 9054,
+      "read_scope": "Full original provenance carrier admission, durable retention before delivery fence and unselected authority scope read.",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/93639f34ff11bebf8ea6f892835edfadd9a83b3c/Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaUnifiedAnnotationCarrierAuthority.swift"
+    },
+    {
+      "repository": "davidpovarsky/Maktabah",
+      "commit": "93639f34ff11bebf8ea6f892835edfadd9a83b3c",
+      "path": "Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift",
+      "blob": "21038a9fa73157d2254d6900038f84b5d9c82deb",
+      "sha256": "dfcaa981b7990a646ac4905b9d35869b527a93bddba83eae45beba7ab79789f8",
+      "bytes": 7881,
+      "read_scope": "Full original source read; exact prior handoff blob retained at current coordinated source.",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/93639f34ff11bebf8ea6f892835edfadd9a83b3c/Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift"
+    },
+    {
+      "repository": "davidpovarsky/Maktabah",
+      "commit": "93639f34ff11bebf8ea6f892835edfadd9a83b3c",
+      "path": "Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaSourceAnchorBridge.swift",
+      "blob": "191273f81f8353066d2700c35d788ee9fb507e32",
+      "sha256": "9e3c33e45dcf3d72b8cfceecb9f416e04f30b795a887288f366a7eba20069c64",
+      "bytes": 17141,
+      "read_scope": "Full original source read; exact prior handoff blob retained at current coordinated source.",
+      "url": "https://github.com/davidpovarsky/Maktabah/blob/93639f34ff11bebf8ea6f892835edfadd9a83b3c/Source/ChavrusaText/Annotations/UnifiedDocuments/OtzariaSourceAnchorBridge.swift"
+    }
+  ],
+  "source_search": {
+    "commit": "93639f34ff11bebf8ea6f892835edfadd9a83b3c",
+    "scope": "git grep over all tracked Source paths",
+    "patterns": [
+      "withNativeRichDocument",
+      "withOriginalRichDocument",
+      "NotebookNativeRichDocument",
+      "AnyStructuralDocumentStore",
+      "selectsSharedAuthority",
+      "prepareTorahQuoteInsertion",
+      "retainedTorahQuoteInput"
+    ],
+    "actual_matches": [
+      "93639f34ff11bebf8ea6f892835edfadd9a83b3c:Source/ChavrusaText/Annotations/UnifiedDocuments/AnnotationExchangeUnifiedDocumentsModels.swift:131:    var selectsSharedAuthority: Bool { false }"
+    ],
+    "interpretation": "Only selectsSharedAuthority=false matched. No new rich/quote bridge call site was found in this exact current Source snapshot; this is not an assertion that producer APIs are absent."
+  },
+  "original_symbols": {
+    "producer": [
+      "ManagedDocumentsAdapter.withNativeRichDocument(_:journal:_:)",
+      "AnyStructuralDocumentStore.prepareTorahQuoteInsertion(_:)",
+      "AnyStructuralDocumentStore.commitTorahQuoteInsertion(operationID:)",
+      "AnyStructuralDocumentStore.torahQuoteInsertionStatus(operationID:)",
+      "AnyStructuralDocumentStore.retainedTorahQuoteInput(operationID:)",
+      "AnyStructuralDocumentStore.send(_:_:operationID:)"
+    ],
+    "notebook": [
+      "NotebookNativeManagedEditor.withOriginalRichDocument(in:_:)",
+      "NotebookNativeRichDocument.readRich(epochCID:)",
+      "NotebookNativeRichDocument.prepareRich(_:)",
+      "NotebookNativeRichDocument.commitRich(operationID:)",
+      "NotebookNativeRichDocument.richStatus(operationID:)",
+      "NotebookNativeRichDocument.retainedRichInput(operationID:)"
+    ],
+    "otzaria": [
+      "AnnotationExchangeUnifiedConsent",
+      "AnnotationExchangeUnifiedHead.selectsSharedAuthority",
+      "AnnotationExchangeUnifiedDocumentsLedger.admitAndRetain(_:consent:observed:)",
+      "AnnotationExchangeUnifiedDocumentsLedger.recheckOriginalSourceAndConsent(_:)",
+      "AnnotationExchangeUnifiedDocumentsLedger.retainUnselectedPreparation(operationID:target:originalReceipt:expectedHead:)",
+      "AnnotationExchangeUnifiedDocumentsLedger.releaseUnselectedHold(_:revokeConsent:)",
+      "AnnotationExchangeUnifiedDocumentsLedger.requireSharedAuthorityEnforcement()",
+      "OtzariaUnifiedAnnotationCarrierAuthority.retainVerifiedUnselectedCarrier(_:using:)",
+      "OtzariaNotebookUnifiedDocuments.makeUnselectedReview(...)",
+      "OtzariaSourceAnchorBridge.exportSource(from:)",
+      "OtzariaSourceAnchorBridge.importEnvelope(_:)",
+      "OtzariaSourceAnchorBridge.match(_:against:variant:)"
+    ]
+  },
+  "current_quote_flags": {
+    "AtomicallyPublished": true,
+    "Provisional": true,
+    "CurrentWriterLeaseGranted": false,
+    "GlobalConflictAcceptanceFinal": false,
+    "is_shared_save_grant": false
+  },
+  "remaining_gates": [
+    {
+      "id": "authenticated_target",
+      "required": "An authenticated Meetings target owner/provider, original managed workspace and signed original document reference or sourceID. A title, URL, old AnytypeOriginalEditor account or source projection does not supply that mapping.",
+      "present": "AnnotationExchangeUnifiedConsent accepts an explicit same-scope original reference/sourceID. CarrierAuthority accepts a caller-supplied original owner callback and target snapshot. Neither constructs the authenticated Meetings binding.",
+      "missing_callsite": "No concrete authenticated Meetings provider-to-original-document binding was delivered or found at the examined Otzaria consumer seams."
+    },
+    {
+      "id": "original_operation_binding",
+      "required": "Bind the live explicit consent and original source witness to the original target capture and operation ID, retain request/Binding/Compound and outcome in the same protected structural journal, use that operation on retry/status, and preserve original revoke/drain and outcome-before-delivery-fence semantics.",
+      "present": "Original producer quote APIs and Notebook rich facade already provide store/journal primitives. Otzaria ledger and provenance carrier already retain local intent and an immutable unselected preparation receipt before delivery checks.",
+      "missing_callsite": "No Otzaria Source call site invokes withNativeRichDocument, withOriginalRichDocument, prepareTorahQuoteInsertion or the related retained/status/commit native APIs in the pinned current source. Existing unselected carrier retention is not a Meetings rich-write connection."
+    },
+    {
+      "id": "qualified_cohort_runtime",
+      "required": "The complete qualified original producer/consumer source, module, resource and runtime cohort with authenticated native scope and mutationQualified capability, then original Apple production typecheck and host/native/UI lifetime/operation acceptance.",
+      "present": "Producer CONTRACT.md keeps production native qualification and activation false; consumer ACCEPTANCE.md identifies source/syntax only and the outstanding original Apple/native/UI acceptance groups.",
+      "missing_callsite": "No qualified current Otzaria cohort/runtime admission or shared Save receipt is established. Whole-document rich import and batch/sync acceptance are also not supplied by this bounded operation facade."
+    }
+  ],
+  "new_product_change": false,
+  "sdk_pin_changed": false,
+  "native_dispatched": false,
+  "broad_task_closed": false,
+  "ownership_wait": false
+}

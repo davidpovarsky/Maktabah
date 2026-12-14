@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 import UIKit
 
@@ -1232,6 +1233,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
         private var annotationMenuSource: ReaderAnnotationMenuSource?
         private var annotationMenuSelection: NSRange?
         private var miniAppsMenuLifetime: AnnotationLocalEditorLifetime?
+        private var miniAppsMenuRetirements: [AnyCancellable] = []
         private var shareMenuSource: OtzariaReaderStudyViewWitness?
         private var pendingShareSource: OtzariaReaderStudyViewWitness?
         private var lastSelectionChangeDate: Date?
@@ -1510,8 +1512,7 @@ struct iOSIbarotTextView: UIViewRepresentable {
             let existing = originalParent.viewModel.findBestAnnotation(for: sourceRange)
             let source = try? captureAnnotationMenu(textView: textView, sourceText: sourceText,
                 existing: existing, reader: originalParent.viewModel)
-            let miniAppsLifetime = AnnotationLocalEditorLifetime()
-            miniAppsMenuLifetime = miniAppsLifetime
+            let miniAppsLifetime = captureMiniAppsMenuLifetime(textView: textView)
             annotationMenuSelection = textView.selectedRange
             let menuChildren: [UIMenuElement]
             if let source, let existing {
@@ -1573,8 +1574,30 @@ struct iOSIbarotTextView: UIViewRepresentable {
             annotationMenuSelection = nil
             miniAppsMenuLifetime?.retire()
             miniAppsMenuLifetime = nil
+            miniAppsMenuRetirements.removeAll()
             shareMenuSource?.retire()
             shareMenuSource = nil
+        }
+
+        private func captureMiniAppsMenuLifetime(textView: UITextView) -> AnnotationLocalEditorLifetime {
+            let lifetime = AnnotationLocalEditorLifetime()
+            miniAppsMenuLifetime = lifetime
+            guard let window = textView.window, let scene = window.windowScene else {
+                lifetime.retire()
+                return lifetime
+            }
+            // MiniApps remains available without an annotation DB, but the
+            // captured menu must never survive its original window or scene.
+            for (name, object) in [(UIScene.willDeactivateNotification, scene as AnyObject),
+                (UIScene.didDisconnectNotification, scene as AnyObject),
+                (UIWindow.didResignKeyNotification, window as AnyObject),
+                (UIWindow.didBecomeHiddenNotification, window as AnyObject)] {
+                miniAppsMenuRetirements.append(
+                    NotificationCenter.default.publisher(for: name, object: object)
+                        .sink { _ in lifetime.retire() }
+                )
+            }
+            return lifetime
         }
 
         private func captureAnnotationMenu(
