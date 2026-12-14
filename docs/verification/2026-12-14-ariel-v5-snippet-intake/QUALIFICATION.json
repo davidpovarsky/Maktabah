@@ -1,0 +1,52 @@
+{
+  "at": "2026-12-14T19:05:27.512591+00:00",
+  "reviewer": "agent-6027374d897d47c5aa75e0999c9d0177",
+  "before": "5d13ceb6ff204ddfd468dc8b2273a319f8f679c6",
+  "incoming": "a1b06fc47aa3075fd8f9ad625702876ff2188a61",
+  "commonBase": "69678551958ec5e6835379270837c54ed3d98056",
+  "merge": "64e491183fc7058442e290c6c943af2532b5f2e6",
+  "source": {
+    "Source/Otzaria/Search/OtzariaSearchSnippetRenderer.swift": "9efde2554f5488daa7f510a51d48051fd4e0541c730b38ca45fd0cd82c00f638",
+    "Source/Otzaria/Search/OtzariaTantivySearchRepository.swift": "b0d8dfdf196c39cefde6f577aa63322476719f42d4173ab2763db07a05946467"
+  },
+  "allOtherSourceExact": true,
+  "cachedReadinessFixtureSignatureOnly": true,
+  "priorActions18BindingsExact": true,
+  "validation": {
+    "baseline": {
+      "count": 24,
+      "passed": 6,
+      "failed": 18,
+      "assertions": 72,
+      "pid": 97931
+    },
+    "candidate": {
+      "count": 24,
+      "passed": 24,
+      "failed": 0,
+      "assertions": 72,
+      "pid": 97956
+    },
+    "literal": {
+      "count": 15,
+      "passed": 15,
+      "failed": 0,
+      "assertions": 15,
+      "pid": 97982
+    }
+  },
+  "originalQualificationSHA256": "68cc0c2082b32dd3364572dcf50af7bc68da018344a6954b2d2f1bf15e15fc6f",
+  "originalResultSHA256": "e68235283e077bc60e6fce01e351364a8f19488fa1d13c1c88ab4bc801c94e97",
+  "closureSHA256": "924e81e4f55a3dd72236e5ca289e773a321d30140e021410f563a7ef6ded43c7",
+  "limits": [
+    "No search engine, query/index normalizer, corpus or database execution",
+    "No UIKit visual rendering, application launch, native UI, physical device or TestFlight acceptance",
+    "Source-only complete repository comparison outside the affected method; whole repository not compiled in this component"
+  ],
+  "newExecutionByRoot": false,
+  "preservedPreflightFailure": {
+    "job": "job_c0250dc5f3d9",
+    "beforeMutation": true,
+    "reason": "Incorrect branch-head comparison included the root-only Hanlin fix. Corrected to incoming/common-base delta plus root baseline parity and after-merge preservation; source unchanged before retry."
+  }
+}
