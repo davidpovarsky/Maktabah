@@ -1,0 +1,78 @@
+{
+  "scope": "value-only adapter; exact original SDK contract module, not full SDK/app",
+  "host": "Mac2",
+  "started": "2026-12-14T01:47:03.627744+00:00",
+  "finished": "2026-12-14T01:47:08.114722+00:00",
+  "steps": [
+    {
+      "name": "adapter-component",
+      "command": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "macosx",
+        "swiftc",
+        "-swift-version",
+        "5",
+        "-j",
+        "1",
+        "-module-cache-path",
+        "/Users/m1/builds/meetings-reader-adapter-amit-v4-472ffadb/attempt01/module-cache",
+        "-parse-as-library",
+        "-I",
+        "/Users/m1/builds/meetings-reader-adapter-amit-v4-472ffadb/attempt01/derived",
+        "/Users/m1/builds/meetings-reader-adapter-amit-v4-472ffadb/attempt02/inputs/LibraryBackendModels.swift",
+        "/Users/m1/builds/meetings-reader-adapter-amit-v4-472ffadb/attempt02/inputs/LibraryBackendProtocols.swift",
+        "/Users/m1/builds/meetings-reader-adapter-amit-v4-472ffadb/attempt02/inputs/OtzariaReaderSourceAnchor.swift",
+        "/Users/m1/builds/meetings-reader-adapter-amit-v4-472ffadb/attempt02/inputs/OtzariaReaderStudySnapshot.swift",
+        "/Users/m1/builds/meetings-reader-adapter-amit-v4-472ffadb/attempt02/inputs/OtzariaStudySourceDescriptor.swift",
+        "/Users/m1/builds/meetings-reader-adapter-amit-v4-472ffadb/attempt02/inputs/OtzariaStudyCommunicationAdapter.swift",
+        "/Users/m1/builds/meetings-reader-adapter-amit-v4-472ffadb/attempt02/inputs/AdapterChecks.swift",
+        "/Users/m1/builds/meetings-reader-adapter-amit-v4-472ffadb/attempt01/derived/StudyShareContract.o",
+        "-o",
+        "/Users/m1/builds/meetings-reader-adapter-amit-v4-472ffadb/attempt02/derived/adapter-checks"
+      ],
+      "exitCode": 0,
+      "seconds": 4.06,
+      "maxRSSBytes": 216154112,
+      "processGroup": 21941,
+      "processGroupAbsent": true,
+      "log": "        3.99 real         2.61 user         0.85 sys\n           216154112  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n               82301  page reclaims\n                5009  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                 874  voluntary context switches\n               53230  involuntary context switches\n          1074658911  instructions retired\n           386772321  cycles elapsed\n            11076112  peak memory footprint\n"
+    },
+    {
+      "name": "adapter-checks",
+      "command": [
+        "/Users/m1/builds/meetings-reader-adapter-amit-v4-472ffadb/attempt02/derived/adapter-checks",
+        "/Users/m1/builds/meetings-reader-adapter-amit-v4-472ffadb/attempt02/CHECKS.json"
+      ],
+      "exitCode": 0,
+      "seconds": 0.308,
+      "maxRSSBytes": 9420800,
+      "processGroup": 21960,
+      "processGroupAbsent": true,
+      "log": "PASS: descriptor identity survives the adapter and original SDK wire contract\nPASS: historical selection and reader capabilities remain absent from the wire\nPASS: independent descriptors retain their identities without shared state\n        0.23 real         0.01 user         0.01 sys\n             9420800  maximum resident set size\n                   0  average shared memory size\n                   0  average unshared data size\n                   0  average unshared stack size\n                 786  page reclaims\n                  10  page faults\n                   0  swaps\n                   0  block input operations\n                   0  block output operations\n                   0  messages sent\n                   0  messages received\n                   0  signals received\n                   7  voluntary context switches\n                 135  involuntary context switches\n            66638240  instructions retired\n            51213749  cycles elapsed\n             2933288  peak memory footprint\n"
+    }
+  ],
+  "sdkModule": "REUSED from successful attempt01 step; not recompiled",
+  "reusedModuleHashes": {
+    "/Users/m1/builds/meetings-reader-adapter-amit-v4-472ffadb/attempt01/derived/StudyShareContract.o": "11992619cbb633f5e0b40d8ed4cdad707c4e85a3b5020d9b5755c6d19f895d6c",
+    "/Users/m1/builds/meetings-reader-adapter-amit-v4-472ffadb/attempt01/derived/iTorahCommunicationKit.swiftmodule": "ec5f6d5dd0c01622af535c46e9a52b67c38313776a32c8f40c8d12febf0fe141"
+  },
+  "reusedModuleUnchanged": true,
+  "seconds": 4.369,
+  "allInputsUnchanged": true,
+  "newDirectoryBytes": 1635499,
+  "totalHarnessBytes": 34606014,
+  "checks": {
+    "adapterExecuted": true,
+    "checks": 3,
+    "descriptorVectorSuiteExecuted": false,
+    "fullSDK": false,
+    "liveReader": false,
+    "nativeUI": false,
+    "navigationExecuted": false,
+    "originalSDKContractExecuted": true,
+    "permissionsGranted": false,
+    "status": "PASS"
+  },
+  "status": "PASS"
+}
