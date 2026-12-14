@@ -1,0 +1,11 @@
+--- attempt02/controller
++++ attempt03/controller
+@@ -30,7 +30,7 @@
+ output.mkdir()
+ started = time.monotonic()
+ deadline = started + 150
+-ram_cap, new_cap = 1024**3, 512 * 1024**2
++ram_cap, new_cap = 2 * 1024**3, 512 * 1024**2
+ inputs = root / "inputs"
+ manifest = json.loads((inputs / "MANIFEST.json").read_text())
+ oracle = json.loads((inputs / "ORACLE.json").read_text())

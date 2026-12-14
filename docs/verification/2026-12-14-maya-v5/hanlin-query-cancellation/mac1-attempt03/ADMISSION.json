@@ -1,0 +1,37 @@
+{
+  "at": 1797272204.3722901,
+  "available_RAM": 21259796480,
+  "free_disk": 815397953536,
+  "pressure": 1,
+  "own_RAM": 2147483648,
+  "own_NEW": 536870912,
+  "whole_seconds": 180,
+  "OS_RAM": 3221225472,
+  "joined_omer_forecasts": [
+    {
+      "path": "/Users/m1/builds/vreader-omer-v5-pdf-debug-7f1757a3/evidence/pdf-debug-native01-running.json",
+      "sha256": "366eac850382dfbbd09525c78d76bd18126a28f119ddce7648026820b913d626",
+      "forecast": {
+        "ram_bytes": 3221225472,
+        "new_bytes": 2147483648,
+        "max_wall_seconds": 300
+      },
+      "identities": {
+        "controller_pid": {
+          "pid": 86014,
+          "live_identity": ""
+        },
+        "child_pid": {
+          "pid": 86290,
+          "live_identity": ""
+        }
+      },
+      "note": "Full original forecast retained even when a child has exited; no unverified return subtracted."
+    }
+  ],
+  "additional_unassigned_RAM_reserve": 12884901888,
+  "required_RAM": 21474836480,
+  "required_disk": 34359738368,
+  "source_controller_sha256": "7185f19682b89b4dabee800f6dd1a75d53ff8d2961d232059d084d57b08b90cd",
+  "note": "Own2GiB based on actual compiler1.13GB plus driver; OS3GiB and unassigned12GiB unchanged. Original PDF DEBUG native forecast3GiB retained. Prior Nook and DEBUG BFT actual closures observed by their owner. No global idle condition."
+}

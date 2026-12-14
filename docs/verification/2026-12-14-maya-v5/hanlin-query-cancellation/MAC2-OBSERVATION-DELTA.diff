@@ -1,0 +1,25 @@
+--- M4/controller
++++ Mac2/controller
+@@ -25,6 +25,7 @@
+ root = args.root.resolve()
+ assert sys.platform == "darwin" and root.parent == Path("/Users/m1/builds")
+ assert root.name.startswith("otz-maya-v5-hanlin-query-7f1757a3-")
++assert subprocess.check_output(["hostname"], text=True, timeout=3).strip() == "b9c3396a-d75c-4700-870e-9cb7387c97ae"
+ output = root / "results"
+ assert not output.exists()
+ output.mkdir()
+@@ -83,9 +84,11 @@
+     matching = owned(current)
+     rss = sum(row["rss"] for row in matching) + sum(row["rss"] for row in current if row["pid"] == os.getpid())
+     allocated = sum(path.lstat().st_blocks * 512 for path in root.rglob("*")) + 1024**2
+-    vm = subprocess.check_output(["vm_stat"], text=True, timeout=3)
+-    page = int(re.search(r"page size of (\d+) bytes", vm).group(1))
+-    available = sum(int(re.search(r"Pages " + name + r":\s+(\d+)", vm).group(1)) for name in ("free", "inactive", "speculative")) * page
++    memory = int(subprocess.check_output(["sysctl", "-n", "hw.memsize"], text=True, timeout=3))
++    availability = subprocess.check_output(["memory_pressure", "-Q"], text=True, timeout=3)
++    percentage = re.search(r"System-wide memory free percentage:\s*(\d+)%", availability)
++    assert percentage, "Original Mac2 availability measurement missing"
++    available = memory * int(percentage.group(1)) // 100
+     disk = os.statvfs(root)
+     free_disk = disk.f_bavail * disk.f_frsize
+     pressure = int(subprocess.check_output(["sysctl", "-n", "kern.memorystatus_vm_pressure_level"], text=True, timeout=3))
