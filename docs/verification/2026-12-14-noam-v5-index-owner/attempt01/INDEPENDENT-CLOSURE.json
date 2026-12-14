@@ -1,0 +1,59 @@
+{
+  "agent_id": "agent-f9f5e97be4914298805813b89af55a4b",
+  "root": "/Users/m1/builds/otz-noam-index-owner-v5-7f1757a3-attempt01-mac2",
+  "controller_pid": 72799,
+  "known_pid_birth_count": 12,
+  "known_groups": [
+    72821,
+    72823,
+    72836,
+    72852,
+    72862,
+    72864,
+    72866,
+    72879,
+    72887,
+    72889,
+    72891,
+    72904
+  ],
+  "snapshot1": {
+    "utc": "2026-12-14T17:44:11.751269+00:00",
+    "remaining": []
+  },
+  "snapshot2": {
+    "utc": "2026-12-14T17:44:11.843030+00:00",
+    "remaining": []
+  },
+  "pins": {
+    "baseline-owners.swift": {
+      "expected": "204dc4ed3b3e819b83df91674cdc2ea000e7983b012ee2f673706a0d1782246c",
+      "actual": "204dc4ed3b3e819b83df91674cdc2ea000e7983b012ee2f673706a0d1782246c"
+    },
+    "candidate-owners.swift": {
+      "expected": "4b6f187f353192110cad6d48edf34b2464dc5525ea3ff0dee45362ec57491df8",
+      "actual": "4b6f187f353192110cad6d48edf34b2464dc5525ea3ff0dee45362ec57491df8"
+    },
+    "OwnerControls.swift": {
+      "expected": "1589a9bd149c09544c215668b25d6d9bf00b20456e3277120c4244f832c34f0f",
+      "actual": "1589a9bd149c09544c215668b25d6d9bf00b20456e3277120c4244f832c34f0f"
+    },
+    "ManagedControls.swift": {
+      "expected": "a8df8d44dbce98c97fc629295f4fd556631f0979d626f3559bce73746d6b2bff",
+      "actual": "a8df8d44dbce98c97fc629295f4fd556631f0979d626f3559bce73746d6b2bff"
+    },
+    "INPUTS.json": {
+      "expected": "7973b762a806ce256e240369f3ace4d7ceb8c88df8624719758d0783d7a5bed7",
+      "actual": "7973b762a806ce256e240369f3ace4d7ceb8c88df8624719758d0783d7a5bed7"
+    },
+    "run_mac_component.py": {
+      "expected": "1d86ebf4bc17f00a873002827fd2b9f00350f2ce6d3e40dc4e9f354fb65d7f64",
+      "actual": "1d86ebf4bc17f00a873002827fd2b9f00350f2ce6d3e40dc4e9f354fb65d7f64"
+    }
+  },
+  "own_future_RAM": 0,
+  "own_future_NEW": 0,
+  "retained_artifacts_not_freed": true,
+  "status": "OWNED_CLOSED_INPUTS_EXACT",
+  "result_sha256": "54dbe75ef0e1f68665a5438d5f3932946ef7e84b4bd98845f8ee3ae6891f0c2b"
+}
