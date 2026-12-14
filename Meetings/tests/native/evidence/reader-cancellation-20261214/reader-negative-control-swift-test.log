@@ -1,0 +1,43 @@
+Building for debugging...
+[Constructing description]
+[Planning deferred tasks]
+[8 / 30]
+[9 / 31] iTorahCommunicationKit
+[11 / 33] iTorahCommunicationKit
+[18 / 30] iTorahCommunicationKit
+[20 / 29] iTorahCommunicationKitTests-product
+[23 / 34] iTorahCommunicationKitTests-product
+[25 / 33] iTorahCommunicationKitTests-product
+[29 / 33] iTorahCommunicationKitTests-product
+[31 / 33] iTorahCommunicationKitTests-product
+Build complete! (4,54 secs)
+Test Suite 'Selected tests' started at 2026-12-14 01:39:17.575.
+Test Suite 'iTorahCommunicationKitTests.xctest' started at 2026-12-14 01:39:17.576.
+Test Suite 'StudyReaderResolutionTests' started at 2026-12-14 01:39:17.576.
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testCancelledNoncooperativeLookupCannotDeliver]' started.
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyReaderResolutionTests.swift:126: error: -[iTorahCommunicationKitTests.StudyReaderResolutionTests testCancelledNoncooperativeLookupCannotDeliver] : Asynchronous wait failed: Exceeded timeout of 2 seconds, with unfulfilled expectations: "cancellation observed but ignored".
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyReaderResolutionTests.swift:132: error: -[iTorahCommunicationKitTests.StudyReaderResolutionTests testCancelledNoncooperativeLookupCannotDeliver] : XCTAssertEqual failed: ("[]") is not equal to ("[1]")
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyReaderResolutionTests.swift:133: error: -[iTorahCommunicationKitTests.StudyReaderResolutionTests testCancelledNoncooperativeLookupCannotDeliver] : XCTAssertEqual failed: ("Optional(false)") is not equal to ("Optional(true)")
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testCancelledNoncooperativeLookupCannotDeliver]' failed (2.179 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testCancelSignalsOnlyTheOwnedLookup]' started.
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyReaderResolutionTests.swift:95: error: -[iTorahCommunicationKitTests.StudyReaderResolutionTests testCancelSignalsOnlyTheOwnedLookup] : Asynchronous wait failed: Exceeded timeout of 2 seconds, with unfulfilled expectations: "owned lookup cancellation observed".
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyReaderResolutionTests.swift:106: error: -[iTorahCommunicationKitTests.StudyReaderResolutionTests testCancelSignalsOnlyTheOwnedLookup] : XCTAssertEqual failed: ("[]") is not equal to ("[1]")
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyReaderResolutionTests.swift:107: error: -[iTorahCommunicationKitTests.StudyReaderResolutionTests testCancelSignalsOnlyTheOwnedLookup] : XCTAssertEqual failed: ("Optional(false)") is not equal to ("Optional(true)")
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testCancelSignalsOnlyTheOwnedLookup]' failed (2.151 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testCompletionStillRequiresCurrentContinuationContext]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testCompletionStillRequiresCurrentContinuationContext]' passed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testParentCancellationStillPropagatesToOwnedLookup]' started.
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testParentCancellationStillPropagatesToOwnedLookup]' passed (0.004 seconds).
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testReplacementCancelsPreviousLookupAndDeliversOnlyLatest]' started.
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyReaderResolutionTests.swift:156: error: -[iTorahCommunicationKitTests.StudyReaderResolutionTests testReplacementCancelsPreviousLookupAndDeliversOnlyLatest] : Asynchronous wait failed: Exceeded timeout of 2 seconds, with unfulfilled expectations: "superseded lookup cancellation observed".
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyReaderResolutionTests.swift:164: error: -[iTorahCommunicationKitTests.StudyReaderResolutionTests testReplacementCancelsPreviousLookupAndDeliversOnlyLatest] : XCTAssertEqual failed: ("[]") is not equal to ("[1]")
+/Users/m1/builds/meetings-core-amit-v4-472ffadb/Tests/iTorahCommunicationKitTests/StudyReaderResolutionTests.swift:165: error: -[iTorahCommunicationKitTests.StudyReaderResolutionTests testReplacementCancelsPreviousLookupAndDeliversOnlyLatest] : XCTAssertEqual failed: ("Optional(false)") is not equal to ("Optional(true)")
+Test Case '-[iTorahCommunicationKitTests.StudyReaderResolutionTests testReplacementCancelsPreviousLookupAndDeliversOnlyLatest]' failed (2.097 seconds).
+Test Suite 'StudyReaderResolutionTests' failed at 2026-12-14 01:39:24.010.
+	 Executed 5 tests, with 9 failures (0 unexpected) in 6.433 (6.434) seconds
+Test Suite 'iTorahCommunicationKitTests.xctest' failed at 2026-12-14 01:39:24.010.
+	 Executed 5 tests, with 9 failures (0 unexpected) in 6.433 (6.434) seconds
+Test Suite 'Selected tests' failed at 2026-12-14 01:39:24.010.
+	 Executed 5 tests, with 9 failures (0 unexpected) in 6.433 (6.435) seconds
+Note: Some test targets reported failures:
+  - iTorahCommunicationKitTests (XCTest)

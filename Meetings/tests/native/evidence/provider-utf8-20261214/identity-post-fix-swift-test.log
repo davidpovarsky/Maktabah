@@ -1,0 +1,44 @@
+Building for debugging...
+[Starting]
+[2 / 6] iTorahCommunicationKit
+[3 / 7] iTorahCommunicationKit
+[9 / 11] iTorahCommunicationKit
+[12 / 15] iTorahCommunicationKitTests-product
+[14 / 17] iTorahCommunicationKitTests-product
+[16 / 17] iTorahCommunicationKitTests-product
+Build complete! (2,59 secs)
+Test Suite 'Selected tests' started at 2026-12-14 01:27:34.706.
+Test Suite 'iTorahCommunicationKitTests.xctest' started at 2026-12-14 01:27:34.708.
+Test Suite 'ContentAvailabilityTests' started at 2026-12-14 01:27:34.708.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testAsyncLookupCannotReviveExpiredRemoteAuthorization]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testAsyncLookupCannotReviveExpiredRemoteAuthorization]' passed (0.005 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testAvailabilityLocationsRequireExactUTF8]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testAvailabilityLocationsRequireExactUTF8]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testCancellationDoesNotScanPrivateLibrary]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testCancellationDoesNotScanPrivateLibrary]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testDifferentEditionNeverSilentlyOpensLocalBook]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testDifferentEditionNeverSilentlyOpensLocalBook]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionMappingDistinguishesExactUTF8EditionIDs]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionMappingDistinguishesExactUTF8EditionIDs]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionMappingRequiresExactEngineAndBookIDs]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionMappingRequiresExactEngineAndBookIDs]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionSelectionRequiresVerifiedRangeMap]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testEditionSelectionRequiresVerifiedRangeMap]' passed (0.001 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testExactLocalSourceTransfersZeroBytes]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testExactLocalSourceTransfersZeroBytes]' passed (0.003 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testLocalOnlyPolicyNeverFallsBackToRemoteOrTransfer]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testLocalOnlyPolicyNeverFallsBackToRemoteOrTransfer]' passed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testLocalSourceIdentityRequiresExactUTF8]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testLocalSourceIdentityRequiresExactUTF8]' passed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testLookupReceivesOnlyExplicitlyChosenAnchor]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testLookupReceivesOnlyExplicitlyChosenAnchor]' passed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testRemoteSourceRequiresOriginAndUnexpiredAuthorization]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testRemoteSourceRequiresOriginAndUnexpiredAuthorization]' passed (0.002 seconds).
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testTransferRequiresBothConsentsAndRightsWithinLimit]' started.
+Test Case '-[iTorahCommunicationKitTests.ContentAvailabilityTests testTransferRequiresBothConsentsAndRightsWithinLimit]' passed (0.001 seconds).
+Test Suite 'ContentAvailabilityTests' passed at 2026-12-14 01:27:34.730.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.021 (0.022) seconds
+Test Suite 'iTorahCommunicationKitTests.xctest' passed at 2026-12-14 01:27:34.730.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.021 (0.022) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 01:27:34.730.
+	 Executed 13 tests, with 0 failures (0 unexpected) in 0.021 (0.024) seconds
