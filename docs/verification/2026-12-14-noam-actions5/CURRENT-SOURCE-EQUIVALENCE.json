@@ -1,0 +1,182 @@
+{
+  "current_ref": "bac73d06ff259e82f985f1448f8faeb51e98a897",
+  "original_ref": "4d0d4305913813133af8b64cdf1ed5768a57fc5d",
+  "all_18_blob_bytes_sha256_equal": true,
+  "historical_carrier_mode_mismatch": {
+    "path": "Tests/HQ/sefaria-install-cancellation/run_controls.py",
+    "recorded_mode": "100755",
+    "actual_mode": "100644"
+  },
+  "successor_all_18_modes_blobs_bytes_sha256_match": true,
+  "original_observation": {
+    "utc": "2026-12-14T00:44:39.805874+00:00",
+    "current_ref": "bac73d06ff259e82f985f1448f8faeb51e98a897",
+    "original_ref": "4d0d4305913813133af8b64cdf1ed5768a57fc5d",
+    "all18exact": false,
+    "files": [
+      {
+        "path": "Tests/HQ/sefaria-install-cancellation/run_controls.py",
+        "mode": "100644",
+        "git_blob": "761ce3b00af4ef7ba920dc32ed17d1be0a23679c",
+        "bytes": 21604,
+        "sha256": "107dcd5180823c18c1e9731af3b8308eaca6bc1113319a8bf46ace19f335eb53",
+        "original_blob": "761ce3b00af4ef7ba920dc32ed17d1be0a23679c",
+        "matches": false
+      },
+      {
+        "path": "Source/Sefaria/Downloads/SefariaPackageManager.swift",
+        "mode": "100644",
+        "git_blob": "0b5ede9980067b3e7c129ff1a3ef2061b96ec9fd",
+        "bytes": 19309,
+        "sha256": "94b8d1245b8b822cad11111f6a22626f421a09124fa238562aefb163c53ab93e",
+        "original_blob": "0b5ede9980067b3e7c129ff1a3ef2061b96ec9fd",
+        "matches": true
+      },
+      {
+        "path": "Tests/HQ/sefaria-install-cancellation/Boundary.swift",
+        "mode": "100644",
+        "git_blob": "3f544c4042763868941b29e25ca957c3a39fdb91",
+        "bytes": 2353,
+        "sha256": "903ba320fea0715f8a9946d2cd9023227c22b384370e89bed46de7ec7317f490",
+        "original_blob": "3f544c4042763868941b29e25ca957c3a39fdb91",
+        "matches": true
+      },
+      {
+        "path": "Tests/HQ/sefaria-install-cancellation/CancellationControls.swift",
+        "mode": "100644",
+        "git_blob": "ce3e775275dc35ed4331356943aece1ef1d47212",
+        "bytes": 13552,
+        "sha256": "6c7449d739fe9b2e9ba30f3ee26bdfa3f6028205e61e8808cc12cb7578fe8b75",
+        "original_blob": "ce3e775275dc35ed4331356943aece1ef1d47212",
+        "matches": true
+      },
+      {
+        "path": "Tests/HQ/sefaria-install-cancellation/ManagerObservation.swift",
+        "mode": "100644",
+        "git_blob": "cbd5de5326ca1d84c2070586f4059c5368105b3e",
+        "bytes": 270,
+        "sha256": "cdcaecabe327003264b6a6d1ae320ffce7fb00275946a9bf10eab7f69e806ed2",
+        "original_blob": "cbd5de5326ca1d84c2070586f4059c5368105b3e",
+        "matches": true
+      },
+      {
+        "path": "Tests/HQ/sefaria-install-cancellation/UpdateObservation.swift",
+        "mode": "100644",
+        "git_blob": "aebb237982c4a4a2b25ba013a9b79e2fa04ce3b3",
+        "bytes": 649,
+        "sha256": "a5168b9a3830a9f269caae6685c444a004cc6a0f4f56fe44441dc1cd3df96765",
+        "original_blob": "aebb237982c4a4a2b25ba013a9b79e2fa04ce3b3",
+        "matches": true
+      },
+      {
+        "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+        "mode": "100644",
+        "git_blob": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+        "bytes": 9146,
+        "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+        "original_blob": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+        "matches": true
+      },
+      {
+        "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+        "mode": "100644",
+        "git_blob": "3c121c137f133fbeae5ef9548e2ad369a84273ff",
+        "bytes": 32908,
+        "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+        "original_blob": "3c121c137f133fbeae5ef9548e2ad369a84273ff",
+        "matches": true
+      },
+      {
+        "path": "Source/Sefaria/Offline/SefariaExportModels.swift",
+        "mode": "100644",
+        "git_blob": "af1669b5b857b0ab28002d05f748d0e35eafdcba",
+        "bytes": 16634,
+        "sha256": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453",
+        "original_blob": "af1669b5b857b0ab28002d05f748d0e35eafdcba",
+        "matches": true
+      },
+      {
+        "path": "Source/Sefaria/Downloads/SefariaPackagePolicy.swift",
+        "mode": "100644",
+        "git_blob": "037c2a52f732d1fe72c442440e053711ada57e60",
+        "bytes": 1203,
+        "sha256": "1d601a8a035b135e6ca85ea2a86bb6f5c19d7ea32792626b494aad56b5c466fe",
+        "original_blob": "037c2a52f732d1fe72c442440e053711ada57e60",
+        "matches": true
+      },
+      {
+        "path": "Source/Sefaria/Network/SefariaNetworkConfiguration.swift",
+        "mode": "100644",
+        "git_blob": "e275c2dba66fe7adb10920fa533b2adb349c915d",
+        "bytes": 2368,
+        "sha256": "649ee30d66557af5ee27126306bc7700e7f6f9166aabec41d6fc2960a4e11ee3",
+        "original_blob": "e275c2dba66fe7adb10920fa533b2adb349c915d",
+        "matches": true
+      },
+      {
+        "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "mode": "100644",
+        "git_blob": "dcdac98959337f4d487ab1eed9298b5c637e43c7",
+        "bytes": 12856,
+        "sha256": "4e8de5a5d0b45093904d0062cffbba6d72319caf61f37720e5bd2a235c7d2cd3",
+        "original_blob": "dcdac98959337f4d487ab1eed9298b5c637e43c7",
+        "matches": true
+      },
+      {
+        "path": "Source/Sefaria/Downloads/SefariaBundleDownloadService.swift",
+        "mode": "100644",
+        "git_blob": "4a4e9ba9a8f24902d0f7b5b562519e69be5ae0b6",
+        "bytes": 4087,
+        "sha256": "36ce31bbfd44ae58438f9b4ee0c8cf0758ad1308da16d4fedfd6a628e112f2ae",
+        "original_blob": "4a4e9ba9a8f24902d0f7b5b562519e69be5ae0b6",
+        "matches": true
+      },
+      {
+        "path": "Source/Sefaria/Downloads/SefariaUpdateManager.swift",
+        "mode": "100644",
+        "git_blob": "71c133033f02adf258309e4a785e433d7b7cc4fb",
+        "bytes": 9369,
+        "sha256": "f20c6b0850a0f5394aff5c3074c957ce48a6774a22fc0ffe18920d16e57a3a8d",
+        "original_blob": "71c133033f02adf258309e4a785e433d7b7cc4fb",
+        "matches": true
+      },
+      {
+        "path": "Source/Sefaria/Network/SefariaHTTPClient.swift",
+        "mode": "100644",
+        "git_blob": "0e2e6d99e014809bc4066f10da6a16f6d3a8537f",
+        "bytes": 18702,
+        "sha256": "7e064e33a19f032e2175c0d4658f97c23e0fd70d77bc1eabe9e535e7b3aabefd",
+        "original_blob": "0e2e6d99e014809bc4066f10da6a16f6d3a8537f",
+        "matches": true
+      },
+      {
+        "path": "Source/Sefaria/Offline/SefariaOfflinePaths.swift",
+        "mode": "100644",
+        "git_blob": "37b996010e67239fc2c22ca77214e4472677dcd2",
+        "bytes": 3416,
+        "sha256": "80fdab8d43ddeba9eed2a16741ff37fef51392e911826b4f64c10e9165a0b1a6",
+        "original_blob": "37b996010e67239fc2c22ca77214e4472677dcd2",
+        "matches": true
+      },
+      {
+        "path": "Source/Sefaria/Offline/SefariaArchiveValidator.swift",
+        "mode": "100644",
+        "git_blob": "27a5a202b6066c4b7eec07841414aff2a1b56677",
+        "bytes": 2191,
+        "sha256": "f3d96447e09d190682da075e7c4c162d6f228e6a5ee9b8bcb1d842c2bf746c85",
+        "original_blob": "27a5a202b6066c4b7eec07841414aff2a1b56677",
+        "matches": true
+      },
+      {
+        "path": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift",
+        "mode": "100644",
+        "git_blob": "0c810adcbd75bb3adc9bd21eac8ef76c60524c4c",
+        "bytes": 6849,
+        "sha256": "27ea768b4434851f49318fc7f08dd541c73341156d7453f957131199c82637b3",
+        "original_blob": "0c810adcbd75bb3adc9bd21eac8ef76c60524c4c",
+        "matches": true
+      }
+    ],
+    "disk_free_bytes": 6870900736
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "full_staged_diff_check_exit": 2,
+  "full_staged_diff_check_stdout": "docs/verification/2026-12-14-noam-actions5/REVIEW-DIFF.patch:32: trailing whitespace.\n+ \ndocs/verification/2026-12-14-noam-actions5/REVIEW-DIFF.patch:58: trailing whitespace.\n+ \ndocs/verification/2026-12-14-noam-actions5/REVIEW-DIFF.patch:59: trailing whitespace.\n+ \n",
+  "original_reviewed_patch_sha256": "8434b917cf3cb82e63c1f63aad49ceb78536daa39bf4191d57b327b405708062",
+  "known_findings": [
+    {
+      "line": 32,
+      "original_text_repr": "' '",
+      "reason": "Unified diff context marker for an empty source line; exact reviewed patch evidence retained."
+    },
+    {
+      "line": 58,
+      "original_text_repr": "' '",
+      "reason": "Unified diff context marker for an empty source line; exact reviewed patch evidence retained."
+    },
+    {
+      "line": 59,
+      "original_text_repr": "' '",
+      "reason": "Unified diff context marker for an empty source line; exact reviewed patch evidence retained."
+    }
+  ],
+  "staged_diff_check_excluding_exact_original_patch_exit": 0,
+  "evidence_bytes_changed_to_silence_check": false,
+  "product_or_oracle_changes": false
+}

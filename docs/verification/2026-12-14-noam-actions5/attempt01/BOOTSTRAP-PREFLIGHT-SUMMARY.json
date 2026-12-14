@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-14T01:07:58.333863+00:00",
+  "provider_entry_epoch": 1797210475.357,
+  "deadline_epoch": 1797211075.357,
+  "provider_pid": 14381,
+  "provider_peak_rss_bytes": 21823488,
+  "bootstrap_sha256": "680f5bd75b5a0b03ad450d0744f9ed026a66e149bb621f757bec87595253b4df",
+  "pressure": 1,
+  "available_ram_estimate_bytes": 8589934592,
+  "reclaimable_ram_bytes": 4666720256,
+  "disk_free_bytes": 23261040640,
+  "needed_ram_bytes": 6576668672,
+  "needed_disk_bytes": 16655581184,
+  "original_inner_disk_required_bytes": 4831838208,
+  "foreign_compilers": [],
+  "leases": [],
+  "memory_pressure_original": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 50%\n",
+  "vm_stat_original": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    53864.\nPages active:                                 231559.\nPages inactive:                               218558.\nPages speculative:                             12412.\nPages throttled:                                   0.\nPages wired down:                             264769.\nPages purgeable:                                7018.\n\"Translation faults\":                    10531785733.\nPages copy-on-write:                       465249764.\nPages zero filled:                        5672906651.\nPages reactivated:                         296560651.\nPages purged:                               20993727.\nFile-backed pages:                            205976.\nAnonymous pages:                              256553.\nPages stored in compressor:                   706116.\nPages occupied by compressor:                 233886.\nDecompressions:                            241016081.\nCompressions:                              362943002.\nPageins:                                   925213924.\nPageouts:                                     895420.\nSwapins:                                      761706.\nSwapouts:                                    1028007.\n",
+  "provider_reserve_in_join": true,
+  "controller_not_entered_yet": true,
+  "publication_projection": {
+    "raw_sha256": "54288734a1f4b37887a98c3819b623c722eb37cf6e6809fce41a58d78714f95b",
+    "raw_bytes": 648474,
+    "omitted_fields": [
+      "process_rows"
+    ],
+    "omitted_row_count": 1947,
+    "qualification": "This projection is not the raw preflight. All original bytes are retained at the paths in RAW-RETENTION.json."
+  }
+}

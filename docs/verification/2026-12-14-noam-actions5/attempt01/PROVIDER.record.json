@@ -1,0 +1,18 @@
+{
+  "id": "job_17f87c36e893",
+  "type": "job_result",
+  "source": "script_run@host_a7a5c99a2800101b",
+  "severity": "warning",
+  "tool": "script_run",
+  "host": "host_a7a5c99a2800101b",
+  "status": "failed",
+  "exit_code": 1,
+  "created_at": 1797210522.5919003,
+  "started_at": null,
+  "finished_at": "2026-12-14T01:09:08.985268+00:00",
+  "duration_s": 71.25,
+  "error": null,
+  "output_truncated": false,
+  "timeout_s": 615,
+  "output": "{\"status\": \"ENTERING_ORIGINAL_CONTROLLER\", \"utc\": \"2026-12-14T01:07:58.349364+00:00\", \"root\": \"/Users/m1/builds/otz-noam-actions5-d6a5d86b-attempt01\", \"controller_sha256\": \"d52b2dca9343a4c1d73e2dc652870320341c91d9d5b1249913540b075566566e\", \"deadline_epoch\": 1797211075.357}\n{\"status\": \"REFUSED_OR_ABORTED\", \"utc\": \"2026-12-14T01:09:08.877291+00:00\", \"result_sha256\": \"a54ab968ba6f6350beb76ab873cb1957c4a33d383ad915716bef1b3f0c75bdb6\", \"independent_closure\": \"REQUIRED_AFTER_EXIT\"}"
+}

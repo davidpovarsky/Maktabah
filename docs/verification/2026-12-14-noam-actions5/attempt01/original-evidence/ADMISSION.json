@@ -1,0 +1,24 @@
+{
+  "OS_margin_bytes": 4294967296,
+  "free_bytes": 23443288064,
+  "manager_sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "native_processes": [],
+  "own_growth_bytes": 536870912,
+  "peer_growth_bytes": 0,
+  "peers": [],
+  "plan": {
+    "derived": "/Users/m1/caches/managed/derived/c1bb1a59a79de630d9fe2267",
+    "job_key": "c1bb1a59a79de630d9fe2267",
+    "package_key": "6206f1e44144e43bab9678a4",
+    "packages": "/Users/m1/caches/managed/packages/6206f1e44144e43bab9678a4",
+    "profile": "core-sefaria-cancellation-original-evidence",
+    "project": "Maktabah / Otzaria",
+    "sources": "/Users/m1/caches/managed/sources/c1bb1a59a79de630d9fe2267",
+    "workspace": "/Users/m1/builds/otz-noam-actions5-d6a5d86b-attempt01/source",
+    "workspace_lock_key": "78562c21e17deddfcd3726a5.workspace.lock"
+  },
+  "reclaimable_RAM_bytes": 4586340352,
+  "required_RAM_bytes": 1073741824,
+  "required_bytes": 4831838208,
+  "time": "2026-12-14T01:08:41.516979+00:00"
+}

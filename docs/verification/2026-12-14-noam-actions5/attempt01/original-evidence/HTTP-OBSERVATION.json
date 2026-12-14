@@ -1,0 +1,5 @@
+{
+  "fixture_observation": "do { let value = try decoder.decode(type, from: data); HQEvents.decoded(request.url); return value }",
+  "original": "do { return try decoder.decode(type, from: data) }",
+  "purpose": "record successful original decode before update actor resumes; no response/return/error substitution"
+}
