@@ -1,0 +1,12 @@
+{
+  "originalSHA256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9",
+  "currentSHA256": "9bbe0d255c09446e5d4f5930f8314e3ff7b87e024d275bcb9965be8f4becab71",
+  "exactReversal": true,
+  "changedOccurrences": 1,
+  "changedFunction": "status",
+  "changedValue": {
+    "from": "scaleway-mac",
+    "to": "scaleway-mac-2"
+  },
+  "behavioralDelta": "Report host label only; all other bytes, all admission/lease/cleanup functions and all imported dependency statements identical"
+}

@@ -1,0 +1,260 @@
+{
+  "schema": "otzaria.actions5.independent-return/1",
+  "owner": "agent-f9f5e97be4914298805813b89af55a4b",
+  "run": "chat-f2fe07f03b0942bc81f3fcc060643833",
+  "root": "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01",
+  "original_result_sha256": "63bf44a621b4cff2d656850d2694a50be83c9306be4f35ab8467471d0810ad96",
+  "original_status": "REFUSED_OR_ABORTED",
+  "observed_identity_count": 429,
+  "groups": [
+    87090,
+    87103,
+    87107,
+    87111,
+    87115,
+    87121,
+    87128,
+    87133,
+    87137,
+    87141,
+    87148,
+    87153,
+    87160,
+    87166,
+    87177,
+    87179,
+    87183,
+    87188,
+    87194,
+    87205,
+    87211,
+    87216,
+    87221,
+    87226,
+    87231,
+    87239,
+    87245,
+    87261,
+    87263,
+    87271,
+    87276,
+    87285,
+    87306,
+    87330,
+    87366,
+    87373,
+    87380,
+    87388,
+    87393,
+    87398,
+    87404,
+    87406,
+    87410,
+    87414,
+    87418,
+    87429,
+    87434,
+    87441,
+    87447,
+    87456,
+    87460,
+    87467,
+    87481,
+    87526,
+    87531,
+    87534,
+    87541,
+    87545,
+    87549,
+    87569,
+    87575,
+    87579,
+    87587,
+    87595,
+    87601,
+    87609,
+    87618,
+    87623,
+    87750,
+    87751,
+    87765,
+    87767,
+    87769,
+    87772,
+    87775,
+    87777,
+    87779,
+    87781,
+    87784,
+    87787,
+    87790,
+    87792,
+    87794,
+    87797,
+    87802,
+    87806,
+    87808,
+    87815,
+    87819,
+    87827,
+    87839,
+    87857,
+    87866,
+    87869,
+    87873,
+    87874,
+    87877,
+    87879,
+    87881,
+    87884,
+    87885,
+    87887,
+    87890,
+    87891,
+    87895,
+    87897,
+    87902,
+    87904,
+    87911
+  ],
+  "observations": [
+    {
+      "utc": "2026-12-14T18:18:50.428717+00:00",
+      "remaining": []
+    },
+    {
+      "utc": "2026-12-14T18:18:50.528878+00:00",
+      "remaining": []
+    }
+  ],
+  "input_pins": {
+    "run_original_observer_bounded.py": "bcc5869f5cf0abc4fc3aa9180651a617bbdf720a2c57a025a714953ee2339844",
+    "run_controls_rebound.py": "fb9687addf26e59f4dfca75116d918f082a436371b85ec1f27a5d8db43228898",
+    "CURRENT-18-INPUTS.json": "d8fe89a8f29abbc22814781b26d8b5364b19b68a5daf7a2f1d2ef04c0ff0caf4",
+    "ZIP-OBJECT-MANIFEST.json": "f6d868872ff61b55aee01122c392333d4e84b38c64b943c34d05153d5d82ea81"
+  },
+  "storage_sha256": "9bbe0d255c09446e5d4f5930f8314e3ff7b87e024d275bcb9965be8f4becab71",
+  "source_files": [
+    {
+      "path": "Tests/HQ/sefaria-install-cancellation/run_controls.py",
+      "sha256": "107dcd5180823c18c1e9731af3b8308eaca6bc1113319a8bf46ace19f335eb53",
+      "bytes": 21604
+    },
+    {
+      "path": "Source/Sefaria/Downloads/SefariaPackageManager.swift",
+      "sha256": "94b8d1245b8b822cad11111f6a22626f421a09124fa238562aefb163c53ab93e",
+      "bytes": 19309
+    },
+    {
+      "path": "Tests/HQ/sefaria-install-cancellation/Boundary.swift",
+      "sha256": "903ba320fea0715f8a9946d2cd9023227c22b384370e89bed46de7ec7317f490",
+      "bytes": 2353
+    },
+    {
+      "path": "Tests/HQ/sefaria-install-cancellation/CancellationControls.swift",
+      "sha256": "6c7449d739fe9b2e9ba30f3ee26bdfa3f6028205e61e8808cc12cb7578fe8b75",
+      "bytes": 13552
+    },
+    {
+      "path": "Tests/HQ/sefaria-install-cancellation/ManagerObservation.swift",
+      "sha256": "cdcaecabe327003264b6a6d1ae320ffce7fb00275946a9bf10eab7f69e806ed2",
+      "bytes": 270
+    },
+    {
+      "path": "Tests/HQ/sefaria-install-cancellation/UpdateObservation.swift",
+      "sha256": "a5168b9a3830a9f269caae6685c444a004cc6a0f4f56fe44441dc1cd3df96765",
+      "bytes": 649
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "bytes": 9146
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+      "bytes": 32908
+    },
+    {
+      "path": "Source/Sefaria/Offline/SefariaExportModels.swift",
+      "sha256": "2a1316aa7d0dc9a1f0bf1ee1b85d6bebe08f61ba5a867e1e8957c4adbaae2453",
+      "bytes": 16634
+    },
+    {
+      "path": "Source/Sefaria/Downloads/SefariaPackagePolicy.swift",
+      "sha256": "1d601a8a035b135e6ca85ea2a86bb6f5c19d7ea32792626b494aad56b5c466fe",
+      "bytes": 1203
+    },
+    {
+      "path": "Source/Sefaria/Network/SefariaNetworkConfiguration.swift",
+      "sha256": "649ee30d66557af5ee27126306bc7700e7f6f9166aabec41d6fc2960a4e11ee3",
+      "bytes": 2368
+    },
+    {
+      "path": "Maktabah.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "4e8de5a5d0b45093904d0062cffbba6d72319caf61f37720e5bd2a235c7d2cd3",
+      "bytes": 12856
+    },
+    {
+      "path": "Source/Sefaria/Downloads/SefariaBundleDownloadService.swift",
+      "sha256": "36ce31bbfd44ae58438f9b4ee0c8cf0758ad1308da16d4fedfd6a628e112f2ae",
+      "bytes": 4087
+    },
+    {
+      "path": "Source/Sefaria/Downloads/SefariaUpdateManager.swift",
+      "sha256": "f20c6b0850a0f5394aff5c3074c957ce48a6774a22fc0ffe18920d16e57a3a8d",
+      "bytes": 9369
+    },
+    {
+      "path": "Source/Sefaria/Network/SefariaHTTPClient.swift",
+      "sha256": "7e064e33a19f032e2175c0d4658f97c23e0fd70d77bc1eabe9e535e7b3aabefd",
+      "bytes": 18702
+    },
+    {
+      "path": "Source/Sefaria/Offline/SefariaOfflinePaths.swift",
+      "sha256": "80fdab8d43ddeba9eed2a16741ff37fef51392e911826b4f64c10e9165a0b1a6",
+      "bytes": 3416
+    },
+    {
+      "path": "Source/Sefaria/Offline/SefariaArchiveValidator.swift",
+      "sha256": "f3d96447e09d190682da075e7c4c162d6f228e6a5ee9b8bcb1d842c2bf746c85",
+      "bytes": 2191
+    },
+    {
+      "path": "Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift",
+      "sha256": "27ea768b4434851f49318fc7f08dd541c73341156d7453f957131199c82637b3",
+      "bytes": 6849
+    }
+  ],
+  "lock_free": true,
+  "original_terminal_lease": {
+    "workspace": "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/source",
+    "workspace_lock_key": "b440c6a388b80c9c4f8c0552.workspace.lock",
+    "project": "Maktabah / Otzaria",
+    "profile": "core-sefaria-cancellation-original-evidence",
+    "job_key": "8032e16229dd617e0f69d4f7",
+    "package_key": "6206f1e44144e43bab9678a4",
+    "derived": "/Users/m1/caches/managed/derived/8032e16229dd617e0f69d4f7",
+    "sources": "/Users/m1/caches/managed/sources/8032e16229dd617e0f69d4f7",
+    "packages": "/Users/m1/caches/managed/packages/6206f1e44144e43bab9678a4",
+    "state": "finished",
+    "pid": 87623,
+    "started": "2026-12-14T18:17:05.637709+00:00",
+    "estimate_incremental_bytes": 0,
+    "owner": "agent-f9f5e97be4914298805813b89af55a4b",
+    "run": "chat-f2fe07f03b0942bc81f3fcc060643833",
+    "conversation": "conv-7f1757a35c5a4a8eb58c62eff20d30ae",
+    "evidence": "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence",
+    "child_pid": null,
+    "finished": "2026-12-14T18:17:23.984794+00:00",
+    "after_bytes": 23881625600,
+    "result_sha256": "bcae248eb6043cf57ba46b6b91a9fba04b48f72bbc3aae81242f6cc82a056b47"
+  },
+  "live_original_lease_sha256": "f7f531577c1ac29ecbda92e0ded75b7d5d11ab2f073a59d4c8f002df546b6560",
+  "original_workspace_lock_free": true,
+  "physical_process_return": true,
+  "future_own_ram_bytes": 0,
+  "future_own_new_bytes": 0,
+  "retained_artifacts": "Preserved; no deletion or freed-byte claim. Original lease state reported verbatim.",
+  "elapsed_seconds": 0.203056416
+}

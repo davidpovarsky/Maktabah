@@ -1,0 +1,248 @@
+{
+  "schema": "actions5.original-final-qualification/1",
+  "status": "ORIGINAL_FIVE_COMPONENT_PASS",
+  "product_source_revision": "4d0d4305913813133af8b64cdf1ed5768a57fc5d",
+  "current_reference": "93fd7c78a32d7b1e3be61ce6e62ce6b325c2208a",
+  "input_source_files": 18,
+  "zip_source_files": 26,
+  "source_bindings_sha256": "570acfe18140d6b6fb2a9927e5614dd53968e572725297cbcb0c9a8172b78cd5",
+  "same_bindings_as_failed_attempt01": true,
+  "original_selectors": [
+    "snapshot-package",
+    "snapshot-work",
+    "successor-work",
+    "latecancel-package",
+    "latecancel-work"
+  ],
+  "selected": 5,
+  "accepted": 5,
+  "assertions": 48,
+  "http_requests": 18,
+  "compiler_count": 3,
+  "compiler_success": true,
+  "runtime_success": true,
+  "launch_context": {
+    "original_authenticated_ssh": true,
+    "user_uid": 501,
+    "launchctl_manager_uid": 501,
+    "manager": "Background",
+    "console_uid": 503,
+    "global_configuration_changes": false,
+    "security_or_appSSO_override": false,
+    "debugger": false
+  },
+  "scope": "Original cancellation/owner/publication component only. Different original launch context recovered the original tests; no product source edit. Full app/UI/corpus/AppGroup/physical/TestFlight not accepted.",
+  "completed_utc": "2026-12-14T18:35:36.667039+00:00",
+  "whole_seconds_from_stage": 56.22904896736145,
+  "limits": {
+    "budget_rss_bytes": 1073741824,
+    "budget_new_bytes": 536870912,
+    "terminal_headroom_inside_new_budget_bytes": 12582912
+  },
+  "measured": {
+    "observed_peak_aggregate_rss_bytes": 370917376,
+    "maximum_new_allocated_bytes": 73035776,
+    "resource_status": "SAMPLED_WITHIN_OWN_ENVELOPE"
+  },
+  "closure": {
+    "raw_sha256": "6d05e7649a5ceb8c15bb6c5d0793db76ecc036a9052befa52d4b9c44eef4c223",
+    "observations": [
+      {
+        "utc": "2026-12-14T18:36:37.618665+00:00",
+        "remaining": []
+      },
+      {
+        "utc": "2026-12-14T18:36:37.718927+00:00",
+        "remaining": []
+      }
+    ],
+    "physical_process_return": true,
+    "original_workspace_lock_free": true,
+    "outer_lock_free": true,
+    "original_lease_state": "finished",
+    "future_own_ram_bytes": 0,
+    "future_own_new_bytes": 0
+  },
+  "controller_sha256": "bdfcd9f83ca07b1dfc62a48610a7ba7cf38e936a6ad66b1574a412b223452763",
+  "stage_sha256": "235ad1813fec78704929fe28bcc00da9efcd27aa89098197a262a834aefecca0",
+  "ssh_launcher_sha256": "58608bfc02817ef147e219690d1ed1ee9ea4653b5f2289a9308b7b88e45a1eec",
+  "outer_raw_sha256": "ee434157a5cdee756b8602e414c2cc52ee7896323279224c54f11d07c16a02df",
+  "inner_raw_sha256": "93ee0cfe9c4d365383384d98923d69a5f30ee0e59ec3d0971d9d1ccaed5e9757",
+  "provider_job": "job_0ed2e2f466c4",
+  "publication": {
+    "attempt01": {
+      "files": [
+        {
+          "path": "published/attempt01/INDEPENDENT-CLOSURE.json",
+          "bytes": 7393,
+          "sha256": "d9d150c4143c314c4f1039f4a48ef7f3dbb83187fa36dde8846d7cbe3a675446"
+        },
+        {
+          "path": "published/attempt01/original-evidence/RESULT.json",
+          "bytes": 13355,
+          "sha256": "bcae248eb6043cf57ba46b6b91a9fba04b48f72bbc3aae81242f6cc82a056b47"
+        },
+        {
+          "path": "published/attempt01/original-evidence/SOURCE-BINDINGS.json",
+          "bytes": 18423,
+          "sha256": "570acfe18140d6b6fb2a9927e5614dd53968e572725297cbcb0c9a8172b78cd5"
+        },
+        {
+          "path": "published/attempt01/original-evidence/compile-zip.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "published/attempt01/original-evidence/compile-background.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "published/attempt01/original-evidence/compile-controls.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "published/attempt01/original-evidence/case-latecancel-package.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "published/attempt01/original-evidence/case-latecancel-work.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "published/attempt01/original-evidence/case-snapshot-package.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "published/attempt01/original-evidence/case-snapshot-work.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "published/attempt01/original-evidence/case-successor-work.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "published/attempt01/original-evidence/cases/latecancel-package/ACCEPTANCE.json",
+          "bytes": 260,
+          "sha256": "a0c578433939ec985a2812530f76d02523c39a1e54f6a30b1ab496bda83148ea"
+        },
+        {
+          "path": "published/attempt01/original-evidence/cases/latecancel-work/ACCEPTANCE.json",
+          "bytes": 257,
+          "sha256": "1a0fcbeb0bf3802b5060a796975563dad8a9e2affb37966448535b732da90a66"
+        },
+        {
+          "path": "published/attempt01/original-evidence/cases/snapshot-package/ACCEPTANCE.json",
+          "bytes": 258,
+          "sha256": "8abe3fdf30d3d0ed4bafce8eb4ce9fe92eb75aef7abd5d329004eed24e8267c5"
+        },
+        {
+          "path": "published/attempt01/original-evidence/cases/snapshot-work/ACCEPTANCE.json",
+          "bytes": 255,
+          "sha256": "b4268faf1cf75675726b68c7ebe579e66aef85cdf45acd416176f934f42448d8"
+        },
+        {
+          "path": "published/attempt01/original-evidence/cases/successor-work/ACCEPTANCE.json",
+          "bytes": 256,
+          "sha256": "20ed434d2acbc254981256173eb22edfbc63f89751c7fb43b2f0257a6f50ba07"
+        }
+      ],
+      "full_raw_manifest_sha256": "3e0946fcb2f2b332d1a95cfec52e976fce9173f4a98090313414939c0c9ca870",
+      "full_private_packet_sha256": "0835b26c2aa2a18672ca9faa1fa361f0466d516670e206523d7a39f8d7a5be2e"
+    },
+    "attempt02": {
+      "files": [
+        {
+          "path": "published/attempt02/INDEPENDENT-CLOSURE.json",
+          "bytes": 7521,
+          "sha256": "6d05e7649a5ceb8c15bb6c5d0793db76ecc036a9052befa52d4b9c44eef4c223"
+        },
+        {
+          "path": "published/attempt02/original-evidence/RESULT.json",
+          "bytes": 20401,
+          "sha256": "93ee0cfe9c4d365383384d98923d69a5f30ee0e59ec3d0971d9d1ccaed5e9757"
+        },
+        {
+          "path": "published/attempt02/original-evidence/SOURCE-BINDINGS.json",
+          "bytes": 18423,
+          "sha256": "570acfe18140d6b6fb2a9927e5614dd53968e572725297cbcb0c9a8172b78cd5"
+        },
+        {
+          "path": "published/attempt02/original-evidence/compile-zip.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "published/attempt02/original-evidence/compile-background.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "published/attempt02/original-evidence/compile-controls.log",
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "path": "published/attempt02/original-evidence/case-latecancel-package.log",
+          "bytes": 1156,
+          "sha256": "29f54352603747e64d5c6902d13ca7459024e8a3625fae8ce45b7dd218d97015"
+        },
+        {
+          "path": "published/attempt02/original-evidence/case-latecancel-work.log",
+          "bytes": 1156,
+          "sha256": "819250cbd76c31714cba6272e0d2c6af58fe0ec8ad45a2b498d4370b77fb1a1f"
+        },
+        {
+          "path": "published/attempt02/original-evidence/case-snapshot-package.log",
+          "bytes": 1156,
+          "sha256": "563d107b5b78dc13205f98a72846fb4e80015ca4f7b8e43449e6e3875a7bcef4"
+        },
+        {
+          "path": "published/attempt02/original-evidence/case-snapshot-work.log",
+          "bytes": 1153,
+          "sha256": "474af06a57c1f5a7ebcdf6fc1e2106268108c9e84a391019d8a49b7c5ae47c9a"
+        },
+        {
+          "path": "published/attempt02/original-evidence/case-successor-work.log",
+          "bytes": 1712,
+          "sha256": "18c083008063a8eb00ba4006b479042dbdf4532762f195938c4a606dda94ce7f"
+        },
+        {
+          "path": "published/attempt02/original-evidence/cases/latecancel-package/ACCEPTANCE.json",
+          "bytes": 1379,
+          "sha256": "48df30a2770df0036f2054fd6082d668658f77eba81b715fd4b52a2b421bee4c"
+        },
+        {
+          "path": "published/attempt02/original-evidence/cases/latecancel-work/ACCEPTANCE.json",
+          "bytes": 1379,
+          "sha256": "e1275b7f6937ff023b5268cde139f9ac7a9dba60d43b010f7063e7ec3c560167"
+        },
+        {
+          "path": "published/attempt02/original-evidence/cases/snapshot-package/ACCEPTANCE.json",
+          "bytes": 1380,
+          "sha256": "b1582f27402110f676ac86d2722f1de4c98085bc35dd34d246e578a38cfb71c6"
+        },
+        {
+          "path": "published/attempt02/original-evidence/cases/snapshot-work/ACCEPTANCE.json",
+          "bytes": 1377,
+          "sha256": "3dd90fc7e5b20b2fbb62fed21e03a1359c349c34c79414ac79ab3f6e2862d580"
+        },
+        {
+          "path": "published/attempt02/original-evidence/cases/successor-work/ACCEPTANCE.json",
+          "bytes": 1924,
+          "sha256": "644ae190b68815b53b40d9612e53f87a41132a5c86823fff7c21ec4fc6992a3f"
+        }
+      ],
+      "full_raw_manifest_sha256": "1fb3ee02481d6c9d81508c7fe054fdfb2ae7150f3612b5538733ea44009bb71a",
+      "full_private_packet_sha256": "86f239e801ea8b62cd58dbf939603a6c0766efbd9bd995c1821298a4799f41ca"
+    }
+  },
+  "private_raw_root": "/mnt/development/projects/evidence/otz-noam-v5-actions5-7f1757a3",
+  "retained_bytes_note": "All original failures and successful raw evidence preserved; no artifact deletion or freed-byte claim."
+}

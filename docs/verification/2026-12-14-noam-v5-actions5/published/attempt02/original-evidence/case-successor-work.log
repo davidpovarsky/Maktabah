@@ -1,0 +1,66 @@
+{
+  "app_group_migration" : "NOT_RUN",
+  "checks" : [
+    {
+      "name" : "original owner slot released only after awaited child finished",
+      "status" : "PASS"
+    },
+    {
+      "name" : "cancelled invocation returns a cancellation outcome",
+      "status" : "PASS"
+    },
+    {
+      "name" : "all previously committed bytes and physical file identities preserved",
+      "status" : "PASS"
+    },
+    {
+      "name" : "cancelled invocation does not publish finished progress",
+      "status" : "PASS"
+    },
+    {
+      "name" : "cancelled invocation does not publish a new standalone archive",
+      "status" : "PASS"
+    },
+    {
+      "name" : "concurrent replacement rejected while successor owns slot",
+      "status" : "PASS"
+    },
+    {
+      "name" : "completed old owner and rejected replacement do not cancel successor",
+      "status" : "PASS"
+    },
+    {
+      "name" : "new owner completes after cancelled owner closes",
+      "status" : "PASS"
+    },
+    {
+      "name" : "successor publishes its own completion",
+      "status" : "PASS"
+    },
+    {
+      "name" : "standalone state matches committed archive",
+      "status" : "PASS"
+    },
+    {
+      "name" : "committed archive equals the original downloaded ZIP bytes",
+      "status" : "PASS"
+    },
+    {
+      "name" : "committed archive passes original title validator",
+      "status" : "PASS"
+    },
+    {
+      "name" : "unselected saved book bytes preserved",
+      "status" : "PASS"
+    }
+  ],
+  "first_outcome" : "URLError.cancelled",
+  "full_app_ui" : "NOT_RUN",
+  "name" : "successor-work",
+  "phases" : [
+    "preparing"
+  ],
+  "production_endpoint" : "NOT_RUN",
+  "status" : "PASS",
+  "successor_outcome" : "success"
+}
