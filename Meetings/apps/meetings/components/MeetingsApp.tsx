@@ -75,13 +75,21 @@ export default function MeetingsApp(){
   });
   chain.current=next;return()=>{cancelled=true;};
  },[stage,session?.token,room]);
+ const releaseSession=useCallback(async(current:Session|null)=>{
+  // Drain the owned RTC lifecycle even if one disconnect fails, then release
+  // the same original canonical membership. Unmount must use this path too.
+  await room.disconnect().catch(()=>{});
+  await chain.current.catch(()=>{});
+  await room.disconnect().catch(()=>{});
+  if(current)await request(roomPath(current.roomID,'leave'),current.sessionToken,{}).catch(()=>{});
+ },[room]);
  const leave=useCallback(async()=>{
   generation.current++;redeeming.current=null;setBusy(true);const old=activeSession.current;activeSession.current=null;
   // Leave is visually immediate; the room lifecycle drains before another join.
   setSession(null);setChoices(null);setStage('ended');
-  try{await room.disconnect();await chain.current.catch(()=>{});await room.disconnect();if(old)await request(roomPath(old.roomID,'leave'),old.sessionToken,{}).catch(()=>{});}
+  try{await releaseSession(old);}
   finally{setBusy(false);}
- },[room]);
+ },[releaseSession]);
  async function reconnect(){
   const current=activeSession.current;if(!current||busy)return;const ticket=++generation.current;setBusy(true);setError('');
   try{
@@ -94,7 +102,7 @@ export default function MeetingsApp(){
   }catch(err){if(ticket===generation.current){setError(safeMessage(err,locale));if(isTerminalSessionError(err))await leave();else setStage('connectError');}}
   finally{if(ticket===generation.current)setBusy(false);}
  }
- useEffect(()=>()=>{generation.current++;void room.disconnect().then(()=>chain.current.catch(()=>{})).then(()=>room.disconnect());},[room]);
+ useEffect(()=>()=>{generation.current++;const old=activeSession.current;activeSession.current=null;void releaseSession(old);},[releaseSession]);
  if(stage==='room'&&session)return <RoomContext.Provider value={room}><StudyRoom room={room} session={session} locale={locale} setLocale={setLocale} dark={dark} setDark={setDark} onLeave={leave} onReconnect={reconnect} initialError={error}/></RoomContext.Provider>;
  return <div className="app-shell"><SiteHeader locale={locale} setLocale={setLocale} dark={dark} setDark={setDark}/>
   {stage==='home'?<main className="landing"><section className="landing-intro"><div className="eyebrow"><span className="tiny-line"/>{t('tag')}</div><h1>{t('hero')}</h1><p className="hero-description">{t('intro')}</p><div className="intro-note"><span className="intro-note-icon"><BookOpen size={24}/></span><p>{locale==='he'?'פותחים ספר. פוגשים חברותא.':'Open a source. Find your study partner.'}</p></div></section><section className="join-card" aria-labelledby="join-title"><div className="segmented"><button aria-pressed={role==='guest'} className={role==='guest'?'selected':''} onClick={()=>setRole('guest')}>{t('join')}</button><button aria-pressed={role==='host'} className={role==='host'?'selected':''} onClick={()=>setRole('host')}>{t('create')}</button></div><h2 id="join-title">{role==='host'?t('create'):t('join')}</h2><p className="muted">{role==='host'?t('hostHint'):t('guestHint')}</p><form onSubmit={e=>{e.preventDefault();setError('');setStage('prejoin');}}><label>{role==='host'?t('hostCode'):t('invitation')}<input name="invitation" data-testid="invitation-code" type="password" autoComplete="off" value={code} onChange={e=>setCode(e.target.value)} required maxLength={2048} dir="ltr" placeholder={locale==='he'?'הדבקת ההזמנה כאן':'Paste your invitation here'}/></label><label>{t('name')}<input name="displayName" value={name} onChange={e=>setName(e.target.value)} required maxLength={80} autoComplete="nickname"/></label>{role==='host'&&<><label>{t('title')}<input value={title} onChange={e=>setTitle(e.target.value)} maxLength={160}/></label><label className="check-row"><input type="checkbox" checked={admission==='hostApproval'} onChange={e=>setAdmission(e.target.checked?'hostApproval':'open')}/><span>{t('approval')}</span></label></>}<button type="submit" className="button primary wide" disabled={busy||!invitationCode(code)||!name.trim()}>{t('continue')}{locale==='he'?<ArrowLeft size={18}/>:<ArrowRight size={18}/>}</button></form><p className="privacy-note"><ShieldCheck size={16}/>{t('privacy')}</p></section><section className="features">{([[BookOpen,'readerFirst','readerDetail'],[AudioLines,'yourPace','paceDetail'],[Globe,'simpleJoin','joinDetail']] as const).map(([Icon,heading,detail])=><article key={heading}><span className="feature-icon"><Icon size={22}/></span><h3>{t(heading)}</h3><p>{t(detail)}</p></article>)}</section></main>:stage==='prejoin'?<main className="prejoin-page"><button className="text-button" onClick={()=>{generation.current++;redeeming.current=null;setBusy(false);setChoices(null);setStage('home');}}>{locale==='he'?<ArrowRight size={17}/>:<ArrowLeft size={17}/>} {t('back')}</button><div className="prejoin-intro"><p className="eyebrow">{t('tag')}</p><h1>{t('prejoin')}</h1><p>{t('prejoinHint')}</p></div><div className="prejoin-wrap"><AccessiblePreJoin locale={locale} defaults={{username:name,audioEnabled:false,videoEnabled:false}} persistUserChoices={false} onSubmit={value=>void join(value)} onError={previewError} onValidate={value=>!busy&&!!value.username.trim()} joinLabel={busy?t('connecting'):t('enter')} micLabel={t('mic')} camLabel={t('camera')} userLabel={t('name')}/></div>{error&&<p className="inline-error" role="alert">{error}</p>}<p className="privacy-note"><ShieldCheck size={16}/>{t('privacy')}</p></main>:<main className="status-page"><div className="status-icon">{stage==='ended'||stage==='connectError'?<BookOpen size={36}/>:<LoaderCircle size={36} className="spin"/>}</div><p className="eyebrow">{t('tag')}</p><h1>{stage==='waiting'?t('waiting'):stage==='connecting'?t('connecting'):stage==='connectError'?(locale==='he'?'החיבור לא הושלם':'Connection interrupted'):t('ended')}</h1><p>{stage==='waiting'?t('waitingHint'):stage==='ended'?t('endedHint'):t('privacy')}</p>{error&&<p className="inline-error" role="alert">{error}</p>}{stage==='ended'?<button className="button primary" disabled={busy} onClick={()=>{setError('');setStage('home');}}>{t('home')}</button>:<><div className="status-actions">{stage==='connectError'&&<button className="button primary" disabled={busy} onClick={()=>void reconnect()}>{t('retry')}</button>}<button className="button secondary" disabled={busy} onClick={()=>void leave()}>{t('cancel')}</button></div></>}</main>}
