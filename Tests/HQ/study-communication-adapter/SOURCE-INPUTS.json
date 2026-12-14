@@ -1,0 +1,73 @@
+{
+  "host_ref": "a0269da84537effbcac2f51ba55a2888bdd193e1",
+  "sdk_ref": "b4e88b876e400cd77da295cce345376fc5b15ad0",
+  "upstream_head_observed": "4cd8171d38be4260e00472908ff9a989868a5e37",
+  "upstream_merge_base": "a0ed0df908a6cb38bc459d4baaeb400f447b2fc4",
+  "scope": "New pure adapter only; no original descriptor vector suite or full SDK/app validation",
+  "inputs": [
+    {
+      "path": "Source/LibraryBackend/LibraryBackendModels.swift",
+      "ref": "a0269da84537effbcac2f51ba55a2888bdd193e1",
+      "bytes": 32908,
+      "sha256": "d2e5aef2cc193706a70512b0bd5dcb046ea5b33bee62f3ff54b3e702773ee0e5",
+      "git_blob": "3c121c137f133fbeae5ef9548e2ad369a84273ff",
+      "materialized_path": "inputs/LibraryBackendModels.swift"
+    },
+    {
+      "path": "Source/LibraryBackend/LibraryBackendProtocols.swift",
+      "ref": "a0269da84537effbcac2f51ba55a2888bdd193e1",
+      "bytes": 9146,
+      "sha256": "0e17542e293abc2d73a773ff68b3aa40fcb7d669b05cf0cda8be51571146c07d",
+      "git_blob": "78f7a23925fb5f5e733c94ec2d81ab462bfc2503",
+      "materialized_path": "inputs/LibraryBackendProtocols.swift"
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaReaderSourceAnchor.swift",
+      "ref": "a0269da84537effbcac2f51ba55a2888bdd193e1",
+      "bytes": 12755,
+      "sha256": "d2f14158383a70393bf9d3381f4fb896225dc1497352204a749c7473a7f5d703",
+      "git_blob": "0feb8a1c2f8fff6d74982364afb6fdb2db564b9b",
+      "materialized_path": "inputs/OtzariaReaderSourceAnchor.swift"
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaReaderStudySnapshot.swift",
+      "ref": "a0269da84537effbcac2f51ba55a2888bdd193e1",
+      "bytes": 6440,
+      "sha256": "b99dbbabcaeb350b73552385ac161f4061df557216077d6cb67a904d73b5ce63",
+      "git_blob": "0c20821759f278944b278460174390c52a5c0fdd",
+      "materialized_path": "inputs/OtzariaReaderStudySnapshot.swift"
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaStudySourceDescriptor.swift",
+      "ref": "a0269da84537effbcac2f51ba55a2888bdd193e1",
+      "bytes": 5341,
+      "sha256": "d7b83c7c23243e8ba8cadc803083ef0edfca34c6c4f48feee78abd95217955b7",
+      "git_blob": "9e80feb666e6c40f9e0951b256afa35867264b50",
+      "materialized_path": "inputs/OtzariaStudySourceDescriptor.swift"
+    },
+    {
+      "path": "Vendor/iTorahCommunicationKit/Sources/iTorahCommunicationKit/StudyShareContract.swift",
+      "ref": "b4e88b876e400cd77da295cce345376fc5b15ad0",
+      "bytes": 17659,
+      "sha256": "885cf5b1ad26f2373d6cec4200f0fb771019d8b5105bd355405d3bae624112b0",
+      "git_blob": "bd948b484d17db0e72cd88eeea64ab7cd1a0182b",
+      "materialized_path": "inputs/StudyShareContract.swift"
+    },
+    {
+      "path": "Source/Otzaria/Reading/OtzariaStudyCommunicationAdapter.swift",
+      "ref": "adapter-source-hash",
+      "bytes": 1520,
+      "sha256": "3e4f773cadebb856d27932e0b5e4d94b50733d2f317a13edee357d1eebb42ed8",
+      "git_blob": "a1eb31ab4faa2bfa239f9eeb034de3dfbaeca04e",
+      "materialized_path": "inputs/OtzariaStudyCommunicationAdapter.swift"
+    },
+    {
+      "path": "Tests/HQ/study-communication-adapter/AdapterChecks.swift",
+      "ref": "adapter-source-hash",
+      "bytes": 6541,
+      "sha256": "12408f4a13a5b5d250ea700e51cd65b91d1c36612f9c4fa8a8781b9c35b1881f",
+      "git_blob": "5336e2515099764c7086c271f79f59061e30f982",
+      "materialized_path": "inputs/AdapterChecks.swift"
+    }
+  ]
+}
