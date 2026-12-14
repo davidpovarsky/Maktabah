@@ -1,0 +1,175 @@
+diff --git a/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift b/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift
+index 08ac0581fc9a4acca5b5a6b9cc8d746ffdf11f6e..de88f432040a19ea0059df9f882c8ce4fd5d2255 100644
+--- a/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift
++++ b/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinChatView.swift
+@@ -32,17 +32,33 @@ struct OtzariaHanlinChatPresentationHost: ViewModifier {
+         let owner: ObjectIdentifier?
+         let deployment: ObjectIdentifier?
+     }
++    private struct BridgeAvailability: Hashable {
++        let scene: ObjectIdentifier
++        let isActive: Bool
++    }
+     let owner: OtzariaHanlinChatOwner?
++    let openSettings: @MainActor () -> Void
+     @Environment(\.otzariaHanlinExternalDeployment) private var deployment
++    @Environment(\.scenePhase) private var phase
+     @State private var unavailableBridge = HanlinBridgeHostScene(
+         appDisplayName: String(localized: "Otzaria"), deviceDisplayName: UIDevice.current.name)
+     func body(content: Content) -> some View {
++        let scene = owner?.bridgeScene ?? unavailableBridge
+         let dismissedSessionID = owner?.presentation?.id
+         return content
+             .environment(\.otzariaHanlinChatOwner, owner)
++            .environment(\.otzariaHanlinBridgeScene, scene)
+             // One scene-lived P3 model stays ABOVE every original chat/Inspector
+             // sheet. Closing a local chat cannot destroy its external factory.
+-            .hanlinBridgeHost(owner?.bridgeScene ?? unavailableBridge, settingsPlacement: .topInset)
++            .safeAreaInset(edge: .top, spacing: 0) {
++                // The original strip owns live-lease visibility and expiry.
++                HanlinBridgeStatusStrip(snapshot: scene.snapshot, openSettings: openSettings)
++            }
++            .task(id: ObjectIdentifier(scene)) { await scene.observe() }
++            .task(id: BridgeAvailability(scene: ObjectIdentifier(scene), isActive: phase == .active)) {
++                await scene.setAvailability(phase == .active ? .visible : .background)
++            }
++            .onDisappear { _ = scene.suspend() }
+             .task(id: DeploymentObservation(owner: owner.map(ObjectIdentifier.init),
+                                            deployment: deployment.map(ObjectIdentifier.init))) {
+                 await owner?.configureExternalDeployment(deployment)
+@@ -188,9 +204,6 @@ struct OtzariaHanlinChatView: View {
+                     Button(String(localized: "Close"), action: session.close)
+                         .accessibilityIdentifier("otzaria-hanlin-close")
+                 }
+-                ToolbarItem(placement: .secondaryAction) {
+-                    OtzariaHanlinBridgeSettingsProjection(scene: owner.bridgeScene)
+-                }
+             }
+         }
+         .sheet(isPresented: $showsConnection) {
+diff --git a/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinExternalBridgeOwner.swift b/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinExternalBridgeOwner.swift
+index 33727aaae117f68b6fe915f778bf553aa4a88075..f24829425f19e8d7bfca8a44e54488a29d979eaa 100644
+--- a/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinExternalBridgeOwner.swift
++++ b/Source/ChavrusaText/HanlinHostAdapter/OtzariaHanlinExternalBridgeOwner.swift
+@@ -311,6 +311,10 @@ private struct OtzariaHanlinExternalDeploymentKey: EnvironmentKey {
+     static let defaultValue: OtzariaHanlinExternalDeployment? = nil
+ }
+ 
++private struct OtzariaHanlinBridgeSceneKey: EnvironmentKey {
++    static let defaultValue: HanlinBridgeHostScene? = nil
++}
++
+ extension EnvironmentValues {
+     /// The canonical native deployment/account owner supplies its real identity
+     /// and authorization session. Nil shows disabled original P3 settings.
+@@ -318,28 +322,52 @@ extension EnvironmentValues {
+         get { self[OtzariaHanlinExternalDeploymentKey.self] }
+         set { self[OtzariaHanlinExternalDeploymentKey.self] = newValue }
+     }
++
++    /// A projection of the root's existing scene, including its unavailable state.
++    /// Native Settings never creates another connection or lifecycle owner.
++    var otzariaHanlinBridgeScene: HanlinBridgeHostScene? {
++        get { self[OtzariaHanlinBridgeSceneKey.self] }
++        set { self[OtzariaHanlinBridgeSceneKey.self] = newValue }
++    }
+ }
+ 
+-/// Projects the SAME original P3 settings inside the local chat. Only the root
+-/// modifier observes scene availability; dismissing this sheet during an
+-/// exclusive handoff must not suspend or retire the root's pending factory.
++/// Projects the SAME original P3 Form inside native Settings. Only the root
++/// observes scene availability; leaving Settings does not suspend its factory.
+ struct OtzariaHanlinBridgeSettingsProjection: View {
+     let scene: HanlinBridgeHostScene
+-    @State private var showsSettings = false
++    @Environment(\.locale) private var locale
+ 
+     var body: some View {
+-        HanlinBridgeSettingsButton(openSettings: { showsSettings = true })
+-            .sheet(isPresented: $showsSettings) {
+-                NavigationStack {
+-                    HanlinBridgeSettingsView(snapshot: scene.snapshot, scope: scene.scope,
+-                        appearance: .init(), actions: scene.settingsActions)
+-                        .toolbar {
+-                            ToolbarItem(placement: .confirmationAction) {
+-                                Button(String(localized: "Done")) { showsSettings = false }
+-                            }
+-                        }
++        HanlinBridgeSettingsView(snapshot: scene.snapshot, scope: scene.scope,
++            appearance: .init(), actions: scene.settingsActions)
++            // Do not carry the SDK Form's pending action/error into a new scene.
++            .id(ObjectIdentifier(scene))
++            .safeAreaInset(edge: .top, spacing: 0) {
++                if let connectionNotice {
++                    Text(verbatim: connectionNotice)
++                        .font(.callout)
++                        .foregroundStyle(.secondary)
++                        .frame(maxWidth: .infinity, alignment: .leading)
++                        .padding()
++                        .accessibilityIdentifier("hanlin.bridge.hostNotice")
+                 }
+             }
+     }
++
++    private var connectionNotice: String? {
++        let language = locale.language.languageCode?.identifier
++        let isHebrew = language == "he" || language == "iw"
++        if scene.lastCleanupError != nil {
++            return isHebrew
++                ? "לא התקבל אישור לניתוק החיבור הקודם של Hanlin או לביטול ההרשאה שלו. יש לבדוק את החיבור לפני התחברות מחדש."
++                : "The previous Hanlin connection has not confirmed disconnection or revocation. Check that connection before reconnecting."
++        }
++        if !scene.hasConnectionSetup && !scene.isConfigured {
++            return isHebrew
++                ? "החיבור ל־Hanlin אינו זמין כרגע באפליקציה זו."
++                : "A Hanlin connection is not available in this app right now."
++        }
++        return nil
++    }
+ }
+ #endif
+diff --git a/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift b/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift
+index e9851eee5403afd0904c4dcd84b16c36de0b0bd4..f152487863bd2c1b1ccaeac5e1641e78f5f9854b 100644
+--- a/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift
++++ b/Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeRoutingHost.swift
+@@ -125,7 +125,8 @@ struct MaktabahNativeRoutingHost: ViewModifier {
+         content
+             .environment(\.maktabahNativeRoutingSession, session)
+             .modifier(MaktabahNativeSefariaSurfacePresentation(binding: session?.sefariaSurfaceBinding, session: session))
+-            .modifier(OtzariaHanlinChatPresentationHost(owner: hanlinChat))
++            .modifier(OtzariaHanlinChatPresentationHost(owner: hanlinChat,
++                openSettings: { showSettings = true }))
+             .modifier(AnnotationOriginalEditorReplayHost())
+             .environment(\.otzariaGuidedTour, guidedTour)
+             .environment(\.otzariaGuidedReadingDestination, guideReadingDestination)
+diff --git a/Source/Features/Setting/SettingsView.swift b/Source/Features/Setting/SettingsView.swift
+index 46e66a4bb39aec5c3ba8b63a0680c6ec5aab6a00..8462c01bdc854f9487a214c88b9210726c5185d9 100644
+--- a/Source/Features/Setting/SettingsView.swift
++++ b/Source/Features/Setting/SettingsView.swift
+@@ -14,6 +14,7 @@ struct SettingsView: View {
+     #if os(iOS)
+     @State private var showFtsMigrationOverlay = false
+     @Environment(\.maktabahNativeRoutingSession) private var nativeRoutingSession
++    @Environment(\.otzariaHanlinBridgeScene) private var hanlinBridgeScene
+     #endif
+ 
+     var body: some View {
+@@ -118,6 +119,17 @@ extension SettingsView {
+                 .listRowBackground(Color.appCellBackground)
+             appearanceSection
+                 .listRowBackground(Color.appCellBackground)
++            if let hanlinBridgeScene {
++                Section {
++                    NavigationLink {
++                        OtzariaHanlinBridgeSettingsProjection(scene: hanlinBridgeScene)
++                    } label: {
++                        Label("Hanlin", systemImage: "sparkles")
++                    }
++                    .accessibilityIdentifier("settings-hanlin-bridge")
++                }
++                .listRowBackground(Color.appCellBackground)
++            }
+             Section {
+                 NavigationLink {
+                     OtzariaMiniAppsPreferences()

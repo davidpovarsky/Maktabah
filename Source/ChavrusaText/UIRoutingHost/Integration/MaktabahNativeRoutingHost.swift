@@ -125,7 +125,8 @@ struct MaktabahNativeRoutingHost: ViewModifier {
         content
             .environment(\.maktabahNativeRoutingSession, session)
             .modifier(MaktabahNativeSefariaSurfacePresentation(binding: session?.sefariaSurfaceBinding, session: session))
-            .modifier(OtzariaHanlinChatPresentationHost(owner: hanlinChat))
+            .modifier(OtzariaHanlinChatPresentationHost(owner: hanlinChat,
+                openSettings: { showSettings = true }))
             .modifier(AnnotationOriginalEditorReplayHost())
             .environment(\.otzariaGuidedTour, guidedTour)
             .environment(\.otzariaGuidedReadingDestination, guideReadingDestination)
