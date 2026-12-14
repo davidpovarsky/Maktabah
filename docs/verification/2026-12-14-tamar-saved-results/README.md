@@ -15,8 +15,8 @@ frozen before any Apple execution. It is an oracle, not a test result.
 
 Packet01 and its original controller f037275f are retained. Source review
 found five control defects before dispatch. Packet02 changes only run.py
-among the21 frozen input files. The corrected controller cb7eef82 is under
-separate follow-up review; no runtime approval or resource grant is inferred.
+among the21 frozen input files. The corrected controller03 has independent source approval recorded in
+CONTROLLER-SOURCE-APPROVAL.json; no runtime approval or resource grant is inferred.
 See CONTROLLER-REVIEW-FIX.json and the complete current test README.
 
 Actual checks so far: Python AST parsed prepare.py/run.py; preparation
@@ -56,6 +56,15 @@ Noam confirmed that packet02 addresses the earlier process/RSS/cleanup and
 absolute-deadline findings, and identified encoded receipt budgeting and
 post-write accounting/time edges. Packet03 addresses those two edges while
 keeping the same21 inputs except run.py. Packet01/02 remain byte-exact.
-The new controller4bb3a64d remains subject to follow-up source review;
+The new controller4bb3a64d has Noam's final source approval;
 APPLE_NOT_RUN and zero dispatches remain unchanged. Actual terminal time is
 recorded after receipt I/O in the provider command receipt.
+
+## Current owner route
+
+Owner P0 story1221452632596196, read and acknowledged in1221452481666888,
+prohibits new Mac1 jobs during migration. Future Apple work uses Mac2 only
+(host_a7a5c99a2800101b), after actual capacity and coordinated source-backed
+join. No new Mac is assumed. No Saved Results JOIN or dispatch exists.
+Earlier Mac1 observations are retained as history and are invalid for new
+admission. All source work continues in the protected GCP worktree.

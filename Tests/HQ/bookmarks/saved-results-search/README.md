@@ -122,3 +122,9 @@ or invalidates only that unqualified result, while phase logs remain. The
 actual post-I/O duration/end timestamp are emitted in the provider command
 receipt; timestamps inside the earlier file are explicitly before-receipt.
 This correction changes no product/control/oracle or resource envelope.
+
+Final source review of controller03 was approved by Noam after independently
+verifying21 input pins. Actual Apple qualification must keep the provider
+terminal receipt (post-I/O duration and allocated usage), not just RESULT.json.
+Owner P0 MAC1-MIGRATION now permits future Apple dispatch only to Mac2 after
+a fresh complete join; no live JOIN or dispatch is prepared by these files.

@@ -18,5 +18,7 @@
   "product_controls_oracle_unchanged": true,
   "native": "APPLE_NOT_RUN",
   "dispatched": false,
-  "review": "FOLLOW_UP_PENDING"
+  "review": "APPROVED_SOURCE_ONLY",
+  "corrected_controller_review": "APPROVED_SOURCE_ONLY_NOT_RUNTIME",
+  "reviewer": "Noam /root/noam_reader"
 }
