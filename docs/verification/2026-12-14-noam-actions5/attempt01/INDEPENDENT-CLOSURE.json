@@ -1,0 +1,49 @@
+{
+  "owner": "agent-fdf37b4d838c4488840bf300ee76892b",
+  "run": "chat-3fb9057b5620473aa780e0eeabf27546",
+  "conversation": "conv-d6a5d86b81754bb3adec6ba9b7762ceb",
+  "operator_agent_id": "agent-fdf37b4d838c4488840bf300ee76892b",
+  "operator_run_id": "chat-3fb9057b5620473aa780e0eeabf27546",
+  "operator_conversation_id": "conv-d6a5d86b81754bb3adec6ba9b7762ceb",
+  "checked_outer_result_sha256": "a54ab968ba6f6350beb76ab873cb1957c4a33d383ad915716bef1b3f0c75bdb6",
+  "checked_controller_pid": 14381,
+  "utc": "2026-12-14T01:10:46.169012+00:00",
+  "status": "OWNED_PROCESS_CLOSURE",
+  "observations": [
+    {
+      "utc": "2026-12-14T01:10:46.056506+00:00",
+      "remaining_owned_identities": [],
+      "remaining_or_reused_groups": [],
+      "locks": [
+        {
+          "path": "/Users/m1/builds/otz-noam-actions5-d6a5d86b-attempt01/OUTER-LOCK",
+          "available": true
+        },
+        {
+          "path": "/Users/m1/.local/state/mac-storage/locks/78562c21e17deddfcd3726a5.workspace.lock",
+          "available": true
+        }
+      ]
+    },
+    {
+      "utc": "2026-12-14T01:10:46.168993+00:00",
+      "remaining_owned_identities": [],
+      "remaining_or_reused_groups": [],
+      "locks": [
+        {
+          "path": "/Users/m1/builds/otz-noam-actions5-d6a5d86b-attempt01/OUTER-LOCK",
+          "available": true
+        },
+        {
+          "path": "/Users/m1/.local/state/mac-storage/locks/78562c21e17deddfcd3726a5.workspace.lock",
+          "available": true
+        }
+      ]
+    }
+  ],
+  "original_lease_mutated": false,
+  "signals_sent": false,
+  "native": "NOT_RUN",
+  "physical_device": "NOT_RUN",
+  "testflight": "NOT_RUN"
+}

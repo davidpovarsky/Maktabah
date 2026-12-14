@@ -1,0 +1,72 @@
+{
+  "status": "APPROVED_ACTUAL_V4_ENTRY",
+  "coordination_approved": true,
+  "coordination_receipt": "Parent /root reviewed complete patch8434b917 and mode proof836e5c6f; approved d52b2dca/15ac6fe9/18141370 and explicit provider reserve in conv-d6a5d86b81754bb3adec6ba9b7762ceb. Tamar and Yael report no Mac2 allocation; Tamar defers compiler44 until actual closure.",
+  "agent_id": "agent-fdf37b4d838c4488840bf300ee76892b",
+  "run_id": "chat-3fb9057b5620473aa780e0eeabf27546",
+  "conversation_id": "conv-d6a5d86b81754bb3adec6ba9b7762ceb",
+  "operator_agent_id": "agent-fdf37b4d838c4488840bf300ee76892b",
+  "operator_run_id": "chat-3fb9057b5620473aa780e0eeabf27546",
+  "operator_conversation_id": "conv-d6a5d86b81754bb3adec6ba9b7762ceb",
+  "root": "/Users/m1/builds/otz-noam-actions5-d6a5d86b-attempt01",
+  "controller_sha256": "d52b2dca9343a4c1d73e2dc652870320341c91d9d5b1249913540b075566566e",
+  "entry_epoch": 1797210475.357,
+  "entry_not_after_epoch": 1797210520.357,
+  "deadline_epoch": 1797211075.357,
+  "whole_seconds": 600,
+  "budget_rss_bytes": 1073741824,
+  "budget_new_bytes": 536870912,
+  "outer_os_ram_bytes": 2684354560,
+  "outer_os_disk_bytes": 7516192768,
+  "selectors": [
+    "snapshot-package",
+    "snapshot-work",
+    "successor-work",
+    "latecancel-package",
+    "latecancel-work"
+  ],
+  "foreign_forecasts": [
+    {
+      "label": "oldOTZ",
+      "ram_bytes": 0,
+      "disk_bytes": 6442450944,
+      "receipt": "Original custody/controller oldOTZ hold retained without reinterpretation; no return asserted."
+    },
+    {
+      "label": "UNKNOWN",
+      "ram_bytes": 536870912,
+      "disk_bytes": 8388608,
+      "receipt": "Original unknown allowance retained unchanged; no absence-of-process release inferred."
+    },
+    {
+      "label": "Mac2 original offload PID83803 PG83787",
+      "ram_bytes": 2147483648,
+      "disk_bytes": 2147483648,
+      "receipt": "Original source585ed876 sorts candidate original du descending; sequential200MiB parts, one transfer and streaming restore. 01:07:14UTC current source222992KiB; joined restore209715200B; stage empty. Conservative whole-window planning forecast, not a claimed original Fleet cap.",
+      "actual_source_observation": {
+        "utc": "2026-12-14T01:07:14.467654+00:00",
+        "script_sha256": "585ed87690d25c2e332d7a48bb8b5ca48e429b9e0d00010c2bb0fae20ace9c5e",
+        "stage": [],
+        "restore": [
+          {
+            "path": "/tmp/mac2_offload_restore/final0bf-source-r4.tar.zst",
+            "bytes": 209715200,
+            "allocated": 209715200
+          }
+        ],
+        "current_source": {
+          "path": "/Users/m1/builds/lorvex-final6cb-native-mac2-controller-c301f032/final0bf-source-r4",
+          "rc": 0,
+          "stdout": "222992\t/Users/m1/builds/lorvex-final6cb-native-mac2-controller-c301f032/final0bf-source-r4\n",
+          "stderr": ""
+        }
+      }
+    },
+    {
+      "label": "Sentinel provider and bootstrap overhead",
+      "ram_bytes": 134217728,
+      "disk_bytes": 4194304,
+      "receipt": "Explicit external provider/seed transport allowance approved by root. Bootstrap5197B SHA680f5bd7 parses<256KiB argument and exec-replaces its PID with controller; own controller1GiB/512MiB caps unchanged. Original custody document requires external provider accounting in join."
+    }
+  ]
+}

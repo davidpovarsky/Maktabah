@@ -1,0 +1,26 @@
+{
+  "make_zip": {
+    "original_start_line": 133,
+    "original_end_line": 140,
+    "sha256": "ab8ecee883792b480270beec3f23fcac31b63cc3c294465793a1949895058ac5",
+    "text": "def make_zip(entries):\n    stream = io.BytesIO()\n    with zipfile.ZipFile(stream, 'w', zipfile.ZIP_STORED) as archive:\n        for name, content in entries.items():\n            info = zipfile.ZipInfo(name, (2000, 1, 1, 0, 0, 0))\n            info.external_attr = 0o100644 << 16\n            archive.writestr(info, content)\n    return stream.getvalue()"
+  },
+  "mark": {
+    "original_start_line": 248,
+    "original_end_line": 248,
+    "sha256": "f0b6e939f7cfb7605ab5fb37462a5ae63aedbec787f63ca2e94b17c4808c0568",
+    "text": "def mark(event): (events / event).write_text(str(time.time()))"
+  },
+  "wait": {
+    "original_start_line": 249,
+    "original_end_line": 253,
+    "sha256": "a6f8ce0d614a8423fe03879baf3bd5e1b02294fd0a0feef0dbb59532ec7c01da",
+    "text": "def wait(event):\n            deadline = time.monotonic() + 9\n            while not (events / event).exists():\n                if time.monotonic() >= deadline: raise TimeoutError(event)\n                time.sleep(.001)"
+  },
+  "Handler": {
+    "original_start_line": 254,
+    "original_end_line": 297,
+    "sha256": "2bccf2fa3fa08902cb360778c8a92aab9bcecd1c5c64ee04638b154af908f217",
+    "text": "class Handler(http.server.BaseHTTPRequestHandler):\n            def log_message(self, *a): pass\n            def do_POST(self): self.do_GET()\n            def do_GET(self):\n                try:\n                    target = urllib.parse.urlparse(self.path)\n                    body = self.rfile.read(int(self.headers.get('Content-Length', '0')))\n                    with request_lock:\n                        count['all'] += 1\n                        ordinal = count['all']\n                        if target.path == '/makeBundle': count['makeBundle'] += 1\n                        bundle_ordinal = count['makeBundle']\n                        requests.append({'path': self.path, 'method': self.command, 'body': body.decode(), 'time': time.time()})\n                        write_json(case / 'HTTP-REQUESTS.json', requests)\n                    if ordinal == 1 and scenario in ['waiting', 'successor', 'latecancel']:\n                        mark('first-request-held'); wait('release-first-request')\n                    if target.path.endswith('/last_updated.json') and scenario == 'snapshot':\n                        mark('snapshot-request-held'); wait('release-snapshot-response')\n                    if target.path == '/makeBundle' and bundle_ordinal == 2 and scenario == 'successor':\n                        mark('successor-request-held'); wait('release-successor-request')\n                    title = 'ExistingWork' if kind == 'update' else 'NewWork'\n                    payload = make_zip({title + '.zip': book_bytes[('new', title)]})\n                    if target.path.endswith('/packages.json'):\n                        value = [{'en': 'FixturePackage', 'he': 'בדיקה', 'parent': None, 'size': len(payload),\n                            'indexes': [title], 'color': None}]\n                    elif target.path.endswith('/last_updated.json'):\n                        value = {'schema_version': '7', 'titles': {'ExistingWork': 'new', 'NewWork': 'new'}}\n                    elif target.path == '/packageData':\n                        assert urllib.parse.parse_qs(target.query) == {'package': ['FixturePackage'], 'schema_version': ['7']}\n                        value = ['/fixture-bundle.zip']\n                    elif target.path == '/makeBundle':\n                        assert urllib.parse.parse_qs(target.query) == {'schema_version': ['7']}\n                        assert self.command == 'POST' and json.loads(body) == {'books': [title]}\n                        value = {'bundleArray': ['/fixture-bundle.zip'], 'downloadSize': len(payload)}\n                    elif target.path == '/fixture-bundle.zip': value = None\n                    else: raise AssertionError('unexpected original route: ' + self.path)\n                    raw = payload if value is None else json.dumps(value).encode()\n                    self.send_response(200)\n                    self.send_header('Content-Type', 'application/zip' if value is None else 'application/json')\n                    self.send_header('Content-Length', str(len(raw)))\n                    self.end_headers(); self.wfile.write(raw)\n                except (BrokenPipeError, ConnectionResetError): pass\n                except BaseException:\n                    (case / ('HTTP-ERROR-' + str(time.time_ns()) + '.txt')).write_text(traceback.format_exc())"
+  }
+}
