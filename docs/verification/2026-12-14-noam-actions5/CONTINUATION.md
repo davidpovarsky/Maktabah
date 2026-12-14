@@ -24,7 +24,7 @@ The proposed diagnostic ceiling is 1 GiB owned RAM /512 MiB NEW /120 seconds inc
 
 ## Concrete blocker at the last source checkpoint
 
-The old Mac2 offload PID 83803 /PG 83787 was absent, but that was not a resource return. Tamar identified a distinct successor Python PID 20412, parent 20403, group 20395, started at 01:36:47–48 UTC (host-local 02:36:47–48), using the unchanged `/tmp/mac2_offload_200m.py` source SHA256 `585ed87690d25c2e332d7a48bb8b5ca48e429b9e0d00010c2bb0fae20ace9c5e`.
+The old Mac2 offload PID 83803 /PG 83787 was absent, but that was not a resource return. Tamar identified a distinct successor Python PID 20412, parent 20403, group 20395, started at 01:36:47–48 UTC (host-local 02:36:47–48). The then-reported attribution to the unchanged 200m source was not established by an exact command observation. It is superseded by the current turbo command/source evidence linked below; historical raw observations remain unchanged.
 
 Her bounded 01:51:17 UTC source observation found stdout/stderr connected to pipes, not a recoverable queue log. No original successor queue bound or owner forecast covering the full proposed diagnostic interval was obtained. The earlier 2 GiB/2 GiB planning allowance belongs to a previous source checkpoint and is not represented as the successor's live grant. Empty stage directories and an absent old PID do not close this gap.
 
@@ -39,3 +39,10 @@ If those prerequisites remain unavailable, keep this proposal prepared and conti
 ## Later owner routing lead
 
 Fleet story [1221452375991473](https://app.asana.com/0/0/1221440469347633/f), created at 2026-12-14 01:57:39 UTC, identifies the current Mac2 turbo offload provider as `task-9641`. This is a concrete owner routing lead for obtaining the original source/queue and remaining resource forecast. The comment does not supply that forecast or prove the association between the provider record and the observed PID/group. It is not an entry grant, a physical closure or a reason to reuse the earlier allowance. No new diagnostic was dispatched after reading it.
+
+
+## Actual turbo transition source, 02:19 UTC
+
+The later read-only [Fleet turbo source checkpoint](fleet-turbo-source/README.md) preserves both exact active scripts, source hashes, PID/birth/group identities and current rclone phases. Mac1 now runs `/tmp/mac1_wave2_turbo.py` SHA256 `8db4697b51ff3e806fd123e04d83bfab0940b8fe837d3176b38a137afdec7be8`; Mac2 runs `/tmp/mac2_wave2_turbo.py` SHA256 `4c0c6a7f66d65c78cd205038889ae269e64e6636592a202a13cc18ecf9f1fe69`.
+
+The sources use three dynamic queue scans and have no fixed archive-size or RAM ceiling. The 200 MiB part size does not cap total staging: a whole archive can coexist with its full split copy. Current phase and pipe observations do not recover the remaining queue. No complete source-backed forecast for a new 120-second interval was obtained; the diagnostic remains prepared and not dispatchable. Original OS/oldOTZ/UNKNOWN/provider allowances remain in force. Commander usage-limited routes were not retried. The already authorized independent Sentinel connection supplied read-only source data. No test, debugger, compiler, archive scope or allocation was created.

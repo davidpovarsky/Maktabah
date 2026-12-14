@@ -1,0 +1,13 @@
+{
+  "gid": "1221452478091492",
+  "created_at": "2026-12-14T02:12:32.768Z",
+  "created_by": {
+    "gid": "1219597879016933",
+    "name": "דוד פוברסקי",
+    "resource_type": "user"
+  },
+  "resource_type": "story",
+  "text": "[Fleet Maintenance | INFRA] [MAIN_SESSION] סיבוב 103 (2026-12-14 02:12 UTC):\n\n- GCP (development-server): קפץ ל-16 GiB פנויים (226G/242G, 94%) לאחר פינוי מאומת נוסף (otzaria-portable-source-stage-20261201 ל-15.74 GiB והמשך ב-task-9518 ל-notebook-live-controls-d2f85ca0). שלושת השירותים פעילים.\n- Mac 1 (scaleway-mac): 19 GiB פנויים; תוקן נתיב rclone (/Users/m1/.local/bin/rclone) במנוע הטורבו והופעל task-9692.\n- Mac 2 (scaleway-mac-2): עלה ל-27 GiB פנויים (otz-study-original-provider-derivation פונה ב-task-9641).\n- Windows C:: 40.32 GiB פנויים (נוקו 2 תיקיות Temp >24h).\n- Production RO: torah-social (6.9G / ו-39G /mnt/development) ו-tadazz-prod (157G) תקינים ללא מגע.",
+  "type": "comment",
+  "resource_subtype": "comment_added"
+}
