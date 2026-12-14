@@ -1,0 +1,11 @@
+--- original/Tests/HQ/reader-annotation-menu/scoped_environment.py
++++ candidate/Tests/HQ/reader-annotation-menu/scoped_environment.py
+@@ -38,7 +38,7 @@
+     static let storage: MaktabahUserDataStorage? = {
+         precondition(CommandLine.arguments.count == 2, "owned fixture root required")
+         let fixture = URL(fileURLWithPath: CommandLine.arguments[1], isDirectory: true).standardizedFileURL
+-        precondition(fixture.path.hasPrefix("/Users/m1/builds/otz-reader-menu-source-native-e4c21e0a/evidence/"),
++        precondition(fixture.path.hasPrefix("/Users/m1/builds/otz-reader-menu-source-maya-v5-7f1757a3-attempt06/original44/"),
+                      "fixture must stay in its owned evidence namespace")
+         precondition(fixture.lastPathComponent == "owned-fixtures",
+                      "exact fixture leaf required")

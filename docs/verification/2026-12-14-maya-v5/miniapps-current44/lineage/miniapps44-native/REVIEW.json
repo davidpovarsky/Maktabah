@@ -1,0 +1,35 @@
+{
+  "archive_bytes": 1024053,
+  "archive_sha256": "76432133b7988e3d84137ab5b9043b9612af49526eca715bbdadab18944c44f5",
+  "carrier_before_sha256": "9eb1bf6eca3c187d70c1e874ae790493bc092496f706fc4381c524065efb001d",
+  "carrier_functions_ast_identical": true,
+  "carrier_inverse_byte_exact": true,
+  "carrier_sha256": "18aaa2bc461dc8e98d080dc9c1e125058863d63c2fbf38936019945f14692435",
+  "constant_changes": {
+    "== 2028769": "== 2028797",
+    "ARCHIVE_SHA256 = '3f1b446230b6899c76a8b37554479348d1b35e88b51791dcd443cce517377b00'": "ARCHIVE_SHA256 = '76432133b7988e3d84137ab5b9043b9612af49526eca715bbdadab18944c44f5'",
+    "INPUTS_SHA256 = 'f8e5e95e189c70d79c43bdd5f8486a73f3c4e2238934be7427a0d0512be9a183'": "INPUTS_SHA256 = '95b1d14d558a5d6666e9ef2cdde7928781a6af7d1c58b36866f18184d8dce4bd'",
+    "ROOT = Path('/Users/m1/builds/otz-reader-menu-source-maya-v5-7f1757a3-attempt02')": "ROOT = Path('/Users/m1/builds/otz-reader-menu-source-maya-v5-7f1757a3-attempt03')",
+    "SNAPSHOT_HEAD = 'd8fa9270b3e23d7d60a4adfca11ee60d065a6d5b'": "SNAPSHOT_HEAD = 'a86bca487d2c7005d76da36c3c6945f25b7d313c'",
+    "SNAPSHOT_RECEIPT_SHA256 = '184ff5922da3392d307efd0fce2afcca46d3e9063e9fe4370877a5267c54c66e'": "SNAPSHOT_RECEIPT_SHA256 = '6bcf85080507942809da2f46b9b216742cd1c0868cf32d9802dd02f49541fd36'",
+    "SNAPSHOT_TREE = '64201922bfcead261948c6a06db22af857103b67'": "SNAPSHOT_TREE = '66ee4f0d2a0d6b44b0a799b818476acdb87dea67'"
+  },
+  "inverse_runner_byte_exact": true,
+  "only_runner_change": [
+    "--build-system",
+    "native"
+  ],
+  "oracle": "unchanged 44 cases 42/2 baseline and 44/0 candidate",
+  "product_and_oracle_inputs_unchanged": 153,
+  "receipt_sha256": "6bcf85080507942809da2f46b9b216742cd1c0868cf32d9802dd02f49541fd36",
+  "resources": "unchanged proposed own3GiB/1GiB/1000s, fresh-fit required",
+  "retained_bytes_guard": "unchanged sum(st_size)",
+  "runner_after_sha256": "fae3dae9574156140e0f50f5f8414064cd7d38e28cd5716db92ac3d6536a7a75",
+  "runner_before_sha256": "077daebb76ce29a6d7b87ded892cb30f8c76ecbe683496d6e1410965d3dd0876",
+  "snapshot_head": "a86bca487d2c7005d76da36c3c6945f25b7d313c",
+  "snapshot_tree": "66ee4f0d2a0d6b44b0a799b818476acdb87dea67",
+  "source_bytes": 2028797,
+  "source_inputs_sha256": "95b1d14d558a5d6666e9ef2cdde7928781a6af7d1c58b36866f18184d8dce4bd",
+  "source_inputs_total": 154,
+  "status": "PREPARED_NOT_ENTERED"
+}

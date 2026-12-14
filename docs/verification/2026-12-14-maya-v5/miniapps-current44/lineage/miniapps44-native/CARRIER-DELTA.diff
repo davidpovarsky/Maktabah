@@ -1,0 +1,46 @@
+--- attempt02/controller
++++ attempt03/controller
+@@ -22,7 +22,7 @@
+ import time
+ import traceback
+ 
+-ROOT = Path('/Users/m1/builds/otz-reader-menu-source-maya-v5-7f1757a3-attempt02')
++ROOT = Path('/Users/m1/builds/otz-reader-menu-source-maya-v5-7f1757a3-attempt03')
+ SOURCE = ROOT / 'source'
+ OUTPUT = ROOT / 'original44'
+ EVIDENCE = ROOT / 'controller44'
+@@ -31,11 +31,11 @@
+ BASELINE_COMMIT = 'd7c032f6000baca5e8e10e43968d4dca222bd231'
+ BASELINE_BLOB = '57770e2735417b85a3f59ad078d736706bc2dd4f'
+ BASELINE_SHA256 = 'a7c5969a9e601861f4e1cf2696eb74d553031fc9b617c307ca4c03683bf5695e'
+-ARCHIVE_SHA256 = '3f1b446230b6899c76a8b37554479348d1b35e88b51791dcd443cce517377b00'
+-SNAPSHOT_RECEIPT_SHA256 = '184ff5922da3392d307efd0fce2afcca46d3e9063e9fe4370877a5267c54c66e'
+-SNAPSHOT_HEAD = 'd8fa9270b3e23d7d60a4adfca11ee60d065a6d5b'
+-SNAPSHOT_TREE = '64201922bfcead261948c6a06db22af857103b67'
+-INPUTS_SHA256 = 'f8e5e95e189c70d79c43bdd5f8486a73f3c4e2238934be7427a0d0512be9a183'
++ARCHIVE_SHA256 = '76432133b7988e3d84137ab5b9043b9612af49526eca715bbdadab18944c44f5'
++SNAPSHOT_RECEIPT_SHA256 = '6bcf85080507942809da2f46b9b216742cd1c0868cf32d9802dd02f49541fd36'
++SNAPSHOT_HEAD = 'a86bca487d2c7005d76da36c3c6945f25b7d313c'
++SNAPSHOT_TREE = '66ee4f0d2a0d6b44b0a799b818476acdb87dea67'
++INPUTS_SHA256 = '95b1d14d558a5d6666e9ef2cdde7928781a6af7d1c58b36866f18184d8dce4bd'
+ WRAPPER = 'Source/UI/iOS/Wrappers/iOSIbarotTextView.swift'
+ RUNNER = 'Tests/HQ/reader-annotation-menu/run_native.py'
+ ORACLE = 'Tests/HQ/reader-annotation-menu/CASE-ORACLE.json'
+@@ -173,7 +173,7 @@
+ assert options.input_archive_sha256 == ARCHIVE_SHA256 and sha(options.input_archive) == ARCHIVE_SHA256
+ assert options.source_inputs_sha256 == INPUTS_SHA256
+ inputs_raw, INPUTS = frozen_json(options.source_inputs, options.source_inputs_sha256)
+-assert len(INPUTS) == 154 and sum(item['bytes'] for item in INPUTS.values()) == 2028769
++assert len(INPUTS) == 154 and sum(item['bytes'] for item in INPUTS.values()) == 2028797
+ forecast_raw, packet = frozen_json(options.forecast_json, options.forecast_sha256)
+ assert packet['owner'] == OWNER and packet['hostname'] == 'b9c3396a-d75c-4700-870e-9cb7387c97ae'
+ assert packet['source_root'] == str(SOURCE) and packet['source_head'] == options.source_head
+@@ -200,7 +200,7 @@
+ assert snapshot['owner'] == OWNER and snapshot['kind'] == 'GENUINE_DERIVED_ACCEPTANCE_INPUT_SNAPSHOT'
+ assert snapshot['actual_head'] == SNAPSHOT_HEAD and snapshot['actual_tree'] == SNAPSHOT_TREE
+ assert snapshot['upstream_provenance_commit'] == UPSTREAM_COMMIT and snapshot['upstream_head_claimed'] is False
+-assert snapshot['source_files'] == 154 and snapshot['source_bytes'] == 2028769 and snapshot['all_inputs_exact'] is True
++assert snapshot['source_files'] == 154 and snapshot['source_bytes'] == 2028797 and snapshot['all_inputs_exact'] is True
+ assert snapshot['source_inputs_sha256'] == INPUTS_SHA256 and snapshot['git_status_clean'] is True
+ assert snapshot['baseline_commit'] == BASELINE_COMMIT and snapshot['baseline_blob'] == BASELINE_BLOB
+ assert snapshot['baseline_git_show_verified'] is True and snapshot['baseline_git_path_objects'] == 7

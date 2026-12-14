@@ -1,0 +1,25 @@
+{
+  "exact_declarations": [
+    {
+      "bytes": 5986,
+      "origin": "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift",
+      "sha256": "897b614f61cf83dcb49a75f4f49f7fda395a1247d47364e8877bea372780299a"
+    },
+    {
+      "bytes": 1498,
+      "origin": "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeComponentBinding.swift",
+      "sha256": "19c8fd852a15e13abe438ccab3f1bb6007cd94f803e3d34472ce1b5ae1a5bf74"
+    },
+    {
+      "bytes": 446,
+      "origin": "Source/Features/Annotations/Coordinator/AnnotationCoordinator.swift",
+      "sha256": "17696065f93d1814ac8929877bdfea67a50831aaf97973d5a8d4c75db39497cc"
+    },
+    {
+      "bytes": 206,
+      "origin": "Reader+Annotation.deleteAnnotation",
+      "sha256": "dcb996aa7de027efca743e51eee8a3aff556fdd7fbb82623f15ff821a02b6aaf"
+    }
+  ],
+  "source_sha256": "48f0d6733d4d92c4fcd4a44f1239ad8566582f929e6019e3a7bf6c72d7a86fc8"
+}

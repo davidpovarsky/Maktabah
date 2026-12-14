@@ -1,0 +1,164 @@
+{
+  "annotation_sha256": "d77f0dbfde095de2379fddeb12fa6ab201bc750c8c390809446b5d8a8d6b80ab",
+  "declarations": [
+    {
+      "bytes": 534,
+      "exact_bytes": true,
+      "marker": "        var parent: iOSIbarotTextView {",
+      "origin": "wrapper",
+      "sha256": "e11c03b5faaac2c325acff6de688cdd345b68950740e36dd32b6e41db11e8794"
+    },
+    {
+      "bytes": 239,
+      "exact_bytes": true,
+      "marker": "        var renderGeneration: Int = 0 {",
+      "origin": "wrapper",
+      "sha256": "735ebbba16e2a8404f6e7596c64e4043d17dd562bc78c4e998030dd41012f44a"
+    },
+    {
+      "bytes": 86,
+      "exact_bytes": true,
+      "marker": "        init(_ parent: iOSIbarotTextView)",
+      "origin": "wrapper",
+      "sha256": "58a4bb499b450ef3b1ab874f125f04a75ea77307b7f05b7b1359975ddf547df4"
+    },
+    {
+      "bytes": 375,
+      "exact_bytes": true,
+      "marker": "        func textViewDidChangeSelection(",
+      "origin": "wrapper",
+      "sha256": "e7a56fee11fa5cf3f97f5f3e7bca8add5b2a6cdb9653435ca17dc83e974049f1"
+    },
+    {
+      "bytes": 1345,
+      "exact_bytes": true,
+      "marker": "        func textView(\n            _ textView: UITextView,\n            primaryActionFor",
+      "origin": "wrapper",
+      "sha256": "1b400709788be82c3393c2348cda004207effca16fe19cd23f3f2163ce63cfe2"
+    },
+    {
+      "bytes": 4838,
+      "exact_bytes": true,
+      "marker": "        func textView(\n            _ textView: UITextView,\n            editMenuForTextIn",
+      "origin": "wrapper",
+      "sha256": "3374b7f89f848316ad08eae5e72d71ccf16dc3a40a4156b40193df75cb32d945"
+    },
+    {
+      "bytes": 72,
+      "exact_bytes": true,
+      "marker": "        private var miniAppsMenuLifetime: AnnotationLocalEditorLifetime?",
+      "origin": "wrapper",
+      "sha256": "af4c5819d50153a4e994a92cd17a05f5fb05960bf489180bb397fa31db5babb5"
+    },
+    {
+      "bytes": 385,
+      "exact_bytes": true,
+      "marker": "        fileprivate func retireAnnotationMenu(",
+      "origin": "wrapper",
+      "sha256": "d5dddef74d19f45197dacc1856bb2dbe2374a9306c4d1ad5edbb68bee47e7b5b"
+    },
+    {
+      "bytes": 2524,
+      "exact_bytes": true,
+      "marker": "        private func captureAnnotationMenu(",
+      "origin": "wrapper",
+      "sha256": "0e76dc2e166586fda5325957d97d2682f155437efd69cab888d2d2e34dbf51bf"
+    },
+    {
+      "bytes": 285,
+      "exact_bytes": true,
+      "marker": "        private static func performAnnotationMenuAction(",
+      "origin": "wrapper",
+      "sha256": "5c81060c599436aa87f3def34e3bcaf507be15004f1b686355afe3b426ef50c6"
+    },
+    {
+      "bytes": 66,
+      "exact_bytes": true,
+      "marker": "        private var miniAppsMenuRetirements: [AnyCancellable] = []",
+      "origin": "wrapper",
+      "sha256": "f148b92a69938d705550a0bf8c503605fc5732466cc3bf177cf717559e95376f"
+    },
+    {
+      "bytes": 67,
+      "exact_bytes": true,
+      "marker": "        private var shareMenuSource: OtzariaReaderStudyViewWitness?",
+      "origin": "wrapper",
+      "sha256": "eae5eeb4a224cf1d1d2073f0cbbdbc9520b64966a7176380d1c5c7f6f4a8e1e8"
+    },
+    {
+      "bytes": 70,
+      "exact_bytes": true,
+      "marker": "        private var pendingShareSource: OtzariaReaderStudyViewWitness?",
+      "origin": "wrapper",
+      "sha256": "9429c411112233d6b3fd5dc6b66fcdddb04c964e607f0f7a2a73cf3adfdbc6c0"
+    },
+    {
+      "bytes": 141,
+      "exact_bytes": true,
+      "marker": "        fileprivate func retirePendingShareSource(",
+      "origin": "wrapper",
+      "sha256": "c290083677b42a781aa497c1ade6b4ff00e04c5d6f8853a3a59eef5fb802f6c5"
+    },
+    {
+      "bytes": 1106,
+      "exact_bytes": true,
+      "marker": "        private func captureMiniAppsMenuLifetime(",
+      "origin": "wrapper",
+      "sha256": "3282369196964869de3d37cd54c9ffbf009140c5d64fc3ba5ca973822ca50864"
+    },
+    {
+      "bytes": 10818,
+      "exact_bytes": true,
+      "marker": "        private func captureShareObservation(",
+      "origin": "wrapper",
+      "sha256": "22f10d69fc978d42d96ff709d823b8d42c2354992103ee7d8558db9146c5cfd0"
+    },
+    {
+      "bytes": 645,
+      "exact_bytes": true,
+      "marker": "        private static func sharePresenter(",
+      "origin": "wrapper",
+      "sha256": "8148544eff4aa30d7be376b62ac3600735f78d93e7cfc2f4f7c2c4488449637a"
+    },
+    {
+      "bytes": 298,
+      "exact_bytes": true,
+      "marker": "        private static func sameShareLocator(",
+      "origin": "wrapper",
+      "sha256": "70ae1a3858ceac3ba2106998f6929990578cc8d1ae14451e5e34a28087bd7f82"
+    },
+    {
+      "bytes": 1167,
+      "exact_bytes": true,
+      "marker": "        private func buildExistingAnnotationMenuChildren(",
+      "origin": "wrapper",
+      "sha256": "b837dd42b8ff54d3103b88d0da76dcf48c6f88382bd7bf8730ca58c54afb2ece"
+    },
+    {
+      "bytes": 1754,
+      "exact_bytes": true,
+      "marker": "        private func buildNewAnnotationMenuChildren(",
+      "origin": "wrapper",
+      "sha256": "8032c366f9a097178e75cdf44da9aec69f6497b8274b1d3a2add2494aa515708"
+    },
+    {
+      "bytes": 111,
+      "exact_bytes": true,
+      "marker": "    override func didMoveToWindow()",
+      "origin": "wrapper",
+      "sha256": "fa86474ddce1ee5a751d551f9781a2335babbbbe79ded7da6ee90e87d900540d"
+    },
+    {
+      "bytes": 199,
+      "exact_bytes": true,
+      "marker": "        textView.invalidateAnnotationMenu = {",
+      "origin": "wrapper",
+      "sha256": "d29d1716e38e54cf8c272b9c7a92d43185b4693fc1f173e473c1673fb0af9203"
+    }
+  ],
+  "headless_ui_ports": true,
+  "phase": "candidate",
+  "shell_sha256": "d2cab8184b37e86067468305ae50f0d120171098fa1eb1e988577b6ec9d6fd38",
+  "whole_original_ui_compiled": false,
+  "wrapper_sha256": "2904390d2479d7fc2009ed0adf82bbb5ada1511c6bbe4ee55a414124ff74af7b"
+}

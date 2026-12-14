@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stdout": "{\"at\": \"2026-12-14T19:11:41.274826+00:00\", \"root\": \"/Users/m1/builds/otz-reader-menu-source-maya-v5-7f1757a3-attempt06\", \"head\": \"dc57c024f69e6fddc109ebacf35aca171584c8c9\", \"files\": 157, \"source_bytes\": 2054387, \"artifacts\": {\"miniapps44-input-snapshot.tar.gz\": \"fb33682e26e0694083c5a636385e50d0b6c049aefeea81263848345ff52cb36b\", \"INPUT-SNAPSHOT.json\": \"bba736db7be978ab7be1797a006ea3c70d312be8a1d0cdbda7fcc99603ef1a90\", \"SOURCE-INPUTS.json\": \"54c14e7f2de24a0ea8d1a93e7b3e376dab79016cdf916aceaf4dbe801561a78b\", \"run_original_miniapps44_mac2_attempt06.py\": \"7509d828dc4212dfff1cb4054679e0971fe3cbbe497a7b6ec3ffb6ebf383b62e\", \"REVIEW.json\": \"70e57b484cfef016bc792ae1da8d641e50cd8899c91fc2766b812be99f7a0774\", \"CARRIER-DELTA.diff\": \"f46ca358d91f988ae036d5923d432bb22f5b4ea565c4e9b219e68d4738d25218\"}, \"compiler_dispatched\": false}\n",
+  "stderr": ""
+}

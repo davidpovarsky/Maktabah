@@ -1,0 +1,944 @@
+{
+  "Source/ChavrusaText/Annotations/AnnotationCloudImportIdentity.swift": {
+    "bytes": 854,
+    "git_blob": "f85338ecd349a5d60403cbcc43e6841e8e68c57a",
+    "mode": "100644",
+    "sha256": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787"
+  },
+  "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeIdentity.swift": {
+    "bytes": 17421,
+    "git_blob": "44941dc3df6d20f01da7d9392620b46c67b13605",
+    "mode": "100644",
+    "sha256": "32e9c8fcfd662c8562a1d5e0f64cbfd3bde1134651472a56d637ac4a8569760b"
+  },
+  "Source/ChavrusaText/Annotations/Exchange/AnnotationExchangeLedger.swift": {
+    "bytes": 110019,
+    "git_blob": "90a4be262ec3b9837cdbd8a0533715ca35208819",
+    "mode": "100644",
+    "sha256": "1398b11b5d5f3793f07aa04592698e38624d1b6674473b67305ff64cfda54621"
+  },
+  "Source/ChavrusaText/Annotations/Exchange/TorahAnnotationEnvelope.swift": {
+    "bytes": 10075,
+    "git_blob": "30d65e436e53d7520953eba3dfa87129581a5e7c",
+    "mode": "100644",
+    "sha256": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29"
+  },
+  "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelope.swift": {
+    "bytes": 16615,
+    "git_blob": "e6300aaf0617422995f5b0eafee0021bd584f9b6",
+    "mode": "100644",
+    "sha256": "161d12a38cf5ec92608b9510c6fc2f8e5a9fb966cc2c0b5ce3f772318d8364e5"
+  },
+  "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeCloudKit.swift": {
+    "bytes": 26893,
+    "git_blob": "80ba945625f74adefdfac57e410d9eb18958d0da",
+    "mode": "100644",
+    "sha256": "afca0ca1670c924e208ed05353d020ec6dda5491dede732e0192b3aa44e57c74"
+  },
+  "Source/ChavrusaText/Annotations/LocalEditor/AnnotationCloudEnvelopeStore.swift": {
+    "bytes": 70817,
+    "git_blob": "e44f1d266bb29e318d78844506f0522b31e2915a",
+    "mode": "100644",
+    "sha256": "ea3b3fc3cd9b91c352dcc634c4580543a0f2a888ea75d230dccec0c44e720044"
+  },
+  "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudKit.swift": {
+    "bytes": 3520,
+    "git_blob": "23f6d8bfbb78b11ffdc622d2fb400a385175c708",
+    "mode": "100644",
+    "sha256": "1fbb01a3c74a45978c886a2ebce1964cadbb415602e4d1202a4b088762762925"
+  },
+  "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorCloudOwnership.swift": {
+    "bytes": 17494,
+    "git_blob": "61d75b010d70f06d55f4ed87d7d3f05c98c5af3f",
+    "mode": "100644",
+    "sha256": "c14a53c081c11b35acd1815d03dd1cdd6b50af93a3da8543832bdb9701e16a50"
+  },
+  "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorModels.swift": {
+    "bytes": 9791,
+    "git_blob": "bdc9a85bd818725162361e13660dd1da99e3dfe2",
+    "mode": "100644",
+    "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+  },
+  "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorPersistence.swift": {
+    "bytes": 94272,
+    "git_blob": "28651b5a809fe35f9df2a6771c7fee82a996b320",
+    "mode": "100644",
+    "sha256": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96"
+  },
+  "Source/ChavrusaText/Annotations/LocalEditor/AnnotationLocalEditorSession.swift": {
+    "bytes": 25291,
+    "git_blob": "9413755cb5b0347e7775656086a89a2d75f65a0d",
+    "mode": "100644",
+    "sha256": "fc234e59a2bb560170a2daabc663f0e88a1141519c34cad2f2c2dc52ea7f959b"
+  },
+  "Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift": {
+    "bytes": 2841,
+    "git_blob": "eb1b0339bd78e0d4115a9d211f758db13634c1fb",
+    "mode": "100644",
+    "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a"
+  },
+  "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift": {
+    "bytes": 8193,
+    "git_blob": "7e2ed33404f4a96c1b3a752e2d5bf92c489fdcaf",
+    "mode": "100644",
+    "sha256": "e37284cd6f08a4bb6d910af7732a1f870a1e3a263615dc2b7d5d9a7cde82f6f2"
+  },
+  "Source/ChavrusaText/SharedOriginal/TextProcessing/SourceTextIdentity.swift": {
+    "bytes": 1110,
+    "git_blob": "1fdac52a6cf28878c6491591d63ea4a5268c0e7d",
+    "mode": "100644",
+    "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb"
+  },
+  "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift": {
+    "bytes": 2387,
+    "git_blob": "3b574b1701c0a7199c2097c5166d03c039bb5cf6",
+    "mode": "100644",
+    "sha256": "fa4a75ab61bcd75aaef2c5505ecba39d291292050b3f847967a847773b25841a"
+  },
+  "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataFileLease.swift": {
+    "bytes": 3628,
+    "git_blob": "ee63c0fc68ad265429260da900f7a9f4117fcec4",
+    "mode": "100644",
+    "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+  },
+  "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataStorage.swift": {
+    "bytes": 14519,
+    "git_blob": "5fb13218c8a3151b6999d19dda6a5b65e8779932",
+    "mode": "100644",
+    "sha256": "2da9fef54b29d7db92dd30be0313774bcef6cd13cb522d49df690452aa1ccfb0"
+  },
+  "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeComponentBinding.swift": {
+    "bytes": 8386,
+    "git_blob": "a8ba6a13c9fa65ba1128909e3e7e2334420acf2e",
+    "mode": "100644",
+    "sha256": "67b734f8c1a5e2a28b95a5ee7a23625f565a23eee06449b41cd7834f47c47eaf"
+  },
+  "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift": {
+    "bytes": 3125,
+    "git_blob": "4354143983cece43b4ab0b2f2c6b0f07d3ab5954",
+    "mode": "100644",
+    "sha256": "24ff00ddfc80351456bda7270ecb7a5bb48e2029fa9991721e3aa1d8d3a35e3f"
+  },
+  "Source/Core/CloudKit/AnnotationSyncHandler.swift": {
+    "bytes": 3504,
+    "git_blob": "30096dd4533109d2c0975de0db9399ab7b932cd2",
+    "mode": "100644",
+    "sha256": "42f673842385504947fe5f4c798282a67920c1bd051cd67558723aa5defaea7a"
+  },
+  "Source/Core/CloudKit/CloudKitCoreManager.swift": {
+    "bytes": 15000,
+    "git_blob": "6ce7e4d922d968f517d591b508137cc581c7b95e",
+    "mode": "100644",
+    "sha256": "ca77a91ae804d6592be7a5cec218e1771d99dc7997840ae88d8c81bf0064a0db"
+  },
+  "Source/Core/CloudKit/CloudKitSyncable.swift": {
+    "bytes": 1329,
+    "git_blob": "b7f647b4e7b51d328ac5eaa58675fa62f14f786f",
+    "mode": "100644",
+    "sha256": "439c932ab1686853198bb953ace1195f8acb57048b979c12d540e96d4443f69d"
+  },
+  "Source/Core/CloudKit/CloudKitUploadDebouncer.swift": {
+    "bytes": 1979,
+    "git_blob": "c8db3d4141369ba5217e9bff72367c9d4afe0100",
+    "mode": "100644",
+    "sha256": "20f36acf1114f2d13c3d7edbaa1979b5bdc89aa9caeabec00b818ee4cf59f9a2"
+  },
+  "Source/Core/CloudKit/SyncPendingStore.swift": {
+    "bytes": 3534,
+    "git_blob": "52f4039c55aac40b8cccb9cf01441cecda1ef3a8",
+    "mode": "100644",
+    "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14"
+  },
+  "Source/Core/Database/SQLiteDatabase.swift": {
+    "bytes": 30263,
+    "git_blob": "ede7b0ba1553ddf7a68791a96dad27c43c91a5cd",
+    "mode": "100644",
+    "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+  },
+  "Source/Features/Annotations/Coordinator/AnnotationCoordinator.swift": {
+    "bytes": 11440,
+    "git_blob": "ebe6306bf2a4e4ed09f5b975a820f2972f93ee9d",
+    "mode": "100644",
+    "sha256": "2bea43119da00e1eacae886634b9b9cb41f640874a9a210bb67339506b4791df"
+  },
+  "Source/Features/Annotations/Database/AnnotationRepository.swift": {
+    "bytes": 48666,
+    "git_blob": "a3362911b39972eeb08dc317df8f9361e200eb68",
+    "mode": "100644",
+    "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54"
+  },
+  "Source/Features/Annotations/Database/AnnotationStore.swift": {
+    "bytes": 16370,
+    "git_blob": "8f3445c38848c85d99d86428d0a4055ad01374d1",
+    "mode": "100644",
+    "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292"
+  },
+  "Source/Features/Annotations/Models/Annotation.swift": {
+    "bytes": 1580,
+    "git_blob": "d952a5f23cc0bade5c96343e91180479fc0ff0fd",
+    "mode": "100644",
+    "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+  },
+  "Source/Features/Annotations/Models/AnnotationChangeTypes.swift": {
+    "bytes": 1589,
+    "git_blob": "d82cc1be0d2fb1a21b0e97ff25954ca4f1f382ee",
+    "mode": "100644",
+    "sha256": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b"
+  },
+  "Source/Features/Annotations/Models/AnnotationEvent.swift": {
+    "bytes": 317,
+    "git_blob": "6b710b32b9f10e49721ba7b7ae2e00b99288344a",
+    "mode": "100644",
+    "sha256": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa"
+  },
+  "Source/Features/Annotations/Models/AnnotationNode.swift": {
+    "bytes": 4515,
+    "git_blob": "68216fa61ff01cb6aff9a0ddf7216b21c7156b23",
+    "mode": "100644",
+    "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f"
+  },
+  "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift": {
+    "bytes": 11640,
+    "git_blob": "a799a1b0991bc0f4f9072c9aad39cd743696f83c",
+    "mode": "100644",
+    "sha256": "d77f0dbfde095de2379fddeb12fa6ab201bc750c8c390809446b5d8a8d6b80ab"
+  },
+  "Source/Otzaria/Actions/.gitignore": {
+    "bytes": 35,
+    "git_blob": "0ca9c3807d91c4f5557a3a222a0d61efc9fa6917",
+    "mode": "100644",
+    "sha256": "fbd5357ebfae65e60bc6a2a35c8c2a1b66215080e1b42aaafe2b43c233d18c3c"
+  },
+  "Source/Otzaria/Actions/Integration/ActionAppIdentityBridge.swift": {
+    "bytes": 9314,
+    "git_blob": "fb926a06364e9e05b966c2077e950d3e58384fd3",
+    "mode": "100644",
+    "sha256": "7f2982b8f228d5a2e959ca38176969843b930c13803dca2a25658e5f165eef08"
+  },
+  "Source/Otzaria/Actions/Integration/ActionBackendCoordinatorFacade.swift": {
+    "bytes": 71468,
+    "git_blob": "f6d2ce7116721193e7f29096e0ea30dc6ac7c36a",
+    "mode": "100644",
+    "sha256": "2e4d238ac73508a80b5bd50b053037649382507ec75ae6393f43defba8688fbb"
+  },
+  "Source/Otzaria/Actions/Integration/ActionLiveBackendBridge.swift": {
+    "bytes": 36179,
+    "git_blob": "0092c05f88a275820a23c5ca2a4c0928dd1cf897",
+    "mode": "100644",
+    "sha256": "cce70009409b468d4bd65fa085f99d312fb87fddef3d745a02acbdd053b018ba"
+  },
+  "Source/Otzaria/Actions/Integration/ActionLiveOccurrenceCounter.swift": {
+    "bytes": 12257,
+    "git_blob": "e7720d8f646f1636342eca6e6d66a099f80621fd",
+    "mode": "100644",
+    "sha256": "61a3cbbd3578713454f20bea7854b7a5bcbc3de396740862a064f64d4ab63312"
+  },
+  "Source/Otzaria/Actions/Integration/ActionOccurrenceCoveragePolicy.swift": {
+    "bytes": 4779,
+    "git_blob": "92719b8baf92e84a5d0f48ada75a5ece07348adc",
+    "mode": "100644",
+    "sha256": "e308e16cc8da3e1efed5abe4a3424fb173095727676caca70dc0bec1894a6e43"
+  },
+  "Source/Otzaria/Actions/Package.swift": {
+    "bytes": 446,
+    "git_blob": "6e0f66e23a58df559e2eccdd62c5b894437aada8",
+    "mode": "100644",
+    "sha256": "f3c61079df27e8b27ad08675db230b478995218f3f781993488a622390799944"
+  },
+  "Source/Otzaria/Actions/README.md": {
+    "bytes": 3456,
+    "git_blob": "0c740823c4dbf5a2dd0d0ba114f2846a065641c3",
+    "mode": "100644",
+    "sha256": "c710336818740b4d2980e5b13ef6ed20b75a75955c3a72548a1f3bfc799dbd6d"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionBackendArgumentTarget.swift": {
+    "bytes": 1618,
+    "git_blob": "a36a7dfc079f6fdd2f8752b7d047aad43a2ab37c",
+    "mode": "100644",
+    "sha256": "f1c46980c4f39d98991629f04699d6a5ddf7cd8d4f4a1db1433d86ec02bba7b1"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchArgumentMapping.swift": {
+    "bytes": 1747,
+    "git_blob": "a558a29aeaa892c03beeeb3e66d16a26d5c2878d",
+    "mode": "100644",
+    "sha256": "7134e762c385c6dbd4ad7ee21b0237f0ce5440943329911fe583cc1fd1684de6"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/ActionSearchSemantics.swift": {
+    "bytes": 4725,
+    "git_blob": "ddd6a831edb9b1956ee09396069dd2bb0dde6ef3",
+    "mode": "100644",
+    "sha256": "d28f2578557eac47cb15864823d7727e2b10c80921e97326f9de24cf4fbd90e5"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/BackendSemanticProfile.swift": {
+    "bytes": 12099,
+    "git_blob": "b3f37b60ea2688c0c5d88c81a5eda0b84dfecf6a",
+    "mode": "100644",
+    "sha256": "1c6bfc7b8e09404b126c42c3706bfef63543f7c168b7b8e0f3abb55e27bfafaf"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/BackendSemantics/EmbeddedActionResponseProof.swift": {
+    "bytes": 9437,
+    "git_blob": "1a605f41609c49e892649179be48d86bca8bdc39",
+    "mode": "100644",
+    "sha256": "902863b2b4ef706176ed998e29ba550199eb6fc29c7bba7497b5f85e8a02ec40"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionCommentary.swift": {
+    "bytes": 3725,
+    "git_blob": "f5708c9f55b37db5f0fa070d987b3d3073c0f388",
+    "mode": "100644",
+    "sha256": "89a02ef21a689fe24afccb612ba93593443818200e3b5bda4cffd42c35247717"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionJSON.swift": {
+    "bytes": 2619,
+    "git_blob": "26c77db83fc6bf10e7edd1aeb0a95a682d246768",
+    "mode": "100644",
+    "sha256": "86f271de67b8e7de87c98f335cb714c31583d0f881e872170e1324c979cf7c93"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNativeUIFailure.swift": {
+    "bytes": 1275,
+    "git_blob": "94b347f4e0dc306527f27e68f5c5037a0e591f88",
+    "mode": "100644",
+    "sha256": "3ab7a8fce4297ee72b16e72ae10891333bd26b00c66e6138e6b98640acd34666"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionNoteDraft.swift": {
+    "bytes": 5097,
+    "git_blob": "b2a58dff91dfa13ce0bb01e0a4b53eb2cb9eec28",
+    "mode": "100644",
+    "sha256": "d63d8ad2bf2c284ec9ffb42a836d82b930c5d8eaa93c9b03cb0b424c4e3ec8f1"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOccurrenceCount.swift": {
+    "bytes": 7473,
+    "git_blob": "8f25ebef32bf30ee0cb7ecd5a0ed6a49a328e819",
+    "mode": "100644",
+    "sha256": "ecac5538a3fae48ef1d3f3682f31b3407785aa8867bcbac1e78b462972d31dd7"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionOfflinePackages.swift": {
+    "bytes": 2440,
+    "git_blob": "101e68f6bda00b50355d31e245fde519f40c9fbf",
+    "mode": "100644",
+    "sha256": "3e2ed2a88f00434f42980365300fbfdfe5f9d03eba22b45827ea422e95e9cd64"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionReferences.swift": {
+    "bytes": 8009,
+    "git_blob": "8be81a26050222b2a3ada0d4d5ec4fe41cd4bbca",
+    "mode": "100644",
+    "sha256": "5cf9d717005b4b9466e2519a50cc56befdfa00fe87fe368bd89156ce5d9d5f6e"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionRequest.swift": {
+    "bytes": 5919,
+    "git_blob": "18772cf8fe4be88b165db45434cd39af9eaa5959",
+    "mode": "100644",
+    "sha256": "666e87a1e3e7c9d6f7b7c6ca2a8a624b5368837f2666e9bc5b541f600e3a0014"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSchemaValidator.swift": {
+    "bytes": 4589,
+    "git_blob": "cae77610732cc405ae8857e7c0588b45eb5ee266",
+    "mode": "100644",
+    "sha256": "2ace2006d6aefddb6e277da24d88f95abbdebd86665e8f40e1dae7db965e4843"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearch.swift": {
+    "bytes": 2353,
+    "git_blob": "4b2bf57b8be7b5cec1243809b127b3bc0a9d4e3c",
+    "mode": "100644",
+    "sha256": "59b585db5cd4fc0f05c5774bb1cdab4b9392940683c74302154bd1c77901b43a"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchContinuation.swift": {
+    "bytes": 10506,
+    "git_blob": "87059c3333555148739f42fd5e0a993706189eb8",
+    "mode": "100644",
+    "sha256": "9bf5428034fe430f3367ab03a5232496b123ede009219c9d00b08c45ad08e250"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionSearchResults.swift": {
+    "bytes": 5278,
+    "git_blob": "41028d323eaba2d6e3a9f10865aa6c4eed0b6230",
+    "mode": "100644",
+    "sha256": "912f536e17c9fdcc3d6392208678c4a931d9c94fa7c268adc2281b1d36791f01"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionUserDataMutation.swift": {
+    "bytes": 2571,
+    "git_blob": "ab3b5d6ef84be001df8f3836362b5d533f01446a",
+    "mode": "100644",
+    "sha256": "bde6df4dbc5e53e857857bd980b4170096fc7586768328834ce9b8007543a402"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Contracts/ActionWireCodec.swift": {
+    "bytes": 9216,
+    "git_blob": "3d30c8f4010fca13fff2a2c41bf0f2907d04d457",
+    "mode": "100644",
+    "sha256": "0035a8a0f717e767330ad9fa9a98432323c521a3ef4f3ca888a0dbed74b327ab"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionDeadline.swift": {
+    "bytes": 3154,
+    "git_blob": "7086ec52c7d4c35cc12b81c1bc3106b231103a23",
+    "mode": "100644",
+    "sha256": "3cbeb8013798aba9782059e29bddf88d21a98714d6e2e342d7fc5e2257ba2c49"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionExecutor.swift": {
+    "bytes": 84139,
+    "git_blob": "8f2ad970d4bcc624f560e0da6feb4a6f94d36a3e",
+    "mode": "100644",
+    "sha256": "1b05ac72fef59d3d5bbea437af65fe3652c11df50402ed45e5d3d5feb153ebf9"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSemanticJourneys.swift": {
+    "bytes": 14414,
+    "git_blob": "6ce8bb4db0122e9c74e30e68d36f6da4cb7c3201",
+    "mode": "100644",
+    "sha256": "11267448ee64f23ccbc858a5aaf0b89ae6dda208262177a0015cca52d6ed0a03"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionSourceTextContribution.swift": {
+    "bytes": 4964,
+    "git_blob": "e3a1b0e635a5d5f3d997eebbcf295f1d7a2b80e4",
+    "mode": "100644",
+    "sha256": "119b75bab9183a652086aa53023029f8cbc7a7b7bb26928621912b342ec462c3"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Engine/ActionUserDataMutationRunner.swift": {
+    "bytes": 5676,
+    "git_blob": "c90ed098f80832113a490b08289f1d50391902e2",
+    "mode": "100644",
+    "sha256": "8eaf3f0e1ad395fcae0b1c02f4214a063e5813530433a1d3a080abc91c9358ef"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionExecutionContext.swift": {
+    "bytes": 1688,
+    "git_blob": "fdbd8537598f9df5d144e998f5aa4e4db1979fa3",
+    "mode": "100644",
+    "sha256": "db6e08a5e436bf38db37af732755beab236e5b52bfa4b1d166501fd50536e06c"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionPolicy.swift": {
+    "bytes": 4844,
+    "git_blob": "dcaea3c26680124f33d7a2c90c719bde4f738d67",
+    "mode": "100644",
+    "sha256": "bc356126c53d2022323ae1983c9e4e5a2204c4a2dd16a6721f009ab31c3807b6"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Policy/ActionValidation.swift": {
+    "bytes": 7952,
+    "git_blob": "67f0facd2d806ebc20160db038b3f63f98b09b6e",
+    "mode": "100644",
+    "sha256": "1230c42e974b63bd26af3b60804d625ce9cea79cfe9b9186872ff50d0cb09086"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationAuthority.swift": {
+    "bytes": 12181,
+    "git_blob": "37523a871a8d29172efb91a580f4817a8251ef81",
+    "mode": "100644",
+    "sha256": "d88100268e2179bedac5eecce4941d28a8d9b64b2c525ff733cdc91b0d97afdb"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionNavigationContinuation.swift": {
+    "bytes": 1327,
+    "git_blob": "da83af48f63b821d98769fb4818ff7c5b8ef9cbb",
+    "mode": "100644",
+    "sha256": "7b171d100dcf5e20c2cafca81dd7b19ec9d3dc264f0121c8f18c544445d9d7eb"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionPorts.swift": {
+    "bytes": 8189,
+    "git_blob": "492dc6bab27718f7cdd0ea7c5d8294919dff2da5",
+    "mode": "100644",
+    "sha256": "4c7a3843c97e454bae79579eab2bdd3a4c364d312d669435c69f81e8d79b2e15"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Ports/ActionSearchContinuationAuthority.swift": {
+    "bytes": 5039,
+    "git_blob": "c04a6a7549d554d0336bf2bbbfd00d43b3c0c5af",
+    "mode": "100644",
+    "sha256": "fadde3192ca5d03ea9537c72265e883881b0b89ecfecc42021bb81685af26903"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Registry/ActionRegistry.swift": {
+    "bytes": 2129,
+    "git_blob": "c404735ffbdb735fd3182b9bd8ed9c8979054964",
+    "mode": "100644",
+    "sha256": "260bc2c3449a6a1a84be711a2d6a47e0219948da9c11818be26822bcfa0ae1db"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver+SourceSections.swift": {
+    "bytes": 2922,
+    "git_blob": "e1718ea08d404509008e347706b1bd34103381c6",
+    "mode": "100644",
+    "sha256": "9e6e9c568c4927bb760b69f95d845bb095ff279baf65ab9a4197632d70eedb0d"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resolver/CatalogActionResolver.swift": {
+    "bytes": 28298,
+    "git_blob": "550a459c6d889e2c67e51abdafe774d5ef8995c2",
+    "mode": "100644",
+    "sha256": "16a217cea545fe658ad3c7fb4feaa66ed95e219aac8d49848e6089791f970fde"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-catalog.v1.json": {
+    "bytes": 43332,
+    "git_blob": "0301b404b0792df72f58b185337517b2b17c719f",
+    "mode": "100644",
+    "sha256": "208a0f190a8791a5188fe30291cacd6720ef90220bebdde5d21e0db4bc7bf7c8"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-request.v1.schema.json": {
+    "bytes": 1510,
+    "git_blob": "d7061a0379b4200fad6b15d682fc5d8d7f715d40",
+    "mode": "100644",
+    "sha256": "28f6d3540dcab9128b62b75b7eb22bf99999508c6fb901ad9a277e2900c05fca"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/action-result.v1.schema.json": {
+    "bytes": 3669,
+    "git_blob": "7ddf4235e97f9d278b755a523a21491cbcee8742",
+    "mode": "100644",
+    "sha256": "e17de05facb862a69add6a8668018cad08ce9a183aababd472a0280ef904d462"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-acceptance-cases.v1.json": {
+    "bytes": 95749,
+    "git_blob": "806d1eff72612adf2d9463028599e74993d4fe30",
+    "mode": "100644",
+    "sha256": "248a6e2c7d4b8490334487a569ca2b58521c43058b7849a25773f2dea45242d0"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/backend-capability-matrix.v1.json": {
+    "bytes": 36033,
+    "git_blob": "9494c5d5f7e7c783dd8a72ba61381e2d68919039",
+    "mode": "100644",
+    "sha256": "f41dd24bcacc639f213c7711d5f1750fa163e4b03ab49c85e5f4a9dc6f33dda7"
+  },
+  "Source/Otzaria/Actions/Sources/OtzariaActionCore/Resources/examples.v1.json": {
+    "bytes": 10140,
+    "git_blob": "0ec9c6f2fc976ee1dd868008bafb7bf43e6861c6",
+    "mode": "100644",
+    "sha256": "e49b28afd3481960425582cc8e1f045b41cdc5927c97cbff814f789b8dadffa1"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/BackendSemantics/BackendSemanticsTests.swift": {
+    "bytes": 15913,
+    "git_blob": "a78fa9af929fb3e73a20dcae842cdba925673ebe",
+    "mode": "100644",
+    "sha256": "14e09f1d6a0c0dbbd91b3b7313418504440a0d7b468acf5ee20a780219e101d2"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Contracts/ContractAPITests.swift": {
+    "bytes": 1000,
+    "git_blob": "6b30bbce2c3fa8a0f8b5792414bcca5ce9ac145e",
+    "mode": "100644",
+    "sha256": "e74b362654f3396f0274fee3a493110205384b5d8c498d25f181a30a4e2ec9df"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Contracts/WireSecurityTests.swift": {
+    "bytes": 9826,
+    "git_blob": "ba46142dd4fbb92f3c3b992289577e20f4e411e3",
+    "mode": "100644",
+    "sha256": "d24c68de5e2ee1e2733a6b83914ed4d3cf84a9f1fd96035b5d266c73394a8765"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/CatalogAuthorsActionTests.swift": {
+    "bytes": 2434,
+    "git_blob": "915a19caff3294f3dbff5d5305a935748b8c5b83",
+    "mode": "100644",
+    "sha256": "4ef9a4b0d3832850da19cfa4212a0dfafcbfe5e251bd7acdc9db46f52d27581f"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/ColdSearchExecutionOfflineTests.swift": {
+    "bytes": 19796,
+    "git_blob": "1f9123bef2bb209250b5d505f49a6fdf4f9ab6d6",
+    "mode": "100644",
+    "sha256": "54c2d18250e7e9715352ff029139ba690e296c15877bfb23e092d1dff02b0f22"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/EngineTests.swift": {
+    "bytes": 19429,
+    "git_blob": "f85ad546d8c437e86e65cd4836a5100e0ce561eb",
+    "mode": "100644",
+    "sha256": "638580f65fb7f1436bb91ded515f94f66dda39ef1bcd2a0562d059898d083a84"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/ExistingSearchPreparationObservationTests.swift": {
+    "bytes": 16954,
+    "git_blob": "e9577bcf7ea8dad8aef136c2b66c0ede7e796344",
+    "mode": "100644",
+    "sha256": "ad24426235ea2b469c84b9b23e99309651cc27e647df9b077129379fb525fd0a"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/NativeInvocationLifetimeTests.swift": {
+    "bytes": 6642,
+    "git_blob": "b71ce543e1e2cf5c6b54aa6dbc97563cee732a52",
+    "mode": "100644",
+    "sha256": "b56e392dbe26657037256c562d5b7dbd10e487f34976296e3c39592f7ce4aa7b"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/NavigationItemsActionTests.swift": {
+    "bytes": 3353,
+    "git_blob": "660cf7176d61d1a02d1dbfa63a2f4cbf47e15943",
+    "mode": "100644",
+    "sha256": "845e23bf882314d1dc6c2f409b2700c2deb932c3c14cfe575c38f7cbf6ee2c47"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/NavigationStructuresActionTests.swift": {
+    "bytes": 3147,
+    "git_blob": "2668a913b28a65a91b1ffe3d8584086bdcf60ecf",
+    "mode": "100644",
+    "sha256": "38ac17d42f3df34e0bbb6865c47960678d8221b4cf71ccbee2144a5b727c082b"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/NoteDraftActionTests.swift": {
+    "bytes": 15263,
+    "git_blob": "94334a6da7fc86ae1c90f2787017153aca7a193a",
+    "mode": "100644",
+    "sha256": "b4031a94105c6f198b00bd4419afe0d3d1693003ccd9ee5288384a5e2871f852"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/OccurrenceActionTests.swift": {
+    "bytes": 18193,
+    "git_blob": "9aa799ce587862b1d69f83cd4e06e9bdb01d53fe",
+    "mode": "100644",
+    "sha256": "db5a29b8ae9053a7cae202c4b7be3d4f81b8c161cd546b6c2dc0cf1ec841a608"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageCancellationTests.swift": {
+    "bytes": 6246,
+    "git_blob": "9ac8cf5e759ef0621545c226ec588f4ce2d3e400",
+    "mode": "100644",
+    "sha256": "e5b87431294e9a2624b5c60ddd70df1aee7ced77f349fbe48d0487ec7ba7f4ae"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/OfflinePackageObservationTests.swift": {
+    "bytes": 3069,
+    "git_blob": "f0693324e1d7a0476aa4c2518f7d0fc1b07321ef",
+    "mode": "100644",
+    "sha256": "f615035d31f61df44edb56c83bc0c9390a0569df43302cfd154f61756764d67d"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/ReadSectionActionTests.swift": {
+    "bytes": 15901,
+    "git_blob": "b8a708f6740c431944ba629f7d303d8aa1afc48a",
+    "mode": "100644",
+    "sha256": "9673f9dd3a99c34b4cddef4bec3f0a82dd858622bc0d16b51f4ed4356cff425b"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/RelatedRefsAndTopicsActionTests.swift": {
+    "bytes": 3964,
+    "git_blob": "b752434f686f613310d9f6b54e3b646058b6ba32",
+    "mode": "100644",
+    "sha256": "a51e339e8a5678b78b1ebcba31d4b271b9bbe608522da5a36c6fac03a3f27b07"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/RelatedSourcesActionTests.swift": {
+    "bytes": 3372,
+    "git_blob": "ebb972465ee60aa3df19c48f07246f177202926d",
+    "mode": "100644",
+    "sha256": "74dbee7e0bf165e7b452731b72ef9115eb71622c71e23823531276563a7b5cc2"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/SemanticJourneyTests.swift": {
+    "bytes": 30792,
+    "git_blob": "b303f01df0d65a7e9ce74a457ef7edacbd8a0fe6",
+    "mode": "100644",
+    "sha256": "6bf41160e05f894207e641c2c9a6d39553814b0b3fcab6fd99c71d37b56e6943"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/TableOfContentsActionTests.swift": {
+    "bytes": 4274,
+    "git_blob": "f93aa14adf7a5b6a58bed3b25285de726fce919c",
+    "mode": "100644",
+    "sha256": "baeba7d78ce57c736e7d0624076411c92df124632c7f6dfcc066ad3e8a03e94c"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/UserDataMutationTests.swift": {
+    "bytes": 14797,
+    "git_blob": "925c0a8834cc38c9503523b9cd1a2fe0d0688b12",
+    "mode": "100644",
+    "sha256": "4c487195185c3e1db8be67af818567704be256e11ce8c842ad1e140d3adc3109"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Engine/VersionListActionTests.swift": {
+    "bytes": 4609,
+    "git_blob": "88e08aff3359334899cf2af9e06e4645b7927521",
+    "mode": "100644",
+    "sha256": "55459fc55c12e7ccb23ec4b5cb035501242f2209bcb8cfe3fc61000265b175fa"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Ports/MockPorts.swift": {
+    "bytes": 7735,
+    "git_blob": "9d5e0e301822a18619e54f122d5b402e0a0faf09",
+    "mode": "100644",
+    "sha256": "c2f575a0c8b224cca29b1715e372f6f0785a2df93c4ff85c7bc582fde189448c"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogActionResolverTests.swift": {
+    "bytes": 32394,
+    "git_blob": "3b2e521fea2d5e5a43f419acfb4d37b27fe59e79",
+    "mode": "100644",
+    "sha256": "cd3be925df22046428673b53b2782d4d0f9797a9865231cb6eeaebe9be142523"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CatalogSourceSectionsTests.swift": {
+    "bytes": 5342,
+    "git_blob": "e13430cbbea90f867eb517b9d84fe483e36106da",
+    "mode": "100644",
+    "sha256": "502c9445d753960caa233d1b3f290a2eab8517e2080a44f592121f76eb087254"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/CommentaryActionTests.swift": {
+    "bytes": 21162,
+    "git_blob": "924f865e36835f8486c4f58071f3b4d82a2dbd2a",
+    "mode": "100644",
+    "sha256": "a8df3edd8832ea9f1b383ba52b84113fb3e108405b4fd1fe2a1d97ecfb554f7a"
+  },
+  "Source/Otzaria/Actions/Tests/OtzariaActionCoreTests/Resolver/SearchResultsActionTests.swift": {
+    "bytes": 14564,
+    "git_blob": "e2933cade8515fcb74e7b4ab9aa8604db7367cc7",
+    "mode": "100644",
+    "sha256": "db189ccc54e82b2280b078dcd02e845d07ad3cba52a86f6d7a5e52551411e2a9"
+  },
+  "Source/Otzaria/Reading/OtzariaReaderStudyViewWitness.swift": {
+    "bytes": 11982,
+    "git_blob": "2000d8f05f13b084a6e1654391bf1cfbe6ea61e6",
+    "mode": "100644",
+    "sha256": "d4f84aac861a3a8bf4a4eb68b37d04c99f96096a47a8a56a87656c7f4b3dc462"
+  },
+  "Source/Otzaria/Storage/ITorahAppGroupIdentifiers.swift": {
+    "bytes": 422,
+    "git_blob": "8f142a29f2b958238421d6776b4830f42cfd53cd",
+    "mode": "100644",
+    "sha256": "22bbf13b90e8caa66ab628c3cb0ffa36697b27719bd1b1d916a372eca3063130"
+  },
+  "Source/Otzaria/UIRouting/.gitignore": {
+    "bytes": 35,
+    "git_blob": "0ca9c3807d91c4f5557a3a222a0d61efc9fa6917",
+    "mode": "100644",
+    "sha256": "fbd5357ebfae65e60bc6a2a35c8c2a1b66215080e1b42aaafe2b43c233d18c3c"
+  },
+  "Source/Otzaria/UIRouting/Package.swift": {
+    "bytes": 603,
+    "git_blob": "1c7d5d67a69d7ec920575a19e00d0118d3611cc8",
+    "mode": "100644",
+    "sha256": "8b9dcabb4f131d53675e560fb853b1a7038b9af17cc84d6adf3aafaca092bf09"
+  },
+  "Source/Otzaria/UIRouting/README.md": {
+    "bytes": 1823,
+    "git_blob": "baa318788819090d2b4410493fa496613cc2625c",
+    "mode": "100644",
+    "sha256": "689f7ec797fa2f956cdc935012bf9eb56039199d7e0dcf0f53045aa7ada31849"
+  },
+  "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Codec/PublicNavigationV2Codec.swift": {
+    "bytes": 3815,
+    "git_blob": "fc1cd021876317c0043bef1849f7328c5b1b52a4",
+    "mode": "100644",
+    "sha256": "8c34df7932620a3f3d95e3547493cec2444c31b69493e91fbf1230c3af66df5d"
+  },
+  "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Codec/UIRouteCodec.swift": {
+    "bytes": 4928,
+    "git_blob": "d092afe7dadea00e350f1956e6106db56f74c924",
+    "mode": "100644",
+    "sha256": "abbd774134e5198c1f5d390781fe3401868f7a21c20f351ed40bde2b02ad50da"
+  },
+  "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Codec/UIRouteSchemas.swift": {
+    "bytes": 6755,
+    "git_blob": "a09266525d34e311c71915adb768e684ab779a88",
+    "mode": "100644",
+    "sha256": "b73aaeadaece2dca0f9d8d4e23939d2babf418b99807060096cfd17d6b82cfc0"
+  },
+  "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Contracts/PublicNavigationV2.swift": {
+    "bytes": 5392,
+    "git_blob": "ad39cd4a86857357817235458c0afae14317556b",
+    "mode": "100644",
+    "sha256": "daf78cca3b668fd23ead28d9724dfcff550157bff97b84552cae4d2b50c85db5"
+  },
+  "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Contracts/RouteSpec.swift": {
+    "bytes": 7294,
+    "git_blob": "28c494ae62da396729bc31e18770cfa8a340aa7a",
+    "mode": "100644",
+    "sha256": "a39499cf8a88d6c10893812941346710558125934445a629822a53a85c53e3a9"
+  },
+  "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Guides/GuidedNavigation.swift": {
+    "bytes": 13001,
+    "git_blob": "6f7ff810be7be45b5382a53ad2cc72cee5792cce",
+    "mode": "100644",
+    "sha256": "5569929e58514347364d7fd234fbf176ad5c4f7a1276eae56468c4865bdd595b"
+  },
+  "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Ports/PublicNavigationLocalBinding.swift": {
+    "bytes": 4811,
+    "git_blob": "e8f10a22a8126fa7595c59ee06d9a477e3cef11a",
+    "mode": "100644",
+    "sha256": "44b0216e216769f448db836263499545c70e7ad42bd358bdf520d41bbac3bd05"
+  },
+  "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Ports/SceneNavigationPort.swift": {
+    "bytes": 18778,
+    "git_blob": "f9161a6b87e9cd79fa97ecc800134ed1c2f6f91b",
+    "mode": "100644",
+    "sha256": "c2459607c4930a0f32dd6995789dc5bf41763275ccc172c62eb38285377ef16b"
+  },
+  "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Ports/SceneSelectionContinuation.swift": {
+    "bytes": 2566,
+    "git_blob": "a78a794daba397cd942e9dfeda0df34b76744226",
+    "mode": "100644",
+    "sha256": "2b3d3a67bfeb839d5806e5e09a5860f8aef9179b137a663e36e6f980997e7e47"
+  },
+  "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Registry/UIDestinationDescriptor.swift": {
+    "bytes": 3011,
+    "git_blob": "460bb0744ff5e5196c2e025d9ef1b0ba0ab106fa",
+    "mode": "100644",
+    "sha256": "ae580ffc84ee6b83d031331359827824c6ab86594939df361c89132e5a57bf8d"
+  },
+  "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Registry/UIDestinationPublicNavigationV2.swift": {
+    "bytes": 12169,
+    "git_blob": "19cffe0e4b7ff4d30758c9cdf9155c837655d54b",
+    "mode": "100644",
+    "sha256": "c2b59bdbf94f379e17d864a5ff6b067eac26286dbfdd86aa5f4960637a181a72"
+  },
+  "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Registry/UIDestinationRegistry.swift": {
+    "bytes": 15392,
+    "git_blob": "35d0fb41101d923494d04fc78510810449def36f",
+    "mode": "100644",
+    "sha256": "b97a2983845e874cbb827082114197253ccd86a386bcc395bcc7068d3f0e9b6f"
+  },
+  "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Registry/UIDiscoveryCancellationScope.swift": {
+    "bytes": 1360,
+    "git_blob": "256c2bd6ae85bfb2f4693b4722a16a421bfd837d",
+    "mode": "100644",
+    "sha256": "4382cc8184d8deaa84e0e954e07519ced768841bf7c53b624ad7a39771eb73ed"
+  },
+  "Source/Otzaria/UIRouting/Sources/OtzariaUIRouting/Resources/catalog-status.json": {
+    "bytes": 79,
+    "git_blob": "bb375c63a6f85d56755c7b6c07152fc37ccf6d8c",
+    "mode": "100644",
+    "sha256": "3b33f3498fb32e5af369bf040b6478f225d2e872c689fbebf9a9095598e507b2"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Codec/CodecTests.swift": {
+    "bytes": 8889,
+    "git_blob": "6e1a0a0498af789f7a186d6225d9bca3362d5ca2",
+    "mode": "100644",
+    "sha256": "8c4caba0ec9167ae608bb535d489eb2cdd67beee51b9294bd874ca3dae70a49d"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Codec/PublicNavigationV2Tests.swift": {
+    "bytes": 35779,
+    "git_blob": "84a31542ec251bda19b6379f180423961583d272",
+    "mode": "100644",
+    "sha256": "718858647cb58186beb24fed5f79a85feed0fd4bc025d7699572d3ec5e1239eb"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Codec/PublicSearchReferenceV2Tests.swift": {
+    "bytes": 12040,
+    "git_blob": "c12b82bc68816a2474aa7da5aed7b49a69cbdefb",
+    "mode": "100644",
+    "sha256": "1def3238c8560b16eaa79b4104f05648fcad1d44545e0b7633166aa642bbef3d"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Contracts/Fixtures/legacy-reader-v0.json": {
+    "bytes": 519,
+    "git_blob": "85fa011f9a0a21fa748a77a9170bf721b397542f",
+    "mode": "100644",
+    "sha256": "3f9a59a703cce2d2bd4c1ec557fb7285077535e3ac5c3fd6d3565e7988e60327"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Contracts/Fixtures/private-reader-v1.json": {
+    "bytes": 565,
+    "git_blob": "2b393d73921e171f674cb47c8b93aa0ec0f23b4e",
+    "mode": "100644",
+    "sha256": "160f9e73c68be07d2b951a635a3724ecc9165004d9077281bbd75463e19111d7"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Contracts/Fixtures/public-inspector-v2.json": {
+    "bytes": 371,
+    "git_blob": "c50a29130b217d097853c38bc9e9220086160704",
+    "mode": "100644",
+    "sha256": "df64656625bea6f119adbcf6197e934dea9228531d85979e66b27d5b1a5296d5"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Contracts/Fixtures/public-reader-v1.json": {
+    "bytes": 385,
+    "git_blob": "5f7768e2383039c7d6ee44573f671177c6405bf1",
+    "mode": "100644",
+    "sha256": "748d3fc2268cd0b0104bfb185f39fa2ed21807734560cf9c2c33289f70eb6f29"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Contracts/Fixtures/public-settings-v2.json": {
+    "bytes": 121,
+    "git_blob": "b2d431093dd3a550d568ebd6c024d8e550547d5f",
+    "mode": "100644",
+    "sha256": "22182255351ae592359bb73f940d1d09438a420d25f8a714dbf3478ac725b833"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Contracts/GoldenAPITests.swift": {
+    "bytes": 1501,
+    "git_blob": "1d45687a97dcb3450d1f213aeb196020e5eabd79",
+    "mode": "100644",
+    "sha256": "b112cade7ce1f4c3818c08d77d90786466b24876ccdea8bdd632a701c2e67b99"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Guides/GuidedNavigationTests.swift": {
+    "bytes": 16100,
+    "git_blob": "364504271d115757553f70b985d949d66bb2566a",
+    "mode": "100644",
+    "sha256": "22d73852b9fd2fdcc567c9b92f1baeb52ac2e05ed4c4e53af0dfed5baa00e65c"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Ports/NavigationAuthorizationTests.swift": {
+    "bytes": 40881,
+    "git_blob": "22a012429af522beb086c7e158ccb1f097ce2995",
+    "mode": "100644",
+    "sha256": "856c37406b0b13d268b3f0b515b6f80b90477ee03e56b9bcf2e6939264e83d04"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Ports/NoteDraftNavigationTests.swift": {
+    "bytes": 13926,
+    "git_blob": "90b29adfa4f815b6a86be8b239849eeae0e290ab",
+    "mode": "100644",
+    "sha256": "0ee91db3c671fe9b40d64fd2d6c260373a4d600f6b35be6225f57999402119a0"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Ports/PublicNavigationLocalBindingTests.swift": {
+    "bytes": 14965,
+    "git_blob": "99ff9c3d1bc7448cf5e4f9109392a9ac07566351",
+    "mode": "100644",
+    "sha256": "1b0e334fce5ba587074b3c7b341e579f3787b47fc18d08fb1b0a369089c00dd1"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Ports/ScenePortTests.swift": {
+    "bytes": 11943,
+    "git_blob": "3ae445a95910ab247cb229e0bf6ed3ca015b26bb",
+    "mode": "100644",
+    "sha256": "cc5274ce9d94479df24395bc25d711c62c60e7b4d35d567bcb673425a961beed"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Ports/SearchResultsNavigationTests.swift": {
+    "bytes": 9021,
+    "git_blob": "c9c926643f948c94fa94f2df5b65215f0ee0d417",
+    "mode": "100644",
+    "sha256": "5e0a99ec8895b9f64033fb6878926722fa142b5f225f2680fbf94251703b9744"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Registry/DiscoveryReviewRegressionTests.swift": {
+    "bytes": 17354,
+    "git_blob": "39fa96a7881a399d707e6c8183b9e132dca6338b",
+    "mode": "100644",
+    "sha256": "c00effd8b28448f21f2783bcbda38ee624e124a67f2abd8d7e3d4ad6c6ba2378"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Registry/DiscoveryTests.swift": {
+    "bytes": 14596,
+    "git_blob": "661aa81d03a591ccff49d4a69bef1ff65661aace",
+    "mode": "100644",
+    "sha256": "28cc9bf0b35ff333794816ddbb3aba4d4dfee21c8dca0e1a82d72013691fc051"
+  },
+  "Source/Otzaria/UIRouting/Tests/OtzariaUIRoutingTests/Registry/RegistryTests.swift": {
+    "bytes": 8979,
+    "git_blob": "981b691bc6ccb42e036c1e789ea7c175a619b69a",
+    "mode": "100644",
+    "sha256": "85addd133b68ba60bffef7d5af96a1483871874be425876a1fe6ddc92b054695"
+  },
+  "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift": {
+    "bytes": 90200,
+    "git_blob": "43b9431fed94d7dcc137a1272c42dc40d2656d9f",
+    "mode": "100644",
+    "sha256": "2904390d2479d7fc2009ed0adf82bbb5ada1511c6bbe4ee55a414124ff74af7b"
+  },
+  "Tests/HQ/local-annotation-cloud/LocalAnnotationCloudBoundary.swift": {
+    "bytes": 599,
+    "git_blob": "0056a307f0aede09d39bf0c15665db3f9fb18c9c",
+    "mode": "100644",
+    "sha256": "080306f6c765208bd4e2012267eb9866181e4bc25285d7beea6578d405a771b7"
+  },
+  "Tests/HQ/local-annotation-editor/LocalAnnotationEditorAcceptance.swift": {
+    "bytes": 44659,
+    "git_blob": "57aff8ffe46ff86e664580ab7a91aa341efb36be",
+    "mode": "100644",
+    "sha256": "27724d0a0ff9d99caed8423f5d6e219326b51897ec98b91241872f9a3570e83f"
+  },
+  "Tests/HQ/local-annotation-editor/LocalAnnotationEditorBoundary.swift": {
+    "bytes": 3758,
+    "git_blob": "0f8bf29a30d63aa7769b723973784839a44300c9",
+    "mode": "100644",
+    "sha256": "0d5eee1b035e3b05938f72e6acb08415c2a621870dd51795a90eb83eacb16b46"
+  },
+  "Tests/HQ/reader-annotation-menu/CASE-ORACLE.json": {
+    "bytes": 3897,
+    "git_blob": "14210e95ed1569a52008714fa6261c15ab91dc87",
+    "mode": "100644",
+    "sha256": "bbeb8158a07c8947ab5881d57044ba93fb827b661650744fe7ad0bcad74df50d"
+  },
+  "Tests/HQ/reader-annotation-menu/CurrentSourcePorts.swift": {
+    "bytes": 3026,
+    "git_blob": "1f56bf0e535c923abb955b4562d9530671d73e71",
+    "mode": "100644",
+    "sha256": "a5b5c59b37882f162bf19f05bb9080e2841fcfbf4eed1c9216a4d8b517e459db"
+  },
+  "Tests/HQ/reader-annotation-menu/MenuControls.swift": {
+    "bytes": 27539,
+    "git_blob": "5f6191b8a2b15ea3881c48644f11d59ce6fb38b7",
+    "mode": "100644",
+    "sha256": "648b392c30289328d89477d16fa4f1601e0afaad416ef5c243376383f8796f56"
+  },
+  "Tests/HQ/reader-annotation-menu/MenuPorts.swift": {
+    "bytes": 10588,
+    "git_blob": "1bf3678a6ce5ca8ef02b901b1e9d73d143247815",
+    "mode": "100644",
+    "sha256": "b349afe60c13f5771b2d54e4ad19200a67460f3aa615b20f6f12c2ebd1408c4d"
+  },
+  "Tests/HQ/reader-annotation-menu/run_native.py": {
+    "bytes": 14694,
+    "git_blob": "49f5723b6177fb311b2c77ee515a4f624cb759a2",
+    "mode": "100644",
+    "sha256": "62f0c1b92154d8888fe24f4396fa4d3182ab340b5d3283ee4f4b1c65eb4a777c"
+  },
+  "Tests/HQ/reader-annotation-menu/scoped_environment.py": {
+    "bytes": 2929,
+    "git_blob": "aa3590e7f08dd9292d56a99d244044480da4529d",
+    "mode": "100644",
+    "sha256": "43a69e54a7d04c017faf9a7c758d51ee95c62380a042da54894092144817d965"
+  },
+  "Tests/HQ/reader-annotation-menu/source_shell.py": {
+    "bytes": 14764,
+    "git_blob": "6259d39ad9ae55349997d86598675587291e8c9a",
+    "mode": "100644",
+    "sha256": "81d7dec0e8deac5317904c9d7a1812c6efaf89202df1f1f4289df637ac960587"
+  },
+  "Tests/HQ/sqlite/UnusedZstdBoundary.swift": {
+    "bytes": 443,
+    "git_blob": "af39c8673dcda19785f6f1259474c39941f5a5a0",
+    "mode": "100644",
+    "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+  }
+}

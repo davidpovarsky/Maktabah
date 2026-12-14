@@ -1,0 +1,96 @@
+{
+  "head": "a036f12e94ed88a7931766541630d6d8d5e17acf",
+  "phase": "source-preparation-only; no Apple acceptance",
+  "sources": {
+    "Source/UI/iOS/Wrappers/iOSIbarotTextView.swift": {
+      "sha256": "2904390d2479d7fc2009ed0adf82bbb5ada1511c6bbe4ee55a414124ff74af7b",
+      "bytes": 90200
+    },
+    "Source/Features/Reader/ViewModel/Extensions/Reader+Annotation.swift": {
+      "sha256": "d77f0dbfde095de2379fddeb12fa6ab201bc750c8c390809446b5d8a8d6b80ab",
+      "bytes": 11640
+    },
+    "Source/ChavrusaText/UIRoutingHost/Integration/MaktabahNativeComponentBinding.swift": {
+      "sha256": "67b734f8c1a5e2a28b95a5ee7a23625f565a23eee06449b41cd7834f47c47eaf",
+      "bytes": 8386
+    },
+    "Source/Features/Annotations/Coordinator/AnnotationCoordinator.swift": {
+      "sha256": "2bea43119da00e1eacae886634b9b9cb41f640874a9a210bb67339506b4791df",
+      "bytes": 11440
+    },
+    "Source/Otzaria/Reading/OtzariaReaderStudyViewWitness.swift": {
+      "sha256": "d4f84aac861a3a8bf4a4eb68b37d04c99f96096a47a8a56a87656c7f4b3dc462",
+      "bytes": 11982
+    },
+    "Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift": {
+      "sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a",
+      "bytes": 2841
+    },
+    "Tests/HQ/reader-annotation-menu/CASE-ORACLE.json": {
+      "sha256": "bbeb8158a07c8947ab5881d57044ba93fb827b661650744fe7ad0bcad74df50d",
+      "bytes": 3897,
+      "unchanged": true
+    },
+    "Tests/HQ/reader-annotation-menu/MenuControls.swift": {
+      "sha256": "648b392c30289328d89477d16fa4f1601e0afaad416ef5c243376383f8796f56",
+      "bytes": 27539,
+      "unchanged": true
+    }
+  },
+  "draft_files": {
+    "Tests/HQ/reader-annotation-menu/MenuPorts.swift": {
+      "sha256": "b349afe60c13f5771b2d54e4ad19200a67460f3aa615b20f6f12c2ebd1408c4d",
+      "bytes": 10588
+    },
+    "Tests/HQ/reader-annotation-menu/CurrentSourcePorts.swift": {
+      "sha256": "a5b5c59b37882f162bf19f05bb9080e2841fcfbf4eed1c9216a4d8b517e459db",
+      "bytes": 3026
+    },
+    "Tests/HQ/reader-annotation-menu/source_shell.py": {
+      "sha256": "81d7dec0e8deac5317904c9d7a1812c6efaf89202df1f1f4289df637ac960587",
+      "bytes": 14764
+    },
+    "Tests/HQ/reader-annotation-menu/run_native.py": {
+      "sha256": "62f0c1b92154d8888fe24f4396fa4d3182ab340b5d3283ee4f4b1c65eb4a777c",
+      "bytes": 14694
+    }
+  },
+  "generated_files": {
+    "CURRENT-CLOSURE-BINDINGS.json": {
+      "sha256": "54081fec84c66033a3e568a9f9f1d3caf5ba19cb7149466802fc8e4b20f02d97",
+      "bytes": 3726
+    },
+    "OWNER-BINDINGS.json": {
+      "sha256": "3e92fb2bd9b40633bc7403597bf46d5e3c5081ce2defbce8c494b2529c1c4d0d",
+      "bytes": 916
+    },
+    "baseline-BINDING.json": {
+      "sha256": "68d329ec7bef494159d28c90f4d401b82c562a24457a68b76bcb537109baa113",
+      "bytes": 3529
+    },
+    "OriginalCurrentMenuWitness.swift": {
+      "sha256": "5e84b7a6533093cb89dcaf4786295a825f8051f15bc75ebe20a4dd6fc33df138",
+      "bytes": 11012
+    },
+    "FIXTURE-DELTA.diff": {
+      "sha256": "1df1d526d3712b724553d0b86df1ddccce80d5800918f4a8f8ba04cfcc0f4d3e",
+      "bytes": 16843
+    },
+    "baseline-menu.swift": {
+      "sha256": "9e903f713964015c1bee2ec79150aafe1b4a83b58cf11ec5f49544f070cac010",
+      "bytes": 15533
+    },
+    "candidate-menu.swift": {
+      "sha256": "d2cab8184b37e86067468305ae50f0d120171098fa1eb1e988577b6ec9d6fd38",
+      "bytes": 31056
+    },
+    "OriginalSourceOwners.swift": {
+      "sha256": "48f0d6733d4d92c4fcd4a44f1239ad8566582f929e6019e3a7bf6c72d7a86fc8",
+      "bytes": 8231
+    },
+    "candidate-BINDING.json": {
+      "sha256": "c7a729377a989d642b3ffcdc22fd3789fa6144629564c1aa8414400b68dfa34a",
+      "bytes": 5746
+    }
+  }
+}

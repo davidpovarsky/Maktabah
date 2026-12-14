@@ -1,0 +1,14 @@
+{
+  "exit": 0,
+  "forced_deadline_cleanup": false,
+  "elapsed": 53.938211208000006,
+  "finished_at": "2026-12-14T19:12:57.467888+00:00",
+  "controller": {
+    "pid": 3688,
+    "pgid": 3688,
+    "birth": "Mon Dec 14 20:12:03 2026",
+    "at": "2026-12-14T19:12:03.528393+00:00",
+    "root": "/Users/m1/builds/otz-reader-menu-source-maya-v5-7f1757a3-attempt06",
+    "forecast_sha256": "477a0173eb0af3cb5b21d4fa2532e703a2213255ef1e82e8e19b8f9b39ad1da6"
+  }
+}

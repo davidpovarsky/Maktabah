@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1797274998.7771697,
+    "duration_s": 2.27,
+    "error": null,
+    "exit_code": 1,
+    "finished_at": "2026-12-14T19:03:21.089192+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_6c8abd898620",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"exit\": 1, \"stdout\": \"{\\\"stage\\\": \\\"DISPATCH\\\", \\\"pid\\\": 99135, \\\"pgid\\\": 99135, \\\"birth\\\": \\\"Mon Dec 14 20:03:20 2026\\\", \\\"at\\\": \\\"2026-12-14T19:03:20.938514+00:00\\\", \\\"root\\\": \\\"/Users/m1/builds/otz-reader-menu-source-maya-v5-7f1757a3-attempt04\\\", \\\"forecast_sha256\\\": \\\"c2100518e4f3b799faeb10fb43e8636c2c5c59b7b9f0e83e93cbd0eae904f177\\\"}\\n{\\\"terminal\\\": {\\\"exit\\\": 1, \\\"forced_deadline_cleanup\\\": false, \\\"elapsed\\\": 0.05925287499999998, \\\"finished_at\\\": \\\"2026-12-14T19:03:20.999080+00:00\\\", \\\"controller\\\": {\\\"pid\\\": 99135, \\\"pgid\\\": 99135, \\\"birth\\\": \\\"Mon Dec 14 20:03:20 2026\\\", \\\"at\\\": \\\"2026-12-14T19:03:20.938514+00:00\\\", \\\"root\\\": \\\"/Users/m1/builds/otz-reader-menu-source-maya-v5-7f1757a3-attempt04\\\", \\\"forecast_sha256\\\": \\\"c2100518e4f3b799faeb10fb43e8636c2c5c59b7b9f0e83e93cbd0eae904f177\\\"}}, \\\"stdout\\\": \\\"\\\", \\\"stderr\\\": \\\"Traceback (most recent call last):\\\\n  File \\\\\\\"/Users/m1/builds/otz-reader-menu-source-maya-v5-7f1757a3-attempt04/run_original_miniapps44_mac2_attempt04.py\\\\\\\", line 202, in <module>\\\\n    assert snapshot['upstream_provenance_commit'] == UPSTREAM_COMMIT and snapshot['upstream_head_claimed'] is False\\\\nAssertionError\\\\n\\\"}\\n\", \"stderr\": \"\"}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "warning",
+    "source": "script_run@host_d9371d7904a92eba",
+    "started_at": "2026-12-14T19:03:18.822380+00:00",
+    "status": "failed",
+    "timeout_s": 1100,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}
