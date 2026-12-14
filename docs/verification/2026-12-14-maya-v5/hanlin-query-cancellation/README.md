@@ -2,7 +2,7 @@
 
 The original App Intents connection query converted a cancelled task into the redacted storage-unavailable error in `entities(for:)`. Suggestions did not check cancellation, and matching queries could publish results after cancellation. That made a normal cancelled lookup appear to be an unavailable connection and allowed stale suggestions to escape.
 
-The production change preserves `CancellationError`, checks cancellation at entry and before publication, and leaves all existing identifier/UTF-8 limits, storage calls, error redaction and main-app execution targets intact. Synchronous storage I/O is still synchronous: the change does not claim to interrupt an already-running storage call.
+The production change preserves `CancellationError`, checks cancellation at entry and before publication, and leaves all existing identifier/UTF-8 limits, storage calls, error redaction and the existing appIntentsExtension execution target intact. Synchronous storage I/O is still synchronous: the change does not claim to interrupt an already-running storage call.
 
 ## Product and exact source
 
