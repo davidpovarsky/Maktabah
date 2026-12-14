@@ -12,6 +12,8 @@ COORDINATOR = "Source/Features/Annotations/Coordinator/AnnotationCoordinator.swi
 ENVIRONMENT = "Source/ChavrusaText/SystemIntegration/Writes/Storage/MaktabahUserDataEnvironment.swift"
 FIXTURE = "Tests/HQ/local-annotation-editor/LocalAnnotationEditorAcceptance.swift"
 FIXTURE_DIR = "Tests/HQ/reader-annotation-menu/"
+VIEW_WITNESS = "Source/Otzaria/Reading/OtzariaReaderStudyViewWitness.swift"
+INITIAL_OBSERVATION = "Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift"
 SOURCES = [
     "Source/Features/Annotations/Models/Annotation.swift",
     "Source/Features/Annotations/Models/AnnotationNode.swift",
@@ -47,9 +49,11 @@ SOURCES = [
     "Source/ChavrusaText/ReaderRendering/ReaderSelectionRangeMapper.swift",
     "Source/ChavrusaText/UIRoutingHost/Sources/ChavrusaUIRoutingHost/NativeComponentSourceObservation.swift",
     FIXTURE_DIR + "MenuPorts.swift",
+    FIXTURE_DIR + "CurrentSourcePorts.swift",
     FIXTURE_DIR + "MenuControls.swift",
 ]
 EXTRA = [WRAPPER, ANNOTATION, BINDING, COORDINATOR, ENVIRONMENT, FIXTURE,
+         VIEW_WITNESS, INITIAL_OBSERVATION,
          FIXTURE_DIR + "source_shell.py", FIXTURE_DIR + "scoped_environment.py",
          FIXTURE_DIR + "run_native.py", FIXTURE_DIR + "CASE-ORACLE.json"]
 
@@ -144,6 +148,8 @@ def main():
                 target / (phase + "-menu.swift"), out / (phase + "-BINDING.json"), phase)
         report["owners"] = shell.make_owners(captured[ANNOTATION], captured[BINDING], captured[COORDINATOR],
             target / "OriginalSourceOwners.swift", out / "OWNER-BINDINGS.json")
+        report["current_source_helpers"] = shell.make_current_helpers(captured[VIEW_WITNESS], captured[INITIAL_OBSERVATION],
+            target / "OriginalCurrentMenuWitness.swift", out / "CURRENT-CLOSURE-BINDINGS.json")
         core = ROOT / "Source/Otzaria/Actions"
         routing = ROOT / "Source/Otzaria/UIRouting"
         for path in all_inputs:
@@ -171,7 +177,7 @@ let package = Package(name: "ReaderAnnotationMenu", platforms: [.macOS(.v15)],
             report["sdk"] = subprocess.check_output(["xcrun", "--sdk", "macosx", "--show-sdk-path"], text=True).strip()
             report["component_target"] = "arm64-apple-macos15.0"
             report["deployment_context"] = "Explicit existing host floor for every Swift module; original iOS package manifests unchanged"
-            cmd = [swift, "build", "--package-path", str(package), "--scratch-path", str(out / "swift-build"), "-j", "1",
+            cmd = [swift, "build", "--build-system", "native", "--package-path", str(package), "--scratch-path", str(out / "swift-build"), "-j", "1",
                    "--triple", report["component_target"], "-Xswiftc", "-target", "-Xswiftc", report["component_target"]]
             command(cmd, ROOT, out, "compile", report, timeout=600)
             binary_dir = command(cmd + ["--show-bin-path"], ROOT, out, "binary-path", report, timeout=30).strip()

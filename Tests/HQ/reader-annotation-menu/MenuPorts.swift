@@ -52,11 +52,42 @@ typealias BackendID = TextLocator.Backend
     func notifyAnnotationMutated() { mutations += 1 }
     func reset() { errors = []; mutations = 0 }
 }
-struct MenuBook: Equatable { let id: Int; let book: String }
-struct MenuRequestToken { let id: UUID }
-@MainActor final class MenuContentCoordinator {
-    var token = MenuRequestToken(id: UUID())
+// Preserve the original fixture's id/title equality while exposing the object
+// identity required by the newly included ORIGINAL read witness.
+final class MenuBook: Equatable {
+    let id: Int
+    let book: String
+    let backendLocator: TextLocator? = nil
+    init(id: Int, book: String) { self.id = id; self.book = book }
+    static func == (lhs: MenuBook, rhs: MenuBook) -> Bool { lhs.id == rhs.id && lhs.book == rhs.book }
+}
+struct MenuRequestToken: Equatable, Sendable { let id: UUID }
+final class MenuContentCoordinator: @unchecked Sendable {
+    private let lock = NSLock()
+    private var currentToken = MenuRequestToken(id: UUID())
+    private let initialOwnerID = UUID()
+    private var initialRevision: UInt64 = 0
+    var token: MenuRequestToken {
+        get { lock.withLock { currentToken } }
+        set {
+            lock.withLock {
+                precondition(initialRevision < UInt64.max)
+                initialRevision += 1
+                currentToken = newValue
+            }
+        }
+    }
     func currentRequestToken() -> MenuRequestToken? { token }
+    // This headless port has no pending initial-request operation. Its captured
+    // observation still uses the ORIGINAL observation class and checks exact
+    // owner/revision; a token replacement cannot revive an old observation.
+    func initialContentSourceObservation() -> ReaderInitialContentSourceObservation? {
+        lock.withLock { .init(coordinator: self, ownerID: initialOwnerID,
+                             revision: initialRevision, pendingRequestID: nil) }
+    }
+    func isInitialContentSourceCurrent(_ value: ReaderInitialContentSourceObservation) -> Bool {
+        lock.withLock { value.ownerID == initialOwnerID && value.revision == initialRevision && value.pendingRequestID == nil }
+    }
 }
 @MainActor @Observable final class ReaderViewModel {
     var currentBook: MenuBook? = .init(id: 28, book: "בראשית")
@@ -67,6 +98,7 @@ struct MenuRequestToken { let id: UUID }
     var currentDestination: String? = "fixture-original-destination"
     var currentLocator: TextLocator? = .init(backend: .fixture, workKey: "fixture:28:2")
     var selectedTextVersion: String? = "original"
+    var loadedBackendTextVersion: String? = nil
     var backendSection: String? = nil
     var backendRenderModel: String? = nil
     var currentAnnotations: [Annotation]
@@ -129,16 +161,28 @@ struct UIImage {
     static let willDeactivateNotification = Notification.Name("fixture.scene.willDeactivate")
     static let didDisconnectNotification = Notification.Name("fixture.scene.didDisconnect")
     var foreground = true
+    let session = MenuSceneSession()
+    enum ActivationState { case foregroundActive, background }
+    var activationState: ActivationState { foreground ? .foregroundActive : .background }
 }
 @MainActor final class UIWindow: NSObject {
     static let didResignKeyNotification = Notification.Name("fixture.window.didResignKey")
     static let didBecomeHiddenNotification = Notification.Name("fixture.window.didBecomeHidden")
     var windowScene: UIScene?
+    var isKeyWindow = true
+    var isHidden = false
+    var rootViewController: UIViewController?
     init(scene: UIScene) { windowScene = scene }
 }
-@MainActor class UITextView: NSObject {
+@MainActor class UIView: NSObject {
     var window: UIWindow?
+    func isDescendant(of view: UIView) -> Bool {
+        preconditionFailure("Native Share geometry is outside the original MiniApps44 fixture")
+    }
+}
+@MainActor class UITextView: UIView {
     var text: String?
+    var textStorage: NSAttributedString { NSAttributedString(string: text ?? "") }
     var selectedRange = NSRange(location: 0, length: 0)
     var isDragging = false
     var isTracking = false
@@ -155,11 +199,16 @@ struct UITextItem {
 }
 struct ArabicRenderResult {
     let sourceText: String
+    let attributedString: NSAttributedString
     let map: (NSRange) -> NSRange?
     init(sourceText: String, map: @escaping (NSRange) -> NSRange? = { $0 }) {
         self.sourceText = sourceText; self.map = map
+        self.attributedString = NSAttributedString(string: sourceText)
     }
     func remapSourceRange(_ displayed: NSRange) -> NSRange? { map(displayed) }
+    func displayedRange(forSourceRange range: NSRange) -> NSRange? {
+        preconditionFailure("Native Share renderer inverse mapping is outside the original MiniApps44 fixture")
+    }
 }
 struct MenuGeometry {
     let foreground: Bool

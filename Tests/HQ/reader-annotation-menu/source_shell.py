@@ -33,6 +33,7 @@ def make_shell(wrapper, annotation, binding_source, output, manifest, phase):
     if phase not in ("baseline", "candidate") or not has_annotation_owner:
         raise RuntimeError("Current original annotation owner required")
     has_miniapps_lifetime = "private var miniAppsMenuLifetime:" in coordinator
+    has_current_share = "private var pendingShareSource:" in coordinator
     if has_miniapps_lifetime != (phase == "candidate"):
         raise RuntimeError("Phase/source mismatch")
     parent = take(coordinator, "        var parent: iOSIbarotTextView {", "wrapper") if has_annotation_owner else "        var parent: iOSIbarotTextView"
@@ -62,6 +63,22 @@ def make_shell(wrapper, annotation, binding_source, output, manifest, phase):
                        "        private func captureAnnotationMenu(",
                        "        private static func performAnnotationMenuAction("]:
             pieces.append(take(coordinator, marker, "wrapper"))
+    if has_current_share:
+        for marker in ["        private var miniAppsMenuRetirements: [AnyCancellable] = []",
+                       "        private var shareMenuSource: OtzariaReaderStudyViewWitness?",
+                       "        private var pendingShareSource: OtzariaReaderStudyViewWitness?"]:
+            if coordinator.count(marker + "\n") != 1:
+                raise RuntimeError("Original current lifecycle field required: " + marker)
+            pieces.append(marker)
+            bindings.append({"origin": "wrapper", "marker": marker,
+                             "sha256": digest(marker.encode()), "bytes": len(marker.encode()),
+                             "exact_bytes": True})
+        for marker in ["        fileprivate func retirePendingShareSource(",
+                       "        private func captureMiniAppsMenuLifetime(",
+                       "        private func captureShareObservation(",
+                       "        private static func sharePresenter(",
+                       "        private static func sameShareLocator("]:
+            pieces.append(take(coordinator, marker, "wrapper"))
     for marker in ["        private func buildExistingAnnotationMenuChildren(",
                    "        private func buildNewAnnotationMenuChildren("]:
         pieces.append(take(coordinator, marker, "wrapper"))
@@ -74,7 +91,24 @@ def make_shell(wrapper, annotation, binding_source, output, manifest, phase):
         hook = take(text[:start], hook_marker, "wrapper")
         wire = "        let context = MenuContext(coordinator: coordinator)\n" + hook + "\n"
     name = "CandidateMenu" if phase == "candidate" else "BaselineMenu"
+    parent_fields = ""
+    if has_current_share:
+        # No native owner is supplied by the original forty-four-case fixture.
+        # The ORIGINAL capture guard must reject this absence; no successful
+        # Share source/window/presentation is manufactured.
+        parent_fields = """        var navigationManager: MenuNavigationOwner? { nil }
+        var nativeRoutingSession: MenuRoutingSession? { nil }"""
+        custom += "        var isRestoringScroll = false\n"
+    present_share = """            private func presentShareSheet(content: String, from: UITextView, selectedRange: NSRange) {
+                preconditionFailure("Unrelated share boundary must never execute")
+            }"""
+    if has_current_share:
+        present_share = """            private func presentShareSheet(content: String, from: UITextView, selectedRange: NSRange,
+                                           presenter: UIViewController, source: OtzariaReaderStudyViewWitness) {
+                preconditionFailure("Unrelated share boundary must never execute")
+            }"""
     source = """import Foundation
+import Combine
 // All lifecycle/UI/model calls are headless ports, never Apple UI acceptance.
 @MainActor enum NAMESPACE {
     final class iOSCustomIbarotTextView: UITextView {
@@ -82,14 +116,13 @@ CUSTOM
     }
     struct iOSIbarotTextView {
         var viewModel: ReaderViewModel
+PARENT_FIELDS
         var onAddAnnotation: ((NSRange, AnnotationMode, String, UIColor) -> Void)?
         var onTapAnnotation: ((Int64) -> Void)?
         @MainActor final class Coordinator {
 DECLARATIONS
             private func shareContent(sourceText: String, sourceRange: NSRange) -> String? { nil }
-            private func presentShareSheet(content: String, from: UITextView, selectedRange: NSRange) {
-                preconditionFailure("Unrelated share boundary must never execute")
-            }
+PRESENT_SHARE
         }
     }
     struct MenuContext { let coordinator: iOSIbarotTextView.Coordinator }
@@ -136,7 +169,7 @@ WIRE
         }
     }
 }
-""".replace("NAMESPACE", name).replace("CUSTOM", custom).replace("DECLARATIONS", "\n\n".join(pieces)).replace("WIRE", wire)
+""".replace("NAMESPACE", name).replace("CUSTOM", custom).replace("DECLARATIONS", "\n\n".join(pieces)).replace("WIRE", wire).replace("PARENT_FIELDS", parent_fields).replace("PRESENT_SHARE", present_share)
     Path(output).write_text(source)
     result = {"phase": phase, "wrapper_sha256": digest(wrapper), "annotation_sha256": digest(annotation),
               "shell_sha256": digest(source.encode()), "declarations": bindings,
@@ -162,5 +195,45 @@ def make_owners(annotation, binding_source, coordinator_source, output, manifest
         {"origin": path, "bytes": len(value.encode()), "sha256": digest(value.encode())}
         for path, value in declarations] + [{"origin": "Reader+Annotation.deleteAnnotation",
                                             "bytes": len(delete.encode()), "sha256": digest(delete.encode())}]}
+    Path(manifest).write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
+    return result
+
+def make_current_helpers(witness_source, initial_source, output, manifest):
+    """Exact original lifecycle closure; the unrelated async study API is not selected."""
+    witness = declaration(witness_source.decode(),
+                          "@MainActor\nfinal class OtzariaReaderStudyViewWitness")
+    unrelated = declaration(witness, "    func revalidatedStudySnapshot()")
+    offset = witness.index(unrelated)
+    retained = witness[:offset] + witness[offset + len(unrelated):]
+    assert retained[:offset] + unrelated + retained[offset:] == witness
+    initial = declaration(initial_source.decode(),
+                          "final class ReaderInitialContentSourceObservation:")
+    source = "import Foundation\nimport Combine\n\n" + initial + "\n\n" + retained + "\n"
+    Path(output).write_text(source)
+    selected = [
+        "    static func observePublishedReader(", "    static func sameBookIdentity(",
+        "    private init(reader:", "    func observeRetirement(", "    func bindOriginalView(",
+        "    func read<Value>(", "    func perform(", "    private func begin(",
+        "    private func requireCurrent(", "    private func requirePublication(",
+        "    func retire(", "    private static func sameBytes(",
+        "    private static func sameOptionalBytes(", "    private static func validSelection("
+    ]
+    result = {
+        "scope": "Original read-witness lifecycle closure before original absent-native-owner guard; no Share/native acceptance",
+        "witness_source_sha256": digest(witness_source),
+        "initial_source_sha256": digest(initial_source),
+        "generated_sha256": digest(source.encode()),
+        "original_initial_observation_sha256": digest(initial.encode()),
+        "retained_witness_bytes_unchanged": True,
+        "excluded_unselected_method": {"marker": "revalidatedStudySnapshot", "sha256": digest(unrelated.encode())},
+        "original_members": [{"marker": marker,
+                              "sha256": digest(declaration(witness, marker).encode()),
+                              "bytes": len(declaration(witness, marker).encode()), "exact_bytes": True}
+                             for marker in selected],
+        "native_owner_ports": "nil; original captureShareObservation guard rejects",
+        "presentation_port": "preconditionFailure if selected",
+        "retirement": "original lifetime/observation and real Combine notifications",
+        "study_capture": "declaration only; no study method selected"
+    }
     Path(manifest).write_text(json.dumps(result, indent=2, sort_keys=True) + "\n")
     return result
