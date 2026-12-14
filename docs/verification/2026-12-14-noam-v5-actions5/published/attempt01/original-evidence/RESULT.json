@@ -1,0 +1,259 @@
+{
+  "accepted": 0,
+  "app_group_migration": "NOT_RUN",
+  "assertions": 5,
+  "cases": [
+    {
+      "checks": [
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": -5,
+      "http_requests": 0,
+      "name": "snapshot-package",
+      "status": "ERROR",
+      "swift_receipt_sha256": null
+    },
+    {
+      "checks": [
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": -5,
+      "http_requests": 0,
+      "name": "snapshot-work",
+      "status": "ERROR",
+      "swift_receipt_sha256": null
+    },
+    {
+      "checks": [
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": -5,
+      "http_requests": 0,
+      "name": "successor-work",
+      "status": "ERROR",
+      "swift_receipt_sha256": null
+    },
+    {
+      "checks": [
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": -5,
+      "http_requests": 0,
+      "name": "latecancel-package",
+      "status": "ERROR",
+      "swift_receipt_sha256": null
+    },
+    {
+      "checks": [
+        {
+          "name": "original HTTP route/query/body accepted by fixture contract",
+          "status": "PASS"
+        }
+      ],
+      "exit_code": -5,
+      "http_requests": 0,
+      "name": "latecancel-work",
+      "status": "ERROR",
+      "swift_receipt_sha256": null
+    }
+  ],
+  "commands": [
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "5",
+        "-parse-as-library",
+        "-emit-library",
+        "-emit-module",
+        "-module-name",
+        "ZIPFoundation",
+        "-emit-module-path",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/modules/ZIPFoundation.swiftmodule",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/module-cache",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+BackingConfiguration.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+Deprecated.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+Helpers.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+MemoryFile.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+Progress.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+Reading.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+ReadingDeprecated.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+Writing.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+WritingDeprecated.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive+ZIP64.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Archive.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Data+Compression.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Data+CompressionDeprecated.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Data+Serialization.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Date+ZIP.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Entry+Serialization.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Entry+ZIP64.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/Entry.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/FileManager+ZIP.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/FileManager+ZIPDeprecated.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/ZIPFoundation-22787/Sources/ZIPFoundation/URL+ZIP.swift",
+        "-o",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/modules/libZIPFoundation.dylib"
+      ],
+      "exit_code": 0,
+      "log": "compile-zip.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 7.657739877700806
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-parse-as-library",
+        "-emit-library",
+        "-emit-module",
+        "-module-name",
+        "MaktabahBackgroundCore",
+        "-emit-module-path",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/modules/MaktabahBackgroundCore.swiftmodule",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/module-cache",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/original-source/Source/ChavrusaText/SystemIntegration/Background/Core/BackgroundSharedStorage.swift",
+        "-o",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/modules/libMaktabahBackgroundCore.dylib"
+      ],
+      "exit_code": 0,
+      "log": "compile-background.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 2.8906009197235107
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-warnings-as-errors",
+        "-parse-as-library",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/module-cache",
+        "-I",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/modules",
+        "-L",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/modules",
+        "-lZIPFoundation",
+        "-lMaktabahBackgroundCore",
+        "-Xlinker",
+        "-rpath",
+        "-Xlinker",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/modules",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/compiled/Boundary.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/compiled/CancellationControls.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/compiled/OriginalOfflineContracts.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/compiled/SefariaArchiveValidator.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/compiled/SefariaBundleDownloadService.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/compiled/SefariaExportContractAndState.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/compiled/SefariaHTTPClient.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/compiled/SefariaNetworkConfiguration.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/compiled/SefariaOfflinePaths.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/compiled/SefariaPackageManager.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/compiled/SefariaPackagePolicy.swift",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/compiled/SefariaUpdateManager.swift",
+        "-o",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/CancellationControls"
+      ],
+      "exit_code": 0,
+      "log": "compile-controls.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 3.7051010131835938
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/CancellationControls",
+        "snapshot-package",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/cases/snapshot-package/store",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/fixtures",
+        "50487"
+      ],
+      "exit_code": -5,
+      "log": "case-snapshot-package.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.6503958702087402
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/CancellationControls",
+        "snapshot-work",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/cases/snapshot-work/store",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/fixtures",
+        "50488"
+      ],
+      "exit_code": -5,
+      "log": "case-snapshot-work.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.12666606903076172
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/CancellationControls",
+        "successor-work",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/cases/successor-work/store",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/fixtures",
+        "50489"
+      ],
+      "exit_code": -5,
+      "log": "case-successor-work.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.1347970962524414
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/CancellationControls",
+        "latecancel-package",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/cases/latecancel-package/store",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/fixtures",
+        "50490"
+      ],
+      "exit_code": -5,
+      "log": "case-latecancel-package.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.1084909439086914
+    },
+    {
+      "argv": [
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/CancellationControls",
+        "latecancel-work",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/cases/latecancel-work/store",
+        "/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt01/original-evidence/fixtures",
+        "50491"
+      ],
+      "exit_code": -5,
+      "log": "case-latecancel-work.log",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "seconds": 0.181473970413208
+    }
+  ],
+  "compile": "PASS",
+  "executable_sha256": "f79f2b5ce1b3dc926dee8579611c99cfcba255c4294b674957ac7462683ee937",
+  "finished": "2026-12-14T18:17:23.984295+00:00",
+  "full_app_ui": "NOT_RUN",
+  "production_endpoint": "NOT_RUN",
+  "runtime": "EXECUTED",
+  "seconds": 18.34618592262268,
+  "selected": 5,
+  "source_bindings_sha256": "570acfe18140d6b6fb2a9927e5614dd53968e572725297cbcb0c9a8172b78cd5",
+  "source_revision": "4d0d4305913813133af8b64cdf1ed5768a57fc5d",
+  "status": "FAIL",
+  "zip_revision": "22787ffb59de99e5dc1fbfe80b19c97a904ad48d"
+}

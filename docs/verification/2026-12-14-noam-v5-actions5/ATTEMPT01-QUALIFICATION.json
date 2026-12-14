@@ -1,0 +1,314 @@
+{
+  "schema": "actions5.native-original-qualification/1",
+  "status": "FAIL_RETAINED",
+  "source_revision": "4d0d4305913813133af8b64cdf1ed5768a57fc5d",
+  "current_reference": "93fd7c78a32d7b1e3be61ce6e62ce6b325c2208a",
+  "same_input_count": 18,
+  "zip_input_count": 26,
+  "source_bindings_sha256": "570acfe18140d6b6fb2a9927e5614dd53968e572725297cbcb0c9a8172b78cd5",
+  "executable_sha256": "f79f2b5ce1b3dc926dee8579611c99cfcba255c4294b674957ac7462683ee937",
+  "compile": [
+    {
+      "log": "compile-zip.log",
+      "exit_code": 0,
+      "seconds": 7.657739877700806,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "log": "compile-background.log",
+      "exit_code": 0,
+      "seconds": 2.8906009197235107,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "log": "compile-controls.log",
+      "exit_code": 0,
+      "seconds": 3.7051010131835938,
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "cases": [
+    {
+      "selector": "snapshot-package",
+      "status": "ERROR",
+      "exit_code": -5,
+      "http_requests": 0,
+      "swift_receipt_sha256": null
+    },
+    {
+      "selector": "snapshot-work",
+      "status": "ERROR",
+      "exit_code": -5,
+      "http_requests": 0,
+      "swift_receipt_sha256": null
+    },
+    {
+      "selector": "successor-work",
+      "status": "ERROR",
+      "exit_code": -5,
+      "http_requests": 0,
+      "swift_receipt_sha256": null
+    },
+    {
+      "selector": "latecancel-package",
+      "status": "ERROR",
+      "exit_code": -5,
+      "http_requests": 0,
+      "swift_receipt_sha256": null
+    },
+    {
+      "selector": "latecancel-work",
+      "status": "ERROR",
+      "exit_code": -5,
+      "http_requests": 0,
+      "swift_receipt_sha256": null
+    }
+  ],
+  "accepted": 0,
+  "selected": 5,
+  "recorded_assertions": 5,
+  "assertion_qualification": "The five Python HTTP-contract checks saw no HTTP errors because no requests occurred. They are not installer assertions or product acceptance.",
+  "outer_result_sha256": "63bf44a621b4cff2d656850d2694a50be83c9306be4f35ab8467471d0810ad96",
+  "inner_result_sha256": "bcae248eb6043cf57ba46b6b91a9fba04b48f72bbc3aae81242f6cc82a056b47",
+  "closure_sha256": "d9d150c4143c314c4f1039f4a48ef7f3dbb83187fa36dde8846d7cbe3a675446",
+  "provider_job": "job_87a387445395",
+  "provider_finished": "2026-12-14T18:17:25.646161Z",
+  "physical_return_observations": [
+    "2026-12-14T18:18:50.428717Z",
+    "2026-12-14T18:18:50.528878Z"
+  ],
+  "future_ram_bytes": 0,
+  "future_new_bytes": 0,
+  "peak_rss_bytes": 387645440,
+  "max_new_bytes": 72519680,
+  "crashes": [
+    {
+      "original_filename": "CancellationControls-2026-12-14-191726.000.ips",
+      "raw_sha256": "a2ad7d5087374f1dfe2b6a625ecb2f1472a41063562cfd3f00a061e71ed652b9",
+      "raw_bytes": 15749,
+      "pid": 87911,
+      "parent_pid": 87623,
+      "captured_at": "2026-12-14 19:17:21.4798 +0100",
+      "signal": "SIGTRAP",
+      "signature": [
+        "API Misuse"
+      ],
+      "faulting_queue": "com.apple.NSURLSession-work",
+      "frames": [
+        "_xpc_api_misuse",
+        "xpc_connection_set_target_uid",
+        "-[SOServiceConnection _connectToService]",
+        "-[SOServiceConnection initWithQueue:]",
+        "-[SOClient init]",
+        "-[SOConfigurationClient init]",
+        "__38+[SOConfigurationClient defaultClient]_block_invoke",
+        "_dispatch_client_callout",
+        "_dispatch_once_callout",
+        "+[SOConfigurationClient defaultClient]",
+        "+[SOAuthorizationCore _canPerformAuthorizationWithURL:responseCode:callerBundleIdentifier:useInternalExtensions:]",
+        "AppSSO::shouldManageURL(__CFString const*, __CFURL const*, long, __CFData const*)",
+        "AppSSOProtocol::_canHandleTask(NSURLSessionTask const*, void const*)",
+        "+[_NSCFURLProtocol canInitWithTask:]",
+        "-[__NSURLSessionLocal _protocolClassForTask:skipAppSSO:]",
+        "-[__NSURLSessionLocal _createCanonicalRequestForTask:]",
+        "-[__NSURLSessionLocal _onqueue_canonicalizeTaskAndCreateConnection:]",
+        "-[__NSCFLocalSessionTask _onqueue_completeInitialization]",
+        "__26-[NSURLSessionTask resume]_block_invoke",
+        "_dispatch_call_block_and_release",
+        "_dispatch_client_callout",
+        "_dispatch_lane_serial_drain"
+      ]
+    },
+    {
+      "original_filename": "CancellationControls-2026-12-14-191726.0002.ips",
+      "raw_sha256": "a5dd87099248939080782f6dc57b1d252e6e64539137d1c17627b717731fb9b7",
+      "raw_bytes": 15747,
+      "pid": 87919,
+      "parent_pid": 87623,
+      "captured_at": "2026-12-14 19:17:22.0722 +0100",
+      "signal": "SIGTRAP",
+      "signature": [
+        "API Misuse"
+      ],
+      "faulting_queue": "com.apple.NSURLSession-work",
+      "frames": [
+        "_xpc_api_misuse",
+        "xpc_connection_set_target_uid",
+        "-[SOServiceConnection _connectToService]",
+        "-[SOServiceConnection initWithQueue:]",
+        "-[SOClient init]",
+        "-[SOConfigurationClient init]",
+        "__38+[SOConfigurationClient defaultClient]_block_invoke",
+        "_dispatch_client_callout",
+        "_dispatch_once_callout",
+        "+[SOConfigurationClient defaultClient]",
+        "+[SOAuthorizationCore _canPerformAuthorizationWithURL:responseCode:callerBundleIdentifier:useInternalExtensions:]",
+        "AppSSO::shouldManageURL(__CFString const*, __CFURL const*, long, __CFData const*)",
+        "AppSSOProtocol::_canHandleTask(NSURLSessionTask const*, void const*)",
+        "+[_NSCFURLProtocol canInitWithTask:]",
+        "-[__NSURLSessionLocal _protocolClassForTask:skipAppSSO:]",
+        "-[__NSURLSessionLocal _createCanonicalRequestForTask:]",
+        "-[__NSURLSessionLocal _onqueue_canonicalizeTaskAndCreateConnection:]",
+        "-[__NSCFLocalSessionTask _onqueue_completeInitialization]",
+        "__26-[NSURLSessionTask resume]_block_invoke",
+        "_dispatch_call_block_and_release",
+        "_dispatch_client_callout",
+        "_dispatch_lane_serial_drain"
+      ]
+    },
+    {
+      "original_filename": "CancellationControls-2026-12-14-191726.0003.ips",
+      "raw_sha256": "449aae66b1f374c618eb96139b01acbd05a70bf98532b2156a39b08c5dfb029e",
+      "raw_bytes": 15747,
+      "pid": 87942,
+      "parent_pid": 87623,
+      "captured_at": "2026-12-14 19:17:23.0790 +0100",
+      "signal": "SIGTRAP",
+      "signature": [
+        "API Misuse"
+      ],
+      "faulting_queue": "com.apple.NSURLSession-work",
+      "frames": [
+        "_xpc_api_misuse",
+        "xpc_connection_set_target_uid",
+        "-[SOServiceConnection _connectToService]",
+        "-[SOServiceConnection initWithQueue:]",
+        "-[SOClient init]",
+        "-[SOConfigurationClient init]",
+        "__38+[SOConfigurationClient defaultClient]_block_invoke",
+        "_dispatch_client_callout",
+        "_dispatch_once_callout",
+        "+[SOConfigurationClient defaultClient]",
+        "+[SOAuthorizationCore _canPerformAuthorizationWithURL:responseCode:callerBundleIdentifier:useInternalExtensions:]",
+        "AppSSO::shouldManageURL(__CFString const*, __CFURL const*, long, __CFData const*)",
+        "AppSSOProtocol::_canHandleTask(NSURLSessionTask const*, void const*)",
+        "+[_NSCFURLProtocol canInitWithTask:]",
+        "-[__NSURLSessionLocal _protocolClassForTask:skipAppSSO:]",
+        "-[__NSURLSessionLocal _createCanonicalRequestForTask:]",
+        "-[__NSURLSessionLocal _onqueue_canonicalizeTaskAndCreateConnection:]",
+        "-[__NSCFLocalSessionTask _onqueue_completeInitialization]",
+        "__26-[NSURLSessionTask resume]_block_invoke",
+        "_dispatch_call_block_and_release",
+        "_dispatch_client_callout",
+        "_dispatch_lane_serial_drain"
+      ]
+    },
+    {
+      "original_filename": "CancellationControls-2026-12-14-191726.0004.ips",
+      "raw_sha256": "2bc39e4219a906a323bf6818c3f8e8e692c470e4b960867541d7c5200f68b2d2",
+      "raw_bytes": 15749,
+      "pid": 87951,
+      "parent_pid": 87623,
+      "captured_at": "2026-12-14 19:17:23.6665 +0100",
+      "signal": "SIGTRAP",
+      "signature": [
+        "API Misuse"
+      ],
+      "faulting_queue": "com.apple.NSURLSession-work",
+      "frames": [
+        "_xpc_api_misuse",
+        "xpc_connection_set_target_uid",
+        "-[SOServiceConnection _connectToService]",
+        "-[SOServiceConnection initWithQueue:]",
+        "-[SOClient init]",
+        "-[SOConfigurationClient init]",
+        "__38+[SOConfigurationClient defaultClient]_block_invoke",
+        "_dispatch_client_callout",
+        "_dispatch_once_callout",
+        "+[SOConfigurationClient defaultClient]",
+        "+[SOAuthorizationCore _canPerformAuthorizationWithURL:responseCode:callerBundleIdentifier:useInternalExtensions:]",
+        "AppSSO::shouldManageURL(__CFString const*, __CFURL const*, long, __CFData const*)",
+        "AppSSOProtocol::_canHandleTask(NSURLSessionTask const*, void const*)",
+        "+[_NSCFURLProtocol canInitWithTask:]",
+        "-[__NSURLSessionLocal _protocolClassForTask:skipAppSSO:]",
+        "-[__NSURLSessionLocal _createCanonicalRequestForTask:]",
+        "-[__NSURLSessionLocal _onqueue_canonicalizeTaskAndCreateConnection:]",
+        "-[__NSCFLocalSessionTask _onqueue_completeInitialization]",
+        "__26-[NSURLSessionTask resume]_block_invoke",
+        "_dispatch_call_block_and_release",
+        "_dispatch_client_callout",
+        "_dispatch_lane_serial_drain"
+      ]
+    },
+    {
+      "original_filename": "CancellationControls-2026-12-14-191726.ips",
+      "raw_sha256": "528e28429f7a1defa2b05df1fbfe08e9684baa8e36810af88c8394a38edc5a4f",
+      "raw_bytes": 15750,
+      "pid": 87933,
+      "parent_pid": 87623,
+      "captured_at": "2026-12-14 19:17:22.5716 +0100",
+      "signal": "SIGTRAP",
+      "signature": [
+        "API Misuse"
+      ],
+      "faulting_queue": "com.apple.NSURLSession-work",
+      "frames": [
+        "_xpc_api_misuse",
+        "xpc_connection_set_target_uid",
+        "-[SOServiceConnection _connectToService]",
+        "-[SOServiceConnection initWithQueue:]",
+        "-[SOClient init]",
+        "-[SOConfigurationClient init]",
+        "__38+[SOConfigurationClient defaultClient]_block_invoke",
+        "_dispatch_client_callout",
+        "_dispatch_once_callout",
+        "+[SOConfigurationClient defaultClient]",
+        "+[SOAuthorizationCore _canPerformAuthorizationWithURL:responseCode:callerBundleIdentifier:useInternalExtensions:]",
+        "AppSSO::shouldManageURL(__CFString const*, __CFURL const*, long, __CFData const*)",
+        "AppSSOProtocol::_canHandleTask(NSURLSessionTask const*, void const*)",
+        "+[_NSCFURLProtocol canInitWithTask:]",
+        "-[__NSURLSessionLocal _protocolClassForTask:skipAppSSO:]",
+        "-[__NSURLSessionLocal _createCanonicalRequestForTask:]",
+        "-[__NSURLSessionLocal _onqueue_canonicalizeTaskAndCreateConnection:]",
+        "-[__NSCFLocalSessionTask _onqueue_completeInitialization]",
+        "__26-[NSURLSessionTask resume]_block_invoke",
+        "_dispatch_call_block_and_release",
+        "_dispatch_client_callout",
+        "_dispatch_lane_serial_drain"
+      ]
+    }
+  ],
+  "unified_log": [
+    {
+      "time": "2026-12-14 19:17:21.425677+0100",
+      "pid": 87911,
+      "message": "XPC (com.apple.AppSSO.service-xpc) target UID: 503"
+    },
+    {
+      "time": "2026-12-14 19:17:22.018042+0100",
+      "pid": 87919,
+      "message": "XPC (com.apple.AppSSO.service-xpc) target UID: 503"
+    },
+    {
+      "time": "2026-12-14 19:17:22.507141+0100",
+      "pid": 87933,
+      "message": "XPC (com.apple.AppSSO.service-xpc) target UID: 503"
+    },
+    {
+      "time": "2026-12-14 19:17:23.009910+0100",
+      "pid": 87942,
+      "message": "XPC (com.apple.AppSSO.service-xpc) target UID: 503"
+    },
+    {
+      "time": "2026-12-14 19:17:23.568044+0100",
+      "pid": 87951,
+      "message": "XPC (com.apple.AppSSO.service-xpc) target UID: 503"
+    }
+  ],
+  "launch_context": {
+    "sentinel": {
+      "euid": 501,
+      "console_uid": 503,
+      "manager_uid": 0,
+      "manager_name": "System"
+    },
+    "original_verified_ssh": {
+      "euid": 501,
+      "console_uid": 503,
+      "manager_uid": 501,
+      "manager_name": "Background"
+    }
+  },
+  "inference": "The crash occurs in Apple's AppSSO XPC setup before HTTP. Different original launch contexts are observed; causal explanation and SSH success remain unverified until the original native run. No product change, security override, SSO bypass or permission modification.",
+  "next": "Identical original five selectors via existing verified m1 SSH transport; fresh admission after peer physical return."
+}
