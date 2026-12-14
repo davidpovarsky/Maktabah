@@ -1,0 +1,559 @@
+{
+  "contract_ack": "1221450477915217",
+  "contract_proposal": "1221443177865409",
+  "reference": "Independent Python hashlib/json byte framing of the approved contract; does not execute Swift product code",
+  "cases": [
+    {
+      "name": "base",
+      "input": {
+        "repository": "davidpovarsky/otzaria-data",
+        "profileID": "production",
+        "profileVersion": "1",
+        "releaseID": "16777217",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bookID": "42",
+        "workKey": "otzaria:42",
+        "canonicalTitle": "ספר א",
+        "sourceName": "מאגר",
+        "lineID": "9001",
+        "ordinalHint": "0",
+        "unitMode": "paragraph",
+        "renderMode": "source",
+        "version": null,
+        "text": "שלום\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:42",
+        "editionID": "otz-edition-v1:971622eb50fa203bff0928924bd9822d2dd11a46e4696226fe438af9aef832d1",
+        "sourceVersion": "otz-render-v1:f9bcb2432f8f33b41d6bc8bd8177eb611b1390b870cdf0fd0002f0704d6451be",
+        "contentHash": "9acc17eee256787fb0643c0170d5a5b153a01d35d6bd094910b383dbd3dce9cf",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI0MiIsImxpbmVJRCI6IjkwMDEiLCJvcmRpbmFsSGludCI6IjAiLCJyZW5kZXJNb2RlIjoic291cmNlIiwidW5pdE1vZGUiOiJwYXJhZ3JhcGgiLCJ2IjoxfQ"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"42\",\"lineID\":\"9001\",\"ordinalHint\":\"0\",\"renderMode\":\"source\",\"unitMode\":\"paragraph\",\"v\":1}"
+    },
+    {
+      "name": "unicode_composed",
+      "input": {
+        "repository": "davidpovarsky/otzaria-data",
+        "profileID": "production",
+        "profileVersion": "1",
+        "releaseID": "16777217",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bookID": "42",
+        "workKey": "otzaria:42",
+        "canonicalTitle": "Café",
+        "sourceName": "מאגר",
+        "lineID": "9001",
+        "ordinalHint": "0",
+        "unitMode": "paragraph",
+        "renderMode": "source",
+        "version": null,
+        "text": "שלום\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:42",
+        "editionID": "otz-edition-v1:641cb2fb4da2bab4f813fd905431884e196d0a53edb4cb623d7d14b4b484e940",
+        "sourceVersion": "otz-render-v1:f9bcb2432f8f33b41d6bc8bd8177eb611b1390b870cdf0fd0002f0704d6451be",
+        "contentHash": "9acc17eee256787fb0643c0170d5a5b153a01d35d6bd094910b383dbd3dce9cf",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI0MiIsImxpbmVJRCI6IjkwMDEiLCJvcmRpbmFsSGludCI6IjAiLCJyZW5kZXJNb2RlIjoic291cmNlIiwidW5pdE1vZGUiOiJwYXJhZ3JhcGgiLCJ2IjoxfQ"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"42\",\"lineID\":\"9001\",\"ordinalHint\":\"0\",\"renderMode\":\"source\",\"unitMode\":\"paragraph\",\"v\":1}"
+    },
+    {
+      "name": "unicode_decomposed",
+      "input": {
+        "repository": "davidpovarsky/otzaria-data",
+        "profileID": "production",
+        "profileVersion": "1",
+        "releaseID": "16777217",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bookID": "42",
+        "workKey": "otzaria:42",
+        "canonicalTitle": "Café",
+        "sourceName": "מאגר",
+        "lineID": "9001",
+        "ordinalHint": "0",
+        "unitMode": "paragraph",
+        "renderMode": "source",
+        "version": null,
+        "text": "שלום\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:42",
+        "editionID": "otz-edition-v1:f5afcf67ad93c1b4b2cf2918accc36227e6b2a943252c0b41fcce0c9a4fcce9b",
+        "sourceVersion": "otz-render-v1:f9bcb2432f8f33b41d6bc8bd8177eb611b1390b870cdf0fd0002f0704d6451be",
+        "contentHash": "9acc17eee256787fb0643c0170d5a5b153a01d35d6bd094910b383dbd3dce9cf",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI0MiIsImxpbmVJRCI6IjkwMDEiLCJvcmRpbmFsSGludCI6IjAiLCJyZW5kZXJNb2RlIjoic291cmNlIiwidW5pdE1vZGUiOiJwYXJhZ3JhcGgiLCJ2IjoxfQ"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"42\",\"lineID\":\"9001\",\"ordinalHint\":\"0\",\"renderMode\":\"source\",\"unitMode\":\"paragraph\",\"v\":1}"
+    },
+    {
+      "name": "delimiters_a",
+      "input": {
+        "repository": "ab",
+        "profileID": "c",
+        "profileVersion": "1",
+        "releaseID": "16777217",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bookID": "42",
+        "workKey": "otzaria:42",
+        "canonicalTitle": "ספר א",
+        "sourceName": "מאגר",
+        "lineID": "9001",
+        "ordinalHint": "0",
+        "unitMode": "paragraph",
+        "renderMode": "source",
+        "version": null,
+        "text": "שלום\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:42",
+        "editionID": "otz-edition-v1:01ee24ef5c0e702e1ceb7df0fb3a3958a82a0ce78cbb9700bca67067f9de8662",
+        "sourceVersion": "otz-render-v1:f9bcb2432f8f33b41d6bc8bd8177eb611b1390b870cdf0fd0002f0704d6451be",
+        "contentHash": "9acc17eee256787fb0643c0170d5a5b153a01d35d6bd094910b383dbd3dce9cf",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI0MiIsImxpbmVJRCI6IjkwMDEiLCJvcmRpbmFsSGludCI6IjAiLCJyZW5kZXJNb2RlIjoic291cmNlIiwidW5pdE1vZGUiOiJwYXJhZ3JhcGgiLCJ2IjoxfQ"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"42\",\"lineID\":\"9001\",\"ordinalHint\":\"0\",\"renderMode\":\"source\",\"unitMode\":\"paragraph\",\"v\":1}"
+    },
+    {
+      "name": "delimiters_b",
+      "input": {
+        "repository": "a",
+        "profileID": "bc",
+        "profileVersion": "1",
+        "releaseID": "16777217",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bookID": "42",
+        "workKey": "otzaria:42",
+        "canonicalTitle": "ספר א",
+        "sourceName": "מאגר",
+        "lineID": "9001",
+        "ordinalHint": "0",
+        "unitMode": "paragraph",
+        "renderMode": "source",
+        "version": null,
+        "text": "שלום\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:42",
+        "editionID": "otz-edition-v1:a39d85e337144e7c8563097b015992124bb4e1245be1083538a234036877828f",
+        "sourceVersion": "otz-render-v1:f9bcb2432f8f33b41d6bc8bd8177eb611b1390b870cdf0fd0002f0704d6451be",
+        "contentHash": "9acc17eee256787fb0643c0170d5a5b153a01d35d6bd094910b383dbd3dce9cf",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI0MiIsImxpbmVJRCI6IjkwMDEiLCJvcmRpbmFsSGludCI6IjAiLCJyZW5kZXJNb2RlIjoic291cmNlIiwidW5pdE1vZGUiOiJwYXJhZ3JhcGgiLCJ2IjoxfQ"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"42\",\"lineID\":\"9001\",\"ordinalHint\":\"0\",\"renderMode\":\"source\",\"unitMode\":\"paragraph\",\"v\":1}"
+    },
+    {
+      "name": "exact_empty_version",
+      "input": {
+        "repository": "davidpovarsky/otzaria-data",
+        "profileID": "production",
+        "profileVersion": "1",
+        "releaseID": "16777217",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bookID": "42",
+        "workKey": "otzaria:42",
+        "canonicalTitle": "ספר א",
+        "sourceName": "מאגר",
+        "lineID": "9001",
+        "ordinalHint": "0",
+        "unitMode": "paragraph",
+        "renderMode": "source",
+        "version": {
+          "title": "",
+          "language": ""
+        },
+        "text": "שלום\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:42",
+        "editionID": "otz-edition-v1:ed6ce850eb39aa4d3e2b254e2b3d6cf0690d1b876c9cf231537a73c8c02b3cd6",
+        "sourceVersion": "otz-render-v1:0f4e3da4ea3c2b53ddd6dcbd983b92eee71a5399cdc8b9a842dcc404ac1f7b44",
+        "contentHash": "9acc17eee256787fb0643c0170d5a5b153a01d35d6bd094910b383dbd3dce9cf",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI0MiIsImxpbmVJRCI6IjkwMDEiLCJvcmRpbmFsSGludCI6IjAiLCJyZW5kZXJNb2RlIjoic291cmNlIiwidW5pdE1vZGUiOiJwYXJhZ3JhcGgiLCJ2IjoxfQ"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"42\",\"lineID\":\"9001\",\"ordinalHint\":\"0\",\"renderMode\":\"source\",\"unitMode\":\"paragraph\",\"v\":1}"
+    },
+    {
+      "name": "exact_hebrew",
+      "input": {
+        "repository": "davidpovarsky/otzaria-data",
+        "profileID": "production",
+        "profileVersion": "1",
+        "releaseID": "16777217",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bookID": "42",
+        "workKey": "otzaria:42",
+        "canonicalTitle": "ספר א",
+        "sourceName": "מאגר",
+        "lineID": "9001",
+        "ordinalHint": "0",
+        "unitMode": "paragraph",
+        "renderMode": "source",
+        "version": {
+          "title": "נוסח/א:ב",
+          "language": "he"
+        },
+        "text": "שלום\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:42",
+        "editionID": "otz-edition-v1:f37117e2b513e7dbe382026495b84da8d034bae9886ee65c587f60c84aba48dc",
+        "sourceVersion": "otz-render-v1:6f5d91ecfbb9543c83c52cc31787a60ac51a0d6737cdbbeaa9adbff90b6ddb1f",
+        "contentHash": "9acc17eee256787fb0643c0170d5a5b153a01d35d6bd094910b383dbd3dce9cf",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI0MiIsImxpbmVJRCI6IjkwMDEiLCJvcmRpbmFsSGludCI6IjAiLCJyZW5kZXJNb2RlIjoic291cmNlIiwidW5pdE1vZGUiOiJwYXJhZ3JhcGgiLCJ2IjoxfQ"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"42\",\"lineID\":\"9001\",\"ordinalHint\":\"0\",\"renderMode\":\"source\",\"unitMode\":\"paragraph\",\"v\":1}"
+    },
+    {
+      "name": "other_render",
+      "input": {
+        "repository": "davidpovarsky/otzaria-data",
+        "profileID": "production",
+        "profileVersion": "1",
+        "releaseID": "16777217",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bookID": "42",
+        "workKey": "otzaria:42",
+        "canonicalTitle": "ספר א",
+        "sourceName": "מאגר",
+        "lineID": "9001",
+        "ordinalHint": "0",
+        "unitMode": "paragraph",
+        "renderMode": "both",
+        "version": null,
+        "text": "שלום\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:42",
+        "editionID": "otz-edition-v1:971622eb50fa203bff0928924bd9822d2dd11a46e4696226fe438af9aef832d1",
+        "sourceVersion": "otz-render-v1:92cd1777b0555c813feeda456d070aeb485e76fedea7f89b5f9a83ae560e039c",
+        "contentHash": "9acc17eee256787fb0643c0170d5a5b153a01d35d6bd094910b383dbd3dce9cf",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI0MiIsImxpbmVJRCI6IjkwMDEiLCJvcmRpbmFsSGludCI6IjAiLCJyZW5kZXJNb2RlIjoiYm90aCIsInVuaXRNb2RlIjoicGFyYWdyYXBoIiwidiI6MX0"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"42\",\"lineID\":\"9001\",\"ordinalHint\":\"0\",\"renderMode\":\"both\",\"unitMode\":\"paragraph\",\"v\":1}"
+    },
+    {
+      "name": "other_unit",
+      "input": {
+        "repository": "davidpovarsky/otzaria-data",
+        "profileID": "production",
+        "profileVersion": "1",
+        "releaseID": "16777217",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bookID": "42",
+        "workKey": "otzaria:42",
+        "canonicalTitle": "ספר א",
+        "sourceName": "מאגר",
+        "lineID": "9001",
+        "ordinalHint": "0",
+        "unitMode": "chapter",
+        "renderMode": "source",
+        "version": null,
+        "text": "שלום\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:42",
+        "editionID": "otz-edition-v1:971622eb50fa203bff0928924bd9822d2dd11a46e4696226fe438af9aef832d1",
+        "sourceVersion": "otz-render-v1:cf5e49bb2db396485b1c828f7433abf0eabb78d2aef45266c3336e00b695f956",
+        "contentHash": "9acc17eee256787fb0643c0170d5a5b153a01d35d6bd094910b383dbd3dce9cf",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI0MiIsImxpbmVJRCI6IjkwMDEiLCJvcmRpbmFsSGludCI6IjAiLCJyZW5kZXJNb2RlIjoic291cmNlIiwidW5pdE1vZGUiOiJjaGFwdGVyIiwidiI6MX0"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"42\",\"lineID\":\"9001\",\"ordinalHint\":\"0\",\"renderMode\":\"source\",\"unitMode\":\"chapter\",\"v\":1}"
+    },
+    {
+      "name": "different_line",
+      "input": {
+        "repository": "davidpovarsky/otzaria-data",
+        "profileID": "production",
+        "profileVersion": "1",
+        "releaseID": "16777217",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bookID": "42",
+        "workKey": "otzaria:42",
+        "canonicalTitle": "ספר א",
+        "sourceName": "מאגר",
+        "lineID": "9002",
+        "ordinalHint": "9",
+        "unitMode": "paragraph",
+        "renderMode": "source",
+        "version": null,
+        "text": "שלום\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:42",
+        "editionID": "otz-edition-v1:971622eb50fa203bff0928924bd9822d2dd11a46e4696226fe438af9aef832d1",
+        "sourceVersion": "otz-render-v1:f9bcb2432f8f33b41d6bc8bd8177eb611b1390b870cdf0fd0002f0704d6451be",
+        "contentHash": "9acc17eee256787fb0643c0170d5a5b153a01d35d6bd094910b383dbd3dce9cf",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI0MiIsImxpbmVJRCI6IjkwMDIiLCJvcmRpbmFsSGludCI6IjkiLCJyZW5kZXJNb2RlIjoic291cmNlIiwidW5pdE1vZGUiOiJwYXJhZ3JhcGgiLCJ2IjoxfQ"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"42\",\"lineID\":\"9002\",\"ordinalHint\":\"9\",\"renderMode\":\"source\",\"unitMode\":\"paragraph\",\"v\":1}"
+    },
+    {
+      "name": "large_ids",
+      "input": {
+        "repository": "davidpovarsky/otzaria-data",
+        "profileID": "production",
+        "profileVersion": "1",
+        "releaseID": "9223372036854775807",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bookID": "9223372036854775807",
+        "workKey": "otzaria:42",
+        "canonicalTitle": "ספר א",
+        "sourceName": "מאגר",
+        "lineID": "9223372036854775806",
+        "ordinalHint": "9223372036854775805",
+        "unitMode": "paragraph",
+        "renderMode": "source",
+        "version": null,
+        "text": "שלום\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:9223372036854775807",
+        "editionID": "otz-edition-v1:577619bfec4701ddf064408404a8af4bf85e34777a1543539809afbe44df674c",
+        "sourceVersion": "otz-render-v1:f9bcb2432f8f33b41d6bc8bd8177eb611b1390b870cdf0fd0002f0704d6451be",
+        "contentHash": "9acc17eee256787fb0643c0170d5a5b153a01d35d6bd094910b383dbd3dce9cf",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI5MjIzMzcyMDM2ODU0Nzc1ODA3IiwibGluZUlEIjoiOTIyMzM3MjAzNjg1NDc3NTgwNiIsIm9yZGluYWxIaW50IjoiOTIyMzM3MjAzNjg1NDc3NTgwNSIsInJlbmRlck1vZGUiOiJzb3VyY2UiLCJ1bml0TW9kZSI6InBhcmFncmFwaCIsInYiOjF9"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"9223372036854775807\",\"lineID\":\"9223372036854775806\",\"ordinalHint\":\"9223372036854775805\",\"renderMode\":\"source\",\"unitMode\":\"paragraph\",\"v\":1}"
+    },
+    {
+      "name": "different_text",
+      "input": {
+        "repository": "davidpovarsky/otzaria-data",
+        "profileID": "production",
+        "profileVersion": "1",
+        "releaseID": "16777217",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bookID": "42",
+        "workKey": "otzaria:42",
+        "canonicalTitle": "ספר א",
+        "sourceName": "מאגר",
+        "lineID": "9001",
+        "ordinalHint": "0",
+        "unitMode": "paragraph",
+        "renderMode": "source",
+        "version": null,
+        "text": "שלום\r\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:42",
+        "editionID": "otz-edition-v1:971622eb50fa203bff0928924bd9822d2dd11a46e4696226fe438af9aef832d1",
+        "sourceVersion": "otz-render-v1:f9bcb2432f8f33b41d6bc8bd8177eb611b1390b870cdf0fd0002f0704d6451be",
+        "contentHash": "5a5be9bf7d14dcdbd9c4f1d27f31f2b92410df659b30a49d64a6e6151c145c3f",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI0MiIsImxpbmVJRCI6IjkwMDEiLCJvcmRpbmFsSGludCI6IjAiLCJyZW5kZXJNb2RlIjoic291cmNlIiwidW5pdE1vZGUiOiJwYXJhZ3JhcGgiLCJ2IjoxfQ"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"42\",\"lineID\":\"9001\",\"ordinalHint\":\"0\",\"renderMode\":\"source\",\"unitMode\":\"paragraph\",\"v\":1}"
+    },
+    {
+      "name": "spaces_exact",
+      "input": {
+        "repository": "davidpovarsky/otzaria-data",
+        "profileID": "production",
+        "profileVersion": "1",
+        "releaseID": "16777217",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bookID": "42",
+        "workKey": "otzaria:42",
+        "canonicalTitle": " ספר א ",
+        "sourceName": "מאגר",
+        "lineID": "9001",
+        "ordinalHint": "0",
+        "unitMode": "paragraph",
+        "renderMode": "source",
+        "version": null,
+        "text": "שלום\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:42",
+        "editionID": "otz-edition-v1:433fe11acacd566f1a045287f4ad697ac8629bb3c90399a99c218cf34f1e9a64",
+        "sourceVersion": "otz-render-v1:f9bcb2432f8f33b41d6bc8bd8177eb611b1390b870cdf0fd0002f0704d6451be",
+        "contentHash": "9acc17eee256787fb0643c0170d5a5b153a01d35d6bd094910b383dbd3dce9cf",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI0MiIsImxpbmVJRCI6IjkwMDEiLCJvcmRpbmFsSGludCI6IjAiLCJyZW5kZXJNb2RlIjoic291cmNlIiwidW5pdE1vZGUiOiJwYXJhZ3JhcGgiLCJ2IjoxfQ"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"42\",\"lineID\":\"9001\",\"ordinalHint\":\"0\",\"renderMode\":\"source\",\"unitMode\":\"paragraph\",\"v\":1}"
+    },
+    {
+      "name": "case_exact",
+      "input": {
+        "repository": "Davidpovarsky/otzaria-data",
+        "profileID": "production",
+        "profileVersion": "1",
+        "releaseID": "16777217",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bookID": "42",
+        "workKey": "otzaria:42",
+        "canonicalTitle": "ספר א",
+        "sourceName": "מאגר",
+        "lineID": "9001",
+        "ordinalHint": "0",
+        "unitMode": "paragraph",
+        "renderMode": "source",
+        "version": null,
+        "text": "שלום\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:42",
+        "editionID": "otz-edition-v1:c66af57b261d50f49a063a390d7f4db731f0f0047bef4dc76c000287f0c3c509",
+        "sourceVersion": "otz-render-v1:f9bcb2432f8f33b41d6bc8bd8177eb611b1390b870cdf0fd0002f0704d6451be",
+        "contentHash": "9acc17eee256787fb0643c0170d5a5b153a01d35d6bd094910b383dbd3dce9cf",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI0MiIsImxpbmVJRCI6IjkwMDEiLCJvcmRpbmFsSGludCI6IjAiLCJyZW5kZXJNb2RlIjoic291cmNlIiwidW5pdE1vZGUiOiJwYXJhZ3JhcGgiLCJ2IjoxfQ"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"42\",\"lineID\":\"9001\",\"ordinalHint\":\"0\",\"renderMode\":\"source\",\"unitMode\":\"paragraph\",\"v\":1}"
+    },
+    {
+      "name": "archive_exact",
+      "input": {
+        "repository": "davidpovarsky/otzaria-data",
+        "profileID": "production",
+        "profileVersion": "1",
+        "releaseID": "16777217",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "bookID": "42",
+        "workKey": "otzaria:42",
+        "canonicalTitle": "ספר א",
+        "sourceName": "מאגר",
+        "lineID": "9001",
+        "ordinalHint": "0",
+        "unitMode": "paragraph",
+        "renderMode": "source",
+        "version": null,
+        "text": "שלום\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:42",
+        "editionID": "otz-edition-v1:76347f90fd2246fe23d0c65c6c0f290bc77cfafb3d59dfe8ecaaaddfd11cfbc2",
+        "sourceVersion": "otz-render-v1:f9bcb2432f8f33b41d6bc8bd8177eb611b1390b870cdf0fd0002f0704d6451be",
+        "contentHash": "9acc17eee256787fb0643c0170d5a5b153a01d35d6bd094910b383dbd3dce9cf",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI0MiIsImxpbmVJRCI6IjkwMDEiLCJvcmRpbmFsSGludCI6IjAiLCJyZW5kZXJNb2RlIjoic291cmNlIiwidW5pdE1vZGUiOiJwYXJhZ3JhcGgiLCJ2IjoxfQ"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"42\",\"lineID\":\"9001\",\"ordinalHint\":\"0\",\"renderMode\":\"source\",\"unitMode\":\"paragraph\",\"v\":1}"
+    },
+    {
+      "name": "work_key_exact",
+      "input": {
+        "repository": "davidpovarsky/otzaria-data",
+        "profileID": "production",
+        "profileVersion": "1",
+        "releaseID": "16777217",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bookID": "42",
+        "workKey": "otzaria:forty-two",
+        "canonicalTitle": "ספר א",
+        "sourceName": "מאגר",
+        "lineID": "9001",
+        "ordinalHint": "0",
+        "unitMode": "paragraph",
+        "renderMode": "source",
+        "version": null,
+        "text": "שלום\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:42",
+        "editionID": "otz-edition-v1:0ac6d71dabe8a6d3e412c3f47c65683087d543a4f4093f056b5a03af5c49a24f",
+        "sourceVersion": "otz-render-v1:f9bcb2432f8f33b41d6bc8bd8177eb611b1390b870cdf0fd0002f0704d6451be",
+        "contentHash": "9acc17eee256787fb0643c0170d5a5b153a01d35d6bd094910b383dbd3dce9cf",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI0MiIsImxpbmVJRCI6IjkwMDEiLCJvcmRpbmFsSGludCI6IjAiLCJyZW5kZXJNb2RlIjoic291cmNlIiwidW5pdE1vZGUiOiJwYXJhZ3JhcGgiLCJ2IjoxfQ"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"42\",\"lineID\":\"9001\",\"ordinalHint\":\"0\",\"renderMode\":\"source\",\"unitMode\":\"paragraph\",\"v\":1}"
+    },
+    {
+      "name": "version_composed",
+      "input": {
+        "repository": "davidpovarsky/otzaria-data",
+        "profileID": "production",
+        "profileVersion": "1",
+        "releaseID": "16777217",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bookID": "42",
+        "workKey": "otzaria:42",
+        "canonicalTitle": "ספר א",
+        "sourceName": "מאגר",
+        "lineID": "9001",
+        "ordinalHint": "0",
+        "unitMode": "paragraph",
+        "renderMode": "source",
+        "version": {
+          "title": "Café",
+          "language": "he"
+        },
+        "text": "שלום\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:42",
+        "editionID": "otz-edition-v1:b9f788ca11d2bff5bdbba9b1f3942315b06ae8bbc747f037ca768811cff82493",
+        "sourceVersion": "otz-render-v1:8e39fa21aafe42f263a2498fe1e6da0eb3b6c388daaf4fd5bfc09c06cdf1f427",
+        "contentHash": "9acc17eee256787fb0643c0170d5a5b153a01d35d6bd094910b383dbd3dce9cf",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI0MiIsImxpbmVJRCI6IjkwMDEiLCJvcmRpbmFsSGludCI6IjAiLCJyZW5kZXJNb2RlIjoic291cmNlIiwidW5pdE1vZGUiOiJwYXJhZ3JhcGgiLCJ2IjoxfQ"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"42\",\"lineID\":\"9001\",\"ordinalHint\":\"0\",\"renderMode\":\"source\",\"unitMode\":\"paragraph\",\"v\":1}"
+    },
+    {
+      "name": "version_decomposed",
+      "input": {
+        "repository": "davidpovarsky/otzaria-data",
+        "profileID": "production",
+        "profileVersion": "1",
+        "releaseID": "16777217",
+        "releaseTag": "v1.2.3",
+        "archiveSHA256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "bookID": "42",
+        "workKey": "otzaria:42",
+        "canonicalTitle": "ספר א",
+        "sourceName": "מאגר",
+        "lineID": "9001",
+        "ordinalHint": "0",
+        "unitMode": "paragraph",
+        "renderMode": "source",
+        "version": {
+          "title": "Café",
+          "language": "he"
+        },
+        "text": "שלום\nעולם"
+      },
+      "expected": {
+        "contentEngineID": "otzaria.reader.v1",
+        "bookID": "otz-book-v1:42",
+        "editionID": "otz-edition-v1:2f81824ddf8a7d6f84a77ba2b23d947323a71383bc89e6bf79418850bb1a3405",
+        "sourceVersion": "otz-render-v1:c84a304585e6fd174ed111bd2f8f96a3e34aaeff84d2a0d2af2bd2255dff5baa",
+        "contentHash": "9acc17eee256787fb0643c0170d5a5b153a01d35d6bd094910b383dbd3dce9cf",
+        "locationID": "otz-loc-v1:eyJib29rSUQiOiI0MiIsImxpbmVJRCI6IjkwMDEiLCJvcmRpbmFsSGludCI6IjAiLCJyZW5kZXJNb2RlIjoic291cmNlIiwidW5pdE1vZGUiOiJwYXJhZ3JhcGgiLCJ2IjoxfQ"
+      },
+      "canonicalLocationJSON": "{\"bookID\":\"42\",\"lineID\":\"9001\",\"ordinalHint\":\"0\",\"renderMode\":\"source\",\"unitMode\":\"paragraph\",\"v\":1}"
+    }
+  ]
+}
