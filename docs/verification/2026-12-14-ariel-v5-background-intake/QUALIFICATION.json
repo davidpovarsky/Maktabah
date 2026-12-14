@@ -1,0 +1,40 @@
+{
+  "at": "2026-12-14T20:38:03.541759+00:00",
+  "reviewer": "Ariel / agent-6027374d897d47c5aa75e0999c9d0177",
+  "base": "3525abe12df0b8b80dfc6d0d08418b1da7ec6e55",
+  "source_commit": "4815cd8797d2449e639467461d22e169977de0b7",
+  "merge_commit": "2a619b81ce4b8f7e3733477d5f3e6a705615a4eb",
+  "product_file": "Source/ChavrusaText/SystemIntegration/Background/Intents/MaktabahBackgroundEntities.swift",
+  "product_sha256": "6785b2218fe2ee5a97923ca8dab053486fd67776061764853eb06af8dbbf8e94",
+  "unchanged_context_sources": 6,
+  "original_context_sources_verified": 7,
+  "raw_files_verified": 98,
+  "raw_archive_sha256": "fd8e2f42a536d2bce1c5d6d3a8bb56ecf76c93d2698e11fa15fb05a9f400dee8",
+  "raw_archive_bytes": 693724,
+  "behavior_controls": {
+    "baseline_pass": 17,
+    "candidate_pass": 30,
+    "total": 30,
+    "same_case_names_order": true,
+    "noncooperative_reply_cases": 5,
+    "cancelled_late_publications": 0
+  },
+  "component_attempt_overall": "FAILED_MISSING_ACTION_SEARCH_IN_TYPECHECK_FIXTURE",
+  "separate_complete_file_iOS_typecheck": "PASS",
+  "runtime_replayed_for_continuation": false,
+  "component_result_sha256": "8eb0c968fb4c821cac73c363097605aba6d01c4be35c27555c38afeee4eaca9c",
+  "typecheck_result_sha256": "fd29f324fa0147626861574f44f3e178cd7fa0a1521b05c4eb151fd4bb98cbbf",
+  "independent_closure_sha256": "4cac42d98b83066f8808fa92e0cf8fc79d2439b6f761d88b10dbb786777ae04e",
+  "physical_closure": true,
+  "future_RAM": 0,
+  "future_NEW": 0,
+  "raw_diff_context_whitespace": "Original EOF blank lines and raw diff context whitespace retained exactly; Source and new intake metadata whitespace checks pass.",
+  "scope": "Original six query bodies and domain/identity boundary; complete-file real AppIntents SDK typecheck. Service/catalog/preferences/UI are declared ports. No linked app, signed extension, real library corpus, Shortcuts/UI or release acceptance.",
+  "reproduction_files_exact_to_source_commit": [
+    "Tests/HQ/background-query-cancellation/launch_background_typecheck.py",
+    "Tests/HQ/background-query-cancellation/prepare_background_query.py",
+    "Tests/HQ/background-query-cancellation/run_background_query.py",
+    "Tests/HQ/background-query-cancellation/run_background_typecheck.py"
+  ],
+  "formatting_attempt": "Unexecuted EOF-only edit was reverted before commit/publication to retain exact launcher runner hashes. Original raw and reproduction bytes unchanged."
+}
