@@ -1,0 +1,3295 @@
+{
+  "admission": {
+    "at": "2026-12-14T17:23:40.107200+00:00",
+    "available_RAM": 4778147840,
+    "footprint": {
+      "allocated": 884736,
+      "charged": 17661952,
+      "receipt_reserve": 16777216
+    },
+    "free_disk": 30285127680,
+    "own_NEW": 17661952,
+    "own_RSS": 15892480,
+    "pressure": 1,
+    "unjoined_processes": []
+  },
+  "architecture": "arm64",
+  "before_receipt_at": "2026-12-14T17:24:13.751605+00:00",
+  "bootstrap": {
+    "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "started_at_unix": 1797269019.955737,
+    "transport_paths": []
+  },
+  "children": [
+    {
+      "birth": "Mon Dec 14 18:23:40 2026",
+      "pgid": 66195,
+      "pid": 66195
+    },
+    {
+      "birth": "Mon Dec 14 18:23:40 2026",
+      "pgid": 66204,
+      "pid": 66204
+    },
+    {
+      "birth": "Mon Dec 14 18:23:40 2026",
+      "pgid": 66212,
+      "pid": 66212
+    },
+    {
+      "birth": "Mon Dec 14 18:23:41 2026",
+      "pgid": 66229,
+      "pid": 66229
+    },
+    {
+      "birth": "Mon Dec 14 18:23:49 2026",
+      "pgid": 66401,
+      "pid": 66401
+    },
+    {
+      "birth": "Mon Dec 14 18:23:59 2026",
+      "pgid": 66564,
+      "pid": 66564
+    },
+    {
+      "birth": "Mon Dec 14 18:24:03 2026",
+      "pgid": 66648,
+      "pid": 66648
+    }
+  ],
+  "cleanup": [
+    {
+      "at": "2026-12-14T17:24:13.244135+00:00",
+      "group_signals": [],
+      "pid_signals": [],
+      "remaining_owned": [],
+      "signal": "SIGTERM"
+    }
+  ],
+  "closure": [
+    {
+      "ambiguous_old_groups": [],
+      "at": "2026-12-14T17:24:13.432937+00:00",
+      "remaining_owned": []
+    },
+    {
+      "ambiguous_old_groups": [],
+      "at": "2026-12-14T17:24:13.747589+00:00",
+      "remaining_owned": []
+    }
+  ],
+  "comparisons": {
+    "baseline": {
+      "binary_sha256": "e502c6857d0782976b2a7d62401be2bd72f21194fe63fe0b0794d196df676580",
+      "exit": 1,
+      "failed": 16,
+      "failures": [
+        "insert_root",
+        "remove_root",
+        "rename_out",
+        "rename_in",
+        "move_between_folders",
+        "move_to_root",
+        "move_from_root",
+        "folder_rename_in",
+        "folder_rename_out",
+        "result_sort_refresh",
+        "full_reload_new_objects",
+        "nested_ancestor_visibility",
+        "matching_parent_children",
+        "folder_id_reuse",
+        "writer_folder_visibility",
+        "pending.applied_query_refresh"
+      ],
+      "passed": 8,
+      "qualifications_passed": 4,
+      "report": {
+        "cases": [
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                1
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                6,
+                1
+              ]
+            },
+            "name": "insert_root",
+            "passed": false
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                1
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": []
+            },
+            "name": "remove_root",
+            "passed": false
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                1
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": []
+            },
+            "name": "rename_out",
+            "passed": false
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": []
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                3
+              ]
+            },
+            "name": "rename_in",
+            "passed": false
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  2
+                ],
+                []
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [],
+                [
+                  2
+                ]
+              ]
+            },
+            "name": "move_between_folders",
+            "passed": false
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  2
+                ],
+                [
+                  1
+                ]
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [],
+                [
+                  2,
+                  1
+                ]
+              ]
+            },
+            "name": "move_to_root",
+            "passed": false
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  1
+                ],
+                []
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [],
+                [
+                  1
+                ]
+              ]
+            },
+            "name": "move_from_root",
+            "passed": false
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10
+                ],
+                []
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10,
+                  20
+                ],
+                [
+                  3
+                ]
+              ]
+            },
+            "name": "folder_rename_in",
+            "passed": false
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10,
+                  20
+                ],
+                [
+                  3
+                ]
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10
+                ],
+                []
+              ]
+            },
+            "name": "folder_rename_out",
+            "passed": false
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                2,
+                5
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                5,
+                2
+              ]
+            },
+            "name": "result_sort_refresh",
+            "passed": false
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10
+                ],
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [],
+                [],
+                []
+              ]
+            },
+            "name": "full_reload_new_objects",
+            "passed": false
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                10
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": []
+            },
+            "name": "nested_ancestor_visibility",
+            "passed": false
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                11,
+                12
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                11
+              ]
+            },
+            "name": "matching_parent_children",
+            "passed": false
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10,
+                  20
+                ],
+                [
+                  3
+                ]
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10
+                ],
+                []
+              ]
+            },
+            "name": "folder_id_reuse",
+            "passed": false
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            },
+            "name": "unrelated_change",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": {
+                "folders": [
+                  10
+                ],
+                "resultRows": 0
+              }
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": {
+                "folders": [
+                  10,
+                  20
+                ],
+                "resultRows": 0
+              }
+            },
+            "name": "writer_folder_visibility",
+            "passed": false
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                1
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                6,
+                1
+              ]
+            },
+            "name": "pending.applied_query_refresh",
+            "passed": false
+          },
+          {
+            "actual": {
+              "other": [
+                3
+              ],
+              "reload": 1,
+              "root": []
+            },
+            "expected": {
+              "other": [
+                3
+              ],
+              "reload": 1,
+              "root": []
+            },
+            "name": "pending.next_query_applies",
+            "passed": true
+          },
+          {
+            "actual": {
+              "other": [
+                3
+              ],
+              "reload": 0
+            },
+            "expected": {
+              "other": [
+                3
+              ],
+              "reload": 0
+            },
+            "name": "debounce.no_early_application",
+            "passed": true
+          },
+          {
+            "actual": {
+              "other": [],
+              "queryUI": true,
+              "reload": 1,
+              "root": [
+                1
+              ]
+            },
+            "expected": {
+              "other": [],
+              "queryUI": true,
+              "reload": 1,
+              "root": [
+                1
+              ]
+            },
+            "name": "debounce.initial_query_applies",
+            "passed": true
+          },
+          {
+            "actual": {
+              "other": [],
+              "reload": 1,
+              "root": [
+                1
+              ]
+            },
+            "expected": {
+              "other": [],
+              "reload": 1,
+              "root": [
+                1
+              ]
+            },
+            "name": "cancel.superseded_query",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10,
+                  20
+                ],
+                [
+                  3
+                ],
+                [
+                  2,
+                  5
+                ]
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10,
+                  20
+                ],
+                [
+                  3
+                ],
+                [
+                  2,
+                  5
+                ]
+              ]
+            },
+            "name": "reset.clears_filter",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10,
+                  20
+                ],
+                [
+                  3
+                ],
+                [
+                  2,
+                  5
+                ]
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10,
+                  20
+                ],
+                [
+                  3
+                ],
+                [
+                  2,
+                  5
+                ]
+              ]
+            },
+            "name": "reset.pending_query_stays_cancelled",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                3,
+                7
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                3,
+                7
+              ]
+            },
+            "name": "reset.tree_change_after_clear",
+            "passed": true
+          }
+        ],
+        "database": "NOT_RUN",
+        "full_application": "NOT_RUN",
+        "nib_loading": "NOT_RUN",
+        "physical": "NOT_RUN",
+        "qualification": [
+          {
+            "name": "main_thread_at_start",
+            "passed": true
+          },
+          {
+            "name": "main_thread_after_async_cases",
+            "passed": true
+          },
+          {
+            "name": "unmounted_without_windows",
+            "passed": true
+          },
+          {
+            "name": "explicit_nib_port_only",
+            "passed": true
+          }
+        ],
+        "scope": "ORIGINAL_MANAGER_SEARCH_HELPERS_AND_MODELS_WITH_APPKIT_OUTLINE_AND_EXPLICIT_MEMORY_RESOURCE_PORTS",
+        "testflight": "NOT_RUN",
+        "visible_UI": "NOT_RUN"
+      }
+    },
+    "candidate": {
+      "binary_sha256": "dbb003e9a175e8cc841826b4d9ae412a5bc9ee295bf030c4e1ccab7a28d84833",
+      "exit": 0,
+      "failed": 0,
+      "failures": [],
+      "passed": 24,
+      "qualifications_passed": 4,
+      "report": {
+        "cases": [
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                6,
+                1
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                6,
+                1
+              ]
+            },
+            "name": "insert_root",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": []
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": []
+            },
+            "name": "remove_root",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": []
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": []
+            },
+            "name": "rename_out",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                3
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                3
+              ]
+            },
+            "name": "rename_in",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [],
+                [
+                  2
+                ]
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [],
+                [
+                  2
+                ]
+              ]
+            },
+            "name": "move_between_folders",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [],
+                [
+                  2,
+                  1
+                ]
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [],
+                [
+                  2,
+                  1
+                ]
+              ]
+            },
+            "name": "move_to_root",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [],
+                [
+                  1
+                ]
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [],
+                [
+                  1
+                ]
+              ]
+            },
+            "name": "move_from_root",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10,
+                  20
+                ],
+                [
+                  3
+                ]
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10,
+                  20
+                ],
+                [
+                  3
+                ]
+              ]
+            },
+            "name": "folder_rename_in",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10
+                ],
+                []
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10
+                ],
+                []
+              ]
+            },
+            "name": "folder_rename_out",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                5,
+                2
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                5,
+                2
+              ]
+            },
+            "name": "result_sort_refresh",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [],
+                [],
+                []
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [],
+                [],
+                []
+              ]
+            },
+            "name": "full_reload_new_objects",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": []
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": []
+            },
+            "name": "nested_ancestor_visibility",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                11
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                11
+              ]
+            },
+            "name": "matching_parent_children",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10
+                ],
+                []
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10
+                ],
+                []
+              ]
+            },
+            "name": "folder_id_reuse",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  1
+                ],
+                [
+                  2
+                ]
+              ]
+            },
+            "name": "unrelated_change",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": {
+                "folders": [
+                  10,
+                  20
+                ],
+                "resultRows": 0
+              }
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": {
+                "folders": [
+                  10,
+                  20
+                ],
+                "resultRows": 0
+              }
+            },
+            "name": "writer_folder_visibility",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                6,
+                1
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                6,
+                1
+              ]
+            },
+            "name": "pending.applied_query_refresh",
+            "passed": true
+          },
+          {
+            "actual": {
+              "other": [
+                3
+              ],
+              "reload": 1,
+              "root": []
+            },
+            "expected": {
+              "other": [
+                3
+              ],
+              "reload": 1,
+              "root": []
+            },
+            "name": "pending.next_query_applies",
+            "passed": true
+          },
+          {
+            "actual": {
+              "other": [
+                3
+              ],
+              "reload": 0
+            },
+            "expected": {
+              "other": [
+                3
+              ],
+              "reload": 0
+            },
+            "name": "debounce.no_early_application",
+            "passed": true
+          },
+          {
+            "actual": {
+              "other": [],
+              "queryUI": true,
+              "reload": 1,
+              "root": [
+                1
+              ]
+            },
+            "expected": {
+              "other": [],
+              "queryUI": true,
+              "reload": 1,
+              "root": [
+                1
+              ]
+            },
+            "name": "debounce.initial_query_applies",
+            "passed": true
+          },
+          {
+            "actual": {
+              "other": [],
+              "reload": 1,
+              "root": [
+                1
+              ]
+            },
+            "expected": {
+              "other": [],
+              "reload": 1,
+              "root": [
+                1
+              ]
+            },
+            "name": "cancel.superseded_query",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10,
+                  20
+                ],
+                [
+                  3
+                ],
+                [
+                  2,
+                  5
+                ]
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10,
+                  20
+                ],
+                [
+                  3
+                ],
+                [
+                  2,
+                  5
+                ]
+              ]
+            },
+            "name": "reset.clears_filter",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10,
+                  20
+                ],
+                [
+                  3
+                ],
+                [
+                  2,
+                  5
+                ]
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                [
+                  10,
+                  20
+                ],
+                [
+                  3
+                ],
+                [
+                  2,
+                  5
+                ]
+              ]
+            },
+            "name": "reset.pending_query_stays_cancelled",
+            "passed": true
+          },
+          {
+            "actual": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                3,
+                7
+              ]
+            },
+            "expected": {
+              "requests": {
+                "expand": 0,
+                "reload": 1,
+                "scroll": 0
+              },
+              "value": [
+                3,
+                7
+              ]
+            },
+            "name": "reset.tree_change_after_clear",
+            "passed": true
+          }
+        ],
+        "database": "NOT_RUN",
+        "full_application": "NOT_RUN",
+        "nib_loading": "NOT_RUN",
+        "physical": "NOT_RUN",
+        "qualification": [
+          {
+            "name": "main_thread_at_start",
+            "passed": true
+          },
+          {
+            "name": "main_thread_after_async_cases",
+            "passed": true
+          },
+          {
+            "name": "unmounted_without_windows",
+            "passed": true
+          },
+          {
+            "name": "explicit_nib_port_only",
+            "passed": true
+          }
+        ],
+        "scope": "ORIGINAL_MANAGER_SEARCH_HELPERS_AND_MODELS_WITH_APPKIT_OUTLINE_AND_EXPLICIT_MEMORY_RESOURCE_PORTS",
+        "testflight": "NOT_RUN",
+        "visible_UI": "NOT_RUN"
+      }
+    }
+  },
+  "database": "NOT_RUN",
+  "duration_before_receipt": 33.79595346399671,
+  "final_errors": [],
+  "full_application": "NOT_RUN",
+  "future_NEW": 0,
+  "future_RAM": 0,
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "join": {
+    "covered_seconds": 300,
+    "foreign_forecasts": [],
+    "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+    "observed_at_unix": 1797269019.95555,
+    "valid_until_unix": 1797269349.95555
+  },
+  "join_sha256": "a0fd5208c1a1169517c0f3c3a6d44aba8d4fbfb3198c4487f94af54ba04caa37",
+  "limits": {
+    "NEW": 268435456,
+    "OS_NEW": 7516192768,
+    "OS_RAM": 2684354560,
+    "PROVIDER_NEW": 4194304,
+    "PROVIDER_RAM": 134217728,
+    "RAM": 671088640,
+    "UNKNOWN_NEW": 8388608,
+    "UNKNOWN_RAM": 536870912,
+    "compile_seconds_each": 90,
+    "old_OTZ_NEW": 6442450944,
+    "receipt_reserve_within_NEW": 16777216,
+    "runtime_seconds_each": 20,
+    "total_seconds": 300,
+    "work_seconds": 270
+  },
+  "manifest_sha256": "6b6501946543eee6891192592b84240711cc71678073dcf233b9e0259aeddaa5",
+  "native_UI": "NOT_RUN",
+  "own_NEW_final": {
+    "allocated": 70205440,
+    "charged": 86982656,
+    "receipt_reserve": 16777216
+  },
+  "owned_observed_identities": {
+    "66195": "Mon Dec 14 18:23:40 2026",
+    "66204": "Mon Dec 14 18:23:40 2026",
+    "66212": "Mon Dec 14 18:23:40 2026",
+    "66229": "Mon Dec 14 18:23:41 2026",
+    "66231": "Mon Dec 14 18:23:41 2026",
+    "66234": "Mon Dec 14 18:23:41 2026",
+    "66299": "Mon Dec 14 18:23:45 2026",
+    "66305": "Mon Dec 14 18:23:46 2026",
+    "66316": "Mon Dec 14 18:23:46 2026",
+    "66323": "Mon Dec 14 18:23:47 2026",
+    "66333": "Mon Dec 14 18:23:47 2026",
+    "66340": "Mon Dec 14 18:23:47 2026",
+    "66350": "Mon Dec 14 18:23:48 2026",
+    "66360": "Mon Dec 14 18:23:48 2026",
+    "66370": "Mon Dec 14 18:23:49 2026",
+    "66371": "Mon Dec 14 18:23:49 2026",
+    "66401": "Mon Dec 14 18:23:49 2026",
+    "66403": "Mon Dec 14 18:23:49 2026",
+    "66564": "Mon Dec 14 18:23:59 2026",
+    "66567": "Mon Dec 14 18:23:59 2026",
+    "66570": "Mon Dec 14 18:23:59 2026",
+    "66575": "Mon Dec 14 18:24:00 2026",
+    "66583": "Mon Dec 14 18:24:00 2026",
+    "66584": "Mon Dec 14 18:24:00 2026",
+    "66590": "Mon Dec 14 18:24:00 2026",
+    "66591": "Mon Dec 14 18:24:00 2026",
+    "66599": "Mon Dec 14 18:24:01 2026",
+    "66605": "Mon Dec 14 18:24:01 2026",
+    "66615": "Mon Dec 14 18:24:01 2026",
+    "66617": "Mon Dec 14 18:24:02 2026",
+    "66623": "Mon Dec 14 18:24:02 2026",
+    "66624": "Mon Dec 14 18:24:02 2026",
+    "66629": "Mon Dec 14 18:24:02 2026",
+    "66630": "Mon Dec 14 18:24:02 2026",
+    "66648": "Mon Dec 14 18:24:03 2026",
+    "66650": "Mon Dec 14 18:24:03 2026"
+  },
+  "owner": "agent-65bbc5d07ae5449bb53d47a1fcb97f7a",
+  "parent_conversation": "conv-7f1757a35c5a4a8eb58c62eff20d30ae",
+  "phases": [
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--find",
+        "swiftc"
+      ],
+      "duration": 0.10201329099999995,
+      "exit": 0,
+      "name": "toolchain",
+      "pid": 66195,
+      "remaining_owned": [],
+      "started_at": "2026-12-14T17:23:40.236175+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "d7169a86b1252865dcd21df69011451b7e64416aac297516eb7b717d58af7c89"
+    },
+    {
+      "argv": [
+        "/usr/bin/xcrun",
+        "--sdk",
+        "macosx",
+        "--show-sdk-path"
+      ],
+      "duration": 0.09041095799999999,
+      "exit": 0,
+      "name": "sdk",
+      "pid": 66204,
+      "remaining_owned": [],
+      "started_at": "2026-12-14T17:23:40.553093+00:00",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stdout_sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+    },
+    {
+      "argv": [
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "--version"
+      ],
+      "duration": 0.574670041,
+      "exit": 0,
+      "name": "swift-version",
+      "pid": 66212,
+      "remaining_owned": [],
+      "started_at": "2026-12-14T17:23:40.833318+00:00",
+      "stderr_sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e",
+      "stdout_sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "argv": [
+        "/usr/bin/time",
+        "-l",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-j",
+        "1",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-module-name",
+        "Maktabah",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-target",
+        "arm64-apple-macos15.0",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/ModuleCache",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/baseline/ResultsViewManager.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/BookmarkTreeChange.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/CellIViewIdentifier.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/Date+Formatting.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/FolderNode.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/ResultNode.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/Results+Search.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/Results+Tree.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/ResultsDelegate.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/SavedResultsItem.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/SearchMode.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/SearchResultWithPath.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/generated/Ports.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/generated/Controls.swift",
+        "-o",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/baseline.app/Contents/MacOS/controls"
+      ],
+      "duration": 8.08569275,
+      "exit": 0,
+      "name": "baseline-compile",
+      "pid": 66229,
+      "remaining_owned": [],
+      "started_at": "2026-12-14T17:23:41.599831+00:00",
+      "stderr_sha256": "0b6af2a83af301f437cfc4b7ddf35fbf2652c10d3987aff00cc3ced965c5b598",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/time",
+        "-l",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/baseline.app/Contents/MacOS/controls"
+      ],
+      "duration": 9.659834166000001,
+      "exit": 1,
+      "name": "baseline-runtime",
+      "pid": 66401,
+      "remaining_owned": [],
+      "started_at": "2026-12-14T17:23:49.907470+00:00",
+      "stderr_sha256": "5aa43fe5e08282dbdf8b2b26a433a252539319b4574f5a9bb60ea9d4686e8d83",
+      "stdout_sha256": "eff6e5836581ce04dcbf558f5b8bed7a38b59c759d12bf66a457615efc09baf1"
+    },
+    {
+      "argv": [
+        "/usr/bin/time",
+        "-l",
+        "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+        "-j",
+        "1",
+        "-parse-as-library",
+        "-swift-version",
+        "6",
+        "-strict-concurrency=complete",
+        "-module-name",
+        "Maktabah",
+        "-sdk",
+        "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+        "-target",
+        "arm64-apple-macos15.0",
+        "-module-cache-path",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/ModuleCache",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/candidate/ResultsViewManager.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/BookmarkTreeChange.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/CellIViewIdentifier.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/Date+Formatting.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/FolderNode.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/ResultNode.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/Results+Search.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/Results+Tree.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/ResultsDelegate.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/SavedResultsItem.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/SearchMode.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/common/SearchResultWithPath.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/generated/Ports.swift",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/inputs/generated/Controls.swift",
+        "-o",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/candidate.app/Contents/MacOS/controls"
+      ],
+      "duration": 3.666845917,
+      "exit": 0,
+      "name": "candidate-compile",
+      "pid": 66564,
+      "remaining_owned": [],
+      "started_at": "2026-12-14T17:23:59.775716+00:00",
+      "stderr_sha256": "ce2bd932c05561e0588bcbef6c73e88da38198f2a7fbaad9358199f00a4b39d5",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "argv": [
+        "/usr/bin/time",
+        "-l",
+        "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt04/candidate.app/Contents/MacOS/controls"
+      ],
+      "duration": 9.521604083,
+      "exit": 0,
+      "name": "candidate-runtime",
+      "pid": 66648,
+      "remaining_owned": [],
+      "started_at": "2026-12-14T17:24:03.632807+00:00",
+      "stderr_sha256": "22aeee19f0cdc4ca41081ad14f6954a30c821d653c77b44025f9071e8e874e6f",
+      "stdout_sha256": "5685d5f237b09a7aa4b094a366c6683594d54ec2e2b55a5eba4523dcde26a6a0"
+    }
+  ],
+  "samples": [
+    {
+      "at": "2026-12-14T17:23:40.107200+00:00",
+      "available_RAM": 4778147840,
+      "footprint": {
+        "allocated": 884736,
+        "charged": 17661952,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30285127680,
+      "own_NEW": 17661952,
+      "own_RSS": 15892480,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:40.224472+00:00",
+      "available_RAM": 4774150144,
+      "footprint": {
+        "allocated": 884736,
+        "charged": 17661952,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30285127680,
+      "own_NEW": 17661952,
+      "own_RSS": 18743296,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:40.541848+00:00",
+      "available_RAM": 4772331520,
+      "footprint": {
+        "allocated": 888832,
+        "charged": 17666048,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30285119488,
+      "own_NEW": 17666048,
+      "own_RSS": 21004288,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:40.823334+00:00",
+      "available_RAM": 4765483008,
+      "footprint": {
+        "allocated": 892928,
+        "charged": 17670144,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30285115392,
+      "own_NEW": 17670144,
+      "own_RSS": 21495808,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:41.030905+00:00",
+      "available_RAM": 4752244736,
+      "footprint": {
+        "allocated": 892928,
+        "charged": 17670144,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30285115392,
+      "own_NEW": 17670144,
+      "own_RSS": 33341440,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:41.397749+00:00",
+      "available_RAM": 4762075136,
+      "footprint": {
+        "allocated": 901120,
+        "charged": 17678336,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30285094912,
+      "own_NEW": 17678336,
+      "own_RSS": 55492608,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:41.589419+00:00",
+      "available_RAM": 4763860992,
+      "footprint": {
+        "allocated": 905216,
+        "charged": 17682432,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30285090816,
+      "own_NEW": 17682432,
+      "own_RSS": 22167552,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:41.790280+00:00",
+      "available_RAM": 4752375808,
+      "footprint": {
+        "allocated": 913408,
+        "charged": 17690624,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30285078528,
+      "own_NEW": 17690624,
+      "own_RSS": 59473920,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:42.157834+00:00",
+      "available_RAM": 4748853248,
+      "footprint": {
+        "allocated": 2850816,
+        "charged": 19628032,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30283124736,
+      "own_NEW": 19628032,
+      "own_RSS": 146325504,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:42.526851+00:00",
+      "available_RAM": 4751294464,
+      "footprint": {
+        "allocated": 9654272,
+        "charged": 26431488,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30276321280,
+      "own_NEW": 26431488,
+      "own_RSS": 219136000,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:42.896221+00:00",
+      "available_RAM": 4753539072,
+      "footprint": {
+        "allocated": 12840960,
+        "charged": 29618176,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30273130496,
+      "own_NEW": 29618176,
+      "own_RSS": 217153536,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:43.262790+00:00",
+      "available_RAM": 4756291584,
+      "footprint": {
+        "allocated": 19976192,
+        "charged": 36753408,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30265991168,
+      "own_NEW": 36753408,
+      "own_RSS": 274317312,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:43.636478+00:00",
+      "available_RAM": 4771692544,
+      "footprint": {
+        "allocated": 32276480,
+        "charged": 49053696,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30253674496,
+      "own_NEW": 49053696,
+      "own_RSS": 298450944,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:44.010930+00:00",
+      "available_RAM": 4783898624,
+      "footprint": {
+        "allocated": 37654528,
+        "charged": 54431744,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30248288256,
+      "own_NEW": 54431744,
+      "own_RSS": 325550080,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:44.377423+00:00",
+      "available_RAM": 4792418304,
+      "footprint": {
+        "allocated": 44212224,
+        "charged": 60989440,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30241726464,
+      "own_NEW": 60989440,
+      "own_RSS": 341983232,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:44.747584+00:00",
+      "available_RAM": 4800610304,
+      "footprint": {
+        "allocated": 46772224,
+        "charged": 63549440,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30239166464,
+      "own_NEW": 63549440,
+      "own_RSS": 356745216,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:45.123270+00:00",
+      "available_RAM": 4875796480,
+      "footprint": {
+        "allocated": 58806272,
+        "charged": 75583488,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30227124224,
+      "own_NEW": 75583488,
+      "own_RSS": 339410944,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:45.493495+00:00",
+      "available_RAM": 4844191744,
+      "footprint": {
+        "allocated": 63234048,
+        "charged": 80011264,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30222692352,
+      "own_NEW": 80011264,
+      "own_RSS": 352649216,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:45.860566+00:00",
+      "available_RAM": 4805410816,
+      "footprint": {
+        "allocated": 69316608,
+        "charged": 86093824,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216667136,
+      "own_NEW": 86093824,
+      "own_RSS": 402472960,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:46.229801+00:00",
+      "available_RAM": 4766547968,
+      "footprint": {
+        "allocated": 69312512,
+        "charged": 86089728,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216589312,
+      "own_NEW": 86089728,
+      "own_RSS": 451690496,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:46.605722+00:00",
+      "available_RAM": 4894359552,
+      "footprint": {
+        "allocated": 69545984,
+        "charged": 86323200,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216368128,
+      "own_NEW": 86323200,
+      "own_RSS": 111558656,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:46.991195+00:00",
+      "available_RAM": 4925767680,
+      "footprint": {
+        "allocated": 69578752,
+        "charged": 86355968,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216318976,
+      "own_NEW": 86355968,
+      "own_RSS": 129859584,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:47.360970+00:00",
+      "available_RAM": 4889051136,
+      "footprint": {
+        "allocated": 69619712,
+        "charged": 86396928,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216278016,
+      "own_NEW": 86396928,
+      "own_RSS": 152059904,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:47.728354+00:00",
+      "available_RAM": 4903174144,
+      "footprint": {
+        "allocated": 69697536,
+        "charged": 86474752,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216200192,
+      "own_NEW": 86474752,
+      "own_RSS": 60096512,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:48.096684+00:00",
+      "available_RAM": 4881154048,
+      "footprint": {
+        "allocated": 69746688,
+        "charged": 86523904,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216163328,
+      "own_NEW": 86523904,
+      "own_RSS": 64405504,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:48.465026+00:00",
+      "available_RAM": 4920524800,
+      "footprint": {
+        "allocated": 69779456,
+        "charged": 86556672,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216118272,
+      "own_NEW": 86556672,
+      "own_RSS": 151945216,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:48.835533+00:00",
+      "available_RAM": 4873453568,
+      "footprint": {
+        "allocated": 69840896,
+        "charged": 86618112,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216052736,
+      "own_NEW": 86618112,
+      "own_RSS": 107773952,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:49.199584+00:00",
+      "available_RAM": 4809359360,
+      "footprint": {
+        "allocated": 69840896,
+        "charged": 86618112,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216052736,
+      "own_NEW": 86618112,
+      "own_RSS": 238108672,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:49.587102+00:00",
+      "available_RAM": 4763926528,
+      "footprint": {
+        "allocated": 70008832,
+        "charged": 86786048,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30215884800,
+      "own_NEW": 86786048,
+      "own_RSS": 88162304,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:49.896123+00:00",
+      "available_RAM": 4877352960,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216155136,
+      "own_NEW": 86515712,
+      "own_RSS": 23396352,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:50.115342+00:00",
+      "available_RAM": 4872617984,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216142848,
+      "own_NEW": 86515712,
+      "own_RSS": 24559616,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:50.481792+00:00",
+      "available_RAM": 4829773824,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216142848,
+      "own_NEW": 86515712,
+      "own_RSS": 60604416,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:50.856595+00:00",
+      "available_RAM": 4828250112,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216122368,
+      "own_NEW": 86515712,
+      "own_RSS": 61063168,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:51.239132+00:00",
+      "available_RAM": 4824432640,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216081408,
+      "own_NEW": 86515712,
+      "own_RSS": 61095936,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:51.621546+00:00",
+      "available_RAM": 4819288064,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216081408,
+      "own_NEW": 86515712,
+      "own_RSS": 61128704,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:52.005036+00:00",
+      "available_RAM": 4814782464,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216060928,
+      "own_NEW": 86515712,
+      "own_RSS": 61145088,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:52.388724+00:00",
+      "available_RAM": 4805459968,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216060928,
+      "own_NEW": 86515712,
+      "own_RSS": 61145088,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:52.762210+00:00",
+      "available_RAM": 4797169664,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216060928,
+      "own_NEW": 86515712,
+      "own_RSS": 61194240,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:53.137771+00:00",
+      "available_RAM": 4804820992,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216060928,
+      "own_NEW": 86515712,
+      "own_RSS": 61243392,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:53.519206+00:00",
+      "available_RAM": 4804231168,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216044544,
+      "own_NEW": 86515712,
+      "own_RSS": 61276160,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:53.895272+00:00",
+      "available_RAM": 4807229440,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216036352,
+      "own_NEW": 86515712,
+      "own_RSS": 61325312,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:54.296212+00:00",
+      "available_RAM": 4706959360,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216032256,
+      "own_NEW": 86515712,
+      "own_RSS": 61390848,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:54.679534+00:00",
+      "available_RAM": 4716019712,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30215131136,
+      "own_NEW": 86515712,
+      "own_RSS": 61423616,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:55.087043+00:00",
+      "available_RAM": 4813275136,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30215905280,
+      "own_NEW": 86515712,
+      "own_RSS": 61472768,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:55.473079+00:00",
+      "available_RAM": 4812636160,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30215905280,
+      "own_NEW": 86515712,
+      "own_RSS": 61489152,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:55.858002+00:00",
+      "available_RAM": 4820041728,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30215905280,
+      "own_NEW": 86515712,
+      "own_RSS": 61554688,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:56.240904+00:00",
+      "available_RAM": 4811374592,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30215905280,
+      "own_NEW": 86515712,
+      "own_RSS": 61554688,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:56.615781+00:00",
+      "available_RAM": 4811030528,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30215905280,
+      "own_NEW": 86515712,
+      "own_RSS": 61571072,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:56.992180+00:00",
+      "available_RAM": 5218729984,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30215905280,
+      "own_NEW": 86515712,
+      "own_RSS": 61571072,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:57.375317+00:00",
+      "available_RAM": 5229985792,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30215905280,
+      "own_NEW": 86515712,
+      "own_RSS": 61603840,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:57.753641+00:00",
+      "available_RAM": 5238046720,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30215905280,
+      "own_NEW": 86515712,
+      "own_RSS": 61603840,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:58.135753+00:00",
+      "available_RAM": 5236555776,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30215905280,
+      "own_NEW": 86515712,
+      "own_RSS": 61636608,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:58.518578+00:00",
+      "available_RAM": 5240963072,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30215905280,
+      "own_NEW": 86515712,
+      "own_RSS": 61652992,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:58.898143+00:00",
+      "available_RAM": 5239504896,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216245248,
+      "own_NEW": 86515712,
+      "own_RSS": 61669376,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:59.294473+00:00",
+      "available_RAM": 5237850112,
+      "footprint": {
+        "allocated": 69738496,
+        "charged": 86515712,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216245248,
+      "own_NEW": 86515712,
+      "own_RSS": 61685760,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:59.764347+00:00",
+      "available_RAM": 5234229248,
+      "footprint": {
+        "allocated": 69758976,
+        "charged": 86536192,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216208384,
+      "own_NEW": 86536192,
+      "own_RSS": 23429120,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:23:59.965769+00:00",
+      "available_RAM": 5204295680,
+      "footprint": {
+        "allocated": 69758976,
+        "charged": 86536192,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216192000,
+      "own_NEW": 86536192,
+      "own_RSS": 60620800,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:00.337232+00:00",
+      "available_RAM": 4134322176,
+      "footprint": {
+        "allocated": 69984256,
+        "charged": 86761472,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30216175616,
+      "own_NEW": 86761472,
+      "own_RSS": 265699328,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:00.699612+00:00",
+      "available_RAM": 4187439104,
+      "footprint": {
+        "allocated": 70017024,
+        "charged": 86794240,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214844416,
+      "own_NEW": 86794240,
+      "own_RSS": 187629568,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:01.072951+00:00",
+      "available_RAM": 4183752704,
+      "footprint": {
+        "allocated": 70070272,
+        "charged": 86847488,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214787072,
+      "own_NEW": 86847488,
+      "own_RSS": 204947456,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:01.444391+00:00",
+      "available_RAM": 4682514432,
+      "footprint": {
+        "allocated": 70119424,
+        "charged": 86896640,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30202572800,
+      "own_NEW": 86896640,
+      "own_RSS": 143425536,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:01.814658+00:00",
+      "available_RAM": 4798251008,
+      "footprint": {
+        "allocated": 70176768,
+        "charged": 86953984,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214705152,
+      "own_NEW": 86953984,
+      "own_RSS": 60620800,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:02.198621+00:00",
+      "available_RAM": 4811259904,
+      "footprint": {
+        "allocated": 70217728,
+        "charged": 86994944,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214664192,
+      "own_NEW": 86994944,
+      "own_RSS": 189710336,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:02.572681+00:00",
+      "available_RAM": 4761387008,
+      "footprint": {
+        "allocated": 70230016,
+        "charged": 87007232,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214635520,
+      "own_NEW": 87007232,
+      "own_RSS": 178176000,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:02.944309+00:00",
+      "available_RAM": 4769628160,
+      "footprint": {
+        "allocated": 70291456,
+        "charged": 87068672,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214569984,
+      "own_NEW": 87068672,
+      "own_RSS": 230932480,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:03.344370+00:00",
+      "available_RAM": 4777820160,
+      "footprint": {
+        "allocated": 70459392,
+        "charged": 87236608,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214373376,
+      "own_NEW": 87236608,
+      "own_RSS": 313851904,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:03.621226+00:00",
+      "available_RAM": 4877402112,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214623232,
+      "own_NEW": 86966272,
+      "own_RSS": 23445504,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:03.818467+00:00",
+      "available_RAM": 4857233408,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214561792,
+      "own_NEW": 86966272,
+      "own_RSS": 24608768,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:04.206232+00:00",
+      "available_RAM": 4861755392,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214529024,
+      "own_NEW": 86966272,
+      "own_RSS": 60555264,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:04.591551+00:00",
+      "available_RAM": 4871782400,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214455296,
+      "own_NEW": 86966272,
+      "own_RSS": 60981248,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:04.974422+00:00",
+      "available_RAM": 4874944512,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214451200,
+      "own_NEW": 86966272,
+      "own_RSS": 61079552,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:05.351283+00:00",
+      "available_RAM": 4870684672,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214451200,
+      "own_NEW": 86966272,
+      "own_RSS": 61112320,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:05.739294+00:00",
+      "available_RAM": 4866621440,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214443008,
+      "own_NEW": 86966272,
+      "own_RSS": 61161472,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:06.126476+00:00",
+      "available_RAM": 4869996544,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214455296,
+      "own_NEW": 86966272,
+      "own_RSS": 61194240,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:06.502059+00:00",
+      "available_RAM": 4869128192,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214455296,
+      "own_NEW": 86966272,
+      "own_RSS": 61227008,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:06.887439+00:00",
+      "available_RAM": 4869521408,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214455296,
+      "own_NEW": 86966272,
+      "own_RSS": 61276160,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:07.271429+00:00",
+      "available_RAM": 4870537216,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214455296,
+      "own_NEW": 86966272,
+      "own_RSS": 61276160,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:07.652331+00:00",
+      "available_RAM": 4864278528,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214455296,
+      "own_NEW": 86966272,
+      "own_RSS": 61341696,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:08.032876+00:00",
+      "available_RAM": 4856807424,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214455296,
+      "own_NEW": 86966272,
+      "own_RSS": 61423616,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:08.428261+00:00",
+      "available_RAM": 4847910912,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214451200,
+      "own_NEW": 86966272,
+      "own_RSS": 61456384,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:08.815525+00:00",
+      "available_RAM": 4844978176,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214434816,
+      "own_NEW": 86966272,
+      "own_RSS": 61489152,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:09.199684+00:00",
+      "available_RAM": 4849696768,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214414336,
+      "own_NEW": 86966272,
+      "own_RSS": 61472768,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:09.584120+00:00",
+      "available_RAM": 4851744768,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214414336,
+      "own_NEW": 86966272,
+      "own_RSS": 61505536,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:09.959107+00:00",
+      "available_RAM": 4852301824,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214414336,
+      "own_NEW": 86966272,
+      "own_RSS": 61521920,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:10.331036+00:00",
+      "available_RAM": 4850679808,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214414336,
+      "own_NEW": 86966272,
+      "own_RSS": 61538304,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:10.722440+00:00",
+      "available_RAM": 4892114944,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214414336,
+      "own_NEW": 86966272,
+      "own_RSS": 61554688,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:11.097020+00:00",
+      "available_RAM": 4898619392,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214414336,
+      "own_NEW": 86966272,
+      "own_RSS": 61554688,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:11.480498+00:00",
+      "available_RAM": 4891262976,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214414336,
+      "own_NEW": 86966272,
+      "own_RSS": 61603840,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:11.855285+00:00",
+      "available_RAM": 4891279360,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214414336,
+      "own_NEW": 86966272,
+      "own_RSS": 61652992,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:12.237156+00:00",
+      "available_RAM": 4886298624,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214410240,
+      "own_NEW": 86966272,
+      "own_RSS": 61652992,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:12.619856+00:00",
+      "available_RAM": 4890460160,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214410240,
+      "own_NEW": 86966272,
+      "own_RSS": 61685760,
+      "pressure": 1,
+      "unjoined_processes": []
+    },
+    {
+      "at": "2026-12-14T17:24:12.994414+00:00",
+      "available_RAM": 4887314432,
+      "footprint": {
+        "allocated": 70189056,
+        "charged": 86966272,
+        "receipt_reserve": 16777216
+      },
+      "free_disk": 30214410240,
+      "own_NEW": 86966272,
+      "own_RSS": 61718528,
+      "pressure": 1,
+      "unjoined_processes": []
+    }
+  ],
+  "scope": "whole original ResultsViewManager and search/tree/model helpers; explicit memory/resource/UI-request ports",
+  "source_pins_after": {
+    "Info.plist": {
+      "bytes": 488,
+      "sha256": "d7b2a64f4b7af12aea6ee24ff69da77c9ed3c0cbeea9a5ca84be169dcf3e52e9"
+    },
+    "ORACLE.json": {
+      "bytes": 1617,
+      "sha256": "3d3ad348fcb4ceca97bc05e847afb49d39db7c40e0868d14ca4292062b5b7429"
+    },
+    "baseline/ResultsViewManager.swift": {
+      "bytes": 17431,
+      "sha256": "290e1328be1614fd7e19335ff569254a1b90e062da10014c2795348def0b14cb"
+    },
+    "candidate/ResultsViewManager.swift": {
+      "bytes": 17857,
+      "sha256": "f773846ed19946a2c896d0396ea426bc97776a3d9eb66e07fe395730fbd36157"
+    },
+    "common/BookmarkTreeChange.swift": {
+      "bytes": 725,
+      "sha256": "569beb988b584449353edb802f237a508d4463bc9d8a67bee62d0d7d70720ec5"
+    },
+    "common/CellIViewIdentifier.swift": {
+      "bytes": 628,
+      "sha256": "32fa386176ec73895f5665675b945d342b98be888ae8b4707062f7666007d1be"
+    },
+    "common/Date+Formatting.swift": {
+      "bytes": 683,
+      "sha256": "d415bd98ff4e683c052b260a678616a1056360fb0950ea8602866bb58d9181c6"
+    },
+    "common/FolderNode.swift": {
+      "bytes": 1093,
+      "sha256": "66c778b8f703d81974ce0fcec76d0a8eebfd7c752326b1a2ae7c057e18bfff5d"
+    },
+    "common/ResultNode.swift": {
+      "bytes": 1135,
+      "sha256": "9925060950de564129ff5c718ef080fab7b317bb52254658d31bad58a97feb0e"
+    },
+    "common/Results+Search.swift": {
+      "bytes": 1580,
+      "sha256": "834d62dd1d5201f3546bf917f67235d3430f159b407f873721865f1c67ecbea4"
+    },
+    "common/Results+Tree.swift": {
+      "bytes": 2598,
+      "sha256": "398df795d2647c6b6b57cbcb8ae721f6d1c31cfb7d1f06a66ad02223b1720a3a"
+    },
+    "common/ResultsDelegate.swift": {
+      "bytes": 169,
+      "sha256": "de3293c34368e66489acaed54f625e7acc3f7c70b7e2489f98ecec9243d740d2"
+    },
+    "common/SavedResultsItem.swift": {
+      "bytes": 271,
+      "sha256": "0cd4349e0ee02a343be05d7625445185c0a9ec8639c2c2b0987fbd8704f73bc0"
+    },
+    "common/SearchMode.swift": {
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    "common/SearchResultWithPath.swift": {
+      "bytes": 181,
+      "sha256": "a0b4066a3c7d4ce60b655c79d5956f8b740516efffd2b5970b6267a7f3f5f1b3"
+    },
+    "generated/Controls.swift": {
+      "bytes": 14368,
+      "sha256": "308fa050058e14193347081b6e49c80ea398f1e5f609fc37195231d539c738ff"
+    },
+    "generated/Ports.swift": {
+      "bytes": 2749,
+      "sha256": "3b84a5919dd5c62b8d79fbd986d2a34f16166779650f49013749af62278010bb"
+    },
+    "reference/Ports.template.swift": {
+      "bytes": 2243,
+      "sha256": "e83cb3abe0dd10073b2245a5bc64b8e3fa94d12b9fa1adf42017aff3092a1f2d"
+    },
+    "reference/ResultsViewModel.swift": {
+      "bytes": 2513,
+      "sha256": "12d81887f18080deb706260b8e3adb56dc8decefd7d70603e4ed78d8d14127f7"
+    },
+    "reference/prepare.py": {
+      "bytes": 7059,
+      "sha256": "841d9d0a724bb845c07d16beb323866647e7152b9a81726b68ea9cca37adb87b"
+    },
+    "run.py": {
+      "bytes": 28906,
+      "sha256": "375cdd104eff640586d06f620ca0d7f611ae0a350deaa5bfdc2882267454e84e"
+    }
+  },
+  "source_pins_before": {
+    "Info.plist": {
+      "bytes": 488,
+      "sha256": "d7b2a64f4b7af12aea6ee24ff69da77c9ed3c0cbeea9a5ca84be169dcf3e52e9"
+    },
+    "ORACLE.json": {
+      "bytes": 1617,
+      "sha256": "3d3ad348fcb4ceca97bc05e847afb49d39db7c40e0868d14ca4292062b5b7429"
+    },
+    "baseline/ResultsViewManager.swift": {
+      "bytes": 17431,
+      "sha256": "290e1328be1614fd7e19335ff569254a1b90e062da10014c2795348def0b14cb"
+    },
+    "candidate/ResultsViewManager.swift": {
+      "bytes": 17857,
+      "sha256": "f773846ed19946a2c896d0396ea426bc97776a3d9eb66e07fe395730fbd36157"
+    },
+    "common/BookmarkTreeChange.swift": {
+      "bytes": 725,
+      "sha256": "569beb988b584449353edb802f237a508d4463bc9d8a67bee62d0d7d70720ec5"
+    },
+    "common/CellIViewIdentifier.swift": {
+      "bytes": 628,
+      "sha256": "32fa386176ec73895f5665675b945d342b98be888ae8b4707062f7666007d1be"
+    },
+    "common/Date+Formatting.swift": {
+      "bytes": 683,
+      "sha256": "d415bd98ff4e683c052b260a678616a1056360fb0950ea8602866bb58d9181c6"
+    },
+    "common/FolderNode.swift": {
+      "bytes": 1093,
+      "sha256": "66c778b8f703d81974ce0fcec76d0a8eebfd7c752326b1a2ae7c057e18bfff5d"
+    },
+    "common/ResultNode.swift": {
+      "bytes": 1135,
+      "sha256": "9925060950de564129ff5c718ef080fab7b317bb52254658d31bad58a97feb0e"
+    },
+    "common/Results+Search.swift": {
+      "bytes": 1580,
+      "sha256": "834d62dd1d5201f3546bf917f67235d3430f159b407f873721865f1c67ecbea4"
+    },
+    "common/Results+Tree.swift": {
+      "bytes": 2598,
+      "sha256": "398df795d2647c6b6b57cbcb8ae721f6d1c31cfb7d1f06a66ad02223b1720a3a"
+    },
+    "common/ResultsDelegate.swift": {
+      "bytes": 169,
+      "sha256": "de3293c34368e66489acaed54f625e7acc3f7c70b7e2489f98ecec9243d740d2"
+    },
+    "common/SavedResultsItem.swift": {
+      "bytes": 271,
+      "sha256": "0cd4349e0ee02a343be05d7625445185c0a9ec8639c2c2b0987fbd8704f73bc0"
+    },
+    "common/SearchMode.swift": {
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    "common/SearchResultWithPath.swift": {
+      "bytes": 181,
+      "sha256": "a0b4066a3c7d4ce60b655c79d5956f8b740516efffd2b5970b6267a7f3f5f1b3"
+    },
+    "generated/Controls.swift": {
+      "bytes": 14368,
+      "sha256": "308fa050058e14193347081b6e49c80ea398f1e5f609fc37195231d539c738ff"
+    },
+    "generated/Ports.swift": {
+      "bytes": 2749,
+      "sha256": "3b84a5919dd5c62b8d79fbd986d2a34f16166779650f49013749af62278010bb"
+    },
+    "reference/Ports.template.swift": {
+      "bytes": 2243,
+      "sha256": "e83cb3abe0dd10073b2245a5bc64b8e3fa94d12b9fa1adf42017aff3092a1f2d"
+    },
+    "reference/ResultsViewModel.swift": {
+      "bytes": 2513,
+      "sha256": "12d81887f18080deb706260b8e3adb56dc8decefd7d70603e4ed78d8d14127f7"
+    },
+    "reference/prepare.py": {
+      "bytes": 7059,
+      "sha256": "841d9d0a724bb845c07d16beb323866647e7152b9a81726b68ea9cca37adb87b"
+    },
+    "run.py": {
+      "bytes": 28906,
+      "sha256": "375cdd104eff640586d06f620ca0d7f611ae0a350deaa5bfdc2882267454e84e"
+    }
+  },
+  "source_pins_final": {
+    "Info.plist": {
+      "bytes": 488,
+      "sha256": "d7b2a64f4b7af12aea6ee24ff69da77c9ed3c0cbeea9a5ca84be169dcf3e52e9"
+    },
+    "ORACLE.json": {
+      "bytes": 1617,
+      "sha256": "3d3ad348fcb4ceca97bc05e847afb49d39db7c40e0868d14ca4292062b5b7429"
+    },
+    "baseline/ResultsViewManager.swift": {
+      "bytes": 17431,
+      "sha256": "290e1328be1614fd7e19335ff569254a1b90e062da10014c2795348def0b14cb"
+    },
+    "candidate/ResultsViewManager.swift": {
+      "bytes": 17857,
+      "sha256": "f773846ed19946a2c896d0396ea426bc97776a3d9eb66e07fe395730fbd36157"
+    },
+    "common/BookmarkTreeChange.swift": {
+      "bytes": 725,
+      "sha256": "569beb988b584449353edb802f237a508d4463bc9d8a67bee62d0d7d70720ec5"
+    },
+    "common/CellIViewIdentifier.swift": {
+      "bytes": 628,
+      "sha256": "32fa386176ec73895f5665675b945d342b98be888ae8b4707062f7666007d1be"
+    },
+    "common/Date+Formatting.swift": {
+      "bytes": 683,
+      "sha256": "d415bd98ff4e683c052b260a678616a1056360fb0950ea8602866bb58d9181c6"
+    },
+    "common/FolderNode.swift": {
+      "bytes": 1093,
+      "sha256": "66c778b8f703d81974ce0fcec76d0a8eebfd7c752326b1a2ae7c057e18bfff5d"
+    },
+    "common/ResultNode.swift": {
+      "bytes": 1135,
+      "sha256": "9925060950de564129ff5c718ef080fab7b317bb52254658d31bad58a97feb0e"
+    },
+    "common/Results+Search.swift": {
+      "bytes": 1580,
+      "sha256": "834d62dd1d5201f3546bf917f67235d3430f159b407f873721865f1c67ecbea4"
+    },
+    "common/Results+Tree.swift": {
+      "bytes": 2598,
+      "sha256": "398df795d2647c6b6b57cbcb8ae721f6d1c31cfb7d1f06a66ad02223b1720a3a"
+    },
+    "common/ResultsDelegate.swift": {
+      "bytes": 169,
+      "sha256": "de3293c34368e66489acaed54f625e7acc3f7c70b7e2489f98ecec9243d740d2"
+    },
+    "common/SavedResultsItem.swift": {
+      "bytes": 271,
+      "sha256": "0cd4349e0ee02a343be05d7625445185c0a9ec8639c2c2b0987fbd8704f73bc0"
+    },
+    "common/SearchMode.swift": {
+      "bytes": 729,
+      "sha256": "04f15624ba90aae8bd49a2384608cc7ce40c6f1bf92b5fd1a01ab8489702527e"
+    },
+    "common/SearchResultWithPath.swift": {
+      "bytes": 181,
+      "sha256": "a0b4066a3c7d4ce60b655c79d5956f8b740516efffd2b5970b6267a7f3f5f1b3"
+    },
+    "generated/Controls.swift": {
+      "bytes": 14368,
+      "sha256": "308fa050058e14193347081b6e49c80ea398f1e5f609fc37195231d539c738ff"
+    },
+    "generated/Ports.swift": {
+      "bytes": 2749,
+      "sha256": "3b84a5919dd5c62b8d79fbd986d2a34f16166779650f49013749af62278010bb"
+    },
+    "reference/Ports.template.swift": {
+      "bytes": 2243,
+      "sha256": "e83cb3abe0dd10073b2245a5bc64b8e3fa94d12b9fa1adf42017aff3092a1f2d"
+    },
+    "reference/ResultsViewModel.swift": {
+      "bytes": 2513,
+      "sha256": "12d81887f18080deb706260b8e3adb56dc8decefd7d70603e4ed78d8d14127f7"
+    },
+    "reference/prepare.py": {
+      "bytes": 7059,
+      "sha256": "841d9d0a724bb845c07d16beb323866647e7152b9a81726b68ea9cca37adb87b"
+    },
+    "run.py": {
+      "bytes": 28906,
+      "sha256": "375cdd104eff640586d06f620ca0d7f611ae0a350deaa5bfdc2882267454e84e"
+    }
+  },
+  "started_at": "2026-12-14T17:23:40.002865+00:00",
+  "status": "RED_GREEN",
+  "toolchain": {
+    "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+    "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+    "version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0"
+  }
+}

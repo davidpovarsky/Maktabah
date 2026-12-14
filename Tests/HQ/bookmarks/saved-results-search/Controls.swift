@@ -112,6 +112,12 @@ import Darwin
         qualifications.append(["name": name, "passed": value])
     }
 
+    // The enum already runs on MainActor. Keep the actual thread observation
+    // synchronous because the SDK marks Thread.isMainThread unavailable in async code.
+    static func isOnMainThread() -> Bool {
+        Thread.isMainThread
+    }
+
     static func reloadOnly(_ value: Any) -> [String: Any] {
         ["value": value, "requests": ["reload": 1, "expand": 0, "scroll": 0]]
     }
@@ -124,7 +130,7 @@ import Darwin
 
     static func main() async throws {
         _ = NSApplication.shared
-        qualify("main_thread_at_start", Thread.isMainThread)
+        qualify("main_thread_at_start", isOnMainThread())
 
         do {
             let c = context(); try await c.begin()
@@ -289,7 +295,7 @@ import Darwin
             check("reset.tree_change_after_clear", c.observation(c.ids(20)), reloadOnly([Int64(3), 7]))
         }
 
-        qualify("main_thread_after_async_cases", Thread.isMainThread)
+        qualify("main_thread_after_async_cases", isOnMainThread())
         qualify("unmounted_without_windows", outlines.allSatisfy { $0.window == nil } && NSApplication.shared.windows.isEmpty)
         qualify("explicit_nib_port_only", ResourceBoundary.nibRegistrations == outlines.count * 2)
         let report: [String: Any] = [

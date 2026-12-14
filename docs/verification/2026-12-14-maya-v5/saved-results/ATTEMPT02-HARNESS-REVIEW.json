@@ -1,0 +1,32 @@
+{
+  "original_controls_sha256": "c618835e205a47872805b8baa9e378d41d772373a4bbed2e96e2bf94ddbd7242",
+  "controls_sha256": "308fa050058e14193347081b6e49c80ea398f1e5f609fc37195231d539c738ff",
+  "manifest_sha256": "d9b591476e81f740aaef84689b4417c9737adb8721f218e430dda7c49ba6b2d0",
+  "unchanged_files": [
+    "Info.plist",
+    "ORACLE.json",
+    "run.py",
+    "reference/Ports.template.swift",
+    "reference/prepare.py",
+    "reference/ResultsViewModel.swift",
+    "candidate/ResultsViewManager.swift",
+    "generated/Ports.swift",
+    "baseline/ResultsViewManager.swift",
+    "common/SavedResultsItem.swift",
+    "common/CellIViewIdentifier.swift",
+    "common/ResultsDelegate.swift",
+    "common/BookmarkTreeChange.swift",
+    "common/ResultNode.swift",
+    "common/Results+Search.swift",
+    "common/Results+Tree.swift",
+    "common/FolderNode.swift",
+    "common/SearchMode.swift",
+    "common/Date+Formatting.swift",
+    "common/SearchResultWithPath.swift"
+  ],
+  "oracle_sha256": "3d3ad348fcb4ceca97bc05e847afb49d39db7c40e0868d14ca4292062b5b7429",
+  "runner_sha256": "58c4f7f6c74cd670ddf0a518e184764c159a9cfbe7395e2a4410511e7cfdcf3d",
+  "diff": "--- Controls.original.swift\n+++ Controls.synchronous-main-thread.swift\n@@ -112,6 +112,12 @@\n         qualifications.append([\"name\": name, \"passed\": value])\n     }\n \n+    // The enum already runs on MainActor. Keep the actual thread observation\n+    // synchronous because the SDK marks Thread.isMainThread unavailable in async code.\n+    static func isOnMainThread() -> Bool {\n+        Thread.isMainThread\n+    }\n+\n     static func reloadOnly(_ value: Any) -> [String: Any] {\n         [\"value\": value, \"requests\": [\"reload\": 1, \"expand\": 0, \"scroll\": 0]]\n     }\n@@ -124,7 +130,7 @@\n \n     static func main() async throws {\n         _ = NSApplication.shared\n-        qualify(\"main_thread_at_start\", Thread.isMainThread)\n+        qualify(\"main_thread_at_start\", isOnMainThread())\n \n         do {\n             let c = context(); try await c.begin()\n@@ -289,7 +295,7 @@\n             check(\"reset.tree_change_after_clear\", c.observation(c.ids(20)), reloadOnly([Int64(3), 7]))\n         }\n \n-        qualify(\"main_thread_after_async_cases\", Thread.isMainThread)\n+        qualify(\"main_thread_after_async_cases\", isOnMainThread())\n         qualify(\"unmounted_without_windows\", outlines.allSatisfy { $0.window == nil } && NSApplication.shared.windows.isEmpty)\n         qualify(\"explicit_nib_port_only\", ResourceBoundary.nibRegistrations == outlines.count * 2)\n         let report: [String: Any] = [\n",
+  "case_names_unchanged": true,
+  "qualification_names_unchanged": true
+}

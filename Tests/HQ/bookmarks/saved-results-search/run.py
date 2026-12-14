@@ -22,7 +22,7 @@ import time
 
 MIB = 1024**2
 GIB = 1024**3
-RAM_CAP = GIB
+RAM_CAP = 640*MIB
 NEW_CAP = 256*MIB
 TOTAL_SECONDS = 300
 WORK_SECONDS = 270
@@ -34,8 +34,8 @@ UNKNOWN_NEW = 8*MIB
 PROVIDER_RAM = 128*MIB
 PROVIDER_NEW = 4*MIB
 RECEIPT_RESERVE = 16*MIB
-OWNER = "agent-090dfdb5118444ab8b7e447ffb7eee7d"
-PARENT = "conv-d6a5d86b81754bb3adec6ba9b7762ceb"
+OWNER = "agent-65bbc5d07ae5449bb53d47a1fcb97f7a"
+PARENT = "conv-7f1757a35c5a4a8eb58c62eff20d30ae"
 INTERESTING = {"swiftc", "swift-frontend", "clang", "clang++", "xcodebuild", "rclone", "tar", "zstd"}
 
 
@@ -55,7 +55,7 @@ def main():
     args = parser.parse_args()
     root = args.root.resolve()
     assert root.parent == Path("/Users/m1/builds")
-    assert re.fullmatch(r"otz-tamar-saved-results-d6a5d86b-attempt[0-9]{2}", root.name)
+    assert re.fullmatch(r"otz-maya-v5-saved-results-7f1757a3-attempt[0-9]{2}", root.name)
     assert not (root/"RESULT.json").exists(), "preserve all earlier attempts"
     assert platform.system() == "Darwin" and os.getuid() == 501
     inputs = root/"inputs"
@@ -80,7 +80,7 @@ def main():
     # The archive/upload bytes remain owned even when they live outside root.
     # A dispatch must enumerate those exact private files, including empty []
     # when transport was inline. Never infer a transport return from absence.
-    transport_root = Path("/Users/m1/sentinelx/uploads/otz-tamar-saved-results-d6a5d86b")
+    transport_root = Path("/Users/m1/sentinelx/uploads/otz-maya-v5-saved-results-7f1757a3")
     transport_paths = [Path(name) for name in bootstrap["transport_paths"]]
     for path in transport_paths:
         assert path.is_absolute() and path.resolve() == path
@@ -193,13 +193,22 @@ def main():
         return matched
 
     def joined_process(row, rows):
+        # Only a live PID/birth anchor qualifies a frozen foreign forecast.
+        # Compilers may create a new process group; follow their observed PPID
+        # ancestry in this same snapshot, never a matching group by itself.
+        if not any(p["pid"] == row["pid"] and p["birth"] == row["birth"] for p in rows):
+            return False
         for forecast in join["foreign_forecasts"]:
             for identity in forecast["identities"]:
-                if row["pid"] == identity["pid"] and row["birth"] == identity["birth"]:
-                    return True
-                live_leader = any(p["pid"] == identity["pid"] and p["birth"] == identity["birth"]
-                                  and p["pgid"] == identity["pgid"] for p in rows)
-                if live_leader and row["pgid"] == identity["pgid"]:
+                if not any(p["pid"] == identity["pid"] and p["birth"] == identity["birth"] for p in rows):
+                    continue
+                descendants = {identity["pid"]}
+                while True:
+                    children = {p["pid"] for p in rows if p["ppid"] in descendants}
+                    if children.issubset(descendants):
+                        break
+                    descendants.update(children)
+                if row["pid"] in descendants:
                     return True
         return False
 

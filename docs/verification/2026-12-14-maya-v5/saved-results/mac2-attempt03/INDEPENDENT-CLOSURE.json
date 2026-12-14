@@ -1,0 +1,46 @@
+{
+  "scope": "INDEPENDENT_AFTER_PROVIDER_TERMINAL",
+  "host": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+  "root": "/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt03",
+  "result_sha256": "849dd81731f5ce3cb66c1707411286e70984a656385a7e1af5c420a7a6532c2a",
+  "controller": {
+    "pid": 61766,
+    "pgid": 61766,
+    "birth": "Mon Dec 14 18:09:48 2026"
+  },
+  "observed_identities": {
+    "61784": "Mon Dec 14 18:09:48 2026",
+    "61795": "Mon Dec 14 18:09:49 2026",
+    "61803": "Mon Dec 14 18:09:49 2026",
+    "61815": "Mon Dec 14 18:09:49 2026",
+    "61817": "Mon Dec 14 18:09:49 2026",
+    "61820": "Mon Dec 14 18:09:49 2026",
+    "61868": "Mon Dec 14 18:09:53 2026",
+    "61875": "Mon Dec 14 18:09:54 2026",
+    "61883": "Mon Dec 14 18:09:54 2026",
+    "61891": "Mon Dec 14 18:09:54 2026",
+    "61892": "Mon Dec 14 18:09:55 2026",
+    "61901": "Mon Dec 14 18:09:55 2026",
+    "61911": "Mon Dec 14 18:09:55 2026",
+    "61918": "Mon Dec 14 18:09:56 2026",
+    "61919": "Mon Dec 14 18:09:56 2026",
+    "61926": "Mon Dec 14 18:09:56 2026",
+    "61947": "Mon Dec 14 18:09:57 2026",
+    "61949": "Mon Dec 14 18:09:57 2026",
+    "61766": "Mon Dec 14 18:09:48 2026"
+  },
+  "observations": [
+    {
+      "observed_at_unix": 1797269364.75951,
+      "owned_present": [],
+      "group_present": []
+    },
+    {
+      "observed_at_unix": 1797269365.07234,
+      "owned_present": [],
+      "group_present": []
+    }
+  ],
+  "future_RAM": 0,
+  "future_NEW": 0
+}

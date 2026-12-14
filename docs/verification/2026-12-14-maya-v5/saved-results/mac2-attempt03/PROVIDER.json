@@ -1,0 +1,27 @@
+{
+  "ok": true,
+  "job": {
+    "id": "job_13447a37a506",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1797268186.5305119,
+    "started_at": "2026-12-14T17:09:46.575672+00:00",
+    "finished_at": "2026-12-14T17:10:01.213234+00:00",
+    "duration_s": 14.64,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 345,
+    "read": true,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"exit\": 1, \"stdout\": \"{\\\"stage\\\": \\\"DISPATCH\\\", \\\"root\\\": \\\"/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt03\\\", \\\"pid\\\": 61766, \\\"pgid\\\": 61766, \\\"birth\\\": \\\"Mon Dec 14 18:09:48 2026\\\", \\\"join_sha256\\\": \\\"62d58411cf858fbc25f760b667daeafe29dc544675eaf7fd47d2f83a99790397\\\"}\\n{\\\"result\\\": \\\"/Users/m1/builds/otz-maya-v5-saved-results-7f1757a3-attempt03/RESULT.json\\\", \\\"sha256\\\": \\\"849dd81731f5ce3cb66c1707411286e70984a656385a7e1af5c420a7a6532c2a\\\", \\\"status\\\": \\\"REFUSED_OR_FAILED\\\", \\\"duration\\\": 12.434049972259155, \\\"ended_at\\\": \\\"2026-12-14T17:10:01.059050+00:00\\\", \\\"error\\\": \\\"RuntimeError('remaining RAM does not cofit')\\\", \\\"receipt_errors\\\": [], \\\"receipt_bytes\\\": 28061, \\\"post_write_usage\\\": {\\\"allocated\\\": 69767168, \\\"receipt_reserve\\\": 16777216, \\\"charged\\\": 86544384}, \\\"comparisons\\\": {}, \\\"closure\\\": [{\\\"at\\\": \\\"2026-12-14T17:10:00.734614+00:00\\\", \\\"remaining_owned\\\": [], \\\"ambiguous_old_groups\\\": []}, {\\\"at\\\": \\\"2026-12-14T17:10:01.052321+00:00\\\", \\\"remaining_owned\\\": [], \\\"ambiguous_old_groups\\\": []}]}\\n\", \"stderr\": \"\"}"
+  }
+}

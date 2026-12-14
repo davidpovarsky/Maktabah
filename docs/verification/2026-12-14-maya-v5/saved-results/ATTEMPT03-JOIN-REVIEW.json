@@ -1,0 +1,29 @@
+{
+  "original_source_runner_sha256": "4bb3a64d964cc2f036ecd764553913315c4b0cf5fbe621f716f8809ecbd2ab0c",
+  "source_runner_sha256": "32245854258b5aa1fcc6c70ff29b4927cf9b1f1aa508357a3da4b9e99ccc7284",
+  "carrier_sha256": "8df62a885fde19d81bb49954b98c09f5703a95ef1d63e8f0fe04a3fe5d64433b",
+  "manifest_sha256": "bc146b22cf110efd90c053a2882785dbe95b71ae75b70e2e356857d64af0e277",
+  "diff": "--- original-joined_process\n+++ descendant-joined_process\n@@ -1,10 +1,19 @@\n     def joined_process(row, rows):\n+        # Only a live PID/birth anchor qualifies a frozen foreign forecast.\n+        # Compilers may create a new process group; follow their observed PPID\n+        # ancestry in this same snapshot, never a matching group by itself.\n+        if not any(p[\"pid\"] == row[\"pid\"] and p[\"birth\"] == row[\"birth\"] for p in rows):\n+            return False\n         for forecast in join[\"foreign_forecasts\"]:\n             for identity in forecast[\"identities\"]:\n-                if row[\"pid\"] == identity[\"pid\"] and row[\"birth\"] == identity[\"birth\"]:\n-                    return True\n-                live_leader = any(p[\"pid\"] == identity[\"pid\"] and p[\"birth\"] == identity[\"birth\"]\n-                                  and p[\"pgid\"] == identity[\"pgid\"] for p in rows)\n-                if live_leader and row[\"pgid\"] == identity[\"pgid\"]:\n+                if not any(p[\"pid\"] == identity[\"pid\"] and p[\"birth\"] == identity[\"birth\"] for p in rows):\n+                    continue\n+                descendants = {identity[\"pid\"]}\n+                while True:\n+                    children = {p[\"pid\"] for p in rows if p[\"ppid\"] in descendants}\n+                    if children.issubset(descendants):\n+                        break\n+                    descendants.update(children)\n+                if row[\"pid\"] in descendants:\n                     return True\n         return False\n",
+  "unchanged_payloads": [
+    "Info.plist",
+    "ORACLE.json",
+    "reference/Ports.template.swift",
+    "reference/prepare.py",
+    "reference/ResultsViewModel.swift",
+    "candidate/ResultsViewManager.swift",
+    "generated/Ports.swift",
+    "generated/Controls.swift",
+    "baseline/ResultsViewManager.swift",
+    "common/SavedResultsItem.swift",
+    "common/CellIViewIdentifier.swift",
+    "common/ResultsDelegate.swift",
+    "common/BookmarkTreeChange.swift",
+    "common/ResultNode.swift",
+    "common/Results+Search.swift",
+    "common/Results+Tree.swift",
+    "common/FolderNode.swift",
+    "common/SearchMode.swift",
+    "common/Date+Formatting.swift",
+    "common/SearchResultWithPath.swift"
+  ]
+}
