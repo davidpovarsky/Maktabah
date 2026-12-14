@@ -1,0 +1,65 @@
+{
+  "archive_bytes": 1053835,
+  "archive_sha256": "05fc8ff79080a60da843c16532b71378a705b05cd2dba434cb9f31ba9f5f7ee0",
+  "carrier_before_sha256": "23b7fb14eea838f15c7b23a6fc416b25e69dbbb728378806b52ecf335208e8a6",
+  "carrier_functions_ast_identical": true,
+  "carrier_inverse_byte_exact": true,
+  "carrier_sha256": "13f9aeadee9affbd35ce28d0c8dd7612dd80177591f36476957799abb6832a46",
+  "changes": [
+    {
+      "after_sha256": "b1a8fb7778da58078bd051c0f04bc75fccacffbc0b675c8c7db6efb9ac628a1a",
+      "before_sha256": null,
+      "bytes": 2841,
+      "path": "Source/ChavrusaText/Navigation/ReaderInitialContentRequest.swift"
+    },
+    {
+      "after_sha256": "d4f84aac861a3a8bf4a4eb68b37d04c99f96096a47a8a56a87656c7f4b3dc462",
+      "before_sha256": null,
+      "bytes": 11982,
+      "path": "Source/Otzaria/Reading/OtzariaReaderStudyViewWitness.swift"
+    },
+    {
+      "after_sha256": "a5b5c59b37882f162bf19f05bb9080e2841fcfbf4eed1c9216a4d8b517e459db",
+      "before_sha256": null,
+      "bytes": 3026,
+      "path": "Tests/HQ/reader-annotation-menu/CurrentSourcePorts.swift"
+    },
+    {
+      "after_sha256": "b349afe60c13f5771b2d54e4ad19200a67460f3aa615b20f6f12c2ebd1408c4d",
+      "before_sha256": "57b24b15f74d6b205eb603a24b3914ed73c48732ee5e379242ab2e0d617dd8b8",
+      "bytes": 10588,
+      "path": "Tests/HQ/reader-annotation-menu/MenuPorts.swift"
+    },
+    {
+      "after_sha256": "62f0c1b92154d8888fe24f4396fa4d3182ab340b5d3283ee4f4b1c65eb4a777c",
+      "before_sha256": "fae3dae9574156140e0f50f5f8414064cd7d38e28cd5716db92ac3d6536a7a75",
+      "bytes": 14694,
+      "path": "Tests/HQ/reader-annotation-menu/run_native.py"
+    },
+    {
+      "after_sha256": "81d7dec0e8deac5317904c9d7a1812c6efaf89202df1f1f4289df637ac960587",
+      "before_sha256": "66b17184deb3c53ee19eee8134c0b86bc339147426f0417cb4de95178fd19616",
+      "bytes": 14764,
+      "path": "Tests/HQ/reader-annotation-menu/source_shell.py"
+    }
+  ],
+  "constant_changes": "ROOT attempt04→05 and corrected receipt SHA only; receipt upstream_provenance_commit is actual full source a5e9336e",
+  "controls_unchanged": true,
+  "current_product_head": "5d13ceb6ff204ddfd468dc8b2273a319f8f679c6",
+  "current_product_inputs_exact": 146,
+  "full_repo_branch": "otz/maya-v5-miniapps-acceptance-7f1757a3",
+  "full_repo_commit": "a5e9336e0a8aba0e91b746de97ce5ae281b0fb9d",
+  "oracle_unchanged": true,
+  "previous_attempt": "provenance metadata assertion before compiler",
+  "previous_closure_sha256": "89fa10d8154971462ffcb2ebecd59afd0e4b0db88acd25fff13484a54a310a66",
+  "receipt_before_upstream_provenance_commit": "0ed410dc59bab1499a376f963c4ed5f94e92c408",
+  "receipt_sha256": "f140f63dd59be79cb15634a0714af80b0bb38baa4998311c4479ca207f2b0fdc",
+  "resources": "Original3GiB RAM/1GiB NEW/1000s with840s work and160s closure unchanged",
+  "snapshot_head": "bcd4aab22e4efd7c72829311deaf4b6671fc3e34",
+  "snapshot_tree": "19056684c1adfc85b4c4cf780668a6e010f9dfb7",
+  "source_archive_unchanged": true,
+  "source_bytes": 2054374,
+  "source_inputs_sha256": "a45223ea60a3e6d8e09f5940d26effaf3378a629fd381173abe8d236f56f26a5",
+  "source_inputs_total": 157,
+  "status": "PREPARED_NOT_ENTERED"
+}

@@ -1,0 +1,14 @@
+{
+  "original_controller_sha256": "325148b0f65526365465c8426aab1f375facb4a7355c754da6663354c0e4971b",
+  "successor_controller_sha256": "9eb1bf6eca3c187d70c1e874ae790493bc092496f706fc4381c524065efb001d",
+  "only_delta": {
+    "ROOT": {
+      "from": "/Users/m1/builds/otz-maya-v5-miniapps44-7f1757a3-attempt01",
+      "to": "/Users/m1/builds/otz-reader-menu-source-maya-v5-7f1757a3-attempt02"
+    }
+  },
+  "source_runner_unchanged": true,
+  "oracle_unchanged": true,
+  "all_154_inputs_unchanged": true,
+  "functions_ast_identical": true
+}

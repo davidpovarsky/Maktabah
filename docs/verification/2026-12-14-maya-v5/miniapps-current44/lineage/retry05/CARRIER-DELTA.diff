@@ -1,0 +1,20 @@
+--- attempt04/controller
++++ attempt05/controller
+@@ -22,7 +22,7 @@
+ import time
+ import traceback
+ 
+-ROOT = Path('/Users/m1/builds/otz-reader-menu-source-maya-v5-7f1757a3-attempt04')
++ROOT = Path('/Users/m1/builds/otz-reader-menu-source-maya-v5-7f1757a3-attempt05')
+ SOURCE = ROOT / 'source'
+ OUTPUT = ROOT / 'original44'
+ EVIDENCE = ROOT / 'controller44'
+@@ -32,7 +32,7 @@
+ BASELINE_BLOB = '57770e2735417b85a3f59ad078d736706bc2dd4f'
+ BASELINE_SHA256 = 'a7c5969a9e601861f4e1cf2696eb74d553031fc9b617c307ca4c03683bf5695e'
+ ARCHIVE_SHA256 = '05fc8ff79080a60da843c16532b71378a705b05cd2dba434cb9f31ba9f5f7ee0'
+-SNAPSHOT_RECEIPT_SHA256 = 'eef2268570fcd3f857584a92f677c71a3d4497848f75dbd92a163ce3c2079bef'
++SNAPSHOT_RECEIPT_SHA256 = 'f140f63dd59be79cb15634a0714af80b0bb38baa4998311c4479ca207f2b0fdc'
+ SNAPSHOT_HEAD = 'bcd4aab22e4efd7c72829311deaf4b6671fc3e34'
+ SNAPSHOT_TREE = '19056684c1adfc85b4c4cf780668a6e010f9dfb7'
+ INPUTS_SHA256 = 'a45223ea60a3e6d8e09f5940d26effaf3378a629fd381173abe8d236f56f26a5'

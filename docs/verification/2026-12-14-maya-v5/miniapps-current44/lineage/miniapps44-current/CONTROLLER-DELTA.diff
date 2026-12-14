@@ -1,0 +1,66 @@
+--- original/run_original_miniapps44.py
++++ current/run_original_miniapps44.py
+@@ -1,4 +1,4 @@
+-"""Finite Mac2 wrapper for one unchanged original MiniApps44 acceptance run.
++"""Finite Mac1 M4 wrapper for one unchanged original MiniApps44 acceptance run.
+ 
+ Preparation status: PREPARED_NOT_ENTERED. The execution owner must supply the
+ finite RAM/NEW forecast; no numeric capacity default is inferred from35/45.
+@@ -22,20 +22,20 @@
+ import time
+ import traceback
+ 
+-ROOT = Path('/Users/m1/builds/otz-reader-menu-source-tamar-v4-d6a5d86b-44-01')
++ROOT = Path('/Users/m1/builds/otz-maya-v5-miniapps44-7f1757a3-attempt01')
+ SOURCE = ROOT / 'source'
+ OUTPUT = ROOT / 'original44'
+ EVIDENCE = ROOT / 'controller44'
+-OWNER = 'agent-090dfdb5118444ab8b7e447ffb7eee7d'
+-UPSTREAM_COMMIT = '2e73b673dddf78f9c400c0e364ed2a7876da6d63'
++OWNER = 'agent-65bbc5d07ae5449bb53d47a1fcb97f7a'
++UPSTREAM_COMMIT = '0ed410dc59bab1499a376f963c4ed5f94e92c408'
+ BASELINE_COMMIT = 'd7c032f6000baca5e8e10e43968d4dca222bd231'
+ BASELINE_BLOB = '57770e2735417b85a3f59ad078d736706bc2dd4f'
+ BASELINE_SHA256 = 'a7c5969a9e601861f4e1cf2696eb74d553031fc9b617c307ca4c03683bf5695e'
+-ARCHIVE_SHA256 = 'fe215f35cbab0dc97e826176bb521f6d03d28125533e048340268d85544b0b95'
+-SNAPSHOT_RECEIPT_SHA256 = 'cb635e07f3f986465096f66c4b01faaca1b75b87d39a19c300530f950389bd01'
+-SNAPSHOT_HEAD = '8be7753f3f3d5f163853d092c4cf9e0ca919944b'
+-SNAPSHOT_TREE = '065a97ae32de1a3f62d8bcc4134f91585446b73a'
+-INPUTS_SHA256 = 'e9d59cee70a2dae014bbe51941903ae0c724d3e7831b5c90caf347f5c225c14a'
++ARCHIVE_SHA256 = '3f1b446230b6899c76a8b37554479348d1b35e88b51791dcd443cce517377b00'
++SNAPSHOT_RECEIPT_SHA256 = '184ff5922da3392d307efd0fce2afcca46d3e9063e9fe4370877a5267c54c66e'
++SNAPSHOT_HEAD = 'd8fa9270b3e23d7d60a4adfca11ee60d065a6d5b'
++SNAPSHOT_TREE = '64201922bfcead261948c6a06db22af857103b67'
++INPUTS_SHA256 = 'f8e5e95e189c70d79c43bdd5f8486a73f3c4e2238934be7427a0d0512be9a183'
+ WRAPPER = 'Source/UI/iOS/Wrappers/iOSIbarotTextView.swift'
+ RUNNER = 'Tests/HQ/reader-annotation-menu/run_native.py'
+ ORACLE = 'Tests/HQ/reader-annotation-menu/CASE-ORACLE.json'
+@@ -166,16 +166,16 @@
+ 
+ assert sys.platform == 'darwin', 'The unchanged original runner requires Apple SDKs'
+ assert os.getuid() == 501 and os.geteuid() == 501, 'Use original normal m1 user'
+-assert command(['/bin/hostname']) == 'b9c3396a-d75c-4700-870e-9cb7387c97ae', 'This preparation is scoped to Mac2'
++assert command(['/bin/hostname']) == '1f624907-58ac-4503-b147-02480113b67a', 'This preparation is scoped to the new Mac1 M4'
+ assert re.fullmatch(r'[0-9a-f]{40}', options.source_head), 'Supply the actual new Git input-snapshot HEAD'
+ assert options.source_head == SNAPSHOT_HEAD
+ assert options.source_head != UPSTREAM_COMMIT, 'Do not label a derived154-file snapshot as the full application commit'
+ assert options.input_archive_sha256 == ARCHIVE_SHA256 and sha(options.input_archive) == ARCHIVE_SHA256
+ assert options.source_inputs_sha256 == INPUTS_SHA256
+ inputs_raw, INPUTS = frozen_json(options.source_inputs, options.source_inputs_sha256)
+-assert len(INPUTS) == 154 and sum(item['bytes'] for item in INPUTS.values()) == 2013133
++assert len(INPUTS) == 154 and sum(item['bytes'] for item in INPUTS.values()) == 2028769
+ forecast_raw, packet = frozen_json(options.forecast_json, options.forecast_sha256)
+-assert packet['owner'] == OWNER and packet['hostname'] == 'b9c3396a-d75c-4700-870e-9cb7387c97ae'
++assert packet['owner'] == OWNER and packet['hostname'] == '1f624907-58ac-4503-b147-02480113b67a'
+ assert packet['source_root'] == str(SOURCE) and packet['source_head'] == options.source_head
+ FORECAST = packet['forecast']
+ RETURNS = packet['returns']
+@@ -200,7 +200,7 @@
+ assert snapshot['owner'] == OWNER and snapshot['kind'] == 'GENUINE_DERIVED_ACCEPTANCE_INPUT_SNAPSHOT'
+ assert snapshot['actual_head'] == SNAPSHOT_HEAD and snapshot['actual_tree'] == SNAPSHOT_TREE
+ assert snapshot['upstream_provenance_commit'] == UPSTREAM_COMMIT and snapshot['upstream_head_claimed'] is False
+-assert snapshot['source_files'] == 154 and snapshot['source_bytes'] == 2013133 and snapshot['all_inputs_exact'] is True
++assert snapshot['source_files'] == 154 and snapshot['source_bytes'] == 2028769 and snapshot['all_inputs_exact'] is True
+ assert snapshot['source_inputs_sha256'] == INPUTS_SHA256 and snapshot['git_status_clean'] is True
+ assert snapshot['baseline_commit'] == BASELINE_COMMIT and snapshot['baseline_blob'] == BASELINE_BLOB
+ assert snapshot['baseline_git_show_verified'] is True and snapshot['baseline_git_path_objects'] == 7

@@ -1,0 +1,13 @@
+{
+  "status": "STAGED_NOT_ENTERED",
+  "at": 1797269730.417612,
+  "elapsed": 0.915650167,
+  "root": "/Users/m1/builds/otz-maya-v5-miniapps44-7f1757a3-attempt01",
+  "files": 154,
+  "source_head": "d8fa9270b3e23d7d60a4adfca11ee60d065a6d5b",
+  "source_provenance": "0ed410dc59bab1499a376f963c4ed5f94e92c408",
+  "controller_sha256": "325148b0f65526365465c8426aab1f375facb4a7355c754da6663354c0e4971b",
+  "toolchain": "swift-driver version: 1.168.6 Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "xcode": "Xcode 27.0\nBuild version 27A266a\n",
+  "physical_input_bytes": 3751328
+}

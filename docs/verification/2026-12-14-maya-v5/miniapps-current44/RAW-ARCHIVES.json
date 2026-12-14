@@ -1,0 +1,2368 @@
+{
+  "attempt01.tar.gz": {
+    "bytes": 45214,
+    "files": {
+      "CONTROLLER.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "CONTROLLER.stdout": {
+        "bytes": 2488,
+        "sha256": "93a7905b73e45c38aefcc05de39d2a38cc169fa2a401195679e2af0fb2d6ed1b"
+      },
+      "CURRENT-SOURCE-INTAKE.json": {
+        "bytes": 755,
+        "sha256": "bcc320f438647199d4ffde491bb377a5429b6504261feb0d61d361cccb4c523c"
+      },
+      "DISPATCH.json": {
+        "bytes": 280,
+        "sha256": "67f7ee9391aaf61d0c2ea97557d79503529090c73a41374d6dcac046fc42c4d9"
+      },
+      "FORECAST.json": {
+        "bytes": 3223,
+        "sha256": "282015933c8a731e1597eae4af9df7de5159cc082a9cf68425a500258cf91bd1"
+      },
+      "INDEPENDENT-CLOSURE.json": {
+        "bytes": 702,
+        "sha256": "a2f1cf28fc98c255d3f4f33431f96ee63d54e34ab5310932e7bb77c1ac20cb2b"
+      },
+      "INPUT-SNAPSHOT.json": {
+        "bytes": 1240,
+        "sha256": "184ff5922da3392d307efd0fce2afcca46d3e9063e9fe4370877a5267c54c66e"
+      },
+      "LATEST-PRODUCT-BINDING.json": {
+        "bytes": 275,
+        "sha256": "4eb2b45814c4467f00f66a75359337814f1a16eeb1805fde7fd4f244464f9cca"
+      },
+      "PREFLIGHT-1797270341.json": {
+        "bytes": 280,
+        "sha256": "8f8ed2cc76ac0b886753e4d5823a8d7f471c41aed4c70b126dcc967ea24874c9"
+      },
+      "PROVIDER-TERMINAL.json": {
+        "bytes": 442,
+        "sha256": "10a7ed19f6f4eafe459adf4fe9889ef2f4d63c43f18b17b3cc69e12be7c9fc41"
+      },
+      "PROVIDER.json": {
+        "bytes": 5293,
+        "sha256": "69a37974a45f6ed0edd7f215cadd2b14ff2ed846981fafbd76689c9c70bcabd6"
+      },
+      "REVIEW.json": {
+        "bytes": 2190,
+        "sha256": "271460d6eade6eaab705659e7d7290bae40e046aec110d0b0798fb4635985b71"
+      },
+      "ROUTE-PROBE.json": {
+        "bytes": 2942,
+        "sha256": "b4e4f2293af999a133557b9ad3cc7d05289e168479350f07425b7d0c2b246df9"
+      },
+      "SOURCE-INPUTS.json": {
+        "bytes": 42026,
+        "sha256": "f8e5e95e189c70d79c43bdd5f8486a73f3c4e2238934be7427a0d0512be9a183"
+      },
+      "STAGING.json": {
+        "bytes": 631,
+        "sha256": "1cb7dd31bc311dd03121e6f3a20d381f8a9c10befd3ad36e054bdad8f55592a3"
+      },
+      "controller44/FORECAST.json": {
+        "bytes": 3223,
+        "sha256": "282015933c8a731e1597eae4af9df7de5159cc082a9cf68425a500258cf91bd1"
+      },
+      "controller44/INPUT-SNAPSHOT.json": {
+        "bytes": 1240,
+        "sha256": "184ff5922da3392d307efd0fce2afcca46d3e9063e9fe4370877a5267c54c66e"
+      },
+      "controller44/RESULT.json": {
+        "bytes": 10400,
+        "sha256": "08794cb32ff3ddfb29c5b7b26d81c8cc1d75c1b80c518988cdafdbe00b4f905e"
+      },
+      "controller44/SOURCE-INPUTS.json": {
+        "bytes": 42026,
+        "sha256": "f8e5e95e189c70d79c43bdd5f8486a73f3c4e2238934be7427a0d0512be9a183"
+      },
+      "controller44/controller.py": {
+        "bytes": 22320,
+        "sha256": "325148b0f65526365465c8426aab1f375facb4a7355c754da6663354c0e4971b"
+      },
+      "controller44/original-driver.log": {
+        "bytes": 466,
+        "sha256": "a5ea3f99722e9f263a4de0f3947e5c7c24d3a66f6153dcbfa55f7d9a93018987"
+      }
+    },
+    "sha256": "cc7ca400c0f656a74761f35abc33aece17fabf180c00649081ca6c8bb6d16be5",
+    "source": "/mnt/development/projects/otz-maya-v5-7f1757a3/miniapps44-current/mac2-attempt01"
+  },
+  "attempt02.tar.gz": {
+    "bytes": 58024,
+    "files": {
+      "CONTROLLER.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "CONTROLLER.stdout": {
+        "bytes": 2505,
+        "sha256": "006b4d2408f1b77e917eabad6ef30562d4ca60fd798aa7692504d5861074fcbf"
+      },
+      "CURRENT-SOURCE-INTAKE.json": {
+        "bytes": 755,
+        "sha256": "bcc320f438647199d4ffde491bb377a5429b6504261feb0d61d361cccb4c523c"
+      },
+      "DISPATCH.json": {
+        "bytes": 288,
+        "sha256": "1c053586ca3d38506cead7d66e8bf5c68b882b527ba564f47a30e606f7680e2e"
+      },
+      "FORECAST.json": {
+        "bytes": 3231,
+        "sha256": "cf279117143fa696395933d17e8afcaa76b3000c06a52edf0cec4dab87cd7c45"
+      },
+      "INDEPENDENT-CLOSURE.json": {
+        "bytes": 2934,
+        "sha256": "1a420a976a4b460cdd15061817ace37c681d69500daa55afd4323912286c765d"
+      },
+      "INPUT-SNAPSHOT.json": {
+        "bytes": 1240,
+        "sha256": "184ff5922da3392d307efd0fce2afcca46d3e9063e9fe4370877a5267c54c66e"
+      },
+      "LATEST-PRODUCT-BINDING.json": {
+        "bytes": 275,
+        "sha256": "4eb2b45814c4467f00f66a75359337814f1a16eeb1805fde7fd4f244464f9cca"
+      },
+      "PROVIDER-TERMINAL.json": {
+        "bytes": 456,
+        "sha256": "9de39f22edc28aec406ac6bcb83d363b2071d3dfed4521056fa9377567bcf690"
+      },
+      "PROVIDER.json": {
+        "bytes": 5331,
+        "sha256": "90adf1a0867d512c32241fa9b657d9deedd7747bdbc9560a96388c1631113d2b"
+      },
+      "ROUTE-PROBE.json": {
+        "bytes": 2942,
+        "sha256": "b4e4f2293af999a133557b9ad3cc7d05289e168479350f07425b7d0c2b246df9"
+      },
+      "SOURCE-INPUTS.json": {
+        "bytes": 42026,
+        "sha256": "f8e5e95e189c70d79c43bdd5f8486a73f3c4e2238934be7427a0d0512be9a183"
+      },
+      "STAGING.json": {
+        "bytes": 678,
+        "sha256": "a2d60c317b02d2af06783c7451a8e121654ddaedb82d2dfb66c27e4a64a6b56f"
+      },
+      "controller44/FORECAST.json": {
+        "bytes": 3231,
+        "sha256": "cf279117143fa696395933d17e8afcaa76b3000c06a52edf0cec4dab87cd7c45"
+      },
+      "controller44/INPUT-SNAPSHOT.json": {
+        "bytes": 1240,
+        "sha256": "184ff5922da3392d307efd0fce2afcca46d3e9063e9fe4370877a5267c54c66e"
+      },
+      "controller44/RESULT.json": {
+        "bytes": 23784,
+        "sha256": "c5547e2a388b14bc6d08f2ac8abf956e519fcaab04a5ae493c1a4a94c6464b64"
+      },
+      "controller44/SOURCE-INPUTS.json": {
+        "bytes": 42026,
+        "sha256": "f8e5e95e189c70d79c43bdd5f8486a73f3c4e2238934be7427a0d0512be9a183"
+      },
+      "controller44/controller.py": {
+        "bytes": 22328,
+        "sha256": "9eb1bf6eca3c187d70c1e874ae790493bc092496f706fc4381c524065efb001d"
+      },
+      "controller44/original-driver.log": {
+        "bytes": 30,
+        "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+      },
+      "original44/FIXTURE-ENVIRONMENT-BINDING.json": {
+        "bytes": 939,
+        "sha256": "e645491978d8fba2c6f007e584fbf8c4fbe8b9b727719d5b53e531d6c4aaa89f"
+      },
+      "original44/OWNER-BINDINGS.json": {
+        "bytes": 916,
+        "sha256": "3e92fb2bd9b40633bc7403597bf46d5e3c5081ce2defbce8c494b2529c1c4d0d"
+      },
+      "original44/SOURCE-INPUTS.json": {
+        "bytes": 29398,
+        "sha256": "373fea67b28cdd7d3fb9dbd4452d6a09317ed0619328f4b4d42adf7ae3767084"
+      },
+      "original44/baseline-BINDING.json": {
+        "bytes": 3529,
+        "sha256": "5d1bd3e1bf107fefc6c568172c0e82374b4064ee1df90e7db28d258449ea145e"
+      },
+      "original44/candidate-BINDING.json": {
+        "bytes": 3791,
+        "sha256": "9ab25c3fc20663e9b91b648bbff944e6c6cbba1d654b0c0879458e9fa7a7dda9"
+      }
+    },
+    "sha256": "5242829979b5ade73f149dd91a138bdc5aba2255d96c549474bbb531b1732406",
+    "source": "/mnt/development/projects/otz-maya-v5-7f1757a3/miniapps44-current/mac2-attempt02"
+  },
+  "attempt03.tar.gz": {
+    "bytes": 1275876,
+    "files": {
+      "CARRIER-DELTA.diff": {
+        "bytes": 3124,
+        "sha256": "092c8b742e29cc7c06ca1773670da12d0727fdf97a5f1365e436b06fa401459f"
+      },
+      "CONTROLLER.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "CONTROLLER.stdout": {
+        "bytes": 9043,
+        "sha256": "575d57d787b892d8a99ff5b8b7945edd22db2593f486c5b44474b2dd152c267d"
+      },
+      "DISPATCH.json": {
+        "bytes": 288,
+        "sha256": "abcfac6f8abbbc75896532c0a031e83409d7f8ec5157249f0c9694e2087b319e"
+      },
+      "FORECAST.json": {
+        "bytes": 12565,
+        "sha256": "cbc6e72d8df968fc7e8fe55b789394329f0a155ffd80831c65e67e25c227a349"
+      },
+      "INDEPENDENT-CLOSURE.json": {
+        "bytes": 917,
+        "sha256": "0483f16063797829480e2c34c1d0c4461a9ec03ce7352577069be5bbb26f8a0d"
+      },
+      "INPUT-SNAPSHOT.json": {
+        "bytes": 1479,
+        "sha256": "6bcf85080507942809da2f46b9b216742cd1c0868cf32d9802dd02f49541fd36"
+      },
+      "LATEST-PRODUCT-BINDING.json": {
+        "bytes": 428,
+        "sha256": "861438d5e6d42422d9b38c8ce269e92a91f7fed3d798ee808a0c6781bf5eb43e"
+      },
+      "NATIVE-BUILD-ENGINE.diff": {
+        "bytes": 1047,
+        "sha256": "b84630d77ab6d03e1b41253d8d9ca6fae9a3a848cf0fa8d2d4410ecd1cb00a2a"
+      },
+      "PROVIDER-TERMINAL.json": {
+        "bytes": 451,
+        "sha256": "95fb4cb15f4a2e022eca245763fbb2d1f54e558c59c09426e13e74003f016640"
+      },
+      "REVIEW.json": {
+        "bytes": 2355,
+        "sha256": "d53635b1a7ae85eb8d822117fdb661202e8749802356a7d5105c92ccda590fba"
+      },
+      "SOURCE-INPUTS.json": {
+        "bytes": 42026,
+        "sha256": "95b1d14d558a5d6666e9ef2cdde7928781a6af7d1c58b36866f18184d8dce4bd"
+      },
+      "STAGED.json": {
+        "bytes": 383,
+        "sha256": "070a977cdd7f8a9b60adad91e502319ad6f4e9c320ad3ebd2cf643b80e38b243"
+      },
+      "component44.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controller44/FORECAST.json": {
+        "bytes": 12565,
+        "sha256": "cbc6e72d8df968fc7e8fe55b789394329f0a155ffd80831c65e67e25c227a349"
+      },
+      "controller44/INPUT-SNAPSHOT.json": {
+        "bytes": 1479,
+        "sha256": "6bcf85080507942809da2f46b9b216742cd1c0868cf32d9802dd02f49541fd36"
+      },
+      "controller44/RESULT.json": {
+        "bytes": 101228,
+        "sha256": "b5cb55fc1e294198c945898c7c8ae7a699f41d84860f935a571a4949fba206d8"
+      },
+      "controller44/SOURCE-INPUTS.json": {
+        "bytes": 42026,
+        "sha256": "95b1d14d558a5d6666e9ef2cdde7928781a6af7d1c58b36866f18184d8dce4bd"
+      },
+      "controller44/controller.py": {
+        "bytes": 22328,
+        "sha256": "18aaa2bc461dc8e98d080dc9c1e125058863d63c2fbf38936019945f14692435"
+      },
+      "controller44/original-driver.log": {
+        "bytes": 198,
+        "sha256": "9e1a60f6c6ea3867f66d439ece36fc54027a1776cba5dcd45e45caa929998e71"
+      },
+      "miniapps44-input-snapshot.tar.gz": {
+        "bytes": 1024053,
+        "sha256": "76432133b7988e3d84137ab5b9043b9612af49526eca715bbdadab18944c44f5"
+      },
+      "original44/COMMANDS.json": {
+        "bytes": 659,
+        "sha256": "84995d81ffc0c163b00fba7dadc1746f5d80488a983bc5e91bb7ece4704b9c17"
+      },
+      "original44/FIXTURE-ENVIRONMENT-BINDING.json": {
+        "bytes": 939,
+        "sha256": "e645491978d8fba2c6f007e584fbf8c4fbe8b9b727719d5b53e531d6c4aaa89f"
+      },
+      "original44/OWNER-BINDINGS.json": {
+        "bytes": 916,
+        "sha256": "3e92fb2bd9b40633bc7403597bf46d5e3c5081ce2defbce8c494b2529c1c4d0d"
+      },
+      "original44/RESULT.json": {
+        "bytes": 73692,
+        "sha256": "49a0c61edfd805d4d8814218c46ea90fb47d9b05d82bf157a853c352c15dfd30"
+      },
+      "original44/SOURCE-INPUTS.json": {
+        "bytes": 29398,
+        "sha256": "6f026022a323517f22be1a9bb26419d7f9392b7d99472f8a16f85a0bb4e6ae06"
+      },
+      "original44/baseline-BINDING.json": {
+        "bytes": 3529,
+        "sha256": "5d1bd3e1bf107fefc6c568172c0e82374b4064ee1df90e7db28d258449ea145e"
+      },
+      "original44/baseline-iOSIbarotTextView.swift": {
+        "bytes": 74054,
+        "sha256": "a7c5969a9e601861f4e1cf2696eb74d553031fc9b617c307ca4c03683bf5695e"
+      },
+      "original44/candidate-BINDING.json": {
+        "bytes": 3791,
+        "sha256": "9ab25c3fc20663e9b91b648bbff944e6c6cbba1d654b0c0879458e9fa7a7dda9"
+      },
+      "original44/candidate-iOSIbarotTextView.swift": {
+        "bytes": 90200,
+        "sha256": "2904390d2479d7fc2009ed0adf82bbb5ada1511c6bbe4ee55a414124ff74af7b"
+      },
+      "original44/compile.log": {
+        "bytes": 230731,
+        "sha256": "4ebd369a451122c29369b6b8127a1661b84a4775cee52a47c7229a804c8f5b3d"
+      },
+      "original44/original-MaktabahUserDataEnvironment.swift": {
+        "bytes": 2387,
+        "sha256": "fa4a75ab61bcd75aaef2c5505ecba39d291292050b3f847967a847773b25841a"
+      },
+      "original44/owned-package/Package.swift": {
+        "bytes": 752,
+        "sha256": "92eca40f29ca549d1b21088efa6f45f83228afabcdca351c8fb22e003dbf1cc9"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/Annotation.swift": {
+        "bytes": 1580,
+        "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationChangeTypes.swift": {
+        "bytes": 1589,
+        "sha256": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationCloudEnvelope.swift": {
+        "bytes": 16615,
+        "sha256": "161d12a38cf5ec92608b9510c6fc2f8e5a9fb966cc2c0b5ce3f772318d8364e5"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationCloudEnvelopeCloudKit.swift": {
+        "bytes": 26893,
+        "sha256": "afca0ca1670c924e208ed05353d020ec6dda5491dede732e0192b3aa44e57c74"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationCloudEnvelopeStore.swift": {
+        "bytes": 70817,
+        "sha256": "ea3b3fc3cd9b91c352dcc634c4580543a0f2a888ea75d230dccec0c44e720044"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationCloudImportIdentity.swift": {
+        "bytes": 854,
+        "sha256": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationEvent.swift": {
+        "bytes": 317,
+        "sha256": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationExchangeIdentity.swift": {
+        "bytes": 17421,
+        "sha256": "32e9c8fcfd662c8562a1d5e0f64cbfd3bde1134651472a56d637ac4a8569760b"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationExchangeLedger.swift": {
+        "bytes": 110019,
+        "sha256": "1398b11b5d5f3793f07aa04592698e38624d1b6674473b67305ff64cfda54621"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationLocalEditorCloudKit.swift": {
+        "bytes": 3520,
+        "sha256": "1fbb01a3c74a45978c886a2ebce1964cadbb415602e4d1202a4b088762762925"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationLocalEditorCloudOwnership.swift": {
+        "bytes": 17494,
+        "sha256": "c14a53c081c11b35acd1815d03dd1cdd6b50af93a3da8543832bdb9701e16a50"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationLocalEditorModels.swift": {
+        "bytes": 9791,
+        "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationLocalEditorPersistence.swift": {
+        "bytes": 94272,
+        "sha256": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationLocalEditorSession.swift": {
+        "bytes": 25291,
+        "sha256": "fc234e59a2bb560170a2daabc663f0e88a1141519c34cad2f2c2dc52ea7f959b"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationNode.swift": {
+        "bytes": 4515,
+        "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationRepository.swift": {
+        "bytes": 48666,
+        "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationStore.swift": {
+        "bytes": 16370,
+        "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationSyncHandler.swift": {
+        "bytes": 3504,
+        "sha256": "42f673842385504947fe5f4c798282a67920c1bd051cd67558723aa5defaea7a"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/CloudKitCoreManager.swift": {
+        "bytes": 15000,
+        "sha256": "ca77a91ae804d6592be7a5cec218e1771d99dc7997840ae88d8c81bf0064a0db"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/CloudKitSyncable.swift": {
+        "bytes": 1329,
+        "sha256": "439c932ab1686853198bb953ace1195f8acb57048b979c12d540e96d4443f69d"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/CloudKitUploadDebouncer.swift": {
+        "bytes": 1979,
+        "sha256": "20f36acf1114f2d13c3d7edbaa1979b5bdc89aa9caeabec00b818ee4cf59f9a2"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/ITorahAppGroupIdentifiers.swift": {
+        "bytes": 422,
+        "sha256": "22bbf13b90e8caa66ab628c3cb0ffa36697b27719bd1b1d916a372eca3063130"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/LocalAnnotationCloudBoundary.swift": {
+        "bytes": 599,
+        "sha256": "080306f6c765208bd4e2012267eb9866181e4bc25285d7beea6578d405a771b7"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/LocalAnnotationEditorBoundary.swift": {
+        "bytes": 3758,
+        "sha256": "0d5eee1b035e3b05938f72e6acb08415c2a621870dd51795a90eb83eacb16b46"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/MaktabahUserDataFileLease.swift": {
+        "bytes": 3628,
+        "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/MaktabahUserDataStorage.swift": {
+        "bytes": 14519,
+        "sha256": "2da9fef54b29d7db92dd30be0313774bcef6cd13cb522d49df690452aa1ccfb0"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/MenuControls.swift": {
+        "bytes": 27539,
+        "sha256": "648b392c30289328d89477d16fa4f1601e0afaad416ef5c243376383f8796f56"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/MenuPorts.swift": {
+        "bytes": 8143,
+        "sha256": "57b24b15f74d6b205eb603a24b3914ed73c48732ee5e379242ab2e0d617dd8b8"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/NativeComponentSourceObservation.swift": {
+        "bytes": 3125,
+        "sha256": "24ff00ddfc80351456bda7270ecb7a5bb48e2029fa9991721e3aa1d8d3a35e3f"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/OriginalLocalFixturePrefix.swift": {
+        "bytes": 6888,
+        "sha256": "8482c60a01a1b57a69f21f13ea6165f85bd4eabd7517142bb161a8dae536c037"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/OriginalSourceOwners.swift": {
+        "bytes": 8231,
+        "sha256": "48f0d6733d4d92c4fcd4a44f1239ad8566582f929e6019e3a7bf6c72d7a86fc8"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/OwnedUserDataEnvironment.swift": {
+        "bytes": 1547,
+        "sha256": "e42cec69764fd7eed3c5f39e396825b2d4e9aa422174fef1e1fca4127a131392"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/ReaderSelectionRangeMapper.swift": {
+        "bytes": 8193,
+        "sha256": "e37284cd6f08a4bb6d910af7732a1f870a1e3a263615dc2b7d5d9a7cde82f6f2"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/SQLiteDatabase.swift": {
+        "bytes": 30263,
+        "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/SourceTextIdentity.swift": {
+        "bytes": 1110,
+        "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/SyncPendingStore.swift": {
+        "bytes": 3534,
+        "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/TorahAnnotationEnvelope.swift": {
+        "bytes": 10075,
+        "sha256": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/UnusedZstdBoundary.swift": {
+        "bytes": 443,
+        "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/baseline-menu.swift": {
+        "bytes": 15517,
+        "sha256": "824e759566ec8fb91c35c7fab8c4992165335ee3a3759e42bee26c300d58235f"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/candidate-menu.swift": {
+        "bytes": 17543,
+        "sha256": "eedbda03a145b75c125fd75f255d145164dafa107866024f88bc50fefeacbdab"
+      },
+      "run_original_miniapps44_mac2_attempt03.py": {
+        "bytes": 22328,
+        "sha256": "18aaa2bc461dc8e98d080dc9c1e125058863d63c2fbf38936019945f14692435"
+      }
+    },
+    "sha256": "f84f858bcf5df71e18aaca0d86eff1fc647c74f1a4bfeda4a28dda068a13a8c1",
+    "source": "/mnt/development/projects/otz-maya-v5-7f1757a3/miniapps44-native/mac2-attempt03"
+  },
+  "attempt04.tar.gz": {
+    "bytes": 31280,
+    "files": {
+      "CARRIER-DELTA.diff": {
+        "bytes": 3819,
+        "sha256": "9dfe829b72bd1e397d6f038b143f6fa89a2861d8059617fb5158ed4fdbc5f521"
+      },
+      "CONTROLLER.stderr": {
+        "bytes": 307,
+        "sha256": "e30b15b85e43d47eaa6aef66e43ca8b7eb77f7b69a698581f6e9e17cfecb99b3"
+      },
+      "CONTROLLER.stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "DISPATCH.json": {
+        "bytes": 288,
+        "sha256": "e4239ce41385c847bf8c1cef3ffa88c427512565bd24758f44ffa039ad6c8023"
+      },
+      "FORECAST.json": {
+        "bytes": 16267,
+        "sha256": "c2100518e4f3b799faeb10fb43e8636c2c5c59b7b9f0e83e93cbd0eae904f177"
+      },
+      "INDEPENDENT-CLOSURE.json": {
+        "bytes": 1240,
+        "sha256": "89fa10d8154971462ffcb2ebecd59afd0e4b0db88acd25fff13484a54a310a66"
+      },
+      "INPUT-SNAPSHOT.json": {
+        "bytes": 3335,
+        "sha256": "eef2268570fcd3f857584a92f677c71a3d4497848f75dbd92a163ce3c2079bef"
+      },
+      "LATEST-PRODUCT-BINDING.json": {
+        "bytes": 514,
+        "sha256": "b4df48bc65dd992c5099d62a87bff0f83b4d62e7e88ef9caa1a89ef63044e277"
+      },
+      "PROVIDER-TERMINAL.json": {
+        "bytes": 458,
+        "sha256": "7a2606577e6a386ef99f279b66ea6e63aed3c11af91beb9f5fcd286fc1a23bd2"
+      },
+      "REVIEW.json": {
+        "bytes": 3957,
+        "sha256": "35b5d1529053e8768ff037cd727d6ef1c466da03033eed7777fd62edab36523f"
+      },
+      "SOURCE-INPUTS.json": {
+        "bytes": 42792,
+        "sha256": "a45223ea60a3e6d8e09f5940d26effaf3378a629fd381173abe8d236f56f26a5"
+      },
+      "STAGING.json": {
+        "bytes": 872,
+        "sha256": "c02a19987774712e095ec0f03d7b05c92ce30c4a8f9f6deb27b4786453a8cec1"
+      },
+      "run_original_miniapps44_mac2_attempt04.py": {
+        "bytes": 22328,
+        "sha256": "23b7fb14eea838f15c7b23a6fc416b25e69dbbb728378806b52ecf335208e8a6"
+      }
+    },
+    "sha256": "efc381505ea8e769961239db9fbecbb6ae080a441eb95869c9ba0bcc81e458e7",
+    "source": "/mnt/development/projects/otz-maya-v5-7f1757a3/miniapps44-closure/mac2-attempt04"
+  },
+  "attempt05.tar.gz": {
+    "bytes": 3321893,
+    "files": {
+      "CARRIER-DELTA.diff": {
+        "bytes": 998,
+        "sha256": "841fa171e4e18456569053c0ce3336bb2a2b500ead00b79f95f84e5201548f91"
+      },
+      "CONTROLLER.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "CONTROLLER.stdout": {
+        "bytes": 11899,
+        "sha256": "9646bccd7101c16eca0e60a6f9893e56ef2ea582b169840c3baa382d3c1b268f"
+      },
+      "DISPATCH.json": {
+        "bytes": 286,
+        "sha256": "e6d3c348b4925f3243e0d4860962e6e72b5bafd7d8d5f0af67d9b4cb8905ae23"
+      },
+      "FORECAST.json": {
+        "bytes": 16267,
+        "sha256": "dd50a3bd6c22ee8180d5c7a13893bc500af368ed7499b33bccec77fb89d4054d"
+      },
+      "INDEPENDENT-CLOSURE.json": {
+        "bytes": 3446,
+        "sha256": "461fb2cfd39edee86f71cb276022cc002d7d775c6a6b3821b67c489e9495d86c"
+      },
+      "INPUT-SNAPSHOT.json": {
+        "bytes": 3335,
+        "sha256": "f140f63dd59be79cb15634a0714af80b0bb38baa4998311c4479ca207f2b0fdc"
+      },
+      "LATEST-PRODUCT-BINDING.json": {
+        "bytes": 514,
+        "sha256": "7baf131a4055f14e16fadf15544095d34ef9450654f3540837bee593e3ccefee"
+      },
+      "PROVIDER-TERMINAL.json": {
+        "bytes": 455,
+        "sha256": "7c1b1df55f023d8236179cacdf1dd168e2fb893aaaa727c9736102811d399325"
+      },
+      "RAW-CUSTODY.json": {
+        "bytes": 13250,
+        "sha256": "564883f6f65492e037476ef30ab35241222fdf5d509f32aea01579cc44be5e78"
+      },
+      "REVIEW.json": {
+        "bytes": 3157,
+        "sha256": "c6289db35b6eeef4838320f5242b1ba499fe31ae2c253b611aa8eb5fcec73250"
+      },
+      "SOURCE-INPUTS.json": {
+        "bytes": 42792,
+        "sha256": "a45223ea60a3e6d8e09f5940d26effaf3378a629fd381173abe8d236f56f26a5"
+      },
+      "STAGING.json": {
+        "bytes": 872,
+        "sha256": "93a78688a59fe03cf89bec89ca781ddfa8586f75ddbf1462ae69027033204aed"
+      },
+      "compiled/ReaderAnnotationMenu": {
+        "bytes": 10909344,
+        "sha256": "d9bac32e3fb1904f3664fb90548d1ee713c05fa76ad2774e073a85b3021a10b7"
+      },
+      "component44.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controller44/FORECAST.json": {
+        "bytes": 16267,
+        "sha256": "dd50a3bd6c22ee8180d5c7a13893bc500af368ed7499b33bccec77fb89d4054d"
+      },
+      "controller44/INPUT-SNAPSHOT.json": {
+        "bytes": 3335,
+        "sha256": "f140f63dd59be79cb15634a0714af80b0bb38baa4998311c4479ca207f2b0fdc"
+      },
+      "controller44/RESULT.json": {
+        "bytes": 99630,
+        "sha256": "f9bc5d89f3a6c511900552dd85bd27aa2649e40495b68acd5d96ae4713eb943c"
+      },
+      "controller44/SOURCE-INPUTS.json": {
+        "bytes": 42792,
+        "sha256": "a45223ea60a3e6d8e09f5940d26effaf3378a629fd381173abe8d236f56f26a5"
+      },
+      "controller44/controller.py": {
+        "bytes": 22328,
+        "sha256": "13f9aeadee9affbd35ce28d0c8dd7612dd80177591f36476957799abb6832a46"
+      },
+      "controller44/original-driver.log": {
+        "bytes": 202,
+        "sha256": "98444a95c2317ae6f8f10473a216246e00601f9dab2ce74e303a62862a61c841"
+      },
+      "original44/COMMANDS.json": {
+        "bytes": 1768,
+        "sha256": "643b02ec804c1ed7c6e9dbcc1fc89602c5fe49074ca3208f1f8603bc3db88992"
+      },
+      "original44/CURRENT-CLOSURE-BINDINGS.json": {
+        "bytes": 3726,
+        "sha256": "54081fec84c66033a3e568a9f9f1d3caf5ba19cb7149466802fc8e4b20f02d97"
+      },
+      "original44/FIXTURE-ENVIRONMENT-BINDING.json": {
+        "bytes": 939,
+        "sha256": "e645491978d8fba2c6f007e584fbf8c4fbe8b9b727719d5b53e531d6c4aaa89f"
+      },
+      "original44/OWNER-BINDINGS.json": {
+        "bytes": 916,
+        "sha256": "3e92fb2bd9b40633bc7403597bf46d5e3c5081ce2defbce8c494b2529c1c4d0d"
+      },
+      "original44/RESULT.json": {
+        "bytes": 82186,
+        "sha256": "9eef7cc5ec2a828fcecf3c7f9b58f1bcdeb878eef9b94408561f5a8d5e2045f6"
+      },
+      "original44/SOURCE-INPUTS.json": {
+        "bytes": 29918,
+        "sha256": "b350a0653efa89a1159ab3b0d8f4f8faba07f9c4b6e71f9538725d3f1d9687df"
+      },
+      "original44/baseline-BINDING.json": {
+        "bytes": 3529,
+        "sha256": "68d329ec7bef494159d28c90f4d401b82c562a24457a68b76bcb537109baa113"
+      },
+      "original44/baseline-iOSIbarotTextView.swift": {
+        "bytes": 74054,
+        "sha256": "a7c5969a9e601861f4e1cf2696eb74d553031fc9b617c307ca4c03683bf5695e"
+      },
+      "original44/binary-path.log": {
+        "bytes": 345,
+        "sha256": "c98f156574fd61a214a1903c6e2726e807b59a5c31afb73eb4698a0fba1e06cb"
+      },
+      "original44/candidate-BINDING.json": {
+        "bytes": 5746,
+        "sha256": "c7a729377a989d642b3ffcdc22fd3789fa6144629564c1aa8414400b68dfa34a"
+      },
+      "original44/candidate-iOSIbarotTextView.swift": {
+        "bytes": 90200,
+        "sha256": "2904390d2479d7fc2009ed0adf82bbb5ada1511c6bbe4ee55a414124ff74af7b"
+      },
+      "original44/compile.log": {
+        "bytes": 210461,
+        "sha256": "5042e853f91ba435a12ea13e2fee2091c0ae1d2a1f1606f3656c49df298e919e"
+      },
+      "original44/menu-cases.log": {
+        "bytes": 127,
+        "sha256": "46278a207ba5b86fc3d20c5d26e5d493037d0a98779f0105ec2c1d59a855bbb6"
+      },
+      "original44/original-MaktabahUserDataEnvironment.swift": {
+        "bytes": 2387,
+        "sha256": "fa4a75ab61bcd75aaef2c5505ecba39d291292050b3f847967a847773b25841a"
+      },
+      "original44/owned-package/Package.swift": {
+        "bytes": 752,
+        "sha256": "b4aaff1e67056a523c6407fe28df1d2f938383b96d6563a0dea23625ae7c65c9"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/Annotation.swift": {
+        "bytes": 1580,
+        "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationChangeTypes.swift": {
+        "bytes": 1589,
+        "sha256": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationCloudEnvelope.swift": {
+        "bytes": 16615,
+        "sha256": "161d12a38cf5ec92608b9510c6fc2f8e5a9fb966cc2c0b5ce3f772318d8364e5"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationCloudEnvelopeCloudKit.swift": {
+        "bytes": 26893,
+        "sha256": "afca0ca1670c924e208ed05353d020ec6dda5491dede732e0192b3aa44e57c74"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationCloudEnvelopeStore.swift": {
+        "bytes": 70817,
+        "sha256": "ea3b3fc3cd9b91c352dcc634c4580543a0f2a888ea75d230dccec0c44e720044"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationCloudImportIdentity.swift": {
+        "bytes": 854,
+        "sha256": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationEvent.swift": {
+        "bytes": 317,
+        "sha256": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationExchangeIdentity.swift": {
+        "bytes": 17421,
+        "sha256": "32e9c8fcfd662c8562a1d5e0f64cbfd3bde1134651472a56d637ac4a8569760b"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationExchangeLedger.swift": {
+        "bytes": 110019,
+        "sha256": "1398b11b5d5f3793f07aa04592698e38624d1b6674473b67305ff64cfda54621"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationLocalEditorCloudKit.swift": {
+        "bytes": 3520,
+        "sha256": "1fbb01a3c74a45978c886a2ebce1964cadbb415602e4d1202a4b088762762925"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationLocalEditorCloudOwnership.swift": {
+        "bytes": 17494,
+        "sha256": "c14a53c081c11b35acd1815d03dd1cdd6b50af93a3da8543832bdb9701e16a50"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationLocalEditorModels.swift": {
+        "bytes": 9791,
+        "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationLocalEditorPersistence.swift": {
+        "bytes": 94272,
+        "sha256": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationLocalEditorSession.swift": {
+        "bytes": 25291,
+        "sha256": "fc234e59a2bb560170a2daabc663f0e88a1141519c34cad2f2c2dc52ea7f959b"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationNode.swift": {
+        "bytes": 4515,
+        "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationRepository.swift": {
+        "bytes": 48666,
+        "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationStore.swift": {
+        "bytes": 16370,
+        "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationSyncHandler.swift": {
+        "bytes": 3504,
+        "sha256": "42f673842385504947fe5f4c798282a67920c1bd051cd67558723aa5defaea7a"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/CloudKitCoreManager.swift": {
+        "bytes": 15000,
+        "sha256": "ca77a91ae804d6592be7a5cec218e1771d99dc7997840ae88d8c81bf0064a0db"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/CloudKitSyncable.swift": {
+        "bytes": 1329,
+        "sha256": "439c932ab1686853198bb953ace1195f8acb57048b979c12d540e96d4443f69d"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/CloudKitUploadDebouncer.swift": {
+        "bytes": 1979,
+        "sha256": "20f36acf1114f2d13c3d7edbaa1979b5bdc89aa9caeabec00b818ee4cf59f9a2"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/CurrentSourcePorts.swift": {
+        "bytes": 3026,
+        "sha256": "a5b5c59b37882f162bf19f05bb9080e2841fcfbf4eed1c9216a4d8b517e459db"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/ITorahAppGroupIdentifiers.swift": {
+        "bytes": 422,
+        "sha256": "22bbf13b90e8caa66ab628c3cb0ffa36697b27719bd1b1d916a372eca3063130"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/LocalAnnotationCloudBoundary.swift": {
+        "bytes": 599,
+        "sha256": "080306f6c765208bd4e2012267eb9866181e4bc25285d7beea6578d405a771b7"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/LocalAnnotationEditorBoundary.swift": {
+        "bytes": 3758,
+        "sha256": "0d5eee1b035e3b05938f72e6acb08415c2a621870dd51795a90eb83eacb16b46"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/MaktabahUserDataFileLease.swift": {
+        "bytes": 3628,
+        "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/MaktabahUserDataStorage.swift": {
+        "bytes": 14519,
+        "sha256": "2da9fef54b29d7db92dd30be0313774bcef6cd13cb522d49df690452aa1ccfb0"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/MenuControls.swift": {
+        "bytes": 27539,
+        "sha256": "648b392c30289328d89477d16fa4f1601e0afaad416ef5c243376383f8796f56"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/MenuPorts.swift": {
+        "bytes": 10588,
+        "sha256": "b349afe60c13f5771b2d54e4ad19200a67460f3aa615b20f6f12c2ebd1408c4d"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/NativeComponentSourceObservation.swift": {
+        "bytes": 3125,
+        "sha256": "24ff00ddfc80351456bda7270ecb7a5bb48e2029fa9991721e3aa1d8d3a35e3f"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/OriginalCurrentMenuWitness.swift": {
+        "bytes": 11012,
+        "sha256": "5e84b7a6533093cb89dcaf4786295a825f8051f15bc75ebe20a4dd6fc33df138"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/OriginalLocalFixturePrefix.swift": {
+        "bytes": 6888,
+        "sha256": "8482c60a01a1b57a69f21f13ea6165f85bd4eabd7517142bb161a8dae536c037"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/OriginalSourceOwners.swift": {
+        "bytes": 8231,
+        "sha256": "48f0d6733d4d92c4fcd4a44f1239ad8566582f929e6019e3a7bf6c72d7a86fc8"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/OwnedUserDataEnvironment.swift": {
+        "bytes": 1547,
+        "sha256": "e42cec69764fd7eed3c5f39e396825b2d4e9aa422174fef1e1fca4127a131392"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/ReaderSelectionRangeMapper.swift": {
+        "bytes": 8193,
+        "sha256": "e37284cd6f08a4bb6d910af7732a1f870a1e3a263615dc2b7d5d9a7cde82f6f2"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/SQLiteDatabase.swift": {
+        "bytes": 30263,
+        "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/SourceTextIdentity.swift": {
+        "bytes": 1110,
+        "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/SyncPendingStore.swift": {
+        "bytes": 3534,
+        "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/TorahAnnotationEnvelope.swift": {
+        "bytes": 10075,
+        "sha256": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/UnusedZstdBoundary.swift": {
+        "bytes": 443,
+        "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/baseline-menu.swift": {
+        "bytes": 15533,
+        "sha256": "9e903f713964015c1bee2ec79150aafe1b4a83b58cf11ec5f49544f070cac010"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/candidate-menu.swift": {
+        "bytes": 31056,
+        "sha256": "d2cab8184b37e86067468305ae50f0d120171098fa1eb1e988577b6ec9d6fd38"
+      },
+      "run_original_miniapps44_mac2_attempt05.py": {
+        "bytes": 22328,
+        "sha256": "13f9aeadee9affbd35ce28d0c8dd7612dd80177591f36476957799abb6832a46"
+      }
+    },
+    "sha256": "1271c1809815b10c56c842e615744ed5d297d0832355d38e0dbd1c9575f1a66b",
+    "source": "/mnt/development/projects/otz-maya-v5-7f1757a3/miniapps44-closure/mac2-attempt05"
+  },
+  "attempt06.tar.gz": {
+    "bytes": 3524820,
+    "files": {
+      "CARRIER-DELTA.diff": {
+        "bytes": 3280,
+        "sha256": "f46ca358d91f988ae036d5923d432bb22f5b4ea565c4e9b219e68d4738d25218"
+      },
+      "CONTROLLER.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "CONTROLLER.stdout": {
+        "bytes": 11927,
+        "sha256": "857f81845a1b95dc73a7b46062474a424d987a1fbf2437251aee72b192bd44d8"
+      },
+      "DISPATCH.json": {
+        "bytes": 286,
+        "sha256": "4bd687020a98e0c3cfc34ad476c8796055b8656d31c5799bc312335252c51ed3"
+      },
+      "FORECAST.json": {
+        "bytes": 16267,
+        "sha256": "477a0173eb0af3cb5b21d4fa2532e703a2213255ef1e82e8e19b8f9b39ad1da6"
+      },
+      "INDEPENDENT-CLOSURE.json": {
+        "bytes": 3831,
+        "sha256": "11605bb263a0e9650617e59d7237ecb8728a3b79b6e747a7b4c80b5d691d3768"
+      },
+      "INPUT-SNAPSHOT.json": {
+        "bytes": 3605,
+        "sha256": "bba736db7be978ab7be1797a006ea3c70d312be8a1d0cdbda7fcc99603ef1a90"
+      },
+      "LATEST-PRODUCT-BINDING.json": {
+        "bytes": 514,
+        "sha256": "6aed525ca10d532054249b28c16e98e966a2ad25f696f99171ec08849c0b811d"
+      },
+      "PROVIDER-TERMINAL.json": {
+        "bytes": 455,
+        "sha256": "a279603ecea656656ca00561ddc2ba1805854143e42b680d9539d1ff9e6039dc"
+      },
+      "RAW-CUSTODY.json": {
+        "bytes": 71757,
+        "sha256": "f5f03be51b85e258255554e3f37948a39cdd97f5d97d423b571de7ea4e57c3f7"
+      },
+      "REVIEW.json": {
+        "bytes": 2305,
+        "sha256": "70e57b484cfef016bc792ae1da8d641e50cd8899c91fc2766b812be99f7a0774"
+      },
+      "SOURCE-INPUTS.json": {
+        "bytes": 42792,
+        "sha256": "54c14e7f2de24a0ea8d1a93e7b3e376dab79016cdf916aceaf4dbe801561a78b"
+      },
+      "STAGING.json": {
+        "bytes": 872,
+        "sha256": "d7b0a5dcc1416c3e238e090bc3fce06cafb87800ee82b2e323991b68d4e3adb5"
+      },
+      "compiled/ReaderAnnotationMenu": {
+        "bytes": 10909344,
+        "sha256": "f1a34eb7a7df6afcb6b19ab00baf35b9ab8e0336db067ed66a3b3846fe047702"
+      },
+      "component44.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "controller44/FORECAST.json": {
+        "bytes": 16267,
+        "sha256": "477a0173eb0af3cb5b21d4fa2532e703a2213255ef1e82e8e19b8f9b39ad1da6"
+      },
+      "controller44/INPUT-SNAPSHOT.json": {
+        "bytes": 3605,
+        "sha256": "bba736db7be978ab7be1797a006ea3c70d312be8a1d0cdbda7fcc99603ef1a90"
+      },
+      "controller44/RESULT.json": {
+        "bytes": 117663,
+        "sha256": "21f9a4cc49b97e919abc2467fac3373deddb76652b090b4f91e8f64f4b721ea2"
+      },
+      "controller44/SOURCE-INPUTS.json": {
+        "bytes": 42792,
+        "sha256": "54c14e7f2de24a0ea8d1a93e7b3e376dab79016cdf916aceaf4dbe801561a78b"
+      },
+      "controller44/controller.py": {
+        "bytes": 22328,
+        "sha256": "7509d828dc4212dfff1cb4054679e0971fe3cbbe497a7b6ec3ffb6ebf383b62e"
+      },
+      "controller44/original-driver.log": {
+        "bytes": 356,
+        "sha256": "7ef45ed876f92ac933f797d9eeb18812e5047b42271f8e7c77c6c51fc00037a1"
+      },
+      "original44/COMMANDS.json": {
+        "bytes": 1765,
+        "sha256": "edb54046f979c97c2e77ae4c01afe102baf4cd5ecf71a88f29abdc67f07e3731"
+      },
+      "original44/CURRENT-CLOSURE-BINDINGS.json": {
+        "bytes": 3726,
+        "sha256": "54081fec84c66033a3e568a9f9f1d3caf5ba19cb7149466802fc8e4b20f02d97"
+      },
+      "original44/FIXTURE-ENVIRONMENT-BINDING.json": {
+        "bytes": 939,
+        "sha256": "8d4edb40e0c3bf1ca8c68390ee94cf802c08ba5cc5ab773affa2160f4f25dfa9"
+      },
+      "original44/OWNER-BINDINGS.json": {
+        "bytes": 916,
+        "sha256": "3e92fb2bd9b40633bc7403597bf46d5e3c5081ce2defbce8c494b2529c1c4d0d"
+      },
+      "original44/RESULT.json": {
+        "bytes": 94519,
+        "sha256": "f715977099554e51b702db478d4f608a1d128736b92554db7241557c58af87e8"
+      },
+      "original44/SOURCE-INPUTS.json": {
+        "bytes": 29918,
+        "sha256": "ca650768225a11b95be32f5f69f0dc31b33a74237c3a6ed3d6d4d554f0793077"
+      },
+      "original44/baseline-BINDING.json": {
+        "bytes": 3529,
+        "sha256": "68d329ec7bef494159d28c90f4d401b82c562a24457a68b76bcb537109baa113"
+      },
+      "original44/baseline-iOSIbarotTextView.swift": {
+        "bytes": 74054,
+        "sha256": "a7c5969a9e601861f4e1cf2696eb74d553031fc9b617c307ca4c03683bf5695e"
+      },
+      "original44/binary-path.log": {
+        "bytes": 345,
+        "sha256": "0244e90c658efae4d90f0400a0552156e4d63a08c0252665c388dc950bf3eeda"
+      },
+      "original44/candidate-BINDING.json": {
+        "bytes": 5746,
+        "sha256": "c7a729377a989d642b3ffcdc22fd3789fa6144629564c1aa8414400b68dfa34a"
+      },
+      "original44/candidate-iOSIbarotTextView.swift": {
+        "bytes": 90200,
+        "sha256": "2904390d2479d7fc2009ed0adf82bbb5ada1511c6bbe4ee55a414124ff74af7b"
+      },
+      "original44/compile.log": {
+        "bytes": 210461,
+        "sha256": "488c3710a8f32634fd60d430070ee3abcfcf339f48930ba158053c3b5b4c9a53"
+      },
+      "original44/menu-cases.log": {
+        "bytes": 206,
+        "sha256": "6737a6ee3718f32ff94a3785e958cb22ddff498da600563e96155889f19bbfd3"
+      },
+      "original44/original-MaktabahUserDataEnvironment.swift": {
+        "bytes": 2387,
+        "sha256": "fa4a75ab61bcd75aaef2c5505ecba39d291292050b3f847967a847773b25841a"
+      },
+      "original44/owned-fixtures/CASES.json": {
+        "bytes": 11387,
+        "sha256": "508eccb9d240062998c260548a47834c18bd9dfc863190346fe2a72e737c7b29"
+      },
+      "original44/owned-fixtures/SUMMARY.json": {
+        "bytes": 205,
+        "sha256": "93abcbf84e700f8f4d91977f4edcd7034cfd2aa6c91ee3b1f97cdc8b6dca26b3"
+      },
+      "original44/owned-fixtures/SharedUserData/connections.lock": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-canonical_equal_text_bytes_are_not_same_source/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "647f34fa430fdebc3eb8fe6cd9dc910fd49eab48f309d7ef6b03de6b37e7219f"
+      },
+      "original44/owned-fixtures/baseline-canonical_equal_text_bytes_are_not_same_source/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "0ff5049a8ff9c43587ced98c35eb66e72c01a7d05017c9b9d9fcbf48563a3b9e"
+      },
+      "original44/owned-fixtures/baseline-canonical_equal_text_bytes_are_not_same_source/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-miniapps_parent_aba_refused/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "fcfb3c900d9ac49f6f060577d9d00543cb2e994c1cbf87a2562b177627d2dd7b"
+      },
+      "original44/owned-fixtures/baseline-miniapps_parent_aba_refused/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "34c9e896382a7e5f0f5ba3432b3f0a4c8d566d95f0ba84c211e44b02fe27e8ab"
+      },
+      "original44/owned-fixtures/baseline-miniapps_parent_aba_refused/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-miniapps_replaced_reader_same_bytes_refused/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "de65a32df4a7b37630d2b8b3bd067606c2c53f92c3f48b18b081a714ee960158"
+      },
+      "original44/owned-fixtures/baseline-miniapps_replaced_reader_same_bytes_refused/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "c8fde09a374a65c1c613ecd4dcaf35c9e33160550dc9598d5fbe6bdfc44d8db4"
+      },
+      "original44/owned-fixtures/baseline-miniapps_replaced_reader_same_bytes_refused/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-miniapps_unchanged_parent_dispatches_once/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "5389cb45955ae6f260e17665908aed534b5e85f9195578fcafe5802e0b2f7a3d"
+      },
+      "original44/owned-fixtures/baseline-miniapps_unchanged_parent_dispatches_once/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "e1baddeb94ed9c0f1dece1bdf4ec39ef6e281f07404bd80548fad09a990d71c9"
+      },
+      "original44/owned-fixtures/baseline-miniapps_unchanged_parent_dispatches_once/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-miniapps_valid_reader_without_annotation_connection/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "a46812a4eb8607bbfd28b0b02f41428c12ddc90ad605ac6ad2b7d8766a50d9e9"
+      },
+      "original44/owned-fixtures/baseline-miniapps_valid_reader_without_annotation_connection/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "cbeda5ec53d3c11a0fb708bd73b4444cdf9989db64c4451e1f8dae2fe312fd5f"
+      },
+      "original44/owned-fixtures/baseline-miniapps_valid_reader_without_annotation_connection/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-normal_link_keeps_original_default/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "702101ff196b25fbdea7f7810a91fa6fab4cce7bacfe7ba74d8dd6a5d5b02141"
+      },
+      "original44/owned-fixtures/baseline-normal_link_keeps_original_default/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "af5b0aaed6ca76cf28b20d57f9a8068eb22f995fecbbe9fff4c08950913cf63b"
+      },
+      "original44/owned-fixtures/baseline-normal_link_keeps_original_default/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-profile_retirement_inside_original_sqlite_lock-profile-1/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "09ba68a88463ca6e93ad908c562516b39a6f5460255d4d00bfb23ecd3116f09d"
+      },
+      "original44/owned-fixtures/baseline-profile_retirement_inside_original_sqlite_lock-profile-1/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "975c787b891559816fd590de808a8894c86b8746aa9ceb43d5b2b303398818cb"
+      },
+      "original44/owned-fixtures/baseline-profile_retirement_inside_original_sqlite_lock-profile-1/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-profile_retirement_inside_original_sqlite_lock/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "45f43f5abe17808c3f01568d26d295bc037485aa56301620b2792bf6bcc343b8"
+      },
+      "original44/owned-fixtures/baseline-profile_retirement_inside_original_sqlite_lock/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "8372f162a80d68c764c9178fd61da9cbab20d8db2fa710f3fe58a2bb9921647d"
+      },
+      "original44/owned-fixtures/baseline-profile_retirement_inside_original_sqlite_lock/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-reentrant_geometry_cannot_dispatch_same_action/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "385bbe3976d216f40ffa259f89a36ba65d1b097915319349e4204d66b19ceb18"
+      },
+      "original44/owned-fixtures/baseline-reentrant_geometry_cannot_dispatch_same_action/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "b971a0a31ff478eea2a078c2a85f80ed0bb149711ec0326ab198bf0ae5c01510"
+      },
+      "original44/owned-fixtures/baseline-reentrant_geometry_cannot_dispatch_same_action/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-retained_add_action_is_single_use/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "264d5e0f670c1985268d5f11051e2ccb3261b0c39d257ce939909d20f4a09349"
+      },
+      "original44/owned-fixtures/baseline-retained_add_action_is_single_use/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "9cacfc5ba366f8147292259ecc80e0982294106948fa454b30dfa26984e1bf2a"
+      },
+      "original44/owned-fixtures/baseline-retained_add_action_is_single_use/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-retained_delete_action_is_single_use/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "8f8dcc12fdd4a1112aa6ec8810ec19f81541d0f17d9990f10dadd349cde54c74"
+      },
+      "original44/owned-fixtures/baseline-retained_delete_action_is_single_use/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "cec6fd6065784a5ced9c94a4b4fd088bde4bbd22de05c08b91d765ac59d35852"
+      },
+      "original44/owned-fixtures/baseline-retained_delete_action_is_single_use/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-retained_edit_action_is_single_use/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "b191a1060a99fb85078ffbff50855bcbddfd68ccb4acd020890e2eb8b1beccf3"
+      },
+      "original44/owned-fixtures/baseline-retained_edit_action_is_single_use/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "6f0a9d9bcb51c63add32e154a10544ab113515e84470e7486a5d485f82a17767"
+      },
+      "original44/owned-fixtures/baseline-retained_edit_action_is_single_use/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-same_reader_preserves_original_add_callback/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "270dd97467ba244d4408c1c85778a8379d4758926fb43cd77075426e60fb8715"
+      },
+      "original44/owned-fixtures/baseline-same_reader_preserves_original_add_callback/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "85cd65350da6cac9576f1dd3bc372bdadc1b9d642ef7741fcddc79f688f8cdf2"
+      },
+      "original44/owned-fixtures/baseline-same_reader_preserves_original_add_callback/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-same_reader_preserves_original_edit_callback/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "44d1d1fc5c2707c13dc1f6b2c7a1a8994efaafb49c1b67116c51e7f57d3cad66"
+      },
+      "original44/owned-fixtures/baseline-same_reader_preserves_original_edit_callback/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "bbcb57b24472df8f98a9dff75d45cddb962337fa29f798254379f64998985b6f"
+      },
+      "original44/owned-fixtures/baseline-same_reader_preserves_original_edit_callback/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_appearance_aba/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "75381935292270723693de2176086e41e5eb7780d07d93b81aa296c8e2b73c5d"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_appearance_aba/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "19701c14c43b4cecd304456f222e3224d3e0867227dffa451eeeb031c795d257"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_appearance_aba/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_backend_aba/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "b91da5346652aefb8bd0a7dfe3c8585fe51bbf0789f0bbe75b30d50df81aacb6"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_backend_aba/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "8c6a6eda5c7fc67fc6944d1f940dcd6273fdc47ac68f73ec81290f923bb2ed29"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_backend_aba/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_book/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "122c76c020242363580c410a8c5421732bf100e7fac6db2ae849e52bf44f57d7"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_book/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "c30b665cac2ce1137a784aa0ad80cf6845223b6852780aa9848b2730c14484cf"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_book/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_book_aba/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "42d4cb0be616b077242dd5ad59c23221372d59b3dca2de01c0d87c5ec01b5c46"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_book_aba/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "b124c14cb090cc662e584e2ee554442cfb49db550c31d40d2ebc2a58a20cda1e"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_book_aba/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_page/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "fa990d758cad73ebaca74648164cbef484758864d850c9a8ebdfb17f952c7fb7"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_page/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "f84c423fb80d7f35d72e547b14839d9306eb22a010ba7c960e5cf9c5554aa107"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_page/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_page_aba/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "0fc4882e8c8b69798cd56f6091959e34ed4e1df9e8f808f8c0cb61953fb52887"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_page_aba/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "29d444c75a4d1460d7e7cb21ab63c97f5d776078301d7dd78cfe0080aa8bd146"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_page_aba/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_parent/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "1bea03094afca2684631832f2474d06abf8d5659c758d17b8111921741027a34"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_parent/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "988802376bdf5b40f4b7a7a72ffda908586400d36bb8bdb4c2d4560c8f13d4b3"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_parent/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_profile-profile-1/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "ace0536e5d45e56718e95c0e8b56530bb81a117585e8e2e29d5eefba1ed7fbcc"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_profile-profile-1/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "73b4c3b673a8ac7f7997090619d36cf5ae7d19750b7fe6990292a9f6c6bc9594"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_profile-profile-1/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_profile/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "e335ef5cfee539f10cb96d56fc18b5bbb323f200be5efdd4231e33fb27926383"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_profile/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "21795ae21f0a84a85bca1feb44b665febb31422f352bd0f44df073a8a41958eb"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_profile/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_render/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "f64bf1ae48f0edb4310334340a1b9f91a6c9cac6d3ab67c28b50d44856583b8a"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_render/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "ec950ad74870b835c341a6dd441a4b49dcd55ffd1490b58c4e7c7ccfd3a36ffe"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_render/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_request/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "287a0d15e38074acf2da3d6c8ef2cfd7f873beb8cf1e3ecf65299295a166ecde"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_request/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "2f8dc3c26a9ed180446e9b9f65b2014b1b236ebc71eed404491ae12b1d12ca60"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_request/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_scene_aba/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "b38c5d9396621e921affdce8545ec1298b8a942577e6b9a27e15fbd8e9e55a90"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_scene_aba/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "9dd11a14cf18f9b74e5abd92b8c898c24a51047797a17082e5be5080ce4ee5ee"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_scene_aba/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_selection_aba/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "289156e70a73c027b5a7b8ed2a0adfba548704e71d2e77fdf4398e398ab8825b"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_selection_aba/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "2a1a54c99d6834e61f5f7d4f10f6794734ce82c6e3ef7c6997bbd9724c9ba681"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_selection_aba/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_window_aba/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "bc57a2049c17d3c12a834c0b5cdef2c11c69508f206af0498fe5758806d4437d"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_window_aba/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "f6b2fdb55c1db9b83d17bfbcc695eab6c9bd77c71cd386c6b84ccffbebe5dd04"
+      },
+      "original44/owned-fixtures/baseline-stale_add_after_window_aba/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_delete_after_book/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "030fd1c783d9dc029d54357ca468ddba00d55a6eb0b21c308e299216a72afc1b"
+      },
+      "original44/owned-fixtures/baseline-stale_delete_after_book/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "5f0117c03b820522af2522b612ecc17cb1722ce4f4c1fc0799ae3750075c7153"
+      },
+      "original44/owned-fixtures/baseline-stale_delete_after_book/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_delete_after_page/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "65ba58ef36f1c99d0ed71c7f178de4ebbcd07fb1fd8aa0a9c0a63472480386ab"
+      },
+      "original44/owned-fixtures/baseline-stale_delete_after_page/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "86c47519823317e77a5f9be9a69c7b9f2d7913c916c5f8abe5a7f2340eeb5599"
+      },
+      "original44/owned-fixtures/baseline-stale_delete_after_page/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_delete_after_parent/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "1df2b590ccd3ed49d5537ee26855db7840ceea9e6623b71e728005b20c039677"
+      },
+      "original44/owned-fixtures/baseline-stale_delete_after_parent/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "e7cb8c3fbda7466c2dc96fe1a0a7be31574b2f4301f5f5fc79aa27e580e46b9a"
+      },
+      "original44/owned-fixtures/baseline-stale_delete_after_parent/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_delete_after_profile-profile-1/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "cd88a04a45fe27a82a69f17c022eb3be105b1cc2661a085f2a66bfef28dfc88e"
+      },
+      "original44/owned-fixtures/baseline-stale_delete_after_profile-profile-1/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "dfd26281e97fd3a716b7d3d50ef0fa760f8c42a6e9096a04ce2fb1c2fb734dd1"
+      },
+      "original44/owned-fixtures/baseline-stale_delete_after_profile-profile-1/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_delete_after_profile/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "ba829df7cc74ee9e5621cdd79c9a63bd5094483ed0ea97d97c2d49d61de15da4"
+      },
+      "original44/owned-fixtures/baseline-stale_delete_after_profile/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "b9d14f8f57adee0b878b8e94fafcd8ae2133eefa35e7d0d506af9e5d516bbc2e"
+      },
+      "original44/owned-fixtures/baseline-stale_delete_after_profile/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_edit_after_book/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "6cb3640320416e30ed7149e768add3618aec6b0017a569befffc8562558253d7"
+      },
+      "original44/owned-fixtures/baseline-stale_edit_after_book/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "ffe1c498007897aa0d713964a09cb68ab236a08898b96953b72212fe39178083"
+      },
+      "original44/owned-fixtures/baseline-stale_edit_after_book/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_edit_after_page/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "8c3c60cd0e5f62a93fc3400f52b9e4159ca3f62f23230e60b0cc15f1d88ed0e0"
+      },
+      "original44/owned-fixtures/baseline-stale_edit_after_page/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "4283ac0075cfaf1ad67f13b41249db50e2787b00db9ce9c1f68fddb582b16303"
+      },
+      "original44/owned-fixtures/baseline-stale_edit_after_page/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_edit_after_parent/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "7527a16df2ae7e3b47cb4201e775b2de44c4312d79bb2f8d4cdfa6b3effd594d"
+      },
+      "original44/owned-fixtures/baseline-stale_edit_after_parent/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "6ba1992df1d99a0252d7136c884659c6a7f27303987e056157a55def9055b88a"
+      },
+      "original44/owned-fixtures/baseline-stale_edit_after_parent/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_edit_after_profile-profile-1/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "564b114dc5da6f55c2ac38bb9de7ba1520cb5ee087b3421e1a4c47d1438832dc"
+      },
+      "original44/owned-fixtures/baseline-stale_edit_after_profile-profile-1/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "8e0e37342f9e93bb6fad08a8fbd67b800f692f71c54e32abf987d4973bed15b0"
+      },
+      "original44/owned-fixtures/baseline-stale_edit_after_profile-profile-1/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_edit_after_profile/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "1b6eb289bf76f07c84e579f73d74f1295c5a47af590589adc82d087343189d2e"
+      },
+      "original44/owned-fixtures/baseline-stale_edit_after_profile/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "e6cddaf6705d116587a3d6c81c04e1f87ad0657fbcd10ff5d7c2f8d64156242e"
+      },
+      "original44/owned-fixtures/baseline-stale_edit_after_profile/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_existing_edit_after_row_raw/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "ced7991ce3114fccbfffd7a78c79594cc087fdb6355f481ef6cc0728d0d3a3a2"
+      },
+      "original44/owned-fixtures/baseline-stale_existing_edit_after_row_raw/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "d36273306d1b955f0e5e9dec50c7beb51e5655b0737aef38c637d0de6ab5ca39"
+      },
+      "original44/owned-fixtures/baseline-stale_existing_edit_after_row_raw/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_existing_edit_after_row_store/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "891c588c8c55c3d1c435343610c24adecff563eb1fefbe9e8a2b714362230e72"
+      },
+      "original44/owned-fixtures/baseline-stale_existing_edit_after_row_store/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "e53ceee24dac34c4281dfc8a3590f28cd208563a9958ca994999bd473339bbb3"
+      },
+      "original44/owned-fixtures/baseline-stale_existing_edit_after_row_store/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-stale_primary_annotation_link_after_book/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "f237429704574dbff85d7fff9b76ee8c749837f986ce96f9d0295f7531482c63"
+      },
+      "original44/owned-fixtures/baseline-stale_primary_annotation_link_after_book/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "ab7fb54d2a78ff379aa277a89439ca79313d27e2944ebfaaafaf2cba63e9a366"
+      },
+      "original44/owned-fixtures/baseline-stale_primary_annotation_link_after_book/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-valid_coordinate_only_projection/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "517533430bbb499a622df5b2e5a5e4ce0e4cd9c60d61076ad0262752e58b82dd"
+      },
+      "original44/owned-fixtures/baseline-valid_coordinate_only_projection/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "25e2b2b9212630944244b7cd97ab6cd0931a8a1ecff836764b862422f13a400a"
+      },
+      "original44/owned-fixtures/baseline-valid_coordinate_only_projection/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-valid_hebrew_add_original_store/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "d1f316700b137a49b8f5035abe468db7f298a211ad036f8e29788383a3f0ade1"
+      },
+      "original44/owned-fixtures/baseline-valid_hebrew_add_original_store/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "d74a5ed8f309c0cc44dcfff627c073887c8dc87bd2a1dd3025fffd9bbb933507"
+      },
+      "original44/owned-fixtures/baseline-valid_hebrew_add_original_store/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-valid_mapped_harakat_selection_original_mapper/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "85ca2c3bde5dcf78464f87e4b702365ce659905f761ccc8e8f46088ea408c753"
+      },
+      "original44/owned-fixtures/baseline-valid_mapped_harakat_selection_original_mapper/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "11eb63da3cfaa55da27d94a2a432e8db3da84f0e0b33fb6971e7c339ad32407a"
+      },
+      "original44/owned-fixtures/baseline-valid_mapped_harakat_selection_original_mapper/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-valid_original_delete_commit_publication/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "b283bf73857a2d8dbabd01996fd252a51874ac3df0185c4876cb62fdb90223c2"
+      },
+      "original44/owned-fixtures/baseline-valid_original_delete_commit_publication/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "0cdddbde5a80bb2d03ac134221b99f7cc8d94798a7a370106e2a458ea2dec54c"
+      },
+      "original44/owned-fixtures/baseline-valid_original_delete_commit_publication/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-valid_original_edit/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "e865526f86357c21106d64b8e79595058ce315584c9f7e462826c781d5881252"
+      },
+      "original44/owned-fixtures/baseline-valid_original_edit/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "73343235346962bb2b3e8bd4b8b9b22788975a6b4178f4835e3075b1c6266dd4"
+      },
+      "original44/owned-fixtures/baseline-valid_original_edit/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-valid_original_link/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "cdabf3a2177a5c4bb2750cd3d6db504f08c97b456859e86b4fbb8c0fccc79523"
+      },
+      "original44/owned-fixtures/baseline-valid_original_link/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "fac2a257c34da92a146b5c94d554a790d2597d3be773154e422cf3739d8bbe35"
+      },
+      "original44/owned-fixtures/baseline-valid_original_link/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/baseline-valid_pointed_hebrew_highlight_exact_utf16/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "d8a15a144cba6cb3e19a2adac82453f260b61dfe23e2cf15faec6828612acde5"
+      },
+      "original44/owned-fixtures/baseline-valid_pointed_hebrew_highlight_exact_utf16/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "67be92394a090b35778b6932747f8655edc35e51c61c59acb431ef29cc764279"
+      },
+      "original44/owned-fixtures/baseline-valid_pointed_hebrew_highlight_exact_utf16/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-canonical_equal_text_bytes_are_not_same_source/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "b07b61f012a1b6570550202490e763546bd55e06814870fde1102daaa98b49e1"
+      },
+      "original44/owned-fixtures/candidate-canonical_equal_text_bytes_are_not_same_source/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "3a6ac3bc6fd426117b0aaf72a9f4cb3f1cab2284a9c2276df618a72f7817c67a"
+      },
+      "original44/owned-fixtures/candidate-canonical_equal_text_bytes_are_not_same_source/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-miniapps_parent_aba_refused/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "80bc61a07bbd58ee0cf62f7e1ab2a16ad6d4c5c8e183c0d424700608c31c49c8"
+      },
+      "original44/owned-fixtures/candidate-miniapps_parent_aba_refused/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "26d57a85283c24b2acedaf5113996dc1f19ade4b3573324049601417b5075931"
+      },
+      "original44/owned-fixtures/candidate-miniapps_parent_aba_refused/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-miniapps_replaced_reader_same_bytes_refused/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "308849c7c52b6414b63fd97b182d1ff743038a79c20ec666785724d35a557b32"
+      },
+      "original44/owned-fixtures/candidate-miniapps_replaced_reader_same_bytes_refused/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "108982bddd41372b65df23bc6ad3762b9c9ee465514d150cc285bc435a8d2f03"
+      },
+      "original44/owned-fixtures/candidate-miniapps_replaced_reader_same_bytes_refused/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-miniapps_unchanged_parent_dispatches_once/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "b0a440370b1c8ed0d7c398dcc3e491db6d2a75e00d063f2e466abe75fc7364a5"
+      },
+      "original44/owned-fixtures/candidate-miniapps_unchanged_parent_dispatches_once/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "15975cfdf313d4161d862667ad7035e2ea8d2415fafb22938d422290b505415c"
+      },
+      "original44/owned-fixtures/candidate-miniapps_unchanged_parent_dispatches_once/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-miniapps_valid_reader_without_annotation_connection/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "6224b320653db9d7fe36003e4ccde29510986e9c6c3da8ea113d5a94ff5e45dd"
+      },
+      "original44/owned-fixtures/candidate-miniapps_valid_reader_without_annotation_connection/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "690e3259a4c6001c8432e1721e1fa960ebc6ced73f6d3f1d8be78919faebce44"
+      },
+      "original44/owned-fixtures/candidate-miniapps_valid_reader_without_annotation_connection/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-normal_link_keeps_original_default/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "0a4164ae5f234c6cab41ceecba02dc91866e3063c77f216c8cc6f2826d2d7fc5"
+      },
+      "original44/owned-fixtures/candidate-normal_link_keeps_original_default/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "f8ba2320c7b048c925ffac9de1ac21f99dc82d25ad2f6c19ccc724def13e3f9a"
+      },
+      "original44/owned-fixtures/candidate-normal_link_keeps_original_default/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-profile_retirement_inside_original_sqlite_lock-profile-1/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "65d5fdffbd3ac86b882010d8d0d199669db1db7159759a1d51a05566dfe14c21"
+      },
+      "original44/owned-fixtures/candidate-profile_retirement_inside_original_sqlite_lock-profile-1/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "d1666b1d492eb6890e006c98c298b69eb5c4c82c313b3b57b63d8ce84e01bf3e"
+      },
+      "original44/owned-fixtures/candidate-profile_retirement_inside_original_sqlite_lock-profile-1/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-profile_retirement_inside_original_sqlite_lock/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "a1964acc170da9b4f7abc7a95ffb7287aea1da93381474201f1556ea646cac5e"
+      },
+      "original44/owned-fixtures/candidate-profile_retirement_inside_original_sqlite_lock/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "7341e6afc56270122d1562289438f514f09eb73ee1fd95cb66baaae6fdf41a44"
+      },
+      "original44/owned-fixtures/candidate-profile_retirement_inside_original_sqlite_lock/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-reentrant_geometry_cannot_dispatch_same_action/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "a41c6bbe446383e187ac059c2b904f52a09d7d05d752f4679b4c70f4fccc0503"
+      },
+      "original44/owned-fixtures/candidate-reentrant_geometry_cannot_dispatch_same_action/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "760635b0f9c4bb505864f92a9105fbae73df69d190f4605c1f23755595f077fd"
+      },
+      "original44/owned-fixtures/candidate-reentrant_geometry_cannot_dispatch_same_action/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-retained_add_action_is_single_use/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "547345eb1f8990a1afefbeb861baa0e3146262bf2e982b8444f07cf178082361"
+      },
+      "original44/owned-fixtures/candidate-retained_add_action_is_single_use/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "9e1aa878105fa8d247526a963018481c8d087ad88353a3d4884843b420608c71"
+      },
+      "original44/owned-fixtures/candidate-retained_add_action_is_single_use/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-retained_delete_action_is_single_use/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "dbf3a60ff0b244ea90c455f856cf86ff198111c40af3ae79829413fe3385af57"
+      },
+      "original44/owned-fixtures/candidate-retained_delete_action_is_single_use/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "28420bcf0291cd742e28d5ccebb658f6f0c571780357a8170e1e8152d7364c70"
+      },
+      "original44/owned-fixtures/candidate-retained_delete_action_is_single_use/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-retained_edit_action_is_single_use/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "79f64001224b9a47aa1a047cdcba9a3a34ca8d49f31339a9f00c65e99c3faf28"
+      },
+      "original44/owned-fixtures/candidate-retained_edit_action_is_single_use/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "49dd501b7ade8fa90df4cb77f218a787728ed963ea1bcd813bb5210bcc9cc78c"
+      },
+      "original44/owned-fixtures/candidate-retained_edit_action_is_single_use/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-same_reader_preserves_original_add_callback/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "342e941183ca6c66202ee85233044172d13864136e73b8f0418fad3b829573c5"
+      },
+      "original44/owned-fixtures/candidate-same_reader_preserves_original_add_callback/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "edcd9be4ac6818dd9721efe06026dd047ad496a971c65b6afd7fb570b7a4aabe"
+      },
+      "original44/owned-fixtures/candidate-same_reader_preserves_original_add_callback/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-same_reader_preserves_original_edit_callback/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "35ea86f1d617cea8749d667898e7700c16bfabf23402a29395dc56019d3eea97"
+      },
+      "original44/owned-fixtures/candidate-same_reader_preserves_original_edit_callback/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "eb805a465080099478a8aa1746cf251db3d572fdc13e3065bdaee25f9cb15af7"
+      },
+      "original44/owned-fixtures/candidate-same_reader_preserves_original_edit_callback/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_appearance_aba/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "e66cb3a6549455dda629323d6e89cfe752633e6fcb5a2ee81c35b91a4430a4e4"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_appearance_aba/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "ab975b88d0e96001b321e13de67deed59f523391aadd556c93c47adf6f6eff5e"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_appearance_aba/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_backend_aba/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "0a7cc53bb5e5008f12368fc1bf6042e3e318b04c834502fdad7d7a8255e4be71"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_backend_aba/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "4af4f67ed87ad061c6f0f252edc9b60b5353985383cfd26d1bd4e58a1f60d515"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_backend_aba/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_book/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "c62d6659072ce1ce9e52a27d12b5bb12d7df53468e7867d2a8be65d5b32d04c0"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_book/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "17c3b93f5c28ad9596d66d48db929418af6a76a8dcb3bc87cd6ba595063c4a26"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_book/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_book_aba/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "47ca42bbaa4be92aeeba99229607f1d015b9b875fa467be12488994937fa4372"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_book_aba/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "599757ca881a8adbb843d6bbb6823e679a201c5b3f7f5f3cf5d7d9563e1f63a4"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_book_aba/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_page/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "4f23fc4e396ffa68c2e3093bb2b4ae3dc97e7cbb4b8cf84fa01fd434262f545a"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_page/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "c84e64116f1b59c5358a67603ff33a1f8968d822fb3fa3690fa800aac7ac9c8a"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_page/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_page_aba/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "15b82c002b2cde4b8dcdbffca0d912e8694c07c177ff41c530d7864c2f44d118"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_page_aba/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "ea1d084020c0404f63649589120562a788fcade563f6d5808f134cabdf8b9347"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_page_aba/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_parent/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "e50aaef6794c72419bd16af4639728da0a02b3b4a5911b07c750252eb3284726"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_parent/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "c4f59fc7828f113e5afadca83332862e4045b42b207dec181c6b790b14132442"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_parent/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_profile-profile-1/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "7c26da4ce7038a531574ac38b9e85f9a21e2124a8605f2fb8c52bbe4940c9566"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_profile-profile-1/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "38ca42d19233c77f8c3e24f0385e4314f8240c62f92e23b5f25e278d8a9066d8"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_profile-profile-1/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_profile/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "4cfc67bbe04d2c6696ef409b67e0afaec18c0d366ae88dcdb0b8ff8f7f98851a"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_profile/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "bce08bdb22e3f4fe921967497222fb36b843d960277ffa755ffcc55d3951e724"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_profile/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_render/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "490c8896424d08d6c0d5b7e057c01be1bb12d81e8014fa6f1b3d5c63cbcaa90c"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_render/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "44affd461a6dc9a26fb9fe7e2183bae2a74a368ed5481e294082a9b2b93f1a40"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_render/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_request/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "a4ab33f3d53ce0130451eb06b35176016159ceee6ced805fc93c35268b8b45a5"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_request/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "d1882ebed950f7ff261b4afd578e7be002c15cf0e8c17769f315587b3882fedd"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_request/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_scene_aba/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "ddf7156c6f0bdf3def2b9063306d292c27357d555fea301049946a7df3ab24bb"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_scene_aba/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "e76404029e1df5f7fdc382a4f28ab6c006c8ab19d797c098885860754f823a6f"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_scene_aba/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_selection_aba/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "df81d80a92fad98d494d57829225d0798f7d347ea7830feb8fc623d6fcf5f40e"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_selection_aba/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "c148642e87901461c72c4025645b678e016c9dc7e3b6b8b898ae28257ccb01ce"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_selection_aba/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_window_aba/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "bcd8f0e3df1a00b05b42c2cbb359470be7ed2d2499c416a9f48a423d2e0be3f9"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_window_aba/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "3d156f703f8c10e1e44a248589a510efe4364d2d8a709637db1f0e35345e1e1c"
+      },
+      "original44/owned-fixtures/candidate-stale_add_after_window_aba/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_delete_after_book/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "dd010c9b1e3c54fdbe20c501389669d046e801557f05c988c2dc763f51a68fdc"
+      },
+      "original44/owned-fixtures/candidate-stale_delete_after_book/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "a8333ffd090a7145d5823091b26be46c768099c932622912f16f7a7ea35053da"
+      },
+      "original44/owned-fixtures/candidate-stale_delete_after_book/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_delete_after_page/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "d7078187e223e1e16aaf964e84452c55c127fd80e9f6c325a5f3d571381970be"
+      },
+      "original44/owned-fixtures/candidate-stale_delete_after_page/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "414b041f4657fabca421ddcbb8dfb5f988a316ed5a268cfd7e153b0d9daef7e9"
+      },
+      "original44/owned-fixtures/candidate-stale_delete_after_page/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_delete_after_parent/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "76651a945e28561dd07ec85d8466c56d8460539110bc3c989c6ee75711d1a671"
+      },
+      "original44/owned-fixtures/candidate-stale_delete_after_parent/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "4f3bfe4a4cdac2ecf03b83ec22304fe49654eb3fc7c8d8ad27e326a825263033"
+      },
+      "original44/owned-fixtures/candidate-stale_delete_after_parent/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_delete_after_profile-profile-1/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "f6d7edcfad4629b5c6f5e2667d69089d244ca418dd1339b5d212b17a9d8bcd06"
+      },
+      "original44/owned-fixtures/candidate-stale_delete_after_profile-profile-1/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "311cdcbecaf9894308dfffbea759d66ba8f5bf0cc1c9031f6c1f304873de2e49"
+      },
+      "original44/owned-fixtures/candidate-stale_delete_after_profile-profile-1/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_delete_after_profile/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "306407ea0e2096cd49d64a95102dd49176b990ee17d65729d0a9c0b82b517198"
+      },
+      "original44/owned-fixtures/candidate-stale_delete_after_profile/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "dc2796566b70824534d64d603b4381727a078337cb60db515041580b2e95242e"
+      },
+      "original44/owned-fixtures/candidate-stale_delete_after_profile/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_edit_after_book/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "1e512021d3b0e94da4fa8c264019af7696a916cfb0321d860c5727acf5a742df"
+      },
+      "original44/owned-fixtures/candidate-stale_edit_after_book/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "456496ff5cf22610a9ac965adf45a76303fef829088e60079b95eb917c287bb3"
+      },
+      "original44/owned-fixtures/candidate-stale_edit_after_book/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_edit_after_page/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "0887fcdb91320aefc53a2922aaddc89727bd25ae36c574dc0b0ddc8b32a4b662"
+      },
+      "original44/owned-fixtures/candidate-stale_edit_after_page/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "3f31983f7efa5283482109876dae44aca7677bf0949819132288b83cf22e7f50"
+      },
+      "original44/owned-fixtures/candidate-stale_edit_after_page/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_edit_after_parent/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "d90fc062ff58de97abe772058552f2a8f1e08e6fd2c3019145a1b7e6e33051c4"
+      },
+      "original44/owned-fixtures/candidate-stale_edit_after_parent/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "d9de00d17f74476542331c15eac2931f3c78a4be4d5408bbf3e962a682c2ab79"
+      },
+      "original44/owned-fixtures/candidate-stale_edit_after_parent/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_edit_after_profile-profile-1/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "77b2128f579b9d927dae404fb2f7054d1e7f5c98c63f32140f219d96c342f6d6"
+      },
+      "original44/owned-fixtures/candidate-stale_edit_after_profile-profile-1/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "32633c14c686f27d753f9f28b27caf6bb0c7949e3c3b52699aeb88605a950f48"
+      },
+      "original44/owned-fixtures/candidate-stale_edit_after_profile-profile-1/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_edit_after_profile/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "d8f82a0fa04d5cdd0801aa59a237f6dbc9a265af2e05c2573c22339d8b75e65d"
+      },
+      "original44/owned-fixtures/candidate-stale_edit_after_profile/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "4d41a5ce7630c8d365b6ca34c969919e7b845b7d83fe281c0b80bff29bcaccb5"
+      },
+      "original44/owned-fixtures/candidate-stale_edit_after_profile/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_existing_edit_after_row_raw/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "59026c09be08851c83f6247d9753bd525dc690e6872d0ee183e79b6e2579db32"
+      },
+      "original44/owned-fixtures/candidate-stale_existing_edit_after_row_raw/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "c899ea49e0798dde63b82f717dce09ceafabf48a009fe2d8bab2b449ed2c0cf2"
+      },
+      "original44/owned-fixtures/candidate-stale_existing_edit_after_row_raw/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_existing_edit_after_row_store/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "da13894b48c04d929f6b6ca1e9883b9c317652fd3b2eac772e3f15314e166289"
+      },
+      "original44/owned-fixtures/candidate-stale_existing_edit_after_row_store/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "c6497a6f855085e73502689c14a9ddd4bba762dbeba8cf76f21ab782537b6956"
+      },
+      "original44/owned-fixtures/candidate-stale_existing_edit_after_row_store/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-stale_primary_annotation_link_after_book/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "bd54a5073b6f52514512e5fbfcc68ac164e7ed67b6ea0d17a6981e206eea388e"
+      },
+      "original44/owned-fixtures/candidate-stale_primary_annotation_link_after_book/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "b90f5ae09055314efe4afc0ca0c426769c4aa62c6ef9de062a8478be639e02cb"
+      },
+      "original44/owned-fixtures/candidate-stale_primary_annotation_link_after_book/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-valid_coordinate_only_projection/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "0431cda477634fb6e4f2e274cb90ef01496cb62350d838cc7e77f176028d0cff"
+      },
+      "original44/owned-fixtures/candidate-valid_coordinate_only_projection/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "fef13f5bed4410b1cb03ea3f0082c59fccd8781382fc2b4cb396dc85729737d4"
+      },
+      "original44/owned-fixtures/candidate-valid_coordinate_only_projection/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-valid_hebrew_add_original_store/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "9e72e1303f5f59a4eb04724424bbde309bacc31e65d82766f286c28afe8e32ab"
+      },
+      "original44/owned-fixtures/candidate-valid_hebrew_add_original_store/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "2d16340e8bf8e66cea3d26cf3dea27fafc33d7c8429432648dec481c383fb8a8"
+      },
+      "original44/owned-fixtures/candidate-valid_hebrew_add_original_store/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-valid_mapped_harakat_selection_original_mapper/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "9cf61b69f02b268b0c707553ef16f04f4114d5468ea8edea3793941fd68ee9ba"
+      },
+      "original44/owned-fixtures/candidate-valid_mapped_harakat_selection_original_mapper/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "176e4e5af1c7cdd9f20f7b8198c8b15484fa4bd2ef1b5387bdb3d84c703fecb5"
+      },
+      "original44/owned-fixtures/candidate-valid_mapped_harakat_selection_original_mapper/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-valid_original_delete_commit_publication/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "927d56bee9120b6877fa258607047ae1d06f2d91402bbba3928829d9ff7b7381"
+      },
+      "original44/owned-fixtures/candidate-valid_original_delete_commit_publication/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "a3dfb84457a2de3e99370fd60bba1b84677c6ee542924421cabcab97f7e981d2"
+      },
+      "original44/owned-fixtures/candidate-valid_original_delete_commit_publication/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-valid_original_edit/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "77111a3785847d3f10a4c99c0a9f0c46a859dd523edf76c64e2cd20302f37e59"
+      },
+      "original44/owned-fixtures/candidate-valid_original_edit/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "050c34011027c01643471b474cf5cb54da80a871304e47098eab505a26278a6f"
+      },
+      "original44/owned-fixtures/candidate-valid_original_edit/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-valid_original_link/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "96d1ad489dca03f7bad7dcc2a32b75ac2882ed3e194067cc77d7dcd4f8fd583f"
+      },
+      "original44/owned-fixtures/candidate-valid_original_link/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "13a3466108a9e783700b2b96460656eb34fdf6e70aa8947175394bec3be48938"
+      },
+      "original44/owned-fixtures/candidate-valid_original_link/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-fixtures/candidate-valid_pointed_hebrew_highlight_exact_utf16/Annotations.sqlite": {
+        "bytes": 49152,
+        "sha256": "7e36d949fa9bde315a9f9d210bf61104244e0f249fa21577c6c6a9db506cd747"
+      },
+      "original44/owned-fixtures/candidate-valid_pointed_hebrew_highlight_exact_utf16/Annotations.sqlite-shm": {
+        "bytes": 32768,
+        "sha256": "b45f399f0c450036f660795ceb40a214304968621c0b5f50fb28ff6dac3cf366"
+      },
+      "original44/owned-fixtures/candidate-valid_pointed_hebrew_highlight_exact_utf16/Annotations.sqlite-wal": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original44/owned-package/Package.swift": {
+        "bytes": 752,
+        "sha256": "363ad420119a23461781868c6d7ada3215c4c6b300bf6e820749d47117ac5783"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/Annotation.swift": {
+        "bytes": 1580,
+        "sha256": "f6d5f3d1066455f23b0ed55188cafc84e00060da24773d676a577d2482e959d7"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationChangeTypes.swift": {
+        "bytes": 1589,
+        "sha256": "50b4f7de8063055ba59ca8dbf1bb626916d013485186adadfdc67dde5a9fdb1b"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationCloudEnvelope.swift": {
+        "bytes": 16615,
+        "sha256": "161d12a38cf5ec92608b9510c6fc2f8e5a9fb966cc2c0b5ce3f772318d8364e5"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationCloudEnvelopeCloudKit.swift": {
+        "bytes": 26893,
+        "sha256": "afca0ca1670c924e208ed05353d020ec6dda5491dede732e0192b3aa44e57c74"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationCloudEnvelopeStore.swift": {
+        "bytes": 70817,
+        "sha256": "ea3b3fc3cd9b91c352dcc634c4580543a0f2a888ea75d230dccec0c44e720044"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationCloudImportIdentity.swift": {
+        "bytes": 854,
+        "sha256": "176c9caa5780dafff2622f2e2fbf40410f66bbaab3a10bbbcfffcac80ee9c787"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationEvent.swift": {
+        "bytes": 317,
+        "sha256": "72fb388dc624aa7981c80a23cfc6e0201b28582a19cf7d809e1f4a57e9beeeaa"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationExchangeIdentity.swift": {
+        "bytes": 17421,
+        "sha256": "32e9c8fcfd662c8562a1d5e0f64cbfd3bde1134651472a56d637ac4a8569760b"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationExchangeLedger.swift": {
+        "bytes": 110019,
+        "sha256": "1398b11b5d5f3793f07aa04592698e38624d1b6674473b67305ff64cfda54621"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationLocalEditorCloudKit.swift": {
+        "bytes": 3520,
+        "sha256": "1fbb01a3c74a45978c886a2ebce1964cadbb415602e4d1202a4b088762762925"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationLocalEditorCloudOwnership.swift": {
+        "bytes": 17494,
+        "sha256": "c14a53c081c11b35acd1815d03dd1cdd6b50af93a3da8543832bdb9701e16a50"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationLocalEditorModels.swift": {
+        "bytes": 9791,
+        "sha256": "a23f2cacc1607ee8ffb7e76e6eab547536b3bd834d1bbbd4d4c7de871028a521"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationLocalEditorPersistence.swift": {
+        "bytes": 94272,
+        "sha256": "6292cbc042928e5d0accaa5bedcbfe441c32bf52ef8a68501af133e4a2fe1b96"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationLocalEditorSession.swift": {
+        "bytes": 25291,
+        "sha256": "fc234e59a2bb560170a2daabc663f0e88a1141519c34cad2f2c2dc52ea7f959b"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationNode.swift": {
+        "bytes": 4515,
+        "sha256": "c27ace715087039f77265ea395f04fe041ce80dd87a283282cd0ad5f898b124f"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationRepository.swift": {
+        "bytes": 48666,
+        "sha256": "b742fb2ed7efae06fdc62c4e2a75ad7a0cca89f1c1f412bc369ec6f9b64a1d54"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationStore.swift": {
+        "bytes": 16370,
+        "sha256": "ab7bf992319ce811e0b6729e8efa0982d63eab4f16eafb941430643d73afb292"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/AnnotationSyncHandler.swift": {
+        "bytes": 3504,
+        "sha256": "42f673842385504947fe5f4c798282a67920c1bd051cd67558723aa5defaea7a"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/CloudKitCoreManager.swift": {
+        "bytes": 15000,
+        "sha256": "ca77a91ae804d6592be7a5cec218e1771d99dc7997840ae88d8c81bf0064a0db"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/CloudKitSyncable.swift": {
+        "bytes": 1329,
+        "sha256": "439c932ab1686853198bb953ace1195f8acb57048b979c12d540e96d4443f69d"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/CloudKitUploadDebouncer.swift": {
+        "bytes": 1979,
+        "sha256": "20f36acf1114f2d13c3d7edbaa1979b5bdc89aa9caeabec00b818ee4cf59f9a2"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/CurrentSourcePorts.swift": {
+        "bytes": 3026,
+        "sha256": "a5b5c59b37882f162bf19f05bb9080e2841fcfbf4eed1c9216a4d8b517e459db"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/ITorahAppGroupIdentifiers.swift": {
+        "bytes": 422,
+        "sha256": "22bbf13b90e8caa66ab628c3cb0ffa36697b27719bd1b1d916a372eca3063130"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/LocalAnnotationCloudBoundary.swift": {
+        "bytes": 599,
+        "sha256": "080306f6c765208bd4e2012267eb9866181e4bc25285d7beea6578d405a771b7"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/LocalAnnotationEditorBoundary.swift": {
+        "bytes": 3758,
+        "sha256": "0d5eee1b035e3b05938f72e6acb08415c2a621870dd51795a90eb83eacb16b46"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/MaktabahUserDataFileLease.swift": {
+        "bytes": 3628,
+        "sha256": "91d058b7d627c06f3a0aff9f2075c78c6e687598232f57df7072f82e902cbfe6"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/MaktabahUserDataStorage.swift": {
+        "bytes": 14519,
+        "sha256": "2da9fef54b29d7db92dd30be0313774bcef6cd13cb522d49df690452aa1ccfb0"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/MenuControls.swift": {
+        "bytes": 27539,
+        "sha256": "648b392c30289328d89477d16fa4f1601e0afaad416ef5c243376383f8796f56"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/MenuPorts.swift": {
+        "bytes": 10588,
+        "sha256": "b349afe60c13f5771b2d54e4ad19200a67460f3aa615b20f6f12c2ebd1408c4d"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/NativeComponentSourceObservation.swift": {
+        "bytes": 3125,
+        "sha256": "24ff00ddfc80351456bda7270ecb7a5bb48e2029fa9991721e3aa1d8d3a35e3f"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/OriginalCurrentMenuWitness.swift": {
+        "bytes": 11012,
+        "sha256": "5e84b7a6533093cb89dcaf4786295a825f8051f15bc75ebe20a4dd6fc33df138"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/OriginalLocalFixturePrefix.swift": {
+        "bytes": 6888,
+        "sha256": "8482c60a01a1b57a69f21f13ea6165f85bd4eabd7517142bb161a8dae536c037"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/OriginalSourceOwners.swift": {
+        "bytes": 8231,
+        "sha256": "48f0d6733d4d92c4fcd4a44f1239ad8566582f929e6019e3a7bf6c72d7a86fc8"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/OwnedUserDataEnvironment.swift": {
+        "bytes": 1560,
+        "sha256": "6f6dc5ad2fb75c647df031acae56a5fbeaeb1c317736fe04532c691ca56b0231"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/ReaderSelectionRangeMapper.swift": {
+        "bytes": 8193,
+        "sha256": "e37284cd6f08a4bb6d910af7732a1f870a1e3a263615dc2b7d5d9a7cde82f6f2"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/SQLiteDatabase.swift": {
+        "bytes": 30263,
+        "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/SourceTextIdentity.swift": {
+        "bytes": 1110,
+        "sha256": "ae0806bded0f9f6ec44a697158a2744ed59ca25ae21394b502e11eeef91c47fb"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/SyncPendingStore.swift": {
+        "bytes": 3534,
+        "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/TorahAnnotationEnvelope.swift": {
+        "bytes": 10075,
+        "sha256": "4907f35328791b0da7fa2dd85b75bc7b4162031e8c5067c461eef3b2e8260a29"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/UnusedZstdBoundary.swift": {
+        "bytes": 443,
+        "sha256": "5812d8159c2c67a8a824bf49667c6701d81933bfe6b5667e9909f7284dfffab6"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/baseline-menu.swift": {
+        "bytes": 15533,
+        "sha256": "9e903f713964015c1bee2ec79150aafe1b4a83b58cf11ec5f49544f070cac010"
+      },
+      "original44/owned-package/Sources/ReaderAnnotationMenu/candidate-menu.swift": {
+        "bytes": 31056,
+        "sha256": "d2cab8184b37e86067468305ae50f0d120171098fa1eb1e988577b6ec9d6fd38"
+      },
+      "run_original_miniapps44_mac2_attempt06.py": {
+        "bytes": 22328,
+        "sha256": "7509d828dc4212dfff1cb4054679e0971fe3cbbe497a7b6ec3ffb6ebf383b62e"
+      }
+    },
+    "sha256": "b4a916f8e1b39c7f03960abb60483efeddec2153ff1009f5e50d8f98629704ea",
+    "source": "/mnt/development/projects/otz-maya-v5-7f1757a3/miniapps44-namespace/mac2-attempt06"
+  }
+}

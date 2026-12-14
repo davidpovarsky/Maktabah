@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stdout": "{\"at\": \"2026-12-14T19:01:58.409708+00:00\", \"host\": \"b9c3396a-d75c-4700-870e-9cb7387c97ae\", \"pressure\": 1, \"memory_available_bytes\": 9620726743, \"disk_free_bytes\": 25641435136, \"compilers\": [], \"noam_controllers_absent\": true, \"peer_closures\": [{\"path\": \"/Users/m1/builds/otz-noam-actions5-v5-7f1757a3-attempt02/INDEPENDENT-CLOSURE.json\", \"sha256\": \"6d05e7649a5ceb8c15bb6c5d0793db76ecc036a9052befa52d4b9c44eef4c223\"}, {\"path\": \"/Users/m1/builds/otz-noam-snippet-boundary-v5-7f1757a3-attempt01-mac2/INDEPENDENT-CLOSURE.json\", \"sha256\": \"924e81e4f55a3dd72236e5ca289e773a321d30140e021410f563a7ef6ded43c7\"}]}\n",
+  "stderr": ""
+}
