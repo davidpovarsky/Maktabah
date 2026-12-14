@@ -21,6 +21,9 @@ export default function ChatPanel({session,locale,members,currentShare,currentAn
  const earlierRequest=useRef<{scope:string;controller:AbortController}|null>(null),searchSnapshot=useRef<{scope:string;revision:number}|null>(null);
  const name=(id:string)=>members.find(m=>m.identity===id)?.displayName??(id===session.identity?t('you'):t('participant'));
  const draftKey='itorah.draft.'+session.roomID+'.'+session.identity+'.'+(recipient||'room');
+ const draftGeneration=useRef(new Map<string,number>()),composerState=useRef({draftKey,draft,editing,session});
+ composerState.current={draftKey,draft,editing,session};
+ function touchDraft(){draftGeneration.current.set(draftKey,(draftGeneration.current.get(draftKey)??0)+1);}
  useEffect(()=>{try{setDraft(sessionStorage.getItem(draftKey)??'');}catch{setDraft('');}setReply(null);setEditing(null);setAttach(false);},[draftKey]);
  useEffect(()=>{alive.current=true;return()=>{alive.current=false;};},[]);
  useEffect(()=>{
@@ -124,14 +127,34 @@ export default function ChatPanel({session,locale,members,currentShare,currentAn
   }catch(err){if(current()&&earlierRequest.current===ticket)setError(safeMessage(err,locale));}
   finally{if(earlierRequest.current===ticket){earlierRequest.current=null;if(current())setBusy(false);}}
  }
- function change(value:string){setDraft(value);try{sessionStorage.setItem(draftKey,value);}catch{}if(!recipient&&Date.now()-typingAt.current>2000){typingAt.current=Date.now();void request(roomPath(session.roomID,'typing'),session.sessionToken,{active:!!value}).catch(()=>{});}}
+ function change(value:string){touchDraft();setDraft(value);try{sessionStorage.setItem(draftKey,value);}catch{}if(!recipient&&Date.now()-typingAt.current>2000){typingAt.current=Date.now();void request(roomPath(session.roomID,'typing'),session.sessionToken,{active:!!value}).catch(()=>{});}}
  async function dispatch(item:Pending){
   setPending(previous=>previous.map(p=>p.clientID===item.clientID?{...p,failed:false}:p));
   try{const {failed,...body}=item;const row=await request<Message>(roomPath(session.roomID,'chat'),session.sessionToken,body);if(alive.current){merge([row]);changed(row);setPending(previous=>previous.filter(p=>p.clientID!==item.clientID));setError('');}}
   catch(err){if(alive.current){setPending(previous=>previous.map(p=>p.clientID===item.clientID?{...p,failed:true}:p));setError(safeMessage(err,locale));}}
  }
  async function submit(event?:React.FormEvent){event?.preventDefault();if(!draft.trim()&&!(attach&&currentShare))return;
-  if(editing){try{const row=await request<Message>(roomPath(session.roomID,'chat/'+editing.id+'/edit'),session.sessionToken,{text:draft,expectedRevision:editing.revision});merge([row]);changed(row);setEditing(null);change('');}catch(err){setError(safeMessage(err,locale));}return;}
+  if(editing){
+   const message=editing,text=draft,generation=draftGeneration.current.get(draftKey)??0;
+   const sameSession=()=>alive.current&&composerState.current.session.roomID===session.roomID&&composerState.current.session.identity===session.identity&&composerState.current.session.sessionToken===session.sessionToken;
+   const ownsEditor=()=>sameSession()&&composerState.current.draftKey===draftKey&&composerState.current.editing?.id===message.id;
+   try{
+    const row=await request<Message>(roomPath(session.roomID,'chat/'+message.id+'/edit'),session.sessionToken,{text,expectedRevision:message.revision});
+    if(!sameSession())return;merge([row]);changed(row);
+    // A committed edit still updates history. It may consume only the draft
+    // generation that submitted it, never newer typing or another recipient.
+    if((draftGeneration.current.get(draftKey)??0)===generation){
+     try{if(sessionStorage.getItem(draftKey)===text)sessionStorage.removeItem(draftKey);}catch{}
+     if(composerState.current.draftKey===draftKey&&composerState.current.draft===text){
+      setEditing(value=>value?.id===message.id?null:value);change('');return;
+     }
+    }
+    // Keep a newer edit open, but use the canonical acknowledgement revision
+    // for its next save instead of the stale revision that began this request.
+    if(ownsEditor())setEditing(value=>ownsEditor()&&value?.id===message.id&&value.revision===message.revision?row:value);
+   }catch(err){if(ownsEditor()&&(draftGeneration.current.get(draftKey)??0)===generation)setError(safeMessage(err,locale));}
+   return;
+  }
   const item:Pending={clientID:crypto.randomUUID(),text:draft.trim(),...(recipient?{recipientIdentity:recipient}:{}),...(reply?{replyTo:reply.id}:{}),...(attach&&currentShare?{source:{shareID:currentShare.id,anchor:currentAnchor??currentShare.anchor},...(currentShare.fileID?{attachments:[currentShare.fileID]}:{})}:{}),failed:false};
   setPending(previous=>[...previous,item]);change('');setReply(null);setAttach(false);if(!recipient)void request(roomPath(session.roomID,'typing'),session.sessionToken,{active:false}).catch(()=>{});void dispatch(item);
  }
@@ -151,7 +174,7 @@ export default function ChatPanel({session,locale,members,currentShare,currentAn
      {!message.deleted&&message.reactions.length>0&&<div className="message-reactions">{message.reactions.map(r=><button key={r.emoji} className={r.identities.includes(session.identity)?'selected':''} onClick={()=>void action(message,'reaction',{emoji:r.emoji,active:!r.identities.includes(session.identity)})}>{r.emoji} {r.identities.length}</button>)}</div>}
     </div>
     {!message.deleted&&<div className="message-actions">
-     <button title={t('reply')} aria-label={t('reply')} onClick={()=>{setReply(message);setRecipient(message.recipientIdentity?(mine?message.recipientIdentity:message.senderIdentity):'');}}><CornerUpLeft size={14}/></button>
+     <button title={t('reply')} aria-label={t('reply')} onClick={()=>{touchDraft();setReply(message);setRecipient(message.recipientIdentity?(mine?message.recipientIdentity:message.senderIdentity):'');}}><CornerUpLeft size={14}/></button>
      <button title={t('copy')} aria-label={t('copy')} onClick={()=>void navigator.clipboard.writeText(message.text).catch(()=>{})}><Copy size={14}/></button>
      <button title={t('reaction')} aria-label={t('reaction')} onClick={()=>setEmojiFor(emojiFor===message.id?null:message.id)}><Smile size={14}/></button>
      {mine&&<button title={t('edit')} aria-label={t('edit')} onClick={()=>{setEditing(message);change(message.text);}}><Pencil size={14}/></button>}
@@ -165,9 +188,9 @@ export default function ChatPanel({session,locale,members,currentShare,currentAn
   {pending.filter(item=>(item.recipientIdentity??'')===recipient).map(item=><div className="pending-message" key={item.clientID}><span dir="auto">{item.text}</span><small>{item.failed?t('failed'):t('loading')}</small>{item.failed&&<button onClick={()=>void dispatch(item)}><RotateCcw size={14}/>{t('retry')}</button>}</div>)}
   <div className="typing" aria-live="polite">{!recipient&&typing.length>0&&typing.map(name).join(', ')+' '+t('typing')}</div>
   <form className="composer" onSubmit={submit}>
-   {(reply||editing||attach)&&<div className="composer-context"><span>{editing?t('edit'):reply?t('replying'):t('attachSource')}{reply&&' · '+name(reply.senderIdentity)}</span><button type="button" className="icon-button" aria-label={t('cancel')} onClick={()=>{setReply(null);setEditing(null);setAttach(false);}}><X size={14}/></button></div>}
+   {(reply||editing||attach)&&<div className="composer-context"><span>{editing?t('edit'):reply?t('replying'):t('attachSource')}{reply&&' · '+name(reply.senderIdentity)}</span><button type="button" className="icon-button" aria-label={t('cancel')} onClick={()=>{touchDraft();setReply(null);setEditing(null);setAttach(false);}}><X size={14}/></button></div>}
    <textarea value={draft} onChange={e=>change(e.target.value)} placeholder={t('message')} aria-label={t('message')} rows={2} maxLength={8000} dir="auto" onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.nativeEvent.isComposing){e.preventDefault();void submit();}}}/>
-   <div className="composer-actions"><button type="button" className="icon-button" title={t('share')} aria-label={t('share')} onClick={()=>onShare(recipient||undefined)}><Paperclip size={18}/></button><button type="button" className={'icon-button '+(attach?'selected':'')} title={t('attachSource')} aria-label={t('attachSource')} disabled={!currentShare} onClick={()=>setAttach(!attach)}><BookOpen size={18}/></button><button className="send-button" type="submit" disabled={!draft.trim()&&!(attach&&currentShare)} aria-label={editing?t('save'):t('send')}>{editing?<Check size={19}/>:<ArrowUp size={20}/>}</button></div>
+   <div className="composer-actions"><button type="button" className="icon-button" title={t('share')} aria-label={t('share')} onClick={()=>onShare(recipient||undefined)}><Paperclip size={18}/></button><button type="button" className={'icon-button '+(attach?'selected':'')} title={t('attachSource')} aria-label={t('attachSource')} disabled={!currentShare} onClick={()=>{touchDraft();setAttach(!attach);}}><BookOpen size={18}/></button><button className="send-button" type="submit" disabled={!draft.trim()&&!(attach&&currentShare)} aria-label={editing?t('save'):t('send')}>{editing?<Check size={19}/>:<ArrowUp size={20}/>}</button></div>
   </form>
  </section>;
 }
