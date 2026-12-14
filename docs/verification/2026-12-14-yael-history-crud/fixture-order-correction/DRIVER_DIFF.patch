@@ -1,0 +1,11 @@
+--- Driver-attempt01.swift
++++ Driver-attempt02.swift
+@@ -145,7 +145,7 @@
+             try replaceDuring(c) { try c.subject.upsertEntries(entries) }
+             let (old, new) = try record(c)
+             check(old.entries == Array(1...51), "Both original50-row chunks must write to the captured connection")
+-            check(old.pending == (1...51).map { "record-\($0):upload" }.sorted(), "Pending records for both chunks must stay with their entries")
++            check(old.pending == (1...51).map { "record-\($0)" }.sorted().map { "\($0):upload" }, "Pending records for both chunks must stay with their entries")
+             check(new == Image(entries: [], pending: []), "A replacement must stay unchanged across both chunks")
+         }
+         run("upsert_pending_failure_after_replacement") { c in

@@ -144,18 +144,19 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     }
 
     func upsertEntries(_ entries: [ReadingEntry], trackPending: Bool = true) throws {
-        guard let _db, !entries.isEmpty else { return }
-        try transaction {
-            try writeEntries(entries, database: _db) { entry in
+        guard let database = _db, !entries.isEmpty else { return }
+        let pendingStore = SyncPendingStore(database: database)
+        try database.transaction {
+            try writeEntries(entries, database: database) { entry in
                 if trackPending, let ckId = entry.ckRecordId {
-                    try self.addPendingSync(ckRecordId: ckId, operation: "upload")
+                    try pendingStore.addPendingSync(ckRecordId: ckId, operation: "upload")
                 }
             }
         }
     }
 
-    /// The caller owns the transaction and the pending-sync connection. Normal
-    /// writes retain their existing wrapper; migration pins both to one handle.
+    /// The caller owns the transaction and the pending-sync connection. Keep
+    /// every row and pending record on that same captured handle.
     private func writeEntries(
         _ entries: [ReadingEntry],
         database: SQLiteDatabase,
@@ -182,8 +183,9 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
     }
 
     func deleteEntries(bookIds: [Int], trackPending: Bool = true) throws {
-        guard let _db, !bookIds.isEmpty else { return }
-        try transaction {
+        guard let database = _db, !bookIds.isEmpty else { return }
+        let pendingStore = SyncPendingStore(database: database)
+        try database.transaction {
             for chunk in bookIds.chunked(into: 500) {
                 let placeholders = String(repeating: "?,", count: chunk.count).dropLast()
 
@@ -191,17 +193,17 @@ final class HistoryDatabaseManager: SyncPendingManaging, Sendable {
                 var ckIds: [String] = []
                 if trackPending {
                     let ckIdSql = "SELECT ck_record_id FROM reading_entries WHERE book_id IN (" + String(placeholders) + ");"
-                    ckIds = try _db.fetch(query: ckIdSql, parameters: chunk, mapping: { $0.string(at: 0) }).compactMap(\.self)
+                    ckIds = try database.fetch(query: ckIdSql, parameters: chunk, mapping: { $0.string(at: 0) }).compactMap(\.self)
                 }
 
-                try _db.execute(
+                try database.execute(
                     query: "DELETE FROM reading_entries WHERE book_id IN (" + String(placeholders) + ");",
                     parameters: chunk
                 )
 
                 if trackPending {
                     for ckId in ckIds {
-                        try self.addPendingSync(ckRecordId: ckId, operation: "delete")
+                        try pendingStore.addPendingSync(ckRecordId: ckId, operation: "delete")
                     }
                 }
             }

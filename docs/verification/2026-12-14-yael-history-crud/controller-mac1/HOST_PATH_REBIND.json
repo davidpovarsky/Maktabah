@@ -1,0 +1,29 @@
+{
+  "substitutions": [
+    [
+      "otz-yael-history-crud-v4-d6a5d86b-20261214-attempt01",
+      "otz-yael-history-crud-v4-d6a5d86b-20261214-attempt01-mac1"
+    ],
+    [
+      "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+      "109bcd84-6a7a-475f-9c53-0cf427912d04"
+    ]
+  ],
+  "files": [
+    {
+      "file": "stage_crud_component.py",
+      "before_sha256": "600f47ee54d3ea4df8d6e3f400343d49e596343a3749e980b8ca5b0b96f5fd2e",
+      "sha256": "9fb0bb0516168afd499e135d2be9cb24d83037a632347580ba072f29a64fec41"
+    },
+    {
+      "file": "run_crud_component.py",
+      "before_sha256": "7ce2843bdce593f8cde0d82cd806399433b91141b4703c09b1db6ce421ee619d",
+      "sha256": "cba811fb4123c46143a211ac6f34a421c677f407d822272cf830f90724a5a1f0"
+    },
+    {
+      "file": "independent_closure.py",
+      "before_sha256": "954195aa8adb41e5f1d4ed2538e6f52c105b2523521a599e6ed604838ffe13a5",
+      "sha256": "9106d7ebb543eb5eeab674303bbdd0224fbf2a8622717b90c163ea916225703f"
+    }
+  ]
+}

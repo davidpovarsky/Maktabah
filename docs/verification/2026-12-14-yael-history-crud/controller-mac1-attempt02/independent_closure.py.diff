@@ -1,0 +1,11 @@
+--- attempt01/independent_closure.py
++++ attempt02/independent_closure.py
+@@ -8,7 +8,7 @@
+ 
+ expected = json.loads(sys.argv[1])
+ root = pathlib.Path(expected["root"])
+-assert str(root) == "/Users/m1/builds/otz-yael-history-crud-v4-d6a5d86b-20261214-attempt01-mac1"
++assert str(root) == "/Users/m1/builds/otz-yael-history-crud-v4-d6a5d86b-20261214-attempt02-mac1"
+ assert expected["owner_agent_id"] == "agent-cfb3fbf4cb3d4e55a600079c057abe9e"
+ assert os.getuid() == 501 and os.getgid() == 20
+ assert socket.gethostname() == "109bcd84-6a7a-475f-9c53-0cf427912d04"

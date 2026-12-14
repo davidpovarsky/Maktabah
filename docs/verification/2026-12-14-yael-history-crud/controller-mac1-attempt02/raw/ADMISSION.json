@@ -1,0 +1,142 @@
+{
+  "agent_id": "agent-cfb3fbf4cb3d4e55a600079c057abe9e",
+  "run_id": "chat-2fd96381d31342e4b50663834ee8f435",
+  "conversation_id": "conv-d6a5d86b81754bb3adec6ba9b7762ceb",
+  "entry_utc": "2026-12-14T01:26:50.336044+00:00",
+  "deadline_epoch": 1797211730.336044,
+  "gate": {
+    "pressure": 1,
+    "free_percent": 59,
+    "estimated_available_ram": 10136122818,
+    "required_ram": 6979321856,
+    "disk_free": 18186776576,
+    "required_disk": 11408506880,
+    "compilers": [],
+    "unknown_compilers": []
+  },
+  "source_head": "0783d78a0c8042a1f301558862b6a00c6d875ac2",
+  "integrated_head": "private-uncommitted-2fe70866deb7eb4b7b0334186bcc6849ac990c0d",
+  "swiftc": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swiftc",
+  "swift_version": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.0.0\n",
+  "sdk": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk",
+  "sqlite_header": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX27.0.sdk/usr/include/sqlite3.h",
+  "sqlite_header_sha256": "08e576e228c73762fe31d6db3aa9fb445be8a4cd7ad9ba7d872c3df984bdcdaa",
+  "inputs": {
+    "sqlite": {
+      "sha256": "0bf362b87ecc0eb18d0a1e6f477f3eb03f458961eaf250ed05cdf6be12c589c2",
+      "git_blob_sha": "ede7b0ba1553ddf7a68791a96dad27c43c91a5cd"
+    },
+    "pending": {
+      "sha256": "ee211046bdc2e4bd8a3fc01fee9471f64b48b471b079ba5ea25a6e80de3e7f14",
+      "git_blob_sha": "52f4039c55aac40b8cccb9cf01441cecda1ef3a8"
+    },
+    "reading": {
+      "sha256": "f50d516c245af69fe4218f1afe07f5b80963ccbcabe7a308b1273c07641e636f",
+      "git_blob_sha": "59ce78b7657d77e917d0caa659e6bcf242cfeb54"
+    },
+    "chunked": {
+      "sha256": "71ec900a2f4f008158bc7d7b6391177bb6eb7012be2e76417704d4c240ab9213",
+      "git_blob_sha": "38c69e03f863999fa937609fb0c478ddb38be953"
+    },
+    "history_product_baseline": {
+      "sha256": "d4944de216171cad63ec18cedfabd9054e13c82d8d952ded7f4da8414cafd73a",
+      "git_blob_sha": "46ad77f29292f16ca540f75636ea7c86cbbc2e1a"
+    },
+    "history_product_candidate": {
+      "sha256": "baa35dc98dca4f4e9acc3c1762ed09bc5bd556cb62b2e15c6105fcdcd7065cb4",
+      "git_blob_sha": "2fe70866deb7eb4b7b0334186bcc6849ac990c0d"
+    },
+    "history_baseline": {
+      "sha256": "a1b27d13cda5f1051b18502848412d4c95ee4c5590e10590bd0fb78036d9aa33",
+      "git_blob_sha": "85dbfa4f3cdf6c4ecceb7ddd22a57efaafaefef2"
+    },
+    "history_candidate": {
+      "sha256": "ba0352f0f571d1211e8b6d23bed45957d17321948627ef13989ffba64aef666d",
+      "git_blob_sha": "8e211497610b78e291367a45ca2868feeb7144e2"
+    },
+    "ports": {
+      "sha256": "fb62469080519139bf4a1b8f1546366b377f8778f3d64a648705222c91546fd1",
+      "git_blob_sha": "3198a0487c928f938ec22678e781558f9352e52b"
+    },
+    "driver": {
+      "sha256": "70039f5cb04df0249eb545889354228445e3d112648e803e5cea594bb4134296",
+      "git_blob_sha": "d04b1319361f8debfaaafa7190f23047b1afab87"
+    }
+  },
+  "root": "/Users/m1/builds/otz-yael-history-crud-v4-d6a5d86b-20261214-attempt02-mac1",
+  "new_bytes_budget": 134217728,
+  "aggregate_rss_budget": 536870912,
+  "whole_seconds_budget": 120,
+  "compiler_owner": "Yael V4 operator and owner for independent History CRUD component; no app/simulator/release",
+  "operator_agent_id": "agent-cfb3fbf4cb3d4e55a600079c057abe9e",
+  "operator_run_id": "chat-2fd96381d31342e4b50663834ee8f435",
+  "grant_ref": "Ariel approved one corrected CRUD9 red/green with unchanged product2fe70866,9cases/39assertions; exact Driver70039f5c sorts ck_record_id before appending operation, no Set. stage531869bf/runner04089ff3/closure88b4ad2b. Prior attempt01 raw f27f5eb1/closure38a90964 remains immutable.",
+  "joined_forecasts": {
+    "owners": [
+      {
+        "owner": "OS",
+        "ram_bytes": 2684354560,
+        "disk_bytes": 7516192768,
+        "source_ref": "Original unchanged History17 OS reserves; 2.5GiB RAM /7GiB disk"
+      },
+      {
+        "owner": "agent-cfb3fbf4cb3d4e55a600079c057abe9e",
+        "ram_bytes": 536870912,
+        "disk_bytes": 134217728,
+        "source_ref": "Original unchanged History17 own512MiB/128MiB/120s; actual Yael V4 Mac1 grant"
+      },
+      {
+        "owner": "mac1-offload-pid52927-birth-Sun-Dec13-21:39:41-2026",
+        "ram_bytes": 1073741824,
+        "disk_bytes": 3221225472,
+        "source_ref": "Unchanged original offload163242c99a9697279a0a054b8261ebd091190aaaac8d3295832445f2a62527d7, serial descending queue. Source max896284KiB confirmed00:34, later current managed-original-gesture archive has3x200MiB+146651862B part3; only one source/restore. Conservative1GiB RAM/3GiB NEW forecast, not enforcedcap; receipts retained."
+      },
+      {
+        "owner": "Amit-pool-paired-PID51233",
+        "ram_bytes": 2684354560,
+        "disk_bytes": 536870912,
+        "source_ref": "Original config /Users/m1/builds/niv-context-5e671ae5-amit-7e1d1da3/build/amit-pool-paired-config.json SHA631fb4ba35c160c2c2543ef8a12f9177e2f7bd6ac40663c34f95cc0af5514d04; actual owned-resource-controller9beca793, script70151c20, ownerAmit conv7e1d1da3;550s, full2.5GiB RAM/512MiB NEW retained. Fresh source/status/identity read01:18+."
+      }
+    ],
+    "completed_peer_receipt": "Aviv actual08ee85d6/0be20d82 completed01:04:45, original remainingOwnedProcesses empty; all37 recorded identities/groups freshly absent. Earlier Amit246/targeted receipts completed; new pool scope separately joined.",
+    "source_readback_utc": "2026-12-14T01:25:59.550458+00:00",
+    "current_peer_note": "Amit pool actual terminal01:19:25 and absent01:19/01:25; prior full2.5GiB/512MiB conservatively retained for this finite admission, no active claim. Noam mapper explicitly NOT_ENTERED/no PID at01:26; does not join simultaneously. Original offload source163242c9 active1GiB/3GiB."
+  },
+  "joined_compilers": [],
+  "joined_foreign_ancestors": [
+    {
+      "pid": 52927,
+      "ppid": 52919,
+      "pgid": 52911,
+      "rss": 32079872,
+      "started": "Sun Dec 13 21:39:41 2026",
+      "comm": "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/Resources/Python.app/Contents/MacOS/Python"
+    }
+  ],
+  "controller_sha256": "04089ff3ee60d778fddc38a8145abb094427ab483595766cff2da74038d06321",
+  "source_files": {
+    "SQLiteDatabase.swift": "sqlite",
+    "SyncPendingStore.swift": "pending",
+    "ReadingEntry.swift": "reading",
+    "Array+Chunked.swift": "chunked",
+    "HistoryProduct_baseline.txt": "history_product_baseline",
+    "HistoryProduct_candidate.txt": "history_product_candidate",
+    "HistoryDatabaseManager_baseline.swift": "history_baseline",
+    "HistoryDatabaseManager_candidate.swift": "history_candidate",
+    "FixturePorts.swift": "ports",
+    "Driver.swift": "driver"
+  },
+  "private_preferences_before": [],
+  "preferences_root": "/Users/m1/Library/Preferences",
+  "preferences_prefix": "org.otzaria.yael.history-crud.",
+  "preferences_safety_allowance_bytes": 1048576,
+  "producer_case_count": 9,
+  "producer_assertions": 39,
+  "restart_case_count": 0,
+  "restart_assertions": 0,
+  "combined_cases_per_variant": 9,
+  "combined_assertions_per_variant": 39,
+  "run_budget_contract": "Independent CRUD9 fixture within5s per variant; two compiles each45s; terminal15s reserved inside whole120s from first component allocation",
+  "terminal_result_payload_reserve_bytes": 1048576,
+  "allocation_accounting": "Root/directory/file blocks with device/inode deduplication, private preferences actual files,1MiB preference temporary-file allowance and1MiB RESULT write reserve, all inside128MiB. Runtime subtracts only observed owned allocations from own future forecast; OS and foreign forecasts unchanged."
+}
